@@ -7,7 +7,7 @@ under it by a set gap, and it gets a thickness that thins out at the free edges.
 
 Coordinates of the app: metres, y up, z forward, right side of the body = -x."""
 import numpy as np, trimesh
-from scipy.ndimage import gaussian_filter, gaussian_filter1d, maximum_filter
+from scipy.ndimage import gaussian_filter, gaussian_filter1d, maximum_filter, median_filter
 from scipy.spatial import ConvexHull, cKDTree
 
 MM = 1e-3
@@ -183,14 +183,15 @@ def smooth_rows(S, across, along):
     return np.stack([gaussian_filter1d(S[..., k], along, axis=1, mode='nearest') for k in range(3)], -1) if along else S
 
 
-def lift(S, centre, under, gap, soft=(1.2, 1.2), rounds=8, limit=1.2 * MM, free=None, fine=1):
+def lift(S, centre, under, gap, soft=(1.2, 1.2), rounds=8, limit=1.2 * MM, free=None, fine=1, lone=True):
     """push the grid out along its normals until it clears what lies under it by `gap`.
     free: 0..1 per point, 0 where the strap is fastened to bone and stays as it is
-    fine: look at this many places from one point of a row to the next, so that no edge cuts into what lies under it"""
+    fine: look at this many places from one point of a row to the next, so that no edge cuts into what lies under it
+    lone: False: a place that seems to lie in something while most of those round it are clear does not count"""
     total = np.zeros(S.shape[:2]); r, c = S.shape[:2]
     for _ in range(rounds):
         F = regrid(S, (r - 1) * fine + 1, (c - 1) * fine + 1) if fine > 1 else S; N = grid_normals(S, centre); D, G, _ = under.distance(F); n = unit(regrid(N, *F.shape[:2])) if fine > 1 else N
-        need = np.maximum(gap - D, 0); cos = np.clip((n.reshape(-1, 3) * G).sum(1), .5, 1); need = np.minimum(need / cos, limit).reshape(F.shape[:2])
+        need = np.maximum(gap - D, 0); need = need if lone else np.where(median_filter(need.reshape(F.shape[:2]), 3).ravel() > 0, need, 0); cos = np.clip((n.reshape(-1, 3) * G).sum(1), .5, 1); need = np.minimum(need / cos, limit).reshape(F.shape[:2])
         if fine > 1 and free is not None:                   # what lies next to a fastened end cannot be cleared by pushing its neighbour
             need = need * np.clip(2 * regrid(free, *F.shape[:2]) - 1, 0, 1)
         need = (maximum_filter(need, size=2 * fine - 1, mode='nearest')[::fine, ::fine] if fine > 1 else need) * (1 if free is None else free)

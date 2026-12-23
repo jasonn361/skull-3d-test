@@ -1,7 +1,1359 @@
 {
  "version": 1,
  "pack": "lower_limb_muscles",
- "about": "none of its own: the attachments are the lower limb's rows",
- "relations": [],
+ "about": "origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)",
+ "relations": [
+  {
+   "id": "r.muscle.gluteus_maximus.origin.lig.sacrotuberous",
+   "type": "origin",
+   "a": "muscle.gluteus_maximus",
+   "b": "lig.sacrotuberous",
+   "text": {
+    "vi": "Nguyên ủy: dây chằng cùng ụ ngồi.",
+    "en": "Origin: the sacrotuberous ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-gluteus-maximus"
+    }
+   ],
+   "more_facts": [
+    "f.m.gluteus_maximus.o"
+   ]
+  },
+  {
+   "id": "r.muscle.gluteus_maximus.insertion.muscle.iliotibial_tract",
+   "type": "insertion",
+   "a": "muscle.gluteus_maximus",
+   "b": "muscle.iliotibial_tract",
+   "depth": "core",
+   "fact": "f.m.gluteus_maximus.i"
+  },
+  {
+   "id": "r.muscle.tensor_fasciae_latae.insertion.muscle.iliotibial_tract",
+   "type": "insertion",
+   "a": "muscle.tensor_fasciae_latae",
+   "b": "muscle.iliotibial_tract",
+   "depth": "core",
+   "fact": "f.m.tensor_fasciae_latae.i"
+  },
+  {
+   "id": "r.muscle.iliotibial_tract.origin.hip_bone.iliac_crest",
+   "type": "origin",
+   "a": "muscle.iliotibial_tract",
+   "b": "hip_bone.iliac_crest",
+   "depth": "core",
+   "fact": "f.m.iliotibial_tract.o"
+  },
+  {
+   "id": "r.muscle.piriformis.origin.hip_bone.greater_sciatic_notch",
+   "type": "origin",
+   "a": "muscle.piriformis",
+   "b": "hip_bone.greater_sciatic_notch",
+   "text": {
+    "vi": "Nguyên ủy: khuyết ngồi lớn.",
+    "en": "Origin: the greater sciatic notch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-piriformis"
+    }
+   ],
+   "more_facts": [
+    "f.m.piriformis.o"
+   ]
+  },
+  {
+   "id": "r.muscle.obturator_internus.origin.lig.obturator_membrane",
+   "type": "origin",
+   "a": "muscle.obturator_internus",
+   "b": "lig.obturator_membrane",
+   "depth": "core",
+   "fact": "f.m.obturator_internus.o"
+  },
+  {
+   "id": "r.muscle.obturator_externus.origin.lig.obturator_membrane",
+   "type": "origin",
+   "a": "muscle.obturator_externus",
+   "b": "lig.obturator_membrane",
+   "depth": "core",
+   "fact": "f.m.obturator_externus.o"
+  },
+  {
+   "id": "r.muscle.psoas_major.origin.set.body.t12_l4",
+   "type": "origin",
+   "a": "muscle.psoas_major",
+   "b": "set.body.t12_l4",
+   "text": {
+    "vi": "Nguyên ủy: thân đốt sống ngực XII đến đốt sống thắt lưng IV.",
+    "en": "Origin: the bodies of T12 to L4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-psoas-major-muscle"
+    },
+    {
+     "ref": "kh-psoas-major"
+    }
+   ],
+   "more_facts": [
+    "f.m.psoas_major.o"
+   ]
+  },
+  {
+   "id": "r.muscle.psoas_major.origin.set.transverse_process.l1_l5",
+   "type": "origin",
+   "a": "muscle.psoas_major",
+   "b": "set.transverse_process.l1_l5",
+   "text": {
+    "vi": "Nguyên ủy: mỏm sườn đốt sống thắt lưng I đến V.",
+    "en": "Origin: the transverse processes of L1 to L5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-psoas-major-muscle"
+    },
+    {
+     "ref": "kh-psoas-major"
+    }
+   ],
+   "more_facts": [
+    "f.m.psoas_major.o"
+   ]
+  },
+  {
+   "id": "r.muscle.psoas_major.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.psoas_major",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "L1–L3",
+    "en": "L1–L3"
+   },
+   "depth": "core",
+   "fact": "f.m.psoas_major.n"
+  },
+  {
+   "id": "r.muscle.biceps_femoris.insertion.tibia.lateral_condyle",
+   "type": "insertion",
+   "a": "muscle.biceps_femoris",
+   "b": "tibia.lateral_condyle",
+   "text": {
+    "vi": "Bám tận: lồi cầu ngoài.",
+    "en": "Insertion: the lateral condyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-biceps-femoris"
+    }
+   ],
+   "more_facts": [
+    "f.m.biceps_femoris.i"
+   ]
+  },
+  {
+   "id": "r.muscle.short_head_of_biceps_femoris.insertion.fibula.head",
+   "type": "insertion",
+   "a": "muscle.short_head_of_biceps_femoris",
+   "b": "fibula.head",
+   "depth": "extra",
+   "fact": "f.m.short_head_of_biceps_femoris.i"
+  },
+  {
+   "id": "r.muscle.short_head_of_biceps_femoris.insertion.tibia.lateral_condyle",
+   "type": "insertion",
+   "a": "muscle.short_head_of_biceps_femoris",
+   "b": "tibia.lateral_condyle",
+   "text": {
+    "vi": "Bám tận: lồi cầu ngoài.",
+    "en": "Insertion: the lateral condyle."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-biceps-femoris"
+    }
+   ],
+   "more_facts": [
+    "f.m.short_head_of_biceps_femoris.i"
+   ]
+  },
+  {
+   "id": "r.muscle.tibialis_anterior.origin.tibia.lateral_condyle",
+   "type": "origin",
+   "a": "muscle.tibialis_anterior",
+   "b": "tibia.lateral_condyle",
+   "text": {
+    "vi": "Nguyên ủy: lồi cầu ngoài.",
+    "en": "Origin: the lateral condyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "more_facts": [
+    "f.m.tibialis_anterior.o"
+   ]
+  },
+  {
+   "id": "r.muscle.tibialis_anterior.origin.lig.interosseous_membrane_leg",
+   "type": "origin",
+   "a": "muscle.tibialis_anterior",
+   "b": "lig.interosseous_membrane_leg",
+   "depth": "core",
+   "fact": "f.m.tibialis_anterior.o"
+  },
+  {
+   "id": "r.muscle.tibialis_anterior.passes_under.muscle.superior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.tibialis_anterior",
+   "b": "muscle.superior_extensor_retinaculum",
+   "order": 1,
+   "depth": "core",
+   "fact": "f.m.superior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.tibialis_anterior.passes_under.muscle.inferior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.tibialis_anterior",
+   "b": "muscle.inferior_extensor_retinaculum",
+   "order": 1,
+   "depth": "core",
+   "fact": "f.m.inferior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum_longus.origin.lig.interosseous_membrane_leg",
+   "type": "origin",
+   "a": "muscle.extensor_digitorum_longus",
+   "b": "lig.interosseous_membrane_leg",
+   "text": {
+    "vi": "Nguyên ủy: màng gian cốt cẳng chân.",
+    "en": "Origin: the interosseous membrane of the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-extensor-digitorum-longus"
+    }
+   ],
+   "more_facts": [
+    "f.m.extensor_digitorum_longus.o"
+   ]
+  },
+  {
+   "id": "r.muscle.extensor_digitorum_longus.passes_under.muscle.superior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.extensor_digitorum_longus",
+   "b": "muscle.superior_extensor_retinaculum",
+   "order": 6,
+   "depth": "core",
+   "fact": "f.m.superior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum_longus.passes_under.muscle.inferior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.extensor_digitorum_longus",
+   "b": "muscle.inferior_extensor_retinaculum",
+   "order": 3,
+   "depth": "core",
+   "fact": "f.m.inferior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.extensor_hallucis_longus.origin.lig.interosseous_membrane_leg",
+   "type": "origin",
+   "a": "muscle.extensor_hallucis_longus",
+   "b": "lig.interosseous_membrane_leg",
+   "depth": "core",
+   "fact": "f.m.extensor_hallucis_longus.o"
+  },
+  {
+   "id": "r.muscle.extensor_hallucis_longus.passes_under.muscle.superior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.extensor_hallucis_longus",
+   "b": "muscle.superior_extensor_retinaculum",
+   "order": 2,
+   "depth": "core",
+   "fact": "f.m.superior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.extensor_hallucis_longus.passes_under.muscle.inferior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.extensor_hallucis_longus",
+   "b": "muscle.inferior_extensor_retinaculum",
+   "order": 2,
+   "depth": "core",
+   "fact": "f.m.inferior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.fibularis_tertius.origin.lig.interosseous_membrane_leg",
+   "type": "origin",
+   "a": "muscle.fibularis_tertius",
+   "b": "lig.interosseous_membrane_leg",
+   "text": {
+    "vi": "Nguyên ủy: màng gian cốt cẳng chân.",
+    "en": "Origin: the interosseous membrane of the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-fibularis-tertius"
+    }
+   ],
+   "more_facts": [
+    "f.m.fibularis_tertius.o"
+   ]
+  },
+  {
+   "id": "r.muscle.fibularis_tertius.passes_under.muscle.superior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.fibularis_tertius",
+   "b": "muscle.superior_extensor_retinaculum",
+   "order": 7,
+   "depth": "core",
+   "fact": "f.m.superior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.fibularis_tertius.passes_under.muscle.inferior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.fibularis_tertius",
+   "b": "muscle.inferior_extensor_retinaculum",
+   "order": 4,
+   "depth": "core",
+   "fact": "f.m.inferior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.gastrocnemius.origin.femur.medial_condyle",
+   "type": "origin",
+   "a": "muscle.gastrocnemius",
+   "b": "femur.medial_condyle",
+   "detail": {
+    "vi": "đầu trong",
+    "en": "medial head"
+   },
+   "depth": "core",
+   "fact": "f.m.gastrocnemius.o"
+  },
+  {
+   "id": "r.muscle.gastrocnemius.origin.femur.lateral_condyle",
+   "type": "origin",
+   "a": "muscle.gastrocnemius",
+   "b": "femur.lateral_condyle",
+   "detail": {
+    "vi": "đầu ngoài",
+    "en": "lateral head"
+   },
+   "depth": "core",
+   "fact": "f.m.gastrocnemius.o"
+  },
+  {
+   "id": "r.muscle.calcaneal_tendon.origin.muscle.gastrocnemius",
+   "type": "origin",
+   "a": "muscle.calcaneal_tendon",
+   "b": "muscle.gastrocnemius",
+   "depth": "core",
+   "fact": "f.m.calcaneal_tendon.o"
+  },
+  {
+   "id": "r.muscle.calcaneal_tendon.origin.muscle.soleus",
+   "type": "origin",
+   "a": "muscle.calcaneal_tendon",
+   "b": "muscle.soleus",
+   "depth": "core",
+   "fact": "f.m.calcaneal_tendon.o"
+  },
+  {
+   "id": "r.muscle.calcaneal_tendon.insertion.calcaneus.tuberosity",
+   "type": "insertion",
+   "a": "muscle.calcaneal_tendon",
+   "b": "calcaneus.tuberosity",
+   "depth": "core",
+   "fact": "f.m.calcaneal_tendon.i"
+  },
+  {
+   "id": "r.muscle.plantaris.origin.femur.lateral_supracondylar_line",
+   "type": "origin",
+   "a": "muscle.plantaris",
+   "b": "femur.lateral_supracondylar_line",
+   "depth": "core",
+   "fact": "f.m.plantaris.o"
+  },
+  {
+   "id": "r.muscle.popliteus.origin.femur.lateral_condyle",
+   "type": "origin",
+   "a": "muscle.popliteus",
+   "b": "femur.lateral_condyle",
+   "depth": "core",
+   "fact": "f.m.popliteus.o"
+  },
+  {
+   "id": "r.muscle.popliteus.origin.lig.lateral_meniscus",
+   "type": "origin",
+   "a": "muscle.popliteus",
+   "b": "lig.lateral_meniscus",
+   "depth": "core",
+   "fact": "f.m.popliteus.o"
+  },
+  {
+   "id": "r.muscle.tibialis_posterior.origin.lig.interosseous_membrane_leg",
+   "type": "origin",
+   "a": "muscle.tibialis_posterior",
+   "b": "lig.interosseous_membrane_leg",
+   "depth": "core",
+   "fact": "f.m.tibialis_posterior.o"
+  },
+  {
+   "id": "r.muscle.tibialis_posterior.insertion.metatarsal_2.base",
+   "type": "insertion",
+   "a": "muscle.tibialis_posterior",
+   "b": "metatarsal_2.base",
+   "text": {
+    "vi": "Bám tận: nền xương đốt bàn chân II.",
+    "en": "Insertion: the base of the second metatarsal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-tibialis-posterior"
+    }
+   ],
+   "more_facts": [
+    "f.m.tibialis_posterior.i"
+   ]
+  },
+  {
+   "id": "r.muscle.tibialis_posterior.insertion.metatarsal_3.base",
+   "type": "insertion",
+   "a": "muscle.tibialis_posterior",
+   "b": "metatarsal_3.base",
+   "text": {
+    "vi": "Bám tận: nền xương đốt bàn chân III.",
+    "en": "Insertion: the base of the third metatarsal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-tibialis-posterior"
+    }
+   ],
+   "more_facts": [
+    "f.m.tibialis_posterior.i"
+   ]
+  },
+  {
+   "id": "r.muscle.tibialis_posterior.insertion.metatarsal_4.base",
+   "type": "insertion",
+   "a": "muscle.tibialis_posterior",
+   "b": "metatarsal_4.base",
+   "text": {
+    "vi": "Bám tận: nền xương đốt bàn chân IV.",
+    "en": "Insertion: the base of the fourth metatarsal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-tibialis-posterior"
+    }
+   ],
+   "more_facts": [
+    "f.m.tibialis_posterior.i"
+   ]
+  },
+  {
+   "id": "r.muscle.tibialis_posterior.passes_under.muscle.flexor_retinaculum_foot",
+   "type": "passes_under",
+   "a": "muscle.tibialis_posterior",
+   "b": "muscle.flexor_retinaculum_foot",
+   "order": 1,
+   "depth": "core",
+   "fact": "f.m.flexor_retinaculum_foot.beneath"
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_longus.origin.lig.interosseous_membrane_leg",
+   "type": "origin",
+   "a": "muscle.flexor_hallucis_longus",
+   "b": "lig.interosseous_membrane_leg",
+   "depth": "core",
+   "fact": "f.m.flexor_hallucis_longus.o"
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_longus.passes_under.muscle.flexor_retinaculum_foot",
+   "type": "passes_under",
+   "a": "muscle.flexor_hallucis_longus",
+   "b": "muscle.flexor_retinaculum_foot",
+   "order": 6,
+   "depth": "core",
+   "fact": "f.m.flexor_retinaculum_foot.beneath"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum_brevis.origin.muscle.inferior_extensor_retinaculum",
+   "type": "origin",
+   "a": "muscle.extensor_digitorum_brevis",
+   "b": "muscle.inferior_extensor_retinaculum",
+   "depth": "core",
+   "fact": "f.m.extensor_digitorum_brevis.o"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum_brevis.insertion.muscle.extensor_digitorum_longus",
+   "type": "insertion",
+   "a": "muscle.extensor_digitorum_brevis",
+   "b": "muscle.extensor_digitorum_longus",
+   "depth": "core",
+   "fact": "f.m.extensor_digitorum_brevis.i"
+  },
+  {
+   "id": "r.muscle.extensor_hallucis_brevis.insertion.proximal_phalanx_1.base",
+   "type": "insertion",
+   "a": "muscle.extensor_hallucis_brevis",
+   "b": "proximal_phalanx_1.base",
+   "depth": "core",
+   "fact": "f.m.extensor_hallucis_brevis.i"
+  },
+  {
+   "id": "r.muscle.abductor_hallucis.origin.muscle.flexor_retinaculum_foot",
+   "type": "origin",
+   "a": "muscle.abductor_hallucis",
+   "b": "muscle.flexor_retinaculum_foot",
+   "depth": "core",
+   "fact": "f.m.abductor_hallucis.o"
+  },
+  {
+   "id": "r.muscle.abductor_hallucis.origin.muscle.plantar_aponeurosis",
+   "type": "origin",
+   "a": "muscle.abductor_hallucis",
+   "b": "muscle.plantar_aponeurosis",
+   "depth": "core",
+   "fact": "f.m.abductor_hallucis.o"
+  },
+  {
+   "id": "r.muscle.abductor_hallucis.insertion.proximal_phalanx_1.base",
+   "type": "insertion",
+   "a": "muscle.abductor_hallucis",
+   "b": "proximal_phalanx_1.base",
+   "depth": "core",
+   "fact": "f.m.abductor_hallucis.i"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_brevis.origin.muscle.plantar_aponeurosis",
+   "type": "origin",
+   "a": "muscle.flexor_digitorum_brevis",
+   "b": "muscle.plantar_aponeurosis",
+   "depth": "core",
+   "fact": "f.m.flexor_digitorum_brevis.o"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_brevis.insertion.middle_phalanx_2",
+   "type": "insertion",
+   "a": "muscle.flexor_digitorum_brevis",
+   "b": "middle_phalanx_2",
+   "depth": "core",
+   "fact": "f.m.flexor_digitorum_brevis.i"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_brevis.insertion.middle_phalanx_3",
+   "type": "insertion",
+   "a": "muscle.flexor_digitorum_brevis",
+   "b": "middle_phalanx_3",
+   "depth": "core",
+   "fact": "f.m.flexor_digitorum_brevis.i"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_brevis.insertion.middle_phalanx_4",
+   "type": "insertion",
+   "a": "muscle.flexor_digitorum_brevis",
+   "b": "middle_phalanx_4",
+   "depth": "core",
+   "fact": "f.m.flexor_digitorum_brevis.i"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_brevis.insertion.middle_phalanx_5",
+   "type": "insertion",
+   "a": "muscle.flexor_digitorum_brevis",
+   "b": "middle_phalanx_5",
+   "depth": "core",
+   "fact": "f.m.flexor_digitorum_brevis.i"
+  },
+  {
+   "id": "r.muscle.abductor_digiti_minimi.origin.muscle.plantar_aponeurosis",
+   "type": "origin",
+   "a": "muscle.abductor_digiti_minimi",
+   "b": "muscle.plantar_aponeurosis",
+   "depth": "core",
+   "fact": "f.m.abductor_digiti_minimi.o"
+  },
+  {
+   "id": "r.muscle.abductor_digiti_minimi.insertion.proximal_phalanx_5.base",
+   "type": "insertion",
+   "a": "muscle.abductor_digiti_minimi",
+   "b": "proximal_phalanx_5.base",
+   "depth": "core",
+   "fact": "f.m.abductor_digiti_minimi.i"
+  },
+  {
+   "id": "r.muscle.quadratus_plantae.insertion.muscle.flexor_digitorum_longus",
+   "type": "insertion",
+   "a": "muscle.quadratus_plantae",
+   "b": "muscle.flexor_digitorum_longus",
+   "depth": "core",
+   "fact": "f.m.quadratus_plantae.i"
+  },
+  {
+   "id": "r.muscle.lumbricals.origin.muscle.flexor_digitorum_longus",
+   "type": "origin",
+   "a": "muscle.lumbricals",
+   "b": "muscle.flexor_digitorum_longus",
+   "depth": "core",
+   "fact": "f.m.lumbricals.o"
+  },
+  {
+   "id": "r.muscle.lumbricals.insertion.proximal_phalanx_2",
+   "type": "insertion",
+   "a": "muscle.lumbricals",
+   "b": "proximal_phalanx_2",
+   "text": {
+    "vi": "Bám tận: đốt gần ngón chân II.",
+    "en": "Insertion: the proximal phalanx of the 2nd toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-lumbricals-foot"
+    }
+   ],
+   "more_facts": [
+    "f.m.lumbricals.i"
+   ]
+  },
+  {
+   "id": "r.muscle.lumbricals.insertion.proximal_phalanx_3",
+   "type": "insertion",
+   "a": "muscle.lumbricals",
+   "b": "proximal_phalanx_3",
+   "text": {
+    "vi": "Bám tận: đốt gần ngón chân III.",
+    "en": "Insertion: the proximal phalanx of the 3rd toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-lumbricals-foot"
+    }
+   ],
+   "more_facts": [
+    "f.m.lumbricals.i"
+   ]
+  },
+  {
+   "id": "r.muscle.lumbricals.insertion.proximal_phalanx_4",
+   "type": "insertion",
+   "a": "muscle.lumbricals",
+   "b": "proximal_phalanx_4",
+   "text": {
+    "vi": "Bám tận: đốt gần ngón chân IV.",
+    "en": "Insertion: the proximal phalanx of the 4th toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-lumbricals-foot"
+    }
+   ],
+   "more_facts": [
+    "f.m.lumbricals.i"
+   ]
+  },
+  {
+   "id": "r.muscle.lumbricals.insertion.proximal_phalanx_5",
+   "type": "insertion",
+   "a": "muscle.lumbricals",
+   "b": "proximal_phalanx_5",
+   "text": {
+    "vi": "Bám tận: đốt gần ngón chân V.",
+    "en": "Insertion: the proximal phalanx of the 5th toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-lumbricals-foot"
+    }
+   ],
+   "more_facts": [
+    "f.m.lumbricals.i"
+   ]
+  },
+  {
+   "id": "r.muscle.lumbricals.insertion.muscle.extensor_digitorum_longus",
+   "type": "insertion",
+   "a": "muscle.lumbricals",
+   "b": "muscle.extensor_digitorum_longus",
+   "detail": {
+    "vi": "các gân ngón chân",
+    "en": "tendons of the toes"
+   },
+   "text": {
+    "vi": "Bám tận: cơ duỗi các ngón chân dài (các gân ngón chân).",
+    "en": "Insertion: extensor digitorum longus (tendons of the toes)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-lumbricals-foot"
+    }
+   ],
+   "more_facts": [
+    "f.m.lumbricals.i"
+   ]
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_brevis.origin.medial_cuneiform",
+   "type": "origin",
+   "a": "muscle.flexor_hallucis_brevis",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.m.flexor_hallucis_brevis.o"
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_brevis.origin.intermediate_cuneiform",
+   "type": "origin",
+   "a": "muscle.flexor_hallucis_brevis",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.m.flexor_hallucis_brevis.o"
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_brevis.origin.lig.plantar_calcaneocuboid",
+   "type": "origin",
+   "a": "muscle.flexor_hallucis_brevis",
+   "b": "lig.plantar_calcaneocuboid",
+   "depth": "core",
+   "fact": "f.m.flexor_hallucis_brevis.o"
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_brevis.insertion.sesamoids_foot",
+   "type": "insertion",
+   "a": "muscle.flexor_hallucis_brevis",
+   "b": "sesamoids_foot",
+   "text": {
+    "vi": "Bám tận: các xương vừng bàn chân.",
+    "en": "Insertion: the sesamoid bones of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-flexor-hallucis-brevis"
+    }
+   ],
+   "more_facts": [
+    "f.m.flexor_hallucis_brevis.i"
+   ]
+  },
+  {
+   "id": "r.muscle.adductor_hallucis.origin.cuboid",
+   "type": "origin",
+   "a": "muscle.adductor_hallucis",
+   "b": "cuboid",
+   "detail": {
+    "vi": "đầu chéo",
+    "en": "oblique head"
+   },
+   "depth": "core",
+   "fact": "f.m.adductor_hallucis.o"
+  },
+  {
+   "id": "r.muscle.adductor_hallucis.origin.lateral_cuneiform",
+   "type": "origin",
+   "a": "muscle.adductor_hallucis",
+   "b": "lateral_cuneiform",
+   "detail": {
+    "vi": "đầu chéo",
+    "en": "oblique head"
+   },
+   "depth": "core",
+   "fact": "f.m.adductor_hallucis.o"
+  },
+  {
+   "id": "r.muscle.adductor_hallucis.origin.metatarsal_2.base",
+   "type": "origin",
+   "a": "muscle.adductor_hallucis",
+   "b": "metatarsal_2.base",
+   "detail": {
+    "vi": "đầu chéo",
+    "en": "oblique head"
+   },
+   "depth": "core",
+   "fact": "f.m.adductor_hallucis.o"
+  },
+  {
+   "id": "r.muscle.adductor_hallucis.origin.metatarsal_3.base",
+   "type": "origin",
+   "a": "muscle.adductor_hallucis",
+   "b": "metatarsal_3.base",
+   "detail": {
+    "vi": "đầu chéo",
+    "en": "oblique head"
+   },
+   "depth": "core",
+   "fact": "f.m.adductor_hallucis.o"
+  },
+  {
+   "id": "r.muscle.adductor_hallucis.origin.lig.mtp_plantar",
+   "type": "origin",
+   "a": "muscle.adductor_hallucis",
+   "b": "lig.mtp_plantar",
+   "detail": {
+    "vi": "đầu ngang",
+    "en": "transverse head"
+   },
+   "depth": "core",
+   "fact": "f.m.adductor_hallucis.o"
+  },
+  {
+   "id": "r.muscle.adductor_hallucis.insertion.proximal_phalanx_1.base",
+   "type": "insertion",
+   "a": "muscle.adductor_hallucis",
+   "b": "proximal_phalanx_1.base",
+   "depth": "core",
+   "fact": "f.m.adductor_hallucis.i"
+  },
+  {
+   "id": "r.muscle.flexor_digiti_minimi_brevis.origin.cuboid.tuberosity",
+   "type": "origin",
+   "a": "muscle.flexor_digiti_minimi_brevis",
+   "b": "cuboid.tuberosity",
+   "depth": "core",
+   "fact": "f.m.flexor_digiti_minimi_brevis.o"
+  },
+  {
+   "id": "r.muscle.flexor_digiti_minimi_brevis.insertion.proximal_phalanx_5.base",
+   "type": "insertion",
+   "a": "muscle.flexor_digiti_minimi_brevis",
+   "b": "proximal_phalanx_5.base",
+   "depth": "core",
+   "fact": "f.m.flexor_digiti_minimi_brevis.i"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.origin.metatarsal_1",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei",
+   "b": "metatarsal_1",
+   "depth": "core",
+   "fact": "f.m.dorsal_interossei.o"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.origin.metatarsal_2",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.m.dorsal_interossei.o"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.origin.metatarsal_3",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.m.dorsal_interossei.o"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.origin.metatarsal_4",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.m.dorsal_interossei.o"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.origin.metatarsal_5",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.m.dorsal_interossei.o"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.insertion.proximal_phalanx_2",
+   "type": "insertion",
+   "a": "muscle.dorsal_interossei",
+   "b": "proximal_phalanx_2",
+   "depth": "core",
+   "fact": "f.m.dorsal_interossei.i"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.insertion.proximal_phalanx_3",
+   "type": "insertion",
+   "a": "muscle.dorsal_interossei",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.m.dorsal_interossei.i"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.insertion.proximal_phalanx_4",
+   "type": "insertion",
+   "a": "muscle.dorsal_interossei",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.m.dorsal_interossei.i"
+  },
+  {
+   "id": "r.muscle.plantar_interossei.origin.metatarsal_3",
+   "type": "origin",
+   "a": "muscle.plantar_interossei",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.m.plantar_interossei.o"
+  },
+  {
+   "id": "r.muscle.plantar_interossei.origin.metatarsal_4",
+   "type": "origin",
+   "a": "muscle.plantar_interossei",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.m.plantar_interossei.o"
+  },
+  {
+   "id": "r.muscle.plantar_interossei.origin.metatarsal_5",
+   "type": "origin",
+   "a": "muscle.plantar_interossei",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.m.plantar_interossei.o"
+  },
+  {
+   "id": "r.muscle.plantar_interossei.insertion.proximal_phalanx_3",
+   "type": "insertion",
+   "a": "muscle.plantar_interossei",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.m.plantar_interossei.i"
+  },
+  {
+   "id": "r.muscle.plantar_interossei.insertion.proximal_phalanx_4",
+   "type": "insertion",
+   "a": "muscle.plantar_interossei",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.m.plantar_interossei.i"
+  },
+  {
+   "id": "r.muscle.plantar_interossei.insertion.proximal_phalanx_5",
+   "type": "insertion",
+   "a": "muscle.plantar_interossei",
+   "b": "proximal_phalanx_5",
+   "depth": "core",
+   "fact": "f.m.plantar_interossei.i"
+  },
+  {
+   "id": "r.muscle.quadriceps_tendon.origin.muscle.rectus_femoris",
+   "type": "origin",
+   "a": "muscle.quadriceps_tendon",
+   "b": "muscle.rectus_femoris",
+   "depth": "core",
+   "fact": "f.m.quadriceps_tendon.o"
+  },
+  {
+   "id": "r.muscle.quadriceps_tendon.origin.muscle.vastus_lateralis",
+   "type": "origin",
+   "a": "muscle.quadriceps_tendon",
+   "b": "muscle.vastus_lateralis",
+   "depth": "core",
+   "fact": "f.m.quadriceps_tendon.o"
+  },
+  {
+   "id": "r.muscle.quadriceps_tendon.origin.muscle.vastus_medialis",
+   "type": "origin",
+   "a": "muscle.quadriceps_tendon",
+   "b": "muscle.vastus_medialis",
+   "depth": "core",
+   "fact": "f.m.quadriceps_tendon.o"
+  },
+  {
+   "id": "r.muscle.quadriceps_tendon.origin.muscle.vastus_intermedius",
+   "type": "origin",
+   "a": "muscle.quadriceps_tendon",
+   "b": "muscle.vastus_intermedius",
+   "depth": "core",
+   "fact": "f.m.quadriceps_tendon.o"
+  },
+  {
+   "id": "r.muscle.quadriceps_tendon.insertion.patella.base",
+   "type": "insertion",
+   "a": "muscle.quadriceps_tendon",
+   "b": "patella.base",
+   "depth": "core",
+   "fact": "f.m.quadriceps_tendon.i"
+  },
+  {
+   "id": "r.lig.patellar.continuation_of.muscle.quadriceps_tendon",
+   "type": "continuation_of",
+   "a": "lig.patellar",
+   "b": "muscle.quadriceps_tendon",
+   "depth": "core",
+   "fact": "f.m.quadriceps_tendon.continues"
+  },
+  {
+   "id": "r.muscle.superior_extensor_retinaculum.attaches_to.tibia.anterior_border",
+   "type": "attaches_to",
+   "a": "muscle.superior_extensor_retinaculum",
+   "b": "tibia.anterior_border",
+   "depth": "core",
+   "fact": "f.m.superior_extensor_retinaculum.attachments"
+  },
+  {
+   "id": "r.muscle.superior_extensor_retinaculum.attaches_to.fibula",
+   "type": "attaches_to",
+   "a": "muscle.superior_extensor_retinaculum",
+   "b": "fibula",
+   "depth": "core",
+   "fact": "f.m.superior_extensor_retinaculum.attachments"
+  },
+  {
+   "id": "r.artery.anterior_tibial.passes_under.muscle.superior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "artery.anterior_tibial",
+   "b": "muscle.superior_extensor_retinaculum",
+   "order": 3,
+   "depth": "core",
+   "fact": "f.m.superior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.vein.anterior_tibial.passes_under.muscle.superior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "vein.anterior_tibial",
+   "b": "muscle.superior_extensor_retinaculum",
+   "order": 4,
+   "depth": "core",
+   "fact": "f.m.superior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.nerve.deep_fibular.passes_under.muscle.superior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "nerve.deep_fibular",
+   "b": "muscle.superior_extensor_retinaculum",
+   "order": 5,
+   "depth": "core",
+   "fact": "f.m.superior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.nerve.deep_fibular.passes_under.muscle.inferior_extensor_retinaculum",
+   "type": "passes_under",
+   "a": "nerve.deep_fibular",
+   "b": "muscle.inferior_extensor_retinaculum",
+   "order": 5,
+   "depth": "core",
+   "fact": "f.m.inferior_extensor_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.inferior_extensor_retinaculum.attaches_to.calcaneus",
+   "type": "attaches_to",
+   "a": "muscle.inferior_extensor_retinaculum",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.m.inferior_extensor_retinaculum.attachments"
+  },
+  {
+   "id": "r.muscle.inferior_extensor_retinaculum.attaches_to.tibia.medial_malleolus",
+   "type": "attaches_to",
+   "a": "muscle.inferior_extensor_retinaculum",
+   "b": "tibia.medial_malleolus",
+   "depth": "core",
+   "fact": "f.m.inferior_extensor_retinaculum.attachments"
+  },
+  {
+   "id": "r.muscle.inferior_extensor_retinaculum.attaches_to.muscle.plantar_aponeurosis",
+   "type": "attaches_to",
+   "a": "muscle.inferior_extensor_retinaculum",
+   "b": "muscle.plantar_aponeurosis",
+   "depth": "core",
+   "fact": "f.m.inferior_extensor_retinaculum.attachments"
+  },
+  {
+   "id": "r.muscle.superior_fibular_retinaculum.attaches_to.fibula.lateral_malleolus",
+   "type": "attaches_to",
+   "a": "muscle.superior_fibular_retinaculum",
+   "b": "fibula.lateral_malleolus",
+   "depth": "core",
+   "fact": "f.m.superior_fibular_retinaculum.attachments"
+  },
+  {
+   "id": "r.muscle.superior_fibular_retinaculum.attaches_to.calcaneus",
+   "type": "attaches_to",
+   "a": "muscle.superior_fibular_retinaculum",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.m.superior_fibular_retinaculum.attachments"
+  },
+  {
+   "id": "r.muscle.fibularis_longus.passes_under.muscle.superior_fibular_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.fibularis_longus",
+   "b": "muscle.superior_fibular_retinaculum",
+   "order": 1,
+   "depth": "core",
+   "fact": "f.m.superior_fibular_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.fibularis_longus.passes_under.muscle.inferior_fibular_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.fibularis_longus",
+   "b": "muscle.inferior_fibular_retinaculum",
+   "order": 1,
+   "depth": "core",
+   "fact": "f.m.inferior_fibular_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.fibularis_brevis.passes_under.muscle.superior_fibular_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.fibularis_brevis",
+   "b": "muscle.superior_fibular_retinaculum",
+   "order": 2,
+   "depth": "core",
+   "fact": "f.m.superior_fibular_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.fibularis_brevis.passes_under.muscle.inferior_fibular_retinaculum",
+   "type": "passes_under",
+   "a": "muscle.fibularis_brevis",
+   "b": "muscle.inferior_fibular_retinaculum",
+   "order": 2,
+   "depth": "core",
+   "fact": "f.m.inferior_fibular_retinaculum.beneath"
+  },
+  {
+   "id": "r.muscle.inferior_fibular_retinaculum.attaches_to.muscle.inferior_extensor_retinaculum",
+   "type": "attaches_to",
+   "a": "muscle.inferior_fibular_retinaculum",
+   "b": "muscle.inferior_extensor_retinaculum",
+   "depth": "core",
+   "fact": "f.m.inferior_fibular_retinaculum.attachments"
+  },
+  {
+   "id": "r.muscle.inferior_fibular_retinaculum.attaches_to.calcaneus",
+   "type": "attaches_to",
+   "a": "muscle.inferior_fibular_retinaculum",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.m.inferior_fibular_retinaculum.attachments"
+  },
+  {
+   "id": "r.muscle.inferior_fibular_retinaculum.attaches_to.calcaneus.fibular_trochlea",
+   "type": "attaches_to",
+   "a": "muscle.inferior_fibular_retinaculum",
+   "b": "calcaneus.fibular_trochlea",
+   "depth": "extra",
+   "fact": "f.m.inferior_fibular_retinaculum.trochlea"
+  },
+  {
+   "id": "r.muscle.flexor_retinaculum_foot.attaches_to.tibia.medial_malleolus",
+   "type": "attaches_to",
+   "a": "muscle.flexor_retinaculum_foot",
+   "b": "tibia.medial_malleolus",
+   "depth": "core",
+   "fact": "f.m.flexor_retinaculum_foot.attachments"
+  },
+  {
+   "id": "r.muscle.flexor_retinaculum_foot.attaches_to.calcaneus",
+   "type": "attaches_to",
+   "a": "muscle.flexor_retinaculum_foot",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.m.flexor_retinaculum_foot.attachments"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_longus.passes_under.muscle.flexor_retinaculum_foot",
+   "type": "passes_under",
+   "a": "muscle.flexor_digitorum_longus",
+   "b": "muscle.flexor_retinaculum_foot",
+   "order": 2,
+   "depth": "core",
+   "fact": "f.m.flexor_retinaculum_foot.beneath"
+  },
+  {
+   "id": "r.artery.posterior_tibial.passes_under.muscle.flexor_retinaculum_foot",
+   "type": "passes_under",
+   "a": "artery.posterior_tibial",
+   "b": "muscle.flexor_retinaculum_foot",
+   "order": 3,
+   "depth": "core",
+   "fact": "f.m.flexor_retinaculum_foot.beneath"
+  },
+  {
+   "id": "r.vein.posterior_tibial.passes_under.muscle.flexor_retinaculum_foot",
+   "type": "passes_under",
+   "a": "vein.posterior_tibial",
+   "b": "muscle.flexor_retinaculum_foot",
+   "order": 4,
+   "depth": "core",
+   "fact": "f.m.flexor_retinaculum_foot.beneath"
+  },
+  {
+   "id": "r.nerve.tibial.passes_under.muscle.flexor_retinaculum_foot",
+   "type": "passes_under",
+   "a": "nerve.tibial",
+   "b": "muscle.flexor_retinaculum_foot",
+   "order": 5,
+   "depth": "core",
+   "fact": "f.m.flexor_retinaculum_foot.beneath"
+  },
+  {
+   "id": "r.muscle.plantar_aponeurosis.attaches_to.calcaneus.medial_process",
+   "type": "attaches_to",
+   "a": "muscle.plantar_aponeurosis",
+   "b": "calcaneus.medial_process",
+   "depth": "core",
+   "fact": "f.m.plantar_aponeurosis.attachments"
+  },
+  {
+   "id": "r.muscle.psoas_minor.origin.vertebra_t12.body",
+   "type": "origin",
+   "a": "muscle.psoas_minor",
+   "b": "vertebra_t12.body",
+   "depth": "core",
+   "fact": "f.m.psoas_minor.o"
+  },
+  {
+   "id": "r.muscle.psoas_minor.origin.vertebra_l1.body",
+   "type": "origin",
+   "a": "muscle.psoas_minor",
+   "b": "vertebra_l1.body",
+   "depth": "core",
+   "fact": "f.m.psoas_minor.o"
+  },
+  {
+   "id": "r.muscle.psoas_minor.origin.lig.intervertebral_disc_t12_l1",
+   "type": "origin",
+   "a": "muscle.psoas_minor",
+   "b": "lig.intervertebral_disc_t12_l1",
+   "depth": "core",
+   "fact": "f.m.psoas_minor.o"
+  },
+  {
+   "id": "r.muscle.psoas_minor.insertion.hip_bone.pecten_pubis",
+   "type": "insertion",
+   "a": "muscle.psoas_minor",
+   "b": "hip_bone.pecten_pubis",
+   "depth": "core",
+   "fact": "f.m.psoas_minor.i"
+  },
+  {
+   "id": "r.muscle.psoas_minor.insertion.hip_bone.iliopubic_eminence",
+   "type": "insertion",
+   "a": "muscle.psoas_minor",
+   "b": "hip_bone.iliopubic_eminence",
+   "depth": "core",
+   "fact": "f.m.psoas_minor.i"
+  },
+  {
+   "id": "r.muscle.psoas_minor.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.psoas_minor",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "L1",
+    "en": "L1"
+   },
+   "depth": "core",
+   "fact": "f.m.psoas_minor.n"
+  },
+  {
+   "id": "r.muscle.articularis_genus.origin.femur.body",
+   "type": "origin",
+   "a": "muscle.articularis_genus",
+   "b": "femur.body",
+   "depth": "core",
+   "fact": "f.m.articularis_genus.o"
+  },
+  {
+   "id": "r.muscle.articularis_genus.insertion.lig.knee_capsule",
+   "type": "insertion",
+   "a": "muscle.articularis_genus",
+   "b": "lig.knee_capsule",
+   "depth": "core",
+   "fact": "f.m.articularis_genus.i"
+  },
+  {
+   "id": "r.muscle.articularis_genus.innervated_by.nerve.femoral",
+   "type": "innervated_by",
+   "a": "muscle.articularis_genus",
+   "b": "nerve.femoral",
+   "depth": "core",
+   "fact": "f.m.articularis_genus.n"
+  }
+ ],
  "notes": []
 }

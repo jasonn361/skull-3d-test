@@ -70,7 +70,9 @@
     for ( i = 0; i < ids.length; i ++ ) {
       if ( layers.indexOf( 'bone' ) < 0 ) continue;
       out.push( ids[ i ] );
-      m = layerRegions( reg, ids[ i ], 'cartilage' );
+      // (and the bones a region keeps in a model of their own: the ear bones, member region ear_bones of the skull)
+      // in the registry's order, which is the parts list's: the outer ear's cartilage before the middle ear's bones
+      m = shown( reg, layerRegions( reg, ids[ i ], 'bone' ).concat( layerRegions( reg, ids[ i ], 'cartilage' ) ) );
       for ( k = 0; k < m.length; k ++ ) if ( out.indexOf( m[ k ] ) < 0 ) out.push( m[ k ] );
     }
     for ( j = 0; j < layers.length; j ++ ) {
@@ -154,6 +156,14 @@
     return label;
   }
 
+  // The name on the button over the parts list: the regions alone (the layers are buttons of their own under it). With
+  // every region on it says just that: the six names took five lines there.
+  function titleOf( reg, ids ) {
+    var every = regions( reg ).filter( function ( r ) { return isBase( r ) && ! alone( r ); } );
+    if ( every.length > 2 && ids.length === every.length ) return { vi: 'Cả ' + every.length + ' vùng', en: 'All ' + every.length + ' regions' };
+    return labelOf( reg, shown( reg, ids ), [], LAYER_NAMES );
+  }
+
   // The registry entry of a mix id (null when the id names no choice that can be shown). Everything is taken
   // from its members and from the entries already made for part of it: the trees that show a shared bone once
   // (the leg + pelvis view's), the ghost of the same bones, the muscles' actions.
@@ -164,7 +174,7 @@
     if ( resolve( reg, p.regions, p.layers ) !== id ) return null; // not the one name of a choice
     var ids = order( reg, p.regions ), layers = p.layers, members = membersOf( reg, ids, layers );
     var first = byId( reg, ids[ 0 ] ), rs = regions( reg ), i, j, r, m;
-    var region = { id: id, mix: true, status: 'ready', label: labelOf( reg, shown( reg, ids ), layers, LAYER_NAMES ), group: first.group,
+    var region = { id: id, mix: true, status: 'ready', label: labelOf( reg, shown( reg, ids ), layers, LAYER_NAMES ), title: titleOf( reg, ids ), group: first.group,
       members: members, layers: layers, features: [ 'landmarks', 'review' ], cases: [ 'landmarks', 'relations', 'review' ] };
     // the view and the review: the first region's, the review's skips of them all
     if ( first.view ) { region.view = {}; for ( var k in first.view ) if ( k !== 'framingCases' ) region.view[ k ] = first.view[ k ]; }
@@ -176,18 +186,26 @@
       for ( j = 0; j < ( r.review.skip_ids || [] ).length; j ++ ) if ( skips.indexOf( r.review.skip_ids[ j ] ) < 0 ) skips.push( r.review.skip_ids[ j ] );
     }
     region.review = { skip_kinds: kinds, skip_ids: skips };
-    // the trees: an entry's own tree stands for its members (largest first); the rest come from the members
+    // the trees: an entry's own tree stands for its members (largest first); the rest come from the members. In the
+    // parts list a layer's regions stand head to toe, as everywhere (person, 2026-12-19). (2026-12-22: the entries' own
+    // trees stood before all the others: with the leg + pelvis view's before the spine's, whose sacrum they share, the
+    // whole body's list was refused and had no headings, js/tree.js)
     var left = members.slice(), trees = [], made = rs.filter( function ( e ) { return e.status === 'ready' && ! e.mix && e.tree && e.members; } )
       .sort( function ( a, b ) { return b.members.length - a.members.length; } );
+    var toe = shown( reg, ids ), put = function ( file, member ) {
+      var m = byId( reg, member ), l = ( m && m.layers && m.layers[ 0 ] ) || 'bone';
+      var home = isBase( m ) ? [ member ] : ( m && m.layer_of ) || [], at = toe.length, k;
+      for ( k = toe.length - 1; k >= 0; k -- ) if ( home.indexOf( toe[ k ] ) >= 0 ) at = k;
+      trees.push( { file: file, at: [ HARD[ l ] ? 0 : LAYERS.indexOf( l ), at, members.indexOf( member ) ] } );
+    };
     for ( i = 0; i < made.length; i ++ ) {
       if ( ! made[ i ].members.every( function ( x ) { return left.indexOf( x ) >= 0; } ) ) continue;
-      trees.push( made[ i ].tree );
+      put( made[ i ].tree, made[ i ].members[ 0 ] );
       left = left.filter( function ( x ) { return made[ i ].members.indexOf( x ) < 0; } );
     }
-    if ( trees.length ) {
-      for ( i = 0; i < left.length; i ++ ) { m = byId( reg, left[ i ] ); trees.push( ( m && m.tree ) || 'content/' + left[ i ] + '/tree.json' ); }
-      region.tree = trees.length === 1 ? trees[ 0 ] : trees;
-    }
+    for ( i = 0; i < left.length; i ++ ) { m = byId( reg, left[ i ] ); put( ( m && m.tree ) || 'content/' + left[ i ] + '/tree.json', left[ i ] ); }
+    trees.sort( function ( a, b ) { return a.at[ 0 ] - b.at[ 0 ] || a.at[ 1 ] - b.at[ 1 ] || a.at[ 2 ] - b.at[ 2 ]; } );
+    region.tree = trees.length === 1 ? trees[ 0 ].file : trees.map( function ( x ) { return x.file; } );
     // the ghost: the one made for the same bones (a view's), else the region's own mirror
     var bones = members.filter( function ( x ) { return isBase( byId( reg, x ) ); } );
     for ( i = 0; i < rs.length; i ++ ) {
@@ -201,6 +219,9 @@
     var mot = [];
     for ( i = 0; i < members.length; i ++ ) { m = byId( reg, members[ i ] ); if ( m && m.motions && mot.indexOf( m.motions ) < 0 ) mot.push( m.motions ); }
     if ( mot.length ) region.motions = mot.length === 1 ? mot[ 0 ] : mot;
+    // (2026-12-22) muscles without the bones layer: what that layer would have brought (the bones, the voice box's cartilages),
+    // for their Plays (js/sections.js)
+    if ( mot.length && ! bones.length ) region.play_bones = membersOf( reg, ids, [ 'bone' ] );
     return region;
   }
 
@@ -223,5 +244,5 @@
     return true;
   }
 
-  W.SkullMix = { LAYERS: LAYERS, canon: canon, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone, shown: shown };
+  W.SkullMix = { LAYERS: LAYERS, canon: canon, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, membersOf: membersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone, shown: shown };
 } )( typeof window !== 'undefined' ? window : globalThis );

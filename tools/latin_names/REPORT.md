@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1703 entities have a Latin name; 163 have none (TA98 has no term, or held).
+1803 entities have a Latin name; 167 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -120,6 +120,7 @@
 - medial_cuneiform.metatarsal_2_facet: facet for the second metatarsal
 - medial_cuneiform.navicular_facet: facet for the navicular
 - metatarsal_1.sesamoid_grooves: grooves for the sesamoids
+- muscle.quadriceps_tendon: quadriceps tendon
 - navicular.cuboid_facet: facet for the cuboid
 - navicular.intermediate_cuneiform_facet: facet for the intermediate cuneiform
 - navicular.lateral_cuneiform_facet: facet for the lateral cuneiform
@@ -147,6 +148,7 @@
 - point.sella: sella (S)
 - scapula.spinoglenoid_notch: spinoglenoid notch
 - space.anatomical_snuffbox: anatomical snuffbox
+- stapes.neck: neck of stapes
 - surface.chin_lower_lip: skin of the chin and lower lip
 - teeth.lower_anterior: lower front teeth
 - teeth.lower_canine.distal_lingual_fossa: distolingual fossa
@@ -231,5 +233,7 @@
 - tooth.root_middle_third: middle third of the root
 - ulna.sublime_tubercle: sublime tubercle of the ulna
 - vein.inferior_alveolar: inferior alveolar vein
+- vein.lateral_plantar: lateral plantar veins
+- vein.medial_plantar: medial plantar veins
 - vertebra_l3.pars_interarticularis: pars interarticularis
 - zygomatic_bone.maxillary_process: maxillary process of zygomatic bone

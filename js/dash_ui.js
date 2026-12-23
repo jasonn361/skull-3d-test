@@ -4,7 +4,7 @@
 // numbers come from dash.js. One language at a time.
 import { fill, getLang, nameCap, nameOf, t, whyLine } from './i18n.js';
 import { btn, dashBack, el } from './review_ui.js';
-import { DASH_KINDS } from './dash.js';
+import { DASH_KINDS, underLayers } from './dash.js';
 import { answerLine, askedLine, saidLine } from './exam.js';
 
 const pct = ( x ) => ( x == null ? '–' : Math.round( x * 100 ) + '%' );
@@ -158,9 +158,10 @@ const ICONS = {
   test: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
 };
 
-// the progress tree: a region, its bones, each bone's landmarks (opened on demand: a few hundred
-// rows would cost an old iPad its frame)
-export function progressTree( tree, { labelOf, nameOf: name, statOf, onStudy, onShow } ) {
+// the progress tree: a region, its parts (under the names of their layers when it holds two or
+// more: bones, muscles...), each part's landmarks (opened on demand: a few hundred rows would cost
+// an old iPad its frame)
+export function progressTree( tree, { labelOf, nameOf: name, layerOf, statOf, onStudy, onShow } ) {
   const box = el( 'div', 'dash-tree' );
   box.id = 'dash-tree';
   const row = ( label, sum, focus, cls ) => {
@@ -181,7 +182,8 @@ export function progressTree( tree, { labelOf, nameOf: name, statOf, onStudy, on
       d.dataset.filled = '1';
       const go = btn( t( 'dash_study_region' ), 'rv-btn dash-row-go', () => onStudy( r.focus ) );
       d.append( go );
-      for ( const b of r.bones ) {
+      for ( const b of underLayers( r.bones, layerOf ) ) {
+        if ( b.head ) d.append( el( 'h4', 'rv-layer', b.head ) );
         const bd = el( 'details', 'dash-bone' );
         const bs = el( 'summary' );
         bs.append( row( name( b.id ), b.sum, b.focus, 'bone' ) );
@@ -263,15 +265,10 @@ export function historyList( list, { onOpen } ) {
 
 // ---- answer review: one question again, as she saw it, with her answer and the right one ----
 // rows: [ { view, verdict|null, resp|null, ok } ]; i: the shown one; filter 'all' | 'wrong'
-export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack, onDash = null, title } ) {
+// (its name, the count and the way back stand in the panel's top line: feat_review.js drawTop)
+export function answerReview( { engine, rows, i, filter, onGo, onFilter, onDash = null } ) {
   const box = el( 'div', 'rv-areview' );
   box.id = 'answer-review';
-  const head = el( 'div', 'rv-exam-head' );
-  head.append( el( 'p', 'rv-clock', title || t( 'dash_review_answers' ) ) );
-  const back = btn( t( 'dash_back_result' ), 'rv-btn', onBack );
-  back.id = 'areview-back';
-  head.append( back );
-  box.append( head );
   const wrongN = rows.filter( ( r ) => ! r.ok ).length;
   box.append( seg( null, [ [ 'all', 'dash_f_all' ], [ 'wrong', 'dash_f_wrong' ] ], filter, onFilter, 'filter' ) );
   box.lastChild.querySelector( '[data-filter="wrong"]' ).textContent = fill( t( 'dash_f_wrong_n' ), { n: wrongN } );
@@ -281,7 +278,6 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
   const at = Math.max( 0, shown.indexOf( i ) );
   const k = shown[ at ];
   const r = rows[ k ];
-  box.append( el( 'p', 'rv-count', fill( t( 'dash_q_of' ), { i: k + 1, n: rows.length } ) ) );
   const v = r.view;
   const state = r.ok ? 'ok' : r.verdict || r.resp ? 'no' : 'skip';
   const verdict = el( 'p', 'rv-verdict ' + ( state === 'ok' ? 'ok' : 'no' ), t( state === 'ok' ? 'q_right' : state === 'no' ? 'q_wrong' : 'exam_unanswered' ) );
@@ -317,7 +313,7 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
     const why = o && ( textOf( o.whyText ) || ( () => { const w = engine.why( engine.question( v.qid ), o.key ); const f = w && w.fact && engine.facts.get( w.fact ); return f && engine.shown( f ) ? textOf( f.text ) : ''; } )() );
     if ( why ) box.append( el( 'p', 'rv-fact', whyLine( nameOf( o.names ), why ) ) );
   }
-  if ( v.kind === 'point_it' || v.kind === 'name_it' || v.template === 'identity' ) box.append( el( 'p', 'rv-note', t( 'dash_on_model' ) ) );
+  if ( v.onModel ) box.append( el( 'p', 'rv-note', t( 'dash_on_model' ) ) );
   const nav = el( 'div', 'rv-row' );
   const prev = btn( t( 'dash_prev' ), 'rv-btn', () => onGo( shown[ at - 1 ] ) );
   prev.id = 'areview-prev';
@@ -326,8 +322,11 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
   next.id = 'areview-next';
   next.disabled = at >= shown.length - 1;
   nav.append( prev, next );
-  box.append( nav );
-  if ( onDash ) box.append( dashBack( onDash, 'areview-dash' ) );
+  // (the foot stays in view, as a question's does)
+  const foot = el( 'div', 'rv-foot' );
+  foot.append( nav );
+  if ( onDash ) foot.append( dashBack( onDash, 'areview-dash' ) );
+  box.append( foot );
   box.shownIndex = k;
   return box;
 }

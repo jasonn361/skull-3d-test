@@ -21,7 +21,7 @@ export function factsShown( q, facts, lang = getLang() ) {
   const ids = new Set();
   if ( typeof q.fact === 'string' ) ids.add( q.fact );
   if ( Array.isArray( q.facts ) && ! ( q.kind === 'reveal' && q.template === 'identity' ) ) for ( const f of q.facts ) ids.add( f );
-  if ( isPlain( q.why ) ) for ( const f of Object.values( q.why ) ) ids.add( f );
+  if ( isPlain( q.why ) ) for ( const f of Object.values( q.why ) ) if ( f !== null ) ids.add( f ); // null: an option without a "why not" line
   for ( const id of ids ) if ( facts.get( id )?.status !== 'cross_checked' || ! langOk( facts.get( id ), lang ) ) return false;
   return true;
 }
@@ -65,8 +65,9 @@ export function partNamesOf( manifest ) {
 // meniscus among the ligaments, a tendon among the muscles, a trunk of a plexus among the nerves):
 // a part of a soft layer counts as that kind only when its own Vietnamese name begins with the
 // textbook's word for it, else it has no kind (null) and is asked as "which part". A layer with
-// no word here (vessels, organs) has no kind either.
-const KIND_WORDS = { cartilage: [ 'sụn' ], muscle: [ 'cơ' ], ligament: [ 'dây chằng' ], nerve: [ 'thần kinh', 'dây thần kinh' ] };
+// no word here (organs) has no kind either.
+const KIND_WORDS = { cartilage: [ 'sụn' ], muscle: [ 'cơ' ], ligament: [ 'dây chằng' ], nerve: [ 'thần kinh', 'dây thần kinh' ],
+  vessel: [ 'động mạch', 'tĩnh mạch', 'các động mạch', 'các tĩnh mạch', 'cung mạch', 'cung động mạch', 'cung tĩnh mạch', 'mạng mạch' ] };
 export function partKindsOf( manifest ) {
   const out = {};
   for ( const p of manifest?.parts || [] ) {

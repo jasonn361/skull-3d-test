@@ -1,7 +1,7 @@
 {
  "version": 1,
  "pack": "head_muscles",
- "about": "origin/insertion rows (tools/head_neck/data.py)",
+ "about": "origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)",
  "relations": [
   {
    "id": "r.muscle.levator_palpebrae_superioris.origin.sphenoid_bone.lesser_wing",
@@ -12,6 +12,78 @@
    "fact": "f.muscle.levator_palpebrae_superioris.origin"
   },
   {
+   "id": "r.muscle.levator_palpebrae_superioris.innervated_by.nerve.oculomotor",
+   "type": "innervated_by",
+   "a": "muscle.levator_palpebrae_superioris",
+   "b": "nerve.oculomotor",
+   "depth": "core",
+   "fact": "f.muscle.levator_palpebrae_superioris.nerve"
+  },
+  {
+   "id": "r.muscle.superior_rectus.origin.muscle.common_tendinous_ring",
+   "type": "origin",
+   "a": "muscle.superior_rectus",
+   "b": "muscle.common_tendinous_ring",
+   "depth": "core",
+   "fact": "f.muscle.superior_rectus.origin"
+  },
+  {
+   "id": "r.muscle.superior_rectus.innervated_by.nerve.oculomotor",
+   "type": "innervated_by",
+   "a": "muscle.superior_rectus",
+   "b": "nerve.oculomotor",
+   "depth": "core",
+   "fact": "f.muscle.superior_rectus.nerve"
+  },
+  {
+   "id": "r.muscle.inferior_rectus.origin.muscle.common_tendinous_ring",
+   "type": "origin",
+   "a": "muscle.inferior_rectus",
+   "b": "muscle.common_tendinous_ring",
+   "depth": "core",
+   "fact": "f.muscle.inferior_rectus.origin"
+  },
+  {
+   "id": "r.muscle.inferior_rectus.innervated_by.nerve.oculomotor",
+   "type": "innervated_by",
+   "a": "muscle.inferior_rectus",
+   "b": "nerve.oculomotor",
+   "depth": "core",
+   "fact": "f.muscle.inferior_rectus.nerve"
+  },
+  {
+   "id": "r.muscle.medial_rectus.origin.muscle.common_tendinous_ring",
+   "type": "origin",
+   "a": "muscle.medial_rectus",
+   "b": "muscle.common_tendinous_ring",
+   "depth": "core",
+   "fact": "f.muscle.medial_rectus.origin"
+  },
+  {
+   "id": "r.muscle.medial_rectus.innervated_by.nerve.oculomotor",
+   "type": "innervated_by",
+   "a": "muscle.medial_rectus",
+   "b": "nerve.oculomotor",
+   "depth": "core",
+   "fact": "f.muscle.medial_rectus.nerve"
+  },
+  {
+   "id": "r.muscle.lateral_rectus.origin.muscle.common_tendinous_ring",
+   "type": "origin",
+   "a": "muscle.lateral_rectus",
+   "b": "muscle.common_tendinous_ring",
+   "depth": "core",
+   "fact": "f.muscle.lateral_rectus.origin"
+  },
+  {
+   "id": "r.muscle.lateral_rectus.innervated_by.nerve.abducens",
+   "type": "innervated_by",
+   "a": "muscle.lateral_rectus",
+   "b": "nerve.abducens",
+   "depth": "core",
+   "fact": "f.muscle.lateral_rectus.nerve"
+  },
+  {
    "id": "r.muscle.superior_oblique.origin.sphenoid_bone.body",
    "type": "origin",
    "a": "muscle.superior_oblique",
@@ -20,12 +92,28 @@
    "fact": "f.muscle.superior_oblique.origin"
   },
   {
+   "id": "r.muscle.superior_oblique.innervated_by.nerve.trochlear",
+   "type": "innervated_by",
+   "a": "muscle.superior_oblique",
+   "b": "nerve.trochlear",
+   "depth": "core",
+   "fact": "f.muscle.superior_oblique.nerve"
+  },
+  {
    "id": "r.muscle.inferior_oblique.origin.maxilla.orbital_surface",
    "type": "origin",
    "a": "muscle.inferior_oblique",
    "b": "maxilla.orbital_surface",
    "depth": "core",
    "fact": "f.muscle.inferior_oblique.origin"
+  },
+  {
+   "id": "r.muscle.inferior_oblique.innervated_by.nerve.oculomotor",
+   "type": "innervated_by",
+   "a": "muscle.inferior_oblique",
+   "b": "nerve.oculomotor",
+   "depth": "core",
+   "fact": "f.muscle.inferior_oblique.nerve"
   },
   {
    "id": "r.muscle.common_tendinous_ring.origin.sphenoid_bone.optic_canal",
@@ -44,6 +132,22 @@
    "fact": "f.muscle.common_tendinous_ring.origin"
   },
   {
+   "id": "r.muscle.frontalis.origin.muscle.epicranial_aponeurosis",
+   "type": "origin",
+   "a": "muscle.frontalis",
+   "b": "muscle.epicranial_aponeurosis",
+   "depth": "core",
+   "fact": "f.muscle.frontalis.origin"
+  },
+  {
+   "id": "r.muscle.frontalis.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.frontalis",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.frontalis.nerve"
+  },
+  {
    "id": "r.muscle.occipitalis.origin.occipital_bone.superior_nuchal_line",
    "type": "origin",
    "a": "muscle.occipitalis",
@@ -60,10 +164,42 @@
    "fact": "f.muscle.occipitalis.origin"
   },
   {
-   "id": "r.muscle.orbicularis_oculi.origin.frontal_bone.nasal_spine",
+   "id": "r.muscle.occipitalis.insertion.muscle.epicranial_aponeurosis",
+   "type": "insertion",
+   "a": "muscle.occipitalis",
+   "b": "muscle.epicranial_aponeurosis",
+   "depth": "core",
+   "fact": "f.muscle.occipitalis.insertion"
+  },
+  {
+   "id": "r.muscle.occipitalis.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.occipitalis",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.occipitalis.nerve"
+  },
+  {
+   "id": "r.muscle.temporoparietalis.insertion.muscle.epicranial_aponeurosis",
+   "type": "insertion",
+   "a": "muscle.temporoparietalis",
+   "b": "muscle.epicranial_aponeurosis",
+   "depth": "core",
+   "fact": "f.muscle.temporoparietalis.insertion"
+  },
+  {
+   "id": "r.muscle.temporoparietalis.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.temporoparietalis",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.temporoparietalis.nerve"
+  },
+  {
+   "id": "r.muscle.orbicularis_oculi.origin.frontal_bone",
    "type": "origin",
    "a": "muscle.orbicularis_oculi",
-   "b": "frontal_bone.nasal_spine",
+   "b": "frontal_bone",
    "depth": "core",
    "fact": "f.muscle.orbicularis_oculi.origin"
   },
@@ -84,12 +220,36 @@
    "fact": "f.muscle.orbicularis_oculi.origin"
   },
   {
+   "id": "r.muscle.orbicularis_oculi.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.orbicularis_oculi",
+   "b": "nerve.facial",
+   "detail": {
+    "vi": "nhánh thái dương và gò má",
+    "en": "temporal and zygomatic branches"
+   },
+   "depth": "core",
+   "fact": "f.muscle.orbicularis_oculi.nerve"
+  },
+  {
    "id": "r.muscle.corrugator_supercilii.origin.frontal_bone.superciliary_arch",
    "type": "origin",
    "a": "muscle.corrugator_supercilii",
    "b": "frontal_bone.superciliary_arch",
    "depth": "core",
    "fact": "f.muscle.corrugator_supercilii.origin"
+  },
+  {
+   "id": "r.muscle.corrugator_supercilii.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.corrugator_supercilii",
+   "b": "nerve.facial",
+   "detail": {
+    "vi": "nhánh thái dương",
+    "en": "temporal branch"
+   },
+   "depth": "core",
+   "fact": "f.muscle.corrugator_supercilii.nerve"
   },
   {
    "id": "r.muscle.procerus.origin.nasal_bone",
@@ -100,12 +260,28 @@
    "fact": "f.muscle.procerus.origin"
   },
   {
+   "id": "r.muscle.procerus.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.procerus",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.procerus.nerve"
+  },
+  {
    "id": "r.muscle.nasalis.origin.maxilla.canine_eminence",
    "type": "origin",
    "a": "muscle.nasalis",
    "b": "maxilla.canine_eminence",
    "depth": "core",
    "fact": "f.muscle.nasalis.origin"
+  },
+  {
+   "id": "r.muscle.nasalis.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.nasalis",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.nasalis.nerve"
   },
   {
    "id": "r.muscle.depressor_septi_nasi.origin.maxilla.alveolar_process",
@@ -116,6 +292,14 @@
    "fact": "f.muscle.depressor_septi_nasi.origin"
   },
   {
+   "id": "r.muscle.depressor_septi_nasi.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.depressor_septi_nasi",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.depressor_septi_nasi.nerve"
+  },
+  {
    "id": "r.muscle.levator_labii_superioris_alaeque_nasi.origin.maxilla.frontal_process",
    "type": "origin",
    "a": "muscle.levator_labii_superioris_alaeque_nasi",
@@ -124,12 +308,28 @@
    "fact": "f.muscle.levator_labii_superioris_alaeque_nasi.origin"
   },
   {
-   "id": "r.muscle.levator_labii_superioris.origin.maxilla.infraorbital_margin",
+   "id": "r.muscle.levator_labii_superioris_alaeque_nasi.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.levator_labii_superioris_alaeque_nasi",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.levator_labii_superioris_alaeque_nasi.nerve"
+  },
+  {
+   "id": "r.muscle.levator_labii_superioris.origin.zygomatic_bone",
    "type": "origin",
    "a": "muscle.levator_labii_superioris",
-   "b": "maxilla.infraorbital_margin",
+   "b": "zygomatic_bone",
    "depth": "core",
    "fact": "f.muscle.levator_labii_superioris.origin"
+  },
+  {
+   "id": "r.muscle.levator_labii_superioris.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.levator_labii_superioris",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.levator_labii_superioris.nerve"
   },
   {
    "id": "r.muscle.zygomaticus_minor.origin.zygomatic_bone",
@@ -140,12 +340,28 @@
    "fact": "f.muscle.zygomaticus_minor.origin"
   },
   {
+   "id": "r.muscle.zygomaticus_minor.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.zygomaticus_minor",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.zygomaticus_minor.nerve"
+  },
+  {
    "id": "r.muscle.zygomaticus_major.origin.zygomatic_bone",
    "type": "origin",
    "a": "muscle.zygomaticus_major",
    "b": "zygomatic_bone",
    "depth": "core",
    "fact": "f.muscle.zygomaticus_major.origin"
+  },
+  {
+   "id": "r.muscle.zygomaticus_major.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.zygomaticus_major",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.zygomaticus_major.nerve"
   },
   {
    "id": "r.muscle.levator_anguli_oris.origin.maxilla.canine_fossa",
@@ -156,12 +372,36 @@
    "fact": "f.muscle.levator_anguli_oris.origin"
   },
   {
+   "id": "r.muscle.levator_anguli_oris.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.levator_anguli_oris",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.levator_anguli_oris.nerve"
+  },
+  {
+   "id": "r.muscle.risorius.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.risorius",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.risorius.nerve"
+  },
+  {
    "id": "r.muscle.depressor_anguli_oris.origin.mandible.oblique_line",
    "type": "origin",
    "a": "muscle.depressor_anguli_oris",
    "b": "mandible.oblique_line",
    "depth": "core",
    "fact": "f.muscle.depressor_anguli_oris.origin"
+  },
+  {
+   "id": "r.muscle.depressor_anguli_oris.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.depressor_anguli_oris",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.depressor_anguli_oris.nerve"
   },
   {
    "id": "r.muscle.depressor_labii_inferioris.origin.mandible.oblique_line",
@@ -172,12 +412,28 @@
    "fact": "f.muscle.depressor_labii_inferioris.origin"
   },
   {
-   "id": "r.muscle.mentalis.origin.mandible.alveolar_part",
+   "id": "r.muscle.depressor_labii_inferioris.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.depressor_labii_inferioris",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.depressor_labii_inferioris.nerve"
+  },
+  {
+   "id": "r.muscle.mentalis.origin.mandible.body",
    "type": "origin",
    "a": "muscle.mentalis",
-   "b": "mandible.alveolar_part",
+   "b": "mandible.body",
    "depth": "core",
    "fact": "f.muscle.mentalis.origin"
+  },
+  {
+   "id": "r.muscle.mentalis.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.mentalis",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.mentalis.nerve"
   },
   {
    "id": "r.muscle.orbicularis_oris.origin.maxilla",
@@ -196,6 +452,14 @@
    "fact": "f.muscle.orbicularis_oris.origin"
   },
   {
+   "id": "r.muscle.orbicularis_oris.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.orbicularis_oris",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.orbicularis_oris.nerve"
+  },
+  {
    "id": "r.muscle.buccinator.origin.maxilla.alveolar_process",
    "type": "origin",
    "a": "muscle.buccinator",
@@ -210,6 +474,14 @@
    "b": "mandible.alveolar_part",
    "depth": "core",
    "fact": "f.muscle.buccinator.origin"
+  },
+  {
+   "id": "r.muscle.buccinator.insertion.muscle.orbicularis_oris",
+   "type": "insertion",
+   "a": "muscle.buccinator",
+   "b": "muscle.orbicularis_oris",
+   "depth": "core",
+   "fact": "f.muscle.buccinator.insertion"
   },
   {
    "id": "r.muscle.temporalis.origin.temporal_fossa",
@@ -234,6 +506,18 @@
    "b": "mandible.ramus",
    "depth": "core",
    "fact": "f.muscle.temporalis.insertion"
+  },
+  {
+   "id": "r.muscle.temporalis.innervated_by.nerve.mandibular",
+   "type": "innervated_by",
+   "a": "muscle.temporalis",
+   "b": "nerve.mandibular",
+   "detail": {
+    "vi": "các nhánh thái dương sâu",
+    "en": "deep temporal branches"
+   },
+   "depth": "core",
+   "fact": "f.muscle.temporalis.nerve"
   },
   {
    "id": "r.muscle.masseter.origin.zygomatic_arch",
@@ -268,6 +552,18 @@
    "fact": "f.muscle.masseter.insertion"
   },
   {
+   "id": "r.muscle.masseter.innervated_by.nerve.mandibular",
+   "type": "innervated_by",
+   "a": "muscle.masseter",
+   "b": "nerve.mandibular",
+   "detail": {
+    "vi": "thần kinh cơ cắn",
+    "en": "masseteric nerve"
+   },
+   "depth": "core",
+   "fact": "f.muscle.masseter.nerve"
+  },
+  {
    "id": "r.muscle.lateral_pterygoid.origin.sphenoid_bone.greater_wing",
    "type": "origin",
    "a": "muscle.lateral_pterygoid",
@@ -298,6 +594,30 @@
    "b": "mandible.neck",
    "depth": "core",
    "fact": "f.muscle.lateral_pterygoid.insertion"
+  },
+  {
+   "id": "r.muscle.lateral_pterygoid.insertion.lig.tmj_capsule",
+   "type": "insertion",
+   "a": "muscle.lateral_pterygoid",
+   "b": "lig.tmj_capsule",
+   "depth": "core",
+   "fact": "f.muscle.lateral_pterygoid.insertion"
+  },
+  {
+   "id": "r.muscle.lateral_pterygoid.insertion.lig.tmj_disc",
+   "type": "insertion",
+   "a": "muscle.lateral_pterygoid",
+   "b": "lig.tmj_disc",
+   "depth": "core",
+   "fact": "f.muscle.lateral_pterygoid.insertion"
+  },
+  {
+   "id": "r.muscle.lateral_pterygoid.innervated_by.nerve.mandibular",
+   "type": "innervated_by",
+   "a": "muscle.lateral_pterygoid",
+   "b": "nerve.mandibular",
+   "depth": "core",
+   "fact": "f.muscle.lateral_pterygoid.nerve"
   },
   {
    "id": "r.muscle.medial_pterygoid.origin.sphenoid_bone.lateral_pterygoid_plate",
@@ -340,6 +660,14 @@
    "fact": "f.muscle.medial_pterygoid.insertion"
   },
   {
+   "id": "r.muscle.medial_pterygoid.innervated_by.nerve.mandibular",
+   "type": "innervated_by",
+   "a": "muscle.medial_pterygoid",
+   "b": "nerve.mandibular",
+   "depth": "core",
+   "fact": "f.muscle.medial_pterygoid.nerve"
+  },
+  {
    "id": "r.muscle.genioglossus.origin.mandible.superior_mental_spine",
    "type": "origin",
    "a": "muscle.genioglossus",
@@ -354,6 +682,14 @@
    "b": "hyoid_bone.body",
    "depth": "core",
    "fact": "f.muscle.genioglossus.insertion"
+  },
+  {
+   "id": "r.muscle.genioglossus.innervated_by.nerve.hypoglossal",
+   "type": "innervated_by",
+   "a": "muscle.genioglossus",
+   "b": "nerve.hypoglossal",
+   "depth": "core",
+   "fact": "f.muscle.genioglossus.nerve"
   },
   {
    "id": "r.muscle.hyoglossus.origin.hyoid_bone.body",
@@ -372,28 +708,60 @@
    "fact": "f.muscle.hyoglossus.origin"
   },
   {
+   "id": "r.muscle.hyoglossus.innervated_by.nerve.hypoglossal",
+   "type": "innervated_by",
+   "a": "muscle.hyoglossus",
+   "b": "nerve.hypoglossal",
+   "depth": "core",
+   "fact": "f.muscle.hyoglossus.nerve"
+  },
+  {
    "id": "r.muscle.digastric.origin.temporal_bone.mastoid_notch",
    "type": "origin",
    "a": "muscle.digastric",
    "b": "temporal_bone.mastoid_notch",
+   "detail": {
+    "vi": "bụng sau",
+    "en": "posterior belly"
+   },
    "depth": "core",
    "fact": "f.muscle.digastric.origin"
-  },
-  {
-   "id": "r.muscle.digastric.insertion.mandible.digastric_fossa",
-   "type": "insertion",
-   "a": "muscle.digastric",
-   "b": "mandible.digastric_fossa",
-   "depth": "core",
-   "fact": "f.muscle.digastric.insertion"
   },
   {
    "id": "r.muscle.digastric.insertion.hyoid_bone.body",
    "type": "insertion",
    "a": "muscle.digastric",
    "b": "hyoid_bone.body",
+   "detail": {
+    "vi": "gân trung gian",
+    "en": "intermediate tendon"
+   },
    "depth": "core",
    "fact": "f.muscle.digastric.insertion"
+  },
+  {
+   "id": "r.muscle.digastric.insertion.hyoid_bone.greater_horn",
+   "type": "insertion",
+   "a": "muscle.digastric",
+   "b": "hyoid_bone.greater_horn",
+   "detail": {
+    "vi": "gân trung gian",
+    "en": "intermediate tendon"
+   },
+   "depth": "core",
+   "fact": "f.muscle.digastric.insertion"
+  },
+  {
+   "id": "r.muscle.digastric.innervated_by.nerve.mandibular",
+   "type": "innervated_by",
+   "a": "muscle.digastric",
+   "b": "nerve.mandibular",
+   "detail": {
+    "vi": "bụng trước: thần kinh cơ hàm móng",
+    "en": "anterior belly: nerve to mylohyoid"
+   },
+   "depth": "core",
+   "fact": "f.muscle.digastric.nerve"
   },
   {
    "id": "r.muscle.stylohyoid.origin.temporal_bone.styloid_process",
@@ -420,6 +788,14 @@
    "fact": "f.muscle.stylohyoid.insertion"
   },
   {
+   "id": "r.muscle.stylohyoid.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.stylohyoid",
+   "b": "nerve.facial",
+   "depth": "core",
+   "fact": "f.muscle.stylohyoid.nerve"
+  },
+  {
    "id": "r.muscle.mylohyoid.origin.mandible.mylohyoid_line",
    "type": "origin",
    "a": "muscle.mylohyoid",
@@ -436,6 +812,18 @@
    "fact": "f.muscle.mylohyoid.insertion"
   },
   {
+   "id": "r.muscle.mylohyoid.innervated_by.nerve.mandibular",
+   "type": "innervated_by",
+   "a": "muscle.mylohyoid",
+   "b": "nerve.mandibular",
+   "detail": {
+    "vi": "thần kinh cơ hàm móng",
+    "en": "nerve to mylohyoid"
+   },
+   "depth": "core",
+   "fact": "f.muscle.mylohyoid.nerve"
+  },
+  {
    "id": "r.muscle.geniohyoid.origin.mandible.inferior_mental_spine",
    "type": "origin",
    "a": "muscle.geniohyoid",
@@ -450,6 +838,18 @@
    "b": "hyoid_bone.body",
    "depth": "core",
    "fact": "f.muscle.geniohyoid.insertion"
+  },
+  {
+   "id": "r.muscle.geniohyoid.innervated_by.nerve.hypoglossal",
+   "type": "innervated_by",
+   "a": "muscle.geniohyoid",
+   "b": "nerve.hypoglossal",
+   "detail": {
+    "vi": "sợi C1",
+    "en": "C1 fibres"
+   },
+   "depth": "core",
+   "fact": "f.muscle.geniohyoid.nerve"
   }
  ],
  "notes": []

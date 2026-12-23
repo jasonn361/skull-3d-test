@@ -28,7 +28,7 @@ REGION_NODE = ('n_lower_limb', {'vi': 'Chi dưới', 'en': 'Lower limb'})
 AFTER = ('lower_limb_muscles', 'lower_limb_ligaments')
 GROUP_HOME = 'hip'
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'tma-lumbar-plexus', 'tma-sacral-plexus']
-LICENCE_NOTE = 'Nerve thickness and three nerves (inferior gluteal, nerve to obturator internus, lateral sural cutaneous) rebuilt from sources (tools/nerves).'
+LICENCE_NOTE = 'Nerve thickness, the stretches Z-Anatomy has in another layer than the textbooks, and three nerves (inferior gluteal, nerve to obturator internus, lateral sural cutaneous) rebuilt from sources (tools/nerves).'
 EXTRA_BRANCH = [('sural', 'medial_sural_cutaneous'), ('sural', 'common_fibular')]
 
 # plexus groups (textbook grouping: plexus > nerve > branches)
@@ -83,14 +83,14 @@ NAMES = {
 BRANCHES = {
     'Femoral branch of genitofemoral nerve.r': ('femoral_branch', 'nhánh đùi thần kinh sinh dục đùi', 'femoral branch of the genitofemoral nerve'),
     'Genital branch of genitofemoral nerve.r': ('genital_branch', 'nhánh sinh dục thần kinh sinh dục đùi', 'genital branch of the genitofemoral nerve'),
-    'Anterior cutaneous branches of femoral nerve.r': ('anterior_cutaneous_branches', 'các nhánh bì trước thần kinh đùi', 'anterior cutaneous branches of the femoral nerve'),
+    'Anterior cutaneous branches of femoral nerve.r+Medial crural cutaneous branches of saphenous nerve.r': ('anterior_cutaneous_branches', 'các nhánh bì trước thần kinh đùi', 'anterior cutaneous branches of the femoral nerve'),
     'Infrapatellar branch of saphenous nerve.r': ('infrapatellar_branch', 'nhánh dưới bánh chè', 'infrapatellar branch of the saphenous nerve'),   # D
-    'Medial crural cutaneous branches of saphenous nerve.r': ('medial_crural_cutaneous_branches', 'các nhánh bì cẳng chân trong', 'medial crural cutaneous branches'),  # D
+    'Saphenous nerve.r#2,3': ('medial_crural_cutaneous_branches', 'các nhánh bì cẳng chân trong', 'medial crural cutaneous branches'),  # D
     'Anterior branch of obturator nerve.r': ('anterior_branch', 'nhánh trước thần kinh bịt', 'anterior branch of the obturator nerve'),
     'Posterior branch of obturator nerve.r': ('posterior_branch', 'nhánh sau thần kinh bịt', 'posterior branch of the obturator nerve'),
     'built:to_superior_gemellus': ('branch_superior_gemellus', 'nhánh cho cơ sinh đôi trên', 'branch to superior gemellus'),
-    'Anterior root of posterior femoral cutaneous nerve.r': ('anterior_root', 'rễ trước thần kinh bì đùi sau', 'anterior root of the posterior femoral cutaneous nerve'),
-    'Posterior root of posterior femoral cutaneous nerve.r': ('posterior_root', 'rễ sau thần kinh bì đùi sau', 'posterior root of the posterior femoral cutaneous nerve'),
+    'Anterior root of posterior femoral cutaneous nerve.r#1,2': ('anterior_root', 'rễ trước thần kinh bì đùi sau', 'anterior root of the posterior femoral cutaneous nerve'),
+    'Posterior root of posterior femoral cutaneous nerve.r#0,1': ('posterior_root', 'rễ sau thần kinh bì đùi sau', 'posterior root of the posterior femoral cutaneous nerve'),
     'Common plantar digital branches of medial plantar nerve': ('common_plantar_digital', 'các thần kinh gan ngón chân chung (của thần kinh gan chân trong)', 'common plantar digital nerves of the medial plantar nerve'),
     'Proper plantar digital branches of medial plantar nerve.r': ('proper_plantar_digital', 'các thần kinh gan ngón chân riêng (của thần kinh gan chân trong)', 'proper plantar digital nerves of the medial plantar nerve'),
     'Common plantar digital branches of lateral plantar nerve.r': ('common_plantar_digital', 'các thần kinh gan ngón chân chung (của thần kinh gan chân ngoài)', 'common plantar digital nerves of the lateral plantar nerve'),
@@ -210,10 +210,10 @@ FUNCTION = {
     'medial_sural_cutaneous': ('Thần kinh bì bắp chân trong chỉ có cảm giác: da mặt sau cẳng chân.',
                                'The medial sural cutaneous nerve is sensory only: the skin of the back of the leg.',
                                ['uams-nerves-lower-limb', 'wp-medial-sural-cutaneous-nerve']),
-    'medial_plantar': ('Thần kinh gan chân trong vận động cơ giạng ngón chân cái, cơ gấp các ngón chân ngắn, cơ gấp ngón chân cái ngắn và cơ giun thứ nhất, cảm giác da phần trong gan chân.',
+    'medial_plantar': ('Thần kinh gan chân trong vận động cơ dạng ngón chân cái, cơ gấp các ngón chân ngắn, cơ gấp ngón chân cái ngắn và cơ giun thứ nhất, cảm giác da phần trong gan chân.',
                        'The medial plantar nerve supplies abductor hallucis, flexor digitorum brevis, flexor hallucis brevis and the first lumbrical, and the skin of the medial sole.',
                        ['uams-nerves-lower-limb', 'wp-medial-plantar-nerve']),
-    'lateral_plantar': ('Thần kinh gan chân ngoài vận động cơ vuông gan chân, cơ giạng ngón chân út, cơ gấp ngón chân út ngắn, cơ khép ngón chân cái, các cơ gian cốt và ba cơ giun ngoài, cảm giác da phần ngoài gan chân và ngón út.',
+    'lateral_plantar': ('Thần kinh gan chân ngoài vận động cơ vuông gan chân, cơ dạng ngón chân út, cơ gấp ngón chân út ngắn, cơ khép ngón chân cái, các cơ gian cốt và ba cơ giun ngoài, cảm giác da phần ngoài gan chân và ngón út.',
                         'The lateral plantar nerve supplies quadratus plantae, abductor digiti minimi, flexor digiti minimi brevis, adductor hallucis, the interossei and the lateral three lumbricals, and the skin of the lateral sole and the little toe.',
                         ['wp-lateral-plantar-nerve', 'tma-foot-muscles']),
     'lateral_sural_cutaneous': ('Thần kinh bì bắp chân ngoài chỉ có cảm giác: da mặt ngoài cẳng chân.',
@@ -311,7 +311,7 @@ COURSE_FACTS = {
     'behind_medial_malleolus': ('Thần kinh chày đi sau và dưới mắt cá trong, qua ống cổ chân dưới mạc giữ gân gấp.',
                                 'The tibial nerve passes behind and below the medial malleolus, through the tarsal tunnel under the flexor retinaculum.',
                                 ['tma-tibial-nerve', 'tma-tarsal-tunnel']),
-    'ischial_spine': ('Thần kinh thẹn ra khỏi chậu hông qua lỗ ngồi lớn, vòng quanh gai ngồi và dây chằng cùng gai rồi vào lại qua lỗ ngồi bé.',
+    'ischial_spine': ('Thần kinh thẹn ra khỏi chậu hông qua lỗ ngồi lớn, vòng quanh gai ngồi và dây chằng cùng gai ngồi rồi vào lại qua lỗ ngồi bé.',
                       'The pudendal nerve leaves the pelvis through the greater sciatic foramen, passes around the ischial spine and sacrospinous ligament, and re-enters through the lesser sciatic foramen.',
                       ['tma-sacral-plexus', 'wp-pudendal-nerve']),
 }

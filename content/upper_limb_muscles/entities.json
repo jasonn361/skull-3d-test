@@ -121,6 +121,15 @@
    "vi_status": "checked"
   },
   {
+   "id": "muscle.palmaris_brevis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gan tay ngắn",
+    "en": "palmaris brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "muscle.flexor_digiti_minimi_brevis_hand",
    "layer": "muscle",
    "names": {
@@ -162,6 +171,1176 @@
    "names": {
     "vi": "các cơ gian cốt mu tay",
     "en": "dorsal interossei of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pectoralis_major",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pectoralis_minor",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngực bé",
+    "en": "pectoralis minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.subclavius",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ dưới đòn",
+    "en": "subclavius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.serratus_anterior",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ răng trước",
+    "en": "serratus anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.deltoid",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.supraspinatus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ trên gai",
+    "en": "supraspinatus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.infraspinatus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ dưới gai",
+    "en": "infraspinatus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.teres_minor",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ tròn bé",
+    "en": "teres minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.teres_major",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ tròn lớn",
+    "en": "teres major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.subscapularis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ dưới vai",
+    "en": "subscapularis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.biceps_brachii",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.coracobrachialis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ quạ cánh tay",
+    "en": "coracobrachialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.brachialis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ cánh tay",
+    "en": "brachialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.triceps_brachii",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pronator_teres",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_carpi_ulnaris",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_profundus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gấp các ngón sâu",
+    "en": "flexor digitorum profundus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_pollicis_longus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gấp ngón cái dài",
+    "en": "flexor pollicis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pronator_quadratus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ sấp vuông",
+    "en": "pronator quadratus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.brachioradialis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ cánh tay quay",
+    "en": "brachioradialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_longus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ duỗi cổ tay quay dài",
+    "en": "extensor carpi radialis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_brevis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ duỗi cổ tay quay ngắn",
+    "en": "extensor carpi radialis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.supinator",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngửa",
+    "en": "supinator"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_carpi_ulnaris",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_pollicis_longus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ dạng ngón cái dài",
+    "en": "abductor pollicis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_pollicis_longus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ duỗi ngón cái dài",
+    "en": "extensor pollicis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sternum_body",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "thân ức",
+    "en": "body of the sternum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn III",
+    "en": "third rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn I",
+    "en": "first rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "clavicle.subclavian_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "clavicle",
+   "names": {
+    "vi": "rãnh cơ dưới đòn",
+    "en": "subclavian groove"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "clavicle",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đòn",
+    "en": "clavicle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus.lateral_epicondyle",
+   "layer": "bone",
+   "external": true,
+   "part": "humerus",
+   "names": {
+    "vi": "mỏm trên lồi cầu ngoài",
+    "en": "lateral epicondyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cánh tay",
+    "en": "humerus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ulna.olecranon",
+   "layer": "bone",
+   "external": true,
+   "part": "ulna",
+   "names": {
+    "vi": "mỏm khuỷu",
+    "en": "olecranon"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ulna",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương trụ",
+    "en": "ulna"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus.medial_epicondyle",
+   "layer": "bone",
+   "external": true,
+   "part": "humerus",
+   "names": {
+    "vi": "mỏm trên lồi cầu trong",
+    "en": "medial epicondyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ulna.coronoid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "ulna",
+   "names": {
+    "vi": "mỏm vẹt",
+    "en": "coronoid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_2.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_2",
+   "names": {
+    "vi": "nền xương bàn tay II",
+    "en": "base of the second metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay II",
+    "en": "second metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_3.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_3",
+   "names": {
+    "vi": "nền xương bàn tay III",
+    "en": "base of the third metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay III",
+    "en": "third metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hamate.hook",
+   "layer": "bone",
+   "external": true,
+   "part": "hamate",
+   "names": {
+    "vi": "móc xương móc",
+    "en": "hook of the hamate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hamate",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương móc",
+    "en": "hamate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_5.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_5",
+   "names": {
+    "vi": "nền xương bàn tay V",
+    "en": "base of the fifth metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay V",
+    "en": "fifth metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "radius",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương quay",
+    "en": "radius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_2.base",
+   "layer": "bone",
+   "external": true,
+   "part": "middle_phalanx_hand_2",
+   "names": {
+    "vi": "nền đốt giữa ngón tay II",
+    "en": "base of the middle phalanx of the index finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón tay II",
+    "en": "middle phalanx of the index finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_3.base",
+   "layer": "bone",
+   "external": true,
+   "part": "middle_phalanx_hand_3",
+   "names": {
+    "vi": "nền đốt giữa ngón tay III",
+    "en": "base of the middle phalanx of the middle finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón tay III",
+    "en": "middle phalanx of the middle finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_4.base",
+   "layer": "bone",
+   "external": true,
+   "part": "middle_phalanx_hand_4",
+   "names": {
+    "vi": "nền đốt giữa ngón tay IV",
+    "en": "base of the middle phalanx of the ring finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón tay IV",
+    "en": "middle phalanx of the ring finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_5.base",
+   "layer": "bone",
+   "external": true,
+   "part": "middle_phalanx_hand_5",
+   "names": {
+    "vi": "nền đốt giữa ngón tay V",
+    "en": "base of the middle phalanx of the little finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón tay V",
+    "en": "middle phalanx of the little finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_hand_1.base",
+   "layer": "bone",
+   "external": true,
+   "part": "distal_phalanx_hand_1",
+   "names": {
+    "vi": "nền đốt xa ngón tay I",
+    "en": "base of the distal phalanx of the thumb"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_hand_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón tay I",
+    "en": "distal phalanx of the thumb"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "radius.styloid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "radius",
+   "names": {
+    "vi": "mỏm trâm quay",
+    "en": "radial styloid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ulna.posterior_border",
+   "layer": "bone",
+   "external": true,
+   "part": "ulna",
+   "names": {
+    "vi": "bờ sau",
+    "en": "posterior border"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "radius.posterior_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "radius",
+   "names": {
+    "vi": "mặt sau xương quay",
+    "en": "posterior surface of the radius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ulna.posterior_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "ulna",
+   "names": {
+    "vi": "mặt sau xương trụ",
+    "en": "posterior surface of the ulna"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_1.base",
+   "layer": "bone",
+   "external": true,
+   "part": "proximal_phalanx_hand_1",
+   "names": {
+    "vi": "nền đốt gần ngón tay I",
+    "en": "base of the proximal phalanx of the thumb"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay I",
+    "en": "proximal phalanx of the thumb"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "scaphoid.tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "scaphoid",
+   "names": {
+    "vi": "củ xương thuyền",
+    "en": "tubercle of the scaphoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "scaphoid",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thuyền",
+    "en": "scaphoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "trapezium.tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "trapezium",
+   "names": {
+    "vi": "củ xương thang",
+    "en": "tubercle of the trapezium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "trapezium",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thang",
+    "en": "trapezium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_1.body",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_1",
+   "names": {
+    "vi": "thân xương bàn tay I",
+    "en": "shaft of the first metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay I",
+    "en": "first metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_3.body",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_3",
+   "names": {
+    "vi": "thân xương bàn tay III",
+    "en": "shaft of the third metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "capitate",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cả",
+    "en": "capitate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "pisiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đậu",
+    "en": "pisiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_5.base",
+   "layer": "bone",
+   "external": true,
+   "part": "proximal_phalanx_hand_5",
+   "names": {
+    "vi": "nền đốt gần ngón tay V",
+    "en": "base of the proximal phalanx of the little finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay V",
+    "en": "proximal phalanx of the little finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_5.body",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_5",
+   "names": {
+    "vi": "thân xương bàn tay V",
+    "en": "shaft of the fifth metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_2.body",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_2",
+   "names": {
+    "vi": "thân xương bàn tay II",
+    "en": "shaft of the second metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_4.body",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_4",
+   "names": {
+    "vi": "thân xương bàn tay IV",
+    "en": "shaft of the fourth metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay IV",
+    "en": "fourth metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_2.base",
+   "layer": "bone",
+   "external": true,
+   "part": "proximal_phalanx_hand_2",
+   "names": {
+    "vi": "nền đốt gần ngón tay II",
+    "en": "base of the proximal phalanx of the index finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay II",
+    "en": "proximal phalanx of the index finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_3.base",
+   "layer": "bone",
+   "external": true,
+   "part": "proximal_phalanx_hand_3",
+   "names": {
+    "vi": "nền đốt gần ngón tay III",
+    "en": "base of the proximal phalanx of the middle finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay III",
+    "en": "proximal phalanx of the middle finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.costal_cartilage.1_6",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn sườn I đến VI",
+    "en": "costal cartilages 1 to 6"
+   },
+   "members": [
+    "cartilage.costal_1",
+    "cartilage.costal_2",
+    "cartilage.costal_3",
+    "cartilage.costal_4",
+    "cartilage.costal_5",
+    "cartilage.costal_6"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.3_5",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn III đến V",
+    "en": "ribs 3 to 5"
+   },
+   "members": [
+    "rib_3",
+    "rib_4",
+    "rib_5"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.1_8",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn I đến VIII",
+    "en": "ribs 1 to 8"
+   },
+   "members": [
+    "rib_1",
+    "rib_2.serratus_anterior_tuberosity",
+    "rib_3",
+    "rib_4",
+    "rib_5",
+    "rib_6",
+    "rib_7",
+    "rib_8"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "manubrium",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "cán ức",
+    "en": "manubrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn I",
+    "en": "costal cartilage 1"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn II",
+    "en": "costal cartilage 2"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn III",
+    "en": "costal cartilage 3"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn IV",
+    "en": "costal cartilage 4"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn V",
+    "en": "costal cartilage 5"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VI",
+    "en": "costal cartilage 6"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IV",
+    "en": "fourth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn V",
+    "en": "fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2.serratus_anterior_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_2",
+   "names": {
+    "vi": "lồi củ cơ răng trước",
+    "en": "tuberosity for serratus anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VI",
+    "en": "sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VII",
+    "en": "seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VIII",
+    "en": "eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn II",
+    "en": "second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_4.base",
+   "layer": "bone",
+   "external": true,
+   "part": "proximal_phalanx_hand_4",
+   "names": {
+    "vi": "nền đốt gần ngón tay IV",
+    "en": "base of the proximal phalanx of the ring finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay IV",
+    "en": "proximal phalanx of the ring finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "radius.anterior_border",
+   "layer": "bone",
+   "external": true,
+   "part": "radius",
+   "names": {
+    "vi": "bờ trước xương quay",
+    "en": "anterior border of the radius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.interosseous_membrane_forearm",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "màng gian cốt cẳng tay",
+    "en": "interosseous membrane of the forearm"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.radial_collateral_elbow",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "dây chằng bên quay khớp khuỷu",
+    "en": "radial collateral ligament of the elbow"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.annular_radius",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "dây chằng vòng quay",
+    "en": "annular ligament",
+    "vi_alt": [
+     "dây chằng vòng"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "trapezoid",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thê",
+    "en": "trapezoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.bicipital_aponeurosis",
+   "layer": "muscle",
+   "names": {
+    "vi": "trẽ cân cơ nhị đầu cánh tay",
+    "en": "bicipital aponeurosis"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.palmar_aponeurosis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cân gan tay",
+    "en": "palmar aponeurosis"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.flexor_retinaculum_hand",
+   "layer": "muscle",
+   "names": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the hand"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand",
+   "layer": "muscle",
+   "names": {
+    "vi": "mạc giữ gân các cơ duỗi",
+    "en": "extensor retinaculum of the hand"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "space.carpal_tunnel",
+   "layer": "space",
+   "external": true,
+   "names": {
+    "vi": "ống cổ tay",
+    "en": "carpal tunnel"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.median",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh giữa",
+    "en": "median nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "triquetrum",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương tháp",
+    "en": "triquetrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.ulnar",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh trụ",
+    "en": "ulnar nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_1.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_1",
+   "names": {
+    "vi": "nền xương bàn tay I",
+    "en": "base of the first metacarpal"
    },
    "vi_status": "checked"
   }

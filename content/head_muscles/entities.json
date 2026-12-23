@@ -333,6 +333,673 @@
     "en": "stylohyoid"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "muscle.buccinator",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ mút",
+    "en": "buccinator"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.temporalis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thái dương",
+    "en": "temporalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.masseter",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ cắn",
+    "en": "masseter"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.lateral_pterygoid",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ chân bướm ngoài",
+    "en": "lateral pterygoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.medial_pterygoid",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ chân bướm trong",
+    "en": "medial pterygoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.genioglossus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ cằm lưỡi",
+    "en": "genioglossus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.digastric",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.mylohyoid",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ hàm móng",
+    "en": "mylohyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.geniohyoid",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ cằm móng",
+    "en": "geniohyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.lesser_wing",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "cánh nhỏ xương bướm",
+    "en": "lesser wing of sphenoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bướm",
+    "en": "sphenoid bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.body",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "thân xương bướm",
+    "en": "body of sphenoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.orbital_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "mặt ổ mắt xương hàm trên",
+    "en": "orbital surface of maxilla"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hàm trên",
+    "en": "maxilla"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.optic_canal",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "ống thị giác",
+    "en": "optic canal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.superior_orbital_fissure",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "khe ổ mắt trên",
+    "en": "superior orbital fissure"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.superior_nuchal_line",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "đường gáy trên",
+    "en": "superior nuchal line"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chẩm",
+    "en": "occipital bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.mastoid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "mỏm chũm",
+    "en": "mastoid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thái dương",
+    "en": "temporal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "frontal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương trán",
+    "en": "frontal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.frontal_process",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "mỏm trán (xương hàm trên)",
+    "en": "frontal process of maxilla"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lacrimal_bone.lacrimal_sac_fossa",
+   "layer": "bone",
+   "external": true,
+   "part": "lacrimal_bone",
+   "names": {
+    "vi": "hố túi lệ",
+    "en": "fossa for lacrimal sac"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lacrimal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương lệ",
+    "en": "lacrimal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "frontal_bone.superciliary_arch",
+   "layer": "bone",
+   "external": true,
+   "part": "frontal_bone",
+   "names": {
+    "vi": "cung mày",
+    "en": "superciliary arch"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nasal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương mũi",
+    "en": "nasal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.canine_eminence",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "gò nanh",
+    "en": "canine eminence"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.alveolar_process",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "mỏm huyệt răng",
+    "en": "alveolar process of maxilla"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "zygomatic_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương gò má",
+    "en": "zygomatic bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.canine_fossa",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "hố nanh",
+    "en": "canine fossa"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.oblique_line",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "đường chéo",
+    "en": "oblique line"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hàm dưới",
+    "en": "mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.alveolar_part",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "phần huyệt răng",
+    "en": "alveolar part of mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_fossa",
+   "layer": "bone",
+   "external": true,
+   "part": "frontal_bone",
+   "names": {
+    "vi": "hố thái dương",
+    "en": "temporal fossa"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.coronoid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "mỏm vẹt",
+    "en": "coronoid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.ramus",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "ngành xương hàm dưới",
+    "en": "ramus of mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "zygomatic_arch",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "cung gò má",
+    "en": "zygomatic arch"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.zygomatic_process",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "mỏm gò má (xương hàm trên)",
+    "en": "zygomatic process of maxilla"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "góc hàm dưới",
+    "en": "angle of mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.greater_wing",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "cánh lớn xương bướm",
+    "en": "greater wing of sphenoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.lateral_pterygoid_plate",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "mảnh ngoài mỏm chân bướm",
+    "en": "lateral pterygoid plate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.pterygoid_fovea",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "hõm cơ chân bướm",
+    "en": "pterygoid fovea"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.neck",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "cổ lồi cầu xương hàm dưới",
+    "en": "neck of mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "palatine_bone.pyramidal_process",
+   "layer": "bone",
+   "external": true,
+   "part": "palatine_bone",
+   "names": {
+    "vi": "mỏm tháp",
+    "en": "pyramidal process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "palatine_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương khẩu cái",
+    "en": "palatine bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.maxillary_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "củ hàm",
+    "en": "maxillary tuberosity"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.pterygoid_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "lồi củ cơ chân bướm",
+    "en": "pterygoid tuberosity"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.superior_mental_spine",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "gai cằm trên",
+    "en": "superior mental spine (superior genial tubercle)"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone.body",
+   "layer": "bone",
+   "external": true,
+   "part": "hyoid_bone",
+   "names": {
+    "vi": "thân xương móng",
+    "en": "body of hyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương móng",
+    "en": "hyoid bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone.greater_horn",
+   "layer": "bone",
+   "external": true,
+   "part": "hyoid_bone",
+   "names": {
+    "vi": "sừng lớn xương móng",
+    "en": "greater horn of hyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.mastoid_notch",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "khuyết chũm",
+    "en": "mastoid notch"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.styloid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "mỏm trâm",
+    "en": "styloid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.mylohyoid_line",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "đường hàm – móng",
+    "en": "mylohyoid line"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.inferior_mental_spine",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "gai cằm dưới",
+    "en": "inferior mental spine (inferior genial tubercle)"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.oculomotor",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh vận nhãn",
+    "en": "oculomotor nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.abducens",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh vận nhãn ngoài",
+    "en": "abducens nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.trochlear",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh ròng rọc",
+    "en": "trochlear nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.facial",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh mặt",
+    "en": "facial nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.body",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "thân xương hàm dưới",
+    "en": "body of mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.mandibular",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh hàm dưới",
+    "en": "mandibular nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.tmj_capsule",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "bao khớp (khớp thái dương – hàm dưới)",
+    "en": "capsule of the TMJ"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.tmj_disc",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "đĩa khớp (khớp thái dương – hàm dưới)",
+    "en": "articular disc of the TMJ"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.hypoglossal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh hạ thiệt",
+    "en": "hypoglossal nerve"
+   },
+   "vi_status": "checked"
   }
  ]
 }

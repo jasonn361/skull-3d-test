@@ -1,29 +1,25 @@
 {
  "version": 1,
  "pack": "neck_muscles",
- "about": "origin/insertion rows (tools/head_neck/data.py)",
+ "about": "origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)",
  "relations": [
   {
-   "id": "r.muscle.platysma.insertion.mandible.body",
-   "type": "insertion",
+   "id": "r.muscle.platysma.innervated_by.nerve.facial",
+   "type": "innervated_by",
    "a": "muscle.platysma",
-   "b": "mandible.body",
+   "b": "nerve.facial",
+   "detail": {
+    "vi": "nhánh cổ",
+    "en": "cervical branch"
+   },
    "depth": "core",
-   "fact": "f.muscle.platysma.insertion"
+   "fact": "f.muscle.platysma.nerve"
   },
   {
    "id": "r.muscle.sternocleidomastoid.origin.manubrium",
    "type": "origin",
    "a": "muscle.sternocleidomastoid",
    "b": "manubrium",
-   "depth": "core",
-   "fact": "f.muscle.sternocleidomastoid.origin"
-  },
-  {
-   "id": "r.muscle.sternocleidomastoid.origin.clavicle.sternal_end",
-   "type": "origin",
-   "a": "muscle.sternocleidomastoid",
-   "b": "clavicle.sternal_end",
    "depth": "core",
    "fact": "f.muscle.sternocleidomastoid.origin"
   },
@@ -42,6 +38,14 @@
    "b": "occipital_bone.superior_nuchal_line",
    "depth": "core",
    "fact": "f.muscle.sternocleidomastoid.insertion"
+  },
+  {
+   "id": "r.muscle.sternocleidomastoid.innervated_by.nerve.accessory",
+   "type": "innervated_by",
+   "a": "muscle.sternocleidomastoid",
+   "b": "nerve.accessory",
+   "depth": "core",
+   "fact": "f.muscle.sternocleidomastoid.nerve"
   },
   {
    "id": "r.muscle.sternohyoid.origin.manubrium",
@@ -68,6 +72,14 @@
    "fact": "f.muscle.sternohyoid.insertion"
   },
   {
+   "id": "r.muscle.sternohyoid.innervated_by.nerve.ansa_cervicalis",
+   "type": "innervated_by",
+   "a": "muscle.sternohyoid",
+   "b": "nerve.ansa_cervicalis",
+   "depth": "core",
+   "fact": "f.muscle.sternohyoid.nerve"
+  },
+  {
    "id": "r.muscle.omohyoid.origin.scapula.superior_border",
    "type": "origin",
    "a": "muscle.omohyoid",
@@ -82,6 +94,14 @@
    "b": "hyoid_bone.body",
    "depth": "core",
    "fact": "f.muscle.omohyoid.insertion"
+  },
+  {
+   "id": "r.muscle.omohyoid.innervated_by.nerve.ansa_cervicalis",
+   "type": "innervated_by",
+   "a": "muscle.omohyoid",
+   "b": "nerve.ansa_cervicalis",
+   "depth": "core",
+   "fact": "f.muscle.omohyoid.nerve"
   },
   {
    "id": "r.muscle.sternothyroid.origin.manubrium",
@@ -108,6 +128,14 @@
    "fact": "f.muscle.sternothyroid.insertion"
   },
   {
+   "id": "r.muscle.sternothyroid.innervated_by.nerve.ansa_cervicalis",
+   "type": "innervated_by",
+   "a": "muscle.sternothyroid",
+   "b": "nerve.ansa_cervicalis",
+   "depth": "core",
+   "fact": "f.muscle.sternothyroid.nerve"
+  },
+  {
    "id": "r.muscle.thyrohyoid.origin.larynx.thyroid_cartilage",
    "type": "origin",
    "a": "muscle.thyrohyoid",
@@ -132,28 +160,62 @@
    "fact": "f.muscle.thyrohyoid.insertion"
   },
   {
-   "id": "r.muscle.longus_colli.origin.vertebra_c4.anterior_tubercle",
-   "type": "origin",
-   "a": "muscle.longus_colli",
-   "b": "vertebra_c4.anterior_tubercle",
+   "id": "r.muscle.thyrohyoid.innervated_by.nerve.hypoglossal",
+   "type": "innervated_by",
+   "a": "muscle.thyrohyoid",
+   "b": "nerve.hypoglossal",
+   "detail": {
+    "vi": "sợi C1",
+    "en": "C1 fibres"
+   },
    "depth": "core",
-   "fact": "f.muscle.longus_colli.origin"
+   "fact": "f.muscle.thyrohyoid.nerve"
   },
   {
-   "id": "r.muscle.longus_colli.origin.vertebra_c6.carotid_tubercle",
+   "id": "r.muscle.longus_colli.origin.set.anterior_tubercle.c3_c5",
    "type": "origin",
    "a": "muscle.longus_colli",
-   "b": "vertebra_c6.carotid_tubercle",
+   "b": "set.anterior_tubercle.c3_c5",
+   "text": {
+    "vi": "Nguyên ủy: củ trước mỏm ngang đốt sống cổ III đến V.",
+    "en": "Origin: the anterior tubercles of the transverse processes of C3 to C5."
+   },
    "depth": "core",
-   "fact": "f.muscle.longus_colli.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "wp-longus-colli"
+    }
+   ],
+   "more_facts": [
+    "f.muscle.longus_colli.origin"
+   ]
   },
   {
-   "id": "r.muscle.longus_colli.origin.vertebra_t8.body",
+   "id": "r.muscle.longus_colli.origin.set.body.t1_t3",
    "type": "origin",
    "a": "muscle.longus_colli",
-   "b": "vertebra_t8.body",
+   "b": "set.body.t1_t3",
+   "text": {
+    "vi": "Nguyên ủy: thân đốt sống ngực I đến III.",
+    "en": "Origin: the bodies of T1 to T3."
+   },
    "depth": "core",
-   "fact": "f.muscle.longus_colli.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "wp-longus-colli"
+    }
+   ],
+   "more_facts": [
+    "f.muscle.longus_colli.origin"
+   ]
   },
   {
    "id": "r.muscle.longus_colli.insertion.atlas.anterior_tubercle",
@@ -164,26 +226,95 @@
    "fact": "f.muscle.longus_colli.insertion"
   },
   {
-   "id": "r.muscle.longus_colli.insertion.axis.body",
+   "id": "r.muscle.longus_colli.insertion.set.body.c2_c4",
    "type": "insertion",
    "a": "muscle.longus_colli",
-   "b": "axis.body",
+   "b": "set.body.c2_c4",
+   "text": {
+    "vi": "Bám tận: thân đốt sống cổ II đến IV.",
+    "en": "Insertion: the bodies of C2 to C4."
+   },
    "depth": "core",
-   "fact": "f.muscle.longus_colli.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "wp-longus-colli"
+    }
+   ],
+   "more_facts": [
+    "f.muscle.longus_colli.insertion"
+   ]
   },
   {
-   "id": "r.muscle.longus_capitis.origin.vertebra_c4.anterior_tubercle",
-   "type": "origin",
-   "a": "muscle.longus_capitis",
-   "b": "vertebra_c4.anterior_tubercle",
+   "id": "r.muscle.longus_colli.insertion.vertebra_c5.anterior_tubercle",
+   "type": "insertion",
+   "a": "muscle.longus_colli",
+   "b": "vertebra_c5.anterior_tubercle",
+   "text": {
+    "vi": "Bám tận: củ trước mỏm ngang đốt sống cổ V.",
+    "en": "Insertion: the anterior tubercle of the transverse process of the C5 vertebra."
+   },
    "depth": "core",
-   "fact": "f.muscle.longus_capitis.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "wp-longus-colli"
+    }
+   ],
+   "more_facts": [
+    "f.muscle.longus_colli.insertion"
+   ]
   },
   {
-   "id": "r.muscle.longus_capitis.origin.vertebra_c6.carotid_tubercle",
-   "type": "origin",
-   "a": "muscle.longus_capitis",
+   "id": "r.muscle.longus_colli.insertion.vertebra_c6.carotid_tubercle",
+   "type": "insertion",
+   "a": "muscle.longus_colli",
    "b": "vertebra_c6.carotid_tubercle",
+   "detail": {
+    "vi": "đốt sống cổ VI",
+    "en": "C6"
+   },
+   "text": {
+    "vi": "Bám tận: củ cảnh (đốt sống cổ VI).",
+    "en": "Insertion: the carotid tubercle (C6)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "wp-longus-colli"
+    }
+   ],
+   "more_facts": [
+    "f.muscle.longus_colli.insertion"
+   ]
+  },
+  {
+   "id": "r.muscle.longus_colli.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.longus_colli",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "C2–C6",
+    "en": "C2–C6"
+   },
+   "depth": "core",
+   "fact": "f.muscle.longus_colli.nerve"
+  },
+  {
+   "id": "r.muscle.longus_capitis.origin.set.anterior_tubercle.c3_c6",
+   "type": "origin",
+   "a": "muscle.longus_capitis",
+   "b": "set.anterior_tubercle.c3_c6",
    "depth": "core",
    "fact": "f.muscle.longus_capitis.origin"
   },
@@ -194,6 +325,18 @@
    "b": "occipital_bone.basilar_part",
    "depth": "core",
    "fact": "f.muscle.longus_capitis.insertion"
+  },
+  {
+   "id": "r.muscle.longus_capitis.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.longus_capitis",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "C1–C3",
+    "en": "C1–C3"
+   },
+   "depth": "core",
+   "fact": "f.muscle.longus_capitis.nerve"
   },
   {
    "id": "r.muscle.rectus_capitis_anterior.origin.atlas.lateral_mass",
@@ -220,6 +363,18 @@
    "fact": "f.muscle.rectus_capitis_anterior.insertion"
   },
   {
+   "id": "r.muscle.rectus_capitis_anterior.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.rectus_capitis_anterior",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "C1, C2",
+    "en": "C1, C2"
+   },
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_anterior.nerve"
+  },
+  {
    "id": "r.muscle.rectus_capitis_lateralis.origin.atlas.transverse_process",
    "type": "origin",
    "a": "muscle.rectus_capitis_lateralis",
@@ -228,26 +383,30 @@
    "fact": "f.muscle.rectus_capitis_lateralis.origin"
   },
   {
-   "id": "r.muscle.rectus_capitis_lateralis.insertion.occipital_bone.condyle",
+   "id": "r.muscle.rectus_capitis_lateralis.insertion.occipital_bone",
    "type": "insertion",
    "a": "muscle.rectus_capitis_lateralis",
-   "b": "occipital_bone.condyle",
+   "b": "occipital_bone",
    "depth": "core",
    "fact": "f.muscle.rectus_capitis_lateralis.insertion"
   },
   {
-   "id": "r.muscle.scalenus_anterior.origin.vertebra_c4.anterior_tubercle",
-   "type": "origin",
-   "a": "muscle.scalenus_anterior",
-   "b": "vertebra_c4.anterior_tubercle",
+   "id": "r.muscle.rectus_capitis_lateralis.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.rectus_capitis_lateralis",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "C1, C2",
+    "en": "C1, C2"
+   },
    "depth": "core",
-   "fact": "f.muscle.scalenus_anterior.origin"
+   "fact": "f.muscle.rectus_capitis_lateralis.nerve"
   },
   {
-   "id": "r.muscle.scalenus_anterior.origin.vertebra_c6.carotid_tubercle",
+   "id": "r.muscle.scalenus_anterior.origin.set.anterior_tubercle.c3_c6",
    "type": "origin",
    "a": "muscle.scalenus_anterior",
-   "b": "vertebra_c6.carotid_tubercle",
+   "b": "set.anterior_tubercle.c3_c6",
    "depth": "core",
    "fact": "f.muscle.scalenus_anterior.origin"
   },
@@ -260,26 +419,22 @@
    "fact": "f.muscle.scalenus_anterior.insertion"
   },
   {
-   "id": "r.muscle.scalenus_medius.origin.axis.transverse_process",
-   "type": "origin",
-   "a": "muscle.scalenus_medius",
-   "b": "axis.transverse_process",
+   "id": "r.muscle.scalenus_anterior.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.scalenus_anterior",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "C5, C6",
+    "en": "C5, C6"
+   },
    "depth": "core",
-   "fact": "f.muscle.scalenus_medius.origin"
+   "fact": "f.muscle.scalenus_anterior.nerve"
   },
   {
-   "id": "r.muscle.scalenus_medius.origin.vertebra_c7.transverse_process",
+   "id": "r.muscle.scalenus_medius.origin.set.posterior_tubercle.c2_c7",
    "type": "origin",
    "a": "muscle.scalenus_medius",
-   "b": "vertebra_c7.transverse_process",
-   "depth": "core",
-   "fact": "f.muscle.scalenus_medius.origin"
-  },
-  {
-   "id": "r.muscle.scalenus_medius.origin.vertebra_c4.posterior_tubercle",
-   "type": "origin",
-   "a": "muscle.scalenus_medius",
-   "b": "vertebra_c4.posterior_tubercle",
+   "b": "set.posterior_tubercle.c2_c7",
    "depth": "core",
    "fact": "f.muscle.scalenus_medius.origin"
   },
@@ -292,10 +447,22 @@
    "fact": "f.muscle.scalenus_medius.insertion"
   },
   {
-   "id": "r.muscle.scalenus_posterior.origin.vertebra_c4.posterior_tubercle",
+   "id": "r.muscle.scalenus_medius.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.scalenus_medius",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "C3–C8",
+    "en": "C3–C8"
+   },
+   "depth": "core",
+   "fact": "f.muscle.scalenus_medius.nerve"
+  },
+  {
+   "id": "r.muscle.scalenus_posterior.origin.set.posterior_tubercle.c4_c6",
    "type": "origin",
    "a": "muscle.scalenus_posterior",
-   "b": "vertebra_c4.posterior_tubercle",
+   "b": "set.posterior_tubercle.c4_c6",
    "depth": "core",
    "fact": "f.muscle.scalenus_posterior.origin"
   },
@@ -306,6 +473,18 @@
    "b": "rib_2.body",
    "depth": "core",
    "fact": "f.muscle.scalenus_posterior.insertion"
+  },
+  {
+   "id": "r.muscle.scalenus_posterior.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.scalenus_posterior",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "C6–C8",
+    "en": "C6–C8"
+   },
+   "depth": "core",
+   "fact": "f.muscle.scalenus_posterior.nerve"
   },
   {
    "id": "r.muscle.rectus_capitis_posterior_major.origin.axis.spinous_process",
@@ -324,6 +503,14 @@
    "fact": "f.muscle.rectus_capitis_posterior_major.insertion"
   },
   {
+   "id": "r.muscle.rectus_capitis_posterior_major.innervated_by.nerve.suboccipital",
+   "type": "innervated_by",
+   "a": "muscle.rectus_capitis_posterior_major",
+   "b": "nerve.suboccipital",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_posterior_major.nerve"
+  },
+  {
    "id": "r.muscle.rectus_capitis_posterior_minor.origin.atlas.posterior_tubercle",
    "type": "origin",
    "a": "muscle.rectus_capitis_posterior_minor",
@@ -338,6 +525,14 @@
    "b": "occipital_bone.inferior_nuchal_line",
    "depth": "core",
    "fact": "f.muscle.rectus_capitis_posterior_minor.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_posterior_minor.innervated_by.nerve.suboccipital",
+   "type": "innervated_by",
+   "a": "muscle.rectus_capitis_posterior_minor",
+   "b": "nerve.suboccipital",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_posterior_minor.nerve"
   },
   {
    "id": "r.muscle.obliquus_capitis_superior.origin.atlas.transverse_process",
@@ -356,6 +551,14 @@
    "fact": "f.muscle.obliquus_capitis_superior.insertion"
   },
   {
+   "id": "r.muscle.obliquus_capitis_superior.innervated_by.nerve.suboccipital",
+   "type": "innervated_by",
+   "a": "muscle.obliquus_capitis_superior",
+   "b": "nerve.suboccipital",
+   "depth": "core",
+   "fact": "f.muscle.obliquus_capitis_superior.nerve"
+  },
+  {
    "id": "r.muscle.obliquus_capitis_inferior.origin.axis.spinous_process",
    "type": "origin",
    "a": "muscle.obliquus_capitis_inferior",
@@ -370,6 +573,14 @@
    "b": "atlas.transverse_process",
    "depth": "core",
    "fact": "f.muscle.obliquus_capitis_inferior.insertion"
+  },
+  {
+   "id": "r.muscle.obliquus_capitis_inferior.innervated_by.nerve.suboccipital",
+   "type": "innervated_by",
+   "a": "muscle.obliquus_capitis_inferior",
+   "b": "nerve.suboccipital",
+   "depth": "core",
+   "fact": "f.muscle.obliquus_capitis_inferior.nerve"
   },
   {
    "id": "r.muscle.superior_pharyngeal_constrictor.origin.sphenoid_bone.pterygoid_hamulus",
@@ -396,6 +607,18 @@
    "fact": "f.muscle.superior_pharyngeal_constrictor.insertion"
   },
   {
+   "id": "r.muscle.superior_pharyngeal_constrictor.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.superior_pharyngeal_constrictor",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "đám rối hầu",
+    "en": "pharyngeal plexus"
+   },
+   "depth": "core",
+   "fact": "f.muscle.superior_pharyngeal_constrictor.nerve"
+  },
+  {
    "id": "r.muscle.middle_pharyngeal_constrictor.origin.hyoid_bone.greater_horn",
    "type": "origin",
    "a": "muscle.middle_pharyngeal_constrictor",
@@ -410,6 +633,26 @@
    "b": "hyoid_bone.lesser_horn",
    "depth": "core",
    "fact": "f.muscle.middle_pharyngeal_constrictor.origin"
+  },
+  {
+   "id": "r.muscle.middle_pharyngeal_constrictor.origin.lig.stylohyoid",
+   "type": "origin",
+   "a": "muscle.middle_pharyngeal_constrictor",
+   "b": "lig.stylohyoid",
+   "depth": "core",
+   "fact": "f.muscle.middle_pharyngeal_constrictor.origin"
+  },
+  {
+   "id": "r.muscle.middle_pharyngeal_constrictor.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.middle_pharyngeal_constrictor",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "đám rối hầu",
+    "en": "pharyngeal plexus"
+   },
+   "depth": "core",
+   "fact": "f.muscle.middle_pharyngeal_constrictor.nerve"
   },
   {
    "id": "r.muscle.inferior_pharyngeal_constrictor.origin.larynx.thyroid_cartilage",
@@ -428,6 +671,18 @@
    "fact": "f.muscle.inferior_pharyngeal_constrictor.origin"
   },
   {
+   "id": "r.muscle.inferior_pharyngeal_constrictor.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.inferior_pharyngeal_constrictor",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "đám rối hầu",
+    "en": "pharyngeal plexus"
+   },
+   "depth": "core",
+   "fact": "f.muscle.inferior_pharyngeal_constrictor.nerve"
+  },
+  {
    "id": "r.muscle.stylopharyngeus.origin.temporal_bone.styloid_process",
    "type": "origin",
    "a": "muscle.stylopharyngeus",
@@ -442,6 +697,14 @@
    "b": "larynx.thyroid_cartilage",
    "depth": "core",
    "fact": "f.muscle.stylopharyngeus.insertion"
+  },
+  {
+   "id": "r.muscle.stylopharyngeus.innervated_by.nerve.glossopharyngeal",
+   "type": "innervated_by",
+   "a": "muscle.stylopharyngeus",
+   "b": "nerve.glossopharyngeal",
+   "depth": "core",
+   "fact": "f.muscle.stylopharyngeus.nerve"
   },
   {
    "id": "r.muscle.palatopharyngeus.origin.hard_palate",
@@ -460,6 +723,18 @@
    "fact": "f.muscle.palatopharyngeus.insertion"
   },
   {
+   "id": "r.muscle.palatopharyngeus.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.palatopharyngeus",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "đám rối hầu",
+    "en": "pharyngeal plexus"
+   },
+   "depth": "core",
+   "fact": "f.muscle.palatopharyngeus.nerve"
+  },
+  {
    "id": "r.muscle.cricothyroid.origin.larynx.cricoid_cartilage",
    "type": "origin",
    "a": "muscle.cricothyroid",
@@ -474,6 +749,18 @@
    "b": "larynx.thyroid_cartilage",
    "depth": "core",
    "fact": "f.muscle.cricothyroid.insertion"
+  },
+  {
+   "id": "r.muscle.cricothyroid.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.cricothyroid",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "nhánh ngoài thần kinh thanh quản trên",
+    "en": "external branch of the superior laryngeal nerve"
+   },
+   "depth": "core",
+   "fact": "f.muscle.cricothyroid.nerve"
   },
   {
    "id": "r.muscle.posterior_crico_arytenoid.origin.larynx.cricoid_cartilage",
@@ -492,6 +779,18 @@
    "fact": "f.muscle.posterior_crico_arytenoid.insertion"
   },
   {
+   "id": "r.muscle.posterior_crico_arytenoid.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.posterior_crico_arytenoid",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "thần kinh thanh quản quặt ngược",
+    "en": "recurrent laryngeal nerve"
+   },
+   "depth": "core",
+   "fact": "f.muscle.posterior_crico_arytenoid.nerve"
+  },
+  {
    "id": "r.muscle.lateral_crico_arytenoid.origin.larynx.cricoid_cartilage",
    "type": "origin",
    "a": "muscle.lateral_crico_arytenoid",
@@ -506,6 +805,18 @@
    "b": "larynx.arytenoid_cartilage",
    "depth": "core",
    "fact": "f.muscle.lateral_crico_arytenoid.insertion"
+  },
+  {
+   "id": "r.muscle.lateral_crico_arytenoid.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.lateral_crico_arytenoid",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "thần kinh thanh quản quặt ngược",
+    "en": "recurrent laryngeal nerve"
+   },
+   "depth": "core",
+   "fact": "f.muscle.lateral_crico_arytenoid.nerve"
   },
   {
    "id": "r.muscle.thyro_arytenoid.origin.larynx.thyroid_cartilage",
@@ -524,6 +835,18 @@
    "fact": "f.muscle.thyro_arytenoid.insertion"
   },
   {
+   "id": "r.muscle.thyro_arytenoid.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.thyro_arytenoid",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "thần kinh thanh quản quặt ngược",
+    "en": "recurrent laryngeal nerve"
+   },
+   "depth": "core",
+   "fact": "f.muscle.thyro_arytenoid.nerve"
+  },
+  {
    "id": "r.muscle.oblique_arytenoid.origin.larynx.arytenoid_cartilage",
    "type": "origin",
    "a": "muscle.oblique_arytenoid",
@@ -532,12 +855,36 @@
    "fact": "f.muscle.oblique_arytenoid.origin"
   },
   {
+   "id": "r.muscle.oblique_arytenoid.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.oblique_arytenoid",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "thần kinh thanh quản quặt ngược",
+    "en": "recurrent laryngeal nerve"
+   },
+   "depth": "core",
+   "fact": "f.muscle.oblique_arytenoid.nerve"
+  },
+  {
    "id": "r.muscle.transverse_arytenoid.origin.larynx.arytenoid_cartilage",
    "type": "origin",
    "a": "muscle.transverse_arytenoid",
    "b": "larynx.arytenoid_cartilage",
    "depth": "core",
    "fact": "f.muscle.transverse_arytenoid.origin"
+  },
+  {
+   "id": "r.muscle.transverse_arytenoid.innervated_by.nerve.vagus",
+   "type": "innervated_by",
+   "a": "muscle.transverse_arytenoid",
+   "b": "nerve.vagus",
+   "detail": {
+    "vi": "thần kinh thanh quản quặt ngược",
+    "en": "recurrent laryngeal nerve"
+   },
+   "depth": "core",
+   "fact": "f.muscle.transverse_arytenoid.nerve"
   }
  ],
  "notes": []

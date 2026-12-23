@@ -242,7 +242,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Thần kinh ngực lưng.",
+    "vi": "Thần kinh ngực – lưng.",
     "en": "Thoracodorsal nerve."
    },
    "depth": "extra",
@@ -382,7 +382,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Thần kinh vai sau.",
+    "vi": "Thần kinh lưng vai.",
     "en": "Dorsal scapular nerve."
    },
    "depth": "extra",
@@ -517,7 +517,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Thần kinh vai sau.",
+    "vi": "Thần kinh lưng vai.",
     "en": "Dorsal scapular nerve."
    },
    "depth": "extra",
@@ -655,7 +655,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Thần kinh vai sau.",
+    "vi": "Thần kinh lưng vai.",
     "en": "Dorsal scapular nerve."
    },
    "depth": "extra",
@@ -709,23 +709,23 @@
     "en": "serratus posterior superior"
    },
    "bones": [
+    "vertebra_c6.spinous_process",
     "vertebra_c7.spinous_process",
     "vertebra_t1.spinous_process",
-    "vertebra_t2.spinous_process",
-    "vertebra_t3.spinous_process"
+    "vertebra_t2.spinous_process"
    ],
    "text": {
-    "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.",
-    "en": "Origin: ligamentum nuchae and the spinous processes of C7 to T3."
+    "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.",
+    "en": "Origin: ligamentum nuchae and the spinous processes of C6 to T2."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-back-intermediate"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
-     "ref": "wp-serratus-posterior-superior"
+     "ref": "tyh-co-mac-co-than"
     }
    ],
    "neighbours": []
@@ -740,23 +740,23 @@
     "en": "serratus posterior superior"
    },
    "bones": [
+    "rib_1_r",
     "rib_2_r",
     "rib_3_r",
-    "rib_4_r",
-    "rib_5_r"
+    "rib_4_r"
    ],
    "text": {
-    "vi": "Bám tận: xương sườn II đến V.",
-    "en": "Insertion: ribs 2 to 5."
+    "vi": "Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.",
+    "en": "Insertion: the upper borders and outer surfaces of ribs 1 to 4."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-back-intermediate"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
-     "ref": "wp-serratus-posterior-superior"
+     "ref": "tyh-co-mac-co-than"
     }
    ],
    "neighbours": []
@@ -772,12 +772,15 @@
    },
    "bones": [],
    "text": {
-    "vi": "Nâng các xương sườn II đến V.",
-    "en": "Elevates ribs 2 to 5."
+    "vi": "Nâng các xương sườn trên.",
+    "en": "Elevates the upper ribs."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "tma-back-intermediate"
     },

@@ -256,18 +256,29 @@ export async function loadSectionContent( section ) {
 // stored row a -> b is filed under both ends and under each end's parents (a landmark's bone, a
 // bone's group), so it shows on both cards. A row lifted from a fact takes the fact's text and
 // status; only cross-checked rows are ever listed (disputed ones are hidden, brief 57).
-export const RELATION_GROUPS = [ 'attachments', 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'spaces', 'clinical' ];
+export const RELATION_GROUPS = [ 'attachments', 'joints', 'ligaments', 'muscles', 'beneath', 'nerves', 'vessels', 'spaces', 'clinical' ];
 // (a place on the body surface, "Sờ trên cơ thể", is listed with the clinical rows: it is applied anatomy)
 const GROUP_OF_LAYER = { bone: 'joints', joint: 'joints', ligament: 'ligaments', muscle: 'muscles', nerve: 'nerves',
   vessel: 'vessels', space: 'spaces', organ: 'spaces', surface: 'clinical', clinical: 'clinical' };
 const shownStatus = ( status ) => status === 'cross_checked';
 
+// The group a row stands in on a card: that of the far end's layer; where the card's muscle or ligament is attached
+// (a bone, or the pubic symphysis) is its attachments. The bone it only runs on or lies next to is not. What runs
+// beneath a retinaculum has a heading of its own on both cards: it is not attached there, and the median nerve does
+// not supply the strap over it.
+const ATTACHED = new Set( [ 'origin', 'insertion', 'attaches_to' ] );
+const groupOn = ( type, side, far ) => ( type === 'passes_under' ? 'beneath' : side === 'a' && ATTACHED.has( type ) ? 'attachments' : GROUP_OF_LAYER[ far ] );
+
 export class RelationIndex {
   // types: relation_types.json; entities, relations: the pack's files; cards, facts: Maps of the
-  // section's content (may be empty); parts: the model's part defs (manifest.parts)
+  // section's content (may be empty); tips: its tips by part, or a list of such tables (one of each pack);
+  // parts: the model's part defs (manifest.parts)
   constructor( { types, entities, relations, cards = new Map(), facts = new Map(), tips = {}, parts = [], packId = null } ) {
     this.types = types?.types || {};
     this.layers = types?.layers || [];
+    // a far end that names a whole the app shows as several parts or under another id: id -> { card, parts }
+    // (relation_types.json "wholes"; js/feat_relations.js wholeOf)
+    this.wholes = types?.wholes || {};
     this.packId = packId;
     this.facts = facts;
     this.entities = new Map();
@@ -281,10 +292,16 @@ export class RelationIndex {
       if ( card.type === 'bone' || card.type === 'group' ) {
         put( card.id, { layer: 'bone', names: card.names, model: this.entities.get( card.id )?.model === true, group: card.type === 'group' } );
       } else if ( card.type === 'landmark' ) {
-        put( card.id, { layer: 'bone', names: card.names, part: card.part, landmark: true, depth: card.depth } );
+        // (a joint and a space are painted as a landmark of a bone, tools/joint_marks, but are no place of that bone)
+        const kind = /^(joint|space)\./.exec( card.id )?.[ 1 ];
+        put( card.id, kind ? { layer: kind, names: card.names } : { layer: 'bone', names: card.names, part: card.part, landmark: true, depth: card.depth } );
       }
     }
+    // (a row that names a thing of another pack, "external", tools/relations/names.py: where that pack is loaded too,
+    // its card says it)
+    const carded = new Set( [ ...cards.values() ].filter( ( card ) => [ 'bone', 'group', 'landmark' ].includes( card.type ) ).map( ( card ) => card.id ) );
     for ( const row of entities?.entities || [] ) {
+      if ( row.external === true && carded.has( row.id ) ) continue;
       if ( row.card ) {
         const known = this.entities.get( row.id );
         if ( known ) Object.assign( known, { layer: row.layer || known.layer, members: row.members || known.members } );
@@ -300,29 +317,26 @@ export class RelationIndex {
         this.parents.set( member, [ ...( this.parents.get( member ) || [] ), entity.id ] );
       }
     }
-    // A set of places that is not a card (the skull's zygomatic arch: two processes of two bones;
-    // the upper teeth): what is said of the set is listed on the card of every bone it is made of,
-    // at the member on that bone. bone id -> [ { set, member } ]
+    // What is said of several things together stands on the card of each of them:
+    //   a set that is not a card: its members (two processes of two bones make the zygomatic arch; the spinous
+    //   processes of T2 to T5, where the rhomboid major arises; the intercostal nerves 7 to 11)
+    //   a whole that the app shows as several parts (types.wholes: the quadriceps): only a row that says so ("each":
+    //   true), for not all that is said of a whole is true of each part (the sacroiliac ligaments)
+    // On the card of a part it stands at the member that is on that part. part id -> [ { set, member, each } ]
     this.sets = new Map();
-    const flat = ( id, seen = new Set() ) => {
-      if ( seen.has( id ) ) return [];
-      seen.add( id );
-      const entity = this.entities.get( id );
-      if ( entity?.members && ! entity.group ) return entity.members.flatMap( ( member ) => flat( member, seen ) );
-      return [ id ];
+    const add = ( part, row ) => {
+      const list = this.sets.get( part ) || [];
+      if ( ! list.some( ( one ) => one.set === row.set ) ) list.push( row );
+      this.sets.set( part, list );
     };
     for ( const entity of this.entities.values() ) {
-      if ( ! entity.members || entity.group || entity.layer !== 'bone' ) continue;
-      for ( const member of flat( entity.id ) ) {
-        const bone = this.entities.get( member )?.part || member;
-        const list = this.sets.get( bone ) || [];
-        if ( ! list.some( ( row ) => row.set === entity.id ) ) list.push( { set: entity.id, member } );
-        this.sets.set( bone, list );
-      }
+      if ( ! this.isSet( entity.id ) ) continue;
+      for ( const member of this.membersOf( entity.id ) ) add( this.entities.get( member )?.part || member, { set: entity.id, member } );
     }
+    for ( const [ id, { parts: list } ] of Object.entries( this.wholes ) ) for ( const part of list || [] ) add( part, { set: id, member: part, each: true } );
     // tips that cover a relation: a tip's refers_to names the relation or the fact it came from
     this.tipsByRef = new Map();
-    for ( const [ key, entry ] of Object.entries( tips || {} ) ) {
+    for ( const [ key, entry ] of [ tips ].flat().flatMap( ( table ) => Object.entries( table || {} ) ) ) {
       for ( const tip of entry?.tips || [] ) {
         if ( tip.checked?.status !== 'checked' || tip.fixed_line ) continue;
         for ( const ref of tip.refers_to || [] ) {
@@ -371,6 +385,21 @@ export class RelationIndex {
 
   entity( id ) { return this.entities.get( id ) || null; }
 
+  // a set of things that has no card of its own, and what it is made of (a set can hold a set: the upper teeth)
+  isSet( id ) { const entity = this.entities.get( id ); return !! entity?.members && ! entity.group; }
+
+  membersOf( id, seen = new Set() ) {
+    if ( seen.has( id ) ) return [];
+    seen.add( id );
+    return this.isSet( id ) ? this.entities.get( id ).members.flatMap( ( member ) => this.membersOf( member, seen ) ) : [ id ];
+  }
+
+  // of rows of one muscle (ligament, ...): true when another one of the same kind names a set that holds this one's far
+  // end ("T7 to T12" and the spinous process of T8): the place is not told twice
+  within( rel, others ) {
+    return others.some( ( one ) => one !== rel && one.type === rel.type && one.a === rel.a && one.b !== rel.b && this.isSet( one.b ) && this.membersOf( one.b ).includes( rel.b ) );
+  }
+
   // the bone (a part of some model) an entity sits on: itself, or the bone of a landmark
   boneOf( id ) {
     const entity = this.entities.get( id );
@@ -397,61 +426,81 @@ export class RelationIndex {
   }
 
   // The rows of a card (a bone, a landmark, a group, a muscle ...), one view per stored row:
-  // { rel, side ('a' | 'b'), own (the end on this card), place (own, when it is a part of the
-  //   card and not the card itself), other (the far end), others (for a joint: the facing
-  //   bones), group }. depth 'core' lists core rows only.
+  // { rel, side ('a' | 'b'), own (the row's end on this side), at (own, or its member on this card
+  //   when own is a set or a whole), place (at, when it is a part of the card and not the card
+  //   itself), other (the far end), others (for a joint: the facing bones), group, depth (of the
+  //   row on THIS card) }. depth 'core' lists core rows only.
   relationsFor( id, depth = 'all' ) {
     const lang = getLang();
     const key = id + '|' + depth + '|' + lang;
     if ( this.cache.has( key ) ) return this.cache.get( key );
     const views = [];
     // a member of a group also lists what is said of the whole group (a fracture of "the toes"),
-    // and a bone what is said of a set it is part of (the zygomatic arch, the upper teeth)
+    // and a part what is said of a set it is part of (the zygomatic arch, the ribs 5 to 12)
     const sets = this.sets.get( id ) || [];
     const groups = [ ...( this.parents.get( id ) || [] ).filter( ( parent ) => this.entities.get( parent )?.group ),
       ...sets.map( ( row ) => row.set ) ];
     const rows = [ ...( this.byEntity.get( id ) || [] ) ];
     for ( const group of groups ) {
+      const each = sets.find( ( row ) => row.set === group )?.each;
       for ( const rel of this.byEntity.get( group ) || [] ) {
-        if ( ( rel.a === group || rel.b === group ) && ! rows.includes( rel ) ) rows.push( rel );
+        if ( ( rel.a === group || rel.b === group ) && ( ! each || rel.each === true ) && ! rows.includes( rel ) ) rows.push( rel );
       }
     }
     for ( const rel of rows ) {
-      if ( depth !== 'all' && rel.depth !== 'core' ) continue;
       if ( ! langOk( rel, lang ) ) continue;
-      const mine = [ id, ...groups ];
-      const onA = this.chain( rel.a ).some( ( end ) => mine.includes( end ) ), onB = this.chain( rel.b ).some( ( end ) => mine.includes( end ) );
-      // a row inside one card (both ends on it) is listed once, from its a end
-      const side = onA ? 'a' : 'b';
+      // an end is on this card when it is the card's thing or a place on it, or the very group or set the card is a part
+      // of. Another member of that group is not (2026-12-22: the pyramidalis and the linea alba are both parts of the
+      // abdominal wall, so the linea alba's card said "insertion: linea alba" in place of "pyramidalis")
+      const here = ( end ) => groups.includes( end ) || this.chain( end ).includes( id );
+      const onA = here( rel.a ), onB = here( rel.b );
       if ( ! onA && ! onB ) continue;
+      // a row inside one card (both ends on it) is listed once, from its a end; so is what forms a space that is on this
+      // bone (the tarsal sinus of the calcaneus): "tarsal sinus: helps form · talar sulcus (talus)", not the other way
+      const side = onA || ( rel.type === 'forms' && rel.b !== id ) ? 'a' : 'b';
       const own = rel[ side ], other = rel[ side === 'a' ? 'b' : 'a' ];
-      const layer = this.entities.get( other ).layer;
-      // a muscle's own card lists the bone places it is attached to as its attachments, not as "joints"
-      const group = layer === 'bone' && this.entities.get( id )?.layer === 'muscle' ? 'attachments' : GROUP_OF_LAYER[ layer ];
+      const group = groupOn( rel.type, side, this.entities.get( other ).layer );
       if ( ! group ) continue;
+      const at = sets.find( ( row ) => row.set === own )?.member || own;
+      // What a muscle or a ligament is itself attached to is the first thing the textbook teaches about it: Core on its
+      // own card, whatever depth the same row has on the bone's card or on a group's (coordinator, 2026-12-22).
+      const itself = group === 'attachments' && ( at === id || this.entities.get( at ).part === id );
+      const deep = itself ? 'core' : rel.depth;
+      if ( depth !== 'all' && deep !== 'core' ) continue;
       // a place is a landmark of this card; a member of a group card is a place too; a set's
       // place is its member on this bone
-      const inSet = sets.find( ( row ) => row.set === own );
-      const place = inSet ? ( inSet.member !== id ? inSet.member : null ) : own !== id && ! groups.includes( own ) ? own : null;
-      views.push( { rel, side, own, place, other, others: side === 'a' ? this.others( rel ) : [], group } );
+      const place = at !== id && ! groups.includes( at ) ? at : null;
+      // (on a group's own card its members do not face it: the finger bones' joints lie between them)
+      const others = side === 'a' ? this.others( rel ).filter( ( far ) => ! this.chain( far ).includes( id ) ) : [];
+      views.push( { rel, side, own, at, place, other, others, group, depth: deep } );
     }
-    const merged = this.merge( views );
+    const merged = this.merge( views, this.entities.get( id )?.group === true );
+    // where a muscle arises, then where it inserts, as the textbook tells it (the rows come in the order of the packs);
+    // and on a retinaculum's card what runs beneath it from one side to the other (the rows say their place)
+    const last = ( view ) => view.group === 'beneath' && view.side === 'b' ? view.rel.order || 0 : Number( view.group === 'attachments' && view.rel.type === 'insertion' );
+    merged.sort( ( one, two ) => last( one ) - last( two ) );
     this.cache.set( key, merged );
     return merged;
   }
 
   // One row per thing on a card: a joint reached through several surfaces of the bone is ONE row
   // that lists the surfaces (places); the same checked sentence (one fact, or one clinical text)
-  // is never shown twice; one clinical heading (place) is one row. view.rels holds every stored
+  // is never shown twice; one clinical heading (place) is one row; two packs that each say how the same two things
+  // are related (the clavicle's own row and the conoid ligament's) are one row with both sentences, also when one of
+  // them says it of a set (the psoas arises from the transverse processes of L1 to L5: on L3's card one row, and on
+  // the muscle's card the row of L3 alone goes with the set's). On a group's card a muscle that reaches
+  // several of its bones (the four smaller toes) is one row that lists them. view.rels holds every stored
   // row the view stands for (the first is view.rel); view.places every place.
-  merge( views ) {
+  merge( views, onGroup = false ) {
     const out = [], byKey = new Map();
     for ( const view of views ) {
       view.rels = [ view.rel ];
       view.places = view.place ? [ view.place ] : [];
       const { rel } = view;
       const key = rel.type === 'articulates_at' && view.side === 'a' ? 'joint|' + rel.b
-        : rel.type === 'clinical' ? 'clinical|' + view.other + '|' + ( rel.fact || rel.text?.en || rel.id ) : null;
+        : rel.type === 'clinical' ? 'clinical|' + view.other + '|' + ( rel.fact || rel.text?.en || rel.id )
+        : onGroup ? [ rel.type, view.side, view.other, rel.fact || rel.id ].join( '|' )
+        : [ rel.type, view.side, view.at, view.other ].join( '|' );
       const first = key ? byKey.get( key ) : null;
       if ( ! first ) {
         if ( key ) byKey.set( key, view );
@@ -459,9 +508,18 @@ export class RelationIndex {
         continue;
       }
       first.rels.push( rel );
+      if ( first.rel.depth !== 'core' && rel.depth === 'core' ) first.rel = rel; // (core when one of its stored rows is)
+      if ( view.depth === 'core' ) first.depth = 'core';
       if ( view.place && ! first.places.includes( view.place ) ) first.places.push( view.place );
       for ( const other of view.others ) if ( ! first.others.includes( other ) ) first.others.push( other );
       if ( ! first.place && first.places.length ) first.place = first.places[ 0 ];
+    }
+    for ( const view of onGroup ? [] : [ ...out ] ) {
+      const range = view.side === 'a' && out.find( ( one ) => one !== view && one.side === 'a' && one.at === view.at && view.rels.every( ( rel ) => this.within( rel, one.rels ) ) );
+      if ( ! range ) continue;
+      range.rels.push( ...view.rels );
+      if ( view.depth === 'core' ) range.depth = 'core';
+      out.splice( out.indexOf( view ), 1 );
     }
     // one heading once: the clinical rows on a card are headed by their place, so every clinical
     // note at one place (a fracture of the neck of the femur, and the same in the elderly) is ONE
@@ -476,6 +534,8 @@ export class RelationIndex {
         continue;
       }
       for ( const rel of view.rels ) if ( ! first.rels.includes( rel ) ) first.rels.push( rel );
+      if ( first.rel.depth !== 'core' && view.rel.depth === 'core' ) first.rel = view.rel;
+      if ( view.depth === 'core' ) first.depth = 'core';
       for ( const place of view.places ) if ( ! first.places.includes( place ) ) first.places.push( place );
       for ( const other of view.others ) if ( ! first.others.includes( other ) ) first.others.push( other );
     }
@@ -489,6 +549,20 @@ export class RelationIndex {
       for ( const tip of this.tipsFor( rel, lang, crude ) ) if ( ! seen.has( tip.id ) ) { seen.add( tip.id ); out.push( tip ); }
     }
     return out;
+  }
+
+  // The groups a card can have rows in at all, by the closed list of relation types (relation_types.json: the
+  // layers each end may have). Only a muscle or a ligament is attached somewhere: an artery's card has no
+  // "Attachments" to come later (coordinator, 2026-12-22).
+  groupsFor( id ) {
+    const layer = this.entities.get( id )?.layer, out = new Set();
+    for ( const [ type, { a = [], b = [] } ] of Object.entries( this.types ) ) {
+      if ( a.includes( layer ) ) for ( const far of b ) out.add( groupOn( type, 'a', far ) );
+      if ( b.includes( layer ) ) for ( const far of a ) out.add( groupOn( type, 'b', far ) );
+    }
+    out.delete( 'beneath' ); // (most muscles run beneath no strap: nothing "comes later" there)
+    const has = this.counts( id, 'all' );
+    return RELATION_GROUPS.filter( ( group ) => ! out.size || out.has( group ) || has[ group ] );
   }
 
   // { joints: n, ... } and total, for the current depth
@@ -516,7 +590,8 @@ export class RelationIndex {
   siblings( view ) {
     const hub = view.side === 'b' ? view.rel.a : view.rel.type === 'articulates_at' ? view.rel.b : null;
     if ( ! hub ) return [];
-    return ( this.byEntity.get( hub ) || [] ).filter( ( rel ) => rel !== view.rel && ( rel.a === hub || rel.b === hub ) );
+    const said = view.rels || [ view.rel ], rows = ( this.byEntity.get( hub ) || [] ).filter( ( rel ) => rel.a === hub || rel.b === hub );
+    return rows.filter( ( rel ) => ! said.includes( rel ) && ! this.within( rel, rows ) );
   }
 
   tipsFor( rel, lang, crude ) {
@@ -537,58 +612,62 @@ export class RelationIndex {
   }
 }
 
-// packs.json lists the packs; a section whose id is listed has relations. Null when it has none
-// (or a file is missing): the page then works as before.
-export async function loadRelations( section, { content = null, parts = [] } = {} ) {
-  const packs = await read( section.packsUrl || 'content/packs.json' );
-  if ( section.members ) return loadJoinedRelations( section, packs, { content, parts } );
-  const entry = packs?.packs?.find( ( pack ) => pack.id === section.id );
-  if ( ! entry?.url ) return null;
-  const base = entry.url.replace( /[^/]+$/, '' );
-  const pack = await read( entry.url );
-  if ( ! pack?.files?.relations || pack.features?.relations !== true ) return null;
-  const want = ( name ) => pack.files[ name ] ? read( base + pack.files[ name ] ) : null;
-  // a section with its own card content has its facts and tips already
-  const [ types, entities, relations, facts, tips, sources ] = await Promise.all( [
-    read( section.relationTypesUrl || 'content/relation_types.json' ), want( 'entities' ), want( 'relations' ),
-    content ? null : want( 'facts' ), content ? null : want( 'tips' ), content ? null : read( 'content/sources.json' ),
-  ] );
-  if ( ! types || ! relations ) return null;
-  const factMap = content?.facts || indexById( facts?.facts );
-  const index = new RelationIndex( { types, entities, relations, cards: content?.cards, facts: factMap,
-    tips: content?.tips || tips?.parts || {}, parts, packId: pack.id } );
-  index.sources = content?.sources || indexById( sources?.sources );
-  index.pack = pack;
-  return index;
+// The names and rows of several packs together (each { entities, relations }: lists). A thing one pack names as another
+// pack's (external: true, the ribcage's costovertebral joints owned by the spine) yields to that pack's own row. A
+// row that two packs hold is listed once: the first one's, and as a core row when it is one in either (a muscle's
+// origin, which the pack of the bone calls a detail of the bone).
+export function joinPacks( packs ) {
+  const held = new Set( packs.flatMap( ( pack ) => pack.entities ).filter( ( e ) => e.external !== true ).map( ( e ) => e.id ) );
+  const entities = new Map(), relations = new Map();
+  for ( const e of packs.flatMap( ( pack ) => pack.entities ) ) if ( ! ( e.external === true && held.has( e.id ) ) && ! entities.has( e.id ) ) entities.set( e.id, e );
+  for ( const r of packs.flatMap( ( pack ) => pack.relations ) ) {
+    const known = relations.get( r.id );
+    if ( ! known ) relations.set( r.id, r );
+    else if ( r.depth === 'core' && known.depth !== 'core' ) relations.set( r.id, { ...known, depth: 'core' } );
+  }
+  return { entities: { entities: [ ...entities.values() ] }, relations: { relations: [ ...relations.values() ] } };
 }
 
-// Brief 64: a region made of other regions has its members' relations together. An entity one pack
-// names as another pack's (external: true, the ribcage's costovertebral joints owned by the spine)
-// yields to that pack's own row; rows are listed once. Its card content is always its own (joined).
-async function loadJoinedRelations( section, packs, { content, parts } ) {
-  const rows = { entities: [], relations: [] };
-  let first = null;
-  for ( const member of section.members ) {
-    const entry = packs?.packs?.find( ( pack ) => pack.id === member.id );
-    if ( ! entry?.url ) continue;
+// packs.json lists the packs; a section whose id is listed has relations. Null when it has none (or a file is
+// missing): the page then works as before.
+// The rows of a card are the same whatever the view shows (2026-12-22). A muscle's nerve is said by the nerves' pack:
+// while the nerves were off, the muscle's card left the row out and called the heading "coming later". So the packs
+// of the view's regions are read whatever layers of them are on, and content/relations_across.json for the few rows
+// that packs of other regions have (tools/relations/across.mjs: the muscle's origin on the sacrum). What a row leads
+// to opens with its layer or its region (js/feat_relations.js reach).
+// Brief 64: a region made of other regions has its members' relations together.
+// near: the ids of the packs of the view's regions, every layer of them (js/mix.js membersOf)
+export async function loadRelations( section, { content = null, parts = [], near = [] } = {} ) {
+  const list = await read( section.packsUrl || 'content/packs.json' );
+  const own = section.members ? section.members.map( ( member ) => member.id ) : [ section.id ];
+  const wanted = ( list?.packs || [] ).filter( ( entry ) => entry.url && ( own.includes( entry.id ) || near.includes( entry.id ) ) );
+  if ( ! wanted.some( ( entry ) => own.includes( entry.id ) ) ) return null;
+  const load = async ( entry ) => {
     const pack = await read( entry.url );
-    if ( ! pack?.files?.relations || pack.features?.relations !== true ) continue;
-    const base = entry.url.replace( /[^/]+$/, '' );
-    const [ entities, relations ] = await Promise.all( [ pack.files.entities ? read( base + pack.files.entities ) : null, read( base + pack.files.relations ) ] );
-    first = first || pack;
-    rows.entities.push( ...( entities?.entities || [] ) );
-    rows.relations.push( ...( relations?.relations || [] ) );
-  }
-  const types = await read( section.relationTypesUrl || 'content/relation_types.json' );
+    if ( ! pack?.files?.relations || pack.features?.relations !== true ) return null;
+    const want = ( name ) => pack.files[ name ] ? read( entry.url.replace( /[^/]+$/, '' ) + pack.files[ name ] ) : null;
+    // a section with its own card content has the cards, facts and tips of its own packs already
+    const mine = own.includes( entry.id ), had = mine && !! content;
+    const [ relations, entities, facts, tips ] = await Promise.all( [ want( 'relations' ), want( 'entities' ), had ? null : want( 'facts' ), had ? null : want( 'tips' ) ] );
+    if ( ! relations ) return null;
+    // (the packs of the bones name their own bones and places on their cards alone)
+    const named = new Set( ( entities?.entities || [] ).filter( ( row ) => ! row.card ).map( ( row ) => row.id ) );
+    const cards = ! mine && relations.relations?.some( ( row ) => [ row.a, row.b, ...( row.with || [] ) ].some( ( id ) => ! named.has( id ) ) ) ? await want( 'cards' ) : null;
+    return { ...tables( { relations, entities, facts, tips, cards } ), id: entry.id, pack };
+  };
+  const tables = ( { relations, entities, facts, tips, cards } ) => ( { relations: relations?.relations || [], entities: entities?.entities || [], facts: facts?.facts || [], tips: tips?.parts, cards: cards?.cards || [] } );
+  const [ types, sources, across, ...packs ] = await Promise.all( [ read( section.relationTypesUrl || 'content/relation_types.json' ), content ? null : read( 'content/sources.json' ),
+    near.length ? read( 'content/relations_across.json' ) : null, ...wanted.map( load ) ] );
+  const loaded = packs.filter( Boolean );
+  const first = own.map( ( id ) => loaded.find( ( row ) => row.id === id ) ).find( Boolean );
   if ( ! first || ! types ) return null;
-  const own = new Set( rows.entities.filter( ( e ) => e.external !== true ).map( ( e ) => e.id ) );
-  const seen = new Set();
-  const entities = { entities: rows.entities.filter( ( e ) => ! ( e.external === true && own.has( e.id ) ) && ! seen.has( e.id ) && seen.add( e.id ) ) };
-  const rseen = new Set();
-  const relations = { relations: rows.relations.filter( ( r ) => ! rseen.has( r.id ) && rseen.add( r.id ) ) };
-  const index = new RelationIndex( { types, entities, relations, cards: content?.cards, facts: content?.facts || new Map(),
-    tips: content?.tips || {}, parts, packId: section.id } );
-  index.sources = content?.sources || new Map();
-  index.pack = { ...first, id: section.id, section: section.id, label: section.label };
+  if ( across ) loaded.push( tables( { relations: across, entities: across, facts: across, tips: across.tips } ) );
+  // (what the view itself holds counts before what another pack says of the same thing)
+  const cards = new Map( content?.cards || [] ), facts = new Map( content?.facts || [] );
+  for ( const card of loaded.flatMap( ( row ) => row.cards ) ) if ( ! cards.has( card.id ) ) cards.set( card.id, card );
+  for ( const fact of loaded.flatMap( ( row ) => row.facts ) ) if ( ! facts.has( fact.id ) ) facts.set( fact.id, fact );
+  const index = new RelationIndex( { types, cards, facts, parts, packId: section.id, ...joinPacks( loaded ), tips: [ content?.tips, ...loaded.map( ( row ) => row.tips ) ] } );
+  index.sources = content?.sources || indexById( sources?.sources );
+  index.pack = section.members ? { ...first.pack, id: section.id, section: section.id, label: section.label } : first.pack;
   return index;
 }

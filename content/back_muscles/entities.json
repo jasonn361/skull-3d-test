@@ -240,6 +240,1952 @@
     "muscle.interspinales",
     "muscle.intertransversarii"
    ]
+  },
+  {
+   "id": "occipital_bone.external_occipital_protuberance",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "ụ chẩm ngoài",
+    "en": "external occipital protuberance"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chẩm",
+    "en": "occipital bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.superior_nuchal_line",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "đường gáy trên",
+    "en": "superior nuchal line"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c7",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ VII",
+    "en": "spinous process of C7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ VII",
+    "en": "C7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực",
+    "en": "spinous process of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VIII",
+    "en": "T8 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_10",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn X",
+    "en": "tenth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_11",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XI",
+    "en": "eleventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_12",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XII",
+    "en": "twelfth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "scapula.medial_border",
+   "layer": "bone",
+   "external": true,
+   "part": "scapula",
+   "names": {
+    "vi": "bờ trong",
+    "en": "medial border"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "scapula",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương vai",
+    "en": "scapula"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "mỏm ngang đốt trục",
+    "en": "transverse process of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt trục",
+    "en": "axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c4",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ",
+    "en": "transverse process of a cervical vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ IV",
+    "en": "C4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn II",
+    "en": "second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn III",
+    "en": "third rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IV",
+    "en": "fourth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn V",
+    "en": "fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_l3",
+   "names": {
+    "vi": "mỏm gai đốt sống thắt lưng",
+    "en": "spinous process of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng III",
+    "en": "L3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IX",
+    "en": "ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.mastoid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "mỏm chũm",
+    "en": "mastoid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thái dương",
+    "en": "temporal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "mỏm ngang đốt đội",
+    "en": "transverse process of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt đội",
+    "en": "atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.iliac_crest",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "mào chậu",
+    "en": "iliac crest"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chậu",
+    "en": "hip bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cùng",
+    "en": "sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "góc sườn VI",
+    "en": "angle of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VI",
+    "en": "sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_9",
+   "names": {
+    "vi": "góc sườn IX",
+    "en": "angle of the ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực",
+    "en": "transverse process of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "mỏm gai đốt trục",
+    "en": "spinous process of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c7",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ VII",
+    "en": "transverse process of C7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.posterior_superior_iliac_spine",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "gai chậu sau trên",
+    "en": "posterior superior iliac spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.lamina",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực",
+    "en": "lamina of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_l3",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng",
+    "en": "transverse process of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.c7_t12",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ VII đến đốt sống ngực XII",
+    "en": "spinous processes of C7 to T12"
+   },
+   "members": [
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process",
+    "vertebra_t4.spinous_process",
+    "vertebra_t5.spinous_process",
+    "vertebra_t6.spinous_process",
+    "vertebra_t7.spinous_process",
+    "vertebra_t8.spinous_process",
+    "vertebra_t9.spinous_process",
+    "vertebra_t10.spinous_process",
+    "vertebra_t11.spinous_process",
+    "vertebra_t12.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.t6_t12",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực VI đến XII",
+    "en": "spinous processes of T6 to T12"
+   },
+   "members": [
+    "vertebra_t6.spinous_process",
+    "vertebra_t7.spinous_process",
+    "vertebra_t8.spinous_process",
+    "vertebra_t9.spinous_process",
+    "vertebra_t10.spinous_process",
+    "vertebra_t11.spinous_process",
+    "vertebra_t12.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.9_12",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn IX đến XII",
+    "en": "ribs 9 to 12"
+   },
+   "members": [
+    "rib_9",
+    "rib_10",
+    "rib_11",
+    "rib_12"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.t2_t5",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực II đến V",
+    "en": "spinous processes of T2 to T5"
+   },
+   "members": [
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process",
+    "vertebra_t4.spinous_process",
+    "vertebra_t5.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c1_c4",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ I đến IV",
+    "en": "transverse processes of C1 to C4"
+   },
+   "members": [
+    "atlas.transverse_process",
+    "axis.transverse_process",
+    "vertebra_c3.transverse_process",
+    "vertebra_c4.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.c7_t3",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ VII đến đốt sống ngực III",
+    "en": "spinous processes of C7 to T3"
+   },
+   "members": [
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.t11_l2",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực XI đến đốt sống thắt lưng II",
+    "en": "spinous processes of T11 to L2"
+   },
+   "members": [
+    "vertebra_t11.spinous_process",
+    "vertebra_t12.spinous_process",
+    "vertebra_l1.spinous_process",
+    "vertebra_l2.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.intercostal_nerve.9_11",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn IX đến XI",
+    "en": "intercostal nerves 9 to 11"
+   },
+   "members": [
+    "nerve.intercostal_9",
+    "nerve.intercostal_10",
+    "nerve.intercostal_11"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.t3_t6",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực III đến VI",
+    "en": "spinous processes of T3 to T6"
+   },
+   "members": [
+    "vertebra_t3.spinous_process",
+    "vertebra_t4.spinous_process",
+    "vertebra_t5.spinous_process",
+    "vertebra_t6.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c1_c3",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ I đến III",
+    "en": "transverse processes of C1 to C3"
+   },
+   "members": [
+    "atlas.transverse_process",
+    "axis.transverse_process",
+    "vertebra_c3.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib_angle.1_12",
+   "layer": "bone",
+   "names": {
+    "vi": "góc sườn I đến XII",
+    "en": "angles of ribs 1 to 12"
+   },
+   "members": [
+    "rib_1",
+    "rib_2",
+    "rib_3.angle",
+    "rib_4.angle",
+    "rib_5.angle",
+    "rib_6.angle",
+    "rib_7.angle",
+    "rib_8.angle",
+    "rib_9.angle",
+    "rib_10",
+    "rib_11",
+    "rib_12"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c4_c7",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ IV đến VII",
+    "en": "transverse processes of C4 to C7"
+   },
+   "members": [
+    "vertebra_c4.transverse_process",
+    "vertebra_c5.transverse_process",
+    "vertebra_c6.transverse_process",
+    "vertebra_c7.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.t1_t5",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực I đến V",
+    "en": "transverse processes of T1 to T5"
+   },
+   "members": [
+    "vertebra_t1.transverse_process",
+    "vertebra_t2.transverse_process",
+    "vertebra_t3.transverse_process",
+    "vertebra_t4.transverse_process",
+    "vertebra_t5.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.t1_t12",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực I đến XII",
+    "en": "transverse processes of T1 to T12"
+   },
+   "members": [
+    "vertebra_t1.transverse_process",
+    "vertebra_t2.transverse_process",
+    "vertebra_t3.transverse_process",
+    "vertebra_t4.transverse_process",
+    "vertebra_t5.transverse_process",
+    "vertebra_t6.transverse_process",
+    "vertebra_t7.transverse_process",
+    "vertebra_t8.transverse_process",
+    "vertebra_t9.transverse_process",
+    "vertebra_t10.transverse_process",
+    "vertebra_t11.transverse_process",
+    "vertebra_t12.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c2_c6",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ II đến VI",
+    "en": "transverse processes of C2 to C6"
+   },
+   "members": [
+    "axis.transverse_process",
+    "vertebra_c3.transverse_process",
+    "vertebra_c4.transverse_process",
+    "vertebra_c5.transverse_process",
+    "vertebra_c6.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.7_12",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn VII đến XII",
+    "en": "ribs 7 to 12"
+   },
+   "members": [
+    "rib_7",
+    "rib_8",
+    "rib_9",
+    "rib_10",
+    "rib_11",
+    "rib_12"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.c2_c4",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ II đến IV",
+    "en": "spinous processes of C2 to C4"
+   },
+   "members": [
+    "axis.spinous_process",
+    "vertebra_c3.spinous_process",
+    "vertebra_c4.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.t2_t8",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực II đến VIII",
+    "en": "spinous processes of T2 to T8"
+   },
+   "members": [
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process",
+    "vertebra_t4.spinous_process",
+    "vertebra_t5.spinous_process",
+    "vertebra_t6.spinous_process",
+    "vertebra_t7.spinous_process",
+    "vertebra_t8.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c4_t10",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ IV đến đốt sống ngực X",
+    "en": "transverse processes of C4 to T10"
+   },
+   "members": [
+    "vertebra_c4.transverse_process",
+    "vertebra_c5.transverse_process",
+    "vertebra_c6.transverse_process",
+    "vertebra_c7.transverse_process",
+    "vertebra_t1.transverse_process",
+    "vertebra_t2.transverse_process",
+    "vertebra_t3.transverse_process",
+    "vertebra_t4.transverse_process",
+    "vertebra_t5.transverse_process",
+    "vertebra_t6.transverse_process",
+    "vertebra_t7.transverse_process",
+    "vertebra_t8.transverse_process",
+    "vertebra_t9.transverse_process",
+    "vertebra_t10.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.c2_t4",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ II đến đốt sống ngực IV",
+    "en": "spinous processes of C2 to T4"
+   },
+   "members": [
+    "axis.spinous_process",
+    "vertebra_c3.spinous_process",
+    "vertebra_c4.spinous_process",
+    "vertebra_c5.spinous_process",
+    "vertebra_c6.spinous_process",
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process",
+    "vertebra_t4.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.mammillary_process.l1_l5",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm núm vú đốt sống thắt lưng I đến V",
+    "en": "mammillary processes of L1 to L5"
+   },
+   "members": [
+    "vertebra_l1.mammillary_process",
+    "vertebra_l2.mammillary_process",
+    "vertebra_l3.mammillary_process",
+    "vertebra_l4.mammillary_process",
+    "vertebra_l5.mammillary_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.articular_process.c4_c7",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm khớp đốt sống cổ IV đến VII",
+    "en": "articular processes of C4 to C7"
+   },
+   "members": [
+    "vertebra_c4",
+    "vertebra_c5",
+    "vertebra_c6",
+    "vertebra_c7"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.c2_l5",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ II đến đốt sống thắt lưng V",
+    "en": "spinous processes of C2 to L5"
+   },
+   "members": [
+    "axis.spinous_process",
+    "vertebra_c3.spinous_process",
+    "vertebra_c4.spinous_process",
+    "vertebra_c5.spinous_process",
+    "vertebra_c6.spinous_process",
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process",
+    "vertebra_t4.spinous_process",
+    "vertebra_t5.spinous_process",
+    "vertebra_t6.spinous_process",
+    "vertebra_t7.spinous_process",
+    "vertebra_t8.spinous_process",
+    "vertebra_t9.spinous_process",
+    "vertebra_t10.spinous_process",
+    "vertebra_t11.spinous_process",
+    "vertebra_t12.spinous_process",
+    "vertebra_l1.spinous_process",
+    "vertebra_l2.spinous_process",
+    "vertebra_l3.spinous_process",
+    "vertebra_l4.spinous_process",
+    "vertebra_l5.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.t2_t12",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực II đến XII",
+    "en": "transverse processes of T2 to T12"
+   },
+   "members": [
+    "vertebra_t2.transverse_process",
+    "vertebra_t3.transverse_process",
+    "vertebra_t4.transverse_process",
+    "vertebra_t5.transverse_process",
+    "vertebra_t6.transverse_process",
+    "vertebra_t7.transverse_process",
+    "vertebra_t8.transverse_process",
+    "vertebra_t9.transverse_process",
+    "vertebra_t10.transverse_process",
+    "vertebra_t11.transverse_process",
+    "vertebra_t12.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.lamina.t1_t11",
+   "layer": "bone",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực I đến XI",
+    "en": "laminae of T1 to T11"
+   },
+   "members": [
+    "vertebra_t1.lamina",
+    "vertebra_t2.lamina",
+    "vertebra_t3.lamina",
+    "vertebra_t4.lamina",
+    "vertebra_t5.lamina",
+    "vertebra_t6.lamina",
+    "vertebra_t7.lamina",
+    "vertebra_t8.lamina",
+    "vertebra_t9.lamina",
+    "vertebra_t10.lamina",
+    "vertebra_t11.lamina"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.t1_t11",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực I đến XI",
+    "en": "spinous processes of T1 to T11"
+   },
+   "members": [
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process",
+    "vertebra_t4.spinous_process",
+    "vertebra_t5.spinous_process",
+    "vertebra_t6.spinous_process",
+    "vertebra_t7.spinous_process",
+    "vertebra_t8.spinous_process",
+    "vertebra_t9.spinous_process",
+    "vertebra_t10.spinous_process",
+    "vertebra_t11.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.c3_t2",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ III đến đốt sống ngực II",
+    "en": "spinous processes of C3 to T2"
+   },
+   "members": [
+    "vertebra_c3.spinous_process",
+    "vertebra_c4.spinous_process",
+    "vertebra_c5.spinous_process",
+    "vertebra_c6.spinous_process",
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.l2_l5",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống thắt lưng II đến V",
+    "en": "spinous processes of L2 to L5"
+   },
+   "members": [
+    "vertebra_l2.spinous_process",
+    "vertebra_l3.spinous_process",
+    "vertebra_l4.spinous_process",
+    "vertebra_l5.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.c2_t1",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ II đến đốt sống ngực I",
+    "en": "spinous processes of C2 to T1"
+   },
+   "members": [
+    "axis.spinous_process",
+    "vertebra_c3.spinous_process",
+    "vertebra_c4.spinous_process",
+    "vertebra_c5.spinous_process",
+    "vertebra_c6.spinous_process",
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.l1_l4",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống thắt lưng I đến IV",
+    "en": "spinous processes of L1 to L4"
+   },
+   "members": [
+    "vertebra_l1.spinous_process",
+    "vertebra_l2.spinous_process",
+    "vertebra_l3.spinous_process",
+    "vertebra_l4.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.l2_l5",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng II đến V",
+    "en": "transverse processes of L2 to L5"
+   },
+   "members": [
+    "vertebra_l2.transverse_process",
+    "vertebra_l3.transverse_process",
+    "vertebra_l4.transverse_process",
+    "vertebra_l5.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.l1_l4",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng I đến IV",
+    "en": "transverse processes of L1 to L4"
+   },
+   "members": [
+    "vertebra_l1.transverse_process",
+    "vertebra_l2.transverse_process",
+    "vertebra_l3.transverse_process",
+    "vertebra_l4.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.posterior_rami",
+   "layer": "nerve",
+   "names": {
+    "vi": "nhánh sau các thần kinh sống",
+    "en": "posterior rami of the spinal nerves"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.nuchal",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "dây chằng gáy",
+    "en": "nuchal ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t1",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực I",
+    "en": "spinous process of the T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t2",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực II",
+    "en": "spinous process of the T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t3",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực III",
+    "en": "spinous process of the T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t4.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t4",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực IV",
+    "en": "spinous process of the T4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t5",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực V",
+    "en": "spinous process of the T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực VI",
+    "en": "spinous process of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t7.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t7",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực VII",
+    "en": "spinous process of the T7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t9.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t9",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực IX",
+    "en": "spinous process of the T9 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t10.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t10",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực X",
+    "en": "spinous process of the T10 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t11.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t11",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực XI",
+    "en": "spinous process of the T11 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t12.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t12",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực XII",
+    "en": "spinous process of the T12 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực I",
+    "en": "T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực II",
+    "en": "T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực III",
+    "en": "T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực IV",
+    "en": "T4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực V",
+    "en": "T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VI",
+    "en": "T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VII",
+    "en": "T7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t9",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực IX",
+    "en": "T9 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t10",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực X",
+    "en": "T10 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t11",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực XI",
+    "en": "T11 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t12",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực XII",
+    "en": "T12 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.accessory",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh phụ",
+    "en": "accessory nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.thoracodorsal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh ngực – lưng",
+    "en": "thoracodorsal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.dorsal_scapular",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh lưng vai",
+    "en": "dorsal scapular nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c3.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_c3",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ III",
+    "en": "transverse process of the C3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ III",
+    "en": "C3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn",
+    "en": "intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_l1",
+   "names": {
+    "vi": "mỏm gai đốt sống thắt lưng I",
+    "en": "spinous process of the L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_l2",
+   "names": {
+    "vi": "mỏm gai đốt sống thắt lưng II",
+    "en": "spinous process of the L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng I",
+    "en": "L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng II",
+    "en": "L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_9",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn IX",
+    "en": "ninth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_10",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn X",
+    "en": "tenth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_11",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn XI",
+    "en": "eleventh intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.subcostal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh dưới sườn",
+    "en": "subcostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn I",
+    "en": "first rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_3.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_3",
+   "names": {
+    "vi": "góc sườn III",
+    "en": "angle of the third rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_4.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_4",
+   "names": {
+    "vi": "góc sườn IV",
+    "en": "angle of the fourth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_5",
+   "names": {
+    "vi": "góc sườn V",
+    "en": "angle of the fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_7",
+   "names": {
+    "vi": "góc sườn VII",
+    "en": "angle of the seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_8",
+   "names": {
+    "vi": "góc sườn VIII",
+    "en": "angle of the eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VII",
+    "en": "seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VIII",
+    "en": "eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c5.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_c5",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ V",
+    "en": "transverse process of the C5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c6.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_c6",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ VI",
+    "en": "transverse process of the C6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ V",
+    "en": "C5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ VI",
+    "en": "C6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t1",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực I",
+    "en": "transverse process of the T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t2",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực II",
+    "en": "transverse process of the T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t3",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực III",
+    "en": "transverse process of the T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t4.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t4",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực IV",
+    "en": "transverse process of the T4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t5",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực V",
+    "en": "transverse process of the T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực VI",
+    "en": "transverse process of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t7.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t7",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực VII",
+    "en": "transverse process of the T7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t9.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t9",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực IX",
+    "en": "transverse process of the T9 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t10.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t10",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực X",
+    "en": "transverse process of the T10 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t11.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t11",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực XI",
+    "en": "transverse process of the T11 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t12.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t12",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực XII",
+    "en": "transverse process of the T12 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c3.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_c3",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ III",
+    "en": "spinous process of the C3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c4",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ",
+    "en": "spinous process of a cervical vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c5.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_c5",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ V",
+    "en": "spinous process of the C5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c6.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_c6",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ VI",
+    "en": "spinous process of the C6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1.mammillary_process",
+   "layer": "bone",
+   "part": "vertebra_l1",
+   "names": {
+    "vi": "mỏm núm vú đốt sống thắt lưng I",
+    "en": "mammillary process of the L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2.mammillary_process",
+   "layer": "bone",
+   "part": "vertebra_l2",
+   "names": {
+    "vi": "mỏm núm vú đốt sống thắt lưng II",
+    "en": "mammillary process of the L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.mammillary_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_l3",
+   "names": {
+    "vi": "mỏm núm vú",
+    "en": "mammillary process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l4.mammillary_process",
+   "layer": "bone",
+   "part": "vertebra_l4",
+   "names": {
+    "vi": "mỏm núm vú đốt sống thắt lưng IV",
+    "en": "mammillary process of the L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l5.mammillary_process",
+   "layer": "bone",
+   "part": "vertebra_l5",
+   "names": {
+    "vi": "mỏm núm vú đốt sống thắt lưng V",
+    "en": "mammillary process of the L5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng IV",
+    "en": "L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng V",
+    "en": "L5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l4.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_l4",
+   "names": {
+    "vi": "mỏm gai đốt sống thắt lưng IV",
+    "en": "spinous process of the L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l5.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_l5",
+   "names": {
+    "vi": "mỏm gai đốt sống thắt lưng V",
+    "en": "spinous process of the L5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1.lamina",
+   "layer": "bone",
+   "part": "vertebra_t1",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực I",
+    "en": "lamina of the T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2.lamina",
+   "layer": "bone",
+   "part": "vertebra_t2",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực II",
+    "en": "lamina of the T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3.lamina",
+   "layer": "bone",
+   "part": "vertebra_t3",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực III",
+    "en": "lamina of the T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t4.lamina",
+   "layer": "bone",
+   "part": "vertebra_t4",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực IV",
+    "en": "lamina of the T4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5.lamina",
+   "layer": "bone",
+   "part": "vertebra_t5",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực V",
+    "en": "lamina of the T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.lamina",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực VI",
+    "en": "lamina of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t7.lamina",
+   "layer": "bone",
+   "part": "vertebra_t7",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực VII",
+    "en": "lamina of the T7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t9.lamina",
+   "layer": "bone",
+   "part": "vertebra_t9",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực IX",
+    "en": "lamina of the T9 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t10.lamina",
+   "layer": "bone",
+   "part": "vertebra_t10",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực X",
+    "en": "lamina of the T10 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t11.lamina",
+   "layer": "bone",
+   "part": "vertebra_t11",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực XI",
+    "en": "lamina of the T11 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_l2",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng II",
+    "en": "transverse process of the L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l4.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_l4",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng IV",
+    "en": "transverse process of the L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l5.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_l5",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng V",
+    "en": "transverse process of the L5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_l1",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng I",
+    "en": "transverse process of the L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.anterior_rami",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "nhánh trước các thần kinh sống",
+    "en": "anterior rami of the spinal nerves"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c2_t1",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ II đến đốt sống ngực I",
+    "en": "transverse processes of C2 to T1"
+   },
+   "members": [
+    "axis.transverse_process",
+    "vertebra_c3.transverse_process",
+    "vertebra_c4.transverse_process",
+    "vertebra_c5.transverse_process",
+    "vertebra_c6.transverse_process",
+    "vertebra_c7.transverse_process",
+    "vertebra_t1.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c1_c7",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ I đến VII",
+    "en": "transverse processes of C1 to C7"
+   },
+   "members": [
+    "atlas.transverse_process",
+    "axis.transverse_process",
+    "vertebra_c3.transverse_process",
+    "vertebra_c4.transverse_process",
+    "vertebra_c5.transverse_process",
+    "vertebra_c6.transverse_process",
+    "vertebra_c7.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.c6_t2",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ VI đến đốt sống ngực II",
+    "en": "spinous processes of C6 to T2"
+   },
+   "members": [
+    "vertebra_c6.spinous_process",
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.1_4",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn I đến IV",
+    "en": "ribs 1 to 4"
+   },
+   "members": [
+    "rib_1",
+    "rib_2",
+    "rib_3",
+    "rib_4"
+   ],
+   "vi_status": "checked"
   }
  ]
 }

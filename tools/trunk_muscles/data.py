@@ -136,7 +136,7 @@ NAMES = {
     'linea_alba': ('đường trắng', [], 'linea alba', False, 'aponeurosis'),                          # LC2
     'quadratus_lumborum': ('cơ vuông thắt lưng', [], 'quadratus lumborum', True, 'muscle'),
     'levator_ani': ('cơ nâng hậu môn', [], 'levator ani', True, 'muscle'),
-    'coccygeus': ('cơ cụt', ['cơ ngồi cụt'], 'coccygeus', True, 'muscle'),
+    'coccygeus': ('cơ ngồi cụt', ['cơ cụt'], 'coccygeus', True, 'muscle'),
     'external_anal_sphincter': ('cơ thắt ngoài hậu môn', [], 'external anal sphincter', False, 'muscle'),
     # added 2026-12-18 (not in Z-Anatomy; built, see supplement.py). Names: Y Hà Nội "Các cơ và mạc của cổ và thân"
     # (testyhoc.vn, YHN), dieutri.vn "Giải phẫu cơ thân mình" (DT), YouMed "Tầng sinh môn" (YM), Vinmec "Tầng sinh
@@ -144,11 +144,11 @@ NAMES = {
     'subcostales': ('các cơ dưới sườn', [], 'subcostales', True, 'muscle'),                              # YHN + DT
     'rectus_sheath': ('bao cơ thẳng bụng', [], 'rectus sheath', True, 'aponeurosis'),                    # YHN + vi.wikipedia
     'cremaster': ('cơ bìu', ['cơ treo bìu'], 'cremaster', True, 'muscle'),                                 # VM + TA ("lớp cơ bìu"); TA "cơ treo bìu"
-    'bulbospongiosus': ('cơ hành xốp', ['cơ hành hang'], 'bulbospongiosus', True, 'muscle'),               # YM (2 pages); VM "cơ hành hang"
+    'bulbospongiosus': ('cơ hành hang', ['cơ hành xốp'], 'bulbospongiosus', True, 'muscle'),               # YM (2 pages); VM "cơ hành hang"
     'ischiocavernosus': ('cơ ngồi hang', [], 'ischiocavernosus', True, 'muscle'),                          # YM + VM
     'superficial_transverse_perineal': ('cơ ngang đáy chậu nông', ['cơ ngang nông'], 'superficial transverse perineal muscle', True, 'muscle'),  # YM; VM "cơ ngang nông"
     'deep_transverse_perineal': ('cơ ngang đáy chậu sâu', ['cơ ngang sâu'], 'deep transverse perineal muscle', True, 'muscle'),            # YM; VM "cơ ngang sâu"
-    'external_urethral_sphincter': ('cơ thắt niệu đạo', [], 'external urethral sphincter', True, 'muscle'),  # YM + VM
+    'external_urethral_sphincter': ('cơ thắt ngoài niệu đạo', ['cơ thắt niệu đạo'], 'external urethral sphincter', True, 'muscle'),  # VTT p. 337
 }
 # the parts each muscle model holds (Z-Anatomy pieces = TA subdivisions), shown as the muscle's own parts.
 # VI: 'phần ngực/cổ/đầu' (not 'cơ dài cổ', which in VI is the longus colli)
@@ -167,6 +167,9 @@ SUBPARTS = {
 S_TMA1, S_TMA2, S_TMA3 = 'tma-back-superficial', 'tma-back-intermediate', 'tma-back-intrinsic'
 S_TMAT, S_TMAD, S_TMAP = 'tma-thoracic-cage-muscles', 'tma-diaphragm', 'tma-pelvic-floor'
 S_DUKE, S_OS = 'duke-abdominal-wall', 'openstax-ap2e-axial-muscles'
+# the Võ Trường Toản lecture and Y Hà Nội's lesson on the muscles of the neck and trunk: where an end follows the book
+# (tools/relations/vtt_ends.py has the pages)
+S_VTT, S_YHN = 'vtt-bai-giang-giai-phau-2026', 'tyh-co-mac-co-than'
 
 # id -> [(relation, [bone targets], vi, en, [sources])]
 F = {
@@ -187,33 +190,34 @@ F = {
          'Origin: spinous processes of the lower thoracic vertebrae, thoracolumbar fascia, iliac crest and the lowest ribs.', [S_TMA1, 'wp-latissimus-dorsi']),
         ('insertion', ['humerus.intertubercular_sulcus'], 'Bám tận: đáy rãnh gian củ xương cánh tay.', 'Insertion: floor of the intertubercular sulcus of the humerus.', [S_TMA1, 'wp-latissimus-dorsi']),
         ('action', [], 'Duỗi, khép và xoay trong cánh tay.', 'Extends, adducts and medially rotates the arm.', [S_TMA1, 'wp-latissimus-dorsi']),
-        ('nerve', [], 'Thần kinh ngực lưng.', 'Thoracodorsal nerve.', [S_TMA1, 'wp-latissimus-dorsi']),
+        ('nerve', [], 'Thần kinh ngực – lưng.', 'Thoracodorsal nerve.', [S_TMA1, 'wp-latissimus-dorsi']),
     ],
     'rhomboid_major': [
         ('origin', ['vertebra_t2.spinous_process', 'vertebra_t3.spinous_process', 'vertebra_t4.spinous_process', 'vertebra_t5.spinous_process'],
          'Nguyên ủy: mỏm gai đốt sống ngực II đến V.', 'Origin: spinous processes of T2 to T5.', [S_TMA1, 'wp-rhomboid-major-muscle']),
         ('insertion', ['scapula.medial_border'], 'Bám tận: bờ trong xương vai, từ ngang gai vai xuống góc dưới.', 'Insertion: medial border of the scapula, from the level of the spine down to the inferior angle.', [S_TMA1, 'wp-rhomboid-major-muscle']),
         ('action', [], 'Kéo xương vai vào trong (về phía cột sống) và xoay xương vai.', 'Retracts the scapula and rotates it.', [S_TMA1, 'wp-rhomboid-major-muscle']),
-        ('nerve', [], 'Thần kinh vai sau.', 'Dorsal scapular nerve.', [S_TMA1, 'wp-rhomboid-major-muscle']),
+        ('nerve', [], 'Thần kinh lưng vai.', 'Dorsal scapular nerve.', [S_TMA1, 'wp-rhomboid-major-muscle']),
     ],
     'rhomboid_minor': [
         ('origin', ['vertebra_c7.spinous_process', 'vertebra_t1.spinous_process'], 'Nguyên ủy: mỏm gai đốt sống cổ VII và đốt sống ngực I.', 'Origin: spinous processes of C7 and T1.', [S_TMA1, 'wp-rhomboid-minor-muscle']),
         ('insertion', ['scapula.medial_border'], 'Bám tận: bờ trong xương vai, ngang mức gai vai.', 'Insertion: medial border of the scapula at the level of its spine.', [S_TMA1, 'wp-rhomboid-minor-muscle']),
         ('action', [], 'Kéo xương vai vào trong (về phía cột sống) và xoay xương vai.', 'Retracts the scapula and rotates it.', [S_TMA1, 'wp-rhomboid-minor-muscle']),
-        ('nerve', [], 'Thần kinh vai sau.', 'Dorsal scapular nerve.', [S_TMA1, 'wp-rhomboid-minor-muscle']),
+        ('nerve', [], 'Thần kinh lưng vai.', 'Dorsal scapular nerve.', [S_TMA1, 'wp-rhomboid-minor-muscle']),
     ],
     'levator_scapulae': [
         ('origin', ['atlas.transverse_process', 'axis.transverse_process', 'vertebra_c3.transverse_process', 'vertebra_c4.transverse_process'],
          'Nguyên ủy: mỏm ngang đốt sống cổ I đến IV.', 'Origin: transverse processes of C1 to C4.', [S_TMA1, 'wp-levator-scapulae-muscle']),
         ('insertion', ['scapula.medial_border', 'scapula.superior_angle'], 'Bám tận: phần trên bờ trong xương vai.', 'Insertion: upper part of the medial border of the scapula.', [S_TMA1, 'wp-levator-scapulae-muscle']),
         ('action', [], 'Nâng xương vai.', 'Elevates the scapula.', [S_TMA1, 'wp-levator-scapulae-muscle']),
-        ('nerve', [], 'Thần kinh vai sau.', 'Dorsal scapular nerve.', [S_TMA1, 'wp-levator-scapulae-muscle']),
+        ('nerve', [], 'Thần kinh lưng vai.', 'Dorsal scapular nerve.', [S_TMA1, 'wp-levator-scapulae-muscle']),
     ],
     'serratus_posterior_superior': [
-        ('origin', ['vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process', 'vertebra_t3.spinous_process'],
-         'Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.', 'Origin: ligamentum nuchae and the spinous processes of C7 to T3.', [S_TMA2, 'wp-serratus-posterior-superior']),
-        ('insertion', ['rib_2_r', 'rib_3_r', 'rib_4_r', 'rib_5_r'], 'Bám tận: xương sườn II đến V.', 'Insertion: ribs 2 to 5.', [S_TMA2, 'wp-serratus-posterior-superior']),
-        ('action', [], 'Nâng các xương sườn II đến V.', 'Elevates ribs 2 to 5.', [S_TMA2, 'wp-serratus-posterior-superior']),
+        # (the book, p. 69, and Y Hà Nội: from C6 to T2 to the first four ribs; other texts: C7 to T3, ribs 2 to 5)
+        ('origin', ['vertebra_c6.spinous_process', 'vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process'],
+         'Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.', 'Origin: ligamentum nuchae and the spinous processes of C6 to T2.', [S_VTT, S_YHN]),
+        ('insertion', ['rib_1_r', 'rib_2_r', 'rib_3_r', 'rib_4_r'], 'Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.', 'Insertion: the upper borders and outer surfaces of ribs 1 to 4.', [S_VTT, S_YHN]),
+        ('action', [], 'Nâng các xương sườn trên.', 'Elevates the upper ribs.', [S_VTT, S_TMA2, 'wp-serratus-posterior-superior']),
         ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMA2, 'wp-serratus-posterior-superior']),
     ],
     'serratus_posterior_inferior': [
@@ -333,8 +337,9 @@ F = {
         ('nerve', [], 'Thần kinh hoành.', 'Phrenic nerve.', [S_TMAD, 'wp-diaphragm']),
     ],
     'rectus_abdominis': [
-        ('origin', ['hip_bone.pubic_crest', 'joint.pubic_symphysis'], 'Nguyên ủy: mào mu và khớp mu.', 'Origin: pubic crest and pubic symphysis.', [S_DUKE, 'wp-rectus-abdominis']),
-        ('insertion', ['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'], 'Bám tận: mỏm mũi kiếm và sụn sườn V đến VII.', 'Insertion: xiphoid process and costal cartilages 5 to 7.', [S_DUKE, 'wp-rectus-abdominis']),
+        # (the book, p. 63: it arises above and ends on the pubis; the other texts name the same places the other way round)
+        ('origin', ['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'], 'Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.', 'Origin: front of the xiphoid process and costal cartilages 5 to 7.', [S_VTT, S_DUKE, 'wp-rectus-abdominis']),
+        ('insertion', ['hip_bone.pubic_crest', 'joint.pubic_symphysis'], 'Bám tận: xương mu, ở mào mu và khớp mu.', 'Insertion: pubis, at the pubic crest and pubic symphysis.', [S_VTT, S_DUKE, 'wp-rectus-abdominis']),
         ('action', [], 'Gập thân (gập cột sống thắt lưng).', 'Flexes the trunk (lumbar spine).', [S_DUKE, 'wp-rectus-abdominis', S_OS]),
         ('nerve', [], 'Các thần kinh gian sườn VII đến XI và thần kinh dưới sườn.', 'Intercostal nerves 7 to 11 and the subcostal nerve.', [S_DUKE, 'wp-rectus-abdominis']),
     ],
@@ -387,7 +392,7 @@ F = {
     ],
     'levator_ani': [
         ('origin', ['hip_bone.pubis', 'hip_bone.ischial_spine'], 'Nguyên ủy: mặt sau thân xương mu, cung gân cơ nâng hậu môn (trên mạc cơ bịt trong) và gai ngồi.', 'Origin: back of the body of the pubis, the tendinous arch of levator ani (on the obturator fascia) and the ischial spine.', [S_TMAP, 'wp-levator-ani']),
-        ('insertion', ['coccyx'], 'Bám tận: xương cụt, thể đáy chậu, dây chằng hậu môn cụt và cơ bên đối diện ở đường giữa.', 'Insertion: coccyx, perineal body, anococcygeal ligament and the opposite muscle in the midline.', [S_TMAP, 'wp-levator-ani']),
+        ('insertion', ['coccyx'], 'Bám tận: xương cụt, trung tâm gân đáy chậu (còn gọi là thể đáy chậu), dây chằng hậu môn cụt và cơ bên đối diện ở đường giữa.', 'Insertion: coccyx, perineal body, anococcygeal ligament and the opposite muscle in the midline.', [S_TMAP, 'wp-levator-ani']),
         ('action', [], 'Nâng đỡ các tạng trong chậu hông.', 'Supports the pelvic organs.', [S_TMAP, 'wp-levator-ani']),
         ('nerve', [], 'Thần kinh cơ nâng hậu môn (S4) và nhánh của thần kinh thẹn.', 'Nerve to levator ani (S4) and branches of the pudendal nerve.', [S_TMAP, 'wp-levator-ani']),
     ],
@@ -398,7 +403,7 @@ F = {
         ('nerve', [], 'Nhánh trước các thần kinh cùng IV và V.', 'Anterior rami of S4 and S5.', [S_TMAP, 'wp-coccygeus']),
     ],
     'bulbospongiosus': [
-        ('origin', [], 'Nguyên ủy: thể đáy chậu và đường đan giữa trên hành dương vật.', 'Origin: the perineal body and the midline raphe on the bulb of the penis.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('origin', [], 'Nguyên ủy: trung tâm gân đáy chậu (còn gọi là thể đáy chậu) và đường đan giữa trên hành dương vật.', 'Origin: the perineal body and the midline raphe on the bulb of the penis.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('insertion', [], 'Bám tận: vật xốp (mặt trên) và màng đáy chậu.', 'Insertion: the corpus spongiosum (upper side) and the perineal membrane.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('action', [], 'Ép hành dương vật, tống những giọt nước tiểu và tinh dịch cuối cùng.', 'Compresses the bulb, expelling the last urine and semen.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
@@ -411,14 +416,14 @@ F = {
     ],
     'superficial_transverse_perineal': [
         ('origin', ['hip_bone.ischiopubic_ramus'], 'Nguyên ủy: ngành xương ngồi.', 'Origin: the ischial ramus.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
-        ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
-        ('action', [], 'Giữ vững thể đáy chậu.', 'Stabilises the perineal body.', ['luc-pelvis-muscles', 'elsevier-superficial-transverse-perineal']),
+        ('insertion', [], 'Bám tận: trung tâm gân đáy chậu (còn gọi là thể đáy chậu).', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('action', [], 'Giữ vững trung tâm gân đáy chậu.', 'Stabilises the perineal body.', ['luc-pelvis-muscles', 'elsevier-superficial-transverse-perineal']),
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
     ],
     'deep_transverse_perineal': [
         ('origin', ['hip_bone.ischiopubic_ramus'], 'Nguyên ủy: ngành xương ngồi.', 'Origin: the ischial ramus.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
-        ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
-        ('action', [], 'Giữ vững thể đáy chậu.', 'Supports the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('insertion', [], 'Bám tận: trung tâm gân đáy chậu (còn gọi là thể đáy chậu).', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('action', [], 'Giữ vững trung tâm gân đáy chậu.', 'Supports the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
     ],
     'external_urethral_sphincter': [
@@ -429,7 +434,7 @@ F = {
     ],
     'external_anal_sphincter': [
         ('origin', ['coccyx'], 'Nguyên ủy: đỉnh xương cụt và dây chằng hậu môn cụt.', 'Origin: the tip of the coccyx and the anococcygeal ligament.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter', 'luc-pelvis-muscles']),
-        ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter', 'luc-pelvis-muscles']),
+        ('insertion', [], 'Bám tận: trung tâm gân đáy chậu (còn gọi là thể đáy chậu).', 'Insertion: the perineal body.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter', 'luc-pelvis-muscles']),
         ('course', [], 'Vòng cơ quanh ống hậu môn.', 'A ring of muscle around the anal canal.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),
         ('action', [], 'Đóng ống hậu môn; luôn co nhẹ khi nghỉ.', 'Keeps the anal canal closed; it is slightly contracted at rest.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),
         ('nerve', [], 'Thần kinh hậu môn dưới (nhánh của thần kinh thẹn).', 'Inferior anal nerves (branches of the pudendal nerve).', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),

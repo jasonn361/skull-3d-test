@@ -440,6 +440,9 @@ ENDS_ON = {'palmaris_longus': ['flexor_retinaculum_hand'],
            **{m: ['quadriceps_tendon'] for m in ('rectus_femoris', 'vastus_lateralis', 'vastus_medialis', 'vastus_intermedius')}}
 
 # id: (title, publisher, address[, language]); all read 2026-12-22
+# "Spread apart": the tendon or sheet in which a muscle ends stays on that muscle, and goes where it goes
+GOES_WITH = {'quadriceps_tendon': 'rectus_femoris', 'bicipital_aponeurosis': 'biceps_brachii'}
+
 WIKI = 'https://en.wikipedia.org/wiki/'
 KH = 'https://www.kenhub.com/en/library/anatomy/'
 TMA = 'https://teachmeanatomy.info/upper-limb/'

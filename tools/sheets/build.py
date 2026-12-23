@@ -120,6 +120,7 @@ class Level:
 
     def __init__(self, region, level, marks):
         self.level, self.marks, self.files, self.bones = level, marks, {}, bones(os.path.join(ROOT, 'models', region, f'{region}_{level}.glb'))
+        self.fresh = set()      # the sheets laid in this run: the areas painted on them belong to the last run's triangles (landmarks.py paints them anew)
         for k in LAYERS:
             p = os.path.join(ROOT, 'models', f'{region}_{k}', f'{k}_{level}.glb')
             if os.path.exists(p):
@@ -148,7 +149,7 @@ class Level:
 
     def finer(self, pid, moves):
         """splits the edges that are too long to bend, where points move; the painted areas are carried over"""
-        F = self.home(pid); d = F['parts'][pid]; marks = self.marks[F['kind']]; M = {'v': d['POSITION'].astype(float), 'f': d['indices']}; keys = [k for k in marks.of(pid) if self.level in marks.areas[k]]
+        F = self.home(pid); d = F['parts'][pid]; marks = self.marks[F['kind']]; M = {'v': d['POSITION'].astype(float), 'f': d['indices']}; keys = [k for k in marks.of(pid) if pid not in self.fresh and self.level in marks.areas[k]]
         q, w = split_long({**d, '_was': F['was'][pid], **{k: field_of_mark(M, marks.areas[k][self.level]) for k in keys}}, moves, LONGEST[self.level])
         if not w:
             return False
@@ -306,7 +307,7 @@ def build(limb):
     for lv in LEVELS:
         X = L[lv].files['muscles']
         for pid, q in sheets.items():
-            (V, F), up = finish.build(q, P[lv], lv); made.setdefault(pid, {})[lv] = len(F); X['parts'][pid] = blank(V, F, arm.PALM_CUT if pid == PALM else None); X['was'][pid] = X['parts'][pid]['POSITION'].astype(float); X['new'].add(pid)
+            (V, F), up = finish.build(q, P[lv], lv); made.setdefault(pid, {})[lv] = len(F); X['parts'][pid] = blank(V, F, arm.PALM_CUT if pid == PALM else None); X['was'][pid] = X['parts'][pid]['POSITION'].astype(float); X['new'].add(pid); L[lv].fresh.add(pid)
             print(f'{lv:6} {pid[7:-2]:34} {len(F):6} triangles, closed {trimesh.Trimesh(V, F, process=False).is_watertight}, lifted by up to {max(up) * 1e3:.2f} mm')
             if pid == quadriceps.TENDON:
                 cut_heads(X, lv, q, P[lv], marks['muscles'])

@@ -1,87 +1,217 @@
 {
  "version": 1,
  "pack": "thorax_muscles",
- "about": "muscle -> bone attachments, from the cross-checked facts (tools/trunk_muscles/data.py)",
+ "about": "origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)",
  "relations": [
   {
-   "id": "r.muscle.levatores_costarum.origin.vertebra_c7.transverse_process",
+   "id": "r.muscle.levatores_costarum.origin.set.transverse_process.c7_t11",
    "type": "origin",
    "a": "muscle.levatores_costarum",
-   "b": "vertebra_c7.transverse_process",
+   "b": "set.transverse_process.c7_t11",
    "depth": "core",
    "fact": "f.levatores_costarum.origin"
   },
   {
-   "id": "r.muscle.levatores_costarum.origin.vertebra_t8.transverse_process",
-   "type": "origin",
-   "a": "muscle.levatores_costarum",
-   "b": "vertebra_t8.transverse_process",
-   "depth": "core",
-   "fact": "f.levatores_costarum.origin"
-  },
-  {
-   "id": "r.muscle.levatores_costarum.insertion.rib_7",
+   "id": "r.muscle.levatores_costarum.insertion.set.rib.1_12",
    "type": "insertion",
    "a": "muscle.levatores_costarum",
-   "b": "rib_7",
+   "b": "set.rib.1_12",
+   "text": {
+    "vi": "Bám tận: xương sườn I đến XII.",
+    "en": "Insertion: ribs 1 to 12."
+   },
    "depth": "core",
-   "fact": "f.levatores_costarum.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-levatores-costarum"
+    },
+    {
+     "ref": "wp-levatores-costarum"
+    }
+   ],
+   "more_facts": [
+    "f.levatores_costarum.insertion"
+   ]
   },
   {
-   "id": "r.muscle.levatores_costarum.insertion.rib_12",
-   "type": "insertion",
+   "id": "r.muscle.levatores_costarum.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
    "a": "muscle.levatores_costarum",
-   "b": "rib_12",
+   "b": "nerve.posterior_rami",
    "depth": "core",
-   "fact": "f.levatores_costarum.insertion"
+   "fact": "f.levatores_costarum.nerve"
   },
   {
-   "id": "r.muscle.external_intercostals.origin.rib_5",
+   "id": "r.muscle.external_intercostals.origin.set.rib.1_11",
    "type": "origin",
    "a": "muscle.external_intercostals",
-   "b": "rib_5",
+   "b": "set.rib.1_11",
+   "text": {
+    "vi": "Nguyên ủy: xương sườn I đến XI.",
+    "en": "Origin: ribs 1 to 11."
+   },
    "depth": "core",
-   "fact": "f.external_intercostals.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intercostal-muscles"
+    },
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    }
+   ],
+   "more_facts": [
+    "f.external_intercostals.origin"
+   ]
   },
   {
-   "id": "r.muscle.external_intercostals.insertion.rib_6",
+   "id": "r.muscle.external_intercostals.insertion.set.rib.2_12",
    "type": "insertion",
    "a": "muscle.external_intercostals",
-   "b": "rib_6",
+   "b": "set.rib.2_12",
+   "text": {
+    "vi": "Bám tận: xương sườn II đến XII.",
+    "en": "Insertion: ribs 2 to 12."
+   },
    "depth": "core",
-   "fact": "f.external_intercostals.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intercostal-muscles"
+    },
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    }
+   ],
+   "more_facts": [
+    "f.external_intercostals.insertion"
+   ]
   },
   {
-   "id": "r.muscle.internal_intercostals.origin.rib_5.costal_groove",
+   "id": "r.muscle.external_intercostals.innervated_by.nerve.intercostal",
+   "type": "innervated_by",
+   "a": "muscle.external_intercostals",
+   "b": "nerve.intercostal",
+   "each": true,
+   "depth": "core",
+   "fact": "f.external_intercostals.nerve"
+  },
+  {
+   "id": "r.muscle.internal_intercostals.origin.set.costal_groove.1_11",
    "type": "origin",
    "a": "muscle.internal_intercostals",
-   "b": "rib_5.costal_groove",
+   "b": "set.costal_groove.1_11",
+   "text": {
+    "vi": "Nguyên ủy: rãnh sườn I đến XI.",
+    "en": "Origin: the costal grooves of ribs 1 to 11."
+   },
    "depth": "core",
-   "fact": "f.internal_intercostals.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intercostal-muscles"
+    },
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    }
+   ],
+   "more_facts": [
+    "f.internal_intercostals.origin"
+   ]
   },
   {
-   "id": "r.muscle.internal_intercostals.insertion.rib_6",
+   "id": "r.muscle.internal_intercostals.insertion.set.rib.2_12",
    "type": "insertion",
    "a": "muscle.internal_intercostals",
-   "b": "rib_6",
+   "b": "set.rib.2_12",
+   "text": {
+    "vi": "Bám tận: xương sườn II đến XII.",
+    "en": "Insertion: ribs 2 to 12."
+   },
    "depth": "core",
-   "fact": "f.internal_intercostals.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intercostal-muscles"
+    },
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    }
+   ],
+   "more_facts": [
+    "f.internal_intercostals.insertion"
+   ]
   },
   {
-   "id": "r.muscle.innermost_intercostals.origin.rib_5.costal_groove",
+   "id": "r.muscle.internal_intercostals.innervated_by.nerve.intercostal",
+   "type": "innervated_by",
+   "a": "muscle.internal_intercostals",
+   "b": "nerve.intercostal",
+   "each": true,
+   "depth": "core",
+   "fact": "f.internal_intercostals.nerve"
+  },
+  {
+   "id": "r.muscle.innermost_intercostals.origin.set.costal_groove.1_11",
    "type": "origin",
    "a": "muscle.innermost_intercostals",
-   "b": "rib_5.costal_groove",
+   "b": "set.costal_groove.1_11",
+   "text": {
+    "vi": "Nguyên ủy: rãnh sườn I đến XI.",
+    "en": "Origin: the costal grooves of ribs 1 to 11."
+   },
    "depth": "core",
-   "fact": "f.innermost_intercostals.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intercostal-muscles"
+    },
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    }
+   ],
+   "more_facts": [
+    "f.innermost_intercostals.origin"
+   ]
   },
   {
-   "id": "r.muscle.innermost_intercostals.insertion.rib_6",
+   "id": "r.muscle.innermost_intercostals.insertion.set.rib.2_12",
    "type": "insertion",
    "a": "muscle.innermost_intercostals",
-   "b": "rib_6",
+   "b": "set.rib.2_12",
+   "text": {
+    "vi": "Bám tận: xương sườn II đến XII.",
+    "en": "Insertion: ribs 2 to 12."
+   },
    "depth": "core",
-   "fact": "f.innermost_intercostals.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intercostal-muscles"
+    },
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    }
+   ],
+   "more_facts": [
+    "f.innermost_intercostals.insertion"
+   ]
+  },
+  {
+   "id": "r.muscle.innermost_intercostals.innervated_by.nerve.intercostal",
+   "type": "innervated_by",
+   "a": "muscle.innermost_intercostals",
+   "b": "nerve.intercostal",
+   "each": true,
+   "depth": "core",
+   "fact": "f.innermost_intercostals.nerve"
   },
   {
    "id": "r.muscle.transversus_thoracis.origin.xiphoid_process",
@@ -92,92 +222,84 @@
    "fact": "f.transversus_thoracis.origin"
   },
   {
-   "id": "r.muscle.transversus_thoracis.insertion.cartilage.costal_2",
+   "id": "r.muscle.transversus_thoracis.insertion.set.costal_cartilage.2_6",
    "type": "insertion",
    "a": "muscle.transversus_thoracis",
-   "b": "cartilage.costal_2",
+   "b": "set.costal_cartilage.2_6",
    "depth": "core",
    "fact": "f.transversus_thoracis.insertion"
   },
   {
-   "id": "r.muscle.transversus_thoracis.insertion.cartilage.costal_6",
-   "type": "insertion",
+   "id": "r.muscle.transversus_thoracis.innervated_by.nerve.intercostal",
+   "type": "innervated_by",
    "a": "muscle.transversus_thoracis",
-   "b": "cartilage.costal_6",
+   "b": "nerve.intercostal",
    "depth": "core",
-   "fact": "f.transversus_thoracis.insertion"
+   "fact": "f.transversus_thoracis.nerve"
   },
   {
-   "id": "r.muscle.diaphragm.origin.cartilage.costal_7",
+   "id": "r.muscle.diaphragm.origin.set.rib.7_12",
    "type": "origin",
    "a": "muscle.diaphragm",
-   "b": "cartilage.costal_7",
+   "b": "set.rib.7_12",
    "depth": "core",
    "fact": "f.diaphragm.origin"
   },
   {
-   "id": "r.muscle.diaphragm.origin.rib_12",
+   "id": "r.muscle.diaphragm.origin.set.costal_cartilage.7_10",
    "type": "origin",
    "a": "muscle.diaphragm",
-   "b": "rib_12",
+   "b": "set.costal_cartilage.7_10",
    "depth": "core",
    "fact": "f.diaphragm.origin"
   },
   {
-   "id": "r.muscle.diaphragm.origin.vertebra_l1",
+   "id": "r.muscle.diaphragm.origin.set.body.l1_l3",
    "type": "origin",
    "a": "muscle.diaphragm",
-   "b": "vertebra_l1",
+   "b": "set.body.l1_l3",
    "depth": "core",
    "fact": "f.diaphragm.origin"
   },
   {
-   "id": "r.muscle.diaphragm.origin.vertebra_l2",
-   "type": "origin",
+   "id": "r.muscle.diaphragm.innervated_by.nerve.phrenic",
+   "type": "innervated_by",
    "a": "muscle.diaphragm",
-   "b": "vertebra_l2",
+   "b": "nerve.phrenic",
    "depth": "core",
-   "fact": "f.diaphragm.origin"
+   "fact": "f.diaphragm.nerve"
   },
   {
-   "id": "r.muscle.diaphragm.origin.vertebra_l3",
-   "type": "origin",
-   "a": "muscle.diaphragm",
-   "b": "vertebra_l3",
-   "depth": "core",
-   "fact": "f.diaphragm.origin"
-  },
-  {
-   "id": "r.muscle.rectus_abdominis.origin.joint.pubic_symphysis",
+   "id": "r.muscle.rectus_abdominis.origin.set.costal_cartilage.5_7",
    "type": "origin",
    "a": "muscle.rectus_abdominis",
-   "b": "joint.pubic_symphysis",
+   "b": "set.costal_cartilage.5_7",
    "depth": "core",
    "fact": "f.rectus_abdominis.origin"
   },
   {
-   "id": "r.muscle.rectus_abdominis.insertion.cartilage.costal_5",
+   "id": "r.muscle.rectus_abdominis.insertion.joint.pubic_symphysis",
    "type": "insertion",
    "a": "muscle.rectus_abdominis",
-   "b": "cartilage.costal_5",
+   "b": "joint.pubic_symphysis",
    "depth": "core",
    "fact": "f.rectus_abdominis.insertion"
   },
   {
-   "id": "r.muscle.rectus_abdominis.insertion.cartilage.costal_6",
-   "type": "insertion",
+   "id": "r.muscle.rectus_abdominis.innervated_by.set.intercostal_nerve.7_11",
+   "type": "innervated_by",
    "a": "muscle.rectus_abdominis",
-   "b": "cartilage.costal_6",
+   "b": "set.intercostal_nerve.7_11",
    "depth": "core",
-   "fact": "f.rectus_abdominis.insertion"
+   "fact": "f.rectus_abdominis.nerve"
   },
   {
-   "id": "r.muscle.rectus_abdominis.insertion.cartilage.costal_7",
-   "type": "insertion",
+   "id": "r.muscle.rectus_abdominis.innervated_by.nerve.subcostal",
+   "type": "innervated_by",
    "a": "muscle.rectus_abdominis",
-   "b": "cartilage.costal_7",
+   "b": "nerve.subcostal",
    "depth": "core",
-   "fact": "f.rectus_abdominis.insertion"
+   "fact": "f.rectus_abdominis.nerve"
   },
   {
    "id": "r.muscle.pyramidalis.origin.hip_bone.pubic_crest",
@@ -188,18 +310,26 @@
    "fact": "f.pyramidalis.origin"
   },
   {
-   "id": "r.muscle.external_oblique.origin.rib_5",
-   "type": "origin",
-   "a": "muscle.external_oblique",
-   "b": "rib_5",
+   "id": "r.muscle.pyramidalis.insertion.muscle.linea_alba",
+   "type": "insertion",
+   "a": "muscle.pyramidalis",
+   "b": "muscle.linea_alba",
    "depth": "core",
-   "fact": "f.external_oblique.origin"
+   "fact": "f.pyramidalis.insertion"
   },
   {
-   "id": "r.muscle.external_oblique.origin.rib_12",
+   "id": "r.muscle.pyramidalis.innervated_by.nerve.subcostal",
+   "type": "innervated_by",
+   "a": "muscle.pyramidalis",
+   "b": "nerve.subcostal",
+   "depth": "core",
+   "fact": "f.pyramidalis.nerve"
+  },
+  {
+   "id": "r.muscle.external_oblique.origin.set.rib.5_12",
    "type": "origin",
    "a": "muscle.external_oblique",
-   "b": "rib_12",
+   "b": "set.rib.5_12",
    "depth": "core",
    "fact": "f.external_oblique.origin"
   },
@@ -228,6 +358,30 @@
    "fact": "f.external_oblique.insertion"
   },
   {
+   "id": "r.muscle.external_oblique.insertion.muscle.linea_alba",
+   "type": "insertion",
+   "a": "muscle.external_oblique",
+   "b": "muscle.linea_alba",
+   "depth": "core",
+   "fact": "f.external_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.external_oblique.innervated_by.set.intercostal_nerve.7_11",
+   "type": "innervated_by",
+   "a": "muscle.external_oblique",
+   "b": "set.intercostal_nerve.7_11",
+   "depth": "core",
+   "fact": "f.external_oblique.nerve"
+  },
+  {
+   "id": "r.muscle.external_oblique.innervated_by.nerve.subcostal",
+   "type": "innervated_by",
+   "a": "muscle.external_oblique",
+   "b": "nerve.subcostal",
+   "depth": "core",
+   "fact": "f.external_oblique.nerve"
+  },
+  {
    "id": "r.muscle.inguinal_ligament.attaches_to.hip_bone.anterior_superior_iliac_spine",
    "type": "attaches_to",
    "a": "muscle.inguinal_ligament",
@@ -244,28 +398,38 @@
    "fact": "f.inguinal_ligament.course"
   },
   {
-   "id": "r.muscle.internal_oblique.insertion.rib_10",
-   "type": "insertion",
+   "id": "r.muscle.internal_oblique.origin.muscle.inguinal_ligament",
+   "type": "origin",
    "a": "muscle.internal_oblique",
-   "b": "rib_10",
+   "b": "muscle.inguinal_ligament",
    "depth": "core",
-   "fact": "f.internal_oblique.insertion"
+   "fact": "f.internal_oblique.origin"
   },
   {
-   "id": "r.muscle.internal_oblique.insertion.rib_11",
+   "id": "r.muscle.internal_oblique.insertion.set.rib.10_12",
    "type": "insertion",
    "a": "muscle.internal_oblique",
-   "b": "rib_11",
+   "b": "set.rib.10_12",
+   "text": {
+    "vi": "Bám tận: xương sườn X đến XII.",
+    "en": "Insertion: ribs 10 to 12."
+   },
    "depth": "core",
-   "fact": "f.internal_oblique.insertion"
-  },
-  {
-   "id": "r.muscle.internal_oblique.insertion.rib_12",
-   "type": "insertion",
-   "a": "muscle.internal_oblique",
-   "b": "rib_12",
-   "depth": "core",
-   "fact": "f.internal_oblique.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-abdominal-wall"
+    },
+    {
+     "ref": "wp-internal-oblique"
+    }
+   ],
+   "more_facts": [
+    "f.internal_oblique.insertion"
+   ]
   },
   {
    "id": "r.muscle.internal_oblique.insertion.hip_bone.pubic_crest",
@@ -284,10 +448,104 @@
    "fact": "f.internal_oblique.insertion"
   },
   {
-   "id": "r.muscle.transversus_abdominis.origin.cartilage.costal_7",
+   "id": "r.muscle.internal_oblique.insertion.muscle.linea_alba",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "muscle.linea_alba",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.internal_oblique.innervated_by.set.intercostal_nerve.7_11",
+   "type": "innervated_by",
+   "a": "muscle.internal_oblique",
+   "b": "set.intercostal_nerve.7_11",
+   "text": {
+    "vi": "Thần kinh gian sườn VII đến XI.",
+    "en": "Intercostal nerves 7 to 11."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "tma-abdominal-wall"
+    },
+    {
+     "ref": "wp-internal-oblique"
+    }
+   ],
+   "more_facts": [
+    "f.internal_oblique.nerve"
+   ]
+  },
+  {
+   "id": "r.muscle.internal_oblique.innervated_by.nerve.subcostal",
+   "type": "innervated_by",
+   "a": "muscle.internal_oblique",
+   "b": "nerve.subcostal",
+   "depth": "core",
+   "fact": "f.internal_oblique.nerve"
+  },
+  {
+   "id": "r.muscle.internal_oblique.innervated_by.nerve.iliohypogastric",
+   "type": "innervated_by",
+   "a": "muscle.internal_oblique",
+   "b": "nerve.iliohypogastric",
+   "depth": "core",
+   "fact": "f.internal_oblique.nerve"
+  },
+  {
+   "id": "r.muscle.internal_oblique.innervated_by.nerve.ilioinguinal",
+   "type": "innervated_by",
+   "a": "muscle.internal_oblique",
+   "b": "nerve.ilioinguinal",
+   "depth": "core",
+   "fact": "f.internal_oblique.nerve"
+  },
+  {
+   "id": "r.muscle.cremaster.origin.muscle.internal_oblique",
+   "type": "origin",
+   "a": "muscle.cremaster",
+   "b": "muscle.internal_oblique",
+   "depth": "core",
+   "fact": "f.cremaster.origin"
+  },
+  {
+   "id": "r.muscle.cremaster.innervated_by.nerve.genitofemoral",
+   "type": "innervated_by",
+   "a": "muscle.cremaster",
+   "b": "nerve.genitofemoral",
+   "detail": {
+    "vi": "nhánh sinh dục",
+    "en": "genital branch"
+   },
+   "depth": "core",
+   "fact": "f.cremaster.nerve"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.origin.muscle.inguinal_ligament",
    "type": "origin",
    "a": "muscle.transversus_abdominis",
-   "b": "cartilage.costal_7",
+   "b": "muscle.inguinal_ligament",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.origin"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.origin.set.costal_cartilage.7_10",
+   "type": "origin",
+   "a": "muscle.transversus_abdominis",
+   "b": "set.costal_cartilage.7_10",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.origin"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.origin.rib_11",
+   "type": "origin",
+   "a": "muscle.transversus_abdominis",
+   "b": "rib_11",
    "depth": "core",
    "fact": "f.transversus_abdominis.origin"
   },
@@ -316,6 +574,61 @@
    "fact": "f.transversus_abdominis.insertion"
   },
   {
+   "id": "r.muscle.transversus_abdominis.insertion.muscle.linea_alba",
+   "type": "insertion",
+   "a": "muscle.transversus_abdominis",
+   "b": "muscle.linea_alba",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.innervated_by.set.intercostal_nerve.7_11",
+   "type": "innervated_by",
+   "a": "muscle.transversus_abdominis",
+   "b": "set.intercostal_nerve.7_11",
+   "text": {
+    "vi": "Thần kinh gian sườn VII đến XI.",
+    "en": "Intercostal nerves 7 to 11."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "tma-abdominal-wall"
+    }
+   ],
+   "more_facts": [
+    "f.transversus_abdominis.nerve"
+   ]
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.innervated_by.nerve.subcostal",
+   "type": "innervated_by",
+   "a": "muscle.transversus_abdominis",
+   "b": "nerve.subcostal",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.nerve"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.innervated_by.nerve.iliohypogastric",
+   "type": "innervated_by",
+   "a": "muscle.transversus_abdominis",
+   "b": "nerve.iliohypogastric",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.nerve"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.innervated_by.nerve.ilioinguinal",
+   "type": "innervated_by",
+   "a": "muscle.transversus_abdominis",
+   "b": "nerve.ilioinguinal",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.nerve"
+  },
+  {
    "id": "r.muscle.linea_alba.attaches_to.xiphoid_process",
    "type": "attaches_to",
    "a": "muscle.linea_alba",
@@ -340,44 +653,86 @@
    "fact": "f.quadratus_lumborum.insertion"
   },
   {
-   "id": "r.muscle.quadratus_lumborum.insertion.vertebra_l3.transverse_process",
+   "id": "r.muscle.quadratus_lumborum.insertion.set.transverse_process.l1_l4",
    "type": "insertion",
    "a": "muscle.quadratus_lumborum",
-   "b": "vertebra_l3.transverse_process",
+   "b": "set.transverse_process.l1_l4",
+   "text": {
+    "vi": "Bám tận: mỏm sườn đốt sống thắt lưng I đến IV.",
+    "en": "Insertion: the transverse processes of L1 to L4."
+   },
    "depth": "core",
-   "fact": "f.quadratus_lumborum.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-quadratus-lumborum"
+    },
+    {
+     "ref": "wp-quadratus-lumborum"
+    }
+   ],
+   "more_facts": [
+    "f.quadratus_lumborum.insertion"
+   ]
   },
   {
-   "id": "r.muscle.subcostales.origin.rib_6.body",
+   "id": "r.muscle.quadratus_lumborum.innervated_by.nerve.subcostal",
+   "type": "innervated_by",
+   "a": "muscle.quadratus_lumborum",
+   "b": "nerve.subcostal",
+   "depth": "core",
+   "fact": "f.quadratus_lumborum.nerve"
+  },
+  {
+   "id": "r.muscle.quadratus_lumborum.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.quadratus_lumborum",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "L1–L4",
+    "en": "L1–L4"
+   },
+   "text": {
+    "vi": "Nhánh trước các thần kinh sống (L1–L4).",
+    "en": "Anterior rami of the spinal nerves (L1–L4)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-quadratus-lumborum"
+    },
+    {
+     "ref": "wp-quadratus-lumborum"
+    }
+   ],
+   "more_facts": [
+    "f.quadratus_lumborum.nerve"
+   ]
+  },
+  {
+   "id": "r.muscle.subcostales.origin.set.rib.6_9",
    "type": "origin",
    "a": "muscle.subcostales",
-   "b": "rib_6.body",
+   "b": "set.rib.6_9",
    "depth": "core",
    "fact": "f.subcostales.origin"
   },
   {
-   "id": "r.muscle.subcostales.origin.rib_9.body",
-   "type": "origin",
-   "a": "muscle.subcostales",
-   "b": "rib_9.body",
-   "depth": "core",
-   "fact": "f.subcostales.origin"
-  },
-  {
-   "id": "r.muscle.subcostales.insertion.rib_8.angle",
+   "id": "r.muscle.subcostales.insertion.set.rib.8_11",
    "type": "insertion",
    "a": "muscle.subcostales",
-   "b": "rib_8.angle",
+   "b": "set.rib.8_11",
    "depth": "core",
    "fact": "f.subcostales.insertion"
   },
   {
-   "id": "r.muscle.subcostales.insertion.rib_6.angle",
-   "type": "insertion",
+   "id": "r.muscle.subcostales.innervated_by.nerve.intercostal",
+   "type": "innervated_by",
    "a": "muscle.subcostales",
-   "b": "rib_6.angle",
+   "b": "nerve.intercostal",
    "depth": "core",
-   "fact": "f.subcostales.insertion"
+   "fact": "f.subcostales.nerve"
   },
   {
    "id": "r.muscle.rectus_sheath.attaches_to.hip_bone.pubic_crest",

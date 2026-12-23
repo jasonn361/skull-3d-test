@@ -93,7 +93,7 @@
    "side": "R",
    "en": "Levator ani (right)",
    "vi": "Cơ nâng hậu môn (phải)",
-   "color": "#A8433A",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Pubococcygeus muscle.r, Pubo-analis muscle.r, Iliococcygeus muscle.r, Tendinous arch of levator ani.r",
    "triangles": {
@@ -125,8 +125,8 @@
    "layer": "muscle",
    "side": "R",
    "en": "Coccygeus (right)",
-   "vi": "Cơ cụt (phải)",
-   "color": "#C0574C",
+   "vi": "Cơ ngồi cụt (phải)",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Coccygeus muscle.r",
    "triangles": {
@@ -159,7 +159,7 @@
    "side": "R",
    "en": "Superficial transverse perineal muscle (right)",
    "vi": "Cơ ngang đáy chậu nông (phải)",
-   "color": "#A8433A",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Superficial transverse perineal muscle.r",
    "triangles": {
@@ -191,8 +191,8 @@
    "layer": "muscle",
    "side": "R",
    "en": "Bulbospongiosus (right)",
-   "vi": "Cơ hành xốp (phải)",
-   "color": "#A8433A",
+   "vi": "Cơ hành hang (phải)",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Bulbospongiosus muscle.r",
    "triangles": {
@@ -225,7 +225,7 @@
    "side": "R",
    "en": "Ischiocavernosus (right)",
    "vi": "Cơ ngồi hang (phải)",
-   "color": "#A8433A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Ischiocavernosus muscle.r",
    "triangles": {
@@ -258,7 +258,7 @@
    "side": "R",
    "en": "Deep transverse perineal muscle (right)",
    "vi": "Cơ ngang đáy chậu sâu (phải)",
-   "color": "#C0574C",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Deep transverse perineal muscle.r",
    "triangles": {
@@ -291,7 +291,7 @@
    "side": "L",
    "en": "Levator ani (left)",
    "vi": "Cơ nâng hậu môn (trái)",
-   "color": "#A8433A",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Pubococcygeus muscle.l, Pubo-analis muscle.l, Iliococcygeus muscle.l, Tendinous arch of levator ani.l",
    "triangles": {
@@ -323,8 +323,8 @@
    "layer": "muscle",
    "side": "L",
    "en": "Coccygeus (left)",
-   "vi": "Cơ cụt (trái)",
-   "color": "#C0574C",
+   "vi": "Cơ ngồi cụt (trái)",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Coccygeus muscle.l",
    "triangles": {
@@ -357,7 +357,7 @@
    "side": "L",
    "en": "Superficial transverse perineal muscle (left)",
    "vi": "Cơ ngang đáy chậu nông (trái)",
-   "color": "#A8433A",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Superficial transverse perineal muscle.l",
    "triangles": {
@@ -389,8 +389,8 @@
    "layer": "muscle",
    "side": "L",
    "en": "Bulbospongiosus (left)",
-   "vi": "Cơ hành xốp (trái)",
-   "color": "#A8433A",
+   "vi": "Cơ hành hang (trái)",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Bulbospongiosus muscle.l",
    "triangles": {
@@ -423,7 +423,7 @@
    "side": "L",
    "en": "Ischiocavernosus (left)",
    "vi": "Cơ ngồi hang (trái)",
-   "color": "#A8433A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Ischiocavernosus muscle.l",
    "triangles": {
@@ -456,7 +456,7 @@
    "side": "L",
    "en": "Deep transverse perineal muscle (left)",
    "vi": "Cơ ngang đáy chậu sâu (trái)",
-   "color": "#C0574C",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Deep transverse perineal muscle.l",
    "triangles": {
@@ -488,7 +488,7 @@
    "layer": "muscle",
    "en": "External anal sphincter",
    "vi": "Cơ thắt ngoài hậu môn",
-   "color": "#C0574C",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "External anal sphincter.r, External anal sphincter.l",
    "triangles": {
@@ -519,8 +519,8 @@
    "class": "muscle",
    "layer": "muscle",
    "en": "External urethral sphincter",
-   "vi": "Cơ thắt niệu đạo",
-   "color": "#A8433A",
+   "vi": "Cơ thắt ngoài niệu đạo",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "External urethral sphincter",
    "triangles": {

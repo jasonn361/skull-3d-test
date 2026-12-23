@@ -6,10 +6,10 @@ import { openStore, stampOf } from './store.js';
 import { loadRenames } from './content.js';
 import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
-import { SECTIONS, REGISTRY, sectionFromRegion, homeOf, holds, secAlias } from './sections.js';
+import { SECTIONS, REGISTRY, sectionFromRegion, sectionWithLayer, homeOf, holds, secAlias } from './sections.js';
 import { fold } from './tree.js';
 import { addSectionText, fill, getLang, nameCap, nameOf, t } from './i18n.js';
-import { notice } from './ui.js';
+import { notice, leave } from './ui.js';
 const HOLD_MS = 500, HOLD_PX = 10; // a hold on a page's thumbnail (2026-12-16)
 import { canTakeStill, bytesUrl } from './still.js';
 import { openNotePage, openPage, livePages, makeThumb, readBlob, labelEntries, el, button, icon } from './note_page.js';
@@ -45,8 +45,9 @@ export function wideDiagram( h ) {
 // tree and notes but no entry of their own in the region list
 export function noteRegions() {
   const out = [];
-  for ( const s of SECTIONS.filter( ( x ) => ! x.members ) ) {
-    out.push( s );
+  for ( const s of SECTIONS.filter( ( x ) => ! x.members || x.base ) ) {
+    // (the skull brings the ear bones with it: here each has its own notes list)
+    out.push( s.base ? sectionFromRegion( REGISTRY.regions.find( ( r ) => r.id === s.id ), REGISTRY.regions, true ) : s );
     for ( const r of REGISTRY.regions || [] ) {
       if ( r.status !== 'member' || ! Array.isArray( r.layer_of ) || r.layer_of[ 0 ] !== s.id || r.members ) continue;
       let m = null;
@@ -58,9 +59,11 @@ export function noteRegions() {
   }
   return out;
 }
-// the region list's entry that opens a region's notes: the region itself, else the smallest view holding it
-export function entryFor( sec ) {
-  return SECTIONS.find( ( s ) => s.id === sec )
+// the region list's entry that opens a region's notes: the region itself; a layer's own region (the head's nerves, the
+// arm's ligaments) with the region it belongs to, added to what is in view (current: the section's id) when it can be;
+// else the smallest view holding it
+export function entryFor( sec, current = null ) {
+  return SECTIONS.find( ( s ) => s.id === sec ) || sectionWithLayer( sec, current )
     || SECTIONS.filter( ( s ) => ! s.mix && ( s.members || [] ).some( ( m ) => m.id === sec ) ).sort( ( a, b ) => a.members.length - b.members.length )[ 0 ] || null;
 }
 export function notesOrder( trees, list, renames, also = null ) {
@@ -631,7 +634,7 @@ class NotesFeature {
     if ( ! h ) return;
     this.hold = null;
     h.off();
-    h.menu.remove();
+    leave( h.menu ); // (redesign) with a short fade (js/ui.js)
     // (the click that ends a hold is skipped once; a menu closed another way leaves no skip behind)
     setTimeout( () => { if ( h.btn ) delete h.btn.dataset.held; }, 400 );
     if ( focusBack && h.btn.isConnected ) h.btn.focus( { preventScroll: true } );
@@ -867,7 +870,7 @@ class NotesFeature {
         goTo: ( tg, dir, extra ) => this.goTo( tg, dir, extra ),
         contents: () => this.contents(),
         // 2026-12-18: a page of a region not loaded here: that region opens (its cover over the page) at this page
-        follow: ( id ) => { const entry = entryFor( part.sec ); if ( entry && this.app.switchSection && entry !== this.app.section ) this.app.switchSection( entry, null, { tab: 'notes', notes: id } ); },
+        follow: ( id ) => { const entry = entryFor( part.sec, this.app.section.id ); if ( entry && this.app.switchSection && entry !== this.app.section ) this.app.switchSection( entry, null, { tab: 'notes', notes: id } ); },
         labelSheet: o.labelSheet || 0, group: o.group || null,
         labelNext: ( i, group ) => this.openPageOf( part, { bg: 'label', labelSheet: i, group: group || null } ),
         tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
@@ -890,7 +893,7 @@ class NotesFeature {
           this.host.refreshTree?.();
           // a page of another region left: that region opens at the page's part (the Notes tab)
           if ( o.away ) {
-            const entry = entryFor( part.sec );
+            const entry = entryFor( part.sec, this.app.section.id );
             if ( entry && this.app.switchSection ) { this.app.switchSection( entry, part.id, { tab: 'notes' } ); return; }
           }
           if ( this.pendingShow ) { const id = this.pendingShow; this.pendingShow = null; if ( id === part.id ) this.showPart( id ); }
@@ -971,7 +974,7 @@ class NotesFeature {
       return this.openPageOf( { id: tg.part, name: tg.name, sec: tg.sec }, { pageId: tg.page, startView: extra.startView, carry: extra.carry, away: true } );
     }
     if ( ! holds( this.app.section, tg.sec ) ) {
-      const entry = entryFor( tg.sec );
+      const entry = entryFor( tg.sec, this.app.section.id );
       if ( entry && this.app.switchSection ) this.app.switchSection( entry, tg.part, { tab: 'notes', notes: tg.page } );
       return null;
     }
@@ -1040,23 +1043,24 @@ class NotesFeature {
     b.addEventListener( 'click', () => { if ( this.my ) this.closeMyNotes( true ); else this.openMyNotes(); } );
     document.querySelector( '#parts-drawer .drawer-head' ).append( b );
     this.myBtn = b;
-    // brief 12 C: My notes beside the section name too (2 taps to a note, was 4)
-    const brand = document.querySelector( '#topbar .brand' );
-    if ( brand ) {
-      const q = button( 'icon my-notes-quick', t( 'my_notes' ) );
+    // brief 12 C: My notes in one tap (2 taps to a note, was 4). Redesign: "Ghi chú" in the side
+    // rail, after the model's button (it stood beside the section's name); the list's own button
+    // above is kept for the code and not shown.
+    const model = document.getElementById( 'rail-model' );
+    if ( model ) {
+      const q = button( 'rail-btn my-notes-quick', t( 'my_notes' ) );
       q.id = 'my-notes-quick';
       q.setAttribute( 'aria-expanded', 'false' );
-      q.append( icon( 'notes', 20 ) );
+      q.append( icon( 'notes', 22 ), this.quickWord = el( 'span', 'rail-word', t( 'nav_notes' ) ) );
       q.addEventListener( 'click', () => { if ( this.my ) this.closeMyNotes( true ); else { this.openMyNotes( q ); } } );
-      brand.querySelector( '#title' )?.after( q );
-      brand.classList.add( 'has-quick' );
+      model.after( q );
       this.myQuick = q;
     }
     new MutationObserver( () => this.relabel() ).observe( document.documentElement, { attributes: true, attributeFilter: [ 'lang' ] } );
   }
   relabel() {
     this.myWord.textContent = t( 'my_notes' );
-    if ( this.myQuick ) { this.myQuick.setAttribute( 'aria-label', t( 'my_notes' ) ); this.myQuick.title = t( 'my_notes' ); }
+    if ( this.myQuick ) { this.myQuick.setAttribute( 'aria-label', t( 'my_notes' ) ); this.myQuick.title = t( 'my_notes' ); this.quickWord.textContent = t( 'nav_notes' ); }
     this.failKey = null; if ( this.fail ) this.syncFail();
     if ( this.saveWord ) { this.syncSaveRow(); this.loadWord.textContent = t( 'load_file' ); }
     if ( this.my ) this.fillMyNotes();
@@ -1064,14 +1068,19 @@ class NotesFeature {
   // the part ids of each section's tree, top group by top group: { id, names, groups: [ { names, parts } ] }
   async trees() {
     if ( this.treeData ) return this.treeData;
+    return this.treeJob || ( this.treeJob = this.readTrees().finally( () => { this.treeJob = null; } ) );
+  }
+  async readTrees() {
+    // (a region made of other regions has no notes of its own: its members' are theirs)
+    // The files are asked for together: one after the other, My notes stood empty for that long on a slow line.
+    const regions = noteRegions();
+    const files = await Promise.all( regions.map( async ( section ) => {
+      try { const r = section.treeUrl ? await fetch( section.treeUrl, { cache: 'no-cache' } ) : null; return r && r.ok ? await r.json() : null; } catch ( e ) { return null; }
+    } ) );
     const out = [];
     this.sets = new Map();
-    // (a region made of other regions has no notes of its own: its members' are theirs)
-    for ( const section of noteRegions() ) {
-      let data = null;
-      try {
-        if ( section.treeUrl ) { const r = await fetch( section.treeUrl, { cache: 'no-cache' } ); if ( r.ok ) data = await r.json(); }
-      } catch ( e ) { data = null; }
+    for ( const [ i, section ] of regions.entries() ) {
+      const data = files[ i ];
       // (a layer's region has no name in the region list: its tree's name heads its notes)
       if ( data && data.label && typeof data.label === 'object' && t( section.labelKey ) === section.labelKey ) addSectionText( section.labelKey, data.label );
       const groups = [];
@@ -1139,6 +1148,12 @@ class NotesFeature {
     const body = el( 'div', 'my-notes-body' );
     panel.append( head, find, body );
     $( 'app' ).append( panel );
+    // (redesign) it stands in the card's place: the card is hidden meanwhile, and the stage ends at it. A model that stood
+    // whole on the screen stands whole in what is left of it too, and goes back when My notes closes (if it was not moved)
+    const v = this.viewer, was = v.isWhole() ? { pose: v.poseNow(), insets: { ...v.insets } } : null;
+    document.body.classList.add( 'my-notes-open' );
+    this.host.layout?.();
+    this.myView = was && v.areaMoved( was.insets ) && v.frameWhole() ? was : null;
     const key = ( e ) => {
       if ( e.key !== 'Escape' || openPage() ) return;
       e.preventDefault(); e.stopImmediatePropagation();
@@ -1148,6 +1163,7 @@ class NotesFeature {
     this.my = { el: panel, body, title, find, from: from || this.myBtn, open: new Set(), off: () => window.removeEventListener( 'keydown', key, true ) };
     this.myBtn.setAttribute( 'aria-expanded', 'true' );
     if ( this.myQuick ) this.myQuick.setAttribute( 'aria-expanded', 'true' );
+    if ( ! this.treeData ) body.append( el( 'p', 'my-notes-wait', t( 'my_notes_wait' ) ) );
     this.fillMyNotes();
     // upright, the parts list lies over the sheet's place: it closes, as it does for a card
     if ( this.app.WIDE && ! matchMedia( this.app.WIDE ).matches ) this.app.setDrawerOpen?.( false );
@@ -1160,6 +1176,11 @@ class NotesFeature {
     this.my = null;
     m.off();
     m.el.remove();
+    document.body.classList.remove( 'my-notes-open' );
+    const v = this.viewer, was = this.myView, goBack = was && v.framed === 'whole';
+    this.myView = null;
+    this.host.layout?.( true, ! goBack );
+    if ( goBack ) { v.framed = false; v.flyTo( { ...was.pose, back: true } ); } // (a view the student had, however far away)
     this.myBtn.setAttribute( 'aria-expanded', 'false' );
     if ( this.myQuick ) this.myQuick.setAttribute( 'aria-expanded', 'false' );
     const back = m.from && m.from.offsetParent ? m.from : this.myBtn;
@@ -1364,13 +1385,13 @@ class NotesFeature {
     }
     // a page of the other section (2026-12-18, his report): that region loads under its cover and the
     // cover lifts on the open page (no part picked first: it is picked when the page closes)
-    const entry = pageId ? entryFor( sectionId ) : null;
-    if ( entry && this.app.switchSection ) { this.closeMyNotes(); this.app.switchSection( entry, null, { tab: 'notes', notes: pageId } ); return; }
+    const entry = entryFor( sectionId, this.app.section.id );
+    if ( pageId && entry && this.app.switchSection ) { this.closeMyNotes(); this.app.switchSection( entry, null, { tab: 'notes', notes: pageId } ); return; }
     // the other section: the page loads it, the part and its Notes tab; never while a note of
     // hers is held only in memory
     const go = () => {
       const url = new URL( location.href );
-      url.search = new URLSearchParams( { section: sectionId, select: id, tab: 'notes', lang: getLang(), ...( pageId ? { notes: pageId } : {} ) } ).toString();
+      url.search = new URLSearchParams( { section: entry?.id || sectionId, select: id, tab: 'notes', lang: getLang(), ...( pageId ? { notes: pageId } : {} ) } ).toString();
       url.hash = '';
       location.assign( url.href );
     };

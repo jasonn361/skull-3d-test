@@ -19,13 +19,34 @@ export const carriedCheck = async (id) => {
     const H = 0.005, hash = new Map();
     bones.forEach(([k, q], bi) => { const a = q.mesh.geometry.getAttribute('position').array; for (let i = 0; i < a.length; i += 3) { const key = Math.floor(a[i] / H) + ',' + Math.floor(a[i + 1] / H) + ',' + Math.floor(a[i + 2] / H); let l = hash.get(key); if (!l) hash.set(key, l = []); l.push(bi, i); } });
     const ap = (e, x, y, z) => [e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]];
+    // (2026-12-23) what a muscle draws along is not held by its bone there (motions.json, joins): the articularis genus pulls the top of the
+    // knee joint's capsule 11 mm up the femur. Not counted: that part's points as far from the place as the pull is felt ("reach")
+    const reg = window.__skull?.registry?.regions?.find((x) => x.id === window.__skull.section) || {}, drawn = {};
+    for (const u of [].concat(reg.motions || [])) for (const j of Object.values((await (await fetch(u)).json()).joins || {})) if (j.move?.[id]) for (const [k, o] of Object.entries(j.parts)) if (o.reach) (drawn[k] ||= []).push([j.at, o.reach]);
+    const goes = (k, x, y, z) => (drawn[k] || []).some(([at, r]) => at.some((a) => Math.hypot(a[0] - x, a[1] - y, a[2] - z) < r));
     const left = [], layers = new Set(); let pts = 0;
     for (const [k, q] of soft) {
       // the resting shape: the engine keeps it on a bent geometry (a motion may begin away from rest, the hip bent
       // before the gluteus maximus straightens it, so the shape at the slider's start is not the resting one)
       const g0 = q.mesh.geometry, r0 = g0.userData.bent && g0.userData.restPos ? g0.userData.restPos : g0.getAttribute('position').array, now = q.mesh.geometry.getAttribute('position').array, W = q.mesh.matrix.elements; let worst = 0, on = 0;
+      // a ligament that brings its own shares (js/follow_shares.js) goes by those: a point that belongs to one bone, as its
+      // ends do, must be where that bone took it, also when the bone stood still
+      const own = g0.userData.follow;
+      if (own) {
+        for (let i = 0; i < r0.length; i += 9) {
+          const p = i / 3, b = own.bones[own.i[p * 4]], M = v.parts.get(b)?.mesh?.matrix.elements;
+          if (own.w[p * 2] < 0.98 * 65535 || !M || goes(k, r0[i], r0[i + 1], r0[i + 2])) continue;
+          if (isMoved.has(b)) { on++; pts++; }
+          const want = ap(M, r0[i], r0[i + 1], r0[i + 2]), got = ap(W, now[i], now[i + 1], now[i + 2]);
+          worst = Math.max(worst, Math.hypot(want[0] - got[0], want[1] - got[1], want[2] - got[2]));
+        }
+        if (on) layers.add(q.def.layer);
+        if (worst > 0.002) left.push(k + ' ' + (worst * 1000).toFixed(1) + ' mm off its own bone');
+        continue;
+      }
       for (let i = 0; i < r0.length; i += 9) {
         const x = r0[i], y = r0[i + 1], z = r0[i + 2], cx = Math.floor(x / H), cy = Math.floor(y / H), cz = Math.floor(z / H); const nearB = new Map();
+        if (goes(k, x, y, z)) continue;
         for (let a = -2; a <= 2; a++) for (let c = -2; c <= 2; c++) for (let d = -2; d <= 2; d++) { const l = hash.get((cx + a) + ',' + (cy + c) + ',' + (cz + d)); if (!l) continue;
           for (let j = 0; j < l.length; j += 2) { const A = bones[l[j]][1].mesh.geometry.getAttribute('position').array, o = l[j + 1], dd = (A[o] - x) ** 2 + (A[o + 1] - y) ** 2 + (A[o + 2] - z) ** 2; if (dd < 0.008 ** 2 && !(nearB.get(l[j]) < dd)) nearB.set(l[j], dd); } }
         // on a moved bone: within 2.5 mm of one of its points
@@ -44,4 +65,27 @@ export const carriedCheck = async (id) => {
     }
     rng.value = '0'; rng.dispatchEvent(new Event('input')); await wait(200);
     return { id, moved_bones: moved.length, layers: [...layers], points: pts, left: left.length, e: left.slice(0, 6) };
+  };
+
+// how far every part but the bones and teeth goes in a muscle's Play (its farthest point, in mm), to hold the same view with
+// and without the bones layer side by side
+export const movedCheck = async (id) => {
+    const app = window.skullApp, v = app.viewer, wait = (ms) => new Promise(r => setTimeout(r, ms));
+    app.pickFromList(id); await wait(1500);
+    for (let w = 0, lv = null, still = 0; w < 100 && still < 5; w++) { await wait(200); if (!v.tween && v.level === lv) still++; else still = 0; lv = v.level; }
+    const rng = document.getElementById('motion-range'); if (!rng) return null;
+    if (v.apart?.on) { v.setApart(false, 0); await wait(100); }
+    rng.value = '1'; rng.dispatchEvent(new Event('input')); await wait(800);
+    const out = {};
+    for (const [k, q] of v.parts) {
+      if (!q.mesh || ['bone', 'cartilage', 'tooth'].includes(q.def.layer || 'bone') || /^(teeth|tooth)/.test(q.def.class || '')) continue;
+      const g = q.mesh.geometry, now = g.getAttribute('position').array, rest = g.userData.bent && g.userData.restPos ? g.userData.restPos : now, W = q.mesh.matrix.elements; let far = 0;
+      for (let i = 0; i < now.length; i += 9) {
+        const x = now[i], y = now[i + 1], z = now[i + 2];
+        far = Math.max(far, Math.hypot(W[0] * x + W[4] * y + W[8] * z + W[12] - rest[i], W[1] * x + W[5] * y + W[9] * z + W[13] - rest[i + 1], W[2] * x + W[6] * y + W[10] * z + W[14] - rest[i + 2]));
+      }
+      out[k] = +(far * 1000).toFixed(1);
+    }
+    rng.value = '0'; rng.dispatchEvent(new Event('input')); await wait(200);
+    return { layers: Object.fromEntries([...v.parts].filter(([k]) => out[k] > 1).map(([k, q]) => [q.def.layer, 1])), out, region: Object.fromEntries((app.manifest.members || []).map((m) => [m.id, m.parts])) };
   };

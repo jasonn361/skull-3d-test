@@ -2,7 +2,8 @@
 built by tools/ligaments/knee.py; the patellar ligament keeps the lower limb's own names and relation rows). Read by build_content.py (NEW, KNEE) and lig_info.py (INFO, SOURCES).
 
 Vietnamese names (names only, no text copied): Y Hà Nội "Các xương và khớp của chi dưới" (testyhoc.vn): "các dây
-chằng chêm – đùi trước và sau", "các mạc hãm bánh chè trong và ngoài". One book each = draft.
+chằng chêm – đùi trước và sau", "các mạc hãm bánh chè trong và ngoài". The Võ Trường Toản lecture (VTT, pages 109 and
+116) says "mạc giữ bánh chè trong và ngoài"; it decides, so Y Hà Nội's word is the "còn gọi". One book each = draft.
 Facts: two sources that agree for every line (Wikipedia, Elsevier Complete Anatomy, Kenhub "The knee joint",
 Radiopaedia; the lateral retinaculum's function also from Annals of Joint "synergistic effect of medial and lateral
 patellar retinaculum"). Presence is given only as "not in every knee": the sources' percentages differ (Elsevier 71%
@@ -29,8 +30,8 @@ KK = 'kh-knee-joint'
 NEW = {
     'anterior_meniscofemoral': ('dây chằng chêm đùi trước', 'anterior meniscofemoral ligament', False, []),    # Y Hà Nội
     'posterior_meniscofemoral': ('dây chằng chêm đùi sau', 'posterior meniscofemoral ligament', False, []),    # Y Hà Nội
-    'medial_patellar_retinaculum': ('mạc hãm bánh chè trong', 'medial patellar retinaculum', False, []),       # Y Hà Nội
-    'lateral_patellar_retinaculum': ('mạc hãm bánh chè ngoài', 'lateral patellar retinaculum', False, []),     # Y Hà Nội
+    'medial_patellar_retinaculum': ('mạc giữ bánh chè trong', 'medial patellar retinaculum', False, ['mạc hãm bánh chè trong']),      # VTT; Y Hà Nội
+    'lateral_patellar_retinaculum': ('mạc giữ bánh chè ngoài', 'lateral patellar retinaculum', False, ['mạc hãm bánh chè ngoài']),    # VTT; Y Hà Nội
 }
 # added to the knee joint's group in the Parts tree, in this order
 KNEE = ['patellar', 'anterior_meniscofemoral', 'posterior_meniscofemoral', 'medial_patellar_retinaculum', 'lateral_patellar_retinaculum']
@@ -44,12 +45,12 @@ INFO = {
               ['wp-patellar-tendon', KK])},
     'anterior_meniscofemoral': {
         'o': ('the posterior horn of the lateral meniscus, up and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
-              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
+              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
               ['wp-anterior-meniscofemoral', 'els-anterior-meniscofemoral', KK, 'yhn-lower-limb-joints']),
         'a': (_MF_A[0], _MF_A[1], ['wp-anterior-meniscofemoral', 'els-anterior-meniscofemoral', KK])},
     'posterior_meniscofemoral': {
         'o': ('the posterior horn of the lateral meniscus, up and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
-              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
+              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
               ['wp-posterior-meniscofemoral', 'els-posterior-meniscofemoral', KK, 'yhn-lower-limb-joints']),
         'a': (_MF_A[0], _MF_A[1], ['wp-anterior-meniscofemoral', 'els-posterior-meniscofemoral', KK])},
     'medial_patellar_retinaculum': {

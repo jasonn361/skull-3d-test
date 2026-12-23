@@ -10,6 +10,7 @@ under (parts it lies on), size (grid per level), and any of
   seed, relief, pitch    fibre bundles: which pattern (0 none), how high against the thickness, how wide
   way     the direction in which it has its thickness (without it, square to its face)
   gap     how far from what is under it, for all levels
+  lone    False: a single place that seems to lie in what is under it is not cleared (wrap.lift)
   top     False: its outer face is not the outer face of the part (build.py: nothing lies on it)
 or only solid: a function that takes the piece from the level's own parts."""
 import numpy as np
@@ -28,7 +29,7 @@ def one(q, P, level):
         free = fit(q['free'])
     else:
         free, _ = ends(S, over=q['over']); free[:, c // 2:] = 1 if q.get('loose') else free[:, c // 2:]
-    S, moved = lift(S, q['c0'], Under(P, [x for x in q['under'] if x in P], lo, hi), q.get('gap', GAP[level]), free=free, soft=(.8, .8), fine=dict(full=2, medium=3, low=4)[level] if n == 1 else 1); N = np.broadcast_to(np.asarray(q['way'], float), S.shape) if 'way' in q else grid_normals(S, q['c0'], .7)
+    S, moved = lift(S, q['c0'], Under(P, [x for x in q['under'] if x in P], lo, hi), q.get('gap', GAP[level]), free=free, lone=q.get('lone', True), soft=(.8, .8), fine=dict(full=2, medium=3, low=4)[level] if n == 1 else 1); N = np.broadcast_to(np.asarray(q['way'], float), S.shape) if 'way' in q else grid_normals(S, q['c0'], .7)
     if q.get('seed') and RELIEF[level]:
         w, l = (np.linalg.norm(np.diff(x, axis=0), axis=1).sum() for x in (S[:, c // 2], S[r // 2])); T = T * (1 + RELIEF[level] * q.get('relief', .06) * fibres(r * n, c, w, l, seed=q['seed'], pitch=q.get('pitch', 2.3 * MM)))
     q['out'] = (S, N, T)

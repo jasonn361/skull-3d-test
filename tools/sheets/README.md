@@ -24,7 +24,7 @@ models; the left side is mirrored by the app):
 | `arm.py`, `leg.py` | the course of every sheet, and what lies under it |
 | `wrap.py`, `finish.py` | laying a sheet (rows pulled tight over what is under them) and giving it thickness, per level |
 | `build.py` | puts the sheets into the models and moves what runs on them clear; writes `laid.json` (their ends and middles) |
-| `content.py` | writes the packs, the shared files, the Latin names and what holds each sheet in the Plays (`HELD`) |
+| `content.py` | writes the packs, the shared files, the Latin names, what holds each sheet in the Plays (`HELD`) and the tendons that the spread moves in one piece with their muscle (`GOES_WITH` in `sheet_parts.py`) |
 | `landmarks.py` | paints the landmarks and writes their cards |
 | `palm_piece.npz` | the lower end of the palmaris longus, cut off by `build.py`: the middle of the palmar aponeurosis |
 | `thigh.py` | the vastus medialis back to the linea aspera and the adductors behind it, with the deep femoral vessels between them |

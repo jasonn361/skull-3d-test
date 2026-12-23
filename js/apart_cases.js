@@ -1960,7 +1960,8 @@ export async function runApartCases( app, h ) {
         const r = boxOf( b );
         res.size = [ Math.round( r.width ), Math.round( r.height ) ];
         res.inView = r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
-        res.clear = [ 'parts-tab', 'parts-drawer', 'card', 'hint', 'notice', 'corner', 'topbar' ].map( $ ).filter( seen ).every( ( el ) => apart( r, boxOf( el ) ) );
+        // (the stage's strips: #topbar itself is a see-through row, what counts is what stands in it)
+        res.clear = [ ...[ 'rail', 'parts-drawer', 'card', 'hint', 'notice', 'views' ].map( $ ), ...$( 'topbar' ).children ].filter( ( el ) => seen( el ) && el.offsetHeight > 0 ).every( ( el ) => apart( r, boxOf( el ) ) );
         res.name = b.getAttribute( 'aria-label' ); res.word = b.textContent.trim(); res.focusable = b.tabIndex >= 0 && ! b.disabled;
         res.nameOk = res.name === t( 'together_all' ) && res.word === t( 'together' ) && res.name.startsWith( res.word );
         // with a part selected again (the card shows "Put back"): gone; the card closed: back

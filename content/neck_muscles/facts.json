@@ -42,28 +42,20 @@
     "en": "platysma"
    },
    "text": {
-    "vi": "Bám tận: bờ dưới xương hàm dưới, da phần dưới mặt và góc miệng.",
-    "en": "Insertion: the lower border of the mandible, the skin of the lower face and the angle of the mouth."
+    "vi": "Bám tận: da phía dưới cằm.",
+    "en": "Insertion: the skin below the chin."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
-    },
-    {
-     "ref": "tma-posterior-triangle"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
      "ref": "tyh-co-mac-co-than"
-    },
-    {
-     "ref": "vtt-bai-giang-giai-phau-2026"
     }
    ],
-   "bones": [
-    "mandible.body"
-   ]
+   "bones": []
   },
   {
    "id": "f.muscle.platysma.action",
@@ -180,7 +172,7 @@
    ],
    "bones": [
     "manubrium",
-    "clavicle.sternal_end"
+    "clavicle"
    ]
   },
   {
@@ -1395,7 +1387,7 @@
     }
    ],
    "bones": [
-    "occipital_bone.condyle"
+    "occipital_bone"
    ]
   },
   {
@@ -2331,9 +2323,6 @@
     },
     {
      "ref": "tma-suboccipital"
-    },
-    {
-     "ref": "vtt-bai-giang-giai-phau-2026"
     }
    ],
    "bones": [
@@ -2612,7 +2601,7 @@
     "en": "middle pharyngeal constrictor"
    },
    "text": {
-    "vi": "Nguyên ủy: sừng lớn, sừng bé xương móng và dây chằng trâm móng.",
+    "vi": "Nguyên ủy: sừng lớn, sừng bé xương móng và dây chằng trâm – móng.",
     "en": "Origin: the greater and lesser horns of the hyoid and the stylohyoid ligament."
    },
    "depth": "core",
@@ -3009,7 +2998,7 @@
     "en": "stylopharyngeus"
    },
    "text": {
-    "vi": "Thần kinh: thần kinh thiệt hầu (dây IX).",
+    "vi": "Thần kinh: thần kinh lưỡi – hầu (dây IX).",
     "en": "Nerve supply: glossopharyngeal nerve (CN IX)."
    },
    "depth": "core",

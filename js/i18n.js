@@ -37,10 +37,12 @@ const EXTRA = {
   parts_open: { en: 'Open the parts list', vi: 'Mở danh sách các phần' },
   parts_close: { en: 'Close the parts list', vi: 'Đóng danh sách các phần' },
   search_label: { en: 'Find a part', vi: 'Tìm một phần' },
-  search_placeholder: { en: 'Search a name or number', vi: 'Tìm tên hoặc số' },
+  search_placeholder: { en: 'Search name or number', vi: 'Tìm tên hoặc số' },
   card_link: { en: 'Card: {name}', vi: 'Thẻ: {name}' },
+  card_links: { en: 'Cards', vi: 'Các thẻ' },
   search_clear: { en: 'Clear the search', vi: 'Xóa ô tìm kiếm' },
   nothing_found: { en: 'Nothing found', vi: 'Không tìm thấy' },
+  parts_all_off: { en: 'No parts are showing. Turn on a layer to see its parts.', vi: 'Không có phần nào đang hiện. Hãy bật một lớp để xem các phần.' },
   eye_hide: { en: 'Hide {name}', vi: 'Ẩn {name}' },
   eye_show: { en: 'Show {name}', vi: 'Hiện {name}' },
   group_open: { en: 'Open the group {name}', vi: 'Mở nhóm {name}' },
@@ -82,6 +84,40 @@ const EXTRA = {
   // that puts it back
   rail_out: { en: 'Slide out', vi: 'Kéo ra' },
   rail_home: { en: 'Back in place', vi: 'Về chỗ cũ' },
+  // (redesign, 2026-12-22) the side rail, the card's stepper, the labelled lines of a muscle's overview
+  mode_label: { en: 'Appearance', vi: 'Giao diện' },
+  mode_auto: { en: 'Auto', vi: 'Tự động' },
+  mode_auto_note: { en: "Follows this device's light or dark setting.", vi: 'Theo chế độ sáng hoặc tối của thiết bị này.' },
+  // the rail's switch between light and dark (a switch: on = dark), and the language menu's rows
+  mode_dark: { en: 'Dark mode', vi: 'Chế độ tối' },
+  lang_vi: { en: 'Vietnamese', vi: 'Tiếng Việt' },
+  lang_en: { en: 'English', vi: 'Tiếng Anh' },
+  nav_label: { en: 'Main sections', vi: 'Các mục chính' },
+  nav_home: { en: 'Study', vi: 'Học' },
+  nav_model: { en: 'Model', vi: 'Mô hình' },
+  nav_notes: { en: 'Notes', vi: 'Ghi chú' },
+  // the Study page (js/home.js): today's review, the part last studied, the regions as cards
+  home_title: { en: '3D anatomy', vi: 'Giải phẫu 3D' },
+  home_continue: { en: 'Continue', vi: 'Học tiếp' },
+  home_continue_say: { en: 'Continue: {name}', vi: 'Học tiếp: {name}' },
+  home_wait: { en: 'Getting today’s review ready…', vi: 'Đang chuẩn bị bài ôn tập hôm nay…' },
+  home_pick_hint: { en: 'Pick one or more regions, then turn on the layers to show', vi: 'Chọn một hay nhiều vùng, rồi bật các lớp muốn xem' },
+  home_layers_n: { en: '{n} layers', vi: '{n} lớp' },
+  home_layers_1: { en: '1 layer', vi: '1 lớp' },
+  home_not_started: { en: 'Not started', vi: 'Chưa bắt đầu' },
+  home_known: { en: '{k}/{n} known well', vi: '{k}/{n} vững' },
+  home_streak_n: { en: '{n} days', vi: '{n} ngày' },
+  home_streak_1: { en: '1 day', vi: '1 ngày' },
+  step_label: { en: 'Step through the parts', vi: 'Chuyển qua các phần' },
+  step_pos: { en: '{i} of {n}', vi: 'Phần {i} / {n}' },
+  step_pos_short: { en: '{i} of {n}', vi: '{i} / {n}' }, // (beside a long name of the next part)
+  step_prev: { en: 'Previous part: {name}', vi: 'Phần trước: {name}' },
+  step_next: { en: 'Next part: {name}', vi: 'Phần tiếp theo: {name}' },
+  fact_origin: { en: 'Origin', vi: 'Nguyên ủy' },
+  fact_insertion: { en: 'Insertion', vi: 'Bám tận' },
+  fact_action: { en: 'Action', vi: 'Động tác' },
+  fact_nerve: { en: 'Nerve', vi: 'Thần kinh' },
+  fact_blood: { en: 'Blood supply', vi: 'Mạch máu' },
   // the notice while the model file is still on its way 45 s after the 3D code started (in the
   // page's language only: brief 55, one language at a time)
   slow_model: { en: 'The model is still loading; the connection may be slow.', vi: 'Mô hình vẫn đang tải; có thể kết nối mạng đang chậm.' },
@@ -159,9 +195,10 @@ const SECTION_TEXT = {
   section_leg_pelvis_view_short: {"vi": "Chi dưới + chậu", "en": "Leg + pelvis"},
   // the leg with its muscles (soft tissue, 2026-12-17, tools/muscles)
   section_leg_muscles_view: {"vi": "Chi dưới + cơ", "en": "Lower limb + muscles"},
-  section_leg_muscles_view_short: {"vi": "Chi dưới + cơ", "en": "Leg + muscles"},
+  // (redesign: over the parts list a view is named by its regions only, its layers stand right under the name)
+  section_leg_muscles_view_short: {"vi": "Chi dưới", "en": "Lower limb"},
   section_arm_muscles_view: {"vi": "Chi trên + cơ", "en": "Upper limb + muscles"},
-  section_arm_muscles_view_short: {"vi": "Chi trên + cơ", "en": "Arm + muscles"},
+  section_arm_muscles_view_short: {"vi": "Chi trên", "en": "Upper limb"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
   review_due: {"vi": "Ôn tập: có mục cần ôn hôm nay", "en": "Review: items are due today"},
@@ -171,6 +208,10 @@ const SECTION_TEXT = {
   // brief 64 fix: the hyoid's main region (its card's "home" is "hyoid"; the tree has no region by that id).
   // The vi text is a draft for the Vietnamese reader (brief 13).
   region_hyoid: {"vi": "Xương móng", "en": "Hyoid bone"},
+  // (the same for the muscles of the head and neck in the skull's views, whose list has them under one heading: the
+  // words are those of their own list, content/head_muscles/tree.json)
+  region_head_face: {"vi": "Đầu mặt", "en": "Head and face"},
+  region_neck: {"vi": "Cổ", "en": "Neck"},
   tab_overview: {"vi": "Tổng quan", "en": "Overview"},
   tab_landmarks: {"vi": "Mốc", "en": "Landmarks"},
   tab_questions: {"vi": "Câu hỏi", "en": "Questions"},
@@ -212,10 +253,10 @@ const SECTION_TEXT = {
   show_landmarks: {"vi": "Hiện mốc", "en": "Show landmarks"},
   landmark_alone_tooth: {"vi": "Răng hoặc xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring tooth or bone covers this landmark, so {name} is shown alone."},
   landmark_none_tooth: {"vi": "Răng này chưa có mốc nào được đặt tên.", "en": "This tooth has no named landmarks yet."},
-  landmark_none_core_tooth: {"vi": "Răng này không có mốc cốt lõi; chọn Đầy đủ để xem các mốc mở rộng.", "en": "This tooth has no core landmarks; choose Full detail to see the extra ones."},
+  landmark_none_core_tooth: {"vi": "Răng này không có mốc cốt lõi; chọn “Đầy đủ” để xem các mốc mở rộng.", "en": "This tooth has no core landmarks; choose “Full detail” to see the extra ones."},
   landmark_none: {"vi": "Xương này chưa có mốc nào được đặt tên.", "en": "This bone has no named landmarks yet."},
-  landmark_none_core: {"vi": "Xương này không có mốc cốt lõi; chọn Đầy đủ để xem các mốc mở rộng.", "en": "This bone has no core landmarks; choose Full detail to see the extra ones."},
-  landmark_no_extra: {"vi": "Xương này không có mốc mở rộng: Đầy đủ cũng chính là Cốt lõi.", "en": "This bone has no extra landmarks: Full detail shows the same as Core."},
+  landmark_none_core: {"vi": "Xương này không có mốc cốt lõi; chọn “Đầy đủ” để xem các mốc mở rộng.", "en": "This bone has no core landmarks; choose “Full detail” to see the extra ones."},
+  landmark_no_extra: {"vi": "Xương này không có mốc mở rộng: “Đầy đủ” cũng chính là “Cốt lõi”.", "en": "This bone has no extra landmarks: “Full detail” shows the same as “Core”."},
   mirror: {"vi": "Đối xứng", "en": "Mirror"},
   mirror_faint: {"vi": "Mờ", "en": "Faint"},
   mirror_off: {"vi": "Tắt", "en": "Off"},
@@ -244,6 +285,10 @@ const SECTION_TEXT = {
   review_new_from: {"vi": "Học mới từ vùng:", "en": "New items from:"},
   review_only_today: {"vi": "Hôm nay chỉ ôn, chưa học mới", "en": "Today: review only, no new items"},
   review_next: {"vi": "Tiếp", "en": "Next"},
+  review_exit: {"vi": "Thoát", "en": "Exit"},
+  review_exit_sure: {"vi": "Chạm lần nữa để thoát", "en": "Tap again to exit"},
+  review_to_home: {"vi": "Về trang Học", "en": "Back to Study"},
+  review_to_card: {"vi": "Về thẻ của phần này", "en": "Back to this part's card"},
   review_open_card: {"vi": "Xem thẻ", "en": "Open card"},
   review_done: {"vi": "Xong phần ôn hôm nay. Lần ôn tới: {date}", "en": "Today's review is done. Next review: {date}"},
   add_to_review: {"vi": "Thêm vào ôn tập hôm nay", "en": "Add to today's review"},
@@ -261,6 +306,7 @@ const SECTION_TEXT = {
   q_name_it_muscle: {"vi": "Cơ được tô sáng là cơ nào?", "en": "Which muscle is highlighted?"},
   q_name_it_ligament: {"vi": "Dây chằng được tô sáng là dây chằng nào?", "en": "Which ligament is highlighted?"},
   q_name_it_nerve: {"vi": "Dây thần kinh được tô sáng là dây thần kinh nào?", "en": "Which nerve is highlighted?"},
+  q_name_it_vessel: {"vi": "Mạch máu được tô sáng là mạch máu nào?", "en": "Which blood vessel is highlighted?"},
   q_name_it_part: {"vi": "Phần được tô sáng là phần nào?", "en": "Which part is highlighted?"},
   q_name_it_parts: {"vi": "Những phần được tô sáng là phần nào?", "en": "Which parts are highlighted?"},
   q_right: {"vi": "Đúng", "en": "Correct"},
@@ -452,7 +498,7 @@ const SECTION_TEXT = {
   dash_daily_due: {"vi": "Hôm nay có {due} câu cần ôn lại.", "en": "Today: {due} questions to go over again."},
   dash_daily_new: {"vi": "Hôm nay có {new} câu mới để học.", "en": "Today: {new} new questions to learn."},
   dash_daily_none: {"vi": "Đã ôn xong hôm nay. Bạn vẫn có thể luyện thêm.", "en": "Today's review is done. You can still practise more."},
-  dash_start_n: {"vi": "Bắt đầu ôn tập ({n} câu)", "en": "Start the review ({n} questions)"},
+  dash_start_n: {"vi": "Bắt đầu ôn tập ({n} câu)", "en": "Start review ({n} questions)"},
   dash_start_more: {"vi": "Luyện thêm {n} câu", "en": "Practise {n} more"},
   dash_type_toggle: {"vi": "Trả lời tên bằng cách gõ (thay vì chọn)", "en": "Answer names by typing them (instead of picking)"},
   // the daily review's own words (brief 03, 2026-12-14): the vi texts are drafts for the Vietnamese reader (V1)
@@ -517,27 +563,32 @@ const SECTION_TEXT = {
   install_guide_link: {"vi": "Hướng dẫn cài đặt", "en": "How to install"},
   guide_title: {"vi": "Cách cài ứng dụng Giải phẫu 3D", "en": "How to install Giải phẫu 3D"},
   guide_ipad_head: {"vi": "Trên iPad", "en": "On the iPad"},
-  guide_ipad_steps: {"vi": "Trong Safari, mở trang mô hình 3D (liên kết “← Quay lại mô hình” ở cuối trang này). Chạm Chia sẻ > Thêm vào MH chính (Add to Home Screen) > Thêm. Trên iPadOS 26 trở lên, mục này có tên Thêm vào Màn hình chính; nếu chưa thấy, chạm nút xem thêm trong bảng Chia sẻ trước. Từ đó luôn mở bằng biểu tượng mới trên Màn hình chính.", "en": "In Safari, open the page with the 3D model (the “← Back to the model” link at the foot of this page). Tap Share > Add to Home Screen > Add. On iPadOS 26 and later, if Add to Home Screen is not shown, first tap the button for more options in the Share sheet. From then on, always open it from the new icon on the Home Screen."},
+  guide_ipad_steps: {"vi": "Trong Safari, mở ứng dụng (nút “← Quay lại ứng dụng” ở đầu trang này). Chạm Chia sẻ > Thêm vào MH chính (Add to Home Screen) > Thêm. Trên iPadOS 26 trở lên, mục này có tên Thêm vào Màn hình chính; nếu chưa thấy, chạm nút xem thêm trong bảng Chia sẻ trước. Từ đó luôn mở bằng biểu tượng mới trên Màn hình chính.", "en": "In Safari, open the app (the “← Back to the app” button at the top of this page). Tap Share > Add to Home Screen > Add. On iPadOS 26 and later, if Add to Home Screen is not shown, first tap the button for more options in the Share sheet. From then on, always open it from the new icon on the Home Screen."},
   guide_laptop_head: {"vi": "Trên máy tính xách tay", "en": "On the laptop"},
-  guide_laptop_steps: {"vi": "Trong Edge hoặc Chrome, mở trang mô hình 3D (liên kết “← Quay lại mô hình” ở cuối trang này). Bấm nút ba chấm ở góc trên bên phải của trình duyệt. Trong Edge: Ứng dụng (Apps) > Cài đặt site này dưới dạng ứng dụng (Install this site as an app); mục Ứng dụng có thể nằm trong Các công cụ khác (More tools). Trong Chrome: Truyền, lưu và chia sẻ (Cast, save, and share) > Cài đặt trang dưới dạng ứng dụng... (Install page as app...). Rồi xác nhận. Từ đó mở bằng biểu tượng của ứng dụng.", "en": "In Edge or Chrome, open the page with the 3D model (the “← Back to the model” link at the foot of this page). Click the three dots at the top right of the browser. In Edge: Apps > Install this site as an app; Apps may be inside More tools. In Chrome: Cast, save, and share > Install page as app... Then confirm. From then on, open it from the app's icon."},
+  guide_laptop_steps: {"vi": "Trong Edge hoặc Chrome, mở ứng dụng (nút “← Quay lại ứng dụng” ở đầu trang này). Bấm nút ba chấm ở góc trên bên phải của trình duyệt. Trong Edge: Ứng dụng (Apps) > Cài đặt site này dưới dạng ứng dụng (Install this site as an app); mục Ứng dụng có thể nằm trong Các công cụ khác (More tools). Trong Chrome: Truyền, lưu và chia sẻ (Cast, save, and share) > Cài đặt trang dưới dạng ứng dụng... (Install page as app...). Rồi xác nhận. Từ đó mở bằng biểu tượng của ứng dụng.", "en": "In Edge or Chrome, open the app (the “← Back to the app” button at the top of this page). Click the three dots at the top right of the browser. In Edge: Apps > Install this site as an app; Apps may be inside More tools. In Chrome: Cast, save, and share > Install page as app... Then confirm. From then on, open it from the app's icon."},
   // brief 04 Part B (2026-12-14): the guide and the hint; the vi texts are drafts for the Vietnamese reader (brief 13)
   guide_one_place: {"vi": "Lưu ý: trên iPad, biểu tượng trên Màn hình chính và tab Safari giữ tiến độ học RIÊNG, không chia sẻ cho nhau. Hãy chọn một nơi và chỉ học ở đó.", "en": "Please note: on the iPad, the Home Screen icon and a Safari tab keep SEPARATE progress; they do not share it. Choose one and study only there."},
   // where her notes are kept (2026-12-15, his ask): the vi text is a draft for the Vietnamese reader (brief 13)
   guide_data_kept: {"vi": "Ghi chú và tiến độ học chỉ được lưu trên thiết bị này, không lưu trên trang web. Các bản cập nhật của ứng dụng không bao giờ xóa chúng. Chúng sẽ bị xóa nếu xóa lịch sử và dữ liệu trang web của Safari, hoặc nếu xóa biểu tượng trên Màn hình chính. Safari cũng có thể tự xóa dữ liệu của một trang lâu không được mở; mở ứng dụng từ biểu tượng trên Màn hình chính sẽ tránh được điều này. Để giữ một bản sao, thỉnh thoảng hãy chạm Hiển thị > Lưu tiến độ và ghi chú ra tệp.", "en": "Your notes and progress are saved only on this device, not on the website. Updates to the app never erase them. They are erased if Safari's history and website data are cleared, or if the Home Screen icon is deleted. Safari may also delete the data of a site that has not been opened for a while; opening the app from the Home Screen icon avoids this. To keep a copy, now and then tap Display > Save progress and notes to a file."},
   guide_move_head: {"vi": "Chuyển tiến độ từ tab Safari sang biểu tượng (chỉ khi cần)", "en": "Moving progress from a Safari tab to the icon (only if needed)"},
   guide_move_steps: {"vi": "Trên iPad, tab Safari và biểu tượng giữ tiến độ riêng. Nếu đã học trong tab Safari: trong tab đó, chạm Hiển thị > Lưu tiến độ và ghi chú ra tệp và lưu vào ứng dụng Tệp. Rồi mở ứng dụng từ biểu tượng, chạm Hiển thị > Mở tệp tiến độ và ghi chú và chọn tệp vừa lưu. Tiến độ được gộp lại, không mất gì.", "en": "On the iPad, a Safari tab and the icon keep separate progress. If there is progress in a Safari tab: in that tab, tap Display > Save progress and notes to a file and save it in the Files app. Then open the app from the icon, tap Display > Open a progress and notes file and choose that file. The progress is merged; nothing is lost."},
-  guide_back: {"vi": "← Quay lại mô hình", "en": "← Back to the model"},
+  guide_back: {"vi": "← Quay lại ứng dụng", "en": "← Back to the app"},
   // Relations tab ("Liên quan"): the Vietnamese labels are the approved mockup's, copied by script
   tab_relations: {"vi": "Liên quan", "en": "Relations"},
   rel_group_attachments: {"vi": "Chỗ bám", "en": "Attachments"},
   rel_group_joints: {"vi": "Khớp và xương kề bên", "en": "Joints and neighbouring bones"},
   rel_group_ligaments: {"vi": "Dây chằng", "en": "Ligaments"},
   rel_group_muscles: {"vi": "Cơ bám", "en": "Muscles attached"},
+  // on a nerve's and a vessel's card: the muscles it supplies (VTT's words: "chi phối", "cấp máu cho")
+  rel_group_muscles_nerve: {"vi": "Cơ được chi phối", "en": "Muscles supplied"},
+  rel_group_muscles_vessel: {"vi": "Cơ được cấp máu", "en": "Muscles supplied"},
+  // what runs beneath a retinaculum, on its card; the retinaculum, on the card of what runs beneath it
+  rel_group_beneath: {"vi": "Đi bên dưới", "en": "Passing beneath"},
   rel_group_nerves: {"vi": "Thần kinh", "en": "Nerves"},
   rel_group_vessels: {"vi": "Mạch máu", "en": "Vessels"},
   rel_group_spaces: {"vi": "Khoang, hố, tuyến", "en": "Spaces and glands"},
   rel_group_clinical: {"vi": "Lâm sàng", "en": "Clinical"},
-  rel_more_in_all: {"vi": "+{n} ở Đầy đủ", "en": "+{n} in Full detail"},
+  rel_more_in_all: {"vi": "+{n} ở “Đầy đủ”", "en": "+{n} in “Full detail”"},
   rel_later: {"vi": "sẽ có sau", "en": "coming later"},
   rel_no3d: {"vi": "Chưa có 3D", "en": "Not in 3D yet"},
   rel_on_model: {"vi": "Hiện trên mô hình", "en": "Show on model"},
@@ -574,7 +625,6 @@ const SECTION_TEXT = {
   picker_group_tissue: {"vi": "Mô xương và mô sụn", "en": "Inside bone and cartilage"},
   picker_region: {"vi": "Vùng", "en": "Region"},
   picker_layers: {"vi": "Lớp", "en": "Layers"},
-  rectus_sheath: {"vi": "Bao cơ thẳng bụng", "en": "Rectus sheath"},
   picker_other: {"vi": "Ở vùng khác", "en": "In other regions"},
   // (2026-12-22: the search also lists the parts of the layers that are not in the view)
   picker_other_layers: {"vi": "Ở lớp khác", "en": "In other layers"},
@@ -673,6 +723,7 @@ const SECTION_TEXT = {
   my_notes: {"vi": "Ghi chú của tôi", "en": "My notes"},
   my_notes_pages: {"vi": "{n} trang", "en": "Pages: {n}"},
   my_notes_empty: {"vi": "Chưa có ghi chú nào.", "en": "No notes yet."},
+  my_notes_wait: {"vi": "Đang mở các ghi chú…", "en": "Opening your notes…"},
   notes_retired: {"vi": "Phần đã đổi", "en": "Retired parts"},
   notes_not_saved: {"vi": "Ghi chú vừa viết chưa lưu được trên thiết bị này. Ứng dụng vẫn đang tự thử lưu lại. Nếu đóng trang trước khi lưu được, các ghi chú này sẽ bị mất.", "en": "Recent notes are not saved on this device yet. The app keeps trying by itself. If the page is closed before they are saved, they will be lost."},
   notes_space_low: {"vi": "Máy sắp hết dung lượng", "en": "The device is almost out of space"},
@@ -813,6 +864,8 @@ const SECTION_TEXT = {
   np_photo_failed: {"vi": "Không mở được ảnh này.", "en": "This photo could not be opened."},
   np_pic_full: {"vi": "Trang đã có đủ 3 hình", "en": "This page has 3 pictures already"},
   np_pic_max: {"vi": "Mỗi trang tối đa {n} hình", "en": "At most {n} pictures a page"},
+  np_pic_no_room: {"vi": "Trang này không còn chỗ trống cho hình.", "en": "This page has no free space for a picture."},
+  np_drawn_kept: {"vi": "Nét vừa vẽ vẫn ở trên mô hình 3D.", "en": "What you drew stays on the 3D model."},
   np_pic_failed: {"vi": "Chưa thêm được hình. Thử lại sau.", "en": "The picture could not be added. Try again later."},
   np_pic_alt: {"vi": "Hình phần này trên mô hình 3D", "en": "Picture of this part on the 3D model"},
   np_pic_missing: {"vi": "Không mở được hình này", "en": "This picture could not be opened"},
@@ -986,7 +1039,7 @@ export function whyLine( name, text ) {
 const PROPER_START = /^(Angle|Sharpey|Havers|Haversian|Volkmann|Gerdy|Spee|Wilson|Lister|Luschka|Chassaignac|Highmore|Spix|Achilles|Frankfurt|Palmer|Universal|Safari|Chrome|Edge|Apple|Pencil|Cornell|Latin|English|Vietnamese|iPad)\b/u;
 export function inSentence( value, before ) {
   const v = String( value );
-  if ( ! before || /[.!?:;“"'‘(\[«—–\-•·/…>+=›‹\n]\s*$/.test( before ) || ! /\S/.test( before ) ) return v;
+  if ( ! before || /[.!?:;“"'‘(\[«—–\-•·/…>+=›‹←→\n]\s*$/.test( before ) || ! /\S/.test( before ) ) return v;
   const m = v.match( /^(\p{Lu})(\p{Ll}[\p{L}\p{M}]*)/u );
   if ( ! m || PROPER_START.test( v ) ) return v;
   return v.charAt( 0 ).toLocaleLowerCase( lang ) + v.slice( 1 );

@@ -1,0 +1,266 @@
+{
+ "source": "OpenEar library, specimen ZETA (Sieber et al. 2019, doi:10.5281/zenodo.1473724), CC BY 4.0",
+ "levels": {
+  "low": {
+   "file": "models/ear_bones/ossicles_low.glb",
+   "triangles": 3400,
+   "vertices": 1708,
+   "bytes": 130284,
+   "bbox": {
+    "min": [
+     -0.043399,
+     1.576092,
+     -0.009254
+    ],
+    "max": [
+     0.043399,
+     1.584086,
+     -0.002149
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/ear_bones/ossicles_medium.glb",
+   "triangles": 8600,
+   "vertices": 4308,
+   "bytes": 317512,
+   "bbox": {
+    "min": [
+     -0.0434,
+     1.576098,
+     -0.009251
+    ],
+    "max": [
+     0.0434,
+     1.58408,
+     -0.002161
+    ]
+   }
+  },
+  "full": {
+   "file": "models/ear_bones/ossicles_full.glb",
+   "triangles": 19984,
+   "vertices": 10000,
+   "bytes": 727404,
+   "bbox": {
+    "min": [
+     -0.0434,
+     1.576098,
+     -0.009251
+    ],
+    "max": [
+     0.0434,
+     1.584081,
+     -0.002164
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "malleus_r",
+   "source_objects": [
+    "03_Malleus"
+   ],
+   "triangles": {
+    "full": 3996,
+    "medium": 1500,
+    "low": 500
+   },
+   "vertices": {
+    "full": 2000,
+    "medium": 752,
+    "low": 252
+   },
+   "bbox": {
+    "min": [
+     -0.041822,
+     1.576098,
+     -0.004771
+    ],
+    "max": [
+     -0.037523,
+     1.584081,
+     -0.002164
+    ]
+   },
+   "center": [
+    -0.039672,
+    1.58009,
+    -0.003468
+   ]
+  },
+  {
+   "id": "malleus_l",
+   "source_objects": [
+    "03_Malleus"
+   ],
+   "triangles": {
+    "full": 3996,
+    "medium": 1500,
+    "low": 500
+   },
+   "vertices": {
+    "full": 2000,
+    "medium": 752,
+    "low": 252
+   },
+   "bbox": {
+    "min": [
+     0.037523,
+     1.576098,
+     -0.004771
+    ],
+    "max": [
+     0.041822,
+     1.584081,
+     -0.002164
+    ]
+   },
+   "center": [
+    0.039672,
+    1.58009,
+    -0.003468
+   ]
+  },
+  {
+   "id": "incus_r",
+   "source_objects": [
+    "04_Incus"
+   ],
+   "triangles": {
+    "full": 3996,
+    "medium": 1500,
+    "low": 500
+   },
+   "vertices": {
+    "full": 2000,
+    "medium": 752,
+    "low": 252
+   },
+   "bbox": {
+    "min": [
+     -0.0434,
+     1.578173,
+     -0.007934
+    ],
+    "max": [
+     -0.03855,
+     1.583918,
+     -0.003732
+    ]
+   },
+   "center": [
+    -0.040975,
+    1.581046,
+    -0.005833
+   ]
+  },
+  {
+   "id": "incus_l",
+   "source_objects": [
+    "04_Incus"
+   ],
+   "triangles": {
+    "full": 3996,
+    "medium": 1500,
+    "low": 500
+   },
+   "vertices": {
+    "full": 2000,
+    "medium": 752,
+    "low": 252
+   },
+   "bbox": {
+    "min": [
+     0.03855,
+     1.578173,
+     -0.007934
+    ],
+    "max": [
+     0.0434,
+     1.583918,
+     -0.003732
+    ]
+   },
+   "center": [
+    0.040975,
+    1.581046,
+    -0.005833
+   ]
+  },
+  {
+   "id": "stapes_r",
+   "source_objects": [
+    "05_Stapes"
+   ],
+   "triangles": {
+    "full": 2000,
+    "medium": 1300,
+    "low": 700
+   },
+   "vertices": {
+    "full": 1000,
+    "medium": 650,
+    "low": 350
+   },
+   "bbox": {
+    "min": [
+     -0.038835,
+     1.578485,
+     -0.009251
+    ],
+    "max": [
+     -0.034818,
+     1.58098,
+     -0.006295
+    ]
+   },
+   "center": [
+    -0.036826,
+    1.579732,
+    -0.007773
+   ]
+  },
+  {
+   "id": "stapes_l",
+   "source_objects": [
+    "05_Stapes"
+   ],
+   "triangles": {
+    "full": 2000,
+    "medium": 1300,
+    "low": 700
+   },
+   "vertices": {
+    "full": 1000,
+    "medium": 650,
+    "low": 350
+   },
+   "bbox": {
+    "min": [
+     0.034818,
+     1.578485,
+     -0.009251
+    ],
+    "max": [
+     0.038835,
+     1.58098,
+     -0.006295
+    ]
+   },
+   "center": [
+    0.036826,
+    1.579732,
+    -0.007773
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 4 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 0.9 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs the three ear bones (reach 1.2 mm), y 1, z 1, w fine AO of the part alone"
+ }
+}

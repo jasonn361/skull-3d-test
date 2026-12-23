@@ -3269,7 +3269,7 @@
   },
   "superficial_transverse_perineal": {
    "en": "Steadies the perineal body, the central point of the perineum.",
-   "vi": "Giữ vững thể đáy chậu, điểm trung tâm của đáy chậu.",
+   "vi": "Giữ vững trung tâm gân đáy chậu, điểm chính giữa của đáy chậu.",
    "sources": [
     "https://teachmeanatomy.info/pelvis/areas/perineum/",
     "https://en.wikipedia.org/wiki/Superficial_transverse_perineal_muscle"
@@ -3285,7 +3285,7 @@
   },
   "deep_transverse_perineal": {
    "en": "Steadies the perineal body, the central point of the perineum.",
-   "vi": "Giữ vững thể đáy chậu, điểm trung tâm của đáy chậu.",
+   "vi": "Giữ vững trung tâm gân đáy chậu, điểm chính giữa của đáy chậu.",
    "sources": [
     "https://teachmeanatomy.info/pelvis/areas/perineum/",
     "https://en.wikipedia.org/wiki/Deep_transverse_perineal_muscle"
@@ -3296,6 +3296,55 @@
     ],
     [
      "transverse perine"
+    ]
+   ]
+  },
+  "psoas_minor": {
+   "en": "Helps bend the trunk forward; many people do not have this muscle at all.",
+   "vi": "Góp phần gấp thân ra trước; nhiều người hoàn toàn không có cơ này.",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/muscles/posterior-wall/",
+    "https://en.wikipedia.org/wiki/Psoas_minor_muscle"
+   ],
+   "keywords": [
+    [
+     "flexi",
+     "flexor"
+    ],
+    [
+     "present"
+    ]
+   ]
+  },
+  "articularis_genus": {
+   "en": "Pulls the lining of the knee joint up when the knee straightens, so that it is not pinched under the patella.",
+   "vi": "Kéo lớp hoạt dịch của khớp gối lên khi duỗi gối, để lớp này không bị kẹt dưới xương bánh chè.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Articularis_genus_muscle",
+    "https://radiopaedia.org/articles/articularis-genu-muscle?lang=us"
+   ],
+   "keywords": [
+    [
+     "pinch"
+    ],
+    [
+     "synovial"
+    ]
+   ]
+  },
+  "palmaris_brevis": {
+   "en": "Deepens the hollow of the palm and tightens the skin over it, so that the hand grips more firmly.",
+   "vi": "Làm lòng bàn tay lõm sâu thêm và căng da ở đó, để bàn tay nắm chắc hơn.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Palmaris_brevis_muscle",
+    "https://teachmeanatomy.info/upper-limb/muscles/hand/"
+   ],
+   "keywords": [
+    [
+     "grip"
+    ],
+    [
+     "deepen"
     ]
    ]
   }

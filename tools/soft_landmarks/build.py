@@ -10,7 +10,7 @@ nothing card-only, everything painted on the model). One general rule for every 
 Which bones: (1) the checked relation rows (content/*/relations.json, type origin / insertion, "a" = the muscle);
 a row naming a bone landmark (calcaneus.tuberosity) is narrowed to that landmark's own painted area; a group
 (phalanges) means its bones; (2) where no row names one end, attach_extra.json (textbook attachments the rows leave out, and the tendon part a
-muscle reaches its bone through: {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}); (3) else
+muscle reaches its bone through: {entity: {origin|insertion: [bone, bone landmark or soft part ids, or "skin"]}}); (3) else
 Z-Anatomy's collection "2: Muscular insertions" (<muscle>.or / .er patches, data/za_insertions.json: patch -> the
 bone it lies on). A muscle more than 20 mm from all of its bones gets no piece there, and the report says so.
 
@@ -21,6 +21,12 @@ A part on the left (_l, a real part) gets the right's cards with ids "<card>@<pa
 Cards (type landmark, depth core) go into content/<region>/cards.json with the checked sentences of their rows.
 
     python3 tools/soft_landmarks/build.py <registry region id> [...]     e.g. lower_limb_muscles lower_limb_ligaments
+    python3 tools/soft_landmarks/build.py lower_limb_muscles --only muscle.lumbricals_r[,...]     these parts alone; every
+                                          other landmark, card and painted area of the region stays as it is. A card of a
+                                          named part keeps its place and names; its sentences are those of its rows now
+    python3 tools/soft_landmarks/build.py lower_limb_muscles --only muscle.adductor_hallucis_r:origin     that end alone
+    python3 tools/soft_landmarks/build.py lower_limb_muscles --say       paints nothing: origin and insertion cards that say
+                                          nothing take the muscle's own checked line on that end
     WORK=/tmp/muscles_build (the raw.npz + raw_report.json of tools/muscles, for heads) as in tools/muscles/config.py
 Idempotent: records and cards it made (source_label / source = TAG) are replaced on every run."""
 import json, os, re, sys
@@ -35,8 +41,11 @@ sys.path.insert(0, HERE)
 import attach_names  # noqa: E402  (the names of the attachment landmarks: no model work, so it has its own check)
 
 TAG = 'made by tools/soft_landmarks/build.py'
+HEAD = 'Z-Anatomy object'   # how a muscle's head was found (its own object in the source)
 LEVELS = ('full', 'medium', 'low')
 GAP_MAX, BANDS, MIN_MM2 = 0.02, (0.003, 0.005, 0.008, 0.012), 25.0
+LEAST = 0.4    # of the area the full model shows, the least a lighter model shows
+HELD = 0.0031   # a ligament holds a bone of its textbook list when it comes this near to it (m)
 Z, K = 0.7, 2
 
 
@@ -45,8 +54,11 @@ def read(p):
 
 
 def write(obj, p):
-    with open(os.path.join(ROOT, p), 'w', encoding='utf-8') as f:
-        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+    """in the layout the file has already (one line, one line with spaces, or indented), so that a change shows as what it is"""
+    p = os.path.join(ROOT, p); was = open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+    layout = {'indent': 1} if was.startswith('{\n') else {} if re.match(r'\{"\w+": ', was) else {'separators': (',', ':')}
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(obj, ensure_ascii=False, **layout) + was[len(was.rstrip('\n')):])
 
 
 def write_pretty(obj, p):
@@ -149,12 +161,18 @@ def bone_index():
 
 
 PARTS_OF, GROUPS, ZA_BONE = bone_index()
+# (the ends the relation rows name as a run of neighbours, tools/relations/muscles.py: {"set.rib.5_12": [its bones, or places on them]})
+SETS = {e['id']: e['members'] for name in sorted(os.listdir(os.path.join(ROOT, 'content')))
+        if os.path.isfile(os.path.join(ROOT, 'content', name, 'entities.json'))
+        for e in read(f'content/{name}/entities.json').get('entities', []) if e['id'].startswith('set.')}
 
 
 def resolve(b, side, depth=0):
     """A relation's "b" -> [(bone part id, landmark id or None)] on the muscle's side."""
     if depth > 4:
         return []
+    if b in SETS:
+        return [x for k in SETS[b] for x in resolve(k, side, depth + 1)]
     cid, mark = (b.split('.', 1)[0], b) if '.' in b and b not in PARTS_OF else (b, None)   # (cartilage.costal_2: a part id with a dot)
     if mark:   # a part id with a dot and a landmark after it (larynx.thyroid_cartilage.superior_horn)
         cid = next((b[:i] for i in [j for j, ch in enumerate(b) if ch == '.'][::-1] if b[:i] in PARTS_OF), cid)
@@ -197,9 +215,10 @@ EXTRA = json.load(open(os.path.join(HERE, 'attach_extra.json'), encoding='utf-8'
 SOFT_ENDS = ('muscle.', 'lig.', 'larynx.')  # ends that are parts of the soft layers' models, not of a bone region
 
 
-def attachments(entity, part, sources):
-    """{'origin': [(bone part, landmark id or None)], 'insertion': [...]}, and where each came from."""
-    side = part[-1] if part.endswith(('_r', '_l')) else 'r'
+def attachments(entity, part, sources, home=None):
+    """{'origin': [(bone part, landmark id or None)], 'insertion': [...]}, and where each came from.
+    home: the muscle's own pack, for the sentence of an end that no row leads to."""
+    paired = part.endswith(('_r', '_l')); side = part[-1] if paired else 'r'
     out, how, facts = {'origin': [], 'insertion': []}, {}, {'origin': [], 'insertion': []}
     for r in RELS.get(entity, []):
         if r['b'].startswith(SOFT_ENDS[2:]):   # a cartilage kept in a soft layer's model (the larynx): a part there
@@ -207,17 +226,30 @@ def attachments(entity, part, sources):
             sd = side if part.endswith(('_r', '_l')) else ('r' if r['type'] == 'origin' else 'l')  # (a midline muscle between a pair)
             got = [(c + '_' + sd if c.endswith('arytenoid_cartilage') else c, None)]
         else:
-            got = resolve(r['b'], side)
+            got = resolve(r['b'], side) + ([] if paired else resolve(r['b'], 'l'))   # (a muscle of the middle line: the bones of both sides)
         out[r['type']] += got
         how[r['type']] = 'relations'
         f = fact(r['_region'], r.get('fact'))
         if f and f.get('status') == 'cross_checked' and f['id'] not in [x['id'] for x in facts[r['type']]]:
             facts[r['type']].append(f)
+    # an end that no row leads to (the skin, a fascia: the textbook table says where its area lies) still has the muscle's own
+    # checked sentence on that end, and its card says it
     for kind in ('origin', 'insertion'):
-        if not out[kind] and EXTRA.get(entity, {}).get(kind):
+        if home and not facts[kind]:
+            fact(home, None)   # (reads the pack's facts)
+            facts[kind] = [f for f in FACTS[home].values() if f.get('about') == entity and f.get('kind') == 'attachment'
+                           and f.get('relation') == kind and f.get('status') == 'cross_checked']
+    for kind in ('origin', 'insertion'):
+        if (not out[kind] or entity in EACH_BODY) and EXTRA.get(entity, {}).get(kind):   # (a row may name one bone as an example)
             for b in EXTRA[entity][kind]:
-                out[kind] += resolve(b, side) if not b.startswith(SOFT_ENDS) else [(b if b.endswith(('_r', '_l')) else f'{b}_{side}', None)]
-            how[kind] = 'textbook table'
+                out[kind] += [(SKIN, None)] if b == SKIN else resolve(b, side) if not b.startswith(SOFT_ENDS) else [(b if b.endswith(('_r', '_l')) else f'{b}_{side}', None)]
+            how[kind] = how.get(kind, 'textbook table')
+    # an end on a soft part of which the textbook names some joints (attach_extra.json, "origin_at"): those pieces of it too
+    for kind in ('origin', 'insertion'):
+        for soft, joints in EXTRA.get(entity, {}).get(kind + '_at', {}).items():
+            for bones in joints:
+                out[kind].append((f'{soft}_{side}', 'at:' + ','.join(b for x in bones for b, _ in resolve(x, side))))
+            how.setdefault(kind, 'textbook table')
     for kind, suf in (('origin', '.or'), ('insertion', '.er')):
         if out[kind]:
             continue
@@ -253,7 +285,7 @@ def target_points(bone, mark):
             marks = read(os.path.join(folder, 'landmark_regions.json'))['marks']
         else:   # the skull keeps one file per level (models/skull/landmark_regions_<level>.json), same mark shape
             marks = read(f'models/{home}/landmark_regions_full.json')['marks']
-        key = mark if mark in marks else (f'{mark}@{bone}' if f'{mark}@{bone}' in marks else None)
+        key = next((k for k in (f'{mark}@{bone}', mark) if k in marks), None)
         if key and 'l' in marks[key].get('full', {}):   # a line mark (a ridge, a line): its points
             l = np.array([x for seg in marks[key]['full']['l'] for x in seg]).reshape(-1, 6)[:, :3]
             return np.vstack([l, pts[np.min(np.linalg.norm(pts[:, None, :] - l[None, ::max(1, len(l) // 50), :], axis=2), axis=1) < 0.004]])
@@ -267,13 +299,32 @@ def target_points(bone, mark):
     return pts
 
 
-def soft_points(rid_list, part):
+def soft_points(rid_list, part, at=None):
+    """The points of a soft part. at ("at:bone,bone"): of a part drawn as one piece for each joint, only the pieces that lie
+    at these bones (the plantar ligaments of the toe joints: a textbook names the joints of toes 3 to 5)."""
     for rid in rid_list:
         m = meshes(rid, 'full').get(part)
         if m is None and part.endswith(('_r', '_l')):   # an unpaired soft part (linea alba, a sphincter)
             m = meshes(rid, 'full').get(part[:-2])
-        if m is not None:
-            return np.vstack([m['v'], m['v'][m['f']].mean(axis=1)])
+        if m is None:
+            continue
+        v, f = m['v'], m['f']
+        if at:
+            from scipy.spatial import cKDTree
+            named = at[3:].split(',')
+            bones = meshes(bone_home(named[0]), 'full')
+            trees = {k: cKDTree(b['v']) for k, b in bones.items()}
+            keep = []
+            for piece in trimesh.graph.connected_components(m['mesh'].face_adjacency, nodes=np.arange(len(f))):
+                centre = v[np.unique(f[piece])].mean(axis=0)
+                if min(trees, key=lambda k: trees[k].query(centre)[0]) in named:   # (the bone it lies nearest to)
+                    keep.append(piece)
+            if not keep:
+                return None
+            f = f[np.concatenate(keep)]
+            v = v[np.unique(f)]
+            return np.vstack([v, m['v'][f].mean(axis=1)])
+        return np.vstack([v, v[f].mean(axis=1)])
     return None
 
 
@@ -283,21 +334,230 @@ def field_to(points, mv):
     return d
 
 
-def paint(rid, part, targets, others):
-    """{lv: field} of the part's surface lying on the targets ([(bone part, mark)]), or None, and the gap (m)."""
-    fulls = meshes(rid, 'full')[part]
-    pts = []
+# muscles made of several separate bodies, each with bones of its own (one per toe, finger or pair of vertebrae): each body
+# is painted by its own closest gap, or only the body that lies closest would get an area
+EACH_BODY = {'muscle.lumbricals', 'muscle.palmar_interossei', 'muscle.intertransversarii', 'muscle.articularis_genus', 'muscle.palmaris_brevis'}
+# the muscles of the chest wall: a row of slips, each from one rib (or vertebra) of the row down to the next one or the one after.
+# A slip arises from the first bone of the row it touches and ends on the last one, whatever else it lies on in between
+ROW_BY_ROW = {'muscle.external_intercostals', 'muscle.internal_intercostals', 'muscle.innermost_intercostals', 'muscle.subcostales',
+              'muscle.levatores_costarum'}
+# flat muscles lie on more bones than they are fastened to (the external oblique on all the ribs below its slips), and are fastened
+# by their rim: a band as wide as `band` along the rim, wherever it runs closer than `reach` to a bone of the row (m). A row that
+# names a place on a bone: closer than that to the bone, and no farther than PLACE from the place
+AT_RIM = {'muscle.external_oblique': (0.006, 0.005), 'muscle.internal_oblique': (0.006, 0.005), 'muscle.transversus_abdominis': (0.006, 0.005),
+          'muscle.diaphragm': (0.016, 0.006), 'muscle.pyramidalis': (0.006, 0.003), 'muscle.transversus_thoracis': (0.0055, 0.004)}
+# (a dome with a rounded border and no sharp rim: its rim is its lowest ring; the bones it lies on flat, painted by touch as in paint())
+DOMES = {'muscle.diaphragm': ('vertebra_l',)}
+PLACE = 0.015
+# regions whose muscles are drawn as sheets with triangles of 6 to 20 mm: the edge of a painted area is stored to the scale of
+# the triangles (region_from_field span), or a band a few mm wide gets teeth
+SHEETS = {'thorax_muscles'}
+# (slips that pass over other bones of their row on the way: only the tip on each bone, the place farthest from the other end)
+TIPS = {('muscle.transversus_thoracis', 'insertion'): 0.007}
+# (the way from origin to insertion, the share of a body's length its origin can take): the foot's lumbricals lie along the
+# tendons they arise from, but arise only where these part; an intertransversarius joins one vertebra to the one above,
+# and every vertebra but the last has both; the bundles of articularis genus lie on the femur all the way
+REACH = {'muscle.lumbricals': ((0, 0, 1), 0.4), 'muscle.intertransversarii': ((0, 1, 0), 0.5), 'muscle.articularis_genus': ((0, -1, 0), 0.25),
+         'muscle.palmaris_brevis': ((0.96, -0.14, -0.23), 0.25)}
+# (muscles thinner than the usual band, which would take both their faces whole: an end is what lies within this many metres of the
+# cartilage's surface, past the closest gap: the face on the cricoid's plate, the edge on its arch, the tips on the muscular process)
+CLOSE = {('muscle.posterior_crico_arytenoid', 'origin'): 0.0006, ('muscle.posterior_crico_arytenoid', 'insertion'): 0.0025,
+         ('muscle.lateral_crico_arytenoid', 'origin'): 0.0007, ('muscle.lateral_crico_arytenoid', 'insertion'): 0.0025}
+# an end in the skin, which the app does not show (attach_extra.json: "skin"): the last part of every body along that way, this
+# share of its length
+SKIN, IN_SKIN = 'skin', 0.18
+
+
+def body_of(rid, part, lv):
+    """per vertex: the number of the separate body it belongs to on the full model (the nearest one on lighter levels)"""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    m = meshes(rid, 'full')[part]
+    _, same = np.unique(np.round(m['v'], 6), axis=0, return_inverse=True); f = same.ravel()[m['f']]
+    e = np.vstack([f[:, :2], f[:, 1:]]); n = int(same.max()) + 1
+    lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)[1][same.ravel()]
+    return lab if lv == 'full' else lab[cKDTree(m['v']).query(meshes(rid, lv)[part]['v'])[1]]
+
+
+def rim_of(rid, part, lv='full'):
+    """points along the muscle's rim, about 1 mm apart: the open or sharp edges of the model, where the two faces of a flat
+    muscle meet"""
+    m = meshes(rid, lv)[part]
+    _, first, same = np.unique(np.round(m['v'], 6), axis=0, return_index=True, return_inverse=True)
+    v, f = m['v'][first], same.ravel()[m['f']]
+    n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-15)
+    e = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), axis=1); of = np.tile(np.arange(len(f)), 3)
+    order = np.lexsort((e[:, 1], e[:, 0])); e, of = e[order], of[order]
+    twin = np.zeros(len(e), bool); twin[:-1] = (e[:-1] == e[1:]).all(axis=1)
+    k = np.nonzero(twin)[0]; sharp = k[(n[of[k]] * n[of[k + 1]]).sum(axis=1) < 0.2]
+    alone = ~twin; alone[1:] &= ~twin[:-1]
+    e = e[np.concatenate([sharp, np.nonzero(alone)[0]])]
+    n = max(2, int(np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1).max() / 0.001) + 1)
+    return np.concatenate([v[e[:, 0]] * (1 - t) + v[e[:, 1]] * t for t in np.linspace(0, 1, n)])
+
+
+def lowest_ring(rid, part, lv='full'):
+    """points along the border of a dome that has no sharp rim: where its face towards the hollow under it turns into its face
+    away from it (as the edge of a bowl is seen from a point inside it)"""
+    m = meshes(rid, lv)[part]
+    _, first, same = np.unique(np.round(m['v'], 6), axis=0, return_index=True, return_inverse=True)
+    v, f = m['v'][first], same.ravel()[m['f']]
+    n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    for k in range(3):
+        np.add.at(n, f[:, k], fn)
+    lo, hi = v.min(0), v.max(0); c = np.array([(lo[0] + hi[0]) / 2, lo[1] + 0.3 * (hi[1] - lo[1]), (lo[2] + hi[2]) / 2])
+    g = (n * (v - c)).sum(axis=1) / np.maximum(np.linalg.norm(n, axis=1) * np.linalg.norm(v - c, axis=1), 1e-15)
+    out = []; down = n[:, 1] / np.maximum(np.linalg.norm(n, axis=1), 1e-15)
+    for t in f[(g[f] > 0).any(axis=1) & (g[f] <= 0).any(axis=1)]:      # the line crosses this triangle: from one of its edges to another
+        if down[t].mean() > -0.3:                                      # (the fold beside the spine, not the lower border)
+            continue
+        a, b = [v[i] + (v[j] - v[i]) * g[i] / (g[i] - g[j]) for i, j in zip(t, np.roll(t, -1)) if (g[i] > 0) != (g[j] > 0)]
+        out.append(a + (b - a) * np.linspace(0, 1, max(2, int(np.linalg.norm(b - a) / 0.001) + 1))[:, None])
+    return np.concatenate(out)
+
+
+def paint_rim(rid, part, targets, others, kind, points):
+    """paint() for a flat muscle (AT_RIM); points(bone, mark): the target's points on this muscle's side"""
+    entity = content_id(part); reach, band = AT_RIM[entity]; flat = DOMES.get(entity); ring = lowest_ring if flat else rim_of
+    R = ring(rid, part); on = np.zeros(len(R), bool); gap = GAP_MAX; touch = []
     for bone, mark in targets:
-        p = target_points(bone, mark) if not bone.startswith(SOFT_ENDS) else soft_points(others, bone)
-        if p is not None and part.endswith('_l') and bone.endswith('_r'):   # a bone with only its right side built (the arm): mirror it
-            p = p * np.array([-1.0, 1.0, 1.0])
-        if p is not None:
-            pts.append(p)
-    if not pts:
+        whole = points(bone, None)
+        if whole is None:
+            continue
+        if flat and bone.startswith(flat):
+            touch.append(points(bone, mark)); continue
+        d = field_to(whole, R); gap = min(gap, float(d.min())); here = d < reach
+        if mark:
+            here &= field_to(points(bone, mark), R) < PLACE
+        if (entity, kind) in TIPS and here.any():
+            away = field_to(np.vstack([points(*t) for t in attachments(entity, part, [])[0]['origin' if kind == 'insertion' else 'insertion']]), R)
+            tip = R[np.argmax(np.where(here, away, -1))]; here &= np.linalg.norm(R - tip, axis=1) < TIPS[entity, kind]
+        on |= here
+    f = None
+    if on.any():      # the band lies along each level's own rim: the part of it beside the fastened part of the full model's
+        from scipy.spatial import cKDTree     # (a dome's light models are too coarse to find their border on: the full model's)
+        f = {}
+        for lv in LEVELS:
+            Rl = R if lv == 'full' or flat else ring(rid, part, lv); mine = on if Rl is R else on[cKDTree(R).query(Rl)[1]]
+            f[lv] = field_to(Rl[mine] if mine.any() else R[on], meshes(rid, lv)[part]['v']) - band
+    if touch:
+        d = {lv: field_to(np.vstack(touch), meshes(rid, lv)[part]['v']) for lv in LEVELS}; near = float(d['full'].min())
+        if near <= GAP_MAX:
+            gap = min(gap, near); f = {lv: np.minimum(f[lv], d[lv] - (near + BANDS[0])) if f else d[lv] - (near + BANDS[0]) for lv in LEVELS}
+    return f, gap
+
+
+def paint_rows(rid, part, targets, kind):
+    """paint(), slip by slip, each on its own bone of the row (targets: the points of each bone, in the row's order)"""
+    from scipy.spatial import cKDTree
+    full = meshes(rid, 'full')[part]; lab = {lv: body_of(rid, part, lv) for lv in LEVELS}
+    d = [{lv: cKDTree(P).query(meshes(rid, lv)[part]['v'])[0] for lv in LEVELS} for P in targets]
+    f = {lv: np.full(len(lab[lv]), GAP_MAX) for lv in LEVELS}; gaps = []
+    for b in np.unique(lab['full']):
+        gap = [float(x['full'][lab['full'] == b].min()) for x in d]
+        touched = [k for k, g in enumerate(gap) if g < min(gap) + 0.0015 and g < GAP_MAX]
+        if not touched:
+            continue
+        k = touched[0 if kind == 'origin' else -1]; gaps.append(gap[k])
+        for lv in LEVELS:
+            f[lv] = np.where(lab[lv] == b, d[k][lv] - (gap[k] + BANDS[0]), f[lv])
+    return (f, max(gaps)) if gaps else (None, min(float(x['full'].min()) for x in d))
+
+
+def paint_each(rid, part, P, kind):
+    """paint(), body by body"""
+    from scipy.spatial import cKDTree
+    kd = cKDTree(P); full = meshes(rid, 'full')[part]; lab = {lv: body_of(rid, part, lv) for lv in LEVELS}
+    d = {lv: kd.query(meshes(rid, lv)[part]['v'])[0] for lv in LEVELS}; f = {lv: np.full(len(d[lv]), GAP_MAX) for lv in LEVELS}; gaps = []
+    if content_id(part) in REACH:
+        way, share = REACH[content_id(part)]; along = {lv: meshes(rid, lv)[part]['v'] @ np.array(way, float) for lv in LEVELS}
+        for b in np.unique(lab['full']):
+            t = along['full'][lab['full'] == b]; at = t.min() + share * (t.max() - t.min())
+            for lv in LEVELS:
+                k = lab[lv] == b; past = (along[lv][k] - at) * (1 if kind == 'origin' else -1)
+                d[lv][k] = np.where(past > 0, np.maximum(d[lv][k], GAP_MAX / 2 + past), d[lv][k])
+    for b in np.unique(lab['full']):
+        gap = float(d['full'][lab['full'] == b].min())
+        if gap > GAP_MAX:
+            continue
+        gaps.append(gap)
+        for band in BANDS:
+            one = np.where(lab['full'] == b, d['full'] - (gap + band), GAP_MAX)
+            if region_area_mm2(full, one) >= MIN_MM2:
+                break
+        for lv in LEVELS:
+            f[lv] = np.where(lab[lv] == b, d[lv] - (gap + band), f[lv])
+    return (f, max(gaps)) if gaps else (None, float(d['full'].min()))
+
+
+def paint_close(rid, part, targets, others, band):
+    """paint() for the ends in CLOSE: by the way to the surface itself, not to its nearest point"""
+    d = {}
+    for bone, _ in targets:
+        m = next(meshes(o, 'full')[bone] for o in others if bone in meshes(o, 'full')); surface = trimesh.Trimesh(m['v'] * 1000, m['f'], process=False)     # (mm: its tolerances are made for them)
+        for lv in LEVELS:
+            way = trimesh.proximity.closest_point(surface, meshes(rid, lv)[part]['v'] * 1000)[1] / 1000
+            d[lv] = np.minimum(d.get(lv, way), way)
+    gap = float(d['full'].min())
+    return {lv: x - (gap + band) for lv, x in d.items()}, gap
+
+
+def shown_mm2(mesh, f):
+    """the area (mm2) the app paints of a field: where the field, taken evenly across each triangle, is below zero"""
+    F, v = mesh['f'], mesh['v']; a = f[F]; ins = a < 0; n = ins.sum(1); r = np.arange(len(F))
+    A = 0.5 * np.linalg.norm(np.cross(v[F[:, 1]] - v[F[:, 0]], v[F[:, 2]] - v[F[:, 0]]), axis=1)
+    k = np.where(n == 1, ins.argmax(1), (~ins).argmax(1)); x, y, z = a[r, k], a[r, (k + 1) % 3], a[r, (k + 2) % 3]       # (the corner that stands alone)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        s = (x / (x - y)) * (x / (x - z))
+    return float((A * np.select([n == 3, n == 1, n == 2], [1.0, s, 1 - s], 0.0)).sum() * 1e6)
+
+
+def paint_skin(rid, part):
+    """the ends of all its bodies that lie in the skin"""
+    way = np.array(REACH[content_id(part)][0], float); at, f = {}, {}
+    t = {lv: meshes(rid, lv)[part]['v'] @ way for lv in LEVELS}; lab = {lv: body_of(rid, part, lv) for lv in LEVELS}
+    for b in np.unique(lab['full']):
+        own = t['full'][lab['full'] == b]; at[b] = own.max() - IN_SKIN * (own.max() - own.min())
+    for lv in LEVELS:
+        f[lv] = np.array([at[b] for b in lab[lv]]) - t[lv]
+    return f, 0.0
+
+
+def paint(rid, part, targets, others, kind=None):
+    """{lv: field} of the part's surface lying on the targets ([(bone part, mark)]), or None, and the gap (m)."""
+    if targets == [(SKIN, None)]:
+        return paint_skin(rid, part)
+
+    def points(bone, mark):
+        p = target_points(bone, mark) if not bone.startswith(SOFT_ENDS) else soft_points(others, bone, mark)
+        # (a bone with only its right side built, the arm: mirrored for a left muscle)
+        return p * np.array([-1.0, 1.0, 1.0]) if p is not None and part.endswith('_l') and bone.endswith('_r') else p
+    if content_id(part) in AT_RIM and kind:
+        return paint_rim(rid, part, targets, others, kind, points)
+    if (content_id(part), kind) in CLOSE:
+        return paint_close(rid, part, targets, others, CLOSE[content_id(part), kind])
+    at = [str(mark or '').startswith('at:') for _, mark in targets]      # (tools/sheets/landmarks.py names a stretch of the ulna's back border by its two heights)
+    pts, joints = [[p for p in (points(bone, mark) for (bone, mark), j in zip(targets, at) if j == one) if p is not None] for one in (False, True)]
+    if not pts and not joints:
         return None, None
-    P = np.vstack(pts)
-    d0 = field_to(P, fulls['v'])
-    gap = float(d0.min())
+    if content_id(part) in ROW_BY_ROW and kind:
+        return paint_rows(rid, part, pts, kind)
+    if content_id(part) in EACH_BODY:
+        return paint_each(rid, part, np.vstack(pts), kind)
+    # (each joint that the textbook names has its own patch, by the muscle's closest gap to that joint: by one gap for all of
+    # them only the joint it touches had one)
+    got = [lying(rid, part, P) for P in [np.vstack(pts)] * bool(pts) + joints]
+    fields = [f for f, _ in got if f]
+    if not fields:
+        return None, min(gap for _, gap in got)
+    return {lv: np.min([f[lv] for f in fields], axis=0) for lv in LEVELS}, min(gap for f, gap in got if f)
+
+
+def lying(rid, part, P):
+    """{lv: field} of the part's surface that lies on these points, by its closest gap to them, or None, and the gap"""
+    fulls = meshes(rid, 'full')[part]
+    gap = float(field_to(P, fulls['v']).min())
     if gap > GAP_MAX:
         return None, gap
     d = {lv: field_to(P, meshes(rid, lv)[part]['v']) for lv in LEVELS}
@@ -305,6 +565,14 @@ def paint(rid, part, targets, others):
         f = {lv: d[lv] - (gap + band) for lv in LEVELS}
         if region_area_mm2(fulls, f['full']) >= MIN_MM2:
             break
+    # (a light model comes near the bone with few of its points, and the same band can leave it a sliver: its band grows until it
+    # shows LEAST of what the full model shows)
+    want = LEAST * shown_mm2(fulls, f['full'])
+    for lv in LEVELS[1:]:
+        for more in [b for b in BANDS if b > band]:
+            if shown_mm2(meshes(rid, lv)[part], f[lv]) >= want:
+                break
+            f[lv] = d[lv] - (gap + more)
     return f, gap
 
 
@@ -334,17 +602,17 @@ def head_fields(rid, part, obj, work):
     return out
 
 
-def store(rid, part, f_by_lv, ci):
+def store(rid, part, f_by_lv, ci, z=Z):
     """The mark (all levels) and the record's point/normal for one painted piece; None when empty."""
-    mkd = {'z': Z, 'k': K, 'c': ci % 12}
+    mkd = {'z': z, 'k': K, 'c': ci % 12}
     for lv in LEVELS:
         m = meshes(rid, lv)[part]
         f = f_by_lv[lv]
-        reg = region_from_field(m, f, soft_mm=1.0)
+        reg = region_from_field(m, f, soft_mm=1.0, span=rid in SHEETS)
         grow = 0
         while lv != 'full' and not reg and grow < 6:
             grow += 1
-            reg = region_from_field(m, f - grow * 0.001, soft_mm=1.0)
+            reg = region_from_field(m, f - grow * 0.001, soft_mm=1.0, span=rid in SHEETS)
         if not reg:
             return None, None
         mkd[lv] = reg
@@ -353,7 +621,9 @@ def store(rid, part, f_by_lv, ci):
     if not len(inside):
         return None, None
     c = mf['v'][inside].mean(axis=0)
-    vi = inside[np.argmin(np.linalg.norm(mf['v'][inside] - c, axis=1))]
+    real = inside[np.abs(mf['n'][inside] - [0, 1, 0]).max(axis=1) > 1e-6]   # (a point whose faces cancel each other has the bake's stand-in normal)
+    pick = real if len(real) else inside
+    vi = pick[np.argmin(np.linalg.norm(mf['v'][pick] - c, axis=1))]
     p, n = mf['v'][vi], mf['n'][vi] / (np.linalg.norm(mf['n'][vi]) + 1e-12)
     mkd['a'] = [[*r5(p), *[round(float(x), 3) for x in n]]]
     mkd['mm2'] = round(region_area_mm2(mf, f_by_lv['full']), 1)
@@ -364,28 +634,36 @@ def said(f):
     return {'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]}
 
 
-def lower_first(s):
-    return s[0].lower() + s[1:] if s else s
+lower_first = attach_names.lower_first
 
 
 # ---------------------------------------------------------------- one region
-def build(rid, work):
+def build(rid, work, only=()):
+    ends = {}   # (a part named with an end, "muscle.x_r:origin": that end alone; with none: every piece of the part)
+    for o in only:
+        part, _, end = o.partition(':')
+        ends.setdefault(part, set()).update([end] if end else [])
+    only = set(ends)
     reg = REG[rid]
     _, folder = model_paths(rid)
     man = read(reg['manifest'])
     others = [rid] + [k for k, r in REG.items() if r.get('status') == 'member' and r.get('layer_of') == reg.get('layer_of') and k != rid]
     Cf = read(f'content/{rid}/cards.json')
+    kept_cards = Cf['cards']
     Cf['cards'] = [c for c in Cf['cards'] if c.get('source') != TAG]
     C = {c['id']: c for c in Cf['cards']}
     subp_path = os.path.join(ROOT, 'content', rid, 'subparts.json')
     SUB = read(f'content/{rid}/subparts.json') if os.path.exists(subp_path) else {}
     L = read(os.path.join(folder, 'landmarks.json'))
     R = read(os.path.join(folder, 'landmark_regions.json'))
+    kept_marks, colour = L['landmarks'], {k: m.get('c') for k, m in R['marks'].items()}
     L['landmarks'] = [l for l in L['landmarks'] if l.get('source_label') != TAG]
     mine = set()
     cards, report, ci = {}, [], 0
     for p in man['parts']:
         part, layer = p['id'], p.get('layer') or reg['layers'][0]
+        if only and part not in only:
+            continue
         entity = content_id(part)
         mc = C.get(entity)
         mvi, men = (mc['names']['vi'], mc['names']['en']) if mc else (p.get('vi', entity), p.get('en', entity))
@@ -394,12 +672,14 @@ def build(rid, work):
         pieces = []   # (card id, names, depth, field, facts, how)
         # (an aponeurosis kept in the muscle layer, card type "aponeurosis": attachments as a ligament's, "chỗ bám")
         if layer == 'muscle' and (mc or {}).get('type') != 'aponeurosis':
-            att, how, facts = attachments(entity, part, sources)
+            att, how, facts = attachments(entity, part, sources, rid)
             for kind, vi_word, en_word in (('origin', 'nguyên ủy', 'origin'), ('insertion', 'bám tận', 'insertion')):
+                if ends.get(part) and kind not in ends[part]:
+                    continue
                 if not att[kind]:
                     report.append(f'{part}: no {kind} named anywhere')
                     continue
-                f, gap = paint(rid, part, att[kind], others)
+                f, gap = paint(rid, part, att[kind], others, kind)
                 if f is None and EXTRA.get(entity, {}).get(kind):   # (it reaches its bone through a tendon of its own part)
                     side = part[-1] if part.endswith(('_r', '_l')) else 'r'
                     alt = []
@@ -431,27 +711,31 @@ def build(rid, work):
                 if not part.endswith(('_r', '_l')) and bone.endswith('_r') and bone[:-2] + '_l' in PARTS_OF.get(content_id(bone), ()):
                     targets.append((bone[:-2] + '_l', None))   # (a midline ligament between a pair of bones, the pubic symphysis: both sides)
                 f, gap = paint(rid, part, targets, others)
-                if f is None or gap > 0.003:
+                if f is None or gap > HELD:
                     continue
                 bc = C.get(content_id(bone)) or {}
                 bvi, ben = bone_names(content_id(bone))
                 pieces.append((f'{entity}.attachment_{content_id(bone)}', attach_names.attachment_names(mvi, men, bvi, ben),
                                'core', f, [], 'contact'))
         for h in SUB.get(part, []) + SUB.get(entity, []):
+            if ends.get(part) or (only and not os.path.exists(os.path.join(work, 'raw.npz'))):
+                break   # (a head is read off the raw source alone, no row moves it: without the source it stays as stored)
             f = head_fields(rid, part, h['source_object'], work)
             if f is None:
                 report.append(f'{part}: head {h["id"]}: object {h["source_object"]} not in the part')
                 continue
             vi = h['vi'] if lower_first(mvi) in h['vi'] else f'{h["vi"]} {lower_first(mvi)}'
             en = h['en'] if lower_first(men) in h['en'] else f'{h["en"]} of {lower_first(men)}'
-            pieces.append((f'{entity}.{h["id"]}', (vi, en), h.get('depth', 'core'), f, [], 'Z-Anatomy object'))
+            pieces.append((f'{entity}.{h["id"]}', (vi, en), h.get('depth', 'core'), f, [], HEAD))
         for cid, (vi, en), depth, f, facts, how in pieces:
-            mkd, pn = store(rid, part, f, ci)
+            mkd, pn = store(rid, part, f, ci, Z - 0.1 if how == HEAD else Z)   # (a head is painted over its whole length: under the ends)
             ci += 5
             if mkd is None:
                 report.append(f'{part}: {cid}: empty on a level')
                 continue
             lid = cid if part.endswith('_r') or not part.endswith(('_r', '_l')) else f'{cid}@{part}'
+            if only and colour.get(lid) is not None:
+                mkd['c'] = colour[lid]
             R['marks'][lid] = mkd
             mine.add(lid)
             p_, n_ = pn
@@ -464,13 +748,25 @@ def build(rid, work):
                               'text': {'core': [said(x) for x in facts[:3]], 'extra': []},
                               'facts': [x['id'] for x in facts[:3]], 'source': TAG, 'found_by': how}
             report.append(f'{part}: {cid} {mkd["mm2"]} mm2 ({how})')
-    for k in [k for k in R['marks'] if k not in mine and k.split('@')[0].startswith(tuple(content_id(p['id']) + '.' for p in man['parts']))]:
+    said_anew = False
+    if only:   # (the records made anew take the old ones' places; every other one stays)
+        fresh = {l['id']: l for l in L['landmarks'] if l['id'] in mine}
+        L['landmarks'] = [fresh.pop(l['id'], l) for l in kept_marks] + list(fresh.values())
+        old = {c['id']: c for c in kept_cards}
+        for k, c in cards.items():   # (a card of a named part keeps its place and names, and says what its rows say now)
+            if k in old and any(old[k].get(key) != c[key] for key in ('text', 'facts', 'found_by')):
+                old[k].update({key: c[key] for key in ('text', 'facts', 'found_by')})
+                said_anew = True
+        Cf['cards'] = kept_cards
+        cards = {k: c for k, c in cards.items() if k not in old}
+    for k in [] if only else [k for k in R['marks'] if k not in mine and k.split('@')[0].startswith(tuple(content_id(p['id']) + '.' for p in man['parts']))]:
         if not any(l['id'] == k for l in L['landmarks']):
             del R['marks'][k]
     Cf['cards'] += list(cards.values())
     write_landmarks(L, os.path.join(folder, 'landmarks.json'))
     write(R, os.path.join(folder, 'landmark_regions.json'))
-    write(Cf, f'content/{rid}/cards.json')
+    if not only or cards or said_anew:
+        write(Cf, f'content/{rid}/cards.json')
     if isinstance(man.get('landmarks'), dict) and 'count' in man['landmarks']:
         man['landmarks']['count'] = len(L['landmarks'])
         write_pretty(man, reg['manifest'])
@@ -483,8 +779,30 @@ def bone_names(cid):
     return attach_names.bone_names(cid, BONE_REGIONS)
 
 
+def say(rid):
+    """an origin or insertion card without a sentence takes the muscle's own checked line on that end (what a repaint gives it too);
+    nothing is painted"""
+    Cf = read(f'content/{rid}/cards.json'); fact(rid, None); done = []
+    for c in Cf['cards']:
+        entity, _, kind = c['id'].rpartition('.')
+        if c.get('source') != TAG or kind not in ('origin', 'insertion') or any(c.get('text', {}).get(k) for k in ('core', 'extra')):
+            continue
+        own = [f for f in FACTS[rid].values() if f.get('about') == entity and f.get('kind') == 'attachment' and f.get('relation') == kind and f.get('status') == 'cross_checked'][:3]
+        if own:
+            c['text'] = {'core': [said(x) for x in own], 'extra': []}; c['facts'] = [x['id'] for x in own]; done.append(c['id'])
+    if done:
+        write(Cf, f'content/{rid}/cards.json')
+    return done
+
+
 def main():
-    ids = [a for a in sys.argv[1:] if not a.startswith('-')]
+    args = sys.argv[1:]
+    if '--say' in args:
+        for rid in [a for a in args if not a.startswith('-')]:
+            done = say(rid); print(f'{rid}: {len(done)} origin and insertion cards got their sentence', *done)
+        return
+    only = set(args.pop(args.index('--only') + 1).split(',')) if '--only' in args else set()
+    ids = [a for a in args if not a.startswith('-')]
     work = os.environ.get('WORK')
     for rid in ids:
         if not work:
@@ -497,7 +815,7 @@ def main():
             w = config.WORK
         else:
             w = work
-        report, n = build(rid, w)
+        report, n = build(rid, w, only)
         print(f'{rid}: {n} landmark cards')
         print('\n'.join('  ' + r for r in report))
 

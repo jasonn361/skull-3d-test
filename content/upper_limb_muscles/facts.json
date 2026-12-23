@@ -264,23 +264,22 @@
     "en": "flexor carpi radialis"
    },
    "text": {
-    "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II và III.",
-    "en": "Flexor carpi radialis inserts on the bases of the second and third metacarpals."
+    "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II.",
+    "en": "Flexor carpi radialis inserts on the base of the second metacarpal."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-anterior-forearm"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
-     "ref": "wp-list-skeletal-muscles"
+     "ref": "wp-flexor-carpi-radialis"
     }
    ],
    "neighbours": [],
    "bones": [
-    "metacarpal_2.base",
-    "metacarpal_3.base"
+    "metacarpal_2.base"
    ]
   },
   {
@@ -421,7 +420,7 @@
    "neighbours": [],
    "bones": [
     "humerus.medial_epicondyle",
-    "radius.anterior_surface"
+    "radius.anterior_border"
    ]
   },
   {
@@ -636,14 +635,14 @@
     "en": "extensor digiti minimi"
    },
    "text": {
-    "vi": "Cơ duỗi ngón út tận hết ở cân duỗi ngón út.",
-    "en": "Extensor digiti minimi ends in the extensor expansion of the little finger."
+    "vi": "Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.",
+    "en": "Extensor digiti minimi inserts on the back of the proximal phalanx of the little finger."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-posterior-forearm"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
      "ref": "wp-list-skeletal-muscles"
@@ -651,7 +650,7 @@
    ],
    "neighbours": [],
    "bones": [
-    "middle_phalanx_hand_5.base"
+    "proximal_phalanx_hand_5"
    ]
   },
   {
@@ -876,9 +875,7 @@
     }
    ],
    "neighbours": [],
-   "bones": [
-    "middle_phalanx_hand_2.base"
-   ]
+   "bones": []
   },
   {
    "id": "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1",
@@ -947,22 +944,24 @@
     "en": "flexor pollicis brevis"
    },
    "text": {
-    "vi": "Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang.",
-    "en": "Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium."
+    "vi": "Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang (đầu nông), ở xương thê và xương cả (đầu sâu).",
+    "en": "Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium (superficial head), and from the trapezoid and the capitate (deep head)."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-hand-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
-     "ref": "openstax-ap-11-5"
+     "ref": "wp-flexor-pollicis-brevis"
     }
    ],
    "neighbours": [],
    "bones": [
-    "trapezium.tubercle"
+    "trapezium.tubercle",
+    "trapezoid",
+    "capitate"
    ]
   },
   {
@@ -1336,21 +1335,22 @@
     "en": "palmar interossei"
    },
    "text": {
-    "vi": "Các cơ gian cốt gan tay có nguyên ủy ở mặt xương bàn tay II, IV, V hướng về ngón giữa.",
-    "en": "The palmar interossei arise from the sides of the second, fourth and fifth metacarpals that face the middle finger."
+    "vi": "Bốn cơ gian cốt gan tay có nguyên ủy ở mặt trước xương bàn tay I, II, IV, V, phía hướng về ngón giữa.",
+    "en": "The four palmar interossei arise from the front of the first, second, fourth and fifth metacarpals, on the side that faces the middle finger."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-hand-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
-     "ref": "openstax-ap-11-5"
+     "ref": "radiopaedia-palmar-interossei-hand"
     }
    ],
    "neighbours": [],
    "bones": [
+    "metacarpal_1.base",
     "metacarpal_2.body",
     "metacarpal_4.body",
     "metacarpal_5.body"
@@ -1367,7 +1367,7 @@
    },
    "text": {
     "vi": "Các cơ gian cốt gan tay bám tận vào đốt gần và cân duỗi của chính ngón đó.",
-    "en": "The palmar interossei insert on the proximal phalanx and extensor expansion of the same finger."
+    "en": "The palmar interossei insert on the proximal phalanx and extensor expansion of the same digit."
    },
    "depth": "extra",
    "status": "cross_checked",
@@ -1377,11 +1377,17 @@
     },
     {
      "ref": "openstax-ap-11-5"
+    },
+    {
+     "ref": "radiopaedia-palmar-interossei-hand"
     }
    ],
    "neighbours": [],
    "bones": [
-    "proximal_phalanx_hand_2.base"
+    "proximal_phalanx_hand_1.base",
+    "proximal_phalanx_hand_2.base",
+    "proximal_phalanx_hand_4.base",
+    "proximal_phalanx_hand_5.base"
    ]
   },
   {
@@ -2624,7 +2630,8 @@
    "motions": [
     "mcp_2_adduction",
     "mcp_4_adduction",
-    "mcp_5_adduction"
+    "mcp_5_adduction",
+    "cmc_1_adduction"
    ],
    "neighbours": []
   },
@@ -2762,7 +2769,7 @@
     "en": "subclavius"
    },
    "text": {
-    "vi": "Cơ dưới đòn do thần kinh dưới đòn chi phối.",
+    "vi": "Cơ dưới đòn do thần kinh cơ dưới đòn chi phối.",
     "en": "Subclavius is supplied by the nerve to subclavius."
    },
    "depth": "core",
@@ -4536,6 +4543,208 @@
    "neighbours": []
   },
   {
+   "id": "f.upper_limb_muscles.palmaris_brevis.origin.1",
+   "about": "muscle.palmaris_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gan tay ngắn",
+    "en": "palmaris brevis"
+   },
+   "text": {
+    "vi": "Cơ gan tay ngắn có nguyên ủy ở bờ trong cân gan tay và mạc giữ gân gấp.",
+    "en": "Palmaris brevis arises from the medial margin of the palmar aponeurosis and the flexor retinaculum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-palmaris-brevis"
+    },
+    {
+     "ref": "kh-palmaris-brevis-muscle"
+    },
+    {
+     "ref": "wp-palmaris-brevis"
+    },
+    {
+     "ref": "tma-hand-muscles"
+    }
+   ],
+   "neighbours": [],
+   "bones": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_brevis.insertion.2",
+   "about": "muscle.palmaris_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gan tay ngắn",
+    "en": "palmaris brevis"
+   },
+   "text": {
+    "vi": "Cơ gan tay ngắn bám tận vào da bờ trong bàn tay.",
+    "en": "Palmaris brevis inserts into the skin of the medial border of the hand."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-palmaris-brevis"
+    },
+    {
+     "ref": "wp-palmaris-brevis"
+    },
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": [],
+   "bones": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_brevis.action",
+   "about": "muscle.palmaris_brevis",
+   "kind": "function",
+   "object": {
+    "vi": "cơ gan tay ngắn",
+    "en": "palmaris brevis"
+   },
+   "text": {
+    "vi": "Cơ gan tay ngắn kéo da bờ trong bàn tay về phía giữa gan tay, làm căng da gan bàn tay và làm lòng bàn tay lõm sâu thêm khi nắm.",
+    "en": "Palmaris brevis draws the skin of the medial border of the hand towards the middle of the palm; it tenses the skin and deepens the hollow of the palm in a grip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-upper-limb-muscles"
+    },
+    {
+     "ref": "pmc-5696130"
+    },
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "wp-palmaris-brevis"
+    }
+   ],
+   "motions": [
+    "draw_palm_skin"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_brevis.nerve",
+   "about": "muscle.palmaris_brevis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ gan tay ngắn",
+    "en": "palmaris brevis"
+   },
+   "text": {
+    "vi": "Cơ gan tay ngắn do nhánh nông thần kinh trụ chi phối.",
+    "en": "Palmaris brevis is supplied by the superficial branch of the ulnar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-upper-limb-muscles"
+    },
+    {
+     "ref": "kh-palmaris-brevis-muscle"
+    },
+    {
+     "ref": "elsevier-palmaris-brevis"
+    },
+    {
+     "ref": "wp-palmaris-brevis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_brevis.blood",
+   "about": "muscle.palmaris_brevis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ gan tay ngắn",
+    "en": "palmaris brevis"
+   },
+   "text": {
+    "vi": "Cơ gan tay ngắn được cấp máu bởi cung động mạch gan tay nông.",
+    "en": "Palmaris brevis is supplied with blood by the superficial palmar arch."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-palmaris-brevis-muscle"
+    },
+    {
+     "ref": "elsevier-palmaris-brevis"
+    },
+    {
+     "ref": "tma-palmaris-brevis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_brevis.structure",
+   "about": "muscle.palmaris_brevis",
+   "kind": "structure",
+   "object": {
+    "vi": "cơ gan tay ngắn",
+    "en": "palmaris brevis"
+   },
+   "text": {
+    "vi": "Cơ nằm ngay dưới da, trước động mạch trụ và thần kinh trụ ở gan tay.",
+    "en": "It lies just under the skin, in front of the ulnar artery and the ulnar nerve in the palm."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-palmaris-brevis-muscle"
+    },
+    {
+     "ref": "pmc-5696130"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_brevis.variant",
+   "about": "muscle.palmaris_brevis",
+   "kind": "variant",
+   "object": {
+    "vi": "cơ gan tay ngắn",
+    "en": "palmaris brevis"
+   },
+   "text": {
+    "vi": "Cơ này hiếm khi không có: chỉ ở khoảng 2–3% số người.",
+    "en": "It is rarely absent: in only about 2 to 3% of people."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "anatomyatlases-palmaris-brevis"
+    },
+    {
+     "ref": "pmc-5696130"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.nerve",
    "about": "muscle.flexor_digiti_minimi_brevis_hand",
    "kind": "innervation",
@@ -6004,20 +6213,17 @@
     "en": "flexor digitorum profundus"
    },
    "text": {
-    "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước xương trụ.",
-    "en": "Flexor digitorum profundus arises from the anterior surface of the ulna."
+    "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước và mặt trong xương trụ.",
+    "en": "Flexor digitorum profundus arises from the anterior and medial surfaces of the ulna."
    },
    "depth": "all",
    "status": "cross_checked",
    "sources": [
     {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
      "ref": "wp-flexor-digitorum-profundus"
-    },
-    {
-     "ref": "kh-flexor-digitorum-profundus"
-    },
-    {
-     "ref": "tma-anterior-forearm"
     }
    ],
    "neighbours": [],
@@ -6261,6 +6467,399 @@
     "metacarpal_3.styloid_process"
    ],
    "copied_from": "f.metacarpal_3.styloid_process.ecrb"
+  },
+  {
+   "id": "f.upper_limb_muscles.bicipital_aponeurosis.attachments",
+   "about": "muscle.bicipital_aponeurosis",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "trẽ cân cơ nhị đầu cánh tay",
+    "en": "bicipital aponeurosis"
+   },
+   "text": {
+    "vi": "Chỗ bám: tách ra từ gân cơ nhị đầu cánh tay ở trước khuỷu, đi xuống dưới và vào trong, rồi lẫn vào mạc cẳng tay.",
+    "en": "Attachments: from the tendon of biceps brachii in front of the elbow, downwards and medially into the fascia of the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-bicipital-aponeurosis"
+    },
+    {
+     "ref": "els-bicipital-aponeurosis"
+    }
+   ],
+   "neighbours": [],
+   "bones": []
+  },
+  {
+   "id": "f.upper_limb_muscles.bicipital_aponeurosis.function",
+   "about": "muscle.bicipital_aponeurosis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "trẽ cân cơ nhị đầu cánh tay",
+    "en": "bicipital aponeurosis"
+   },
+   "text": {
+    "vi": "Chức năng: che chở cho động mạch cánh tay và thần kinh giữa ở hố khuỷu.",
+    "en": "Function: covers and protects the brachial artery and the median nerve in the cubital fossa."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-bicipital-aponeurosis"
+    },
+    {
+     "ref": "kh-bicipital-aponeurosis"
+    },
+    {
+     "ref": "els-bicipital-aponeurosis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.bicipital_aponeurosis.vein",
+   "about": "muscle.bicipital_aponeurosis",
+   "kind": "clinical",
+   "relation": null,
+   "object": {
+    "vi": "trẽ cân cơ nhị đầu cánh tay",
+    "en": "bicipital aponeurosis"
+   },
+   "text": {
+    "vi": "Tĩnh mạch giữa khuỷu, nơi hay lấy máu, nằm nông hơn trẽ cân này; động mạch cánh tay và thần kinh giữa nằm sâu hơn.",
+    "en": "The median cubital vein, a common site for taking blood, lies superficial to it; the brachial artery and the median nerve lie deep to it."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-bicipital-aponeurosis"
+    },
+    {
+     "ref": "els-bicipital-aponeurosis"
+    },
+    {
+     "ref": "tma-cubital-fossa"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmar_aponeurosis.attachments",
+   "about": "muscle.palmar_aponeurosis",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "cân gan tay",
+    "en": "palmar aponeurosis"
+   },
+   "text": {
+    "vi": "Chỗ bám: đỉnh dính vào mạc giữ gân gấp và gân cơ gan tay dài; nền chia thành bốn dải tới bốn ngón tay (trừ ngón cái), tận hết ở bao xơ của các gân gấp.",
+    "en": "Attachments: the apex joins the flexor retinaculum and the tendon of palmaris longus; the base divides into four bands, one to each finger (not the thumb), which end in the fibrous sheaths of the flexor tendons."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-fascia"
+    },
+    {
+     "ref": "wp-palmar-aponeurosis"
+    },
+    {
+     "ref": "tyh-co-cang-tay-ban-tay"
+    }
+   ],
+   "neighbours": [],
+   "bones": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmar_aponeurosis.function",
+   "about": "muscle.palmar_aponeurosis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cân gan tay",
+    "en": "palmar aponeurosis"
+   },
+   "text": {
+    "vi": "Chức năng: giúp bàn tay cầm nắm chắc và che chở cho các gân gấp nằm bên dưới.",
+    "en": "Function: improves the grip of the hand and protects the flexor tendons beneath it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-palmar-aponeurosis"
+    },
+    {
+     "ref": "tma-hand-fascia"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmar_aponeurosis.dupuytren",
+   "about": "muscle.palmar_aponeurosis",
+   "kind": "clinical",
+   "relation": null,
+   "object": {
+    "vi": "cân gan tay",
+    "en": "palmar aponeurosis"
+   },
+   "text": {
+    "vi": "Co cứng Dupuytren: cân gan tay dày lên và co ngắn dần, kéo các ngón tay gập lại; hay gặp nhất ở ngón nhẫn, rồi đến ngón út.",
+    "en": "Dupuytren's contracture: the palmar aponeurosis thickens and slowly shortens, pulling the fingers into flexion; the ring finger is affected most often, then the little finger."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-fascia"
+    },
+    {
+     "ref": "wp-dupuytrens-contracture"
+    },
+    {
+     "ref": "medlineplus-dupuytren-contracture"
+    },
+    {
+     "ref": "msd-co-cung-dupuytren"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_retinaculum_hand.attachments",
+   "about": "muscle.flexor_retinaculum_hand",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the hand"
+   },
+   "text": {
+    "vi": "Chỗ bám: phía trong vào xương đậu và móc xương móc; phía ngoài vào củ xương thuyền và củ xương thang.",
+    "en": "Attachments: medially, the pisiform and the hook of the hamate; laterally, the tubercles of the scaphoid and the trapezium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-cang-tay-ban-tay"
+    },
+    {
+     "ref": "tma-carpal-tunnel"
+    },
+    {
+     "ref": "wp-flexor-retinaculum-hand"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scaphoid.tubercle",
+    "trapezium.tubercle",
+    "pisiform",
+    "hamate.hook"
+   ]
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_retinaculum_hand.beneath",
+   "about": "muscle.flexor_retinaculum_hand",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the hand"
+   },
+   "text": {
+    "vi": "Đi dưới mạc, trong ống cổ tay: các gân cơ gấp các ngón nông và cơ gấp các ngón sâu, gân cơ gấp ngón cái dài và thần kinh giữa.",
+    "en": "Beneath it, in the carpal tunnel: the tendons of flexor digitorum superficialis and flexor digitorum profundus, the tendon of flexor pollicis longus and the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-carpal-tunnel"
+    },
+    {
+     "ref": "wp-carpal-tunnel"
+    },
+    {
+     "ref": "kh-carpal-tunnel"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_retinaculum_hand.function",
+   "about": "muscle.flexor_retinaculum_hand",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the hand"
+   },
+   "text": {
+    "vi": "Chức năng: cùng các xương cổ tay tạo thành ống cổ tay; giữ các gân gấp không bật ra ngoài khi gấp cổ tay.",
+    "en": "Function: forms the carpal tunnel with the carpal bones and keeps the flexor tendons from springing away when the wrist flexes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-hand-fascia"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_retinaculum_hand.carpal_tunnel_syndrome",
+   "about": "muscle.flexor_retinaculum_hand",
+   "kind": "clinical",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the hand"
+   },
+   "text": {
+    "vi": "Hội chứng ống cổ tay: thần kinh giữa bị chèn ép trong ống, gây tê và đau ở vùng do thần kinh này chi phối. Khi phải mổ, mạc giữ gân gấp được cắt để giải ép.",
+    "en": "Carpal tunnel syndrome: the median nerve is compressed in the tunnel, with numbness and pain in the area it supplies. When surgery is needed, the flexor retinaculum is divided to relieve the pressure."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-carpal-tunnel"
+    },
+    {
+     "ref": "wp-flexor-retinaculum-hand"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_retinaculum_hand.attachments",
+   "about": "muscle.extensor_retinaculum_hand",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc giữ gân các cơ duỗi",
+    "en": "extensor retinaculum of the hand"
+   },
+   "text": {
+    "vi": "Chỗ bám: phía ngoài vào đầu dưới xương quay; phía trong vào xương tháp và xương đậu.",
+    "en": "Attachments: laterally, the lower end of the radius; medially, the triquetrum and the pisiform."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-extensor-retinaculum-wrist"
+    },
+    {
+     "ref": "rp-extensor-retinaculum-wrist"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "radius",
+    "triquetrum",
+    "pisiform"
+   ]
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath",
+   "about": "muscle.extensor_retinaculum_hand",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân các cơ duỗi",
+    "en": "extensor retinaculum of the hand"
+   },
+   "text": {
+    "vi": "Đi dưới mạc, trong sáu ngăn từ ngoài vào trong: 1. cơ dạng ngón cái dài và cơ duỗi ngón cái ngắn; 2. cơ duỗi cổ tay quay dài và cơ duỗi cổ tay quay ngắn; 3. cơ duỗi ngón cái dài; 4. cơ duỗi các ngón và cơ duỗi ngón trỏ; 5. cơ duỗi ngón út; 6. cơ duỗi cổ tay trụ.",
+    "en": "Beneath it, in six compartments from lateral to medial: 1. abductor pollicis longus and extensor pollicis brevis; 2. extensor carpi radialis longus and extensor carpi radialis brevis; 3. extensor pollicis longus; 4. extensor digitorum and extensor indicis; 5. extensor digiti minimi; 6. extensor carpi ulnaris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-extensor-compartments-wrist"
+    },
+    {
+     "ref": "wp-extensor-compartments-wrist"
+    },
+    {
+     "ref": "epomedicine-wrist-extensor-compartments"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_retinaculum_hand.function",
+   "about": "muscle.extensor_retinaculum_hand",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân các cơ duỗi",
+    "en": "extensor retinaculum of the hand"
+   },
+   "text": {
+    "vi": "Chức năng: giữ các gân duỗi sát cổ tay, không bật lên khi duỗi cổ tay.",
+    "en": "Function: holds the extensor tendons against the wrist and keeps them from bowstringing when it extends."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-fascia"
+    },
+    {
+     "ref": "els-extensor-retinaculum-wrist"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_retinaculum_hand.de_quervain",
+   "about": "muscle.extensor_retinaculum_hand",
+   "kind": "clinical",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân các cơ duỗi",
+    "en": "extensor retinaculum of the hand"
+   },
+   "text": {
+    "vi": "Viêm bao gân de Quervain: viêm các gân trong ngăn thứ nhất, gây đau và sưng ở cổ tay phía ngón cái.",
+    "en": "De Quervain's tenosynovitis: inflammation of the tendons in the first compartment, with pain and swelling on the thumb side of the wrist."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-extensor-compartments-wrist"
+    },
+    {
+     "ref": "wp-extensor-compartments-wrist"
+    }
+   ],
+   "neighbours": []
   }
  ],
  "muscles": []

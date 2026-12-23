@@ -1,0 +1,4129 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.lower_limb_vessels.artery_femoral.origin",
+   "about": "artery.femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch đùi chạy tiếp theo động mạch chậu ngoài, bắt đầu từ sau dây chằng bẹn.",
+    "en": "The femoral artery is the continuation of the external iliac artery, beginning behind the inguinal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_femoral.function",
+   "about": "artery.femoral",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch đùi là động mạch chính của chi dưới; nó đi qua tam giác đùi và ống cơ khép rồi trở thành động mạch khoeo sau khi qua vòng gân cơ khép.",
+    "en": "The femoral artery is the main artery of the lower limb; it runs through the femoral triangle and the adductor canal and becomes the popliteal artery after passing through the adductor hiatus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superficial_epigastric.origin",
+   "about": "artery.superficial_epigastric",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch thượng vị nông tách từ động mạch đùi ngay dưới dây chằng bẹn.",
+    "en": "The superficial epigastric artery arises from the femoral artery just below the inguinal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-superficial-epigastric-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superficial_epigastric.function",
+   "about": "artery.superficial_epigastric",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch thượng vị nông đi lên trước dây chằng bẹn, hướng về rốn trong mô dưới da thành bụng.",
+    "en": "The superficial epigastric artery ascends in front of the inguinal ligament towards the umbilicus in the subcutaneous tissue of the abdominal wall."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-superficial-epigastric-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superficial_circumflex_iliac.origin",
+   "about": "artery.superficial_circumflex_iliac",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mũ chậu nông là một nhánh nông của động mạch đùi, tách ra ngay dưới dây chằng bẹn.",
+    "en": "The superficial circumflex iliac artery is a superficial branch of the femoral artery, arising just below the inguinal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-superficial-circumflex-iliac-artery"
+    },
+    {
+     "ref": "wp-superficial-epigastric-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superficial_circumflex_iliac.function",
+   "about": "artery.superficial_circumflex_iliac",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch mũ chậu nông chạy ra ngoài và lên trên về phía gai chậu trước trên, tiếp nối với động mạch mũ chậu sâu, động mạch mông trên và động mạch mũ đùi ngoài.",
+    "en": "The superficial circumflex iliac artery runs laterally and upwards towards the anterior superior iliac spine and joins the deep circumflex iliac, superior gluteal and lateral circumflex femoral arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-superficial-circumflex-iliac-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superficial_external_pudendal.origin",
+   "about": "artery.superficial_external_pudendal",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch thẹn ngoài nông là một nhánh nông của động mạch đùi, tách ra ngay dưới dây chằng bẹn.",
+    "en": "The superficial external pudendal artery is a superficial branch of the femoral artery, arising just below the inguinal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superficial_external_pudendal.function",
+   "about": "artery.superficial_external_pudendal",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch thẹn ngoài nông đi vào trong, cấp máu cho da phần dưới thành bụng và da bìu hoặc môi lớn.",
+    "en": "The superficial external pudendal artery runs medially to supply the skin of the lower abdomen and of the scrotum or labium majus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-superficial-external-pudendal-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_deep_external_pudendal.origin",
+   "about": "artery.deep_external_pudendal",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch thẹn ngoài sâu là một nhánh của động mạch đùi.",
+    "en": "The deep external pudendal artery is a branch of the femoral artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_deep_external_pudendal.function",
+   "about": "artery.deep_external_pudendal",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch thẹn ngoài sâu đi vào trong, cấp máu cho da bìu hoặc môi lớn.",
+    "en": "The deep external pudendal artery runs medially to supply the skin of the scrotum or labium majus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-deep-external-pudendal-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_deep_femoral.origin",
+   "about": "artery.deep_femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch đùi sâu tách từ mặt sau ngoài của động mạch đùi, trong tam giác đùi.",
+    "en": "The deep artery of thigh arises from the posterolateral side of the femoral artery, in the femoral triangle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_deep_femoral.function",
+   "about": "artery.deep_femoral",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch đùi sâu tách ra động mạch mũ đùi ngoài, động mạch mũ đùi trong và các động mạch xuyên, cấp máu cho các cơ của đùi.",
+    "en": "The deep artery of thigh gives off the lateral and medial circumflex femoral arteries and the perforating arteries, which supply the muscles of the thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_lateral_circumflex_femoral.origin",
+   "about": "artery.lateral_circumflex_femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mũ đùi ngoài thường tách từ động mạch đùi sâu, gần nguyên ủy của động mạch này.",
+    "en": "The lateral circumflex femoral artery usually arises from the deep artery of thigh, near its origin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-lateral-circumflex-femoral-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_lateral_circumflex_femoral.function",
+   "about": "artery.lateral_circumflex_femoral",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch mũ đùi ngoài chạy ra ngoài sau cơ thẳng đùi, chia thành nhánh lên, nhánh ngang và nhánh xuống, cấp máu cho các cơ mặt ngoài đùi.",
+    "en": "The lateral circumflex femoral artery runs laterally behind rectus femoris, divides into ascending, transverse and descending branches, and supplies the muscles of the lateral thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-lateral-circumflex-femoral-artery"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_medial_circumflex_femoral.origin",
+   "about": "artery.medial_circumflex_femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mũ đùi trong thường tách từ động mạch đùi sâu, gần nguyên ủy của động mạch này.",
+    "en": "The medial circumflex femoral artery usually arises from the deep artery of thigh, near its origin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-medial-circumflex-femoral-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_medial_circumflex_femoral.function",
+   "about": "artery.medial_circumflex_femoral",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch mũ đùi trong vòng ra sau quanh phía trong xương đùi và cấp máu cho cổ và chỏm xương đùi.",
+    "en": "The medial circumflex femoral artery winds backwards around the medial side of the femur and supplies the neck and head of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "wp-medial-circumflex-femoral-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_perforating.origin",
+   "about": "artery.perforating",
+   "kind": "origin",
+   "text": {
+    "vi": "Các động mạch xuyên là các nhánh của động mạch đùi sâu.",
+    "en": "The perforating arteries are branches of the deep artery of thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_perforating.function",
+   "about": "artery.perforating",
+   "kind": "function",
+   "text": {
+    "vi": "Các động mạch xuyên xuyên qua chỗ bám của cơ khép lớn ở gần đường ráp, ra cấp máu cho các cơ vùng đùi sau.",
+    "en": "The perforating arteries pierce the attachment of adductor magnus near the linea aspera to supply the muscles of the back of the thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-perforating-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_descending_genicular.origin",
+   "about": "artery.descending_genicular",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch gối xuống là nhánh dưới cùng của động mạch đùi, tách ra ở đầu dưới ống cơ khép, ngay trước vòng gân cơ khép.",
+    "en": "The descending genicular artery is the lowest branch of the femoral artery, arising at the lower end of the adductor canal just before the adductor hiatus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-descending-genicular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_descending_genicular.function",
+   "about": "artery.descending_genicular",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch gối xuống tách ra nhánh hiển và các nhánh khớp; các nhánh khớp đi xuống trong cơ rộng trong tới mặt trong khớp gối và tham gia mạng mạch khớp gối.",
+    "en": "The descending genicular artery gives off a saphenous branch and articular branches; the articular branches descend within vastus medialis to the medial side of the knee and join the genicular anastomosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-descending-genicular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_popliteal.origin",
+   "about": "artery.popliteal",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch khoeo chạy tiếp theo động mạch đùi, bắt đầu từ vòng gân cơ khép.",
+    "en": "The popliteal artery is the continuation of the femoral artery, beginning at the adductor hiatus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_popliteal.function",
+   "about": "artery.popliteal",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch khoeo đi qua hố khoeo, tách các nhánh gối cho khớp gối và tận cùng ở bờ dưới cơ khoeo bằng cách chia thành động mạch chày trước và động mạch chày sau.",
+    "en": "The popliteal artery runs through the popliteal fossa, gives genicular branches to the knee joint and ends at the lower border of popliteus by dividing into the anterior and posterior tibial arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-popliteal-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_sural.origin",
+   "about": "artery.sural",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch bụng chân gồm hai nhánh lớn của động mạch khoeo.",
+    "en": "The sural arteries are two large branches of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-sural-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_sural.function",
+   "about": "artery.sural",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.",
+    "en": "The sural arteries run to the heads of gastrocnemius and supply this muscle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-sural-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_middle_genicular.origin",
+   "about": "artery.middle_genicular",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch gối giữa là một nhánh nhỏ của động mạch khoeo.",
+    "en": "The middle genicular artery is a small branch of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-middle-genicular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_middle_genicular.function",
+   "about": "artery.middle_genicular",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch gối giữa xuyên qua mặt sau bao khớp gối để cấp máu cho các cấu trúc bên trong khớp, trong đó có các dây chằng chéo.",
+    "en": "The middle genicular artery pierces the back of the knee joint capsule to supply the structures inside the joint, including the cruciate ligaments."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-middle-genicular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superior_medial_genicular.origin",
+   "about": "artery.superior_medial_genicular",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch gối trên trong là một nhánh của động mạch khoeo.",
+    "en": "The superior medial genicular artery is a branch of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superior_medial_genicular.function",
+   "about": "artery.superior_medial_genicular",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch gối trên trong vòng quanh xương đùi ở trên lồi cầu trong ra mặt trước khớp gối và tham gia mạng mạch khớp gối.",
+    "en": "The superior medial genicular artery winds around the femur above the medial condyle to the front of the knee and joins the genicular anastomosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-medial-superior-genicular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superior_lateral_genicular.origin",
+   "about": "artery.superior_lateral_genicular",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch gối trên ngoài là một nhánh của động mạch khoeo.",
+    "en": "The superior lateral genicular artery is a branch of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superior_lateral_genicular.function",
+   "about": "artery.superior_lateral_genicular",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch gối trên ngoài vòng quanh xương đùi ở trên lồi cầu ngoài ra mặt trước khớp gối và tham gia mạng mạch khớp gối.",
+    "en": "The superior lateral genicular artery winds around the femur above the lateral condyle to the front of the knee and joins the genicular anastomosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-lateral-superior-genicular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_inferior_medial_genicular.origin",
+   "about": "artery.inferior_medial_genicular",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch gối dưới trong là một nhánh của động mạch khoeo.",
+    "en": "The inferior medial genicular artery is a branch of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_inferior_medial_genicular.function",
+   "about": "artery.inferior_medial_genicular",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch gối dưới trong vòng quanh đầu trên xương chày, dưới lồi cầu trong, ra mặt trước khớp gối và tham gia mạng mạch khớp gối.",
+    "en": "The inferior medial genicular artery winds around the upper end of the tibia below the medial condyle to the front of the knee and joins the genicular anastomosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-medial-inferior-genicular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_inferior_lateral_genicular.origin",
+   "about": "artery.inferior_lateral_genicular",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch gối dưới ngoài là một nhánh của động mạch khoeo.",
+    "en": "The inferior lateral genicular artery is a branch of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_inferior_lateral_genicular.function",
+   "about": "artery.inferior_lateral_genicular",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch gối dưới ngoài chạy ra ngoài ở trên chỏm xương mác, vòng ra mặt trước khớp gối và tham gia mạng mạch khớp gối.",
+    "en": "The inferior lateral genicular artery runs laterally above the head of the fibula to the front of the knee and joins the genicular anastomosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-lateral-inferior-genicular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_genicular_anastomosis.origin",
+   "about": "artery.genicular_anastomosis",
+   "kind": "origin",
+   "text": {
+    "vi": "Mạng mạch khớp gối được tạo bởi sự tiếp nối của các động mạch gối trên và dưới của động mạch khoeo với các nhánh của động mạch đùi và động mạch chày trước.",
+    "en": "The genicular anastomosis is formed by the superior and inferior genicular arteries of the popliteal artery joining branches of the femoral and anterior tibial arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-patellar-network"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_genicular_anastomosis.function",
+   "about": "artery.genicular_anastomosis",
+   "kind": "function",
+   "text": {
+    "vi": "Mạng mạch khớp gối là mạng tiếp nối động mạch quanh khớp gối, cấp máu cho khớp gối.",
+    "en": "The genicular anastomosis is a network of joined arteries around the knee that supplies the knee joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "wp-patellar-network"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_anterior_tibial.origin",
+   "about": "artery.anterior_tibial",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch chày trước là một nhánh tận của động mạch khoeo, tách ra ở bờ dưới cơ khoeo.",
+    "en": "The anterior tibial artery is a terminal branch of the popliteal artery, arising at the lower border of popliteus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-anterior-tibial-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_anterior_tibial.function",
+   "about": "artery.anterior_tibial",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch chày trước đi qua lỗ ở phần trên màng gian cốt ra khu cẳng chân trước, cấp máu cho khu này; tới cổ chân nó liên tiếp với động mạch mu chân.",
+    "en": "The anterior tibial artery passes through an opening in the upper part of the interosseous membrane into the anterior compartment of the leg, which it supplies; at the ankle it continues as the dorsalis pedis artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-anterior-tibial-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_anterior_tibial_recurrent.origin",
+   "about": "artery.anterior_tibial_recurrent",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch quặt ngược chày trước là một nhánh của động mạch chày trước, tách ra ngay khi động mạch này vừa đi vào khu cẳng chân trước.",
+    "en": "The anterior tibial recurrent artery is a branch of the anterior tibial artery, given off as soon as that artery has entered the anterior compartment of the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-anterior-tibial-recurrent-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_anterior_tibial_recurrent.function",
+   "about": "artery.anterior_tibial_recurrent",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch quặt ngược chày trước đi lên, tiếp nối với các động mạch gối dưới của động mạch khoeo và tham gia mạng mạch khớp gối.",
+    "en": "The anterior tibial recurrent artery ascends, joins the inferior genicular arteries of the popliteal artery and takes part in the genicular anastomosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-anterior-tibial-recurrent-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_posterior_tibial_recurrent.origin",
+   "about": "artery.posterior_tibial_recurrent",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch quặt ngược chày sau là một nhánh của động mạch chày trước, tách ra lúc động mạch này còn ở khu cẳng chân sau.",
+    "en": "The posterior tibial recurrent artery is a branch of the anterior tibial artery, given off while that artery is still in the posterior compartment of the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-posterior-tibial-recurrent-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_posterior_tibial_recurrent.function",
+   "about": "artery.posterior_tibial_recurrent",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch quặt ngược chày sau đi lên và tiếp nối với động mạch gối dưới ngoài của động mạch khoeo.",
+    "en": "The posterior tibial recurrent artery ascends and joins the inferior lateral genicular artery of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-posterior-tibial-recurrent-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_anterior_lateral_malleolar.origin",
+   "about": "artery.anterior_lateral_malleolar",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mắt cá trước ngoài là một nhánh của động mạch chày trước, tách ra ở gần cổ chân.",
+    "en": "The anterior lateral malleolar artery is a branch of the anterior tibial artery, arising near the ankle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-anterior-lateral-malleolar-artery"
+    },
+    {
+     "ref": "els-anterior-lateral-malleolar-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_anterior_lateral_malleolar.function",
+   "about": "artery.anterior_lateral_malleolar",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch mắt cá trước ngoài đi ra ngoài ở dưới gân cơ duỗi các ngón chân dài và gân cơ mác ba, tới mặt ngoài cổ chân và tiếp nối với nhánh xuyên của động mạch mác.",
+    "en": "The anterior lateral malleolar artery runs laterally beneath the tendons of extensor digitorum longus and fibularis tertius to the lateral side of the ankle and joins the perforating branch of the fibular artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-anterior-lateral-malleolar-artery"
+    },
+    {
+     "ref": "els-anterior-lateral-malleolar-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_anterior_medial_malleolar.origin",
+   "about": "artery.anterior_medial_malleolar",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mắt cá trước trong tách từ động mạch chày trước ở trên khớp cổ chân khoảng 5 cm.",
+    "en": "The anterior medial malleolar artery arises from the anterior tibial artery about 5 cm above the ankle joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-anterior-medial-malleolar-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_anterior_medial_malleolar.function",
+   "about": "artery.anterior_medial_malleolar",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch mắt cá trước trong đi vào trong tới mặt trong cổ chân, tiếp nối với các nhánh của động mạch chày sau và của động mạch gan chân trong.",
+    "en": "The anterior medial malleolar artery runs medially to the medial side of the ankle and joins branches of the posterior tibial and medial plantar arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-anterior-medial-malleolar-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_dorsalis_pedis.origin",
+   "about": "artery.dorsalis_pedis",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mu chân là sự tiếp tục của động mạch chày trước sau khi động mạch này đi qua cổ chân.",
+    "en": "The dorsalis pedis artery is the continuation of the anterior tibial artery beyond the ankle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_dorsalis_pedis.function",
+   "about": "artery.dorsalis_pedis",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch mu chân chạy trên mu chân tới đầu gần khoảng gian đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu; nó cấp máu cho mu chân.",
+    "en": "The dorsalis pedis artery runs on the dorsum of the foot to the proximal end of the first intermetatarsal space, where it divides into the first dorsal metatarsal artery and the deep plantar artery; it supplies the dorsum of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-dorsalis-pedis-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_lateral_tarsal.origin",
+   "about": "artery.lateral_tarsal",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch cổ chân ngoài tách từ động mạch mu chân.",
+    "en": "The lateral tarsal artery arises from the dorsalis pedis artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_lateral_tarsal.function",
+   "about": "artery.lateral_tarsal",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch cổ chân ngoài cấp máu cho các xương và khớp cổ chân phía ngoài, và nối với động mạch cung.",
+    "en": "The lateral tarsal artery supplies the lateral tarsal bones and joints and joins the arcuate artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "wp-lateral-tarsal-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_medial_tarsal.origin",
+   "about": "artery.medial_tarsal",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch cổ chân trong tách từ động mạch mu chân.",
+    "en": "The medial tarsal arteries arise from the dorsalis pedis artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "els-medial-tarsal-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_medial_tarsal.function",
+   "about": "artery.medial_tarsal",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch cổ chân trong gồm hai hoặc ba nhánh nhỏ đi vào trong tới bờ trong bàn chân và tham gia mạng mạch mắt cá trong.",
+    "en": "The medial tarsal arteries are two or three small branches that run medially to the medial border of the foot and join the medial malleolar network."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-medial-tarsal-arteries"
+    },
+    {
+     "ref": "els-medial-tarsal-arteries"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_arcuate.origin",
+   "about": "artery.arcuate",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch cung tách từ động mạch mu chân.",
+    "en": "The arcuate artery arises from the dorsalis pedis artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_arcuate.function",
+   "about": "artery.arcuate",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch cung đi ra ngoài trên nền các xương đốt bàn chân, dưới gân các cơ duỗi ngón chân, và tách ra các động mạch mu đốt bàn chân thứ hai đến thứ tư.",
+    "en": "The arcuate artery runs laterally over the bases of the metatarsals, beneath the extensor tendons, and gives off the second to fourth dorsal metatarsal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-arcuate-artery-of-the-foot"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_dorsal_metatarsal.origin",
+   "about": "artery.dorsal_metatarsal",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mu đốt bàn chân thứ nhất tách từ động mạch mu chân; các động mạch thứ hai đến thứ tư tách từ động mạch cung.",
+    "en": "The first dorsal metatarsal artery arises from the dorsalis pedis artery; the second to fourth arise from the arcuate artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_dorsal_metatarsal.function",
+   "about": "artery.dorsal_metatarsal",
+   "kind": "function",
+   "text": {
+    "vi": "Mỗi động mạch mu đốt bàn chân chia ra ở khoảng kẽ ngón chân thành hai động mạch mu ngón chân cho hai bờ ngón chân liền kề.",
+    "en": "Each dorsal metatarsal artery divides at the cleft between the toes into two dorsal digital arteries for the adjoining sides of the toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-dorsal-metatarsal-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_dorsal_digital_foot.origin",
+   "about": "artery.dorsal_digital_foot",
+   "kind": "origin",
+   "text": {
+    "vi": "Các động mạch mu ngón chân tách từ các động mạch mu đốt bàn chân ở các khoảng kẽ ngón chân.",
+    "en": "The dorsal digital arteries arise from the dorsal metatarsal arteries in the clefts between the toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-dorsal-metatarsal-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_dorsal_digital_foot.function",
+   "about": "artery.dorsal_digital_foot",
+   "kind": "function",
+   "text": {
+    "vi": "Các động mạch mu ngón chân cấp máu cho mặt mu của các ngón chân.",
+    "en": "The dorsal digital arteries supply the dorsal side of the toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "wp-dorsal-digital-arteries-of-foot"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_deep_plantar.origin",
+   "about": "artery.deep_plantar",
+   "kind": "origin",
+   "text": {
+    "vi": "Nhánh gan chân sâu là một nhánh tận của động mạch mu chân, tách ra ở đầu gần khoảng gian đốt bàn chân thứ nhất.",
+    "en": "The deep plantar artery is a terminal branch of the dorsalis pedis artery, arising at the proximal end of the first intermetatarsal space."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-dorsalis-pedis-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_deep_plantar.function",
+   "about": "artery.deep_plantar",
+   "kind": "function",
+   "text": {
+    "vi": "Nhánh gan chân sâu chạy xuống gan chân giữa hai đầu cơ gian cốt mu chân thứ nhất và nối với động mạch gan chân ngoài để hoàn thiện cung mạch gan chân sâu.",
+    "en": "The deep plantar artery descends into the sole between the two heads of the first dorsal interosseous muscle and joins the lateral plantar artery to complete the deep plantar arch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-deep-plantar-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_posterior_tibial.origin",
+   "about": "artery.posterior_tibial",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch chày sau là một nhánh tận của động mạch khoeo, tách ra ở ngang bờ dưới cơ khoeo.",
+    "en": "The posterior tibial artery is a terminal branch of the popliteal artery, arising at the lower border of popliteus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-popliteal-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_posterior_tibial.function",
+   "about": "artery.posterior_tibial",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch chày sau đi xuống trong khu cẳng chân sau và cấp máu cho khu này; nó đi sau mắt cá trong vào gan chân rồi chia thành động mạch gan chân trong và động mạch gan chân ngoài.",
+    "en": "The posterior tibial artery descends in the posterior compartment of the leg, which it supplies; it passes behind the medial malleolus into the sole and divides into the medial and lateral plantar arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-posterior-tibial-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_fibular.origin",
+   "about": "artery.fibular",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mác tách từ động mạch chày sau, dưới cơ khoeo.",
+    "en": "The fibular artery arises from the posterior tibial artery, below popliteus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_fibular.function",
+   "about": "artery.fibular",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch mác đi xuống dọc xương mác trong khu cẳng chân sau và cho các nhánh cấp máu cho các cơ mác ở khu cẳng chân ngoài.",
+    "en": "The fibular artery descends along the fibula in the posterior compartment of the leg and sends branches to the fibular muscles in the lateral compartment."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_medial_plantar.origin",
+   "about": "artery.medial_plantar",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch gan chân trong là nhánh tận nhỏ hơn của động mạch chày sau.",
+    "en": "The medial plantar artery is the smaller terminal branch of the posterior tibial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-medial-plantar-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_medial_plantar.function",
+   "about": "artery.medial_plantar",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch gan chân trong chạy ra trước dọc bờ trong bàn chân, lúc đầu dưới sự che phủ của cơ dạng ngón chân cái rồi giữa cơ này và cơ gấp các ngón chân ngắn; nó cấp máu cho phần trong gan chân.",
+    "en": "The medial plantar artery runs forwards along the medial side of the foot, at first under abductor hallucis and then between it and flexor digitorum brevis; it supplies the medial part of the sole."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-medial-plantar-artery"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_lateral_plantar.origin",
+   "about": "artery.lateral_plantar",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch gan chân ngoài là nhánh tận lớn hơn của động mạch chày sau.",
+    "en": "The lateral plantar artery is the larger terminal branch of the posterior tibial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-lateral-plantar-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_lateral_plantar.function",
+   "about": "artery.lateral_plantar",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch gan chân ngoài chạy chếch ra trước và ra ngoài tới nền xương đốt bàn chân V, rồi quay vào trong và nối với nhánh gan chân sâu tạo nên cung mạch gan chân sâu.",
+    "en": "The lateral plantar artery runs obliquely forwards and laterally to the base of the fifth metatarsal, then turns medially and joins the deep plantar artery to form the deep plantar arch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-lateral-plantar-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_deep_plantar_arch.origin",
+   "about": "artery.deep_plantar_arch",
+   "kind": "origin",
+   "text": {
+    "vi": "Cung mạch gan chân sâu được tạo bởi động mạch gan chân ngoài nối với nhánh gan chân sâu của động mạch mu chân.",
+    "en": "The deep plantar arch is formed by the lateral plantar artery joining the deep plantar artery of the dorsalis pedis artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-plantar-arch"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_deep_plantar_arch.function",
+   "about": "artery.deep_plantar_arch",
+   "kind": "function",
+   "text": {
+    "vi": "Cung mạch gan chân sâu tách ra các động mạch gan đốt bàn chân, cấp máu cho phần sâu của gan chân và các ngón chân.",
+    "en": "The deep plantar arch gives off the plantar metatarsal arteries, which supply the deep sole and the toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_plantar_metatarsal.origin",
+   "about": "artery.plantar_metatarsal",
+   "kind": "origin",
+   "text": {
+    "vi": "Bốn động mạch gan đốt bàn chân tách từ cung mạch gan chân sâu.",
+    "en": "The four plantar metatarsal arteries arise from the deep plantar arch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_plantar_metatarsal.function",
+   "about": "artery.plantar_metatarsal",
+   "kind": "function",
+   "text": {
+    "vi": "Các động mạch gan đốt bàn chân chạy ra trước trong các khoảng gian đốt bàn chân; mỗi động mạch cho nhánh xuyên lên nối với động mạch mu đốt bàn chân rồi chia thành các động mạch gan ngón chân.",
+    "en": "The plantar metatarsal arteries run forwards in the interosseous spaces; each sends a perforating branch up to the dorsal metatarsal artery and then divides into plantar digital arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-plantar-metatarsal-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_common_plantar_digital.origin",
+   "about": "artery.common_plantar_digital",
+   "kind": "origin",
+   "text": {
+    "vi": "Các động mạch gan ngón chân chung là phần tiếp theo của các động mạch gan đốt bàn chân.",
+    "en": "The common plantar digital arteries continue from the plantar metatarsal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "imaios-common-plantar-digital-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_common_plantar_digital.function",
+   "about": "artery.common_plantar_digital",
+   "kind": "function",
+   "text": {
+    "vi": "Mỗi động mạch gan ngón chân chung chia thành hai động mạch gan ngón chân riêng cho hai bờ ngón chân liền kề.",
+    "en": "Each common plantar digital artery divides into two proper plantar digital arteries for the adjoining sides of the toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "imaios-common-plantar-digital-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_proper_plantar_digital.origin",
+   "about": "artery.proper_plantar_digital",
+   "kind": "origin",
+   "text": {
+    "vi": "Mỗi động mạch gan ngón chân chung chia thành hai động mạch gan ngón chân riêng.",
+    "en": "Each common plantar digital artery divides into two proper plantar digital arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "imaios-common-plantar-digital-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_proper_plantar_digital.function",
+   "about": "artery.proper_plantar_digital",
+   "kind": "function",
+   "text": {
+    "vi": "Các động mạch gan ngón chân riêng chạy dọc hai bờ của mỗi ngón chân và cấp máu cho mặt gan của ngón chân.",
+    "en": "The proper plantar digital arteries run along the two sides of each toe and supply its plantar side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "els-plantar-digital-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superior_gluteal.origin",
+   "about": "artery.superior_gluteal",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mông trên là sự tiếp tục của thân sau động mạch chậu trong.",
+    "en": "The superior gluteal artery is the continuation of the posterior trunk of the internal iliac artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-superior-gluteal-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_superior_gluteal.function",
+   "about": "artery.superior_gluteal",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch mông trên rời chậu hông qua lỗ ngồi lớn ở trên cơ hình lê rồi chia thành nhánh nông và nhánh sâu, cấp máu cho các cơ mông.",
+    "en": "The superior gluteal artery leaves the pelvis through the greater sciatic foramen above piriformis and divides into a superficial and a deep branch, which supply the gluteal muscles."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-superior-gluteal-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_inferior_gluteal.origin",
+   "about": "artery.inferior_gluteal",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mông dưới là một nhánh tận của thân trước động mạch chậu trong.",
+    "en": "The inferior gluteal artery is a terminal branch of the anterior trunk of the internal iliac artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-inferior-gluteal-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_inferior_gluteal.function",
+   "about": "artery.inferior_gluteal",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch mông dưới rời chậu hông qua lỗ ngồi lớn ở dưới cơ hình lê, cấp máu cho vùng mông và phần trên mặt sau đùi.",
+    "en": "The inferior gluteal artery leaves the pelvis through the greater sciatic foramen below piriformis and supplies the buttock and the upper back of the thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-inferior-gluteal-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_obturator.origin",
+   "about": "artery.obturator",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch bịt là một nhánh của thân trước động mạch chậu trong.",
+    "en": "The obturator artery is a branch of the anterior trunk of the internal iliac artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_obturator.function",
+   "about": "artery.obturator",
+   "kind": "function",
+   "text": {
+    "vi": "Động mạch bịt chạy trên thành bên chậu hông tới lỗ bịt, qua ống bịt vào vùng đùi trong và cấp máu cho các cơ khép đùi.",
+    "en": "The obturator artery runs on the side wall of the pelvis to the obturator foramen, passes through the obturator canal into the medial thigh and supplies the adductor muscles."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_femoral.origin",
+   "about": "vein.femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
+    "en": "The femoral vein is the continuation of the popliteal vein from the adductor hiatus; behind the inguinal ligament it becomes the external iliac vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-femoral-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_femoral.function",
+   "about": "vein.femoral",
+   "kind": "function",
+   "text": {
+    "vi": "Tĩnh mạch đùi đi kèm động mạch đùi, nhận tĩnh mạch đùi sâu và tĩnh mạch hiển lớn, dẫn máu của chi dưới về tĩnh mạch chậu ngoài.",
+    "en": "The femoral vein accompanies the femoral artery, receives the deep vein of thigh and the great saphenous vein, and carries the blood of the lower limb to the external iliac vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-femoral-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_deep_femoral.origin",
+   "about": "vein.deep_femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Tĩnh mạch đùi sâu đổ vào tĩnh mạch đùi ở phần trên đùi.",
+    "en": "The deep vein of thigh drains into the femoral vein in the upper thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-deep-femoral-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_deep_femoral.function",
+   "about": "vein.deep_femoral",
+   "kind": "function",
+   "text": {
+    "vi": "Tĩnh mạch đùi sâu đi kèm động mạch đùi sâu và dẫn máu từ các cơ của đùi.",
+    "en": "The deep vein of thigh accompanies the deep artery of thigh and drains the muscles of the thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-deep-femoral-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_lateral_circumflex_femoral.origin",
+   "about": "vein.lateral_circumflex_femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch mũ đùi ngoài đổ vào tĩnh mạch đùi.",
+    "en": "The lateral circumflex femoral veins drain into the femoral vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-femoral-vein"
+    },
+    {
+     "ref": "kh-veins-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_lateral_circumflex_femoral.function",
+   "about": "vein.lateral_circumflex_femoral",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch mũ đùi ngoài đi theo động mạch mũ đùi ngoài, dẫn máu từ vùng quanh đầu trên xương đùi.",
+    "en": "The lateral circumflex femoral veins follow the lateral circumflex femoral artery and drain the region around the upper end of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-femoral-vein"
+    },
+    {
+     "ref": "els-lateral-circumflex-femoral-veins"
+    },
+    {
+     "ref": "openstax-ap2e-circulatory-pathways"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_medial_circumflex_femoral.origin",
+   "about": "vein.medial_circumflex_femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch mũ đùi trong đổ vào tĩnh mạch đùi.",
+    "en": "The medial circumflex femoral veins drain into the femoral vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-femoral-vein"
+    },
+    {
+     "ref": "kh-veins-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_medial_circumflex_femoral.function",
+   "about": "vein.medial_circumflex_femoral",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch mũ đùi trong đi theo động mạch mũ đùi trong, dẫn máu từ vùng quanh cổ và chỏm xương đùi.",
+    "en": "The medial circumflex femoral veins follow the medial circumflex femoral artery and drain the region around the neck and head of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-femoral-vein"
+    },
+    {
+     "ref": "els-medial-circumflex-femoral-veins"
+    },
+    {
+     "ref": "openstax-ap2e-circulatory-pathways"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_perforating.origin",
+   "about": "vein.perforating",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch xuyên đổ vào tĩnh mạch đùi sâu.",
+    "en": "The perforating veins drain into the deep vein of thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "kh-veins-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_perforating.function",
+   "about": "vein.perforating",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch xuyên đi kèm các động mạch xuyên và dẫn máu từ các cơ của đùi.",
+    "en": "The perforating veins accompany the perforating arteries and drain the muscles of the thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "kh-veins-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_popliteal.origin",
+   "about": "vein.popliteal",
+   "kind": "origin",
+   "text": {
+    "vi": "Tĩnh mạch khoeo được tạo bởi các tĩnh mạch chày trước và chày sau hợp lại ở bờ dưới cơ khoeo.",
+    "en": "The popliteal vein is formed by the union of the anterior and posterior tibial veins at the lower border of popliteus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-popliteal-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_popliteal.function",
+   "about": "vein.popliteal",
+   "kind": "function",
+   "text": {
+    "vi": "Tĩnh mạch khoeo đi cùng động mạch khoeo qua hố khoeo, nhận tĩnh mạch hiển bé, rồi qua vòng gân cơ khép trở thành tĩnh mạch đùi.",
+    "en": "The popliteal vein runs with the popliteal artery through the popliteal fossa, receives the small saphenous vein, and passes through the adductor hiatus to become the femoral vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-popliteal-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_genicular.origin",
+   "about": "vein.genicular",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch gối đổ vào tĩnh mạch khoeo.",
+    "en": "The genicular veins drain into the popliteal vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-popliteal-vein"
+    },
+    {
+     "ref": "els-genicular-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_genicular.function",
+   "about": "vein.genicular",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch gối là các tĩnh mạch nhỏ mang tên các động mạch gối, dẫn máu từ khớp gối.",
+    "en": "The genicular veins are small veins named after the genicular arteries; they drain the knee joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-genicular-veins"
+    },
+    {
+     "ref": "wp-popliteal-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_anterior_tibial.origin",
+   "about": "vein.anterior_tibial",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch chày trước hợp với các tĩnh mạch chày sau tạo nên tĩnh mạch khoeo.",
+    "en": "The anterior tibial veins unite with the posterior tibial veins to form the popliteal vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-anterior-tibial-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_anterior_tibial.function",
+   "about": "vein.anterior_tibial",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch chày trước là hai tĩnh mạch đi kèm động mạch chày trước, dẫn máu từ khu cẳng chân trước.",
+    "en": "The anterior tibial veins are two veins that accompany the anterior tibial artery and drain the anterior compartment of the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-anterior-tibial-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_posterior_tibial.origin",
+   "about": "vein.posterior_tibial",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch chày sau được tạo bởi các tĩnh mạch gan chân trong và ngoài hợp lại; chúng hợp với các tĩnh mạch chày trước tạo nên tĩnh mạch khoeo.",
+    "en": "The posterior tibial veins are formed by the union of the medial and lateral plantar veins; they unite with the anterior tibial veins to form the popliteal vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-posterior-tibial-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_posterior_tibial.function",
+   "about": "vein.posterior_tibial",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch chày sau là hai tĩnh mạch đi kèm động mạch chày sau, dẫn máu từ khu cẳng chân sau và gan chân.",
+    "en": "The posterior tibial veins are two veins that accompany the posterior tibial artery and drain the posterior compartment of the leg and the sole."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-posterior-tibial-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_fibular.origin",
+   "about": "vein.fibular",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch mác đổ vào các tĩnh mạch chày sau.",
+    "en": "The fibular veins drain into the posterior tibial veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-fibular-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_fibular.function",
+   "about": "vein.fibular",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch mác đi kèm động mạch mác và dẫn máu từ khu cẳng chân ngoài.",
+    "en": "The fibular veins accompany the fibular artery and drain the lateral compartment of the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-fibular-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_medial_plantar.origin",
+   "about": "vein.medial_plantar",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch gan chân trong chạy tiếp từ cung tĩnh mạch gan chân và hợp với các tĩnh mạch gan chân ngoài tạo nên các tĩnh mạch chày sau.",
+    "en": "The medial plantar veins continue from the plantar venous arch and unite with the lateral plantar veins to form the posterior tibial veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-venous-drainage-foot"
+    },
+    {
+     "ref": "tma-lower-limb-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_medial_plantar.function",
+   "about": "vein.medial_plantar",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch gan chân trong chạy cạnh động mạch gan chân trong và dẫn máu từ gan chân.",
+    "en": "The medial plantar veins run beside the medial plantar artery and drain the sole."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-plantar-venous-arch"
+    },
+    {
+     "ref": "openstax-ap2e-circulatory-pathways"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_lateral_plantar.origin",
+   "about": "vein.lateral_plantar",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch gan chân ngoài chạy tiếp từ cung tĩnh mạch gan chân và hợp với các tĩnh mạch gan chân trong tạo nên các tĩnh mạch chày sau.",
+    "en": "The lateral plantar veins continue from the plantar venous arch and unite with the medial plantar veins to form the posterior tibial veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-venous-drainage-foot"
+    },
+    {
+     "ref": "tma-lower-limb-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_lateral_plantar.function",
+   "about": "vein.lateral_plantar",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch gan chân ngoài chạy cạnh động mạch gan chân ngoài và dẫn máu từ gan chân.",
+    "en": "The lateral plantar veins run beside the lateral plantar artery and drain the sole."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-plantar-venous-arch"
+    },
+    {
+     "ref": "openstax-ap2e-circulatory-pathways"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_plantar_venous_arch.origin",
+   "about": "vein.plantar_venous_arch",
+   "kind": "origin",
+   "text": {
+    "vi": "Cung tĩnh mạch gan chân được tạo bởi bốn tĩnh mạch gan đốt bàn chân hợp lại.",
+    "en": "The plantar venous arch is formed by the union of the four plantar metatarsal veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-venous-drainage-foot"
+    },
+    {
+     "ref": "wp-plantar-venous-arch"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_plantar_venous_arch.function",
+   "about": "vein.plantar_venous_arch",
+   "kind": "function",
+   "text": {
+    "vi": "Cung tĩnh mạch gan chân nằm cạnh cung mạch gan chân sâu; từ cung này các tĩnh mạch gan chân trong và ngoài chạy về phía cẳng chân.",
+    "en": "The plantar venous arch lies beside the deep plantar arterial arch; from it the medial and lateral plantar veins run towards the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-venous-drainage-foot"
+    },
+    {
+     "ref": "wp-plantar-venous-arch"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_plantar_metatarsal.origin",
+   "about": "vein.plantar_metatarsal",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch gan đốt bàn chân hợp lại tạo nên cung tĩnh mạch gan chân.",
+    "en": "The plantar metatarsal veins unite to form the plantar venous arch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-venous-drainage-foot"
+    },
+    {
+     "ref": "wp-plantar-metatarsal-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_plantar_metatarsal.function",
+   "about": "vein.plantar_metatarsal",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch gan đốt bàn chân chạy ra sau trong các khoảng gian đốt bàn chân, nhận máu từ các tĩnh mạch ngón chân.",
+    "en": "The plantar metatarsal veins run backwards in the spaces between the metatarsals and collect blood from the digital veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-venous-drainage-foot"
+    },
+    {
+     "ref": "wp-plantar-metatarsal-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_plantar_digital.origin",
+   "about": "vein.plantar_digital",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch gan ngón chân hợp lại tạo nên các tĩnh mạch gan đốt bàn chân.",
+    "en": "The plantar digital veins unite to form the plantar metatarsal veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-venous-drainage-foot"
+    },
+    {
+     "ref": "wp-plantar-digital-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_plantar_digital.function",
+   "about": "vein.plantar_digital",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch gan ngón chân dẫn máu từ mặt gan của các ngón chân.",
+    "en": "The plantar digital veins drain the plantar side of the toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-plantar-digital-veins"
+    },
+    {
+     "ref": "els-plantar-digital-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_superior_gluteal.origin",
+   "about": "vein.superior_gluteal",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch mông trên đổ vào tĩnh mạch chậu trong.",
+    "en": "The superior gluteal veins drain into the internal iliac vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-superior-gluteal-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_superior_gluteal.function",
+   "about": "vein.superior_gluteal",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch mông trên đi kèm động mạch mông trên và dẫn máu từ vùng mông.",
+    "en": "The superior gluteal veins accompany the superior gluteal artery and drain the gluteal region."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-superior-gluteal-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_inferior_gluteal.origin",
+   "about": "vein.inferior_gluteal",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch mông dưới đổ vào tĩnh mạch chậu trong.",
+    "en": "The inferior gluteal veins drain into the internal iliac vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-inferior-gluteal-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_inferior_gluteal.function",
+   "about": "vein.inferior_gluteal",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch mông dưới đi kèm động mạch mông dưới và dẫn máu từ vùng mông.",
+    "en": "The inferior gluteal veins accompany the inferior gluteal artery and drain the gluteal region."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-inferior-gluteal-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_dorsal_venous_arch_foot.origin",
+   "about": "vein.dorsal_venous_arch_foot",
+   "kind": "origin",
+   "text": {
+    "vi": "Cung tĩnh mạch mu chân nhận các tĩnh mạch mu đốt bàn chân; đầu trong của cung liên tiếp với tĩnh mạch hiển lớn, đầu ngoài liên tiếp với tĩnh mạch hiển bé.",
+    "en": "The dorsal venous arch of the foot receives the dorsal metatarsal veins; its medial end continues as the great saphenous vein and its lateral end as the small saphenous vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-veins-lower-limb"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_dorsal_venous_arch_foot.function",
+   "about": "vein.dorsal_venous_arch_foot",
+   "kind": "function",
+   "text": {
+    "vi": "Cung tĩnh mạch mu chân dẫn máu từ các ngón chân và lớp nông của mu chân.",
+    "en": "The dorsal venous arch of the foot drains the toes and the superficial dorsum of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-veins-lower-limb"
+    },
+    {
+     "ref": "openstax-ap2e-circulatory-pathways"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_dorsal_metatarsal.origin",
+   "about": "vein.dorsal_metatarsal",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch mu đốt bàn chân đổ vào cung tĩnh mạch mu chân.",
+    "en": "The dorsal metatarsal veins drain into the dorsal venous arch of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-veins-lower-limb"
+    },
+    {
+     "ref": "rp-venous-drainage-foot"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_dorsal_metatarsal.function",
+   "about": "vein.dorsal_metatarsal",
+   "kind": "function",
+   "text": {
+    "vi": "Mỗi tĩnh mạch mu đốt bàn chân dẫn máu từ mặt mu của hai ngón chân liền kề.",
+    "en": "Each dorsal metatarsal vein drains the dorsal side of two adjoining toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-veins-lower-limb"
+    },
+    {
+     "ref": "wp-dorsal-digital-veins-of-the-foot"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_dorsal_digital_foot.origin",
+   "about": "vein.dorsal_digital_foot",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch mu ngón chân đổ vào các tĩnh mạch mu đốt bàn chân.",
+    "en": "The dorsal digital veins of the foot drain into the dorsal metatarsal veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-veins-lower-limb"
+    },
+    {
+     "ref": "rp-venous-drainage-foot"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_dorsal_digital_foot.function",
+   "about": "vein.dorsal_digital_foot",
+   "kind": "function",
+   "text": {
+    "vi": "Các tĩnh mạch mu ngón chân dẫn máu từ mặt mu của các ngón chân.",
+    "en": "The dorsal digital veins of the foot drain the dorsal side of the toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-veins-lower-limb"
+    },
+    {
+     "ref": "rp-venous-drainage-foot"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_intercapitular_foot.origin",
+   "about": "vein.intercapitular_foot",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch gian chỏm chạy giữa chỏm các xương đốt bàn chân, nối hệ tĩnh mạch gan chân với các tĩnh mạch mu chân.",
+    "en": "The intercapitular veins run between the heads of the metatarsal bones and connect the plantar veins with the dorsal veins of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-intercapitular-veins-foot"
+    },
+    {
+     "ref": "wp-plantar-digital-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_intercapitular_foot.function",
+   "about": "vein.intercapitular_foot",
+   "kind": "function",
+   "text": {
+    "vi": "Qua các tĩnh mạch gian chỏm, máu từ các tĩnh mạch gan ngón chân sang được các tĩnh mạch mu ngón chân.",
+    "en": "Through the intercapitular veins, blood from the plantar digital veins reaches the dorsal digital veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-intercapitular-veins-foot"
+    },
+    {
+     "ref": "wp-dorsal-digital-veins-of-the-foot"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_great_saphenous.origin",
+   "about": "vein.great_saphenous",
+   "kind": "origin",
+   "text": {
+    "vi": "Tĩnh mạch hiển lớn bắt đầu từ đầu trong của cung tĩnh mạch mu chân và đổ vào tĩnh mạch đùi ở ngay dưới dây chằng bẹn.",
+    "en": "The great saphenous vein begins at the medial end of the dorsal venous arch of the foot and drains into the femoral vein just below the inguinal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_great_saphenous.function",
+   "about": "vein.great_saphenous",
+   "kind": "function",
+   "text": {
+    "vi": "Tĩnh mạch hiển lớn là tĩnh mạch dài nhất cơ thể; nó đi lên trước mắt cá trong rồi dọc mặt trong cẳng chân, gối và đùi, dẫn máu từ lớp nông của chi dưới.",
+    "en": "The great saphenous vein is the longest vein of the body; it ascends in front of the medial malleolus and along the medial side of the leg, knee and thigh, draining the superficial tissues of the lower limb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-great-saphenous-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_superficial_circumflex_iliac.origin",
+   "about": "vein.superficial_circumflex_iliac",
+   "kind": "origin",
+   "text": {
+    "vi": "Tĩnh mạch mũ chậu nông đổ vào tĩnh mạch hiển lớn.",
+    "en": "The superficial circumflex iliac vein drains into the great saphenous vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-superficial-circumflex-iliac-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_superficial_circumflex_iliac.function",
+   "about": "vein.superficial_circumflex_iliac",
+   "kind": "function",
+   "text": {
+    "vi": "Tĩnh mạch mũ chậu nông dẫn máu từ phần dưới thành bụng.",
+    "en": "The superficial circumflex iliac vein drains the lower abdominal wall."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-superficial-circumflex-iliac-vein"
+    },
+    {
+     "ref": "kh-veins-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_external_pudendal.origin",
+   "about": "vein.external_pudendal",
+   "kind": "origin",
+   "text": {
+    "vi": "Tĩnh mạch thẹn ngoài nông đổ vào tĩnh mạch hiển lớn.",
+    "en": "The external pudendal veins drain into the great saphenous vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "els-external-pudendal-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_external_pudendal.function",
+   "about": "vein.external_pudendal",
+   "kind": "function",
+   "text": {
+    "vi": "Tĩnh mạch thẹn ngoài nông dẫn máu từ da cơ quan sinh dục ngoài (bìu hoặc môi lớn).",
+    "en": "The external pudendal veins drain the skin of the external genitalia (the scrotum or the labia majora)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-external-pudendal-veins"
+    },
+    {
+     "ref": "kh-veins-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_superficial_epigastric.origin",
+   "about": "vein.superficial_epigastric",
+   "kind": "origin",
+   "text": {
+    "vi": "Tĩnh mạch thượng vị nông đổ vào tĩnh mạch hiển lớn, gần chỗ tĩnh mạch này đổ vào tĩnh mạch đùi.",
+    "en": "The superficial epigastric vein drains into the great saphenous vein, near where that vein joins the femoral vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-great-saphenous-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_superficial_epigastric.function",
+   "about": "vein.superficial_epigastric",
+   "kind": "function",
+   "text": {
+    "vi": "Tĩnh mạch thượng vị nông dẫn máu từ thành bụng trước ở dưới mức rốn.",
+    "en": "The superficial epigastric vein drains the anterior abdominal wall below the level of the umbilicus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-superficial-epigastric-vein"
+    },
+    {
+     "ref": "kh-veins-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_small_saphenous.origin",
+   "about": "vein.small_saphenous",
+   "kind": "origin",
+   "text": {
+    "vi": "Tĩnh mạch hiển bé bắt đầu từ đầu ngoài của cung tĩnh mạch mu chân và đổ vào tĩnh mạch khoeo.",
+    "en": "The small saphenous vein begins at the lateral end of the dorsal venous arch of the foot and drains into the popliteal vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_small_saphenous.function",
+   "about": "vein.small_saphenous",
+   "kind": "function",
+   "text": {
+    "vi": "Tĩnh mạch hiển bé đi lên sau mắt cá ngoài rồi dọc mặt sau cẳng chân, dẫn máu từ lớp nông của bàn chân và cẳng chân.",
+    "en": "The small saphenous vein ascends behind the lateral malleolus and along the back of the leg, draining the superficial tissues of the foot and leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "openstax-ap2e-circulatory-pathways"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.gluteus_maximus.superior_gluteal",
+   "about": "artery.superior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông trên cấp máu cho cơ mông lớn.",
+    "en": "The superior gluteal artery supplies gluteus maximus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.gluteus_maximus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.gluteus_maximus.inferior_gluteal",
+   "about": "artery.inferior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông dưới cấp máu cho cơ mông lớn.",
+    "en": "The inferior gluteal artery supplies gluteus maximus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.gluteus_maximus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.gluteus_medius.superior_gluteal",
+   "about": "artery.superior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông trên cấp máu cho cơ mông nhỡ.",
+    "en": "The superior gluteal artery supplies gluteus medius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.gluteus_medius"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.gluteus_minimus.superior_gluteal",
+   "about": "artery.superior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông trên cấp máu cho cơ mông bé.",
+    "en": "The superior gluteal artery supplies gluteus minimus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.gluteus_minimus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.tensor_fasciae_latae.superior_gluteal",
+   "about": "artery.superior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông trên cấp máu cho cơ căng mạc đùi.",
+    "en": "The superior gluteal artery supplies tensor fasciae latae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.tensor_fasciae_latae"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.piriformis.superior_gluteal",
+   "about": "artery.superior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông trên cấp máu cho cơ hình lê.",
+    "en": "The superior gluteal artery supplies piriformis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.piriformis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.piriformis.inferior_gluteal",
+   "about": "artery.inferior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông dưới cấp máu cho cơ hình lê.",
+    "en": "The inferior gluteal artery supplies piriformis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.piriformis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.superior_gemellus.inferior_gluteal",
+   "about": "artery.inferior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông dưới cấp máu cho cơ sinh đôi trên.",
+    "en": "The inferior gluteal artery supplies superior gemellus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-gemelli"
+    },
+    {
+     "ref": "kh-superior-gemellus-muscle"
+    }
+   ],
+   "muscle": "muscle.superior_gemellus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.quadratus_femoris.inferior_gluteal",
+   "about": "artery.inferior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông dưới cấp máu cho cơ vuông đùi.",
+    "en": "The inferior gluteal artery supplies quadratus femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.quadratus_femoris"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.obturator_externus.obturator",
+   "about": "artery.obturator",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch bịt cấp máu cho cơ bịt ngoài.",
+    "en": "The obturator artery supplies obturator externus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.obturator_externus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.sartorius.femoral",
+   "about": "artery.femoral",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch đùi cấp máu cho cơ may.",
+    "en": "The femoral artery supplies sartorius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.sartorius"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.rectus_femoris.femoral",
+   "about": "artery.femoral",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch đùi cấp máu cho cơ thẳng đùi.",
+    "en": "The femoral artery supplies rectus femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.rectus_femoris"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.vastus_lateralis.femoral",
+   "about": "artery.femoral",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch đùi cấp máu cho cơ rộng ngoài.",
+    "en": "The femoral artery supplies vastus lateralis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.vastus_lateralis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.vastus_medialis.femoral",
+   "about": "artery.femoral",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch đùi cấp máu cho cơ rộng trong.",
+    "en": "The femoral artery supplies vastus medialis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.vastus_medialis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.vastus_intermedius.femoral",
+   "about": "artery.femoral",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch đùi cấp máu cho cơ rộng giữa.",
+    "en": "The femoral artery supplies vastus intermedius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.vastus_intermedius"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.articularis_genus.femoral",
+   "about": "artery.femoral",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch đùi cấp máu cho cơ khớp gối.",
+    "en": "The femoral artery supplies articularis genus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-articularis-genus"
+    },
+    {
+     "ref": "wp-articularis-genus"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.articularis_genus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.pectineus.obturator",
+   "about": "artery.obturator",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch bịt cấp máu cho cơ lược.",
+    "en": "The obturator artery supplies pectineus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-pectineus-muscle"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.pectineus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.pectineus.medial_circumflex_femoral",
+   "about": "artery.medial_circumflex_femoral",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mũ đùi trong cấp máu cho cơ lược.",
+    "en": "The medial circumflex femoral artery supplies pectineus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-pectineus-muscle"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.pectineus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.adductor_longus.obturator",
+   "about": "artery.obturator",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch bịt cấp máu cho cơ khép dài.",
+    "en": "The obturator artery supplies adductor longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.adductor_longus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.adductor_brevis.obturator",
+   "about": "artery.obturator",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch bịt cấp máu cho cơ khép ngắn.",
+    "en": "The obturator artery supplies adductor brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.adductor_brevis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.adductor_magnus.obturator",
+   "about": "artery.obturator",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch bịt cấp máu cho cơ khép lớn.",
+    "en": "The obturator artery supplies adductor magnus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.adductor_magnus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.gracilis.obturator",
+   "about": "artery.obturator",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch bịt cấp máu cho cơ thon.",
+    "en": "The obturator artery supplies gracilis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.gracilis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.biceps_femoris.inferior_gluteal",
+   "about": "artery.inferior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông dưới cấp máu cho đầu dài cơ nhị đầu đùi.",
+    "en": "The inferior gluteal artery supplies long head of biceps femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.biceps_femoris"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.biceps_femoris.perforating",
+   "about": "artery.perforating",
+   "kind": "supply",
+   "text": {
+    "vi": "Các động mạch xuyên cấp máu cho đầu dài cơ nhị đầu đùi.",
+    "en": "The perforating arteries supply long head of biceps femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.biceps_femoris"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.short_head_of_biceps_femoris.perforating",
+   "about": "artery.perforating",
+   "kind": "supply",
+   "text": {
+    "vi": "Các động mạch xuyên cấp máu cho đầu ngắn cơ nhị đầu đùi.",
+    "en": "The perforating arteries supply short head of biceps femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.short_head_of_biceps_femoris"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.semitendinosus.inferior_gluteal",
+   "about": "artery.inferior_gluteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mông dưới cấp máu cho cơ bán gân.",
+    "en": "The inferior gluteal artery supplies semitendinosus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.semitendinosus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.semitendinosus.perforating",
+   "about": "artery.perforating",
+   "kind": "supply",
+   "text": {
+    "vi": "Các động mạch xuyên cấp máu cho cơ bán gân.",
+    "en": "The perforating arteries supply semitendinosus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.semitendinosus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.semimembranosus.perforating",
+   "about": "artery.perforating",
+   "kind": "supply",
+   "text": {
+    "vi": "Các động mạch xuyên cấp máu cho cơ bán màng.",
+    "en": "The perforating arteries supply semimembranosus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.semimembranosus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.tibialis_anterior.anterior_tibial",
+   "about": "artery.anterior_tibial",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch chày trước cấp máu cho cơ chày trước.",
+    "en": "The anterior tibial artery supplies tibialis anterior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.tibialis_anterior"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.extensor_digitorum_longus.anterior_tibial",
+   "about": "artery.anterior_tibial",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch chày trước cấp máu cho cơ duỗi các ngón chân dài.",
+    "en": "The anterior tibial artery supplies extensor digitorum longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_digitorum_longus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.extensor_hallucis_longus.anterior_tibial",
+   "about": "artery.anterior_tibial",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch chày trước cấp máu cho cơ duỗi ngón chân cái dài.",
+    "en": "The anterior tibial artery supplies extensor hallucis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_hallucis_longus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.fibularis_tertius.anterior_tibial",
+   "about": "artery.anterior_tibial",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch chày trước cấp máu cho cơ mác ba.",
+    "en": "The anterior tibial artery supplies fibularis tertius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.fibularis_tertius"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.fibularis_longus.fibular",
+   "about": "artery.fibular",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mác cấp máu cho cơ mác dài.",
+    "en": "The fibular artery supplies fibularis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    },
+    {
+     "ref": "kh-peroneal-muscles"
+    }
+   ],
+   "muscle": "muscle.fibularis_longus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.fibularis_brevis.fibular",
+   "about": "artery.fibular",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mác cấp máu cho cơ mác ngắn.",
+    "en": "The fibular artery supplies fibularis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    },
+    {
+     "ref": "kh-peroneal-muscles"
+    }
+   ],
+   "muscle": "muscle.fibularis_brevis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.gastrocnemius.sural",
+   "about": "artery.sural",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch bụng chân cấp máu cho cơ bụng chân.",
+    "en": "The sural arteries supply gastrocnemius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-gastrocnemius-muscle"
+    }
+   ],
+   "muscle": "muscle.gastrocnemius"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.plantaris.sural",
+   "about": "artery.sural",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch bụng chân cấp máu cho cơ gan chân.",
+    "en": "The sural arteries supply plantaris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-plantaris-muscle"
+    }
+   ],
+   "muscle": "muscle.plantaris"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.soleus.sural",
+   "about": "artery.sural",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch bụng chân cấp máu cho cơ dép.",
+    "en": "The sural arteries supply soleus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-soleus-muscle"
+    },
+    {
+     "ref": "tma-posterior-compartment-leg"
+    }
+   ],
+   "muscle": "muscle.soleus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.soleus.posterior_tibial",
+   "about": "artery.posterior_tibial",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch chày sau cấp máu cho cơ dép.",
+    "en": "The posterior tibial artery supplies soleus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-soleus-muscle"
+    },
+    {
+     "ref": "tma-posterior-compartment-leg"
+    }
+   ],
+   "muscle": "muscle.soleus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.popliteus.popliteal",
+   "about": "artery.popliteal",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch khoeo cấp máu cho cơ khoeo.",
+    "en": "The popliteal artery supplies popliteus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-popliteus-muscle"
+    }
+   ],
+   "muscle": "muscle.popliteus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.tibialis_posterior.posterior_tibial",
+   "about": "artery.posterior_tibial",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch chày sau cấp máu cho cơ chày sau.",
+    "en": "The posterior tibial artery supplies tibialis posterior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.tibialis_posterior"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.flexor_digitorum_longus.posterior_tibial",
+   "about": "artery.posterior_tibial",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch chày sau cấp máu cho cơ gấp các ngón chân dài.",
+    "en": "The posterior tibial artery supplies flexor digitorum longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.flexor_digitorum_longus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.flexor_hallucis_longus.fibular",
+   "about": "artery.fibular",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mác cấp máu cho cơ gấp ngón chân cái dài.",
+    "en": "The fibular artery supplies flexor hallucis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-flexor-hallucis-longus-muscle"
+    }
+   ],
+   "muscle": "muscle.flexor_hallucis_longus"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.extensor_digitorum_brevis.dorsalis_pedis",
+   "about": "artery.dorsalis_pedis",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mu chân cấp máu cho cơ duỗi các ngón chân ngắn.",
+    "en": "The dorsalis pedis artery supplies extensor digitorum brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "muscle": "muscle.extensor_digitorum_brevis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.extensor_hallucis_brevis.dorsalis_pedis",
+   "about": "artery.dorsalis_pedis",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch mu chân cấp máu cho cơ duỗi ngón chân cái ngắn.",
+    "en": "The dorsalis pedis artery supplies extensor hallucis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "muscle": "muscle.extensor_hallucis_brevis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.abductor_hallucis.medial_plantar",
+   "about": "artery.medial_plantar",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch gan chân trong cấp máu cho cơ dạng ngón chân cái.",
+    "en": "The medial plantar artery supplies abductor hallucis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "muscle": "muscle.abductor_hallucis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.flexor_digitorum_brevis.medial_plantar",
+   "about": "artery.medial_plantar",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch gan chân trong cấp máu cho cơ gấp các ngón chân ngắn.",
+    "en": "The medial plantar artery supplies flexor digitorum brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "muscle": "muscle.flexor_digitorum_brevis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.flexor_hallucis_brevis.medial_plantar",
+   "about": "artery.medial_plantar",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch gan chân trong cấp máu cho cơ gấp ngón chân cái ngắn.",
+    "en": "The medial plantar artery supplies flexor hallucis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "muscle": "muscle.flexor_hallucis_brevis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.abductor_digiti_minimi.lateral_plantar",
+   "about": "artery.lateral_plantar",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch gan chân ngoài cấp máu cho cơ dạng ngón chân út.",
+    "en": "The lateral plantar artery supplies abductor digiti minimi."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.abductor_digiti_minimi"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.quadratus_plantae.lateral_plantar",
+   "about": "artery.lateral_plantar",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch gan chân ngoài cấp máu cho cơ vuông gan chân.",
+    "en": "The lateral plantar artery supplies quadratus plantae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "muscle": "muscle.quadratus_plantae"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.flexor_digiti_minimi_brevis.lateral_plantar",
+   "about": "artery.lateral_plantar",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch gan chân ngoài cấp máu cho cơ gấp ngón chân út ngắn.",
+    "en": "The lateral plantar artery supplies flexor digiti minimi brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "rp-fdmb-foot"
+    },
+    {
+     "ref": "kh-fdmb-foot"
+    }
+   ],
+   "muscle": "muscle.flexor_digiti_minimi_brevis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.adductor_hallucis.deep_plantar_arch",
+   "about": "artery.deep_plantar_arch",
+   "kind": "supply",
+   "text": {
+    "vi": "Cung mạch gan chân sâu cấp máu cho cơ khép ngón chân cái.",
+    "en": "The deep plantar arch supplies adductor hallucis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "muscle": "muscle.adductor_hallucis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.dorsal_interossei.dorsal_metatarsal",
+   "about": "artery.dorsal_metatarsal",
+   "kind": "supply",
+   "text": {
+    "vi": "Các động mạch mu đốt bàn chân cấp máu cho các cơ gian cốt mu chân.",
+    "en": "The dorsal metatarsal arteries supply dorsal interossei."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "ttuhsc-leg-foot"
+    },
+    {
+     "ref": "kh-dorsal-interossei-foot"
+    }
+   ],
+   "muscle": "muscle.dorsal_interossei"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.plantar_interossei.plantar_metatarsal",
+   "about": "artery.plantar_metatarsal",
+   "kind": "supply",
+   "text": {
+    "vi": "Các động mạch gan đốt bàn chân cấp máu cho các cơ gian cốt gan chân.",
+    "en": "The plantar metatarsal arteries supply plantar interossei."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "muscle": "muscle.plantar_interossei"
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_femoral.pulse",
+   "about": "artery.femoral",
+   "kind": "clinical",
+   "text": {
+    "vi": "Mạch đập của động mạch đùi sờ thấy được trong tam giác đùi, ở điểm cách đều gai chậu trước trên và khớp mu.",
+    "en": "The femoral pulse can be felt in the femoral triangle, at the point midway between the anterior superior iliac spine and the pubic symphysis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-femoral-artery"
+    },
+    {
+     "ref": "tma-femoral-triangle"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_popliteal.pulse",
+   "about": "artery.popliteal",
+   "kind": "clinical",
+   "text": {
+    "vi": "Mạch đập của động mạch khoeo khó sờ thấy vì động mạch nằm sâu trong hố khoeo; gấp nhẹ gối làm chùng mạc khoeo thì dễ sờ thấy hơn.",
+    "en": "The popliteal pulse is hard to feel because the artery lies deep in the popliteal fossa; flexing the knee relaxes the fascia and makes it easier to find."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-popliteal-artery"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_posterior_tibial.pulse",
+   "about": "artery.posterior_tibial",
+   "kind": "clinical",
+   "text": {
+    "vi": "Mạch đập của động mạch chày sau sờ thấy được ở sau mắt cá trong.",
+    "en": "The posterior tibial pulse can be felt behind the medial malleolus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-posterior-tibial-artery"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_dorsalis_pedis.pulse",
+   "about": "artery.dorsalis_pedis",
+   "kind": "clinical",
+   "text": {
+    "vi": "Mạch đập của động mạch mu chân sờ thấy được trên mu chân, ngay phía ngoài gân cơ duỗi ngón chân cái dài.",
+    "en": "The dorsalis pedis pulse can be felt on the dorsum of the foot, just lateral to the tendon of extensor hallucis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-dorsalis-pedis-artery"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_femoral.femoral_triangle",
+   "about": "artery.femoral.femoral_triangle",
+   "kind": "course",
+   "text": {
+    "vi": "Trong tam giác đùi, động mạch đùi nằm nông, giữa thần kinh đùi ở ngoài và tĩnh mạch đùi ở trong.",
+    "en": "In the femoral triangle the femoral artery lies superficially, between the femoral nerve on its lateral side and the femoral vein on its medial side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-femoral-triangle"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_femoral.adductor_canal",
+   "about": "artery.femoral.adductor_canal",
+   "kind": "course",
+   "text": {
+    "vi": "Trong ống cơ khép, động mạch đùi đi cùng tĩnh mạch đùi và thần kinh hiển, dưới sự che phủ của cơ may.",
+    "en": "In the adductor canal the femoral artery runs with the femoral vein and the saphenous nerve, under cover of sartorius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-adductor-canal"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.vein_great_saphenous.behind_medial_epicondyle",
+   "about": "vein.great_saphenous.behind_medial_epicondyle",
+   "kind": "course",
+   "text": {
+    "vi": "Khi qua gối, tĩnh mạch hiển lớn nằm ở bờ sau mỏm trên lồi cầu trong xương đùi.",
+    "en": "At the knee the great saphenous vein lies on the posterior border of the medial epicondyle of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-great-saphenous-vein"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_lateral_circumflex_femoral.descending_branch",
+   "about": "artery.lateral_circumflex_femoral.descending_branch",
+   "kind": "branch",
+   "text": {
+    "vi": "Nhánh xuống của động mạch mũ đùi ngoài chạy xuống sau cơ thẳng đùi, cho nhánh tới cơ rộng ngoài và nối với động mạch gối trên ngoài.",
+    "en": "The descending branch of the lateral circumflex femoral artery runs down behind rectus femoris, supplies vastus lateralis and joins the superior lateral genicular artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-lateral-circumflex-femoral-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_posterior_tibial.circumflex_fibular_branch",
+   "about": "artery.posterior_tibial.circumflex_fibular_branch",
+   "kind": "branch",
+   "text": {
+    "vi": "Nhánh mũ mác tách từ động mạch chày sau, vòng ra ngoài quanh cổ xương mác và nối với các mạch quanh khớp gối.",
+    "en": "The circumflex fibular branch arises from the posterior tibial artery, winds laterally around the neck of the fibula and joins the arteries around the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-circumflex-fibular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_posterior_tibial.calcaneal_branches",
+   "about": "artery.posterior_tibial.calcaneal_branches",
+   "kind": "branch",
+   "text": {
+    "vi": "Các nhánh gót của động mạch chày sau đi tới mặt trong của gót.",
+    "en": "The calcaneal branches of the posterior tibial artery run to the medial side of the heel."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-posterior-tibial-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_fibular.perforating_branch",
+   "about": "artery.fibular.perforating_branch",
+   "kind": "branch",
+   "text": {
+    "vi": "Nhánh xuyên của động mạch mác đi qua lỗ ở phần dưới màng gian cốt cẳng chân ra khu cẳng chân trước.",
+    "en": "The perforating branch of the fibular artery passes through the opening in the lower part of the interosseous membrane into the front of the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-interosseous-membrane-leg"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_fibular.calcaneal_branches",
+   "about": "artery.fibular.calcaneal_branches",
+   "kind": "branch",
+   "text": {
+    "vi": "Các nhánh gót của động mạch mác đi tới mặt ngoài của gót.",
+    "en": "The calcaneal branches of the fibular artery run to the lateral side of the heel."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-fibular-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_medial_plantar.superficial_branch",
+   "about": "artery.medial_plantar.superficial_branch",
+   "kind": "branch",
+   "text": {
+    "vi": "Nhánh nông của động mạch gan chân trong cho một nhánh chạy dọc bờ trong ngón chân cái.",
+    "en": "The superficial branch of the medial plantar artery sends a branch along the medial border of the great toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-medial-plantar-artery"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_arteries",
+   "about": "v_ll_arteries",
+   "kind": "origin",
+   "text": {
+    "vi": "Các động mạch cấp máu cho chi dưới xuất phát từ động mạch chậu ngoài và động mạch chậu trong.",
+    "en": "The arteries that supply the lower limb arise from the external and internal iliac arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_femoral",
+   "about": "v_ll_femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch đùi tách ra động mạch thượng vị nông, động mạch mũ chậu nông, động mạch thẹn ngoài nông, động mạch thẹn ngoài sâu, động mạch đùi sâu và động mạch gối xuống.",
+    "en": "The femoral artery gives off the superficial epigastric, superficial circumflex iliac, superficial external pudendal and deep external pudendal arteries, the deep artery of thigh and the descending genicular artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_popliteal",
+   "about": "v_ll_popliteal",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch khoeo tách ra năm động mạch gối rồi tận cùng bằng cách chia thành động mạch chày trước và động mạch chày sau.",
+    "en": "The popliteal artery gives off five genicular arteries and ends by dividing into the anterior and posterior tibial arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_anterior_tibial",
+   "about": "v_ll_anterior_tibial",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch chày trước tách ra các động mạch quặt ngược chày trước và sau, các động mạch mắt cá trước ngoài và trước trong, rồi liên tiếp với động mạch mu chân.",
+    "en": "The anterior tibial artery gives off the anterior and posterior tibial recurrent arteries and the anterior lateral and medial malleolar arteries, and continues as the dorsalis pedis artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_dorsalis_pedis",
+   "about": "v_ll_dorsalis_pedis",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch mu chân tách ra các động mạch cổ chân ngoài và trong, động mạch cung, động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu.",
+    "en": "The dorsalis pedis artery gives off the lateral and medial tarsal arteries, the arcuate artery, the first dorsal metatarsal artery and the deep plantar artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_posterior_tibial",
+   "about": "v_ll_posterior_tibial",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch chày sau tách ra động mạch mác rồi tận cùng ở sau mắt cá trong bằng cách chia thành động mạch gan chân trong và động mạch gan chân ngoài.",
+    "en": "The posterior tibial artery gives off the fibular artery and ends behind the medial malleolus by dividing into the medial and lateral plantar arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "uams-arteries-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_lateral_plantar",
+   "about": "v_ll_lateral_plantar",
+   "kind": "origin",
+   "text": {
+    "vi": "Động mạch gan chân ngoài là nhánh tận của động mạch chày sau; nó nối với nhánh gan chân sâu của động mạch mu chân tạo nên cung mạch gan chân sâu.",
+    "en": "The lateral plantar artery is a terminal branch of the posterior tibial artery; it joins the deep plantar artery of the dorsalis pedis artery to form the deep plantar arch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_veins",
+   "about": "v_ll_veins",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch chi dưới gồm các tĩnh mạch sâu và các tĩnh mạch nông.",
+    "en": "The veins of the lower limb are the deep veins and the superficial veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_deep_veins",
+   "about": "v_ll_deep_veins",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch sâu đi kèm theo động mạch và mang tên như động mạch.",
+    "en": "The deep veins accompany the arteries and share their names."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-veins"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.v_ll_superficial_veins",
+   "about": "v_ll_superficial_veins",
+   "kind": "origin",
+   "text": {
+    "vi": "Các tĩnh mạch nông chi dưới chạy trong mô dưới da; hai tĩnh mạch nông lớn là tĩnh mạch hiển lớn và tĩnh mạch hiển bé.",
+    "en": "The superficial veins of the lower limb run in the subcutaneous tissue; the two large ones are the great and the small saphenous veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "tma-lower-limb-veins"
+    }
+   ]
+  }
+ ]
+}
