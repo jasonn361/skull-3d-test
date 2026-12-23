@@ -9,6 +9,8 @@ other bone are found and their depth measured. Bones already touching at rest (j
 a pair fails when its depth grows more than TOL past its depth at rest.
 
 usage: python3 tools/motions/clip_check.py [layer ...] [--muscle ID,ID]    last line: "CLIP CHECK: PASS|FAIL"
+       python3 tools/motions/clip_check.py --joints [ID ...]    (2026-12-23) the joints' own movements, the buttons on the
+           joints' cards (content/joints.json), each with what goes along with it; all 333 take about a quarter of an hour
 """
 import json, sys, os, logging, multiprocessing, re
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')   # (small matrices: more threads only wait for one another)
@@ -229,7 +231,8 @@ def main():
     args, only = sys.argv[1:], None
     if '--muscle' in args:
         i = args.index('--muscle'); only = set(args[i + 1].split(',')); args = args[:i] + args[i + 2:]
-    layers = args or ['lower_limb_muscles', 'upper_limb_muscles', 'neck_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles', 'head_muscles']
+    joints = '--joints' in args
+    layers = [] if joints else args or ['lower_limb_muscles', 'upper_limb_muscles', 'neck_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles', 'head_muscles']
     BONES.update(load_bones(twins=True))
     TWINS.update(b for b, m in BONES.items() if m.metadata.get('twin'))
     PROBE, CART = Probe(BONES), Cartilages(BONES)
@@ -244,6 +247,11 @@ def main():
             motions, acting = plays[mid]
             sc = [data['scale'][m] for m in acting if (data.get('scale') or {}).get(m)]
             todo.append((layer, mid, (layer, tuple(motions), min(sc or [1]))))
+    if joints:
+        DATA['joints'] = data = json.load(open(os.path.join(ROOT, 'content/joints.json')))
+        names, ms = [a for a in args if a != '--joints'], data['motions']
+        for k in names or [k for k, m in ms.items() if m['kind'] not in ('follow', 'posture')]:
+            todo.append(('joints', k, ('joints', (*ms[k].get('with', []), k), 1)))   # (js/joint_motion.js: what goes along first)
     # a muscle of the trunk takes a minute or more: as many side by side as there are cores (JOBS=n: n of them)
     # (the same motions, the same result: worked out once)
     jobs = list(dict.fromkeys(job for *_, job in todo))
