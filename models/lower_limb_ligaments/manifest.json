@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 15172,
-   "vertices": 7848,
-   "bytes": 736292,
+   "triangles": 15228,
+   "vertices": 7876,
+   "bytes": 738536,
    "bbox": {
     "min": [
      -0.147718,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
-   "triangles": 29528,
-   "vertices": 15024,
-   "bytes": 1310816,
+   "triangles": 29644,
+   "vertices": 15082,
+   "bytes": 1315472,
    "bbox": {
     "min": [
      -0.147718,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/lower_limb_ligaments/ligaments_full.glb",
-   "triangles": 53936,
-   "vertices": 27228,
-   "bytes": 2287504,
+   "triangles": 54112,
+   "vertices": 27316,
+   "bytes": 2294564,
    "bbox": {
     "min": [
      -0.147718,
@@ -1394,26 +1394,26 @@
    "material": "ligament",
    "source_object": "Plantar calcaneonavicular ligament.r",
    "triangles": {
-    "low": 32,
-    "medium": 68,
-    "full": 120
+    "low": 88,
+    "medium": 184,
+    "full": 296
    },
    "bbox": {
     "min": [
-     -0.071169,
-     0.04887,
-     -0.029647
+     -0.070857,
+     0.04892,
+     -0.031907
     ],
     "max": [
-     -0.061867,
-     0.053107,
-     -0.009675
+     -0.054864,
+     0.056616,
+     -0.009685
     ]
    },
    "center": [
-    -0.066518,
-    0.050989,
-    -0.019661
+    -0.062861,
+    0.052768,
+    -0.020796
    ]
   },
   {

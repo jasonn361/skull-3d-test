@@ -172,7 +172,14 @@ What holds a ligament (`holders` in `follow.py`):
   over all poses, 455 before), more at the very end on the light ones, inside the crook. Looked at: the knee and the fingers have no such spikes.
 - `HOME` in `follow_region.py`: a ligament that is in no joint's fit is worked out with the movements that bend it (the interosseous membrane of the forearm with the elbow).
 
+- `fit/lift.py <region> <part> [level ..]` comes last, after `follow_collect.py`: at the very end of a movement the edge of a joint surface can stand out of its capsule by some tenths of a millimetre although
+  no shares would do better. Between the first two neck vertebrae it did, with the head turned all the way (11 mm2 of cartilage on the right, 33 on the left, up to 0.6 mm). The tool looks at the capsule from
+  26 sides in every pose of its group and raises its points at rest by what is missing there, 1.6 mm at most; shapes and shares get the moved points, then the models are built again.
+  `DRY=1` only says what it would do.
+
 **After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.
+For a single part: `follow_region.py ... tag=_x redo=<part with its side>`, then `TAG=_x ONLY=<part> follow_collect.py <region>`: it takes the place of the part's old rows and leaves all others alone,
+which matters where the working folder is older than the released file.
 A new movement in `content/joints.json` needs none of this unless it bends a joint further, or another way, than the poses in `follow_region.py`.
 What is left after that is real: where a joint closes fully, a capsule would fold outwards in life, which fixed shares cannot do (the back of the knee, the palm side of the wrist bent all the way).
 The two lighter levels have few points at an end, so there `fit/check_hold.py` lists some ends that give way by 2 to 4 mm at the end of one movement. As of 10.2.x: none of 1,067 on the full
@@ -196,6 +203,11 @@ the anterior longitudinal and the nuchal ligament on the atlas (neck turned), th
 
 ## Good to know
 
+- Two parts of the source have a piece too many, the lowest on each side: an intra-articular ligament at rib 10 and a costotransverse one at rib 11. Gray (1918) says the first is wanting in the joints of
+  the first, tenth, eleventh and twelfth ribs, and the cards of both parts say the same; `TOO_LOW` in `apply.py` takes them out.
+- The plantar calcaneonavicular (spring) ligament was a narrow strap below the head of the talus in the source, with a gap up to the deltoid ligament through which the cartilage showed. It is one sheet now
+  (`to_deltoid()` in `fit/fit_foot.py`): below as the source has it, its inner border along the lower edge of the deltoid ligament's front part, with which it blends (the superomedial band). 282 mm2;
+  measured in people 199 to 417, on average 280 (PMC11348484).
 - Z-Anatomy's object "Lateral temporomandibular ligament.r" lies on the left; `tools/muscles/regions/skull_ligament.py` swaps the two.
 - The source's interpubic disc lies about 10 mm too far forward, partly on the front of the pubic bones, and the two pubic ligaments sit on it. The joint surface is the
   long oval on the inner face of each bone, 30 to 35 by 10 to 12 mm, that runs down and back (Becker et al. 2010, J Anat 217:475). Its outline comes from the cartilage sheets

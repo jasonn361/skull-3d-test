@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_ligaments/ligaments_low.glb",
-   "triangles": 11728,
-   "vertices": 6298,
-   "bytes": 541540,
+   "triangles": 11656,
+   "vertices": 6254,
+   "bytes": 538112,
    "bbox": {
     "min": [
      -0.13131,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_ligaments/ligaments_medium.glb",
-   "triangles": 21316,
-   "vertices": 11090,
-   "bytes": 925160,
+   "triangles": 21220,
+   "vertices": 11034,
+   "bytes": 920776,
    "bbox": {
     "min": [
      -0.131224,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_ligaments/ligaments_full.glb",
-   "triangles": 33644,
-   "vertices": 17252,
-   "bytes": 1418316,
+   "triangles": 33548,
+   "vertices": 17196,
+   "bytes": 1413928,
    "bbox": {
     "min": [
      -0.1315,
@@ -404,14 +404,14 @@
    "material": "ligament",
    "source_object": "Intra-articular ligament of head of rib",
    "triangles": {
-    "low": 108,
-    "medium": 108,
-    "full": 108
+    "low": 96,
+    "medium": 96,
+    "full": 96
    },
    "bbox": {
     "min": [
      0.013023,
-     1.22229,
+     1.250053,
      -0.06726
     ],
     "max": [
@@ -422,7 +422,7 @@
    },
    "center": [
     0.016773,
-    1.324226,
+    1.338107,
     -0.047695
    ]
   },
@@ -438,14 +438,14 @@
    "material": "ligament",
    "source_object": "Intra-articular ligament of head of rib.r",
    "triangles": {
-    "low": 108,
-    "medium": 108,
-    "full": 108
+    "low": 96,
+    "medium": 96,
+    "full": 96
    },
    "bbox": {
     "min": [
      -0.020524,
-     1.22229,
+     1.250053,
      -0.06726
     ],
     "max": [
@@ -456,7 +456,7 @@
    },
    "center": [
     -0.016773,
-    1.324226,
+    1.338107,
     -0.047695
    ]
   },
@@ -472,14 +472,14 @@
    "material": "ligament",
    "source_object": "Costotransverse ligament.l",
    "triangles": {
-    "low": 270,
-    "medium": 396,
-    "full": 396
+    "low": 246,
+    "medium": 360,
+    "full": 360
    },
    "bbox": {
     "min": [
      0.013455,
-     1.177638,
+     1.210811,
      -0.079933
     ],
     "max": [
@@ -490,7 +490,7 @@
    },
    "center": [
     0.023509,
-    1.311207,
+    1.327794,
     -0.053338
    ]
   },
@@ -506,14 +506,14 @@
    "material": "ligament",
    "source_object": "Costotransverse ligament.r",
    "triangles": {
-    "low": 270,
-    "medium": 396,
-    "full": 396
+    "low": 246,
+    "medium": 360,
+    "full": 360
    },
    "bbox": {
     "min": [
      -0.033563,
-     1.177638,
+     1.210811,
      -0.079933
     ],
     "max": [
@@ -524,7 +524,7 @@
    },
    "center": [
     -0.023509,
-    1.311207,
+    1.327794,
     -0.053338
    ]
   },
