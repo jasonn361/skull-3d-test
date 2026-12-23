@@ -2340,9 +2340,12 @@ export class Viewer {
   // (Person, 2026-12-22, of the whole body with every layer on: "The spread was never correct", "all regions should
   // spread correctly when everything is all toggled on". One kind at a time, a picked bone moved the bones of its
   // region under a haze of see-through muscles, and a picked muscle sent its region's muscles flying one by one.)
-  // _layered: a view of several kinds of parts is one world for the spread (SpreadWorld's rule front): what stands in
-  // front of the selected part goes aside, bone, muscle or nerve, as far as it has to; the rest stays where it is and
-  // nothing is drawn see-through for the spread. _byKind: the way of 2026-12-17 (spreadTogether = false).
+  // _layered: a view of several kinds of parts is one world for the spread (SpreadWorld's rules front and frontOpen).
+  // (Person, 2026-12-23, shown "only what is in the way moves" and "everything around the part opens up" on the same
+  // six picks: "I think b look better".) Everything of the selected part's own region opens up around it, each part a
+  // little way on its own line; what then still stands in front of it goes aside, bone, muscle or nerve, of any
+  // region, as far as it has to; the other regions stay where they are, and nothing is drawn see-through for the
+  // spread. _byKind: the way of 2026-12-17 (spreadTogether = false).
   get _layered() { return this.spreadTogether && this._spreadKinds.size > 1; }
   get _byKind() { return ! this.spreadTogether && this._spreadKinds.size > 1; }
   // a part not drawn while the spread is on: another kind than the spread's centre part
