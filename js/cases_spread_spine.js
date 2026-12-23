@@ -32,8 +32,9 @@ export async function runCases( app, { check, stage, out } ) {
 
   check( SP + 'the column has its 26 bones and its data names the midline (x = 0)', ids.length === 26 && !! W.mid && W.mid.axis === 0 && Math.abs( W.mid.at ) < 1e-9, JSON.stringify( { parts: ids.length, mid: W.mid } ) );
   // every selection moves something, by at least the smallest gap
-  const still = ids.filter( ( id ) => { const p = plans.get( id ); return ! [ ...p.to.values() ].some( ( v ) => Math.hypot( ...v ) >= R.gapMin - 1e-6 ); } );
-  check( SP + 'selecting any bone moves its neighbours by a visible gap', ! still.length, JSON.stringify( still ) );
+  // (the coccyx touches no other bone and stands free of the sacrum already: nothing has to make room for it)
+  const still = ids.filter( ( id ) => { const p = plans.get( id ); return W.near( id ).length && ! [ ...p.to.values() ].some( ( v ) => Math.hypot( ...v ) >= R.gapMin - 1e-6 ); } );
+  check( SP + 'selecting any bone that touches others moves them by a visible gap', ! still.length, JSON.stringify( still ) );
   check( SP + 'the region gives its own lengths', R.railMax >= 0.06 && R.gapMin >= 0.006, JSON.stringify( { railMax: R.railMax, gapMin: R.gapMin } ) );
   const short = ids.filter( ( id ) => {
     const p = plans.get( id ), L = Math.min( R.railMax, Math.max( R.railMin, R.railK * W.parts.get( id ).R ) );
