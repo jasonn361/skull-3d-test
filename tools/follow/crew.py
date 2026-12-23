@@ -65,7 +65,7 @@ class Crew:
             # if its process has nothing to do: with a second task on its way to one that is sending, both would wait)
             ahead, seen, later = {key for key, _ in busy.values()}, set(), []
             for key, looks, ask, take in left:
-                p = self.home[key]
+                p = self.home.get(key)                                # (none: a line with one bone all along, its ask() does all there is)
                 if p in busy or key in ahead or key in seen or ahead & looks:
                     ahead.add(key)
                     seen |= looks
