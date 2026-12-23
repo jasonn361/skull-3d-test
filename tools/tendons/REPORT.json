@@ -138,6 +138,22 @@
   }
  },
  "head_muscles": {
+  "muscle.auricularis_posterior_l": {
+   "from": "textbook border",
+   "tendon_share": 0.163
+  },
+  "muscle.auricularis_posterior_r": {
+   "from": "textbook border",
+   "tendon_share": 0.163
+  },
+  "muscle.auricularis_superior_l": {
+   "from": "textbook border",
+   "tendon_share": 0.167
+  },
+  "muscle.auricularis_superior_r": {
+   "from": "textbook border",
+   "tendon_share": 0.167
+  },
   "muscle.buccinator_l": {
    "from": "source",
    "tendon_share": 0.0
@@ -386,6 +402,14 @@
    "from": "source",
    "tendon_share": 0.591
   },
+  "muscle.stapedius_l": {
+   "from": "textbook border",
+   "tendon_share": 0.134
+  },
+  "muscle.stapedius_r": {
+   "from": "textbook border",
+   "tendon_share": 0.134
+  },
   "muscle.stylohyoid_l": {
    "from": "source",
    "tendon_share": 0.0
@@ -425,6 +449,14 @@
   "muscle.temporoparietalis_r": {
    "from": "source",
    "tendon_share": 0.371
+  },
+  "muscle.tensor_tympani_l": {
+   "from": "textbook border",
+   "tendon_share": 0.227
+  },
+  "muscle.tensor_tympani_r": {
+   "from": "textbook border",
+   "tendon_share": 0.227
   },
   "muscle.zygomaticus_major_l": {
    "from": "source",

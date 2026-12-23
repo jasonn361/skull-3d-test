@@ -257,6 +257,21 @@ def rows_kept(V, along, across):
     return closed(V, rows, sorted(set(range(0, k, across)) | {k - 1})) if flat else tube(V, rows, list(range(0, k, across)))
 
 
+def ends_of(V):
+    """the line along which a body starts and the line along which it ends (one point each for a strand), metres"""
+    return [[[round(float(c) * MM, 6) for c in p] for p in q] for q in (((V[0][0] + V[1][0]) / 2, (V[0][-1] + V[1][-1]) / 2) if isinstance(V, list) else (V[:1].mean(1), V[-1:].mean(1)))]
+
+
+def keep_ends(new):
+    """ends.json: both ends of every body as the shape was given them. Read by tools/soft_landmarks/build.py (origin and insertion) and by
+    tools/tendons/manual.py (the pale tendons), so that all three speak of the same place"""
+    path = os.path.join(HERE, 'ends.json'); was = json.load(open(path)) if os.path.exists(path) else {}
+    for (n, side), bodies in new.items():
+        both = [ends_of(V) for V in bodies]; was.setdefault('muscle.' + n, {})[side] = {k: [[[-x if side == 'l' else x, y, z] for x, y, z in b[i]] for b in both] for i, k in enumerate(('origin', 'insertion'))}
+    with open(path, 'w') as f:
+        json.dump(was, f, indent=None, separators=(',', ':'), sort_keys=True); f.write('\n')
+
+
 def add(want):
     """writes the muscles named in `want` into models/head_muscles: both sides, three levels, their shading, their rows in the manifest"""
     from intersections import bake_module, write_glb
@@ -270,6 +285,7 @@ def add(want):
             if not all(x.is_watertight for x in m):
                 raise SystemExit(f'{n}: a body is not closed')
             print(f'{pid(n, side)}: {len(m)} bodies, {sum(x.volume for x in m):.0f} mm3')
+    keep_ends(new)
     folder = os.path.join(ROOT, 'models', 'head_muscles'); levels, count, box = {}, {}, {}
     MP.OCCLUDERS['head_muscles'] = ['models/skull_{level}.glb', 'models/ear_cartilages/cartilages_{level}.glb']; MP.OCCLUDERS['nothing else'] = []
     for level in ('full', 'medium', 'low'):

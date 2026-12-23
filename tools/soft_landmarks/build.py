@@ -422,6 +422,14 @@ REACH = {'muscle.lumbricals': ((0, 0, 1), 0.4), 'muscle.intertransversarii': ((0
 # cartilage's surface, past the closest gap: the face on the cricoid's plate, the edge on its arch, the tips on the muscular process)
 CLOSE = {('muscle.posterior_crico_arytenoid', 'origin'): 0.0006, ('muscle.posterior_crico_arytenoid', 'insertion'): 0.0025,
          ('muscle.lateral_crico_arytenoid', 'origin'): 0.0007, ('muscle.lateral_crico_arytenoid', 'insertion'): 0.0025}
+# muscles that a tool of the app's own shapes, which keeps the line every body of theirs starts and ends on (tools/ear_muscles/ends.json):
+# an end is what lies within this many metres of that line. They lie on the bone far past their origin, arise from a fascia that the
+# app does not show, or are a few millimetres long, so that the usual band would take them whole
+BY_LINE = {**{(f'muscle.auricularis_{m}', 'origin'): r for m, r in (('superior', 0.0055), ('posterior', 0.0045), ('anterior', 0.004))},
+           **{(f'muscle.auricularis_{m}', 'insertion'): r for m, r in (('superior', 0.0045), ('posterior', 0.0035), ('anterior', 0.0035))},
+           ('muscle.tensor_tympani', 'origin'): 0.0055, ('muscle.tensor_tympani', 'insertion'): 0.0009,
+           ('muscle.stapedius', 'origin'): 0.004, ('muscle.stapedius', 'insertion'): 0.0006}
+LINED = {m for m, _ in BY_LINE}
 # an end in the skin, which the app does not show (attach_extra.json: "skin"): the last part of every body along that way, this
 # share of its length
 SKIN, IN_SKIN = 'skin', 0.18
@@ -598,6 +606,13 @@ def paint_close(rid, part, targets, others, band):
     return {lv: x - (gap + band) for lv, x in d.items()}, gap
 
 
+def paint_line(part, kind, on):
+    """paint() for the ends in BY_LINE. on(level): the part's points"""
+    lines = [np.array(x) for x in read('tools/ear_muscles/ends.json')[content_id(part)][part[-1]][kind]]
+    P = np.vstack([a + (b - a) * t for x in lines for a, b in zip(x, np.vstack([x[1:], x[-1:]])) for t in np.linspace(0, 1, 8)])
+    return {lv: field_to(P, on(lv)) - BY_LINE[content_id(part), kind] for lv in LEVELS}, 0.0
+
+
 def shown_mm2(mesh, f):
     """the area (mm2) the app paints of a field: where the field, taken evenly across each triangle, is below zero"""
     F, v = mesh['f'], mesh['v']; a = f[F]; ins = a < 0; n = ins.sum(1); r = np.arange(len(F))
@@ -705,6 +720,8 @@ def paint(rid, part, targets, others, kind=None):
         return p * np.array([-1.0, 1.0, 1.0]) if p is not None and part.endswith('_l') and bone.endswith('_r') else p
     if content_id(part) in AT_RIM and kind:
         return paint_rim(rid, part, targets, others, kind, points)
+    if (content_id(part), kind) in BY_LINE:
+        return paint_line(part, kind, lambda lv: meshes(rid, lv)[part]['v'])
     if (content_id(part), kind) in CLOSE:
         return paint_close(rid, part, targets, others, CLOSE[content_id(part), kind])
     entity = content_id(part)
@@ -837,7 +854,7 @@ def clear(m, at, look):
 
 def store(rid, part, f_by_lv, ci, z=Z, look=None):
     """The mark (all levels) and the record's point/normal for one painted piece; None when empty."""
-    mkd = {'z': z, 'k': K, 'c': ci % 12}; span = rid in SHEETS or content_id(part) in OUTLINE or content_id(part) in MIXED or content_id(part) in SPINE_BORDER | EACH_BONE
+    mkd = {'z': z, 'k': K, 'c': ci % 12}; span = rid in SHEETS or content_id(part) in OUTLINE or content_id(part) in MIXED or content_id(part) in SPINE_BORDER | EACH_BONE | LINED
     for lv in LEVELS:
         m = meshes(rid, lv)[part]
         f = f_by_lv[lv]

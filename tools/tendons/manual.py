@@ -304,3 +304,26 @@ def semispinalis(p, n, src, pid, region):
 
 
 RULES['muscle.semispinalis'] = semispinalis
+
+
+EAR = json.load(open(os.path.join(ROOT, 'tools', 'ear_muscles', 'ends.json')))     # the lines the bodies of the ear's muscles start and end on
+
+
+def _ear(length, fringe=0.18):
+    """tendon within a length of the line where a muscle of tools/ear_muscles ends"""
+    def rule(p, n, src, pid, region):
+        d = []
+        for line in EAR[pid[:-2]][pid[-1]]['insertion']:
+            L = np.array(line) * [-1 if pid.endswith('_l') else 1, 1, 1]; q = _right(p); u = q.mean(0) - L.mean(0); u /= np.linalg.norm(u)
+            d.append(length * (1 + fringe * _fringe(q, u)) - _dist(p, L))
+        return _mark(np.max(d, axis=0))
+    return rule
+
+
+# superior auricular: "a thin, flattened tendon" into the auricle (Gray; Radiopaedia "Superior auricular muscle"). Posterior: three quarters end in
+# one tendon on the concha (Int J Anat Var 2022, 99 sides); no source gives a length for either, so both are drawn short. The anterior one has
+# no tendon in any source: flesh all the way. Tensor tympani: its slender tendon starts before the bend round the cochleariform process
+# (Gray, Kenhub, TMA); stapedius: a tendon from the tip of the pyramidal eminence to the stapes (Gray, Kenhub): both as long as the
+# slices of the ear show them (tools/ear_muscles/shape.py, TT_BELLY and ST_CUTS: where the belly has narrowed to the tendon)
+for _m, _l, _f in (('auricularis_superior', .0065, .03), ('auricularis_posterior', .0040, .12), ('tensor_tympani', .0048, 0), ('stapedius', .0018, 0)):
+    RULES['muscle.' + _m] = _ear(_l, _f)

@@ -159,6 +159,13 @@ ENDS = {
     'frontalis': {'origin': [GALEA]},
     'occipitalis': {'insertion': [GALEA]},
     'temporoparietalis': {'insertion': [GALEA]},
+    # (the temporal fascia, from which two of the auricular muscles arise too, is not drawn; the insertions of the two muscles of the ear bones
+    # stand in the ear bones' pack; the pyramidal eminence lies in the petrous part and is no place of its own in the app)
+    'auricularis_anterior': {'origin': [GALEA], 'insertion': ['ear.auricular_cartilage.helix']},
+    'auricularis_posterior': {'origin': ['temporal_bone.mastoid_process'], 'insertion': ['ear.auricular_cartilage.concha']},
+    'auricularis_superior': {'origin': [GALEA], 'insertion': ['ear.auricular_cartilage']},
+    'tensor_tympani': {'origin': ['sphenoid_bone.greater_wing']},
+    'stapedius': {'origin': ['temporal_bone.petrous_part']},
     'orbicularis_oculi': {'origin': ['frontal_bone', 'maxilla.frontal_process', 'lacrimal_bone.lacrimal_sac_fossa']},
     'mentalis': {'origin': ['mandible.body']},   # (the incisive fossa is no place of its own in the app)
     'buccinator': {'insertion': ['muscle.orbicularis_oris']},
@@ -359,7 +366,8 @@ NERVES = [
     ('nerve.facial', 'frontalis occipitalis temporoparietalis procerus nasalis depressor_septi_nasi levator_labii_superioris_alaeque_nasi levator_labii_superioris '
                      'zygomaticus_minor zygomaticus_major levator_anguli_oris risorius depressor_anguli_oris depressor_labii_inferioris mentalis orbicularis_oris stylohyoid'),
     (at('nerve.facial', detail=('nhánh thái dương và gò má', 'temporal and zygomatic branches')), 'orbicularis_oculi'),
-    (at('nerve.facial', detail=('nhánh thái dương', 'temporal branch')), 'corrugator_supercilii'),
+    (at('nerve.facial', detail=('nhánh thái dương', 'temporal branch')), 'corrugator_supercilii auricularis_anterior auricularis_superior'),
+    (at('nerve.facial', detail=('nhánh tai sau', 'posterior auricular nerve')), 'auricularis_posterior'),
     (at('nerve.facial', detail=('nhánh má', 'buccal branch')), 'buccinator'),
     (at('nerve.facial', detail=('nhánh cổ', 'cervical branch')), 'platysma'),
     (at('nerve.facial', detail=('bụng sau', 'posterior belly')), 'digastric'),

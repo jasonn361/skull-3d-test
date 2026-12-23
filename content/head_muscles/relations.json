@@ -850,6 +850,106 @@
    },
    "depth": "core",
    "fact": "f.muscle.geniohyoid.nerve"
+  },
+  {
+   "id": "r.muscle.auricularis_anterior.origin.muscle.epicranial_aponeurosis",
+   "type": "origin",
+   "a": "muscle.auricularis_anterior",
+   "b": "muscle.epicranial_aponeurosis",
+   "depth": "core",
+   "fact": "f.muscle.auricularis_anterior.origin"
+  },
+  {
+   "id": "r.muscle.auricularis_anterior.insertion.ear.auricular_cartilage.helix",
+   "type": "insertion",
+   "a": "muscle.auricularis_anterior",
+   "b": "ear.auricular_cartilage.helix",
+   "depth": "core",
+   "fact": "f.muscle.auricularis_anterior.insertion"
+  },
+  {
+   "id": "r.muscle.auricularis_anterior.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.auricularis_anterior",
+   "b": "nerve.facial",
+   "detail": {
+    "vi": "nhánh thái dương",
+    "en": "temporal branch"
+   },
+   "depth": "core",
+   "fact": "f.muscle.auricularis_anterior.nerve"
+  },
+  {
+   "id": "r.muscle.auricularis_superior.origin.muscle.epicranial_aponeurosis",
+   "type": "origin",
+   "a": "muscle.auricularis_superior",
+   "b": "muscle.epicranial_aponeurosis",
+   "depth": "core",
+   "fact": "f.muscle.auricularis_superior.origin"
+  },
+  {
+   "id": "r.muscle.auricularis_superior.insertion.ear.auricular_cartilage",
+   "type": "insertion",
+   "a": "muscle.auricularis_superior",
+   "b": "ear.auricular_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.auricularis_superior.insertion"
+  },
+  {
+   "id": "r.muscle.auricularis_superior.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.auricularis_superior",
+   "b": "nerve.facial",
+   "detail": {
+    "vi": "nhánh thái dương",
+    "en": "temporal branch"
+   },
+   "depth": "core",
+   "fact": "f.muscle.auricularis_superior.nerve"
+  },
+  {
+   "id": "r.muscle.auricularis_posterior.origin.temporal_bone.mastoid_process",
+   "type": "origin",
+   "a": "muscle.auricularis_posterior",
+   "b": "temporal_bone.mastoid_process",
+   "depth": "core",
+   "fact": "f.muscle.auricularis_posterior.origin"
+  },
+  {
+   "id": "r.muscle.auricularis_posterior.insertion.ear.auricular_cartilage.concha",
+   "type": "insertion",
+   "a": "muscle.auricularis_posterior",
+   "b": "ear.auricular_cartilage.concha",
+   "depth": "core",
+   "fact": "f.muscle.auricularis_posterior.insertion"
+  },
+  {
+   "id": "r.muscle.auricularis_posterior.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.auricularis_posterior",
+   "b": "nerve.facial",
+   "detail": {
+    "vi": "nhánh tai sau",
+    "en": "posterior auricular nerve"
+   },
+   "depth": "core",
+   "fact": "f.muscle.auricularis_posterior.nerve"
+  },
+  {
+   "id": "r.muscle.tensor_tympani.origin.sphenoid_bone.greater_wing",
+   "type": "origin",
+   "a": "muscle.tensor_tympani",
+   "b": "sphenoid_bone.greater_wing",
+   "depth": "core",
+   "fact": "f.muscle.tensor_tympani.origin"
+  },
+  {
+   "id": "r.muscle.stapedius.origin.temporal_bone.petrous_part",
+   "type": "origin",
+   "a": "muscle.stapedius",
+   "b": "temporal_bone.petrous_part",
+   "depth": "core",
+   "fact": "f.muscle.stapedius.origin"
   }
  ],
  "notes": []

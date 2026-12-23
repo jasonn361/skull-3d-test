@@ -41,6 +41,8 @@ CRUMB = 0.02      # a piece of belly smaller than this share of the largest one 
 SIDE = 0.008      # half of how far apart the two faces of a thin sheet count
 FACE = 0.003      # the same when a place of another level of detail is looked for
 SAME = 0.5        # how much the way along the border counts when the nearest point of it is looked for
+# borders that manual.py draws as a smooth line on a narrow sheet: its two turns round the sheet's edges would count as teeth
+SMOOTH = {'muscle.auricularis_superior'}
 
 
 def unit(a):
@@ -331,7 +333,7 @@ def main():
         now = {pid: s for pid, s in was.items() if pid in levels['full'] and s == stamp(levels['full'][pid])}
         ragged = []
         for pid in levels['full']:
-            got = None if pid in now else even({level: P[pid] for level, P in levels.items() if pid in P})
+            got = None if pid in now or pid[:-2] in SMOOTH else even({level: P[pid] for level, P in levels.items() if pid in P})
             if got:
                 ragged.append(f'{pid[7:]} {got[0] * 1000:.0f} > {got[1] * 1000:.0f} mm')
                 now[pid] = stamp(levels['full'][pid])

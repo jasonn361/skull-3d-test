@@ -982,6 +982,16 @@
    "muscle.epicranial_aponeurosis"
   ]
  },
+ "muscle.auricularis_anterior": {
+  "origin": [
+   "muscle.epicranial_aponeurosis"
+  ]
+ },
+ "muscle.auricularis_superior": {
+  "origin": [
+   "muscle.epicranial_aponeurosis"
+  ]
+ },
  "muscle.risorius": {
   "origin": [
    "muscle.masseter"
