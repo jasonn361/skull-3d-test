@@ -321,6 +321,7 @@ const LABEL_FACING = 0.3;     // a piece of a region that faces the eye less tha
 const LABEL_AREA = 150;       // sheet units squared: an area landmark that shows less than this is not asked for
 const LABEL_ZONE = 450;       // the same for a zone (a pale wash, so it must show more to be seen)
 const LABEL_LENGTH = 24;      // sheet units: the same for a drawn line
+const LABEL_BAND = 0.001;     // m: a landmark drawn as a band is a line to point at from this half width on
 const LABEL_SAMPLES = 360;    // the most pieces of one region looked at
 function labelSamples( app, id, c ) {
   // c.meshOf (a group's label page, label_group.js): each landmark on its own part's mesh
@@ -330,11 +331,16 @@ function labelSamples( app, id, c ) {
   const blocked = ( p ) => { try { return !! lm.pins._blocked( c.eye, p, c.meshes ); } catch ( e ) { return false; } };
   const px = ( q ) => [ q.u * c.w, q.v * c.h ];
   mesh.updateWorldMatrix( true, false );
-  // a drawn line (the temporal and nuchal lines): points along it, lifted off the bone already
-  const line = curves && curves.byId && curves.byId.get( id );
-  if ( line && line.curve ) {
+  const line = curves && curves.byId && curves.byId.get( id ), rec = regions && regions.byId && regions.byId.get( id );
+  const cut = rec && typeof regions._cut === 'function' ? regions._cut( rec, level, mesh.geometry ) : null;
+  // a drawn line: points along it (of the temporal and nuchal lines lifted off the bone already; of a band along an edge
+  // or a groove lifted here; a tooth's ridges are finer than LABEL_BAND, no line can point at them)
+  const band = cut && cut.line && cut.line.w >= LABEL_BAND && cut.line.ways[ 0 ].length > 1;
+  const ways = line && line.curve ? line.curve[ level ] || line.curve.full || []
+    : band ? cut.line.ways.map( ( way ) => way.map( ( q ) => q.at.clone().addScaledVector( q.n, LABEL_LIFT ).toArray() ) ) : null;
+  if ( ways ) {
     let best = null;
-    for ( const way of line.curve[ level ] || line.curve.full || [] ) {
+    for ( const way of ways ) {
       let run = [], len = 0;
       const end = () => { if ( run.length && ( ! best || len > best.len ) ) best = { run, len }; run = []; len = 0; };
       for ( let i = 0; i < way.length; i ++ ) {
@@ -354,9 +360,7 @@ function labelSamples( app, id, c ) {
     return { kind: 'line', u: mid.u, v: mid.v, len: best.len };
   }
   // a region: the pieces (triangles) of its patch that face the eye, lie in the picture and are not behind a bone
-  const rec = regions && regions.byId && regions.byId.get( id );
   if ( ! rec ) return null;
-  const cut = typeof regions._cut === 'function' ? regions._cut( rec, level, mesh.geometry ) : null;
   const list = regions.byPart && regions.byPart.get( rec.part ) || [];
   const out = { kind: 'region', point: ( lm.byId && lm.byId.get( id ) && lm.byId.get( id ).kind ) === 'point', zone: !! rec.zone, order: list.indexOf( rec ), cut, samples: [] };
   const nm = new THREE.Matrix3().getNormalMatrix( mesh.matrixWorld );

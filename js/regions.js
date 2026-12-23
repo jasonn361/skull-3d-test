@@ -61,10 +61,14 @@ void main() {
   float px = - vG / w;                       // device pixels inside the region's edge
   float alpha = clamp( px + 0.5, 0.0, 1.0 );
   if ( alpha <= 0.0 ) discard;
-  if ( vMark.y > 3.5 ) discard;              // a typical area: drawn soft by its own patch, this region only takes taps
   bool sel = abs( vMark.x - uSel ) < 0.5;
-  vec3 c = vTint;
   float kind = vMark.y;                      // 1: an extra landmark, 2: a zone under the others
+  if ( kind > 7.5 ) {                        // 8: a zone that others lie on, all of it: drawn while it is picked; 16: what they
+    if ( kind > 15.5 ? sel : ! sel ) discard;       // leave of it: drawn at any other time
+    kind = mod( kind, 8.0 );
+  }
+  if ( kind > 3.5 ) discard;                 // a typical area: drawn soft by its own patch, this region only takes taps
+  vec3 c = vTint;
   bool zone = kind > 1.5;
   if ( zone ) kind -= 2.0;
   if ( kind > 0.5 ) {                        // an extra (not core) landmark: pale stripes
@@ -215,6 +219,43 @@ export function ribbonOf( packed ) {
   return { P: Float32Array.from( P ), N: Float32Array.from( N ), G: Float32Array.from( G ), count: G.length };
 }
 
+// The places a drawn landmark is made of, for a tap and for a label's line: those of each line (of a dot its middle), each
+// with the way the bone faces there; w: half its width (m).
+function placesOf( packed ) {
+  const ways = ( packed.l || packed.d ).map( ( flat ) => {
+    const way = [];
+    for ( let i = 0; i + 5 < flat.length && ( packed.l || ! i ); i += 6 ) way.push( { at: new THREE.Vector3().fromArray( flat, i ), n: new THREE.Vector3().fromArray( flat, i + 3 ) } );
+    return way;
+  } );
+  return { ways, w: ( packed.w || 0.3 ) / 1000 };
+}
+
+// How deep a place on a bone's triangle lies inside a landmark's paint: below 0 on the paint, null where there is none.
+// A drawn landmark (a line, a dot) has no triangles of the bone: a place near its line is on it, a finger may miss it by a
+// little (TAP_ROOM), and the other side of a thin bone is not meant.
+const TAP_ROOM = 1.4;
+const tapSpan = new THREE.Line3(), tapNear = new THREE.Vector3(), tapFace = new THREE.Triangle(), tapN = new THREE.Vector3(), tapBary = new THREE.Vector3();
+export function paintValue( cut, geometry, face, place ) {
+  const position = geometry.getAttribute( 'position' ), index = geometry.index, n = cut.at.get( face );
+  if ( ! cut.line && n === undefined ) return null;
+  const corner = ( c ) => cut.line ? ( index ? index.getX( face * 3 + c ) : face * 3 + c ) : cut.corners[ n * 3 + c ];
+  tapFace.setFromAttributeAndIndices( position, corner( 0 ), corner( 1 ), corner( 2 ) );
+  if ( ! cut.line ) {
+    if ( ! tapFace.getBarycoord( place, tapBary ) ) return null;
+    return tapBary.x * cut.g[ n * 3 ] + tapBary.y * cut.g[ n * 3 + 1 ] + tapBary.z * cut.g[ n * 3 + 2 ];
+  }
+  tapFace.getNormal( tapN );
+  let least = Infinity;
+  for ( const way of cut.line.ways ) {
+    for ( let i = 0; i < way.length; i ++ ) {
+      if ( way[ i ].n.dot( tapN ) < - 0.3 ) continue;
+      tapSpan.set( way[ Math.max( i - 1, 0 ) ].at, way[ i ].at ).closestPointToPoint( place, true, tapNear );
+      least = Math.min( least, tapNear.distanceTo( place ) );
+    }
+  }
+  return least < Infinity ? least / ( cut.line.w * TAP_ROOM ) - 1 : null;
+}
+
 // How deep the middle of a landmark's paint lies inside its edge, in the value the edge is cut from (half the width of a
 // line): the middle one of what its triangles reach.
 export function depthOf( cut ) {
@@ -223,6 +264,36 @@ export function depthOf( cut ) {
   for ( let i = 0; i + 2 < g.length; i += 3 ) { const d = - Math.min( g[ i ], g[ i + 1 ], g[ i + 2 ] ); if ( d > 0 ) deep.push( d ); }
   deep.sort( ( a, b ) => a - b );
   return cut.deep = deep.length ? deep[ deep.length >> 1 ] : 1;
+}
+
+// Two washes on the same ground would mix to a colour that is neither's, so the one below gives way: the wash of a shaft is
+// drawn only where the washes of its surfaces leave it bare. In every triangle the edge of a landmark is a straight line, so
+// what is left there is what stays of the triangle when it is cut along all of them. Its corners by threes: a triangle of the
+// landmark's (its place in cut.tris) and the shares of that triangle's corners.
+export function scrapsOf( cut, others ) {
+  const out = [], corners = [ 0, 1, 2 ];
+  cut.tris.forEach( ( t, i ) => {
+    const edges = [];
+    for ( const over of others ) {
+      const j = over.at.get( t );
+      if ( j === undefined ) continue;
+      const edge = corners.map( ( k ) => over.g[ j * 3 + k ] );
+      if ( edge.every( ( g ) => g <= 0 ) ) return;   // (all of it covered by this one)
+      edges.push( edge );
+    }
+    let left = [ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ] ];
+    for ( const edge of edges ) {
+      const at = left.map( ( q ) => q[ 0 ] * edge[ 0 ] + q[ 1 ] * edge[ 1 ] + q[ 2 ] * edge[ 2 ] - 1e-6 ), old = left;   // (two edges that are one leave nothing)
+      left = old.flatMap( ( q, n ) => {
+        const m = ( n + 1 ) % old.length, a = at[ n ], b = at[ m ];
+        const cross = ( a > 0 ) === ( b > 0 ) ? [] : [ q.map( ( x, k ) => x + ( old[ m ][ k ] - x ) * a / ( a - b ) ) ];
+        return a > 0 ? [ q, ...cross ] : cross;
+      } );
+      if ( left.length < 3 ) return;
+    }
+    for ( let n = 2; n < left.length; n ++ ) out.push( ...[ left[ 0 ], left[ n - 1 ], left[ n ] ].map( ( shares ) => ( { i, shares } ) ) );
+  } );
+  return out;
 }
 
 export function decodeBytes( text ) {
@@ -256,6 +327,7 @@ export class LandmarkRegions {
       if ( ! mark || ! viewer.parts.has( entry.part ) ) continue;
       const record = {
         id: entry.id, part: entry.part, extra: entry.depth !== 'core', zone: mark.k <= 0, mark, z: mark.z, size: mark.mm2 || 0,
+        under: !! mark.under,   // nothing of it shows until it is picked: its smaller parts lie over it
         colour: this.palette[ mark.c % this.palette.length ],
         // a typical area with a patch for every level: drawn soft (its stored region only takes taps)
         soft: entry.typical === true && [ 'full', 'medium', 'low' ].every( ( level ) => this.patches[ entry.id ]?.[ level ]?.v?.length >= 3 ),
@@ -431,7 +503,7 @@ export class LandmarkRegions {
   _cutNow( record, level, geometry ) {
     const packed = record.mark[ level ];
     if ( ! packed ) return null;
-    if ( packed.l || packed.d ) return { tris: new Int32Array( 0 ), corners: new Int32Array( 0 ), g: new Float32Array( 0 ), at: new Map(), ribbon: ribbonOf( packed ) };
+    if ( packed.l || packed.d ) return { tris: new Int32Array( 0 ), corners: new Int32Array( 0 ), g: new Float32Array( 0 ), at: new Map(), ribbon: ribbonOf( packed ), line: placesOf( packed ) };
     // a canal inside the bone (tube: its true course, x y z per point; r: radius mm): drawn as a tube seen through the bone
     if ( packed.tube && ! packed.t ) return { tris: new Int32Array( 0 ), corners: new Int32Array( 0 ), g: new Float32Array( 0 ), at: new Map(), tube: packed };
     const index = geometry.index;
@@ -472,7 +544,7 @@ export class LandmarkRegions {
     const normal = geometry.getAttribute( 'normal' ), atRest = restOf( geometry );
     const want = new Set( ids );
     const shown = this.byPart.get( part ).filter( ( record ) => want.has( record.id ) );
-    const cuts = new Map();
+    const cuts = new Map(), scraps = new Map();
     let total = 0;
     for ( const record of shown ) {
       const cut = this._cut( record, viewer.level, geometry );
@@ -481,6 +553,16 @@ export class LandmarkRegions {
       total += cut.ribbon ? cut.ribbon.count : cut.corners.length;
     }
     if ( ! cuts.size ) return;
+    // the washes that others lie on give way to them (what is left is kept for the next time)
+    const washes = shown.filter( ( record ) => record.zone && cuts.get( record.id )?.tris.length );
+    washes.forEach( ( record, i ) => {
+      const cut = cuts.get( record.id ), over = washes.slice( i + 1 ).filter( ( { id } ) => cuts.get( id ).tris.some( ( t ) => cut.at.has( t ) ) );
+      if ( ! over.length ) return;
+      const by = over.map( ( { id } ) => id ).join();
+      if ( cut.scraps?.by !== by ) cut.scraps = { by, list: scrapsOf( cut, over.map( ( { id } ) => cuts.get( id ) ) ) };
+      scraps.set( record.id, cut.scraps.list );
+      total += cut.scraps.list.length;
+    } );
     const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
     const G = new Float32Array( total ), M = new Float32Array( total * 2 ), D = new Float32Array( total );
     // (person 2026-12-19: "all landmarks should move with the animation") each overlay point keeps the bone's point it
@@ -510,7 +592,19 @@ export class LandmarkRegions {
         if ( normal ) { N[ o * 3 ] = normal.getX( v ); N[ o * 3 + 1 ] = normal.getY( v ); N[ o * 3 + 2 ] = normal.getZ( v ); }
         C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
         G[ o ] = cut.g[ i ];
-        M[ o * 2 ] = n; M[ o * 2 + 1 ] = ( record.extra ? 1 : 0 ) + ( record.zone ? 2 : 0 ) + ( record.soft ? 4 : 0 );
+        M[ o * 2 ] = n; M[ o * 2 + 1 ] = ( record.extra ? 1 : 0 ) + ( record.zone ? 2 : 0 ) + ( record.soft ? 4 : 0 ) + ( scraps.has( record.id ) ? 8 : 0 );
+      }
+      D.fill( depthOf( cut ), o, o + ( scraps.get( record.id )?.length || 0 ) );
+      for ( const { i, shares } of scraps.get( record.id ) || [] ) {
+        for ( let c = 0; c < 3; c ++ ) {
+          const v = cut.corners[ i * 3 + c ];
+          G[ o ] += shares[ c ] * cut.g[ i * 3 + c ];
+          if ( shares[ c ] >= Math.max( ...shares ) ) SRC[ o ] = v;
+          P[ o * 3 ] += shares[ c ] * position.getX( v ); P[ o * 3 + 1 ] += shares[ c ] * position.getY( v ); P[ o * 3 + 2 ] += shares[ c ] * position.getZ( v );
+          if ( normal ) { N[ o * 3 ] += shares[ c ] * normal.getX( v ); N[ o * 3 + 1 ] += shares[ c ] * normal.getY( v ); N[ o * 3 + 2 ] += shares[ c ] * normal.getZ( v ); }
+        }
+        C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
+        M[ o * 2 ] = n; M[ o * 2 + 1 ] = ( record.extra ? 1 : 0 ) + 2 + 16; o ++;
       }
       n ++;
     }
@@ -581,7 +675,7 @@ export class LandmarkRegions {
       }
       }
     }
-    this.overlay = { mesh: paint, part, level: viewer.level, shown: shown.filter( ( record ) => cuts.has( record.id ) ), index, starts, cuts, soft };
+    this.overlay = { mesh: paint, part, level: viewer.level, shown: shown.filter( ( record ) => cuts.has( record.id ) ), index, starts, cuts, scraps, soft };
     this.builds ++;
     this._showOverlay();
     this._buildLabels();
@@ -739,7 +833,7 @@ export class LandmarkRegions {
     const selected = this.display.selected;
     const order = this.labels.slice().sort( ( a, b ) =>
       Number( b.record.id === selected ) - Number( a.record.id === selected )
-      || Number( a.record.extra ) - Number( b.record.extra ) || b.record.size - a.record.size );
+      || Number( a.record.extra ) - Number( b.record.extra ) || Number( a.record.under ) - Number( b.record.under ) || b.record.size - a.record.size );
     const taken = [];
     // the round arrows of "Spread apart" (rails.js): a name goes to a side clear of them when one is free
     const arrows = viewer.labelAvoid ? viewer.labelAvoid() : [];
@@ -858,20 +952,12 @@ export class LandmarkRegions {
   regionOnFace( face, local ) {
     const o = this.overlay;
     if ( ! o ) return null;
-    const position = o.mesh.parent.geometry.getAttribute( 'position' );
-    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), bary = new THREE.Vector3();
     for ( let i = o.shown.length - 1; i >= 0; i-- ) {
-      const cut = o.cuts.get( o.shown[ i ].id );
-      const n = cut.at.get( face );
-      if ( n === undefined ) continue;
-      a.fromBufferAttribute( position, cut.corners[ n * 3 ] );
-      b.fromBufferAttribute( position, cut.corners[ n * 3 + 1 ] );
-      c.fromBufferAttribute( position, cut.corners[ n * 3 + 2 ] );
-      THREE.Triangle.getBarycoord( local, a, b, c, bary );
-      const g = bary.x * cut.g[ n * 3 ] + bary.y * cut.g[ n * 3 + 1 ] + bary.z * cut.g[ n * 3 + 2 ];
+      const g = paintValue( o.cuts.get( o.shown[ i ].id ), o.mesh.parent.geometry, face, local );
+      if ( g === null || g >= 0 ) continue;
       // a typical area takes a tap only inside the area that is drawn (its stored region can be larger)
-      if ( g < 0 && o.shown[ i ].soft && ! this._inSoft( o.shown[ i ], o.level, local ) ) continue;
-      if ( g < 0 ) return o.shown[ i ].id;
+      if ( o.shown[ i ].soft && ! this._inSoft( o.shown[ i ], o.level, local ) ) continue;
+      return o.shown[ i ].id;
     }
     return null;
   }

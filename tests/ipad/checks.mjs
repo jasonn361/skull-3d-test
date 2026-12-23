@@ -1186,6 +1186,14 @@ export const CHECKS = [
                 const mid = new Place(); for ( const i of [ 0, 1, 2 ] ) mid.addScaledVector( new Place().fromBufferAttribute( at, cut.corners[ n * 3 + i ] ), 1 / 3 );
                 const far = Math.min( ...pins.map( ( x ) => x.distanceTo( mid ) ) ); if ( ! best || far > best.far ) best = { far, mid, face: cut.tris[ n ] };
               }
+              if ( cut?.line ) {   // (a thin line or a dot: its place farthest from the pins, on the triangle of the bone under it)
+                for ( const { at: mid, n } of cut.line.ways.flat() ) { const far = Math.min( ...pins.map( ( x ) => x.distanceTo( mid ) ) ); if ( ! best || far > best.far ) best = { far, mid, n }; }
+                const ix = mesh.geometry.index, c = [ 0, 1, 2 ].map( () => new Place() ), mid = new Place();
+                for ( let k = 0, near = Infinity; best && k < ( ix || at ).count / 3; k ++ ) {
+                  c.forEach( ( q, i ) => q.fromBufferAttribute( at, ix ? ix.getX( k * 3 + i ) : k * 3 + i ) ); mid.copy( c[ 0 ] ).add( c[ 1 ] ).add( c[ 2 ] ).divideScalar( 3 );
+                  const far = mid.distanceTo( best.mid ); if ( far < near && c[ 1 ].sub( c[ 0 ] ).cross( c[ 2 ].sub( c[ 0 ] ) ).normalize().dot( best.n ) > 0.3 ) { near = far; best.face = k; }
+                }
+              }
               if ( ! best ) continue;
               areas ++;
               const area = f.model.areaHit( q.item, e.part, mesh, best.face, best.mid );

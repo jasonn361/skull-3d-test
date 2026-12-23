@@ -215,7 +215,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       let name = String( ( reg.nameOf && reg.nameOf( id ) ) || '' ).trim();
       if ( ! name ) continue;
       name = name.charAt( 0 ).toLocaleUpperCase() + name.slice( 1 );
-      seen.push( { x, y, name, colour: rec.colour || '#2f6fdf', core: ! rec.extra, size: rec.size || 0 } );
+      seen.push( { x, y, name, colour: rec.colour || '#2f6fdf', core: ! rec.extra, under: !! rec.under, size: rec.size || 0 } );
     }
     if ( ! seen.length ) return;
     // the part's box on the screen: the names stand just beside it (not at the far edges of a wide frame)
@@ -249,9 +249,9 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       return best;
     };
     const lineH = Math.round( fs * 1.2 );
-    // as many names as the frame's height has room for in its two columns: the core ones and the
-    // larger ones first
-    seen.sort( ( a, b ) => Number( b.core ) - Number( a.core ) || b.size - a.size );
+    // as many names as the frame's height has room for in its two columns: the core ones, those of
+    // what shows and the larger ones first
+    seen.sort( ( a, b ) => Number( b.core ) - Number( a.core ) || Number( a.under ) - Number( b.under ) || b.size - a.size );
     const mid = br > bl ? ( bl + br ) / 2 : W / 2, cols = { l: [], r: [] }, used = { l: 0, r: 0 };
     const near = Math.round( 18 * k );
     for ( const q of seen ) {
