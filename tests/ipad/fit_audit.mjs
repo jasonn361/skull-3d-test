@@ -14,6 +14,8 @@
 //   popup-hidden  an open menu's text cannot be seen at all
 //   label-under   a name on the model is partly under a panel or a button
 //   box-overlap   two painted siblings (rows, chips, sections, highlights) overlap
+//   stage-over    two things that stand side by side on the stage (card, slider, views, message ...) lie on each other, also
+//                 where no word is covered
 //   box-spill     a painted box sticks out of the painted box it sits in
 //   uneven        a chosen item's highlight is not centred in its track (top and bottom gaps differ; for the first and the
 //                 last item of a switch also the gap to that end)
@@ -97,6 +99,7 @@ export function fitAudit( opt ) {
   const walker = document.createTreeWalker( document.body, NodeFilter.SHOW_TEXT );
   const range = document.createRange();
   const lines = []; // { el, l, t, r, b (the whole line), v: visible part, text }
+  const LABELLED = CONTROLS + ', h1, h2, h3, h4, legend, th, dt', partly = new Set(); // controls with a line scrolled out of sight
   let texts = 0, hidden = 0;
   for ( let n; ( n = walker.nextNode() ); ) {
     const text = n.textContent.replace( /\s+/g, ' ' ).trim();
@@ -127,6 +130,7 @@ export function fitAudit( opt ) {
       const v = { l: Math.max( row.l, c.l ), t: Math.max( it, c.t ), r: Math.min( row.r, c.r ), b: Math.min( ib, c.b ) };
       if ( v.r - v.l <= 0.5 || v.b - v.t <= 0.5 ) { // not on the screen at all
         hidden ++;
+        { const C = el.closest( LABELLED ); if ( C ) partly.add( C ); }
         const rect = { left: row.l, top: row.t, right: row.r, bottom: row.b };
         // lost at a side: level with the screen, but past the side of a box that is no sideways row
         if ( Math.min( ib, c.b ) - Math.max( it, c.t ) > 0.5 ) {
@@ -289,6 +293,22 @@ export function fitAudit( opt ) {
     if ( v.r - v.l < 3 || v.b - v.t < 3 ) continue;
     boxes.push( { e, r, v } );
   }
+  // does one box show on the other? Not where a page lies over both or between them: a phone's list over the whole stage, the
+  // Study page over the card. (What takes no taps cannot be asked for: it counts as seen.)
+  const meets = ( a, b, l, t, r, u ) => {
+    if ( cs( a ).pointerEvents === 'none' || cs( b ).pointerEvents === 'none' ) return true;
+    let page = false;
+    for ( const [ i, j ] of [ [ 0.5, 0.5 ], [ 0.1, 0.1 ], [ 0.9, 0.1 ], [ 0.1, 0.9 ], [ 0.9, 0.9 ] ] ) {
+      let first = null;
+      for ( const e of document.elementsFromPoint( l + ( r - l ) * i, t + ( u - t ) * j ) ) {
+        const own = a.contains( e ) ? a : b.contains( e ) ? b : null;
+        if ( own ) { if ( first && own !== first ) return true; first = own; }
+        else if ( e.contains( a ) || e.contains( b ) ) break;
+        else if ( opaque( e ) ) { page = true; break; }
+      }
+    }
+    return ! page;
+  };
   const byParent = new Map();
   for ( const b of boxes ) { const p = b.e.parentElement; if ( ! byParent.has( p ) ) byParent.set( p, [] ); byParent.get( p ).push( b ); }
   const label = ( e ) => ( e.innerText || e.getAttribute( 'aria-label' ) || '' ).replace( /\s+/g, ' ' ).trim();
@@ -301,8 +321,15 @@ export function fitAudit( opt ) {
       if ( cs( A.e ).position === 'sticky' || cs( B.e ).position === 'sticky' ) continue; // a body scrolled under its own fixed head
       const inside = ( a, b ) => a.l >= b.l - 1 && a.r <= b.r + 1 && a.t >= b.t - 1 && a.b <= b.b + 1;
       if ( inside( A.v, B.v ) || inside( B.v, A.v ) ) continue; // a whole page or layer over another: not a collision
+      if ( ! meets( A.e, B.e, Math.max( A.v.l, B.v.l ), Math.max( A.v.t, B.v.t ), Math.min( A.v.r, B.v.r ), Math.min( A.v.b, B.v.b ) ) ) continue;
       add( 'box-overlap', A.e, label( A.e ), A.r, { with: keyOf( B.e ), text2: label( B.e ).slice( 0, 40 ), px: rnd( Math.min( w, h ) ), box2: boxOf( B.r ) } );
     }
+  }
+  // what stands on the stage side by side
+  const stage = [ '#card', '#spread-amount', '#views .views-six', '#views .reset', '#update-banner', '#btn-putback', '#parts-tab', '#stage-search' ].map( ( q ) => document.querySelector( q ) ).filter( ( e ) => e && shown( e ) );
+  for ( let i = 0; i < stage.length; i ++ ) for ( let j = i + 1; j < stage.length; j ++ ) {
+    const a = R( stage[ i ] ), b = R( stage[ j ] ), l = Math.max( a.left, b.left ), r = Math.min( a.right, b.right ), t = Math.max( a.top, b.top ), u = Math.min( a.bottom, b.bottom );
+    if ( r - l > 1 && u - t > 1 && meets( stage[ i ], stage[ j ], l, t, r, u ) ) add( 'stage-over', stage[ i ], label( stage[ i ] ), a, { with: keyOf( stage[ j ] ), px: rnd( Math.min( r - l, u - t ) ), box2: boxOf( b ) } );
   }
   for ( const b of boxes ) {
     if ( b.e.closest( POPUPS ) === b.e ) continue;
@@ -410,7 +437,8 @@ export function fitAudit( opt ) {
   // ---- 5. the lines of every control's label (Vietnamese is compared with English outside)
   const count = {};
   const byCtl = new Map();
-  for ( const L of lines ) { const C = L.el.closest( CONTROLS + ', h1, h2, h3, h4, legend, th, dt' ); if ( ! C ) continue; if ( ! byCtl.has( C ) ) byCtl.set( C, [] ); byCtl.get( C ).push( L ); }
+  // (one that is scrolled partly out of its list is left out: how many of its lines show says nothing about its words)
+  for ( const L of lines ) { const C = L.el.closest( LABELLED ); if ( ! C || partly.has( C ) ) continue; if ( ! byCtl.has( C ) ) byCtl.set( C, [] ); byCtl.get( C ).push( L ); }
   for ( const [ C, ls ] of byCtl ) {
     ls.sort( ( a, b ) => a.t - b.t );
     let rows = 0, bottom = - 1e9;

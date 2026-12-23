@@ -419,12 +419,7 @@ export const LAYOUT_CHECKS = [
           await p.evaluate( () => { const v = window.skullApp?.viewer; if ( v?.renderNow && document.documentElement.dataset.page !== 'home' ) try { v.renderNow(); } catch ( e ) { /* no 3D */ } } );
           const a = await p.evaluate( fitAudit ); counts[ name ] = a.count;
           for ( const i of a.issues ) if ( i.kind !== 'hscroll' && ! ( i.kind === 'ellipsis' && /np-bar|np-place/.test( i.key ) ) ) found.push( name + ': ' + i.kind + ' "' + i.text + '" ' + i.key + ( i.with ? ' ~ ' + i.with : '' ) + ( i.px ? ' (' + i.px + ' px)' : '' ) );
-          if ( a.pageWide ) found.push( name + ': the page is ' + a.pageWide + ' px wide' );
-          // (what stands on the stage side by side: none of it may lie on another, also where no word is covered)
-          for ( const x of await p.evaluate( () => { if ( document.documentElement.dataset.page === 'home' ) return []; const B = [], out = [];
-            for ( const s of [ '#card', '#spread-amount', '#views .views-six', '#views .reset', '#update-banner', '#btn-putback', '#parts-tab', '#stage-search' ] ) { const e = document.querySelector( s ); if ( ! e || ! e.getClientRects().length || getComputedStyle( e ).visibility === 'hidden' ) continue; const r = e.getBoundingClientRect(); if ( r.width ) B.push( [ s, r ] ); }
-            for ( let i = 0; i < B.length; i ++ ) for ( let k = i + 1; k < B.length; k ++ ) { const [ m, a ] = B[ i ], [ n, b ] = B[ k ]; if ( Math.min( a.right, b.right ) - Math.max( a.left, b.left ) > 1 && Math.min( a.bottom, b.bottom ) - Math.max( a.top, b.top ) > 1 ) out.push( m + ' lies on ' + n ); }
-            return out; } ) ) found.push( name + ': ' + x ); };
+          if ( a.pageWide ) found.push( name + ': the page is ' + a.pageWide + ' px wide' ); };
         const { ctx: c0, page: h } = await t.open( '?lang=' + lang, setup, size ); await scan( h, 'home' ); await c0.close();
         const { ctx, page: p } = await t.open( '?section=upper_limb&select=clavicle_r&lang=' + lang, setup, size );
         const go = async ( name, fn ) => { try { await fn(); await scan( p, name ); } catch ( e ) { found.push( name + ': could not get there (' + String( e.message ).split( '\n' )[ 0 ].slice( 0, 120 ) + ')' ); } };
