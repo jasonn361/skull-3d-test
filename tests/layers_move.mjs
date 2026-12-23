@@ -18,7 +18,7 @@ let bad = 0, n = 0, seen = 0;
 for (const id of ids) {
   const r = await p.evaluate(carriedCheck, [id, at]);
   if (r.norow) continue; n++; seen += r.points;
-  if (r.left) { bad++; console.log(JSON.stringify(r)); }
+  if (r.left || r.lost) { bad++; console.log(JSON.stringify(r)); }
 }
 await b.close();
 if (errs.length) console.log('page errors:', errs.slice(0, 3));
