@@ -9,14 +9,14 @@ landmark gets its place and an empty area here; one that is there already keeps 
     /tmp/bvenv/bin/python tools/shaft_landmarks/build.py
 then tools/landmark_levels/shapes.py for the three bones, levels.py, order.py and choices.py, tools/relations/muscles.py and
 the other steps of tools/relations/README.md, tools/latin_names (match.py, build.py), tools/right_answers/check.mjs."""
-import json, os, sys
+import os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'landmark_levels'))
 import limbs  # noqa: E402
 from order import ground  # noqa: E402
-from solid import B, P  # noqa: E402
+from solid import B, P, rewrite  # noqa: E402
 
 VTT = 'vtt-bai-giang-giai-phau-2026'
 ELSEVIER = 'https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/'
@@ -102,14 +102,6 @@ LINE = {'fibula.body': (['f.fibula.body.soleus', 'f.fibula.body.flexor_hallucis_
                         'Mặt sau là nguyên ủy của cơ dép (ở phần trên), cơ chày sau và cơ gấp ngón chân cái dài.', 'The back gives origin to soleus (upper part), tibialis posterior and flexor hallucis longus.')}
 
 
-def write(d, p):
-    """Lists and dictionaries of a shared file in the layout it has: one line or indented, its separators, its last newline."""
-    old = open(os.path.join(B.ROOT, p), encoding='utf-8').read()
-    how = {'indent': len(old.split('\n', 2)[1]) - len(old.split('\n', 2)[1].lstrip())} if old.count('\n') > 1 else {'separators': (',', ':')} if ' ' not in old[:14] else {}
-    with open(os.path.join(B.ROOT, p), 'w', encoding='utf-8') as f:
-        f.write(json.dumps(d, ensure_ascii=False, **how) + ('\n' if old.endswith('\n') else ''))
-
-
 def put(rows, new, after=None):
     """The rows with these in the place of those of the same id; those that are new stand after a given one, or at the end."""
     at = {r['id']: i for i, r in enumerate(rows)}; fresh = [r for r in new if r['id'] not in at]
@@ -191,9 +183,9 @@ def content(rid):
                 bone = cards[cards[face]['part']]['names']; n = cards[face]['names']; q['accept'].insert(q['accept'].index(cards[face]['part'] + '.body') + 1, face)
                 q.setdefault('accept_names', {})[face] = named(face); q['accept_text'] += [f'{n["vi"]} {bone["vi"]}', f'{n["en"]} of the {bone["en"]}', f'{n["en"]} of {bone["en"]}']
     for x, d in (('facts', F), ('cards', C), ('questions', Q), ('relations', R)):
-        write(d, f'{home}/{x}.json')
+        rewrite(d, f'{home}/{x}.json')
     for x, d in (('index', I), ('alt_names', A), ('sources', S)):
-        write(d, f'content/{x}.json')
+        rewrite(d, f'content/{x}.json')
     return len(mine)
 
 
@@ -222,7 +214,7 @@ def main():
     for rid in dict.fromkeys(b[0] for b in BONES.values()):
         page = P.Page(rid); fresh = [k for bone, b in BONES.items() if b[0] == rid for k in places(page, bone)]
         if fresh:
-            page.write({k: (page.by[k], page.marks[k]) for k in fresh}); p = f'{page.home}/manifest.json'; m = B.read(p); m['landmarks']['count'] = len(page.L['landmarks']); write(m, p)
+            page.write({k: (page.by[k], page.marks[k]) for k in fresh}); p = f'{page.home}/manifest.json'; m = B.read(p); m['landmarks']['count'] = len(page.L['landmarks']); rewrite(m, p)
         print(f'{rid}: {content(rid)} landmarks, {len(fresh)} of them new on the model')
 
 

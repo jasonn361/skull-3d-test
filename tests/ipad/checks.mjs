@@ -9,6 +9,7 @@ import { noteHand, over } from './notes_hand.mjs';
 import { everyPlay, tendonsSeen } from './play_fn.mjs';
 import { rectusOpen } from './rectus_fn.mjs';
 import { blueEdge } from './edge_fn.mjs';
+import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1159,6 +1160,19 @@ export const CHECKS = [
       t.ok( finished, 'the review runs to its end and returns to the dashboard (' + steps + ' taps; ' + [ ...kinds ].join( ', ' ) + ')' );
       t.ok( ! await L.visible( p, 'button:text-matches("Remembered|Not yet|Đã nhớ|Chưa nhớ", "i")' ), 'no "Remembered / Not yet" self-rating' );
       await t.shot( 'review-done' );
+    },
+  },
+  {
+    // (joined_fn.mjs; joined_gate.mjs does the same by hand on an older build that still has both cards)
+    id: 'onecard', title: 'Two cards of one place became one: what was made on the card that went stands on the card that stays', orientations: [ 'portrait' ], query: '?section=' + PAIR.sec + '&lang=vi',
+    async run( t ) {
+      const p = t.page, url = p.url(), ok = ( c, what, more ) => { t.ok( c, what, more ); return !! c; };
+      await readyToTry( p );
+      const made = await make( ok, p, PAIR.now, [ [ 21, true ], [ 12, false ], [ 3, true ] ], 'on the card that went' );
+      await aged( p, url.replace( /\?.*$/, '' ) ); // now it is stored as the version with both cards left it
+      await p.goto( url ); await readyToTry( p );
+      made.push( ...await make( ok, p, PAIR.now, [ [ 20, true ], [ 12, true ], [ 1, false ] ], 'on the card that stays' ) );
+      await look( ok, p, made, { days: 6, tests: 2 }, ( name ) => t.shot( name ) ); // (days 21, 20, 12, 3, 1 and today)
     },
   },
   {

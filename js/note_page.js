@@ -15,7 +15,7 @@ import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book, forgetLeaf } from './notes_book.js';
-import { latinOf } from './content.js';
+import { latinOf, nowId } from './content.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
@@ -1156,6 +1156,9 @@ function paintFigures( app, label, sheet, partId ) {
   return url && url.indexOf( 'data:image/jpeg' ) === 0 ? { url, w: sheet.w, h: sheet.h } : null;
 }
 const okFigs = ( l ) => ( l.v !== 2 && l.v !== 3 ) || ( Array.isArray( l.figs ) && l.figs.length > 0 && l.figs.every( ( f ) => f && f.pic && f.cam && Array.isArray( f.cam.p ) && Array.isArray( f.cam.q ) && Array.isArray( f.crop ) && f.crop.length === 4 ) );
+// a stored label page's plan with its landmarks as they are called now: one made before two cards of the same place
+// became one still paints the place, names it and shows it on the model. The page itself stays as it was stored.
+const nowLabel = ( l ) => ( l.pins.some( ( q ) => q && nowId( q.id ) !== q.id ) ? { ...l, pins: l.pins.map( ( q ) => ( q ? { ...q, id: nowId( q.id ) } : q ) ) } : l );
 const okLabel = ( l ) => !! l && typeof l === 'object' && Array.isArray( l.pins ) && Array.isArray( l.rows ) && Array.isArray( l.crop ) && l.crop.length === 4 && !! l.pic && l.rows.length >= l.pins.length && okFigs( l );
 
 // what label_group.js (a label page of several parts, 2026-12-15) uses of the label page's own code
@@ -1359,11 +1362,11 @@ class NotePage {
       marks = marksList( r.marks );
       count = r.count;
       boxes = r;
-      this.label = okLabel( this.page.bg && this.page.bg.label ) ? this.page.bg.label : null;
+      this.label = okLabel( this.page.bg && this.page.bg.label ) ? nowLabel( this.page.bg.label ) : null;
       background = await this.backgroundOf( r );
     }
     this.count = count;
-    this.label = okLabel( this.page.bg && this.page.bg.label ) ? this.page.bg.label : null;
+    this.label = okLabel( this.page.bg && this.page.bg.label ) ? nowLabel( this.page.bg.label ) : null;
     this.build();
     // the 3D view stops drawing (after the still): hidden, the governor quiet, the guard told
     this.host.closeMenus?.();

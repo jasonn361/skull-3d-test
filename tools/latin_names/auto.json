@@ -5719,11 +5719,6 @@
 "ta": "A02.4.01.019",
 "ta_en": "glenoid cavity"
 },
-"scapula.glenoid_process": {
-"la": "angulus lateralis",
-"ta": "A02.4.01.017",
-"ta_en": "lateral angle"
-},
 "scapula.inferior_angle": {
 "la": "angulus inferior",
 "ta": "A02.4.01.016",

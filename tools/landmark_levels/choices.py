@@ -4,9 +4,10 @@ where the right one lies.
 The choices were picked when the questions were made (tools/practice_gaps, tools/skull_questions, tools/pelvis), by the areas
 the landmarks had then. This step looks at them again once the areas are painted anew. A wrong choice that shares SHARE of the
 smaller one's ground with the right one, or whose place lies closer to it than NEAR, makes way for another landmark of the
-bone: the same rules as when they were made, those shown in the same depth first. Where a bone has none left that lies
-elsewhere, the choice comes from another bone of the page. A joint's choices are other joints. The name of the question
-decides which one is taken, so a second run changes nothing, and what is right already is let be.
+bone: the same rules as when they were made, those shown in the same depth first. So does one that by its card holds the right
+one or lies in it ("contains"), and one whose card is gone (one_card.py). Where a bone has none left that lies elsewhere, the
+choice comes from another bone of the page. A joint's choices are other joints. The name of the question decides which one is
+taken, so a second run changes nothing, and what is right already is let be.
 
 Run after order.py, then tools/right_answers/check.mjs:
     /tmp/bvenv/bin/python tools/landmark_levels/choices.py [--check] ["skull mcq.identity:maxilla"]"""
@@ -53,22 +54,23 @@ class Places:
 
 
 def main(check=False, only=''):
-    total = 0
+    total = 0; sent = B.read('content/renames.json')['renames']
     for rid in PAGES:
         home = f'content/{rid}'; cards = {c['id']: c for c in B.read(f'{home}/cards.json')['cards']}; book = B.read(f'{home}/questions.json'); at = Places(rid); ident, by_part, n = {}, defaultdict(list), 0
         for f in B.read(f'{home}/facts.json')['facts']:
             if f['kind'] == 'identity' and f.get('status') == 'cross_checked' and len(f.get('sources') or []) >= 2:
                 ident.setdefault(f['about'], f['id'])
         names = {i: {fold(c['names']['vi']), fold(c['names']['en'])} for i, c in cards.items() if c['type'] == 'landmark'}; deep = lambda i: cards[i].get('depth') == 'core'  # noqa: E731
+        inside = lambda a, b: b in cards[a].get('contains', ()) or a in cards[b].get('contains', ()); elsewhere = lambda i, o: at.apart(i, o) and not inside(i, o)  # noqa: E731
         varies = {l.get('card', l['id']) for l in at.page.L['landmarks'] if l.get('typical_area')}; joint = lambda i: i.startswith('joint.')  # noqa: E731
         for i in names:
             if at.of.get(i) and i not in varies and not cards[i]['part'].startswith('tooth'):
                 by_part[cards[i]['part']].append(i)
         for q in book['questions']:
             i, has = q['item'], q.get('options') or []
-            if q['template'] != 'identity' or q['kind'] not in ('mcq', 'name_it') or i not in names or not at.of.get(i) or cards[i]['part'].startswith('tooth') or only not in f'{rid} {q["id"]}' or not all(o in names for o in has):
+            if q['template'] != 'identity' or q['kind'] not in ('mcq', 'name_it') or i not in names or not at.of.get(i) or cards[i]['part'].startswith('tooth') or only not in f'{rid} {q["id"]}' or not all(o in names or o in sent for o in has):
                 continue
-            keep = [o for o in has if o == i or at.apart(i, o)]
+            keep = [o for o in has if o == i or o in names and elsewhere(i, o)]
             if len(keep) == len(has):
                 continue
             used = set().union(*(names[o] for o in keep)); r = random.Random(int(hashlib.md5(('choices:' + i).encode()).hexdigest()[:8], 16)); own = cards[i]['part']
@@ -78,7 +80,7 @@ def main(check=False, only=''):
                 for o in pool:
                     if len(keep) >= least:
                         break
-                    if not names[o] & used and at.apart(i, o):
+                    if not names[o] & used and elsewhere(i, o):
                         keep.append(o); used |= names[o]
             if len(keep) <= FEWEST:
                 print(f'{rid} {q["id"]}: too few other landmarks'); continue

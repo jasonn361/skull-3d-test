@@ -1,7 +1,7 @@
 """A part of the app's detailed model as the rules of shapes.py ask it: points spread evenly over it, cuts through it, rays
 at it. A rule says which of the points belong to a landmark; outline() turns that into an area with a smooth border, which
 tools/cartilage/repaint.py then lays on the triangles of every level of detail."""
-import os, sys
+import json, os, sys
 from functools import cached_property
 import numpy as np
 import shapely
@@ -24,6 +24,14 @@ FAR = 0.05          # m: an area's border is not looked for further off than thi
 MADE = {}
 VIEWS = {'outside': ((-1, 0, 0), (2, 1)), 'inside': ((1, 0, 0), (2, 1)), 'below': ((0, -1, 0), (0, 2)), 'above': ((0, 1, 0), (0, 2)),
          'front': ((0, 0, 1), (0, 1)), 'behind': ((0, 0, -1), (0, 1))}    # (of a part of the right side: where the eye is, the two axes it reads)
+
+
+def rewrite(d, p):
+    """Lists and dictionaries of a shared file in the layout it has: one line or indented, its separators, its last newline."""
+    old = open(os.path.join(B.ROOT, p), encoding='utf-8').read()
+    how = {'indent': len(old.split('\n', 2)[1]) - len(old.split('\n', 2)[1].lstrip())} if old.count('\n') > 1 else {'separators': (',', ':')} if ' ' not in old[:14] else {}
+    with open(os.path.join(B.ROOT, p), 'w', encoding='utf-8') as f:
+        f.write(json.dumps(d, ensure_ascii=False, **how) + ('\n' if old.endswith('\n') else ''))
 
 
 def unit(v):

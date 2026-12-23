@@ -8,15 +8,16 @@ They need Python with numpy, scipy, trimesh, embreex, shapely and networkx.
 
 1. what makes the landmarks: `tools/joint_marks`, `tools/leg_pelvis_view`, `tools/leg_extras`, `tools/shaft_landmarks`, `tools/soft_landmarks` ...
 2. `python3 tools/cartilage/repaint.py` the joint surfaces, from the cartilage that lies on them
-3. `python3 tools/landmark_levels/shapes.py [--check] [page | module]` the rules (list below)
-4. `python3 tools/landmark_levels/levels.py [--check] [page ...]` the medium and the light model after the detailed one
-5. `python3 tools/landmark_levels/order.py [--check]` which of two landmarks on the same ground lies on top, and where the names point
-6. `python3 tools/landmark_levels/choices.py [--check]` practice questions: no wrong choice may lie where the right one lies
-7. `python3 tools/relations/painted.py`, `python3 tools/relations/names.py`, `node tools/relations/across.mjs`, then `node tools/relations/check.mjs` and `node tools/right_answers/check.mjs`
+3. `python3 tools/landmark_levels/one_card.py` one place, one card: a landmark whose card went (`content/renames.json`) is taken out of every file
+4. `python3 tools/landmark_levels/shapes.py [--check] [page | module]` the rules (list below)
+5. `python3 tools/landmark_levels/levels.py [--check] [page ...]` the medium and the light model after the detailed one
+6. `python3 tools/landmark_levels/order.py [--check]` which of two landmarks on the same ground lies on top, and where the names point
+7. `python3 tools/landmark_levels/choices.py [--check]` practice questions: no wrong choice may lie where the right one lies, or belong to a card that went; then `one_card.py --check`
+8. `python3 tools/relations/painted.py`, `python3 tools/relations/names.py`, `node tools/relations/across.mjs`, then `node tools/relations/check.mjs` and `node tools/right_answers/check.mjs`
 
 Each of them changes nothing when it is run again. When a bone's landmark has changed, `shapes.py soft` comes once more after it: the ends of the muscles follow the bones' landmarks. Do not run two `shapes.py` on the files of one page at the same time.
 
-When two branches have both changed the landmarks of a page: take the files of the one that is live and run 2 to 7 again. They cannot be joined line by line.
+When two branches have both changed the landmarks of a page: take the files of the one that is live and run 2 to 8 again. They cannot be joined line by line.
 
 ## The rules
 
@@ -40,3 +41,7 @@ A rule is a function of the part (`solid.py`: points spread over the detailed mo
 Both sides of a pair are painted by the same rule.
 
 Left to others: the joint surfaces (`tools/cartilage/joint_areas.py`), the holes in the sacrum and the transverse processes (`tools/bone_tissue`; `THEIRS` in `levels.py`), and the ends of the muscles of back and chest wall and of the pectoralis major (`tools/soft_landmarks/build.py --only`).
+
+## Two cards for one place
+
+VTT gives a place one name; another name belongs on its card as "còn gọi" (`content/alt_names.json`), so that the search finds it. When two cards turn out to be one place, the id of the one that goes is sent to the other in `content/renames.json`; what it said and the other did not is moved by hand, with its sources; `one_card.py` does the rest. What people made under the old id stays stored as it is and is read as the other card's (`nowId` in `js/content.js`; iPad check `onecard`).

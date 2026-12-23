@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { shared } from './cel-material.js';
 import { canTakeStill, currentView, showView, freeViewer } from './still.js';
 import { okPicView as okMeta } from './notes_store.js';
+import { nowId } from './content.js';
 
 const DEG = Math.PI / 180;
 
@@ -90,12 +91,13 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   }
   const regions = app.landmarks && app.landmarks.regions;
   let lmWas = null;
-  const lmPart = meta.lm && meta.lm.id && ( ( regions && regions.byId && regions.byId.get( meta.lm.id ) || {} ).part || meta.solo || meta.part );
+  const lmId = meta.lm && meta.lm.id && nowId( meta.lm.id ); // (the landmark as it is called now)
+  const lmPart = lmId && ( ( regions && regions.byId && regions.byId.get( lmId ) || {} ).part || meta.solo || meta.part );
   if ( lmPart && regions && typeof regions.setDisplay === 'function' ) {
     lmWas = regions.display;
     try {
-      regions.setDisplay( { part: lmPart, ids: [ meta.lm.id ], selected: null, lang: lmWas && lmWas.lang, names: false,
-        colours: new Map( [ [ meta.lm.id, meta.lm.colour || '#d1343a' ] ] ) } );
+      regions.setDisplay( { part: lmPart, ids: [ lmId ], selected: null, lang: lmWas && lmWas.lang, names: false,
+        colours: new Map( [ [ lmId, meta.lm.colour || '#d1343a' ] ] ) } );
     } catch ( e ) { lmWas = null; }
   }
   // the camera of the picture
