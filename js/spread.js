@@ -2296,8 +2296,9 @@ export class SpreadWorld {
   //   not added to them, the other part of a colliding pair gives way, and two held parts are
   //   not asked against each other (optional; none by default).
   planFrom( sel, pos, again = false, hold = null ) {
+    if ( this.R.front > 0 ) return this._frontFrom( sel, pos, again, hold || new Set() );
     const t0 = now(), base = this.planned( sel ), R = this.rulesOf( sel ), step = R.railStep, zero = [ 0, 0, 0 ], S = this.parts.get( sel );
-    const ids = this.R.front > 0 ? [ ...this.parts.keys() ] : [ ...this.parts.keys() ].filter( ( k ) => this.solid( k ) ); // (several layers: see hits)
+    const ids = [ ...this.parts.keys() ].filter( ( k ) => this.solid( k ) );
     const v = new Map(), ver = new Map(), moved = new Set();
     const at = ( k ) => v.get( k ) || zero, bt = ( k ) => ( k === sel ? zero : base.to.get( k ) || zero );
     const plus = ( a, b ) => [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
@@ -2396,6 +2397,49 @@ export class SpreadWorld {
     const to = new Map();
     for ( const [ k, o ] of v ) if ( ! still( o ) ) to.set( k, o );
     return { sel, to, rails, rest, left, rounds, fell, base, ms: now() - t0 };
+  }
+
+  // planFrom in a view of several layers. As after any pick there, sel goes home and the others stand as the plan around it
+  // has them; only what was moved by hand (hold) stays where it was put. When one of those stands in sel's place, sel stops
+  // on its way home where it is free of it, and the others stand around it there. Another part that would stand in one goes
+  // on, with its group or set, until it does not, frontOn at most: on its own line, or away from that part, whichever frees
+  // it sooner. again: this spread was laid out before, and nothing moves.
+  // (Until 2026-12-23 the plan was added to the last one, and all that ran into anything was pushed on step by step. Soft
+  // parts lie in one another in every opening, so that never came to its end: it held the page for one to three seconds, and
+  // then the whole body was laid out around the place where sel stood, a few centimetres away from the part moved by hand.)
+  _frontFrom( sel, pos, again, hold ) {
+    const t0 = now(), base = this.planned( sel ), R = this.rulesOf( sel ), step = R.railStep, on = 0.004, zero = [ 0, 0, 0 ], S = this.parts.get( sel ), ids = [ ...this.parts.keys() ];
+    const held = ( k ) => hold.has( k ) && pos.has( k ), here = ( k ) => ! this.shown || this.shown( k ), stay = again ? [] : ids.filter( ( k ) => k !== sel && held( k ) );
+    let rest = again || held( sel ) ? pos.get( sel ) || zero : zero, shift = zero;
+    if ( ! again && ! held( sel ) && pos.has( sel ) ) {
+      const p = pos.get( sel ), d = len( p );
+      for ( let t = 0; stay.some( ( h ) => this.hits( sel, shift, h, pos.get( h ) ) ) && t < d; ) { t = Math.min( d, t + on ); shift = mul( p, t / d ); }
+      rest = shift;
+    }
+    const v = new Map(), left = [], done = new Set(), at = ( k ) => v.get( k ) || zero, mine = this.groupOf.get( sel );
+    for ( const k of ids ) { const o = k === sel ? rest : again || held( k ) ? pos.get( k ) : plus3( shift, base.to.get( k ) || zero ); if ( o && ! still( o ) ) v.set( k, o.slice() ); }
+    const bones = stay.length ? ids.filter( ( k ) => ! this.soft.has( k ) && here( k ) ) : [];
+    for ( const h of stay ) for ( const k of ids ) {
+      if ( k === sel || done.has( k ) || held( k ) || ! here( k ) || ( mine && mine.base === sel && mine.members.includes( k ) ) || ! this.hits( k, at( k ), h, at( h ) ) ) continue;
+      const g = this.groupOf.get( k ), U = ( g ? [ g.base, ...g.members ] : this.sets.find( ( l ) => l.includes( k ) ) || [ k ] ).filter( ( x ) => x !== sel && ! held( x ) );
+      let c = zero; for ( const x of U ) { c = plus3( c, mul( this.parts.get( x ).c, 1 / U.length ) ); done.add( x ); }
+      const lines = [ sub( c, S.c ), sub( plus3( c, at( k ) ), plus3( this.parts.get( h ).c, at( h ) ) ) ].map( unit ).filter( Boolean );
+      // (a bone goes into no other bone for it)
+      const free = ( o ) => U.every( ( x ) => { const p = plus3( at( x ), o ); return ! this.hits( x, p, sel, rest ) && ! stay.some( ( b ) => this.hits( x, p, b, at( b ) ) )
+        && ( this.soft.has( x ) || ! bones.some( ( b ) => ! U.includes( b ) && this.hits( x, p, b, at( b ) ) && ! this.hits( x, at( x ), b, at( b ) ) ) ); } );
+      let to = null;
+      for ( let t = on; ! to && t <= this.R.frontOn + 1e-9; t += on ) to = lines.map( ( d ) => mul( d, t ) ).find( ( o ) => ! this.crosses( U, plus3( at( k ), o ) ) && free( o ) ) || null;
+      if ( to ) for ( const x of U ) v.set( x, plus3( at( x ), to ) ); else left.push( [ k, h ] );
+    }
+    // the rails, from where sel stands: the plan's own, else the longest free way; and one straight back home
+    const L = clamp( R.railK * S.R, R.railMin, R.railMax ), back = len( rest ), reach = Math.max( L, back ) + LAX;
+    const about = ids.filter( ( k ) => { if ( k === sel ) return false; const p = this.parts.get( k ), o = at( k ); for ( let x = 0; x < 3; x ++ ) if ( p.min[ x ] + o[ x ] > S.max[ x ] + rest[ x ] + reach || S.min[ x ] + rest[ x ] - reach > p.max[ x ] + o[ x ] ) return false; return true; } );
+    const room = ( dir, most ) => { let t = 0; while ( t + step <= most + 1e-9 ) { const o = plus3( rest, mul( dir, t + step ) ); if ( about.some( ( k ) => this.hits( sel, o, k, at( k ) ) ) ) break; t += step; } return t >= most - step ? most : t; };
+    const measure = ( dir ) => { const n = room( dir, Math.min( L, this.sideRoom( sel, rest, dir ) ) ); return n >= R.railShort - 1e-9 ? { dir: dir.slice(), len: n } : null; };
+    const rails = base.rails.map( ( r ) => measure( r.dir ) ).filter( Boolean );
+    if ( ! rails.length && base.rails.length ) { const best = DIRS.map( measure ).reduce( ( a, r ) => ( r && ( ! a || r.len > a.len + 1e-9 ) ? r : a ), null ); if ( best ) rails.push( best ); }
+    if ( back >= 0.0005 ) { const dir = mul( rest, - 1 / back ), n = room( dir, back ); if ( n > 0 && n >= Math.min( back, R.railShort ) - 1e-9 ) { rails.length = Math.min( rails.length, 1 ); rails.push( { dir, len: n, home: n >= back } ); } }
+    return { sel, to: v, rails, rest: rest.slice(), left, rounds: done.size, fell: ! again, base, ms: now() - t0 };
   }
 
   // The part sel, moved by off, is in no other part as they stand (pos: id -> offset; the parts
