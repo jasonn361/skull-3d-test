@@ -24,8 +24,7 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator, RegularGridInterpolator
 from scipy.ndimage import distance_transform_edt, gaussian_filter, grey_dilation
 
-from sheath_window import split
-from wrap import MM, grid_normals, mesh, onto, ramp, shell, unit
+from wrap import MM, grid_normals, mesh, onto, ramp, shell, split, unit
 
 KEPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quadriceps.npz')
 TENDON = 'muscle.quadriceps_tendon_r'
@@ -157,12 +156,12 @@ def layers(P):
     under = base.also(base.v + 2.4 * MM * smooth(a, lo - w / 2, lo + w) * (1 - smooth(a, hi - w, hi + w / 2)) * (1 - smooth(y, .512, .533)) - .1 * MM); crest = under.also(under.v + 2.2 * MM * (1 - .9 * smooth(y, .508, .538)))
     rows, cols = 26, 50; q = np.linspace(0, 1, rows)[:, None]; t = np.linspace(0, 1, cols)[None]; end = PchipInterpolator(np.linspace(0, 1, len(BACK)), BACK)(q[:, 0]); low = end[:, 1:2]; y = .533 * (1 - t) + low * t; lo, hi = edge(y); A = hi * (1 - q) + lo * q
     E = onto(P, [KNEECAP], end + [0, 40 * MM, 0], [0, -1, 0]); ea, er = polar(E); near = smooth(y, low + 7 * MM, low); S = cart(A * (1 - near) + ea[:, None] * near, y, base(A, y) * (1 - near) + er[:, None] * near); S[:, -1] = E - [0, .5 * MM, 0]
-    deep = dict(S=S, T=2.4 * MM * ramp(rows, .16, .35)[:, None] * np.interp(t, [0, .35, 1], [.12, 1, 1]), free=smooth(y, low + .5 * MM, low + 4 * MM), c0=c0, under=[CAPSULE], size=dict(full=(12, 22), medium=(7, 11), low=(4, 6)), seed=42, relief=.08, top=False)
+    deep = dict(S=S, T=2.4 * MM * ramp(rows, .16, .35)[:, None] * np.interp(t, [0, .35, 1], [.12, 1, 1]), free=smooth(y, low + .5 * MM, low + 4 * MM), c0=c0, under=[CAPSULE], size=dict(full=(12, 22), medium=(5, 9), low=(3, 5)), seed=42, relief=.08, top=False)
     # middle: strands from the two side muscles to the base and to both borders of the kneecap
     rows, cols = 64, 60; k = np.linspace(0, 1, len(ENDS)); u = np.linspace(0, 1, rows); mid = np.array([-86, 443, 6]) * MM; E = PchipInterpolator(k, onto(P, [KNEECAP], ENDS + unit(ENDS - mid) * 12 * MM, unit(mid - ENDS)))(u); B = PchipInterpolator(k, STARTS)(u); t = np.linspace(0, 1, cols)[None]
     ea, er = polar(E); A = B[:, :1] * (1 - t) + ea[:, None] * t; H = B[:, 1:] * (1 - t) + E[:, 1:2] * t; far = np.linalg.norm(cart(A, H, under(A, H)) - E[:, None], axis=2); q = 1 - smooth(far, .5 * MM, 8 * MM); S = cart(A, H, under(A, H) * (1 - q) + (er[:, None] - .5 * MM) * q)
     thick = np.interp(u, [0, .15, .3, .45, .6, .75, .9, 1], np.array([1.0, 1.2, 1.7, 2.3, 2.3, 1.9, 1.4, 1.1]) * MM)[:, None] * ramp(rows, .06, .4)[:, None] * np.interp(t, [0, .3, .93, 1], [.2, 1, 1, .7])
-    middle = dict(S=S, T=thick, free=(1 - q) * smooth(t, 0, .1), c0=c0, under=[*JOINT, KNEECAP], size=dict(full=(38, 24), medium=(17, 12), low=(9, 6)), seed=41, relief=.10, base=base)
+    middle = dict(S=S, T=thick, free=(1 - q) * smooth(t, 0, .1), c0=c0, under=[*JOINT, KNEECAP], size=dict(full=(38, 24), medium=(13, 9), low=(7, 5)), seed=41, relief=.10, base=base)
     N = grid_normals(S, c0, .7); on = lid(*shell(S, S + N * thick[..., None]))
     # superficial: from under the flesh of the rectus femoris down over the front edge of the base onto the front of the kneecap
     bone, over = face(P, KNEECAP, (.5, .5)), to_z(under.also(under.v + 2.2 * MM)); rows, cols = 40, 88; q = np.linspace(0, 1, rows)[:, None]; t = np.linspace(0, 1, cols)[None]; along = lambda v: np.interp(q, np.linspace(0, 1, len(v)), np.array(v) * MM)      # noqa: E731
@@ -174,7 +173,7 @@ def layers(P):
     z = gaussian_filter(z * (1 - side) + (below + .55 * MM) * side, (2., 1.6), mode='nearest'); z = np.where(side > .5, np.maximum(z, below + .4 * MM), z)      # both side edges: a low step on the middle layer
     inner = np.where(y < lies, bone(x, y) - .4 * MM, np.maximum(over(x, y) - .15 * MM, bone(x, y) - .4 * MM)) * (1 - side) + (below - .7 * MM) * side; inner = np.minimum(gaussian_filter(inner, (1., 1.), mode='nearest'), z - .35 * MM); low_down = smooth(y, 492 * MM, 478 * MM)
     T = (z - inner) * (ramp(rows, .16, .12)[:, None] * (1 - low_down) + low_down)      # higher up it runs out at the front edges of the rectus femoris, between the flesh of the side muscles
-    outer = dict(S=np.stack([x, y, z - T], -1), T=T, way=(0, 0, 1), gap=-.35 * MM, free=np.ones(x.shape), c0=c0, under=[KNEECAP], size=dict(full=(26, 54), medium=(13, 24), low=(7, 12)), seed=43, relief=.05)
+    outer = dict(S=np.stack([x, y, z - T], -1), T=T, way=(0, 0, 1), gap=-.35 * MM, free=np.ones(x.shape), c0=c0, under=[KNEECAP], size=dict(full=(26, 54), medium=(9, 18), low=(5, 9)), seed=43, relief=.05)
     return [deep, middle, outer]
 
 

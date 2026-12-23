@@ -30,14 +30,13 @@ import quadriceps  # noqa: E402
 import turn  # noqa: E402
 from sheet_parts import PARTS  # noqa: E402
 from intersections import field_of_mark, parts_of, read_glb, region_area_mm2, region_from_field, write_glb  # noqa: E402
-from sheath_window import split  # noqa: E402
-from wrap import MM, around, front, ride, unit  # noqa: E402
+from wrap import MM, around, front, ride, split, unit  # noqa: E402
 
 LEVELS = ('full', 'medium', 'low')
 LIMBS = {'arm': ('upper_limb', arm), 'leg': ('lower_limb', leg)}
 LAYERS = ('muscles', 'ligaments', 'nerves', 'vessels')
-BESIDE_TENDON = {'full': 4 * MM, 'medium': 7 * MM, 'low': 12 * MM}
-AT_CUT = {'full': 2 * MM, 'medium': 4 * MM, 'low': 9 * MM}
+BESIDE_TENDON = {'full': 4 * MM, 'medium': 10 * MM, 'low': 18 * MM}
+AT_CUT = {'full': 2 * MM, 'medium': 5 * MM, 'low': 12 * MM}
 LONGEST = {'full': 8 * MM, 'medium': 8 * MM, 'low': 12 * MM}      # what is bent over a strap has no longer edges there
 PALMARIS, PALM = 'muscle.palmaris_longus_r', 'muscle.palmar_aponeurosis_r'
 CUT = (PALMARIS, *quadriceps.HEADS, quadriceps.TRACT)      # muscles that are cut off where a sheet begins (landmarks.py paints their insertions anew), and the iliotibial tract

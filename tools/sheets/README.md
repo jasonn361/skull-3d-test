@@ -45,6 +45,8 @@ python3 tools/relations/painted.py; python3 tools/relations/muscles.py; python3 
 node tools/relations/across.mjs
 python3 tools/latin_names/match.py <ta98.sqlite> .; python3 tools/latin_names/build.py <ta98.sqlite>
 python3 tools/soft_questions/build.py --keep upper_limb_muscles lower_limb_muscles      # the old questions keep their choices
+python3 tools/motions/attached.py                 # the tendons that a muscle runs out into ("tendons" in motions.json)
+python3 tools/muscle_colours/apply.py             # each part its own red in "Colour by bone" (numpy, scipy; a minute and a half)
 ```
 
 `build.py` can run again on its own result: a sheet is laid afresh, and what was moved clear of it stays where it is. After
@@ -96,7 +98,20 @@ Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and ve
   the new parts need no entry in `baked_lines.json`; `build.py arm` only renews the entries of what it cuts or moves
   (`lines`), and the leg's file stays as it is.
 - In a Play the tendon follows the kneecap. `sheets: { "muscle.quadriceps_tendon_r": { clear: "femur_r" } }` in
-  motions.json keeps it off the femur when the knee bends (`_above`, `_under`, `_lifts` in `js/muscle_motion.js`).
+  motions.json (`CLEAR`) keeps it off the femur when the knee bends (`_above`, `_under`, `_lifts` in
+  `js/muscle_motion.js`). The femur holds all of its points alike, as a bone 25 mm away would (`HOLD`): by the true
+  distance its deep face stayed on the femur while the outer one left with the kneecap, and its edges tore.
+- The four heads ride on it (`ENDS_ON`, `onto` in motions.json; `_rideOn`, `_rideAt`, `_rideBy`). A point goes as the
+  tendon would at that very place: whole up to 3 mm from the tendon, less and less up to 40 mm (`RIDE`). What lies on the
+  femur goes along only in the nearer half of that reach (`ON`; `tests/motion_attach.mjs` counts it the same way). A point
+  that goes part of the way goes it round the axis of the knee (`_roundOf`): straight on, it would pass through the
+  condyle. The heads are lifted off the femur like the tendon, and looked at a second time where the lifts took them.
+- What that gives with the knee bent 80 degrees (2026-12-23): no edge of the tendon, of vastus lateralis and intermedius
+  or of the rectus femoris grows to 3 times its length, of the vastus medialis about 80 of 9000 do, the longest 3.9 times;
+  tendon, vastus lateralis and intermedius are not in the femur, the vastus medialis is 2.4 mm deep at most (2.0 at rest).
+- The lighter models have fewer points than the first build gave them (`size` in `quadriceps.layers`, `BESIDE_TENDON` in
+  `build.py`): every point of a part that moves costs time in every picture, and at medium detail the heads had twice as
+  many as before. Compare two versions by turns in one browser; the machine's own pace changes from minute to minute.
 - The insertion of a muscle that is cut off at a sheet (the four heads here, the palmaris longus at the palm) is painted
   where it touches the sheet, so most of that place looks at the sheet. `landmarks.py` sets its pin on a point with
   nothing at all in front of it, so that the name shows from the side the muscle is seen from. The vastus intermedius

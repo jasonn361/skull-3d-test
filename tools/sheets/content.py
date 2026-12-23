@@ -198,6 +198,10 @@ def pack(name):
             if me not in members:
                 members.insert(members.index(after + '_r') + 1, me)
     put()
+    # tendon all over (tools/tendons/manual.py WHOLE): tools/motions/attached.py reads it here; build.py marks the models itself
+    data, put = shared('tools/tendons/REPORT.json')
+    data[name] = dict(sorted({**data[name], **{f'muscle.{pid}_r': {'from': 'whole', 'tendon_share': 1.0} for pid in mine}}.items()))
+    put()
     data, put = shared('content/textbook_regions.json')
     data['members'][name]['parts'] = sorted({*data['members'][name]['parts'], *('muscle.' + pid for pid in mine)})
     put()

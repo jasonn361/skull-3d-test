@@ -434,8 +434,10 @@ HELD = {
 }
 # a tendon that goes with the bones as a muscle does, and the bone it slides over: kept off that one (motions.json "sheets")
 CLEAR = {'quadriceps_tendon': 'femur'}
-# a muscle that ends on a sheet and on no bone goes along with the bones of that one (motions.json "onto")
-ENDS_ON = {'palmaris_longus': ['flexor_retinaculum_hand']}
+# a muscle that ends on a sheet goes along with the bones of that one: palmaris longus, which has no bone of its own there, whole;
+# the heads of the quadriceps, which arise from the femur, the more the nearer to their tendon (motions.json "onto")
+ENDS_ON = {'palmaris_longus': ['flexor_retinaculum_hand'],
+           **{m: ['quadriceps_tendon'] for m in ('rectus_femoris', 'vastus_lateralis', 'vastus_medialis', 'vastus_intermedius')}}
 
 # id: (title, publisher, address[, language]); all read 2026-12-22
 WIKI = 'https://en.wikipedia.org/wiki/'

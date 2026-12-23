@@ -390,3 +390,50 @@ def ride(v, f, straps, gap, below=2.5 * MM, deep=6 * MM, tube=None, soft=4 * MM,
         if np.linalg.norm(d, axis=1).max() < .03 * MM:
             break
     out = v + (u - u0)[back]; return out, float(np.linalg.norm(u - u0, axis=1).max())
+
+
+def split(d, g, extra):
+    """splits every triangle of a part along g = 0 (new points shared by both sides) and orders the triangles: g <= 0 first, the
+    cut-off side (g > 0) last. Returns (attributes + indices, extra per-vertex arrays, triangles before the cut-off side)"""
+    keys = [k for k in d if k != 'indices']
+    cols = {k: np.asarray(d[k], dtype=np.float64) for k in keys}; ex = {k: np.asarray(v, dtype=np.float64) for k, v in extra.items()}
+    n = len(d['POSITION']); new_rows = {k: [] for k in keys}; new_ex = {k: [] for k in extra}; cache = {}
+    g = np.where(np.abs(g) < 1e-7, 0.0, g)
+    def cut(a, b):
+        key = (a, b) if a < b else (b, a)
+        if key not in cache:
+            t = g[key[0]] / (g[key[0]] - g[key[1]])
+            for k in keys:
+                new_rows[k].append(cols[k][key[0]] * (1 - t) + cols[k][key[1]] * t)
+            for k in extra:
+                new_ex[k].append(ex[k][key[0]] * (1 - t) + ex[k][key[1]] * t)
+            cache[key] = n + len(cache)
+        return cache[key]
+    out, win = [], []
+    for tri in d['indices']:
+        s = np.sign(g[tri])
+        if not (s > 0).any():
+            out.append(tri); continue
+        if not (s < 0).any():
+            win.append(tri); continue
+        pa, pb = [], []         # the two polygons: outside, window
+        for i in range(3):
+            a, b = int(tri[i]), int(tri[(i + 1) % 3])
+            if s[i] <= 0:
+                pa.append(a)
+            if s[i] >= 0:
+                pb.append(a)
+            if s[i] * s[(i + 1) % 3] < 0:
+                c = cut(a, b); pa.append(c); pb.append(c)
+        for poly, to in ((pa, out), (pb, win)):
+            for i in range(1, len(poly) - 1):
+                to.append([poly[0], poly[i], poly[i + 1]])
+    nd = {}
+    for k in keys:
+        arr = np.concatenate([cols[k], np.array(new_rows[k]).reshape(len(new_rows[k]), *cols[k].shape[1:])]) if new_rows[k] else cols[k]
+        if k in ('NORMAL', '_SNORMAL'):
+            arr = arr / np.maximum(np.linalg.norm(arr, axis=1, keepdims=True), 1e-12)
+        nd[k] = arr
+    nd['indices'] = np.array(out + win, dtype=np.int64).reshape(-1, 3)
+    ne = {k: np.concatenate([ex[k], np.array(new_ex[k])]) if new_ex[k] else ex[k] for k in extra}
+    return nd, ne, len(out)
