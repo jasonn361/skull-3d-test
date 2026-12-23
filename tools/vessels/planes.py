@@ -55,6 +55,7 @@ GAP = 0.0002          # tubes end up 0.2 mm apart
 SOFT = 0.0010         # a centre line comes to lie this far outside a muscle, where there is room
 STEP_MAX = 0.0008     # no point moves further than this in one round
 BEND = 35.0           # degrees a line may turn from the 6 mm before a point to the 6 mm after it (a bend of about 1 cm radius)
+STRAPS = ('retinaculum', 'aponeurosis')      # the thin sheets of tendon among the muscles: a tube lies on one, not in its surface
 SHARP = 15.0          # the check fails where it turns that much more than it may
 
 
@@ -119,6 +120,9 @@ def signed(surf, P):
     first = np.unique(run, return_index=True)[1]
     ins = surf.inside(P[first])[run]
     return np.where(ins, -d, d)
+
+
+strap = lambda name: any(s in name for s in STRAPS)
 
 
 class World:
@@ -478,7 +482,7 @@ def pusher(world, S, R, w, soft, tubes, slack=0.0, muscle=0.5):
     """push(S, rounds): the line S moved until nothing it may not lie in holds it; the move is spread along the line.
     slack: how far its centre line may lie in a muscle, muscle: how strongly the muscles hold it."""
     pad = 0.012                                           # (nothing further away than this is met)
-    keep = [Keep(world, k, sel, np.minimum(R, SOFT) - slack, muscle) for k, sel in soft(world.near(world.around, S, pad), S)]
+    keep = [Keep(world, k, sel, *((R + GAP, 0.7) if strap(k) else (np.minimum(R, SOFT) - slack, muscle))) for k, sel in soft(world.near(world.around, S, pad), S)]
     thin = [Keep(world, k, sel, R + GAP, 0.7) for k, sel in world.near(world.nerves, S, pad)]
     keep += [Keep(world, k, sel, R, 0.5) for k, sel in world.near(world.sheets, S, pad)]
     bones = [Keep(world, k, sel, R + GAP, 1.0) for k, sel in world.near(world.bone, S, pad)]
@@ -559,7 +563,7 @@ def beside(world, A, RA, r, soft, tubes, sides=()):
         price[sel] += np.clip(1000 * (need - signed(world.side(name).s, P[sel])), 0, None) ** 2
     pad = float(R.max()) + 0.001
     for k, sel in soft(world.near(world.around, P, pad), P):
-        held(k, sel, np.minimum(R[sel], SOFT))
+        held(k, sel, R[sel] + GAP if strap(k) else np.minimum(R[sel], SOFT))
     for group, gap in ((world.nerves, GAP), (world.sheets, 0.0), (world.bone, GAP)):
         for k, sel in world.near(group, P, pad):
             held(k, sel, R[sel] + gap)
@@ -921,6 +925,12 @@ def check(region, work, log=print):
                 if deep.sum() >= 6 and not ok(pid[:-2], short(k)):
                     ys = P[sel][deep][:, 1]
                     bad.append(f'{pid} ({piece}) runs {d.max() * 1000:.1f} mm deep in {short(k)} over {int(deep.sum())} mm, y {ys.max():.3f} to {ys.min():.3f}')
+            for k, sel in world.near([k for k in world.muscles if strap(k)], P, R.max()):
+                sel = sel[~through(routes, source, short(k), P[sel])]
+                deep = R[sel] - signed(world.m(k), P[sel]) if len(sel) else np.zeros(0)
+                if (deep > 0.0004).sum() >= 4 and not ok(pid[:-2], short(k)):
+                    ys = P[sel][deep > 0.0004][:, 1]
+                    bad.append(f'{pid} ({piece}) lies {deep.max() * 1000:.1f} mm in {short(k)} over {int((deep > 0.0004).sum())} mm, y {ys.max():.3f} to {ys.min():.3f}')
             left = np.linalg.norm(world.bones.need(P, R * 0.8), axis=1)
             if (left > 0.0005).sum() >= 3:
                 ys = P[left > 0.0005][:, 1]

@@ -125,11 +125,12 @@ ROUTES = {
         (-.2350, 1.0550, -.0425), (-.2375, 1.0480, -.0405), (-.2375, 1.0410, -.0395), (-.2385, 1.0340, -.0378), (-.2400, 1.0270, -.0345), SUPINATOR, 'end']},
     # ---------------------------------------------------------------- wrist and hand
     # the palmar carpal branches run across behind the flexor tendons; the ulnar artery's dorsal one round the ulna's side of the
-    # carpus beneath flexor carpi ulnaris and the extensor tendons
+    # carpus, behind flexor carpi ulnaris, then beneath the extensor retinaculum and the extensor tendons
     'Palmar carpal branch of radial artery.r#0': {'on': {'start': ('Radial artery.r#0', (-.2760, .8728, .0228)), 'end': ('Ulnar artery.r#0', (-.2507, .8673, .0296))}, 'way': [
         'start', (-.2760, .8728, .0228), (-.2720, .8690, .0240), (-.2660, .8670, .0252), (-.2600, .8665, .0258), (-.2545, .8665, .0252), (-.2505, .8675, .0262), (-.2507, .8673, .0296), 'end']},
-    'Dorsal carpal branch of ulnar artery.r#0': {'on': {'end': ('Ulnar artery.r#0', (-.2533, .8599, .0333))}, 'way': [
-        (-.2433, .8473, .0193), (-.2444, .8533, .0238), (-.2476, .8564, .0266), (-.2515, .8590, .0295), (-.2533, .8599, .0333), 'end']},
+    'Dorsal carpal branch of ulnar artery.r#0': {'on': {'end': ('Ulnar artery.r#0', (-.2549, .8630, .0353))}, 'way': [
+        (-.2450, .8473, .0190), (-.2454, .8500, .0188), (-.2456, .8520, .0194), (-.2460, .8538, .0207), (-.2468, .8553, .0225), (-.2480, .8568, .0243), (-.2492, .8582, .0266), (-.2500, .8594, .0292),
+        (-.2505, .8607, .0325), (-.2525, .8620, .0352), 'end']},
     # right behind the palmar aponeurosis, in front of the flexor tendons and the nerves, its lowest point level with the lower
     # border of the outstretched thumb; the radial artery's superficial palmar branch joins it out of the muscles of the thumb.
     # Z-Anatomy runs both behind the tendons
@@ -158,14 +159,17 @@ ROUTES = {
         'start', (-.2859, .7944, .0442), (-.2849, .7957, .0425), (-.2850, .7979, .0389), (-.2841, .8034, .0331), (-.2828, .8104, .0299), (-.2810, .8184, .0306), (-.2793, .8259, .0331), 'end']},
     # from the radial artery as it comes into the palm, between the first dorsal interosseous and adductor pollicis along the
     # thumb's metacarpal; near the thumb's base joint it divides, its outer branch passing behind the tendon of flexor pollicis
-    # longus; the radialis indicis leaves the radial artery close beside it for the outer side of the index finger
+    # longus; the radialis indicis leaves the radial artery close beside it, runs down between the first dorsal interosseous and
+    # adductor pollicis to the lower border of that muscle, then between the first lumbrical and the nerve beside the palmar
+    # aponeurosis to the outer side of the index finger
     'Palmar metacarpal arteries.r#3': {'on': {'start': ('Proper palmar digital arteries.r#1', BALL), 'end': ('Deep palmar arch.r#0', SPACE)}, 'way': ['start', BALL, (-.2905, .8296, .0319), SPACE, 'end']},
     'Proper palmar digital arteries.r#1': {'on': {'start': ('Palmar metacarpal arteries.r#3', BALL)}, 'way': [
         'start', BALL, (-.2974, .8259, .0352), (-.3026, .8230, .0358), (-.3065, .8190, .0378), (-.3089, .8146, .0411), THUMB, *lane(1, 'ulnar', 'artery', 1), 'end']},
     'Proper palmar digital arteries.r#0': {'on': {'start': ('Proper palmar digital arteries.r#1', THUMB)}, 'way': [
         'start', THUMB, (-.3158, .8034, .0528), (-.3213, .7984, .0591), *lane(1, 'radial', 'artery', 3), 'end']},
     'Common palmar digital arteries.r#0': {'on': {'start': ('Deep palmar arch.r#0', INDEX)}, 'way': [
-        'start', INDEX, (-.2891, .8269, .0321), (-.2911, .8224, .0321), (-.2933, .8151, .0331), (-.2941, .8100, .0360), (-.2953, .8044, .0406), (-.2977, .7965, .0453), (-.2998, .7910, .0460)]},
+        'start', INDEX, (-.2905, .8245, .0317), (-.2918, .8205, .0314), (-.2935, .8160, .0306), (-.2950, .8110, .0306), (-.2970, .8070, .0315), (-.2985, .8030, .0325), (-.3000, .7990, .0340),
+        (-.3018, .7955, .0363), (-.3028, .7925, .0390), (-.3038, .7893, .0412), (-.3051, .7860, .0427), (-.3053, .7825, .0444), (-.3062, .7785, .0451), (-.3073, .7745, .0453)]},
     # the second one leaves the dorsal carpal arch between the insertions of the two radial extensors
     'Dorsal metacarpal arteries.r#2': {'on': {'start': ('Dorsal carpal anastomosis.r#0', (-.2819, .8440, .0152))}, 'way': [
         'start', (-.2819, .8440, .0152), (-.2834, .8386, .0155), (-.2841, .8334, .0149), (-.2831, .8284, .0171), (-.2818, .8244, .0181), (-.2810, .8184, .0191)]},
@@ -216,11 +220,12 @@ ROUTES.update({
         'start', beside(('Anterior circumflex humeral artery.r#1', (-.1855, 1.3920, -.0095), (-.1862, 1.3580, -.0140))), (-.1876, 1.3530, -.0143), 'end']},
     'Posterior circumflex humeral vein.r#0': {'on': {'end': ('Axillary vein.r#0', (-.1395, 1.3250, -.0085))}, 'way': [
         'start', beside(('Posterior circumflex humeral artery.r#0', (-.1985, 1.3555, -.0175), (-.1610, 1.3465, -.0375))), (-.1510, 1.3380, -.0275), (-.1455, 1.3315, -.0205), (-.1420, 1.3280, -.0160), 'end']},
-    # over the start of the radial artery, then beside the artery to above the middle of the arm; there over the median nerve
+    # over the start of the radial artery, then beside the artery to above the middle of the arm, beneath the bicipital aponeurosis
+    # with it, on its outer side next to the tendon of biceps (the median nerve lies on the inner side); there over the median nerve
     # between biceps and the basilic vein to the inner side, and in front of latissimus dorsi, the ulnar nerve between it and the
     # artery, to the basilic vein, level with the lower border of teres major
     'Brachial veins.r#0': {'on': {'end': ('Axillary vein.r#0', VEINS)}, 'way': [
-        'start', ELBOW, (-.2300, 1.0685, -.0130), (-.2293, 1.0720, -.0120), (-.2278, 1.0760, -.0124), (-.2262, 1.0800, -.0134), beside((BRACHIAL, (-.2195, 1.0890, -.0174), (-.1810, 1.2050, -.0245))),
+        'start', ELBOW, (-.2300, 1.0685, -.0130), (-.2293, 1.0720, -.0120), (-.2278, 1.0760, -.0124), (-.2262, 1.0800, -.0134), beside((BRACHIAL, (-.2195, 1.0890, -.0174), (-.1810, 1.2050, -.0245)), side=[((1.150, 1.104), (-1, 0, -.6))]),
         (-.1757, 1.2150, -.0205), (-.1733, 1.2230, -.0213), (-.1712, 1.2310, -.0213), (-.1688, 1.2400, -.0200), (-.1650, 1.2480, -.0200), (-.1636, 1.2580, -.0190), (-.1624, 1.2660, -.0178),
         (-.1600, 1.2750, -.0176), 'end']},
     'Radial veins.r#0': {'on': {'end': ('Brachial veins.r#0', ELBOW)}, 'way': [
@@ -236,10 +241,11 @@ ROUTES.update({
     # the veins of two neighbouring fingers meet between their bases; from there one stem each beside the common palmar digital
     # arteries to the superficial arch, and one each for the outer sides of thumb, index and little finger
     'Palmar digital veins.r#0': {'on': {'end': ('Superficial venous palmar arch.r#0', (-.2858, .8164, .0416))}, 'way': [
-        'start', *lane(1, 'ulnar', 'vein')[::-1], (-.3088, .8124, .0481), (-.3013, .8124, .0471), (-.2943, .8134, .0456), 'end']},
+        'start', *lane(1, 'ulnar', 'vein')[::-1], (-.3088, .8124, .0481), (-.3013, .8124, .0466), (-.2943, .8139, .0436), (-.2895, .8156, .0418), 'end']},
     'Palmar digital veins.r#2': {'on': {'end': ('Palmar digital veins.r#0', (-.3088, .8124, .0481))}, 'way': ['start', *lane(1, 'radial', 'vein')[::-1], (-.3178, .8064, .0581), 'end']},
-    'Palmar digital veins.r#1': {'on': {'end': ('Superficial venous palmar arch.r#0', (-.2833, .8114, .0421))}, 'way': [
-        'start', *lane(2, 'radial', 'vein')[::-1], (-.2978, .7934, .0466), (-.2933, .8034, .0456), (-.2883, .8094, .0441), 'end']},
+    'Palmar digital veins.r#1': {'on': {'end': ('Superficial venous palmar arch.r#0', (-.2840, .8124, .0418))}, 'way': [
+        'start', *lane(2, 'radial', 'vein')[::-1], (-.3062, .7760, .0480), (-.3060, .7820, .0467), (-.3050, .7880, .0455), (-.3030, .7940, .0440), (-.3005, .8000, .0424), (-.2972, .8055, .0412), (-.2930, .8095, .0411),
+        (-.2885, .8115, .0415), 'end']},
     'Palmar digital veins.r#3': {'on': {'end': ('Superficial venous palmar arch.r#0', (-.2788, .8082, .0426))}, 'way': [
         'start', BASE2, beside(('Common palmar digital arteries.r#1', (-.2879, .7864, .0456), (-.2808, .8054, .0427))), 'end']},
     'Palmar digital veins.r#4': {'on': {'end': ('Superficial venous palmar arch.r#0', (-.2693, .8084, .0433))}, 'way': [
@@ -265,9 +271,11 @@ ROUTES.update({
         (-.1880, 1.0300, -.0140), (-.1850, 1.0550, -.0135), (-.1845, 1.0750, -.0145), (-.1845, 1.0950, -.0185), (-.1880, 1.1120, -.0205), (-.1865, 1.1300, -.0190), (-.1795, 1.1600, -.0225),
         (-.1750, 1.1900, -.0205), (-.1690, 1.2200, -.0200), (-.1625, 1.2500, -.0138), (-.1583, 1.2700, -.0125), 'end']},
     # from the cephalic vein below the bend of the elbow obliquely up and inward in front of the bicipital aponeurosis to the
-    # basilic vein; a gap is left for that aponeurosis between it and the median nerve
-    'Median cubital vein.r#0': {'on': {'start': ('Cephalic vein.r#0', (-.2365, 1.0870, .0005)), 'end': ('Basilic vein.r#0', (-.1870, 1.1260, -.0195))}, 'way': [
-        'start', (-.2365, 1.0870, .0005), (-.2275, 1.0935, -.0040), (-.2185, 1.0995, -.0060), (-.2095, 1.1065, -.0068), (-.2020, 1.1130, -.0115), (-.1945, 1.1190, -.0165), 'end']},
+    # basilic vein; past the inner border of that aponeurosis it sinks behind the front branch of the medial cutaneous nerve of
+    # the forearm
+    'Median cubital vein.r#0': {'on': {'start': ('Cephalic vein.r#0', (-.2365, 1.0870, .0005)), 'end': ('Basilic vein.r#0', (-.1848, 1.1380, -.0198))}, 'way': [
+        'start', (-.2365, 1.0870, .0005), (-.2275, 1.0935, -.0040), (-.2185, 1.0995, -.0060), (-.2110, 1.1055, -.0070), (-.2055, 1.1110, -.0080), (-.2005, 1.1170, -.0090), (-.1965, 1.1230, -.0118),
+        (-.1925, 1.1290, -.0150), (-.1888, 1.1340, -.0178), 'end']},
     # from the superficial venous arch of the palm, at the inner edge of the palmar aponeurosis, over the front of the wrist, up
     # the middle of the forearm; below the elbow it crosses the front branch of the medial cutaneous nerve of the forearm to the
     # basilic vein
@@ -390,6 +398,9 @@ THROUGH = {
     'built:anterior_interosseous_artery': (('flexor_digitorum_profundus', 1.040, .925), ('flexor_pollicis_longus', 1.040, .925), ('pronator_quadratus', .945, .860)),
     'built:posterior_interosseous_artery': (('supinator', 1.040, 1.015),),
     'built:posterior_branches_of_inferior_ulnar_collateral_artery': ('triceps_brachii',),
+    # (the bicipital aponeurosis is laid over them afterwards, tools/sheets)
+    'Brachial artery.r#0': (('bicipital_aponeurosis', 1.150, 1.095),),
+    'Brachial veins.r#0': (('bicipital_aponeurosis', 1.150, 1.095),),
     # (it crosses close in front of the tendon of biceps, the veins of the forearm between it and pronator teres)
     'Radial artery.r': (('biceps_brachii', 1.079, 1.066),),
     # out of the muscles of the thumb's ball
@@ -466,6 +477,9 @@ ROWS = [
     (('y', 1.120), IN, ['artery.brachial', 'nerve.median'], 'above the elbow the median nerve has crossed to its inner side'),
     # bend of the elbow
     (('y', 1.100), IN, ['muscle.biceps_brachii', 'artery.brachial', 'nerve.median'], 'from the outer to the inner side: tendon of biceps, artery, median nerve'),
+    (('y', 1.125), AHEAD, ['muscle.brachialis', 'artery.brachial', 'muscle.bicipital_aponeurosis'], 'the bicipital aponeurosis covers the brachial artery'),
+    (('y', 1.125), AHEAD, ['vein.brachial', 'muscle.bicipital_aponeurosis'], 'its veins lie beneath the aponeurosis with it'),
+    (('y', 1.125), IN, ['muscle.biceps_brachii', 'vein.brachial', 'artery.brachial', 'nerve.median'], 'from the outer to the inner side: biceps, the veins, the artery, the median nerve'),
     (('y', 1.104), AHEAD, ['muscle.brachialis', 'artery.brachial', 'vein.median_cubital'], 'the artery lies on brachialis, the median cubital vein in front of it'),
     (('y', 1.095), AHEAD, ['nerve.musculocutaneous', 'vein.cephalic'], 'the cephalic vein lies in front of the lateral cutaneous nerve of the forearm'),
     (('y', 1.112), AHEAD, ['humerus', 'vein.basilic'], 'the basilic vein goes up in front of the medial epicondyle'),
@@ -478,6 +492,9 @@ ROWS = [
     # wrist and hand
     (('y', .850), IN, ['Ulnar artery.r#0', 'nerve.ulnar', 'pisiform'], 'the ulnar artery and nerve pass the pisiform on its outer side, the nerve next to the bone'),
     (('y', .845), AHEAD, ['muscle.extensor_pollicis_longus', 'Radial artery.r#0', 'muscle.extensor_pollicis_brevis'], 'in the anatomical snuffbox the radial artery lies between the tendons of the thumb'),
+    (('y', .849), AHEAD, ['muscle.flexor_digitorum_superficialis', 'muscle.flexor_retinaculum_hand', 'Ulnar artery.r#0'], 'the ulnar artery passes in front of the flexor retinaculum'),
+    (('y', .810), AHEAD, ['artery.radialis_indicis', 'muscle.adductor_pollicis'], 'the radialis indicis runs down behind adductor pollicis'),
+    (('x', -.2680), AHEAD, ['artery.superficial_palmar_arch', 'muscle.palmar_aponeurosis'], 'the superficial arch lies behind the palmar aponeurosis'),
     (('x', -.2680), AHEAD, ['artery.deep_palmar_arch', 'artery.superficial_palmar_arch'], 'the deep arch lies on the metacarpals, the superficial one in front of the flexor tendons'),
     (('x', -.2680), (0, 1, 0), ['artery.superficial_palmar_arch', 'artery.deep_palmar_arch'], 'the deep arch lies nearer to the wrist than the superficial one'),
 ]

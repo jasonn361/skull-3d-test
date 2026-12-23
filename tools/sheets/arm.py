@@ -12,7 +12,7 @@ mạc giữ gân gấp / flexor retinaculum of the wrist (VTT p. 92-93)
     split and how far it bows out to the muscles of the thumb; its inner end lay in front of the nerve, so the strap is
     built here on the bones.
 trẽ cân của cơ nhị đầu cánh tay / bicipital aponeurosis (VTT p. 86: goes down and inwards and joins the fascia of the forearm)
-    from the inner side of the biceps tendon (mostly from the short head) over the median nerve and the muscles that come
+    from the inner side of the biceps tendon (mostly from the short head) over the brachial artery, its veins, the median nerve and the muscles that come
     from the medial epicondyle; 45 to 62 mm long, 5 to 25 mm wide, usually rectangular (dissections, PMC5771790).
 cân gan tay / palmar aponeurosis (VTT p. 92: the sheet of the palmaris longus crosses in front of the flexor retinaculum and
     parts into four bands to the bases of the four fingers; near the heads of the metacarpals transverse bundles join
@@ -33,6 +33,11 @@ from wrap import MM, Under, above, cast, ends, grid_normals, lift, line, mesh, o
 
 m = lambda *names: ['muscle.%s_r' % n for n in names]   # noqa: E731
 CARPALS = ['scaphoid_r', 'lunate_r', 'triquetrum_r', 'pisiform_r', 'capitate_r', 'hamate_r', 'trapezium_r', 'trapezoid_r']
+
+
+def vessels(P, *names):
+    """those of these vessels that the model has"""
+    return [n + '_r' for n in names if n + '_r' in P]
 
 
 # where the middle of each tendon runs (height: x, z), and the heights where the move starts and ends
@@ -101,8 +106,8 @@ def wrist_front(P):
 
 
 def elbow(P):
-    muscles = m('biceps_brachii', 'brachialis', 'pronator_teres', 'flexor_carpi_radialis', 'palmaris_longus', 'flexor_digitorum_superficialis', 'flexor_carpi_ulnaris'); under = muscles + ['humerus_r', 'ulna_r', 'nerve.median_r']; U = Under(P, under, (-.225, 1.04, -.05), (-.175, 1.15, .01)); rows, cols = 40, 70
-    bi = m('biceps_brachii'); A = np.array([(lambda s: s[np.argmax(s @ [1, 0, .55])])(section(P, bi, y)) for y in (1.1410, 1.1335, 1.1260, 1.1190, 1.1130)])                # the inner side of the tendon
+    muscles = m('biceps_brachii', 'brachialis', 'pronator_teres', 'flexor_carpi_radialis', 'palmaris_longus', 'flexor_digitorum_superficialis', 'flexor_carpi_ulnaris'); under = muscles + ['humerus_r', 'ulna_r', 'nerve.median_r'] + vessels(P, 'artery.brachial', 'vein.brachial'); U = Under(P, under, (-.225, 1.04, -.05), (-.175, 1.15, .01)); rows, cols = 40, 70
+    bi = m('biceps_brachii'); A = np.array([(lambda s: s[np.argmax(s @ [.55, 0, 1])])(section(P, bi, y)) for y in (1.1410, 1.1335, 1.1260, 1.1190, 1.1130)])                # the inner side of the tendon, in front of the vessels beside it
     axis = np.array([[-.2010, 1.0855, -.0200], [-.2045, 1.0815, -.0180], [-.2080, 1.0775, -.0160], [-.2110, 1.0740, -.0140], [-.2140, 1.0705, -.0120]]); d = unit(np.array([[1, 0, .6], [1, 0, .9], [1, 0, 1.3], [1, 0, 2.0], [1, 0, 3.0]]))
     B = axis + d * .06; B = onto(P, muscles[2:], B, -d); A, B = line(A, rows, 4), line(B, rows, 4); c0 = np.array([-.215, 1.09, -.05])
     S, _ = strap(U, A, B, unit(np.array([.55, 0, 1.])), .4 * MM, cols, (bi, muscles[2:]), sink=(.6 * MM, -.3 * MM), floor=(-1 * MM, -1 * MM), reach=.5 * MM, across=3, along=1.5)
@@ -130,6 +135,7 @@ def finger(P, n):
 
 def palm(P):
     under = m('flexor_digitorum_superficialis', 'flexor_digitorum_profundus', 'lumbricals_hand', 'palmar_interossei', 'adductor_pollicis') + ['nerve.median_r', 'nerve.ulnar_r'] + ['metacarpal_%d_r' % i for i in range(2, 6)] + ['proximal_phalanx_hand_%d_r' % i for i in range(2, 6)] + ['lig.metacarpophalangeal_capsules_r', 'lig.deep_transverse_metacarpal_r']
+    under += vessels(P, 'artery.superficial_palmar_arch', 'artery.common_palmar_digital', 'artery.proper_palmar_digital', 'artery.radialis_indicis', 'vein.superficial_palmar_arch', 'vein.palmar_digital')
     U = Under(P, under, (-.3153, .7384, .0231), (-.2303, .7984, .0731)); fan = mesh(cut_palm(P)); out, c0 = [dict(solid=cut_palm)], np.array([-.2673, .7784, -.0969]); front = np.array([0, 0, 1.])
     def on_fan(x, y, up=.15 * MM):
         """just in front of the sheet's back at x, y (nearest place where there is any)"""
