@@ -19,6 +19,7 @@ trapezius counts, SKIN mm of it). The left side is the right one mirrored.
 then  python -I tools/tendons/apply.py back_muscles --only semispinalis
       WORK=<any folder> python tools/soft_landmarks/build.py back_muscles --only muscle.spinalis_r,muscle.spinalis_l,muscle.semispinalis_r,muscle.semispinalis_l
       WORK=<any folder> python tools/soft_landmarks/build.py neck_muscles --only muscle.longus_colli_r,muscle.longus_colli_l
+      python -I tools/outward/turn.py back_muscles      (a few triangles of the light semispinalis face inwards after the cut)
 It can run again at any time: the body of spinalis that reaches the occiput is taken out, whichever it is, and longus colli has
 nothing left to take out. --check writes nothing and exits 1 when the stored models are not what the tool makes."""
 import importlib.util, json, os, subprocess, sys, tempfile
