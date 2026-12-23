@@ -41,6 +41,7 @@ const EXTRA = {
   card_link: { en: 'Card: {name}', vi: 'Thẻ: {name}' },
   search_clear: { en: 'Clear the search', vi: 'Xóa ô tìm kiếm' },
   nothing_found: { en: 'Nothing found', vi: 'Không tìm thấy' },
+  parts_all_off: { en: 'No parts are showing. Turn on a layer to see its parts.', vi: 'Không có phần nào đang hiện. Hãy bật một lớp để xem các phần.' },
   eye_hide: { en: 'Hide {name}', vi: 'Ẩn {name}' },
   eye_show: { en: 'Show {name}', vi: 'Hiện {name}' },
   group_open: { en: 'Open the group {name}', vi: 'Mở nhóm {name}' },

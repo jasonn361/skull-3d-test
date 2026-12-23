@@ -178,18 +178,26 @@
       for ( j = 0; j < ( r.review.skip_ids || [] ).length; j ++ ) if ( skips.indexOf( r.review.skip_ids[ j ] ) < 0 ) skips.push( r.review.skip_ids[ j ] );
     }
     region.review = { skip_kinds: kinds, skip_ids: skips };
-    // the trees: an entry's own tree stands for its members (largest first); the rest come from the members
+    // the trees: an entry's own tree stands for its members (largest first); the rest come from the members. In the
+    // parts list a layer's regions stand head to toe, as everywhere (person, 2026-12-19). (2026-12-22: the entries' own
+    // trees stood before all the others: with the leg + pelvis view's before the spine's, whose sacrum they share, the
+    // whole body's list was refused and had no headings, js/tree.js)
     var left = members.slice(), trees = [], made = rs.filter( function ( e ) { return e.status === 'ready' && ! e.mix && e.tree && e.members; } )
       .sort( function ( a, b ) { return b.members.length - a.members.length; } );
+    var toe = shown( reg, ids ), put = function ( file, member ) {
+      var m = byId( reg, member ), l = ( m && m.layers && m.layers[ 0 ] ) || 'bone';
+      var home = isBase( m ) ? [ member ] : ( m && m.layer_of ) || [], at = toe.length, k;
+      for ( k = toe.length - 1; k >= 0; k -- ) if ( home.indexOf( toe[ k ] ) >= 0 ) at = k;
+      trees.push( { file: file, at: [ HARD[ l ] ? 0 : LAYERS.indexOf( l ), at, members.indexOf( member ) ] } );
+    };
     for ( i = 0; i < made.length; i ++ ) {
       if ( ! made[ i ].members.every( function ( x ) { return left.indexOf( x ) >= 0; } ) ) continue;
-      trees.push( made[ i ].tree );
+      put( made[ i ].tree, made[ i ].members[ 0 ] );
       left = left.filter( function ( x ) { return made[ i ].members.indexOf( x ) < 0; } );
     }
-    if ( trees.length ) {
-      for ( i = 0; i < left.length; i ++ ) { m = byId( reg, left[ i ] ); trees.push( ( m && m.tree ) || 'content/' + left[ i ] + '/tree.json' ); }
-      region.tree = trees.length === 1 ? trees[ 0 ] : trees;
-    }
+    for ( i = 0; i < left.length; i ++ ) { m = byId( reg, left[ i ] ); put( ( m && m.tree ) || 'content/' + left[ i ] + '/tree.json', left[ i ] ); }
+    trees.sort( function ( a, b ) { return a.at[ 0 ] - b.at[ 0 ] || a.at[ 1 ] - b.at[ 1 ] || a.at[ 2 ] - b.at[ 2 ]; } );
+    region.tree = trees.length === 1 ? trees[ 0 ].file : trees.map( function ( x ) { return x.file; } );
     // the ghost: the one made for the same bones (a view's), else the region's own mirror
     var bones = members.filter( function ( x ) { return isBase( byId( reg, x ) ); } );
     for ( i = 0; i < rs.length; i ++ ) {

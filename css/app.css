@@ -370,7 +370,10 @@ button:disabled { opacity: 0.45; cursor: default; }
 .part-name[aria-pressed] { background: transparent; color: inherit; }
 /* "Hidden" is spoken, not shown: the struck-through muted name and the crossed eye show it */
 .part-name .tag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.tr-part.is-hidden .nm { color: var(--muted); text-decoration: line-through; }
+.tr-part.is-hidden .nm, .tr-group.is-hidden .nm { color: var(--muted); text-decoration: line-through; }
+/* every layer off: the line that says so stands where the first row would */
+#parts-off { flex: none; margin: 14px 16px 16px; font-size: 15px; }
+#parts-tree:has(~ #parts-off:not([hidden])) { flex: none; padding: 0; }
 .tr-part.on { background: var(--on-bg); color: var(--on-text); }
 .tr-part.on .eye, .tr-part.on .chev { color: inherit; }
 .tr-part.on .sub { color: inherit; opacity: 0.85; }
