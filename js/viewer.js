@@ -2110,8 +2110,8 @@ export class Viewer {
   // stays where it is. Only the drawing (and what is measured from it) changes: the plan, its
   // checks and the offsets kept are the plan's own, so a scale never changes which parts move.
   // The part that stays is the one the places were worked out around (_ap.baseId): one just picked keeps
-  // its distance until its own plan is there, and one whose card was closed does not jump away. What she
-  // slid by hand stays where she put it too, also while another part is picked.
+  // its distance until its own plan is there, and one whose card was closed does not jump away. What was
+  // slid by hand stays where it was put too, also while another part is picked.
   // (soft parts go SOFT_SPREAD times as far: a muscle is as thick as the room the plan makes, enough for thin
   // bones, so the gaps did not show)
   _spreadK( id ) { return id === this._ap.baseId || this._ap.handAt.has( id ) ? 1 : ( this.spreadScale || 1 ) * ( this._byKind && ! this._ap.near && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
