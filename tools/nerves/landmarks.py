@@ -58,6 +58,25 @@ def fields(part, Q):
     return {lv: field(part, Q, lv) for lv in SL.LEVELS}
 
 
+def part_pins(part, placed):
+    """Two branches that leave a nerve side by side share a stretch of its surface, and the middle of both painted areas can
+    be one and the same spot. Where two pins of one nerve would lie less than 1.5 mm apart, each moves to the quarter of its
+    own area that is farthest from the other branch. placed: [(record, stretch, mark)]"""
+    m = SL.meshes(RID, 'full')[part]
+    for i, (rec, Q, mkd) in enumerate(placed):
+        for j, (other, Qo, _) in enumerate(placed):
+            if i == j or np.linalg.norm(np.array(rec['p']) - np.array(other['p'])) >= 0.0015:
+                continue
+            inside = np.nonzero(field(part, Q, 'full') < 0)[0]
+            away = cKDTree(Qo[:, :3]).query(m['v'][inside])[0]
+            far = inside[away >= np.quantile(away, 0.75)]
+            c = m['v'][far].mean(axis=0)
+            k = far[np.argmin(np.linalg.norm(m['v'][far] - c, axis=1))]
+            n = m['n'][k] / (np.linalg.norm(m['n'][k]) + 1e-12)
+            rec['p'], rec['n'] = SL.r5(m['v'][k]), [round(float(x), 3) for x in n]
+            mkd['a'] = [[*rec['p'], *rec['n']]]
+
+
 def said(f):
     return {'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]}
 
@@ -171,6 +190,7 @@ def main():
             far &= s_ > s_[-1] * 0.4
             if far.any():
                 jobs.append((f'{eid}.{cid}', (cvi, cen), 'core', a[np.argmax(far):], [F[f'f.{RID}.abdominal_wall']]))
+        placed = []
         for cid, (vi, en), depth, Qx, fs in jobs:
             f = fields(part, Qx)
             mkd, pn = SL.store(RID, part, f, ci)
@@ -184,6 +204,7 @@ def main():
             p_, n_ = pn
             L['landmarks'].append({'id': lid, 'card': cid, 'part': part, 'kind': 'area', 'pos': 'G', 'source_label': TAG,
                                    'p': SL.r5(p_), 'n': [round(float(x), 3) for x in n_], 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
+            placed.append((L['landmarks'][-1], Qx, mkd))
             if cid in cards:
                 continue
             cards[cid] = {'id': cid, 'type': 'landmark', 'part': eid, 'kind': 'area', 'depth': depth,
@@ -191,6 +212,7 @@ def main():
                           'names': {'vi': vi, 'vi_alt': [], 'en': en, 'vi_draft': False},
                           'text': {'core': [said(x) for x in fs[:3]], 'extra': []}, 'facts': [x['id'] for x in fs[:3]], 'source': TAG}
             report.append(f'{part}: {cid} {mkd["mm2"]} mm2')
+        part_pins(part, placed)
     for k in [k for k in R['marks'] if k not in mine and k.startswith('nerve.')]:
         del R['marks'][k]
     Cf['cards'] += list(cards.values())
