@@ -4,7 +4,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { buildTrees, treeWorkerState } from './tree_worker.js'; // brief 07: the pick trees in a worker
-import { SpreadWorld, buildSolid, solidFromRuns } from './spread.js';
+import { SpreadWorld, solidOfShape } from './spread.js';
+import { plansBeside, plansLost, sendShapes, askPlan, planOpen, stopPlan } from './spread_plans.js';
 import { SKULL, POLE, packedName } from './sections.js';
 import { openSide } from './side.js'; // the side a picked part is looked at from
 import { fetchRetry } from './net.js';
@@ -637,6 +638,7 @@ export class Viewer {
     }
     // the region's own description for the spread (setSpreadData) and the solid model made from it
     this._spreadData = null;
+    plansLost( () => { if ( this.treesReady ) this._solidsSoon(); } ); // (the worker is given up: the solids are made ahead here)
     this._spreadWorld = null; this._spreadWorlds = null;
     // selecting a part spreads around it (the page's default; false: only "Spread apart" does)
     this.spreadOnSelect = true;
@@ -2175,7 +2177,7 @@ export class Viewer {
     }
     const changed = on !== a.on || ( on && id !== a.id );
     if ( on ) { W.sel = id; if ( ! planned ) W.look( this._endDir() ); } // (the others go aside for this view)
-    if ( ! on || ( this._planJob && this._planJob.id !== id ) ) this._planJob = null;
+    if ( ! on || ( this._planJob && this._planJob.id !== id ) ) this._planDrop();
     // (while a large world's plan is on its way, 9.20.6 left everything as it was until it came: the other
     // layers stayed solid in front of the selected part and its blue outline for seconds. As before 9.20.6,
     // the spread is on for the part at once: the other layers go see-through, the card's spread buttons show;
@@ -2223,16 +2225,60 @@ export class Viewer {
   // when it is ready, the spread is aimed as it would have been at once. The same plan, only not all in one go.
   // (2026-12-22: so are those of the ribcage and the spine, SpreadWorld.many, small as their worlds are: several plans
   // are made there and the calmest is taken, and a broad muscle's held the page for seconds.)
+  // (2026-12-23: the plans of several layers as one world, and the solids they need, are made by a worker beside the page
+  // (_planBeside); in turns on the page only where that cannot be used.)
   // True while it is on its way (the aim waits for it); false when it can be made at once.
   _planLater( id, ms, keep ) {
     const W = this._world( this._byKind ? this._spreadKind( id ) : null, id ), front = !! W && W.R.front > 0; // (front: several layers as one world; its plans ask for the solids they need themselves)
-    if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many && ! front ) || ( ( front || ! W.missing().length ) && W.ready( id ) ) ) return false;
+    if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many && ! front ) || ( ( front || ! W.missing().length ) && this._planReady( W, id, keep ) ) ) return false;
     const j = this._planJob;
-    if ( j && j.id === id && j.W === W ) { j.ms = ms; j.keep = keep; return true; }
+    if ( j && j.id === id && j.W === W ) {
+      j.ms = ms; j.keep = keep;
+      if ( planOpen( j.q ) && j.key !== W._planKey() ) this._planBeside( j ); // (for another view, or other parts are drawn)
+      return true;
+    }
     // (begun while the finger was still down: tapAhead)
     const F = this._tap?.id === id && this._tap.W === W && this._tap.key === W._planKey() ? this._tap : null;
     this._tap = null;
-    const job = this._planJob = { id, W, ms, keep, g: F?.g || null, key: W._planKey() };
+    const job = this._planJob = { id, W, ms, keep, g: F?.g || null, key: W._planKey(), q: 0 };
+    if ( this._beside( W ) ) this._planBeside( job ); else this._planHere( job );
+    return true;
+  }
+  _planDrop() { if ( this._planJob ) stopPlan( this._planJob.q ); this._planJob = null; }
+  // the plan is there, and planFrom's answer where the spread goes on from where the parts stand (else that is asked, too:
+  // the page has no solids to work it out with)
+  _planReady( W, id, keep ) {
+    if ( ! W.ready( id ) ) return false;
+    const more = this._beside( W ) && this._moreFor( W, id, keep );
+    return ! more || W.moreKept( id, more );
+  }
+  _planMade( job ) {
+    this._planJob = null;
+    if ( this.selected === job.id || this._ap.id === job.id ) this._apartAim( job.id, job.ms, job.keep, true );
+  }
+
+  // whether the plans of W are asked of the worker (js/spread_plans.js); its shapes go there first
+  _beside( W ) { return W.R.front > 0 && plansBeside(); }
+  _sendShapes( W ) { return sendShapes( W, ( id ) => this._shapeOf( id ) ); }
+  // the parts not drawn, and the number of that state
+  _drawnNow( W ) { return { hidden: [ ...W.parts.keys() ].filter( ( k ) => ! W.shown( k ) ), shown: W.shownKey() }; }
+  // The job's plan, asked of the worker; once more when the view or what is drawn has changed until it comes.
+  _planBeside( job ) {
+    if ( this._planJob !== job ) return;
+    const { id, W } = job;
+    if ( this._beside( W ) && this._sendShapes( W ) ) { nextTurn( () => this._planBeside( job ) ); return; }
+    if ( ! this._beside( W ) ) { this._planHere( job ); return; }
+    const key = job.key = W._planKey(), more = this._moreFor( W, id, job.keep );
+    job.q = askPlan( W, { id, eye: W.eye, eyeKey: W._eyeKey, key, ...this._drawnNow( W ), cover: null, more }, ( r ) => {
+      if ( this._planJob !== job ) return;
+      if ( ! r || ! r.plan ) this._planHere( job );
+      else if ( W.take( id, key, r.plan, more, r.more ) && this._planReady( W, id, job.keep ) ) this._planMade( job );
+      else this._planBeside( job );
+    } );
+  }
+  // The same on the page, in turns.
+  _planHere( job ) {
+    const { id, W } = job, front = W.R.front > 0;
     const step = () => {
       if ( this._planJob !== job ) return;
       const t = performance.now();
@@ -2242,17 +2288,12 @@ export class Viewer {
           if ( miss.length ) { W.solid( miss.pop() ); continue; }
           // (aimed again meanwhile, for another view, or other parts are drawn: the plan is made for that)
           if ( ! job.g || job.key !== W._planKey() ) { job.g = W.plannedSteps( id ); job.key = W._planKey(); }
-          if ( job.g.next().done ) {
-            this._planJob = null;
-            if ( this.selected === id || this._ap.id === id ) this._apartAim( id, job.ms, job.keep, true );
-            return;
-          }
+          if ( job.g.next().done ) { this._planMade( job ); return; }
         }
       } catch ( e ) { this._planJob = null; console.error( e ); return; }
       setTimeout( step, 0 );
     };
     setTimeout( step, 0 );
-    return true;
   }
 
   // A finger has landed on the model (js/main.js). The spread that a tap would bring is worked out while the finger is
@@ -2265,7 +2306,7 @@ export class Viewer {
     // (a finger on the model counts as movement already, so it is asked whether the picture itself moves)
     const calm = () => ! this._planJob && ! this._glide && ! this.tween && ! this._offT && ! this._ap.anim && ! this._motionParts?.size;
     if ( ! this.spreadOnSelect || this.testing || this.suspended || ! this.treesReady || this.stressCount !== 1 || ! calm() ) return;
-    const F = this._tap = { id: null, W: null, eye: null, g: null, key: '', raf: 0, held: false };
+    const F = this._tap = { id: null, W: null, eye: null, g: null, q: 0, key: '', raf: 0, held: false };
     const begin = () => {
       const id = calm() && this.pick( x, y );
       if ( ! id || id === this.selected || ! this._canCentre( id ) ) return;
@@ -2273,8 +2314,10 @@ export class Viewer {
       if ( ! W || ! ( W.R.front > 0 ) ) return;
       F.id = id; F.W = W; F.eye = W.eye;
       W.look( this._eyeDir() );
-      if ( W.ready( id ) ) return;
-      F.key = W._planKey(); F.g = W.plannedSteps( id );
+      if ( this._planReady( W, id, true ) ) return;
+      F.key = W._planKey();
+      if ( this._beside( W ) ) { this._tapBeside( F ); return; }
+      F.g = W.plannedSteps( id );
       const end = performance.now() + TAP_MOST, step = () => {
         if ( this._tap !== F || F.held || ! F.g ) return;
         const t = performance.now();
@@ -2296,7 +2339,16 @@ export class Viewer {
     cancelAnimationFrame( F.raf );
     if ( picked && picked === F.id ) { F.eye = null; F.held = true; return; }
     this._tap = null;
+    stopPlan( F.q );
     if ( F.W && F.eye ) F.W.look( F.eye ); // (what is spread now goes by the view it was made for)
+  }
+  // asked of the worker: the tap finds the plan kept, or asks for the same one, which goes on
+  _tapBeside( F ) {
+    if ( this._tap !== F || F.held || ! this._beside( F.W ) ) return;
+    if ( this._sendShapes( F.W ) ) { nextTurn( () => this._tapBeside( F ) ); return; }
+    if ( ! this._beside( F.W ) ) return;
+    const more = this._moreFor( F.W, F.id, true );
+    F.q = askPlan( F.W, { id: F.id, eye: F.W.eye, eyeKey: F.W._eyeKey, key: F.key, ...this._drawnNow( F.W ), cover: null, more }, ( r ) => { if ( r?.plan ) F.W.take( F.id, F.key, r.plan, more, r.more ); } );
   }
 
   // the direction from the model to the eye (model space), at the end of a flight that runs
@@ -2376,8 +2428,9 @@ export class Viewer {
   // the plan is there and the view stands still to the eye. Another turn begins the second again; while a finger is on the
   // model nothing is worked out and nothing sets off. Whatever aims the spread itself (another pick, "Put back", a Play)
   // ends this (_apartAim). Called at the end of every turn, and at rest for what else changed the view.
-  // _turn: { id, eye: the view it is made for, seen: the parts drawn (_shownSeq), g: its steps, busy: a turn of them is on
-  // its way, still: they wait until the view stands still to the eye, go: they are done and the parts are to set off, timer }
+  // _turn: { id, W, dir, eye: the view it is made for, seen: the parts drawn (_shownSeq), q: the question the worker has, or,
+  // on the page, g: its steps, busy: a turn of them is on its way, still: they wait until the view stands still to the eye;
+  // go: they are done and the parts are to set off, timer }
   _turnSoon() {
     const a = this._ap;
     if ( this.testing || this.suspended || ! this.level || ! this._apartFollows() ) { this._turnOff(); return; }
@@ -2385,11 +2438,10 @@ export class Viewer {
     if ( W.eyeOf( dir, a.eye ) === a.eye || ( l && l.seen === seen && W.eyeOf( dir, l.eye ) === l.eye ) ) { this._turnOff(); return; }
     if ( t && t.id === a.id && t.seen === seen && W.eyeOf( dir, t.eye ) === t.eye ) { if ( t.go ) this._turnDue( t ); else this._turnNext( t ); return; }
     this._turnOff();
-    this._turn = { id: a.id, eye: W.eyeOf( dir, null ), seen, g: null, busy: false, still: false, go: false, timer: 0 };
-    this._turn.g = this._turnSteps( this._turn, W, dir );
+    this._turn = { id: a.id, W, dir, eye: W.eyeOf( dir, null ), seen, g: null, q: 0, busy: false, still: false, go: false, timer: 0 };
     this._turnNext( this._turn );
   }
-  _turnOff() { if ( this._turn ) { clearTimeout( this._turn.timer ); this._turn = null; } }
+  _turnOff() { if ( this._turn ) { clearTimeout( this._turn.timer ); stopPlan( this._turn.q ); this._turn = null; } }
   // still wanted: the same part is spread around, and the page shows the model
   _turnHolds( t ) {
     if ( this._turn !== t ) return false;
@@ -2406,10 +2458,30 @@ export class Viewer {
     yield* W.plannedSteps( t.id );
     return true;
   }
+  // the same asked of the worker, in one question
+  _turnBeside( t ) {
+    if ( planOpen( t.q ) ) return;
+    const { W, dir } = t;
+    if ( this._sendShapes( W ) ) { nextTurn( () => { if ( this._turnHolds( t ) ) this._turnNext( t ); } ); return; }
+    if ( ! this._beside( W ) ) { this._turnNext( t ); return; }
+    const eye = W.eyeOf( dir ), eyeKey = W._keyOf( eye ), key = W._planKey( eyeKey ), [ , , pos, skip ] = this._coverArgs( dir );
+    const more = this._ap.base && { ...this._moreAsk( W, t.id, this._ap ), again: false }; // (as _apartAgain will have it asked)
+    t.q = askPlan( W, { id: t.id, eye, eyeKey, key, ...this._drawnNow( W ), cover: { dir, pos, skip: [ ...W.parts.keys() ].filter( skip ), most: this._coverMost() }, more }, ( r ) => {
+      if ( ! this._turnHolds( t ) ) return;
+      if ( r && ! r.plan && r.cover !== null ) { this._ap.looked = { eye: t.eye, seen: t.seen }; this._turnOff(); return; }
+      if ( ! r || ! r.plan ) { t.g = this._turnSteps( t, W, dir ); this._turnNext( t ); return; }
+      W.look( dir );
+      if ( ! W.take( t.id, key, r.plan, more, r.more ) ) { this._turnNext( t ); return; }
+      t.eye = W.eye; t.go = true;
+      this._turnDue( t );
+    } );
+  }
   // the next turn of its work: right after the next drawn frame, while frames are drawn; else now
   _turnNext( t ) {
+    if ( ! t.g && this._beside( t.W ) ) { this._turnBeside( t ); return; }
     if ( t.busy ) return;
     t.busy = true;
+    t.g ||= this._turnSteps( t, t.W, t.dir );
     const work = () => { t.busy = false; this._turnWork( t ); };
     if ( t.still && this._gliding ) setTimeout( work, 30 );
     else if ( this._raf ) ( this._drawnQ ||= [] ).push( work ); else setTimeout( work, 0 );
@@ -2559,25 +2631,10 @@ export class Viewer {
   _apartMore( id ) {
     const a = this._ap, W = this._world( null, id );
     if ( ! ( W.R.front > 0 ) ) for ( const k of W.missing() ) W.solid( k );
-    const pos = new Map();
-    for ( const [ k, v ] of a.to ) if ( W.parts.has( k ) ) pos.set( k, v.toArray() );
-    // A part that was slid out before (_ap.slid: its shares along its rails then) is still on
-    // those rails: they are measured from the place it slid from, not from where it stands,
-    // so selecting it again never makes a rail longer.
+    const again = a.applied.has( id ), r = W.more( id, this._moreAsk( W, id, a ) ); // (her hand moves stay put)
+    // A part that was slid out before is still on its rails (SpreadWorld.more), where the place it slid from is free.
     let was = a.slid.get( id );
-    if ( was ) {
-      const p = ( a.to.get( id ) || new THREE.Vector3() ).clone();
-      was.s.forEach( ( x, k ) => p.addScaledVector( was.dirs[ k ], - x ) );
-      // (when other parts have come to stand in the place it slid from, that place is no more:
-      // the part counts from where it stands, like any part that is off its home)
-      // (several layers: the others stand elsewhere in a moment, only what was moved by hand stays, see SpreadWorld._frontFrom)
-      const others = new Map( W.R.front > 0 ? [ ...pos ].filter( ( [ k ] ) => a.handAt.has( k ) ) : pos );
-      others.delete( id );
-      if ( ! W.free( id, p.toArray(), others ) ) { was = null; a.slid.delete( id ); }
-      else if ( p.lengthSq() < 1e-18 ) pos.delete( id ); else pos.set( id, p.toArray() );
-    }
-    const again = a.applied.has( id );
-    const r = W.planFrom( id, pos, again, new Set( a.handAt.keys() ) ); // her hand moves stay put
+    if ( was && ! r.back ) { was = null; a.slid.delete( id ); }
     if ( W.R.front > 0 && r.fell ) a.applied.clear(); // (laid out anew, without what was laid out before)
     a.applied.add( id );
     a.computeMs = r.ms;
@@ -2602,6 +2659,21 @@ export class Viewer {
       if ( i >= 0 ) { a.back = s; a.backId = id; a.slid.set( id, { s: s.slice(), dirs: a.rails.map( ( x ) => x.dir.clone() ) } ); } else a.slid.delete( id );
     }
     return out;
+  }
+
+  // what SpreadWorld.more is asked for the part id, with the parts as the state s (_ap, or a base of it) has them: a part
+  // that was slid out before (slid: its shares along its rails then) may count from the place it slid from
+  _moreAsk( W, id, s ) {
+    const pos = new Map(), was = s.slid.get( id );
+    for ( const [ k, v ] of s.to ) if ( W.parts.has( k ) ) pos.set( k, v.toArray() );
+    const p = was && ( s.to.get( id ) || new THREE.Vector3() ).clone();
+    if ( was ) was.s.forEach( ( x, k ) => p.addScaledVector( was.dirs[ k ], - x ) );
+    return { pos, back: p ? p.toArray() : null, again: s.applied.has( id ), hold: [ ...s.handAt.keys() ] };
+  }
+  // the same as _apartNext will ask it (null: the spread around id is laid out from home)
+  _moreFor( W, id, keep ) {
+    const a = this._ap, s = ! keep || ! a.on ? null : ! a.hand && a.baseId !== id ? a.base : a;
+    return s && this._moreAsk( W, id, s );
   }
 
   // A selection's own spread is temporary, her own moves are kept (owner, 2026-12-07): the state
@@ -2729,6 +2801,7 @@ export class Viewer {
       data.homes = data.homes.map( ( h ) => ( { ...h, parts: h.members.flatMap( ( m ) => partsOf.get( m ) || [] ), rules: rules( h.rules ), side: this.ghostModel ? h.side : null } ) );
     }
     const W = new SpreadWorld( parts, data, ( id ) => this._solidOf( id ), up ), riders = this.riders;
+    W.spec = { parts, data: data && { ...data, solids: null }, up }; // (what the worker makes the same world of)
     if ( layered ) {
       const drawn = ( id ) => { const p = this.parts.get( id ); return !! p && !! p.mesh && p.mesh.visible && ! p.away; };
       // (a bone that is not drawn while a sheet of cartilage on it is: it has to go aside for that)
@@ -2740,11 +2813,16 @@ export class Viewer {
   }
 
   _solidOf( id ) {
+    const s = this._shapeOf( id );
+    return s && ( solidOfShape( s ) || solidOfShape( this._shapeOf( id, true ) ) );
+  }
+  // the part's shape for its solid: the region's stored one ( { runs, lo, n, min, max, h } ), else the mesh on screen
+  // ( { pos, index } ); null: none yet
+  _shapeOf( id, mesh = false ) {
     const p = this.parts.get( id );
     if ( ! p || ! p.mesh || p.missing ) return null;
-    const kept = this._spreadData && this._spreadData.solids, rec = kept && kept.parts && kept.parts[ id ];
-    const made = rec ? solidFromRuns( rec, kept.h ) : null; // the region's stored shape; else the mesh on screen
-    if ( made ) return made;
+    const kept = this._spreadData && this._spreadData.solids, rec = ! mesh && kept && kept.parts && kept.parts[ id ];
+    if ( rec ) return { ...rec, h: kept.h };
     const g = p.mesh.geometry, pos = g.getAttribute( 'position' );
     if ( ! pos || pos.count < 3 ) return null;
     let arr = restOf( g );
@@ -2752,7 +2830,7 @@ export class Viewer {
       arr = new Float32Array( pos.count * 3 );
       for ( let i = 0; i < pos.count; i ++ ) { arr[ 3 * i ] = pos.getX( i ); arr[ 3 * i + 1 ] = pos.getY( i ); arr[ 3 * i + 2 ] = pos.getZ( i ); }
     }
-    return buildSolid( arr, g.index ? g.index.array : null );
+    return { pos: arr, index: g.index ? g.index.array : null };
   }
 
   // The solids, and then each part's list of touching parts, made ahead in small slices while
@@ -2771,6 +2849,11 @@ export class Viewer {
       // picked yet are made too, at rest, so the first pick of a muscle does not make all of them at once
       const side = ! rush && this._prepKind ? this._quietWorld( this._prepKind ) : null;
       const W = side || this._world(), s = performance.now(), todo = W.missing();
+      // (several layers as one world: the worker makes them, and gets the shapes; a few milliseconds of copying)
+      if ( this._beside( W ) ) {
+        if ( this._sendShapes( W ) ) { setTimeout( step, 0 ); return; }
+        if ( this._beside( W ) ) { this._prepDone = this._plansDone = true; this._solidsBusy = false; return; }
+      }
       let i = 0;
       while ( i < todo.length && performance.now() - s < ms ) W.solid( todo[ i ++ ] );
       // a part with no shape at this level stays missing: stop when a slice made nothing new

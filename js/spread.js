@@ -119,6 +119,9 @@ export function solidFromRuns( d, h ) {
   return { h, lo, n, solid: g, cells, pts, m, min: d.min, max: d.max, c: m ? [ cx / m, cy / m, cz / m ] : [ 0, 0, 0 ], stride: Math.max( 1, Math.ceil( m / THIN ) ) };
 }
 
+// A part's solid from its shape as the page has it: the stored one ( { runs, lo, n, min, max, h } ) or a mesh ( { pos, index } ).
+export const solidOfShape = ( s ) => ( s.runs ? solidFromRuns( s, s.h ) : buildSolid( s.pos, s.index ) );
+
 // The number of A's first surface cube (they run from low z to high) that, with oz added, lies at layer z or above: only
 // those between two layers of B are asked about in overlap and into.
 function fromLayer( A, inv, oz, z ) {
@@ -420,6 +423,7 @@ export class SpreadWorld {
     }
     this._solid = new Map();
     this._plans = new Map();
+    this._more = null;       // planFrom's answer made elsewhere (see take): { key, answer }
     this._shelf = new Map(); // key -> [ sel, plan ]: the plans of the part spread around, for the eyes before this one (_planFor)
     this.sel = null;         // that part (the viewer tells)
     this._views = new Map(); // what a part shows to an eye (see _seen)
@@ -447,6 +451,7 @@ export class SpreadWorld {
     let W = this._around.get( id );
     if ( W ) return W;
     W = Object.create( this );
+    W.whole = this;
     W.parts = new Map( this.parts ).set( id, { id, c: r.c.slice(), min: r.min.slice(), max: r.max.slice(), R: 0.5 * len( sub( r.max, r.min ) ) } );
     W.soft = new Set( this.soft ).add( id );
     W._homeOf = new Map( this._homeOf ).set( id, this._homeOf.get( r.on ) );
@@ -514,7 +519,18 @@ export class SpreadWorld {
   planned( sel ) { return run( this.plannedSteps( sel ) ); }
 
   // (shownKey: a view of several layers plans for the parts that are drawn, see _front; the viewer counts their changes)
-  _planKey() { return JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 || this.R.front > 0 ? this._eyeKey : '' ) + ( this.shownKey ? '|' + this.shownKey() : '' ); }
+  _planKey( eyeKey = this._eyeKey ) { return JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 || this.R.front > 0 ? eyeKey : '' ) + ( this.shownKey ? '|' + this.shownKey() : '' ); }
+
+  // A plan around sel made elsewhere (js/spread_worker.js: the same parts, solids and rules) for the question this world
+  // stands at, key: kept like one made here. more: planFrom's answer to the question more (see more). False when this world
+  // stands at another question by now.
+  take( sel, key, plan, more = null, answer = null ) {
+    if ( key !== this._planKey() ) return false;
+    this._planFor( key );
+    this._plans.set( sel, plan );
+    this._more = more && answer ? { key: this._moreKey( sel, more ), answer } : null;
+    return true;
+  }
 
   // The plans go with their key. Those of the part spread around (sel, set by the viewer) stay for the last few eyes: a view
   // turned there and back, or the buttons Front, Back, Front, are planned once each.
@@ -2507,6 +2523,23 @@ export class SpreadWorld {
     if ( back >= 0.0005 ) { const dir = mul( rest, - 1 / back ), n = room( dir, back ); if ( n > 0 && n >= Math.min( back, R.railShort ) - 1e-9 ) { rails.length = Math.min( rails.length, 1 ); rails.push( { dir, len: n, home: n >= back } ); } }
     return { sel, to: v, rails, rest: rest.slice(), left, rounds: done.size, fell: ! again, base, ms: now() - t0 };
   }
+
+  // planFrom as the viewer asks it: { pos, back, again, hold }. back (or null): sel was slid out before, from this place. Where
+  // that place is still free, sel counts from there: its rails are measured from it, not from where it stands, so that
+  // selecting it again never makes a rail longer (back: true in the answer). When other parts have come to stand there, it
+  // counts from where it stands, like any part that is off its home.
+  more( sel, ask ) {
+    if ( this.moreKept( sel, ask ) ) return this._more.answer;
+    const pos = new Map( ask.pos );
+    if ( ask.back ) pos.delete( sel );
+    // (several layers: the others stand elsewhere in a moment, only what was moved by hand stays, see _frontFrom)
+    const back = !! ask.back && this.free( sel, ask.back, this.R.front > 0 ? new Map( [ ...pos ].filter( ( [ k ] ) => ask.hold.includes( k ) ) ) : pos );
+    if ( back && dot( ask.back, ask.back ) >= 1e-18 ) pos.set( sel, ask.back );
+    return { ...this.planFrom( sel, back ? pos : ask.pos, ask.again, new Set( ask.hold ) ), back };
+  }
+  // its answer is there already (made elsewhere, see take)
+  moreKept( sel, ask ) { return !! this._more && this._more.key === this._moreKey( sel, ask ); }
+  _moreKey( sel, ask ) { return JSON.stringify( [ sel, [ ...ask.pos ], ask.back, ask.again, ask.hold ] ) + this._planKey(); }
 
   // The part sel, moved by off, is in no other part as they stand (pos: id -> offset; the parts
   // not in it are at home). Not asked: its own group's base, and the members of the group it is
