@@ -3185,7 +3185,7 @@ export const CHECKS = [
         [ ALL, [ 'joint.atlanto_occipital', 'joint.elbow', 'joint.tarsometatarsal_4_5', 'space.lesser_sciatic_foramen' ], 0, [ 'mandible', 'femur_r' ] ],
         [ 'thorax', [ 'rib_7_r.tubercle', 'rib_7_r.crest_of_head', 'rib_6_l.tubercle' ], 300 ],
         [ 'lower_limb', [ 'fibula.head', 'femur.fovea', 'femur.greater_trochanter' ], 300 ],
-        [ 'skull', [ 'tooth.apex@tooth_12', 'mandible.angle' ], 300 ],
+        [ 'skull', [ 'tooth.apex@tooth_12', 'mandible.angle' ], 300, [ 'tooth_12' ] ],
       ];
       const one = async ( [ sec, cards, least, before ] ) => {
         const { ctx, page } = await t.open( '?section=' + sec );
@@ -3246,6 +3246,7 @@ export const CHECKS = [
           const at = () => page.evaluate( () => { const v = window.skullApp.viewer; return [ ...v.camera.position.toArray(), ...v.controls.target.toArray() ].map( ( x ) => x * 1000 ); } );
           // the jaws are back around a tooth that was shown alone (the second tap), and no spread stands: its root, in the
           // bone, is not left covered
+          await page.evaluate( ( id ) => window.skullApp.pickFromList( id ), before[ 0 ] ); await page.evaluate( markRest );
           await open( cards[ 0 ] ); await page.evaluate( markRest ); await press(); await press();
           await open( 'tooth.root@tooth_12' ); await page.evaluate( markRest );
           const m = await page.evaluate( markNow );
