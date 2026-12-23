@@ -10,8 +10,9 @@
 // the developer's speed panel (dev=1 in the address).
 // One thing is decided by it: the parts that look alike are drawn together (js/together.js), which
 // is far less work for the page; should this device's browser be slower at it all the same (one
-// can go a long way round without a word, and the tests run in another browser), the app
-// goes back to drawing them one by one here, by itself, until its next version.
+// can go a long way round without a word, and the tests run in another browser), or make another
+// picture of them than of the same parts drawn one by one, the app goes back to drawing them one
+// by one here, by itself, until its next version.
 //
 // Rules kept here:
 //  - only while the page is left alone: the model at rest and sharp, nothing loading, no finger
@@ -30,7 +31,7 @@
 const PX = new Uint8Array( 4 );
 export const TIME_KEY = 'skull.selftime';
 const RUN_KEY = 'skull.selftime.run';
-const WAYS_KEY = 'skull.selftime.apart'; // the app version in which this device draws the parts faster one by one
+const WAYS_KEY = 'skull.selftime.apart'; // the app version in which this device draws the parts better one by one
 // One finished frame slower than this: nothing more is timed. (A piece draws three frames at most, the one that
 // compares both ways of drawing seven, of a few parts, and none after 450 ms: so the page is never held
 // for more than about half a second, and for a fifth of that on a device that is anywhere near 60 frames a second.)
@@ -43,6 +44,8 @@ const WAIT_MS = 1000, WAITS = 30; // inside a run: looks, a second apart, while 
 const MAX_VIEWS = 12; // records kept (the oldest goes)
 const WAYS_PARTS = 60; // so many parts are enough to tell which way of drawing them is faster (one by one, each needs room of its own on the chip)
 const WAYS_MS = 2; // ms a frame, and a tenth of it: slower than one by one by more than this, twice
+const LOOK_PX = 1024; // so many pixels each way, in the middle of what shows, are looked at to see that both ways draw the same
+const LOOK_SHADE = 40, LOOK_SHARE = 0.02, LOOK_LEAST = 2000; // of 255; of the model's pixels there; and so many of these at least
 const SOFTWARE = /swiftshader|llvmpipe|softpipe|basic render|software/i;
 
 const now = () => performance.now();
@@ -56,7 +59,22 @@ export function readTimes( store ) {
   } catch ( e ) { return null; }
 }
 
-// does this device draw the parts faster one by one? (found by the timer in this very version)
+// The part of the model's pixels that look different in two pictures of it (RGBA, nothing where there is no model), or
+// null where there is too little of it to tell. (The two ways reach a point's place by different sums: a pixel at an edge may go
+// to either side of it, and a shade may be off by a little.)
+export function otherShare( a, b ) {
+  const x = new Uint32Array( a.buffer, a.byteOffset, a.length >> 2 ), y = new Uint32Array( b.buffer, b.byteOffset, b.length >> 2 );
+  let seen = 0, other = 0;
+  for ( let i = 0; i < x.length; i ++ ) {
+    if ( ! x[ i ] && ! y[ i ] ) continue;
+    seen ++;
+    if ( x[ i ] === y[ i ] ) continue;
+    for ( let j = i * 4, k = j + 4; j < k; j ++ ) if ( Math.abs( a[ j ] - b[ j ] ) > LOOK_SHADE ) { other ++; break; }
+  }
+  return seen < LOOK_LEAST ? null : other / seen;
+}
+
+// does this device draw the parts better one by one? (found by the timer in this very version)
 export function fasterApart( store, version ) {
   try { return !! store && store.getItem( WAYS_KEY ) === ( version || '-' ); } catch ( e ) { return false; }
 }
@@ -200,18 +218,21 @@ export class StageTimer {
     return this.v.together?.table ? true : this._late( R, R.first ); // (too slow because the parts are drawn together? The next piece tells)
   }
 
-  // 1. The parts drawn together against each on its own, with some of them: the same picture, so only the time tells
-  // the two apart. One by one must not be faster; where it is, twice, that is how this device draws from now on.
+  // 1. The parts drawn together against each on its own, with some of them (one here and one there of the whole row). It has
+  // to be the same picture, and one by one must not be faster; where either is not so, twice, one by one is how this device
+  // draws from now on.
   _ways( R ) {
     const v = this.v, tog = v.together;
-    if ( ! tog?.table || R.ways && ! R.slower ) return true;
-    const rest = [ ...v.parts.values() ].filter( ( p ) => p.mesh && p.mesh.visible ).slice( WAYS_PARTS ).flatMap( ( p ) => [ p.mesh, p.hullMesh ] ).filter( ( m ) => m.visible );
-    const best = [ Infinity, Infinity ], page = [ Infinity, Infinity ], t0 = now();
+    if ( ! tog?.table || R.ways && ! R.against ) return true;
+    const all = [ ...v.parts.values() ].filter( ( p ) => p.mesh && p.mesh.visible ), every = Math.max( 1, all.length / WAYS_PARTS );
+    const few = new Set( Array.from( { length: Math.min( all.length, WAYS_PARTS ) }, ( _, i ) => all[ Math.floor( i * every ) ] ) );
+    const rest = all.filter( ( p ) => ! few.has( p ) ).flatMap( ( p ) => [ p.mesh, p.hullMesh ] ).filter( ( m ) => m.visible );
+    const best = [ Infinity, Infinity ], page = [ Infinity, Infinity ], seen = [], t0 = now();
     this._sync();
     try {
       for ( const m of rest ) m.visible = false;
       for ( let i = 0; i < 3; i ++ ) {
-        const f = [ 0, 1 ].map( ( k ) => { tog.off = k === 1; return this._frame(); } );
+        const f = [ 0, 1 ].map( ( k ) => { tog.off = k === 1; const ms = this._frame(); seen[ k ] = this._read( seen[ k ] ); return ms; } );
         // (the first two frames also bring what each way needs to the chip: they count only when there is no time for more)
         const more = f[ 0 ][ 1 ] + f[ 1 ][ 1 ] < SLOW_MS && now() - t0 < SLOW_MS * 3;
         if ( i || ! more ) for ( const k of [ 0, 1 ] ) { best[ k ] = Math.min( best[ k ], f[ k ][ 1 ] ); page[ k ] = Math.min( page[ k ], f[ k ][ 0 ] ); }
@@ -219,14 +240,24 @@ export class StageTimer {
       }
     } finally { tog.off = false; for ( const m of rest ) m.visible = true; this._restore(); this.frames ++; }
     R.ways = [ ...best, ...page ];
-    if ( best[ 0 ] > best[ 1 ] * 1.1 + WAYS_MS ) {
-      R.slower = ( R.slower || 0 ) + 1;
-      if ( R.slower < 2 ) return true; // (once more)
-      tog.leave( 'slower on this device' );
+    R.other = otherShare( ...seen );
+    const why = R.other > LOOK_SHARE ? 'another picture on this device' : best[ 0 ] > best[ 1 ] * 1.1 + WAYS_MS ? 'slower on this device' : '';
+    if ( why ) {
+      R.against = ( R.against || 0 ) + 1;
+      if ( R.against < 2 ) return true; // (once more)
+      tog.leave( why );
       try { this.store.setItem( WAYS_KEY, this.version || '-' ); } catch ( e ) { /* private mode: for this visit */ }
       R.first = this._frame()[ 1 ];
-    } else R.slower = 0;
+    } else R.against = 0;
     return this._late( R, R.first );
+  }
+  // the pixels in the middle of what shows, as the chip has drawn them
+  _read( to ) {
+    const v = this.v, gl = v.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, w = Math.min( W, LOOK_PX ), h = Math.min( H, LOOK_PX ), q = W / v.width, i = v.insets;
+    const at = ( middle, size, whole ) => Math.round( Math.max( 0, Math.min( whole - size, middle * q - size / 2 ) ) );
+    to ||= new Uint8Array( w * h * 4 );
+    gl.readPixels( at( ( i.left + v.width - i.right ) / 2, w, W ), at( ( i.bottom + v.height - i.top ) / 2, h, H ), w, h, gl.RGBA, gl.UNSIGNED_BYTE, to );
+    return to;
   }
 
   // 2. the frame as it is drawn at rest, twice
@@ -308,8 +339,9 @@ export class StageTimer {
       inkWhole: plain !== null && noink !== null ? r1( Math.max( 0, plain - noink ) ) : null,
       small: r1( small ),
       remade: Number.isFinite( R.down ) && Number.isFinite( R.up ) && small !== null && sharp !== null ? [ r1( Math.max( 0, R.down - small ) ), r1( Math.max( 0, R.up - sharp ) ) ] : null,
-      // (some sixty parts drawn together and one by one: the finished frames, then the page's own work in them)
-      ways: R.ways ? R.ways.map( r1 ) : null,
+      // (some sixty parts drawn together and one by one: the finished frames, then the page's own work in them; and how many
+      // in a hundred of the model's pixels the two draw differently)
+      ways: R.ways ? R.ways.map( r1 ) : null, other: Number.isFinite( R.other ) ? Math.round( R.other * 1e4 ) / 100 : null,
     } );
     if ( v.together && ! v.together.table ) rec.apart = true; // (the parts are drawn one by one here)
     this.result = rec;
@@ -334,7 +366,7 @@ export function timeLine( r ) {
   if ( r.slow && ! Number.isFinite( r.frame ) ) return `too slow to time (a finished frame took ${ ms( r.late ?? r.first ) } ms), ${ r.at }`;
   return ( r.slow ? `stopped at a frame of ${ ms( r.late ) } ms (${ r.piece }); before it: ` : '' ) + `frame ${ ms( r.frame ) } ms finished (the page's own work ${ ms( r.page ) }; model ${ ms( r.model ) }, outlines' map ${ ms( r.map ) }, outlines' pass ${ ms( r.ink ) }`
     + ( r.inkWhole !== null && r.inkWhole !== undefined ? `, on the whole screen ${ ms( r.inkWhole ) }` : '' ) + ')'
-    + ( r.ways ? `; ${ WAYS_PARTS } parts drawn together ${ ms( r.ways[ 0 ] ) } ms (the page ${ ms( r.ways[ 2 ] ) }), one by one ${ ms( r.ways[ 1 ] ) } (${ ms( r.ways[ 3 ] ) })` : '' ) + ( r.apart ? '; drawn one by one here' : '' )
+    + ( r.ways ? `; ${ WAYS_PARTS } parts drawn together ${ ms( r.ways[ 0 ] ) } ms (the page ${ ms( r.ways[ 2 ] ) }), one by one ${ ms( r.ways[ 1 ] ) } (${ ms( r.ways[ 3 ] ) })${ Number.isFinite( r.other ) ? `, ${ r.other } % of the pixels differ` : '' }` : '' ) + ( r.apart ? '; drawn one by one here' : '' )
     + ( r.small !== null && r.small !== undefined ? `; at the small moving size ${ ms( r.small ) } ms; canvas re-made in ${ r.remade ? ms( r.remade[ 0 ] ) + ' and ' + ms( r.remade[ 1 ] ) : '-' } ms` : '' )
     + `; ${ r.canvas }, ${ r.level }, ${ r.parts } parts, ${ r.calls } draws, screen ${ ms( r.refresh ) } ms${ r.learned ? '' : ' (not learned)' }, ${ r.at }`;
 }

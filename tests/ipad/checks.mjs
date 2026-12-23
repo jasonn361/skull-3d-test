@@ -857,7 +857,7 @@ export const CHECKS = [
       } );
       const r = done.r || {};
       t.ok( done.state === 'done' && ! r.slow && [ 'page', 'frame', 'map', 'model', 'ink', 'inkWhole', 'small' ].every( ( k ) => Number.isFinite( r[ k ] ) && r[ k ] >= 0 ) && Array.isArray( r.remade )
-        && Array.isArray( r.ways ) && r.ways.length === 4 && r.ways.every( ( x ) => x > 0 ),
+        && Array.isArray( r.ways ) && r.ways.length === 4 && r.ways.every( ( x ) => x > 0 ) && r.other === 0,
         'left alone, the page times its frame: every stage has its number (' + JSON.stringify( r ) + ')', done.state + ' ' + done.why );
       t.ok( r.frame >= r.page && r.frame >= r.small && r.inkWhole >= r.ink, 'the numbers hang together: the page\'s own work lies inside the frame (' + r.page + ' of ' + r.frame + ' ms), the small picture is not slower (' + r.small + '), the outlines on the whole screen not faster than on their squares (' + r.inkWhole + ' against ' + r.ink + ')' );
       t.ok( done.ratio === done.high && done.masked === true && ! done.noInk && done.hash === before, 'afterwards the view is as it was: sharp, the outlines on their squares, the picture the same to the pixel', JSON.stringify( { ratio: done.ratio, masked: done.masked, noInk: done.noInk, same: done.hash === before } ) );
@@ -917,6 +917,18 @@ export const CHECKS = [
         opens[ mark ] = await b.page.evaluate( () => window.skullApp.viewer.together.facts().on );
       }
       t.ok( opens.this === false && opens.older === true, 'the next visit begins with it', JSON.stringify( opens ) );
+      // 7. ... and so does one that makes another picture of them (here half of every part is missing)
+      const odd = await b.page.evaluate( async () => {
+        const M = await import( './js/selftime.js' ), v = window.skullApp.viewer, md = v.renderer.extensions.get( 'WEBGL_multi_draw' ), own = md.multiDrawElementsWEBGL, gpu = v.gpuString;
+        const m = new Map(), store = { getItem: ( k ) => ( m.has( k ) ? m.get( k ) : null ), setItem: ( k, x ) => { m.set( k, String( x ) ); }, removeItem: ( k ) => { m.delete( k ); } };
+        v.gpuString = () => 'Apple GPU'; // (not forced: it stops at this browser's first slow frame, right after the look at both ways)
+        md.multiDrawElementsWEBGL = function ( mode, counts, ...x ) { own.call( this, mode, counts.map( ( n ) => Math.floor( n / 6 ) * 3 ), ...x ); };
+        const tm = new M.StageTimer( v, { id: 'a-view', version: 'x', store } );
+        try { tm.poke(); for ( let i = 0; i < 300 && ( tm.state === 'wait' || tm.state === 'run' ); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 200 ) ); } finally { md.multiDrawElementsWEBGL = own; v.gpuString = gpu; }
+        const f = v.together.facts();
+        return { on: f.on, why: f.why, state: tm.state, other: tm.result?.other, kept: M.fasterApart( store, 'x' ) };
+      } );
+      t.ok( ! odd.on && /picture/.test( odd.why ) && odd.other > 5 && odd.kept, 'a device that makes another picture of the parts drawn together goes back to one by one too', JSON.stringify( odd ) );
       t.ok( ! a.page.problems.length && ! b.page.problems.length, 'no errors on the pages opened for this check', [ ...a.page.problems, ...b.page.problems ].slice( 0, 6 ).join( ' | ' ) );
     },
   },
