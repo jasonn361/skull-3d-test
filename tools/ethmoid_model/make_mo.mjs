@@ -3,7 +3,7 @@
 // a fallback buffer 1 (no data, uncompressed size); float VEC3/VEC4 attributes in ATTRIBUTES mode with the EXPONENTIAL
 // filter at 18 bits (the existing twins' precision: relative error <= 7.6e-6), COLOR_0 in ATTRIBUTES mode with no
 // filter, indices in INDICES mode (triangle order kept exactly, so landmark regions index the same triangles).
-// Run: node tools/ethmoid_model/make_mo.mjs [models/ear_bones/ossicles]   (the files' stem; none: models/skull; needs meshoptimizer: from the repo, or GT_MODULES, default /tmp/gt/)
+// Run: node tools/ethmoid_model/make_mo.mjs [models/ear_bones/ossicles] [low,medium,full] [Separate]   (the files' stem; none: models/skull; needs meshoptimizer: from the repo, or GT_MODULES, default /tmp/gt/)
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -16,6 +16,7 @@ await MeshoptEncoder.ready; await MeshoptDecoder.ready;
 const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '../..' );
 const BITS = 18;
 const STEM = process.argv[ 2 ] || 'models/skull';
+const MODE = process.argv[ 4 ] || 'SharedVector';   // (the arm's twins hold one exponent a number: Separate)
 
 function readGlb( p ) {
   const b = fs.readFileSync( p ); const n = b.readUInt32LE( 12 );
@@ -24,7 +25,7 @@ function readGlb( p ) {
 }
 function pad4( n ) { return ( n + 3 ) & ~3; }
 
-for ( const level of [ 'low', 'medium', 'full' ] ) {
+for ( const level of ( process.argv[ 3 ] || 'low,medium,full' ).split( ',' ) ) {
   const { j, bin } = readGlb( path.join( ROOT, `${ STEM }_${ level }.glb` ) );
   const viewAcc = new Map();
   for ( const a of j.accessors ) viewAcc.set( a.bufferView, a );
@@ -44,7 +45,7 @@ for ( const level of [ 'low', 'medium', 'full' ] ) {
     } else if ( a.componentType === 5126 && comps >= 3 ) {
       const stride = comps * 4;
       const f = new Float32Array( raw.slice().buffer );
-      const filtered = MeshoptEncoder.encodeFilterExp( f, count, stride, BITS );
+      const filtered = MeshoptEncoder.encodeFilterExp( f, count, stride, BITS, MODE );
       enc = MeshoptEncoder.encodeGltfBuffer( filtered, count, stride, 'ATTRIBUTES' );
       ext = { byteStride: stride, count: count, mode: 'ATTRIBUTES', filter: 'EXPONENTIAL' };
       // check: decode and compare
