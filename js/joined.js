@@ -1,4 +1,5 @@
 import { fetchRetry } from './net.js';
+import { nextTurn } from './turns.js';
 
 // Brief 64: a region made of other regions (content/registry.json "members"; the trunk view = the spine
 // and the ribcage). It stores nothing of its own but a small ghost file: its models, parts tree, cards,
@@ -70,6 +71,18 @@ export function joinJson( list ) {
   return xs.length ? xs.reduce( joinTwo ) : null;
 }
 
+// the same, one member at a time with a pause after each (the landmark areas of the whole body: 45 ms in one go)
+export async function joinSoon( list ) {
+  let out = null;
+  for ( const x of list ) {
+    if ( x == null ) continue;
+    if ( out === null ) { out = x; continue; }
+    await new Promise( nextTurn );
+    out = joinTwo( out, x );
+  }
+  return out;
+}
+
 export const isJoined = ( url ) => Array.isArray( url );
 
 // One JSON file, or the join of a list of them (null when any of them cannot be read: a part of a
@@ -82,7 +95,7 @@ export async function readJson( url, init = { cache: 'no-cache' } ) {
     return r.json();
   };
   if ( ! Array.isArray( url ) ) return one( url );
-  return joinJson( await Promise.all( url.map( one ) ) );
+  return joinSoon( await Promise.all( url.map( one ) ) );
 }
 
 // the file beside each address of a list (a landmark file's areas)

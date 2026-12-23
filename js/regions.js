@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { followLocal, followPaint, restOf } from './follow.js';
 import { clearOfBlue, isCartilage } from './tissue.js';
+import { between, meets } from './rays.js';
 
 export const REGION_OFFSET = - 1;
 export const LABEL_GAP = 7;       // CSS px between a region's centre mark and its name
@@ -826,7 +827,6 @@ export class LandmarkRegions {
     const now = performance.now();
     const cover = checkCover || now - this._occAt > OCCLUSION_EVERY;
     if ( cover ) this._occAt = now;
-    const pickables = cover ? viewer.pickables() : null;
     const front = camera.getWorldDirection( new THREE.Vector3() );
     const pxPerMetre = ( distance ) => camera.isPerspectiveCamera
       ? H / ( 2 * Math.tan( THREE.MathUtils.degToRad( camera.fov ) / 2 ) * distance ) : H * camera.zoom / ( camera.top - camera.bottom );
@@ -842,6 +842,9 @@ export class LandmarkRegions {
     // the round arrows of "Spread apart" (rails.js): a name goes to a side clear of them when one is free
     const arrows = viewer.labelAvoid ? viewer.labelAvoid() : [];
     const world = new THREE.Vector3(), facing = new THREE.Vector3(), clip = new THREE.Vector3(), dir = new THREE.Vector3();
+    // the parts that can lie between the eye and any of these places
+    let beside = null;
+    const infront = () => beside ||= between( viewer.pickables(), eye, order.flatMap( ( label ) => label.record.spots.map( ( s ) => followLocal( mesh, s.at, this._follow, new THREE.Vector3() ).applyMatrix4( mesh.matrixWorld ) ) ) );
     for ( const label of order ) {
       const record = label.record;
       // the spot that looks at the viewer most (the one in use is kept unless another is clearly better)
@@ -873,7 +876,7 @@ export class LandmarkRegions {
         this.ray.set( eye, dir );
         this.ray.near = camera.near / Math.max( 1e-6, dir.dot( front ) );
         this.ray.far = distance - OCCLUSION_MARGIN;
-        label.covered = this.ray.intersectObjects( pickables || viewer.pickables(), false ).length > 0;
+        label.covered = meets( this.ray, infront() ) >= 0;
       }
       if ( label.covered && ! isSel ) { this._hide( label ); continue; }
       // beside the mark: the side away from the middle of the bone first, the last side kept if it still fits

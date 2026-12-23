@@ -57,7 +57,9 @@ const bellyOf = ( g ) => {
 // metres; n of them show the muscles (their bellies), free of those have nothing in front; hides: each part that lies in front
 // of some of them, with the list of those; red: of which not its tendon does; over: in how many parts' lists (hides) each cell
 // stands. drawn( id, part ): the parts that are, or will be, drawn.
-export function look( viewer, ids, dir, drawn, cells = CELLS ) {
+export function look( ...a ) { const job = lookSteps( ...a ); for ( ;; ) { const r = job.next(); if ( r.done ) return r.value; } }
+// (the same a little at a time: it stops after each part it has drawn)
+export function* lookSteps( viewer, ids, dir, drawn, cells = CELLS ) {
   const own = new Set( ids ), e = dir.clone().normalize(), box = new THREE.Box3(), c = new THREE.Vector3();
   const u = new THREE.Vector3( 0, 1, 0 ).cross( e );
   if ( u.lengthSq() < 1e-6 ) u.set( 1, 0, 0 );
@@ -82,9 +84,10 @@ export function look( viewer, ids, dir, drawn, cells = CELLS ) {
   // corners, the nearest ); red: only those with a corner in its belly
   const draw = ( g, at, red = null ) => {
     const p = restOf( g ), n = p.length / 3, q = new Float32Array( n * 3 ), ix = g.index?.array, m = ix ? ix.length : n;
-    for ( let i = 0; i < n; i ++ ) {
-      const x = p[ 3 * i ], y = p[ 3 * i + 1 ], z = p[ 3 * i + 2 ];
-      q[ 3 * i ] = ( x * u.x + y * u.y + z * u.z - U[ 0 ] ) / cell; q[ 3 * i + 1 ] = ( x * w.x + y * w.y + z * w.z - V[ 0 ] ) / cell; q[ 3 * i + 2 ] = x * e.x + y * e.y + z * e.z;
+    const { x: ux, y: uy, z: uz } = u, { x: wx, y: wy, z: wz } = w, { x: ex, y: ey, z: ez } = e, u0 = U[ 0 ], v0 = V[ 0 ];
+    for ( let i = 0; i < q.length; i += 3 ) {
+      const x = p[ i ], y = p[ i + 1 ], z = p[ i + 2 ];
+      q[ i ] = ( x * ux + y * uy + z * uz - u0 ) / cell; q[ i + 1 ] = ( x * wx + y * wy + z * wz - v0 ) / cell; q[ i + 2 ] = x * ex + y * ey + z * ez;
     }
     for ( let i = 0; i < m; i += 3 ) {
       const a = 3 * ( ix ? ix[ i ] : i ), b = 3 * ( ix ? ix[ i + 1 ] : i + 1 ), d = 3 * ( ix ? ix[ i + 2 ] : i + 2 );
@@ -116,6 +119,7 @@ export function look( viewer, ids, dir, drawn, cells = CELLS ) {
       if ( last[ k ] !== nth ) { last[ k ] = nth; over[ k ] ++; list.push( k ); }
       if ( isRed && ! isRed( i ) ) pale[ k ] = nth;
     } );
+    yield;
     if ( ! list.length ) continue;
     hides.set( id, list );
     red.set( id, isRed ? list.filter( ( k ) => pale[ k ] !== nth ) : list );

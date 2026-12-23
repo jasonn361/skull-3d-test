@@ -2,12 +2,14 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+import { computeBoundsTree, disposeBoundsTree } from 'three-mesh-bvh';
+import { raycastNear } from './rays.js';
+import { nextTurn, allNow, inTurns, rests } from './turns.js'; // work done a little at a time
 import { buildTrees, treeWorkerState } from './tree_worker.js'; // brief 07: the pick trees in a worker
 import { SpreadWorld, solidOfShape } from './spread.js';
 import { plansBeside, plansLost, sendShapes, askPlan, planOpen, stopPlan } from './spread_plans.js';
 import { SKULL, POLE, packedName } from './sections.js';
-import { openSide } from './side.js'; // the side a picked part is looked at from
+import { sideSteps } from './side.js'; // the side a picked part is looked at from
 import { fetchRetry } from './net.js';
 import { isCartilage } from './tissue.js';
 import { takeShares, mirrorShares } from './follow_shares.js';
@@ -40,8 +42,17 @@ function glbNeedsMeshopt( buffer ) {
     return new TextDecoder().decode( new Uint8Array( buffer, 20, len ) ).indexOf( '"EXT_meshopt_compression"' ) >= 0;
   } catch ( e ) { return false; }
 }
-async function loaderFor( buffer ) {
+// rest (js/turns.js rests): the shapes are taken out of the file one after the other, with a pause whenever that has taken a while
+async function loaderFor( buffer, rest = null ) {
   const loader = new GLTFLoader();
+  if ( rest ) loader.register( ( parser ) => {
+    let last = Promise.resolve();
+    return { name: 'one_by_one', loadMesh( i ) {
+      const mesh = last.then( rest ).then( () => parser.loadMesh( i ) );
+      last = mesh.catch( () => {} );
+      return mesh;
+    } };
+  } );
   if ( glbNeedsMeshopt( buffer ) ) {
     meshoptDecoder = meshoptDecoder || import( MESHOPT_URL ).then( async ( m ) => { await m.MeshoptDecoder.ready; return m.MeshoptDecoder; } );
     meshoptDecoder.catch( () => { meshoptDecoder = null; } );
@@ -52,7 +63,7 @@ async function loaderFor( buffer ) {
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
-THREE.Mesh.prototype.raycast = acceleratedRaycast;
+THREE.Mesh.prototype.raycast = raycastNear;
 
 const PI = Math.PI;
 export const VIEWS = SKULL.views;
@@ -156,6 +167,8 @@ const TAP_MOST = 280; // ms: how long the spread of the part under a resting fin
 const TAP_SLICE_MS = 8;
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
 const PLAN_SLICE_MS = 12; // ms: the longest turn of that work
+const SIDE_SLICE_MS = 7;   // ms: the search for the side a picked part is looked at from takes so long at a time (see focusPart)
+const STILL_MOST = 400;    // ms: how long the picture may stand still at most (see holdPicture)
 const PLAN_SLICE_FEW = 40; // ms: the same in a world of fewer parts, whose pictures are drawn sooner
 // ms from the end of a turn (the last finger lifts, a view is asked for) until the parts go aside for the new view; what
 // they do then is worked out meanwhile (_turnSoon). (Person, 2026-12-23: "a small delay so its not constantly updating",
@@ -171,11 +184,6 @@ const _zAxis = new THREE.Vector3( 0, 0, 1 );
 const KIV_MS = 420;
 const KIV_PART_PX = 12;
 const KIV_ARROW_PX = 30;
-// work that goes on in the page's very next turn, after whatever waits (a finger, a frame). A timer comes 4 ms late, and
-// later still while a finger lands
-const turns = new MessageChannel(), turnsOf = [];
-turns.port1.onmessage = () => turnsOf.shift()?.();
-const nextTurn = ( f ) => { turnsOf.push( f ); turns.port2.postMessage( 0 ); };
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 // adds the offset o (or nothing) to the points a[ from .. to ) (x, y, z after each other)
@@ -1014,7 +1022,8 @@ export class Viewer {
   // is already loaded. Returns true when it was parsed.
   async prepare( name, dl ) {
     if ( this.loaded( name ) ) return false;
-    const set = await this._parse( name, dl );
+    // (a little at a time: the whole body's full detail held the page for 200 to 300 ms)
+    const set = await this._parse( name, dl, rests( SIDE_SLICE_MS ) );
     if ( this.loaded( name ) ) { this._disposeSet( set ); return false; }
     this.kept.set( name, set );
     this._keptTreesSoon();
@@ -1035,6 +1044,9 @@ export class Viewer {
     return true;
   }
 
+  // Can a loaded level be shown without a stop? If not, what the graphics chip needs for it is made a little at a time, and `then` is told
+  rowReady( name, then ) { const set = this.kept.get( name ); return ! set || this.together.rowReady( set, then ); }
+
   // Free a kept level that is not on screen (memory; a test hook). False when there was none.
   forget( name ) {
     const set = this.kept.get( name );
@@ -1053,21 +1065,21 @@ export class Viewer {
     set.empty?.dispose();
   }
 
-  // GLB -> { name, geoms: part id -> geometry, load: facts }. Nothing on screen changes.
-  async _parse( name, dl ) {
+  // GLB -> { name, geoms: part id -> geometry, load: facts }. Nothing on screen changes. rest: with pauses (loaderFor)
+  async _parse( name, dl, rest = null ) {
     const t0 = performance.now();
     this._parsing ++;
     const gltfs = [];
     let failed = null;
     try {
       // (brief 64: a level of a region with members is one file per member)
-      for ( const b of dl.buffers || [ dl.buffer ] ) if ( b ) gltfs.push( await ( await loaderFor( b ) ).parseAsync( b, '' ) );
+      for ( const b of dl.buffers || [ dl.buffer ] ) if ( b ) { if ( rest ) await rest(); gltfs.push( await ( await loaderFor( b, rest ) ).parseAsync( b, '' ) ); }
     } catch ( e ) { failed = e; } finally { this._parsing --; this._learnTry(); }
     if ( failed ) {
       // brief 07: a packed file that cannot be read (no decoder, no WebAssembly): the plain twin, for the rest of the visit
       if ( ! dl.packed ) throw failed;
       this.meshoptOff = true;
-      return this._parse( name, await this.download( name, null, null, true ) );
+      return this._parse( name, await this.download( name, null, null, true ), rest );
     }
     this.parseCount ++;
     const found = new Map();
@@ -1098,12 +1110,13 @@ export class Viewer {
         if ( g.getAttribute( '_snormal' )?.itemSize === 3 ) attrs.snormal ++;
         if ( g.getAttribute( '_aux' )?.itemSize === 4 ) attrs.aux ++;
         prepGeometry( g );
+        if ( rest ) await rest();
       }
     } catch ( e ) {
       for ( const g of found.values() ) g.dispose();
       throw e;
     }
-    for ( const [ id, p ] of twins ) found.set( id, mirrorGeometry( found.get( p.def.mirror_of ) ) );
+    for ( const [ id, p ] of twins ) { found.set( id, mirrorGeometry( found.get( p.def.mirror_of ) ) ); if ( rest ) await rest(); }
     this.attrCheck = { ...( this.attrCheck || {} ), [ name ]: attrs };
     let triangles = 0;
     const missing = [];
@@ -1680,7 +1693,7 @@ export class Viewer {
     if ( ! soon ) this.emit( 'select', id );
   }
   _tellSoon( id ) {
-    const job = this._untold = { id }, tell = () => { if ( this._untold === job ) this.tellNow( true ); };
+    const tell = () => { if ( this._untold === job ) this.tellNow( true ); }, job = this._untold = { id, tell };
     this._afterDrawn( tell );
     setTimeout( tell, 250 ); // (no frame comes: the page was left right after the tap)
   }
@@ -2731,6 +2744,23 @@ export class Viewer {
     if ( this.treesReady ) this._solidsSoon(); // the solids are made again, ahead
   }
 
+  // one after the other, each in a task of its own. One that takes several (it gives back a promise) has the rest wait for it.
+  _inTurn( q ) {
+    const next = () => {
+      let r;
+      try { r = q.shift()(); } finally { if ( q.length ) { if ( r?.then ) r.then( () => setTimeout( next, 0 ) ); else setTimeout( next, 0 ); } }
+    };
+    setTimeout( next, 0 );
+  }
+  // a search written in steps goes on for SIDE_SLICE_MS at a time, for as long as waits() is true (js/turns.js)
+  inSteps( steps, waits ) { return inTurns( steps, waits, SIDE_SLICE_MS ); }
+  // The picture stays as it is while something is put together on the model over several turns (a question of the review:
+  // parts come back, others go), so that it is never seen half done. Gives the function that ends it.
+  holdPicture() {
+    const end = () => { if ( this._still !== mine ) return; clearTimeout( mine ); this._still = 0; this.requestRender(); };
+    const mine = this._still = setTimeout( end, STILL_MOST );
+    return end;
+  }
   // fn once the next frame has been drawn, in a task of its own (the frame is on screen before fn's work starts)
   _afterDrawn( fn ) {
     if ( this.testing || this.suspended || ! this.level ) { setTimeout( fn, 0 ); return; }
@@ -3418,6 +3448,7 @@ export class Viewer {
     const target = this.center.clone().applyMatrix4( m );
     const n = pts.length / 3, A = new Float32Array( n ), B = new Float32Array( n ), C = new Float32Array( n );
     const v = new THREE.Vector3();
+    let left = n; // the points that can still be the outermost ones (narrow)
     if ( one ) {
       // the middle of the part's own extent along the three view axes
       let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity, z0 = Infinity, z1 = - Infinity;
@@ -3435,7 +3466,7 @@ export class Viewer {
     const extent = ( d ) => {
       let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
       let kx0 = 0, kx1 = 0, ky0 = 0, ky1 = 0;
-      for ( let i = 0; i < n; i ++ ) {
+      for ( let i = 0; i < left; i ++ ) {
         const k = 1 / ( ( d - C[ i ] ) );
         const px = A[ i ] * k / tanH, py = B[ i ] * k / tanV;
         if ( px < x0 ) { x0 = px; kx0 = k; } if ( px > x1 ) { x1 = px; kx1 = k; }
@@ -3444,9 +3475,29 @@ export class Viewer {
       return { size: Math.max( ( x1 - x0 ) / 2 / fw, ( y1 - y0 ) / 2 / fh ), cx: ( x0 + x1 ) / 2, cy: ( y0 + y1 ) / 2,
         sx: ( x0 + x1 ) * tanH / ( kx0 + kx1 ), sy: ( y0 + y1 ) * tanV / ( ky0 + ky1 ) };
     };
+    // With the camera's distance between lo and hi a point's place in the picture lies between its places from there and
+    // there: one that another passes on each side for certain is never outermost and is left out from here on. (Of 3000
+    // points some hundred are left after a few halvings: the search took 2.4 ms, and a landmark's ways ask for 27 of them.)
+    const narrow = ( lo, hi ) => {
+      let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
+      for ( let i = 0; i < left; i ++ ) {
+        const p = 1 / ( lo - C[ i ] ), q = 1 / ( hi - C[ i ] ), a = A[ i ], b = B[ i ];
+        x0 = Math.min( x0, Math.max( a * p, a * q ) ); x1 = Math.max( x1, Math.min( a * p, a * q ) );
+        y0 = Math.min( y0, Math.max( b * p, b * q ) ); y1 = Math.max( y1, Math.min( b * p, b * q ) );
+      }
+      const e = 1e-6;
+      let k = 0;
+      for ( let i = 0; i < left; i ++ ) {
+        const p = 1 / ( lo - C[ i ] ), q = 1 / ( hi - C[ i ] ), a = A[ i ], b = B[ i ];
+        if ( Math.min( a * p, a * q ) > x0 + e && Math.max( a * p, a * q ) < x1 - e && Math.min( b * p, b * q ) > y0 + e && Math.max( b * p, b * q ) < y1 - e ) continue;
+        A[ k ] = a; B[ k ] = b; C[ k ++ ] = C[ i ];
+      }
+      left = k;
+    };
     let d = this.fitDistance();
     for ( let pass = 0; pass < ( one ? 6 : 3 ); pass ++ ) {
       let nearest = 0;
+      left = n;
       for ( let i = 0; i < n; i ++ ) {
         v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ).sub( target );
         A[ i ] = v.dot( x ); B[ i ] = v.dot( y ); C[ i ] = v.dot( z );
@@ -3458,6 +3509,7 @@ export class Viewer {
       let lo = one ? Math.max( nearest + 0.02, this.controls.minDistance ) : nearest + 0.01;
       let hi = Math.max( 4, this.controls.maxDistance );
       for ( let it = 0; it < 40; it ++ ) {
+        if ( it === 4 || it === 8 || it === 14 ) narrow( lo, hi );
         const mid = ( lo + hi ) / 2;
         if ( extent( mid ).size > fill ) lo = mid; else hi = mid;
       }
@@ -3524,20 +3576,22 @@ export class Viewer {
   // side: { theta, phi } to look from (else the part's own side); had: several regions on, the angle that stays where the part
   // shows from it (else the one the view has now)
   focusPart( id, ms = 350, side = null, had = null ) {
-    // (several regions on: the search for the side takes as long as a few frames. The outline of the part just picked is
-    // drawn first; then the camera goes, and then the spread is worked out for where it goes: select() put that into the
+    // (several regions on, or a pick by her finger that the page is not told of yet: the search for the side takes as long as
+    // a few frames. The outline of the part just picked is drawn first, and the page told; then the side is looked for, a
+    // little at a time, and the camera goes, and then the spread is worked out for where it goes: select() put that into the
     // same queue. Another flight, a hand on the model or another pick meanwhile calls this one off.)
     if ( id && ! side && this._focusWait === id && this.focusId === id ) return;
-    if ( ms > 0 && ! side && id && id === this.selected && id !== this.focusId && this.keepAngle && this.spreadOnSelect && this.level && ! this.testing && ! this.suspended ) {
+    if ( ms > 0 && ! side && id && id === this.selected && id !== this.focusId && ( this.keepAngle || this._untold ) && this.spreadOnSelect && this.level && ! this.testing && ! this.suspended ) {
       this._focusWait = this.focusId = id;
       this.framed = false;
-      ( this._drawnQ ||= [] ).unshift( () => {
-        if ( this._focusWait !== id ) return;
-        this._focusWait = null;
-        if ( this.focusId !== id ) return;
+      const q = ( this._drawnQ ||= [] ), waits = () => this._focusWait === id && this.focusId === id;
+      q.splice( this._untold ? q.indexOf( this._untold.tell ) + 1 : 0, 0, () => {
+        if ( ! waits() ) return;
         this.focusId = null; // (just picked: the side is looked for)
-        this._focusPart( id, ms, null, had );
-        this._apartLook();
+        return this.inSteps( this._focusSteps( id, ms, null, had ), waits ).then( ( found ) => {
+          if ( this._focusWait === id ) this._focusWait = null;
+          if ( found ) this._apartLook();
+        } );
       } );
       this.requestRender();
       return;
@@ -3546,7 +3600,21 @@ export class Viewer {
     if ( id === this.selected ) this._apartLook();
   }
 
-  _focusPart( id, ms, side = null, had = null ) {
+  // the same for any look for where the camera goes (steps: a generator, whose end is the flight): after the next picture, a
+  // little at a time, called off in the same way
+  lookSoon( steps ) {
+    const mine = this._focusWait = { steps }, waits = () => this._focusWait === mine;
+    this._afterDrawn( () => waits() && this.inSteps( steps, waits ).then( () => { if ( waits() ) this._focusWait = null; } ) );
+  }
+  // (what the look itself does on its way, a flight that comes with it too, does not call it off)
+  keepLooking( fn ) {
+    const wait = this._focusWait;
+    fn();
+    this._focusWait = wait;
+  }
+
+  _focusPart( ...a ) { allNow( this._focusSteps( ...a ) ); }
+  * _focusSteps( id, ms, side = null, had = null ) {
     if ( ! this.parts.has( id ) ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
     if ( this.keeping && this.frameShown( ms ) ) return;
@@ -3556,7 +3624,7 @@ export class Viewer {
     const s = this.focusSide, on = ! side && id === this.focusId, again = on && ! now && s && s.id === id && s.study === this.studySide ? s : null;
     this.focusId = id;
     this.framed = false;
-    const pose = now && ! on ? this.poseOf( [ id ], null, { usual: now } ) : this.poseOf( [ id ], now || side || again );
+    const pose = yield* now && ! on ? this._poseSteps( [ id ], null, { usual: now } ) : this._poseSteps( [ id ], now || side || again );
     this.focusSide = side || now ? null : { id, theta: pose.theta, phi: pose.phi, study: this.studySide };
     this.flyTo( { ...pose, keepRoll: !! now && pose.theta === now.theta && pose.phi === now.phi }, ms );
   }
@@ -3565,7 +3633,8 @@ export class Viewer {
   // side ({ theta, phi }; without it the side they can be seen from, js/side.js, or with open: false the side they lie on,
   // whatever covers them there; usual: the side that stays where they show well enough from it, whichever they lie on):
   // { theta, phi, radius, target }
-  poseOf( ids, side = null, { open = true, usual = null } = {} ) {
+  poseOf( ...a ) { return allNow( this._poseSteps( ...a ) ); }
+  * _poseSteps( ids, side = null, { open = true, usual = null } = {} ) {
     const id = ids[ 0 ], one = ids.length === 1, p = this.parts.get( id );
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
     const all = one ? null : this._pointsOf( ids );
@@ -3590,7 +3659,7 @@ export class Viewer {
       // only where others cover the part from there. In a limb's it says nothing: a kneecap was looked at from behind. There
       // it stays only for a part that cannot be seen from any side.
       const limb = ! usual && Math.abs( this.center.x ) > this.halfWidth / 2, flip = this.studySide === 'left' ? - 1 : 1; // (the left limb is the right one mirrored)
-      const seen = open && ! fixed && openSide( this, ids, { theta: flip * theta, phi }, ! limb, !! usual );
+      const seen = open && ! fixed && ( yield* sideSteps( this, ids, { theta: flip * theta, phi }, ! limb, !! usual ) );
       if ( seen ) { theta = flip * seen.theta; phi = seen.phi; }
     }
     // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
@@ -3948,7 +4017,7 @@ export class Viewer {
     const follows = this._wasMoving && this.fpsMeter.follows( this._askedAt - this._endAt, ts, this._endAt );
     const wasMoving = this._wasMoving;
     this._wasMoving = false;
-    if ( this.suspended || this.testing || ! this.level ) { this.fpsMeter.settle(); return; }
+    if ( this.suspended || this.testing || ! this.level || this._still ) { this.fpsMeter.settle(); return; }
     const now = performance.now();
     // The glide after a drag lasts a fixed time, not a fixed number of frames: the damping of a
     // frame is what 0.14 per frame at 60 frames a second takes in the time since the frame before
@@ -4116,7 +4185,7 @@ export class Viewer {
     }
     if ( this._needTrees ) this.buildTreesSoon();
     if ( this.afterRender ) { const f = this.afterRender; this.afterRender = null; f(); }
-    if ( this._drawnQ?.length ) { const q = this._drawnQ; this._drawnQ = []; for ( const f of q ) setTimeout( f, 0 ); }
+    if ( this._drawnQ?.length ) { const q = this._drawnQ; this._drawnQ = []; this._inTurn( q ); }
   }
 
   // Learning the screen's refresh. At the first frame the page is at its busiest (the bounds

@@ -754,6 +754,13 @@ export class Store {
     this._renamedFrom = from.size ? from : null;
   }
   record( item ) { const r = this._cache.get( itemKey( item ) ); return r ? clone( r ) : null; }
+  // Everything the answers say, in one word: the same word, the same answers (a page drawn from them need not be drawn
+  // again after a flush, which reads the database anew and mostly brings nothing).
+  mark() {
+    let s = '';
+    for ( const r of this._cache.values() ) s += r.id + ' ' + r.events.length + ' ' + ( r.events[ r.events.length - 1 ]?.e || '' ) + '|';
+    return s + JSON.stringify( this._meta.get( 'new_today' ) || null );
+  }
   all() { return [ ...this._cache.values() ].map( clone ); }
   meta( id ) { return clone( this._meta.get( id ) || null ); }
   newToday() { return this.meta( 'new_today' ); }

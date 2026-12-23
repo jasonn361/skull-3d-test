@@ -44,6 +44,8 @@ const LOOK_EVERY = 16;   // a turning model: one part in so many is looked at a 
 const PALES = 8;         // colours of the pale see-through parts
 const STILL_MS = 400;    // a bent shape has stood still for so long: into the row again
 const SLICE_MS = 5;      // work ahead, at a time
+// what the row holds of each point, a buffer for each (and one more for the corners): name, kind of number, how many, bytes of each, read as shares of 1
+const HOLDS = [ [ 'position', 'FLOAT', 3, 4, false ], [ 'normal', 'FLOAT', 3, 4, false ], [ 'snormal', 'FLOAT', 3, 4, false ], [ 'aux', 'FLOAT', 4, 4, false ], [ 'color', 'UNSIGNED_SHORT', 4, 2, true ] ];
 
 const KNOWN = new Set( [ 'position', 'normal', 'snormal', 'aux', 'color' ] ); // what a part's points carry
 
@@ -126,13 +128,24 @@ export class Together {
     const step = () => {
       this._soon = 0;
       const next = this._next, v = this.v;
-      if ( this.off || ! next || ! v.level ) return;
+      if ( this.off || ! next || ! v.level ) { this._tell(); return; }
       if ( v.moving || v.suspended || v.contextLost > v.contextRestored ) { this._soon = setTimeout( step, 300 ); return; }
-      try { if ( this._make( next, SLICE_MS ).done ) { this._next = null; return; } } catch ( e ) { this.fail( e ); return; }
+      try { if ( this._make( next, SLICE_MS ).done ) { this._next = null; this._tell(); return; } } catch ( e ) { this.fail( e ); this._tell(); return; }
       this._soon = setTimeout( step, 16 );
     };
     this._soon = setTimeout( step, 60 );
   }
+
+  // Is the row of a loaded level there? If not it is made as above, and `then` is told when it is (or cannot be). In one go it
+  // held the page for 80 to 130 ms, just when she had a part shown alone
+  rowReady( set, then ) {
+    const T = this.tables.get( set );
+    if ( this.off || ( T?.done && T.context === this.v.contextRestored ) ) return true;
+    this._then = then;
+    this.ahead( set );
+    return false;
+  }
+  _tell() { const f = this._then; this._then = null; f?.(); }
 
   // a level that is not needed any more
   forget( set ) {
@@ -150,7 +163,7 @@ export class Together {
     if ( T.context !== this.v.contextRestored || this.v.contextLost > this.v.contextRestored ) return; // (deleting what a lost context had only draws warnings)
     const gl = this.v.renderer.getContext();
     T.geometry?.dispose();
-    for ( const b of T.buffers || [] ) gl.deleteBuffer( b );
+    for ( const b of T.buffers ) gl.deleteBuffer( b );
   }
 
   _made( set ) { return this._make( set, Infinity ); }
@@ -162,7 +175,7 @@ export class Together {
     if ( T && T.context !== v.contextRestored ) { this._free( T ); this.tables.delete( set ); T = null; } // (the chip has lost it)
     if ( ! T ) { T = this._plan( set ); this.tables.set( set, T ); }
     while ( T.at < T.list.length ) {
-      this._fill( T );
+      if ( T.buffers.length <= HOLDS.length ) this._empty( T ); else this._fill( T );
       if ( now() - t0 >= ms ) break;
     }
     T.done = T.at >= T.list.length;
@@ -173,7 +186,7 @@ export class Together {
 
   // where each part goes in the row: the parts of one look side by side, in the order they are drawn in
   _plan( set ) {
-    const v = this.v, list = [], T = { list, slots: new Map(), points: 0, corners: 0, at: 0, geometry: null, buffers: null, draws: new Map(), pales: [], mapDraw: null, done: false, ms: 0, context: v.contextRestored, group: new THREE.Group() };
+    const v = this.v, list = [], T = { list, slots: new Map(), points: 0, corners: 0, at: 0, geometry: null, buffers: [], draws: new Map(), pales: [], mapDraw: null, done: false, ms: 0, context: v.contextRestored, group: new THREE.Group() };
     let n = - 1;
     for ( const [ id, p ] of v.parts ) {
       n ++;
@@ -214,20 +227,24 @@ export class Together {
     return key;
   }
 
-  // the room in the chip's memory for a whole row, still empty
+  // the room in the chip's memory for a whole row, still empty: the next of its six buffers (one at a time: each is wiped
+  // when it is first written to, 45 ms for all of the whole body's)
   _empty( T ) {
-    const gl = this.v.renderer.getContext(), g = T.geometry = new THREE.BufferGeometry();
-    const make = ( target, bytes ) => { const b = gl.createBuffer(); gl.bindBuffer( target, b ); gl.bufferData( target, bytes, gl.STATIC_DRAW ); return b; };
-    const put = ( name, type, n, bytes, normalized = false ) => {
-      const b = make( gl.ARRAY_BUFFER, T.points * n * bytes );
-      g.setAttribute( name, new THREE.GLBufferAttribute( b, type, n, bytes, T.points, normalized ) );
-      return b;
-    };
-    T.buffers = [ put( 'position', gl.FLOAT, 3, 4 ), put( 'normal', gl.FLOAT, 3, 4 ), put( 'snormal', gl.FLOAT, 3, 4 ), put( 'aux', gl.FLOAT, 4, 4 ), put( 'color', gl.UNSIGNED_SHORT, 4, 2, true ) ];
-    const ib = make( gl.ELEMENT_ARRAY_BUFFER, T.corners * 4 );
-    T.buffers.push( ib );
-    g.setIndex( new THREE.GLBufferAttribute( ib, gl.UNSIGNED_INT, 1, 4, T.corners ) );
-    g.boundingSphere = new THREE.Sphere(); // (three.js reads its middle to put things in order; one row, one middle)
+    const gl = this.v.renderer.getContext(), g = T.geometry ||= new THREE.BufferGeometry(), i = T.buffers.length, corners = i === HOLDS.length;
+    const target = corners ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER, b = gl.createBuffer();
+    const [ name, type, n, bytes, normalized ] = corners ? [ '', 'UNSIGNED_INT', 1, 4, false ] : HOLDS[ i ], count = corners ? T.corners : T.points;
+    // (the corners' buffer belongs to whatever layout of points is bound: none of three.js' while it is made and filled)
+    const bound = gl.getParameter( gl.VERTEX_ARRAY_BINDING );
+    gl.bindVertexArray( null );
+    gl.bindBuffer( target, b );
+    gl.bufferData( target, count * n * bytes, gl.STATIC_DRAW );
+    gl.bufferSubData( target, 0, new Uint8Array( 8 ) );
+    gl.bindBuffer( target, null );
+    gl.bindVertexArray( bound );
+    T.buffers.push( b );
+    const a = new THREE.GLBufferAttribute( b, gl[ type ], n, bytes, count, normalized );
+    if ( corners ) g.setIndex( a ); else g.setAttribute( name, a );
+    g.boundingSphere ||= new THREE.Sphere(); // (three.js reads its middle to put things in order; one row, one middle)
   }
 
   // the points and corners of the next parts of a row, to the chip
@@ -248,10 +265,8 @@ export class Together {
       for ( let k = 0, i = s.start - corner0, end = ix.length; k < end; k ++, i ++ ) I[ i ] = ix[ k ] + up;
       s.posAt = a.position.version; s.norAt = a.normal.version;
     }
-    // (the corners' buffer belongs to whatever layout of points is bound: none of three.js' while it is made and filled)
-    const bound = gl.getParameter( gl.VERTEX_ARRAY_BINDING );
+    const bound = gl.getParameter( gl.VERTEX_ARRAY_BINDING ); // (as in _empty)
     gl.bindVertexArray( null );
-    if ( ! T.buffers ) this._empty( T );
     const send = ( target, i, n, bytes, array, at, count ) => { gl.bindBuffer( target, T.buffers[ i ] ); gl.bufferSubData( target, at * n * bytes, array, 0, count * n ); gl.bindBuffer( target, null ); };
     send( gl.ARRAY_BUFFER, 0, 3, 4, P, point0, points );
     send( gl.ARRAY_BUFFER, 1, 3, 4, N, point0, points );

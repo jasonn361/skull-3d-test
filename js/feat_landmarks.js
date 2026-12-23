@@ -2,12 +2,13 @@
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { $, cardScroll, notice, scrollCard, softName } from './ui.js';
 import { LandmarkPins } from './pins.js';
+import { allNow, FRESH } from './turns.js';
 import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
 import { installTwins } from './twins.js';
 import { ReviewModel } from './review_model.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
-import { readJson, besideAll, joinJson } from './joined.js';
+import { readJson, besideAll, joinJson, joinSoon } from './joined.js';
 import { renderAka, renderLatin } from './content.js';
 // a tooth, a group of teeth or a tooth's landmark (never called a bone, person 2026-12-17)
 const isTooth = ( id ) => /^(tooth_\d|teeth_|tooth\.|teeth\.)/.test( String( id || '' ) );
@@ -66,7 +67,7 @@ async function readRegions( url ) {
 export async function prepareFeature( section, options = {} ) {
   const joined = Array.isArray( section.landmarksUrl );
   const own = await Promise.all( ( joined ? section.landmarksUrl : [ section.landmarksUrl ] ).map( ( u ) => readJson( u ) ) ).catch( ( e ) => { throw new Error( 'Landmarks: ' + e.message ); } );
-  const data = joined ? joinJson( own ) : own[ 0 ];
+  const data = joined ? await joinSoon( own ) : own[ 0 ];
   // a joined view: how many pieces of each card every member's own file has (regionOf): [ { id, cards: Map } ]
   if ( joined ) data.homes = own.map( ( d, i ) => ( { id: section.members[ i ].id, cards: ( d?.landmarks || [] ).reduce( ( m, r ) => m.set( r.card || r.id, ( m.get( r.card || r.id ) || 0 ) + 1 ), new Map() ) } ) );
   if ( data.version !== 1 || ! Array.isArray( data.landmarks ) ) throw new Error( 'Invalid landmark data' );
@@ -85,7 +86,7 @@ export async function prepareFeature( section, options = {} ) {
     // (2026-12-18) which members keep one file per level: asked of each member's own landmark file, so the others'
     // missing per-level files are never requested (four failed downloads in the whole-body view)
     const perLevel = ( await memberFiles() ).map( ( d ) => d === undefined || !! d?.regions_files );
-    const each = async ( lv ) => joinJson( await Promise.all( section.landmarksUrl.map( async ( u, i ) => ( perLevel[ i ] && await own( u, files[ lv ] ) ) || own( u, 'landmark_regions.json' ) ) ) );
+    const each = async ( lv ) => joinSoon( await Promise.all( section.landmarksUrl.map( async ( u, i ) => ( perLevel[ i ] && await own( u, files[ lv ] ) ) || own( u, 'landmark_regions.json' ) ) ) );
     data.regions = await each( level );
     if ( ! data.regions ) throw new Error( 'Landmark regions: none' );
     data.regions.loaded = [ level ];
@@ -239,12 +240,15 @@ class LandmarkFeature {
     return entry && this.regions.byId.has( entry.id ) ? entry.id : null;
   }
 
-  setDepth( value ) {
+  // soon: her finger on the switch: the card's rows come first, then the colours on the model, then the parts list, each in
+  // a turn of its own after the picture
+  setDepth( value, soon = false ) {
     if ( ! [ 'core', 'all' ].includes( value ) || this.depth === value ) return;
     this.flash = value === 'all';   // the rows this adds flash once
     this.host.setSetting( 'depth', value );
-    this.sync();
-    this.host.refreshCard();
+    if ( soon ) this.viewer._afterDrawn( () => this.sync( true ) ); else this.sync();
+    this.later = soon; // (the card's own layout asks for the colours as well)
+    try { this.host.refreshCard( soon ); } finally { this.later = false; }
   }
 
   setGlobal( value ) {
@@ -256,8 +260,8 @@ class LandmarkFeature {
     return this.depth === 'all' || entry.card.depth === 'core' || this.addressed === entry.id;
   }
 
-  sync() {
-    if ( ! this.panel ) return;
+  sync( soon = false ) {
+    if ( ! this.panel || this.later ) return;
     if ( this.lastDepth !== this.depth ) {
       this.lastDepth = this.depth;
       this.addressed = null;
@@ -266,8 +270,8 @@ class LandmarkFeature {
         this.active = null;
         this.card.refresh();
       }
-      this.refreshTree();
-      this.markTreeSelection();
+      const list = () => { this.refreshTree(); this.markTreeSelection(); };
+      if ( soon ) this.viewer._afterDrawn( list ); else list();
     }
     const global = this.app.state.landmarks === true;
     for ( const toggle of [ this.toggle, $( 'landmark-onmodel' ) ] ) {
@@ -340,11 +344,14 @@ class LandmarkFeature {
     return id ? () => this.select( id, { source: 'pin' } ) : null;
   }
 
-  select( id, { source = 'list', ms = 350 } = {} ) {
+  // soon: a row under her finger, of the part that is picked: its colour and its card come first; whether a neighbour covers
+  // it and from where it shows is worked out after that picture, a little at a time (lookSoon)
+  select( id, { source = 'list', ms = 350, soon = false } = {} ) {
     const entry = this.byId.get( id );
     if ( ! entry || ( source !== 'url' && ! this.entitled( entry ) ) ) return false;
     const bone = this.viewer.parts.get( entry.part );
     if ( ! bone?.mesh || bone.missing ) return false;
+    soon = soon && this.viewer.selected === entry.part;
     if ( source !== 'pin' ) this.release();
     if ( entry.card.whole === true && source !== 'pin' ) this.gather( entry );
     if ( bone.hidden ) this.viewer.setPartsHidden( [ entry.part ], false );
@@ -356,8 +363,8 @@ class LandmarkFeature {
     // model: nothing spreads, no bone is left alone, and the view frames every bone from the item's side
     const whole = entry.card.whole === true;
     // (asked: the side that shows it, also when it is small or lies on edge from its own side)
-    const probing = source !== 'pin' && this.pins.focusPose( id, { asked: ! whole } );
-    const covered = probing && ! whole && this.coveredAt( entry, probing );
+    const probing = source !== 'pin' && ( soon || this.pins.focusPose( id, { asked: ! whole } ) );
+    const covered = probing && ! soon && ! whole && this.coveredAt( entry, probing );
     if ( covered ) this.setAlone( entry.part );
     if ( probing ) this.viewer.placed = null;
 
@@ -376,7 +383,7 @@ class LandmarkFeature {
     // (and the view stays on the whole pelvis: the selected bone does not become the pivot)
     if ( whole ) this.viewer._pivotHold = entry.part;
     this.card.showTab( 'landmarks' );
-    if ( needsRefresh ) this.host.refreshCard();
+    if ( needsRefresh ) this.host.refreshCard( soon );
     this.host.revealCard();
     // (the Landmarks section, with the chosen landmark's card at its top, comes into view)
     this.card.scrollToTab( 'landmarks' );
@@ -384,24 +391,40 @@ class LandmarkFeature {
     this.app.tree.ui.revealChild( entry.part, id, ! $( 'parts-drawer' ).hidden );
     this.markTreeSelection();
 
-    if ( probing ) this.look( id, ms );
-    if ( covered && ! this.noticed ) {
-      this.noticed = true;
-      notice( () => fill( t( isTooth( bone.def?.id || this.viewer.selected ) ? 'landmark_alone_tooth' : 'landmark_alone' ), { name: nameOf( bone.def ) } ), 12000 );
-    }
+    if ( soon ) this.viewer.lookSoon( this.lookSteps( entry, ms ) );
+    else if ( probing ) this.look( id, ms );
+    if ( covered ) this.sayAlone( bone );
     this.sync();
     return true;
+  }
+  * lookSteps( entry, ms ) {
+    const whole = entry.card.whole === true, pose = yield* this.pins.focusSteps( entry.id, { asked: ! whole } );
+    yield;
+    if ( ! pose || this.active !== entry.id ) return;
+    if ( ! whole && this.coveredAt( entry, pose ) ) {
+      yield FRESH;
+      this.viewer.keepLooking( () => this.setAlone( entry.part ) );
+      this.sayAlone( this.viewer.parts.get( entry.part ) );
+    }
+    yield FRESH;
+    yield* this.lookAt( entry.id, ms );
+  }
+  sayAlone( bone ) {
+    if ( this.noticed ) return;
+    this.noticed = true;
+    notice( () => fill( t( isTooth( bone.def?.id || this.viewer.selected ) ? 'landmark_alone_tooth' : 'landmark_alone' ), { name: nameOf( bone.def ) } ), 12000 );
   }
 
   // The camera goes to a landmark: to a single one as the review does (its bone framed, from the side that shows it; come
   // closer to when it is too small to make out from there; clear of the bars), to an item over several bones as wholePose
   // says, with what covers it see-through. It stays there (viewer.placed) until she moves it.
   // whole: false for the piece of such an item on this one bone (a row of the Relations tab: the bone stays as it is)
-  look( id, ms = 350, whole = this.byId.get( id )?.card.whole === true ) {
+  look( ...a ) { return allNow( this.lookAt( ...a ) ); }
+  * lookAt( id, ms = 350, whole = this.byId.get( id )?.card.whole === true ) {
     const entry = this.byId.get( id ), viewer = this.viewer, pose = whole && this.wholePose( id );
     if ( ! entry || whole && ! pose ) return false;
     if ( matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ms = 0;
-    if ( whole ) this.uncover( entry, pose );
+    if ( whole ) { yield; yield* this.uncoverSteps( entry, pose ); }
     viewer.focusId = null;
     viewer.framed = false;
     if ( whole ) viewer.flyTo( pose, ms );
@@ -512,14 +535,16 @@ class LandmarkFeature {
   // What covers a good part of an item over several bones goes see-through while it is open: the other layers (nothing spreads
   // for such an item, so they do not step back by themselves), and the bones of the other regions (the arm and the ribs
   // lie over the thoracic spine). Nothing is hidden: only the toggles do that. also: ids that are see-through already
-  uncover( entry, pose, also = null ) {
+  uncover( ...a ) { allNow( this.uncoverSteps( ...a ) ); }
+  * uncoverSteps( entry, pose, also = null ) {
     const viewer = this.viewer, kind = viewer._spreadKind( entry.part ), region = this.regionOf( entry.card.id );
     const shown = [ ...viewer.parts ].filter( ( [ , p ] ) => p.mesh?.visible ).map( ( [ id ] ) => id );
     const layers = shown.filter( ( id ) => viewer._spreadKind( id ) !== kind );
     const beside = region ? shown.filter( ( id ) => viewer._spreadKind( id ) === kind && ! region.parts.has( id ) ) : [];
     const ids = ( this.byCard.get( entry.card.id ) || [] ).map( ( e ) => e.id );
     const cover = ( parts ) => { const x = this.pins.shareShown( ids, pose, parts.map( ( id ) => viewer.parts.get( id ).mesh ) ); return x !== null && x < CLEAR; };
-    const away = [ layers, beside ].filter( cover );
+    const away = [];
+    for ( const parts of [ layers, beside ] ) { if ( cover( parts ) ) away.push( parts ); yield; }
     if ( ! away.length && layers.length && beside.length && cover( layers.concat( beside ) ) ) away.push( layers, beside );
     this.through = entry.id;
     viewer.setAside( new Set( [ ...also || [], ...away.flat() ] ) );
@@ -569,7 +594,7 @@ class LandmarkFeature {
 
   // a landmark's "Show on model": turn to it and leave only it coloured on the bone (shown even
   // with the colours switched off); pressed again, the bone's other landmarks come back, and the parts that stepped aside
-  showOnModel( id ) {
+  showOnModel( id, soon = false ) {
     if ( this.solo && this.active === id ) {
       this.solo = false;
       this.release();
@@ -577,7 +602,7 @@ class LandmarkFeature {
       this.sync();
     } else {
       this.solo = true;
-      if ( ! this.select( id, { source: 'show' } ) ) this.solo = false;
+      if ( ! this.select( id, { source: 'show', soon } ) ) this.solo = false;
     }
     this.panel.querySelector( '.landmark-show' )?.focus( { preventScroll: true } );
   }
@@ -633,7 +658,7 @@ class LandmarkFeature {
         whole: entry.card.whole === true ? entry.card.id : null,
         visible: () => this.entitled( entry ),
         aliases: () => this.content.attachmentNames( entry.card, this.depth ),
-        pick: () => this.select( entry.id, { source: 'tree' } ),
+        pick: ( e ) => this.select( entry.id, { source: 'tree', soon: e?.isTrusted } ),
         render: ( button ) => {
           this.fillRow( button, entry, 'landmark-tree-row' );
           // the panel's one row form: the name, in the page language only
@@ -696,7 +721,7 @@ class LandmarkFeature {
         head.setAttribute( 'aria-pressed', String( heading === shown ) );
         list.append( head );
       }
-      const button = action( '', 'landmark-row', () => this.select( entry.id ) );
+      const button = action( '', 'landmark-row', ( e ) => this.select( entry.id, { soon: e.isTrusted } ) );
       this.fillRow( button, entry, 'landmark-row' );
       if ( flash && entry.card.depth !== 'core' ) button.classList.add( 'lm-new' );
       list.append( button );
@@ -736,9 +761,9 @@ class LandmarkFeature {
     control.setAttribute( 'role', 'group' );
     control.setAttribute( 'aria-label', t( 'depth_label' ) );
     for ( const value of [ 'core', 'all' ] ) {
-      const button = action( t( 'depth_' + value ), null, () => {
+      const button = action( t( 'depth_' + value ), null, ( e ) => {
         if ( this.depth === value ) return;
-        this.setDepth( value );
+        this.setDepth( value, e.isTrusted );
         this.panel.querySelector( `#landmark-depth [data-depth="${ value }"]` )?.focus( { preventScroll: true } );
       } );
       if ( counts ) {
@@ -833,7 +858,7 @@ class LandmarkFeature {
     const solo = this.solo && this.active === entry.id;
     // "Show on model" only for a landmark that has a region to show
     if ( entry.region !== false ) {
-      const show = action( t( solo ? 'show_all_landmarks' : 'show_on_model' ), 'landmark-action landmark-show', () => this.showOnModel( entry.id ) );
+      const show = action( t( solo ? 'show_all_landmarks' : 'show_on_model' ), 'landmark-action landmark-show', ( e ) => this.showOnModel( entry.id, e.isTrusted ) );
       show.setAttribute( 'aria-pressed', String( solo ) );
       card.append( show );
     }

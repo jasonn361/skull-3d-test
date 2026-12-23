@@ -876,7 +876,8 @@ class NotesFeature {
         tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
         needThumb: !! o.pageId && ! this.thumbs.has( o.pageId ),
         text: () => { const rec = this.notes.noteFor( part.id ); return this.box && this.box.part.id === part.id ? this.ta.value : rec ? rec.text : ''; },
-        onChange: () => { this.noted = null; this.host.refreshTree?.(); this.refresh(); if ( this.my ) this.fillMyNotes(); },
+        // (the parts list and My notes lie under an open page: they are filled when it closes, not at every change)
+        onChange: () => { this.noted = null; this.refresh(); if ( openPage() ) return; this.host.refreshTree?.(); if ( this.my ) this.fillMyNotes(); },
         // from inside a page: the page before or after, or the chooser for a new one
         goPage: ( id ) => this.openPageOf( part, { pageId: id, retired: !! o.retired, away: !! o.away } ),
         newPage: () => { if ( this.box && this.box.part.id === part.id && this.addBtn.isConnected && ! this.menu ) this.openBgMenu(); },

@@ -14,6 +14,8 @@ import { fold, record, plan, fitOf, score, wordsOf, leadPlan, FIT } from './sear
 const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
 const FIRST_ROWS = 60;       // so many rows of a search are shown at once (some two windows of an iPad held upright)
+const AT_ONCE = 40;          // so many changed rows are written at once though they cannot be seen, the others later (_writeRows)
+const LATE_MS = 4;           // and for so long in one turn
 // the layers in their fixed order (their headings come from content/layers.json)
 export const LAYER_ORDER = [ 'bone', 'tooth', 'joint', 'ligament', 'muscle', 'nerve', 'vessel', 'organ' ];
 
@@ -137,6 +139,13 @@ const EYE = {
   half: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path d="M12 5.5v13C5.6 18.5 2 12 2 12s3.6-6.5 10-6.5z" fill="currentColor" opacity="0.55"/></svg>',
 };
 
+// a copy of it (its text is read once: "Only this" changes hundreds of them)
+const eyes = {};
+const eyeOf = ( state ) => {
+  if ( ! eyes[ state ] ) ( eyes[ state ] = document.createElement( 'template' ) ).innerHTML = EYE[ state ];
+  return eyes[ state ].content.cloneNode( true );
+};
+
 const el = ( tag, cls ) => { const e = document.createElement( tag ); if ( cls ) e.className = cls; return e; };
 const other = () => ( getLang() === 'vi' ? 'en' : 'vi' );
 
@@ -167,6 +176,8 @@ export class PartsTree {
     this.off = new Set(); // the parts whose layer is turned off: the list leaves them out (_readOff)
     this.groups = new Map(); // row id -> { node, el, row, kids, chev, nm, sub, cnt, eye, parts: [ ids ], parent, names, hay (its record), intro, lv }
     this.rows = new Map(); // part id -> { el, name, eye, prog, parent, said (its own names), rec, num, find, short, part, node }
+    this.late = new Set(); // rows that changed out of sight and are not written yet (_writeRows)
+    this.lateT = 0;
     this.provider = null;
     this.branches = new Map(); // part id -> its landmark rows
     // the row last brought into sight ( part, child: the id of a landmark of it ) and where the list stood then: it stays in
@@ -205,6 +216,7 @@ export class PartsTree {
     this.data = tree;
     this.groups.clear();
     this.rows.clear();
+    this.late.clear();
     this.branches.clear();
     this.of.clear();
     this.walk = this.last = null;
@@ -373,7 +385,7 @@ export class PartsTree {
     const r = { el: row, name, eye, slot, prog, parent, said, labels: {}, rec: null, recAt: 0, num, find: node.find, short, part: p, node };
     this.rows.set( p.id, r );
     this.of.set( row, r );
-    name.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onPick( p.id ); } );
+    name.addEventListener( 'click', ( e ) => { this.o.beforeTap?.(); this.o.onPick( p.id, e.isTrusted ); } );
     eye.addEventListener( 'click', () => {
       this.o.beforeTap?.();
       this.o.onEye( [ p.id ], this._shown( this.o.viewer(), p.id ) );
@@ -405,7 +417,7 @@ export class PartsTree {
   }
 
   // A feature may supply child rows of a part (its landmarks). The provider receives
-  // { part, region } and returns child records { id, kind, names, visible(), aliases(), pick(), render( button ) }.
+  // { part, region } and returns child records { id, kind, names, visible(), aliases(), pick( event ), render( button ) }.
   setChildrenProvider( provider ) {
     this.provider = provider;
     if ( this.data ) this.build( this.data );
@@ -529,7 +541,7 @@ export class PartsTree {
         button.append( names );
       }
       button.prepend( el( 'span', 'slot' ) );
-      button.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.beforeOpen?.(); child.pick(); } );
+      button.addEventListener( 'click', ( e ) => { this.o.beforeTap?.(); this.o.beforeOpen?.(); child.pick( e ); } );
       children.append( button );
     }
   }
@@ -574,6 +586,7 @@ export class PartsTree {
   // as its row, and pick opens it as a tap on its row does. on: the part a landmark is on, since its row does not
   // stand under that part here; "" for one on several, whose card's id tells what they are (of: "femur" of "femur.head").
   offRows() {
+    this._lateNow();
     const out = [], marks = new Map(), here = new Set();
     const cardOf = ( child ) => child.whole || String( child.id ).split( '@' )[ 0 ];
     for ( const [ id, branch ] of this.branches ) if ( ! this.off.has( id ) ) for ( const child of branch.rows ) here.add( cardOf( child ) );
@@ -715,53 +728,9 @@ export class PartsTree {
 
   // Names, counts, eyes, the selected and hidden rows, the intro lines (current language and state).
   refresh() {
-    const v = this.o.viewer(), turned = this._readOff( v );
-    const sel = v?.selected || null;
-    let shownAll = 0;
-    for ( const p of this.manifest.parts ) if ( this._shown( v, p.id ) ) shownAll ++;
-    const content = this.o.content?.();
-    const lang = getLang(), second = other();
-    // part id -> 'new' | 'learning' | 'known'. The marks, and the groups' note buttons below, come a moment after the
-    // page: until then each has its place, unseen, so that no row moves when they are in
-    const progress = this.o.progress?.() || null, soon = ! progress && this.o.progressComes?.() ? 'wait' : '', notesSoon = !! this.o.notesCome?.();
-    for ( const r of this.rows.values() ) {
-      const id = r.part.id, shown = this._shown( v, id );
-      const state = progress?.get( id ) || soon, label = this.labelIn( id, lang ), noted = !! this.o.hasNotes?.( id );
-      // the Draft mark is for the authors only (?dev=1)
-      const unsure = SHOW_DRAFTS && lang === 'vi' && !! content?.draftName( id, this.data.groupCards );
-      // (a row is written only when something it says has changed: a pick changes two rows of 900, and writing them all
-      // held the picture back by 15 ms at every tap. All that the lines below write must be in what is compared here.)
-      const says = ( shown ? 1 : 0 ) | ( sel === id ? 2 : 0 ) | ( noted ? 4 : 0 ) | ( unsure ? 8 : 0 ) | ( shown && shownAll <= 1 ? 16 : 0 );
-      if ( r.says === says && r.state === state && r.label === label && r.lang === lang ) continue;
-      r.says = says; r.state = state; r.label = label; r.lang = lang;
-      if ( ( r.prog.dataset.prog || '' ) !== state ) {
-        r.prog.hidden = ! state;
-        if ( state ) r.prog.dataset.prog = state; else delete r.prog.dataset.prog;
-      }
-      if ( state && state !== 'wait' ) {
-        const said = t( state === 'known' ? 'dash_lg_known' : state === 'learning' ? 'dash_lg_learning' : 'dash_lg_fresh' );
-        if ( r.prog.title !== said ) { r.prog.title = said; r.prog.setAttribute( 'aria-label', said ); r.prog.setAttribute( 'role', 'img' ); }
-      }
-      const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
-      writeName( nm, label );
-      const subText = '';   // one language only: no second name
-      if ( sub.textContent !== subText ) { sub.textContent = subText; sub.lang = second; sub.hidden = ! subText || subText === label; }
-      r.name.querySelector( '.tag' ).textContent = shown ? '' : t( 'hidden' );
-      // stage 3a: the note mark of a part that has notes (the page gives hasNotes; absent: no mark)
-      const mark = r.name.querySelector( '.note-mark' );
-      if ( mark.hidden === noted ) { mark.hidden = ! noted; mark.textContent = noted ? t( 'has_notes' ) : ''; }
-      else if ( noted && mark.textContent !== t( 'has_notes' ) ) mark.textContent = t( 'has_notes' );
-      r.el.classList.toggle( 'is-hidden', ! shown );
-      r.el.classList.toggle( 'on', sel === id );
-      r.name.setAttribute( 'aria-pressed', sel === id ? 'true' : 'false' );
-      const draft = r.name.querySelector( '.tree-name-draft' );
-      draft.hidden = ! unsure;
-      if ( ! draft.hidden ) draft.textContent = t( 'tag_draft' );
-      const full = ( r.num ? r.num + ' ' : '' ) + label;
-      this._setEye( r.eye, shown ? 'on' : 'off', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: full } ) );
-      // the last part shown cannot be hidden
-      r.eye.disabled = shown && shownAll <= 1;
-    }
+    const v = this.o.viewer(), turned = this._readOff( v ), now = this._now( v );
+    const { shownAll, content, lang, second } = now, notesSoon = !! this.o.notesCome?.();
+    this._writeRows( this.rows.values(), now, AT_ONCE );
     for ( const g of this.groups.values() ) {
       if ( g.node.kind === 'layer' ) g.names = this._layerNames( g.node.layer );
       const nm = nameOf( g.names ), open = this.isOpen( g.node.id );
@@ -771,7 +740,8 @@ export class PartsTree {
       const wait = notes == null && notesSoon && g.node.kind !== 'layer' && new Set( g.parts.map( ( id ) => id.replace( /_[rl]$/, '' ) ) ).size > 1;
       // (as for the rows: written only when something it says has changed)
       const key = [ lang, open, shown === 0, shown < total, shown >= shownAll, notes, wait, nm ].join( '|' );
-      if ( g.key !== key ) {
+      // (a heading with nothing under it now, its layer off, is not in the list either: as for the rows)
+      if ( g.key !== key && ( total || ! g.key ) ) {
         g.key = key;
         writeName( g.nm, nm );
         const subText = '';   // one language only
@@ -802,6 +772,84 @@ export class PartsTree {
     this._settleSoon();
   }
 
+  // what the rows are written from (_writeRows)
+  _now( v ) {
+    let shownAll = 0;
+    for ( const p of this.manifest.parts ) if ( this._shown( v, p.id ) ) shownAll ++;
+    // progress: part id -> 'new' | 'learning' | 'known'. The marks, and the groups' note buttons (refresh), come a moment
+    // after the page: until then each has its place, unseen, so that no row moves when they are in
+    const progress = this.o.progress?.() || null;
+    return { v, sel: v?.selected || null, shownAll, content: this.o.content?.(), lang: getLang(), second: other(), progress, soon: ! progress && this.o.progressComes?.() ? 'wait' : '' };
+  }
+  // Writes the rows whose words, marks or eye have changed. "Only this" and "Show all" change every row of the list, 900
+  // in the whole body, which took 10 ms at the tap: past the first few (atOnce), a row that cannot be seen now (the list
+  // is closed, or the group it stands in) waits for a turn after the picture (_lateSoon), unless something asks for it
+  // before (_lateNow). until: the time when this turn ends.
+  _writeRows( rows, { v, sel, shownAll, content, lang, second, progress, soon }, atOnce = Infinity, until = Infinity ) {
+    const open = new Map(); // group -> it and all above it are open
+    const inside = ( g ) => { if ( ! g ) return true; let o = open.get( g ); if ( o === undefined ) open.set( g, o = this.isOpen( g.node.id ) && inside( g.parent ) ); return o; };
+    const listed = atOnce === Infinity || ! this.root.closest( '[hidden]' );
+    let wrote = 0;
+    for ( const r of rows ) {
+      const id = r.part.id, shown = this._shown( v, id );
+      const state = progress?.get( id ) || soon, label = this.labelIn( id, lang ), noted = !! this.o.hasNotes?.( id );
+      // the Draft mark is for the authors only (?dev=1)
+      const unsure = SHOW_DRAFTS && lang === 'vi' && !! content?.draftName( id, this.data.groupCards );
+      // (a row is written only when something it says has changed: a pick changes two rows of 900, and writing them all
+      // held the picture back by 15 ms at every tap. All that the lines below write must be in what is compared here.)
+      const says = ( shown ? 1 : 0 ) | ( sel === id ? 2 : 0 ) | ( noted ? 4 : 0 ) | ( unsure ? 8 : 0 ) | ( shown && shownAll <= 1 ? 16 : 0 );
+      // (nor is the row of a layer that is off, which the list does not hold: it says what it said until the layer is
+      // back, and then mostly that is still right. Its name alone is kept up: the search says it, offRows)
+      if ( ( r.says === says && r.state === state || r.lang && this.off.has( id ) ) && r.label === label && r.lang === lang ) { this.late.delete( r ); continue; }
+      // (one that is or was picked, or the last one shown, is always written at once)
+      if ( wrote >= atOnce && ! ( ( r.says ^ says ) & ~ 1 ) && ! ( listed && ! r.el.hidden && inside( r.parent ) ) ) { this.late.add( r ); continue; }
+      wrote ++;
+      this.late.delete( r );
+      r.says = says; r.state = state; r.label = label; r.lang = lang;
+      if ( ( r.prog.dataset.prog || '' ) !== state ) {
+        r.prog.hidden = ! state;
+        if ( state ) r.prog.dataset.prog = state; else delete r.prog.dataset.prog;
+      }
+      if ( state && state !== 'wait' ) {
+        const said = t( state === 'known' ? 'dash_lg_known' : state === 'learning' ? 'dash_lg_learning' : 'dash_lg_fresh' );
+        if ( r.prog.title !== said ) { r.prog.title = said; r.prog.setAttribute( 'aria-label', said ); r.prog.setAttribute( 'role', 'img' ); }
+      }
+      const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
+      writeName( nm, label );
+      const subText = '';   // one language only: no second name
+      if ( sub.textContent !== subText ) { sub.textContent = subText; sub.lang = second; sub.hidden = ! subText || subText === label; }
+      r.name.querySelector( '.tag' ).textContent = shown ? '' : t( 'hidden' );
+      // stage 3a: the note mark of a part that has notes (the page gives hasNotes; absent: no mark)
+      const mark = r.name.querySelector( '.note-mark' );
+      if ( mark.hidden === noted ) { mark.hidden = ! noted; mark.textContent = noted ? t( 'has_notes' ) : ''; }
+      else if ( noted && mark.textContent !== t( 'has_notes' ) ) mark.textContent = t( 'has_notes' );
+      r.el.classList.toggle( 'is-hidden', ! shown );
+      r.el.classList.toggle( 'on', sel === id );
+      r.name.setAttribute( 'aria-pressed', sel === id ? 'true' : 'false' );
+      const draft = r.name.querySelector( '.tree-name-draft' );
+      draft.hidden = ! unsure;
+      if ( ! draft.hidden ) draft.textContent = t( 'tag_draft' );
+      const full = ( r.num ? r.num + ' ' : '' ) + label;
+      this._setEye( r.eye, shown ? 'on' : 'off', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: full } ) );
+      // the last part shown cannot be hidden
+      r.eye.disabled = shown && shownAll <= 1;
+      if ( until < Infinity && wrote % 16 === 0 && performance.now() > until ) break;
+    }
+    if ( this.late.size ) this._lateSoon();
+  }
+  // the rows still to be written, a few after each frame
+  _lateSoon() {
+    this.lateT ||= requestAnimationFrame( () => setTimeout( () => { this.lateT = 0; if ( this.late.size ) this._writeRows( [ ...this.late ], this._now( this.o.viewer() ), Infinity, performance.now() + LATE_MS ); }, 0 ) );
+  }
+  // all of them (what follows reads the rows), or only those that can be seen now (a group was opened)
+  _lateNow( seen = false ) { if ( this.late.size ) this._writeRows( [ ...this.late ], this._now( this.o.viewer() ), seen ? 0 : Infinity ); }
+  // a part's name as its row shows it
+  nameAt( id ) {
+    const r = this.rows.get( id );
+    if ( r && this.late.has( r ) ) this._writeRows( [ r ], this._now( this.o.viewer() ) );
+    return r?.name.querySelector( '.nm' ).textContent || '';
+  }
+
   // The count of a region, layer or group: its parts ("7"), "6/7" while some are hidden; while
   // searching, the number of its parts the search shows. And the line
   // that stands for a list with every layer off (opts.allOff: its element).
@@ -821,7 +869,7 @@ export class PartsTree {
   }
 
   _setEye( b, state, label ) {
-    if ( b.dataset.state !== state ) { b.dataset.state = state; b.innerHTML = EYE[ state ]; }
+    if ( b.dataset.state !== state ) { b.dataset.state = state; b.replaceChildren( eyeOf( state ) ); }
     if ( b.getAttribute( 'aria-label' ) !== label ) { b.setAttribute( 'aria-label', label ); b.title = label; }
   }
 
@@ -836,6 +884,7 @@ export class PartsTree {
       g.chev.setAttribute( 'aria-label', fill( t( open ? 'group_close' : 'group_open' ), { name: nameOf( g.names ) } ) );
     }
     for ( const branch of this.branches.values() ) this._refreshBranch( branch );
+    this._lateNow( true );
   }
 
   // The search: the words of the text (tone marks, case and punctuation left out). Every word must fit
@@ -845,6 +894,7 @@ export class PartsTree {
   // landmarks; a word of digits only by its number chip and its search words. A region or group is found
   // by its name and search words (its parts all shown then). Returns the number of parts shown.
   setFilter( text ) {
+    this._lateNow();
     const f = wordsOf( text ).join( ' ' );
     const was = this.filter;
     this.filter = f;

@@ -452,9 +452,17 @@ export class Engine {
     const m = /^(region|bone):(.+)$/.exec( String( focus || '' ) );
     if ( ! m ) return [];
     const id = m[ 2 ];
-    if ( m[ 1 ] === 'region' ) return this.order.filter( ( k ) => this.items.get( k ).regions.includes( id ) );
+    if ( m[ 1 ] === 'region' ) return ( this._inRegions().get( id ) || [] ).slice();
     const top = this.items.get( id );
     return top ? ( top.type === 'landmark' || top.type === 'metatarsal' ? [] : this._of( id ) ) : this.members.has( id ) ? this._of( id ) : [];
+  }
+  // region id -> its items, in tree order (the items never change; the review's first page asks for each region twice)
+  _inRegions() {
+    if ( ! this._byRegion ) {
+      this._byRegion = new Map();
+      for ( const k of this.order ) for ( const r of new Set( this.items.get( k ).regions ) ) { if ( ! this._byRegion.has( r ) ) this._byRegion.set( r, [] ); this._byRegion.get( r ).push( k ); }
+    }
+    return this._byRegion;
   }
   // The parts to pick from: the regions that hold items, then every part and group that is asked, in
   // tree order, each with the layer it stands in (a single metatarsal is studied with its group)

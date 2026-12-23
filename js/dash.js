@@ -46,9 +46,11 @@ export function makeStats( engine, store, zone ) {
   return { statOf, evOf, order: engine.order.slice() };
 }
 
-// Every answer of the section's items, as { t, ok, day }.
+// Every answer of the section's items, as { t, ok, day } (looked up once for one drawing of the dashboard).
 function sectionAnswers( stats, zone ) {
+  if ( stats.answers?.zone === zone ) return stats.answers.list;
   const out = [];
+  stats.answers = { zone, list: out };
   for ( const id of stats.order ) for ( const e of graded( stats.evOf( id ) ) ) out.push( { t: e.t, ok: e.ok, day: studyDay( e.t, zone ), id } );
   return out;
 }

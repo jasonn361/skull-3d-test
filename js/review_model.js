@@ -15,6 +15,8 @@ import { notice } from './ui.js';
 import { LANDMARK_ENOUGH } from './pins.js';
 import { paintValue } from './regions.js';
 import { partLayer } from './viewer.js';
+import { between, meets } from './rays.js';
+import { allNow, FRESH } from './turns.js';
 
 export const BLUE = '#6EC1FF';      // the viewer's selection blue
 const SEEN_MIN_DISTANCE = 0.42;  // metres: the camera's least distance for a part asked on the model, its neighbours in view
@@ -145,8 +147,9 @@ export class ReviewModel {
   // first, the bones beside it stay. If a neighbour covers it, the view turns to where the neighbours leave the place in
   // sight (they tell which end or side it is); if there is no such side, its bone is shown alone (as "Only this" shows
   // it). turn: false for a "tap it" question, whose view is not turned to the place.
-  aloneIfCovered( entry, turn = true ) {
-    const pins = this.app.landmarks.pins, v = this.viewer, id = entry.id, pose = pins.focusPose( id, { asked: true } ), def = v.parts.get( entry.part ).def;
+  aloneIfCovered( ...a ) { return allNow( this.aloneSteps( ...a ) ); }
+  * aloneSteps( entry, turn = true ) {
+    const pins = this.app.landmarks.pins, v = this.viewer, id = entry.id, pose = yield* pins.focusSteps( id, { asked: true } ), def = v.parts.get( entry.part ).def;
     this.way = null;
     if ( ! pose ) return false;
     const others = [ ...v.parts ].filter( ( [ part, p ] ) => part !== entry.part && ! p.hidden && p.mesh );
@@ -155,23 +158,26 @@ export class ReviewModel {
     const clear = ( x ) => x.all >= x.own / 2;
     // in sight, but next to nothing of it even from near (the hook of the sphenoid's pterygoid process from below):
     // another side may show half as much again
-    const elsewhere = ( x, list ) => {
+    const elsewhere = function* ( x, list ) {
       const near = turn && x.all * ( pose.radius / closest( 0 )( pose.radius ) ) ** 2;
-      if ( near && near < TOO_LITTLE ) this.way = pins.wayPast( id, pose, drawn( list ), { closest: closest( 0 ), least: 1.5 * near } );
+      return near && near < TOO_LITTLE ? yield* pins.wayPastSteps( id, pose, drawn( list ), { closest: closest( 0 ), least: 1.5 * near } ) : null;
     };
+    yield;
     const now = pins.shown( id, pose, drawn( others ) ), known = now && now.all !== null;
-    if ( known ? clear( now ) : ! pins.covered( id, pose ) ) { if ( known ) elsewhere( now, others ); return false; }
+    if ( known ? clear( now ) : ! pins.covered( id, pose ) ) { if ( known ) this.way = yield* elsewhere( now, others ); return false; }
     const layer = ( d ) => partLayer( d ).replace( 'tooth', 'bone' );   // (the teeth stay with the skull's bones)
     const beside = others.filter( ( [ , p ] ) => layer( p.def ) === layer( def ) ), left = known && beside.length < others.length && pins.shown( id, pose, drawn( beside ) );
     let keep = left && clear( left ) ? beside : [];
-    if ( keep.length ) elsewhere( left, beside );
+    yield;
+    if ( keep.length ) this.way = yield* elsewhere( left, beside );
     else if ( turn && ! def.close ) {   // (an ear bone: no way past the bone it lies in)
       const near = this.beside( entry.part );
-      this.way = pins.wayPast( id, pose, drawn( beside ), { near, closest: closest( near ) } );
+      this.way = yield* pins.wayPastSteps( id, pose, drawn( beside ), { near, closest: closest( near ) } );
       if ( this.way ) keep = beside;
     }
     const gone = others.filter( ( o ) => ! keep.includes( o ) ).map( ( [ part ] ) => part );
     if ( ! gone.length ) return false;   // (turned only)
+    yield FRESH;
     if ( ! v.setPartsHidden( gone, true ) ) return false;
     this.alone = ( this.alone || [] ).concat( gone );
     if ( ! keep.length && ! this.noticed ) {
@@ -270,12 +276,13 @@ export class ReviewModel {
   }
 
   // a bone or a group's members in the selection blue, framed, nothing selected
-  tintParts( parts ) {
-    const v = this.viewer;
+  * tintSteps( parts ) {
     this.showParts( parts );
+    yield FRESH;
     this.deselect();
+    yield FRESH;
     this.paintAsked( parts, BLUE );
-    this.frameSeen( parts, { closer: true } );
+    yield* this.frameSteps( parts, { closer: true } );
   }
   // the asked parts in one colour, seen through whatever covers them (coordinator, 2026-12-22: an anterior cruciate
   // ligament asked by name lay unseen inside the knee's capsule)
@@ -287,7 +294,8 @@ export class ReviewModel {
   // and where it does not lie edge-on (the nuchal ligament from behind is a line). Tries the usual side first, then
   // the six views; keeps the first that shows most of it. closer: a part too small to make out is come closer to
   // (not for a "tap it" question, where that would point at the answer).
-  frameSeen( ids, { ms = 350, closer = false } = {} ) {
+  frameSeen( ...a ) { allNow( this.frameSteps( ...a ) ); }
+  * frameSteps( ids, { ms = 350, closer = false } = {} ) {
     const v = this.viewer, cut = v.section.selectFocus; // a cut view: framed and turned as its builder set for each part
     // (the way from the middle of the view to the part, not the side a pick finds, js/side.js: the six views are tried from
     // here, and a part deep in a joint is asked from the side it lies on)
@@ -310,6 +318,7 @@ export class ReviewModel {
       };
       best = { side: null, ...look( {} ) };
       for ( const name of cut ? [] : [ 'front', 'right', 'left', 'back', 'top', 'below' ] ) {
+        yield;
         if ( best.seen >= 0.5 ) break;
         const view = v.section.views[ name ];
         if ( ! view ) continue;
@@ -318,6 +327,7 @@ export class ReviewModel {
       }
       this.seenCache.set( key, best );
     }
+    yield;
     let pose = far( best.side ? v.poseOf( ids, best.side ) : usual );
     if ( closer && ! cut ) {
       const ball = this.ballOf( ids ), near = Math.max( SEEN_NEAREST, v.ballDistance( ball.radius, SEEN_SIZE ) );
@@ -371,16 +381,22 @@ export class ReviewModel {
   }
   // the share of those points with no other part in front of them, seen from the camera point (only: of these meshes)
   seenShare( ids, target, eye, only = null ) {
-    const meshes = only || this.viewer.pickables(), dir = new THREE.Vector3();
+    const points = this.pointsOf( [].concat( ids ) ), dir = new THREE.Vector3(), ray = this.ray;
+    const meshes = points.length ? between( only || this.viewer.pickables(), eye, points.map( ( [ , p ] ) => p ), 0.001 ) : [];
+    const others = new Map( [ ...new Set( points.map( ( [ m ] ) => m ) ) ].filter( ( m ) => meshes.includes( m ) ).map( ( m ) => [ m, meshes.filter( ( x ) => x !== m ) ] ) );
     let n = 0, hit = 0;
-    for ( const [ mesh, pt ] of this.pointsOf( [].concat( ids ) ) ) {
+    for ( const [ mesh, pt ] of points ) {
       dir.copy( pt ).sub( eye );
-      const len = dir.length();
-      this.ray.set( eye, dir.divideScalar( len ) );
-      this.ray.near = 0; this.ray.far = len + 0.001;
-      const first = this.ray.intersectObjects( meshes, false )[ 0 ];
+      const len = dir.length(), before = others.get( mesh );
+      ray.set( eye, dir.divideScalar( len ) );
+      ray.near = 0; ray.far = len + 0.001;
       n ++;
-      if ( first && first.object === mesh ) hit ++;
+      // (where the part itself is met; then whether anything is met before that: what covered the last point is tried first)
+      const own = before && ray.intersectObject( mesh, false )[ 0 ];
+      if ( ! own ) continue;
+      ray.far = own.distance;
+      const i = meets( ray, before );
+      if ( i < 0 ) hit ++; else if ( i ) before.unshift( ...before.splice( i, 1 ) );
     }
     return n ? hit / n : 1;
   }
@@ -412,13 +428,15 @@ export class ReviewModel {
   }
   // the part shown and framed, nothing painted or selected (a "tap it" question). among: the part itself is to be
   // found, so all of its layer is drawn while that layer is off (the asked one alone would give the answer away)
-  bare( parts, among = false ) {
+  * bareSteps( parts, among = false ) {
     const v = this.viewer;
     const layers = new Set( parts.map( ( id ) => partLayer( v.parts.get( id )?.def ) ) );
     this.showParts( parts, among ? [ ...v.parts ].filter( ( [ , p ] ) => layers.has( partLayer( p.def ) ) ).map( ( [ id ] ) => id ) : parts );
     v.setTints( null );
+    yield FRESH;
     this.deselect();
-    if ( ! this.closeSet( parts[ 0 ], among ) ) this.frameSeen( [ parts[ 0 ] ] );
+    yield FRESH;
+    if ( ! this.closeSet( parts[ 0 ], among ) ) yield* this.frameSteps( [ parts[ 0 ] ] );
     // the regions of this detail level, for the tap on an area landmark
     const r = this.app.landmarks?.regions;
     if ( r && v.level && ! r.loaded.has( v.level ) && r.load ) r.loadLevel( v.level ).catch( () => {} );
