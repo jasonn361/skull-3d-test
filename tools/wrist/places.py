@@ -1,0 +1,108 @@
+"""Where the bones of the wrist and hand went (moved.py), for the notes: writes the table in js/places.js, or with --check only looks at it.
+
+Every bone of the near row: its move as three rows of a matrix (a place p in the model's metres goes to R p + t). Every wrist
+bone: the middle and half the size of its box as it stood before (which bone of a group a pinned note lies on, while the arm is
+not loaded). The arm's models: their version now, and WAS, the versions before (each with a commit that has it) that differ in
+these places only, but for OTHER: tendons and nerves that bend, parts drawn anew, landmarks painted anew. That list is found by
+comparing the files.
+Run it once more when a version changes on the way to the release of this correction, never after it: a model that changes
+later in another way is another model for the pages made before.
+
+    python3 tools/wrist/places.py [--check]"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import moved as M  # noqa: E402
+from glb_edit import Glb  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+PLACES = os.path.join(ROOT, 'js', 'places.js')
+WAS = {
+    'upper_limb': {'2026-12-15.1': '3084e995'},
+    'upper_limb_muscles': {'2026-12-18.1': '3084e995'},
+    'upper_limb_ligaments': {'2026-12-18.1': '3084e995'},
+    'upper_limb_nerves': {'2026-12-18.1': '3084e995'},
+}
+SAME = 0.0003  # metres: a part whose places all fit to this only moved
+WRIST = ('scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate')
+
+
+def then(rev, path):
+    return subprocess.run(['git', '-C', ROOT, 'show', '%s:%s' % (rev, path)], check=True, capture_output=True).stdout
+
+
+def places(path):
+    """name -> the places of a model's file, one row a corner"""
+    return {k: p['POSITION'].astype(float) for k, p in Glb(path).parts().items()}
+
+
+def compare():
+    """what did more than move since the versions before: parts and landmarks"""
+    other = set()
+    for region, was in WAS.items():
+        folder = 'models/' + region
+        model = json.load(open(os.path.join(ROOT, folder, 'manifest.json'), encoding='utf-8'))['levels']['full']['file']
+        now, paint = places(os.path.join(ROOT, model)), json.load(open(os.path.join(ROOT, folder, 'landmark_regions.json')))['marks']
+        part_of = {x['id']: x['part'] for x in json.load(open(os.path.join(ROOT, folder, 'landmarks.json'), encoding='utf-8'))['landmarks']}
+        for rev in was.values():
+            with tempfile.NamedTemporaryFile(suffix='.glb') as f:
+                f.write(then(rev, model))
+                f.flush()
+                old = places(f.name)
+            for k, p in now.items():
+                q = old.get(k)
+                k = k if k.endswith('_r') else k + '_r'
+                if q is None:
+                    continue  # (not there before: no page shows it)
+                if q.shape != p.shape:
+                    other.add(k)
+                    continue
+                moves = [M.matrix(k[:-2])] if region == 'upper_limb' else [np.eye(4), M.matrix('hamate')]
+                if min(np.abs(p - (q @ m[:3, :3].T + m[:3, 3])).max() for m in moves) > SAME:
+                    other.add(k)
+            before = json.loads(then(rev, folder + '/landmark_regions.json'))['marks']
+            other |= {k for k, v in paint.items() if k in before and part_of.get(k) not in other
+                      and any(before[k].get(lv, {}).get('t') != v.get(lv, {}).get('t') for lv in ('full', 'medium'))}
+    return sorted(other)
+
+
+def table():
+    if not M.is_set_right():
+        raise SystemExit('the bones of this model still stand in the old places')
+    parts = Glb(os.path.join(ROOT, 'models', 'upper_limb', 'upper_limb_full.glb')).parts()
+    rows = ['const HAND = %s;' % json.dumps([round(x / 1000, 5) for x in M.HAND]), 'const NEAR = {']
+    for b in M.NEAR:
+        rows.append('  %s_r: %s,' % (b, json.dumps([round(float(x), 6) for x in M.matrix(b)[:3].ravel()])))
+    rows += ['};', 'const STOOD = {']
+    for b in WRIST:
+        m = np.linalg.inv(M.matrix(b))
+        p = (parts[b + '_r'] if b + '_r' in parts else parts[b])['POSITION'].astype(float) @ m[:3, :3].T + m[:3, 3]
+        lo, hi = p.min(0), p.max(0)
+        rows.append('  %s_r: %s,' % (b, json.dumps([round(float(x), 5) for x in (*(lo + hi) / 2, *(hi - lo) / 2)])))
+    rows += ['};', 'const OTHER = new Set( %s );' % json.dumps(compare()), 'const MODELS = {']
+    for r in WAS:
+        now = json.load(open(os.path.join(ROOT, 'models', r, 'manifest.json'), encoding='utf-8'))['data_version']
+        rows.append('  %s: %s,' % (r, json.dumps([now, *(v for v in WAS[r] if v != now)])))
+    return '\n'.join(rows + ['};'])
+
+
+def main():
+    t = open(PLACES, encoding='utf-8').read()
+    head, end = re.search(r'// <table>[^\n]*\n', t).end(), t.index('// </table>')
+    new = t[:head] + table() + '\n' + t[end:]
+    if '--check' in sys.argv:
+        print('PLACES: PASS' if new == t else 'PLACES: FAIL (run tools/wrist/places.py)')
+        return new != t
+    open(PLACES, 'w', encoding='utf-8').write(new)
+    print('js/places.js written')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

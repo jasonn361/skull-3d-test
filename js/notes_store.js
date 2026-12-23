@@ -1005,8 +1005,9 @@ export class Notes {
     else if ( isInt( f.note ) && f.note >= 1 && f.note <= 5 ) box.note = f.note;
     // 2026-12-16 (his ask: notes that stay on the model in 3D): a note pinned to a spot of the page's
     // own part in a 3D picture; at.box: the first version of that picture's box, p: the spot and n: the
-    // way the surface faces there (the picture's scene). An older app shows it as a text box.
-    if ( ! box.pic && okAt( f.at ) ) box.at = { box: f.at.box, p: f.at.p.slice( 0, 3 ), n: f.at.n.slice( 0, 3 ) };
+    // way the surface faces there (the picture's scene). An older app shows it as a text box. places: which
+    // build of the model the spot is on (js/places.js; none: from before the wrist was set right)
+    if ( ! box.pic && okAt( f.at ) ) box.at = { box: f.at.box, p: f.at.p.slice( 0, 3 ), n: f.at.n.slice( 0, 3 ), ...( isInt( f.at.places ) ? { places: f.at.places } : {} ) };
     // 2026-12-17 (his ask: notes resized up and down too): the least height of a text box or a sticky
     // note (its words may make it taller); an older app keeps it and shows the box as before
     if ( ! box.pic && typeof f.h === 'number' && isFinite( f.h ) && f.h >= 1 ) box.h = Math.round( Math.min( BOX_DIM, f.h ) );

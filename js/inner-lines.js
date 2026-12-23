@@ -469,7 +469,9 @@ export class InnerLines {
     };
     for ( const [ id, p ] of v.parts ) {
       const s = this.slot.get( id ), at = ( Math.floor( s / PART_COLS ) * 2 * PART_COLS + s % PART_COLS ) * 4;
-      const on = p.hullMesh && p.hullMesh.visible && p.mesh.visible ? 1 : 0;
+      // (a bone turned to where it once stood, for an older page's picture, js/places.js: without its fine lines, which
+      // only shift with a part)
+      const on = p.hullMesh && p.hullMesh.visible && p.mesh.visible && ( p.hullMesh.matrix.elements[ 0 ] === 1 || v._motionParts?.has( id ) ) ? 1 : 0;
       if ( table[ at + 3 ] !== on ) { table[ at + 3 ] = on; changed = true; }
       if ( ! on ) continue;
       const e = p.hullMesh.matrix.elements; // the part's offset (a translation; Spread apart)

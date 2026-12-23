@@ -1,0 +1,72 @@
+// Do notes made before 2026-12-23 find their bone? The wrist and the hand were set right on the forearm then
+// (tools/wrist), and js/places.js brings along what was stored before: pinned notes, writing on 3D pictures, cameras.
+// Here are corners of bones and tendons as they stood in 11.2.0: each must lie on the same corner of the same part now,
+// on either arm, and a view of a bone must show the bone as it did. If a bone of the arm is ever moved or built anew,
+// this says FAIL: old notes need to be told where it went. No browser, a second or two:
+//   node tests/places.mjs        (last line PLACES: PASS|FAIL)
+import fs from 'node:fs'; import { register } from 'node:module';
+
+const root = new URL( '../', import.meta.url ), three = new URL( 'vendor/three/build/three.module.js', root ).href;
+register( 'data:text/javascript,' + encodeURIComponent( `export const resolve = ( name, from, next ) => next( name === 'three' ? '${ three }' : name, from );` ) );
+const { spotNow, spotThen, viewNow, PLACES } = await import( new URL( 'js/places.js', root ).href );
+
+const BONES = {
+  scaphoid_r: [ [ - 0.257529, 0.856655, 0.014045 ], [ - 0.281956, 0.855695, 0.023949 ], [ - 0.272883, 0.857565, 0.011682 ], [ - 0.272961, 0.847128, 0.020175 ] ],
+  lunate_r: [ [ - 0.260797, 0.852006, 0.024215 ], [ - 0.244686, 0.85713, 0.015402 ], [ - 0.256204, 0.848843, 0.010183 ], [ - 0.255746, 0.859517, 0.01697 ] ],
+  triquetrum_r: [ [ - 0.241354, 0.842081, 0.028946 ], [ - 0.248948, 0.847799, 0.013847 ], [ - 0.247622, 0.852109, 0.024269 ], [ - 0.241121, 0.842915, 0.018718 ] ],
+  pisiform_r: [ [ - 0.242637, 0.849818, 0.027211 ], [ - 0.244655, 0.841012, 0.035709 ], [ - 0.245379, 0.849633, 0.035417 ], [ - 0.240058, 0.842831, 0.029461 ] ],
+  trapezium_r: [ [ - 0.285597, 0.838593, 0.017659 ], [ - 0.276396, 0.854717, 0.032307 ], [ - 0.291059, 0.848674, 0.029526 ] ],
+  trapezoid_r: [ [ - 0.276364, 0.833421, 0.012765 ], [ - 0.274416, 0.845273, 0.025851 ], [ - 0.281884, 0.842642, 0.016873 ] ],
+  capitate_r: [ [ - 0.261372, 0.832265, 0.011462 ], [ - 0.266952, 0.854786, 0.022142 ], [ - 0.268735, 0.837273, 0.026945 ] ],
+  hamate_r: [ [ - 0.25436, 0.841111, 0.033393 ], [ - 0.257203, 0.844553, 0.010072 ], [ - 0.245301, 0.833228, 0.018627 ] ],
+  metacarpal_3_r: [ [ - 0.272076, 0.768793, 0.038459 ], [ - 0.27139, 0.835179, 0.012608 ], [ - 0.27808, 0.783352, 0.026658 ] ],
+  distal_phalanx_hand_1_r: [ [ - 0.334001, 0.767708, 0.071895 ], [ - 0.32335, 0.790418, 0.064727 ] ],
+  radius_r: [ [ - 0.258855, 0.877791, 0.00662 ], [ - 0.287919, 0.858742, 0.018618 ], [ - 0.266712, 0.866834, 0.026352 ] ],
+};
+const SOFT = { // (clear of the straps, which push the tendons under them by a millimetre when they are laid anew)
+  'muscle.flexor_digitorum_superficialis_r': [ [ - 0.253432, 0.884321, 0.024734 ], [ - 0.239865, 0.793195, 0.043418 ] ],
+  'muscle.flexor_carpi_radialis_r': [ [ - 0.255453, 0.891174, 0.028515 ] ],
+  'muscle.flexor_carpi_ulnaris_r': [ [ - 0.238981, 0.874693, 0.014942 ] ],
+  'muscle.extensor_digitorum_r': [ [ - 0.283163, 0.813959, 0.013731 ] ],
+  'muscle.opponens_pollicis_r': [ [ - 0.285846, 0.830113, 0.040164 ] ],
+  'muscle.brachioradialis_r': [ [ - 0.287047, 0.875925, 0.011417 ] ],
+};
+
+// the places of every part of a model's file, [ x, y, z, ... ]
+function read( file ) {
+  const b = fs.readFileSync( new URL( file, root ) ), n = b.readUInt32LE( 12 ), j = JSON.parse( b.toString( 'utf8', 20, 20 + n ) ), out = new Map();
+  for ( const node of j.nodes ) {
+    if ( node.mesh === undefined ) continue;
+    const a = j.accessors[ j.meshes[ node.mesh ].primitives[ 0 ].attributes.POSITION ], v = j.bufferViews[ a.bufferView ], at = 28 + n + ( v.byteOffset || 0 ) + ( a.byteOffset || 0 ), step = v.byteStride || 12;
+    out.set( node.name.replace( /_r$/, '' ) + '_r', Float32Array.from( { length: a.count * 3 }, ( _, i ) => b.readFloatLE( at + Math.floor( i / 3 ) * step + i % 3 * 4 ) ) );
+  }
+  return out;
+}
+const now = new Map( [ ...read( 'models/upper_limb/upper_limb_full.glb' ), ...read( 'models/upper_limb_muscles/muscles_full.glb' ) ] ), parts = new Map();
+const middle = ( p ) => [ 0, 1, 2 ].map( ( k ) => { let lo = Infinity, hi = - Infinity; for ( let i = k; i < p.length; i += 3 ) { lo = Math.min( lo, p[ i ] ); hi = Math.max( hi, p[ i ] ); } return ( lo + hi ) / 2; } );
+const attribute = ( p ) => ( { count: p.length / 3, getX: ( i ) => p[ i * 3 ], getY: ( i ) => p[ i * 3 + 1 ], getZ: ( i ) => p[ i * 3 + 2 ] } );
+for ( const id of [ ...Object.keys( BONES ), ...Object.keys( SOFT ) ] ) parts.set( id, { def: { center: middle( now.get( id ) ) }, mesh: { geometry: { attributes: { position: attribute( now.get( id ) ) } } } } );
+const app = { viewer: { parts, studySide: 'right' }, section: { id: 'upper_limb' } };
+
+const far = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ) * 1000, other = ( a ) => [ - a[ 0 ], a[ 1 ], a[ 2 ] ];
+const off = ( id, p ) => { const q = now.get( id ); let d = Infinity; for ( let i = 0; i < q.length; i += 3 ) d = Math.min( d, far( p, [ q[ i ], q[ i + 1 ], q[ i + 2 ] ] ) ); return d; };
+const bad = []; let done = 0;
+const ok = ( what, mm, most ) => { done ++; if ( ! ( mm <= most ) ) bad.push( `${ what }: ${ mm.toFixed( 2 ) } mm off (at most ${ most })` ); };
+const wrist = Object.keys( BONES );
+for ( const [ set, most ] of [ [ BONES, 0.02 ], [ SOFT, 0.8 ] ] ) for ( const [ id, corners ] of Object.entries( set ) ) corners.forEach( ( p, i ) => {
+  const n = [ 0, 0, 1 ], spot = spotNow( { p, n }, [ id ], app ), name = `${ id } ${ i + 1 }`;
+  ok( name, off( id, spot.p ), most );
+  ok( name + ', the other arm', far( other( spotNow( { p: other( p ), n }, [ id ], app ).p ), spot.p ), 0.02 );
+  ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, [ id ], app ).p, p ), set === BONES ? 0.02 : 0.3 );
+  ok( name + ', stored since then', far( spotNow( { p, n, places: PLACES }, [ id ], app ).p, p ), 0 );
+  if ( set !== BONES ) return;
+  ok( name + ', in a picture of all these bones', far( spotNow( { p, n }, wrist, app ).p, spot.p ), 0.02 );
+  // a picture of the bone: the corner as far to the right, as high and as deep in it as before
+  const seen = ( cam, q ) => { const z = cam.t.map( ( x, k ) => cam.p[ k ] - x ), l = Math.hypot( ...z ), b = z.map( ( x ) => x / l ), d = q.map( ( x, k ) => x - cam.p[ k ] ), dot = ( a, c ) => a[ 0 ] * c[ 0 ] + a[ 1 ] * c[ 1 ] + a[ 2 ] * c[ 2 ]; return [ dot( d, cam.up ), dot( d, b ), Math.sqrt( Math.max( 0, dot( d, d ) - dot( d, cam.up ) ** 2 - dot( d, b ) ** 2 ) ) ]; };
+  const cam = { p: [ p[ 0 ] + 0.03, p[ 1 ] + 0.004, p[ 2 ] + 0.09 ], t: [ p[ 0 ] + 0.004, p[ 1 ] + 0.004, p[ 2 ] ], up: [ 0, 1, 0 ] }, view = viewNow( { kind: 'part', part: id, cam }, app );
+  ok( name + ', seen in its picture', far( seen( view.cam, spot.p ), seen( cam, p ) ), 0.03 );
+} );
+for ( const x of bad ) console.log( 'OFF', x );
+console.log( `${ done } looked at, ${ bad.length } wrong` );
+console.log( bad.length ? 'PLACES: FAIL' : 'PLACES: PASS' );
+process.exit( bad.length ? 1 : 0 );

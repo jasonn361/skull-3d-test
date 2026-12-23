@@ -764,6 +764,9 @@ export const CHECKS = [
     id: 'notes', title: 'Notes: new page saved at once, finger drawing, sticky note, scrolling, all kept after reload',
     async run( t ) {
       const p = t.page;
+      // (notes pinned before the wrist was set right on the forearm: each still on its bone)
+      const spots = spawnSync( process.execPath, [ path.join( path.dirname( fileURLToPath( import.meta.url ) ), '..', 'places.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( spots.status === 0, 'data: a note pinned to a hand made before 2026-12-23 stays on its bone (tests/places.mjs)', ( spots.stdout || spots.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
       if ( ! await openNotePage( t, rx( 'kẻ dòng', 'lined' ) ) ) return;
       let st = await L.notesStore( p );
       const pg = st.pages.find( ( x ) => ! x.deleted );
