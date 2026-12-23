@@ -3,12 +3,13 @@ other's. Read from the models (medium level), whole body, every muscle region at
 
 usage: python3 tools/muscle_colours/contacts.py OUT.json      (python with numpy and scipy)
 """
-import glob, json, struct, sys
+import glob, json, struct, sys, zlib
 import numpy as np
 from scipy.spatial import cKDTree
 
-REACH = 2.5     # mm: how near counts as touching (the models keep a small gap between muscles)
-STEP = 2.0      # mm: spacing of the sample points on the surfaces
+REACH = 4.0     # mm: how near counts as touching (the models keep a gap of up to about 3 mm between neighbours)
+STEP = 1.0      # mm: spacing of the sample points on the surfaces
+LEAST = 4.0     # mm2: less than this is a chance point, not a touch
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 SIZE = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
@@ -41,10 +42,10 @@ def samples(P, F, rng):
 
 
 def main(out):
-    rng = np.random.default_rng(1); pts = {}; pale = []
+    pts = {}; pale = []
     for man in sorted(glob.glob('models/*_muscles/manifest.json')):
         for pid, P, F, belly in glb_parts(man.replace('manifest.json', 'muscles_medium.glb')):
-            pts[pid] = samples(P, F, rng)
+            pts[pid] = samples(P, F, np.random.default_rng(zlib.crc32(pid.encode())))   # (the same points whatever other parts there are)
             if (belly < 0.5).mean() > 0.95: pale.append(pid)   # all tendon: drawn pale, its red does not show
     ids = sorted(pts); tree = {k: cKDTree(pts[k][0]) for k in ids}
     lo = np.array([pts[k][0].min(0) for k in ids]) - REACH; hi = np.array([pts[k][0].max(0) for k in ids]) + REACH
@@ -54,11 +55,13 @@ def main(out):
             if (lo[i] > hi[j]).any() or (lo[j] > hi[i]).any(): continue
             b = ids[j]
             # (a sample point is up to about STEP from the nearest one of the other surface even where they meet)
-            d = lambda p, q: (tree[q].query(pts[p][0], distance_upper_bound=REACH + STEP / 2)[0] < REACH + STEP / 2).sum() * pts[p][1]
-            m = min(d(a, b), d(b, a))
-            if m > 0: res.append([a, b, round(float(m), 1)])
+            def d(p, q, l, h):
+                P = pts[p][0]; P = P[((P >= l) & (P <= h)).all(1)]
+                return (tree[q].query(P, distance_upper_bound=REACH + STEP / 2, workers=-1)[0] < REACH + STEP / 2).sum() * pts[p][1]
+            m = min(d(a, b, lo[j], hi[j]), d(b, a, lo[i], hi[i]))
+            if m >= LEAST: res.append([a, b, round(float(m), 1)])
     res.sort(key=lambda r: -r[2])
-    json.dump({'reach_mm': REACH, 'parts': ids, 'pale': sorted(pale), 'contacts': res}, open(out, 'w'), indent=0)
+    json.dump({'reach_mm': REACH, 'parts': ids, 'pale': sorted(pale), 'area': {k: round(float(len(pts[k][0]) * pts[k][1])) for k in ids}, 'contacts': res}, open(out, 'w'), indent=0)
     print(len(ids), 'muscles,', len(res), 'pairs that touch')
 
 
