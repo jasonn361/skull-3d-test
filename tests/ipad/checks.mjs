@@ -3368,6 +3368,70 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-22) Picked from the list, the kneecap, the patellar ligament and the tibialis anterior were looked at from
+    // behind, through the leg; 71 of 158 parts of the leg showed less than a third of what shows from their best side
+    // (js/side.js). In a view of both halves of the body the usual side stays wherever it shows the part well enough, and
+    // in every view for a part that lies deep (the Play of the supinator opened from another side than it was made for).
+    id: 'pickside', title: 'A part picked from the list is looked at from a side it can be seen from', orientations: [ 'portrait' ],
+    async run( t ) {
+      const VIEWS = [
+        // (stays: what cannot be seen from any side, under the thigh's muscles and inside the knee, keeps the side it has had)
+        // (again: a part the camera stands on is framed again from the same side when the window is turned, whatever has been
+        // switched off since: without that the femur turned by 118 degrees)
+        { sec: 'mix-lower_limb--bone-muscle-ligament', picks: { patella_r: 'front', 'lig.patellar_r': 'front', 'muscle.tibialis_anterior_r': 'front', tibia_r: 'front', 'muscle.gluteus_maximus_r': 'back', metatarsal_1_r: '' }, stays: [ 'muscle.vastus_intermedius_r', 'muscle.popliteus_r', 'lig.anterior_cruciate_r' ], again: 'femur_r' },
+        { sec: 'mix-lower_limb--bone-muscle-ligament', left: true, picks: { patella_r: 'front', 'muscle.tibialis_anterior_r': 'front' } },
+        { sec: 'mix-upper_limb--bone-muscle-ligament', picks: { 'muscle.biceps_brachii_r': 'front', 'muscle.palmaris_longus_r': 'front', 'muscle.triceps_brachii_r': 'back', humerus_r: '' }, stays: [ 'muscle.supinator_r', 'lig.annular_radius_r' ] },
+        // (stays: what lies deep, inside the voice box and under the jaw muscles, keeps the side it lies on)
+        { sec: 'mix-skull--bone-muscle-ligament-nerve', picks: { 'muscle.masseter_r': '', 'nerve.facial_r': '', 'muscle.temporalis_l': '' }, stays: [ 'lig.vocal_r', 'larynx.arytenoid_cartilage_r', 'muscle.lateral_pterygoid_r' ] },
+        // (the ear bones lie inside the temporal bones: looked at from their own side, from close by)
+        { sec: 'skull', picks: {}, stays: [ 'temporal_bone_r', 'mandible', 'occipital_bone', 'zygomatic_bone_l', 'parietal_bone_r', 'malleus_r', 'incus_l', 'stapes_r' ] },
+      ];
+      await Promise.all( VIEWS.map( async ( { sec, left = false, picks, stays = [], again = null } ) => {
+        const { ctx, page: p } = await t.open( '?section=' + sec + '&level=low' );
+        await p.waitForFunction( ( ids ) => window.skullApp?.viewer?.level && ids.every( ( id ) => window.skullApp.viewer.parts.has( id ) ), [ ...Object.keys( picks ), ...stays ], { timeout: 240000 } ); await L.dismissHints( p );
+        const r = await p.evaluate( async ( [ ids, stays, left ] ) => {
+          const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { look } = await import( new URL( 'js/play_view.js', location.href ).href );
+          v.renderer.render = () => {};   // (only the camera is read: no pictures drawn)
+          const settle = async () => { await wait( 500 ); for ( let w = 0, n = 0; w < 60 && n < 3; w ++ ) { await wait( 120 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } };
+          const drawn = ( id, part ) => part.mesh?.visible && ! part.aux, V = v.center.constructor;
+          const sides = []; for ( const y of [ - 0.3, 0.1, 0.6 ] ) for ( let k = 0; k < 12; k ++ ) sides.push( new V( Math.sin( k * Math.PI / 6 ), y, Math.cos( k * Math.PI / 6 ) ) );
+          // what shows of a part from a side, as a share of what shows from its best one; open: whether it can be seen from outside at all
+          // (look: n cells of its picture show the part, free of them with nothing in front; the picture is as large from every side)
+          const share = ( id, eye, cells ) => { const best = Math.max( ...sides.map( ( d ) => look( v, [ id ], d, drawn, cells ).free ) ), l = look( v, [ id ], eye, drawn, cells ); return { of: l.free / best, open: best > 0.3 * l.n }; };
+          if ( left ) v.setGhostSide( 'right' );
+          const out = { picks: [], poor: [], n: 0, turned: [] };
+          for ( const id of ids ) { app.pickFromList( id ); await settle(); const e = v._eyeDir(); out.picks.push( [ id, + share( id, new V( ...e ), 32 ).of.toFixed( 2 ), + e[ 2 ].toFixed( 2 ) ] ); }
+          // the usual side: from the middle of the view to the part
+          for ( const id of stays ) { const e = new V( ...v.parts.get( id ).def.center ).sub( v.center ).applyQuaternion( v.frameQ ), q = v.poseOf( [ id ] ); out.turned.push( [ id, Math.round( Math.abs( Math.atan2( Math.sin( q.theta - Math.atan2( e.x, e.z ) ), Math.cos( q.theta - Math.atan2( e.x, e.z ) ) ) ) * 180 / Math.PI ) ] ); }
+          // and every third part of the view, without the flight
+          let i = 0;
+          if ( ids.length > 3 ) for ( const [ id, part ] of v.parts ) {
+            if ( i ++ % 3 || ! drawn( id, part ) ) continue;
+            const q = v.poseOf( [ id ] ), s = share( id, new V().setFromSphericalCoords( 1, q.phi, q.theta ).applyQuaternion( v.frameQi ), 24 );
+            if ( s.open ) { out.n ++; if ( s.of < 1 / 3 ) out.poor.push( id ); }
+          }
+          return out; }, [ Object.keys( picks ), stays, left ] );
+        const name = sec + ( left ? ' (left side)' : '' );
+        for ( const [ id, seen, front ] of r.picks ) {
+          t.ok( seen >= 0.5, name + ': ' + id + ' picked from the list is looked at from a side it shows on (' + Math.round( 100 * seen ) + '% of what shows from its best side, at least half)' );
+          if ( picks[ id ] ) t.ok( picks[ id ] === 'front' ? front > 0.3 : front < - 0.3, name + ': ' + id + ' is looked at from ' + ( picks[ id ] === 'front' ? 'the front' : 'behind' ), String( front ) );
+        }
+        for ( const [ id, turned ] of r.turned ) t.ok( turned <= 1, name + ': ' + id + ' keeps its usual side (' + turned + ' degrees from it)' );
+        if ( r.n ) t.ok( r.poor.length <= 0.08 * r.n, name + ': of ' + r.n + ' parts that can be seen from outside, ' + r.poor.length + ' would be looked at from a side that shows less than a third of what their best one does (at most 8%)', r.poor.slice( 0, 8 ).join( ', ' ) );
+        if ( again ) {
+          const eye = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let w = 0, n = 0; w < 80 && n < 3; w ++ ) { await new Promise( ( ok ) => setTimeout( ok, 120 ) ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } return v._eyeDir(); } );
+          await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), again ); await p.waitForTimeout( 500 );
+          const a = await eye();
+          await p.evaluate( () => document.querySelector( '#layer-bar .layer-bar-chip[data-layer="muscle"]' ).click() ); await p.waitForTimeout( 800 );
+          await p.setViewportSize( { width: 1080, height: 810 } ); await p.waitForTimeout( 800 );
+          const b = await eye(), deg = Math.acos( Math.min( 1, ( a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) / Math.hypot( ...a ) / Math.hypot( ...b ) ) ) * 180 / Math.PI;
+          t.ok( deg < 1, name + ': ' + again + ' stays seen from its side when the muscles are switched off and the window is turned (' + deg.toFixed( 1 ) + ' degrees)' );
+        }
+        await ctx.close();
+      } ) );
+    },
+  },
+  {
     // (person 2026-12-18: "when playing animation on a part the view should rotate to the side where that part is", and the
     // same day: "some buttons make the view switch angles too much") Play turns the view only when the muscle is hidden from
     // where one looks (js/play_view.js); else the angle stays, and the view goes back only as far as the movement needs.
