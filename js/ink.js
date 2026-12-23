@@ -1,10 +1,18 @@
 // ink.js - Pencil drawing for the note page (stage 3a, STAGE3A-SPEC section 3).
 // Plain ES module, no dependency, no store. The host supplies stamp(), the hand-over callbacks
-// and the undo list. Two canvases (committed and live) are made once per visit and reused.
+// and the undo list. Two canvases (committed and live) are made once per visit and reused; a third, small
+// one that is never shown holds the piece of the ink being drawn.
+//
+// The ink's canvas is never drawn in one go (2026-12-23, his ask: "no dips even on the notes page"): what is
+// not right on it is drawn piece by piece, a few milliseconds a frame (js/ink_pieces.js, _draw). It reaches a
+// little past the area, a scroll only moves it, and ink that comes near is there before it shows. After a zoom
+// the old picture stays, soft, until each piece has been drawn sharp.
 //
 //   const ink = new Ink(areaEl, { sheet:{w,h}, strokes, marks, tool, stamp, count,
 //        onStroke, onMarks, onCount, onPencilSeen, ...});
 //   ink.setStrokes(strokes, marks); ink.setTool({tool,colour,width}); ink.undo(); ink.redo(); ink.release();
+
+import { Pieces, PIECE, place, slip } from './ink_pieces.js';
 
 export const PALETTE = {
   pen: { colours: ['#1d1d1f', '#1a5fd6', '#d12a2a', '#18864b', '#ffffff', '#e8830c', '#7b4fd1', '#d6479b'], widths: [1.5, 2.5, 5] },
@@ -21,6 +29,11 @@ export const K = {
   RDP_PX: 0.5, PRESS_ADD: 0.08, MAX_SAMPLES: 20000, MAX_STROKES: 6000, UNDO_MAX: 100,
   TENTATIVE_MS: 150, PALM_MS: 300, PALM_PX: 80, ERASER_PX: 10, HL_ALPHA: 0.35,
   PAPER: '#fbfaf6', RULE: '#c8d0dc', RULE_STEP: 32, RULE_TOP: 96, MAX_PIXELS: 3500000, ZOOM_MAX: 4,
+  // the ink's canvas reaches EDGE px past the area on every side; the milliseconds of a frame the ink may be
+  // drawn in: while nothing moves, while the page moves, while a stroke is drawn, while the eraser works
+  EDGE: 96, DRAW_REST: 9, DRAW_MOVE: 4, DRAW_STROKE: 3, DRAW_ERASE: 6,
+  // ms without a change or a move after which the host may make its pictures of the page (o.onQuiet)
+  QUIET: 900,
   // the glide after a finger flick (his ask 2026-12-16): px per ms; the speed falls by GLIDE_DECAY each
   // ms (0.998: the iPad's own page scrolling); only a move within GLIDE_LAST ms of letting go counts
   GLIDE_DECAY: 0.998, GLIDE_START: 0.2, GLIDE_STOP: 0.02, GLIDE_MAX: 6, GLIDE_LAST: 60, GLIDE_WIN: 100,
@@ -189,13 +202,13 @@ function selBox(recs, boxes) {
 }
 
 // ---------- per visit state: canvases are made once and reused (3.10, DT22) ----------
-const V = { press: { pen: false, mouse: false, touch: false }, ink: null, live: null, bg: null, bgImg: null,
+const V = { press: { pen: false, mouse: false, touch: false }, ink: null, live: null, piece: null, bg: null, bgImg: null,
   short: null, shortLive: 0, active: null };
 export function resetVisit() { V.press = { pen: false, mouse: false, touch: false }; }
 function mkEl(tag, id) { const e = document.createElement(tag); if (id) e.id = id; return e; }
 function shared() {
   if (!V.ink) {
-    V.ink = mkEl('canvas', 'np-ink'); V.live = mkEl('canvas', 'np-live'); V.short = mkEl('canvas');
+    V.ink = mkEl('canvas', 'np-ink'); V.live = mkEl('canvas', 'np-live'); V.short = mkEl('canvas'); V.piece = mkEl('canvas');
     V.bg = mkEl('div', 'np-bg'); V.bgImg = mkEl('img');
     // 2026-12-17 (his ask: the page's rules were drawn over the pictures' buttons): the host's controls
     // lie in their own layer over the ink, moved with the sheet as the background is
@@ -208,7 +221,7 @@ function shared() {
     V.bgImg.draggable = false;
     V.bg.style.backgroundColor = K.PAPER;
     V.bg.appendChild(V.bgImg);
-    V.ink.width = V.ink.height = V.live.width = V.live.height = V.short.width = V.short.height = 1;
+    V.ink.width = V.ink.height = V.live.width = V.live.height = V.short.width = V.short.height = V.piece.width = V.piece.height = 1;
   }
   return V;
 }
@@ -216,6 +229,12 @@ function release1(c) {
   try { const x = c.getContext('2d'); if (x) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); } } catch (e) { /* none */ }
   c.width = 1; c.height = 1;
 }
+// a canvas laid over the area: its corner at (x, y), k times its own size
+function lay(c, x, y, k) {
+  const one = Math.abs(k - 1) < 1e-9, X = +x.toFixed(4), Y = +y.toFixed(4);
+  c.style.transform = one && !X && !Y ? '' : 'translate(' + X + 'px,' + Y + 'px)' + (one ? '' : ' scale(' + k + ')');
+}
+const shown = r => !r.erased && !r.tmp;
 
 // ---------- the module ----------
 export class Ink {
@@ -236,15 +255,20 @@ export class Ink {
     this.recs = []; this.byId = new Map(); this.marks = new Map();
     this.ptr = new Map(); this.st = null; this.gest = null; this.pdrag = null;
     this.lastPenEnd = -1e9; this.palmLock = false;
-    this.view = { s: 1, ox: 0, oy: 0 }; this.base = { s: 1, ox: 0, oy: 0 };
+    this.view = { s: 1, ox: 0, oy: 0 };
+    // the ink's canvas is drawn at scale base.s (times base.r) with the sheet's corner at its pixel (x, y);
+    // the live one for the view lbase (the view as it stood when that canvas was last empty)
+    this.base = { s: 1, r: 1, x: 0, y: 0, any: false }; this.lbase = { s: 1, ox: 0, oy: 0 };
+    this.todo = new Pieces(); this.job = null; this.laid = []; this.share = 1; this.frameAt = 0; this.drew = false;
+    this.ver = 0; this.later = []; this.quietT = 0; this.cov = null;
     this.aw = 1; this.ah = 1; this.fit = 1; this.ratio = 1; this.rl = 0; this.rt = 0;
     this.room = { top: 0, bottom: 0 }; this.pull = 0; this.pullTimer = 0; this.wheelAt = -1e9; this.wheelArm = false;
     this.glide = null; this.vel = null; this.caught = null;   // the glide after a flick (see _flick)
-    this.cx = null; this.lx = null; this.dead = false;
+    this.cx = null; this.lx = null; this.tx = null; this.dead = false;
     this.redrawDue = false; this.cssDirty = false; this.raf = 0; this.wheelTimer = 0; this.stall = 0;
-    this.eraseBox = null; this.circle = null;
+    this.circle = null;
     this.selection = null; this.shapeNext = null; this.tapeKey = ''; this.toolBox = null;
-    this.lastLiveMs = 0; this.lastEndMs = 0; this.lastEraseMs = 0; this.lastEraseFrameMs = 0; this.lastRedrawMs = 0;
+    this.lastLiveMs = 0; this.lastEndMs = 0; this.lastEraseMs = 0; this.lastRedrawMs = 0;
     this.lastRaw = 0; this.lastKept = 0;
     this.bgState = { kind: 'blank' };
     // sample buffers, reused for every stroke
@@ -295,8 +319,7 @@ export class Ink {
       this.ro.observe(h);
     }
     this._measure(true);
-    this.view = { s: this.fit, ox: 0, oy: 0 }; this._clamp(this.view);
-    this.base = { ...this.view };
+    this.view = { s: this.fit, ox: 0, oy: 0 };
     this._sizeCanvases();
     this._applyBg(); this._applyTransform();
   }
@@ -311,24 +334,45 @@ export class Ink {
     return { changed, oldFit };
   }
 
+  _wantRatio() {
+    const r = Math.min(window.devicePixelRatio || 1, 2), n = this.aw * r * this.ah * r;
+    return n > K.MAX_PIXELS ? Math.sqrt(K.MAX_PIXELS / (this.aw * this.ah)) : r;
+  }
+  // The canvases for the area as it is now (this.view: how the sheet lies in it). What the ink's canvas
+  // showed is kept, scaled, until its pieces are drawn anew; one that is large enough stays as it is.
   _sizeCanvases() {
-    const v = shared(), aw = this.aw, ah = this.ah;
-    let ratio = Math.min(window.devicePixelRatio || 1, 2);
-    if (aw * ratio * ah * ratio > K.MAX_PIXELS) ratio = Math.sqrt(K.MAX_PIXELS / (aw * ah));
-    this.cx = this.lx = null;
-    for (const r of [ratio, 1, 0.75]) {
-      const pw = Math.max(1, Math.round(aw * r)), ph = Math.max(1, Math.round(ah * r));
-      let a = null, b = null;
+    const v = shared(), aw = this.aw, ah = this.ah, want = this._wantRatio(), was = this.cx ? this.base : null;
+    let had = null;
+    this._leaveJob();
+    const c = v.ink, e0 = Math.round(K.EDGE * want);
+    const stays = this.cx && this.ratio === want && c.width >= Math.round(aw * want) + 2 * e0 && c.height >= Math.round(ah * want) + 2 * e0;
+    if (was && was.any && !stays) {
       try {
-        v.ink.width = pw; v.ink.height = ph; v.live.width = pw; v.live.height = ph;
-        a = v.ink.getContext('2d'); b = v.live.getContext('2d');
-      } catch (e) { a = b = null; }
-      if (a && b) { this.cx = a; this.lx = b; this.ratio = r; break; }
-      this.diag.canvas_fail++;
+        had = mkEl('canvas'); had.width = c.width; had.height = c.height;
+        const hx = had.getContext('2d');
+        if (hx) hx.drawImage(c, 0, 0); else had = null;
+      } catch (e) { had = null; }
     }
-    for (const c of [v.ink, v.live]) { c.style.width = aw + 'px'; c.style.height = ah + 'px'; }
-    if (!this.cx) { this.ratio = 1; v.ink.width = v.ink.height = v.live.width = v.live.height = 1; }
-    this.base = { ...this.view };
+    if (!stays) this.cx = null;
+    this.lx = this.tx = null;
+    for (const [r, edge] of stays ? [[want, 0]] : [[want, K.EDGE], [want, 0], [1, 0], [0.75, 0]]) {
+      const pw = Math.max(1, Math.round(aw * r)), ph = Math.max(1, Math.round(ah * r)), e = Math.round(edge * r);
+      let a = stays ? this.cx : null, b = null, t = null;
+      try {
+        if (!stays) { c.width = pw + 2 * e; c.height = ph + 2 * e; a = c.getContext('2d'); }
+        v.live.width = pw; v.live.height = ph; b = v.live.getContext('2d');
+        v.piece.width = v.piece.height = PIECE; t = v.piece.getContext('2d');
+      } catch (x) { a = b = t = null; }
+      if (a && b && t) { this.cx = a; this.lx = b; this.tx = t; this.ratio = r; break; }
+      this.cx = null; this.diag.canvas_fail++;
+    }
+    if (!this.cx) { this.ratio = 1; c.width = c.height = v.live.width = v.live.height = v.piece.width = v.piece.height = 1; }
+    else this.cx.imageSmoothingEnabled = false;            // (pieces and moves lie pixel on pixel)
+    for (const x of [c, v.live]) { x.style.width = x.width / this.ratio + 'px'; x.style.height = x.height / this.ratio + 'px'; }
+    this._clamp(this.view);
+    this.lbase = { ...this.view };
+    this._rebase(was, had || (stays ? c : null));
+    if (had) release1(had);
   }
 
   resize() {
@@ -343,7 +387,6 @@ export class Ink {
     const rel = ov.s / oldFit;
     this.view = { s: this.fit * rel, ox: 0, oy: 0 };
     this.view.ox = this.aw / 2 - cxs * this.view.s; this.view.oy = this.ah / 2 - cys * this.view.s;
-    this._clamp(this.view);
     this._sizeCanvases();
     this._applyBg(); this._applyTransform();
     this.redrawDue = true; this._sched();
@@ -355,19 +398,23 @@ export class Ink {
     this.endStroke('release');
     this.glide = null;
     this.dead = true;
+    this.uncover();
+    clearTimeout(this.quietT);
+    for (const l of this.later.splice(0)) l.done(false);
     if (this.raf) { (window.cancelAnimationFrame || clearTimeout)(this.raf); this.raf = 0; }
     clearTimeout(this.wheelTimer); clearTimeout(this.pullTimer); this.pull = 0;
     for (const f of this.off || []) f();
     if (this.sb && this.sb.bar.parentNode) this.sb.bar.parentNode.removeChild(this.sb.bar);
     if (this.ro) this.ro.disconnect();
     const v = shared();
-    release1(v.ink); release1(v.live);
+    this._leaveJob(); this.todo.clear();
+    release1(v.ink); release1(v.live); release1(v.piece);
     for (const e of [v.ink, v.live, v.bg, v.top]) { e.style.transform = ''; if (e.parentNode) e.parentNode.removeChild(e); }
     while (v.top.lastChild) v.top.removeChild(v.top.lastChild);
     while (v.bg.lastChild && v.bg.lastChild !== v.bgImg) v.bg.removeChild(v.bg.lastChild);
     this.selection = null;
     this._clearBgImg();
-    this.cx = this.lx = null;
+    this.cx = this.lx = this.tx = null;
     if (V.active === this) V.active = null;
     // (Q43 (a) turned finger drawing off when a page closed; 2026-12-16 his ask: it is kept for every page)
   }
@@ -386,7 +433,7 @@ export class Ink {
     let W = tab.widths[s.width] != null ? tab.widths[s.width] : tab.widths[hl ? 0 : 1];
     const col = tab.colours[s.colour] != null ? tab.colours[s.colour] : tab.colours[0];
     if (tape) { W = 0; [x0, y0, x1, y1] = tapeBox(px[0], py[0], px[n - 1], py[n - 1], this.sheet); }
-    return { s, hlc: s.hlc, n, px, py, pp, pt, W, col, hl, tape, peek: false, press: !!s.press && !hl && !tape, x0, y0, x1, y1, geo: null, geoKey: 0,
+    return { s, hlc: s.hlc, n, px, py, pp, pt, W, col, hl, tape, peek: false, press: !!s.press && !hl && !tape, x0, y0, x1, y1, geo: null, geoKey: 0, path: null,
       erased: false, tmp: false };
   }
   _insert(rec) {
@@ -403,15 +450,32 @@ export class Ink {
     if (this.st && this.st.kind !== 'draw' && this.st.kind !== 'erase') this._dropStroke();
     const open = new Set(); for (const r of this.recs) if (r.tape && r.peek) open.add(r.hlc);
     this.selection = null;
+    this._leaveJob(); this.todo.clear(); this.laid.length = 0;
     this.recs = []; this.byId = new Map(); this.marks = new Map();
     for (const s of strokes) if (s && s.points && s.points.length) this._insert(this._mkRec(s));
     for (const m of marks || []) this._applyMark(m);
     for (const id of open) { const r = this.byId.get(id); if (r && r.tape) r.peek = true; }
     this.count = (quiet && this.o.count != null) ? this.o.count : strokes.length;
-    if (!quiet) { this.redrawDue = true; this._sched(); }
-    else if (this.cx) this.fullRedraw();
+    this.fullRedraw();
     if (!quiet) { this._selChanged(); this._tapesChanged(); }
   }
+  // A picture of the whole sheet (an element w css px wide), laid over the ink until every piece of the ink that
+  // shows has been drawn: a page turned to in the book is there at once, as it was seen beside the last one.
+  cover(el, w) {
+    const v = shared();
+    this.uncover();
+    if (!el || !(w > 0) || !this.host.contains(v.live)) return;
+    const s = el.style;
+    s.position = 'absolute'; s.left = '0'; s.top = '0'; s.margin = '0'; s.transformOrigin = '0 0'; s.pointerEvents = 'none';
+    if (el.tagName === 'IMG') el.decoding = 'sync';        // (never a frame without it)
+    this.host.insertBefore(el, v.live);
+    this.cov = { el, k: this.sheet.w / w, at: performance.now() };
+    this.cssDirty = true; this._sched();
+  }
+  uncover() { const c = this.cov; if (!c) return; this.cov = null; c.el.remove(); if (this.o.onUncover) this.o.onUncover(c.el); }
+  // Work that can wait (pictures of this page and of those beside it): job.work(end) is called in frames that have
+  // time left, until it says it is done. The promise: true then, false if the page closed first.
+  aside(job) { return new Promise(done => { if (this.dead) { done(false); return; } this.later.push({ job, done }); this._sched(); }); }
   // a piece of the page laid over the sheet's background, under the ink (a label page's words)
   overlay(el) { const v = shared(); if (el && this.host.contains(v.bg)) v.bg.appendChild(el); }
   overlayTop(el) { const v = shared(); if (el && this.host.contains(v.top)) v.top.appendChild(el); }
@@ -419,7 +483,7 @@ export class Ink {
     const cur = this.marks.get(m.stroke);
     if (!cur || cmpStamp(m.hlc, cur.hlc) > 0) this.marks.set(m.stroke, { del: !!m.del, hlc: m.hlc });
     const r = this.byId.get(m.stroke);
-    if (r) { const mm = this.marks.get(m.stroke); r.erased = !!mm.del; }
+    if (r) { const mm = this.marks.get(m.stroke), was = shown(r); r.erased = !!mm.del; if (shown(r) !== was) this._touch(r); }
   }
   _tab(rec) { return rec.hl ? PALETTE.highlighter : PALETTE.pen; }
 
@@ -436,7 +500,7 @@ export class Ink {
   setBackground(b) {
     this.bgState = b || { kind: 'blank' };
     this._applyBg();
-    this.redrawDue = true; this._sched();
+    this.fullRedraw();                                     // (the rules are drawn with the ink)
   }
   _clearBgImg() {
     const v = shared();
@@ -460,13 +524,15 @@ export class Ink {
   _clamp(v) {
     v.s = clamp(v.s, this.fit, this.fit * K.ZOOM_MAX);
     const shw = this.sheet.w * v.s, shh = this.sheet.h * v.s;
-    v.ox = shw >= this.aw ? clamp(v.ox, this.aw - shw, 0) : (this.aw - shw) / 2;
+    // (the ends lie on whole pixels: a sheet at rest does, so its ink never has to be drawn again for a fraction of one)
+    v.ox = shw >= this.aw ? clamp(v.ox, this._px(this.aw - shw), 0) : this._px((this.aw - shw) / 2);
     // brief 38: the room above and below the sheet (the note page's "page before" and "next page"
     // bands lie there); a sheet that fits with its room stays centred
     const rt = this.room.top, rb = this.room.bottom;
-    if (rt || rb) v.oy = shh + rt + rb > this.ah ? clamp(v.oy, this.ah - shh - rb, rt) : (this.ah - shh) / 2;
-    else v.oy = shh >= this.ah ? clamp(v.oy, this.ah - shh, 0) : (this.ah - shh) / 2;
+    if (rt || rb) v.oy = shh + rt + rb > this.ah ? clamp(v.oy, this._px(this.ah - shh - rb), this._px(rt)) : this._px((this.ah - shh) / 2);
+    else v.oy = shh >= this.ah ? clamp(v.oy, this._px(this.ah - shh), 0) : this._px((this.ah - shh) / 2);
   }
+  _px(x) { return Math.round(x * this.ratio) / this.ratio; }     // the nearest whole pixel
   // brief 38: the room in area pixels ({ top, bottom }); 0 is the sheet alone, as before
   setRoom(r) {
     this.room = { top: Math.max(0, +(r && r.top) || 0), bottom: Math.max(0, +(r && r.bottom) || 0) };
@@ -475,16 +541,41 @@ export class Ink {
   // brief 48: the view came to rest after a move of hers (fingers up, the wheel quiet, the mouse up)
   _settle() { if (!this.dead && this.o.onSettle) { try { this.o.onSettle(); } catch (e) { this.diag.errors++; } } }
   // brief 48: the sheet as it looks, into ctx at k device px per sheet unit (a still copy of the page)
-  paintInto(ctx, k) {
-    const v = shared(), w = this.sheet.w, h = this.sheet.h;
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = paperOf(this.bgState); ctx.fillRect(0, 0, w * k, h * k);
-    if (this.bgState.kind === 'img' && v.bgImg.complete && v.bgImg.naturalWidth) { try { ctx.drawImage(v.bgImg, 0, 0, w * k, h * k); } catch (e) { /* paper */ } }
-    ctx.setTransform(k, 0, 0, k, 0, 0);
-    if (this.o.decor) { ctx.save(); try { this.o.decor(ctx, k); } catch (e) { /* the page without its words */ } ctx.restore(); }
-    this._paintAll(ctx, null, k);
-    ctx.restore();
+  paintInto(ctx, k) { this.painting(ctx, k).work(Infinity); }
+  // The same, a little at a time (2026-12-23): work(end) paints until the clock says end; true: the picture is
+  // whole. ok turns false if the page has changed since the first stroke of it. flat: tapes closed (a picture
+  // that is kept never shows what a tape covers). img: the background's picture, if not the open page's own
+  painting(ctx, k, flat, img) {
+    const w = this.sheet.w, h = this.sheet.h, ver = this.ver;
+    let list = null, i = 0, step = 0;
+    const paint = end => {
+      if (!step) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = paperOf(this.bgState); ctx.fillRect(0, 0, Math.ceil(w * k), Math.ceil(h * k));
+        const v = V, im = img || (this.bgState.kind === 'img' && v.bgImg && v.bgImg.complete && v.bgImg.naturalWidth ? v.bgImg : null);
+        if (im) { try { ctx.drawImage(im, 0, 0, w * k, h * k); } catch (e) { /* paper */ } }
+        step = 1;
+      }
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      if (step === 1) {
+        if (this.o.decor) { ctx.save(); try { this.o.decor(ctx, k); } catch (e) { /* the page without its words */ } ctx.restore(); }
+        step = 2; list = this._order(null);
+        if (performance.now() >= end) return false;
+      }
+      while (i < list.length) {
+        const r = list[i++];
+        if (r) this._paint(ctx, r); else this._ruling(ctx, k, null);
+        if (!(i & 3) && i < list.length && performance.now() >= end) return false;
+      }
+      return true;
+    };
+    const job = { ok: true, work: end => {
+      if (this.ver !== ver) { job.ok = false; return true; }
+      const was = this._flat;
+      this._flat = !!flat; ctx.save();
+      try { return paint(end); } finally { ctx.restore(); this._flat = was; }
+    } };
+    return job;
   }
   // a pull past the sheet's end and its room: only at the fit (not zoomed in past the width) and
   // never while a stroke or a tool is open; the host may say no (a popup, typing)
@@ -529,6 +620,8 @@ export class Ink {
   fitView() { this._glideEnd(false); this.view = { s: this.fit, ox: 0, oy: 0 }; this._clamp(this.view); this.cssDirty = true; this.redrawDue = true; this._sched(); }
   settleView() { this.redrawDue = true; this._sched(); }   // ask for the full redraw after a script-driven move
   setView(v) { this._glideEnd(false); this.view = { s: v.scale, ox: v.ox, oy: v.oy }; this._clamp(this.view); this.cssDirty = true; this.redrawDue = true; this._sched(); }   // a view of getView() again
+  // the view a page opens at: its canvas begins there, not at the fit
+  openAt(v) { this.setView(v); if (!this._sameSize()) this._rebase(null, null); }
   // ----- the glide (his ask 2026-12-16: "preserved momentum" for the page scroll) -----
   // A flick of one or two fingers lets the page go on scrolling and slow down, as the iPad's own
   // pages do. _track() keeps where the view stood at each finger move (a pinch that zooms gives no
@@ -682,13 +775,13 @@ export class Ink {
     S.thumb.style.transform = 'translateY(' + S.top + 'px)';
   }
   _applyTransform() {
-    const v = shared(), a = this.view, b = this.base;
-    const k = a.s / b.s, tx = a.ox - b.ox * k, ty = a.oy - b.oy * k;
-    const tr = (Math.abs(k - 1) < 1e-9 && Math.abs(tx) < 1e-6 && Math.abs(ty) < 1e-6) ? '' : 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
-    v.ink.style.transform = tr;
+    const v = shared(), a = this.view, b = this.base, l = this.lbase;
+    const k = a.s / b.s, kl = a.s / l.s;
+    lay(v.ink, a.ox - b.x / b.r * k, a.oy - b.y / b.r * k, k);
     const mv = this.st && (this.st.kind === 'move' || (this.st.kind === 'text' && this.st.recs && this.st.recs.length)) ? this.st : null;
-    v.live.style.transform = mv && (mv.dx || mv.dy) ? 'translate(' + (tx + mv.dx * a.s) + 'px,' + (ty + mv.dy * a.s) + 'px) scale(' + k + ')' : tr;
+    lay(v.live, a.ox - l.ox * kl + (mv ? mv.dx * a.s : 0), a.oy - l.oy * kl + (mv ? mv.dy * a.s : 0), kl);
     v.bg.style.transform = v.top.style.transform = 'translate(' + a.ox + 'px,' + a.oy + 'px) scale(' + a.s + ')';
+    if (this.cov) lay(this.cov.el, a.ox, a.oy, a.s * this.cov.k);
     this.cssDirty = false;
     this._syncBar();
     if (this.o.onView) this.o.onView({ s: a.s, ox: a.ox, oy: a.oy, w: this.sheet.w * a.s, h: this.sheet.h * a.s, aw: this.aw, ah: this.ah });
@@ -697,12 +790,16 @@ export class Ink {
   // ----- the frame loop: all drawing happens here, once per animation frame (3.1) -----
   _sched() {
     if (this.raf || this.dead) return;
-    const f = () => this._frame();
+    const f = t => this._frame(t);
     this.raf = (window.requestAnimationFrame ? window.requestAnimationFrame(f) : setTimeout(f, 16));
   }
-  _frame() {
+  _frame(at) {
     this.raf = 0;
     if (this.dead) return;
+    // a frame that came late while the ink was drawn beside a move: less of the next ones is taken for it
+    const gap = at - this.frameAt; this.frameAt = at;
+    if (this.drew && gap < 200) this.share = gap > 25 ? Math.max(0.35, this.share * 0.7) : Math.min(1, this.share + 0.04);
+    this.drew = false;
     try {
       if (this.stall) { const e = performance.now() + this.stall; while (performance.now() < e) { /* busy */ } }
       const st = this.st;
@@ -710,10 +807,33 @@ export class Ink {
       else if (st && st.kind === 'erase') this._eraseFrame();
       else if (st) this._toolFrame(st);
       if (this.glide && !this.st && !this.gest) this._glideFrame();
+      const moves = !!(this.gest || this.pdrag || this.wheelTimer || this.glide);
+      if (this.redrawDue && !this.st && !moves) this._rest(); else this._follow();
       if (this.cssDirty) this._applyTransform();
-      if (this.redrawDue && !this.st && !this.gest && !this.pdrag && !this.wheelTimer && !this.glide) this.fullRedraw();
+      const busy = moves || !!(this.sb && this.sb.drag), t0 = performance.now();
+      const ms = this.st ? (this.st.kind === 'erase' ? K.DRAW_ERASE : K.DRAW_STROKE * this.share) : busy ? K.DRAW_MOVE * this.share : K.DRAW_REST;
+      // (while a pinch changes the size nothing is drawn: it would be drawn for a size that is gone)
+      if ((this.todo.size || this.job) && this._sameSize()) { this._draw(ms); this.drew = busy || !!this.st; }
+      if (this.cov && (this.st || this._there() || t0 - this.cov.at > 3000)) this.uncover();
+      if (this.later.length && !this.st && !this.todo.size && !this.job && performance.now() - t0 < ms - 1) { this._asideWork(t0 + ms); this.drew = busy; }
     } catch (e) { this.diag.errors++; this.lastError = String(e && e.stack || e); }
-    if (this.st || this.gest || this.redrawDue || this.cssDirty || this.glide) this._sched();
+    if (this.st || this.gest || this.redrawDue || this.cssDirty || this.glide || this.todo.size || this.job || this.later.length) this._sched();
+    else if (this.o.onQuiet) { clearTimeout(this.quietT); this.quietT = setTimeout(() => { if (!this.dead && !this.raf) this.o.onQuiet(); }, K.QUIET); }
+  }
+  // is all that shows of the sheet there: its background's picture and every piece of its ink?
+  _there() {
+    const j = this.job, b = this.bgState;
+    if (!this.cx) return true;
+    if (!this._sameSize() || (b.kind === 'img' && b.url && !V.bgImg.complete)) return false;
+    const see = this._see();
+    return !this.todo.shows(see) && !(j && j.p[0] < see[2] && j.p[2] > see[0] && j.p[1] < see[3] && j.p[3] > see[1]);
+  }
+  _asideWork(end) {
+    const l = this.later[0];
+    let done = true;
+    try { done = l.job.work(end); }
+    catch (e) { l.job.ok = false; this.diag.errors++; this.lastError = String(e && e.stack || e); }
+    if (done) { this.later.shift(); l.done(true); }
   }
 
   // ----- geometry of a finished stroke (3.5), cached per stroke -----
@@ -796,9 +916,9 @@ export class Ink {
     rec.geo = { m, x: kx, y: ky, w: kw, Lx, Ly, Rx, Ry, jx, jy, jw }; rec.geoKey = key;
     return rec.geo;
   }
-  _path(ctx, g) {
+  _path(ctx, g) { ctx.beginPath(); this._trace(ctx, g); }
+  _trace(ctx, g) {                                         // (ctx: a canvas's or a Path2D)
     const { m, x, y, w, Lx, Ly, Rx, Ry, jx, jy, jw } = g;
-    ctx.beginPath();
     if (m === 1) { ctx.arc(x[0], y[0], w[0] / 2, 0, TAU); return; }
     ctx.moveTo(Lx[0], Ly[0]);
     if (m > 2) ctx.lineTo((Lx[0] + Lx[1]) / 2, (Ly[0] + Ly[1]) / 2);
@@ -830,19 +950,22 @@ export class Ink {
     }
     ctx.restore();
   }
-  _paint(ctx, rec) {
+  // keep: the stroke will be drawn again (a piece of the open page): its outline is kept as the browser's own path
+  _paint(ctx, rec, keep, alpha = 1) {
     if (rec.tape) { this._paintTape(ctx, rec); return; }
-    const g = this._geo(rec);
     ctx.fillStyle = rec.col;
-    ctx.globalAlpha = rec.hl ? K.HL_ALPHA : 1;
-    this._path(ctx, g);
-    ctx.fill();
+    ctx.globalAlpha = (rec.hl ? K.HL_ALPHA : 1) * alpha;
+    if (keep && !rec.path && typeof Path2D === 'function') { rec.path = new Path2D(); this._trace(rec.path, this._geo(rec)); rec.geo = null; }
+    if (rec.path) ctx.fill(rec.path);
+    else { this._path(ctx, this._geo(rec)); ctx.fill(); }
     ctx.globalAlpha = 1;
   }
-  _ruling(ctx, scale) {
-    const k = this.bgState.kind;
-    if (k !== 'lined' && k !== 'grid' && k !== 'dots' && k !== 'cornell') return;
-    const w = this.sheet.w, h = this.sheet.h;
+  _ruled() { const k = this.bgState.kind; return k === 'lined' || k === 'grid' || k === 'dots' || k === 'cornell'; }
+  _ruling(ctx, scale, box) {                               // box: only the rules that cross it
+    if (!this._ruled()) return;
+    const k = this.bgState.kind, w = this.sheet.w, h = this.sheet.h;
+    const X0 = box ? box[0] - 3 : -1, Y0 = box ? box[1] - 3 : -1, X1 = box ? box[2] + 3 : w + 1, Y1 = box ? box[3] + 3 : h + 1;
+    const from1 = v => Math.max(1, Math.ceil(v / K.RULE_STEP)) * K.RULE_STEP;     // the first rule at v or after it
     ctx.save();
     // a picture on the page covers the rules under it (the host's ruleHoles: [ [ x0, y0, x1, y1 ], ... ]);
     // each rule is drawn in the pieces no picture covers (pictures may overlap one another)
@@ -861,14 +984,14 @@ export class Ink {
       const covered = (x, y) => holes.some(r => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]);
       ctx.fillStyle = '#aeb8c6';
       const d = Math.max(1.1, 1.4 / Math.max(0.5, scale)) ;
-      for (let y = K.RULE_STEP; y <= h; y += K.RULE_STEP) for (let x = K.RULE_STEP; x <= w; x += K.RULE_STEP) if (!covered(x, y)) ctx.fillRect(x - d / 2, y - d / 2, d, d);
+      for (let y = from1(Y0); y <= h && y <= Y1; y += K.RULE_STEP) for (let x = from1(X0); x <= w && x <= X1; x += K.RULE_STEP) if (!covered(x, y)) ctx.fillRect(x - d / 2, y - d / 2, d, d);
       ctx.restore();
       return;
     }
     ctx.strokeStyle = K.RULE; ctx.lineWidth = 1 / scale;
     ctx.beginPath();
-    for (let y = K.RULE_TOP; y <= h; y += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(a, y); ctx.lineTo(b, y); }, w, ( r ) => ( y >= r[1] && y <= r[3] ? [ r[0], r[2] ] : null ) );
-    if (k === 'grid') for (let x = K.RULE_STEP; x <= w; x += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(x, a); ctx.lineTo(x, b); }, h, ( r ) => ( x >= r[0] && x <= r[2] ? [ r[1], r[3] ] : null ) );
+    for (let y = Math.max(K.RULE_TOP, from1(Y0)); y <= h && y <= Y1; y += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(a, y); ctx.lineTo(b, y); }, w, ( r ) => ( y >= r[1] && y <= r[3] ? [ r[0], r[2] ] : null ) );
+    if (k === 'grid') for (let x = from1(X0); x <= w && x <= X1; x += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(x, a); ctx.lineTo(x, b); }, h, ( r ) => ( x >= r[0] && x <= r[2] ? [ r[1], r[3] ] : null ) );
     ctx.stroke();
     // Cornell: a cue column on the left and a summary band at the foot, in the margin's red
     if (k === 'cornell') {
@@ -881,57 +1004,201 @@ export class Ink {
     }
     ctx.restore();
   }
-  // everything in order into ctx (transform already set); box = sheet-unit window or null
-  _paintAll(ctx, box, scale) {
-    const rs = this.recs;
-    const vis = r => !r.erased && !r.tmp && (!box || (r.x1 + r.W >= box[0] && r.x0 - r.W <= box[2] && r.y1 + r.W >= box[1] && r.y0 - r.W <= box[3]));
+  // what lies in a box of the sheet (sheet units; null: everywhere), in the order it is drawn; null in the
+  // list: the page's rules
+  _order(box) {
+    const rs = this.recs, out = [];
+    const vis = r => shown(r) && (!box || (r.x1 + r.W >= box[0] && r.x0 - r.W <= box[2] && r.y1 + r.W >= box[1] && r.y0 - r.W <= box[3]));
     // GLITCH FIX 2026-12-08: highlighters newest first, so a newer one lies UNDER the older ones, exactly as
     // a finished highlighter is put onto the page (destination-over) and as its live stroke shows (under the ink layer)
-    for (let i = rs.length - 1; i >= 0; i--) { const r = rs[i]; if (r.hl && vis(r)) this._paint(ctx, r); }
-    this._ruling(ctx, scale);
+    for (let i = rs.length - 1; i >= 0; i--) { const r = rs[i]; if (r.hl && vis(r)) out.push(r); }
+    out.push(null);
     let tapes = 0;
-    for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (r.tape) tapes++; else if (!r.hl && vis(r)) this._paint(ctx, r); }
+    for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (r.tape) tapes++; else if (!r.hl && vis(r)) out.push(r); }
     // the tapes lie over all ink
-    if (tapes) for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (r.tape && vis(r)) this._paintTape(ctx, r); }
+    if (tapes) for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (r.tape && vis(r)) out.push(r); }
+    return out;
   }
-  _viewBox() {
-    const v = this.view;
-    return [(0 - v.ox) / v.s, (0 - v.oy) / v.s, (this.aw - v.ox) / v.s, (this.ah - v.oy) / v.s];
+  // everything in order into ctx (transform already set); box = sheet-unit window or null
+  _paintAll(ctx, box, scale) {
+    for (const r of this._order(box)) { if (r) this._paint(ctx, r); else this._ruling(ctx, scale, box); }
   }
-  _setT(ctx) { const r = this.ratio, v = this.view; ctx.setTransform(r * v.s, 0, 0, r * v.s, r * v.ox, r * v.oy); }
+  // the live canvas is drawn for the view it was last empty at
+  _setT(lx) { const r = this.ratio, v = this.lbase; lx.setTransform(r * v.s, 0, 0, r * v.s, r * v.ox, r * v.oy); }
 
+  // ----- the ink's canvas, drawn piece by piece (2026-12-23) -----
+  // this.todo: what is not right on it; this.job: the piece at work, drawn aside on the small canvas and
+  // laid in its place when it is whole. No frame spends more than a few milliseconds here (_frame).
+
+  // everything is drawn again, piece by piece; what stands there stays until then
   fullRedraw() {
-    this.redrawDue = false;
-    const t0 = performance.now();
-    this.base = { ...this.view };
-    const cx = this.cx;
-    if (cx) {
-      cx.setTransform(1, 0, 0, 1, 0, 0);
-      cx.clearRect(0, 0, cx.canvas.width, cx.canvas.height);
-      this._setT(cx);
-      cx.save(); cx.beginPath(); cx.rect(0, 0, this.sheet.w, this.sheet.h); cx.clip();
-      this._paintAll(cx, this._viewBox(), this.ratio * this.view.s);
+    this.ver++;
+    this._leaveJob();
+    this.todo.all();
+    this.redrawDue = true; this._sched();
+  }
+  // boxes of the sheet drawn again (the host: a picture moved, and the rules under it with it)
+  redrawBoxes(list) { for (const b of list) this._stale(b); }
+  // something of the host's on the sheet looks different (its text, its pictures)
+  changed() { this.ver++; this._sched(); }
+  // one box of the sheet (sheet units)
+  _stale(b) {
+    this.ver++;
+    if (!this.cx) return;
+    const B = this.base, k = B.s * B.r;
+    const x0 = Math.floor(b[0] * k + B.x) - 1, y0 = Math.floor(b[1] * k + B.y) - 1, x1 = Math.ceil(b[2] * k + B.x) + 1, y1 = Math.ceil(b[3] * k + B.y) + 1;
+    this._freeJob(x0, y0, x1, y1);
+    this.todo.add(x0, y0, x1, y1);
+    this._sched();
+  }
+  // a stroke came, went or looks different now
+  _touch(rec) { this._again(rec); this._sortLaid(); }
+  _again(rec) { const m = rec.W + 2; this._stale([rec.x0 - m, rec.y0 - m, rec.x1 + m, rec.y1 + m]); }
+  // what was only laid on top of a tape, or under the ink (_put), is drawn again in its right order
+  _sortLaid() {
+    if (!this.laid.length) return;
+    const l = this.laid; this.laid = [];
+    for (const r of l) if (shown(r)) this._again(r);
+  }
+  // a stroke that is there now: onto the ink at once, over the rest (a highlighter under it)
+  _lay(rec) {
+    const cx = this.cx, b = this.base, k = b.s * b.r, m = rec.W + 2;
+    this.ver++;
+    if (!cx) return;
+    this._freeJob((rec.x0 - m) * k + b.x, (rec.y0 - m) * k + b.y, (rec.x1 + m) * k + b.x, (rec.y1 + m) * k + b.y);
+    try {
+      cx.save();
+      cx.setTransform(k, 0, 0, k, b.x, b.y);
+      cx.beginPath(); cx.rect(0, 0, this.sheet.w, this.sheet.h); cx.clip();
+      if (rec.hl) cx.globalCompositeOperation = 'destination-over';
+      this._paint(cx, rec, true);
       cx.restore();
-    }
+      b.any = true;
+    } catch (x) { this.diag.errors++; try { cx.restore(); } catch (y) { /* none */ } }
+  }
+  // a stroke just made. Where it lies over a tape, or is a highlighter (its mix), it is drawn again in its right
+  // order when the view next comes to rest or another stroke changes
+  _put(rec) {
+    this._lay(rec);
+    if (rec.hl || !rec.tape && this.recs.some(r => r.tape && shown(r) && r.x1 >= rec.x0 && r.x0 <= rec.x1 && r.y1 >= rec.y0 && r.y0 <= rec.y1)) this.laid.push(rec);
+  }
+  // strokes put back or put elsewhere: there at once, and in their right order as soon as their pieces are drawn
+  _show(recs) { for (const r of recs) { this._lay(r); this._touch(r); } }
+
+  // how the area lies on the ink's canvas (canvas pixels)
+  _see() {
+    const v = this.view, b = this.base, k = b.s * b.r / v.s;
+    return [b.x - v.ox * k, b.y - v.oy * k, b.x + (this.aw - v.ox) * k, b.y + (this.ah - v.oy) * k];
+  }
+  _sameSize() { return Math.abs(this.view.s / this.base.s - 1) < 1e-9; }
+
+  // The view stands still. It goes to the nearest whole pixel; after a zoom the ink starts again at the new size.
+  _rest() {
+    this.redrawDue = false;
+    const v = this.view;
+    v.ox = this._px(v.ox); v.oy = this._px(v.oy);
+    this._sortLaid();
+    if (this._sameSize()) this._follow(); else this._rebase(this.base, this.cx && this.cx.canvas);
     this._applyTransform();
-    if (this.st && this.st.kind === 'text' && this.st.recs && this.st.recs.length) this._drawRiders(this.st.recs);
     if (this.selection && !this.st) { this._drawSelection(); this._selChanged(); }
+  }
+  // The ink's canvas starts again for the view as it stands. What a canvas (from, drawn for was) showed is laid where
+  // it belongs now, soft if the zoom changed, and stays until each piece has been drawn.
+  _rebase(was, from) {
+    const cx = this.cx, v = this.view, r = this.ratio, W = cx ? cx.canvas.width : 1, H = cx ? cx.canvas.height : 1;
+    this._leaveJob();
+    const b = this.base = { s: v.s, r, any: false,
+      x: place(v.ox * r, this.sheet.w * v.s * r, this.aw * r, W), y: place(v.oy * r, this.sheet.h * v.s * r, this.ah * r, H) };
+    this.todo.reset(W, H);
+    this.cssDirty = true; this._sched();
+    if (!cx) return;
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    if (!from || !was || !was.any) { cx.clearRect(0, 0, W, H); return; }
+    const k = (b.s * b.r) / (was.s * was.r);
+    cx.imageSmoothingEnabled = true;
+    cx.globalCompositeOperation = 'copy';
+    cx.drawImage(from, b.x - was.x * k, b.y - was.y * k, from.width * k, from.height * k);
+    cx.globalCompositeOperation = 'source-over';
+    cx.imageSmoothingEnabled = false;
+    b.any = true;
+  }
+  // The page moved, at the same size: before an end of the canvas comes into view its picture is moved along by
+  // whole pixels, and the strip that is free then is drawn.
+  _follow() {
+    const cx = this.cx, v = this.view, b = this.base, r = b.r;
+    if (!cx || !this._sameSize()) return;
+    const W = cx.canvas.width, H = cx.canvas.height;
+    const dx = slip(b.x, v.ox * r, this.sheet.w * b.s * r, this.aw * r, W), dy = slip(b.y, v.oy * r, this.sheet.h * b.s * r, this.ah * r, H);
+    if (!dx && !dy) return;
+    b.x += dx; b.y += dy;
+    if (b.any) {
+      cx.setTransform(1, 0, 0, 1, 0, 0);
+      cx.globalCompositeOperation = 'copy';
+      cx.drawImage(cx.canvas, dx, dy);
+      cx.globalCompositeOperation = 'source-over';
+    }
+    this.todo.move(dx, dy);
+    const j = this.job;
+    if (j) {
+      const p = j.p;
+      p[0] += dx; p[1] += dy; p[2] += dx; p[3] += dy;
+      if (p[0] < 0 || p[1] < 0 || p[2] > W || p[3] > H) this._leaveJob(true);
+    }
+    this.cssDirty = true;
+  }
+
+  // draw what is not right, for ms milliseconds (only: no more than what shows)
+  _draw(ms, only) {
+    if (!this.cx) { this.todo.clear(); return; }
+    const t0 = performance.now(), end = t0 + ms, see = this._see();
+    do {
+      if (!this.job) { const p = this.todo.next(see, only); if (!p) break; this._takeJob(p); }
+    } while (this._work(end) && performance.now() < end);
     this.lastRedrawMs = performance.now() - t0;
   }
-  // redraw one box (sheet units): clip, clear, draw again what crosses it (3.7)
-  _redrawBox(b) {
-    const cx = this.cx; if (!cx) return;
-    const r = this.ratio, v = this.view;
-    const dx = Math.floor((b[0] * v.s + v.ox) * r) - 1, dy = Math.floor((b[1] * v.s + v.oy) * r) - 1;
-    const dw = Math.ceil((b[2] - b[0]) * v.s * r) + 3, dh = Math.ceil((b[3] - b[1]) * v.s * r) + 3;
-    cx.save();
+  _takeJob(p) {
+    const b = this.base, k = b.s * b.r;
+    const box = [(p[0] - 2 - b.x) / k, (p[1] - 2 - b.y) / k, (p[2] + 2 - b.x) / k, (p[3] + 2 - b.y) / k];
+    this.job = { p, box, list: this._order(box), i: 0, on: false };
+  }
+  // the piece at work: true when it is done, false when the time was up first
+  _work(end) {
+    const j = this.job, p = j.p, b = this.base, k = b.s * b.r, tx = this.tx, cx = this.cx, w = p[2] - p[0], h = p[3] - p[1];
+    const empty = j.list.length === 1 && !this._ruled();
+    if (!empty) {
+      if (!j.on) {
+        j.on = true;
+        tx.setTransform(1, 0, 0, 1, 0, 0); tx.clearRect(0, 0, PIECE, PIECE);
+        tx.save();
+        tx.setTransform(k, 0, 0, k, b.x - p[0], b.y - p[1]);
+        tx.beginPath(); tx.rect(0, 0, this.sheet.w, this.sheet.h); tx.clip();
+      }
+      while (j.i < j.list.length) {
+        const r = j.list[j.i++];
+        if (r) this._paint(tx, r, true); else this._ruling(tx, k, j.box);
+        if (!(j.i & 3) && j.i < j.list.length && performance.now() >= end) return false;
+      }
+      tx.restore();
+    }
+    this.job = null;
     cx.setTransform(1, 0, 0, 1, 0, 0);
-    cx.beginPath(); cx.rect(dx, dy, dw, dh); cx.clip();
-    cx.clearRect(dx, dy, dw, dh);
-    this._setT(cx);
-    cx.beginPath(); cx.rect(0, 0, this.sheet.w, this.sheet.h); cx.clip();
-    this._paintAll(cx, [b[0] - 2 / v.s, b[1] - 2 / v.s, b[2] + 2 / v.s, b[3] + 2 / v.s], r * v.s);
-    cx.restore();
+    cx.clearRect(p[0], p[1], w, h);
+    if (!empty) cx.drawImage(tx.canvas, 0, 0, w, h, p[0], p[1], w, h);
+    b.any = true;
+    return true;
+  }
+  // the piece at work is given up (back: it is still to be drawn)
+  _leaveJob(back) {
+    const j = this.job;
+    if (!j) return;
+    this.job = null;
+    if (j.on && this.tx) this.tx.restore();
+    if (back) this.todo.add(j.p[0], j.p[1], j.p[2], j.p[3]);
+  }
+  // something changes in this rectangle of the canvas: a piece at work there begins again
+  _freeJob(x0, y0, x1, y1) {
+    const j = this.job;
+    if (j && j.p[0] < x1 && j.p[2] > x0 && j.p[1] < y1 && j.p[3] > y0) this._leaveJob(true);
   }
 
   // ----- thumbnails and pictures: the sheet alone, on the short-lived canvas (3.10, 3.12) -----
@@ -942,12 +1209,7 @@ export class Ink {
     let url = '';
     try {
       const c = v.short.getContext('2d');
-      c.fillStyle = paperOf(this.bgState); c.fillRect(0, 0, w, h);
-      if (this.bgState.kind === 'img' && v.bgImg.complete && v.bgImg.naturalWidth) c.drawImage(v.bgImg, 0, 0, w, h);
-      c.setTransform(k, 0, 0, k, 0, 0);
-      if (this.o.decor) { c.save(); try { this.o.decor(c, k); } catch (e) { /* the page without its words */ } c.restore(); }
-      this._flat = true;                                   // a picture never shows what a tape covers
-      try { this._paintAll(c, null, k); } finally { this._flat = false; }
+      this.painting(c, k, true).work(Infinity);
       url = v.short.toDataURL(type || 'image/jpeg', quality == null ? 0.8 : quality);
     } finally { release1(v.short); v.shortLive = 0; }
     return url;
@@ -956,7 +1218,7 @@ export class Ink {
   canvases() {
     const v = shared(), out = [];
     for (const c of [v.ink, v.live]) out.push({ id: c.id, w: c.width, h: c.height, attached: !!c.parentNode });
-    return { canvases: out, short: v.shortLive, shortSize: [v.short.width, v.short.height] };
+    return { canvases: out, piece: v.piece.width, short: v.shortLive, shortSize: [v.short.width, v.short.height] };
   }
 
   // ----- input: Pointer Events (3.1 to 3.4) -----
@@ -1043,13 +1305,11 @@ export class Ink {
     this._liveUnder(hl && !eraser);
     if (!eraser) {
       const lx = this.lx;
-      if (lx) {
-        lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height);
-        lx.lineCap = 'round'; lx.lineJoin = 'round'; lx.strokeStyle = st.col; lx.fillStyle = st.col;
-      }
+      this._clearLive();
+      if (lx) { lx.lineCap = 'round'; lx.lineJoin = 'round'; lx.strokeStyle = st.col; lx.fillStyle = st.col; }
       shared().live.style.opacity = hl ? String(K.HL_ALPHA) : '1';
       this.pe[0] = 0;
-    }
+    } else this._clearLive();
     this._addSample(st, x, y, e.pressure == null ? 0.5 : e.pressure, e.timeStamp != null ? e.timeStamp : t);
     if (eraser) this._eraseFeed(st, false);
     st.dirty = true; this.lastRaw = 0;
@@ -1247,10 +1507,18 @@ export class Ink {
     }
   }
   _touchEnd(rec, e, t, up) {
-    if (this.st && this.st.pid === rec.id) { if (!up) this.diag.cancel++; this.endStroke(up ? 'up' : 'cancel', e, t); }
-    else if (up && rec.role === 'free' && !this.st && this.caught !== rec.id && t - rec.t0 < K.TAP_MS && Math.hypot(e.clientX - rec.x0, e.clientY - rec.y0) < K.TAP_PX) {
-      const [x, y] = this._toSheet(e.clientX, e.clientY);
-      if (this.tool === 'text' && !this.finger && this.o.onTextTap) { if (this._inSheet(x, y)) this.o.onTextTap({ x, y, type: 'touch', hit: null }); }
+    const still = up && Math.hypot(e.clientX - rec.x0, e.clientY - rec.y0) < K.TAP_PX, tap = still && t - rec.t0 < K.TAP_MS;
+    if (this.st && this.st.pid === rec.id) {
+      if (!up) this.diag.cancel++;
+      // the finger draws: its tap close to a button the host has on the page is that button's, no dot of ink
+      const go = tap && this.st.kind === 'draw' && this.o.tapFor && this.o.tapFor(...this._toSheet(e.clientX, e.clientY), true);
+      if (go) { this._dropStroke(); go(); }
+      else this.endStroke(up ? 'up' : 'cancel', e, t);
+    } else if (still && rec.role === 'free' && !this.st && this.caught !== rec.id) {
+      const [x, y] = this._toSheet(e.clientX, e.clientY), go = this.o.tapFor && this.o.tapFor(x, y, false);
+      if (go) go();                                                // on such a button: whatever the tool, however slow
+      else if (!tap) { /* a finger that rested on the page */ }
+      else if (this.tool === 'text' && !this.finger && this.o.onTextTap) { if (this._inSheet(x, y)) this.o.onTextTap({ x, y, type: 'touch', hit: null }); }
       else if (!this._peekAt(x, y) && this.o.onFingerTap) this.o.onFingerTap(x, y);   // a finger tap opens or covers a tape (else: the host's, a picture chosen)
     }
     const g = this.gest;
@@ -1267,14 +1535,13 @@ export class Ink {
   _anyTouchLive() { for (const p of this.ptr.values()) if (p.type === 'touch') return true; return false; }
   _dropStroke() {
     const st = this.st; this.st = null;
-    if (st && st.kind === 'erase') for (const r of st.hits) r.tmp = false;
-    if (st && st.kind === 'move') { for (const r of st.recs) r.tmp = false; this.redrawDue = true; this._sched(); }
+    if (st && st.kind === 'erase') { for (const r of st.hits) r.tmp = false; this._show(st.hits); }
+    if (st && st.recs) { const back = st.recs.filter(r => r.tmp); for (const r of back) r.tmp = false; this._show(back); }
     if (st && st.armed && this.o.onBoxDrag) { const bs = st.kind === 'text' ? (st.hit ? [st.hit] : []) : st.boxes || []; if (bs.length) this.o.onBoxDrag(bs, 0, 0); }
-    const lx = this.lx; if (lx) { lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height); }
+    this._clearLive();
     shared().live.style.opacity = '1';
     this._applyTransform();
     if (this.selection) this._drawSelection();
-    if (st && st.hits && st.hits.length) { this.redrawDue = true; this._sched(); }
   }
   _startGesture(a, b) {
     a.role = 'gesture'; b.role = 'gesture';
@@ -1356,7 +1623,7 @@ export class Ink {
       if (rec && rec.type === 'touch') rec.role = 'ignored';
     }
     if (st.kind === 'erase') { this._endErase(st, reason, e); this.lastEndMs = performance.now() - t0; return; }
-    if (st.kind !== 'draw') { this._endTool(st, reason, e); this.lastEndMs = performance.now() - t0; return; }
+    if (st.kind !== 'draw') { this._endTool(st, reason, e); this.cssDirty = true; this._sched(); this.lastEndMs = performance.now() - t0; return; }
     // 1. the true last point: the pointerup position, with the pressure of the sample before it [R5]
     if (reason === 'up' && e && st.n > 0) {
       const [x, y] = this._toSheet(e.clientX, e.clientY), i = st.n - 1;
@@ -1371,10 +1638,10 @@ export class Ink {
     const pts = [];
     if (st.shape) {
       // a shape (held still, or chosen): its own points, as one ordinary stroke
-      const sh = st.shape, lx0 = this.lx;
+      const sh = st.shape;
       if (sh.drag) { this.shapeNext = null; if (this.o.onShape) this.o.onShape(null); }
       if (sh.drag && Math.hypot(sh.x1 - sh.x0, sh.y1 - sh.y0) * st.s < K.TAP_PX) {   // a tap: no shape
-        if (lx0) { lx0.setTransform(1, 0, 0, 1, 0, 0); lx0.clearRect(0, 0, lx0.canvas.width, lx0.canvas.height); }
+        this._clearLive();
         shared().live.style.opacity = '1';
         return;
       }
@@ -1408,19 +1675,8 @@ export class Ink {
     // 3. onto the committed layer, then the live layer is cleared
     const rec = this._mkRec(stroke);
     this._insert(rec);
-    const cx = this.cx;
-    if (cx) {
-      try {
-        cx.save();
-        this._setT(cx);
-        cx.beginPath(); cx.rect(0, 0, this.sheet.w, this.sheet.h); cx.clip();
-        if (rec.hl) cx.globalCompositeOperation = 'destination-over';
-        this._paint(cx, rec);
-        cx.restore();
-      } catch (x) { this.diag.errors++; try { cx.restore(); } catch (y) { /* none */ } }
-    }
-    const lx = this.lx;
-    if (lx) { lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height); }
+    this._put(rec);
+    this._clearLive();
     shared().live.style.opacity = '1';
     // 4. to the store, at once; 5. one action of the undo list
     this.count++;
@@ -1459,7 +1715,7 @@ export class Ink {
     this._giveMarks(ms);
     if (a.box && this.o.onBoxAct) this.o.onBoxAct(a.box, true);
     this.hist.redo.push(a);
-    this.redrawDue = true; this._sched();
+    this._sched();
     if (this.o.onHistory) this.o.onHistory(this.historyState());
     return true;
   }
@@ -1473,7 +1729,7 @@ export class Ink {
     this._giveMarks(ms);
     if (a.box && this.o.onBoxAct) this.o.onBoxAct(a.box, false);
     this.hist.done.push(a);
-    this.redrawDue = true; this._sched();
+    this._sched();
     if (this.o.onHistory) this.o.onHistory(this.historyState());
     return true;
   }
@@ -1488,7 +1744,6 @@ export class Ink {
     const a = { type: 'restore', hlcs: ids, undoDel: true };
     if (box) a.box = box;
     this._action(a);
-    this.redrawDue = true; this._sched();
     return ids.length + (box ? box.on.length : 0);
   }
 
@@ -1532,19 +1787,14 @@ export class Ink {
       }
       if (hit) {
         rec.tmp = true; st.hits.push(rec);
-        const b = [rec.x0 - h, rec.y0 - h, rec.x1 + h, rec.y1 + h];
-        const e = this.eraseBox;
-        this.eraseBox = e ? [Math.min(e[0], b[0]), Math.min(e[1], b[1]), Math.max(e[2], b[2]), Math.max(e[3], b[3])] : b;
+        this._touch(rec);
       }
     }
   }
   _eraseFrame() {
-    const t0 = performance.now();
-    if (this.eraseBox) { const b = this.eraseBox; this.eraseBox = null; this._redrawBox(b); this.lastEraseBox = b; }
-    this.lastEraseFrameMs = performance.now() - t0;
-    // the eraser's own circle on the live layer
+    // the eraser's own circle on the live layer (the strokes it took go with their pieces: _draw)
     const lx = this.lx, c = this.circle; if (!lx || !c) return;
-    const rr = K.ERASER_PX, v = this.view, r = this.ratio;
+    const rr = K.ERASER_PX, v = this.lbase, r = this.ratio;
     const px = (c.x * v.s + v.ox) * r, py = (c.y * v.s + v.oy) * r;
     lx.setTransform(1, 0, 0, 1, 0, 0);
     if (this.circlePrev) { const p = this.circlePrev; lx.clearRect(p[0], p[1], p[2], p[3]); }
@@ -1557,13 +1807,11 @@ export class Ink {
     if (reason === 'up' && e) { const [x, y] = this._toSheet(e.clientX, e.clientY); st.cur = [x, y]; if (st.n < MAXN - 1) { this.rx[st.n] = x; this.ry[st.n] = y; st.n++; } }
     this._eraseFeed(st, true);
     const hits = st.hits;
-    const lx = this.lx; if (lx) { lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height); }
+    this._clearLive();
     this.circle = null; this.circlePrev = null;
-    if (this.eraseBox) { const b = this.eraseBox; this.eraseBox = null; this._redrawBox(b); }
     if (!hits.length) return;
-    const ms = hits.map(r => this._mark(r.hlc, true));
+    this._giveMarks(hits.map(r => this._mark(r.hlc, true)));
     for (const r of hits) r.tmp = false;
-    this._giveMarks(ms);
     this._action({ type: 'erase', hlcs: hits.map(r => r.hlc), undoDel: false });
   }
 
@@ -1588,7 +1836,7 @@ export class Ink {
       if (V.press[st.ik] || (!st.p0 && !st.p5 && st.pmx - st.pmn > K.NOPRESS_SPREAD)) {
         st.usePress = true; V.press[st.ik] = true;
         st.sm = 0; st.pd = 0; st.tail = null; st.n0dot = false;
-        lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height);
+        this._clearLive();
       }
     }
     const W = st.W, usePress = st.usePress, thin = this.speedThin && !usePress && !st.hl;
@@ -1609,7 +1857,7 @@ export class Ink {
     st.sm = n;
     this._setT(lx);
     lx.lineCap = 'round'; lx.lineJoin = 'round'; lx.strokeStyle = st.col; lx.fillStyle = st.col;
-    const v = this.view, r = this.ratio;
+    const v = this.lbase, r = this.ratio;
     // 1. take away the last tail, and put back the settled segments it covered
     if (st.tail) {
       const b = st.tail;
@@ -1684,7 +1932,7 @@ export class Ink {
     const lx = this.lx;
     if (!lx || !st.dirty) return;
     st.dirty = false;
-    lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height);
+    this._clearLive();
     this._setT(lx);
     lx.lineCap = 'round'; lx.lineJoin = 'round'; lx.strokeStyle = st.col; lx.lineWidth = st.W;
     const a = shapePoints(st.shape);
@@ -1737,9 +1985,11 @@ export class Ink {
     st.dirty = true;
     this._sched();
   }
+  // the live canvas is empty; from now on it is drawn for the view as it stands (_setT)
   _clearLive() {
-    const lx = this.lx;
+    const lx = this.lx, v = this.view, l = this.lbase;
     if (lx) { lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height); }
+    if (l.s !== v.s || l.ox !== v.ox || l.oy !== v.oy) { this.lbase = { ...v }; this.cssDirty = true; this._sched(); }
   }
   _toolFrame(st) {
     const lx = this.lx;
@@ -1773,9 +2023,7 @@ export class Ink {
         if (Math.hypot(dx, dy) * v.s < 3) return;
         // the chosen strokes leave the page's layer and ride on the live one until the pen lifts
         st.armed = true;
-        for (const r of st.recs) r.tmp = true;
-        const b = st.box, m = 4 / v.s;
-        this._redrawBox([b[0] - m, b[1] - m, b[2] + m, b[3] + m]);
+        for (const r of st.recs) { r.tmp = true; this._touch(r); }
         this._drawSelection(st.recs);
       }
       const b = st.box;
@@ -1818,10 +2066,10 @@ export class Ink {
         const carry = recs ? { strokes: recs.map(r => ({ tool: r.s.tool, colour: r.s.colour, width: r.s.width, smooth: r.s.smooth, press: !!r.s.press, points: r.s.points })),
           done: ok => {
             if (this.dead) return;
-            for (const r of recs) r.tmp = false;
             if (ok) this._giveMarks(recs.map(r => this._mark(r.hlc, true)));
+            for (const r of recs) r.tmp = false;
+            if (!ok) this._show(recs);
             this._clearLive();
-            this.fullRedraw();
           } } : null;
         if (recs) { st.recs = null; this._applyTransform(); this._clearLive(); for (const r of recs) r.tmp = true; }
         this.o.onBoxOut(h, q4(st.dx), q4(st.dy), st.out, carry);
@@ -1832,13 +2080,14 @@ export class Ink {
         if (recs) {
           // the strokes go where the box went (on ruled paper it may sit a little off the drop: its rule)
           const nb = m && m.boxes && m.boxes[0] && m.boxes[0].b, ax = nb ? q4(nb[0] - h.b[0]) : 0, ay = nb ? q4(nb[1] - h.b[1]) : 0;
-          for (const r of recs) r.tmp = false;
           st.recs = null;
           this._clearLive();
-          if (m && (ax || ay)) this._replace(recs, s => ({ ...s, points: s.points.map(p => ({ x: q4(p.x + ax), y: q4(p.y + ay), p: p.p, t: p.t })) }), 'move', m.act);
+          const went = !!(m && (ax || ay));
+          if (went) this._replace(recs, s => ({ ...s, points: s.points.map(p => ({ x: q4(p.x + ax), y: q4(p.y + ay), p: p.p, t: p.t })) }), 'move', m.act);
           else if (m) this._action({ type: 'box', hlcs: [], box: m.act });
           else if (this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0);
-          this.fullRedraw();
+          for (const r of recs) r.tmp = false;
+          if (!went) this._show(recs);
         }
         else if (m) this._action({ type: 'box', hlcs: [], box: m.act });
         else if (this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0);
@@ -1850,14 +2099,18 @@ export class Ink {
       st.dirty = true; this._toolFrame(st);                 // the last place (and a move quicker than a frame)
       if (st.armed) {
         const dx = q4(st.dx), dy = q4(st.dy);
-        for (const r of st.recs) r.tmp = false;
         if (dx || dy) {
           const m = st.boxes.length && this.o.onBoxOp ? this.o.onBoxOp('move', st.boxes, dx, dy) : null;
           const fresh = this._replace(st.recs, s => ({ ...s, points: s.points.map(p => ({ x: p.x + dx, y: p.y + dy, p: p.p, t: p.t })) }), 'move', m && m.act);
           const boxes = m ? m.boxes : st.boxes;
           this.selection = { recs: fresh, boxes, box: selBox(fresh, boxes) };
-        } else if (st.boxes.length && this.o.onBoxDrag) this.o.onBoxDrag(st.boxes, 0, 0);
-        this.fullRedraw();
+          for (const r of st.recs) r.tmp = false;
+        } else {
+          for (const r of st.recs) r.tmp = false;
+          this._show(st.recs);
+          if (st.boxes.length && this.o.onBoxDrag) this.o.onBoxDrag(st.boxes, 0, 0);
+        }
+        this._drawSelection();
       }
       this._selChanged();
       return;
@@ -1899,16 +2152,9 @@ export class Ink {
   }
   // a finished stroke made by a tool: onto the page's layer, to the store, one undo step
   _commit(stroke) {
-    const rec = this._mkRec(stroke), cx = this.cx;
+    const rec = this._mkRec(stroke);
     this._insert(rec);
-    if (cx) {
-      try {
-        cx.save(); this._setT(cx);
-        cx.beginPath(); cx.rect(0, 0, this.sheet.w, this.sheet.h); cx.clip();
-        this._paint(cx, rec);
-        cx.restore();
-      } catch (x) { this.diag.errors++; try { cx.restore(); } catch (y) { /* none */ } }
-    }
+    this._put(rec);
     this.count++;
     this._action({ type: 'add', hlcs: [stroke.hlc], undoDel: true });
     if (this.o.onStroke) this.o.onStroke(stroke);
@@ -1924,7 +2170,7 @@ export class Ink {
       const r = rs[i];
       if (!r.tape || r.erased || x < r.x0 || x > r.x1 || y < r.y0 || y > r.y1) continue;
       r.peek = !r.peek;
-      this._redrawBox([r.x0 - 2, r.y0 - 2, r.x1 + 2, r.y1 + 2]);
+      this._touch(r);
       this._tapesChanged();
       return true;
     }
@@ -1932,8 +2178,8 @@ export class Ink {
   }
   coverAll() {
     let n = 0;
-    for (const r of this.recs) if (r.tape && r.peek) { r.peek = false; n++; }
-    if (n) { this.redrawDue = true; this._sched(); this._tapesChanged(); }
+    for (const r of this.recs) if (r.tape && r.peek) { r.peek = false; n++; this._touch(r); }
+    if (n) this._tapesChanged();
     return n;
   }
   tapeStats() {
@@ -1982,44 +2228,31 @@ export class Ink {
     const kx = (to[2] - to[0]) / Math.max(1, from[2] - from[0]), ky = (to[3] - to[1]) / Math.max(1, from[3] - from[1]);
     const f = p => ({ x: q4(to[0] + (p.x - from[0]) * kx), y: q4(to[1] + (p.y - from[1]) * ky), p: p.p, t: p.t });
     this._replace(recs, s => ({ ...s, points: s.points.map(f) }), 'move', boxAct);
-    this.fullRedraw();
     return true;
   }
   // 2026-12-17: strokes lifted off the page while the host shows them elsewhere (a 3D picture being
   // turned: they turn with the model), then put back as they were (drop) or where they went (land)
   lift(b, own) {
     const recs = this._inside(b, own);
-    if (!recs.length) return recs;
-    for (const r of recs) r.tmp = true;
-    const m = 4 / this.view.s;
-    this._redrawBox([b[0] - m, b[1] - m, b[2] + m, b[3] + m]);
+    for (const r of recs) { r.tmp = true; this._touch(r); }
     return recs;
   }
-  drop(recs) { if (!recs || !recs.length) return; for (const r of recs) r.tmp = false; this.fullRedraw(); }
+  drop(recs) { if (!recs || !recs.length) return; for (const r of recs) r.tmp = false; this._show(recs.filter(shown)); }
   // fns[i]({ x, y }) -> { x, y }: where each stroke's points went; one undo step with the host's boxAct
   land(recs, fns, boxAct) {
     if (!recs || !recs.length) { if (boxAct) this.boxAction(boxAct); return; }
-    for (const r of recs) r.tmp = false;
     let i = 0;
     this._replace(recs, s => { const f = fns[i++] || (p => p); return { ...s, points: s.points.map(p => { const q = f(p); return { x: q4(q.x), y: q4(q.y), p: p.p, t: p.t }; }) }; }, 'move', boxAct);
-    this.fullRedraw();
+    for (const r of recs) r.tmp = false;
   }
   paintRec(ctx, rec, alpha = 1) {
-    if (rec.tape) return;
-    const g = this._geo(rec);
-    ctx.fillStyle = rec.col;
-    ctx.globalAlpha = (rec.hl ? K.HL_ALPHA : 1) * alpha;
-    this._path(ctx, g);
-    ctx.fill();
-    ctx.globalAlpha = 1;
+    if (!rec.tape) this._paint(ctx, rec, false, alpha);
   }
   // the riding strokes leave the page's layer for the live one (moved there by the view's transform)
   _ride(st, b, own) {
     st.recs = this._inside(b, own);
     if (!st.recs.length) return;
-    for (const r of st.recs) r.tmp = true;
-    const m = 4 / this.view.s;
-    this._redrawBox([b[0] - m, b[1] - m, b[2] + m, b[3] + m]);
+    for (const r of st.recs) { r.tmp = true; this._touch(r); }
     this._drawRiders(st.recs);
   }
   _drawRiders(recs) {
@@ -2036,9 +2269,9 @@ export class Ink {
   _unride(st) {
     if (!st.recs || !st.recs.length) return;
     for (const r of st.recs) r.tmp = false;
+    this._show(st.recs);
     st.recs = null;
     this._clearLive();
-    this.fullRedraw();
   }
   _replace(recs, fn, type, boxAct) {
     const fresh = [], olds = [];
@@ -2051,6 +2284,7 @@ export class Ink {
       if (this.o.onStroke) this.o.onStroke(s);
     }
     this._giveMarks(olds.map(id => this._mark(id, true)));
+    this._show(fresh);
     const a = { type, hlcs: [], parts: [{ hlcs: fresh.map(r => r.hlc), undoDel: true }, { hlcs: olds, undoDel: false }] };
     if (boxAct) a.box = boxAct;
     this._action(a);
@@ -2111,7 +2345,7 @@ export class Ink {
     const rest = sel.recs.filter(r => !pens.includes(r));
     const fresh = this._replace(pens, s => ({ ...s, colour }), 'recolour', m && m.act);
     this.selection = { recs: rest.concat(fresh), boxes: m ? m.boxes : sel.boxes || [], box: sel.box };
-    this.fullRedraw();
+    this._drawSelection();
     this._selChanged();
     return fresh.length + (m ? m.boxes.length : 0);
   }
@@ -2137,7 +2371,8 @@ export class Ink {
     if (this.o.onCount) this.o.onCount(this.count);
     const boxes = m ? m.boxes : [];
     this.selection = fresh.length || boxes.length ? { recs: fresh, boxes, box: selBox(fresh, boxes) } : null;
-    this.fullRedraw();
+    this._show(fresh);
+    this._drawSelection();
     this._tapesChanged();
     this._selChanged();
     return fresh.length + boxes.length;
@@ -2152,7 +2387,6 @@ export class Ink {
     const a = { type: 'erase', hlcs: ids, undoDel: false };
     if (m) a.box = m.act;
     this._action(a);
-    this.fullRedraw();
     this._clearLive();
     this._selChanged();
     return ids.length + (m ? m.act.off.length : 0);
@@ -2166,7 +2400,6 @@ export class Ink {
     const a = { type: 'erase', hlcs: ids, undoDel: false };
     if (boxAct) a.box = boxAct;
     this._action(a);
-    this.redrawDue = true; this._sched();
     return ids.length;
   }
   clearAll() {
@@ -2179,7 +2412,6 @@ export class Ink {
     const a = { type: 'erase', hlcs: ids, undoDel: false };
     if (m) a.box = m.act;
     this._action(a);
-    this.redrawDue = true; this._sched();
     return ids.length + (m ? m.act.off.length : 0);
   }
 
@@ -2207,19 +2439,22 @@ export class Ink {
 // under the open one). o: { sheet, strokes (as Ink takes them), marks, kind ('lined' | 'grid' |
 // 'blank'), img (a drawable: a view page's still), holes (picture boxes), decor(ctx) }. A tape is
 // drawn closed, as on a picture of the page.
-export function paintSheet(ctx, o) {
-  const p = Object.create(Ink.prototype);
-  p.sheet = o.sheet; p.speedThin = false; p.recs = []; p.byId = new Map(); p.marks = new Map();
-  p.bgState = { kind: o.kind || 'blank', paper: o.paper || null }; p.o = { ruleHoles: () => o.holes || [] }; p._flat = true;
-  for (const s of o.strokes || []) if (s && s.points && s.points.length) p._insert(p._mkRec(s));
-  for (const m of o.marks || []) p._applyMark(m);
-  const k = o.k, w = o.sheet.w, h = o.sheet.h;
-  ctx.save();
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = paperOf(p.bgState); ctx.fillRect(0, 0, w * k, h * k);
-  if (o.img) { try { ctx.drawImage(o.img, 0, 0, w * k, h * k); } catch (e) { /* paper */ } }
-  ctx.setTransform(k, 0, 0, k, 0, 0);
-  if (o.decor) { ctx.save(); try { o.decor(ctx); } catch (e) { /* without */ } ctx.restore(); }
-  p._paintAll(ctx, null, k);
-  ctx.restore();
+// Whole in one go (paintSheet), or a little at a time (sheetPainting: work( end ) as Ink.painting's).
+export function paintSheet(ctx, o) { sheetPainting(ctx, o).work(Infinity); }
+export function sheetPainting(ctx, o) {
+  const p = Object.create(Ink.prototype), from = o.strokes || [];
+  p.sheet = o.sheet; p.speedThin = false; p.recs = []; p.byId = new Map(); p.marks = new Map(); p.ver = 0;
+  p.bgState = { kind: o.kind || 'blank', paper: o.paper || null };
+  p.o = { ruleHoles: () => o.holes || [], decor: o.decor || null };
+  let n = 0, job = null;
+  return { ok: true, work: end => {
+    while (n < from.length) {
+      const s = o.toInk ? o.toInk(from[n]) : from[n];
+      n++;
+      if (s && s.points && s.points.length) p._insert(p._mkRec(s));
+      if (!(n & 7) && performance.now() >= end) return false;
+    }
+    if (!job) { for (const m of o.marks || []) p._applyMark(m); job = p.painting(ctx, o.k, true, o.img); }
+    return job.work(end);
+  } };
 }

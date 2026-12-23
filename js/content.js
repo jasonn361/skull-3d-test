@@ -17,9 +17,10 @@ async function read( url ) {
 }
 
 // ---- renames (tools/ID-RULES.md, brief 06 B2) ----
-// content/renames.json maps a retired or corrected id to the id now in use. Every reader of a stored
-// id passes it through mapId: her notes (notes_store.js), her progress (store.js setRenames), the
-// saved selection and select= links (main.js).
+// content/renames.json maps a retired or corrected id to the id now in use, also a landmark's whose card was
+// joined to another's (tools/landmark_levels/one_card.py). Every reader of a stored id passes it through mapId:
+// her notes (notes_store.js), her progress (store.js setRenames), the saved selection and select= links
+// (main.js); or through nowId, below: label pages, marked pages, 3D pictures, the list of tests.
 const isPlainObj = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v ) && ! ( v instanceof Uint8Array );
 // { v: 1, renames: { old: new } } -> the table (an object), or null for anything else
 export function parseRenames( d ) {
@@ -51,6 +52,9 @@ export function loadRenames( url = 'content/renames.json' ) {
 }
 // the table once loaded (undefined before, null when it could not be loaded)
 export const loaded = { renames: undefined, altNames: undefined, latin: undefined };
+// an id that was stored on this device, as it is now. A question's id names its item after a colon
+// ("mcq.identity:femur.head"), so each piece is looked up. What was stored stays as it was written.
+export const nowId = ( id ) => ( typeof id === 'string' && loaded.renames ? id.split( ':' ).map( ( x ) => mapId( x, loaded.renames ) ).join( ':' ) : id );
 
 export const contentPartId = ( id ) => id.replace( /_[rl]$/, '' );
 
@@ -256,16 +260,18 @@ export async function loadSectionContent( section ) {
 // stored row a -> b is filed under both ends and under each end's parents (a landmark's bone, a
 // bone's group), so it shows on both cards. A row lifted from a fact takes the fact's text and
 // status; only cross-checked rows are ever listed (disputed ones are hidden, brief 57).
-export const RELATION_GROUPS = [ 'attachments', 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'organs', 'spaces', 'clinical' ];
+export const RELATION_GROUPS = [ 'attachments', 'joints', 'ligaments', 'muscles', 'beneath', 'nerves', 'vessels', 'organs', 'spaces', 'clinical' ];
 // (a place on the body surface, "Sờ trên cơ thể", is listed with the clinical rows: it is applied anatomy)
 const GROUP_OF_LAYER = { bone: 'joints', joint: 'joints', ligament: 'ligaments', muscle: 'muscles', nerve: 'nerves',
   vessel: 'vessels', organ: 'organs', space: 'spaces', surface: 'clinical', clinical: 'clinical' };
 const shownStatus = ( status ) => status === 'cross_checked';
 
 // The group a row stands in on a card: that of the far end's layer; where the card's muscle or ligament is attached
-// (a bone, or the pubic symphysis) is its attachments. The bone it only runs on or lies next to is not.
+// (a bone, or the pubic symphysis) is its attachments. The bone it only runs on or lies next to is not. What runs
+// beneath a retinaculum has a heading of its own on both cards: it is not attached there, and the median nerve does
+// not supply the strap over it.
 const ATTACHED = new Set( [ 'origin', 'insertion', 'attaches_to' ] );
-const groupOn = ( type, side, far ) => ( side === 'a' && ATTACHED.has( type ) ? 'attachments' : GROUP_OF_LAYER[ far ] );
+const groupOn = ( type, side, far ) => ( type === 'passes_under' ? 'beneath' : side === 'a' && ATTACHED.has( type ) ? 'attachments' : GROUP_OF_LAYER[ far ] );
 
 export class RelationIndex {
   // types: relation_types.json; entities, relations: the pack's files; cards, facts: Maps of the
@@ -483,8 +489,9 @@ export class RelationIndex {
       views.push( { rel, side, own, at, place, other, others, group, depth: deep } );
     }
     const merged = this.merge( views, this.entities.get( id )?.group === true );
-    // where a muscle arises, then where it inserts, as the textbook tells it (the rows come in the order of the packs)
-    const last = ( view ) => Number( view.group === 'attachments' && view.rel.type === 'insertion' );
+    // where a muscle arises, then where it inserts, as the textbook tells it (the rows come in the order of the packs);
+    // and on a retinaculum's card what runs beneath it from one side to the other (the rows say their place)
+    const last = ( view ) => view.group === 'beneath' && view.side === 'b' ? view.rel.order || 0 : Number( view.group === 'attachments' && view.rel.type === 'insertion' );
     merged.sort( ( one, two ) => last( one ) - last( two ) );
     this.cache.set( key, merged );
     return merged;
@@ -568,6 +575,7 @@ export class RelationIndex {
       if ( a.includes( layer ) ) for ( const far of b ) out.add( groupOn( type, 'a', far ) );
       if ( b.includes( layer ) ) for ( const far of a ) out.add( groupOn( type, 'b', far ) );
     }
+    out.delete( 'beneath' ); // (most muscles run beneath no strap: nothing "comes later" there)
     const has = this.counts( id, 'all' );
     return RELATION_GROUPS.filter( ( group ) => has[ group ] || ( group !== 'organs' && ( ! out.size || out.has( group ) ) ) );
   }

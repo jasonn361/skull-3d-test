@@ -81,12 +81,12 @@
    "tendon_share": 0.0
   },
   "muscle.semispinalis_l": {
-   "from": "source",
-   "tendon_share": 0.0
+   "from": "textbook border",
+   "tendon_share": 0.056
   },
   "muscle.semispinalis_r": {
-   "from": "source",
-   "tendon_share": 0.0
+   "from": "textbook border",
+   "tendon_share": 0.056
   },
   "muscle.serratus_posterior_inferior_l": {
    "from": "source",
@@ -468,6 +468,10 @@
    "from": "source",
    "tendon_share": 0.386
   },
+  "muscle.articularis_genus_r": {
+   "from": "none",
+   "tendon_share": 0.0
+  },
   "muscle.biceps_femoris_r": {
    "from": "source",
    "tendon_share": 0.236
@@ -528,6 +532,10 @@
    "from": "source",
    "tendon_share": 0.385
   },
+  "muscle.flexor_retinaculum_foot_r": {
+   "from": "whole",
+   "tendon_share": 1.0
+  },
   "muscle.gastrocnemius_r": {
    "from": "source",
    "tendon_share": 0.268
@@ -545,8 +553,8 @@
    "tendon_share": 0.154
   },
   "muscle.gracilis_r": {
-   "from": "source",
-   "tendon_share": 0.409
+   "from": "textbook border",
+   "tendon_share": 0.199
   },
   "muscle.iliacus_r": {
    "from": "source",
@@ -556,13 +564,21 @@
    "from": "source",
    "tendon_share": 1.0
   },
+  "muscle.inferior_extensor_retinaculum_r": {
+   "from": "whole",
+   "tendon_share": 1.0
+  },
+  "muscle.inferior_fibular_retinaculum_r": {
+   "from": "whole",
+   "tendon_share": 1.0
+  },
   "muscle.inferior_gemellus_r": {
    "from": "textbook border",
    "tendon_share": 0.159
   },
   "muscle.lumbricals_r": {
    "from": "textbook border",
-   "tendon_share": 0.135
+   "tendon_share": 0.134
   },
   "muscle.obturator_externus_r": {
    "from": "textbook border",
@@ -580,6 +596,10 @@
    "from": "textbook border",
    "tendon_share": 0.15
   },
+  "muscle.plantar_aponeurosis_r": {
+   "from": "whole",
+   "tendon_share": 1.0
+  },
   "muscle.plantar_interossei_r": {
    "from": "textbook border",
    "tendon_share": 0.242
@@ -596,6 +616,10 @@
    "from": "source",
    "tendon_share": 0.125
   },
+  "muscle.psoas_minor_r": {
+   "from": "textbook border",
+   "tendon_share": 0.744
+  },
   "muscle.quadratus_femoris_r": {
    "from": "source",
    "tendon_share": 0.0
@@ -603,6 +627,10 @@
   "muscle.quadratus_plantae_r": {
    "from": "textbook border",
    "tendon_share": 0.08
+  },
+  "muscle.quadriceps_tendon_r": {
+   "from": "whole",
+   "tendon_share": 1.0
   },
   "muscle.rectus_femoris_r": {
    "from": "source",
@@ -613,12 +641,12 @@
    "tendon_share": 0.387
   },
   "muscle.semimembranosus_r": {
-   "from": "source",
-   "tendon_share": 0.266
+   "from": "textbook border",
+   "tendon_share": 0.366
   },
   "muscle.semitendinosus_r": {
-   "from": "source",
-   "tendon_share": 0.441
+   "from": "textbook border",
+   "tendon_share": 0.332
   },
   "muscle.short_head_of_biceps_femoris_r": {
    "from": "source",
@@ -627,6 +655,14 @@
   "muscle.soleus_r": {
    "from": "source",
    "tendon_share": 0.045
+  },
+  "muscle.superior_extensor_retinaculum_r": {
+   "from": "whole",
+   "tendon_share": 1.0
+  },
+  "muscle.superior_fibular_retinaculum_r": {
+   "from": "whole",
+   "tendon_share": 1.0
   },
   "muscle.superior_gemellus_r": {
    "from": "textbook border",
@@ -645,8 +681,8 @@
    "tendon_share": 0.54
   },
   "muscle.vastus_intermedius_r": {
-   "from": "source",
-   "tendon_share": 0.3
+   "from": "textbook border",
+   "tendon_share": 0.24
   },
   "muscle.vastus_lateralis_r": {
    "from": "source",
@@ -1084,6 +1120,10 @@
    "from": "source",
    "tendon_share": 0.322
   },
+  "muscle.bicipital_aponeurosis_r": {
+   "from": "whole",
+   "tendon_share": 1.0
+  },
   "muscle.brachialis_r": {
    "from": "source",
    "tendon_share": 0.298
@@ -1136,6 +1176,10 @@
    "from": "source",
    "tendon_share": 0.381
   },
+  "muscle.extensor_retinaculum_hand_r": {
+   "from": "whole",
+   "tendon_share": 1.0
+  },
   "muscle.flexor_carpi_radialis_r": {
    "from": "source",
    "tendon_share": 0.31
@@ -1164,6 +1208,10 @@
    "from": "source",
    "tendon_share": 0.349
   },
+  "muscle.flexor_retinaculum_hand_r": {
+   "from": "whole",
+   "tendon_share": 1.0
+  },
   "muscle.infraspinatus_r": {
    "from": "source",
    "tendon_share": 0.153
@@ -1180,9 +1228,17 @@
    "from": "source",
    "tendon_share": 0.057
   },
+  "muscle.palmar_aponeurosis_r": {
+   "from": "whole",
+   "tendon_share": 1.0
+  },
   "muscle.palmar_interossei_r": {
    "from": "textbook border",
-   "tendon_share": 0.356
+   "tendon_share": 0.256
+  },
+  "muscle.palmaris_brevis_r": {
+   "from": "textbook border",
+   "tendon_share": 0.154
   },
   "muscle.palmaris_longus_r": {
    "from": "source",

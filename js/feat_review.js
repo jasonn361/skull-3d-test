@@ -4,9 +4,9 @@
 // in the background, never awaited inside mount (notesReady waits for the features: a deadlock).
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { REGISTRY, SECTIONS } from './sections.js';
-import { $ } from './ui.js';
+import { $, granted } from './ui.js';
 import { openStore } from './store.js';
-import { loadRenames } from './content.js';
+import { loadRenames, nowId } from './content.js';
 import { ASK_KINDS, makeReview } from './progress.js';
 import { btn, dashBack, doneLine, el, questionView, startPage, storageLine, studyBlock, sureTap } from './review_ui.js';
 import { ReviewModel } from './review_model.js';
@@ -236,8 +236,7 @@ class ReviewFeature {
     // "Ôn phần này" on the part's card: the review opens on that part (coordinator's suggestion,
     // in the dashboard ask of 2026-12-15)
     // (redesign: one of the card's buttons, after "See inside"; it stood under the name)
-    // (it stands in the page's own markup, unseen, its place kept: the questions come a moment after the card, which would
-    // move under the finger else)
+    // (it stands in the page's own markup, there from the first moment: the questions come some seconds after the card)
     const rp = this.partButton = document.getElementById( 'card-review-part' );
     rp?.addEventListener( 'click', () => this.reviewPart() );
     // with the card in front of the open panel: one tap back to the review (or the running test, its clock in the pill)
@@ -261,18 +260,22 @@ class ReviewFeature {
     const id = this.card.group || this.cardId( this.card.context );
     return focusOf( this.engine, id );
   }
-  syncPartButton() {
+  // called by the page after every draw of the card, before it lays the page out: the button comes and goes with the card
+  afterCard() { this.syncPartButton( false ); }
+  syncPartButton( layout = true ) {
     const b = this.partButton;
     if ( ! b ) return;
     this.syncBackPill();
-    if ( this.waiting ) return; // (the questions are on their way: its place is kept)
+    if ( this.waiting ) return; // (the questions are on their way: a tap is kept, js/main.js wireSoon)
     delete b.dataset.wait;
-    const want = !! this.cardFocus() && ! this.open;
+    const want = !! this.cardFocus() && ! this.open, tapped = granted( b );
     if ( want && b.lastChild.textContent !== t( 'dash_card_review' ) ) b.lastChild.textContent = t( 'dash_card_review' );
-    if ( b.hidden === ! want ) return;
-    b.hidden = ! want;
-    // (the card's buttons take one row or two on the sheet: measured again with one more or one fewer)
-    this.host.layout?.( false, false );
+    if ( b.hidden !== ! want ) {
+      b.hidden = ! want;
+      // (the card's buttons take one row or two on the sheet: measured again with one more or one fewer)
+      if ( layout ) this.host.layout?.( false, false );
+    }
+    if ( tapped && want ) this.reviewPart();
   }
 
   // (redesign) How far each part of the model has got in the review, for the marks of the parts
@@ -1283,16 +1286,18 @@ class ReviewFeature {
     this.setCentre( row ? this.viewer.selected : null );
     this.syncStorageLine();
   }
-  // a test from her list: its rows drawn again from the questions (a question gone since is left out)
+  // a test from her list: its rows drawn again from the questions (a question gone since is left out; what a
+  // question asked about, or she answered, under an id of before is shown as what it is now)
   openHistory( i ) {
     const x = readHistory( HISTORY_KEY( this.section ) )[ i ];
     if ( ! x ) return;
+    const now = ( r ) => ( r ? { ...r, ...( r.pick !== undefined && { pick: nowId( r.pick ) } ), ...( Array.isArray( r.picks ) && { picks: r.picks.map( nowId ) } ), ...( r.touched && { touched: nowId( r.touched ) } ) } : null );
     const day = this.runner.today();
     const rows = [];
     for ( const r of x.rows ) {
-      const q = r && this.engine.question( r.q );
+      const q = r && this.engine.question( nowId( r.q ) );
       const view = q && this.engine.view( q, { typeName: this.saved.typeName, day } );
-      if ( view ) rows.push( { view, verdict: null, resp: r.resp || null, ok: r.ok === true } );
+      if ( view ) rows.push( { view, verdict: null, resp: now( r.resp ), ok: r.ok === true } );
     }
     if ( ! rows.length ) return;
     this.openReview( rows, x.label || t( 'dash_test_' + x.kind ), () => this.renderStart(), false );

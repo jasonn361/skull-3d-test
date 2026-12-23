@@ -3829,6 +3829,15 @@
    "lang": "en"
   },
   {
+   "id": "radiopaedia-palmar-interossei-hand",
+   "title": "Palmar interossei muscles (hand) (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/palmar-interossei-muscles-hand",
+   "licence": "CC BY-NC-SA 3.0; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "radiopaedia-rotator-cuff-mnemonic",
    "title": "Rotator cuff (mnemonic) (Radiopaedia)",
    "publisher": "radiopaedia",
@@ -13021,6 +13030,132 @@
    "lang": "vi"
   },
   {
+   "id": "dictionary-articulary",
+   "title": "articular (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/articulary",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-genu",
+   "title": "genu (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/genu",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-psoas",
+   "title": "psoas (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/psoas",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-articularis-genus",
+   "title": "Articularis genus muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/articularis-genus-muscle/17517",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-psoas-minor",
+   "title": "Psoas minor (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/psoas-minor/21724",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "folia-2024-psoas-minor",
+   "title": "Psoas minor in 30 cadavers (Folia Morphologica, 2024)",
+   "publisher": "folia-morphologica",
+   "url": "https://journals.viamedica.pl/folia_morphologica/article/view/99128",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-psoas-minor-muscle",
+   "title": "Psoas minor muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/psoas-minor-muscle",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-5991928",
+   "title": "Psoas minor muscle: a cadaveric morphometric study (PMC5991928)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5991928/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-6133144",
+   "title": "Articularis genus, vastus intermedius and vastus medialis: a cadaver study (Grob et al. 2018, PMC6133144)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6133144/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-articularis-genu",
+   "title": "Articularis genu muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/articularis-genu-muscle?lang=us",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-psoas-minor",
+   "title": "Psoas minor muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/psoas-minor?lang=us",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wiktionary-genu",
+   "title": "genu (Wiktionary)",
+   "publisher": "wiktionary",
+   "url": "https://en.wiktionary.org/wiki/genu",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-articularis-genus",
+   "title": "Articularis genus muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Articularis_genus_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-psoas-minor",
+   "title": "Psoas minor muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Psoas_minor_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "tyh-mach-mau-chi",
    "title": "Mạch máu chi trên và mạch máu chi dưới (Giải phẫu Y Hà Nội)",
    "publisher": "testyhoc.vn",
@@ -13813,6 +13948,24 @@
    "lang": "en"
   },
   {
+   "id": "kh-posterior-intertransversarii-colli",
+   "title": "Posterior intertransversarii colli muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/posterior-cervical-intertransversarii-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-intertransversarii-colli",
+   "title": "Anterior intertransversarii colli muscles (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/anterior-intertransversarii-colli-muscles-right/21480",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "els-multifidus",
    "title": "Multifidus muscles (Elsevier Complete Anatomy)",
    "publisher": "elsevier",
@@ -13946,6 +14099,1257 @@
    "licence": "terms only",
    "use": "cite",
    "lang": "la"
+  },
+  {
+   "id": "wp-quadriceps-tendon",
+   "title": "Quadriceps tendon",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Quadriceps_tendon",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "fsm-knee-extensor-mechanism",
+   "title": "Disorders of the extensor mechanism of the knee (Frontline Sports Medicine)",
+   "publisher": "pressbooks",
+   "url": "https://pressbooks.pub/frontlinesportsmed/chapter/disorders-of-the-extensor-mechanism-of-the-knee-2/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "waligora-2009-quadriceps-tendon",
+   "title": "Clinical anatomy of the quadriceps femoris and extensor apparatus of the knee (Waligora 2009)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2772911",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sp-quadriceps-tendon-rupture",
+   "title": "Quadriceps tendon rupture (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/point-of-care/28133",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-quadriceps",
+   "title": "Quadriceps (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/quadriceps",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tyh-co-cang-tay-ban-tay",
+   "title": "Cơ của các vùng cẳng tay và bàn tay",
+   "publisher": "testyhoc",
+   "url": "https://testyhoc.vn/co-cua-cac-vung-cang-tay-va-ban-tay",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "wp-bicipital-aponeurosis",
+   "title": "Bicipital aponeurosis",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bicipital_aponeurosis",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-bicipital-aponeurosis",
+   "title": "Bicipital aponeurosis (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/bicipital-aponeurosis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-bicipital-aponeurosis",
+   "title": "Bicipital aponeurosis (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/bicipital-aponeurosis/18233",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-cubital-fossa",
+   "title": "The cubital fossa (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/cubital-fossa/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "osmosis-cubital-fossa",
+   "title": "Cubital fossa (Osmosis)",
+   "publisher": "osmosis",
+   "url": "https://www.osmosis.org/answers/cubital-fossa",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-palmar-aponeurosis",
+   "title": "Palmar aponeurosis",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palmar_aponeurosis",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-palmar-aponeurosis",
+   "title": "Palmar aponeurosis (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/palmar-aponeurosis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-hand-fascia",
+   "title": "Fascia and ligaments of the hand (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/misc/fascia-and-ligaments-of-the-hand/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dupuytrens-contracture",
+   "title": "Dupuytren's contracture",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dupuytren%27s_contracture",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "medlineplus-dupuytren-contracture",
+   "title": "Dupuytren contracture (MedlinePlus)",
+   "publisher": "medlineplus",
+   "url": "https://medlineplus.gov/ency/article/001233.htm",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "msd-co-cung-dupuytren",
+   "title": "Co cứng Dupuytren (MSD Manuals bản tiếng Việt)",
+   "publisher": "msdmanuals",
+   "url": "https://www.msdmanuals.com/vi/professional/rối-loạn-mô-cơ-xương-và-mô-liên-kết/bệnh-lý-bàn-tay/co-cứng-dupuytren",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "wp-flexor-retinaculum-hand",
+   "title": "Flexor retinaculum of the hand",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_retinaculum_of_the_hand",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-carpal-tunnel",
+   "title": "The carpal tunnel (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/carpal-tunnel/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-extensor-retinaculum-wrist",
+   "title": "Extensor retinaculum of wrist (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/extensor-retinaculum-of-wrist/17913",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-extensor-retinaculum-wrist",
+   "title": "Extensor retinaculum of the wrist (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/66625",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-extensor-compartments-wrist",
+   "title": "The extensor tendon compartments of the wrist (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/extensor-tendon-compartments-wrist/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-extensor-compartments-wrist",
+   "title": "Extensor tendon compartments of the wrist",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extensor_tendon_compartments_of_the_wrist",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "epomedicine-wrist-extensor-compartments",
+   "title": "Wrist extensor compartments (Epomedicine)",
+   "publisher": "epomedicine",
+   "url": "https://epomedicine.com/medical-students/wrist-extensor-compartments",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "orthofixar-wrist-extensor-compartments",
+   "title": "Extensor compartments of the wrist (OrthoFixar)",
+   "publisher": "orthofixar",
+   "url": "https://orthofixar.com/?p=33",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superior-extensor-retinaculum",
+   "title": "Superior extensor retinaculum of foot",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_extensor_retinaculum_of_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-extensor-retinaculum",
+   "title": "Superior extensor retinaculum of ankle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/superior-extensor-retinaculum-of-ankle/23155",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-inferior-extensor-retinaculum",
+   "title": "Inferior extensor retinaculum of the foot",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferior_extensor_retinaculum_of_the_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-inferior-extensor-retinaculum",
+   "title": "Inferior extensor retinaculum of ankle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/inferior-extensor-retinaculum-of-ankle/23596",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-extensor-retinaculum-foot",
+   "title": "Extensor retinaculum of the foot (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/extensor-retinaculum-foot",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-fascias-leg-foot",
+   "title": "Fascias of the leg and foot (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/fascias-of-the-leg-and-foot",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "knowmedge-anterior-leg",
+   "title": "Anterior muscles of leg (mnemonic)",
+   "publisher": "knowmedge",
+   "url": "https://knowmedge.com/medical_mnemonics/Anatomy_mnemonics/Leg:-Anterior-Muscles-of-Leg/1145",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-anterior-ankle-tendons-mnemonic",
+   "title": "Anterior ankle tendons (mnemonic) (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/medial-ankle-tendons-mnemonic",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "mskmri-ankle-tendons",
+   "title": "Ankle MRI: the anterior tendons (MSK MRI)",
+   "publisher": "mskmri",
+   "url": "https://mskmri.tistory.com/1213",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-fibular-retinacula",
+   "title": "Fibular retinacula",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fibular_retinacula",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-fibular-retinaculum",
+   "title": "Superior fibular retinaculum (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/superior-fibular-retinaculum/23314",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-inferior-fibular-retinaculum",
+   "title": "Inferior fibular retinaculum (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/inferior-fibular-retinaculum/23879",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-flexor-retinaculum-foot",
+   "title": "Flexor retinaculum of the foot",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_retinaculum_of_the_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-tarsal-tunnel",
+   "title": "Tarsal tunnel",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tarsal_tunnel",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-aponeurosis",
+   "title": "Plantar aponeurosis (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/plantar-aponeurosis/21470",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-fascia",
+   "title": "Plantar fascia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_fascia",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "merriam-webster-retinaculum",
+   "title": "Retinaculum (Merriam-Webster)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/dictionary/retinaculum",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "merriam-webster-aponeurosis",
+   "title": "Aponeurosis (Merriam-Webster)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/dictionary/aponeurosis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "merriam-webster-planta",
+   "title": "Planta (Merriam-Webster)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/dictionary/planta",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-aponeurosis",
+   "title": "Aponeurosis (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/Aponeurosis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-plantar",
+   "title": "Plantar (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/plantar",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyatlases-palmaris-brevis",
+   "title": "Palmaris brevis: variations (Anatomy Atlases)",
+   "publisher": "anatomyatlases",
+   "url": "https://www.anatomyatlases.org/AnatomicVariants/MuscularSystem/Text/P/02Palmaris.shtml",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-palmaris-brevis",
+   "title": "Palmaris brevis muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/palmaris-brevis-muscle/18491",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "etymonline-palmar",
+   "title": "palmar (Online Etymology Dictionary)",
+   "publisher": "etymonline",
+   "url": "https://www.etymonline.com/fr/word/palmar",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-palmaris-brevis-muscle",
+   "title": "Palmaris brevis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/palmaris-brevis-muscle",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-5696130",
+   "title": "Structural and functional anatomy of the palmaris brevis (Moore and Rice 2017, PMC5696130)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5696130/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-palmaris-brevis",
+   "title": "Palmaris brevis (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/encyclopaedia/p/palmaris-brevis/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-brevis-muscle",
+   "title": "Brevis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brevis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-palmaris-brevis",
+   "title": "Palmaris brevis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palmaris_brevis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-flexor-carpi-radialis",
+   "title": "Flexor carpi radialis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_carpi_radialis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "rp-diaphragm",
+   "title": "Diaphragm (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/diaphragm?lang=gb",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "lecturio-diaphragm",
+   "title": "Diaphragm: Anatomy (Lecturio)",
+   "publisher": "lecturio",
+   "url": "https://www.lecturio.com/concepts/diaphragm",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-crus-of-diaphragm",
+   "title": "Crus of diaphragm (Wikipedia; text of Gray's Anatomy)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crus_of_diaphragm",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-aortic-hiatus",
+   "title": "Aortic hiatus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Aortic_hiatus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-esophageal-hiatus",
+   "title": "Esophageal hiatus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Esophageal_hiatus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-vena-caval-foramen",
+   "title": "Vena caval foramen (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vena_caval_foramen",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-spleen",
+   "title": "Spleen (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spleen",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "vinmec-co-hoanh",
+   "title": "Cơ hoành và thoát vị khe hoành - Vinmec",
+   "publisher": "vinmec",
+   "url": "https://www.vinmec.com/vie/bai-viet/co-hoanh-va-thoat-vi-khe-hoanh-vi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "kh-trapezius",
+   "title": "Trapezius muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-upper-arm",
+   "title": "Muscles of the upper arm (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/muscles/upper-arm/",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-tendinous-arch-of-levator-ani",
+   "title": "Tendinous arch of levator ani (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/tendinous-arch-of-levator-ani/20558",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-orbicularis-oculi",
+   "title": "Orbicularis oculi muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Orbicularis_oculi_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-cricothyroid-muscle",
+   "title": "Cricothyroid muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cricothyroid_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-thyroarytenoid-muscle",
+   "title": "Thyroarytenoid muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thyroarytenoid_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-adductor-pollicis-muscle",
+   "title": "Adductor pollicis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Adductor_pollicis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-flexor-digitorum-superficialis-muscle",
+   "title": "Flexor digitorum superficialis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_digitorum_superficialis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-nasal-cartilages",
+   "title": "Nasal cartilages (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nasal_cartilages",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-septal-nasal-cartilage",
+   "title": "Septal nasal cartilage (Wikipedia; the text of Gray's Anatomy, 1918)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Septal_nasal_cartilage",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-nasal-cartilage",
+   "title": "Lateral nasal cartilage (Wikipedia; the text of Gray's Anatomy, 1918)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_nasal_cartilage",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-major-alar-cartilage",
+   "title": "Major alar cartilage (Wikipedia; the text of Gray's Anatomy, 1918)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Major_alar_cartilage",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-nasal-septal-cartilage",
+   "title": "Nasal septal cartilage - Complete Anatomy (Elsevier)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/nasal-septal-cartilage/20887",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-nasal-cartilage",
+   "title": "Lateral nasal cartilage - Complete Anatomy (Elsevier)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/lateral-nasal-cartilage/19693",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-major-alar-cartilage",
+   "title": "Major alar cartilage - Complete Anatomy (Elsevier)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/major-alar-cartilage/17779",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-nasal-skeleton",
+   "title": "The Nasal Skeleton (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/head/osteology/nasal-skeleton/",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-22-1",
+   "title": "Anatomy and Physiology 2e, 22.1 Organs and structures of the respiratory system (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+   "licence": "CC BY 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "ta98-nose",
+   "title": "Terminologia Anatomica (1998): nose, nasal cartilages (A06.1.01)",
+   "publisher": "fipat",
+   "url": "https://github.com/mhalle/ta98-sqlite",
+   "licence": "terms only",
+   "use": "cite",
+   "lang": "la"
+  },
+  {
+   "id": "vinmec-xuong-sun-mui",
+   "title": "Tìm hiểu về cấu trúc xương sụn của mũi (Vinmec)",
+   "publisher": "vinmec",
+   "url": "https://www.vinmec.com/vie/bai-viet/tim-hieu-ve-cau-truc-xuong-sun-cua-mui-vi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "longchau-cau-tao-mui",
+   "title": "Giải phẫu cấu tạo mũi và chức năng cơ bản của mũi (Long Châu)",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/giai-phau-cau-tao-mui-va-chuc-nang-co-ban-cua-mui.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "tamanh-mui",
+   "title": "Mũi (Bệnh viện Tâm Anh, Cơ thể người)",
+   "publisher": "tamanh",
+   "url": "https://tamanhhospital.vn/co-the-nguoi/mui/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "imaios-septal-posterior-process",
+   "title": "Posterior process (sphenoid process) of nasal septal cartilage - e-Anatomy (IMAIOS)",
+   "publisher": "imaios",
+   "url": "https://www.imaios.cn/en/e-anatomy/anatomical-structures/posterior-process-sphenoid-process-130932",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-nasal-septal-cartilage",
+   "title": "Nasal septal cartilage (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/nasal-septal-cartilage",
+   "licence": "CC BY-NC-SA 3.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-synovial-joint",
+   "title": "Synovial Joint (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/the-basics/joints-basic/synovial-joint/",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-synovial-joint",
+   "title": "Synovial joint",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Synovial_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-subtalar-joint",
+   "title": "Subtalar joint",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Subtalar_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-patella",
+   "title": "Patella (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/patella",
+   "licence": "CC BY-NC-SA 3.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "adam-1998-cartilage-thickness",
+   "title": "Adam C, Eckstein F, Milz S, Putz R. The distribution of cartilage thickness within the joints of the lower limb of elderly individuals. J Anat 1998;193:203-214",
+   "publisher": "journal of anatomy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1467840/",
+   "licence": "publisher copyright; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "shepherd-seedhom-1999-cartilage-thickness",
+   "title": "Shepherd DET, Seedhom BB. Thickness of human articular cartilage in joints of the lower limb. Ann Rheum Dis 1999;58:27-34",
+   "publisher": "annals of the rheumatic diseases",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1752762/",
+   "licence": "publisher copyright; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-carpometacarpal-joint",
+   "title": "Carpometacarpal joint",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Carpometacarpal_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-head-of-radius",
+   "title": "Head of radius",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Head_of_radius",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "loy-2018-shoulder-cartilage",
+   "title": "Loy et al. A Biomechanical and Structural Comparison of Articular Cartilage and Subchondral Bone of the Glenoid and Humeral Head. Orthop J Sports Med 2018;6(7):2325967118785854",
+   "publisher": "orthopaedic journal of sports medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6055107/",
+   "licence": "publisher copyright; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "zhang-2018-shoulder-cartilage",
+   "title": "Zhang H, Heckelman LN, Spritzer CE, et al. In Vivo Assessment of Exercise-Induced Glenohumeral Cartilage Strain. Orthop J Sports Med 2018, doi 10.1177/2325967118784518",
+   "publisher": "orthopaedic journal of sports medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6047251/",
+   "licence": "publisher copyright; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray1918-external-ear",
+   "title": "The External Ear (Gray's Anatomy, 1918; theodora.com)",
+   "publisher": "theodora",
+   "url": "https://www.theodora.com/anatomy/the_external_ear.html",
+   "licence": "public domain text; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-auricular-cartilage",
+   "title": "Auricular cartilage - Complete Anatomy (Elsevier)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/auricular-cartilage/17936",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-external-ear",
+   "title": "The External Ear (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/head/organs/ear/external-ear/",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kenhub-outer-ear",
+   "title": "Outer ear (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/outer-ear",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "doccheck-pinna",
+   "title": "Ohrmuschel (DocCheck Flexikon)",
+   "publisher": "doccheck",
+   "url": "https://flexikon.doccheck.com/de/Corpus:Pinna",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "de"
+  },
+  {
+   "id": "longchau-cau-truc-tai",
+   "title": "Cấu trúc giải phẫu tai người, chức năng và các vấn đề thường gặp (Long Châu)",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/cau-truc-giai-phau-tai-nguoi-chuc-nang-va-cac-van-de-thuong-gap.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "longchau-viem-sun-vanh-tai",
+   "title": "Viêm sụn vành tai là gì? (Long Châu)",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/viem-sun-vanh-tai-la-gi-can-can-than-voi-cac-trieu-chung-gay-viem-57116.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "ta98-ear",
+   "title": "Terminologia Anatomica (1998): external ear, auricle (A15.3.01)",
+   "publisher": "fipat",
+   "url": "https://github.com/mhalle/ta98-sqlite",
+   "licence": "terms only",
+   "use": "cite",
+   "lang": "la"
+  },
+  {
+   "id": "hansson-1977-tmj-soft-tissue",
+   "title": "Hansson T, Öberg T, Carlsson GE, Kopp S. Thickness of the soft tissue layers and the articular disk in the temporomandibular joint. Acta Odontol Scand 1977;35:77-83",
+   "publisher": "acta odontologica scandinavica",
+   "url": "https://medicaljournalssweden.se/actaodontologica/article/download/37662/42826/95386",
+   "licence": "publisher copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "flygare-1993-tmj-cartilage",
+   "title": "Flygare L, Klinge B, Rohlin M, Åkerman S, Lanke J. Calcified cartilage zone and its dimensional relationship to the articular cartilage in the human temporomandibular joint of elderly individuals. Acta Odontol Scand 1993;51:183-191",
+   "publisher": "acta odontologica scandinavica",
+   "url": "https://medicaljournalssweden.se/actaodontologica/article/download/39743/44933/97939",
+   "licence": "publisher copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pp-tmj-anatomy",
+   "title": "Anatomy of the Temporomandibular Joint (Physiopedia)",
+   "publisher": "physiopedia",
+   "url": "https://www.physio-pedia.com/Anatomy_of_the_Temporomandibular_Joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "mclauchlan-2002-sacroiliac",
+   "title": "McLauchlan GJ, Gardner DL. Sacral and iliac articular cartilage thickness and cellularity: relationship to subchondral bone end-plate thickness and cancellous bone density. Rheumatology 2002;41(4):375-380",
+   "publisher": "rheumatology",
+   "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_71625274",
+   "licence": "publisher copyright; abstract read and cited",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kampen-1998-sacroiliac",
+   "title": "Kampen WU, Tillmann B. Age-related changes in the articular cartilage of human sacroiliac joint. Anat Embryol 1998;198:505-513",
+   "publisher": "anatomy and embryology",
+   "url": "https://link.springer.com/article/10.1007/s004290050200",
+   "licence": "publisher copyright; abstract read and cited",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "becker-2010-pubic-symphysis",
+   "title": "Becker I, Woodley SJ, Stringer MD. The adult human pubic symphysis: a systematic review. J Anat 2010;217(5):475-487",
+   "publisher": "journal of anatomy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3035856/",
+   "licence": "publisher copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-atlantoaxial-joint",
+   "title": "Atlantoaxial joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-atlanto-occipital-joint",
+   "title": "Atlantooccipital joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlanto-occipital-joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-atlanto-axial-joint",
+   "title": "Atlanto-axial joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Atlanto-axial_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-atlanto-occipital-joint",
+   "title": "Atlanto-occipital joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Atlanto-occipital_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-median-atlantoaxial",
+   "title": "Median atlantoaxial joint (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/median-atlantoaxial-joint/20308",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-atlantoaxial",
+   "title": "Lateral atlantoaxial joint (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/lateral-atlantoaxial-joint/17421",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-atlantooccipital",
+   "title": "Atlantooccipital joint (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/atlantooccipital-joint/17719",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-atlanto-axial",
+   "title": "Atlanto-axial joint (anatomy.app encyclopedia)",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/atlanto-axial-joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-atlanto-occipital",
+   "title": "Atlanto-occipital joint (anatomy.app encyclopedia)",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/atlanto-occipital-joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-facet-joints",
+   "title": "Facet joints (anatomy.app encyclopedia)",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/facet-joints",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "physiopedia-costovertebral-joints",
+   "title": "Costovertebral Joints (Physiopedia)",
+   "publisher": "physiopedia",
+   "url": "https://www.physio-pedia.com/Costovertebral_Joints",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sumayyah-patella-lecture",
+   "title": "Sumayyah E. Lecture 4, Patella (slides)",
+   "publisher": "slideshare",
+   "url": "https://www.slideshare.net/slideshow/lec-4-patella/230276977",
+   "licence": "Copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "fornalski-2003-elbow",
+   "title": "Fornalski S, Gupta R, Lee TQ. Anatomy and Biomechanics of the Elbow Joint. Tech Hand Up Extrem Surg 2003;7(4):168-178",
+   "publisher": "techniques in hand & upper extremity surgery",
+   "url": "https://courses.washington.edu/bioen520/notes/Elbow_Anatomy_&_Biomechanics_(Fornalski,).pdf",
+   "licence": "Copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "morrey-elbow-anatomy",
+   "title": "Morrey BF. Anatomy of the Elbow Joint (The Elbow and Its Disorders, chapter 2)",
+   "publisher": "musculoskeletal key",
+   "url": "https://musculoskeletalkey.com/anatomy-of-the-elbow-joint/",
+   "licence": "Copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "islam-2020-elbow",
+   "title": "Islam SU, Glover A, MacFarlane RJ, Mehta N, Waseem M. The Anatomy and Biomechanics of the Elbow. Open Orthop J 2020;14:95",
+   "publisher": "the open orthopaedics journal",
+   "url": "https://openorthopaedicsjournal.com/VOLUME/14/PAGE/95/",
+   "licence": "CC BY 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "totlis-2019-trochlear-notch",
+   "title": "Totlis T, Otountzidis N, Papadopoulos S, et al. Ulnar trochlear notch articular surface has three morphological patterns: a neglected major anatomical feature. Surg Radiol Anat 2019;41:1333-1336",
+   "publisher": "surgical and radiologic anatomy",
+   "url": "https://link.springer.com/article/10.1007/s00276-019-02310-y",
+   "licence": "Copyright; abstract read and cited",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "ao-2017-bare-area",
+   "title": "Ao R, Zhang X, Li D, Chen F, Zhou J, Yu B. The Bare Area of the Proximal Ulna: An Anatomic Study With Relevance to Chevron Osteotomy. J Hand Surg Am 2017;42(6):471.e1-471.e6",
+   "publisher": "journal of hand surgery",
+   "url": "https://pesquisa.bvsalud.org/perinatal/resource/es/mdl-28365147",
+   "licence": "Copyright; abstract read and cited",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-intermetacarpal-joints",
+   "title": "Intermetacarpal joints (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb-left/intermetacarpal-joints-left/18677",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-anterior-surface-of-femur",
+   "title": "Anterior surface of femur (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/anterior-surface-of-femur/23750",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-lateral-surface-of-femur",
+   "title": "Lateral surface of femur (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/lateral-surface-of-femur/17643",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-medial-surface-of-femur",
+   "title": "Medial surface of femur (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/medial-surface-of-femur/18900",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-medial-border-of-femur",
+   "title": "Medial border of femur (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/medial-border-of-femur/23676",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-lateral-border-of-femur",
+   "title": "Lateral border of femur (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/lateral-border-of-femur/24557",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-anterior-border-of-fibula",
+   "title": "Anterior border of fibula (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/anterior-border-of-fibula/20125",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-posterior-border-of-fibula",
+   "title": "Posterior border of fibula (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/posterior-border-of-fibula/24059",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-lateral-surface-of-fibula",
+   "title": "Lateral surface of fibula (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/lateral-surface-of-fibula/21736",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-medial-surface-of-fibula",
+   "title": "Medial surface of fibula (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/medial-surface-of-fibula/21649",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-posterior-surface-of-fibula",
+   "title": "Posterior surface of fibula (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/posterior-surface-of-fibula/24503",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-body-of-femur",
+   "title": "Body of femur",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Body_of_femur",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
   },
   {
    "id": "tma-heart-chambers",

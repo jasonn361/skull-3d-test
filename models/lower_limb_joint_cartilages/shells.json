@@ -1,0 +1,5844 @@
+{
+ "member": "lower_limb_joint_cartilages",
+ "levels": {
+  "full": {
+   "pieces": {
+    "cart.acetabulum_r": [
+     [
+      "hip_bone_r",
+      1286
+     ]
+    ],
+    "cart.femoral_head_r": [
+     [
+      "femur_r",
+      1209
+     ]
+    ],
+    "cart.femoral_condyles_r": [
+     [
+      "femur_r",
+      1939
+     ]
+    ],
+    "cart.tibial_plateau_r": [
+     [
+      "tibia_r",
+      1113
+     ]
+    ],
+    "cart.patella_r": [
+     [
+      "patella_r",
+      518
+     ]
+    ],
+    "cart.fibular_facet_of_tibia_r": [
+     [
+      "tibia_r",
+      252
+     ]
+    ],
+    "cart.head_of_fibula_r": [
+     [
+      "fibula_r",
+      273
+     ]
+    ],
+    "cart.distal_tibia_r": [
+     [
+      "tibia_r",
+      522
+     ]
+    ],
+    "cart.lateral_malleolus_r": [
+     [
+      "fibula_r",
+      219
+     ]
+    ],
+    "cart.trochlea_of_talus_r": [
+     [
+      "talus_r",
+      936
+     ]
+    ],
+    "cart.subtalar_r": [
+     [
+      "talus_r",
+      372
+     ],
+     [
+      "calcaneus_r",
+      441
+     ]
+    ],
+    "cart.talocalcaneonavicular_r": [
+     [
+      "talus_r",
+      638
+     ],
+     [
+      "navicular_r",
+      372
+     ],
+     [
+      "calcaneus_r",
+      193
+     ]
+    ],
+    "cart.calcaneocuboid_r": [
+     [
+      "calcaneus_r",
+      274
+     ],
+     [
+      "cuboid_r",
+      241
+     ]
+    ],
+    "cart.cuneonavicular_r": [
+     [
+      "navicular_r",
+      573
+     ],
+     [
+      "medial_cuneiform_r",
+      233
+     ],
+     [
+      "intermediate_cuneiform_r",
+      204
+     ],
+     [
+      "lateral_cuneiform_r",
+      136
+     ]
+    ],
+    "cart.intercuneiform_r": [
+     [
+      "medial_cuneiform_r",
+      276
+     ],
+     [
+      "intermediate_cuneiform_r",
+      530
+     ],
+     [
+      "lateral_cuneiform_r",
+      88
+     ]
+    ],
+    "cart.cuneocuboid_r": [
+     [
+      "lateral_cuneiform_r",
+      276
+     ],
+     [
+      "cuboid_r",
+      282
+     ]
+    ],
+    "cart.tarsometatarsal_r": [
+     [
+      "medial_cuneiform_r",
+      368
+     ],
+     [
+      "intermediate_cuneiform_r",
+      120
+     ],
+     [
+      "lateral_cuneiform_r",
+      344
+     ],
+     [
+      "cuboid_r",
+      288
+     ],
+     [
+      "metatarsal_1_r",
+      395
+     ],
+     [
+      "metatarsal_2_r",
+      427
+     ],
+     [
+      "metatarsal_3_r",
+      130
+     ],
+     [
+      "metatarsal_4_r",
+      261
+     ],
+     [
+      "metatarsal_5_r",
+      222
+     ]
+    ],
+    "cart.intermetatarsal_r": [
+     [
+      "metatarsal_2_r",
+      133
+     ],
+     [
+      "metatarsal_3_r",
+      137
+     ],
+     [
+      "metatarsal_4_r",
+      321
+     ],
+     [
+      "metatarsal_5_r",
+      136
+     ]
+    ],
+    "cart.metatarsophalangeal_r": [
+     [
+      "metatarsal_1_r",
+      522
+     ],
+     [
+      "metatarsal_2_r",
+      212
+     ],
+     [
+      "metatarsal_3_r",
+      233
+     ],
+     [
+      "metatarsal_4_r",
+      242
+     ],
+     [
+      "metatarsal_5_r",
+      250
+     ],
+     [
+      "proximal_phalanx_1_r",
+      171
+     ],
+     [
+      "proximal_phalanx_2_r",
+      114
+     ],
+     [
+      "proximal_phalanx_3_r",
+      95
+     ],
+     [
+      "proximal_phalanx_4_r",
+      88
+     ],
+     [
+      "proximal_phalanx_5_r",
+      101
+     ],
+     [
+      "sesamoids_foot_r",
+      168
+     ]
+    ],
+    "cart.interphalangeal_foot_r": [
+     [
+      "proximal_phalanx_1_r",
+      204
+     ],
+     [
+      "proximal_phalanx_2_r",
+      150
+     ],
+     [
+      "proximal_phalanx_3_r",
+      118
+     ],
+     [
+      "proximal_phalanx_4_r",
+      155
+     ],
+     [
+      "proximal_phalanx_5_r",
+      95
+     ],
+     [
+      "middle_phalanx_2_r",
+      196
+     ],
+     [
+      "middle_phalanx_3_r",
+      145
+     ],
+     [
+      "middle_phalanx_4_r",
+      196
+     ],
+     [
+      "middle_phalanx_5_r",
+      109
+     ],
+     [
+      "distal_phalanx_1_r",
+      174
+     ],
+     [
+      "distal_phalanx_2_r",
+      83
+     ],
+     [
+      "distal_phalanx_3_r",
+      76
+     ],
+     [
+      "distal_phalanx_4_r",
+      62
+     ],
+     [
+      "distal_phalanx_5_r",
+      30
+     ]
+    ]
+   },
+   "stats": {
+    "cart.acetabulum_r": [
+     {
+      "bone": "hip_bone_r",
+      "cm2": 31.26,
+      "triangles": 2568,
+      "faces": 1284,
+      "border_edges": 280,
+      "asked_mm": 1.4,
+      "mean_mm": 0.73,
+      "p10_mm": 0.16,
+      "median_mm": 0.74,
+      "p90_mm": 1.33,
+      "max_mm": 1.4,
+      "held_by_bone": 0.708,
+      "held_by_cover": 0.005,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 77.7
+     }
+    ],
+    "cart.femoral_head_r": [
+     {
+      "bone": "femur_r",
+      "cm2": 43.02,
+      "triangles": 2418,
+      "faces": 1209,
+      "border_edges": 197,
+      "asked_mm": 1.4,
+      "mean_mm": 0.91,
+      "p10_mm": 0.2,
+      "median_mm": 1.07,
+      "p90_mm": 1.39,
+      "max_mm": 1.4,
+      "held_by_bone": 0.484,
+      "held_by_cover": 0.045,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.9
+     }
+    ],
+    "cart.femoral_condyles_r": [
+     {
+      "bone": "femur_r",
+      "cm2": 58.99,
+      "triangles": 3874,
+      "faces": 1937,
+      "border_edges": 387,
+      "asked_mm": 2.1,
+      "mean_mm": 1.54,
+      "p10_mm": 0.33,
+      "median_mm": 1.84,
+      "p90_mm": 2.1,
+      "max_mm": 2.1,
+      "held_by_bone": 0.137,
+      "held_by_cover": 0.307,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.0,
+      "folds_mm": 31.5
+     }
+    ],
+    "cart.tibial_plateau_r": [
+     {
+      "bone": "tibia_r",
+      "cm2": 22.4,
+      "triangles": 2218,
+      "faces": 1109,
+      "border_edges": 271,
+      "asked_mm": 2.2,
+      "mean_mm": 1.46,
+      "p10_mm": 0.07,
+      "median_mm": 1.77,
+      "p90_mm": 2.2,
+      "max_mm": 2.2,
+      "held_by_bone": 0.087,
+      "held_by_cover": 0.19,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.001,
+      "folds_mm": 22.9
+     }
+    ],
+    "cart.patella_r": [
+     {
+      "bone": "patella_r",
+      "cm2": 12.15,
+      "triangles": 1032,
+      "faces": 516,
+      "border_edges": 138,
+      "asked_mm": 3.0,
+      "mean_mm": 1.61,
+      "p10_mm": 0.12,
+      "median_mm": 1.76,
+      "p90_mm": 2.8,
+      "max_mm": 2.99,
+      "held_by_bone": 0.446,
+      "held_by_cover": 0.09,
+      "cover_on_bone": 0.005,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.3
+     }
+    ],
+    "cart.fibular_facet_of_tibia_r": [
+     {
+      "bone": "tibia_r",
+      "cm2": 3.85,
+      "triangles": 500,
+      "faces": 250,
+      "border_edges": 84,
+      "asked_mm": 1.0,
+      "mean_mm": 0.31,
+      "p10_mm": 0.03,
+      "median_mm": 0.24,
+      "p90_mm": 0.68,
+      "max_mm": 0.7,
+      "held_by_bone": 0.385,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.0
+     }
+    ],
+    "cart.head_of_fibula_r": [
+     {
+      "bone": "fibula_r",
+      "cm2": 3.19,
+      "triangles": 542,
+      "faces": 271,
+      "border_edges": 69,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.04,
+      "median_mm": 0.14,
+      "p90_mm": 0.71,
+      "max_mm": 0.81,
+      "held_by_bone": 0.424,
+      "held_by_cover": 0.015,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.002,
+      "folds_mm": 8.7
+     }
+    ],
+    "cart.distal_tibia_r": [
+     {
+      "bone": "tibia_r",
+      "cm2": 10.86,
+      "triangles": 1040,
+      "faces": 494,
+      "border_edges": 130,
+      "asked_mm": 1.1,
+      "mean_mm": 0.76,
+      "p10_mm": 0.19,
+      "median_mm": 0.9,
+      "p90_mm": 1.1,
+      "max_mm": 1.1,
+      "held_by_bone": 0.366,
+      "held_by_cover": 0.021,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.0
+     }
+    ],
+    "cart.lateral_malleolus_r": [
+     {
+      "bone": "fibula_r",
+      "cm2": 2.65,
+      "triangles": 434,
+      "faces": 203,
+      "border_edges": 67,
+      "asked_mm": 1.1,
+      "mean_mm": 0.28,
+      "p10_mm": 0.05,
+      "median_mm": 0.17,
+      "p90_mm": 0.8,
+      "max_mm": 1.0,
+      "held_by_bone": 0.708,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.3
+     }
+    ],
+    "cart.trochlea_of_talus_r": [
+     {
+      "bone": "talus_r",
+      "cm2": 20.62,
+      "triangles": 1868,
+      "faces": 934,
+      "border_edges": 178,
+      "asked_mm": 1.1,
+      "mean_mm": 0.7,
+      "p10_mm": 0.11,
+      "median_mm": 0.85,
+      "p90_mm": 1.09,
+      "max_mm": 1.1,
+      "held_by_bone": 0.33,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 30.6
+     }
+    ],
+    "cart.subtalar_r": [
+     {
+      "bone": "talus_r",
+      "cm2": 6.16,
+      "triangles": 740,
+      "faces": 370,
+      "border_edges": 94,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.05,
+      "median_mm": 0.14,
+      "p90_mm": 0.47,
+      "max_mm": 0.7,
+      "held_by_bone": 0.757,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.1
+     },
+     {
+      "bone": "calcaneus_r",
+      "cm2": 6.44,
+      "triangles": 878,
+      "faces": 439,
+      "border_edges": 109,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.05,
+      "median_mm": 0.16,
+      "p90_mm": 0.45,
+      "max_mm": 0.59,
+      "held_by_bone": 0.713,
+      "held_by_cover": 0.002,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.2
+     }
+    ],
+    "cart.talocalcaneonavicular_r": [
+     {
+      "bone": "talus_r",
+      "cm2": 12.11,
+      "triangles": 1272,
+      "faces": 630,
+      "border_edges": 138,
+      "asked_mm": 1.0,
+      "mean_mm": 0.45,
+      "p10_mm": 0.05,
+      "median_mm": 0.4,
+      "p90_mm": 0.89,
+      "max_mm": 0.97,
+      "held_by_bone": 0.478,
+      "held_by_cover": 0.035,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 75.7
+     },
+     {
+      "bone": "navicular_r",
+      "cm2": 5.58,
+      "triangles": 740,
+      "faces": 370,
+      "border_edges": 84,
+      "asked_mm": 1.0,
+      "mean_mm": 0.29,
+      "p10_mm": 0.05,
+      "median_mm": 0.29,
+      "p90_mm": 0.56,
+      "max_mm": 0.88,
+      "held_by_bone": 0.878,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 43.8
+     },
+     {
+      "bone": "calcaneus_r",
+      "cm2": 1.52,
+      "triangles": 382,
+      "faces": 191,
+      "border_edges": 73,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.35,
+      "max_mm": 0.5,
+      "held_by_bone": 0.536,
+      "held_by_cover": 0.049,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.5
+     }
+    ],
+    "cart.calcaneocuboid_r": [
+     {
+      "bone": "calcaneus_r",
+      "cm2": 4.34,
+      "triangles": 544,
+      "faces": 272,
+      "border_edges": 78,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.05,
+      "median_mm": 0.12,
+      "p90_mm": 0.46,
+      "max_mm": 0.55,
+      "held_by_bone": 0.843,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.7
+     },
+     {
+      "bone": "cuboid_r",
+      "cm2": 3.61,
+      "triangles": 478,
+      "faces": 239,
+      "border_edges": 77,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.04,
+      "median_mm": 0.13,
+      "p90_mm": 0.47,
+      "max_mm": 0.62,
+      "held_by_bone": 0.91,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.7
+     }
+    ],
+    "cart.cuneonavicular_r": [
+     {
+      "bone": "navicular_r",
+      "cm2": 6.05,
+      "triangles": 1142,
+      "faces": 571,
+      "border_edges": 125,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.06,
+      "median_mm": 0.28,
+      "p90_mm": 0.47,
+      "max_mm": 0.64,
+      "held_by_bone": 0.938,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 54.2
+     },
+     {
+      "bone": "medial_cuneiform_r",
+      "cm2": 2.27,
+      "triangles": 462,
+      "faces": 211,
+      "border_edges": 73,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.04,
+      "median_mm": 0.31,
+      "p90_mm": 0.48,
+      "max_mm": 0.78,
+      "held_by_bone": 0.958,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.3
+     },
+     {
+      "bone": "intermediate_cuneiform_r",
+      "cm2": 2.02,
+      "triangles": 404,
+      "faces": 170,
+      "border_edges": 66,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.05,
+      "median_mm": 0.19,
+      "p90_mm": 0.47,
+      "max_mm": 0.77,
+      "held_by_bone": 0.992,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.8
+     },
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 1.17,
+      "triangles": 268,
+      "faces": 121,
+      "border_edges": 51,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.03,
+      "median_mm": 0.3,
+      "p90_mm": 0.56,
+      "max_mm": 0.84,
+      "held_by_bone": 0.998,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.0
+     }
+    ],
+    "cart.intercuneiform_r": [
+     {
+      "bone": "medial_cuneiform_r",
+      "cm2": 2.12,
+      "triangles": 548,
+      "faces": 254,
+      "border_edges": 80,
+      "asked_mm": 1.0,
+      "mean_mm": 0.36,
+      "p10_mm": 0.04,
+      "median_mm": 0.34,
+      "p90_mm": 0.66,
+      "max_mm": 0.81,
+      "held_by_bone": 0.722,
+      "held_by_cover": 0.015,
+      "cover_on_bone": 0.009,
+      "shows_through_cover": 0.007,
+      "folds_mm": 20.0
+     },
+     {
+      "bone": "intermediate_cuneiform_r",
+      "cm2": 2.08,
+      "triangles": 1048,
+      "faces": 450,
+      "border_edges": 202,
+      "asked_mm": 1.0,
+      "mean_mm": 0.31,
+      "p10_mm": 0.01,
+      "median_mm": 0.32,
+      "p90_mm": 0.61,
+      "max_mm": 0.83,
+      "held_by_bone": 0.967,
+      "held_by_cover": 0.008,
+      "cover_on_bone": 0.007,
+      "shows_through_cover": 0.003,
+      "folds_mm": 45.5
+     },
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 0.55,
+      "triangles": 172,
+      "faces": 73,
+      "border_edges": 39,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.0,
+      "median_mm": 0.51,
+      "p90_mm": 0.64,
+      "max_mm": 0.84,
+      "held_by_bone": 0.975,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.3
+     }
+    ],
+    "cart.cuneocuboid_r": [
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 2.26,
+      "triangles": 548,
+      "faces": 261,
+      "border_edges": 91,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.01,
+      "median_mm": 0.12,
+      "p90_mm": 0.63,
+      "max_mm": 0.77,
+      "held_by_bone": 0.982,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.7
+     },
+     {
+      "bone": "cuboid_r",
+      "cm2": 2.52,
+      "triangles": 560,
+      "faces": 280,
+      "border_edges": 70,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.01,
+      "median_mm": 0.07,
+      "p90_mm": 0.51,
+      "max_mm": 0.66,
+      "held_by_bone": 0.88,
+      "held_by_cover": 0.006,
+      "cover_on_bone": 0.012,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     }
+    ],
+    "cart.tarsometatarsal_r": [
+     {
+      "bone": "medial_cuneiform_r",
+      "cm2": 3.84,
+      "triangles": 728,
+      "faces": 364,
+      "border_edges": 114,
+      "asked_mm": 1.0,
+      "mean_mm": 0.44,
+      "p10_mm": 0.02,
+      "median_mm": 0.5,
+      "p90_mm": 0.91,
+      "max_mm": 0.96,
+      "held_by_bone": 0.236,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.1
+     },
+     {
+      "bone": "intermediate_cuneiform_r",
+      "cm2": 1.05,
+      "triangles": 236,
+      "faces": 111,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.03,
+      "median_mm": 0.26,
+      "p90_mm": 0.4,
+      "max_mm": 0.48,
+      "held_by_bone": 1.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.1
+     },
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 2.44,
+      "triangles": 684,
+      "faces": 329,
+      "border_edges": 95,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.05,
+      "median_mm": 0.36,
+      "p90_mm": 0.61,
+      "max_mm": 0.74,
+      "held_by_bone": 0.82,
+      "held_by_cover": 0.018,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.5
+     },
+     {
+      "bone": "cuboid_r",
+      "cm2": 3.18,
+      "triangles": 572,
+      "faces": 284,
+      "border_edges": 84,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.02,
+      "median_mm": 0.06,
+      "p90_mm": 0.13,
+      "max_mm": 0.36,
+      "held_by_bone": 0.717,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.9
+     },
+     {
+      "bone": "metatarsal_1_r",
+      "cm2": 3.5,
+      "triangles": 786,
+      "faces": 393,
+      "border_edges": 83,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.03,
+      "median_mm": 0.28,
+      "p90_mm": 0.79,
+      "max_mm": 0.92,
+      "held_by_bone": 0.264,
+      "held_by_cover": 0.012,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.002,
+      "folds_mm": 11.0
+     },
+     {
+      "bone": "metatarsal_2_r",
+      "cm2": 2.93,
+      "triangles": 850,
+      "faces": 399,
+      "border_edges": 95,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.05,
+      "median_mm": 0.23,
+      "p90_mm": 0.52,
+      "max_mm": 0.69,
+      "held_by_bone": 0.773,
+      "held_by_cover": 0.019,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 32.2
+     },
+     {
+      "bone": "metatarsal_3_r",
+      "cm2": 1.49,
+      "triangles": 256,
+      "faces": 115,
+      "border_edges": 47,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.03,
+      "median_mm": 0.33,
+      "p90_mm": 0.7,
+      "max_mm": 0.71,
+      "held_by_bone": 0.897,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.7
+     },
+     {
+      "bone": "metatarsal_4_r",
+      "cm2": 1.98,
+      "triangles": 518,
+      "faces": 235,
+      "border_edges": 71,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.02,
+      "median_mm": 0.05,
+      "p90_mm": 0.34,
+      "max_mm": 0.55,
+      "held_by_bone": 0.848,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.2
+     },
+     {
+      "bone": "metatarsal_5_r",
+      "cm2": 1.94,
+      "triangles": 440,
+      "faces": 199,
+      "border_edges": 85,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.05,
+      "median_mm": 0.1,
+      "p90_mm": 0.23,
+      "max_mm": 0.4,
+      "held_by_bone": 0.747,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.3
+     }
+    ],
+    "cart.intermetatarsal_r": [
+     {
+      "bone": "metatarsal_2_r",
+      "cm2": 0.56,
+      "triangles": 262,
+      "faces": 105,
+      "border_edges": 65,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.28,
+      "max_mm": 0.34,
+      "held_by_bone": 0.821,
+      "held_by_cover": 0.01,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.2
+     },
+     {
+      "bone": "metatarsal_3_r",
+      "cm2": 0.68,
+      "triangles": 266,
+      "faces": 120,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.31,
+      "max_mm": 0.64,
+      "held_by_bone": 0.63,
+      "held_by_cover": 0.113,
+      "cover_on_bone": 0.076,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.0
+     },
+     {
+      "bone": "metatarsal_4_r",
+      "cm2": 1.6,
+      "triangles": 634,
+      "faces": 272,
+      "border_edges": 104,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.01,
+      "median_mm": 0.07,
+      "p90_mm": 0.25,
+      "max_mm": 0.46,
+      "held_by_bone": 0.708,
+      "held_by_cover": 0.039,
+      "cover_on_bone": 0.023,
+      "shows_through_cover": 0.017,
+      "folds_mm": 23.6
+     },
+     {
+      "bone": "metatarsal_5_r",
+      "cm2": 0.67,
+      "triangles": 268,
+      "faces": 113,
+      "border_edges": 51,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.17,
+      "max_mm": 0.31,
+      "held_by_bone": 0.685,
+      "held_by_cover": 0.062,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.8
+     }
+    ],
+    "cart.metatarsophalangeal_r": [
+     {
+      "bone": "metatarsal_1_r",
+      "cm2": 6.2,
+      "triangles": 1040,
+      "faces": 520,
+      "border_edges": 86,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.05,
+      "median_mm": 0.26,
+      "p90_mm": 0.7,
+      "max_mm": 0.89,
+      "held_by_bone": 0.444,
+      "held_by_cover": 0.217,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 41.0
+     },
+     {
+      "bone": "metatarsal_2_r",
+      "cm2": 2.92,
+      "triangles": 420,
+      "faces": 210,
+      "border_edges": 64,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.03,
+      "median_mm": 0.29,
+      "p90_mm": 0.78,
+      "max_mm": 0.94,
+      "held_by_bone": 0.21,
+      "held_by_cover": 0.391,
+      "cover_on_bone": 0.012,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.0
+     },
+     {
+      "bone": "metatarsal_3_r",
+      "cm2": 2.46,
+      "triangles": 462,
+      "faces": 231,
+      "border_edges": 63,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.51,
+      "max_mm": 0.73,
+      "held_by_bone": 0.197,
+      "held_by_cover": 0.426,
+      "cover_on_bone": 0.016,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.0
+     },
+     {
+      "bone": "metatarsal_4_r",
+      "cm2": 2.43,
+      "triangles": 480,
+      "faces": 240,
+      "border_edges": 62,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.05,
+      "median_mm": 0.23,
+      "p90_mm": 0.73,
+      "max_mm": 0.96,
+      "held_by_bone": 0.273,
+      "held_by_cover": 0.343,
+      "cover_on_bone": 0.006,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.6
+     },
+     {
+      "bone": "metatarsal_5_r",
+      "cm2": 1.96,
+      "triangles": 496,
+      "faces": 248,
+      "border_edges": 74,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.03,
+      "median_mm": 0.24,
+      "p90_mm": 0.8,
+      "max_mm": 0.93,
+      "held_by_bone": 0.185,
+      "held_by_cover": 0.249,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.2
+     },
+     {
+      "bone": "proximal_phalanx_1_r",
+      "cm2": 2.33,
+      "triangles": 338,
+      "faces": 169,
+      "border_edges": 63,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.04,
+      "median_mm": 0.21,
+      "p90_mm": 0.52,
+      "max_mm": 0.61,
+      "held_by_bone": 0.882,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.4
+     },
+     {
+      "bone": "proximal_phalanx_2_r",
+      "cm2": 0.88,
+      "triangles": 224,
+      "faces": 112,
+      "border_edges": 42,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.01,
+      "median_mm": 0.1,
+      "p90_mm": 0.51,
+      "max_mm": 0.56,
+      "held_by_bone": 0.559,
+      "held_by_cover": 0.035,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.5
+     },
+     {
+      "bone": "proximal_phalanx_3_r",
+      "cm2": 0.82,
+      "triangles": 186,
+      "faces": 93,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.03,
+      "p10_mm": 0.0,
+      "median_mm": 0.03,
+      "p90_mm": 0.05,
+      "max_mm": 0.07,
+      "held_by_bone": 1.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.1
+     },
+     {
+      "bone": "proximal_phalanx_4_r",
+      "cm2": 0.77,
+      "triangles": 172,
+      "faces": 86,
+      "border_edges": 38,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.02,
+      "median_mm": 0.07,
+      "p90_mm": 0.13,
+      "max_mm": 0.25,
+      "held_by_bone": 0.786,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "proximal_phalanx_5_r",
+      "cm2": 0.77,
+      "triangles": 198,
+      "faces": 99,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.38,
+      "max_mm": 0.4,
+      "held_by_bone": 0.41,
+      "held_by_cover": 0.007,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.0
+     },
+     {
+      "bone": "sesamoids_foot_r",
+      "cm2": 1.29,
+      "triangles": 328,
+      "faces": 164,
+      "border_edges": 70,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.48,
+      "max_mm": 0.53,
+      "held_by_bone": 0.459,
+      "held_by_cover": 0.006,
+      "cover_on_bone": 0.006,
+      "shows_through_cover": 0.004,
+      "folds_mm": 20.8
+     }
+    ],
+    "cart.interphalangeal_foot_r": [
+     {
+      "bone": "proximal_phalanx_1_r",
+      "cm2": 1.79,
+      "triangles": 404,
+      "faces": 202,
+      "border_edges": 60,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.02,
+      "median_mm": 0.1,
+      "p90_mm": 0.37,
+      "max_mm": 0.47,
+      "held_by_bone": 0.462,
+      "held_by_cover": 0.119,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.0
+     },
+     {
+      "bone": "proximal_phalanx_2_r",
+      "cm2": 0.68,
+      "triangles": 296,
+      "faces": 148,
+      "border_edges": 48,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.01,
+      "median_mm": 0.12,
+      "p90_mm": 0.28,
+      "max_mm": 0.5,
+      "held_by_bone": 0.351,
+      "held_by_cover": 0.247,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.5
+     },
+     {
+      "bone": "proximal_phalanx_3_r",
+      "cm2": 0.58,
+      "triangles": 232,
+      "faces": 116,
+      "border_edges": 42,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.02,
+      "median_mm": 0.09,
+      "p90_mm": 0.24,
+      "max_mm": 0.27,
+      "held_by_bone": 0.651,
+      "held_by_cover": 0.178,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.4
+     },
+     {
+      "bone": "proximal_phalanx_4_r",
+      "cm2": 0.65,
+      "triangles": 306,
+      "faces": 153,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.04,
+      "median_mm": 0.11,
+      "p90_mm": 0.3,
+      "max_mm": 0.45,
+      "held_by_bone": 0.484,
+      "held_by_cover": 0.29,
+      "cover_on_bone": 0.015,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.7
+     },
+     {
+      "bone": "proximal_phalanx_5_r",
+      "cm2": 0.46,
+      "triangles": 186,
+      "faces": 93,
+      "border_edges": 33,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.28,
+      "max_mm": 0.33,
+      "held_by_bone": 0.472,
+      "held_by_cover": 0.235,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.1
+     },
+     {
+      "bone": "middle_phalanx_2_r",
+      "cm2": 1.16,
+      "triangles": 384,
+      "faces": 192,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.28,
+      "max_mm": 0.45,
+      "held_by_bone": 0.375,
+      "held_by_cover": 0.241,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.1
+     },
+     {
+      "bone": "middle_phalanx_3_r",
+      "cm2": 0.89,
+      "triangles": 282,
+      "faces": 141,
+      "border_edges": 57,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.19,
+      "max_mm": 0.27,
+      "held_by_bone": 0.689,
+      "held_by_cover": 0.202,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.2
+     },
+     {
+      "bone": "middle_phalanx_4_r",
+      "cm2": 0.88,
+      "triangles": 384,
+      "faces": 192,
+      "border_edges": 66,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.24,
+      "max_mm": 0.39,
+      "held_by_bone": 0.75,
+      "held_by_cover": 0.139,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.5
+     },
+     {
+      "bone": "middle_phalanx_5_r",
+      "cm2": 0.68,
+      "triangles": 210,
+      "faces": 105,
+      "border_edges": 49,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.22,
+      "max_mm": 0.39,
+      "held_by_bone": 0.393,
+      "held_by_cover": 0.292,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "distal_phalanx_1_r",
+      "cm2": 1.4,
+      "triangles": 344,
+      "faces": 172,
+      "border_edges": 54,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.38,
+      "max_mm": 0.44,
+      "held_by_bone": 0.499,
+      "held_by_cover": 0.079,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.7
+     },
+     {
+      "bone": "distal_phalanx_2_r",
+      "cm2": 0.46,
+      "triangles": 162,
+      "faces": 81,
+      "border_edges": 31,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.15,
+      "max_mm": 0.18,
+      "held_by_bone": 0.666,
+      "held_by_cover": 0.099,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.9
+     },
+     {
+      "bone": "distal_phalanx_3_r",
+      "cm2": 0.33,
+      "triangles": 148,
+      "faces": 74,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.12,
+      "max_mm": 0.18,
+      "held_by_bone": 0.89,
+      "held_by_cover": 0.046,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.7
+     },
+     {
+      "bone": "distal_phalanx_4_r",
+      "cm2": 0.37,
+      "triangles": 120,
+      "faces": 60,
+      "border_edges": 20,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.36,
+      "max_mm": 0.39,
+      "held_by_bone": 0.89,
+      "held_by_cover": 0.089,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.4
+     },
+     {
+      "bone": "distal_phalanx_5_r",
+      "cm2": 0.16,
+      "triangles": 56,
+      "faces": 28,
+      "border_edges": 16,
+      "asked_mm": 1.0,
+      "mean_mm": 0.05,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.21,
+      "max_mm": 0.21,
+      "held_by_bone": 0.63,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.9
+     }
+    ]
+   },
+   "bones": {
+    "sesamoids_foot_r": {
+     "points": 119,
+     "triangles": 164,
+     "passes": 1,
+     "lowered": 23,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_5_r": {
+     "points": 23,
+     "triangles": 28,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_4_r": {
+     "points": 41,
+     "triangles": 60,
+     "passes": 1,
+     "lowered": 29,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_3_r": {
+     "points": 53,
+     "triangles": 74,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_2_r": {
+     "points": 57,
+     "triangles": 81,
+     "passes": 0,
+     "lowered": 22,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_1_r": {
+     "points": 114,
+     "triangles": 172,
+     "passes": 2,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_5_r": {
+     "points": 79,
+     "triangles": 105,
+     "passes": 0,
+     "lowered": 14,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_4_r": {
+     "points": 131,
+     "triangles": 192,
+     "passes": 0,
+     "lowered": 42,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_3_r": {
+     "points": 101,
+     "triangles": 141,
+     "passes": 0,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_2_r": {
+     "points": 127,
+     "triangles": 192,
+     "passes": 1,
+     "lowered": 76,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_5_r": {
+     "points": 135,
+     "triangles": 192,
+     "passes": 1,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_4_r": {
+     "points": 159,
+     "triangles": 239,
+     "passes": 1,
+     "lowered": 41,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_3_r": {
+     "points": 149,
+     "triangles": 209,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_2_r": {
+     "points": 177,
+     "triangles": 260,
+     "passes": 1,
+     "lowered": 29,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_1_r": {
+     "points": 249,
+     "triangles": 371,
+     "passes": 2,
+     "lowered": 24,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_5_r": {
+     "points": 365,
+     "triangles": 560,
+     "passes": 1,
+     "lowered": 80,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_4_r": {
+     "points": 468,
+     "triangles": 747,
+     "passes": 2,
+     "lowered": 107,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_3_r": {
+     "points": 306,
+     "triangles": 466,
+     "passes": 1,
+     "lowered": 177,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_2_r": {
+     "points": 444,
+     "triangles": 714,
+     "passes": 2,
+     "lowered": 132,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_1_r": {
+     "points": 543,
+     "triangles": 913,
+     "passes": 2,
+     "lowered": 282,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "lateral_cuneiform_r": {
+     "points": 504,
+     "triangles": 784,
+     "passes": 1,
+     "lowered": 16,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "intermediate_cuneiform_r": {
+     "points": 484,
+     "triangles": 731,
+     "passes": 1,
+     "lowered": 13,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "medial_cuneiform_r": {
+     "points": 530,
+     "triangles": 829,
+     "passes": 2,
+     "lowered": 34,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "cuboid_r": {
+     "points": 519,
+     "triangles": 803,
+     "passes": 1,
+     "lowered": 237,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "navicular_r": {
+     "points": 577,
+     "triangles": 941,
+     "passes": 1,
+     "lowered": 18,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "calcaneus_r": {
+     "points": 584,
+     "triangles": 902,
+     "passes": 4,
+     "lowered": 67,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "talus_r": {
+     "points": 1174,
+     "triangles": 1934,
+     "passes": 2,
+     "lowered": 132,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "fibula_r": {
+     "points": 307,
+     "triangles": 474,
+     "passes": 2,
+     "lowered": 34,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "tibia_r": {
+     "points": 1173,
+     "triangles": 1853,
+     "passes": 1,
+     "lowered": 145,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "patella_r": {
+     "points": 328,
+     "triangles": 516,
+     "passes": 0,
+     "lowered": 14,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "femur_r": {
+     "points": 1866,
+     "triangles": 3146,
+     "passes": 2,
+     "lowered": 209,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hip_bone_r": {
+     "points": 783,
+     "triangles": 1284,
+     "passes": 1,
+     "lowered": 24,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 41038
+  },
+  "medium": {
+   "pieces": {
+    "cart.acetabulum_r": [
+     [
+      "hip_bone_r",
+      667
+     ]
+    ],
+    "cart.femoral_head_r": [
+     [
+      "femur_r",
+      666
+     ]
+    ],
+    "cart.femoral_condyles_r": [
+     [
+      "femur_r",
+      1111
+     ]
+    ],
+    "cart.tibial_plateau_r": [
+     [
+      "tibia_r",
+      597
+     ]
+    ],
+    "cart.patella_r": [
+     [
+      "patella_r",
+      310
+     ]
+    ],
+    "cart.fibular_facet_of_tibia_r": [
+     [
+      "tibia_r",
+      251
+     ]
+    ],
+    "cart.head_of_fibula_r": [
+     [
+      "fibula_r",
+      156
+     ]
+    ],
+    "cart.distal_tibia_r": [
+     [
+      "tibia_r",
+      291
+     ]
+    ],
+    "cart.lateral_malleolus_r": [
+     [
+      "fibula_r",
+      130
+     ]
+    ],
+    "cart.trochlea_of_talus_r": [
+     [
+      "talus_r",
+      519
+     ]
+    ],
+    "cart.subtalar_r": [
+     [
+      "talus_r",
+      254
+     ],
+     [
+      "calcaneus_r",
+      255
+     ]
+    ],
+    "cart.talocalcaneonavicular_r": [
+     [
+      "talus_r",
+      406
+     ],
+     [
+      "navicular_r",
+      219
+     ],
+     [
+      "calcaneus_r",
+      111
+     ]
+    ],
+    "cart.calcaneocuboid_r": [
+     [
+      "calcaneus_r",
+      166
+     ],
+     [
+      "cuboid_r",
+      128
+     ]
+    ],
+    "cart.cuneonavicular_r": [
+     [
+      "navicular_r",
+      302
+     ],
+     [
+      "medial_cuneiform_r",
+      145
+     ],
+     [
+      "intermediate_cuneiform_r",
+      121
+     ],
+     [
+      "lateral_cuneiform_r",
+      88
+     ]
+    ],
+    "cart.intercuneiform_r": [
+     [
+      "medial_cuneiform_r",
+      169
+     ],
+     [
+      "intermediate_cuneiform_r",
+      257
+     ],
+     [
+      "lateral_cuneiform_r",
+      53
+     ]
+    ],
+    "cart.cuneocuboid_r": [
+     [
+      "lateral_cuneiform_r",
+      159
+     ],
+     [
+      "cuboid_r",
+      156
+     ]
+    ],
+    "cart.tarsometatarsal_r": [
+     [
+      "medial_cuneiform_r",
+      186
+     ],
+     [
+      "intermediate_cuneiform_r",
+      75
+     ],
+     [
+      "lateral_cuneiform_r",
+      210
+     ],
+     [
+      "cuboid_r",
+      159
+     ],
+     [
+      "metatarsal_1_r",
+      178
+     ],
+     [
+      "metatarsal_2_r",
+      250
+     ],
+     [
+      "metatarsal_3_r",
+      94
+     ],
+     [
+      "metatarsal_4_r",
+      196
+     ],
+     [
+      "metatarsal_5_r",
+      143
+     ]
+    ],
+    "cart.intermetatarsal_r": [
+     [
+      "metatarsal_2_r",
+      78
+     ],
+     [
+      "metatarsal_3_r",
+      104
+     ],
+     [
+      "metatarsal_4_r",
+      271
+     ],
+     [
+      "metatarsal_5_r",
+      86
+     ]
+    ],
+    "cart.metatarsophalangeal_r": [
+     [
+      "metatarsal_1_r",
+      287
+     ],
+     [
+      "metatarsal_2_r",
+      151
+     ],
+     [
+      "metatarsal_3_r",
+      172
+     ],
+     [
+      "metatarsal_4_r",
+      149
+     ],
+     [
+      "metatarsal_5_r",
+      151
+     ],
+     [
+      "proximal_phalanx_1_r",
+      106
+     ],
+     [
+      "proximal_phalanx_2_r",
+      60
+     ],
+     [
+      "proximal_phalanx_3_r",
+      51
+     ],
+     [
+      "proximal_phalanx_4_r",
+      50
+     ],
+     [
+      "proximal_phalanx_5_r",
+      65
+     ],
+     [
+      "sesamoids_foot_r",
+      78
+     ]
+    ],
+    "cart.interphalangeal_foot_r": [
+     [
+      "proximal_phalanx_1_r",
+      117
+     ],
+     [
+      "proximal_phalanx_2_r",
+      82
+     ],
+     [
+      "proximal_phalanx_3_r",
+      67
+     ],
+     [
+      "proximal_phalanx_4_r",
+      76
+     ],
+     [
+      "proximal_phalanx_5_r",
+      56
+     ],
+     [
+      "middle_phalanx_2_r",
+      137
+     ],
+     [
+      "middle_phalanx_3_r",
+      101
+     ],
+     [
+      "middle_phalanx_4_r",
+      121
+     ],
+     [
+      "middle_phalanx_5_r",
+      94
+     ],
+     [
+      "distal_phalanx_1_r",
+      116
+     ],
+     [
+      "distal_phalanx_2_r",
+      48
+     ],
+     [
+      "distal_phalanx_3_r",
+      51
+     ],
+     [
+      "distal_phalanx_4_r",
+      46
+     ],
+     [
+      "distal_phalanx_5_r",
+      19
+     ]
+    ]
+   },
+   "stats": {
+    "cart.acetabulum_r": [
+     {
+      "bone": "hip_bone_r",
+      "cm2": 31.24,
+      "triangles": 1330,
+      "faces": 665,
+      "border_edges": 179,
+      "asked_mm": 1.4,
+      "mean_mm": 0.66,
+      "p10_mm": 0.11,
+      "median_mm": 0.64,
+      "p90_mm": 1.22,
+      "max_mm": 1.38,
+      "held_by_bone": 0.692,
+      "held_by_cover": 0.012,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 31.2
+     }
+    ],
+    "cart.femoral_head_r": [
+     {
+      "bone": "femur_r",
+      "cm2": 43.04,
+      "triangles": 1332,
+      "faces": 666,
+      "border_edges": 132,
+      "asked_mm": 1.4,
+      "mean_mm": 0.86,
+      "p10_mm": 0.12,
+      "median_mm": 1.01,
+      "p90_mm": 1.38,
+      "max_mm": 1.4,
+      "held_by_bone": 0.481,
+      "held_by_cover": 0.042,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.9
+     }
+    ],
+    "cart.femoral_condyles_r": [
+     {
+      "bone": "femur_r",
+      "cm2": 58.93,
+      "triangles": 2218,
+      "faces": 1109,
+      "border_edges": 275,
+      "asked_mm": 2.1,
+      "mean_mm": 1.46,
+      "p10_mm": 0.22,
+      "median_mm": 1.68,
+      "p90_mm": 2.08,
+      "max_mm": 2.1,
+      "held_by_bone": 0.14,
+      "held_by_cover": 0.326,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.002,
+      "folds_mm": 132.1
+     }
+    ],
+    "cart.tibial_plateau_r": [
+     {
+      "bone": "tibia_r",
+      "cm2": 22.37,
+      "triangles": 1186,
+      "faces": 593,
+      "border_edges": 177,
+      "asked_mm": 2.2,
+      "mean_mm": 1.35,
+      "p10_mm": 0.09,
+      "median_mm": 1.67,
+      "p90_mm": 2.18,
+      "max_mm": 2.2,
+      "held_by_bone": 0.082,
+      "held_by_cover": 0.203,
+      "cover_on_bone": 0.005,
+      "shows_through_cover": 0.001,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.patella_r": [
+     {
+      "bone": "patella_r",
+      "cm2": 12.15,
+      "triangles": 616,
+      "faces": 308,
+      "border_edges": 92,
+      "asked_mm": 3.0,
+      "mean_mm": 1.44,
+      "p10_mm": 0.11,
+      "median_mm": 1.5,
+      "p90_mm": 2.7,
+      "max_mm": 2.85,
+      "held_by_bone": 0.441,
+      "held_by_cover": 0.121,
+      "cover_on_bone": 0.005,
+      "shows_through_cover": 0.003,
+      "folds_mm": 37.8
+     }
+    ],
+    "cart.fibular_facet_of_tibia_r": [
+     {
+      "bone": "tibia_r",
+      "cm2": 3.69,
+      "triangles": 498,
+      "faces": 249,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.05,
+      "median_mm": 0.13,
+      "p90_mm": 0.58,
+      "max_mm": 0.98,
+      "held_by_bone": 0.419,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 127.9
+     }
+    ],
+    "cart.head_of_fibula_r": [
+     {
+      "bone": "fibula_r",
+      "cm2": 3.17,
+      "triangles": 308,
+      "faces": 154,
+      "border_edges": 44,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.54,
+      "max_mm": 0.75,
+      "held_by_bone": 0.437,
+      "held_by_cover": 0.013,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.001,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.distal_tibia_r": [
+     {
+      "bone": "tibia_r",
+      "cm2": 10.49,
+      "triangles": 578,
+      "faces": 266,
+      "border_edges": 96,
+      "asked_mm": 1.1,
+      "mean_mm": 0.71,
+      "p10_mm": 0.2,
+      "median_mm": 0.82,
+      "p90_mm": 1.08,
+      "max_mm": 1.1,
+      "held_by_bone": 0.396,
+      "held_by_cover": 0.017,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 29.6
+     }
+    ],
+    "cart.lateral_malleolus_r": [
+     {
+      "bone": "fibula_r",
+      "cm2": 2.55,
+      "triangles": 256,
+      "faces": 116,
+      "border_edges": 46,
+      "asked_mm": 1.1,
+      "mean_mm": 0.22,
+      "p10_mm": 0.03,
+      "median_mm": 0.17,
+      "p90_mm": 0.69,
+      "max_mm": 0.98,
+      "held_by_bone": 0.649,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.trochlea_of_talus_r": [
+     {
+      "bone": "talus_r",
+      "cm2": 20.61,
+      "triangles": 1034,
+      "faces": 517,
+      "border_edges": 113,
+      "asked_mm": 1.1,
+      "mean_mm": 0.65,
+      "p10_mm": 0.11,
+      "median_mm": 0.77,
+      "p90_mm": 1.07,
+      "max_mm": 1.09,
+      "held_by_bone": 0.326,
+      "held_by_cover": 0.003,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 26.3
+     }
+    ],
+    "cart.subtalar_r": [
+     {
+      "bone": "talus_r",
+      "cm2": 6.16,
+      "triangles": 504,
+      "faces": 252,
+      "border_edges": 66,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.02,
+      "median_mm": 0.14,
+      "p90_mm": 0.39,
+      "max_mm": 0.52,
+      "held_by_bone": 0.768,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.9
+     },
+     {
+      "bone": "calcaneus_r",
+      "cm2": 6.45,
+      "triangles": 506,
+      "faces": 253,
+      "border_edges": 67,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.05,
+      "median_mm": 0.15,
+      "p90_mm": 0.37,
+      "max_mm": 0.54,
+      "held_by_bone": 0.732,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.9
+     }
+    ],
+    "cart.talocalcaneonavicular_r": [
+     {
+      "bone": "talus_r",
+      "cm2": 12.11,
+      "triangles": 808,
+      "faces": 398,
+      "border_edges": 94,
+      "asked_mm": 1.0,
+      "mean_mm": 0.4,
+      "p10_mm": 0.05,
+      "median_mm": 0.3,
+      "p90_mm": 0.82,
+      "max_mm": 0.91,
+      "held_by_bone": 0.476,
+      "held_by_cover": 0.053,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 70.0
+     },
+     {
+      "bone": "navicular_r",
+      "cm2": 5.58,
+      "triangles": 434,
+      "faces": 217,
+      "border_edges": 59,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.61,
+      "max_mm": 0.91,
+      "held_by_bone": 0.868,
+      "held_by_cover": 0.009,
+      "cover_on_bone": 0.009,
+      "shows_through_cover": 0.009,
+      "folds_mm": 51.8
+     },
+     {
+      "bone": "calcaneus_r",
+      "cm2": 1.55,
+      "triangles": 218,
+      "faces": 109,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.41,
+      "max_mm": 0.45,
+      "held_by_bone": 0.586,
+      "held_by_cover": 0.034,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.0
+     }
+    ],
+    "cart.calcaneocuboid_r": [
+     {
+      "bone": "calcaneus_r",
+      "cm2": 4.32,
+      "triangles": 328,
+      "faces": 164,
+      "border_edges": 50,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.05,
+      "median_mm": 0.13,
+      "p90_mm": 0.48,
+      "max_mm": 0.82,
+      "held_by_bone": 0.844,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.8
+     },
+     {
+      "bone": "cuboid_r",
+      "cm2": 3.6,
+      "triangles": 252,
+      "faces": 126,
+      "border_edges": 48,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.03,
+      "median_mm": 0.11,
+      "p90_mm": 0.37,
+      "max_mm": 0.4,
+      "held_by_bone": 0.846,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.cuneonavicular_r": [
+     {
+      "bone": "navicular_r",
+      "cm2": 6.04,
+      "triangles": 600,
+      "faces": 300,
+      "border_edges": 80,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.04,
+      "median_mm": 0.24,
+      "p90_mm": 0.46,
+      "max_mm": 0.62,
+      "held_by_bone": 0.93,
+      "held_by_cover": 0.005,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.8
+     },
+     {
+      "bone": "medial_cuneiform_r",
+      "cm2": 2.36,
+      "triangles": 286,
+      "faces": 127,
+      "border_edges": 51,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.04,
+      "median_mm": 0.28,
+      "p90_mm": 0.5,
+      "max_mm": 0.74,
+      "held_by_bone": 0.946,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.1
+     },
+     {
+      "bone": "intermediate_cuneiform_r",
+      "cm2": 2.02,
+      "triangles": 238,
+      "faces": 97,
+      "border_edges": 51,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.04,
+      "median_mm": 0.12,
+      "p90_mm": 0.4,
+      "max_mm": 0.77,
+      "held_by_bone": 0.998,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.0
+     },
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 1.23,
+      "triangles": 172,
+      "faces": 77,
+      "border_edges": 31,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.61,
+      "max_mm": 0.73,
+      "held_by_bone": 0.999,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.intercuneiform_r": [
+     {
+      "bone": "medial_cuneiform_r",
+      "cm2": 2.02,
+      "triangles": 334,
+      "faces": 151,
+      "border_edges": 59,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.66,
+      "max_mm": 0.74,
+      "held_by_bone": 0.68,
+      "held_by_cover": 0.018,
+      "cover_on_bone": 0.012,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.8
+     },
+     {
+      "bone": "intermediate_cuneiform_r",
+      "cm2": 2.04,
+      "triangles": 506,
+      "faces": 212,
+      "border_edges": 106,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.26,
+      "p90_mm": 0.52,
+      "max_mm": 0.77,
+      "held_by_bone": 0.947,
+      "held_by_cover": 0.007,
+      "cover_on_bone": 0.007,
+      "shows_through_cover": 0.0,
+      "folds_mm": 23.7
+     },
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 0.48,
+      "triangles": 102,
+      "faces": 42,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.36,
+      "p10_mm": 0.0,
+      "median_mm": 0.47,
+      "p90_mm": 0.64,
+      "max_mm": 0.73,
+      "held_by_bone": 0.963,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.cuneocuboid_r": [
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 2.21,
+      "triangles": 314,
+      "faces": 151,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.02,
+      "median_mm": 0.12,
+      "p90_mm": 0.54,
+      "max_mm": 0.63,
+      "held_by_bone": 0.997,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.5
+     },
+     {
+      "bone": "cuboid_r",
+      "cm2": 2.53,
+      "triangles": 308,
+      "faces": 154,
+      "border_edges": 56,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.51,
+      "max_mm": 0.61,
+      "held_by_bone": 0.882,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.029,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.tarsometatarsal_r": [
+     {
+      "bone": "medial_cuneiform_r",
+      "cm2": 3.82,
+      "triangles": 364,
+      "faces": 182,
+      "border_edges": 72,
+      "asked_mm": 1.0,
+      "mean_mm": 0.37,
+      "p10_mm": 0.0,
+      "median_mm": 0.26,
+      "p90_mm": 0.75,
+      "max_mm": 0.9,
+      "held_by_bone": 0.272,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 20.0
+     },
+     {
+      "bone": "intermediate_cuneiform_r",
+      "cm2": 1.03,
+      "triangles": 146,
+      "faces": 67,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.36,
+      "max_mm": 0.46,
+      "held_by_bone": 1.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.0
+     },
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 2.5,
+      "triangles": 416,
+      "faces": 202,
+      "border_edges": 60,
+      "asked_mm": 1.0,
+      "mean_mm": 0.31,
+      "p10_mm": 0.04,
+      "median_mm": 0.34,
+      "p90_mm": 0.6,
+      "max_mm": 0.65,
+      "held_by_bone": 0.83,
+      "held_by_cover": 0.019,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.1
+     },
+     {
+      "bone": "cuboid_r",
+      "cm2": 3.18,
+      "triangles": 314,
+      "faces": 157,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.02,
+      "median_mm": 0.06,
+      "p90_mm": 0.16,
+      "max_mm": 0.29,
+      "held_by_bone": 0.718,
+      "held_by_cover": 0.002,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.4
+     },
+     {
+      "bone": "metatarsal_1_r",
+      "cm2": 3.49,
+      "triangles": 352,
+      "faces": 176,
+      "border_edges": 60,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.01,
+      "median_mm": 0.28,
+      "p90_mm": 0.75,
+      "max_mm": 0.84,
+      "held_by_bone": 0.257,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.6
+     },
+     {
+      "bone": "metatarsal_2_r",
+      "cm2": 2.89,
+      "triangles": 496,
+      "faces": 232,
+      "border_edges": 64,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.03,
+      "median_mm": 0.18,
+      "p90_mm": 0.53,
+      "max_mm": 0.75,
+      "held_by_bone": 0.776,
+      "held_by_cover": 0.01,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 54.2
+     },
+     {
+      "bone": "metatarsal_3_r",
+      "cm2": 1.43,
+      "triangles": 184,
+      "faces": 80,
+      "border_edges": 40,
+      "asked_mm": 1.0,
+      "mean_mm": 0.29,
+      "p10_mm": 0.0,
+      "median_mm": 0.32,
+      "p90_mm": 0.59,
+      "max_mm": 0.59,
+      "held_by_bone": 0.824,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.5
+     },
+     {
+      "bone": "metatarsal_4_r",
+      "cm2": 1.99,
+      "triangles": 388,
+      "faces": 172,
+      "border_edges": 56,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.01,
+      "median_mm": 0.05,
+      "p90_mm": 0.33,
+      "max_mm": 0.57,
+      "held_by_bone": 0.825,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.8
+     },
+     {
+      "bone": "metatarsal_5_r",
+      "cm2": 1.93,
+      "triangles": 282,
+      "faces": 127,
+      "border_edges": 55,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.03,
+      "median_mm": 0.08,
+      "p90_mm": 0.23,
+      "max_mm": 0.37,
+      "held_by_bone": 0.809,
+      "held_by_cover": 0.011,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.5
+     }
+    ],
+    "cart.intermetatarsal_r": [
+     {
+      "bone": "metatarsal_2_r",
+      "cm2": 0.6,
+      "triangles": 152,
+      "faces": 60,
+      "border_edges": 38,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.26,
+      "max_mm": 0.32,
+      "held_by_bone": 0.849,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.4
+     },
+     {
+      "bone": "metatarsal_3_r",
+      "cm2": 0.73,
+      "triangles": 200,
+      "faces": 88,
+      "border_edges": 46,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.26,
+      "max_mm": 0.59,
+      "held_by_bone": 0.722,
+      "held_by_cover": 0.059,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.2
+     },
+     {
+      "bone": "metatarsal_4_r",
+      "cm2": 1.58,
+      "triangles": 534,
+      "faces": 225,
+      "border_edges": 93,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.01,
+      "median_mm": 0.08,
+      "p90_mm": 0.23,
+      "max_mm": 0.44,
+      "held_by_bone": 0.717,
+      "held_by_cover": 0.041,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.0,
+      "folds_mm": 23.1
+     },
+     {
+      "bone": "metatarsal_5_r",
+      "cm2": 0.68,
+      "triangles": 168,
+      "faces": 70,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.16,
+      "max_mm": 0.29,
+      "held_by_bone": 0.768,
+      "held_by_cover": 0.079,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.0
+     }
+    ],
+    "cart.metatarsophalangeal_r": [
+     {
+      "bone": "metatarsal_1_r",
+      "cm2": 6.2,
+      "triangles": 570,
+      "faces": 285,
+      "border_edges": 59,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.05,
+      "median_mm": 0.17,
+      "p90_mm": 0.64,
+      "max_mm": 0.89,
+      "held_by_bone": 0.432,
+      "held_by_cover": 0.285,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.001,
+      "folds_mm": 19.2
+     },
+     {
+      "bone": "metatarsal_2_r",
+      "cm2": 2.91,
+      "triangles": 298,
+      "faces": 149,
+      "border_edges": 47,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.02,
+      "median_mm": 0.14,
+      "p90_mm": 0.46,
+      "max_mm": 0.61,
+      "held_by_bone": 0.207,
+      "held_by_cover": 0.535,
+      "cover_on_bone": 0.016,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.5
+     },
+     {
+      "bone": "metatarsal_3_r",
+      "cm2": 2.47,
+      "triangles": 340,
+      "faces": 170,
+      "border_edges": 46,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.79,
+      "max_mm": 0.91,
+      "held_by_bone": 0.215,
+      "held_by_cover": 0.231,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.001,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "metatarsal_4_r",
+      "cm2": 2.42,
+      "triangles": 294,
+      "faces": 147,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.05,
+      "median_mm": 0.31,
+      "p90_mm": 0.8,
+      "max_mm": 0.92,
+      "held_by_bone": 0.255,
+      "held_by_cover": 0.253,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.8
+     },
+     {
+      "bone": "metatarsal_5_r",
+      "cm2": 1.96,
+      "triangles": 298,
+      "faces": 149,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.52,
+      "max_mm": 0.72,
+      "held_by_bone": 0.165,
+      "held_by_cover": 0.332,
+      "cover_on_bone": 0.042,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "proximal_phalanx_1_r",
+      "cm2": 2.32,
+      "triangles": 208,
+      "faces": 104,
+      "border_edges": 38,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.02,
+      "median_mm": 0.15,
+      "p90_mm": 0.5,
+      "max_mm": 0.55,
+      "held_by_bone": 0.879,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.8
+     },
+     {
+      "bone": "proximal_phalanx_2_r",
+      "cm2": 0.88,
+      "triangles": 116,
+      "faces": 58,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.29,
+      "max_mm": 0.29,
+      "held_by_bone": 0.798,
+      "held_by_cover": 0.042,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.7
+     },
+     {
+      "bone": "proximal_phalanx_3_r",
+      "cm2": 0.81,
+      "triangles": 98,
+      "faces": 49,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.05,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.15,
+      "max_mm": 0.28,
+      "held_by_bone": 0.854,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.3
+     },
+     {
+      "bone": "proximal_phalanx_4_r",
+      "cm2": 0.77,
+      "triangles": 96,
+      "faces": 48,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.15,
+      "max_mm": 0.2,
+      "held_by_bone": 0.939,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.2
+     },
+     {
+      "bone": "proximal_phalanx_5_r",
+      "cm2": 0.77,
+      "triangles": 126,
+      "faces": 63,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.19,
+      "max_mm": 0.47,
+      "held_by_bone": 0.555,
+      "held_by_cover": 0.013,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.2
+     },
+     {
+      "bone": "sesamoids_foot_r",
+      "cm2": 1.27,
+      "triangles": 148,
+      "faces": 74,
+      "border_edges": 36,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.14,
+      "max_mm": 0.25,
+      "held_by_bone": 0.479,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.001,
+      "folds_mm": 20.5
+     }
+    ],
+    "cart.interphalangeal_foot_r": [
+     {
+      "bone": "proximal_phalanx_1_r",
+      "cm2": 1.78,
+      "triangles": 230,
+      "faces": 115,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.28,
+      "max_mm": 0.41,
+      "held_by_bone": 0.637,
+      "held_by_cover": 0.104,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.1
+     },
+     {
+      "bone": "proximal_phalanx_2_r",
+      "cm2": 0.67,
+      "triangles": 160,
+      "faces": 80,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.29,
+      "max_mm": 0.57,
+      "held_by_bone": 0.354,
+      "held_by_cover": 0.245,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.1
+     },
+     {
+      "bone": "proximal_phalanx_3_r",
+      "cm2": 0.58,
+      "triangles": 130,
+      "faces": 65,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.27,
+      "max_mm": 0.35,
+      "held_by_bone": 0.683,
+      "held_by_cover": 0.16,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.3
+     },
+     {
+      "bone": "proximal_phalanx_4_r",
+      "cm2": 0.64,
+      "triangles": 148,
+      "faces": 74,
+      "border_edges": 22,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.38,
+      "max_mm": 0.56,
+      "held_by_bone": 0.476,
+      "held_by_cover": 0.266,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "proximal_phalanx_5_r",
+      "cm2": 0.45,
+      "triangles": 108,
+      "faces": 54,
+      "border_edges": 22,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.28,
+      "max_mm": 0.3,
+      "held_by_bone": 0.436,
+      "held_by_cover": 0.286,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     },
+     {
+      "bone": "middle_phalanx_2_r",
+      "cm2": 1.16,
+      "triangles": 266,
+      "faces": 133,
+      "border_edges": 45,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.24,
+      "max_mm": 0.44,
+      "held_by_bone": 0.464,
+      "held_by_cover": 0.214,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.2
+     },
+     {
+      "bone": "middle_phalanx_3_r",
+      "cm2": 0.89,
+      "triangles": 194,
+      "faces": 97,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.19,
+      "max_mm": 0.26,
+      "held_by_bone": 0.62,
+      "held_by_cover": 0.283,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.1
+     },
+     {
+      "bone": "middle_phalanx_4_r",
+      "cm2": 0.87,
+      "triangles": 234,
+      "faces": 117,
+      "border_edges": 47,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.23,
+      "max_mm": 0.34,
+      "held_by_bone": 0.758,
+      "held_by_cover": 0.137,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.9
+     },
+     {
+      "bone": "middle_phalanx_5_r",
+      "cm2": 0.67,
+      "triangles": 180,
+      "faces": 90,
+      "border_edges": 44,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.23,
+      "max_mm": 0.32,
+      "held_by_bone": 0.456,
+      "held_by_cover": 0.195,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "distal_phalanx_1_r",
+      "cm2": 1.39,
+      "triangles": 228,
+      "faces": 114,
+      "border_edges": 38,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.29,
+      "max_mm": 0.32,
+      "held_by_bone": 0.527,
+      "held_by_cover": 0.073,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.9
+     },
+     {
+      "bone": "distal_phalanx_2_r",
+      "cm2": 0.45,
+      "triangles": 92,
+      "faces": 46,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.13,
+      "max_mm": 0.13,
+      "held_by_bone": 0.613,
+      "held_by_cover": 0.069,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.9
+     },
+     {
+      "bone": "distal_phalanx_3_r",
+      "cm2": 0.33,
+      "triangles": 98,
+      "faces": 49,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.11,
+      "max_mm": 0.17,
+      "held_by_bone": 0.881,
+      "held_by_cover": 0.037,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.9
+     },
+     {
+      "bone": "distal_phalanx_4_r",
+      "cm2": 0.37,
+      "triangles": 88,
+      "faces": 44,
+      "border_edges": 18,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.32,
+      "max_mm": 0.34,
+      "held_by_bone": 0.806,
+      "held_by_cover": 0.105,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.2
+     },
+     {
+      "bone": "distal_phalanx_5_r",
+      "cm2": 0.16,
+      "triangles": 34,
+      "faces": 17,
+      "border_edges": 11,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.21,
+      "max_mm": 0.21,
+      "held_by_bone": 0.625,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.5
+     }
+    ]
+   },
+   "bones": {
+    "sesamoids_foot_r": {
+     "points": 57,
+     "triangles": 74,
+     "passes": 2,
+     "lowered": 23,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_5_r": {
+     "points": 15,
+     "triangles": 17,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_4_r": {
+     "points": 32,
+     "triangles": 44,
+     "passes": 1,
+     "lowered": 16,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_3_r": {
+     "points": 36,
+     "triangles": 49,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_2_r": {
+     "points": 36,
+     "triangles": 46,
+     "passes": 0,
+     "lowered": 24,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_1_r": {
+     "points": 77,
+     "triangles": 114,
+     "passes": 2,
+     "lowered": 63,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_5_r": {
+     "points": 69,
+     "triangles": 90,
+     "passes": 0,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_4_r": {
+     "points": 84,
+     "triangles": 117,
+     "passes": 0,
+     "lowered": 31,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_3_r": {
+     "points": 72,
+     "triangles": 97,
+     "passes": 0,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_2_r": {
+     "points": 91,
+     "triangles": 133,
+     "passes": 1,
+     "lowered": 70,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_5_r": {
+     "points": 85,
+     "triangles": 117,
+     "passes": 1,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_4_r": {
+     "points": 86,
+     "triangles": 122,
+     "passes": 1,
+     "lowered": 80,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_3_r": {
+     "points": 83,
+     "triangles": 114,
+     "passes": 0,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_2_r": {
+     "points": 100,
+     "triangles": 138,
+     "passes": 1,
+     "lowered": 13,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_1_r": {
+     "points": 151,
+     "triangles": 219,
+     "passes": 1,
+     "lowered": 24,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_5_r": {
+     "points": 225,
+     "triangles": 346,
+     "passes": 2,
+     "lowered": 94,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_4_r": {
+     "points": 346,
+     "triangles": 544,
+     "passes": 1,
+     "lowered": 170,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_3_r": {
+     "points": 225,
+     "triangles": 338,
+     "passes": 1,
+     "lowered": 141,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_2_r": {
+     "points": 280,
+     "triangles": 441,
+     "passes": 1,
+     "lowered": 151,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_1_r": {
+     "points": 292,
+     "triangles": 461,
+     "passes": 1,
+     "lowered": 154,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "lateral_cuneiform_r": {
+     "points": 310,
+     "triangles": 472,
+     "passes": 1,
+     "lowered": 20,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "intermediate_cuneiform_r": {
+     "points": 255,
+     "triangles": 376,
+     "passes": 1,
+     "lowered": 11,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "medial_cuneiform_r": {
+     "points": 307,
+     "triangles": 460,
+     "passes": 1,
+     "lowered": 32,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "cuboid_r": {
+     "points": 299,
+     "triangles": 437,
+     "passes": 1,
+     "lowered": 47,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "navicular_r": {
+     "points": 330,
+     "triangles": 517,
+     "passes": 1,
+     "lowered": 28,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "calcaneus_r": {
+     "points": 346,
+     "triangles": 526,
+     "passes": 3,
+     "lowered": 47,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "talus_r": {
+     "points": 723,
+     "triangles": 1167,
+     "passes": 2,
+     "lowered": 105,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "fibula_r": {
+     "points": 182,
+     "triangles": 270,
+     "passes": 3,
+     "lowered": 39,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "tibia_r": {
+     "points": 725,
+     "triangles": 1108,
+     "passes": 3,
+     "lowered": 103,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "patella_r": {
+     "points": 201,
+     "triangles": 308,
+     "passes": 0,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "femur_r": {
+     "points": 1092,
+     "triangles": 1775,
+     "passes": 2,
+     "lowered": 170,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hip_bone_r": {
+     "points": 423,
+     "triangles": 665,
+     "passes": 1,
+     "lowered": 50,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 24044
+  },
+  "low": {
+   "pieces": {
+    "cart.acetabulum_r": [
+     [
+      "hip_bone_r",
+      114
+     ]
+    ],
+    "cart.femoral_head_r": [
+     [
+      "femur_r",
+      196
+     ]
+    ],
+    "cart.femoral_condyles_r": [
+     [
+      "femur_r",
+      294
+     ]
+    ],
+    "cart.tibial_plateau_r": [
+     [
+      "tibia_r",
+      97
+     ]
+    ],
+    "cart.patella_r": [
+     [
+      "patella_r",
+      56
+     ]
+    ],
+    "cart.fibular_facet_of_tibia_r": [
+     [
+      "tibia_r",
+      18
+     ]
+    ],
+    "cart.head_of_fibula_r": [
+     [
+      "fibula_r",
+      25
+     ]
+    ],
+    "cart.distal_tibia_r": [
+     [
+      "tibia_r",
+      41
+     ]
+    ],
+    "cart.lateral_malleolus_r": [
+     [
+      "fibula_r",
+      26
+     ]
+    ],
+    "cart.trochlea_of_talus_r": [
+     [
+      "talus_r",
+      139
+     ]
+    ],
+    "cart.subtalar_r": [
+     [
+      "talus_r",
+      49
+     ],
+     [
+      "calcaneus_r",
+      41
+     ]
+    ],
+    "cart.talocalcaneonavicular_r": [
+     [
+      "talus_r",
+      117
+     ],
+     [
+      "navicular_r",
+      57
+     ],
+     [
+      "calcaneus_r",
+      29
+     ]
+    ],
+    "cart.calcaneocuboid_r": [
+     [
+      "calcaneus_r",
+      38
+     ],
+     [
+      "cuboid_r",
+      42
+     ]
+    ],
+    "cart.cuneonavicular_r": [
+     [
+      "navicular_r",
+      47
+     ],
+     [
+      "medial_cuneiform_r",
+      35
+     ],
+     [
+      "intermediate_cuneiform_r",
+      27
+     ],
+     [
+      "lateral_cuneiform_r",
+      25
+     ]
+    ],
+    "cart.intercuneiform_r": [
+     [
+      "medial_cuneiform_r",
+      43
+     ],
+     [
+      "intermediate_cuneiform_r",
+      91
+     ]
+    ],
+    "cart.cuneocuboid_r": [
+     [
+      "lateral_cuneiform_r",
+      40
+     ],
+     [
+      "cuboid_r",
+      41
+     ]
+    ],
+    "cart.tarsometatarsal_r": [
+     [
+      "medial_cuneiform_r",
+      63
+     ],
+     [
+      "intermediate_cuneiform_r",
+      13
+     ],
+     [
+      "lateral_cuneiform_r",
+      45
+     ],
+     [
+      "cuboid_r",
+      35
+     ],
+     [
+      "metatarsal_1_r",
+      46
+     ],
+     [
+      "metatarsal_2_r",
+      73
+     ],
+     [
+      "metatarsal_3_r",
+      23
+     ],
+     [
+      "metatarsal_4_r",
+      71
+     ],
+     [
+      "metatarsal_5_r",
+      35
+     ]
+    ],
+    "cart.intermetatarsal_r": [
+     [
+      "metatarsal_3_r",
+      15
+     ],
+     [
+      "metatarsal_4_r",
+      25
+     ],
+     [
+      "metatarsal_5_r",
+      25
+     ]
+    ],
+    "cart.metatarsophalangeal_r": [
+     [
+      "metatarsal_1_r",
+      122
+     ],
+     [
+      "metatarsal_2_r",
+      40
+     ],
+     [
+      "metatarsal_3_r",
+      75
+     ],
+     [
+      "metatarsal_4_r",
+      59
+     ],
+     [
+      "metatarsal_5_r",
+      73
+     ],
+     [
+      "proximal_phalanx_1_r",
+      40
+     ],
+     [
+      "proximal_phalanx_2_r",
+      24
+     ],
+     [
+      "proximal_phalanx_3_r",
+      19
+     ],
+     [
+      "proximal_phalanx_4_r",
+      40
+     ],
+     [
+      "proximal_phalanx_5_r",
+      14
+     ],
+     [
+      "sesamoids_foot_r",
+      39
+     ]
+    ],
+    "cart.interphalangeal_foot_r": [
+     [
+      "proximal_phalanx_1_r",
+      48
+     ],
+     [
+      "proximal_phalanx_2_r",
+      38
+     ],
+     [
+      "proximal_phalanx_3_r",
+      29
+     ],
+     [
+      "proximal_phalanx_4_r",
+      34
+     ],
+     [
+      "proximal_phalanx_5_r",
+      36
+     ],
+     [
+      "middle_phalanx_2_r",
+      66
+     ],
+     [
+      "middle_phalanx_3_r",
+      48
+     ],
+     [
+      "middle_phalanx_4_r",
+      66
+     ],
+     [
+      "middle_phalanx_5_r",
+      51
+     ],
+     [
+      "distal_phalanx_1_r",
+      34
+     ],
+     [
+      "distal_phalanx_2_r",
+      23
+     ],
+     [
+      "distal_phalanx_3_r",
+      37
+     ],
+     [
+      "distal_phalanx_4_r",
+      24
+     ],
+     [
+      "distal_phalanx_5_r",
+      9
+     ]
+    ]
+   },
+   "stats": {
+    "cart.acetabulum_r": [
+     {
+      "bone": "hip_bone_r",
+      "cm2": 31.48,
+      "triangles": 224,
+      "faces": 106,
+      "border_edges": 40,
+      "asked_mm": 1.4,
+      "mean_mm": 0.38,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.77,
+      "max_mm": 0.98,
+      "held_by_bone": 0.487,
+      "held_by_cover": 0.053,
+      "cover_on_bone": 0.011,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.9
+     }
+    ],
+    "cart.femoral_head_r": [
+     {
+      "bone": "femur_r",
+      "cm2": 43.26,
+      "triangles": 392,
+      "faces": 192,
+      "border_edges": 28,
+      "asked_mm": 1.4,
+      "mean_mm": 0.76,
+      "p10_mm": 0.11,
+      "median_mm": 0.84,
+      "p90_mm": 1.3,
+      "max_mm": 1.4,
+      "held_by_bone": 0.466,
+      "held_by_cover": 0.071,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 23.5
+     }
+    ],
+    "cart.femoral_condyles_r": [
+     {
+      "bone": "femur_r",
+      "cm2": 58.54,
+      "triangles": 584,
+      "faces": 284,
+      "border_edges": 68,
+      "asked_mm": 2.1,
+      "mean_mm": 1.24,
+      "p10_mm": 0.08,
+      "median_mm": 1.4,
+      "p90_mm": 1.93,
+      "max_mm": 2.03,
+      "held_by_bone": 0.136,
+      "held_by_cover": 0.395,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.0,
+      "folds_mm": 109.6
+     }
+    ],
+    "cart.tibial_plateau_r": [
+     {
+      "bone": "tibia_r",
+      "cm2": 21.46,
+      "triangles": 186,
+      "faces": 91,
+      "border_edges": 43,
+      "asked_mm": 2.2,
+      "mean_mm": 0.74,
+      "p10_mm": 0.0,
+      "median_mm": 0.65,
+      "p90_mm": 1.4,
+      "max_mm": 1.98,
+      "held_by_bone": 0.074,
+      "held_by_cover": 0.323,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 43.9
+     }
+    ],
+    "cart.patella_r": [
+     {
+      "bone": "patella_r",
+      "cm2": 12.04,
+      "triangles": 108,
+      "faces": 53,
+      "border_edges": 25,
+      "asked_mm": 3.0,
+      "mean_mm": 0.79,
+      "p10_mm": 0.0,
+      "median_mm": 0.76,
+      "p90_mm": 1.68,
+      "max_mm": 1.99,
+      "held_by_bone": 0.292,
+      "held_by_cover": 0.203,
+      "cover_on_bone": 0.074,
+      "shows_through_cover": 0.0,
+      "folds_mm": 63.4
+     }
+    ],
+    "cart.fibular_facet_of_tibia_r": [
+     {
+      "bone": "tibia_r",
+      "cm2": 3.4,
+      "triangles": 32,
+      "faces": 14,
+      "border_edges": 12,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.12,
+      "max_mm": 0.14,
+      "held_by_bone": 0.348,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.head_of_fibula_r": [
+     {
+      "bone": "fibula_r",
+      "cm2": 3.05,
+      "triangles": 46,
+      "faces": 19,
+      "border_edges": 13,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.19,
+      "max_mm": 0.26,
+      "held_by_bone": 0.286,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.1
+     }
+    ],
+    "cart.distal_tibia_r": [
+     {
+      "bone": "tibia_r",
+      "cm2": 10.49,
+      "triangles": 78,
+      "faces": 33,
+      "border_edges": 21,
+      "asked_mm": 1.1,
+      "mean_mm": 0.47,
+      "p10_mm": 0.22,
+      "median_mm": 0.47,
+      "p90_mm": 0.72,
+      "max_mm": 0.75,
+      "held_by_bone": 0.37,
+      "held_by_cover": 0.03,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.3
+     }
+    ],
+    "cart.lateral_malleolus_r": [
+     {
+      "bone": "fibula_r",
+      "cm2": 2.56,
+      "triangles": 48,
+      "faces": 19,
+      "border_edges": 13,
+      "asked_mm": 1.1,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.31,
+      "max_mm": 0.33,
+      "held_by_bone": 0.785,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.trochlea_of_talus_r": [
+     {
+      "bone": "talus_r",
+      "cm2": 20.57,
+      "triangles": 274,
+      "faces": 134,
+      "border_edges": 34,
+      "asked_mm": 1.1,
+      "mean_mm": 0.38,
+      "p10_mm": 0.0,
+      "median_mm": 0.4,
+      "p90_mm": 0.71,
+      "max_mm": 0.82,
+      "held_by_bone": 0.286,
+      "held_by_cover": 0.013,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 27.2
+     }
+    ],
+    "cart.subtalar_r": [
+     {
+      "bone": "talus_r",
+      "cm2": 6.15,
+      "triangles": 94,
+      "faces": 44,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.15,
+      "max_mm": 0.2,
+      "held_by_bone": 0.698,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.7
+     },
+     {
+      "bone": "calcaneus_r",
+      "cm2": 6.27,
+      "triangles": 78,
+      "faces": 38,
+      "border_edges": 20,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.15,
+      "max_mm": 0.17,
+      "held_by_bone": 0.472,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.talocalcaneonavicular_r": [
+     {
+      "bone": "talus_r",
+      "cm2": 12.1,
+      "triangles": 230,
+      "faces": 111,
+      "border_edges": 39,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.05,
+      "median_mm": 0.19,
+      "p90_mm": 0.61,
+      "max_mm": 0.88,
+      "held_by_bone": 0.412,
+      "held_by_cover": 0.027,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 61.4
+     },
+     {
+      "bone": "navicular_r",
+      "cm2": 5.49,
+      "triangles": 110,
+      "faces": 55,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.59,
+      "max_mm": 0.96,
+      "held_by_bone": 0.811,
+      "held_by_cover": 0.01,
+      "cover_on_bone": 0.01,
+      "shows_through_cover": 0.0,
+      "folds_mm": 24.4
+     },
+     {
+      "bone": "calcaneus_r",
+      "cm2": 1.48,
+      "triangles": 54,
+      "faces": 27,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.29,
+      "max_mm": 0.3,
+      "held_by_bone": 0.524,
+      "held_by_cover": 0.056,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.calcaneocuboid_r": [
+     {
+      "bone": "calcaneus_r",
+      "cm2": 4.05,
+      "triangles": 72,
+      "faces": 35,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.31,
+      "max_mm": 0.32,
+      "held_by_bone": 0.77,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.2
+     },
+     {
+      "bone": "cuboid_r",
+      "cm2": 3.48,
+      "triangles": 80,
+      "faces": 40,
+      "border_edges": 20,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.16,
+      "max_mm": 0.26,
+      "held_by_bone": 0.806,
+      "held_by_cover": 0.035,
+      "cover_on_bone": 0.022,
+      "shows_through_cover": 0.022,
+      "folds_mm": 9.6
+     }
+    ],
+    "cart.cuneonavicular_r": [
+     {
+      "bone": "navicular_r",
+      "cm2": 5.78,
+      "triangles": 90,
+      "faces": 44,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.3,
+      "max_mm": 0.4,
+      "held_by_bone": 0.866,
+      "held_by_cover": 0.015,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 25.2
+     },
+     {
+      "bone": "medial_cuneiform_r",
+      "cm2": 2.37,
+      "triangles": 66,
+      "faces": 25,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.43,
+      "max_mm": 0.61,
+      "held_by_bone": 0.831,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.0
+     },
+     {
+      "bone": "intermediate_cuneiform_r",
+      "cm2": 1.86,
+      "triangles": 50,
+      "faces": 19,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.38,
+      "max_mm": 0.38,
+      "held_by_bone": 1.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.6
+     },
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 1.65,
+      "triangles": 46,
+      "faces": 22,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.39,
+      "max_mm": 0.39,
+      "held_by_bone": 0.999,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.intercuneiform_r": [
+     {
+      "bone": "medial_cuneiform_r",
+      "cm2": 2.16,
+      "triangles": 82,
+      "faces": 34,
+      "border_edges": 20,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.32,
+      "p90_mm": 0.61,
+      "max_mm": 0.73,
+      "held_by_bone": 0.729,
+      "held_by_cover": 0.017,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.1
+     },
+     {
+      "bone": "intermediate_cuneiform_r",
+      "cm2": 2.13,
+      "triangles": 174,
+      "faces": 71,
+      "border_edges": 49,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.38,
+      "max_mm": 0.52,
+      "held_by_bone": 0.929,
+      "held_by_cover": 0.003,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.4
+     }
+    ],
+    "cart.cuneocuboid_r": [
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 2.46,
+      "triangles": 76,
+      "faces": 35,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.34,
+      "max_mm": 0.5,
+      "held_by_bone": 0.968,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "cuboid_r",
+      "cm2": 2.43,
+      "triangles": 78,
+      "faces": 39,
+      "border_edges": 23,
+      "asked_mm": 1.0,
+      "mean_mm": 0.05,
+      "p10_mm": 0.0,
+      "median_mm": 0.01,
+      "p90_mm": 0.24,
+      "max_mm": 0.24,
+      "held_by_bone": 0.892,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.121,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.tarsometatarsal_r": [
+     {
+      "bone": "medial_cuneiform_r",
+      "cm2": 3.79,
+      "triangles": 118,
+      "faces": 57,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.36,
+      "max_mm": 0.48,
+      "held_by_bone": 0.302,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.5
+     },
+     {
+      "bone": "intermediate_cuneiform_r",
+      "cm2": 0.68,
+      "triangles": 22,
+      "faces": 10,
+      "border_edges": 8,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.33,
+      "max_mm": 0.33,
+      "held_by_bone": 1.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "lateral_cuneiform_r",
+      "cm2": 2.17,
+      "triangles": 86,
+      "faces": 41,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.24,
+      "p90_mm": 0.47,
+      "max_mm": 0.47,
+      "held_by_bone": 0.579,
+      "held_by_cover": 0.042,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.7
+     },
+     {
+      "bone": "cuboid_r",
+      "cm2": 3.21,
+      "triangles": 66,
+      "faces": 32,
+      "border_edges": 18,
+      "asked_mm": 1.0,
+      "mean_mm": 0.05,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.11,
+      "max_mm": 0.15,
+      "held_by_bone": 0.836,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "metatarsal_1_r",
+      "cm2": 3.53,
+      "triangles": 88,
+      "faces": 42,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.36,
+      "max_mm": 0.41,
+      "held_by_bone": 0.377,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.0
+     },
+     {
+      "bone": "metatarsal_2_r",
+      "cm2": 3.46,
+      "triangles": 142,
+      "faces": 70,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.48,
+      "max_mm": 0.53,
+      "held_by_bone": 0.652,
+      "held_by_cover": 0.003,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 57.0
+     },
+     {
+      "bone": "metatarsal_3_r",
+      "cm2": 1.63,
+      "triangles": 42,
+      "faces": 20,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.02,
+      "p90_mm": 0.29,
+      "max_mm": 0.29,
+      "held_by_bone": 1.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.9
+     },
+     {
+      "bone": "metatarsal_4_r",
+      "cm2": 2.45,
+      "triangles": 138,
+      "faces": 60,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.15,
+      "max_mm": 0.26,
+      "held_by_bone": 0.637,
+      "held_by_cover": 0.137,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 24.3
+     },
+     {
+      "bone": "metatarsal_5_r",
+      "cm2": 1.93,
+      "triangles": 66,
+      "faces": 28,
+      "border_edges": 22,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.16,
+      "max_mm": 0.17,
+      "held_by_bone": 0.843,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.2
+     }
+    ],
+    "cart.intermetatarsal_r": [
+     {
+      "bone": "metatarsal_3_r",
+      "cm2": 0.36,
+      "triangles": 26,
+      "faces": 13,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.03,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.07,
+      "max_mm": 0.07,
+      "held_by_bone": 0.319,
+      "held_by_cover": 0.141,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "metatarsal_4_r",
+      "cm2": 0.84,
+      "triangles": 46,
+      "faces": 19,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.05,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.1,
+      "max_mm": 0.13,
+      "held_by_bone": 0.895,
+      "held_by_cover": 0.006,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.8
+     },
+     {
+      "bone": "metatarsal_5_r",
+      "cm2": 0.66,
+      "triangles": 46,
+      "faces": 19,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.09,
+      "max_mm": 0.17,
+      "held_by_bone": 0.826,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.4
+     }
+    ],
+    "cart.metatarsophalangeal_r": [
+     {
+      "bone": "metatarsal_1_r",
+      "cm2": 6.24,
+      "triangles": 240,
+      "faces": 118,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.48,
+      "max_mm": 0.54,
+      "held_by_bone": 0.514,
+      "held_by_cover": 0.29,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 45.8
+     },
+     {
+      "bone": "metatarsal_2_r",
+      "cm2": 2.97,
+      "triangles": 76,
+      "faces": 38,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.46,
+      "max_mm": 0.53,
+      "held_by_bone": 0.239,
+      "held_by_cover": 0.593,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.4
+     },
+     {
+      "bone": "metatarsal_3_r",
+      "cm2": 2.47,
+      "triangles": 146,
+      "faces": 73,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.21,
+      "max_mm": 0.45,
+      "held_by_bone": 0.164,
+      "held_by_cover": 0.392,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.001,
+      "folds_mm": 8.4
+     },
+     {
+      "bone": "metatarsal_4_r",
+      "cm2": 2.4,
+      "triangles": 114,
+      "faces": 57,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.23,
+      "p90_mm": 0.66,
+      "max_mm": 0.68,
+      "held_by_bone": 0.197,
+      "held_by_cover": 0.289,
+      "cover_on_bone": 0.036,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.2
+     },
+     {
+      "bone": "metatarsal_5_r",
+      "cm2": 1.95,
+      "triangles": 142,
+      "faces": 70,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.69,
+      "max_mm": 0.88,
+      "held_by_bone": 0.087,
+      "held_by_cover": 0.262,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.8
+     },
+     {
+      "bone": "proximal_phalanx_1_r",
+      "cm2": 2.36,
+      "triangles": 76,
+      "faces": 33,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.16,
+      "max_mm": 0.32,
+      "held_by_bone": 0.73,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 30.2
+     },
+     {
+      "bone": "proximal_phalanx_2_r",
+      "cm2": 0.82,
+      "triangles": 44,
+      "faces": 22,
+      "border_edges": 12,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.3,
+      "max_mm": 0.3,
+      "held_by_bone": 0.812,
+      "held_by_cover": 0.036,
+      "cover_on_bone": 0.036,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.2
+     },
+     {
+      "bone": "proximal_phalanx_3_r",
+      "cm2": 0.79,
+      "triangles": 34,
+      "faces": 17,
+      "border_edges": 13,
+      "asked_mm": 1.0,
+      "mean_mm": 0.02,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.05,
+      "max_mm": 0.05,
+      "held_by_bone": 1.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.9
+     },
+     {
+      "bone": "proximal_phalanx_4_r",
+      "cm2": 0.77,
+      "triangles": 76,
+      "faces": 38,
+      "border_edges": 22,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.03,
+      "p90_mm": 0.26,
+      "max_mm": 0.26,
+      "held_by_bone": 0.899,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.6
+     },
+     {
+      "bone": "proximal_phalanx_5_r",
+      "cm2": 0.66,
+      "triangles": 24,
+      "faces": 11,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.04,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.1,
+      "max_mm": 0.1,
+      "held_by_bone": 0.696,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "sesamoids_foot_r",
+      "cm2": 1.18,
+      "triangles": 70,
+      "faces": 35,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.3,
+      "max_mm": 0.37,
+      "held_by_bone": 0.498,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.0
+     }
+    ],
+    "cart.interphalangeal_foot_r": [
+     {
+      "bone": "proximal_phalanx_1_r",
+      "cm2": 1.75,
+      "triangles": 92,
+      "faces": 46,
+      "border_edges": 22,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.11,
+      "max_mm": 0.13,
+      "held_by_bone": 0.507,
+      "held_by_cover": 0.156,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 30.7
+     },
+     {
+      "bone": "proximal_phalanx_2_r",
+      "cm2": 0.66,
+      "triangles": 72,
+      "faces": 36,
+      "border_edges": 18,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.16,
+      "max_mm": 0.4,
+      "held_by_bone": 0.43,
+      "held_by_cover": 0.312,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.5
+     },
+     {
+      "bone": "proximal_phalanx_3_r",
+      "cm2": 0.54,
+      "triangles": 54,
+      "faces": 26,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.13,
+      "max_mm": 0.16,
+      "held_by_bone": 0.745,
+      "held_by_cover": 0.236,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.4
+     },
+     {
+      "bone": "proximal_phalanx_4_r",
+      "cm2": 0.62,
+      "triangles": 64,
+      "faces": 32,
+      "border_edges": 12,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.33,
+      "max_mm": 0.36,
+      "held_by_bone": 0.434,
+      "held_by_cover": 0.262,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.5
+     },
+     {
+      "bone": "proximal_phalanx_5_r",
+      "cm2": 0.46,
+      "triangles": 68,
+      "faces": 34,
+      "border_edges": 18,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.14,
+      "max_mm": 0.14,
+      "held_by_bone": 0.4,
+      "held_by_cover": 0.211,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.0
+     },
+     {
+      "bone": "middle_phalanx_2_r",
+      "cm2": 1.06,
+      "triangles": 124,
+      "faces": 62,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.17,
+      "max_mm": 0.42,
+      "held_by_bone": 0.547,
+      "held_by_cover": 0.156,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.5
+     },
+     {
+      "bone": "middle_phalanx_3_r",
+      "cm2": 0.86,
+      "triangles": 88,
+      "faces": 44,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.17,
+      "max_mm": 0.17,
+      "held_by_bone": 0.607,
+      "held_by_cover": 0.194,
+      "cover_on_bone": 0.023,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.4
+     },
+     {
+      "bone": "middle_phalanx_4_r",
+      "cm2": 0.85,
+      "triangles": 124,
+      "faces": 62,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.21,
+      "max_mm": 0.42,
+      "held_by_bone": 0.742,
+      "held_by_cover": 0.123,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.0
+     },
+     {
+      "bone": "middle_phalanx_5_r",
+      "cm2": 0.66,
+      "triangles": 94,
+      "faces": 47,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.05,
+      "p10_mm": 0.0,
+      "median_mm": 0.03,
+      "p90_mm": 0.16,
+      "max_mm": 0.16,
+      "held_by_bone": 0.601,
+      "held_by_cover": 0.248,
+      "cover_on_bone": 0.053,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.9
+     },
+     {
+      "bone": "distal_phalanx_1_r",
+      "cm2": 1.37,
+      "triangles": 64,
+      "faces": 32,
+      "border_edges": 16,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.17,
+      "max_mm": 0.19,
+      "held_by_bone": 0.541,
+      "held_by_cover": 0.062,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.8
+     },
+     {
+      "bone": "distal_phalanx_2_r",
+      "cm2": 0.44,
+      "triangles": 42,
+      "faces": 21,
+      "border_edges": 13,
+      "asked_mm": 1.0,
+      "mean_mm": 0.04,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.09,
+      "max_mm": 0.09,
+      "held_by_bone": 0.579,
+      "held_by_cover": 0.092,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.6
+     },
+     {
+      "bone": "distal_phalanx_3_r",
+      "cm2": 0.32,
+      "triangles": 70,
+      "faces": 35,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.15,
+      "max_mm": 0.15,
+      "held_by_bone": 0.85,
+      "held_by_cover": 0.081,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.6
+     },
+     {
+      "bone": "distal_phalanx_4_r",
+      "cm2": 0.36,
+      "triangles": 44,
+      "faces": 22,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.02,
+      "p90_mm": 0.17,
+      "max_mm": 0.17,
+      "held_by_bone": 0.899,
+      "held_by_cover": 0.063,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.9
+     },
+     {
+      "bone": "distal_phalanx_5_r",
+      "cm2": 0.12,
+      "triangles": 14,
+      "faces": 7,
+      "border_edges": 5,
+      "asked_mm": 1.0,
+      "mean_mm": 0.03,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.15,
+      "max_mm": 0.15,
+      "held_by_bone": 0.667,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ]
+   },
+   "bones": {
+    "sesamoids_foot_r": {
+     "points": 29,
+     "triangles": 35,
+     "passes": 1,
+     "lowered": 25,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_5_r": {
+     "points": 7,
+     "triangles": 7,
+     "passes": 1,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_4_r": {
+     "points": 19,
+     "triangles": 22,
+     "passes": 0,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_3_r": {
+     "points": 28,
+     "triangles": 35,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_2_r": {
+     "points": 18,
+     "triangles": 21,
+     "passes": 0,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_1_r": {
+     "points": 25,
+     "triangles": 32,
+     "passes": 0,
+     "lowered": 41,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_5_r": {
+     "points": 40,
+     "triangles": 47,
+     "passes": 0,
+     "lowered": 8,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_4_r": {
+     "points": 49,
+     "triangles": 62,
+     "passes": 0,
+     "lowered": 14,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_3_r": {
+     "points": 37,
+     "triangles": 44,
+     "passes": 1,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_2_r": {
+     "points": 47,
+     "triangles": 62,
+     "passes": 1,
+     "lowered": 21,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_5_r": {
+     "points": 38,
+     "triangles": 45,
+     "passes": 1,
+     "lowered": 24,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_4_r": {
+     "points": 54,
+     "triangles": 70,
+     "passes": 0,
+     "lowered": 43,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_3_r": {
+     "points": 37,
+     "triangles": 43,
+     "passes": 0,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_2_r": {
+     "points": 46,
+     "triangles": 58,
+     "passes": 1,
+     "lowered": 37,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_1_r": {
+     "points": 63,
+     "triangles": 79,
+     "passes": 0,
+     "lowered": 17,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_5_r": {
+     "points": 87,
+     "triangles": 117,
+     "passes": 1,
+     "lowered": 78,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_4_r": {
+     "points": 97,
+     "triangles": 136,
+     "passes": 0,
+     "lowered": 119,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_3_r": {
+     "points": 81,
+     "triangles": 106,
+     "passes": 1,
+     "lowered": 121,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_2_r": {
+     "points": 80,
+     "triangles": 108,
+     "passes": 1,
+     "lowered": 49,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metatarsal_1_r": {
+     "points": 111,
+     "triangles": 160,
+     "passes": 1,
+     "lowered": 115,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "lateral_cuneiform_r": {
+     "points": 75,
+     "triangles": 98,
+     "passes": 0,
+     "lowered": 11,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "intermediate_cuneiform_r": {
+     "points": 79,
+     "triangles": 100,
+     "passes": 1,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "medial_cuneiform_r": {
+     "points": 92,
+     "triangles": 116,
+     "passes": 0,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "cuboid_r": {
+     "points": 88,
+     "triangles": 111,
+     "passes": 1,
+     "lowered": 10,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "navicular_r": {
+     "points": 73,
+     "triangles": 99,
+     "passes": 0,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "calcaneus_r": {
+     "points": 79,
+     "triangles": 100,
+     "passes": 1,
+     "lowered": 21,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "talus_r": {
+     "points": 196,
+     "triangles": 289,
+     "passes": 1,
+     "lowered": 151,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "fibula_r": {
+     "points": 34,
+     "triangles": 38,
+     "passes": 0,
+     "lowered": 23,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "tibia_r": {
+     "points": 111,
+     "triangles": 138,
+     "passes": 2,
+     "lowered": 36,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "patella_r": {
+     "points": 40,
+     "triangles": 53,
+     "passes": 1,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "femur_r": {
+     "points": 287,
+     "triangles": 476,
+     "passes": 2,
+     "lowered": 80,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hip_bone_r": {
+     "points": 74,
+     "triangles": 106,
+     "passes": 1,
+     "lowered": 64,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 6294
+  }
+ },
+ "borders": {
+  "sesamoids_foot_r": {
+   "pieces": 2,
+   "marked_cm2": 1.302,
+   "inside_cm2": 1.302,
+   "border_mm": 59.1,
+   "levels": [
+    0.494,
+    0.476
+   ]
+  },
+  "distal_phalanx_5_r": {
+   "pieces": 1,
+   "marked_cm2": 0.165,
+   "inside_cm2": 0.165,
+   "border_mm": 15.0,
+   "levels": [
+    0.463
+   ]
+  },
+  "distal_phalanx_4_r": {
+   "pieces": 1,
+   "marked_cm2": 0.382,
+   "inside_cm2": 0.382,
+   "border_mm": 22.5,
+   "levels": [
+    0.475
+   ]
+  },
+  "distal_phalanx_3_r": {
+   "pieces": 1,
+   "marked_cm2": 0.33,
+   "inside_cm2": 0.33,
+   "border_mm": 21.5,
+   "levels": [
+    0.465
+   ]
+  },
+  "distal_phalanx_2_r": {
+   "pieces": 1,
+   "marked_cm2": 0.461,
+   "inside_cm2": 0.461,
+   "border_mm": 25.2,
+   "levels": [
+    0.473
+   ]
+  },
+  "distal_phalanx_1_r": {
+   "pieces": 1,
+   "marked_cm2": 1.402,
+   "inside_cm2": 1.402,
+   "border_mm": 48.6,
+   "levels": [
+    0.469
+   ]
+  },
+  "middle_phalanx_5_r": {
+   "pieces": 2,
+   "marked_cm2": 0.68,
+   "inside_cm2": 0.68,
+   "border_mm": 40.6,
+   "levels": [
+    0.473,
+    0.462
+   ]
+  },
+  "middle_phalanx_4_r": {
+   "pieces": 2,
+   "marked_cm2": 0.882,
+   "inside_cm2": 0.882,
+   "border_mm": 47.9,
+   "levels": [
+    0.459,
+    0.476
+   ]
+  },
+  "middle_phalanx_3_r": {
+   "pieces": 2,
+   "marked_cm2": 0.895,
+   "inside_cm2": 0.895,
+   "border_mm": 47.5,
+   "levels": [
+    0.451,
+    0.502
+   ]
+  },
+  "middle_phalanx_2_r": {
+   "pieces": 2,
+   "marked_cm2": 1.166,
+   "inside_cm2": 1.166,
+   "border_mm": 54.1,
+   "levels": [
+    0.482,
+    0.483
+   ]
+  },
+  "proximal_phalanx_5_r": {
+   "pieces": 2,
+   "marked_cm2": 1.241,
+   "inside_cm2": 1.241,
+   "border_mm": 57.5,
+   "levels": [
+    0.479,
+    0.451
+   ]
+  },
+  "proximal_phalanx_4_r": {
+   "pieces": 2,
+   "marked_cm2": 1.431,
+   "inside_cm2": 1.431,
+   "border_mm": 58.5,
+   "levels": [
+    0.453,
+    0.479
+   ]
+  },
+  "proximal_phalanx_3_r": {
+   "pieces": 2,
+   "marked_cm2": 1.408,
+   "inside_cm2": 1.408,
+   "border_mm": 60.5,
+   "levels": [
+    0.461,
+    0.464
+   ]
+  },
+  "proximal_phalanx_2_r": {
+   "pieces": 2,
+   "marked_cm2": 1.565,
+   "inside_cm2": 1.565,
+   "border_mm": 63.3,
+   "levels": [
+    0.463,
+    0.439
+   ]
+  },
+  "proximal_phalanx_1_r": {
+   "pieces": 2,
+   "marked_cm2": 4.127,
+   "inside_cm2": 4.127,
+   "border_mm": 105.5,
+   "levels": [
+    0.485,
+    0.457
+   ]
+  },
+  "metatarsal_5_r": {
+   "pieces": 2,
+   "marked_cm2": 5.66,
+   "inside_cm2": 4.581,
+   "border_mm": 117.3,
+   "levels": [
+    0.463,
+    0.474
+   ]
+  },
+  "metatarsal_4_r": {
+   "pieces": 2,
+   "marked_cm2": 6.078,
+   "inside_cm2": 6.078,
+   "border_mm": 134.2,
+   "levels": [
+    0.492,
+    0.473
+   ]
+  },
+  "metatarsal_3_r": {
+   "pieces": 3,
+   "marked_cm2": 4.651,
+   "inside_cm2": 4.651,
+   "border_mm": 133.8,
+   "levels": [
+    0.497,
+    0.393,
+    0.447
+   ]
+  },
+  "metatarsal_2_r": {
+   "pieces": 2,
+   "marked_cm2": 6.405,
+   "inside_cm2": 6.405,
+   "border_mm": 130.8,
+   "levels": [
+    0.479,
+    0.463
+   ]
+  },
+  "metatarsal_1_r": {
+   "pieces": 2,
+   "marked_cm2": 9.709,
+   "inside_cm2": 9.709,
+   "border_mm": 154.4,
+   "levels": [
+    0.509,
+    0.489
+   ]
+  },
+  "lateral_cuneiform_r": {
+   "pieces": 2,
+   "marked_cm2": 8.647,
+   "inside_cm2": 6.428,
+   "border_mm": 154.9,
+   "levels": [
+    0.505,
+    0.413
+   ]
+  },
+  "cuboid_r": {
+   "pieces": 3,
+   "marked_cm2": 9.318,
+   "inside_cm2": 9.318,
+   "border_mm": 202.0,
+   "levels": [
+    0.481,
+    0.481,
+    0.441
+   ]
+  },
+  "intermediate_cuneiform_r": {
+   "pieces": 3,
+   "marked_cm2": 7.247,
+   "inside_cm2": 5.202,
+   "border_mm": 124.5,
+   "levels": [
+    0.465,
+    0.502,
+    0.452
+   ]
+  },
+  "medial_cuneiform_r": {
+   "pieces": 3,
+   "marked_cm2": 8.244,
+   "inside_cm2": 8.246,
+   "border_mm": 186.2,
+   "levels": [
+    0.484,
+    0.485,
+    0.369
+   ]
+  },
+  "navicular_r": {
+   "pieces": 2,
+   "marked_cm2": 11.652,
+   "inside_cm2": 11.652,
+   "border_mm": 184.5,
+   "levels": [
+    0.489,
+    0.483
+   ]
+  },
+  "calcaneus_r": {
+   "pieces": 4,
+   "marked_cm2": 12.299,
+   "inside_cm2": 12.299,
+   "border_mm": 234.5,
+   "levels": [
+    0.467,
+    0.482,
+    0.421,
+    0.408
+   ]
+  },
+  "talus_r": {
+   "pieces": 3,
+   "marked_cm2": 37.336,
+   "inside_cm2": 38.91,
+   "border_mm": 349.6,
+   "levels": [
+    0.481,
+    0.494,
+    0.508
+   ]
+  },
+  "fibula_r": {
+   "pieces": 2,
+   "marked_cm2": 8.232,
+   "inside_cm2": 9.366,
+   "border_mm": 164.0,
+   "levels": [
+    0.429,
+    0.455
+   ]
+  },
+  "tibia_r": {
+   "pieces": 4,
+   "marked_cm2": 43.343,
+   "inside_cm2": 43.343,
+   "border_mm": 490.0,
+   "levels": [
+    0.472,
+    0.468,
+    0.479,
+    0.411
+   ]
+  },
+  "patella_r": {
+   "pieces": 1,
+   "marked_cm2": 15.296,
+   "inside_cm2": 12.158,
+   "border_mm": 127.8,
+   "levels": [
+    0.501
+   ]
+  },
+  "femur_r": {
+   "pieces": 2,
+   "marked_cm2": 102.012,
+   "inside_cm2": 102.012,
+   "border_mm": 580.9,
+   "levels": [
+    0.485,
+    0.515
+   ]
+  },
+  "hip_bone_r": {
+   "pieces": 3,
+   "marked_cm2": 45.733,
+   "inside_cm2": 45.733,
+   "border_mm": 447.2,
+   "levels": [
+    0.431,
+    0.497,
+    0.46
+   ]
+  }
+ },
+ "lines": {
+  "cart.acetabulum_r": [
+   [
+    "hip_bone_r",
+    280
+   ]
+  ],
+  "cart.femoral_head_r": [
+   [
+    "femur_r",
+    197
+   ]
+  ],
+  "cart.femoral_condyles_r": [
+   [
+    "femur_r",
+    387
+   ]
+  ],
+  "cart.tibial_plateau_r": [
+   [
+    "tibia_r",
+    271
+   ]
+  ],
+  "cart.patella_r": [
+   [
+    "patella_r",
+    138
+   ]
+  ],
+  "cart.fibular_facet_of_tibia_r": [
+   [
+    "tibia_r",
+    84
+   ]
+  ],
+  "cart.head_of_fibula_r": [
+   [
+    "fibula_r",
+    69
+   ]
+  ],
+  "cart.distal_tibia_r": [
+   [
+    "tibia_r",
+    157
+   ]
+  ],
+  "cart.lateral_malleolus_r": [
+   [
+    "fibula_r",
+    82
+   ]
+  ],
+  "cart.trochlea_of_talus_r": [
+   [
+    "talus_r",
+    178
+   ]
+  ],
+  "cart.subtalar_r": [
+   [
+    "talus_r",
+    94
+   ],
+   [
+    "calcaneus_r",
+    109
+   ]
+  ],
+  "cart.talocalcaneonavicular_r": [
+   [
+    "talus_r",
+    145
+   ],
+   [
+    "navicular_r",
+    84
+   ],
+   [
+    "calcaneus_r",
+    73
+   ]
+  ],
+  "cart.calcaneocuboid_r": [
+   [
+    "calcaneus_r",
+    78
+   ],
+   [
+    "cuboid_r",
+    77
+   ]
+  ],
+  "cart.cuneonavicular_r": [
+   [
+    "navicular_r",
+    125
+   ],
+   [
+    "medial_cuneiform_r",
+    94
+   ],
+   [
+    "intermediate_cuneiform_r",
+    100
+   ],
+   [
+    "lateral_cuneiform_r",
+    65
+   ]
+  ],
+  "cart.intercuneiform_r": [
+   [
+    "medial_cuneiform_r",
+    101
+   ],
+   [
+    "intermediate_cuneiform_r",
+    282
+   ],
+   [
+    "lateral_cuneiform_r",
+    53
+   ]
+  ],
+  "cart.cuneocuboid_r": [
+   [
+    "lateral_cuneiform_r",
+    105
+   ],
+   [
+    "cuboid_r",
+    70
+   ]
+  ],
+  "cart.tarsometatarsal_r": [
+   [
+    "medial_cuneiform_r",
+    114
+   ],
+   [
+    "intermediate_cuneiform_r",
+    61
+   ],
+   [
+    "lateral_cuneiform_r",
+    109
+   ],
+   [
+    "cuboid_r",
+    88
+   ],
+   [
+    "metatarsal_1_r",
+    83
+   ],
+   [
+    "metatarsal_2_r",
+    122
+   ],
+   [
+    "metatarsal_3_r",
+    61
+   ],
+   [
+    "metatarsal_4_r",
+    97
+   ],
+   [
+    "metatarsal_5_r",
+    107
+   ]
+  ],
+  "cart.intermetatarsal_r": [
+   [
+    "metatarsal_2_r",
+    92
+   ],
+   [
+    "metatarsal_3_r",
+    72
+   ],
+   [
+    "metatarsal_4_r",
+    152
+   ],
+   [
+    "metatarsal_5_r",
+    73
+   ]
+  ],
+  "cart.metatarsophalangeal_r": [
+   [
+    "metatarsal_1_r",
+    86
+   ],
+   [
+    "metatarsal_2_r",
+    64
+   ],
+   [
+    "metatarsal_3_r",
+    63
+   ],
+   [
+    "metatarsal_4_r",
+    62
+   ],
+   [
+    "metatarsal_5_r",
+    74
+   ],
+   [
+    "proximal_phalanx_1_r",
+    63
+   ],
+   [
+    "proximal_phalanx_2_r",
+    42
+   ],
+   [
+    "proximal_phalanx_3_r",
+    43
+   ],
+   [
+    "proximal_phalanx_4_r",
+    38
+   ],
+   [
+    "proximal_phalanx_5_r",
+    41
+   ],
+   [
+    "sesamoids_foot_r",
+    70
+   ]
+  ],
+  "cart.interphalangeal_foot_r": [
+   [
+    "proximal_phalanx_1_r",
+    60
+   ],
+   [
+    "proximal_phalanx_2_r",
+    48
+   ],
+   [
+    "proximal_phalanx_3_r",
+    42
+   ],
+   [
+    "proximal_phalanx_4_r",
+    37
+   ],
+   [
+    "proximal_phalanx_5_r",
+    33
+   ],
+   [
+    "middle_phalanx_2_r",
+    58
+   ],
+   [
+    "middle_phalanx_3_r",
+    57
+   ],
+   [
+    "middle_phalanx_4_r",
+    66
+   ],
+   [
+    "middle_phalanx_5_r",
+    49
+   ],
+   [
+    "distal_phalanx_1_r",
+    54
+   ],
+   [
+    "distal_phalanx_2_r",
+    31
+   ],
+   [
+    "distal_phalanx_3_r",
+    30
+   ],
+   [
+    "distal_phalanx_4_r",
+    20
+   ],
+   [
+    "distal_phalanx_5_r",
+    16
+   ]
+  ]
+ }
+}

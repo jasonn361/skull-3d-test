@@ -819,6 +819,71 @@
 "ta": "A02.4.10.007",
 "ta_en": "shaft of phalanx"
 },
+"ear.auricular_cartilage": {
+"la": "cartilago auriculae",
+"ta": "A15.3.01.004",
+"ta_en": "auricular cartilage"
+},
+"ear.auricular_cartilage.antihelix": {
+"la": "antihelix",
+"ta": "A15.3.01.009",
+"ta_en": "antihelix"
+},
+"ear.auricular_cartilage.antitragus": {
+"la": "antitragus",
+"ta": "A15.3.01.016",
+"ta_en": "antitragus"
+},
+"ear.auricular_cartilage.cavity_of_concha": {
+"la": "cavitas conchae",
+"ta": "A15.3.01.015",
+"ta_en": "cavity of concha"
+},
+"ear.auricular_cartilage.concha": {
+"la": "concha auriculae",
+"ta": "A15.3.01.013",
+"ta_en": "concha of auricle"
+},
+"ear.auricular_cartilage.crura_of_antihelix": {
+"la": "crura antihelicis",
+"ta": "A15.3.01.011",
+"ta_en": "crura of antihelix"
+},
+"ear.auricular_cartilage.crus_of_helix": {
+"la": "crus helicis",
+"ta": "A15.3.01.006",
+"ta_en": "crus of helix"
+},
+"ear.auricular_cartilage.cymba_conchae": {
+"la": "cymba conchae",
+"ta": "A15.3.01.014",
+"ta_en": "cymba conchae"
+},
+"ear.auricular_cartilage.helix": {
+"la": "helix",
+"ta": "A15.3.01.005",
+"ta_en": "helix"
+},
+"ear.auricular_cartilage.intertragic_incisure": {
+"la": "incisura intertragica",
+"ta": "A15.3.01.019",
+"ta_en": "intertragic incisure"
+},
+"ear.auricular_cartilage.scapha": {
+"la": "scapha",
+"ta": "A15.3.01.012",
+"ta_en": "scapha"
+},
+"ear.auricular_cartilage.tragus": {
+"la": "tragus",
+"ta": "A15.3.01.017",
+"ta_en": "tragus"
+},
+"ear.auricular_cartilage.triangular_fossa": {
+"la": "fossa triangularis",
+"ta": "A15.3.01.010",
+"ta_en": "triangular fossa"
+},
 "ethmoid_bone.cribriform_plate": {
 "la": "lamina cribrosa",
 "ta": "A02.1.07.002",
@@ -864,6 +929,11 @@
 "ta": "A02.1.07.013",
 "ta_en": "superior nasal concha"
 },
+"external_ear": {
+"la": "auris externa",
+"ta": "A15.3.01.001",
+"ta_en": "external ear"
+},
 "femur": {
 "la": "femur",
 "ta": "A02.5.04.001",
@@ -873,6 +943,11 @@
 "la": "tuberculum adductorium",
 "ta": "A02.5.04.023",
 "ta_en": "adductor tubercle"
+},
+"femur.anterior_surface": {
+"la": "facies anterior",
+"ta": "A02.1.12.007",
+"ta_en": "anterior surface"
 },
 "femur.body": {
 "la": "corpus femoris",
@@ -909,6 +984,11 @@
 "ta": "A02.5.04.009",
 "ta_en": "intertrochanteric line"
 },
+"femur.lateral_border": {
+"la": "margo lateralis",
+"ta": "A02.4.01.013",
+"ta_en": "lateral border"
+},
 "femur.lateral_condyle": {
 "la": "condylus lateralis",
 "ta": "A02.5.04.024",
@@ -923,6 +1003,11 @@
 "la": "linea supracondylaris lateralis",
 "ta": "A02.5.04.020",
 "ta_en": "lateral supracondylar line"
+},
+"femur.lateral_surface": {
+"la": "facies lateralis",
+"ta": "A02.1.14.002",
+"ta_en": "lateral surface"
 },
 "femur.lesser_trochanter": {
 "la": "trochanter minor",
@@ -944,6 +1029,11 @@
 "ta": "A02.5.04.015",
 "ta_en": "medial lip"
 },
+"femur.medial_border": {
+"la": "margo medialis",
+"ta": "A02.4.01.012",
+"ta_en": "medial border"
+},
 "femur.medial_condyle": {
 "la": "condylus medialis",
 "ta": "A02.5.04.021",
@@ -958,6 +1048,11 @@
 "la": "linea supracondylaris medialis",
 "ta": "A02.5.04.019",
 "ta_en": "medial supracondylar line"
+},
+"femur.medial_surface": {
+"la": "facies medialis",
+"ta": "A02.4.06.010",
+"ta_en": "medial surface"
 },
 "femur.neck": {
 "la": "collum femoris",
@@ -1004,6 +1099,11 @@
 "ta": "A02.5.07.001",
 "ta_en": "fibula"
 },
+"fibula.anterior_border": {
+"la": "margo anterior",
+"ta": "A02.5.07.011",
+"ta_en": "anterior border"
+},
 "fibula.body": {
 "la": "corpus fibulae",
 "ta": "A02.5.07.006",
@@ -1024,6 +1124,11 @@
 "ta": "A02.5.07.014",
 "ta_en": "lateral malleolus"
 },
+"fibula.lateral_surface": {
+"la": "facies lateralis",
+"ta": "A02.5.07.007",
+"ta_en": "lateral surface"
+},
 "fibula.malleolar_articular_facet": {
 "la": "facies articularis malleoli lateralis",
 "ta": "A02.5.07.015",
@@ -1039,6 +1144,11 @@
 "ta": "A02.5.07.017",
 "ta_en": "malleolar groove"
 },
+"fibula.medial_surface": {
+"la": "facies medialis",
+"ta": "A02.5.07.008",
+"ta_en": "medial surface"
+},
 "fibula.neck": {
 "la": "collum fibulae",
 "ta": "A02.5.07.005",
@@ -1048,6 +1158,16 @@
 "la": "foramen nutricium",
 "ta": "A02.0.00.041",
 "ta_en": "nutrient foramen"
+},
+"fibula.posterior_border": {
+"la": "margo posterior",
+"ta": "A02.5.07.013",
+"ta_en": "posterior border"
+},
+"fibula.posterior_surface": {
+"la": "facies posterior",
+"ta": "A02.5.07.009",
+"ta_en": "posterior surface"
 },
 "foramen_lacerum": {
 "la": "foramen lacerum",
@@ -1594,6 +1714,11 @@
 "ta": "A15.3.02.051",
 "ta_en": "incudostapedial joint"
 },
+"joint.inferior_tibiofibular": {
+"la": "syndesmosis tibiofibularis",
+"ta": "A03.6.05.001",
+"ta_en": "tibiofibular syndesmosis"
+},
 "joint.intercarpal": {
 "la": "articulationes carpi",
 "ta": "A03.5.11.101",
@@ -1869,6 +1994,11 @@
 "ta": "A02.5.15.001",
 "ta_en": "lateral cuneiform"
 },
+"lgg.atlanto_axial_lateral": {
+"la": "articulatio atlantoaxialis lateralis",
+"ta": "A03.2.05.001",
+"ta_en": "lateral atlanto-axial joint"
+},
 "lig.acetabular_labrum": {
 "la": "labrum acetabuli",
 "ta": "A03.6.07.008",
@@ -2083,11 +2213,6 @@
 "la": "lig. collaterale fibulare",
 "ta": "A03.6.08.011",
 "ta_en": "fibular collateral ligament"
-},
-"lig.flexor_retinaculum_hand": {
-"la": "retinaculum musculorum flexorum",
-"ta": "A04.6.03.013",
-"ta_en": "flexor retinaculum"
 },
 "lig.glenohumeral": {
 "la": "ligg. glenohumeralia",
@@ -3229,6 +3354,16 @@
 "ta": "A04.7.02.060",
 "ta_en": "adductor hallucis"
 },
+"muscle.adductor_hallucis.oblique_head": {
+"la": "caput obliquum",
+"ta": "A04.7.02.061",
+"ta_en": "oblique head"
+},
+"muscle.adductor_hallucis.transverse_head": {
+"la": "caput transversum",
+"ta": "A04.7.02.062",
+"ta_en": "transverse head"
+},
 "muscle.adductor_longus": {
 "la": "m. adductor longus",
 "ta": "A04.7.02.026",
@@ -3244,20 +3379,50 @@
 "ta": "A04.6.02.059",
 "ta_en": "adductor pollicis"
 },
+"muscle.adductor_pollicis.oblique_head": {
+"la": "caput obliquum",
+"ta": "A04.6.02.060",
+"ta_en": "oblique head"
+},
+"muscle.adductor_pollicis.transverse_head": {
+"la": "caput transversum",
+"ta": "A04.6.02.061",
+"ta_en": "transverse head"
+},
 "muscle.anconeus": {
 "la": "m. anconeus",
 "ta": "A04.6.02.023",
 "ta_en": "anconeus"
+},
+"muscle.articularis_genus": {
+"la": "m. articularis genus",
+"ta": "A04.7.02.024",
+"ta_en": "articularis genus"
 },
 "muscle.biceps_brachii": {
 "la": "m. biceps brachii",
 "ta": "A04.6.02.013",
 "ta_en": "biceps brachii"
 },
+"muscle.biceps_brachii.long_head": {
+"la": "caput longum",
+"ta": "A04.6.02.014",
+"ta_en": "long head"
+},
+"muscle.biceps_brachii.short_head": {
+"la": "caput breve",
+"ta": "A04.6.02.015",
+"ta_en": "short head"
+},
 "muscle.biceps_femoris": {
 "la": "m. biceps femoris",
 "ta": "A04.7.02.032",
 "ta_en": "biceps femoris"
+},
+"muscle.bicipital_aponeurosis": {
+"la": "aponeurosis musculi bicipitis brachii",
+"ta": "A04.6.02.016",
+"ta_en": "bicipital aponeurosis"
 },
 "muscle.brachialis": {
 "la": "m. brachialis",
@@ -3314,6 +3479,16 @@
 "ta": "A06.2.08.001",
 "ta_en": "cricothyroid"
 },
+"muscle.cricothyroid.oblique_part": {
+"la": "pars obliqua",
+"ta": "A06.2.08.003",
+"ta_en": "oblique part"
+},
+"muscle.cricothyroid.straight_part": {
+"la": "pars recta",
+"ta": "A06.2.08.002",
+"ta_en": "straight part"
+},
 "muscle.deep_transverse_perineal": {
 "la": "m. transversus perinei profundus",
 "ta": "A09.5.03.004M",
@@ -3323,6 +3498,21 @@
 "la": "m. deltoideus",
 "ta": "A04.6.02.002",
 "ta_en": "deltoid"
+},
+"muscle.deltoid.acromial_part": {
+"la": "pars acromialis",
+"ta": "A04.6.02.004",
+"ta_en": "acromial part"
+},
+"muscle.deltoid.clavicular_part": {
+"la": "pars clavicularis",
+"ta": "A04.6.02.003",
+"ta_en": "clavicular part"
+},
+"muscle.deltoid.spinal_part": {
+"la": "pars spinalis",
+"ta": "A04.6.02.005",
+"ta_en": "spinal part"
 },
 "muscle.depressor_anguli_oris": {
 "la": "m. depressor anguli oris",
@@ -3344,10 +3534,80 @@
 "ta": "A04.4.02.001",
 "ta_en": "diaphragm"
 },
+"muscle.diaphragm.aortic_hiatus": {
+"la": "hiatus aorticus",
+"ta": "A04.4.02.010",
+"ta_en": "aortic hiatus"
+},
+"muscle.diaphragm.caval_opening": {
+"la": "foramen venae cavae",
+"ta": "A04.4.02.014",
+"ta_en": "caval opening"
+},
+"muscle.diaphragm.central_tendon": {
+"la": "centrum tendineum",
+"ta": "A04.4.02.013",
+"ta_en": "central tendon"
+},
+"muscle.diaphragm.costal_part": {
+"la": "pars costalis diaphragmatis",
+"ta": "A04.4.02.008",
+"ta_en": "costal part"
+},
+"muscle.diaphragm.lateral_arcuate_ligament": {
+"la": "lig. arcuatum laterale",
+"ta": "A04.4.02.007",
+"ta_en": "lateral arcuate ligament"
+},
+"muscle.diaphragm.left_crus": {
+"la": "crus sinistrum",
+"ta": "A04.4.02.004",
+"ta_en": "left crus"
+},
+"muscle.diaphragm.lumbar_part": {
+"la": "pars lumbalis diaphragmatis",
+"ta": "A04.4.02.002",
+"ta_en": "lumbar part"
+},
+"muscle.diaphragm.medial_arcuate_ligament": {
+"la": "lig. arcuatum mediale",
+"ta": "A04.4.02.006",
+"ta_en": "medial arcuate ligament"
+},
+"muscle.diaphragm.median_arcuate_ligament": {
+"la": "lig. arcuatum medianum",
+"ta": "A04.4.02.005",
+"ta_en": "median arcuate ligament"
+},
+"muscle.diaphragm.oesophageal_hiatus": {
+"la": "hiatus oesophageus",
+"ta": "A04.4.02.011",
+"ta_en": "oesophageal hiatus"
+},
+"muscle.diaphragm.right_crus": {
+"la": "crus dextrum",
+"ta": "A04.4.02.003",
+"ta_en": "right crus"
+},
+"muscle.diaphragm.sternal_part": {
+"la": "pars sternalis diaphragmatis",
+"ta": "A04.4.02.009",
+"ta_en": "sternal part"
+},
 "muscle.digastric": {
 "la": "m. digastricus",
 "ta": "A04.2.03.002",
 "ta_en": "digastric"
+},
+"muscle.digastric.anterior_belly": {
+"la": "venter anterior",
+"ta": "A04.2.03.003",
+"ta_en": "anterior belly"
+},
+"muscle.digastric.posterior_belly": {
+"la": "venter posterior",
+"ta": "A04.2.03.004",
+"ta_en": "posterior belly"
 },
 "muscle.dorsal_interossei": {
 "la": "mm. interossei dorsales",
@@ -3373,6 +3633,16 @@
 "la": "m. extensor carpi ulnaris",
 "ta": "A04.6.02.045",
 "ta_en": "extensor carpi ulnaris"
+},
+"muscle.extensor_carpi_ulnaris.humeral_head": {
+"la": "caput humerale",
+"ta": "A04.6.02.026",
+"ta_en": "humeral head"
+},
+"muscle.extensor_carpi_ulnaris.ulnar_head": {
+"la": "caput ulnare",
+"ta": "A04.6.02.027",
+"ta_en": "ulnar head"
 },
 "muscle.extensor_digiti_minimi": {
 "la": "m. extensor digiti minimi",
@@ -3459,6 +3729,16 @@
 "ta": "A04.6.02.030",
 "ta_en": "flexor carpi ulnaris"
 },
+"muscle.flexor_carpi_ulnaris.humeral_head": {
+"la": "caput humerale",
+"ta": "A04.6.02.026",
+"ta_en": "humeral head"
+},
+"muscle.flexor_carpi_ulnaris.ulnar_head": {
+"la": "caput ulnare",
+"ta": "A04.6.02.027",
+"ta_en": "ulnar head"
+},
 "muscle.flexor_digiti_minimi_brevis": {
 "la": "m. brevis flexor digiti minimi",
 "ta": "A04.6.02.063",
@@ -3484,10 +3764,30 @@
 "ta": "A04.6.02.033",
 "ta_en": "flexor digitorum superficialis"
 },
+"muscle.flexor_digitorum_superficialis.humero_ulnar_head": {
+"la": "caput humeroulnare",
+"ta": "A04.6.02.034",
+"ta_en": "humero-ulnar head"
+},
+"muscle.flexor_digitorum_superficialis.radial_head": {
+"la": "caput radiale",
+"ta": "A04.6.02.035",
+"ta_en": "radial head"
+},
 "muscle.flexor_hallucis_brevis": {
 "la": "m. brevis flexor hallucis",
 "ta": "A04.7.02.057",
 "ta_en": "flexor hallucis brevis"
+},
+"muscle.flexor_hallucis_brevis.lateral_head": {
+"la": "caput laterale",
+"ta": "A04.7.02.045",
+"ta_en": "lateral head"
+},
+"muscle.flexor_hallucis_brevis.medial_head": {
+"la": "caput mediale",
+"ta": "A04.7.02.046",
+"ta_en": "medial head"
 },
 "muscle.flexor_hallucis_longus": {
 "la": "m. flexor hallucis longus",
@@ -3498,6 +3798,11 @@
 "la": "m. brevis flexor pollicis",
 "ta": "A04.6.02.055",
 "ta_en": "flexor pollicis brevis"
+},
+"muscle.flexor_pollicis_brevis.superficial_head": {
+"la": "caput superficiale",
+"ta": "A04.6.02.056",
+"ta_en": "superficial head"
 },
 "muscle.flexor_pollicis_longus": {
 "la": "m. flexor pollicis longus",
@@ -3513,6 +3818,16 @@
 "la": "m. gastrocnemius",
 "ta": "A04.7.02.044",
 "ta_en": "gastrocnemius"
+},
+"muscle.gastrocnemius.lateral_head": {
+"la": "caput laterale",
+"ta": "A04.7.02.045",
+"ta_en": "lateral head"
+},
+"muscle.gastrocnemius.medial_head": {
+"la": "caput mediale",
+"ta": "A04.7.02.046",
+"ta_en": "medial head"
 },
 "muscle.genioglossus": {
 "la": "m. genioglossus",
@@ -3559,6 +3874,16 @@
 "ta": "A04.3.02.005",
 "ta_en": "iliocostalis"
 },
+"muscle.iliocostalis.muscle.iliocostalis.cervicis": {
+"la": "m. iliocostalis cervicis",
+"ta": "A04.3.02.009",
+"ta_en": "iliocostalis cervicis"
+},
+"muscle.iliocostalis.muscle.iliocostalis.lumborum": {
+"la": "m. iliocostalis lumborum",
+"ta": "A04.3.02.006",
+"ta_en": "iliocostalis lumborum"
+},
 "muscle.iliopsoas": {
 "la": "m. iliopsoas",
 "ta": "A04.7.02.002",
@@ -3568,6 +3893,16 @@
 "la": "tractus iliotibialis",
 "ta": "A04.7.03.003",
 "ta_en": "iliotibial tract"
+},
+"muscle.inferior_extensor_retinaculum": {
+"la": "retinaculum inferius musculorum extensorum",
+"ta": "A04.7.03.027",
+"ta_en": "inferior extensor retinaculum"
+},
+"muscle.inferior_fibular_retinaculum": {
+"la": "retinaculum musculorum fibularium inferius",
+"ta": "A04.7.03.029",
+"ta_en": "inferior fibular retinaculum"
 },
 "muscle.inferior_gemellus": {
 "la": "m. gemellus inferior",
@@ -3604,6 +3939,16 @@
 "ta": "A04.3.02.301",
 "ta_en": "interspinales"
 },
+"muscle.interspinales.muscle.interspinales.lumborum": {
+"la": "pars lumbalis",
+"ta": "A04.3.02.007",
+"ta_en": "lumbar part"
+},
+"muscle.interspinales.muscle.interspinales.thoracis": {
+"la": "pars thoracica",
+"ta": "A04.3.02.008",
+"ta_en": "thoracic part"
+},
 "muscle.intertransversarii": {
 "la": "musculi intertransversarii",
 "ta": "A04.3.02.401",
@@ -3624,6 +3969,16 @@
 "ta": "A04.1.04.006",
 "ta_en": "lateral pterygoid"
 },
+"muscle.lateral_pterygoid.inferior_head": {
+"la": "caput inferius",
+"ta": "A04.1.04.008",
+"ta_en": "lower head"
+},
+"muscle.lateral_pterygoid.superior_head": {
+"la": "caput superius",
+"ta": "A04.1.04.007",
+"ta_en": "upper head"
+},
 "muscle.lateral_rectus": {
 "la": "m. rectus lateralis",
 "ta": "A15.2.07.013",
@@ -3643,6 +3998,26 @@
 "la": "m. levator ani",
 "ta": "A04.5.04.002",
 "ta_en": "levator ani"
+},
+"muscle.levator_ani.muscle.levator_ani.iliococcygeus": {
+"la": "m. iliococcygeus",
+"ta": "A04.5.04.008",
+"ta_en": "iliococcygeus"
+},
+"muscle.levator_ani.muscle.levator_ani.puboanalis": {
+"la": "m. puborectalis",
+"ta": "A04.5.04.007",
+"ta_en": "puborectalis"
+},
+"muscle.levator_ani.muscle.levator_ani.pubococcygeus": {
+"la": "m. pubococcygeus",
+"ta": "A04.5.04.003",
+"ta_en": "pubococcygeus"
+},
+"muscle.levator_ani.muscle.levator_ani.tendinous_arch": {
+"la": "arcus tendineus musculi levatoris ani",
+"ta": "A04.5.04.009",
+"ta_en": "tendinous arch of levator ani"
 },
 "muscle.levator_labii_superioris": {
 "la": "m. levator labii superioris",
@@ -3669,6 +4044,16 @@
 "ta": "A04.4.01.009",
 "ta_en": "levatores costarum"
 },
+"muscle.levatores_costarum.muscle.levatores_costarum.breves": {
+"la": "mm. levatores costarum breves",
+"ta": "A04.4.01.011",
+"ta_en": "levatores costarum breves"
+},
+"muscle.levatores_costarum.muscle.levatores_costarum.longi": {
+"la": "mm. levatores costarum longi",
+"ta": "A04.4.01.010",
+"ta_en": "levatores costarum longi"
+},
 "muscle.linea_alba": {
 "la": "linea alba",
 "ta": "A04.5.01.022",
@@ -3678,6 +4063,21 @@
 "la": "m. longissimus",
 "ta": "A04.3.02.010",
 "ta_en": "longissimus"
+},
+"muscle.longissimus.muscle.longissimus.capitis": {
+"la": "m. longissimus capitis",
+"ta": "A04.3.02.014",
+"ta_en": "longissimus capitis"
+},
+"muscle.longissimus.muscle.longissimus.cervicis": {
+"la": "m. longissimus cervicis",
+"ta": "A04.3.02.013",
+"ta_en": "longissimus cervicis"
+},
+"muscle.longissimus.muscle.longissimus.thoracis": {
+"la": "m. longissimus thoracis",
+"ta": "A04.3.02.011",
+"ta_en": "longissimus thoracis"
 },
 "muscle.longus_capitis": {
 "la": "m. longus capitis",
@@ -3699,6 +4099,16 @@
 "ta": "A04.1.04.002",
 "ta_en": "masseter"
 },
+"muscle.masseter.deep_part": {
+"la": "pars profunda",
+"ta": "A04.1.04.004",
+"ta_en": "deep part"
+},
+"muscle.masseter.superficial_part": {
+"la": "pars superficialis",
+"ta": "A04.1.04.003",
+"ta_en": "superficial part"
+},
 "muscle.medial_pterygoid": {
 "la": "m. pterygoideus medialis",
 "ta": "A04.1.04.009",
@@ -3718,6 +4128,16 @@
 "la": "mm. multifidi",
 "ta": "A04.3.02.202",
 "ta_en": "multifidus"
+},
+"muscle.multifidus.muscle.multifidus.lumborum": {
+"la": "pars lumbalis",
+"ta": "A04.3.02.007",
+"ta_en": "lumbar part"
+},
+"muscle.multifidus.muscle.multifidus.thoracis": {
+"la": "pars thoracica",
+"ta": "A04.3.02.008",
+"ta_en": "thoracic part"
 },
 "muscle.mylohyoid": {
 "la": "m. mylohyoideus",
@@ -3779,6 +4199,16 @@
 "ta": "A04.1.03.013",
 "ta_en": "orbicularis oculi"
 },
+"muscle.orbicularis_oculi.orbital_part": {
+"la": "pars orbitalis",
+"ta": "A04.1.03.017",
+"ta_en": "orbital part"
+},
+"muscle.orbicularis_oculi.palpebral_part": {
+"la": "pars palpebralis",
+"ta": "A04.1.03.014",
+"ta_en": "palpebral part"
+},
 "muscle.orbicularis_oris": {
 "la": "m. orbicularis oris",
 "ta": "A04.1.03.023",
@@ -3789,10 +4219,20 @@
 "ta": "A05.2.01.105",
 "ta_en": "palatopharyngeus"
 },
+"muscle.palmar_aponeurosis": {
+"la": "aponeurosis palmaris",
+"ta": "A04.6.03.012",
+"ta_en": "palmar aponeurosis"
+},
 "muscle.palmar_interossei": {
 "la": "mm. interossei palmares",
 "ta": "A04.6.02.067",
 "ta_en": "palmar interossei"
+},
+"muscle.palmaris_brevis": {
+"la": "m. palmaris brevis",
+"ta": "A04.6.02.053",
+"ta_en": "palmaris brevis"
 },
 "muscle.palmaris_longus": {
 "la": "m. palmaris longus",
@@ -3809,6 +4249,21 @@
 "ta": "A04.4.01.002",
 "ta_en": "pectoralis major"
 },
+"muscle.pectoralis_major.abdominal_part": {
+"la": "pars abdominalis",
+"ta": "A04.4.01.005",
+"ta_en": "abdominal part"
+},
+"muscle.pectoralis_major.clavicular_head": {
+"la": "pars clavicularis",
+"ta": "A04.4.01.003",
+"ta_en": "clavicular head"
+},
+"muscle.pectoralis_major.sternocostal_head": {
+"la": "pars sternocostalis",
+"ta": "A04.4.01.004",
+"ta_en": "sternocostal head"
+},
 "muscle.pectoralis_minor": {
 "la": "m. pectoralis minor",
 "ta": "A04.4.01.006",
@@ -3818,6 +4273,11 @@
 "la": "m. piriformis",
 "ta": "A04.7.02.011",
 "ta_en": "piriformis"
+},
+"muscle.plantar_aponeurosis": {
+"la": "aponeurosis plantaris",
+"ta": "A04.7.03.031",
+"ta_en": "plantar aponeurosis"
 },
 "muscle.plantar_interossei": {
 "la": "mm. interossei plantares",
@@ -3859,10 +4319,25 @@
 "ta": "A04.6.02.025",
 "ta_en": "pronator teres"
 },
+"muscle.pronator_teres.humeral_head": {
+"la": "caput humerale",
+"ta": "A04.6.02.026",
+"ta_en": "humeral head"
+},
+"muscle.pronator_teres.ulnar_head": {
+"la": "caput ulnare",
+"ta": "A04.6.02.027",
+"ta_en": "ulnar head"
+},
 "muscle.psoas_major": {
 "la": "m. psoas major",
 "ta": "A04.7.02.004",
 "ta_en": "psoas major"
+},
+"muscle.psoas_minor": {
+"la": "m. psoas minor",
+"ta": "A04.7.02.005",
+"ta_en": "psoas minor"
 },
 "muscle.pyramidalis": {
 "la": "m. pyramidalis",
@@ -3979,6 +4454,21 @@
 "ta": "A04.3.02.206",
 "ta_en": "semispinalis"
 },
+"muscle.semispinalis.muscle.semispinalis.capitis": {
+"la": "m. semispinalis capitis",
+"ta": "A04.3.02.209",
+"ta_en": "semispinalis capitis"
+},
+"muscle.semispinalis.muscle.semispinalis.cervicis": {
+"la": "m. semispinalis cervicis",
+"ta": "A04.3.02.208",
+"ta_en": "semispinalis cervicis"
+},
+"muscle.semispinalis.muscle.semispinalis.thoracis": {
+"la": "m. semispinalis thoracis",
+"ta": "A04.3.02.207",
+"ta_en": "semispinalis thoracis"
+},
 "muscle.semitendinosus": {
 "la": "m. semitendinosus",
 "ta": "A04.7.02.035",
@@ -4013,6 +4503,21 @@
 "la": "m. spinalis",
 "ta": "A04.3.02.015",
 "ta_en": "spinalis"
+},
+"muscle.spinalis.muscle.spinalis.capitis": {
+"la": "m. spinalis capitis",
+"ta": "A04.3.02.018",
+"ta_en": "spinalis capitis"
+},
+"muscle.spinalis.muscle.spinalis.cervicis": {
+"la": "m. spinalis cervicis",
+"ta": "A04.3.02.017",
+"ta_en": "spinalis cervicis"
+},
+"muscle.spinalis.muscle.spinalis.thoracis": {
+"la": "m. spinalis thoracis",
+"ta": "A04.3.02.016",
+"ta_en": "spinalis thoracis"
 },
 "muscle.splenius_capitis": {
 "la": "m. splenius capitis",
@@ -4069,6 +4574,16 @@
 "ta": "A09.5.02.003",
 "ta_en": "superficial transverse perineal muscle"
 },
+"muscle.superior_extensor_retinaculum": {
+"la": "retinaculum superius musculorum extensorum",
+"ta": "A04.7.03.025",
+"ta_en": "superior extensor retinaculum"
+},
+"muscle.superior_fibular_retinaculum": {
+"la": "retinaculum musculorum fibularium superius",
+"ta": "A04.7.03.028",
+"ta_en": "superior fibular retinaculum"
+},
 "muscle.superior_gemellus": {
 "la": "m. gemellus superior",
 "ta": "A04.7.02.013",
@@ -4124,6 +4639,11 @@
 "ta": "A06.2.08.008",
 "ta_en": "thyro-arytenoid"
 },
+"muscle.thyro_arytenoid.thyro_epiglottic_part": {
+"la": "pars thyroepiglottica",
+"ta": "A06.2.08.009",
+"ta_en": "thyro-epiglottic part"
+},
 "muscle.thyrohyoid": {
 "la": "m. thyrohyoideus",
 "ta": "A04.2.04.007",
@@ -4159,10 +4679,40 @@
 "ta": "A04.3.01.001",
 "ta_en": "trapezius"
 },
+"muscle.trapezius.muscle.trapezius.ascending_part": {
+"la": "pars ascendens",
+"ta": "A04.3.01.004",
+"ta_en": "ascending part"
+},
+"muscle.trapezius.muscle.trapezius.descending_part": {
+"la": "pars descendens",
+"ta": "A04.3.01.002",
+"ta_en": "descending part"
+},
+"muscle.trapezius.muscle.trapezius.transverse_part": {
+"la": "pars transversa",
+"ta": "A04.3.01.003",
+"ta_en": "transverse part"
+},
 "muscle.triceps_brachii": {
 "la": "m. triceps brachii",
 "ta": "A04.6.02.019",
 "ta_en": "triceps brachii"
+},
+"muscle.triceps_brachii.lateral_head": {
+"la": "caput laterale",
+"ta": "A04.6.02.021",
+"ta_en": "lateral head"
+},
+"muscle.triceps_brachii.long_head": {
+"la": "caput longum",
+"ta": "A04.6.02.014",
+"ta_en": "long head"
+},
+"muscle.triceps_brachii.medial_head": {
+"la": "caput mediale",
+"ta": "A04.6.02.022",
+"ta_en": "medial head"
 },
 "muscle.vastus_intermedius": {
 "la": "m. vastus intermedius",
@@ -4193,6 +4743,11 @@
 "la": "os nasale",
 "ta": "A02.1.10.001",
 "ta_en": "nasal bone"
+},
+"nasal_cartilages": {
+"la": "cartilagines nasi",
+"ta": "A06.1.01.006",
+"ta_en": "nasal cartilages"
 },
 "nasolacrimal_canal": {
 "la": "canalis nasolacrimalis",
@@ -4558,6 +5113,31 @@
 "la": "nervus vestibulocochlearis [VIII]",
 "ta": "A14.2.01.121",
 "ta_en": "vestibulocochlear nerve [VIII]"
+},
+"nose.major_alar_cartilage": {
+"la": "cartilago alaris major",
+"ta": "A06.1.01.007",
+"ta_en": "major alar cartilage"
+},
+"nose.major_alar_cartilage.lateral_crus": {
+"la": "crus laterale",
+"ta": "A06.1.01.010",
+"ta_en": "lateral crus"
+},
+"nose.major_alar_cartilage.medial_crus": {
+"la": "crus mediale",
+"ta": "A06.1.01.008",
+"ta_en": "medial crus"
+},
+"nose.septal_cartilage": {
+"la": "cartilago septi nasi",
+"ta": "A06.1.01.013",
+"ta_en": "septal nasal cartilage"
+},
+"nose.septal_cartilage.posterior_process": {
+"la": "processus posterior",
+"ta": "A06.1.01.015",
+"ta_en": "posterior process"
 },
 "occipital_bone": {
 "la": "os occipitale",
@@ -6074,11 +6654,6 @@
 "ta": "A02.4.01.019",
 "ta_en": "glenoid cavity"
 },
-"scapula.glenoid_process": {
-"la": "angulus lateralis",
-"ta": "A02.4.01.017",
-"ta_en": "lateral angle"
-},
 "scapula.inferior_angle": {
 "la": "angulus inferior",
 "ta": "A02.4.01.016",
@@ -6893,6 +7468,11 @@
 "la": "margo anterior",
 "ta": "A02.4.06.012",
 "ta_en": "anterior border"
+},
+"ulna.anterior_surface": {
+"la": "facies anterior",
+"ta": "A02.4.06.008",
+"ta_en": "anterior surface"
 },
 "ulna.articular_circumference": {
 "la": "circumferentia articularis",

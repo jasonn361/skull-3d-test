@@ -1,0 +1,650 @@
+{
+ "member": "pelvis_joint_cartilages",
+ "levels": {
+  "full": {
+   "pieces": {
+    "cart.auricular_surface_of_sacrum_r": [
+     [
+      "sacrum",
+      745
+     ]
+    ],
+    "cart.auricular_surface_of_hip_bone_r": [
+     [
+      "hip_bone_r",
+      593
+     ]
+    ],
+    "cart.symphysial_surface_r": [
+     [
+      "hip_bone_r",
+      286
+     ]
+    ],
+    "cart.auricular_surface_of_sacrum_l": [
+     [
+      "sacrum",
+      754
+     ]
+    ],
+    "cart.auricular_surface_of_hip_bone_l": [
+     [
+      "hip_bone_l",
+      603
+     ]
+    ],
+    "cart.symphysial_surface_l": [
+     [
+      "hip_bone_l",
+      286
+     ]
+    ]
+   },
+   "stats": {
+    "cart.auricular_surface_of_sacrum_r": [
+     {
+      "bone": "sacrum",
+      "cm2": 14.0,
+      "triangles": 1486,
+      "faces": 743,
+      "border_edges": 209,
+      "asked_mm": 1.8,
+      "mean_mm": 0.58,
+      "p10_mm": 0.05,
+      "median_mm": 0.46,
+      "p90_mm": 1.39,
+      "max_mm": 1.72,
+      "held_by_bone": 0.686,
+      "held_by_cover": 0.008,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 20.0
+     }
+    ],
+    "cart.auricular_surface_of_hip_bone_r": [
+     {
+      "bone": "hip_bone_r",
+      "cm2": 11.56,
+      "triangles": 1182,
+      "faces": 591,
+      "border_edges": 149,
+      "asked_mm": 0.8,
+      "mean_mm": 0.26,
+      "p10_mm": 0.05,
+      "median_mm": 0.23,
+      "p90_mm": 0.57,
+      "max_mm": 0.76,
+      "held_by_bone": 0.833,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.1
+     }
+    ],
+    "cart.symphysial_surface_r": [
+     {
+      "bone": "hip_bone_r",
+      "cm2": 3.07,
+      "triangles": 568,
+      "faces": 284,
+      "border_edges": 88,
+      "asked_mm": 1.0,
+      "mean_mm": 0.71,
+      "p10_mm": 0.09,
+      "median_mm": 0.89,
+      "p90_mm": 0.99,
+      "max_mm": 1.0,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 73.4
+     }
+    ],
+    "cart.auricular_surface_of_sacrum_l": [
+     {
+      "bone": "sacrum",
+      "cm2": 14.01,
+      "triangles": 1504,
+      "faces": 752,
+      "border_edges": 208,
+      "asked_mm": 1.8,
+      "mean_mm": 0.6,
+      "p10_mm": 0.05,
+      "median_mm": 0.47,
+      "p90_mm": 1.4,
+      "max_mm": 1.72,
+      "held_by_bone": 0.685,
+      "held_by_cover": 0.006,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 20.0
+     }
+    ],
+    "cart.auricular_surface_of_hip_bone_l": [
+     {
+      "bone": "hip_bone_l",
+      "cm2": 11.56,
+      "triangles": 1202,
+      "faces": 601,
+      "border_edges": 149,
+      "asked_mm": 0.8,
+      "mean_mm": 0.27,
+      "p10_mm": 0.05,
+      "median_mm": 0.23,
+      "p90_mm": 0.59,
+      "max_mm": 0.77,
+      "held_by_bone": 0.834,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.5
+     }
+    ],
+    "cart.symphysial_surface_l": [
+     {
+      "bone": "hip_bone_l",
+      "cm2": 3.07,
+      "triangles": 568,
+      "faces": 284,
+      "border_edges": 88,
+      "asked_mm": 1.0,
+      "mean_mm": 0.71,
+      "p10_mm": 0.09,
+      "median_mm": 0.89,
+      "p90_mm": 0.99,
+      "max_mm": 1.0,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 73.4
+     }
+    ]
+   },
+   "bones": {
+    "sacrum": {
+     "points": 958,
+     "triangles": 1495,
+     "passes": 1,
+     "lowered": 128,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hip_bone_l": {
+     "points": 563,
+     "triangles": 885,
+     "passes": 3,
+     "lowered": 23,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hip_bone_r": {
+     "points": 558,
+     "triangles": 875,
+     "passes": 3,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 6510
+  },
+  "medium": {
+   "pieces": {
+    "cart.auricular_surface_of_sacrum_r": [
+     [
+      "sacrum",
+      420
+     ]
+    ],
+    "cart.auricular_surface_of_hip_bone_r": [
+     [
+      "hip_bone_r",
+      345
+     ]
+    ],
+    "cart.symphysial_surface_r": [
+     [
+      "hip_bone_r",
+      153
+     ]
+    ],
+    "cart.auricular_surface_of_sacrum_l": [
+     [
+      "sacrum",
+      438
+     ]
+    ],
+    "cart.auricular_surface_of_hip_bone_l": [
+     [
+      "hip_bone_l",
+      345
+     ]
+    ],
+    "cart.symphysial_surface_l": [
+     [
+      "hip_bone_l",
+      151
+     ]
+    ]
+   },
+   "stats": {
+    "cart.auricular_surface_of_sacrum_r": [
+     {
+      "bone": "sacrum",
+      "cm2": 14.01,
+      "triangles": 836,
+      "faces": 418,
+      "border_edges": 138,
+      "asked_mm": 1.8,
+      "mean_mm": 0.51,
+      "p10_mm": 0.05,
+      "median_mm": 0.37,
+      "p90_mm": 1.25,
+      "max_mm": 1.62,
+      "held_by_bone": 0.706,
+      "held_by_cover": 0.005,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.6
+     }
+    ],
+    "cart.auricular_surface_of_hip_bone_r": [
+     {
+      "bone": "hip_bone_r",
+      "cm2": 11.55,
+      "triangles": 686,
+      "faces": 343,
+      "border_edges": 111,
+      "asked_mm": 0.8,
+      "mean_mm": 0.22,
+      "p10_mm": 0.05,
+      "median_mm": 0.19,
+      "p90_mm": 0.5,
+      "max_mm": 0.65,
+      "held_by_bone": 0.822,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.2
+     }
+    ],
+    "cart.symphysial_surface_r": [
+     {
+      "bone": "hip_bone_r",
+      "cm2": 3.06,
+      "triangles": 302,
+      "faces": 151,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.68,
+      "p10_mm": 0.11,
+      "median_mm": 0.78,
+      "p90_mm": 0.99,
+      "max_mm": 0.99,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.4
+     }
+    ],
+    "cart.auricular_surface_of_sacrum_l": [
+     {
+      "bone": "sacrum",
+      "cm2": 14.01,
+      "triangles": 872,
+      "faces": 436,
+      "border_edges": 144,
+      "asked_mm": 1.8,
+      "mean_mm": 0.53,
+      "p10_mm": 0.05,
+      "median_mm": 0.39,
+      "p90_mm": 1.29,
+      "max_mm": 1.63,
+      "held_by_bone": 0.712,
+      "held_by_cover": 0.006,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.9
+     }
+    ],
+    "cart.auricular_surface_of_hip_bone_l": [
+     {
+      "bone": "hip_bone_l",
+      "cm2": 11.55,
+      "triangles": 686,
+      "faces": 343,
+      "border_edges": 111,
+      "asked_mm": 0.8,
+      "mean_mm": 0.23,
+      "p10_mm": 0.05,
+      "median_mm": 0.19,
+      "p90_mm": 0.5,
+      "max_mm": 0.66,
+      "held_by_bone": 0.824,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.2
+     }
+    ],
+    "cart.symphysial_surface_l": [
+     {
+      "bone": "hip_bone_l",
+      "cm2": 3.06,
+      "triangles": 298,
+      "faces": 149,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.66,
+      "p10_mm": 0.09,
+      "median_mm": 0.78,
+      "p90_mm": 0.99,
+      "max_mm": 0.99,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.4
+     }
+    ]
+   },
+   "bones": {
+    "sacrum": {
+     "points": 570,
+     "triangles": 854,
+     "passes": 1,
+     "lowered": 82,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hip_bone_l": {
+     "points": 325,
+     "triangles": 492,
+     "passes": 2,
+     "lowered": 13,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hip_bone_r": {
+     "points": 326,
+     "triangles": 494,
+     "passes": 2,
+     "lowered": 26,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 3680
+  },
+  "low": {
+   "pieces": {
+    "cart.auricular_surface_of_sacrum_r": [
+     [
+      "sacrum",
+      175
+     ]
+    ],
+    "cart.auricular_surface_of_hip_bone_r": [
+     [
+      "hip_bone_r",
+      36
+     ]
+    ],
+    "cart.symphysial_surface_r": [
+     [
+      "hip_bone_r",
+      26
+     ]
+    ],
+    "cart.auricular_surface_of_sacrum_l": [
+     [
+      "sacrum",
+      172
+     ]
+    ],
+    "cart.auricular_surface_of_hip_bone_l": [
+     [
+      "hip_bone_l",
+      36
+     ]
+    ],
+    "cart.symphysial_surface_l": [
+     [
+      "hip_bone_l",
+      26
+     ]
+    ]
+   },
+   "stats": {
+    "cart.auricular_surface_of_sacrum_r": [
+     {
+      "bone": "sacrum",
+      "cm2": 13.97,
+      "triangles": 346,
+      "faces": 172,
+      "border_edges": 66,
+      "asked_mm": 1.8,
+      "mean_mm": 0.42,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 1.05,
+      "max_mm": 1.48,
+      "held_by_bone": 0.68,
+      "held_by_cover": 0.006,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.3
+     }
+    ],
+    "cart.auricular_surface_of_hip_bone_r": [
+     {
+      "bone": "hip_bone_r",
+      "cm2": 11.26,
+      "triangles": 68,
+      "faces": 31,
+      "border_edges": 19,
+      "asked_mm": 0.8,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.23,
+      "max_mm": 0.23,
+      "held_by_bone": 0.644,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.symphysial_surface_r": [
+     {
+      "bone": "hip_bone_r",
+      "cm2": 3.02,
+      "triangles": 48,
+      "faces": 22,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.44,
+      "p10_mm": 0.0,
+      "median_mm": 0.63,
+      "p90_mm": 0.63,
+      "max_mm": 0.66,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.2
+     }
+    ],
+    "cart.auricular_surface_of_sacrum_l": [
+     {
+      "bone": "sacrum",
+      "cm2": 13.97,
+      "triangles": 340,
+      "faces": 169,
+      "border_edges": 65,
+      "asked_mm": 1.8,
+      "mean_mm": 0.44,
+      "p10_mm": 0.0,
+      "median_mm": 0.25,
+      "p90_mm": 1.09,
+      "max_mm": 1.49,
+      "held_by_bone": 0.684,
+      "held_by_cover": 0.006,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.3
+     }
+    ],
+    "cart.auricular_surface_of_hip_bone_l": [
+     {
+      "bone": "hip_bone_l",
+      "cm2": 11.26,
+      "triangles": 68,
+      "faces": 31,
+      "border_edges": 19,
+      "asked_mm": 0.8,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.23,
+      "max_mm": 0.23,
+      "held_by_bone": 0.644,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.symphysial_surface_l": [
+     {
+      "bone": "hip_bone_l",
+      "cm2": 3.02,
+      "triangles": 48,
+      "faces": 22,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.44,
+      "p10_mm": 0.0,
+      "median_mm": 0.63,
+      "p90_mm": 0.63,
+      "max_mm": 0.66,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.2
+     }
+    ]
+   },
+   "bones": {
+    "sacrum": {
+     "points": 238,
+     "triangles": 341,
+     "passes": 1,
+     "lowered": 108,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hip_bone_l": {
+     "points": 45,
+     "triangles": 53,
+     "passes": 0,
+     "lowered": 11,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hip_bone_r": {
+     "points": 45,
+     "triangles": 53,
+     "passes": 0,
+     "lowered": 11,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 918
+  }
+ },
+ "borders": {
+  "sacrum": {
+   "pieces": 6,
+   "marked_cm2": 47.708,
+   "inside_cm2": 47.708,
+   "border_mm": 685.8,
+   "levels": [
+    0.503,
+    0.479,
+    0.492,
+    0.502,
+    0.507,
+    0.479
+   ]
+  },
+  "hip_bone_l": {
+   "pieces": 4,
+   "marked_cm2": 45.912,
+   "inside_cm2": 45.912,
+   "border_mm": 459.4,
+   "levels": [
+    0.431,
+    0.497,
+    0.46,
+    0.481
+   ]
+  },
+  "hip_bone_r": {
+   "pieces": 4,
+   "marked_cm2": 45.912,
+   "inside_cm2": 45.912,
+   "border_mm": 459.4,
+   "levels": [
+    0.431,
+    0.497,
+    0.46,
+    0.481
+   ]
+  }
+ },
+ "lines": {
+  "cart.auricular_surface_of_sacrum_r": [
+   [
+    "sacrum",
+    209
+   ]
+  ],
+  "cart.auricular_surface_of_hip_bone_r": [
+   [
+    "hip_bone_r",
+    149
+   ]
+  ],
+  "cart.symphysial_surface_r": [
+   [
+    "hip_bone_r",
+    88
+   ]
+  ],
+  "cart.auricular_surface_of_sacrum_l": [
+   [
+    "sacrum",
+    208
+   ]
+  ],
+  "cart.auricular_surface_of_hip_bone_l": [
+   [
+    "hip_bone_l",
+    149
+   ]
+  ],
+  "cart.symphysial_surface_l": [
+   [
+    "hip_bone_l",
+    88
+   ]
+  ]
+ }
+}

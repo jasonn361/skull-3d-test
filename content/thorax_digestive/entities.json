@@ -22,6 +22,17 @@
    "vi_status": "checked"
   },
   {
+   "id": "muscle.diaphragm.oesophageal_hiatus",
+   "layer": "muscle",
+   "external": true,
+   "part": "muscle.diaphragm",
+   "names": {
+    "vi": "lỗ thực quản của cơ hoành",
+    "en": "oesophageal hiatus"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "muscle.diaphragm",
    "layer": "muscle",
    "external": true,

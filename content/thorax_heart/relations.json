@@ -132,32 +132,32 @@
    "fact": "f.organ.heart.left_pulmonary_surface.identity"
   },
   {
-   "id": "r.organ.pericardium.covers.organ.right_atrium",
-   "type": "covers",
+   "id": "r.organ.pericardium.wraps.organ.right_atrium",
+   "type": "wraps",
    "a": "organ.pericardium",
    "b": "organ.right_atrium",
    "depth": "core",
    "fact": "f.thorax_heart.organ_pericardium.function"
   },
   {
-   "id": "r.organ.pericardium.covers.organ.left_atrium",
-   "type": "covers",
+   "id": "r.organ.pericardium.wraps.organ.left_atrium",
+   "type": "wraps",
    "a": "organ.pericardium",
    "b": "organ.left_atrium",
    "depth": "core",
    "fact": "f.thorax_heart.organ_pericardium.function"
   },
   {
-   "id": "r.organ.pericardium.covers.organ.right_ventricle",
-   "type": "covers",
+   "id": "r.organ.pericardium.wraps.organ.right_ventricle",
+   "type": "wraps",
    "a": "organ.pericardium",
    "b": "organ.right_ventricle",
    "depth": "core",
    "fact": "f.thorax_heart.organ_pericardium.function"
   },
   {
-   "id": "r.organ.pericardium.covers.organ.left_ventricle",
-   "type": "covers",
+   "id": "r.organ.pericardium.wraps.organ.left_ventricle",
+   "type": "wraps",
    "a": "organ.pericardium",
    "b": "organ.left_ventricle",
    "depth": "core",

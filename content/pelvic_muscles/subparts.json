@@ -4,25 +4,41 @@
    "id": "muscle.levator_ani.pubococcygeus",
    "en": "pubococcygeus",
    "vi": "cơ mu cụt",
-   "source_object": "Pubococcygeus muscle.r"
+   "source_object": "Pubococcygeus muscle.r",
+   "own_name": true,
+   "facts": [
+    "f.levator_ani.pubococcygeus.identity"
+   ]
   },
   {
    "id": "muscle.levator_ani.puboanalis",
-   "en": "pubo-analis",
-   "vi": "cơ mu hậu môn",
-   "source_object": "Pubo-analis muscle.r"
+   "en": "puborectalis",
+   "vi": "cơ mu trực tràng",
+   "source_object": "Pubo-analis muscle.r",
+   "own_name": true,
+   "facts": [
+    "f.levator_ani.puboanalis.identity",
+    "f.levator_ani.puboanalis.action"
+   ]
   },
   {
    "id": "muscle.levator_ani.iliococcygeus",
    "en": "iliococcygeus",
    "vi": "cơ chậu cụt",
-   "source_object": "Iliococcygeus muscle.r"
+   "source_object": "Iliococcygeus muscle.r",
+   "own_name": true,
+   "facts": [
+    "f.levator_ani.iliococcygeus.identity"
+   ]
   },
   {
    "id": "muscle.levator_ani.tendinous_arch",
    "en": "tendinous arch of levator ani",
    "vi": "cung gân cơ nâng hậu môn",
-   "source_object": "Tendinous arch of levator ani.r"
+   "source_object": "Tendinous arch of levator ani.r",
+   "facts": [
+    "f.levator_ani.tendinous_arch.identity"
+   ]
   }
  ],
  "muscle.levator_ani_l": [
@@ -30,25 +46,41 @@
    "id": "muscle.levator_ani.pubococcygeus",
    "en": "pubococcygeus",
    "vi": "cơ mu cụt",
-   "source_object": "Pubococcygeus muscle.l"
+   "source_object": "Pubococcygeus muscle.l",
+   "own_name": true,
+   "facts": [
+    "f.levator_ani.pubococcygeus.identity"
+   ]
   },
   {
    "id": "muscle.levator_ani.puboanalis",
-   "en": "pubo-analis",
-   "vi": "cơ mu hậu môn",
-   "source_object": "Pubo-analis muscle.l"
+   "en": "puborectalis",
+   "vi": "cơ mu trực tràng",
+   "source_object": "Pubo-analis muscle.l",
+   "own_name": true,
+   "facts": [
+    "f.levator_ani.puboanalis.identity",
+    "f.levator_ani.puboanalis.action"
+   ]
   },
   {
    "id": "muscle.levator_ani.iliococcygeus",
    "en": "iliococcygeus",
    "vi": "cơ chậu cụt",
-   "source_object": "Iliococcygeus muscle.l"
+   "source_object": "Iliococcygeus muscle.l",
+   "own_name": true,
+   "facts": [
+    "f.levator_ani.iliococcygeus.identity"
+   ]
   },
   {
    "id": "muscle.levator_ani.tendinous_arch",
    "en": "tendinous arch of levator ani",
    "vi": "cung gân cơ nâng hậu môn",
-   "source_object": "Tendinous arch of levator ani.l"
+   "source_object": "Tendinous arch of levator ani.l",
+   "facts": [
+    "f.levator_ani.tendinous_arch.identity"
+   ]
   }
  ]
 }

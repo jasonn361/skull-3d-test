@@ -14,7 +14,7 @@ before anything is built from the lines:
    lines of one the source has); its ends join what they touch.
 2. Settling. Every line is then moved, no further than needed, until its tube lies outside every bone, nerve and other
    vessel and its centre line outside every muscle and joint capsule that the books do not have it enter
-   (routes_<region>.py THROUGH).
+   (routes_<region>.py THROUGH: a muscle for the whole line, between two heights, or round a place).
    Between two muscles that touch, it comes to lie in the cleft between them. A branch follows the vessel it leaves, and
    a vein the vein it drains into, so every junction stays a junction. Thick vessels are settled first, arteries before
    veins; a later one gives way to those already in place.
@@ -43,7 +43,8 @@ from clear import Bones, lift, STEP  # noqa: E402
 
 LAYER = os.environ.get('LAYER', 'vessel')
 HOME = {'vessel': HERE, 'nerve': os.path.join(HERE, '..', 'nerves')}[LAYER]      # (where the layer's routes_<key>.py lie)
-KEY = {'lower_limb': 'leg', 'upper_limb': 'arm'}       # region -> routes_<key>.py
+KEY = {'lower_limb': 'leg', 'upper_limb': 'arm', 'thorax': 'trunk'}       # region -> routes_<key>.py
+MEASURED = {'thorax': ['wall.py', '../trunk_muscles/chest_wall.py']}        # (what a routes file measures its lines with)
 GAP = 0.0002          # tubes end up 0.2 mm apart
 SOFT = 0.0010         # a centre line comes to lie this far outside a muscle, where there is room
 STEP_MAX = 0.0008     # no point moves further than this in one round
@@ -205,14 +206,19 @@ def routed(P0, way):
     return Q, np.interp(np.arange(len(P0)), xs, ys)
 
 
-def through(routes, names, muscle, y):
-    """At which of the heights y a vessel (its lines and objects: names) may run inside a muscle (routes THROUGH)."""
-    out = np.zeros(len(y), bool)
+def through(routes, names, muscle, P):
+    """At which of the points P a vessel (its lines and objects: names) may run inside a muscle (routes THROUGH: the muscle, or
+    (muscle, height, height), or (muscle, place, mm around it))."""
+    out = np.zeros(len(P), bool)
     for n in names:
         for m in routes.THROUGH.get(n, routes.THROUGH.get(n.partition('#')[0], ())):
             m, a, b = (m, np.inf, -np.inf) if isinstance(m, str) else m
-            if m in ('*', muscle):
-                out |= (y <= max(a, b)) & (y >= min(a, b))
+            if m not in ('*', muscle):
+                continue
+            if isinstance(a, tuple):
+                out |= np.linalg.norm(P - np.array(a), axis=1) < b / 1000
+            else:
+                out |= (P[:, 1] <= max(a, b)) & (P[:, 1] >= min(a, b))
     return out
 
 
@@ -511,7 +517,8 @@ def settle(za, objects, region, log=None):
                       'len': float(arc(a)[-1]), 'ends': {}})
     for l in L:
         l['rank'] = (l['kind'] == 'artery', float(l['R0'].max()), l['len'], l['obj'], l['k'])
-    junctions(L)
+    if L:
+        junctions(L)
     for n, (name, d) in enumerate(getattr(routes, 'DRAWN', {}).items()):  # (lines the source lacks: they come last, in this order)
         for k, way in enumerate(d['lines'], len(za[name]['lines']) if name in za else 0):
             Q = spline(way)
@@ -604,7 +611,7 @@ def settle(za, objects, region, log=None):
 
         def soft(near, S, name=name):                                    # (the muscles it keeps out of, and where)
             for k, sel in near:
-                sel = sel[~through(routes, [name], short(k), S[sel, 1])]
+                sel = sel[~through(routes, [name], short(k), S[sel])]
                 if len(sel):
                     yield k, sel
         tubes = []
@@ -658,7 +665,7 @@ def settle(za, objects, region, log=None):
 def settled(za, objects, region, work):
     """settle(), kept in WORK/settled.json until anything it reads has changed (it takes about a minute)."""
     f = FILES[region]
-    files = [os.path.join(HERE, n) for n in ('planes.py', 'clear.py', 'surf.py')] + [routes_path(region)]
+    files = [os.path.join(HERE, n) for n in ['planes.py', 'clear.py', 'surf.py'] + MEASURED.get(region, [])] + [routes_path(region)]
     models = f['bones'] + f.get('near_bones', []) + f['soft'] + f.get('near_muscles', []) + (f.get('nerves', []) if LAYER != 'nerve' else [])
     files += [os.path.join(ROOT, n if isinstance(n, str) else n[0]) for n in models]
     h = hashlib.sha1(json.dumps([[o, za[o]['lines']] for o in objects]).encode())
@@ -728,7 +735,7 @@ def check(region, work, log=print):
             for b, sel in world.near(world.bone, P, 0.006):
                 on_bone[sel] |= world.bones.m(b).closest(P[sel])[1] < R[sel] + 0.0010
             for k, sel in world.near(world.around, P, 0.0):
-                sel = sel[~on_bone[sel] & ~through(routes, source, short(k), P[sel, 1])]
+                sel = sel[~on_bone[sel] & ~through(routes, source, short(k), P[sel])]
                 if not len(sel):
                     continue
                 d = -signed(world.m(k), P[sel])
@@ -797,6 +804,8 @@ def check(region, work, log=print):
             step = float((q - p) @ np.asarray(towards, float)) / np.linalg.norm(towards)
             if step < 0.0005:
                 bad.append(f'{b} lies {-step * 1000:.1f} mm on the wrong side of {a} at {axis} {at}: {why}')
+    if hasattr(routes, 'check'):                                           # (what a region has to see to besides)
+        bad += routes.check(world, lines)
     for b in bad:
         log(b)
     log(f'{LAYER.upper()} LAYERS: {"PASS" if not bad else "FAIL"} ({len(lines)} parts, {len(routes.BESIDE) + len(routes.ROWS)} relations, {len(bad)} faults)')

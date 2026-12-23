@@ -65,7 +65,8 @@ export function partNamesOf( manifest ) {
 // meniscus among the ligaments, a tendon among the muscles, a trunk of a plexus among the nerves):
 // a part of a soft layer counts as that kind only when its own Vietnamese name begins with the
 // textbook's word for it, else it has no kind (null) and is asked as "which part": the organs, the
-// heart among the vessels too.
+// heart among the vessels too. The cartilage of the joint surfaces is shown with the ligaments and
+// is a cartilage (its class says so).
 const KIND_WORDS = { cartilage: [ 'sụn' ], muscle: [ 'cơ' ], ligament: [ 'dây chằng' ], nerve: [ 'thần kinh', 'dây thần kinh' ],
   vessel: [ 'động mạch', 'tĩnh mạch', 'các động mạch', 'các tĩnh mạch', 'cung mạch', 'cung động mạch', 'cung tĩnh mạch', 'mạng mạch' ] };
 export function partKindsOf( manifest ) {
@@ -74,7 +75,7 @@ export function partKindsOf( manifest ) {
     if ( ! p || typeof p.id !== 'string' ) continue;
     const id = p.id.replace( /_[rl]$/, '' );
     if ( out[ id ] !== undefined ) continue;
-    const layer = p.material === 'tooth' ? 'tooth' : typeof p.layer === 'string' ? p.layer : p.material === 'bone' ? 'bone' : null;
+    const layer = p.material === 'tooth' ? 'tooth' : p.class === 'joint_cartilage' ? 'cartilage' : typeof p.layer === 'string' ? p.layer : p.material === 'bone' ? 'bone' : null;
     const name = typeof p.vi === 'string' ? p.vi.trim().toLocaleLowerCase( 'vi' ) : '';
     const words = KIND_WORDS[ layer ];
     out[ id ] = layer === 'bone' || layer === 'tooth' ? layer : words && words.some( ( w ) => name.startsWith( w + ' ' ) ) ? layer : null;

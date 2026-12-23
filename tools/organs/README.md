@@ -68,7 +68,7 @@ why; most write a report (`*_report.json`) with what they measured.
     $P -I tools/organs/build_raw.py           # 10 every piece at its triangle count -> one raw.npz for the chest, one for the neck
     LAYER=organ REGION=thorax NO_PREVIEW=1 sh tools/muscles/run_all.sh "" /tmp/thorax_organs_build
     LAYER=organ REGION=neck NO_PREVIEW=1 sh tools/muscles/run_all.sh "" /tmp/neck_organs_build
-    $P tools/organs/finer.py thorax           # 11 more points beside the painted borders, detailed level (then: neck)
+    $P tools/organs/finer.py thorax           # 11 more points beside the painted borders, the airway's cartilage rings marked (then: neck)
     $P -I tools/organs/check.py               # the built models against each other, at every level
     python3 tools/organs/build_content.py     # manifest, cards, facts, tips, relations, registry of all six members
     $P tools/organs/landmarks.py thorax       # the landmarks on the models and their cards (then: neck)
@@ -84,6 +84,12 @@ The heart's vessels are the vessel layer's member `heart_vessels` (tools/vessels
 - build_content.py writes cards.json without the landmarks' texts, so landmarks.py runs after it every time.
 - A changed landmark rule (landmarks.py, landmark_data.py) means finer.py again before landmarks.py: it puts the fine points
   where that rule's border runs. It starts from the untouched model (WORK/bake_plain.*), so it can run any number of times.
+- The rings of cartilage of the trachea and the main bronchi are marked in the points (alpha of COLOR_0, as tendons are; manifest
+  "marked": "cartilage") and drawn in the app's one colour for cartilage (js/tissue.js). finer.py finds them with the landmark
+  rule `rings` on the detailed level and hands them to the lighter levels, which get a few points of their own beside them.
+- A new shape of the diaphragm (last: 11.5.0) means steps 6 and 9 again, then build_raw.py for the two pleural sacs and the chest
+  part of the oesophagus, which gullet.py leads through the muscle's own opening (`--piece organ.pleura_r` builds one piece).
+  Lungs, heart and pericardium stay as long as check.py finds nothing.
 - After every build of these members tools/outward/turn.py (`--check` must find 0): it turns surfaces that are wound
   the wrong way round.
 - The app draws organs without fine lines inside a part (js/inner-lines.js, SMOOTH): there is nothing to bake for them with

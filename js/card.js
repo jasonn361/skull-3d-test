@@ -46,6 +46,17 @@ function leadOf( text ) {
   const rest = text.slice( at + 2 );
   return [ label, rest.charAt( 0 ).toLocaleUpperCase( getLang() ) + rest.slice( 1 ) ];
 }
+// a section that waits for its feature: quiet bars where its lines will stand
+function drawWait( panel ) {
+  let box = panel.querySelector( '.sec-wait' );
+  if ( ! box ) {
+    box = element( 'div', 'sec-wait' );
+    box.setAttribute( 'role', 'status' );
+    for ( let i = 0; i < 4; i ++ ) box.append( element( 'i' ) );
+    panel.append( box );
+  }
+  box.setAttribute( 'aria-label', t( 'sec_wait' ) );
+}
 // a muscle's overview: the kind of a sentence's fact (an attachment: its relation), and its label
 const MUSCLE_ROWS = [ [ 'origin', 'fact_origin' ], [ 'insertion', 'fact_insertion' ], [ 'function', 'fact_action' ], [ 'innervation', 'fact_nerve' ], [ 'blood_supply', 'fact_blood' ] ];
 
@@ -89,9 +100,31 @@ export class SectionCard {
     } );
   }
 
+  // The sections that features add some seconds after the page: their chips and headings stand there from the first
+  // moment, so that nothing comes in under a finger later. One that is opened before its feature is there waits
+  // (drawWait) and is filled in when it comes (addTab); one that does not come after all goes again (settle).
+  expect( ids ) { for ( const id of ids ) this.addTab( id, 'tab_' + id, drawWait, { waits: true } ); }
+  settle( id ) {
+    const entry = this.tabs.get( id );
+    if ( ! entry?.waits ) return;
+    entry.tab.remove();
+    entry.box.remove();
+    this.tabs.delete( id );
+    if ( this.active === id ) this.active = 'overview';
+    this.refresh();
+    this.onLayout?.();
+  }
+
   // options.count( context ): a small number after the section's name (null: none)
   addTab( id, labelKey, render, options = {} ) {
-    if ( this.tabs.has( id ) ) return;
+    const had = this.tabs.get( id );
+    if ( had ) {
+      if ( ! had.waits || options.waits ) return;
+      had.panel.textContent = '';
+      Object.assign( had, { labelKey, render, count: options.count || null, waits: false } );
+      if ( this.context ) this.refresh();
+      return;
+    }
     const overview = id === 'overview';
     const tab = button();
     const box = element( 'section', 'card-sec' );
@@ -119,7 +152,7 @@ export class SectionCard {
     panel.setAttribute( 'aria-labelledby', head.id );
     panel.hidden = true;
     box.append( head, panel );
-    this.tabs.set( id, { tab, panel, box, head, title, mark, labelKey, render, count: options.count || null } );
+    this.tabs.set( id, { tab, panel, box, head, title, mark, labelKey, render, count: options.count || null, waits: !! options.waits } );
     // keep the sections in their fixed order (the arrow keys walk the Map, the eye the DOM)
     const rank = ( key ) => { const i = TAB_ORDER.indexOf( key ); return i < 0 ? TAB_ORDER.length : i; };
     const sorted = [ ...this.tabs ].sort( ( a, b ) => rank( a[ 0 ] ) - rank( b[ 0 ] ) );
@@ -220,8 +253,7 @@ export class SectionCard {
   // a new part's card starts at its top
   toTop() {
     this.endTail();
-    this.body.scrollTop = 0;
-    if ( this.scroller() === this.card ) this.card.scrollTop = 0;
+    scrollCard();
   }
 
   // the card of a group of parts or of a region; names: shown when the card has none (a region's)
@@ -248,8 +280,9 @@ export class SectionCard {
     }
   }
 
-  render( manifest, part, state, side = part?.side ) {
-    const scroll = cardScroll();
+  // top: the card begins at its top, which the caller sees to: where it stands now is neither read nor kept
+  render( manifest, part, state, side = part?.side, { top = false } = {} ) {
+    const scroll = top ? null : cardScroll();
     this.context = { manifest, part, state, side };
     const group = this.group && this.content?.cards.get( this.group );
     renderCard( manifest, part, side );
@@ -309,7 +342,7 @@ export class SectionCard {
     if ( group && this.onGroupCard ) { try { this.onGroupCard( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
     // a group of muscles: its action played on the model (js/motion_ui.js)
     if ( group && this.motionGroupRow ) { try { this.motionGroupRow( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
-    scrollCard( scroll );
+    if ( scroll?.some( Boolean ) ) scrollCard( scroll ); // (one that stood at its top still does)
   }
 
   changeSetting( key, value ) {

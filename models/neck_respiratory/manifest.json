@@ -95,6 +95,7 @@
    "color": "#7FB7BE",
    "natural": "#DCD3C2",
    "material": "organ",
+   "marked": "cartilage",
    "source_object": "trachea_cervical (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
     "low": 604,

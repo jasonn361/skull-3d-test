@@ -12,10 +12,10 @@
    "fact": "f.thorax_digestive.organ_oesophagus_thoracic.function"
   },
   {
-   "id": "r.organ.oesophagus_thoracic.passes_through.muscle.diaphragm",
+   "id": "r.organ.oesophagus_thoracic.passes_through.muscle.diaphragm.oesophageal_hiatus",
    "type": "passes_through",
    "a": "organ.oesophagus_thoracic",
-   "b": "muscle.diaphragm",
+   "b": "muscle.diaphragm.oesophageal_hiatus",
    "depth": "core",
    "fact": "f.organ.oesophagus_thoracic.diaphragmatic_constriction.identity"
   },

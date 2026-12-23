@@ -376,9 +376,9 @@ RELATED = [
     ('organ.right_ventricle', 'borders', 'muscle.diaphragm', _on('heart.diaphragmatic_surface')),
     ('organ.left_ventricle', 'borders', 'muscle.diaphragm', _on('heart.diaphragmatic_surface')),
     ('organ.left_ventricle', 'borders', 'organ.left_lung_superior_lobe', _on('heart.left_pulmonary_surface')),
-    *[('organ.pericardium', 'covers', c, _of('organ.pericardium')) for c in _CHAMBERS],
+    *[('organ.pericardium', 'wraps', c, _of('organ.pericardium')) for c in _CHAMBERS],
     ('organ.pericardium', 'borders', 'muscle.diaphragm', _on('pericardium.fibrous_pericardium')),
-    *[('organ.pleura', 'covers', lobe, _of('organ.pleura')) for _, lobe, *_ in LOBES],
+    *[('organ.pleura', 'wraps', lobe, _of('organ.pleura')) for _, lobe, *_ in LOBES],
     ('organ.pleura', 'borders', 'muscle.diaphragm', _on('pleura.diaphragmatic')),
     *[(b, 'ventilates', lobe, _of(b)) for b, lobe, *_ in LOBES],
     ('organ.right_lung_superior_lobe', 'borders', 'organ.right_lung_middle_lobe', _of('organ.right_lung_superior_lobe', 'fissures')),
@@ -388,7 +388,7 @@ RELATED = [
     ('organ.right_lung_inferior_lobe', 'borders', 'muscle.diaphragm', _on('lung.diaphragmatic_surface')),
     ('organ.left_lung_inferior_lobe', 'borders', 'muscle.diaphragm', _on('lung.diaphragmatic_surface')),
     ('organ.right_lung_inferior_lobe', 'borders', 'organ.oesophagus_thoracic', _on('right_lung.groove_oesophagus')),
-    ('organ.oesophagus_thoracic', 'passes_through', 'muscle.diaphragm', _on('oesophagus_thoracic.diaphragmatic_constriction')),
+    ('organ.oesophagus_thoracic', 'passes_through', 'muscle.diaphragm.oesophageal_hiatus', _on('oesophagus_thoracic.diaphragmatic_constriction')),
     ('organ.oesophagus_thoracic', 'borders', 'organ.left_main_bronchus', _on('oesophagus_thoracic.aortic_constriction')),
 ]
 # the two pieces of a tube split at the neck border: (lower piece, upper piece)

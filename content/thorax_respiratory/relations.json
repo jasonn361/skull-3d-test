@@ -76,40 +76,40 @@
    "fact": "f.thorax_respiratory.organ_trachea_thoracic.function"
   },
   {
-   "id": "r.organ.pleura.covers.organ.right_lung_superior_lobe",
-   "type": "covers",
+   "id": "r.organ.pleura.wraps.organ.right_lung_superior_lobe",
+   "type": "wraps",
    "a": "organ.pleura",
    "b": "organ.right_lung_superior_lobe",
    "depth": "core",
    "fact": "f.thorax_respiratory.organ_pleura.function"
   },
   {
-   "id": "r.organ.pleura.covers.organ.right_lung_middle_lobe",
-   "type": "covers",
+   "id": "r.organ.pleura.wraps.organ.right_lung_middle_lobe",
+   "type": "wraps",
    "a": "organ.pleura",
    "b": "organ.right_lung_middle_lobe",
    "depth": "core",
    "fact": "f.thorax_respiratory.organ_pleura.function"
   },
   {
-   "id": "r.organ.pleura.covers.organ.right_lung_inferior_lobe",
-   "type": "covers",
+   "id": "r.organ.pleura.wraps.organ.right_lung_inferior_lobe",
+   "type": "wraps",
    "a": "organ.pleura",
    "b": "organ.right_lung_inferior_lobe",
    "depth": "core",
    "fact": "f.thorax_respiratory.organ_pleura.function"
   },
   {
-   "id": "r.organ.pleura.covers.organ.left_lung_superior_lobe",
-   "type": "covers",
+   "id": "r.organ.pleura.wraps.organ.left_lung_superior_lobe",
+   "type": "wraps",
    "a": "organ.pleura",
    "b": "organ.left_lung_superior_lobe",
    "depth": "core",
    "fact": "f.thorax_respiratory.organ_pleura.function"
   },
   {
-   "id": "r.organ.pleura.covers.organ.left_lung_inferior_lobe",
-   "type": "covers",
+   "id": "r.organ.pleura.wraps.organ.left_lung_inferior_lobe",
+   "type": "wraps",
    "a": "organ.pleura",
    "b": "organ.left_lung_inferior_lobe",
    "depth": "core",

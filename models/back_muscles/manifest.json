@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/back_muscles/muscles_low.glb",
-   "triangles": 9712,
-   "vertices": 4886,
-   "bytes": 396556,
+   "triangles": 11583,
+   "vertices": 5967,
+   "bytes": 474740,
    "bbox": {
     "min": [
      -0.184747,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/back_muscles/muscles_medium.glb",
-   "triangles": 26070,
-   "vertices": 13065,
-   "bytes": 985696,
+   "triangles": 30620,
+   "vertices": 15418,
+   "bytes": 1156312,
    "bbox": {
     "min": [
      -0.184747,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/back_muscles/muscles_full.glb",
-   "triangles": 142206,
-   "vertices": 71145,
-   "bytes": 5169912,
+   "triangles": 162288,
+   "vertices": 81261,
+   "bytes": 5897400,
    "bbox": {
     "min": [
      -0.184747,
@@ -136,20 +136,20 @@
    },
    "bbox": {
     "min": [
-     -0.184747,
-     0.931327,
-     -0.120009
+     -0.184955,
+     0.931386,
+     -0.121703
     ],
     "max": [
-     0.002163,
-     1.34191,
-     -0.018302
+     0.00228,
+     1.342056,
+     -0.018452
     ]
    },
    "center": [
-    -0.091292,
-    1.136619,
-    -0.069156
+    -0.091337,
+    1.136721,
+    -0.070077
    ]
   },
   {
@@ -169,20 +169,20 @@
    },
    "bbox": {
     "min": [
-     -0.087292,
-     1.25953,
-     -0.113338
+     -0.087524,
+     1.258974,
+     -0.11428
     ],
     "max": [
-     0.0011,
-     1.438999,
-     -0.08266
+     0.00108,
+     1.417283,
+     -0.090644
     ]
    },
    "center": [
-    -0.043096,
-    1.349265,
-    -0.097999
+    -0.043222,
+    1.338129,
+    -0.102462
    ]
   },
   {
@@ -202,20 +202,20 @@
    },
    "bbox": {
     "min": [
-     -0.064233,
-     1.359657,
-     -0.102302
+     -0.064256,
+     1.358174,
+     -0.102757
     ],
     "max": [
-     0.001005,
-     1.460572,
-     -0.067796
+     0.001274,
+     1.451511,
+     -0.079733
     ]
    },
    "center": [
-    -0.031614,
-    1.410114,
-    -0.085049
+    -0.031491,
+    1.404842,
+    -0.091245
    ]
   },
   {
@@ -225,7 +225,7 @@
    "side": "R",
    "en": "Levator scapulae (right)",
    "vi": "Cơ nâng vai (phải)",
-   "color": "#C43E2F",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Levator scapulae.r",
    "triangles": {
@@ -268,20 +268,20 @@
    },
    "bbox": {
     "min": [
-     -0.103882,
-     1.338867,
-     -0.093694
+     -0.106182,
+     1.361129,
+     -0.092265
     ],
     "max": [
-     0.001357,
-     1.463926,
-     -0.027311
+     0.001493,
+     1.464212,
+     -0.013297
     ]
    },
    "center": [
-    -0.051262,
-    1.401396,
-    -0.060503
+    -0.052345,
+    1.412671,
+    -0.052781
    ]
   },
   {
@@ -291,7 +291,7 @@
    "side": "R",
    "en": "Serratus posterior inferior (right)",
    "vi": "Cơ răng sau dưới (phải)",
-   "color": "#8A2B2C",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Serratus posterior inferior muscle.r",
    "triangles": {
@@ -301,20 +301,20 @@
    },
    "bbox": {
     "min": [
-     -0.11107,
-     1.021405,
-     -0.094745
+     -0.111043,
+     1.047071,
+     -0.094692
     ],
     "max": [
-     0.002027,
-     1.2004,
-     -0.057948
+     0.002483,
+     1.204505,
+     -0.057614
     ]
    },
    "center": [
-    -0.054522,
-    1.110903,
-    -0.076346
+    -0.05428,
+    1.125788,
+    -0.076153
    ]
   },
   {
@@ -324,7 +324,7 @@
    "side": "R",
    "en": "Splenius capitis (right)",
    "vi": "Cơ gối đầu (phải)",
-   "color": "#A23A40",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Splenius capitis muscle.r",
    "triangles": {
@@ -334,20 +334,20 @@
    },
    "bbox": {
     "min": [
-     -0.0604,
-     1.357656,
-     -0.103112
+     -0.060621,
+     1.357787,
+     -0.103265
     ],
     "max": [
-     0.000775,
-     1.573114,
-     -0.018931
+     0.000721,
+     1.573431,
+     -0.018954
     ]
    },
    "center": [
-    -0.029813,
-    1.465385,
-    -0.061022
+    -0.02995,
+    1.465609,
+    -0.06111
    ]
   },
   {
@@ -357,7 +357,7 @@
    "side": "R",
    "en": "Splenius cervicis (right)",
    "vi": "Cơ gối cổ (phải)",
-   "color": "#8A2B2C",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Splenius colli muscle.r",
    "triangles": {
@@ -367,20 +367,20 @@
    },
    "bbox": {
     "min": [
-     -0.042586,
-     1.285466,
-     -0.104328
+     -0.04263,
+     1.285377,
+     -0.104389
     ],
     "max": [
-     0.000891,
-     1.542732,
-     -0.012223
+     0.001084,
+     1.542954,
+     -0.01214
     ]
    },
    "center": [
-    -0.020847,
-    1.414099,
-    -0.058275
+    -0.020773,
+    1.414165,
+    -0.058265
    ]
   },
   {
@@ -390,7 +390,7 @@
    "side": "R",
    "en": "Iliocostalis (right)",
    "vi": "Cơ chậu sườn (phải)",
-   "color": "#CB5F59",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Iliocostalis lumborum muscle.r, Iliocostalis thoracis muscle.r, Iliocostalis colli muscle.r",
    "triangles": {
@@ -400,20 +400,20 @@
    },
    "bbox": {
     "min": [
-     -0.104051,
-     0.883328,
-     -0.102784
+     -0.104649,
+     0.883651,
+     -0.102805
     ],
     "max": [
-     -0.010728,
-     1.491719,
-     -0.010342
+     -0.009977,
+     1.491849,
+     -0.010044
     ]
    },
    "center": [
-    -0.057389,
-    1.187524,
-    -0.056563
+    -0.057313,
+    1.18775,
+    -0.056425
    ]
   },
   {
@@ -433,20 +433,20 @@
    },
    "bbox": {
     "min": [
-     -0.069015,
-     0.902273,
-     -0.101385
+     -0.070455,
+     0.900825,
+     -0.101642
     ],
     "max": [
-     0.001435,
-     1.570137,
-     -0.01142
+     0.001358,
+     1.570139,
+     -0.01131
     ]
    },
    "center": [
-    -0.03379,
-    1.236205,
-    -0.056403
+    -0.034548,
+    1.235482,
+    -0.056476
    ]
   },
   {
@@ -456,30 +456,30 @@
    "side": "R",
    "en": "Spinalis (right)",
    "vi": "Cơ gai (phải)",
-   "color": "#CB5F59",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Spinalis thoracis muscle.r, Spinalis colli muscle.r, Spinalis capitis muscle.r",
    "triangles": {
-    "low": 224,
-    "medium": 532,
-    "full": 5272
+    "low": 330,
+    "medium": 742,
+    "full": 5934
    },
    "bbox": {
     "min": [
-     -0.043981,
-     1.034007,
-     -0.102958
+     -0.012384,
+     1.033623,
+     -0.102779
     ],
     "max": [
-     0.000881,
-     1.572771,
-     -0.024957
+     0.000964,
+     1.569346,
+     -0.043949
     ]
    },
    "center": [
-    -0.02155,
-    1.303389,
-    -0.063958
+    -0.00571,
+    1.301485,
+    -0.073364
    ]
   },
   {
@@ -493,26 +493,26 @@
    "material": "muscle",
    "source_object": "Semispinalis thoracis muscle.r, Semispinalis colli muscle.r, Semispinalis capitis muscle.r",
    "triangles": {
-    "low": 542,
-    "medium": 1078,
-    "full": 1868
+    "low": 781,
+    "medium": 1774,
+    "full": 4534
    },
    "bbox": {
     "min": [
-     -0.045754,
+     -0.045861,
      1.149645,
      -0.099299
     ],
     "max": [
      0.001214,
-     1.573692,
-     -0.024946
+     1.57377,
+     -0.020548
     ]
    },
    "center": [
-    -0.02227,
-    1.361668,
-    -0.062123
+    -0.022323,
+    1.361707,
+    -0.059924
    ]
   },
   {
@@ -522,7 +522,7 @@
    "side": "R",
    "en": "Multifidus (right)",
    "vi": "Cơ nhiều chân (phải)",
-   "color": "#A23A40",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Multifidus lumborum muscle.r, Multifidus thoracis muscle.r, Multifidus colli muscle.r",
    "triangles": {
@@ -555,7 +555,7 @@
    "side": "R",
    "en": "Rotatores (right)",
    "vi": "Các cơ xoay (phải)",
-   "color": "#C43E2F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Rotatores.r",
    "triangles": {
@@ -588,7 +588,7 @@
    "side": "R",
    "en": "Interspinales (right)",
    "vi": "Các cơ gian gai (phải)",
-   "color": "#C43E2F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Interspinales lumborum muscles.r, Interspinales thoracis muscles.r, Interspinales colli muscles.r",
    "triangles": {
@@ -621,13 +621,13 @@
    "side": "R",
    "en": "Intertransversarii (right)",
    "vi": "Các cơ gian ngang (phải)",
-   "color": "#C43E2F",
+   "color": "#8A2B2C",
    "material": "muscle",
-   "source_object": "Ventral parts of lateral intertransversarii lumborum muscles.r, Dorsal parts of lateral intertransversarii lumborum muscles.r",
+   "source_object": "Ventral parts of lateral intertransversarii lumborum muscles.r, Dorsal parts of lateral intertransversarii lumborum muscles.r, BodyParts3D FMA71442, FMA71443",
    "triangles": {
-    "low": 418,
-    "medium": 988,
-    "full": 1710
+    "low": 962,
+    "medium": 2324,
+    "full": 8476
    },
    "bbox": {
     "min": [
@@ -637,14 +637,14 @@
     ],
     "max": [
      -0.012935,
-     1.146637,
-     -0.01701
+     1.543029,
+     -0.005903
     ]
    },
    "center": [
     -0.030787,
-    1.069504,
-    -0.036818
+    1.2677,
+    -0.031264
    ]
   },
   {
@@ -697,20 +697,20 @@
    },
    "bbox": {
     "min": [
-     -0.002163,
-     0.931327,
-     -0.120009
+     -0.00228,
+     0.931374,
+     -0.121676
     ],
     "max": [
-     0.184747,
-     1.34191,
-     -0.018302
+     0.184952,
+     1.341992,
+     -0.01826
     ]
    },
    "center": [
-    0.091292,
-    1.136619,
-    -0.069156
+    0.091336,
+    1.136683,
+    -0.069968
    ]
   },
   {
@@ -730,20 +730,20 @@
    },
    "bbox": {
     "min": [
-     -0.0011,
-     1.25953,
-     -0.113338
+     -0.00108,
+     1.258974,
+     -0.11428
     ],
     "max": [
-     0.087292,
-     1.438999,
-     -0.08266
+     0.087524,
+     1.417283,
+     -0.090644
     ]
    },
    "center": [
-    0.043096,
-    1.349265,
-    -0.097999
+    0.043222,
+    1.338129,
+    -0.102462
    ]
   },
   {
@@ -763,20 +763,20 @@
    },
    "bbox": {
     "min": [
-     -0.001005,
-     1.359657,
-     -0.102302
+     -0.001274,
+     1.358174,
+     -0.102757
     ],
     "max": [
-     0.064233,
-     1.460572,
-     -0.067796
+     0.064256,
+     1.451511,
+     -0.079733
     ]
    },
    "center": [
-    0.031614,
-    1.410114,
-    -0.085049
+    0.031491,
+    1.404842,
+    -0.091245
    ]
   },
   {
@@ -786,7 +786,7 @@
    "side": "L",
    "en": "Levator scapulae (left)",
    "vi": "Cơ nâng vai (trái)",
-   "color": "#C43E2F",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Levator scapulae.l",
    "triangles": {
@@ -829,20 +829,20 @@
    },
    "bbox": {
     "min": [
-     -0.001357,
-     1.338867,
-     -0.093694
+     -0.001493,
+     1.361129,
+     -0.092265
     ],
     "max": [
-     0.103882,
-     1.463926,
-     -0.027311
+     0.106182,
+     1.464212,
+     -0.013297
     ]
    },
    "center": [
-    0.051262,
-    1.401396,
-    -0.060503
+    0.052345,
+    1.412671,
+    -0.052781
    ]
   },
   {
@@ -852,7 +852,7 @@
    "side": "L",
    "en": "Serratus posterior inferior (left)",
    "vi": "Cơ răng sau dưới (trái)",
-   "color": "#8A2B2C",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Serratus posterior inferior muscle.l",
    "triangles": {
@@ -862,20 +862,20 @@
    },
    "bbox": {
     "min": [
-     -0.002027,
-     1.021405,
-     -0.094745
+     -0.002483,
+     1.047071,
+     -0.094692
     ],
     "max": [
-     0.11107,
-     1.2004,
-     -0.057948
+     0.111085,
+     1.20456,
+     -0.057614
     ]
    },
    "center": [
-    0.054522,
-    1.110903,
-    -0.076346
+    0.054301,
+    1.125816,
+    -0.076153
    ]
   },
   {
@@ -885,7 +885,7 @@
    "side": "L",
    "en": "Splenius capitis (left)",
    "vi": "Cơ gối đầu (trái)",
-   "color": "#A23A40",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Splenius capitis muscle.l",
    "triangles": {
@@ -895,20 +895,20 @@
    },
    "bbox": {
     "min": [
-     -0.000775,
-     1.357656,
-     -0.103112
+     -0.000721,
+     1.357787,
+     -0.103265
     ],
     "max": [
-     0.0604,
-     1.573114,
-     -0.018931
+     0.060621,
+     1.573431,
+     -0.018954
     ]
    },
    "center": [
-    0.029813,
-    1.465385,
-    -0.061022
+    0.02995,
+    1.465609,
+    -0.06111
    ]
   },
   {
@@ -918,7 +918,7 @@
    "side": "L",
    "en": "Splenius cervicis (left)",
    "vi": "Cơ gối cổ (trái)",
-   "color": "#8A2B2C",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Splenius colli muscle.l",
    "triangles": {
@@ -928,20 +928,20 @@
    },
    "bbox": {
     "min": [
-     -0.000891,
-     1.285465,
-     -0.104328
+     -0.001084,
+     1.285376,
+     -0.104389
     ],
     "max": [
-     0.042586,
-     1.542732,
-     -0.012223
+     0.04263,
+     1.542954,
+     -0.01214
     ]
    },
    "center": [
-    0.020847,
-    1.414099,
-    -0.058275
+    0.020773,
+    1.414165,
+    -0.058265
    ]
   },
   {
@@ -951,7 +951,7 @@
    "side": "L",
    "en": "Iliocostalis (left)",
    "vi": "Cơ chậu sườn (trái)",
-   "color": "#CB5F59",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Iliocostalis lumborum muscle.l, Iliocostalis thoracis muscle.l, Iliocostalis colli muscle",
    "triangles": {
@@ -961,20 +961,20 @@
    },
    "bbox": {
     "min": [
-     0.010728,
-     0.883328,
-     -0.102784
+     0.009977,
+     0.883651,
+     -0.102739
     ],
     "max": [
-     0.104051,
-     1.491719,
-     -0.010342
+     0.104821,
+     1.491849,
+     -0.010044
     ]
    },
    "center": [
-    0.057389,
-    1.187524,
-    -0.056563
+    0.057399,
+    1.18775,
+    -0.056392
    ]
   },
   {
@@ -994,20 +994,20 @@
    },
    "bbox": {
     "min": [
-     -0.001435,
-     0.902273,
-     -0.101385
+     -0.001358,
+     0.900825,
+     -0.101642
     ],
     "max": [
-     0.069015,
-     1.570137,
-     -0.01142
+     0.070455,
+     1.570139,
+     -0.011189
     ]
    },
    "center": [
-    0.03379,
-    1.236205,
-    -0.056403
+    0.034548,
+    1.235482,
+    -0.056416
    ]
   },
   {
@@ -1017,30 +1017,30 @@
    "side": "L",
    "en": "Spinalis (left)",
    "vi": "Cơ gai (trái)",
-   "color": "#CB5F59",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Spinalis thoracis muscle.l, Spinalis colli muscle.l, Spinalis capitis muscle.l",
    "triangles": {
-    "low": 224,
-    "medium": 532,
-    "full": 5272
+    "low": 330,
+    "medium": 742,
+    "full": 5924
    },
    "bbox": {
     "min": [
-     -0.000881,
-     1.034007,
-     -0.102958
+     -0.000975,
+     1.033749,
+     -0.102779
     ],
     "max": [
-     0.043981,
-     1.572771,
-     -0.024957
+     0.012384,
+     1.569346,
+     -0.043949
     ]
    },
    "center": [
-    0.02155,
-    1.303389,
-    -0.063958
+    0.005705,
+    1.301548,
+    -0.073364
    ]
   },
   {
@@ -1054,9 +1054,9 @@
    "material": "muscle",
    "source_object": "Semispinalis thoracis muscle.l, Semispinalis colli muscle.l, Semispinalis capitis muscle.l",
    "triangles": {
-    "low": 418,
-    "medium": 988,
-    "full": 1710
+    "low": 776,
+    "medium": 1802,
+    "full": 4544
    },
    "bbox": {
     "min": [
@@ -1083,7 +1083,7 @@
    "side": "L",
    "en": "Multifidus (left)",
    "vi": "Cơ nhiều chân (trái)",
-   "color": "#A23A40",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Multifidus lumborum muscle.l, Multifidus thoracis muscle.l, Multifidus colli muscle.l",
    "triangles": {
@@ -1116,7 +1116,7 @@
    "side": "L",
    "en": "Rotatores (left)",
    "vi": "Các cơ xoay (trái)",
-   "color": "#C43E2F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Rotatores.l",
    "triangles": {
@@ -1149,7 +1149,7 @@
    "side": "L",
    "en": "Interspinales (left)",
    "vi": "Các cơ gian gai (trái)",
-   "color": "#C43E2F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Interspinales lumborum muscles.l, Interspinales thoracis muscles.l, Interspinales colli muscles.l",
    "triangles": {
@@ -1182,13 +1182,13 @@
    "side": "L",
    "en": "Intertransversarii (left)",
    "vi": "Các cơ gian ngang (trái)",
-   "color": "#C43E2F",
+   "color": "#8A2B2C",
    "material": "muscle",
-   "source_object": "Ventral parts of lateral intertransversarii lumborum muscles.l, Dorsal parts of lateral intertransversarii lumborum muscles.l",
+   "source_object": "Ventral parts of lateral intertransversarii lumborum muscles.l, Dorsal parts of lateral intertransversarii lumborum muscles.l, BodyParts3D FMA71442, FMA71443",
    "triangles": {
-    "low": 418,
-    "medium": 988,
-    "full": 1710
+    "low": 936,
+    "medium": 2272,
+    "full": 8212
    },
    "bbox": {
     "min": [
@@ -1198,14 +1198,14 @@
     ],
     "max": [
      0.048638,
-     1.146637,
-     -0.01701
+     1.541499,
+     -0.005555
     ]
    },
    "center": [
     0.030787,
-    1.069504,
-    -0.036818
+    1.266935,
+    -0.03109
    ]
   }
  ],
@@ -1220,6 +1220,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/back_muscles/landmarks.json",
-  "count": 106
+  "count": 110
  }
 }

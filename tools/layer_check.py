@@ -1,13 +1,16 @@
 """Release check for soft-tissue layers (person, 2026-12-18: every new part ships with the bones' full
 feature set at once). For every registry member region that holds a soft layer (muscle, ligament, nerve, vessel, or a
 body system of organs: registry status "member" with "layer_of"), each of its parts must have:
-- a card with a Vietnamese and an English name;
+- a card with a Vietnamese and an English name, the VTT book's where it has one; its other Vietnamese names
+  (names.vi_alt) shown as "còn gọi" (a row in content/alt_names.json: python3 tools/names/vtt_names.py writes both);
 - a Latin name (content/latin_names.json), unless listed with null in tools/latin_names/manual.json on purpose (no TA98 term);
 - at least one landmark of its own (an id "<entity>.<...>" in some models/*/landmarks.json);
 - practice questions (an item of the region's questions.json): "name it" and "tap it" at least;
 - muscles: an action to play (the region's motions file, js/muscle_motion.js), a tendon by its muscle's; the Play
   row's own action words ("labels") and why it matters (content/muscle_roles.json); tests/motion_visible.mjs then
   checks in the app that every joint-moving muscle moves its bones;
+- nerves and vessels: tools/follow/check.py and tests/motion_width.mjs then check that each goes with the bones as a tube
+  that keeps its width;
 - the info block (person, 2026-12-18), as facts in content/<region>/facts.json ("about": the entity) that the card's
   text shows (facts_in_text), each with two agreeing sources (status "cross_checked") or marked "sources_differ"
   (then hidden, as every disputed fact): muscle = origin + insertion (kind "attachment", relation "origin"/"insertion"),
@@ -23,6 +26,8 @@ Exit 1 and a list when anything is missing.   python3 tools/layer_check.py [--qu
 """
 import json, os, re, sys, glob
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'names'))
+from vtt_names import unshown      # (the other names of a card that its "còn gọi" line does not show)
 SOFT = {'muscle', 'ligament', 'nerve', 'vessel', 'lymphatic', 'respiratory', 'digestive'}      # (the last four: body systems, the organs' layers)
 # muscles whose role no second source states (looked for in Wikipedia, TeachMeAnatomy, OpenStax): shown without one
 ROLES_LOOKED = {'temporoparietalis'}
@@ -72,6 +77,7 @@ def facts_by(rid):
 def main():
     reg = registry()
     latin = read('content/latin_names.json')['names']
+    other_names = read('content/alt_names.json')['names']
     no_latin = {k for k, v in read('tools/latin_names/manual.json').items() if v is None}   # (no TA98 term, on purpose)
     landmark_ids = set()
     for f in glob.glob(os.path.join(ROOT, 'models', '*', 'landmarks.json')):
@@ -113,6 +119,8 @@ def main():
             c = cards.get(eid)
             if not c or not c['names'].get('vi') or not c['names'].get('en'):
                 miss.append('names')
+            elif unshown(c['names'], eid, other_names):
+                miss.append('its other names as "còn gọi" (tools/names/vtt_names.py)')
             if eid not in latin and eid not in no_latin:
                 miss.append('Latin')
             if eid not in owners and eid not in no_marks:
@@ -150,6 +158,14 @@ def main():
     # (2026-12-19, the person: "the fingers are clipping with each other") no bone runs into another while a muscle
     # plays (tools/motions/clip_check.py; a few minutes: NO_CLIP=1 skips it while working, never before a merge)
     import subprocess
+    # (2026-12-23) two quick ones: "Make ligament and cartilage different colors" (the person), and no class of the app with
+    # two methods of one name (two branches that both added one join without a clash, and one of the two is lost)
+    for test, row in [('tissue_colours', ('colours', 'cartilage and ligaments', ['colours that are easy to tell apart'])),
+                      ('one_name', ('js', 'the classes', ['a name of its own for every method']))]:
+        r = subprocess.run(['node', os.path.join(ROOT, f'tests/{test}.mjs')], capture_output=True, text=True)
+        if r.returncode:
+            print(r.stdout or r.stderr)
+            problems.append(row)
     # (2026-12-22) and several layers together play the same as each on its own (tools/motions/merge_check.py)
     checks = [('range', 'joint turns within range'), ('merge', 'the same Play in a view of several layers'), ('clip', 'no bone runs into another')]
     for name, what in checks[:-1] if os.environ.get('NO_CLIP') else checks:

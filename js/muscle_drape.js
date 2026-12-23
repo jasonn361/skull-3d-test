@@ -55,7 +55,8 @@ export class MuscleDrape {
     if ( u <= 0 ) x = ( u + 1 ) * A;
     else if ( this.back ) x = ( 1 - u ) * A;
     else { lo = A; hi = A + B; x = A + u * B; }
-    const i = Math.min( hi - 1, Math.max( lo, Math.floor( x ) ) ), t = x - i;
+    // (a Play that begins at rest has no step before its start: lo and hi are the same there)
+    const i = Math.max( lo, Math.min( hi - 1, Math.floor( x ) ) ), t = x - i;
     // a smooth curve through the steps (Catmull-Rom)
     const k = [ Math.max( lo, i - 1 ), i, i + 1, Math.min( hi, i + 2 ) ], t2 = t * t, t3 = t2 * t;
     const w = [ - 0.5 * t3 + t2 - 0.5 * t, 1.5 * t3 - 2.5 * t2 + 1, - 1.5 * t3 + 2 * t2 + 0.5 * t, 0.5 * t3 - 0.5 * t2 ];

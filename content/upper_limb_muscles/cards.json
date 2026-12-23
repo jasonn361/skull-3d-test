@@ -6,7 +6,9 @@
    "type": "muscle",
    "names": {
     "vi": "cơ ngực lớn",
-    "vi_alt": [],
+    "vi_alt": [
+     "cơ ngực to"
+    ],
     "en": "pectoralis major",
     "vi_draft": false
    },
@@ -22,10 +24,24 @@
       ]
      },
      {
-      "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
-      "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.",
+      "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+      "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+      ]
+     },
+     {
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     },
+     {
+      "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+      "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.2"
       ]
      },
      {
@@ -44,13 +60,6 @@
      }
     ],
     "extra": [
-     {
-      "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
-      "en": "Pectoralis major arises from the front of the inner third of the clavicle.",
-      "facts_in_text": [
-       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
-      ]
-     },
      {
       "vi": "Cơ ngực lớn được cấp máu bởi nhánh ngực của động mạch cùng vai – ngực.",
       "en": "Pectoralis major is supplied with blood by the pectoral branch of the thoracoacromial artery.",
@@ -156,7 +165,7 @@
       ]
      },
      {
-      "vi": "Cơ dưới đòn do thần kinh dưới đòn chi phối.",
+      "vi": "Cơ dưới đòn do thần kinh cơ dưới đòn chi phối.",
       "en": "Subclavius is supplied by the nerve to subclavius.",
       "facts_in_text": [
        "f.upper_limb_muscles.subclavius.nerve"
@@ -179,7 +188,9 @@
    "type": "muscle",
    "names": {
     "vi": "cơ răng trước",
-    "vi_alt": [],
+    "vi_alt": [
+     "cơ răng to"
+    ],
     "en": "serratus anterior",
     "vi_draft": false
    },
@@ -232,7 +243,9 @@
    "type": "muscle",
    "names": {
     "vi": "cơ delta",
-    "vi_alt": [],
+    "vi_alt": [
+     "cơ đenta"
+    ],
     "en": "deltoid",
     "vi_draft": false
    },
@@ -937,8 +950,8 @@
       ]
      },
      {
-      "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II và III.",
-      "en": "Flexor carpi radialis inserts on the bases of the second and third metacarpals.",
+      "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II.",
+      "en": "Flexor carpi radialis inserts on the base of the second metacarpal.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
       ]
@@ -1085,7 +1098,8 @@
    "names": {
     "vi": "cơ gấp các ngón nông",
     "vi_alt": [
-     "cơ gấp chung nông các ngón tay"
+     "cơ gấp chung nông các ngón tay",
+     "cơ gấp nông các ngón tay"
     ],
     "en": "flexor digitorum superficialis",
     "vi_draft": false
@@ -1140,7 +1154,8 @@
    "names": {
     "vi": "cơ gấp các ngón sâu",
     "vi_alt": [
-     "cơ gấp sâu các ngón tay"
+     "cơ gấp sâu các ngón tay",
+     "cơ gấp chung sâu ngón tay"
     ],
     "en": "flexor digitorum profundus",
     "vi_draft": false
@@ -1523,7 +1538,8 @@
    "names": {
     "vi": "cơ duỗi các ngón",
     "vi_alt": [
-     "cơ duỗi các ngón tay"
+     "cơ duỗi các ngón tay",
+     "cơ duỗi chung ngón tay"
     ],
     "en": "extensor digitorum",
     "vi_draft": false
@@ -1600,8 +1616,8 @@
       ]
      },
      {
-      "vi": "Cơ duỗi ngón út tận hết ở cân duỗi ngón út.",
-      "en": "Extensor digiti minimi ends in the extensor expansion of the little finger.",
+      "vi": "Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.",
+      "en": "Extensor digiti minimi inserts on the back of the proximal phalanx of the little finger.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
       ]
@@ -1850,7 +1866,9 @@
    "type": "muscle",
    "names": {
     "vi": "cơ duỗi ngón trỏ",
-    "vi_alt": [],
+    "vi_alt": [
+     "cơ duỗi riêng ngón trỏ"
+    ],
     "en": "extensor indicis",
     "vi_draft": false
    },
@@ -1976,8 +1994,8 @@
       ]
      },
      {
-      "vi": "Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang.",
-      "en": "Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium.",
+      "vi": "Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang (đầu nông), ở xương thê và xương cả (đầu sâu).",
+      "en": "Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium (superficial head), and from the trapezoid and the capitate (deep head).",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
       ]
@@ -2170,6 +2188,79 @@
    }
   },
   {
+   "id": "muscle.palmaris_brevis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gan tay ngắn",
+    "vi_alt": [
+     "cơ gan tay bì"
+    ],
+    "en": "palmaris brevis",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gan tay ngắn kéo da bờ trong bàn tay về phía giữa gan tay, làm căng da gan bàn tay và làm lòng bàn tay lõm sâu thêm khi nắm.",
+      "en": "Palmaris brevis draws the skin of the medial border of the hand towards the middle of the palm; it tenses the skin and deepens the hollow of the palm in a grip.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_brevis.action"
+      ]
+     },
+     {
+      "vi": "Cơ gan tay ngắn có nguyên ủy ở bờ trong cân gan tay và mạc giữ gân gấp.",
+      "en": "Palmaris brevis arises from the medial margin of the palmar aponeurosis and the flexor retinaculum.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_brevis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ gan tay ngắn bám tận vào da bờ trong bàn tay.",
+      "en": "Palmaris brevis inserts into the skin of the medial border of the hand.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_brevis.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ gan tay ngắn do nhánh nông thần kinh trụ chi phối.",
+      "en": "Palmaris brevis is supplied by the superficial branch of the ulnar nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_brevis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ gan tay ngắn được cấp máu bởi cung động mạch gan tay nông.",
+      "en": "Palmaris brevis is supplied with blood by the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_brevis.blood"
+      ]
+     },
+     {
+      "vi": "Cơ nằm ngay dưới da, trước động mạch trụ và thần kinh trụ ở gan tay.",
+      "en": "It lies just under the skin, in front of the ulnar artery and the ulnar nerve in the palm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_brevis.structure"
+      ]
+     },
+     {
+      "vi": "Cơ này hiếm khi không có: chỉ ở khoảng 2–3% số người.",
+      "en": "It is rarely absent: in only about 2 to 3% of people.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_brevis.variant"
+      ]
+     }
+    ]
+   },
+   "scale_note": {
+    "vi": "Mô hình của cơ này được dựng trên chính bộ xương của trang theo các số đo đã công bố, vì chưa có mô hình nào dùng được tự do.",
+    "en": "The model of this muscle is drawn on this site’s own bones from published measurements, because no freely usable model of it exists yet."
+   }
+  },
+  {
    "id": "muscle.flexor_digiti_minimi_brevis_hand",
    "type": "muscle",
    "names": {
@@ -2337,7 +2428,9 @@
    "type": "muscle",
    "names": {
     "vi": "các cơ gian cốt gan tay",
-    "vi_alt": [],
+    "vi_alt": [
+     "các cơ liên cốt gan tay"
+    ],
     "en": "palmar interossei",
     "vi_draft": false
    },
@@ -2353,8 +2446,8 @@
       ]
      },
      {
-      "vi": "Các cơ gian cốt gan tay có nguyên ủy ở mặt xương bàn tay II, IV, V hướng về ngón giữa.",
-      "en": "The palmar interossei arise from the sides of the second, fourth and fifth metacarpals that face the middle finger.",
+      "vi": "Bốn cơ gian cốt gan tay có nguyên ủy ở mặt trước xương bàn tay I, II, IV, V, phía hướng về ngón giữa.",
+      "en": "The four palmar interossei arise from the front of the first, second, fourth and fifth metacarpals, on the side that faces the middle finger.",
       "facts_in_text": [
        "f.upper_limb_muscles.palmar_interossei.origin.1"
       ]
@@ -2370,7 +2463,7 @@
     "extra": [
      {
       "vi": "Các cơ gian cốt gan tay bám tận vào đốt gần và cân duỗi của chính ngón đó.",
-      "en": "The palmar interossei insert on the proximal phalanx and extensor expansion of the same finger.",
+      "en": "The palmar interossei insert on the proximal phalanx and extensor expansion of the same digit.",
       "facts_in_text": [
        "f.upper_limb_muscles.palmar_interossei.insertion.2"
       ]
@@ -2390,7 +2483,9 @@
    "type": "muscle",
    "names": {
     "vi": "các cơ gian cốt mu tay",
-    "vi_alt": [],
+    "vi_alt": [
+     "các cơ liên cốt mu tay"
+    ],
     "en": "dorsal interossei of the hand",
     "vi_draft": false
    },
@@ -2437,6 +2532,184 @@
      }
     ]
    }
+  },
+  {
+   "id": "muscle.bicipital_aponeurosis",
+   "type": "aponeurosis",
+   "names": {
+    "vi": "trẽ cân cơ nhị đầu cánh tay",
+    "vi_alt": [],
+    "en": "bicipital aponeurosis",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: tách ra từ gân cơ nhị đầu cánh tay ở trước khuỷu, đi xuống dưới và vào trong, rồi lẫn vào mạc cẳng tay.",
+      "en": "Attachments: from the tendon of biceps brachii in front of the elbow, downwards and medially into the fascia of the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.bicipital_aponeurosis.attachments"
+      ]
+     },
+     {
+      "vi": "Chức năng: che chở cho động mạch cánh tay và thần kinh giữa ở hố khuỷu.",
+      "en": "Function: covers and protects the brachial artery and the median nerve in the cubital fossa.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.bicipital_aponeurosis.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Tĩnh mạch giữa khuỷu, nơi hay lấy máu, nằm nông hơn trẽ cân này; động mạch cánh tay và thần kinh giữa nằm sâu hơn.",
+      "en": "The median cubital vein, a common site for taking blood, lies superficial to it; the brachial artery and the median nerve lie deep to it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.bicipital_aponeurosis.vein"
+      ]
+     }
+    ]
+   },
+   "subtype": "fascia"
+  },
+  {
+   "id": "muscle.palmar_aponeurosis",
+   "type": "aponeurosis",
+   "names": {
+    "vi": "cân gan tay",
+    "vi_alt": [],
+    "en": "palmar aponeurosis",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: đỉnh dính vào mạc giữ gân gấp và gân cơ gan tay dài; nền chia thành bốn dải tới bốn ngón tay (trừ ngón cái), tận hết ở bao xơ của các gân gấp.",
+      "en": "Attachments: the apex joins the flexor retinaculum and the tendon of palmaris longus; the base divides into four bands, one to each finger (not the thumb), which end in the fibrous sheaths of the flexor tendons.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+      ]
+     },
+     {
+      "vi": "Chức năng: giúp bàn tay cầm nắm chắc và che chở cho các gân gấp nằm bên dưới.",
+      "en": "Function: improves the grip of the hand and protects the flexor tendons beneath it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_aponeurosis.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Co cứng Dupuytren: cân gan tay dày lên và co ngắn dần, kéo các ngón tay gập lại; hay gặp nhất ở ngón nhẫn, rồi đến ngón út.",
+      "en": "Dupuytren's contracture: the palmar aponeurosis thickens and slowly shortens, pulling the fingers into flexion; the ring finger is affected most often, then the little finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_aponeurosis.dupuytren"
+      ]
+     }
+    ]
+   },
+   "subtype": "fascia"
+  },
+  {
+   "id": "muscle.flexor_retinaculum_hand",
+   "type": "aponeurosis",
+   "names": {
+    "vi": "mạc giữ gân gấp",
+    "vi_alt": [
+     "hãm gân gấp"
+    ],
+    "en": "flexor retinaculum of the hand",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: phía trong vào xương đậu và móc xương móc; phía ngoài vào củ xương thuyền và củ xương thang.",
+      "en": "Attachments: medially, the pisiform and the hook of the hamate; laterally, the tubercles of the scaphoid and the trapezium.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_retinaculum_hand.attachments"
+      ]
+     },
+     {
+      "vi": "Đi dưới mạc, trong ống cổ tay: các gân cơ gấp các ngón nông và cơ gấp các ngón sâu, gân cơ gấp ngón cái dài và thần kinh giữa.",
+      "en": "Beneath it, in the carpal tunnel: the tendons of flexor digitorum superficialis and flexor digitorum profundus, the tendon of flexor pollicis longus and the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
+      ]
+     },
+     {
+      "vi": "Chức năng: cùng các xương cổ tay tạo thành ống cổ tay; giữ các gân gấp không bật ra ngoài khi gấp cổ tay.",
+      "en": "Function: forms the carpal tunnel with the carpal bones and keeps the flexor tendons from springing away when the wrist flexes.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_retinaculum_hand.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Hội chứng ống cổ tay: thần kinh giữa bị chèn ép trong ống, gây tê và đau ở vùng do thần kinh này chi phối. Khi phải mổ, mạc giữ gân gấp được cắt để giải ép.",
+      "en": "Carpal tunnel syndrome: the median nerve is compressed in the tunnel, with numbness and pain in the area it supplies. When surgery is needed, the flexor retinaculum is divided to relieve the pressure.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_retinaculum_hand.carpal_tunnel_syndrome"
+      ]
+     }
+    ]
+   },
+   "subtype": "fascia"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand",
+   "type": "aponeurosis",
+   "names": {
+    "vi": "mạc giữ gân các cơ duỗi",
+    "vi_alt": [
+     "hãm gân duỗi"
+    ],
+    "en": "extensor retinaculum of the hand",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: phía ngoài vào đầu dưới xương quay; phía trong vào xương tháp và xương đậu.",
+      "en": "Attachments: laterally, the lower end of the radius; medially, the triquetrum and the pisiform.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+      ]
+     },
+     {
+      "vi": "Đi dưới mạc, trong sáu ngăn từ ngoài vào trong: 1. cơ dạng ngón cái dài và cơ duỗi ngón cái ngắn; 2. cơ duỗi cổ tay quay dài và cơ duỗi cổ tay quay ngắn; 3. cơ duỗi ngón cái dài; 4. cơ duỗi các ngón và cơ duỗi ngón trỏ; 5. cơ duỗi ngón út; 6. cơ duỗi cổ tay trụ.",
+      "en": "Beneath it, in six compartments from lateral to medial: 1. abductor pollicis longus and extensor pollicis brevis; 2. extensor carpi radialis longus and extensor carpi radialis brevis; 3. extensor pollicis longus; 4. extensor digitorum and extensor indicis; 5. extensor digiti minimi; 6. extensor carpi ulnaris.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+      ]
+     },
+     {
+      "vi": "Chức năng: giữ các gân duỗi sát cổ tay, không bật lên khi duỗi cổ tay.",
+      "en": "Function: holds the extensor tendons against the wrist and keeps them from bowstringing when it extends.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Viêm bao gân de Quervain: viêm các gân trong ngăn thứ nhất, gây đau và sưng ở cổ tay phía ngón cái.",
+      "en": "De Quervain's tenosynovitis: inflammation of the tendons in the first compartment, with pain and swelling on the thumb side of the wrist.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.de_quervain"
+      ]
+     }
+    ]
+   },
+   "subtype": "fascia"
   },
   {
    "id": "m_axilla_ant",
@@ -2680,17 +2953,24 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
-      "en": "Pectoralis major arises from the front of the inner third of the clavicle.",
+      "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+      "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.",
       "facts_in_text": [
        "f.clavicle.pectoralis_major"
       ]
      },
      {
-      "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
-      "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.",
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     },
+     {
+      "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+      "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.2"
       ]
      }
     ],
@@ -2698,7 +2978,8 @@
    },
    "facts": [
     "f.clavicle.pectoralis_major",
-    "f.upper_limb_muscles.pectoralis_major.origin.1"
+    "f.upper_limb_muscles.pectoralis_major.origin.1",
+    "f.upper_limb_muscles.pectoralis_major.origin.2"
    ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "relations"
@@ -2746,16 +3027,28 @@
     "shoulder"
    ],
    "names": {
-    "vi": "đầu đòn cơ ngực lớn",
-    "vi_alt": [],
+    "vi": "phần đòn cơ ngực lớn",
+    "vi_alt": [
+     "đầu đòn cơ ngực lớn"
+    ],
     "en": "clavicular head of pectoralis major",
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+      "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -2769,16 +3062,28 @@
     "shoulder"
    ],
    "names": {
-    "vi": "đầu ức sườn cơ ngực lớn",
-    "vi_alt": [],
+    "vi": "phần ức sườn cơ ngực lớn",
+    "vi_alt": [
+     "đầu ức sườn cơ ngực lớn"
+    ],
     "en": "sternocostal head of pectoralis major",
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.origin.1"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -2798,10 +3103,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+      "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.2"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.origin.2"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3101,10 +3416,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần đòn có nguyên ủy ở 1/3 ngoài xương đòn.",
+      "en": "The clavicular part arises from the outer third of the clavicle.",
+      "facts_in_text": [
+       "f.deltoid.clavicular_part.identity"
+      ]
+     },
+     {
+      "vi": "Phần này gấp cánh tay và xoay cánh tay vào trong.",
+      "en": "It flexes the arm and rotates it medially.",
+      "facts_in_text": [
+       "f.deltoid.clavicular_part.action"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.deltoid.clavicular_part.identity",
+    "f.deltoid.clavicular_part.action"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3124,10 +3457,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần cùng vai có nguyên ủy ở mỏm cùng vai.",
+      "en": "The acromial part arises from the acromion.",
+      "facts_in_text": [
+       "f.deltoid.acromial_part.identity"
+      ]
+     },
+     {
+      "vi": "Phần này dạng cánh tay.",
+      "en": "It abducts the arm.",
+      "facts_in_text": [
+       "f.deltoid.acromial_part.action"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.deltoid.acromial_part.identity",
+    "f.deltoid.acromial_part.action"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3147,10 +3498,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần gai vai có nguyên ủy ở gai vai.",
+      "en": "The spinal part arises from the spine of the scapula.",
+      "facts_in_text": [
+       "f.deltoid.spinal_part.identity"
+      ]
+     },
+     {
+      "vi": "Phần này duỗi cánh tay và xoay cánh tay ra ngoài.",
+      "en": "It extends the arm and rotates it laterally.",
+      "facts_in_text": [
+       "f.deltoid.spinal_part.action"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.deltoid.spinal_part.identity",
+    "f.deltoid.spinal_part.action"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3582,10 +3951,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu dài có nguyên ủy ở củ trên ổ chảo xương vai.",
+      "en": "The long head arises from the supraglenoid tubercle of the scapula.",
+      "facts_in_text": [
+       "f.biceps_brachii.long_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.biceps_brachii.long_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3605,10 +3984,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu ngắn có nguyên ủy ở mỏm quạ xương vai.",
+      "en": "The short head arises from the coracoid process of the scapula.",
+      "facts_in_text": [
+       "f.biceps_brachii.short_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.biceps_brachii.short_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3834,10 +4223,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu dài có nguyên ủy ở củ dưới ổ chảo xương vai.",
+      "en": "The long head arises from the infraglenoid tubercle of the scapula.",
+      "facts_in_text": [
+       "f.triceps_brachii.long_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.triceps_brachii.long_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3857,10 +4256,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu ngoài có nguyên ủy ở mặt sau xương cánh tay, trên rãnh thần kinh quay.",
+      "en": "The lateral head arises from the back of the humerus, above the radial groove.",
+      "facts_in_text": [
+       "f.triceps_brachii.lateral_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.triceps_brachii.lateral_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3880,10 +4289,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu trong có nguyên ủy ở mặt sau xương cánh tay, dưới rãnh thần kinh quay.",
+      "en": "The medial head arises from the back of the humerus, below the radial groove.",
+      "facts_in_text": [
+       "f.triceps_brachii.medial_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.triceps_brachii.medial_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4035,10 +4454,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay.",
+      "en": "The humeral head arises from the medial epicondyle of the humerus.",
+      "facts_in_text": [
+       "f.pronator_teres.humeral_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.pronator_teres.humeral_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4058,10 +4487,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu trụ có nguyên ủy ở mỏm vẹt xương trụ.",
+      "en": "The ulnar head arises from the coronoid process of the ulna.",
+      "facts_in_text": [
+       "f.pronator_teres.ulnar_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.pronator_teres.ulnar_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4116,8 +4555,8 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II và III.",
-      "en": "Flexor carpi radialis inserts on the bases of the second and third metacarpals.",
+      "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II.",
+      "en": "Flexor carpi radialis inserts on the base of the second metacarpal.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
       ]
@@ -4287,10 +4726,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay.",
+      "en": "The humeral head arises from the medial epicondyle of the humerus.",
+      "facts_in_text": [
+       "f.flexor_carpi_ulnaris.humeral_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_carpi_ulnaris.humeral_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4310,10 +4759,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu trụ có nguyên ủy ở mỏm khuỷu và bờ sau xương trụ.",
+      "en": "The ulnar head arises from the olecranon and the posterior border of the ulna.",
+      "facts_in_text": [
+       "f.flexor_carpi_ulnaris.ulnar_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_carpi_ulnaris.ulnar_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4399,10 +4858,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu cánh tay – trụ có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay và mỏm vẹt xương trụ.",
+      "en": "The humero-ulnar head arises from the medial epicondyle of the humerus and the coronoid process of the ulna.",
+      "facts_in_text": [
+       "f.flexor_digitorum_superficialis.humero_ulnar_head.identity"
+      ]
+     },
+     {
+      "vi": "Thần kinh giữa và động mạch trụ đi giữa hai đầu của cơ này.",
+      "en": "The median nerve and the ulnar artery pass between the two heads of this muscle.",
+      "facts_in_text": [
+       "f.flexor_digitorum_superficialis.humero_ulnar_head.between"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_digitorum_superficialis.humero_ulnar_head.identity",
+    "f.flexor_digitorum_superficialis.humero_ulnar_head.between"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4422,10 +4899,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu quay có nguyên ủy ở phần trên bờ trước xương quay.",
+      "en": "The radial head arises from the upper part of the anterior border of the radius.",
+      "facts_in_text": [
+       "f.flexor_digitorum_superficialis.radial_head.identity"
+      ]
+     },
+     {
+      "vi": "Thần kinh giữa và động mạch trụ đi giữa hai đầu của cơ này.",
+      "en": "The median nerve and the ulnar artery pass between the two heads of this muscle.",
+      "facts_in_text": [
+       "f.flexor_digitorum_superficialis.radial_head.between"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_digitorum_superficialis.radial_head.identity",
+    "f.flexor_digitorum_superficialis.radial_head.between"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5008,8 +5503,8 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi ngón út tận hết ở cân duỗi ngón út.",
-      "en": "Extensor digiti minimi ends in the extensor expansion of the little finger.",
+      "vi": "Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.",
+      "en": "Extensor digiti minimi inserts on the back of the proximal phalanx of the little finger.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
       ]
@@ -5021,7 +5516,7 @@
     "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
    ],
    "source": "made by tools/soft_landmarks/build.py",
-   "found_by": "textbook table"
+   "found_by": "relations"
   },
   {
    "id": "muscle.extensor_carpi_ulnaris.origin",
@@ -5105,10 +5600,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu ngoài xương cánh tay.",
+      "en": "The humeral head arises from the lateral epicondyle of the humerus.",
+      "facts_in_text": [
+       "f.extensor_carpi_ulnaris.humeral_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.extensor_carpi_ulnaris.humeral_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5128,10 +5633,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu trụ có nguyên ủy ở bờ sau xương trụ.",
+      "en": "The ulnar head arises from the posterior border of the ulna.",
+      "facts_in_text": [
+       "f.extensor_carpi_ulnaris.ulnar_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.extensor_carpi_ulnaris.ulnar_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5483,8 +5998,8 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang.",
-      "en": "Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium.",
+      "vi": "Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang (đầu nông), ở xương thê và xương cả (đầu sâu).",
+      "en": "Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium (superficial head), and from the trapezoid and the capitate (deep head).",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
       ]
@@ -5547,10 +6062,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu nông có nguyên ủy ở mạc giữ gân gấp và củ xương thang.",
+      "en": "The superficial head arises from the flexor retinaculum and the tubercle of the trapezium.",
+      "facts_in_text": [
+       "f.flexor_pollicis_brevis.superficial_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_pollicis_brevis.superficial_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5570,10 +6095,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu sâu có nguyên ủy ở xương thê và xương cả.",
+      "en": "The deep head arises from the trapezoid and the capitate.",
+      "facts_in_text": [
+       "f.flexor_pollicis_brevis.deep_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_pollicis_brevis.deep_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5725,10 +6260,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu chéo có nguyên ủy ở xương cả và nền xương bàn tay II, III.",
+      "en": "The oblique head arises from the capitate and the bases of the second and third metacarpals.",
+      "facts_in_text": [
+       "f.adductor_pollicis.oblique_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.adductor_pollicis.oblique_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5748,10 +6293,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu ngang có nguyên ủy ở mặt trước xương bàn tay III.",
+      "en": "The transverse head arises from the front of the third metacarpal.",
+      "facts_in_text": [
+       "f.adductor_pollicis.transverse_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.adductor_pollicis.transverse_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -6037,8 +6592,8 @@
    "text": {
     "core": [
      {
-      "vi": "Các cơ gian cốt gan tay có nguyên ủy ở mặt xương bàn tay II, IV, V hướng về ngón giữa.",
-      "en": "The palmar interossei arise from the sides of the second, fourth and fifth metacarpals that face the middle finger.",
+      "vi": "Bốn cơ gian cốt gan tay có nguyên ủy ở mặt trước xương bàn tay I, II, IV, V, phía hướng về ngón giữa.",
+      "en": "The four palmar interossei arise from the front of the first, second, fourth and fifth metacarpals, on the side that faces the middle finger.",
       "facts_in_text": [
        "f.upper_limb_muscles.palmar_interossei.origin.1"
       ]
@@ -6071,7 +6626,7 @@
     "core": [
      {
       "vi": "Các cơ gian cốt gan tay bám tận vào đốt gần và cân duỗi của chính ngón đó.",
-      "en": "The palmar interossei insert on the proximal phalanx and extensor expansion of the same finger.",
+      "en": "The palmar interossei insert on the proximal phalanx and extensor expansion of the same digit.",
       "facts_in_text": [
        "f.upper_limb_muscles.palmar_interossei.insertion.2"
       ]
@@ -6150,6 +6705,732 @@
    ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "relations"
+  },
+  {
+   "id": "muscle.bicipital_aponeurosis.origin",
+   "type": "landmark",
+   "part": "muscle.bicipital_aponeurosis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy trẽ cân cơ nhị đầu cánh tay",
+    "vi_alt": [],
+    "en": "origin of the bicipital aponeurosis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Trẽ cân tách ra từ gân cơ nhị đầu cánh tay ở trước khuỷu.",
+      "en": "It leaves the tendon of biceps brachii in front of the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.bicipital_aponeurosis.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.bicipital_aponeurosis.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.bicipital_aponeurosis.attachment_antebrachial_fascia",
+   "type": "landmark",
+   "part": "muscle.bicipital_aponeurosis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "chỗ bám trẽ cân cơ nhị đầu cánh tay vào mạc cẳng tay",
+    "vi_alt": [],
+    "en": "attachment of the bicipital aponeurosis to the fascia of the forearm",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Trẽ cân lẫn vào mạc cẳng tay ở phía trong.",
+      "en": "It joins the fascia of the forearm on the medial side.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.bicipital_aponeurosis.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.bicipital_aponeurosis.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.palmar_aponeurosis.attachment_flexor_retinaculum",
+   "type": "landmark",
+   "part": "muscle.palmar_aponeurosis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "chỗ bám cân gan tay vào mạc giữ gân gấp",
+    "vi_alt": [],
+    "en": "attachment of the palmar aponeurosis to the flexor retinaculum of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Đỉnh của cân dính vào mạc giữ gân gấp và gân cơ gan tay dài.",
+      "en": "Its apex joins the flexor retinaculum and the tendon of palmaris longus.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.palmar_aponeurosis.band_2",
+   "type": "landmark",
+   "part": "muscle.palmar_aponeurosis",
+   "kind": "area",
+   "depth": "all",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "dải của cân gan tay tới ngón tay II",
+    "vi_alt": [],
+    "en": "band of the palmar aponeurosis to the index finger",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tận hết ở bao xơ của các gân gấp ngón tay này.",
+      "en": "Ends in the fibrous sheath of the flexor tendons of this finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.palmar_aponeurosis.band_3",
+   "type": "landmark",
+   "part": "muscle.palmar_aponeurosis",
+   "kind": "area",
+   "depth": "all",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "dải của cân gan tay tới ngón tay III",
+    "vi_alt": [],
+    "en": "band of the palmar aponeurosis to the middle finger",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tận hết ở bao xơ của các gân gấp ngón tay này.",
+      "en": "Ends in the fibrous sheath of the flexor tendons of this finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.palmar_aponeurosis.band_4",
+   "type": "landmark",
+   "part": "muscle.palmar_aponeurosis",
+   "kind": "area",
+   "depth": "all",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "dải của cân gan tay tới ngón tay IV",
+    "vi_alt": [],
+    "en": "band of the palmar aponeurosis to the ring finger",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tận hết ở bao xơ của các gân gấp ngón tay này.",
+      "en": "Ends in the fibrous sheath of the flexor tendons of this finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.palmar_aponeurosis.band_5",
+   "type": "landmark",
+   "part": "muscle.palmar_aponeurosis",
+   "kind": "area",
+   "depth": "all",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "dải của cân gan tay tới ngón tay V",
+    "vi_alt": [],
+    "en": "band of the palmar aponeurosis to the little finger",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tận hết ở bao xơ của các gân gấp ngón tay này.",
+      "en": "Ends in the fibrous sheath of the flexor tendons of this finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.flexor_retinaculum_hand.attachment_scaphoid",
+   "type": "landmark",
+   "part": "muscle.flexor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "chỗ bám mạc giữ gân gấp vào xương thuyền",
+    "vi_alt": [],
+    "en": "attachment of the flexor retinaculum of the hand to the scaphoid",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: phía trong vào xương đậu và móc xương móc; phía ngoài vào củ xương thuyền và củ xương thang.",
+      "en": "Attachments: medially, the pisiform and the hook of the hamate; laterally, the tubercles of the scaphoid and the trapezium.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_retinaculum_hand.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_retinaculum_hand.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.flexor_retinaculum_hand.attachment_trapezium",
+   "type": "landmark",
+   "part": "muscle.flexor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "chỗ bám mạc giữ gân gấp vào xương thang",
+    "vi_alt": [],
+    "en": "attachment of the flexor retinaculum of the hand to the trapezium",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: phía trong vào xương đậu và móc xương móc; phía ngoài vào củ xương thuyền và củ xương thang.",
+      "en": "Attachments: medially, the pisiform and the hook of the hamate; laterally, the tubercles of the scaphoid and the trapezium.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_retinaculum_hand.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_retinaculum_hand.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.flexor_retinaculum_hand.attachment_pisiform",
+   "type": "landmark",
+   "part": "muscle.flexor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "chỗ bám mạc giữ gân gấp vào xương đậu",
+    "vi_alt": [],
+    "en": "attachment of the flexor retinaculum of the hand to the pisiform",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: phía trong vào xương đậu và móc xương móc; phía ngoài vào củ xương thuyền và củ xương thang.",
+      "en": "Attachments: medially, the pisiform and the hook of the hamate; laterally, the tubercles of the scaphoid and the trapezium.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_retinaculum_hand.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_retinaculum_hand.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.flexor_retinaculum_hand.attachment_hamate",
+   "type": "landmark",
+   "part": "muscle.flexor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "chỗ bám mạc giữ gân gấp vào xương móc",
+    "vi_alt": [],
+    "en": "attachment of the flexor retinaculum of the hand to the hamate",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: phía trong vào xương đậu và móc xương móc; phía ngoài vào củ xương thuyền và củ xương thang.",
+      "en": "Attachments: medially, the pisiform and the hook of the hamate; laterally, the tubercles of the scaphoid and the trapezium.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_retinaculum_hand.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_retinaculum_hand.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand.attachment_radius",
+   "type": "landmark",
+   "part": "muscle.extensor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "chỗ bám mạc giữ gân các cơ duỗi vào xương quay",
+    "vi_alt": [],
+    "en": "attachment of the extensor retinaculum of the hand to the radius",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: phía ngoài vào đầu dưới xương quay; phía trong vào xương tháp và xương đậu.",
+      "en": "Attachments: laterally, the lower end of the radius; medially, the triquetrum and the pisiform.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand.attachment_triquetrum",
+   "type": "landmark",
+   "part": "muscle.extensor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "chỗ bám mạc giữ gân các cơ duỗi vào xương tháp",
+    "vi_alt": [],
+    "en": "attachment of the extensor retinaculum of the hand to the triquetrum",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: phía ngoài vào đầu dưới xương quay; phía trong vào xương tháp và xương đậu.",
+      "en": "Attachments: laterally, the lower end of the radius; medially, the triquetrum and the pisiform.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand.attachment_pisiform",
+   "type": "landmark",
+   "part": "muscle.extensor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "chỗ bám mạc giữ gân các cơ duỗi vào xương đậu",
+    "vi_alt": [],
+    "en": "attachment of the extensor retinaculum of the hand to the pisiform",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: phía ngoài vào đầu dưới xương quay; phía trong vào xương tháp và xương đậu.",
+      "en": "Attachments: laterally, the lower end of the radius; medially, the triquetrum and the pisiform.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand.compartment_1",
+   "type": "landmark",
+   "part": "muscle.extensor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "ngăn thứ nhất của mạc giữ gân các cơ duỗi",
+    "vi_alt": [],
+    "en": "first compartment of the extensor retinaculum of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Gân cơ dạng ngón cái dài và gân cơ duỗi ngón cái ngắn đi qua ngăn này.",
+      "en": "The tendons of abductor pollicis longus and extensor pollicis brevis run through it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand.compartment_2",
+   "type": "landmark",
+   "part": "muscle.extensor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "ngăn thứ hai của mạc giữ gân các cơ duỗi",
+    "vi_alt": [],
+    "en": "second compartment of the extensor retinaculum of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Gân cơ duỗi cổ tay quay dài và gân cơ duỗi cổ tay quay ngắn đi qua ngăn này.",
+      "en": "The tendons of extensor carpi radialis longus and extensor carpi radialis brevis run through it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand.compartment_3",
+   "type": "landmark",
+   "part": "muscle.extensor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "ngăn thứ ba của mạc giữ gân các cơ duỗi",
+    "vi_alt": [],
+    "en": "third compartment of the extensor retinaculum of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Gân cơ duỗi ngón cái dài đi qua ngăn này.",
+      "en": "The tendon of extensor pollicis longus runs through it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand.compartment_4",
+   "type": "landmark",
+   "part": "muscle.extensor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "ngăn thứ tư của mạc giữ gân các cơ duỗi",
+    "vi_alt": [],
+    "en": "fourth compartment of the extensor retinaculum of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Gân cơ duỗi các ngón và gân cơ duỗi ngón trỏ đi qua ngăn này.",
+      "en": "The tendons of extensor digitorum and extensor indicis run through it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand.compartment_5",
+   "type": "landmark",
+   "part": "muscle.extensor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "ngăn thứ năm của mạc giữ gân các cơ duỗi",
+    "vi_alt": [],
+    "en": "fifth compartment of the extensor retinaculum of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Gân cơ duỗi ngón út đi qua ngăn này.",
+      "en": "The tendon of extensor digiti minimi runs through it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand.compartment_6",
+   "type": "landmark",
+   "part": "muscle.extensor_retinaculum_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "ngăn thứ sáu của mạc giữ gân các cơ duỗi",
+    "vi_alt": [],
+    "en": "sixth compartment of the extensor retinaculum of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Gân cơ duỗi cổ tay trụ đi qua ngăn này.",
+      "en": "The tendon of extensor carpi ulnaris runs through it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+   ],
+   "source": "made by tools/sheets/landmarks.py",
+   "found_by": "the shape of the part"
+  },
+  {
+   "id": "muscle.palmaris_brevis.origin",
+   "type": "landmark",
+   "part": "muscle.palmaris_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ gan tay ngắn",
+    "vi_alt": [],
+    "en": "origin of palmaris brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gan tay ngắn có nguyên ủy ở bờ trong cân gan tay và mạc giữ gân gấp.",
+      "en": "Palmaris brevis arises from the medial margin of the palmar aponeurosis and the flexor retinaculum.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_brevis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmaris_brevis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.palmaris_brevis.insertion",
+   "type": "landmark",
+   "part": "muscle.palmaris_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận cơ gan tay ngắn",
+    "vi_alt": [],
+    "en": "insertion of palmaris brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gan tay ngắn bám tận vào da bờ trong bàn tay.",
+      "en": "Palmaris brevis inserts into the skin of the medial border of the hand.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_brevis.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmaris_brevis.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "textbook table"
   }
  ]
 }

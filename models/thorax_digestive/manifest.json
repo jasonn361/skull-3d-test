@@ -14,13 +14,13 @@
  "bbox": {
   "min": [
    -0.010017,
-   1.194095,
+   1.194096,
    -0.033686
   ],
   "max": [
-   0.017847,
+   0.018184,
    1.434273,
-   0.020544
+   0.020071
   ]
  },
  "levels": {
@@ -31,50 +31,50 @@
    "bytes": 45132,
    "bbox": {
     "min": [
-     -0.010017,
-     1.194095,
+     -0.010104,
+     1.194063,
      -0.033821
     ],
     "max": [
-     0.017763,
+     0.018184,
      1.434202,
-     0.020582
+     0.019988
     ]
    }
   },
   "medium": {
    "file": "models/thorax_digestive/organs_medium.glb",
-   "triangles": 3004,
-   "vertices": 1502,
-   "bytes": 110016,
+   "triangles": 3006,
+   "vertices": 1503,
+   "bytes": 110088,
    "bbox": {
     "min": [
      -0.010017,
-     1.194095,
+     1.194096,
      -0.033686
     ],
     "max": [
-     0.017847,
+     0.018184,
      1.434273,
-     0.020544
+     0.020071
     ]
    }
   },
   "full": {
    "file": "models/thorax_digestive/organs_full.glb",
-   "triangles": 7550,
-   "vertices": 3775,
-   "bytes": 273676,
+   "triangles": 7756,
+   "vertices": 3878,
+   "bytes": 281092,
    "bbox": {
     "min": [
      -0.010017,
-     1.194095,
+     1.194096,
      -0.033686
     ],
     "max": [
-     0.017847,
+     0.018184,
      1.434273,
-     0.020544
+     0.020071
     ]
    }
   }
@@ -98,25 +98,25 @@
    "source_object": "thoracic (Z-Anatomy Oesophagus, cut under the cricoid cartilage and at the superior thoracic aperture (tools/organs/build_raw.py))",
    "triangles": {
     "low": 1202,
-    "medium": 3004,
-    "full": 7550
+    "medium": 3006,
+    "full": 7756
    },
    "bbox": {
     "min": [
      -0.010017,
-     1.194095,
+     1.194096,
      -0.033686
     ],
     "max": [
-     0.017847,
+     0.018184,
      1.434273,
-     0.020544
+     0.020071
     ]
    },
    "center": [
-    0.003915,
-    1.314184,
-    -0.006571
+    0.004084,
+    1.314185,
+    -0.006808
    ]
   }
  ],

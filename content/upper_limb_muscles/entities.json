@@ -121,6 +121,15 @@
    "vi_status": "checked"
   },
   {
+   "id": "muscle.palmaris_brevis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gan tay ngắn",
+    "en": "palmaris brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "muscle.flexor_digiti_minimi_brevis_hand",
    "layer": "muscle",
    "names": {
@@ -1226,8 +1235,11 @@
    "layer": "ligament",
    "external": true,
    "names": {
-    "vi": "dây chằng vòng",
-    "en": "annular ligament"
+    "vi": "dây chằng vòng quay",
+    "en": "annular ligament",
+    "vi_alt": [
+     "dây chằng vòng"
+    ]
    },
    "vi_status": "checked"
   },
@@ -1238,6 +1250,107 @@
    "names": {
     "vi": "xương thê",
     "en": "trapezoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.bicipital_aponeurosis",
+   "layer": "muscle",
+   "names": {
+    "vi": "trẽ cân cơ nhị đầu cánh tay",
+    "en": "bicipital aponeurosis"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.palmar_aponeurosis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cân gan tay",
+    "en": "palmar aponeurosis"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.flexor_retinaculum_hand",
+   "layer": "muscle",
+   "names": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the hand"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.extensor_retinaculum_hand",
+   "layer": "muscle",
+   "names": {
+    "vi": "mạc giữ gân các cơ duỗi",
+    "en": "extensor retinaculum of the hand"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "space.carpal_tunnel",
+   "layer": "space",
+   "external": true,
+   "names": {
+    "vi": "ống cổ tay",
+    "en": "carpal tunnel"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.median",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh giữa",
+    "en": "median nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "triquetrum",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương tháp",
+    "en": "triquetrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.ulnar",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh trụ",
+    "en": "ulnar nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_1.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_1",
+   "names": {
+    "vi": "nền xương bàn tay I",
+    "en": "base of the first metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.external_oblique",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ chéo bụng ngoài",
+    "en": "external oblique"
    },
    "vi_status": "checked"
   }

@@ -13,6 +13,7 @@ import { fold, record, plan, fitOf, score, wordsOf, leadPlan, FIT } from './sear
 
 const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
+const FIRST_ROWS = 60;       // so many rows of a search are shown at once (some two windows of an iPad held upright)
 // the layers in their fixed order (their headings come from content/layers.json)
 export const LAYER_ORDER = [ 'bone', 'tooth', 'joint', 'ligament', 'muscle', 'nerve', 'vessel', 'lymphatic', 'respiratory', 'digestive' ];
 export const GROUPS_DEEP = 3; // a group may stand in a group that stands in a group (tools/regions/check.mjs keeps every file to it)
@@ -156,7 +157,12 @@ export class PartsTree {
     this.userOpen = new Set();
     this.autoOpen = new Set(); // rows opened for a selection (not remembered)
     this.filter = ''; // the words of the search (tone marks, case and punctuation left out), joined by one space
-    this.found = { plan: null, sure: true, made: null, stamp: 0, follows: false }; // the search in use (js/search_match.js) and what the records were made of
+    // the search in use (js/search_match.js), what the records were made of, and the search's number (run: _childMatches)
+    this.found = { plan: null, sure: true, made: null, stamp: 0, follows: false, led: null, run: 0 };
+    this.of = new Map(); // a box or row of the tree -> what stands for it in groups or rows (_walk)
+    this.walk = null; // the rows a search still has to show, from the top down (_showFound); null: all are shown
+    this.walked = 0; // how many it has shown
+    this.last = null; // the lowest of them
     this.built = new Map(); // box (the tree itself, a group's rows) -> { head, units }: what it holds, in the order it was built in (_order)
     this.moved = false; // a search has put what leads first in some box
     this.off = new Set(); // the parts whose layer is turned off: the list leaves them out (_readOff)
@@ -168,7 +174,9 @@ export class PartsTree {
     // sight (settle) while the list's window or its rows change, until the student touches the list
     this.shownAt = null;
     for ( const type of [ 'pointerdown', 'wheel', 'keydown' ] ) this.root.addEventListener( type, () => { this.shownAt = null; }, { capture: true, passive: true } );
-    new ResizeObserver( () => this.settle() ).observe( this.root );
+    new ResizeObserver( () => { this.settle(); this._moreSoon(); } ).observe( this.root );
+    // (the list, or in a low window the whole panel, is scrolled: the search's next rows)
+    document.addEventListener( 'scroll', () => this._moreSoon(), { capture: true, passive: true } );
     document.fonts?.addEventListener?.( 'loadingdone', () => this.settle() );
   }
 
@@ -199,6 +207,8 @@ export class PartsTree {
     this.groups.clear();
     this.rows.clear();
     this.branches.clear();
+    this.of.clear();
+    this.walk = this.last = null;
     this.root.textContent = '';
     const add = ( node, parentEl, parent, lv, region, extraHay ) => {
       if ( node.kind === 'part' ) {
@@ -275,6 +285,7 @@ export class PartsTree {
     const hay = record( said );
     const g = { node, el: box, row, kids, chev, nm, sub, cnt, eye, gn, parts: [], parent, names: node.names || null, hay, intro: null, lv };
     this.groups.set( node.id, g );
+    this.of.set( box, g );
     const toggle = () => this.toggleGroup( node.id ); // (does nothing while a filter is active)
     chev.addEventListener( 'click', toggle );
     names.addEventListener( 'click', toggle );
@@ -310,6 +321,9 @@ export class PartsTree {
 
   _fillIntro( g, content ) {
     const { box, txt, links, lead, buttons, cards } = g.intro;
+    const made = [ getLang(), content, content?.cards.size, this.filter ]; // (all it says comes from these)
+    if ( g.intro.made?.every( ( x, i ) => x === made[ i ] ) ) return;
+    g.intro.made = made;
     const there = ( card ) => !! content?.cards.has( card.id ), n = cards.filter( there ).length, many = n > 1;
     let text = '';
     // one card: "Card: name" as a line of text. Several (the teeth have eight): the word once, then a chip for each,
@@ -357,8 +371,9 @@ export class PartsTree {
     row.append( slot, dot, prog, name, eye );
     const short = node.short;
     const said = [ short?.vi, short?.en, p.vi, p.en, ...node.find, ...( extraHay || [] ) ];
-    const r = { el: row, name, eye, slot, prog, parent, said, rec: null, recAt: 0, num, find: node.find, short, part: p, node };
+    const r = { el: row, name, eye, slot, prog, parent, said, labels: {}, rec: null, recAt: 0, num, find: node.find, short, part: p, node };
     this.rows.set( p.id, r );
+    this.of.set( row, r );
     name.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onPick( p.id ); } );
     eye.addEventListener( 'click', () => {
       this.o.beforeTap?.();
@@ -407,6 +422,21 @@ export class PartsTree {
 
   // ---- what a row is found by (made on the first search, and again when the card texts, the depth or
   // the name tables changed: this.found.stamp) ----
+  _stampRecords() {
+    const made = [ this.o.content?.(), this.o.depth?.(), contentLoaded.altNames, contentLoaded.latin ];
+    if ( ! this.found.made || made.some( ( x, i ) => x !== this.found.made[ i ] ) ) { this.found.made = made; this.found.stamp ++; }
+  }
+  // Makes them ahead, a few in each frame: the field has just been tapped, its first letter is a second away
+  warm() {
+    this._stampRecords();
+    const rows = [ ...this.rows.values() ], marks = [ ...this.branches.values() ].flatMap( ( b ) => b.rows ), stamp = this.found.stamp, run = this._warm = {};
+    const step = () => {
+      if ( this._warm !== run || this.found.stamp !== stamp ) return;
+      for ( const t0 = performance.now(); rows.length + marks.length && performance.now() - t0 < 4; ) if ( rows.length ) this._recOf( rows.pop() ); else this._childRec( marks.pop() );
+      if ( rows.length + marks.length ) requestAnimationFrame( step );
+    };
+    requestAnimationFrame( step );
+  }
   // A part: its names (row and manifest, both languages), its search words (find), its card's names and
   // attachment names, its other names and its Latin name.
   _recOf( r ) {
@@ -431,12 +461,16 @@ export class PartsTree {
     return child.rec;
   }
 
-  // every word of the search fits the landmark row
+  // every word of the search fits the landmark row (looked at once in a search: each is asked for up to four times)
   _childMatches( child ) {
-    const p = this.found.plan || ( this.found.plan = plan( this.filter.split( ' ' ), this.o.short?.() || null, getLang() !== 'en' ) );
+    if ( ! this.found.plan ) { this.found.plan = plan( this.filter.split( ' ' ), this.o.short?.() || null, getLang() !== 'en' ); this.found.run ++; }
+    const { plan: p, sure, run } = this.found;
+    if ( child.run === run ) return child.hit;
     const rec = this._childRec( child );
-    for ( let i = 0; i < p.words.length; i ++ ) if ( ! fitOf( p, i, rec, this.found.sure ) ) return false;
-    return true;
+    let hit = true;
+    for ( let i = 0; hit && i < p.words.length; i ++ ) hit = fitOf( p, i, rec, sure ) > 0;
+    child.run = run;
+    return child.hit = hit;
   }
 
   // While searching, an item over several bones (child.whole: its card id) is listed once: under the
@@ -447,16 +481,20 @@ export class PartsTree {
 
   _refreshBranch( branch ) {
     const { children, row, toggle, id, node, rows, lv } = branch;
-    const words = this.filter ? this.filter.split( ' ' ) : [];
-    const available = rows.filter( ( child ) => child.visible?.() !== false );
-    const shown = words.length ? available.filter( ( child ) => this._childMatches( child ) && this._firstOfWhole( child, id ) ) : available;
-    const open = ! row.hidden && !! shown.length && this.isOpen( id );
-    children.hidden = ! open;
-    // no landmark to show: the chevron leaves, its slot stays (see the style sheet)
-    toggle.hidden = ! available.length;
-    toggle.setAttribute( 'aria-expanded', String( open ) );
-    const name = nameOf( this.byId.get( node.id ) );
-    toggle.setAttribute( 'aria-label', fill( t( open ? 'landmarks_close' : 'landmarks_open' ), { name } ) );
+    const words = this.filter ? this.filter.split( ' ' ) : [], there = ( child ) => child.visible?.() !== false;
+    // (a closed branch only asks whether it has anything to open)
+    const may = ! row.hidden && this.isOpen( id );
+    const shown = ! may ? [] : words.length ? rows.filter( ( child ) => there( child ) && this._childMatches( child ) && this._firstOfWhole( child, id ) ) : rows.filter( there );
+    const open = !! shown.length, any = open || rows.some( there );
+    const state = getLang() + ( open ? '|open' : any ? '|closed' : '|none' );
+    if ( branch.state !== state ) {
+      branch.state = state;
+      children.hidden = ! open;
+      // no landmark to show: the chevron leaves, its slot stays (see the style sheet)
+      toggle.hidden = ! any;
+      toggle.setAttribute( 'aria-expanded', String( open ) );
+      toggle.setAttribute( 'aria-label', fill( t( open ? 'landmarks_close' : 'landmarks_open' ), { name: nameOf( this.byId.get( node.id ) ) } ) );
+    }
     if ( ! open ) return;
     const key = getLang() + '|' + shown.map( ( child ) => child.id ).join( '|' );
     if ( branch.rendered === key ) return;
@@ -508,8 +546,13 @@ export class PartsTree {
 
   // the parts of a region, group or layer that the list holds now
   _on( g ) { return this.off.size ? g.parts.filter( ( id ) => ! this.off.has( id ) ) : g.parts.slice(); }
-  // how many of them its count is of: not the sacs that their own switch keeps away (unless it has nothing else)
-  _of( g, v ) { const on = this._on( g ), n = on.filter( ( id ) => ! v?.stowed( id ) ).length; return n || on.length; }
+  // how many they are (not the sacs that their own switch keeps away, unless the heading has nothing else), and how many of
+  // them are shown
+  _tally( g, v ) {
+    let total = 0, away = 0, shown = 0;
+    for ( const id of g.parts ) { if ( ! this.off.has( id ) ) { if ( v?.stowed( id ) ) away ++; else total ++; } if ( this._shown( v, id ) ) shown ++; }
+    return { total: total || away, shown };
+  }
 
   // What the list leaves out now, for the search's list of other layers (js/find_index.js): every such part, and
   // the landmarks that would stand under it (what the depth in use leaves out stays out, as in the list; one for a
@@ -570,7 +613,7 @@ export class PartsTree {
     const count = new Map(); // region -> its layers that hold something now
     for ( const g of this.groups.values() ) if ( g.node.kind === 'layer' && this._on( g ).length ) count.set( g.parent, ( count.get( g.parent ) || 0 ) + 1 );
     for ( const g of this.groups.values() ) if ( g.node.kind === 'layer' ) { g.alone = count.get( g.parent ) === 1; g.row.hidden = g.alone; }
-    if ( this.filter ) this.setFilter( this.typed ); else this._applyFilter();
+    if ( this.filter ) { this.setFilter( this.typed ); this._step( Infinity ); } else this._applyFilter();
     const first = was.findIndex( ( [ e, top ] ) => top > - e.offsetHeight / 2 );
     const seen = was.filter( ( [ , top ], i ) => i >= first && first >= 0 && top < box.clientHeight );
     let stay = seen.find( ( [ e ] ) => there( e ) );
@@ -614,8 +657,9 @@ export class PartsTree {
   // a selection opens the rows above its row (not remembered); scroll: bring the row into view
   reveal( id, scroll ) {
     if ( ! id || ! this.rows.has( id ) ) return;
-    for ( const gid of this.ancestors( id ) ) this.autoOpen.add( gid );
-    this._applyOpen();
+    const above = this.ancestors( id ), closed = !! this.filter || above.some( ( gid ) => ! this.isOpen( gid ) ); // (a search opens all by itself)
+    for ( const gid of above ) this.autoOpen.add( gid );
+    if ( closed ) this._applyOpen();
     if ( scroll ) this.scrollTo( id );
   }
 
@@ -624,6 +668,7 @@ export class PartsTree {
     if ( ! branch?.rows.some( ( row ) => row.id === childId ) ) return;
     this.autoOpen.add( branch.id );
     this.reveal( partId, false );
+    this._refreshBranch( branch ); // (with the groups above it open already, the line above opens nothing)
     if ( scroll ) this._show( partId, childId );
     return this._rowOf( partId, childId );
   }
@@ -639,11 +684,12 @@ export class PartsTree {
   labelIn( id, l = getLang() ) {
     const r = this.rows.get( id );
     if ( ! r ) return '';
+    if ( r.labels[ l ] !== undefined ) return r.labels[ l ];
     const p = r.part, e = r.short || p;
     let label = ( e && ( e[ l ] || e.en ) ) || '';
     if ( ! r.short && ( p.side === 'R' || p.side === 'L' ) && this._pairOf( id ) && ! /(^|[\s(])(phải|trái|right|left)(?=$|[\s)])/i.test( label ) )
       label += l === 'vi' ? ( p.side === 'R' ? ' (phải)' : ' (trái)' ) : ( p.side === 'R' ? ' (right)' : ' (left)' );
-    return label;
+    return r.labels[ l ] = label;
   }
   // The names of the groups above a part, the outermost first, in both languages (a layer's heading is not
   // part of the way): the Study page keeps them with the part last studied
@@ -665,9 +711,15 @@ export class PartsTree {
     // page: until then each has its place, unseen, so that no row moves when they are in
     const progress = this.o.progress?.() || null, soon = ! progress && this.o.progressComes?.() ? 'wait' : '', notesSoon = !! this.o.notesCome?.();
     for ( const r of this.rows.values() ) {
-      const id = r.part.id;
-      const p = r.part, shown = this._shown( v, id );
-      const state = progress?.get( id ) || soon;
+      const id = r.part.id, shown = this._shown( v, id );
+      const state = progress?.get( id ) || soon, label = this.labelIn( id, lang ), noted = !! this.o.hasNotes?.( id );
+      // the Draft mark is for the authors only (?dev=1)
+      const unsure = SHOW_DRAFTS && lang === 'vi' && !! content?.draftName( id, this.data.groupCards );
+      // (a row is written only when something it says has changed: a pick changes two rows of 900, and writing them all
+      // held the picture back by 15 ms at every tap. All that the lines below write must be in what is compared here.)
+      const says = ( shown ? 1 : 0 ) | ( sel === id ? 2 : 0 ) | ( noted ? 4 : 0 ) | ( unsure ? 8 : 0 ) | ( shown && shownAll <= 1 ? 16 : 0 );
+      if ( r.says === says && r.state === state && r.label === label && r.lang === lang ) continue;
+      r.says = says; r.state = state; r.label = label; r.lang = lang;
       if ( ( r.prog.dataset.prog || '' ) !== state ) {
         r.prog.hidden = ! state;
         if ( state ) r.prog.dataset.prog = state; else delete r.prog.dataset.prog;
@@ -676,22 +728,20 @@ export class PartsTree {
         const said = t( state === 'known' ? 'dash_lg_known' : state === 'learning' ? 'dash_lg_learning' : 'dash_lg_fresh' );
         if ( r.prog.title !== said ) { r.prog.title = said; r.prog.setAttribute( 'aria-label', said ); r.prog.setAttribute( 'role', 'img' ); }
       }
-      const label = this.labelIn( id, lang );
       const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
       writeName( nm, label );
       const subText = '';   // one language only: no second name
       if ( sub.textContent !== subText ) { sub.textContent = subText; sub.lang = second; sub.hidden = ! subText || subText === label; }
       r.name.querySelector( '.tag' ).textContent = shown ? '' : t( 'hidden' );
       // stage 3a: the note mark of a part that has notes (the page gives hasNotes; absent: no mark)
-      const mark = r.name.querySelector( '.note-mark' ), noted = !! this.o.hasNotes?.( id );
+      const mark = r.name.querySelector( '.note-mark' );
       if ( mark.hidden === noted ) { mark.hidden = ! noted; mark.textContent = noted ? t( 'has_notes' ) : ''; }
       else if ( noted && mark.textContent !== t( 'has_notes' ) ) mark.textContent = t( 'has_notes' );
       r.el.classList.toggle( 'is-hidden', ! shown );
       r.el.classList.toggle( 'on', sel === id );
       r.name.setAttribute( 'aria-pressed', sel === id ? 'true' : 'false' );
       const draft = r.name.querySelector( '.tree-name-draft' );
-      // the Draft mark is for the authors only (?dev=1)
-      draft.hidden = ! SHOW_DRAFTS || lang !== 'vi' || ! content?.draftName( id, this.data.groupCards );
+      draft.hidden = ! unsure;
       if ( ! draft.hidden ) draft.textContent = t( 'tag_draft' );
       const full = ( r.num ? r.num + ' ' : '' ) + label;
       this._setEye( r.eye, shown ? 'on' : 'off', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: full } ) );
@@ -700,35 +750,40 @@ export class PartsTree {
     }
     for ( const g of this.groups.values() ) {
       if ( g.node.kind === 'layer' ) g.names = this._layerNames( g.node.layer );
-      const nm = nameOf( g.names );
-      writeName( g.nm, nm );
-      const subText = '';   // one language only
-      if ( g.sub.textContent !== subText ) { g.sub.textContent = subText; g.sub.lang = second; }
-      g.sub.hidden = ! subText || subText === nm;
-      const total = this._of( g, v ), shown = g.parts.filter( ( id ) => this._shown( v, id ) ).length;
-      // (a heading whose parts are all hidden is struck through like their rows)
-      g.row.classList.toggle( 'is-hidden', shown === 0 );
-      this._setEye( g.eye, shown === 0 ? 'off' : shown < total ? 'half' : 'on', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: nm } ) );
-      // hiding the group would leave no part on screen
-      g.eye.disabled = shown > 0 && shown >= shownAll;
+      const nm = nameOf( g.names ), open = this.isOpen( g.node.id );
+      const { total, shown } = g.tally = this._tally( g, v );
       const notes = g.node.kind === 'layer' ? null : this.o.groupNotes?.( g.node.id );
       // (a group of one part, or of its two sides, has no notes of its own: js/notes_ui.js groupNotes)
       const wait = notes == null && notesSoon && g.node.kind !== 'layer' && new Set( g.parts.map( ( id ) => id.replace( /_[rl]$/, '' ) ) ).size > 1;
-      g.gn.hidden = notes == null && ! wait;
-      g.gn.toggleAttribute( 'data-wait', wait );
-      if ( notes != null ) {
-        const n = notes ? String( notes ) : '+';
-        const nEl = g.gn.lastElementChild;
-        if ( nEl.textContent !== n ) nEl.textContent = n;
-        g.gn.classList.toggle( 'has', notes > 0 );
-        const label = fill( t( notes ? 'group_notes_open_of' : 'group_notes_new_of' ), { name: nm, n: notes } );
-        if ( g.gn.getAttribute( 'aria-label' ) !== label ) { g.gn.setAttribute( 'aria-label', label ); g.gn.title = label; }
+      // (as for the rows: written only when something it says has changed)
+      const key = [ lang, open, shown === 0, shown < total, shown >= shownAll, notes, wait, nm ].join( '|' );
+      if ( g.key !== key ) {
+        g.key = key;
+        writeName( g.nm, nm );
+        const subText = '';   // one language only
+        if ( g.sub.textContent !== subText ) { g.sub.textContent = subText; g.sub.lang = second; }
+        g.sub.hidden = ! subText || subText === nm;
+        // (a heading whose parts are all hidden is struck through like their rows)
+        g.row.classList.toggle( 'is-hidden', shown === 0 );
+        this._setEye( g.eye, shown === 0 ? 'off' : shown < total ? 'half' : 'on', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: nm } ) );
+        // hiding the group would leave no part on screen
+        g.eye.disabled = shown > 0 && shown >= shownAll;
+        g.gn.hidden = notes == null && ! wait;
+        g.gn.toggleAttribute( 'data-wait', wait );
+        if ( notes != null ) {
+          const n = notes ? String( notes ) : '+';
+          const nEl = g.gn.lastElementChild;
+          if ( nEl.textContent !== n ) nEl.textContent = n;
+          g.gn.classList.toggle( 'has', notes > 0 );
+          const label = fill( t( notes ? 'group_notes_open_of' : 'group_notes_new_of' ), { name: nm, n: notes } );
+          if ( g.gn.getAttribute( 'aria-label' ) !== label ) { g.gn.setAttribute( 'aria-label', label ); g.gn.title = label; }
+        }
+        g.chev.setAttribute( 'aria-label', fill( t( open ? 'group_close' : 'group_open' ), { name: nm } ) );
       }
-      g.chev.setAttribute( 'aria-label', fill( t( this.isOpen( g.node.id ) ? 'group_close' : 'group_open' ), { name: nm } ) );
       if ( g.intro ) this._fillIntro( g, content );
     }
     if ( turned ) this._layersTurned();
-    this._counts();
+    this._counts( true );
     for ( const branch of this.branches.values() ) this._refreshBranch( branch );
     this._settleSoon();
   }
@@ -736,14 +791,15 @@ export class PartsTree {
   // The count of a region, layer or group: its parts ("7"), "6/7" while some are hidden; while
   // searching, the number of its parts the search shows. And the line
   // that stands for a list with every layer off (opts.allOff: its element).
-  _counts() {
+  // (tallied: refresh has just counted them)
+  _counts( tallied = false ) {
     const v = this.o.viewer();
     if ( this.o.allOff ) this.o.allOff.hidden = !! this.filter || ! this.off.size || this.off.size < this.rows.size;
     for ( const g of this.groups.values() ) {
       let text;
-      if ( this.filter ) text = String( g.parts.filter( ( id ) => ! this.rows.get( id ).el.hidden ).length );
+      if ( this.filter ) text = String( g.parts.filter( ( id ) => this.rows.get( id ).fits ).length );
       else {
-        const total = this._of( g, v ), shown = g.parts.filter( ( id ) => this._shown( v, id ) ).length;
+        const { total, shown } = tallied ? g.tally : this._tally( g, v );
         text = shown >= total ? String( total ) : shown + '/' + total;
       }
       if ( g.cnt.textContent !== text ) g.cnt.textContent = text;
@@ -757,7 +813,9 @@ export class PartsTree {
 
   _applyOpen() {
     for ( const g of this.groups.values() ) {
-      const open = this.isOpen( g.node.id );
+      const open = this.isOpen( g.node.id ), state = getLang() + ( open ? '|open|' : '|closed|' ) + nameOf( g.names );
+      if ( g.state === state ) continue;
+      g.state = state;
       g.kids.hidden = ! open;
       g.row.classList.toggle( 'open', open );
       g.chev.setAttribute( 'aria-expanded', String( open ) );
@@ -777,9 +835,10 @@ export class PartsTree {
     const was = this.filter;
     this.filter = f;
     this.typed = text;
-    const n = this._applyFilter();
-    // a new text: what it finds is shown from its first row (the list may have been scrolled before it was typed)
-    if ( f && f !== was ) this.root.scrollTop = 0;
+    // a new text: what it finds is shown from its first row (the list may have been scrolled before it was typed;
+    // before the rows change, or the page has to lay them all out here first)
+    if ( f && f !== was && this.root.scrollTop ) this.root.scrollTop = 0;
+    const n = this._applyFilter( f !== was );
     // cleared: the remembered open rows again, and the selected part's rows opened
     if ( was && ! f ) {
       const sel = this.o.viewer()?.selected;
@@ -795,10 +854,13 @@ export class PartsTree {
     return n;
   }
 
-  _applyFilter() {
+  // (fresh: the text is another one than before)
+  _applyFilter( fresh = false ) {
     const words = this.filter ? this.filter.split( ' ' ) : [];
     this.root.classList.toggle( 'filtering', words.length > 0 );
     if ( ! words.length ) {
+      this.walk = this.last = null;
+      this.walked = 0;
       for ( const [ id, r ] of this.rows ) r.el.hidden = this.off.has( id );
       for ( const g of this.groups.values() ) {
         g.el.hidden = ! this._on( g ).length; g.eye.hidden = false;
@@ -813,27 +875,27 @@ export class PartsTree {
       if ( this.o.none ) this.o.none.hidden = true;
       return this.rows.size - this.off.size;
     }
-    // the records are made again when what they are made of changed
-    const made = [ this.o.content?.(), this.o.depth?.(), contentLoaded.altNames, contentLoaded.latin ];
-    if ( ! this.found.made || made.some( ( x, i ) => x !== this.found.made[ i ] ) ) { this.found.made = made; this.found.stamp ++; }
+    this._stampRecords();
     // the text read once: which of its words are short forms (js/search_match.js)
     this.found.plan = plan( words, this.o.short?.() || null, getLang() !== 'en' );
     // what fits surely; only when nothing does, what fits by a guess
     let count = 0;
     for ( const sure of [ true, false ] ) {
       this.found.sure = sure;
-      count = this._showFound( words );
+      count = this._find( words );
       // (no guesses either while a layer that is off holds what fits: the search lists it under other layers)
       if ( count || ( sure && this.off.size && this._offFits() ) ) break;
     }
+    this._showFound( fresh );
     this._counts();
-    for ( const branch of this.branches.values() ) this._refreshBranch( branch );
     if ( this.o.none ) this.o.none.hidden = count > 0;
     return count;
   }
 
-  // the rows that fit the search shown, the rest hidden; returns the number of parts shown
-  _showFound( words ) {
+  // Which rows fit the search (fits, on a row and on the groups it stands in): worked out here, shown by _showFound.
+  // Returns the number of parts.
+  _find( words ) {
+    this.found.run ++;
     const p = this.found.plan, sure = this.found.sure;
     // A typed short form that is also Vietnamese first letters ("mcl"): the rows the short form itself stands for
     // lead, the rows found by the first letters alone follow (js/search_match.js leadPlan; null: nothing follows)
@@ -845,9 +907,8 @@ export class PartsTree {
       return words.every( ( w, i ) => DIGITS.test( w ) ? r.num.includes( w ) || r.find.includes( w ) : fitOf( p, i, rec, sure ) > 0 );
     };
     const groupMatch = ( g ) => words.every( ( w, i ) => ! DIGITS.test( w ) && fitOf( p, i, g.hay, sure ) > 0 );
-    const vis = new Set();
     const matched = new Set();
-    for ( const g of this.groups.values() ) if ( g.node.kind !== 'layer' && groupMatch( g ) ) matched.add( g );
+    for ( const g of this.groups.values() ) { g.fits = false; if ( g.node.kind !== 'layer' && groupMatch( g ) ) matched.add( g ); }
     const underMatch = ( g ) => { for ( let x = g; x; x = x.parent ) if ( matched.has( x ) ) return true; return false; };
     const leads = ( rec, r ) => words.every( ( w, i ) => DIGITS.test( w ) ? !! r && ( r.num.includes( w ) || r.find.includes( w ) ) : fitOf( first, i, rec, true ) > 0 );
     const underLead = ( g ) => { for ( let x = g; x; x = x.parent ) if ( matched.has( x ) && leads( x.hay, null ) ) return true; return false; };
@@ -860,29 +921,94 @@ export class PartsTree {
       }
     }
     for ( const [ id, r ] of this.rows ) {
-      if ( this.off.has( id ) ) { r.el.hidden = true; continue; }
+      r.fits = false;
+      if ( this.off.has( id ) ) continue;
       const branch = this.branches.get( id );
       const childMatch = branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child ) && this._firstOfWhole( child, id ) );
-      const show = partMatch( r ) || ( r.parent && underMatch( r.parent ) ) || childMatch;
-      r.el.hidden = ! show;
-      if ( show ) { count ++; for ( let g = r.parent; g; g = g.parent ) vis.add( g ); }
-      if ( show && first && ( leads( this._recOf( r ), r ) || underLead( r.parent )
+      if ( ! ( partMatch( r ) || ( r.parent && underMatch( r.parent ) ) || childMatch ) ) continue;
+      r.fits = true;
+      count ++;
+      for ( let g = r.parent; g && ! g.fits; g = g.parent ) g.fits = true;
+      if ( first && ( leads( this._recOf( r ), r ) || underLead( r.parent )
         || branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child ) && this._firstOfWhole( child, id ) && leads( this._childRec( child ), null ) ) ) ) {
         led.add( r.el );
         for ( let g = r.parent; g; g = g.parent ) led.add( g.el );
       }
     }
     this.found.follows = !! first && count > 0 && ! led.size;
-    this._order( led.size ? led : null );
-    for ( const g of this.groups.values() ) {
-      g.el.hidden = ! vis.has( g );
-      g.kids.hidden = false;
-      g.eye.hidden = true;
-      g.row.classList.add( 'open' );
-      g.chev.setAttribute( 'aria-expanded', 'true' );
-      if ( g.intro ) g.intro.box.hidden = true;
-    }
+    this.found.led = led.size ? led : null;
     return count;
+  }
+
+  // The rows that fit are shown from the first one down: some two windows of them at once, and more as the student
+  // comes near their end (_more). One letter finds four thousand rows in the whole body: built and laid out
+  // together they held the page for 0.8 s at every letter (2026-12-23).
+  _showFound( fresh ) {
+    const least = fresh ? FIRST_ROWS : Math.max( FIRST_ROWS, this.walked );
+    for ( const r of this.rows.values() ) if ( ! r.el.hidden ) r.el.hidden = true;
+    for ( const b of this.branches.values() ) if ( ! b.children.hidden ) { b.children.hidden = true; b.state = null; }
+    for ( const g of this.groups.values() ) {
+      if ( ! g.el.hidden ) g.el.hidden = true;
+      g.state = null; // (opened by _walk: written again by _applyOpen)
+      if ( g.intro ) g.intro.made = null; // (_fillIntro shows it again)
+    }
+    this._order( this.found.led );
+    this.walk = this._walk( this.root );
+    this.walked = 0;
+    this.last = null;
+    this._step( least );
+    this._moreSoon();
+  }
+
+  // shows a box's rows that fit, one at each step: a heading, or a part with its landmarks; says how many rows that was
+  *_walk( box ) {
+    for ( let e = box.firstElementChild; e; e = e.nextElementSibling ) {
+      const x = this.of.get( e );
+      if ( ! x?.fits ) continue;
+      let n = 1;
+      if ( x.kids ) {
+        x.kids.hidden = false;
+        x.eye.hidden = true;
+        x.row.classList.add( 'open' );
+        x.chev.setAttribute( 'aria-expanded', 'true' );
+        if ( x.intro ) x.intro.box.hidden = true;
+      }
+      x.el.hidden = false;
+      this.last = x.kids ? x.row : x.el;
+      const branch = ! x.kids && this.branches.get( x.part.id );
+      if ( branch ) {
+        this._refreshBranch( branch );
+        if ( ! branch.children.hidden ) { n += branch.children.childElementCount; this.last = branch.children; }
+      }
+      yield n;
+      if ( x.kids ) yield* this._walk( x.kids );
+    }
+  }
+
+  // shows so many more rows of a search; false when all of them are shown
+  _step( rows ) {
+    for ( const all = this.walked + rows; this.walk && this.walked < all; ) {
+      const next = this.walk.next();
+      if ( next.done ) this.walk = null; else this.walked += next.value;
+    }
+    return !! this.walk;
+  }
+
+  // the search's rows down to this part's
+  _reach( id ) {
+    const r = this.rows.get( id );
+    while ( this.walk && r?.fits && r.el.hidden ) this._step( 1 );
+  }
+
+  // The next rows, a few in each frame, until they reach two windows below the page's own; a scroll asks again.
+  // (While the list is not on the page they wait: its size, watched above, asks again when it is.)
+  _moreSoon() { if ( this.walk ) this._moreAt ||= requestAnimationFrame( () => { this._moreAt = 0; this._more(); } ); }
+  _more() {
+    const at = this.walk && this.last?.getBoundingClientRect();
+    if ( ! at?.width || at.bottom > 3 * innerHeight ) return;
+    const t0 = performance.now();
+    while ( this._step( 8 ) && performance.now() - t0 < 4 );
+    this._moreSoon();
   }
 
   // Every box's rows in the order they were built in, or (led: a search where a typed short form is also read
@@ -904,6 +1030,7 @@ export class PartsTree {
 
   // the row on screen (its rows above open, not filtered out)
   rowVisible( id ) {
+    this._reach( id );
     const r = this.rows.get( id );
     return !! r && r.el.getClientRects().length > 0;
   }
@@ -916,6 +1043,7 @@ export class PartsTree {
     this.shownAt = { part, child, top: this.root.scrollTop };
   }
   _rowOf( part, child ) {
+    this._reach( part );
     return child ? [ ...( this.branches.get( part )?.children.children || [] ) ].find( ( e ) => e.dataset.childId === child ) : this.rows.get( part )?.el;
   }
   // the middle of a part's row stands inside the list's window now

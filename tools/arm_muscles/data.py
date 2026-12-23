@@ -25,6 +25,11 @@ SRC = {
     'tpost': 'tma-posterior-forearm',
     'thand': 'tma-hand-muscles',
     'os': 'openstax-ap-11-5',
+    'vtt': 'vtt-bai-giang-giai-phau-2026',
+    'rpi': 'radiopaedia-palmar-interossei-hand',
+    # (ends that follow the book, tools/relations/vtt_ends.py)
+    'wfcr': 'wp-flexor-carpi-radialis',
+    'wfpb': 'wp-flexor-pollicis-brevis',
 }
 SOURCES = [
     {'id': 'wp-list-skeletal-muscles', 'title': 'List of skeletal muscles of the human body (Wikipedia)', 'publisher': 'wikipedia',
@@ -41,6 +46,8 @@ SOURCES = [
      'url': 'https://teachmeanatomy.info/upper-limb/muscles/hand/', 'licence': 'all rights reserved; read and cite only', 'use': 'cite', 'lang': 'en'},
     {'id': 'openstax-ap-11-5', 'title': 'Anatomy and Physiology 2e, 11.5 Muscles of the pectoral girdle and upper limbs (OpenStax)', 'publisher': 'openstax',
      'url': 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs', 'licence': 'CC BY 4.0', 'use': 'cite', 'lang': 'en'},
+    {'id': 'radiopaedia-palmar-interossei-hand', 'title': 'Palmar interossei muscles (hand) (Radiopaedia)', 'publisher': 'radiopaedia',
+     'url': 'https://radiopaedia.org/articles/palmar-interossei-muscles-hand', 'licence': 'CC BY-NC-SA 3.0; read and cite only', 'use': 'cite', 'lang': 'en'},
     {'id': 'vn-le-quang-tuyen-chi-tren', 'title': 'Giải phẫu chi trên, bàn tay (Lê Quang Tuyền, slides)', 'publisher': 'slideshare',
      'url': 'https://www.slideshare.net/slideshow/bn-tayppt/256122240', 'licence': 'not stated; names only', 'use': 'names', 'lang': 'vi'},
     {'id': 'vn-dai-cuong-he-van-dong', 'title': 'Đại cương hệ vận động: các cơ chi trên (course text)', 'publisher': 'google docs',
@@ -138,8 +145,9 @@ NAMES = {
 # New attachment facts (only those content/upper_limb does not hold yet):
 # (muscle, relation, landmark or part id (None: no bone: tendon or fascia), en, vi, [source keys], depth)
 ATTACH = [
-    ('pectoralis_major', 'origin', 'sternum_body', 'The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.',
-     'Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.', ['tpec', 'wp'], 'core'),
+    # (its three parts as the VTT book has them, p. 83: tools/relations/vtt_ends.py)
+    ('pectoralis_major', 'origin', 'sternum_body', 'The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.',
+     'Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.', ['tpec', 'wp'], 'core'),
     ('pectoralis_minor', 'origin', 'rib_3', 'Pectoralis minor arises from the third to fifth ribs.',
      'Cơ ngực bé có nguyên ủy ở xương sườn III đến V.', ['tpec', 'wp'], 'core'),
     ('subclavius', 'origin', 'rib_1', 'Subclavius arises from the first rib at its junction with its costal cartilage.',
@@ -157,9 +165,9 @@ ATTACH = [
     ('pronator_teres', 'origin', 'ulna.coronoid_process', None, None, ['tant', 'wp'], 'core'),
     ('flexor_carpi_radialis', 'origin', 'humerus.medial_epicondyle', 'Flexor carpi radialis arises from the medial epicondyle.',
      'Cơ gấp cổ tay quay có nguyên ủy ở mỏm trên lồi cầu trong.', ['tant', 'wp'], 'core'),
-    ('flexor_carpi_radialis', 'insertion', 'metacarpal_2.base', 'Flexor carpi radialis inserts on the bases of the second and third metacarpals.',
-     'Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II và III.', ['tant', 'wp'], 'core'),
-    ('flexor_carpi_radialis', 'insertion', 'metacarpal_3.base', None, None, ['tant', 'wp'], 'core'),
+    # (the book, p. 88: the second metacarpal alone)
+    ('flexor_carpi_radialis', 'insertion', 'metacarpal_2.base', 'Flexor carpi radialis inserts on the base of the second metacarpal.',
+     'Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II.', ['vtt', 'wfcr'], 'core'),
     ('palmaris_longus', 'origin', 'humerus.medial_epicondyle', 'Palmaris longus arises from the medial epicondyle.',
      'Cơ gan tay dài có nguyên ủy ở mỏm trên lồi cầu trong.', ['tant', 'wp'], 'core'),
     ('palmaris_longus', 'insertion', None, 'Palmaris longus ends in the palmar aponeurosis; it is missing in some people.',
@@ -193,8 +201,9 @@ ATTACH = [
     ('extensor_digitorum', 'insertion', 'middle_phalanx_hand_5.base', None, None, ['tpost', 'wp'], 'core'),
     ('extensor_digiti_minimi', 'origin', 'humerus.lateral_epicondyle', 'Extensor digiti minimi arises from the lateral epicondyle.',
      'Cơ duỗi ngón út có nguyên ủy ở mỏm trên lồi cầu ngoài.', ['tpost', 'wp'], 'core'),
-    ('extensor_digiti_minimi', 'insertion', None, 'Extensor digiti minimi ends in the extensor expansion of the little finger.',
-     'Cơ duỗi ngón út tận hết ở cân duỗi ngón út.', ['tpost', 'wp'], 'core'),
+    # (the book, p. 90)
+    ('extensor_digiti_minimi', 'insertion', 'proximal_phalanx_hand_5', 'Extensor digiti minimi inserts on the back of the proximal phalanx of the little finger.',
+     'Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.', ['vtt', 'wp'], 'core'),
     ('extensor_carpi_ulnaris', 'origin', 'humerus.lateral_epicondyle', 'Extensor carpi ulnaris arises from the lateral epicondyle and the posterior border of the ulna.',
      'Cơ duỗi cổ tay trụ có nguyên ủy ở mỏm trên lồi cầu ngoài và bờ sau xương trụ.', ['tpost', 'wp'], 'core'),
     ('extensor_carpi_ulnaris', 'origin', 'ulna.posterior_border', None, None, ['tpost', 'wp'], 'core'),
@@ -218,8 +227,11 @@ ATTACH = [
     ('abductor_pollicis_brevis', 'origin', 'trapezium.tubercle', None, None, ['thand', 'wp'], 'core'),
     ('abductor_pollicis_brevis', 'insertion', 'proximal_phalanx_hand_1.base', 'Abductor pollicis brevis inserts on the lateral side of the base of the proximal phalanx of the thumb.',
      'Cơ dạng ngón cái ngắn bám tận vào phía ngoài nền đốt gần ngón cái.', ['thand', 'os'], 'core'),
-    ('flexor_pollicis_brevis', 'origin', 'trapezium.tubercle', 'Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium.',
-     'Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang.', ['thand', 'os'], 'core'),
+    # (the book, p. 93: the deep head too)
+    ('flexor_pollicis_brevis', 'origin', 'trapezium.tubercle', 'Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium (superficial head), and from the trapezoid and the capitate (deep head).',
+     'Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang (đầu nông), ở xương thê và xương cả (đầu sâu).', ['vtt', 'wfpb'], 'core'),
+    ('flexor_pollicis_brevis', 'origin', 'trapezoid', None, None, ['vtt', 'wfpb'], 'core'),
+    ('flexor_pollicis_brevis', 'origin', 'capitate', None, None, ['vtt', 'wfpb'], 'core'),
     ('flexor_pollicis_brevis', 'insertion', 'proximal_phalanx_hand_1.base', 'Flexor pollicis brevis inserts on the base of the proximal phalanx of the thumb.',
      'Cơ gấp ngón cái ngắn bám tận vào nền đốt gần ngón cái.', ['thand', 'os'], 'core'),
     ('opponens_pollicis', 'origin', 'trapezium.tubercle', 'Opponens pollicis arises from the tubercle of the trapezium and the flexor retinaculum.',
@@ -247,12 +259,17 @@ ATTACH = [
      'Các cơ giun có nguyên ủy ở các gân cơ gấp các ngón sâu trong gan tay.', ['thand', 'os'], 'core'),
     ('lumbricals_hand', 'insertion', None, 'The lumbricals end in the extensor expansions of fingers II to V.',
      'Các cơ giun tận hết ở cân duỗi các ngón tay II đến V.', ['thand', 'os'], 'core'),
-    ('palmar_interossei', 'origin', 'metacarpal_2.body', 'The palmar interossei arise from the sides of the second, fourth and fifth metacarpals that face the middle finger.',
-     'Các cơ gian cốt gan tay có nguyên ủy ở mặt xương bàn tay II, IV, V hướng về ngón giữa.', ['thand', 'os'], 'core'),
-    ('palmar_interossei', 'origin', 'metacarpal_4.body', None, None, ['thand', 'os'], 'core'),
-    ('palmar_interossei', 'origin', 'metacarpal_5.body', None, None, ['thand', 'os'], 'core'),
-    ('palmar_interossei', 'insertion', 'proximal_phalanx_hand_2.base', 'The palmar interossei insert on the proximal phalanx and extensor expansion of the same finger.',
-     'Các cơ gian cốt gan tay bám tận vào đốt gần và cân duỗi của chính ngón đó.', ['thand', 'os'], 'extra'),
+    # four of them: VTT p. 96 (metacarpals I, II, IV and V), Radiopaedia; the thumb's from the base of its metacarpal (Kenhub)
+    ('palmar_interossei', 'origin', 'metacarpal_1.base', 'The four palmar interossei arise from the front of the first, second, fourth and fifth metacarpals, on the side that faces the middle finger.',
+     'Bốn cơ gian cốt gan tay có nguyên ủy ở mặt trước xương bàn tay I, II, IV, V, phía hướng về ngón giữa.', ['vtt', 'rpi'], 'core'),
+    ('palmar_interossei', 'origin', 'metacarpal_2.body', None, None, ['vtt', 'rpi'], 'core'),
+    ('palmar_interossei', 'origin', 'metacarpal_4.body', None, None, ['vtt', 'rpi'], 'core'),
+    ('palmar_interossei', 'origin', 'metacarpal_5.body', None, None, ['vtt', 'rpi'], 'core'),
+    ('palmar_interossei', 'insertion', 'proximal_phalanx_hand_1.base', 'The palmar interossei insert on the proximal phalanx and extensor expansion of the same digit.',
+     'Các cơ gian cốt gan tay bám tận vào đốt gần và cân duỗi của chính ngón đó.', ['thand', 'os', 'rpi'], 'extra'),
+    ('palmar_interossei', 'insertion', 'proximal_phalanx_hand_2.base', None, None, ['thand', 'os', 'rpi'], 'extra'),
+    ('palmar_interossei', 'insertion', 'proximal_phalanx_hand_4.base', None, None, ['thand', 'os', 'rpi'], 'extra'),
+    ('palmar_interossei', 'insertion', 'proximal_phalanx_hand_5.base', None, None, ['thand', 'os', 'rpi'], 'extra'),
     ('dorsal_interossei_hand', 'origin', 'metacarpal_3.body', 'The dorsal interossei arise from the facing sides of neighbouring metacarpals.',
      'Các cơ gian cốt mu tay có nguyên ủy ở mặt đối diện của hai xương bàn tay kề nhau.', ['thand', 'os'], 'core'),
     ('dorsal_interossei_hand', 'insertion', 'proximal_phalanx_hand_3.base', 'The dorsal interossei insert on the proximal phalanges of fingers II to IV, both sides of the middle finger.',
@@ -328,7 +345,7 @@ ACTIONS = [
     ('lumbricals_hand', ['mcp_2_flexion', 'mcp_3_flexion', 'mcp_4_flexion', 'mcp_5_flexion'],
      'The lumbricals flex fingers II to V at the knuckle joints and extend them at the interphalangeal joints.',
      'Các cơ giun gấp các ngón tay II đến V ở khớp bàn ngón và duỗi ở các khớp gian đốt.', ['thand', 'os']),
-    ('palmar_interossei', ['mcp_2_adduction', 'mcp_4_adduction', 'mcp_5_adduction'], 'The palmar interossei adduct the fingers towards the middle finger.',
+    ('palmar_interossei', ['mcp_2_adduction', 'mcp_4_adduction', 'mcp_5_adduction', 'cmc_1_adduction'], 'The palmar interossei adduct the fingers towards the middle finger.',
      'Các cơ gian cốt gan tay khép các ngón tay về phía ngón giữa.', ['thand', 'os']),
     ('dorsal_interossei_hand', ['mcp_2_abduction', 'mcp_3_abduction_radial', 'mcp_4_abduction'], 'The dorsal interossei abduct the fingers away from the middle finger.',
      'Các cơ gian cốt mu tay dạng các ngón tay ra xa ngón giữa.', ['thand', 'os']),
@@ -337,8 +354,8 @@ ACTIONS = [
 # Heads and parts that are separate Z-Anatomy pieces (they become the muscle's own landmarks; the soft-tissue
 # landmark tool reads content/upper_limb_muscles/subparts.json). (muscle, sub id, en, vi, Z-Anatomy object)
 SUBPARTS = [
-    ('pectoralis_major', 'clavicular_head', 'clavicular head', 'đầu đòn', 'Clavicular head of pectoralis major muscle.r'),
-    ('pectoralis_major', 'sternocostal_head', 'sternocostal head', 'đầu ức sườn', 'Sternocostal head of pectoralis major muscle.r'),
+    ('pectoralis_major', 'clavicular_head', 'clavicular head', 'phần đòn', 'Clavicular head of pectoralis major muscle.r'),
+    ('pectoralis_major', 'sternocostal_head', 'sternocostal head', 'phần ức sườn', 'Sternocostal head of pectoralis major muscle.r'),
     ('pectoralis_major', 'abdominal_part', 'abdominal part', 'phần bụng', '(Abdominal part of pectoralis major muscle).r'),
     ('deltoid', 'clavicular_part', 'clavicular part', 'phần đòn', 'Clavicular part of deltoid muscle.r'),
     ('deltoid', 'acromial_part', 'acromial part', 'phần cùng vai', 'Acromial part of deltoid muscle.r'),

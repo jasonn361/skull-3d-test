@@ -8,6 +8,10 @@
    "type": "origin",
    "a": "muscle.pectoralis_major",
    "b": "manubrium",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
   },
@@ -16,6 +20,10 @@
    "type": "origin",
    "a": "muscle.pectoralis_major",
    "b": "sternum_body",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
   },
@@ -24,8 +32,48 @@
    "type": "origin",
    "a": "muscle.pectoralis_major",
    "b": "set.costal_cartilage.1_6",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
+  },
+  {
+   "id": "r.muscle.pectoralis_major.origin.rib_5",
+   "type": "origin",
+   "a": "muscle.pectoralis_major",
+   "b": "rib_5",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
+  },
+  {
+   "id": "r.muscle.pectoralis_major.origin.rib_6",
+   "type": "origin",
+   "a": "muscle.pectoralis_major",
+   "b": "rib_6",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
+  },
+  {
+   "id": "r.muscle.pectoralis_major.origin.muscle.external_oblique",
+   "type": "origin",
+   "a": "muscle.pectoralis_major",
+   "b": "muscle.external_oblique",
+   "detail": {
+    "vi": "phần bụng",
+    "en": "abdominal part"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_major.origin.2"
   },
   {
    "id": "r.muscle.pectoralis_minor.origin.set.rib.3_5",
@@ -131,20 +179,43 @@
    "fact": "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
   },
   {
-   "id": "r.muscle.flexor_carpi_radialis.insertion.metacarpal_3.base",
-   "type": "insertion",
-   "a": "muscle.flexor_carpi_radialis",
-   "b": "metacarpal_3.base",
-   "depth": "core",
-   "fact": "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
-  },
-  {
    "id": "r.muscle.palmaris_longus.origin.humerus.medial_epicondyle",
    "type": "origin",
    "a": "muscle.palmaris_longus",
    "b": "humerus.medial_epicondyle",
    "depth": "core",
    "fact": "f.upper_limb_muscles.palmaris_longus.origin.1"
+  },
+  {
+   "id": "r.muscle.palmaris_longus.insertion.muscle.palmar_aponeurosis",
+   "type": "insertion",
+   "a": "muscle.palmaris_longus",
+   "b": "muscle.palmar_aponeurosis",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmaris_longus.insertion.2"
+  },
+  {
+   "id": "r.muscle.palmaris_longus.insertion.muscle.flexor_retinaculum_hand",
+   "type": "insertion",
+   "a": "muscle.palmaris_longus",
+   "b": "muscle.flexor_retinaculum_hand",
+   "text": {
+    "vi": "Bám tận: mạc giữ gân gấp.",
+    "en": "Insertion: flexor retinaculum of the hand."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-anterior-forearm"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.palmaris_longus.insertion.2"
+   ]
   },
   {
    "id": "r.muscle.flexor_carpi_ulnaris.origin.humerus.medial_epicondyle",
@@ -312,6 +383,32 @@
    "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2"
   },
   {
+   "id": "r.muscle.flexor_digitorum_superficialis.passes_under.muscle.palmar_aponeurosis",
+   "type": "passes_under",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "muscle.palmar_aponeurosis",
+   "order": 1,
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_aponeurosis.function"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.passes_under.muscle.flexor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "muscle.flexor_retinaculum_hand",
+   "order": 1,
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.passes_through.space.carpal_tunnel",
+   "type": "passes_through",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "space.carpal_tunnel",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
+  },
+  {
    "id": "r.muscle.flexor_digitorum_profundus.origin.lig.interosseous_membrane_forearm",
    "type": "origin",
    "a": "muscle.flexor_digitorum_profundus",
@@ -333,6 +430,32 @@
    "more_facts": [
     "f.upper_limb_muscles.flexor_digitorum_profundus.from.ulna.medial_surface.fdp"
    ]
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_profundus.passes_under.muscle.palmar_aponeurosis",
+   "type": "passes_under",
+   "a": "muscle.flexor_digitorum_profundus",
+   "b": "muscle.palmar_aponeurosis",
+   "order": 2,
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_aponeurosis.function"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_profundus.passes_under.muscle.flexor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.flexor_digitorum_profundus",
+   "b": "muscle.flexor_retinaculum_hand",
+   "order": 2,
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_profundus.passes_through.space.carpal_tunnel",
+   "type": "passes_through",
+   "a": "muscle.flexor_digitorum_profundus",
+   "b": "space.carpal_tunnel",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
   },
   {
    "id": "r.muscle.flexor_pollicis_longus.origin.lig.interosseous_membrane_forearm",
@@ -366,6 +489,23 @@
    "fact": "f.upper_limb_muscles.flexor_pollicis_longus.insertion.1"
   },
   {
+   "id": "r.muscle.flexor_pollicis_longus.passes_under.muscle.flexor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.flexor_pollicis_longus",
+   "b": "muscle.flexor_retinaculum_hand",
+   "order": 3,
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_longus.passes_through.space.carpal_tunnel",
+   "type": "passes_through",
+   "a": "muscle.flexor_pollicis_longus",
+   "b": "space.carpal_tunnel",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
+  },
+  {
    "id": "r.muscle.brachioradialis.insertion.radius.styloid_process",
    "type": "insertion",
    "a": "muscle.brachioradialis",
@@ -380,6 +520,19 @@
    "b": "humerus.lateral_epicondyle",
    "depth": "core",
    "fact": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_radialis_brevis.passes_under.muscle.extensor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.extensor_carpi_radialis_brevis",
+   "b": "muscle.extensor_retinaculum_hand",
+   "order": 4,
+   "detail": {
+    "vi": "ngăn thứ hai",
+    "en": "second compartment"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
   },
   {
    "id": "r.muscle.supinator.origin.humerus.lateral_epicondyle",
@@ -433,7 +586,7 @@
    "a": "muscle.supinator",
    "b": "lig.annular_radius",
    "text": {
-    "vi": "Nguyên ủy: dây chằng vòng.",
+    "vi": "Nguyên ủy: dây chằng vòng quay.",
     "en": "Origin: the annular ligament."
    },
    "depth": "core",
@@ -491,6 +644,19 @@
    "fact": "f.upper_limb_muscles.extensor_digitorum.insertion.2"
   },
   {
+   "id": "r.muscle.extensor_digitorum.passes_under.muscle.extensor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.extensor_digitorum",
+   "b": "muscle.extensor_retinaculum_hand",
+   "order": 6,
+   "detail": {
+    "vi": "ngăn thứ tư",
+    "en": "fourth compartment"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+  },
+  {
    "id": "r.muscle.extensor_digiti_minimi.origin.humerus.lateral_epicondyle",
    "type": "origin",
    "a": "muscle.extensor_digiti_minimi",
@@ -522,6 +688,19 @@
    ]
   },
   {
+   "id": "r.muscle.extensor_digiti_minimi.passes_under.muscle.extensor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.extensor_digiti_minimi",
+   "b": "muscle.extensor_retinaculum_hand",
+   "order": 8,
+   "detail": {
+    "vi": "ngăn thứ năm",
+    "en": "fifth compartment"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+  },
+  {
    "id": "r.muscle.extensor_carpi_ulnaris.origin.humerus.lateral_epicondyle",
    "type": "origin",
    "a": "muscle.extensor_carpi_ulnaris",
@@ -536,6 +715,19 @@
    "b": "ulna.posterior_border",
    "depth": "core",
    "fact": "f.upper_limb_muscles.extensor_carpi_ulnaris.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_ulnaris.passes_under.muscle.extensor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.extensor_carpi_ulnaris",
+   "b": "muscle.extensor_retinaculum_hand",
+   "order": 9,
+   "detail": {
+    "vi": "ngăn thứ sáu",
+    "en": "sixth compartment"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
   },
   {
    "id": "r.muscle.abductor_pollicis_longus.origin.radius.posterior_surface",
@@ -577,6 +769,19 @@
    ]
   },
   {
+   "id": "r.muscle.abductor_pollicis_longus.passes_under.muscle.extensor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.abductor_pollicis_longus",
+   "b": "muscle.extensor_retinaculum_hand",
+   "order": 1,
+   "detail": {
+    "vi": "ngăn thứ nhất",
+    "en": "first compartment"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+  },
+  {
    "id": "r.muscle.extensor_pollicis_brevis.origin.radius.posterior_surface",
    "type": "origin",
    "a": "muscle.extensor_pollicis_brevis",
@@ -616,6 +821,19 @@
    "fact": "f.upper_limb_muscles.extensor_pollicis_brevis.insertion.2"
   },
   {
+   "id": "r.muscle.extensor_pollicis_brevis.passes_under.muscle.extensor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.extensor_pollicis_brevis",
+   "b": "muscle.extensor_retinaculum_hand",
+   "order": 2,
+   "detail": {
+    "vi": "ngăn thứ nhất",
+    "en": "first compartment"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+  },
+  {
    "id": "r.muscle.extensor_pollicis_longus.origin.ulna.posterior_surface",
    "type": "origin",
    "a": "muscle.extensor_pollicis_longus",
@@ -653,6 +871,19 @@
    "b": "distal_phalanx_hand_1.base",
    "depth": "core",
    "fact": "f.upper_limb_muscles.extensor_pollicis_longus.insertion.2"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_longus.passes_under.muscle.extensor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.extensor_pollicis_longus",
+   "b": "muscle.extensor_retinaculum_hand",
+   "order": 5,
+   "detail": {
+    "vi": "ngăn thứ ba",
+    "en": "third compartment"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
   },
   {
    "id": "r.muscle.extensor_indicis.origin.ulna.posterior_surface",
@@ -713,6 +944,27 @@
    ]
   },
   {
+   "id": "r.muscle.extensor_indicis.passes_under.muscle.extensor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.extensor_indicis",
+   "b": "muscle.extensor_retinaculum_hand",
+   "order": 7,
+   "detail": {
+    "vi": "ngăn thứ tư",
+    "en": "fourth compartment"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_brevis.origin.muscle.flexor_retinaculum_hand",
+   "type": "origin",
+   "a": "muscle.abductor_pollicis_brevis",
+   "b": "muscle.flexor_retinaculum_hand",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1"
+  },
+  {
    "id": "r.muscle.abductor_pollicis_brevis.origin.scaphoid.tubercle",
    "type": "origin",
    "a": "muscle.abductor_pollicis_brevis",
@@ -735,6 +987,18 @@
    "b": "proximal_phalanx_hand_1.base",
    "depth": "core",
    "fact": "f.upper_limb_muscles.abductor_pollicis_brevis.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_brevis.origin.muscle.flexor_retinaculum_hand",
+   "type": "origin",
+   "a": "muscle.flexor_pollicis_brevis",
+   "b": "muscle.flexor_retinaculum_hand",
+   "detail": {
+    "vi": "đầu nông",
+    "en": "superficial head"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
   },
   {
    "id": "r.muscle.flexor_pollicis_brevis.origin.trapezium.tubercle",
@@ -815,6 +1079,14 @@
    "type": "origin",
    "a": "muscle.opponens_pollicis",
    "b": "trapezium.tubercle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.opponens_pollicis.origin.1"
+  },
+  {
+   "id": "r.muscle.opponens_pollicis.origin.muscle.flexor_retinaculum_hand",
+   "type": "origin",
+   "a": "muscle.opponens_pollicis",
+   "b": "muscle.flexor_retinaculum_hand",
    "depth": "core",
    "fact": "f.upper_limb_muscles.opponens_pollicis.origin.1"
   },
@@ -907,6 +1179,14 @@
    "fact": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.origin.1"
   },
   {
+   "id": "r.muscle.flexor_digiti_minimi_brevis_hand.origin.muscle.flexor_retinaculum_hand",
+   "type": "origin",
+   "a": "muscle.flexor_digiti_minimi_brevis_hand",
+   "b": "muscle.flexor_retinaculum_hand",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.origin.1"
+  },
+  {
    "id": "r.muscle.flexor_digiti_minimi_brevis_hand.insertion.proximal_phalanx_hand_5.base",
    "type": "insertion",
    "a": "muscle.flexor_digiti_minimi_brevis_hand",
@@ -923,12 +1203,84 @@
    "fact": "f.upper_limb_muscles.opponens_digiti_minimi.origin.1"
   },
   {
+   "id": "r.muscle.opponens_digiti_minimi.origin.muscle.flexor_retinaculum_hand",
+   "type": "origin",
+   "a": "muscle.opponens_digiti_minimi",
+   "b": "muscle.flexor_retinaculum_hand",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.opponens_digiti_minimi.origin.1"
+  },
+  {
    "id": "r.muscle.opponens_digiti_minimi.insertion.metacarpal_5.body",
    "type": "insertion",
    "a": "muscle.opponens_digiti_minimi",
    "b": "metacarpal_5.body",
    "depth": "core",
    "fact": "f.upper_limb_muscles.opponens_digiti_minimi.insertion.2"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.origin.metacarpal_1.base",
+   "type": "origin",
+   "a": "muscle.palmar_interossei",
+   "b": "metacarpal_1.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.origin.metacarpal_2.body",
+   "type": "origin",
+   "a": "muscle.palmar_interossei",
+   "b": "metacarpal_2.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.origin.metacarpal_4.body",
+   "type": "origin",
+   "a": "muscle.palmar_interossei",
+   "b": "metacarpal_4.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.origin.metacarpal_5.body",
+   "type": "origin",
+   "a": "muscle.palmar_interossei",
+   "b": "metacarpal_5.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_1.base",
+   "type": "insertion",
+   "a": "muscle.palmar_interossei",
+   "b": "proximal_phalanx_hand_1.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_2.base",
+   "type": "insertion",
+   "a": "muscle.palmar_interossei",
+   "b": "proximal_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_4.base",
+   "type": "insertion",
+   "a": "muscle.palmar_interossei",
+   "b": "proximal_phalanx_hand_4.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_5.base",
+   "type": "insertion",
+   "a": "muscle.palmar_interossei",
+   "b": "proximal_phalanx_hand_5.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
   },
   {
    "id": "r.muscle.lumbricals_hand.origin.muscle.flexor_digitorum_profundus",
@@ -964,54 +1316,6 @@
    "more_facts": [
     "f.upper_limb_muscles.lumbricals_hand.insertion.2"
    ]
-  },
-  {
-   "id": "r.muscle.palmar_interossei.origin.metacarpal_2.body",
-   "type": "origin",
-   "a": "muscle.palmar_interossei",
-   "b": "metacarpal_2.body",
-   "depth": "core",
-   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
-  },
-  {
-   "id": "r.muscle.palmar_interossei.origin.metacarpal_4.body",
-   "type": "origin",
-   "a": "muscle.palmar_interossei",
-   "b": "metacarpal_4.body",
-   "depth": "core",
-   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
-  },
-  {
-   "id": "r.muscle.palmar_interossei.origin.metacarpal_5.body",
-   "type": "origin",
-   "a": "muscle.palmar_interossei",
-   "b": "metacarpal_5.body",
-   "depth": "core",
-   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
-  },
-  {
-   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_2.base",
-   "type": "insertion",
-   "a": "muscle.palmar_interossei",
-   "b": "proximal_phalanx_hand_2.base",
-   "depth": "core",
-   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
-  },
-  {
-   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_4.base",
-   "type": "insertion",
-   "a": "muscle.palmar_interossei",
-   "b": "proximal_phalanx_hand_4.base",
-   "depth": "core",
-   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
-  },
-  {
-   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_5.base",
-   "type": "insertion",
-   "a": "muscle.palmar_interossei",
-   "b": "proximal_phalanx_hand_5.base",
-   "depth": "core",
-   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
   },
   {
    "id": "r.muscle.dorsal_interossei_hand.origin.metacarpal_1.body",
@@ -1076,6 +1380,113 @@
    "b": "proximal_phalanx_hand_4.base",
    "depth": "core",
    "fact": "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2"
+  },
+  {
+   "id": "r.muscle.bicipital_aponeurosis.origin.muscle.biceps_brachii",
+   "type": "origin",
+   "a": "muscle.bicipital_aponeurosis",
+   "b": "muscle.biceps_brachii",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.bicipital_aponeurosis.attachments"
+  },
+  {
+   "id": "r.nerve.median.passes_under.muscle.bicipital_aponeurosis",
+   "type": "passes_under",
+   "a": "nerve.median",
+   "b": "muscle.bicipital_aponeurosis",
+   "order": 1,
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.bicipital_aponeurosis.function"
+  },
+  {
+   "id": "r.nerve.median.passes_under.muscle.flexor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "nerve.median",
+   "b": "muscle.flexor_retinaculum_hand",
+   "order": 4,
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
+  },
+  {
+   "id": "r.muscle.palmar_aponeurosis.attaches_to.muscle.flexor_retinaculum_hand",
+   "type": "attaches_to",
+   "a": "muscle.palmar_aponeurosis",
+   "b": "muscle.flexor_retinaculum_hand",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_aponeurosis.attachments"
+  },
+  {
+   "id": "r.muscle.flexor_retinaculum_hand.forms.space.carpal_tunnel",
+   "type": "forms",
+   "a": "muscle.flexor_retinaculum_hand",
+   "b": "space.carpal_tunnel",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_retinaculum_hand.function"
+  },
+  {
+   "id": "r.muscle.palmaris_brevis.origin.muscle.palmar_aponeurosis",
+   "type": "origin",
+   "a": "muscle.palmaris_brevis",
+   "b": "muscle.palmar_aponeurosis",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmaris_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.palmaris_brevis.origin.muscle.flexor_retinaculum_hand",
+   "type": "origin",
+   "a": "muscle.palmaris_brevis",
+   "b": "muscle.flexor_retinaculum_hand",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmaris_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.palmaris_brevis.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.palmaris_brevis",
+   "b": "nerve.ulnar",
+   "detail": {
+    "vi": "nhánh nông",
+    "en": "superficial branch"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmaris_brevis.nerve"
+  },
+  {
+   "id": "r.muscle.extensor_retinaculum_hand.attaches_to.radius",
+   "type": "attaches_to",
+   "a": "muscle.extensor_retinaculum_hand",
+   "b": "radius",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+  },
+  {
+   "id": "r.muscle.extensor_retinaculum_hand.attaches_to.triquetrum",
+   "type": "attaches_to",
+   "a": "muscle.extensor_retinaculum_hand",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+  },
+  {
+   "id": "r.muscle.extensor_retinaculum_hand.attaches_to.pisiform",
+   "type": "attaches_to",
+   "a": "muscle.extensor_retinaculum_hand",
+   "b": "pisiform",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.attachments"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_radialis_longus.passes_under.muscle.extensor_retinaculum_hand",
+   "type": "passes_under",
+   "a": "muscle.extensor_carpi_radialis_longus",
+   "b": "muscle.extensor_retinaculum_hand",
+   "order": 3,
+   "detail": {
+    "vi": "ngăn thứ hai",
+    "en": "second compartment"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
   }
  ],
  "notes": []

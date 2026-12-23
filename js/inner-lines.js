@@ -14,6 +14,7 @@
 // shader reads (uPart), so a part hidden, spread or recoloured costs nothing here. An edge is drawn only while at least
 // one of its two faces turns towards the camera, so the far side never shows through.
 import * as THREE from 'three';
+import { MeshBVH } from 'three-mesh-bvh';
 import { shared, frameLook } from './cel-material.js';
 import { readJson } from './joined.js';
 
@@ -335,6 +336,15 @@ export class InnerLines {
         if ( rest.nrm ) r.setAttribute( 'normal', new THREE.BufferAttribute( rest.nrm, 3 ) );
         if ( g.index ) r.setIndex( g.index );
         g = r;
+      } else if ( g?.userData.bent && g.userData.restPos ) {
+        // (a sheet of cartilage that stands apart with its bones, js/riders.js: likewise; its baked lines are laid on
+        // that shape at once, with a tree of its own, and go with the bones once they are on screen, see sync)
+        const r = new THREE.BufferGeometry();
+        r.setAttribute( 'position', new THREE.BufferAttribute( g.userData.restPos, 3 ) );
+        if ( g.getAttribute( 'normal' ) ) r.setAttribute( 'normal', g.getAttribute( 'normal' ) );
+        if ( g.index ) r.setIndex( g.index );
+        if ( g.boundsTree ) r.boundsTree = new MeshBVH( r, { indirect: true } );
+        g = r;
       }
       if ( g && g.getAttribute( 'position' ) ) {
         const [ ridge, valley ] = ( deg[ v.parts.get( this.ids[ job.i ] ).def.material ] || deg.bone )[ job.level ] || deg.bone.medium;
@@ -461,6 +471,7 @@ export class InnerLines {
     if ( this.mesh.geometry !== L.geom ) {
       this.mesh.geometry = L.geom;
       v._motionRelines?.(); // (lines found on resting shapes during a motion: bent with the muscles once on screen)
+      v.riders?.lines();
     }
     // (the table goes to the graphics chip again only when something in it changed)
     const table = this.table.image.data;

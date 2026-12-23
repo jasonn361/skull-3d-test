@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_lymphatic/organs_low.glb",
-   "triangles": 398,
-   "vertices": 203,
-   "bytes": 16384,
+   "triangles": 400,
+   "vertices": 204,
+   "bytes": 16456,
    "bbox": {
     "min": [
      -0.005948,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_lymphatic/organs_medium.glb",
-   "triangles": 998,
-   "vertices": 503,
-   "bytes": 37988,
+   "triangles": 1000,
+   "vertices": 504,
+   "bytes": 38060,
    "bbox": {
     "min": [
      -0.005916,
@@ -97,8 +97,8 @@
    "material": "organ",
    "source_object": "thymus_r+thymus_l (Z-Anatomy thymus lobes, moved onto the pericardium and cut to the room between it, the lungs and the breastbone (tools/organs/thymus.py))",
    "triangles": {
-    "low": 398,
-    "medium": 998,
+    "low": 400,
+    "medium": 1000,
     "full": 4994
    },
    "bbox": {

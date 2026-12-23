@@ -6,7 +6,7 @@ import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
 import { DetailGovernor } from './detail.js';
 import { readMove } from './movesize.js';
-import { StageTimer, timeLine } from './selftime.js';
+import { StageTimer, timeLine, fasterApart } from './selftime.js';
 import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guard.js';
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
@@ -18,6 +18,8 @@ import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRe
 import { SectionCard } from './card.js';
 import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
+import { CARTILAGE_COLOUR, isCartilage } from './tissue.js';
+import { Themes } from './themes.js';
 import { Home, partPicture } from './home.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
@@ -57,6 +59,7 @@ function readSettings() {
   catch ( e ) { return {}; }
 }
 function applyPalette( manifest ) {
+  for ( const p of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) if ( isCartilage( p ) ) p.color = p.natural = CARTILAGE_COLOUR;
   if ( ! section.toothPalette ) return;
   for ( const p of manifest.parts ) {
     if ( p.fdi ) {
@@ -199,6 +202,7 @@ let slowTimer = 0;
 let slowNote = null; // the notice's first line while it is up
 let manifest, viewer, governor;
 let tree, menu, sectionMenu, langMenu, layerMenu, sectionCard, treeReady; // the parts tree (tree.js) and the menus (menu.js): Display, the regions, the languages, the layers (a phone)
+let themes = null; // the background chosen (js/themes.js)
 const closeMenus = ( but = null ) => { for ( const m of [ menu, sectionMenu, langMenu, layerMenu ] ) if ( m && m !== but ) m.close(); };
 let railArrows = null; // the spread's arrows (js/rails.js)
 let treeLayers = null; // content/layers.json: null = not asked for, undefined = on its way
@@ -336,6 +340,9 @@ async function start() {
   initText( manifest.ui_text, section.modelStrings );
   setLang( state.lang );
   applyTheme();
+  // the background picture (Display menu); nothing is stored in the self-test
+  themes = new Themes( { params, persist: ! SELFTEST, notice: ( key ) => ui.notice( t( key ), 5000 ) } );
+  themes.mount( $( 'display-menu' ) );
   applyText();
   refreshTree(); // the count on the tab (the tree itself comes with its file)
   treeReady = treeLoad.then( ( d ) => buildTree( d ) );
@@ -348,7 +355,10 @@ async function start() {
   placeSettings( isPhone() );
   wireSectionControls();
   wireCutViews();
-  if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets(), twoCol: sheetTwoCol } );
+  // (twoCol: as placeCard last found it. Measured in the middle of a card being written, it cost a layout of the half-written card)
+  if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets(), twoCol: () => ! isWide() && $( 'card' ).classList.contains( 'two-col' ) } );
+  // (a view of a whole region has landmarks and relations; a cut view, one part from the inside, has its notes alone)
+  sectionCard?.expect( section.features?.includes( 'landmarks' ) ? [ 'landmarks', 'relations', 'notes' ] : [ 'notes' ] );
   syncControls();
 
   try {
@@ -356,6 +366,8 @@ async function start() {
       section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ), sacsOpen: state.sacsOpen,
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       inkMask: params.get( 'inkmask' ) !== '0', // (inkmask=0: the ink pass on the whole screen, to compare)
+      // (together=0: every part drawn on its own, to compare: js/together.js. So does a device that turned out to be faster that way)
+      together: params.has( 'together' ) ? params.get( 'together' ) !== '0' : ! fasterApart( storageOf( 'localStorage' ), VERSION ),
       moveStart: savedMove,
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
@@ -405,7 +417,7 @@ async function start() {
   } ) : Promise.resolve( null );
   // the memory tips come with the section's content (content/<pack>/tips.json, js/tips_view.js)
   const tipsReady = contentReady;
-  const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList,
+  const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, themes, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList,
     // (another module's opening or closing of the parts list is not the student's own choice: it is not remembered)
     showHome: () => setPage( 'home' ),
     setPartsOpen: ( open ) => setPartsOpen( open, { remember: false } ), setDrawerOpen: ( open ) => setPartsOpen( open, { remember: false } ),
@@ -426,10 +438,12 @@ async function start() {
   // (a cut view is drawn without ink lines: its fine structures, the trabeculae, would be lost under them)
   viewer.setOutlines( state.outlines && ! section.cutOf, state.outlines );
   // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
-  if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
+  if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); viewer.playAhead(); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
   import( './joint_motion.js' ).then( ( m ) => { app.joints = m.mountJointMotion( viewer, app ); } ).catch( ( e ) => console.warn( 'joints not loaded:', e.message ) );
-  viewer.on( 'select', onSelect );
+  viewer.on( 'select', ( id, moving ) => onSelect( id, false, moving ) );
+  // (a tap's pick is told to the page a frame later, viewer.select: whatever she does next finds the page as the pick leaves it)
+  for ( const type of [ 'pointerdown', 'keydown' ] ) window.addEventListener( type, () => viewer.tellNow(), true );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout
   viewer.on( 'visibility', () => { refreshTree(); layerBar?.sync(); const formChanged = syncKeep(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
@@ -561,9 +575,10 @@ async function start() {
 
   // the Study page's numbers: once the review has read the answers, or when it will not come
   // (the marks of the parts list come a step later, with progressChanged: readProgress)
-  const reviewIn = () => { readHomeData( true ); if ( ! app.review?.runner ) { marksIn = true; refreshTree(); } };
-  Promise.resolve( app.featuresReady ).then( () => app.review?.ready ).then( reviewIn, reviewIn );
-  app.notesReady.then( ( feature ) => { if ( ! feature ) { notesGone = true; refreshTree(); } } );
+  const reviewIn = () => { readHomeData( true ); if ( ! app.review?.runner ) { marksIn = true; refreshTree(); notComing( 'btn-review' ); $( 'card-review-part' ).hidden = true; } };
+  Promise.resolve( app.featuresReady ).then( () => { sectionCard?.settle( 'landmarks' ); return app.review?.ready; } ).then( reviewIn, reviewIn );
+  app.relationsReady.then( ( feature ) => { if ( ! feature ) sectionCard?.settle( 'relations' ); } );
+  app.notesReady.then( ( feature ) => { if ( ! feature ) { notesGone = true; refreshTree(); notComing( 'my-notes-quick' ); sectionCard?.settle( 'notes' ); } } );
 
   // the new-version banner: a check on focus and every ten minutes (the self-test only gets the hooks)
   import( './update_check.js' ).then( ( m ) => {
@@ -672,6 +687,13 @@ const detailText = () => {
   return JSON.stringify( { v: 2, L: v.L, s: v.s, h: v.heavy, u: [ v.useless.scale, v.useless.level ] } );
 };
 
+// (2026-12-23) With its parts drawn together (js/together.js) even the whole body turns fast enough for the governor to
+// try the next level, and with every layer on the detailed one has 2 million triangles: some 80 MB to load and a few
+// hundred to hold, more than a tablet with 3 GB gives a page. Such a device does not try more than this for a whole view.
+// (Few parts of it shown alone still come in full detail, as ever: governor.wanted.)
+const TRY_MOST = 1000000;
+const smallMemory = navigator.deviceMemory ? navigator.deviceMemory <= 4 : navigator.maxTouchPoints > 1; // (Safari does not say how much there is)
+
 // A new governor from a saved state (null: as on a first visit). Also used by the self-test
 // (skullApp.detail.restart) to start from a given saved text, as a reload would.
 function startGovernor( start ) {
@@ -679,6 +701,7 @@ function startGovernor( start ) {
   governor = new DetailGovernor( {
     triangles: { low: tri( 'low' ), medium: tri( 'medium' ), full: tri( 'full' ) },
     start,
+    most: smallMemory ? TRY_MOST : Infinity,
     log: DETAIL_LOG ? ( text ) => console.log( text ) : null,
   } );
   // the levels the crash guard does not allow in this visit (banned, or held back by a ban of a
@@ -765,7 +788,7 @@ function atRest() {
   return new Promise( ( resolve ) => { if ( ! viewer.moving ) resolve(); else restWaiters.push( resolve ); } );
 }
 
-const FULL_PRELOAD_MAX = 280000; // triangles of a view's detailed level above which it is not loaded ahead (the skull with its ear bones: 255,722; with the nose and ear cartilages too about 267,900)
+const FULL_PRELOAD_MAX = 310000; // triangles of a view's detailed level above which it is not loaded ahead (the skull with its ear bones, nose and ear cartilages: about 267,900; the leg with its muscles 297,700 and the arm with its muscles 306,100, the hidden bones of their Plays counted)
 function preloadFull() {
   if ( preloaded || ! auto ) return;
   preloaded = true;
@@ -1205,7 +1228,13 @@ let layerBar = null;
 let addLayer = null; // ( layer, select, extra ): the view with that layer added, opened (with a part selected, or a whole opened); false when there is none
 function wireLayerChips() {
   const partsOf = ( id ) => manifest.parts.filter( ( p ) => layerOf( p ) === id ).map( ( p ) => p.id );
-  const layerOfId = ( pid ) => { const p = manifest.parts.find( ( q ) => q.id === pid ); return p ? layerOf( p ) : null; };
+  // (looked up: the chips ask it for every part at every pick, and searching the list each time took 2 ms with the whole body on)
+  let byId = null, listed = null;
+  const layerOfId = ( pid ) => {
+    if ( listed !== manifest.parts ) { listed = manifest.parts; byId = new Map( listed.map( ( p ) => [ p.id, p ] ) ); }
+    const p = byId.get( pid );
+    return p ? layerOf( p ) : null;
+  };
   const setOff = ( id, off ) => { if ( viewer ) { blurSearch(); viewer.setLayerOff( id, off ); } chips?.sync(); layerBar?.sync(); };
   chips = new LayerChips( { box: $( 'layer-chips' ), layers: section.layers, parts: partsOf, layerName,
     isHidden: ( pid ) => !! viewer?.layerOff.has( layerOfId( pid ) ),
@@ -1241,7 +1270,8 @@ function wireLayerChips() {
 
 // The dot on a layer's button: the colour most of the layer's parts have on the model in the
 // natural look; a layer this view has not loaded: a usual colour of its kind. A "colour" in content/layers.json goes first.
-const LAYER_DOT = { bone: '#e8dcc0', tooth: '#f2efe6', joint: '#9fb4c8', ligament: '#b9c6d2', muscle: '#b9544a', nerve: '#e2c044', vessel: '#d23b32', lymphatic: '#6fa06a',
+// The ligaments' button has their white in every region: not the blue of the discs and joint cartilage shown with them.
+const LAYER_DOT = { bone: '#e8dcc0', tooth: '#f2efe6', joint: '#9fb4c8', ligament: '#edebe7', muscle: '#b9544a', nerve: '#e2c044', vessel: '#d23b32', lymphatic: '#6fa06a',
   respiratory: '#e79aa8', digestive: '#a9743f' };
 const layerDots = new Map();
 function layerColour( id ) {
@@ -1251,7 +1281,7 @@ function layerColour( id ) {
   if ( ! viewer ) return LAYER_DOT[ id ] || '';
   const count = new Map();
   for ( const p of manifest.parts ) {
-    if ( layerOf( p ) !== id ) continue;
+    if ( layerOf( p ) !== id || ( id === 'ligament' && isCartilage( p ) ) ) continue;
     const base = viewer.parts.get( p.id )?.natural?.base;
     if ( base?.getHexString ) { const hex = '#' + base.getHexString(); count.set( hex, ( count.get( hex ) || 0 ) + 1 ); }
   }
@@ -1503,6 +1533,7 @@ function wireControls() {
   $( 'step-prev' ).addEventListener( 'click', () => step( - 1 ) );
   $( 'step-next' ).addEventListener( 'click', () => step( 1 ) );
   wireRail();
+  wireSoon();
   // the line under the buttons: opens the parts drawer and scrolls the tree to the selected part
   // (a search that hides that row stays, and nothing scrolls)
   $( 'keep-hint' ).addEventListener( 'click', () => {
@@ -1601,6 +1632,28 @@ function wireRail() {
   };
   new MutationObserver( syncRail ).observe( rail, { subtree: true, attributes: true, attributeFilter: [ 'aria-expanded' ], childList: true } );
   syncRail();
+}
+
+// ---- What comes some seconds after the page: the notes and the review are fetched once the model shows. Their buttons
+// (two on the rail, "Review this part" on the card) stand there from the first moment all the same; a tap before they
+// are ready is kept (js/ui.js wish) and carried out then. The rail's are stand-ins (index.html), each of which gives
+// its place to the real button when that comes, or goes with it when it does not (notComing). ----
+const standIn = ( id ) => $( 'rail' ).querySelector( '.rail-soon[data-for="' + id + '"]' );
+function notComing( id ) { standIn( id )?.remove(); }
+function wireSoon() {
+  const rail = $( 'rail' ), part = $( 'card-review-part' );
+  rail.addEventListener( 'click', ( e ) => { const b = e.target.closest?.( '.rail-soon' ); if ( b ) ui.wish( b ); } );
+  part.addEventListener( 'click', () => { if ( 'wait' in part.dataset ) ui.wish( part ); } );
+  const come = ( id ) => {
+    const b = standIn( id ), real = $( id );
+    if ( ! b || ! real || real.hidden ) return;
+    const focused = document.activeElement === b, tapped = ui.granted( b );
+    b.remove();
+    if ( focused ) real.focus( { preventScroll: true } );
+    if ( tapped ) real.click();
+  };
+  new MutationObserver( () => { come( 'my-notes-quick' ); come( 'btn-review' ); } )
+    .observe( rail, { subtree: true, childList: true, attributes: true, attributeFilter: [ 'hidden' ] } );
 }
 
 // ---- the Study page (js/home.js) and the model: which of the two shows (html[data-page], set before the
@@ -1854,7 +1907,7 @@ function setSearch( text ) {
   needTree().setFilter( f.value );
   // the short forms ("tmj": content/search_abbr.json) are read at the first search text; when they are in,
   // the text then in the field is searched again
-  if ( f.value && ! shortAsked ) { shortAsked = true; loadShort().then( () => { if ( f.value ) tree.setFilter( f.value ); } ); }
+  if ( f.value && ! shortAsked ) { shortAsked = true; if ( ! findLoaded.short ) loadShort().then( () => { if ( f.value ) tree.setFilter( f.value ); } ); }
 }
 
 // A framing is about to start (a pick from the tree, an eye while parts are kept, "Only this", a
@@ -1897,6 +1950,8 @@ function wireDrawer() {
   $( 'drawer-close' ).addEventListener( 'click', () => setPartsOpen( false ) );
   // the stage's search button (shown while the list is put away): the list opens with the field ready
   $( 'stage-search' ).addEventListener( 'click', () => { setPartsOpen( true ); field.focus( { preventScroll: true } ); } );
+  // (what it looks through is made ready while the keyboard comes up)
+  field.addEventListener( 'focus', () => { tree?.warm(); others?.index.load(); } );
   field.addEventListener( 'input', () => setSearch( field.value ) );
   field.addEventListener( 'keydown', ( e ) => {
     // Enter (the on-screen keyboard's Search key) takes the focus off the field and keeps the filter
@@ -1955,18 +2010,19 @@ function pickFromList( id ) {
   if ( selectPart( id ) ) viewer.focusPart( id );
 }
 
-function selectPart( id, { transient = false } = {} ) {
+function selectPart( id, { transient = false, soon = false } = {} ) {
   const p = viewer.parts.get( id );
   if ( ! p ) return false;
   // 2026-12-17 (his ask): while a part's notes are open (corner model, split, full) the model is that
   // part's: another part is not chosen; closing the notes frees the choice again
   const lock = window.skullApp?.partLock;
   if ( lock && ( Array.isArray( lock ) ? ! lock.includes( id ) : id !== lock ) ) { partLocked( lock ); return false; }
-  if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
+  // (a group's card gives way to the part's: drawn here only when the part stays the same one, else the pick draws it)
+  if ( id === viewer.selected && sectionCard?.closeGroup() ) onSelect( id, true );
   viewer.bringBack( id );
   const prev = applyingViewPresets;
   if ( transient ) applyingViewPresets = true;
-  try { viewer.select( id ); } finally { applyingViewPresets = prev; }
+  try { viewer.select( id, { soon } ); } finally { applyingViewPresets = prev; }
   return true;
 }
 
@@ -1993,7 +2049,8 @@ function stepName( id ) {
 }
 // Fills the stepper and the path for the selected part (none on a group's card, or before the
 // parts list is read). True when the stepper came or went (the card's head changed its height).
-function syncStep() {
+// fit: false: the page is not laid out for it here; the caller does that itself (fitStep), once all is written.
+function syncStep( fit = true ) {
   const box = $( 'card-step' ), path = $( 'card-path' );
   if ( ! box || ! path ) return false;
   const id = viewer?.selected, row = id && ! sectionCard?.group ? tree?.rows.get( id ) : null;
@@ -2016,22 +2073,28 @@ function syncStep() {
   if ( next ) {
     // counted inside the part's own group (the whole list for a part that stands in none)
     const mates = row.parent ? row.parent.parts.filter( ( k ) => order.includes( k ) ) : order;
-    const count = { i: mates.indexOf( id ) + 1, n: mates.length }, name = $( 'step-next-name' );
-    const lines = () => Math.round( name.offsetHeight / parseFloat( getComputedStyle( name ).lineHeight ) );
+    stepCount = { i: mates.indexOf( id ) + 1, n: mates.length };
     box.classList.remove( 'long' );
-    $( 'step-pos' ).textContent = fill( t( 'step_pos' ), count );
-    ui.writeName( name, stepName( next ), 15 ); // (the pill is narrower than a row of the list)
-    // a long name gets the room of the count's word ("22 / 23"): in Vietnamese "Thần kinh bì cẳng tay trong"
-    // stood on three lines where the English name stood on two; the longest get the whole row, the count above it
-    // ("Collateral ligaments of the interphalangeal joints of the foot" stood on five)
-    if ( lines() > 2 ) $( 'step-pos' ).textContent = fill( t( 'step_pos_short' ), count );
-    if ( lines() > 3 ) { box.classList.add( 'long' ); $( 'step-pos' ).textContent = fill( t( 'step_pos' ), count ); }
+    $( 'step-pos' ).textContent = fill( t( 'step_pos' ), stepCount );
+    ui.writeName( $( 'step-next-name' ), stepName( next ), 15 ); // (the pill is narrower than a row of the list)
+    if ( fit ) fitStep();
     for ( const [ b, key, to ] of [ [ $( 'step-prev' ), 'step_prev', prev ], [ $( 'step-next' ), 'step_next', next ] ] ) {
       const said = fill( t( key ), { name: stepName( to ) } );
       b.setAttribute( 'aria-label', said ); b.title = said;
     }
   }
   return was !== box.hidden;
+}
+// a long name gets the room of the count's word ("22 / 23"): in Vietnamese "Thần kinh bì cẳng tay trong"
+// stood on three lines where the English name stood on two; the longest get the whole row, the count above it
+// ("Collateral ligaments of the interphalangeal joints of the foot" stood on five)
+let stepCount = null; // { i, n } as syncStep wrote it
+function fitStep() {
+  const box = $( 'card-step' ), name = $( 'step-next-name' );
+  if ( ! box || box.hidden || ! stepCount ) return;
+  const lines = () => Math.round( name.offsetHeight / parseFloat( getComputedStyle( name ).lineHeight ) );
+  if ( lines() > 2 ) $( 'step-pos' ).textContent = fill( t( 'step_pos_short' ), stepCount );
+  if ( lines() > 3 ) { box.classList.add( 'long' ); $( 'step-pos' ).textContent = fill( t( 'step_pos' ), stepCount ); }
 }
 function step( by ) {
   const to = viewer?.selected && stepFrom( viewer.selected, by );
@@ -2091,10 +2154,11 @@ function goBack() {
   $( 'card-back' )?.focus( { preventScroll: true } );
   if ( ! navStack.length ) $( 'card-close' ).focus( { preventScroll: true } );
 }
-function syncBack() {
+// layout: false: the caller lays the page out itself, right after.
+function syncBack( layout = true ) {
   let back = $( 'card-back' );
   const step = navStack[ navStack.length - 1 ];
-  if ( ! step ) { if ( back && ! back.hidden ) { back.hidden = true; updateInsets(); } return; }
+  if ( ! step ) { if ( back && ! back.hidden ) { back.hidden = true; if ( layout ) updateInsets(); } return; }
   if ( ! back ) {
     back = document.createElement( 'button' );
     back.type = 'button';
@@ -2109,7 +2173,7 @@ function syncBack() {
   const text = fill( t( 'rel_back' ), { name: nameCap( viewer.parts.get( step.part )?.def ) } );
   if ( back.textContent !== text ) back.textContent = text;
   back.dataset.to = step.part;
-  if ( back.hidden ) { back.hidden = false; updateInsets(); }
+  if ( back.hidden ) { back.hidden = false; if ( layout ) updateInsets(); }
 }
 
 // the card of a region or a group (the intro line of the Parts panel); names: the row's own
@@ -2145,35 +2209,42 @@ function rememberSelection( id ) {
 }
 
 let lastSelected = null; // the part selected before this selection (or none)
-function onSelect( id, quiet ) {
+function onSelect( id, quiet, moving = false ) {
   const part = id ? manifest.parts.find( ( p ) => p.id === id ) : null;
   const card = $( 'card' ), was = lastSelected;
   lastSelected = id || null;
   // focus inside the card when it closes would be lost (see below)
   const focusBack = ! id && ! card.hidden && card.contains( document.activeElement );
+  // Everything is written first and the page is laid out once, at the end: each size read in between would have the
+  // browser lay out the half-written page again (up to ten times at one pick)
+  const fresh = !! id && ! quiet; // (another part's card starts at its top: see below)
   if ( sectionCard ) {
     if ( ! quiet ) sectionCard.closeGroup();
     const side = viewer.studySide === 'left' ? 'L' : viewer.studySide === 'right' ? 'R' : part?.side;
-    sectionCard.render( manifest, part, state, side );
+    sectionCard.render( manifest, part, state, side, { top: fresh } );
   } else ui.renderCard( manifest, part );
   for ( const feature of featureHandles ) feature.afterCard?.( part );
-  syncStep();
+  syncStep( false );
   if ( ! quiet && ! jumping && navStack.length ) navStack.length = 0;
-  syncBack();
+  syncBack( false );
   if ( ! quiet ) {
     rememberSelection( id );
-    if ( id ) cardSelected();
+    if ( id ) cardSelected( false );
     rememberPart( id );
   }
   syncKeep();
-  refreshTree();
   // the groups above a newly selected row open (not remembered); in view when the drawer is
   // open. A quiet refresh (the language, the tips arriving) opens nothing: a group the user
   // closed stays closed.
-  if ( id && ! quiet && tree ) tree.reveal( id, false );
-  updateInsets();
   // (the list beside the rail is open from the start, before the tree's file has come: it then reveals the row itself, buildTree)
-  if ( id && ! quiet ) { if ( drawerOpen() && tree ) tree.scrollTo( id ); hideHint(); }
+  const list = () => { refreshTree(); if ( fresh && tree ) tree.reveal( id, false ); }, inView = () => { if ( fresh && tree && drawerOpen() ) tree.scrollTo( id ); };
+  if ( ! moving ) list();
+  fitStep();
+  if ( fresh ) ui.scrollCard();
+  updateInsets();
+  // (right after a tap the model still moves: the card has its turn now, the list the one after the next frame)
+  if ( ! moving ) inView(); else viewer._afterDrawn( () => { if ( viewer.selected === ( id || null ) ) { list(); inView(); } } );
+  if ( fresh ) hideHint();
   // the card closed with the focus in it: the focus goes to the row of the part that was
   // selected (drawer open), else to the model
   if ( focusBack ) {
@@ -2220,7 +2291,7 @@ function syncApart() {
     r.setAttribute( 'aria-label', t( 'spread_amount' ) );
     if ( + r.value !== viewer.spreadScale ) r.value = String( viewer.spreadScale );
     // (measured only when the slider comes or goes: in the middle of a click a measurement costs a forced layout)
-    if ( turns ) placeFootBoxes();
+    if ( turns ) { placeFootBoxes(); placeToasts(); if ( ! $( 'hint' ).hidden ) placeHint( $( 'hint' ) ); }
   }
   placePutBack();
 }
@@ -2360,13 +2431,15 @@ const lowerOf = ( a, b ) => ( SHEET.indexOf( a ) <= SHEET.indexOf( b ) ? a : b )
 
 // a new part is selected (not a refresh of the card's text): the sheet opens at half the first
 // time in a visit, later at the height used last, never taller than half
-function cardSelected() {
+// top: false: the caller brings the card to its top, once the page is laid out
+function cardSelected( top = true ) {
   // "My notes" stands in the card's place: a part or a group picked meanwhile shows its card, so the list closes
   window.skullApp?.notes?.closeMyNotes?.( false );
   if ( ! cardState.first ) cardState.want = null;
   cardState.sheet = cardState.first ? cardState.last : lowerOf( cardState.last, 'half' );
   cardState.first = false;
-  if ( sectionCard ) sectionCard.toTop(); else $( 'card-body' ).scrollTop = 0;
+  sectionCard?.endTail();
+  if ( top ) ui.scrollCard();
 }
 
 // The heights a sheet can take now; while the drawer is open the sheet goes no higher than half.
@@ -2394,7 +2467,7 @@ function placeCard( W, H, barB, wide ) {
   // two columns on a wide sheet: the card's text is drawn again when that changes (card.js reads the same)
   const two = sheetTwoCol();
   if ( el.classList.contains( 'two-col' ) !== two ) { el.classList.toggle( 'two-col', two ); if ( open ) sectionCard?.refresh(); }
-  fitButtons( wide );
+  fitButtons( W, wide );
   // a drag of the sheet in progress ends when the card stops being a sheet (closed, or the
   // layout turned wide): nothing of it stays on the card
   if ( cardState.drag && ( wide || ! open ) ) dropDrag();
@@ -2428,23 +2501,47 @@ function dropDrag() {
 }
 
 let viewsHeight = 52; // (the row of views, also while it is put away)
+// The sheet's natural height and its height at its lowest, added up from its rows as they stand: nothing about the card
+// changes for it. (Measured with its height let go, then with everything under the buttons put away, the browser made
+// every line of the card twice more at each pick.) null where the rows alone do not tell: at its lowest the way back
+// goes and, on a phone, the buttons; and a scrollbar that takes room narrows the text only while the sheet scrolls.
+const PEEK_AWAY = [ 'card-tabs', 'card-body', 'keep-hint' ]; // (and .card-meta: css/app.css, #card.peek)
+function sheetRows( el ) {
+  const s = getComputedStyle( el ), px = ( v ) => parseFloat( v ) || 0;
+  if ( isPhone() || el.querySelector( '#card-back:not([hidden])' ) || el.offsetWidth - el.clientWidth > px( s.borderLeftWidth ) + px( s.borderRightWidth ) + 0.5 ) return null;
+  let full = px( s.borderTopWidth ) + px( s.borderBottomWidth ) + px( s.paddingTop ) + px( s.paddingBottom ), peek = full;
+  for ( const row of el.children ) {
+    const r = getComputedStyle( row );
+    if ( ! row.getClientRects().length || r.position === 'absolute' || r.position === 'fixed' ) continue;
+    const h = row.getBoundingClientRect().height + px( r.marginTop ) + px( r.marginBottom );
+    full += h;
+    if ( ! PEEK_AWAY.includes( row.id ) && ! row.classList.contains( 'card-meta' ) ) peek += h;
+  }
+  const side = sectionCard?.side; // (the room left free under the last section is not the card's own: card.js scrollToTab)
+  if ( side?.getClientRects().length && ! el.classList.contains( 'two-col' ) ) full -= px( getComputedStyle( side ).paddingBottom );
+  return { full: Math.round( full ), peek: Math.round( peek ) };
+}
+function sheetMeasured( el ) {
+  el.classList.add( 'measuring' );
+  const full = el.offsetHeight;
+  el.classList.add( 'peek' );
+  const peek = el.offsetHeight;
+  el.classList.remove( 'measuring', 'peek' );
+  return { full, peek };
+}
 // peek: the handle, the head, the buttons and the line under them; half: a third of the window's
 // height (a phone: about half); tall: the top 140 px under the top bar. Each at most what the content needs:
 // a height that adds nothing does not exist.
 function sheetHeights( H, barB ) {
   const el = $( 'card' );
   el.classList.remove( 'peek' );
-  el.classList.add( 'measuring' );
-  const full = el.offsetHeight;
-  el.classList.add( 'peek' );
-  const peek = el.offsetHeight;
-  el.classList.remove( 'measuring', 'peek' );
+  const low = parseFloat( getComputedStyle( el ).bottom ), { full, peek } = sheetRows( el ) || sheetMeasured( el );
   // (audit idea 3: half is 46 % of the height whatever the tab holds, so the model stays still
   // from tab to tab; it no longer shrinks to a short tab's content)
   // a third of the height, like the review panel (his ask, 2026-12-16; was 46 %)
   // (a phone: about half, as drawn for it, the model keeping 200 px between the top strip and the views)
   viewsHeight = $( 'views' ).offsetHeight || viewsHeight;
-  const low = parseFloat( getComputedStyle( el ).bottom ), views = viewsHeight + 18;
+  const views = viewsHeight + 18;
   const half = full > peek + 1 ? Math.max( peek, Math.round( isPhone() ? Math.min( 0.46 * H, H - low - barB - views - 200 ) : H / 3 ) ) : null;
   // (the tallest sheet leaves the model 140 px between the stage's top strip and the views; on a phone, where the
   // views wait under it, 120 px)
@@ -2472,14 +2569,19 @@ function syncFoldButton( open ) {
 
 // The card's buttons: on the sheet in one row, each at its own width; when they do not fit so, two
 // rows of three. Wide: two in a row (css/app.css). A label is never cut and never shrunk.
-function fitButtons( wide ) {
+const buttonsFit = new Map(); // what the row was measured for (see `now`) -> two rows or not: each case is measured once
+function fitButtons( W, wide ) {
   const row = document.querySelector( '#card .card-actions' );
-  row.classList.remove( 'two-rows', 'fit-test' );
-  if ( wide || isPhone() || $( 'card' ).hidden || row.hidden ) return; // (a phone: two in a row, as wide)
-  row.classList.add( 'fit-test' );
-  const tight = row.scrollWidth > row.clientWidth + 0.5;
-  row.classList.remove( 'fit-test' );
-  row.classList.toggle( 'two-rows', tight );
+  // (a phone: two in a row, as wide)
+  if ( wide || isPhone() || $( 'card' ).hidden || row.hidden ) { row.classList.remove( 'two-rows', 'fit-test' ); return; }
+  const now = [ W, railWidth(), document.fonts?.status, ...[ ...row.children ].filter( ( b ) => ! b.hidden ).map( ( b ) => b.textContent + '|' + ( b.dataset.other || '' ) ) ].join( '/' );
+  if ( ! buttonsFit.has( now ) ) {
+    row.classList.remove( 'two-rows' );
+    row.classList.add( 'fit-test' );
+    buttonsFit.set( now, row.scrollWidth > row.clientWidth + 0.5 );
+    row.classList.remove( 'fit-test' );
+  }
+  row.classList.toggle( 'two-rows', buttonsFit.get( now ) );
 }
 
 // The page's own fold of the side card, from numbers only: with the parts list open beside the rail,
@@ -2712,11 +2814,18 @@ function wirePointer() {
   canvas.addEventListener( 'pointerdown', ( e ) => {
     downs.set( e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp, button: e.button, pen: e.pointerType === 'pen', left: inSheetLeft( e.clientX, e.clientY ) } );
     if ( downs.size > 1 ) multi = true;
+    // (what a tap here would ask for is worked out from now on; not in the review, where a tap answers)
+    if ( downs.size === 1 && e.isTrusted && e.button === 0 && ! document.body.classList.contains( 'reviewing' ) ) viewer.tapAhead( e.clientX, e.clientY ); else viewer.tapOff();
   } );
+  window.addEventListener( 'pointermove', ( e ) => {
+    const d = viewer._tap && downs.get( e.pointerId );
+    if ( d && Math.hypot( e.clientX - d.x, e.clientY - d.y ) > 8 ) viewer.tapOff();
+  }, { passive: true } );
   window.addEventListener( 'pointerup', ( e ) => {
     penUp( e );
     const d = downs.get( e.pointerId );
     downs.delete( e.pointerId );
+    let picked = null; // (the part this tap picked)
     if ( d && ! multi && d.button === 0 && e.timeStamp - d.t <= 300 && Math.hypot( e.clientX - d.x, e.clientY - d.y ) <= 8 ) {
       // only a part changes the selection: a tap on empty space (often a slip while turning the
       // model) keeps the part and its card; the card's X (or Escape) closes it. A tap that moved
@@ -2729,19 +2838,26 @@ function wirePointer() {
         const pick = viewer.tap( d.x, d.y, d.pen, resolve );
         if ( pick && ! d.left ) {
           if ( typeof pick === 'function' ) pick();
-          else if ( ! featureAction( 'blockPartPick' ) ) { featureAction( 'beforePartPick' ); selectPart( pick ); }
+          else if ( ! featureAction( 'blockPartPick' ) ) {
+            featureAction( 'beforePartPick', pick );
+            // (the highlight first, the card right after it. In the review a pick is a choice made there: at once. A made-up tap, the self-test's, as well)
+            selectPart( pick, { soon: e.isTrusted && ! document.body.classList.contains( 'reviewing' ) } );
+            picked = pick;
+          }
         }
         // beside the bone, a tap may still be on a landmark's name (a section with landmarks)
         else if ( ! pick && ! d.left ) featureAction( 'tapEmpty', d.x, d.y )?.();
       }
     }
     if ( ! downs.size ) multi = false;
+    viewer.tapOff( picked );
   } );
   // a palm resting on the screen is cancelled by the system, often only after the Pencil has
   // landed: with only pens left down, the Pencil's tap is a tap again
   window.addEventListener( 'pointercancel', ( e ) => {
     penUp( e );
     downs.delete( e.pointerId );
+    viewer.tapOff();
     if ( ! downs.size || [ ...downs.values() ].every( ( d ) => d.pen ) ) multi = false;
   } );
   // no page zoom, no double-tap zoom, no context menu on the model
@@ -2756,6 +2872,9 @@ function wirePointer() {
 // as a sheet at the bottom (upright). The stage is what is left: its top strip (the list's chip, the
 // layers, the search button), the model, its foot (the spread's slider, the views). The canvas
 // fills the window; the viewer's insets put the model into the stage.
+// a length that the style sheet reads ("--stage-r"), written only when it is another one
+function setLength( el, name, px ) { if ( el && el.style.getPropertyValue( name ) !== px + 'px' ) el.style.setProperty( name, px + 'px' ); }
+const rootLength = ( name, px ) => setLength( document.documentElement, name, px );
 const lastSize = { w: 0, h: 0 }; // the app's size at the last call
 let lastWide = null; // the layout at the last call
 let stripKept = null; // upright: the top strip's bottom while the parts list was last closed
@@ -2767,11 +2886,12 @@ function updateInsets( animate = true, framing = true ) {
   // while the search field has focus, a change of the window's height alone (the on-screen
   // keyboard) moves nothing: no re-framing, no new insets
   if ( viewer && document.activeElement === $( 'parts-search' ) && W === lastSize.w && H !== lastSize.h ) return;
-  const wide = isWide(), phone = isPhone(), root = document.documentElement.style;
+  const wide = isWide(), phone = isPhone();
   // the layout turned: the parts list takes the new layout's own state (see setPartsOpen)
   if ( lastWide !== null && lastWide !== wide ) { lastWide = wide; setPartsOpen( listStays() && ! state.listFolded, { remember: false, layout: false } ); }
   lastWide = wide;
   placeSettings( phone );
+  themes?.glides( animate ); // (a background picture glides, or jumps, with the model: css/themes.css. Said before the stage's edges are set)
   const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? layoutRect( el, app ) : null );
   const fromRight = ( box ) => Math.round( W - ( box.left - app.left ) );
   // (redesign) a round of the review fills the screen: the model stands in the review's frame, and the rail, the
@@ -2781,9 +2901,9 @@ function updateInsets( animate = true, framing = true ) {
   const railR = railWidth(), dw = drawerWidth( W, wide );
   const listed = wide && drawerOpen();
   const stageL = frame ? Math.round( frame.left - app.left ) : railR + ( listed ? dw : 0 );
-  root.setProperty( '--drawer-w', dw + 'px' );
-  root.setProperty( '--card-w', cardWidth( W ) + 'px' );
-  root.setProperty( '--stage-l', stageL + 'px' );
+  rootLength( '--drawer-w', dw );
+  rootLength( '--card-w', cardWidth( W ) );
+  rootLength( '--stage-l', stageL );
   // the layers' buttons stand in the open list (upright it would cover them on the stage). Not on a phone on its
   // side: they took half the list's height there, so they stay behind their button on the stage beside it
   const few = matchMedia( FEW ).matches;
@@ -2792,7 +2912,7 @@ function updateInsets( animate = true, framing = true ) {
   // beside the list. With hardly any room there (a phone) it stays where it is, under the list
   let footL = stageL, footUnder = false;
   if ( ! frame && ! wide && drawerOpen() && W - ( railR + dw ) >= 224 ) { footL = railR + dw; footUnder = true; }
-  root.setProperty( '--foot-l', footL + 'px' );
+  rootLength( '--foot-l', footL );
   // wide: the card's fold comes first (numbers only), for the stage's right edge; upright: the
   // sheet is placed further down, once the top strip's bottom is known
   if ( wide ) placeCard( W, H, 0, true );
@@ -2813,11 +2933,11 @@ function updateInsets( animate = true, framing = true ) {
     topR = Math.max( stageR, side && folded ? fromRight( side ) : 0 );
   }
   if ( frame ) stageR = topR = Math.round( W - ( frame.right - app.left ) );
-  root.setProperty( '--stage-r', stageR + 'px' );
-  root.setProperty( '--top-r', topR + 'px' );
+  rootLength( '--stage-r', stageR );
+  rootLength( '--top-r', topR );
   // (a phone on its side: the folded card reaches down to the stage's foot, which then ends before it as the top strip does)
   const footR = wide && few ? topR : stageR;
-  root.setProperty( '--foot-r', footR + 'px' );
+  rootLength( '--foot-r', footR );
   fitViews( W - footL - footR, footUnder );
   // the top strip's bottom (0: nothing stands in it): panels under it start there (the notes' and
   // the review's panels read --bar-b), and the tallest sheet keeps clear of it
@@ -2832,13 +2952,13 @@ function updateInsets( animate = true, framing = true ) {
   // kept as it was, so the model does not move when the list opens or closes
   if ( frame ) barB = Math.round( frame.top - app.top );
   else if ( ! wide && drawerOpen() ) barB = stripKept ?? oneRow; else stripKept = wide ? null : barB;
-  root.setProperty( '--bar-b', barB + 'px' );
+  rootLength( '--bar-b', barB );
   if ( ! wide ) placeCard( W, H, barB, false );
   const card = wide ? null : reviewPanel || myNotes || rect( $( 'card' ) );
   const sheet = wide ? null : [ speed, card ].filter( Boolean ).sort( ( a, b ) => a.top - b.top )[ 0 ] || null;
   // the stage's bottom edge: the sheet's top (upright), or the bar of a phone
   const stageB = frame ? Math.round( H - ( frame.bottom - app.top ) ) : sheet ? Math.max( 0, Math.round( H - ( sheet.top - app.top ) ) ) : barHeight();
-  root.setProperty( '--stage-b', stageB + 'px' );
+  rootLength( '--stage-b', stageB );
   if ( ! phone ) placePanels( { app, H, wide, sheet } );
   // (a phone's tall sheet is for reading: the views and the spread's slider wait under it)
   document.body.classList.toggle( 'sheet-tall', phone && ! frame && ! $( 'card' ).hidden && cardState.sheet === 'tall' );
@@ -2860,9 +2980,7 @@ function updateInsets( animate = true, framing = true ) {
   const under = ! frame && ! wide && drawerOpen() ? railR + dw : 0;
   const over = frame ? 0 : stripB;
   if ( ( viewer.coverLeft || 0 ) !== under || ( viewer.coverTop || 0 ) !== over ) { viewer.coverLeft = under; viewer.coverTop = over; viewer.requestRender(); }
-  // (the notices stand above the stage's foot: the views, and the spread's slider while it shows)
-  const foot = rect( $( 'stage-foot' ) );
-  placeToasts( { W, H, left: ! frame && ! wide && ! phone && drawerOpen() ? railR + dw + 6 : left, right, bottom: Math.max( bottom, foot ? Math.round( H - ( foot.top - app.top ) ) + 6 : 0 ) } );
+  placeToasts( { app, H, left: ! frame && ! wide && ! phone && drawerOpen() ? railR + dw + 6 : left, right, bottom } );
   const prev = viewer.insets;
   viewer.setInsets( { left, right, top, bottom }, animate );
   // a part framed from the list or select=, or the parts shown on their own ("Only this", and the
@@ -2907,16 +3025,21 @@ function drawerWidth( W, wide ) {
 function placePanels( { app, H, wide, sheet } ) {
   let bottom = 0;
   if ( ! wide && sheet ) { const low = sheet.top - app.top; if ( low >= 260 ) bottom = Math.round( H - low ); }
-  document.documentElement.style.setProperty( '--drawer-bottom', bottom + 'px' );
+  rootLength( '--drawer-bottom', bottom );
 }
 
 // The first-visit hint and the notices: centred in the free area (the list counts upright too, where
-// it lies over the stage), at most the free width less 24 px wide, 6 px above the views.
-function placeToasts( { W, H, left, right, bottom } ) {
-  const root = document.documentElement.style;
-  root.setProperty( '--toast-x', Math.round( left + ( W - left - right ) / 2 ) + 'px' );
-  root.setProperty( '--toast-w', Math.max( 120, Math.round( W - left - right - 24 ) ) + 'px' );
-  root.setProperty( '--toast-b', Math.round( bottom + 6 ) + 'px' );
+// it lies over the stage), at most the free width less 24 px wide, 6 px above the stage's foot: the views, and
+// the spread's slider while it shows (it comes and goes without a new free area: syncApart asks again, with nothing).
+// (on them alone: a value of the root is taken on by every element, 1400 with the parts list open)
+let toastsAt = null;
+function placeToasts( at = toastsAt ) {
+  if ( ! at ) return;
+  toastsAt = at;
+  const { app, H, left, right } = at, W = app.width, foot = $( 'stage-foot' );
+  const bottom = Math.max( at.bottom, foot.getClientRects().length ? Math.round( H - ( layoutRect( foot, app ).top - app.top ) ) + 6 : 0 );
+  const to = { '--toast-x': Math.round( left + ( W - left - right ) / 2 ), '--toast-w': Math.max( 120, Math.round( W - left - right - 24 ) ), '--toast-b': Math.round( bottom + 6 ) };
+  for ( const id of [ 'hint', 'notice', 'install-hint' ] ) for ( const [ name, v ] of Object.entries( to ) ) setLength( $( id ), name, v );
 }
 
 // ---- hint toast ----
@@ -3093,6 +3216,7 @@ function speedFacts() {
     [ 'Last frame', `${ v.lastInfo.triangles.toLocaleString( 'en-GB' ) } triangles drawn (outlines included), ${ v.lastInfo.calls } draw calls, ${ v.lastRenderMs.toFixed( 2 ) } ms in render` ],
     [ 'Frame rate, moving', v.fpsMeter.value ? v.fpsMeter.value.toFixed( 1 ) + ' fps' + ( v.fpsMeter.live ? '' : ' (last movement)' ) : '-' ],
     [ 'Moving picture', moveLine() ],
+    [ 'Parts drawn together', togetherLine() ],
     [ 'Timed while idle', stageTimer?.result ? timeLine( stageTimer.result ) : stageTimer ? stageTimer.state + ( stageTimer.why ? ' (' + stageTimer.why + ')' : '' ) : '-' ],
     [ 'Parts shown', `${ v.shownCount() } of ${ manifest.parts.length }` + ( v.stressCount > 1 ? `, ${ v.stressCount } copies` : '' ) ],
     [ 'First frame', timings.firstFrame ? ms( timings.firstFrame ) + ' after navigation start' : '-' ],
@@ -3104,6 +3228,11 @@ function speedFacts() {
     [ 'Context lost / restored', `${ v.contextLost } / ${ v.contextRestored }` ],
     [ 'Previous visit', S.prevCrash ? 'ended unexpectedly' : 'closed normally' ],
   ];
+}
+// how the parts are drawn, in one line (js/together.js)
+function togetherLine() {
+  const f = viewer.together.facts();
+  return f.on ? `${ f.parts } parts in ${ f.draws } draws (${ f.runs } runs), ${ f.alone } on their own; their row made in ${ f.ms } ms` : 'no, one by one' + ( f.why ? ' (' + f.why + ')' : '' );
 }
 // the moving picture's two ladders in one line (js/movesize.js)
 function moveLine() {

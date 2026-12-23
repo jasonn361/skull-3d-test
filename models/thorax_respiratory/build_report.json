@@ -18,55 +18,55 @@
  "levels": {
   "low": {
    "file": "models/thorax_respiratory/organs_low.glb",
-   "triangles": 27886,
-   "vertices": 13837,
-   "bytes": 1017992,
+   "triangles": 31638,
+   "vertices": 15713,
+   "bytes": 1153084,
    "bbox": {
     "min": [
-     -0.131598,
-     1.096992,
-     -0.084579
+     -0.131576,
+     1.097112,
+     -0.084621
     ],
     "max": [
-     0.131296,
+     0.131349,
      1.429345,
-     0.100177
+     0.100275
     ]
    }
   },
   "medium": {
    "file": "models/thorax_respiratory/organs_medium.glb",
-   "triangles": 69738,
-   "vertices": 34763,
-   "bytes": 2524764,
+   "triangles": 72780,
+   "vertices": 36284,
+   "bytes": 2634300,
    "bbox": {
     "min": [
-     -0.131565,
-     1.096917,
-     -0.084665
+     -0.131581,
+     1.097132,
+     -0.084616
     ],
     "max": [
-     0.131313,
+     0.131343,
      1.429345,
-     0.100117
+     0.100226
     ]
    }
   },
   "full": {
    "file": "models/thorax_respiratory/organs_full.glb",
-   "triangles": 151386,
-   "vertices": 75587,
-   "bytes": 5464184,
+   "triangles": 151904,
+   "vertices": 75846,
+   "bytes": 5482836,
    "bbox": {
     "min": [
-     -0.131565,
-     1.096917,
-     -0.084624
+     -0.131581,
+     1.097156,
+     -0.084627
     ],
     "max": [
-     0.131313,
+     0.131343,
      1.429449,
-     0.100117
+     0.100226
     ]
    }
   }
@@ -78,13 +78,13 @@
     "built:trachea_thoracic (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 744,
-    "medium": 1860,
+    "low": 2310,
+    "medium": 3504,
     "full": 6822
    },
    "vertices": {
-    "low": 366,
-    "medium": 924,
+    "low": 1149,
+    "medium": 1746,
     "full": 3405
    },
    "bbox": {
@@ -111,13 +111,13 @@
     "built:right_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 548,
-    "medium": 1372,
+    "low": 1534,
+    "medium": 1996,
     "full": 4820
    },
    "vertices": {
-    "low": 270,
-    "medium": 682,
+    "low": 763,
+    "medium": 994,
     "full": 2406
    },
    "bbox": {
@@ -144,13 +144,13 @@
     "built:left_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 566,
-    "medium": 1416,
+    "low": 1768,
+    "medium": 2198,
     "full": 5184
    },
    "vertices": {
-    "low": 267,
-    "medium": 692,
+    "low": 868,
+    "medium": 1083,
     "full": 2576
    },
    "bbox": {
@@ -243,12 +243,12 @@
     "built:right_inferior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 1132,
+    "low": 1134,
     "medium": 2834,
     "full": 8438
    },
    "vertices": {
-    "low": 542,
+    "low": 543,
     "medium": 1393,
     "full": 4195
    },
@@ -277,12 +277,12 @@
    ],
    "triangles": {
     "low": 1146,
-    "medium": 2864,
+    "medium": 2866,
     "full": 7906
    },
    "vertices": {
     "low": 555,
-    "medium": 1414,
+    "medium": 1415,
     "full": 3935
    },
    "bbox": {
@@ -310,12 +310,12 @@
    ],
    "triangles": {
     "low": 1316,
-    "medium": 3292,
+    "medium": 3294,
     "full": 9680
    },
    "vertices": {
     "low": 636,
-    "medium": 1624,
+    "medium": 1625,
     "full": 4818
    },
    "bbox": {
@@ -343,12 +343,12 @@
    ],
    "triangles": {
     "low": 2232,
-    "medium": 5582,
+    "medium": 5584,
     "full": 11692
    },
    "vertices": {
     "low": 1118,
-    "medium": 2793,
+    "medium": 2794,
     "full": 5848
    },
    "bbox": {
@@ -375,13 +375,13 @@
     "built:Middle lobe of right lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))"
    ],
    "triangles": {
-    "low": 1922,
-    "medium": 4808,
+    "low": 1924,
+    "medium": 4810,
     "full": 11274
    },
    "vertices": {
-    "low": 963,
-    "medium": 2406,
+    "low": 964,
+    "medium": 2407,
     "full": 5639
    },
    "bbox": {
@@ -409,13 +409,13 @@
    ],
    "triangles": {
     "low": 2664,
-    "medium": 6660,
-    "full": 13062
+    "medium": 6662,
+    "full": 13058
    },
    "vertices": {
     "low": 1334,
-    "medium": 3332,
-    "full": 6533
+    "medium": 3333,
+    "full": 6531
    },
    "bbox": {
     "min": [
@@ -442,13 +442,13 @@
    ],
    "triangles": {
     "low": 2556,
-    "medium": 6390,
-    "full": 13330
+    "medium": 6392,
+    "full": 13298
    },
    "vertices": {
     "low": 1280,
-    "medium": 3197,
-    "full": 6667
+    "medium": 3198,
+    "full": 6651
    },
    "bbox": {
     "min": [
@@ -475,13 +475,13 @@
    ],
    "triangles": {
     "low": 2728,
-    "medium": 6822,
-    "full": 13240
+    "medium": 6824,
+    "full": 13262
    },
    "vertices": {
     "low": 1366,
-    "medium": 3413,
-    "full": 6622
+    "medium": 3414,
+    "full": 6633
    },
    "bbox": {
     "min": [
@@ -507,31 +507,31 @@
     "built:right (built on this body's lungs, ribcage and diaphragm (tools/organs/pleura.py))"
    ],
    "triangles": {
-    "low": 4392,
-    "medium": 10984,
-    "full": 18084
+    "low": 4386,
+    "medium": 10966,
+    "full": 18394
    },
    "vertices": {
-    "low": 2198,
-    "medium": 5494,
-    "full": 9044
+    "low": 2195,
+    "medium": 5485,
+    "full": 9199
    },
    "bbox": {
     "min": [
-     -0.131565,
-     1.096917,
-     -0.084546
+     -0.131581,
+     1.097166,
+     -0.08459
     ],
     "max": [
-     0.00187,
-     1.427918,
-     0.099854
+     0.001872,
+     1.427925,
+     0.100214
     ]
    },
    "center": [
-    -0.064847,
-    1.262417,
-    0.007654
+    -0.064855,
+    1.262545,
+    0.007812
    ]
   },
   {
@@ -541,30 +541,30 @@
    ],
    "triangles": {
     "low": 4302,
-    "medium": 10758,
-    "full": 18218
+    "medium": 10754,
+    "full": 18440
    },
    "vertices": {
     "low": 2153,
-    "medium": 5381,
-    "full": 9111
+    "medium": 5379,
+    "full": 9222
    },
    "bbox": {
     "min": [
-     0.004275,
-     1.096968,
-     -0.084624
+     0.004076,
+     1.097156,
+     -0.084627
     ],
     "max": [
-     0.131313,
-     1.424798,
-     0.100117
+     0.131343,
+     1.424802,
+     0.100226
     ]
    },
    "center": [
-    0.067794,
-    1.260883,
-    0.007747
+    0.067709,
+    1.260979,
+    0.007799
    ]
   }
  ]

@@ -2392,24 +2392,21 @@
     "en": "levator labii superioris"
    },
    "text": {
-    "vi": "Nguyên ủy: bờ dưới ổ mắt, trên lỗ dưới ổ mắt.",
-    "en": "Origin: the infraorbital margin, above the infraorbital foramen."
+    "vi": "Nguyên ủy: bờ ngoài ổ mắt và mặt ngoài xương gò má.",
+    "en": "Origin: the outer rim of the orbit and the outer surface of the zygomatic bone."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
-    },
-    {
-     "ref": "tma-facial-expression"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
      "ref": "tyh-co-dau"
     }
    ],
    "bones": [
-    "maxilla.infraorbital_margin"
+    "zygomatic_bone"
    ]
   },
   {
@@ -3860,7 +3857,7 @@
     "en": "buccinator"
    },
    "text": {
-    "vi": "Mạch máu: động mạch má (nhánh của động mạch hàm trên).",
+    "vi": "Mạch máu: động mạch má (nhánh của động mạch hàm).",
     "en": "Blood supply: the buccal artery (a branch of the maxillary artery)."
    },
    "depth": "core",
@@ -4014,7 +4011,7 @@
     "en": "temporalis"
    },
    "text": {
-    "vi": "Mạch máu: các động mạch thái dương sâu (nhánh của động mạch hàm trên).",
+    "vi": "Mạch máu: các động mạch thái dương sâu (nhánh của động mạch hàm).",
     "en": "Blood supply: the deep temporal arteries (branches of the maxillary artery)."
    },
    "depth": "core",
@@ -4166,7 +4163,7 @@
     "en": "masseter"
    },
    "text": {
-    "vi": "Mạch máu: động mạch cơ cắn (nhánh của động mạch hàm trên).",
+    "vi": "Mạch máu: động mạch cơ cắn (nhánh của động mạch hàm).",
     "en": "Blood supply: the masseteric artery (a branch of the maxillary artery)."
    },
    "depth": "core",
@@ -4190,7 +4187,7 @@
     "en": "lateral pterygoid"
    },
    "text": {
-    "vi": "Nguyên ủy: đầu trên: mặt dưới cánh lớn xương bướm; đầu dưới: mặt ngoài mảnh ngoài mỏm chân bướm.",
+    "vi": "Nguyên ủy: bó trên: mặt dưới cánh lớn xương bướm; bó dưới: mặt ngoài mảnh ngoài mỏm chân bướm.",
     "en": "Origin: upper head: the underside of the greater wing of the sphenoid; lower head: the outer surface of the lateral pterygoid plate."
    },
    "depth": "core",
@@ -4318,7 +4315,7 @@
     "en": "lateral pterygoid"
    },
    "text": {
-    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm trên.",
+    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm.",
     "en": "Blood supply: the pterygoid branches of the maxillary artery."
    },
    "depth": "core",
@@ -4471,7 +4468,7 @@
     "en": "medial pterygoid"
    },
    "text": {
-    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm trên.",
+    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm.",
     "en": "Blood supply: the pterygoid branches of the maxillary artery."
    },
    "depth": "core",
@@ -4871,7 +4868,7 @@
     "en": "digastric"
    },
    "text": {
-    "vi": "Thần kinh: bụng trước: thần kinh hàm móng (V3); bụng sau: thần kinh mặt (dây VII).",
+    "vi": "Thần kinh: bụng trước: thần kinh cơ hàm móng (V3); bụng sau: thần kinh mặt (dây VII).",
     "en": "Nerve supply: anterior belly: nerve to mylohyoid (V3); posterior belly: facial nerve (CN VII)."
    },
    "depth": "core",
@@ -5172,7 +5169,7 @@
     "en": "mylohyoid"
    },
    "text": {
-    "vi": "Thần kinh: thần kinh hàm móng (nhánh V3).",
+    "vi": "Thần kinh: thần kinh cơ hàm móng (nhánh V3).",
     "en": "Nerve supply: nerve to mylohyoid (from V3)."
    },
    "depth": "core",
@@ -5559,6 +5556,333 @@
      "ref": "vtt-bai-giang-giai-phau-2026"
     }
    ]
+  },
+  {
+   "id": "f.orbicularis_oculi.orbital_part.identity",
+   "about": "muscle.orbicularis_oculi.orbital_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Phần ổ mắt đi từ bờ trong ổ mắt và chạy vòng quanh cả ổ mắt.",
+    "en": "The orbital part arises from the medial margin of the orbit and runs in a ring round the whole orbit."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-orbicularis-oculi"
+    },
+    {
+     "ref": "tyh-co-dau"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.orbicularis_oculi.orbital_part.action",
+   "about": "muscle.orbicularis_oculi.orbital_part",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Phần này nhắm chặt mắt.",
+    "en": "It closes the eye tightly."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "wp-orbicularis-oculi"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.orbicularis_oculi.palpebral_part.identity",
+   "about": "muscle.orbicularis_oculi.palpebral_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Phần mi đi từ dây chằng mi trong và chạy trong hai mi đến góc mắt ngoài.",
+    "en": "The palpebral part arises from the medial palpebral ligament and runs through both eyelids to the outer corner of the eye."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-orbicularis-oculi"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.orbicularis_oculi.palpebral_part.action",
+   "about": "muscle.orbicularis_oculi.palpebral_part",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Phần này nhắm mắt nhẹ nhàng, như khi chớp mắt.",
+    "en": "It closes the eyelids gently, as in blinking."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "wp-orbicularis-oculi"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.masseter.superficial_part.identity",
+   "about": "muscle.masseter.superficial_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ cắn",
+    "en": "masseter"
+   },
+   "text": {
+    "vi": "Phần nông đi từ 2/3 trước bờ dưới cung gò má chếch xuống dưới và ra sau, đến ngành và góc xương hàm dưới.",
+    "en": "The superficial part runs from the front two thirds of the lower border of the zygomatic arch down and back to the ramus and the angle of the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-masseter"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.masseter.deep_part.identity",
+   "about": "muscle.masseter.deep_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ cắn",
+    "en": "masseter"
+   },
+   "text": {
+    "vi": "Phần sâu đi từ mặt trong cung gò má xuống phần trên ngành xương hàm dưới và mỏm vẹt.",
+    "en": "The deep part runs from the inner surface of the zygomatic arch down to the upper part of the ramus of the mandible and the coronoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-masseter"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.lateral_pterygoid.superior_head.identity",
+   "about": "muscle.lateral_pterygoid.superior_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ chân bướm ngoài",
+    "en": "lateral pterygoid"
+   },
+   "text": {
+    "vi": "Bó trên có nguyên ủy ở mặt dưới và mào dưới thái dương của cánh lớn xương bướm.",
+    "en": "The superior head arises from the underside and the infratemporal crest of the greater wing of the sphenoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-lateral-pterygoid"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.lateral_pterygoid.inferior_head.identity",
+   "about": "muscle.lateral_pterygoid.inferior_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ chân bướm ngoài",
+    "en": "lateral pterygoid"
+   },
+   "text": {
+    "vi": "Bó dưới có nguyên ủy ở mặt ngoài mảnh ngoài mỏm chân bướm.",
+    "en": "The inferior head arises from the outer surface of the lateral pterygoid plate."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-lateral-pterygoid"
+    },
+    {
+     "ref": "tyh-co-dau"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.digastric.anterior_belly.identity",
+   "about": "muscle.digastric.anterior_belly",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Bụng trước đi từ hố cơ hai bụng của xương hàm dưới ra sau đến gân trung gian.",
+    "en": "The anterior belly runs from the digastric fossa of the mandible back to the intermediate tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-digastric"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.digastric.anterior_belly.nerve",
+   "about": "muscle.digastric.anterior_belly",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Bụng trước do thần kinh cơ hàm móng (nhánh của thần kinh hàm dưới, V3) chi phối.",
+    "en": "It is supplied by the nerve to mylohyoid, from the mandibular nerve (V3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "wp-digastric"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.digastric.posterior_belly.identity",
+   "about": "muscle.digastric.posterior_belly",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Bụng sau đi từ khuyết chũm xương thái dương chếch xuống dưới và ra trước đến gân trung gian.",
+    "en": "The posterior belly runs from the mastoid notch of the temporal bone down and forwards to the intermediate tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-digastric"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.digastric.posterior_belly.nerve",
+   "about": "muscle.digastric.posterior_belly",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Bụng sau do thần kinh mặt (dây VII) chi phối.",
+    "en": "It is supplied by the facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "wp-digastric"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.digastric.intermediate_tendon.identity",
+   "about": "muscle.digastric.intermediate_tendon",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Gân trung gian nối hai bụng cơ; gân xuyên qua cơ trâm móng và được giữ vào thân và sừng lớn xương móng.",
+    "en": "The intermediate tendon joins the two bellies; it passes through stylohyoid and is held to the body and the greater horn of the hyoid bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-digastric"
+    }
+   ],
+   "neighbours": []
   }
  ],
  "muscles": []

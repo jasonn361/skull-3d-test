@@ -136,7 +136,7 @@ NAMES = {
     'linea_alba': ('đường trắng', [], 'linea alba', False, 'aponeurosis'),                          # LC2
     'quadratus_lumborum': ('cơ vuông thắt lưng', [], 'quadratus lumborum', True, 'muscle'),
     'levator_ani': ('cơ nâng hậu môn', [], 'levator ani', True, 'muscle'),
-    'coccygeus': ('cơ cụt', ['cơ ngồi cụt'], 'coccygeus', True, 'muscle'),
+    'coccygeus': ('cơ ngồi cụt', ['cơ cụt'], 'coccygeus', True, 'muscle'),
     'external_anal_sphincter': ('cơ thắt ngoài hậu môn', [], 'external anal sphincter', False, 'muscle'),
     # added 2026-12-18 (not in Z-Anatomy; built, see supplement.py). Names: Y Hà Nội "Các cơ và mạc của cổ và thân"
     # (testyhoc.vn, YHN), dieutri.vn "Giải phẫu cơ thân mình" (DT), YouMed "Tầng sinh môn" (YM), Vinmec "Tầng sinh
@@ -144,11 +144,11 @@ NAMES = {
     'subcostales': ('các cơ dưới sườn', [], 'subcostales', True, 'muscle'),                              # YHN + DT
     'rectus_sheath': ('bao cơ thẳng bụng', [], 'rectus sheath', True, 'aponeurosis'),                    # YHN + vi.wikipedia
     'cremaster': ('cơ bìu', ['cơ treo bìu'], 'cremaster', True, 'muscle'),                                 # VM + TA ("lớp cơ bìu"); TA "cơ treo bìu"
-    'bulbospongiosus': ('cơ hành xốp', ['cơ hành hang'], 'bulbospongiosus', True, 'muscle'),               # YM (2 pages); VM "cơ hành hang"
+    'bulbospongiosus': ('cơ hành hang', ['cơ hành xốp'], 'bulbospongiosus', True, 'muscle'),               # YM (2 pages); VM "cơ hành hang"
     'ischiocavernosus': ('cơ ngồi hang', [], 'ischiocavernosus', True, 'muscle'),                          # YM + VM
     'superficial_transverse_perineal': ('cơ ngang đáy chậu nông', ['cơ ngang nông'], 'superficial transverse perineal muscle', True, 'muscle'),  # YM; VM "cơ ngang nông"
     'deep_transverse_perineal': ('cơ ngang đáy chậu sâu', ['cơ ngang sâu'], 'deep transverse perineal muscle', True, 'muscle'),            # YM; VM "cơ ngang sâu"
-    'external_urethral_sphincter': ('cơ thắt niệu đạo', [], 'external urethral sphincter', True, 'muscle'),  # YM + VM
+    'external_urethral_sphincter': ('cơ thắt ngoài niệu đạo', ['cơ thắt niệu đạo'], 'external urethral sphincter', True, 'muscle'),  # VTT p. 337
 }
 # the parts each muscle model holds (Z-Anatomy pieces = TA subdivisions), shown as the muscle's own parts.
 # VI: 'phần ngực/cổ/đầu' (not 'cơ dài cổ', which in VI is the longus colli)
@@ -161,12 +161,15 @@ SUBPARTS = {
     'multifidus': [('lumborum', 'phần thắt lưng', 'lumbar part'), ('thoracis', 'phần ngực', 'thoracic part'), ('cervicis', 'phần cổ', 'cervical part')],
     'interspinales': [('lumborum', 'phần thắt lưng', 'lumbar part'), ('thoracis', 'phần ngực', 'thoracic part'), ('cervicis', 'phần cổ', 'cervical part')],
     'levatores_costarum': [('breves', 'các cơ nâng sườn ngắn', 'levatores costarum breves'), ('longi', 'các cơ nâng sườn dài', 'levatores costarum longi')],
-    'levator_ani': [('pubococcygeus', 'cơ mu cụt', 'pubococcygeus'), ('puboanalis', 'cơ mu hậu môn', 'pubo-analis'), ('iliococcygeus', 'cơ chậu cụt', 'iliococcygeus'), ('tendinous_arch', 'cung gân cơ nâng hậu môn', 'tendinous arch of levator ani')],
+    'levator_ani': [('pubococcygeus', 'cơ mu cụt', 'pubococcygeus'), ('puboanalis', 'cơ mu trực tràng', 'puborectalis'), ('iliococcygeus', 'cơ chậu cụt', 'iliococcygeus'), ('tendinous_arch', 'cung gân cơ nâng hậu môn', 'tendinous arch of levator ani')],
 }
 
 S_TMA1, S_TMA2, S_TMA3 = 'tma-back-superficial', 'tma-back-intermediate', 'tma-back-intrinsic'
 S_TMAT, S_TMAD, S_TMAP = 'tma-thoracic-cage-muscles', 'tma-diaphragm', 'tma-pelvic-floor'
 S_DUKE, S_OS = 'duke-abdominal-wall', 'openstax-ap2e-axial-muscles'
+# the Võ Trường Toản lecture and Y Hà Nội's lesson on the muscles of the neck and trunk: where an end follows the book
+# (tools/relations/vtt_ends.py has the pages)
+S_VTT, S_YHN = 'vtt-bai-giang-giai-phau-2026', 'tyh-co-mac-co-than'
 
 # id -> [(relation, [bone targets], vi, en, [sources])]
 F = {
@@ -210,10 +213,11 @@ F = {
         ('nerve', [], 'Thần kinh lưng vai.', 'Dorsal scapular nerve.', [S_TMA1, 'wp-levator-scapulae-muscle']),
     ],
     'serratus_posterior_superior': [
-        ('origin', ['vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process', 'vertebra_t3.spinous_process'],
-         'Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.', 'Origin: ligamentum nuchae and the spinous processes of C7 to T3.', [S_TMA2, 'wp-serratus-posterior-superior']),
-        ('insertion', ['rib_2_r', 'rib_3_r', 'rib_4_r', 'rib_5_r'], 'Bám tận: xương sườn II đến V.', 'Insertion: ribs 2 to 5.', [S_TMA2, 'wp-serratus-posterior-superior']),
-        ('action', [], 'Nâng các xương sườn II đến V.', 'Elevates ribs 2 to 5.', [S_TMA2, 'wp-serratus-posterior-superior']),
+        # (the book, p. 69, and Y Hà Nội: from C6 to T2 to the first four ribs; other texts: C7 to T3, ribs 2 to 5)
+        ('origin', ['vertebra_c6.spinous_process', 'vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process'],
+         'Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.', 'Origin: ligamentum nuchae and the spinous processes of C6 to T2.', [S_VTT, S_YHN]),
+        ('insertion', ['rib_1_r', 'rib_2_r', 'rib_3_r', 'rib_4_r'], 'Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.', 'Insertion: the upper borders and outer surfaces of ribs 1 to 4.', [S_VTT, S_YHN]),
+        ('action', [], 'Nâng các xương sườn trên.', 'Elevates the upper ribs.', [S_VTT, S_TMA2, 'wp-serratus-posterior-superior']),
         ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMA2, 'wp-serratus-posterior-superior']),
     ],
     'serratus_posterior_inferior': [
@@ -326,15 +330,16 @@ F = {
     ],
     'diaphragm': [
         ('origin', ['xiphoid_process', 'cartilage.costal_7_r', 'rib_12_r', 'vertebra_l1', 'vertebra_l2', 'vertebra_l3'],
-         'Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (trụ phải tới L3, trụ trái tới L2).',
+         'Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (cột trụ phải tới L3, cột trụ trái tới L2).',
          'Origin: xiphoid process, inner surface of the lower six ribs and their cartilages, and the lumbar vertebral bodies (right crus to L3, left crus to L2).', [S_TMAD, 'wp-diaphragm']),
         ('insertion', [], 'Bám tận: trung tâm gân.', 'Insertion: central tendon.', [S_TMAD, 'wp-diaphragm']),
         ('action', [], 'Cơ hô hấp chính: co lại và hạ xuống khi hít vào.', 'The main muscle of breathing: it contracts and flattens in breathing in.', [S_TMAD, 'wp-diaphragm']),
         ('nerve', [], 'Thần kinh hoành.', 'Phrenic nerve.', [S_TMAD, 'wp-diaphragm']),
     ],
     'rectus_abdominis': [
-        ('origin', ['hip_bone.pubic_crest', 'joint.pubic_symphysis'], 'Nguyên ủy: mào mu và khớp mu.', 'Origin: pubic crest and pubic symphysis.', [S_DUKE, 'wp-rectus-abdominis']),
-        ('insertion', ['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'], 'Bám tận: mỏm mũi kiếm và sụn sườn V đến VII.', 'Insertion: xiphoid process and costal cartilages 5 to 7.', [S_DUKE, 'wp-rectus-abdominis']),
+        # (the book, p. 63: it arises above and ends on the pubis; the other texts name the same places the other way round)
+        ('origin', ['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'], 'Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.', 'Origin: front of the xiphoid process and costal cartilages 5 to 7.', [S_VTT, S_DUKE, 'wp-rectus-abdominis']),
+        ('insertion', ['hip_bone.pubic_crest', 'joint.pubic_symphysis'], 'Bám tận: xương mu, ở mào mu và khớp mu.', 'Insertion: pubis, at the pubic crest and pubic symphysis.', [S_VTT, S_DUKE, 'wp-rectus-abdominis']),
         ('action', [], 'Gập thân (gập cột sống thắt lưng).', 'Flexes the trunk (lumbar spine).', [S_DUKE, 'wp-rectus-abdominis', S_OS]),
         ('nerve', [], 'Các thần kinh gian sườn VII đến XI và thần kinh dưới sườn.', 'Intercostal nerves 7 to 11 and the subcostal nerve.', [S_DUKE, 'wp-rectus-abdominis']),
     ],

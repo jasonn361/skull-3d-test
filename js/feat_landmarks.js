@@ -160,7 +160,7 @@ class LandmarkFeature {
     this.provider = ( row ) => this.treeRows( row );
     this.pins = new LandmarkPins( this.viewer, [ ...this.byId.values() ] );
     this.regions = new LandmarkRegions( this.viewer, data.regions,
-      [ ...this.byId.values() ].map( ( entry ) => ( { id: entry.id, part: entry.part, kind: entry.kind, depth: entry.card.depth, typical: entry.typical_area === true } ) ),
+      [ ...this.byId.values() ].map( ( entry ) => ( { id: entry.id, part: entry.part, kind: entry.kind, depth: entry.card.depth, typical: entry.typical_area === true, line: !! entry.curve } ) ),
       { nameOf: ( id ) => { const names = this.byId.get( id ).card.names; return names[ getLang() ] || names.en; },
         noteOf: ( id ) => this.noteOf( this.byId.get( id ) ) } );
     this.pins.regions = this.regions;   // (the way a landmark is looked at depends on what shows of its paint)
@@ -750,6 +750,7 @@ class LandmarkFeature {
     }
     // say why a list is short or empty, instead of "nothing found"
     const line0 = ! own.length ? 'landmark_none' : ! rows.length ? 'landmark_none_core' : null;
+    // (2026-12-22: a muscle, ligament, nerve or cartilage is not "this bone": only a part of the bone layer is told so)
     const line = line0 && wordsFor( line0, this.viewer.parts.get( this.viewer.selected )?.def );
     if ( line ) {
       const note = element( 'p', 'muted landmark-note', t( line ) );

@@ -82,6 +82,79 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "diaphragm.r2",
+     "subject": "muscle.diaphragm",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "tma-diaphragm"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Vena cava” có 8 chữ cái, “oesophagus” có 10, “aortic hiatus” có 12 (giữ nguyên tiếng Anh): lỗ tĩnh mạch chủ ngang T8, lỗ thực quản ngang T10, lỗ động mạch chủ ngang T12.",
+      "en": "Count the letters: vena cava has 8 and passes at T8, oesophagus has 10 and passes at T10, aortic hiatus has 12 and lies at T12."
+     },
+     "why": {
+      "vi": "Mỗi lỗ thấp hơn lỗ trước hai đốt sống và nằm lùi ra sau hơn.",
+      "en": "Each opening lies two vertebrae lower than the one before, and further back."
+     },
+     "refers_to": [
+      "muscle.diaphragm",
+      "muscle.diaphragm.caval_opening",
+      "muscle.diaphragm.oesophageal_hiatus",
+      "muscle.diaphragm.aortic_hiatus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "diaphragm.r2.vi",
+     "subject": "muscle.diaphragm",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "diaphragm.r2",
+      "sources": [
+       {
+        "ref": "tma-diaphragm"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Vena cava” có 8 chữ cái, “oesophagus” có 10, “aortic hiatus” có 12 (giữ nguyên tiếng Anh): lỗ tĩnh mạch chủ ngang T8, lỗ thực quản ngang T10, lỗ động mạch chủ ngang T12."
+     },
+     "why": {
+      "vi": "Mỗi lỗ thấp hơn lỗ trước hai đốt sống và nằm lùi ra sau hơn."
+     },
+     "refers_to": [
+      "muscle.diaphragm",
+      "muscle.diaphragm.caval_opening",
+      "muscle.diaphragm.oesophageal_hiatus",
+      "muscle.diaphragm.aortic_hiatus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },

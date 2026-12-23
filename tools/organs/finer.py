@@ -1,4 +1,4 @@
-"""Step 11: more points beside the painted borders, on the detailed level.
+"""Step 11: more points beside the painted borders, on the detailed level; and the cartilage rings of the airway marked.
 
 A painted area ends where its field passes through 0, and the page draws that line straight across each triangle. On
 triangles 5 to 10 mm long the border comes out jagged close up (the sulcus terminalis looked torn). Here the triangles
@@ -10,8 +10,14 @@ Which halvings are needed: the landmark rules (landmarks.py) run on the model as
 halved until none is longer than FINE; the rules run again on that finer surface; and only those halvings are kept
 where the field is not the straight line between the two ends. That is about one in six of them.
 
+The rings of cartilage of the trachea and the main bronchi are marked in the points themselves, on every level: the alpha
+of COLOR_0 is 0 on a ring and 1 elsewhere, as on a muscle's tendons (tools/tendons). The page draws them in the app's one
+colour for cartilage (js/tissue.js; the parts say so in their manifest: "marked": "cartilage"). The lighter levels get points
+beside the rings' borders as well, or their few triangles would tear the bands.
+
 Run: /tmp/bvenv/bin/python tools/organs/finer.py thorax|neck [WORK]     after tools/muscles/run_all.sh, whose WORK/bake_full.*
-     it changes (the untouched ones stay beside them as bake_plain.*); the shared steps then write and check the models again
+     it changes (the untouched ones stay beside them as bake_plain.*; the lighter levels' as bake_plain_medium.* and
+     bake_plain_low.*); the shared steps then write and check the models again
 Default WORK: /tmp/<place>_organs_build"""
 import json
 import os
@@ -25,13 +31,16 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-from landmarks import Round, fields, log  # noqa: E402
+from landmarks import Round, fields, log, rings  # noqa: E402
 from meshops import halve  # noqa: E402
 
 COLUMNS = (('POSITION', np.float32, 3), ('NORMAL', np.float32, 3), ('COLOR_0', np.uint16, 4), ('_SNORMAL', np.float32, 3), ('_AUX', np.float32, 4))
 # (longest edge beside a border, how far off the drawn border may be), metres: the parts as wide as the chest, the valves (two
 # to four centimetres wide, looked at from close by, with nodules of 3 mm), and all others
 WIDE, SMALL, OTHERS = (0.0040, 0.00030), (0.0012, 0.00006), (0.0025, 0.00015)
+
+RINGED = 'trachea', 'main_bronchus'
+SOFT = 0.0012        # the mark runs from 0 to 1 over this distance on each side of a ring's border, metres of its field
 
 
 def aims(pid):
@@ -50,7 +59,7 @@ def read_bake(work, name):
     return out, meta
 
 
-def write_bake(work, shapes, meta):
+def write_bake(work, shapes, meta, level='full'):
     blob = bytearray()
 
     def put(a):
@@ -65,8 +74,8 @@ def write_bake(work, shapes, meta):
                 a = a / np.linalg.norm(a, axis=1)[:, None]
             p[key] = put((np.round(a) if kind == np.uint16 else a).astype(kind))
         p['indices'] = put(f.astype(np.uint32))
-    open(os.path.join(work, 'bake_full.bin'), 'wb').write(blob)
-    json.dump({**meta, 'finer': True}, open(os.path.join(work, 'bake_full.json'), 'w'))
+    open(os.path.join(work, f'bake_{level}.bin'), 'wb').write(blob)
+    json.dump({**meta, 'finer': True}, open(os.path.join(work, f'bake_{level}.json'), 'w'))
 
 
 def painted(place, shapes):
@@ -116,13 +125,48 @@ def needed(x, f, ends, first, aim):
     return keep
 
 
-def main(place, work):
-    os.environ['LAYER'], os.environ['REGION'] = 'organ', place
-    full, plain = os.path.join(work, 'bake_full'), os.path.join(work, 'bake_plain')
+def plain(work, level):
+    """the level's arrays as the shared steps left them (a copy is kept the first time, before anything here changes them)"""
+    full, name = os.path.join(work, f'bake_{level}'), 'bake_plain' if level == 'full' else f'bake_plain_{level}'
     if not json.load(open(full + '.json')).get('finer'):
         for end in ('.json', '.bin'):
-            shutil.copyfile(full + end, plain + end)
-    shapes, meta = read_bake(work, 'bake_plain')
+            shutil.copyfile(full + end, os.path.join(work, name + end))
+    return read_bake(work, name)
+
+
+def ring_marks(shapes):
+    """{part: its mark at any places: at(points, normals) -> 0 on a cartilage ring, 1 beside it}, found on the detailed level: the value
+    at the nearest place of its surface that faces the same way. With it the mark at the detailed level's own points"""
+    R, unit = Round({pid: (v[:, :3], f) for pid, (v, f) in shapes.items()}), lambda n: n / np.linalg.norm(n, axis=1)[:, None]
+    k = 6; bary = np.array([(i, j, k - i - j) for i in range(k + 1) for j in range(k + 1 - i)]) / k
+    spread = lambda x, f: (bary[None, :, :, None] * x[f][:, None]).sum(2).reshape(-1, x.shape[1])      # noqa: E731
+    out = {}
+    for pid in shapes:
+        if any(w in pid for w in RINGED):
+            p = R.part(pid); mark = np.clip(0.5 + rings(R, pid) / (2 * SOFT), 0, 1)
+            tree, there = cKDTree(np.concatenate([spread(p.v, p.f), 0.004 * unit(spread(p.n, p.f))], 1)), spread(mark[:, None], p.f)[:, 0]
+            out[pid] = (lambda v, n, tree=tree, there=there: there[tree.query(np.concatenate([v, 0.004 * unit(n)], 1))[1]]), mark[p.corner]
+    return out
+
+
+def torn(at, aim, least):
+    """picks the edges longer than `least` along which the straight line between their two ends would draw a ring's border more than
+    `aim` off (metres)"""
+    mark = lambda x: at(x[:, :3], x[:, 3:6])      # noqa: E731
+
+    def pick(v, edge, d):
+        a, b = v[edge[:, 0], :6], v[edge[:, 1], :6]
+        A, B, bad = mark(a), mark(b), np.zeros(len(edge), bool)
+        for t in (0.25, 0.5, 0.75):
+            true, drawn = mark(a + (b - a) * t), A + (B - A) * t
+            bad |= (np.abs(true - drawn) * 2 * SOFT > aim) & ((true < 0.5) != (drawn < 0.5))
+        return bad & (d > least)
+    return pick
+
+
+def main(place, work):
+    os.environ['LAYER'], os.environ['REGION'] = 'organ', place
+    shapes, meta = plain(work, 'full')
     fine, ends = dict(shapes), {pid: [] for pid in shapes}
     for again in (True, True, False):                                # (a border seen on finer triangles may run on a little: twice)
         log('the rules on', sum(len(f) for _, f in fine.values()), 'triangles')
@@ -141,7 +185,16 @@ def main(place, work):
                 out[pid] = halve(v, f, lambda u, edge, d: places.query(u[edge, :3].mean(1), distance_upper_bound=1e-9)[0] < 1e-9)[:2]
         log(pid, len(f), '->', len(out[pid][1]))
     log('all', sum(len(f) for _, f in shapes.values()), '->', sum(len(f) for _, f in out.values()))
+    marks = ring_marks(out)
+    for pid, (_, mark) in marks.items():
+        out[pid][0][:, 9] = mark * 65535                             # (the fourth of COLOR_0's four columns)
     write_bake(work, out, meta)
+    for level, aim, least in (('medium', 0.00035, 0.0020), ('low', 0.0004, 0.0026)):
+        light, meta = plain(work, level)
+        for pid, (at, _) in marks.items():
+            v, f, _ = halve(*light[pid], torn(at, aim, least)); v[:, 9] = at(v[:, :3], v[:, 3:6]) * 65535
+            log(level, pid, len(light[pid][1]), '->', len(f)); light[pid] = (v, f)
+        write_bake(work, light, meta, level)
     subprocess.run(['node', os.path.join(ROOT, 'tools/muscles/write_glb.mjs'), work], check=True, cwd=ROOT)
     subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools/muscles/check.py')], check=True, cwd=ROOT)
 

@@ -5,4 +5,8 @@
 export const noDraw = ( p ) => process.env.DRAW ? null : p.evaluate( () => { window.skullApp.viewer.renderer.render = () => {}; } );
 const [ k, n ] = ( process.env.PART || '1/1' ).split( '/' ).map( Number );
 if ( ! ( n >= 1 && k >= 1 && k <= n ) ) throw new Error( 'PART must be like 1/3, not ' + process.env.PART );
+// AT=0.5 holds every movement halfway instead of at its end: what one watches is the way there.
+export const at = Number( process.env.AT ?? 1 );
+if ( ! ( at > 0 && at <= 1 ) ) throw new Error( 'AT must lie between 0 and 1, not ' + process.env.AT );
+export const part = [ k, n ];
 export const share = ( ids ) => ids.filter( ( id, i ) => i % n === k - 1 );

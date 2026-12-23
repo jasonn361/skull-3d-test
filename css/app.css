@@ -138,6 +138,13 @@ button:disabled { opacity: 0.45; cursor: default; }
   background: var(--panel-solid); color: var(--hl-ink); font-weight: 700; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
 }
 .rail-gap { flex: 1 1 8px; min-height: 8px; }
+/* a button tapped before what it opens has come (js/ui.js wish): it is chosen already, and its picture pulses until then */
+#rail .rail-btn[aria-busy="true"] {
+  background: var(--panel-solid); color: var(--hl-ink); font-weight: 700; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+}
+#rail:has(.rail-btn[aria-busy="true"]) .rail-btn[aria-current="page"] { background: transparent; color: var(--muted); font-weight: 500; box-shadow: none; }
+button[aria-busy="true"] > svg { animation: waits 1.2s ease-in-out infinite; }
+@keyframes waits { 50% { opacity: 0.25; } }
 /* (a note page is open: the Display menu and the language are not offered beside it: js/note_page.js modal) */
 #rail .rail-btn[inert] { opacity: 0.38; }
 /* the look's switch at the rail's foot: light on the left (the sun), dark on the right (the moon). A tap slides
@@ -441,7 +448,7 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
   font-size: 13.5px; font-weight: 500; line-height: 1.25; text-align: left; white-space: normal;
 }
 .card-actions button[hidden] { display: none; }
-.card-actions button[data-wait] { visibility: hidden; }
+.card-actions button[aria-busy="true"] { background: color-mix(in srgb, var(--hl) 12%, transparent); color: var(--hl-ink); box-shadow: inset 0 0 0 1.5px var(--hl); }
 .card-actions button svg { flex: none; }
 /* (a label is never cut: one that does not fit its half of the row takes two lines) */
 .card-actions button > span { min-width: 0; overflow-wrap: break-word; }
@@ -499,6 +506,12 @@ h3.sec-head { margin: 0; }
 .sec-n:empty { display: none; }
 .sec-panel { padding: 0 0 12px; }
 .sec-panel[hidden] { display: none; }
+/* a section opened before its content has come (js/card.js drawWait): bars where its lines will stand */
+.sec-wait { display: grid; gap: 14px; padding: 8px 2px; animation: waits 1.6s ease-in-out infinite; }
+.sec-wait i { height: 14px; border-radius: 7px; background: var(--line); }
+.sec-wait i:nth-child(2) { width: 86%; }
+.sec-wait i:nth-child(3) { width: 94%; }
+.sec-wait i:nth-child(4) { width: 58%; }
 /* a group's card: one section, no heading */
 #card.group-card .sec-head { display: none; }
 #card.group-card .sec-panel { padding-top: 12px; }
@@ -1361,20 +1374,22 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
     right: 0; top: auto; width: auto; height: calc(var(--tabs-h) + var(--safe-b)); gap: 2px;
     padding: 4px calc(var(--safe-r) + 6px) calc(var(--safe-b) + 4px) calc(var(--safe-l) + 6px);
     border-right: 0; border-top: 1px solid var(--line); overflow: hidden; touch-action: none;
+    /* (a hair short of solid, as the open sheet above: a solid bar over the foot of the 3D picture cost it as high a
+       strip at its top in a Chromium that puts the page together without a graphics card) */
+    background: color-mix(in srgb, var(--chrome) 99.6%, transparent);
   }
   #rail .rail-btn { width: auto; min-height: 49px; padding: 4px 0 3px; gap: 3px; }
   #rail :is(.rail-gap, #fps, #btn-lang, #btn-reload) { display: none; }
   #rail .rv-dot { right: calc(50% - 17px); }
   /* the open list lies over the stage and holds the layers itself; what is said about the model waits meanwhile */
   body.list-open :is(#btn-layers, #hint) { display: none; }
-  /* (My notes and Review come a moment after the page: each button has its own place in the bar, so nothing moves when
-     they come in) */
+  /* (each button has its own place in the bar: the real Notes and Review stand where their stand-ins stood) */
   #rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   #rail > .rail-btn { grid-row: 1; }
   #rail > #rail-home { grid-column: 1; }
   #rail > #rail-model { grid-column: 2; }
-  #rail > #my-notes-quick { grid-column: 3; }
-  #rail > #btn-review { grid-column: 4; }
+  #rail > :is(#my-notes-quick, [data-for="my-notes-quick"]) { grid-column: 3; }
+  #rail > :is(#btn-review, [data-for="btn-review"]) { grid-column: 4; }
   #rail > #btn-display { grid-column: 5; }
   #rail .rail-btn[hidden] { display: flex; visibility: hidden; }
   /* the top strip: the list's button at the left; the search and the layers' button at the right */

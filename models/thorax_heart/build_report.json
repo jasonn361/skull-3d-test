@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_heart/organs_low.glb",
-   "triangles": 10160,
-   "vertices": 4984,
-   "bytes": 372204,
+   "triangles": 10162,
+   "vertices": 4985,
+   "bytes": 372276,
    "bbox": {
     "min": [
      -0.03853,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/thorax_heart/organs_medium.glb",
-   "triangles": 25412,
-   "vertices": 12610,
-   "bytes": 921336,
+   "triangles": 25418,
+   "vertices": 12613,
+   "bytes": 921552,
    "bbox": {
     "min": [
      -0.038507,
@@ -112,12 +112,12 @@
    ],
    "triangles": {
     "low": 1318,
-    "medium": 3294,
+    "medium": 3296,
     "full": 9422
    },
    "vertices": {
     "low": 641,
-    "medium": 1629,
+    "medium": 1630,
     "full": 4693
    },
    "bbox": {
@@ -177,13 +177,13 @@
     "built:left_ventricle (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))"
    ],
    "triangles": {
-    "low": 1650,
-    "medium": 4128,
+    "low": 1652,
+    "medium": 4130,
     "full": 11632
    },
    "vertices": {
-    "low": 825,
-    "medium": 2064,
+    "low": 826,
+    "medium": 2065,
     "full": 5816
    },
    "bbox": {
@@ -343,12 +343,12 @@
    ],
    "triangles": {
     "low": 2022,
-    "medium": 5058,
+    "medium": 5060,
     "full": 12056
    },
    "vertices": {
     "low": 1013,
-    "medium": 2531,
+    "medium": 2532,
     "full": 6030
    },
    "bbox": {

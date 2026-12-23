@@ -101,13 +101,14 @@ LOOK = {
     'organ.oesophagus_thoracic': ('#C98B79', '#B08968'), 'organ.oesophagus_cervical': ('#C98B79', '#B08968'),
     'organ.thymus': ('#E3C6A8', '#DDB892'),
 }
+RINGED = 'trachea', 'main_bronchus'       # (their rings of cartilage are marked in their points: finer.py)
 # relation types: the organ ends this layer adds to the shared list, and the three types only organs have
 ORGAN_TYPES = {
     'passes_through': {'a': ['nerve', 'vessel', 'muscle', 'organ'], 'b': ['bone', 'space', 'muscle'], 'phrase_a': {'vi': 'đi qua {b}', 'en': 'passes through {b}'},
                        'phrase_b': {'vi': 'đi qua', 'en': 'passes through'}},
     'opens_into': {'a': ['organ'], 'b': ['organ'], 'phrase_a': {'vi': 'thông với {b}', 'en': 'opens into {b}'}, 'phrase_b': {'vi': 'thông vào đây', 'en': 'opens here'}},
     'ventilates': {'a': ['organ'], 'b': ['organ'], 'phrase_a': {'vi': 'dẫn khí vào {b}', 'en': 'carries air to {b}'}, 'phrase_b': {'vi': 'dẫn khí vào đây', 'en': 'carries air here'}},
-    'covers': {'a': ['organ'], 'b': ['organ'], 'phrase_a': {'vi': 'bọc {b}', 'en': 'covers {b}'}, 'phrase_b': {'vi': 'được bọc bởi {a}', 'en': 'covered by {a}'}},
+    'wraps': {'a': ['organ'], 'b': ['organ'], 'phrase_a': {'vi': 'bọc {b}', 'en': 'covers {b}'}, 'phrase_b': {'vi': 'được bọc bởi {a}', 'en': 'covered by {a}'}},
     'branch_of': {'a': ['nerve', 'vessel', 'organ'], 'b': ['nerve', 'vessel', 'organ'], 'phrase_a': {'vi': 'nhánh của {b}', 'en': 'branch of {b}'},
                   'phrase_b': {'vi': 'cho nhánh {a}', 'en': 'gives off {a}'}},
     'continuation_of': {'a': ['vessel', 'organ'], 'b': ['vessel', 'organ'], 'phrase_a': {'vi': 'chạy tiếp theo {b}', 'en': 'continuation of {b}'},
@@ -151,7 +152,7 @@ def build(MID):
         side = pair or D.side_of(eid)
         part = {'id': pid, 'class': layer + '_system', 'layer': layer, **({'side': side} if side else {}), **({'sac': True} if eid in D.SACS else {}),
                 'en': cap(en) + ({'R': ' (right)', 'L': ' (left)'}.get(pair, '')), 'vi': cap(vi) + ({'R': ' (phải)', 'L': ' (trái)'}.get(pair, '')),
-                'color': coded, 'natural': natural, 'material': 'organ',
+                'color': coded, 'natural': natural, 'material': 'organ', **({'marked': 'cartilage'} if any(w in eid for w in RINGED) else {}),
                 'source_object': '; '.join(re.sub(r'^built:', '', x) for x in p['source_objects']),
                 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']}
         parts.append(part)
