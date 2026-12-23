@@ -15,7 +15,7 @@
   "min": [
    -0.1315,
    1.077666,
-   -0.093057
+   -0.093072
   ],
   "max": [
    0.131306,
@@ -26,14 +26,14 @@
  "levels": {
   "low": {
    "file": "models/thorax_ligaments/ligaments_low.glb",
-   "triangles": 11788,
-   "vertices": 6328,
-   "bytes": 543984,
+   "triangles": 11728,
+   "vertices": 6298,
+   "bytes": 541540,
    "bbox": {
     "min": [
      -0.13131,
      1.077579,
-     -0.092762
+     -0.092752
     ],
     "max": [
      0.13135,
@@ -44,14 +44,14 @@
   },
   "medium": {
    "file": "models/thorax_ligaments/ligaments_medium.glb",
-   "triangles": 21352,
-   "vertices": 11108,
-   "bytes": 926452,
+   "triangles": 21316,
+   "vertices": 11090,
+   "bytes": 925160,
    "bbox": {
     "min": [
      -0.131224,
      1.077623,
-     -0.092989
+     -0.092977
     ],
     "max": [
      0.131165,
@@ -62,14 +62,14 @@
   },
   "full": {
    "file": "models/thorax_ligaments/ligaments_full.glb",
-   "triangles": 33724,
-   "vertices": 17292,
-   "bytes": 1421512,
+   "triangles": 33644,
+   "vertices": 17252,
+   "bytes": 1418316,
    "bbox": {
     "min": [
      -0.1315,
      1.077666,
-     -0.093057
+     -0.093072
     ],
     "max": [
      0.131306,
@@ -580,7 +580,7 @@
    },
    "bbox": {
     "min": [
-     -0.040234,
+     -0.04056,
      1.145967,
      -0.087034
     ],
@@ -591,7 +591,7 @@
     ]
    },
    "center": [
-    -0.029707,
+    -0.02987,
     1.293755,
     -0.06002
    ]
@@ -812,26 +812,26 @@
    "material": "ligament",
    "source_object": "Internal intercostal membrane.l",
    "triangles": {
-    "low": 1744,
-    "medium": 2708,
-    "full": 4052
+    "low": 1716,
+    "medium": 2660,
+    "full": 4016
    },
    "bbox": {
     "min": [
      0.028548,
      1.125439,
-     -0.093057
+     -0.093058
     ],
     "max": [
      0.095555,
-     1.437601,
+     1.437602,
      -0.0031
     ]
    },
    "center": [
     0.062052,
-    1.28152,
-    -0.048078
+    1.281521,
+    -0.048079
    ]
   },
   {
@@ -846,15 +846,15 @@
    "material": "ligament",
    "source_object": "Internal intercostal membrane.r",
    "triangles": {
-    "low": 1704,
-    "medium": 2660,
-    "full": 4076
+    "low": 1672,
+    "medium": 2672,
+    "full": 4032
    },
    "bbox": {
     "min": [
      -0.095579,
      1.125302,
-     -0.092944
+     -0.093072
     ],
     "max": [
      -0.029687,
@@ -865,7 +865,7 @@
    "center": [
     -0.062633,
     1.281398,
-    -0.048022
+    -0.048086
    ]
   }
  ],
