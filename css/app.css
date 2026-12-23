@@ -856,11 +856,9 @@ body:has(#parts-drawer:not([hidden])) #cut-bar { left: min(calc(var(--safe-l) + 
 #card .card-actions #btn-inside { grid-column: 1 / -1; background: var(--hl); color: #fff; font-weight: 650; border-color: transparent; }
 #card .card-actions #btn-inside[hidden] { display: none; }
 .layer-bar-k { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
-.layer-bar-chip, .layer-bar-cover { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer; }
-.layer-bar-chip.on, .layer-bar-cover.on { background: var(--on-bg); color: var(--on-text); border-color: transparent; font-weight: 650; }
-.layer-bar-chip .tick:empty, .layer-bar-cover .tick:empty, .layer-bar-cover[hidden] { display: none; }
-.layer-bar-cover { margin-left: 6px; }
-.layer-bar-cover:not(.on) .name { opacity: 0.75; }
+.layer-bar-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer; }
+.layer-bar-chip.on { background: var(--on-bg); color: var(--on-text); border-color: transparent; font-weight: 650; }
+.layer-bar-chip .tick:empty { display: none; }
 #layer-bar .layer-bar-chip:not(.on) { background: transparent; color: var(--text); opacity: 1; }
 #layer-bar .layer-bar-chip:not(.on) .name { opacity: 0.75; }
 
