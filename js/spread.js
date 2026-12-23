@@ -287,10 +287,10 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   // selected part's half width off its middle; frontPiece: what one piece more counts (metres of way), frontJoin: how
   // near two parts' boxes are that may go as one piece; frontLift, frontLiftHard: how far a soft part, a rigid piece
   // may come towards the eye, the latter in steps of frontLiftStep; frontHang: the most bones that follow a piece they
-  // hang on; frontTries: the ways tried for a rigid piece; frontPerLift, frontPerPart, frontPerBad: what a metre
+  // hang on (0: none do: what is not in the way stays); frontTries: the ways tried for a rigid piece; frontPerLift, frontPerPart, frontPerBad: what a metre
   // towards the eye, a bone taken along and a piece left standing in a bone count (metres of way)
-  front: 0, frontEdge: 0.003, frontTol: 0.003, frontMost: 0.6, frontOwn: 0.6, frontOff: 0.25, frontPiece: 0.02, frontJoin: 0.006, frontLift: 0.03, frontLiftHard: 0.06, frontLiftStep: 0.006,
-  frontHang: 40, frontTries: 6, frontPerLift: 0.5, frontPerPart: 0.003, frontPerBad: 0.1 };
+  front: 0, frontEdge: 0.003, frontTol: 0.003, frontMost: 0.6, frontOwn: 0.6, frontOff: 0.25, frontPiece: 0.06, frontJoin: 0.006, frontLift: 0.03, frontLiftHard: 0.06, frontLiftStep: 0.006,
+  frontHang: 0, frontTries: 6, frontPerLift: 0.5, frontPerPart: 0.003, frontPerBad: 0.1 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -327,6 +327,8 @@ for ( let x = - 1; x <= 1; x ++ ) for ( let y = - 1; y <= 1; y ++ ) for ( let z 
 //   Without it every part is its own unit, a way out is looked for by trying directions, and
 //   there is no symmetry rule.
 // solidOf( id ): the part's solid (see buildSolid), or null when it has no shape yet.
+// world.shown( id ), world.shownKey(): set by the viewer for a view of several layers (rule front): whether the part is
+//   drawn now, and a number that changes whenever that changes for any part (null: every part counts).
 // up: the direction taken when nothing else gives one.
 // eyes: the directions from the region towards the camera in its usual views ( [ [ x, y, z ] ] ;
 //   the data's `views` come first); with a midline their mirror images count too.
@@ -408,6 +410,7 @@ export class SpreadWorld {
     this._plans = new Map();
     this._views = new Map(); // what a part shows to an eye (see _seen)
     this.eye = null; this._eyeKey = '';
+    this.shown = null; this.shownKey = null;
     this._hidden = new Map();
     this._walls = new Map();
     this._all = null;
@@ -476,7 +479,8 @@ export class SpreadWorld {
   // selection finds its spread ready.
   planned( sel ) { return run( this.plannedSteps( sel ) ); }
 
-  _planKey() { return JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 || this.R.front > 0 ? this._eyeKey : '' ); }
+  // (shownKey: a view of several layers plans for the parts that are drawn, see _front; the viewer counts their changes)
+  _planKey() { return JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 || this.R.front > 0 ? this._eyeKey : '' ) + ( this.shownKey ? '|' + this.shownKey() : '' ); }
 
   // the plan around sel is kept already (planned hands it out at once)
   ready( sel ) { return this._plansKey === this._planKey() && this._plans.has( sel ); }
@@ -635,6 +639,8 @@ export class SpreadWorld {
     const c = clamp( S.R / 14, 0.0015, 0.004 ), K = ( i, j ) => ( i + 8192 ) * 16384 + ( j + 8192 );
     const NDIR = 16, WAYS = Array.from( { length: NDIR }, ( _, n ) => [ Math.cos( 2 * Math.PI * n / NDIR ), Math.sin( 2 * Math.PI * n / NDIR ) ] );
     const isSoft = ( k ) => this.soft.has( k );
+    // (a part that is not drawn, hidden or of a layer that is off, stands in nobody's way and holds nothing)
+    const here = ( k ) => ! this.shown || this.shown( k );
     // what a part shows to the eye: per cell of the picture its nearest and its farthest depth
     const projs = new Map();
     const proj = ( k ) => {
@@ -694,7 +700,7 @@ export class SpreadWorld {
     // ---- what stands in front of the selected part
     const blocks = new Map(); // unit (its id list) -> cells in front
     for ( const k of this.parts.keys() ) {
-      if ( mine.has( k ) ) continue;
+      if ( mine.has( k ) || ! here( k ) ) continue;
       if ( due() ) { yield; mark = now(); }
       const n = cover( k, 0, 0, 0 );
       if ( n > tol ) { const ids = idsOf( k ); blocks.set( ids, ( blocks.get( ids ) || 0 ) + n ); }
@@ -724,9 +730,11 @@ export class SpreadWorld {
       if ( ! U.ts.some( isFinite ) ) { plan.left.push( ...ids ); continue; }
       units.push( U );
     }
-    // What lies together goes together, where that costs less than each going its own way. What a piece costs: how far
-    // it goes, times how far that is off the own line of the member it suits least. One piece more costs frontPiece.
-    const wayOf = ( list ) => { let d = - 1, cost = Infinity, far = 0; for ( let x = 0; x < NDIR; x ++ ) { let t = 0, pf = 1; for ( const U of list ) { if ( U.ts[ x ] > t ) t = U.ts[ x ]; const q = pref( U, WAYS[ x ] ); if ( q > pf ) pf = q; } if ( t * pf < cost ) { cost = t * pf; d = x; far = t; } } return { d, cost, t: far }; };
+    // What lies together goes together, where that costs less than each going its own way. What a piece costs: all of
+    // it goes as far as the member that has to go farthest, and every member counts that way by its parts and by how
+    // far the way is off its own line. One piece more costs frontPiece. (Counted by the piece alone, the whole chest
+    // went 18 cm as one block to show a ligament at the head of a rib: one piece, however many parts.)
+    const wayOf = ( list ) => { let d = - 1, cost = Infinity, far = 0; for ( let x = 0; x < NDIR; x ++ ) { let t = 0, sum = 0; for ( const U of list ) { if ( U.ts[ x ] > t ) t = U.ts[ x ]; sum += U.ids.length * pref( U, WAYS[ x ] ); } if ( t * sum < cost ) { cost = t * sum; d = x; far = t; } } return { d, cost, t: far }; };
     const gap = R.frontJoin, nearBox = ( a, b ) => { for ( let x = 0; x < 3; x ++ ) if ( a.lo[ x ] > b.hi[ x ] + gap || b.lo[ x ] > a.hi[ x ] + gap ) return false; return true; };
     const joined = function* ( list ) {
       const P = list.map( ( U ) => ( { list: [ U ], ...wayOf( [ U ] ) } ) ), alpha = R.frontPiece / c;
@@ -749,14 +757,14 @@ export class SpreadWorld {
     };
 
     // ---- 1. bones, teeth and cartilage in the way go as rigid pieces
-    const hardAll = [ ...this.parts.keys() ].filter( ( k ) => ! isSoft( k ) ), isHard = ( k ) => ! isSoft( k );
+    const hardAll = [ ...this.parts.keys() ].filter( ( k ) => ! isSoft( k ) && here( k ) ), isHard = ( k ) => ! isSoft( k );
     const pieceOf = new Map(), hardPieces = []; // part -> the piece it goes with
     const vecOf = ( dir, t, h = 0 ) => plus3( plus3( mul( u, Math.round( t * dir[ 0 ] ) * c ), mul( w, Math.round( t * dir[ 1 ] ) * c ) ), mul( e, h ) );
     // the bones that would be left in the air once ids are gone: they touch the piece and reach, through what stays,
     // neither the selected part nor more than frontHang others
     const hangMost = Math.min( hardAll.length / 2, R.frontHang );
     const hanging = function* ( ids ) {
-      const seen = new Map(), out = [], stays = ( k ) => isHard( k ) && ! ids.has( k ) && ! pieceOf.has( k );
+      const seen = new Map(), out = [], stays = ( k ) => isHard( k ) && here( k ) && ! ids.has( k ) && ! pieceOf.has( k );
       for ( const m of [ ...ids ] ) {
         if ( ! isHard( m ) ) continue;
         for ( const n of yield* self._nearSteps( m ) ) {
@@ -777,14 +785,14 @@ export class SpreadWorld {
     };
     // how far a rigid piece has to come towards the eye, where it goes, to stand in no bone that stays
     // ( [ the lift, it still stands in one ] )
-    const liftHard = R.frontLiftHard, liftStep = R.frontLiftStep;
+    const liftHard = R.frontLiftHard, liftStep = R.frontLiftStep, farStep = Math.max( 1, Math.round( 2 * liftStep / c ) );
     const liftOff = function* ( ids, dir, t ) {
       const flat = vecOf( dir, t ), pairs = [];
       for ( const m of ids ) {
         if ( ! isHard( m ) ) continue;
         const P = self.parts.get( m ), oa = plus3( O( m ), flat );
         for ( const b of hardAll ) {
-          if ( ids.has( b ) || mine.has( b ) ) continue;
+          if ( ids.has( b ) ) continue;
           const B = self.parts.get( b ), ob = O( b ); let apart = false;
           for ( let x = 0; x < 3 && ! apart; x ++ ) { const up = e[ x ] * liftHard; apart = P.min[ x ] + oa[ x ] + Math.min( 0, up ) > B.max[ x ] + ob[ x ] + 0.002 || B.min[ x ] + ob[ x ] > P.max[ x ] + oa[ x ] + Math.max( 0, up ) + 0.002; }
           if ( ! apart ) pairs.push( [ m, b ] );
@@ -807,6 +815,16 @@ export class SpreadWorld {
         const l = yield* liftOff( ids, dir, t2 ), h2 = Math.max( h0, l[ 0 ] ); over = l[ 1 ];
         if ( t2 === t && h2 === h ) break;
         t = t2; h = h2;
+      }
+      // (still in a bone that stays, however far it comes forward: it goes on along its way to where it is in none,
+      // frontPerBad farther at most: a bone does not stop inside another)
+      if ( over ) for ( let s = t + farStep, most = Math.min( smax, t + Math.round( R.frontPerBad / c ) ); s <= most; s += farStep ) {
+        const l = yield* liftOff( ids, dir, s );
+        if ( l[ 1 ] ) continue;
+        const h2 = Math.max( h0, l[ 0 ] );
+        if ( ( yield* clearAt( [ ...ids ], dir, s, h2 ) ) !== s ) continue;
+        t = s; h = h2; over = false;
+        break;
       }
       return { ids: [ ...ids ], dir, t, h, v: vecOf( dir, t, h ), over, cost: t * c * pf( dir ) + R.frontPerLift * h + R.frontPerPart * ( ids.size - ids0.length ) + ( over ? R.frontPerBad : 0 ) };
     };
@@ -838,14 +856,14 @@ export class SpreadWorld {
     const fixed = new Set();
     if ( hardPieces.length ) for ( let round = 0; round < 6; round ++ ) {
       const cands = new Set(); let any = false;
-      for ( const k of [ ...pieceOf.keys() ] ) for ( const n of yield* this._nearSteps( k ) ) if ( isSoft( n ) && ! pieceOf.has( n ) && ! mine.has( n ) && ! fixed.has( n ) ) cands.add( idsOf( n ) );
+      for ( const k of [ ...pieceOf.keys() ] ) for ( const n of yield* this._nearSteps( k ) ) if ( isSoft( n ) && here( n ) && ! pieceOf.has( n ) && ! mine.has( n ) && ! fixed.has( n ) ) cands.add( idsOf( n ) );
       for ( const ids of cands ) {
         if ( ids.some( ( k ) => pieceOf.has( k ) || mine.has( k ) || isHard( k ) ) ) continue;
         if ( due() ) { yield; mark = now(); }
         const by = new Map(); let stay = 0, bones = 0;
         for ( const k of ids ) yield* this._nearSteps( k );
         for ( const k of ids ) for ( const [ n, x ] of this.con( k ) ) {
-          if ( ids.includes( n ) ) continue;
+          if ( ids.includes( n ) || ! here( n ) ) continue;
           if ( round === 0 && isSoft( n ) ) continue; // (first the bones decide)
           if ( isHard( n ) ) bones += x;
           const P = pieceOf.get( n );
@@ -873,7 +891,7 @@ export class SpreadWorld {
       for ( const k of ids ) { const Q = proj( k ), [ di, dj, dd ] = cellsOf( k ); if ( ! Q ) continue; for ( let x = 0; x < Q.n; x ++ ) { const i = Q.I[ x ] + di + a, j = Q.J[ x ] + dj + b, q = K( i, j ), f = Q.hi[ x ] + dd, v = front.get( q ); if ( v === undefined || f > v ) front.set( q, f ); if ( i < i0 ) i0 = i; if ( i > i1 ) i1 = i; if ( j < j0 ) j0 = j; if ( j > j1 ) j1 = j; if ( Q.lo[ x ] + dd < dBack ) dBack = Q.lo[ x ] + dd; } }
       const over = []; // the cells of what stays that lie under it: [ its own front, the other's back, the other's front ]
       for ( const k of self.parts.keys() ) {
-        if ( flying.has( k ) || k === sel ) continue;
+        if ( flying.has( k ) || k === sel || ! here( k ) ) continue;
         const bx = boxOf( k ), [ di, dj, dd ] = cellsOf( k );
         if ( bx.i1 + di < i0 || bx.i0 + di > i1 || bx.j1 + dj < j0 || bx.j0 + dj > j1 || bx.d1 + dd < dBack ) continue;
         if ( due() ) { yield; mark = now(); }
@@ -928,7 +946,7 @@ export class SpreadWorld {
     // what is left in front of the selected part (a share of what it shows): the little things that each hide too little to go
     const hid = new Set();
     for ( const k of this.parts.keys() ) {
-      if ( mine.has( k ) ) continue;
+      if ( mine.has( k ) || ! here( k ) ) continue;
       const [ di, dj, dd ] = cellsOf( k ), b = boxOf( k );
       if ( b.i1 + di < si0 - 1 || b.i0 + di > si1 + 1 || b.j1 + dj < sj0 - 1 || b.j0 + dj > sj1 + 1 || b.d1 + dd < sBack ) continue;
       if ( due() ) { yield; mark = now(); }

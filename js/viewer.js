@@ -1398,8 +1398,9 @@ export class Viewer {
   }
 
   applyVisibility() {
-    let shown = 0;
+    let shown = 0, sig = 0, at = 0;
     for ( const p of this.parts.values() ) {
+      at ++;
       if ( ! p.mesh ) continue;
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
       const asked = !! this._asked?.has( p.def.id ); // (setAsked)
@@ -1421,7 +1422,10 @@ export class Viewer {
         p.mesh.renderOrder = away ? 2 : 0;
       }
       if ( show && ! away && ! p.aux ) shown ++;
+      if ( show && ! away ) sig = ( Math.imul( sig, 31 ) + at ) | 0;
     }
+    // (which parts are drawn changed: a spread of several layers is planned for those, see _world)
+    if ( sig !== this._shownSig ) { this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; }
     // every part back: nothing is kept any more
     if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
     this._shownCount = shown;
@@ -2369,6 +2373,7 @@ export class Viewer {
       data.homes = data.homes.map( ( h ) => ( { ...h, parts: h.members.flatMap( ( m ) => partsOf.get( m ) || [] ), rules: rules( h.rules ), side: this.ghostModel ? h.side : null } ) );
     }
     const W = new SpreadWorld( parts, data, ( id ) => this._solidOf( id ), up );
+    if ( layered ) { W.shown = ( id ) => { const p = this.parts.get( id ); return !! p && !! p.mesh && p.mesh.visible && ! p.away; }; W.shownKey = () => this._shownSeq || 0; }
     this._spreadWorlds.set( key, W );
     return ( this._spreadWorld = W );
   }
