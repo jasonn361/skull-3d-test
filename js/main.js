@@ -342,7 +342,8 @@ async function start() {
     // (selftime=0 in the address: no timing; selftime=1: also in a browser that draws in software, for the tests)
     stageTimer = new StageTimer( viewer, { id: section.id, version: VERSION, store: storageOf( 'localStorage' ),
       off: SELFTEST || params.get( 'selftime' ) === '0', force: params.get( 'selftime' ) === '1',
-      busy: () => notePageOpen || speedRunning, onDone: () => refreshSpeedFacts() } );
+      // (busy: a note page or the new layout's Study page covers the model, or the developer's speed test runs)
+      busy: () => notePageOpen || speedRunning || document.documentElement.dataset.page === 'home', onDone: () => refreshSpeedFacts() } );
     if ( section.ghost && state.ghostSide === 'right' ) viewer.setGhostSide( state.ghostSide );
     // a layer's model file that could not be had (the viewer drew the rest): the same note
     viewer.on( 'skipped', ( ids ) => noteSkipped( ids ) );

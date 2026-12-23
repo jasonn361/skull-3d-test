@@ -16,6 +16,7 @@
 // Nothing is saved: stop() puts every point, matrix, colour and hidden part back as it was.
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
+import { ownShares, ownTurns } from './follow_shares.js';
 
 const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); };
 // a bone (or a cartilage) a muscle can lie on: the skull's parts carry their own classes (cranial, facial, hyoid), teeth never count
@@ -229,6 +230,11 @@ export class MuscleMotion {
   _plan( t ) {
     const plan = new Map();
     const get = ( id ) => plan.get( id ) || plan.set( id, { M: null, bends: [], k: 0 } ).get( id );
+    // (a bone's turn by the motions alone, for the ligaments that bring their own shares: a bone outside the view has no plan)
+    const turns = new Map(), turn = ( bone ) => {
+      if ( ! turns.has( bone ) ) { let T = null; for ( const m of this.motions ) if ( this.moving( m ).includes( bone ) ) { const M = this._turn( m, t ); T = T ? M.multiply( T ) : M; } turns.set( bone, T ); }
+      return turns.get( bone );
+    };
     for ( const m of this.motions ) {
       const j = this.data.joints[ m.joint ];
       const M = this._turn( m, t );
@@ -246,6 +252,8 @@ export class MuscleMotion {
       for ( const [ id, part ] of this.parts ) {
         if ( this.drape?.has( id ) ) continue;   // (its shape comes ready made, below)
         if ( carried( part ) ) {
+          const own = ownShares( part );   // (a ligament that brings its own shares goes by its own bones: js/follow_shares.js)
+          if ( own ) { if ( own.bones.some( ( b ) => moving.includes( b ) ) ) get( id ).bends.push( { j, M, band: 0 } ); continue; }
           if ( ! part.mesh || ! nearMoving( part ) ) continue;
           if ( this._skinBones( part ).some( ( b ) => moving.includes( b.id ) ) ) get( id ).bends.push( { j, M, band: j.band || 0.02 } );
           continue;
@@ -279,6 +287,8 @@ export class MuscleMotion {
     // of one joint plane after another (which tore a broad sheet such as the trapezius)
     for ( const [ id, e ] of plan ) {
       if ( ! e.bends.length ) continue;
+      const own = ownShares( this.parts.get( id ) );
+      if ( own ) { Object.assign( e, ownTurns( own, turn ) ); if ( ! e.own ) e.bends = []; continue; }
       const part = this.parts.get( id ), bones = part && this._carriers( part );
       if ( ! bones?.length ) continue;
       e.skin = { bones, M: new Map() };
@@ -1247,6 +1257,7 @@ export class MuscleMotion {
     s.bent = true;
     const f = e.skin && ! e.drape && this._flat( part, e.skin, s.pos );
     if ( e.drape ) e.drape.mesh( id, s.pos, s.nrm, pos.array, nrm?.array );
+    else if ( e.own ) e.own.move( s.pos, s.nrm, pos.array, nrm?.array );
     else for ( let i = 0; i < pos.count; i ++ ) {
       vx.i = i;
       R0.fromArray( s.pos, i * 3 );
@@ -1332,6 +1343,7 @@ export class MuscleMotion {
         if ( ! rest.saved.has( key ) ) rest.saved.set( key, [ A.array.slice( start * 3, ( start + n ) * 3 ), B.array.slice( start * 3, ( start + n ) * 3 ) ] );
         const [ a0, b0 ] = rest.saved.get( key );
         for ( const [ src, dst ] of [ [ a0, A ], [ b0, B ] ] ) {
+          if ( e.own ) { e.own.lines( this.saved.get( id ).pos, src, dst.array, start * 3 ); dst.addUpdateRange( start * 3, n * 3 ); dst.needsUpdate = true; continue; }
           // (perf: the end points' weights cached by index, as a mesh's points; src is this run's own resting copy)
           const vx = this._vx = { g: src, n, i: 0, part: null, ix: null };
           vx.ix = this._ix( part, vx ); vx.part = part;
