@@ -8,5 +8,5 @@ BONES = ['models/upper_limb/upper_limb_{level}.glb']
 BUDGET = {'full': 90000, 'medium': 40000, 'low': 14000}
 MIN = {'full': 200, 'medium': 120, 'low': 60}
 SOURCE = ('Z-Anatomy Startup.blend, collection "7: Nervous system & Sense organs" (CC BY-SA 4.0): nerve centre lines; '
-          'tubes rebuilt with measured thickness; cords, median roots and the starts of the musculocutaneous, axillary and '
-          'medial pectoral nerves drawn from sources (tools/nerves/arm_build.py)')
+          'tubes rebuilt with measured thickness, on their textbook course; cords and median roots drawn from sources '
+          '(tools/nerves/routes_arm.py)')

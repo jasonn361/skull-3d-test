@@ -18,6 +18,14 @@ FILES = {
                    'near_bones': [('models/vertebral_column/vertebral_column_full.glb', 'vertebra_l', 'sacrum', 'coccyx')],
                    'near_muscles': ['models/thorax_muscles/muscles_full.glb', 'models/pelvic_muscles/muscles_full.glb'],
                    'landmarks': 'models/lower_limb/landmarks.json'},
+    'upper_limb': {'bones': ['models/upper_limb/upper_limb_full.glb'],
+                   'soft': ['models/upper_limb_muscles/muscles_full.glb', 'models/upper_limb_ligaments/ligaments_full.glb'],
+                   'nerves': ['models/upper_limb_nerves/nerves_full.glb'],
+                   # the plexus and the axillary vessels begin beside the neck and run over the chest wall
+                   'near_bones': [('models/thorax/thorax_full.glb', *[f'rib_{n}_r' for n in range(1, 13)]),
+                                  ('models/vertebral_column/vertebral_column_full.glb', 'vertebra_c', 'vertebra_t1', 'vertebra_t2')],
+                   'near_muscles': ['models/back_muscles/muscles_full.glb', 'models/neck_muscles/muscles_full.glb', 'models/thorax_muscles/muscles_full.glb'],
+                   'landmarks': 'models/upper_limb/landmarks.json'},
     # (the wall of the chest and of the belly; its muscles' own ends at the spine, the shoulder and the pelvis lie over it)
     'thorax': {'bones': ['models/thorax/thorax_full.glb'],
                'soft': ['models/thorax_muscles/muscles_full.glb', 'models/thorax_ligaments/ligaments_full.glb'],
