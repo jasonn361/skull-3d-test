@@ -12,8 +12,9 @@ its kind, bones, centre, axes and movements. `js/muscle_motion.js` plays it; `js
   only those in the view move), `motions` (ids). A joint that glides only a little or is fixed has no `motions`.
 - `motions[id]`: `joint`, `axis`, `from` -> `to` in degrees (rest length -> fully shortened; what is PLAYED, not the
   range), `kind`, `name` vi/en, `opposite`, `frame`, and where needed `pivot` (its own), `slide` (a shift; from/to
-  are shares of it), `with` (a held position listed first), `range` (`values` by source; `agreed` only where two
-  sources agree: only that may be shown as a number).
+  are shares of it), `with` (what always goes along with it: a held position, or a movement of kind `follow`, which has no
+  button of its own: the kneecap gliding on the femur as the knee bends, `kneecap.py`), `range` (`values` by source;
+  `agreed` only where two sources agree: only that may be shown as a number).
 - `sets[id]`: `motions` played together (a whole part of the spine, all the toes), with a name and, for the spine's
   parts, the range.
 
@@ -35,4 +36,7 @@ another file: read them from here. Missing a movement? Add it in `build.py` (one
 
 - A movement's sign is tested when built: a point past the joint must go the way the name says.
 - The spine: a segment plays its share (White and Panjabi's segment values) of its part's sourced range.
+- Bones that meet in a joint neither drift apart nor run into each other while it moves: the kneecap (`kneecap.py`, last
+  line `KNEECAP: PASS`), the head of the radius (its axis goes through the middle of the head's round rim).
+- After a change here the muscle layers' copies are brought up to date by `tools/motions/patella.py`, then `groups.py`.
 - Check: `node tests/ipad/run.mjs --site . --only joints`.

@@ -20,7 +20,7 @@
    "file": "models/larynx_ligaments/ligaments_low.glb",
    "triangles": 1720,
    "vertices": 896,
-   "bytes": 89136,
+   "bytes": 103176,
    "bbox": {
     "min": [
      -0.021822,
@@ -38,7 +38,7 @@
    "file": "models/larynx_ligaments/ligaments_medium.glb",
    "triangles": 3428,
    "vertices": 1750,
-   "bytes": 150716,
+   "bytes": 171608,
    "bbox": {
     "min": [
      -0.021822,
@@ -56,7 +56,7 @@
    "file": "models/larynx_ligaments/ligaments_full.glb",
    "triangles": 6140,
    "vertices": 3106,
-   "bytes": 248476,
+   "bytes": 280224,
    "bbox": {
     "min": [
      -0.021822,

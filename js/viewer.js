@@ -8,6 +8,7 @@ import { SpreadWorld, buildSolid, solidFromRuns } from './spread.js';
 import { SKULL, POLE, packedName } from './sections.js';
 import { openSide } from './side.js'; // the side a picked part is looked at from
 import { fetchRetry } from './net.js';
+import { takeShares, mirrorShares } from './follow_shares.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
 import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
@@ -3705,6 +3706,7 @@ function mirrorGeometry( g ) {
   const ix = g.index ? g.index.array.slice() : Uint32Array.from( { length: g.getAttribute( 'position' ).count }, ( _, i ) => i );
   for ( let i = 0; i < ix.length; i += 3 ) { const t = ix[ i + 1 ]; ix[ i + 1 ] = ix[ i + 2 ]; ix[ i + 2 ] = t; }
   o.setIndex( new THREE.BufferAttribute( ix, 1 ) );
+  if ( g.userData.follow ) o.userData.follow = mirrorShares( g.userData.follow );
   o.computeBoundingBox(); o.computeBoundingSphere();
   return o;
 }
@@ -3713,6 +3715,7 @@ function mirrorGeometry( g ) {
 // attributes, lower-cased); they are renamed (no copy) to plain shader names. COLOR_0
 // ('color', grey AO) stays for the fallback toon material. Nothing is computed per vertex.
 function prepGeometry( g ) {
+  takeShares( g );
   for ( const [ from, to ] of [ [ '_snormal', 'snormal' ], [ '_aux', 'aux' ] ] ) {
     const a = g.getAttribute( from );
     if ( a ) { g.setAttribute( to, a ); g.deleteAttribute( from ); }

@@ -40,7 +40,9 @@ def bone_regions():
 
 
 def lower_first(s):
-    return s[0].lower() + s[1:] if s else s
+    """A name as it stands inside a sentence. A vertebra's code keeps its capital: "the C3 vertebra"
+    (2026-12-22: 232 names said "c3 vertebra")."""
+    return s if re.match(r'[A-Z]\d', s) else s[:1].lower() + s[1:]
 
 
 _NAMES = {}
