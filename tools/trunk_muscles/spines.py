@@ -9,8 +9,8 @@ In the atlas the borders of four of them on the middle line sit one vertebra off
 
 Method (the unrolled back, the floor and the taut sheet are those of sps_ribs.py): the border goes along the middle line to its
 new heights (BORDER) and the other end stays where it is. The fibres of the first three run straight from border to border, so
-every place goes with its fibre, the less the farther out it lies (ACROSS); the latissimus' upper border sags a little on its way
-over the shoulder blade, so a smooth map (thin plate spline) carries what lies between its border and OUT.
+every place goes with its fibre, the less the farther out it lies (ACROSS); the latissimus' upper border runs level over the lower
+corner of the shoulder blade, so a smooth map (thin plate spline) carries what lies between the spine, OUT and its lower border.
 Every point keeps its distance from what lies under the sheet, smoothed to the scale of the sheet; where the deep face would sink
 into that, both faces go out together, and where the muscles over the sheet leave less room than it is thick, it is as thin as
 the room. The left side goes as the right one, mirrored. The latissimus is written by flank.py, which calls carried() for it.
@@ -42,7 +42,7 @@ BORDER = {'rhomboid_minor': {1434: 1421, 1461: 1452}, 'rhomboid_major': {1348: 1
 ON = {'rhomboid_minor': ('c7', 't1'), 'rhomboid_major': ('t2', 't5'), 'serratus_posterior_inferior': ('t11', 'l2'), 'latissimus_dorsi': ('t6', None)}      # the first and the last vertebra
 # the other end: its lower and its upper corner in the unrolled back (mm along the back from the middle line, height)
 ACROSS = {'rhomboid_minor': ((41, 1360), (36, 1387)), 'rhomboid_major': ((49, 1259), (35.5, 1361)), 'serratus_posterior_inferior': ((61, 1084), (73, 1197))}
-OUT = 66.0                              # mm along the back: from here on the latissimus stays
+OUT = 104.0                             # mm along the back: from here on the latissimus stays (nearer, and its upper border dips beside the spine)
 DEEP = ['iliocostalis', 'longissimus', 'spinalis', 'semispinalis', 'multifidus', 'rotatores', 'splenius_cervicis', 'splenius_capitis', 'intertransversarii', 'interspinales']
 UNDER = {'rhomboid_minor': ['serratus_posterior_superior'], 'rhomboid_major': ['serratus_posterior_superior'], 'serratus_posterior_inferior': [], 'latissimus_dorsi': ['rhomboid_major', 'serratus_posterior_inferior']}
 OVER = {'rhomboid_minor': ['trapezius'], 'rhomboid_major': ['trapezius'], 'serratus_posterior_inferior': ['latissimus_dorsi'], 'latissimus_dorsi': ['trapezius']}
@@ -94,7 +94,10 @@ def shift(name, h):
 def way(name, c):
     """the map in the unrolled back: places (mm along the back, height) to places"""
     if name not in ACROSS:
-        edge, end = np.where(c[:, 0] < 4)[0], np.where(c[:, 0] > OUT)[0]; k, o = (i[::max(1, len(i) // 90)] for i in (edge, end)); new = c[k, :2].copy(); new[:, 1] = shift(name, new[:, 1])
+        # (its lower border lies on the part of the muscle from the ribs and the hip bone, over its whole length: that stays too)
+        b = (c[:, 0].clip(0) // 4).astype(int); low = np.full(b.max() + 1, np.inf); np.minimum.at(low, b, c[:, 1])
+        edge, end = np.where(c[:, 0] < 4)[0], np.where((c[:, 0] > OUT) | (c[:, 0] > 12) & (c[:, 1] < low[b] + 4))[0]; k, o = (i[::max(1, len(i) // n)] for i, n in ((edge, 90), (end, 180)))
+        new = c[k, :2].copy(); new[:, 1] = shift(name, new[:, 1])
         return RBFInterpolator(np.r_[c[k, :2], c[o, :2]], np.r_[new, c[o, :2]], kernel='thin_plate_spline', smoothing=2.0)
     lo, hi = min(BORDER[name]), max(BORDER[name]); e0, e1 = np.array(ACROSS[name], float); t, s = np.meshgrid(np.linspace(-0.2, 1.4, 81), np.linspace(-0.6, 1.6, 111))      # (the share of the way along a fibre, which fibre)
     b = lo + s * (hi - lo); e = e0 + s[..., None] * (e1 - e0); at = np.stack([t * e[..., 0], (1 - t) * b + t * e[..., 1]], -1).reshape(-1, 2)
