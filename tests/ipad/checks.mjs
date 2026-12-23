@@ -4364,6 +4364,69 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-23) a layer or a region that is not loaded yet: its files come while the model stays in use, then the page
+    // changes under the old picture (js/next_view.js, index.html cover.leave)
+    id: 'seamless', title: 'Turning on a layer leaves the model in use while it loads, and the view goes on from the same picture', orientations: [ 'portrait' ],
+    async run( t ) {
+      const slow = { ms: 0, fail: false, asked: [] };
+      const setup = ( page ) => page.context().route( /\/models\/[^?]*(muscles|ligaments)[^?]*\.glb/, async ( route ) => {
+        slow.asked.push( route.request().url().split( '/' ).pop() );
+        if ( slow.fail ) { await route.abort( 'failed' ).catch( () => {} ); return; }
+        if ( slow.ms ) await new Promise( ( r ) => setTimeout( r, slow.ms ) );
+        await route.continue().catch( () => {} );
+      } );
+      const { page: p } = await t.open( '?section=lower_limb&lang=vi&level=medium', setup );
+      const pages = []; // every page's own start, and whether it was covered or held the old picture
+      await p.addInitScript( () => { addEventListener( 'pagereveal', ( e ) => { window.__held = !! e.viewTransition; } ); } );
+      const calm = () => p.waitForFunction( () => { const v = window.skullApp?.viewer, still = v?.firstFrameAt && v.level && ! v.moving && ! v.tween && ! v._planJob && ! v._ap.anim && ! v.apartPending; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 120000, polling: 200 } );
+      const chip = ( id ) => p.evaluate( ( id ) => { const c = document.querySelector( `.layer-bar-chip[data-layer="${ id }"]` ); return c && { on: c.getAttribute( 'aria-pressed' ) === 'true', coming: c.classList.contains( 'coming' ), share: c.style.getPropertyValue( '--come' ), w: Math.round( c.getBoundingClientRect().width * 10 ) / 10 }; }, id );
+      const press = ( id ) => p.tap( `.layer-bar-chip[data-layer="${ id }"]` );
+      const state = () => p.evaluate( () => { const v = window.skullApp.viewer; return { sec: window.skullApp.section.id, born: Math.round( performance.timeOrigin ), sel: v.selected, cam: v.camera.position.toArray(), at: v.controls.target.toArray(), parts: v.parts.size,
+        covered: ! document.getElementById( 'loading' ).hidden || !! window.__skull.cover.element(), held: window.__held === true,
+        left: [ ...document.querySelectorAll( '#view-still, #hold-css, #hold-line' ) ].map( ( e ) => e.id ).join(), open: [ ...( window.skullApp.tree?.ui?.userOpen || [] ) ].sort().join() }; } );
+      const far = ( a, b ) => Math.hypot( ...a.map( ( x, i ) => x - b[ i ] ) ) * 1000;
+      await calm(); await L.dismissHints( p );
+      const pt = await L.bonePoint( p ); await p.touchscreen.tap( pt.x, pt.y ); await p.waitForTimeout( 800 );
+      await L.slowDrag( p, [ 300, 420 ], [ 420, 440 ] ); await calm(); await p.waitForTimeout( 2500 ); await calm();
+      const a = await state(), w0 = ( await chip( 'muscle' ) ).w;
+      // 1. on its way: nothing covers the model, the button fills and keeps its size, the model turns and a tap picks
+      slow.ms = 6000;
+      await press( 'muscle' ); await p.waitForTimeout( 900 );
+      const c1 = await chip( 'muscle' ), b = await state();
+      t.ok( c1.coming && b.born === a.born && ! b.covered, 'while the muscles load the model stays there, nothing covers it, and their button shows that they are on the way', JSON.stringify( [ c1, b.born === a.born, b.covered ] ) );
+      t.ok( Math.abs( c1.w - w0 ) < 0.6, 'the button keeps its size', c1.w + ' / ' + w0 );
+      await t.shot( 'seamless-on-its-way', p );
+      await L.slowDrag( p, [ 420, 420 ], [ 330, 430 ] ); await p.waitForTimeout( 300 );
+      const c = await state(); t.ok( c.born === a.born && far( c.cam, b.cam ) > 5, 'the model turns meanwhile', far( c.cam, b.cam ).toFixed( 1 ) + ' mm' );
+      // 2. pressed again: not wanted any more
+      await press( 'muscle' ); await p.waitForTimeout( 400 );
+      const c2 = await chip( 'muscle' ); t.ok( ! c2.coming && ! c2.on, 'pressed again the muscles are no longer awaited', JSON.stringify( c2 ) );
+      slow.ms = 0; await p.waitForTimeout( 2500 );
+      t.ok( ( await state() ).born === a.born, 'and the page does not change' );
+      // 3. a file that cannot be had: a word, and the model is still there
+      slow.fail = true; await press( 'muscle' );
+      await p.waitForFunction( () => { const n = document.getElementById( 'notice' ); return n && ! n.hidden && n.innerText.trim(); }, null, { timeout: 60000 } ).catch( () => {} );
+      const n = await p.evaluate( () => { const e = document.getElementById( 'notice' ); return { text: e.hidden ? '' : e.innerText.replace( /\s+/g, ' ' ).trim(), button: !! e.querySelector( 'button' ) }; } ), c3 = await chip( 'muscle' ), d = await state();
+      t.ok( n.text && n.button && ! c3.coming && d.born === a.born && ! d.covered, 'a file that does not come: the app says so and offers to try again, the model stays in use', JSON.stringify( [ n, c3 ] ) );
+      await t.shot( 'seamless-no-file', p );
+      // 4. two layers, one after the other: one change of the page, the same picture, both there
+      slow.fail = false; slow.ms = 1500; await calm();
+      const before = await state();
+      await press( 'muscle' ); await p.waitForTimeout( 500 ); await press( 'ligament' ); await p.waitForTimeout( 300 );
+      const both = [ await chip( 'muscle' ), await chip( 'ligament' ) ]; t.ok( both.every( ( x ) => x.coming ), 'a second layer pressed meanwhile is on its way too', JSON.stringify( both ) );
+      await p.waitForFunction( ( born ) => Math.round( performance.timeOrigin ) !== born && window.skullApp?.viewer?.firstFrameAt, before.born, { timeout: 120000, polling: 100 } );
+      const early = await p.evaluate( () => ( { held: window.__held === true, cover: !! document.querySelector( '#section-cover, .section-cover' ) } ) );
+      await calm(); await p.waitForTimeout( 600 );
+      const after = await state(), on = [ await chip( 'muscle' ), await chip( 'ligament' ) ];
+      t.ok( on.every( ( x ) => x.on && ! x.coming ) && /muscle/.test( after.sec ) && /ligament/.test( after.sec ), 'both layers are there', after.sec );
+      t.ok( early.held && ! early.cover, 'the old picture stood there until the new page had drawn its own', JSON.stringify( early ) );
+      t.ok( after.sel === before.sel && far( after.cam, before.cam ) < 1 && far( after.at, before.at ) < 1, 'the same part picked, the camera where it was', `${ before.sel } / ${ after.sel }, ${ far( after.cam, before.cam ).toFixed( 2 ) } mm, ${ far( after.at, before.at ).toFixed( 2 ) } mm` );
+      t.ok( after.open === before.open, 'the list has the same groups open', after.open + ' / ' + before.open );
+      t.ok( ! after.covered && ! after.left, 'nothing of the change is left over', JSON.stringify( [ after.covered, after.left ] ) );
+      await t.shot( 'seamless-both-layers', p );
+    },
+  },
+  {
     // (person 2026-12-19, again 2026-12-22 on 9.24.0: "when loading new regions the view resets and the selected part
     // get unselected please fix"; "whatever model state is (hide, only this, put back/spread, show all) should be
     // remembered when add more regions removing regions adding layers") Adding or removing a region in the picker, or

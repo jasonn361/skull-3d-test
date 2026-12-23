@@ -693,7 +693,8 @@ async function checkAttachmentAndLevels( app, feature, test, evidence ) {
     const position = now.mesh.geometry.getAttribute( 'position' ).array, start = now.starts.get( id );
     const fromOverlay = sampleIndices.flatMap( ( i ) => Array.from( position.subarray( ( start + i * 3 ) * 3, ( start + i * 3 ) * 3 + 9 ) ) );
     // packed models (brief 07) keep the order but round each value by up to 0.0000077: a wrong face order differs by millimetres
-    const tol = viewer.section.packed && ! viewer.meshoptOff ? 2e-5 : 1e-7;
+    // (a view of several regions and layers: each of its files is packed or not by itself, js/viewer.js _downloadAll)
+    const tol = ( viewer.section.packed || viewer.section.members?.some( ( m ) => m.packed ) ) && ! viewer.meshoptOff ? 2e-5 : 1e-7;
     const exact = fromOverlay.length === fromFile.length && fromOverlay.every( ( value, i ) => Math.abs( value - fromFile[ i ] ) < tol );
     levels[ level ].preservedFaceOrder = exact && m.geometry.boundsTree?.indirect === true;
     test( 'regions: painted triangles agree with the GLB face order after building the BVH at ' + level, levels[ level ].preservedFaceOrder );

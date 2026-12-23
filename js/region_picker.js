@@ -367,11 +367,24 @@ export class LayerBar {
       const id = c.dataset.layer, on = this.loaded( id ) && ! this.isOff( id );
       c.classList.toggle( 'on', on );
       c.setAttribute( 'aria-pressed', String( on ) );
+      this.mark( c );
       const n = this.layerName( id ), short = this.short?.( id ) || n;
       if ( n ) { c.querySelector( '.name' ).textContent = short; nameLayer( c, n, short ); }
       markLayer( c, this.colour?.( id ) );
     }
     this.onSync?.();
+  }
+  // layers whose files are on their way (js/next_view.js): their buttons fill up. ids: null, nothing is on its way
+  come( ids, share = 0 ) {
+    this.way = ids?.length ? { ids, share } : null;
+    for ( const c of this.box.querySelectorAll( '.layer-bar-chip' ) ) this.mark( c );
+  }
+  mark( c ) {
+    const on = !! this.way?.ids.includes( c.dataset.layer );
+    if ( ! on && ! c.classList.contains( 'coming' ) ) return;
+    c.classList.toggle( 'coming', on );
+    if ( on ) { c.style.setProperty( '--come', Math.round( this.way.share * 100 ) + '%' ); c.setAttribute( 'aria-busy', 'true' ); }
+    else { c.style.removeProperty( '--come' ); c.removeAttribute( 'aria-busy' ); }
   }
 }
 

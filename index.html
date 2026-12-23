@@ -31,6 +31,7 @@
     "./js/ahead.js": "./js/ahead.js?v=11.5.1",
     "./js/together.js": "./js/together.js?v=11.5.1",
     "./js/lighter.js": "./js/lighter.js?v=11.5.1",
+    "./js/next_view.js": "./js/next_view.js?v=11.5.1",
     "./js/apart_cases.js": "./js/apart_cases.js?v=11.5.1",
     "./js/card.js": "./js/card.js?v=11.5.1",
     "./js/cases_language.js": "./js/cases_language.js?v=11.5.1",
@@ -214,14 +215,52 @@
   // switchSection) and this script paints it again at once, before any module runs, until the first
   // frame (main.js, endCover). The app's own background (both themes) and the section's name, so the
   // two pages read as one fade. No fade with prefers-reduced-motion (main.js passes fade false).
+  // (2026-12-23, person 2026-12-22: "dynamic loading thats seamless") Where the browser can keep the old page's last
+  // picture on the screen while the new page opens (a view transition from page to page: Safari 18.2, Chrome 126), that
+  // picture stands in for the cover when the view goes on (a layer or a region more or less: `leave` with hold). It
+  // stays until the first frame, as the cover does, and fades into the new page; a thin line at the top says that
+  // something is coming when it takes longer. hold=0 in the address: always the cover.
   (function () {
-    var el = null, timer = 0, KEY = 'skull.cover';
+    var el = null, timer = 0, KEY = 'skull.cover', held = null, line = null;
+    var canHold = 'PageRevealEvent' in W && 'CSSViewTransitionRule' in W && !!Element.prototype.animate && q.get('hold') !== '0';
+    // (the rule is there only for this one change of pages: any other one, back and forward too, is as it was)
+    var rule = function (on) {
+      var st = document.getElementById('hold-css');
+      if (!on) { if (st) st.parentNode.removeChild(st); return; }
+      if (st) return;
+      st = document.createElement('style');
+      st.id = 'hold-css';
+      st.textContent = '@view-transition{navigation:auto}@keyframes hold-view{from,to{opacity:1}}' +
+        '::view-transition-group(root){animation:none}' +
+        '::view-transition-old(root){animation:hold-view 30s linear both;mix-blend-mode:normal;z-index:1}' +
+        '::view-transition-new(root){animation:none;mix-blend-mode:normal}' +
+        '#hold-line{position:fixed;left:0;right:0;top:0;height:3px;overflow:hidden;z-index:2147483000;view-transition-name:hold-line;opacity:0;animation:hold-line-in 200ms ease-out 350ms both}' +
+        '#hold-line div{width:34%;height:100%;border-radius:2px;background:var(--accent,#0A64C2);animation:hold-line-run 900ms ease-in-out infinite alternate}' +
+        '@keyframes hold-line-in{to{opacity:1}}@keyframes hold-line-run{from{transform:translateX(0)}to{transform:translateX(195%)}}' +
+        '@media (prefers-reduced-motion:reduce){#hold-line div{width:100%;animation:none}}';
+      document.head.appendChild(st);
+    };
+    var letGo = function () { held = null; rule(false); if (line && line.parentNode) line.parentNode.removeChild(line); line = null; };
     var BG = {
       dark: 'radial-gradient(ellipse 60% 55% at 50% 48%, rgba(120,136,160,0.32), rgba(120,136,160,0) 70%), linear-gradient(180deg,#232A36 0%,#12151B 100%)',
       light: 'radial-gradient(ellipse 60% 55% at 50% 48%, rgba(150,165,188,0.26), rgba(150,165,188,0) 72%), linear-gradient(180deg,#F4F6F9 0%,#DDE3EA 100%)'
     };
     var cover = W.__skull.cover = {
-      element: function () { return el; },
+      element: function () { return el || held; },
+      // whether the old page's picture stands there, not the cover (main.js then waits until all is back in its place)
+      holds: function () { return !!held; },
+      // the old page goes: go() changes the page
+      leave: function (name, fade, hold, go) {
+        if (hold && canHold) {
+          cover.keeps = true;
+          rule(true);
+          try { sessionStorage.setItem(KEY, JSON.stringify({ name: name || '', at: Date.now(), hold: true })); } catch (e) {}
+          go();
+          return;
+        }
+        cover.show(name, fade, true);
+        setTimeout(go, fade ? 140 : 0);
+      },
       show: function (name, fade, leaving) {
         if (el) return;
         var light = document.documentElement.getAttribute('data-theme') === 'light';
@@ -253,6 +292,13 @@
       },
       hide: function (fade) {
         clearTimeout(timer);
+        if (held) {
+          var vt = held, end = function () { try { vt.skipTransition(); } catch (er) {} };
+          held = null;
+          if (fade) { try { document.documentElement.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'both', pseudoElement: '::view-transition-old(root)' }).finished.then(end, end); return; } catch (er) {} }
+          end();
+          return;
+        }
         var e = el;
         if (!e) return;
         el = null;
@@ -266,10 +312,27 @@
     try {
       var flag = JSON.parse(sessionStorage.getItem(KEY) || 'null');
       sessionStorage.removeItem(KEY);
-      if (flag && Date.now() - flag.at < 20000 && !q.get('selftest')) { cover.show(sectionName, false, false); W.__skull.coverAtBoot = true; }
+      if (flag && Date.now() - flag.at < 20000 && !q.get('selftest')) {
+        W.__skull.coverAtBoot = true;
+        if (!flag.hold || !canHold) cover.show(sectionName, false, false);
+        else {
+          rule(true);
+          line = document.createElement('div'); line.id = 'hold-line'; line.setAttribute('aria-hidden', 'true');
+          line.appendChild(document.createElement('div'));
+          document.documentElement.appendChild(line);
+          // just before the first paint: the browser hands over the old picture, or it has none (then the cover, in time)
+          W.addEventListener('pagereveal', function (e) {
+            if (!e.viewTransition) { letGo(); cover.show(sectionName, false, false); return; }
+            var vt = held = e.viewTransition;
+            timer = setTimeout(function () { cover.hide(false); }, 30000);
+            // (given up by the browser before the model was there, the window turned or left: the cover for the rest)
+            vt.finished.then(function () { var early = held === vt; letGo(); if (early) cover.show(sectionName, false, false); }, function () {});
+          }, { once: true });
+        }
+      }
     } catch (e) {}
     // back-forward cache: the old page comes back as it was left, with its cover over it
-    W.addEventListener('pageshow', function (e) { if (e.persisted) cover.hide(false); });
+    W.addEventListener('pageshow', function (e) { if (e.persisted) { rule(false); cover.hide(false); } });
   })();
 
   var TEXT = {

@@ -388,6 +388,22 @@ export class PartsTree {
     return m ? this._ids.has( id.slice( 0, -1 ) + ( m[ 1 ] === 'r' ? 'l' : 'r' ) ) : false;
   }
 
+  // where the list stands, for a page that goes on with a layer more (js/main.js carryView): the open groups, and the
+  // first row in sight with its height in the list
+  place() {
+    const box = this.root, top = box.getBoundingClientRect().top, out = { open: [ ...this.userOpen ], row: null };
+    if ( box.scrollTop < 1 ) return out;
+    for ( const [ id, x ] of [ ...this.groups, ...this.rows ] ) {
+      const e = x.row || x.el, r = e?.getBoundingClientRect?.();
+      if ( r?.height && r.bottom > top + 1 && ( ! out.row || r.top - top < out.row.y ) ) out.row = { id, y: r.top - top };
+    }
+    return out;
+  }
+  toPlace( { row } ) {
+    const x = row && ( this.groups.get( row.id ) || this.rows.get( row.id ) ), e = x && ( x.row || x.el ), box = this.root;
+    if ( e?.getClientRects().length ) box.scrollTop += e.getBoundingClientRect().top - box.getBoundingClientRect().top - row.y;
+  }
+
   // A feature may supply child rows of a part (its landmarks). The provider receives
   // { part, region } and returns child records { id, kind, names, visible(), aliases(), pick(), render( button ) }.
   setChildrenProvider( provider ) {
