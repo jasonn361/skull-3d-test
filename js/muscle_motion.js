@@ -17,6 +17,7 @@
 //               a retinaculum or an aponeurosis: each end stays on what it is fixed to (see _sheets below)
 //             { part id: { clear: bone id } }: a thin tendon that goes with the bones as a muscle does, kept off that one (see _above)
 //   lifts:    { motion id: [ { part, at, reach, by, from, to } ] }: where a sheet gives way to the muscle under it (see _giveWay)
+//   stand_ins: { bone id: [x, y, z, ... (mm)] }: points of bones that are not in every view of these muscles (see _standIns)
 //   onto:     { muscle part id: [sheets] }: a muscle that ends on a sheet, not on a bone, rides on that one's bones; on a
 //             tendon that is kept off a bone (clear) it also goes with the tendon where it lies on it (see _rideOn)
 // Nothing is saved: stop() puts every point, matrix, colour and hidden part back as it was.
@@ -364,7 +365,7 @@ export class MuscleMotion {
       if ( ! bones?.length ) continue;
       e.skin = { bones, M: new Map() };
       e.M = null; // (the bones' own turns carry it)
-      for ( const b of e.skin.bones ) e.skin.M.set( b.id, plan.get( b.id )?.M || null );
+      for ( const b of e.skin.bones ) e.skin.M.set( b.id, ( b.away ? turn( b.id ) : plan.get( b.id )?.M ) || null );
     }
     // (joint-surface cartilage, 2026-12-22) a part that lies on bones and says so (the model list's "on",
     // tools/cartilage) goes with them and with nothing else: on one bone, or on bones that all turn alike, it takes
@@ -421,8 +422,11 @@ export class MuscleMotion {
   // It is the resting sheet that is raised, before the bones take it along, so all the rest is done to it as ever
   _giveWay( plan, t ) {
     for ( const m of this.motions ) for ( const l of this.data.lifts[ m.id ] || [] ) {
-      const e = plan.get( l.part ), k = smooth( 0, 1, ( this._at( m, t ) - l.from ) / ( l.to - l.from ) );
-      if ( e && k > 0 && ! e.drape && ! e.sheet && ! e.own ) ( e.lifts ||= [] ).push( { l, k } );
+      const k = smooth( 0, 1, ( this._at( m, t ) - l.from ) / ( l.to - l.from ) );
+      if ( k <= 0 || ! this.parts.get( l.part )?.mesh ) continue;
+      let e = plan.get( l.part );
+      if ( ! e ) plan.set( l.part, e = { M: null, bends: [], k: 0 } );   // (it lies still otherwise: the platysma as the hyoid bone rises)
+      if ( ! e.drape && ! e.sheet && ! e.own ) ( e.lifts ||= [] ).push( { l, k } );
     }
   }
   // a resting point R0, added to P: raised
@@ -1541,6 +1545,12 @@ export class MuscleMotion {
       if ( m < R * R ) near.add( bid );
       if ( Math.sqrt( m ) < 0.004 ) out.add( bid );
     }
+    // (a stand-in's points lie 8 mm apart)
+    for ( const [ bid, tree ] of part.def.layer === 'muscle' ? this._standIns() : [] ) {
+      let m = 0.008 * 0.008;
+      if ( ! this._beside( id, bid ) ) for ( let i = 0; i < rest.length && m === 0.008 * 0.008; i += 3 ) m = tree.near( rest[ i ], rest[ i + 1 ], rest[ i + 2 ], m );
+      if ( m < 0.008 * 0.008 ) near.add( bid );
+    }
     for ( const s of this.data.onto?.[ id ] || [] ) { const q = this.parts.get( s ); if ( q ) for ( const x of this._touching( s, q ) ) { out.add( x ); near.add( x ); } }
     return ( part._touch = out );
   }
@@ -1675,7 +1685,18 @@ export class MuscleMotion {
       const tree = this._tree( q ), n = tree.count( lo, hi );
       if ( n ) out.push( { id, tree, lo, hi, whole: n === tree.n && n <= 4000, take: n > 4000 ? this._sample( tree, this._restOf( q ), lo, hi, n ) : null } );
     }
+    if ( part.def.layer === 'muscle' ) for ( const [ id, tree ] of this._standIns() ) {
+      if ( ! counts( id ) ) continue;
+      const n = tree.count( lo, hi );
+      if ( n ) out.push( { id, tree, lo, hi, whole: n === tree.n, take: null, away: true } );
+    }
     return out;
+  }
+  // (2026-12-23) bones that are no part of this view but hold muscles that are (data.stand_ins, tools/motions/stand_ins.py: the
+  // breastbone, the collarbones... under the skull's own neck muscles): some points of each stand for it. Without them the lower
+  // ends of the neck's straps had nothing to stay with and went along with the hyoid bone and the head
+  _standIns() {
+    return ( this._absent ||= Object.entries( this.data.stand_ins || {} ).filter( ( [ id ] ) => ! this.parts.has( id ) ).map( ( [ id, mm ] ) => [ id, new PointTree( Float32Array.from( mm, ( x ) => x / 1000 ) ) ] ) );
   }
   // (every so manieth of a bone's n points in a box, so that 4000 are left: a mark for each point, in the tree's order)
   _sample( tree, pos, lo, hi, n ) {
