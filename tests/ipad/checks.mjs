@@ -5,6 +5,7 @@ import { carriedCheck, movedCheck } from './layers_fn.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
 import { everyPlay, tendonsSeen } from './play_fn.mjs';
+import { rectusOpen } from './rectus_fn.mjs';
 import { blueEdge } from './edge_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import fs from 'node:fs';
@@ -2962,22 +2963,20 @@ export const CHECKS = [
         for ( const [ w, h ] of SIZES ) {
           await size( p, w, h );
           const chips = await reach( p, '#layer-bar button' ), views = await reach( p, '#views button' );
-          t.ok( chips.length >= 5 && chips.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every layer button can be tapped (' + chips.length + ')', bad( chips ) );
+          t.ok( chips.length >= 4 && chips.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every layer button can be tapped (' + chips.length + ')', bad( chips ) );
           t.ok( views.length >= 7 && views.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every view button can be tapped', bad( views ) );
           if ( w === 584 || w === 375 ) await t.shot( lang + '-' + w );
         }
       }
-      // and real taps: the muscles go off and come back, the sheath closes and opens
+      // and real taps: the muscles go off and come back
       for ( const [ w, h ] of [ [ 584, 776 ], [ 375, 812 ] ] ) {
         await size( p, w, h );
-        for ( const sel of [ '.layer-bar-chip[data-layer="muscle"]', '.layer-bar-cover' ] ) {
-          const pressed = () => p.locator( '#layer-bar ' + sel ).getAttribute( 'aria-pressed' );
-          const before = await pressed();
-          await p.tap( '#layer-bar ' + sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
-          const once = await pressed();
-          await p.tap( '#layer-bar ' + sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
-          t.ok( once !== before && await pressed() === before, w + ' x ' + h + ': a tap on ' + sel + ' switches it, a second one switches it back', before + ', then ' + once );
-        }
+        const sel = '#layer-bar .layer-bar-chip[data-layer="muscle"]', pressed = () => p.locator( sel ).getAttribute( 'aria-pressed' );
+        const before = await pressed();
+        await p.tap( sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
+        const once = await pressed();
+        await p.tap( sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
+        t.ok( once !== before && await pressed() === before, w + ' x ' + h + ': a tap on the muscles\' button switches them, a second one switches them back', before + ', then ' + once );
       }
       // See inside: Close in reach at every size, and it goes back to the model
       const { ctx, page } = await t.open( '?section=cut_tibia' );
@@ -3210,6 +3209,70 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-22) Picked from the list, the kneecap, the patellar ligament and the tibialis anterior were looked at from
+    // behind, through the leg; 71 of 158 parts of the leg showed less than a third of what shows from their best side
+    // (js/side.js). In a view of both halves of the body the usual side stays wherever it shows the part well enough, and
+    // in every view for a part that lies deep (the Play of the supinator opened from another side than it was made for).
+    id: 'pickside', title: 'A part picked from the list is looked at from a side it can be seen from', orientations: [ 'portrait' ],
+    async run( t ) {
+      const VIEWS = [
+        // (stays: what cannot be seen from any side, under the thigh's muscles and inside the knee, keeps the side it has had)
+        // (again: a part the camera stands on is framed again from the same side when the window is turned, whatever has been
+        // switched off since: without that the femur turned by 118 degrees)
+        { sec: 'mix-lower_limb--bone-muscle-ligament', picks: { patella_r: 'front', 'lig.patellar_r': 'front', 'muscle.tibialis_anterior_r': 'front', tibia_r: 'front', 'muscle.gluteus_maximus_r': 'back', metatarsal_1_r: '' }, stays: [ 'muscle.vastus_intermedius_r', 'muscle.popliteus_r', 'lig.anterior_cruciate_r' ], again: 'femur_r' },
+        { sec: 'mix-lower_limb--bone-muscle-ligament', left: true, picks: { patella_r: 'front', 'muscle.tibialis_anterior_r': 'front' } },
+        { sec: 'mix-upper_limb--bone-muscle-ligament', picks: { 'muscle.biceps_brachii_r': 'front', 'muscle.palmaris_longus_r': 'front', 'muscle.triceps_brachii_r': 'back', humerus_r: '' }, stays: [ 'muscle.supinator_r', 'lig.annular_radius_r' ] },
+        // (stays: what lies deep, inside the voice box and under the jaw muscles, keeps the side it lies on)
+        { sec: 'mix-skull--bone-muscle-ligament-nerve', picks: { 'muscle.masseter_r': '', 'nerve.facial_r': '', 'muscle.temporalis_l': '' }, stays: [ 'lig.vocal_r', 'larynx.arytenoid_cartilage_r', 'muscle.lateral_pterygoid_r' ] },
+        // (the ear bones lie inside the temporal bones: looked at from their own side, from close by)
+        { sec: 'skull', picks: {}, stays: [ 'temporal_bone_r', 'mandible', 'occipital_bone', 'zygomatic_bone_l', 'parietal_bone_r', 'malleus_r', 'incus_l', 'stapes_r' ] },
+      ];
+      await Promise.all( VIEWS.map( async ( { sec, left = false, picks, stays = [], again = null } ) => {
+        const { ctx, page: p } = await t.open( '?section=' + sec + '&level=low' );
+        await p.waitForFunction( ( ids ) => window.skullApp?.viewer?.level && ids.every( ( id ) => window.skullApp.viewer.parts.has( id ) ), [ ...Object.keys( picks ), ...stays ], { timeout: 240000 } ); await L.dismissHints( p );
+        const r = await p.evaluate( async ( [ ids, stays, left ] ) => {
+          const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { look } = await import( new URL( 'js/play_view.js', location.href ).href );
+          v.renderer.render = () => {};   // (only the camera is read: no pictures drawn)
+          const settle = async () => { await wait( 500 ); for ( let w = 0, n = 0; w < 60 && n < 3; w ++ ) { await wait( 120 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } };
+          const drawn = ( id, part ) => part.mesh?.visible && ! part.aux, V = v.center.constructor;
+          const sides = []; for ( const y of [ - 0.3, 0.1, 0.6 ] ) for ( let k = 0; k < 12; k ++ ) sides.push( new V( Math.sin( k * Math.PI / 6 ), y, Math.cos( k * Math.PI / 6 ) ) );
+          // what shows of a part from a side, as a share of what shows from its best one; open: whether it can be seen from outside at all
+          // (look: n cells of its picture show the part, free of them with nothing in front; the picture is as large from every side)
+          const share = ( id, eye, cells ) => { const best = Math.max( ...sides.map( ( d ) => look( v, [ id ], d, drawn, cells ).free ) ), l = look( v, [ id ], eye, drawn, cells ); return { of: l.free / best, open: best > 0.3 * l.n }; };
+          if ( left ) v.setGhostSide( 'right' );
+          const out = { picks: [], poor: [], n: 0, turned: [] };
+          for ( const id of ids ) { app.pickFromList( id ); await settle(); const e = v._eyeDir(); out.picks.push( [ id, + share( id, new V( ...e ), 32 ).of.toFixed( 2 ), + e[ 2 ].toFixed( 2 ) ] ); }
+          // the usual side: from the middle of the view to the part
+          for ( const id of stays ) { const e = new V( ...v.parts.get( id ).def.center ).sub( v.center ).applyQuaternion( v.frameQ ), q = v.poseOf( [ id ] ); out.turned.push( [ id, Math.round( Math.abs( Math.atan2( Math.sin( q.theta - Math.atan2( e.x, e.z ) ), Math.cos( q.theta - Math.atan2( e.x, e.z ) ) ) ) * 180 / Math.PI ) ] ); }
+          // and every third part of the view, without the flight
+          let i = 0;
+          if ( ids.length > 3 ) for ( const [ id, part ] of v.parts ) {
+            if ( i ++ % 3 || ! drawn( id, part ) ) continue;
+            const q = v.poseOf( [ id ] ), s = share( id, new V().setFromSphericalCoords( 1, q.phi, q.theta ).applyQuaternion( v.frameQi ), 24 );
+            if ( s.open ) { out.n ++; if ( s.of < 1 / 3 ) out.poor.push( id ); }
+          }
+          return out; }, [ Object.keys( picks ), stays, left ] );
+        const name = sec + ( left ? ' (left side)' : '' );
+        for ( const [ id, seen, front ] of r.picks ) {
+          t.ok( seen >= 0.5, name + ': ' + id + ' picked from the list is looked at from a side it shows on (' + Math.round( 100 * seen ) + '% of what shows from its best side, at least half)' );
+          if ( picks[ id ] ) t.ok( picks[ id ] === 'front' ? front > 0.3 : front < - 0.3, name + ': ' + id + ' is looked at from ' + ( picks[ id ] === 'front' ? 'the front' : 'behind' ), String( front ) );
+        }
+        for ( const [ id, turned ] of r.turned ) t.ok( turned <= 1, name + ': ' + id + ' keeps its usual side (' + turned + ' degrees from it)' );
+        if ( r.n ) t.ok( r.poor.length <= 0.08 * r.n, name + ': of ' + r.n + ' parts that can be seen from outside, ' + r.poor.length + ' would be looked at from a side that shows less than a third of what their best one does (at most 8%)', r.poor.slice( 0, 8 ).join( ', ' ) );
+        if ( again ) {
+          const eye = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let w = 0, n = 0; w < 80 && n < 3; w ++ ) { await new Promise( ( ok ) => setTimeout( ok, 120 ) ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } return v._eyeDir(); } );
+          await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), again ); await p.waitForTimeout( 500 );
+          const a = await eye();
+          await p.evaluate( () => document.querySelector( '#layer-bar .layer-bar-chip[data-layer="muscle"]' ).click() ); await p.waitForTimeout( 800 );
+          await p.setViewportSize( { width: 1080, height: 810 } ); await p.waitForTimeout( 800 );
+          const b = await eye(), deg = Math.acos( Math.min( 1, ( a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) / Math.hypot( ...a ) / Math.hypot( ...b ) ) ) * 180 / Math.PI;
+          t.ok( deg < 1, name + ': ' + again + ' stays seen from its side when the muscles are switched off and the window is turned (' + deg.toFixed( 1 ) + ' degrees)' );
+        }
+        await ctx.close();
+      } ) );
+    },
+  },
+  {
     // (person 2026-12-18: "when playing animation on a part the view should rotate to the side where that part is", and the
     // same day: "some buttons make the view switch angles too much") Play turns the view only when the muscle is hidden from
     // where one looks (js/play_view.js); else the angle stays, and the view goes back only as far as the movement needs.
@@ -3321,13 +3384,14 @@ export const CHECKS = [
     async run( t ) {
       // [ view, how many Plays it has at least, tendons of a muscle that are parts of their own, [ muscle, tendons that have to be
       // seen all along ] ]
-      const calcaneal = [ 'muscle.calcaneal_tendon_r' ], tract = [ 'muscle.iliotibial_tract_r' ], galea = [ 'muscle.epicranial_aponeurosis_r' ], sheath = [ 'muscle.linea_alba', 'muscle.rectus_sheath_r' ];
+      const calcaneal = [ 'muscle.calcaneal_tendon_r' ], tract = [ 'muscle.iliotibial_tract_r' ], galea = [ 'muscle.epicranial_aponeurosis_r' ], alba = [ 'muscle.linea_alba' ];
       const VIEWS = [
         [ 'mix-lower_limb--bone-muscle', 60, { 'muscle.gastrocnemius_r': calcaneal, 'muscle.soleus_r': calcaneal, 'muscle.tensor_fasciae_latae_r': tract, 'muscle.gluteus_maximus_r': tract },
           [ [ 'muscle.soleus_r', calcaneal ], [ 'muscle.gastrocnemius_r', [ ...calcaneal, 'muscle.gastrocnemius_r' ] ], [ 'muscle.vastus_intermedius_r', tract ], [ 'muscle.extensor_hallucis_longus_r', [ 'muscle.extensor_digitorum_longus_r' ] ] ] ],
         [ 'mix-upper_limb--bone-muscle', 55, {}, [ [ 'muscle.supinator_r', [ 'muscle.extensor_carpi_radialis_longus_r', 'muscle.extensor_digitorum_r' ] ] ] ],
         [ 'mix-skull-vertebral_column--bone-muscle', 80, { 'muscle.frontalis_r': galea, 'muscle.occipitalis_r': galea }, [ [ 'muscle.frontalis_r', galea ] ] ],
-        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': sheath }, [ [ 'muscle.rectus_abdominis_r', sheath ] ] ],
+        // (the sheath of the rectus abdominis is not drawn any more: the linea alba beside the muscle, and under the flat muscles that end in it)
+        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': alba }, [ [ 'muscle.rectus_abdominis_r', alba ], [ 'muscle.external_oblique_r', alba ] ] ],
       ];
       for ( const [ sec, least, tendonsOf, cases ] of VIEWS ) {
         const { ctx, page } = await t.open( '?section=' + sec );
@@ -3348,6 +3412,43 @@ export const CHECKS = [
           }
           await t.shot( 'playsolid-' + id.replace( 'muscle.', '' ), page );
         }
+        await ctx.close();
+      }
+    },
+  },
+  {
+    // (person 2026-12-22: "remove the sheath for the rectus abdominus"; it lay over the muscle whenever a flat belly muscle was
+    // picked and had a button of its own) The rectus abdominis lies open in every state of the page: nothing picked, each flat
+    // muscle picked and playing, its own Play, the Play of the group. Only the pyramidalis, which lies in front of its lowest
+    // part in the body too, may stand before it, and the flat muscles' edges where they end on its border. The model, the list of parts and the bar hold nothing of the sheath, in both
+    // languages, and no question asks for it; its card and names stay, for the notes made on it (notes_gate.mjs).
+    id: 'nosheath', title: 'Nothing lies over the rectus abdominis, and the sheath has no button', orientations: [ 'portrait' ],
+    async run( t ) {
+      const FLAT = [ 'external_oblique', 'internal_oblique', 'transversus_abdominis' ].flatMap( ( m ) => [ 'muscle.' + m + '_r', 'muscle.' + m + '_l' ] ), MAY = /^muscle\.pyramidalis_[rl]$/;
+      for ( const lang of [ 'vi', 'en' ] ) {
+        const { ctx, page } = await t.open( '?section=mix-thorax-pelvis--bone-muscle&lang=' + lang );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && window.skullApp.viewer.parts.has( 'muscle.rectus_abdominis_r' ), null, { timeout: 240000 } ).catch( () => {} );
+        await page.waitForTimeout( 2500 );
+        const r = await page.evaluate( rectusOpen, { picks: lang === 'vi' ? [ 'muscle.rectus_abdominis_r', ...FLAT ] : [ 'muscle.external_oblique_r' ], group: 'm_abdominal_anterolateral' } );
+        t.ok( ! r.parts.length && ! r.rows && ! r.cover, lang + ': the model, the list of parts and the bar hold nothing of the sheath', JSON.stringify( [ r.parts, r.rows, r.cover ] ) );
+        t.ok( r.buttons.length >= 2 && ! r.buttons.some( ( b ) => /bao cơ|sheath/i.test( b ) ), lang + ': no button of the sheath in the bar (' + r.buttons.join( ', ' ) + ')' );
+        t.ok( r.states.length >= ( lang === 'vi' ? 16 : 4 ), lang + ': ' + r.states.length + ' states looked at', r.states.map( ( s ) => s.name ).join( '; ' ) );
+        for ( const s of r.states ) {
+          // (a flat muscle ends at the edge of the rectus with a lap of a millimetre or two: under 2 % of the muscle each; the
+          // sheath hid all of it)
+          const over = s.over.filter( ( [ k, share ] ) => ! MAY.test( k ) && share > 4 );
+          t.ok( s.cells > 200 && ! s.sheath.length && ! over.length && s.open > 90, lang + ', ' + s.name + ': the rectus abdominis lies open (' + s.open + ' % of it with nothing in front)', JSON.stringify( s ) );
+        }
+        if ( lang === 'vi' ) {
+          const q = await page.evaluate( async () => { const d = await ( await fetch( 'content/thorax_muscles/questions.json' ) ).json(); const all = d.questions || d; return { n: all.length, sheath: all.filter( ( x ) => /rectus_sheath/.test( JSON.stringify( x ) ) ).map( ( x ) => x.id ) }; } );
+          t.ok( q.n > 50 && ! q.sheath.length, 'none of the ' + q.n + ' questions of the chest and belly muscles asks for the sheath', q.sheath.slice( 0, 6 ).join( ', ' ) );
+          const card = await page.evaluate( async () => { const d = await ( await fetch( 'content/index.json' ) ).json(), e = d.entities[ 'muscle.rectus_sheath' ]; return e ? { vi: e.vi, en: e.en, in3d: e.in3d } : null; } );
+          t.ok( card && card.vi && card.en && card.in3d === false, 'the sheath keeps its names for the notes made on it, as a thing that is not drawn', JSON.stringify( card ) );
+          await page.evaluate( () => window.skullApp.pickFromList( 'muscle.external_oblique_r' ) ); await page.waitForTimeout( 2500 );
+          await t.shot( 'nosheath-oblique-picked', page );
+        }
+        t.ok( ! page.problems.length, lang + ': no errors on the page', page.problems.slice( 0, 4 ).join( ' | ' ) );
         await ctx.close();
       }
     },
