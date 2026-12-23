@@ -312,7 +312,7 @@ def build(limb):
             now = L[lv].shapes(); face = seen(now, [x for x in names if x in now], **how)
             for on, h in ons.items():
                 L[lv].ride(on, [face], **h)
-        ids = [x for x in X['new'] if x in mine or x in CUT]
+        ids = sorted(x for x in X['new'] if x in mine or x in CUT)      # (in one order: the shading draws its angles from one row of numbers, and a set of names has another order in every run)
         turn.bake(X['parts'], ids, f'{region}_muscles', lv)
         for x, old in X.get('shade', {}).items():
             keep_normals(X['parts'][x], old)
@@ -325,7 +325,7 @@ def build(limb):
             for pid in [x for x in mod.SHAPES if k == 'muscles' and x not in names]:
                 add_node(F['j'], pid, next(iter(F['parts'])))
             if F['new']:
-                write_glb(F['path'], F['j'], F['b'], {x: F['parts'][x] for x in F['new']}); print(lv, k, 'written:', len(F['new']), 'parts')
+                write_glb(F['path'], F['j'], F['b'], {x: F['parts'][x] for x in sorted(F['new'])}); print(lv, k, 'written:', len(F['new']), 'parts')
     full = L['full']; hard = cKDTree(np.concatenate([v for v, _ in full.bones.values()]))
     for k, F in full.files.items():
         for x in sorted(F['new']):

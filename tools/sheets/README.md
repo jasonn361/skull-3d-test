@@ -49,6 +49,8 @@ python3 tools/soft_questions/build.py --keep upper_limb_muscles lower_limb_muscl
 
 `build.py` can run again on its own result: a sheet is laid afresh, and what was moved clear of it stays where it is. After
 a change in `arm.py` or `leg.py` start from the models without the sheets, or the parts on them keep their old places.
+Two runs on the same models give the same files, byte for byte (2026-12-23: the parts are shaded in the order of their
+names; in the order of a set the shading differed by up to 3 % from run to run).
 
 Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and vessels of both limbs),
 `tools/relations/check.mjs`, `tools/layer_check.py`, `tools/caps/check.mjs`, `tools/soft_landmarks/attach_names.py`, and
@@ -89,8 +91,10 @@ Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and ve
 - It has three layers (rectus femoris; vastus medialis and lateralis; vastus intermedius): they are landmarks of the
   tendon, not parts.
 - The same run mends the front lower corner of the iliotibial tract (y 0.39 to 0.414 m), torn in the source.
-- NEVER run `tools/baked_lines/bake.py` over the leg muscles for this one part: it draws the ink of every muscle anew.
-  `build.py` gives the tendon and the cut ends their crease lines itself (`lines`, by that tool's rule).
+- NEVER run `tools/baked_lines/bake.py` over the leg or arm muscles for these parts: it finds the lines of every muscle
+  anew. The app draws no baked lines on muscles (`js/inner-lines.js` finds their sharp folds on the model itself), so
+  the new parts need no entry in `baked_lines.json`; `build.py arm` only renews the entries of what it cuts or moves
+  (`lines`), and the leg's file stays as it is.
 - In a Play the tendon follows the kneecap. `sheets: { "muscle.quadriceps_tendon_r": { clear: "femur_r" } }` in
   motions.json keeps it off the femur when the knee bends (`_above`, `_under`, `_lifts` in `js/muscle_motion.js`).
 - The insertion of a muscle that is cut off at a sheet (the four heads here, the palmaris longus at the palm) is painted
