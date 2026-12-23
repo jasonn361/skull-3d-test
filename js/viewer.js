@@ -2269,7 +2269,7 @@ export class Viewer {
     const begin = () => {
       const id = calm() && this.pick( x, y );
       if ( ! id || id === this.selected || ! this._canCentre( id ) ) return;
-      const W = this._world( this._byKind ? this._spreadKind( id ) : null );
+      const W = this._world( this._byKind ? this._spreadKind( id ) : null, id );
       if ( ! W || ! ( W.R.front > 0 ) ) return;
       F.id = id; F.W = W; F.eye = W.eye;
       W.look( this._eyeDir() );
