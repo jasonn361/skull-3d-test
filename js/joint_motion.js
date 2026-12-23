@@ -86,6 +86,10 @@ export function mountJointMotion( viewer, app ) {
   };
   viewer.on( 'select', stop );
   viewer.on( 'level', stop );
+  // (redesign) the model is covered (the Study page): a playing movement stands still where it is, as after a
+  // second tap on its button (pauseRow: the pause of the card's block that was drawn last)
+  let pauseRow = null;
+  const pause = () => { if ( raf && pauseRow ) pauseRow(); };
 
   // the joints a card stands for, on the bone it was opened from (a card of many joints: the spine's, the fingers')
   const jointsOf = ( cardId, partId ) => {
@@ -165,6 +169,7 @@ export function mountJointMotion( viewer, app ) {
     const buttons = new Map();
     const mark = () => { for ( const [ k, b ] of buttons ) { b.setAttribute( 'aria-pressed', String( k === current && !! raf ) ); b.classList.toggle( 'is-current', k === current ); } };
     const pause = () => { if ( raf ) cancelAnimationFrame( raf ); raf = 0; mark(); };
+    pauseRow = pause;
     const play = ( kind ) => {
       const key = cardId + '|' + entry.part + '|' + kind;
       if ( current === kind && raf ) { pause(); return; }
@@ -220,7 +225,7 @@ export function mountJointMotion( viewer, app ) {
     box.append( list, range );
     place( card, box );
   };
-  return { row, stop, get data() { return data; }, load,
+  return { row, stop, pause, get data() { return data; }, load,
     // for the tests and the preview pictures: hold motions (ids or a set's id) at t
     hold( ids, at = 1 ) {
       if ( ! data ) return false;

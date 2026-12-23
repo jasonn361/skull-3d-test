@@ -2,6 +2,7 @@
 // and in landscape. A check records what it saw with t.ok(); any failure fails the release gate.
 import * as L from './lib.mjs';
 import { carriedCheck, movedCheck } from './layers_fn.mjs';
+import { LAYOUT_CHECKS } from './checks_layout.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { markNow, markRest } from './mark_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
@@ -48,7 +49,7 @@ async function openNotePage( t, kind ) {
   const p = t.page;
   if ( ! await tapBone( t ) ) return false;
   await L.dismissHints( p );
-  await p.tap( '#card-tab-notes' ); await p.waitForTimeout( 700 );
+  await L.openCardTab( p, 'notes' );
   await p.tap( '#note-page-add' ); await p.waitForTimeout( 700 );
   await p.locator( '.note-bg-row', { hasText: kind } ).first().tap();
   await p.waitForTimeout( 1500 );
@@ -87,11 +88,15 @@ async function seenIn( t, places ) {
   t.ok( views.regions.length >= 6 && views.cuts.length >= 7, 'the regions and the cut views are listed (' + views.regions.length + ', ' + views.cuts.length + ')' );
   const small = ( r, cut = false ) => ( places ? r.px < SEEN_PLACE_PX : r.px < SEEN_PART_PX || ! cut && r.share < SEEN_PART );
   const list = ( rows ) => rows.slice( 0, 8 ).map( ( r ) => r.item + ' ' + r.px + ' px2' + ( r.share === null ? '' : ' ' + Math.round( r.share * 100 ) + '%' ) ).join( ' | ' );
+  // the model has moved into its place on the screen (measured on the way there, a mark was half its size)
+  const still = async ( page ) => { await page.waitForTimeout( 1200 ); await page.waitForFunction( () => ! window.skullApp.viewer.moving, null, { timeout: 60000 } ).catch( () => {} ); await L.dismissHints( page ); };
   const one = async ( id ) => {
     const { ctx, page } = await t.open( '?section=' + id );
     await L.dismissHints( page );
     await page.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size && window.skullApp.viewer.treesReady, null, { timeout: 90000 } ).catch( () => {} );
     await page.evaluate( () => document.getElementById( 'btn-review' ).click() ); await page.waitForTimeout( 900 );
+    // (questions are asked in a round, where the model has its own place on the screen)
+    await page.evaluate( () => window.skullApp.review.begin() ); await still( page );
     const rows = await page.evaluate( seenAsked, { places } );
     t.ok( rows.length > 0, id + ': its ' + ( places ? 'landmarks' : 'parts' ) + ' are asked by name (' + rows.length + ')' );
     const bad = rows.filter( ( r ) => small( r, views.cuts.includes( id ) ) );
@@ -100,6 +105,7 @@ async function seenIn( t, places ) {
     // view stayed where the question before had left it)
     if ( ! places && views.regions.includes( id ) ) {
       for ( const after of [ false, true ] ) {
+        if ( after ) { await page.evaluate( () => window.skullApp.review.backToDash() ); await still( page ); }
         const named = await page.evaluate( seenNamed, { after } ), out = named.filter( ( r ) => r.share < 0.95 );
         t.ok( ! out.length, id + ': a part ' + ( after ? 'looked at after a test or from the lists' : 'that a question names' ) + ' is in view (' + named.length + ')', out.length + ': ' + out.slice( 0, 8 ).map( ( r ) => r.item + ' ' + Math.round( 100 * r.share ) + '%' ).join( ' | ' ) );
       }
@@ -147,7 +153,8 @@ export const CHECKS = [
     id: 'picked', title: 'A picked part is drawn whole with its blue outline', orientations: [ 'portrait' ],
     async run( t ) {
       for ( const [ q, id ] of [ [ 'lower_limb', 'femur_r' ], [ 'mix-pelvis-lower_limb--bone-muscle', 'muscle.rectus_femoris_r' ] ] ) {
-        const { ctx, page } = await t.open( '?section=' + q );
+        // (the dark look: "drawn" is told from the background by its brightness)
+        const { ctx, page } = await t.open( '?section=' + q, ( p ) => p.emulateMedia( { colorScheme: 'dark' } ) );
         await L.dismissHints( page );
         const ok = await page.evaluate( async ( id ) => {
           const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
@@ -535,15 +542,11 @@ export const CHECKS = [
       await L.dismissHints( p );
       t.ok( await cardShown( p ), 'card opens on a tap' );
       t.ok( ( await p.textContent( '#card-name' ) || '' ).trim().length > 1, 'card shows the part name' );
-      const tabs = p.locator( '[id^=card-tab-]' );
-      const n = await tabs.count();
-      t.ok( n >= 2, 'card has tabs (' + n + ')' );
-      for ( let i = 0; i < n; i ++ ) {
-        const tab = tabs.nth( i );
-        if ( ! await tab.isVisible() ) continue;
-        const name = ( await tab.textContent() ).trim();
-        await tab.tap(); await p.waitForTimeout( 700 );
-        t.ok( ( await p.innerText( '#card-body' ) ).trim().length > 0, 'tab "' + name + '" shows something' );
+      const tabs = await L.cardTabs( p );
+      t.ok( tabs.length >= 2, 'card has sections (' + tabs.map( ( x ) => x.name ).join( ', ' ) + ')' );
+      for ( const [ i, { id, name } ] of tabs.entries() ) {
+        await L.openCardTab( p, id );
+        t.ok( ( await p.innerText( '#card-panel-' + id ) ).trim().length > 0, 'section "' + name + '" shows something' );
         if ( i === 1 ) await t.shot( 'card-tab-' + ( i + 1 ) );
       }
       await p.tap( '#card-close' ); await p.waitForTimeout( 800 );
@@ -785,6 +788,9 @@ export const CHECKS = [
         const before = await L.shot( p );
         await ans.tap(); await p.waitForTimeout( 1200 );
         t.ok( await L.diff( p, before, await L.shot( p ) ) > 0.002, 'Show answers writes the answers in' );
+        // (2026-12-22: all but the first were painted white)
+        const faint = await L.faintLines( p );
+        t.ok( ! faint.length, 'every numbered line to write on can be seen', 'not seen: ' + faint.join( ', ' ) );
         await t.shot( 'label-answers' );
       }
     },
@@ -830,8 +836,8 @@ export const CHECKS = [
       for ( const lang of [ 'vi', 'en' ] ) {
         await L.dismissHints( p );
         if ( lang === 'en' ) {
-          await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
-          await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 800 );
+          await L.closeReview( p );
+          await L.setLanguage( p, 'en' );
         }
         await p.waitForFunction( () => window.skullApp?.review?.engine?.q?.size && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 60000 } ).catch( () => {} );
         await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
@@ -915,15 +921,14 @@ export const CHECKS = [
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p );
-      await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 2000 );
+      await L.setLanguage( p, 'en' ); await p.waitForTimeout( 500 );
       await L.dismissHints( p );
       t.ok( ( await p.getAttribute( 'html', 'lang' ) ) === 'en', 'page language becomes English' );
       const found = [];
       const scan = async ( where ) => { for ( const s of await L.vietnameseOnScreen( p ) ) found.push( where + ': ' + s ); };
       await scan( 'main view' );
       if ( await tapBone( t ) ) {
-        const tabs = p.locator( '[id^=card-tab-]' );
-        for ( let i = 0; i < await tabs.count(); i ++ ) { if ( ! await tabs.nth( i ).isVisible() ) continue; const n = ( await tabs.nth( i ).textContent() ).trim(); await tabs.nth( i ).tap(); await p.waitForTimeout( 600 ); await scan( 'card ' + n ); }
+        for ( const { id, name } of await L.cardTabs( p ) ) { await L.openCardTab( p, id, 600 ); await scan( 'card ' + name ); }
         await t.shot( 'english-card' );
         await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
       }
@@ -931,7 +936,7 @@ export const CHECKS = [
       await t.shot( 'english-review' );
       t.ok( ! found.length, 'no Vietnamese words in the English view', found.slice( 0, 15 ).join( ' | ' ) );
       await p.tap( '#review-panel .rv-x' ).catch( () => {} ); await p.waitForTimeout( 500 );
-      await p.locator( '#lang-seg button', { hasText: 'VI' } ).tap(); await p.waitForTimeout( 1500 );
+      await L.setLanguage( p, 'vi' );
       t.ok( ( await p.getAttribute( 'html', 'lang' ) ) === 'vi', 'switching back gives the Vietnamese view' );
       t.ok( /Ôn tập/.test( await p.textContent( '#btn-review' ).catch( () => '' ) || '' ), 'the Review button reads "Ôn tập" again' );
     },
@@ -951,7 +956,7 @@ export const CHECKS = [
       t.ok( !! vi && vi.shown && /^Tên Latin: \S/.test( vi.text ), 'the Vietnamese card shows "Tên Latin: …"', JSON.stringify( vi ) );
       await t.shot( 'vietnamese-card-latin' );
       await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
-      await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1500 );
+      await L.setLanguage( p, 'en' );
       await L.dismissHints( p );
       if ( await tapBone( t ) ) {
         await p.waitForTimeout( 800 );
@@ -960,7 +965,7 @@ export const CHECKS = [
         await t.shot( 'english-card-latin' );
         await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
       }
-      await p.locator( '#lang-seg button', { hasText: 'VI' } ).tap(); await p.waitForTimeout( 1200 );
+      await L.setLanguage( p, 'vi' );
     },
   },
   {
@@ -973,6 +978,8 @@ export const CHECKS = [
       // One page at a time: two open pages share the renderer, and every reading then takes five times as long.
       // The Dark setting is read on the page the run opened; that page is closed before the Light setting's opens.
       const dark = t.page;
+      await dark.emulateMedia( { colorScheme: 'dark' } ); // (the look follows the device until one is chosen)
+      await dark.waitForTimeout( 600 );
       for ( const look of [ 'dark', 'light' ] ) {
         const name = look === 'light' ? 'Light' : 'Dark';
         if ( look === 'light' ) {
@@ -1018,26 +1025,28 @@ export const CHECKS = [
         await say( 'Không tải được dữ liệu của vùng này.', 'Thử lại' ); await read( 'a message with a button', '#notice', 2 );
         await say( 'Ghi chú này chưa lưu được.', '✕', 'notice-x' ); await read( 'a message with a close button', '#notice' );
         await p.evaluate( async () => { const u = await import( './js/ui.js' ); u.notice( '', 1 ); } );
-        await p.route( '**/index.html', async ( route ) => { const r = await route.fetch(); await route.fulfill( { response: r, body: ( await r.text() ).replace( /(<meta\s+name="app-version"\s+content=")[^"]*/, '$1999.0.0' ) } ); } );
-        await p.evaluate( () => window.skullApp.update.check() );
+        await L.newVersion( p );
         await read( 'the new version message', '#update-banner', 2 );
         await t.shot( look + '-new-version', p );
-        await p.unroute( '**/index.html' );
         await p.locator( '#update-banner .ub-x' ).tap().catch( () => {} );
         told( 'the first hint, messages and the new version message' );
 
         // the main screens
         await step( 'main view', async () => {} );
-        await step( 'region picker', () => tap( '#section-btn' ) );
+        await step( 'region picker', () => L.openRegions( p ) );
         await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
         if ( ( await p.getAttribute( '#section-btn', 'aria-expanded' ) ) === 'true' ) await tap( '#section-btn' ).catch( () => {} );
         await step( 'Display menu', () => tap( '#btn-display' ) );
         await tap( '#btn-display' ).catch( () => {} );
-        await step( 'parts list', () => tap( '#parts-tab' ) );
-        await tap( '#drawer-close' ).catch( () => p.keyboard.press( 'Escape' ) );
+        await step( 'language menu', () => tap( '#btn-lang' ) );
+        await tap( '#btn-lang' ).catch( () => {} );
+        await step( 'parts list', () => L.setList( p, true ) );
+        await L.setList( p, false ).catch( () => p.keyboard.press( 'Escape' ) );
+        await step( 'Study page', () => tap( '#rail-home' ) );
+        await tap( '#rail-model' ).catch( () => {} );
         await step( 'part card', async () => { const pt = await L.bonePoint( p, await freeBox( p ) ); if ( ! pt ) throw new Error( 'no bone on screen' ); await p.touchscreen.tap( pt.x, pt.y ); await p.waitForTimeout( 1500 ); await L.dismissHints( p ); } );
         await t.shot( look + '-card', p );
-        for ( const tab of [ 'landmarks', 'relations', 'notes' ] ) await step( 'part card: ' + tab, () => tap( '#card-tab-' + tab ) );
+        for ( const tab of [ 'landmarks', 'relations', 'notes' ] ) await step( 'part card: ' + tab, () => L.openCardTab( p, tab ) );
         await step( 'new page: kinds', () => tap( '#note-page-add' ) );
         await step( 'note page', async () => { await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); await p.waitForTimeout( 1500 ); } );
         await step( 'note page: add menu', async () => { await p.locator( '.np-tool[aria-label="Thêm"], .np-tool[aria-label="Add"]' ).first().tap(); await p.waitForTimeout( 600 ); } );
@@ -1470,7 +1479,7 @@ export const CHECKS = [
       t.ok( inOrder( reg, RANK ) && RANK.every( ( id ) => reg.includes( id ) ), 'the registry lists the regions head to toe', reg.join( ', ' ) );
       // the picker: headings in the textbooks' order, the regions head to toe inside them
       await L.dismissHints( p );
-      await p.tap( '#section-btn' ); await p.waitForTimeout( 900 );
+      await L.openRegions( p );
       const pick = await p.evaluate( () => ( { rows: [ ...document.querySelectorAll( '.picker-list .picker-row[data-region]' ) ].map( ( b ) => b.dataset.region ),
         heads: [ ...document.querySelectorAll( '.picker-list .picker-group' ) ].map( ( h ) => h.textContent.trim() ) } ) );
       t.ok( inOrder( pick.rows, GROUP_RANK ), 'the region picker lists them head to toe inside Head / Trunk / Limbs', pick.rows.join( ', ' ) + ' | ' + pick.heads.join( ', ' ) );
@@ -1521,29 +1530,35 @@ export const CHECKS = [
         await t.shot( 'cardtext-' + lang, page );
         if ( lang === 'vi' ) {
           // (since 9.20.7 the whole sheet scrolls: a card opened from low in the one before stayed scrolled down, its
-          // first lines out of sight above the tabs) with the card at its buttons: a tab, a landmark low in the list,
-          // another part each start at their top
+          // first lines out of sight) from the card's end: a section, a landmark low in the list and another part each
+          // open with their first line in sight, under the rows that stay on top
+          const at = () => page.evaluate( () => document.getElementById( 'card' ).scrollTop );
           const low = () => page.evaluate( () => { const c = document.getElementById( 'card' ); c.scrollTop = c.scrollHeight; return c.scrollTop; } );
-          const start = () => page.evaluate( () => { const tabs = document.getElementById( 'card-tabs' ).getBoundingClientRect(), panel = [ ...document.querySelectorAll( '#card-body > [role=tabpanel]' ) ].find( ( e ) => ! e.hidden );
-            // (a landmark's own card comes first, the tab's switches above it are scrolled up)
-            return { tab: panel.id, above: Math.round( tabs.bottom - ( panel.querySelector( '.landmark-card' ) || panel ).getBoundingClientRect().top ), selected: window.skullApp.viewer.selected, landmark: window.skullApp.landmarks?.active || null }; } );
+          const inSight = ( sel ) => page.evaluate( ( sel ) => { const e = document.querySelector( sel ), r = e?.getBoundingClientRect(); return !! r?.height && e.contains( document.elementFromPoint( r.left + 12, r.top + Math.min( r.height, 24 ) / 2 ) ); }, sel );
           const from = [ await low() ];
-          await page.locator( '#card-tab-landmarks' ).tap(); await page.waitForTimeout( 500 );
-          const tab = await start();
+          await L.openCardTab( page, 'relations' );
+          const section = [ await inSight( '#card-sec-relations' ), await inSight( '#card-panel-relations > *' ) ];
+          await low(); await L.openCardTab( page, 'landmarks' );
           const row = page.locator( '#card-panel-landmarks .landmark-row' ).last();
           await row.evaluate( ( e ) => e.scrollIntoView( { block: 'end' } ) );
-          from.push( await page.evaluate( () => document.getElementById( 'card' ).scrollTop ) );
+          from.push( await at() );
           await row.tap(); await page.waitForTimeout( 800 );
-          const place = await start();
+          const place = [ await page.evaluate( () => !! window.skullApp.landmarks?.active ), await inSight( '.landmark-back' ), await inSight( '#card-panel-landmarks .landmark-title' ) ];
           await page.locator( '.landmark-back' ).tap(); await page.waitForTimeout( 500 );
-          const list = await page.evaluate( () => document.getElementById( 'card' ).scrollTop );
+          const list = await at();
           await row.tap(); await page.waitForTimeout( 500 );
           from.push( await low() );
-          await page.evaluate( () => { const v = window.skullApp.viewer; v.select( [ ...v.parts.keys() ].find( ( id ) => id !== v.selected && ! v.parts.get( id ).hidden && /_r$/.test( id ) ) ); } );
+          const other = await page.evaluate( () => { const v = window.skullApp.viewer, was = v.selected; v.select( [ ...v.parts.keys() ].find( ( id ) => id !== was && ! v.parts.get( id ).hidden && /_r$/.test( id ) ) ); return v.selected !== was; } );
           await page.waitForTimeout( 800 );
-          const part = await start();
-          t.ok( from.every( ( y ) => y > 60 ) && tab.tab === 'card-panel-landmarks' && !! place.landmark && part.selected !== tab.selected && [ tab, place, part ].every( ( s ) => Math.abs( s.above ) <= 1 ) && Math.abs( list - from[ 1 ] ) <= 1,
-            'a tab, a landmark and another part opened from low in the card start at their first line, and "‹ Mốc" goes back to the same place of the list', JSON.stringify( { from, tab, place, list, part } ) );
+          const part = [ other, await inSight( '#card-name' ), await inSight( '#card-panel-overview > *' ) ];
+          t.ok( from.every( ( y ) => y > 60 ) && [ ...section, ...place, ...part ].every( Boolean ) && Math.abs( list - from[ 1 ] ) <= 1,
+            'a section, a landmark and another part opened from low in the card start with their first line in sight, and "‹ Mốc" goes back to the same place of the list', JSON.stringify( { from, section, place, list, part } ) );
+          // a landmark opened from outside the list (the model, the search) goes back to the start of the list
+          await page.evaluate( () => { const m = window.skullApp.landmarks, was = window.skullApp.viewer.selected; m.select( [ ...m.byId.values() ].find( ( e ) => e.card.depth === 'core' && e.part !== was && ( m.byPart.get( e.part ) || [] ).length > 3 ).id, { source: 'tree', ms: 0 } ); } );
+          await page.waitForTimeout( 800 );
+          await page.locator( '.landmark-back' ).tap(); await page.waitForTimeout( 500 );
+          const start = [ await inSight( '#card-sec-landmarks' ), await inSight( '#card-panel-landmarks .landmark-row' ) ];
+          t.ok( start.every( Boolean ), 'a landmark opened from outside the list goes back to the start of the list with "‹ Mốc"', JSON.stringify( start ) );
         }
         await ctx.close();
       }
@@ -1564,7 +1579,7 @@ export const CHECKS = [
         const cards = await p.evaluate( async () => Object.keys( ( await window.skullApp.dentalReady ).data.cards ) );
         const teethRow = p.locator( '.tg[data-gid="teeth"] > .tr .names' ).first();
         for ( const id of cards ) {
-          if ( ! await p.locator( '#parts-drawer' ).isVisible() ) { await p.tap( '#parts-tab' ); await p.waitForTimeout( 600 ); }
+          await L.setList( p, true );
           let link = p.locator( '.intro .lk[data-card="' + id + '"]' ).first();
           if ( ! await link.isVisible() ) { await teethRow.tap(); await p.waitForTimeout( 600 ); }
           link = p.locator( '.intro .lk[data-card="' + id + '"]' ).first();
@@ -1791,8 +1806,8 @@ export const CHECKS = [
         for ( const lang of [ 'vi', 'en' ] ) {
           const at = lang === 'vi' ? 0 : 1, tag = id + ' ' + lang + ': ';
           if ( lang === 'en' ) {
-            await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
-            await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1500 );
+            await L.closeReview( p );
+            await L.setLanguage( p, 'en' );
           }
           await ready( p );
           await L.dismissHints( p );
@@ -1850,7 +1865,7 @@ export const CHECKS = [
             t.ok( !! study && study.kind === 'name_it' && study.item === r.sample.cartilage && SAYS.cartilage[ at ].test( study.said ) && ! BONE[ at ].test( study.said ),
               tag + '"study this part" asks a cartilage as a cartilage ("' + ( study?.said || '' ) + '")', JSON.stringify( study ) );
             await t.shot( 'askedas-study-' + lang, p );
-            await p.evaluate( () => { document.querySelector( '#review-panel .rv-x' )?.click(); } ); await p.waitForTimeout( 400 );
+            await L.closeReview( p );
             await p.evaluate( () => document.getElementById( 'btn-review' ).click() ); await p.waitForTimeout( 900 );
           }
           for ( const [ k, item ] of Object.entries( r.sample ).filter( ( [ k ] ) => need.includes( k.replace( / group$/, '' ) ) ) ) {
@@ -1918,8 +1933,8 @@ export const CHECKS = [
         const tag = lang + ': ';
         await L.dismissHints( p );
         if ( lang === 'en' ) {
-          await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
-          await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1200 );
+          await L.closeReview( p );
+          await L.setLanguage( p, 'en' );
         }
         await p.waitForFunction( () => window.skullApp?.review?.engine?.q?.size && window.skullApp.review.layerNames?.length && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
         await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
@@ -2079,8 +2094,9 @@ export const CHECKS = [
         t.ok( got.length > 500 && ! wrong.length, 'whole body: every part\'s group is its own region\'s (' + got.length + ' parts)', wrong.slice( 0, 8 ).join( '; ' ) );
         await L.dismissHints( p );
         await p.evaluate( () => window.skullApp.pickFromList( 'femur_r' ) ); await p.waitForTimeout( 2000 );
-        const card = await p.evaluate( () => document.querySelector( '#card' )?.innerText || document.body.innerText );
-        t.ok( /Nhóm\s*:?\s*\n?\s*Xương/.test( card ) && ! /Nhóm\s*:?\s*\n?\s*Sụn/.test( card ), 'whole body: the femur card says Nhóm: Xương', card.slice( 0, 160 ).replace( /\n/g, ' | ' ) );
+        // (the redesign: place, kind and side are one line under the name, without the word "Nhóm")
+        const card = await p.evaluate( () => ( document.querySelector( '#card-place' )?.innerText || '' ).replace( /\s+/g, ' ' ).trim() );
+        t.ok( /(^| )Xương( |$)/.test( card ) && ! /Sụn/.test( card ), 'whole body: the femur card says that it is a bone (Xương)', card );
         await t.shot( 'textbook-whole-body-femur-group', p );
         await ctx.close();
       }
@@ -2121,12 +2137,11 @@ export const CHECKS = [
         await p.evaluate( () => window.skullApp.setPartsOpen( false ) );
         for ( const id of picks ) {
           await p.evaluate( ( x ) => window.skullApp.pickFromList( x ), id ); await p.waitForTimeout( 1200 );
-          const tabs = p.locator( '[id^=card-tab-]' );
-          for ( let i = 0; i < await tabs.count(); i ++ ) { if ( ! await tabs.nth( i ).isVisible() ) continue; await tabs.nth( i ).tap().catch( () => {} ); await p.waitForTimeout( 450 ); await scan( 'card ' + id + ' tab ' + ( i + 1 ) ); }
+          for ( const tab of await L.cardTabs( p ) ) { await L.openCardTab( p, tab.id, 450 ).catch( () => {} ); await scan( 'card ' + id + ', ' + tab.name ); }
         }
         await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 400 );
         await p.tap( '#btn-display' ).catch( () => {} ); await p.waitForTimeout( 500 ); await scan( 'display menu' ); await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
-        await p.tap( '#section-btn' ).catch( () => {} ); await p.waitForTimeout( 700 ); await scan( 'region picker' );
+        await L.openRegions( p ).catch( () => {} ); await scan( 'region picker' );
         await p.evaluate( () => document.querySelectorAll( '.picker-x' ).forEach( ( b ) => b.offsetParent && b.click() ) ); await p.waitForTimeout( 400 );
         if ( await p.locator( '#btn-review' ).isVisible().catch( () => false ) ) {
           await p.tap( '#btn-review' ); await p.waitForTimeout( 1200 ); await scan( 'review' );
@@ -2216,7 +2231,7 @@ export const CHECKS = [
         await until( p, () => !! window.skullApp.landmarks?.active );
         const fossa = await state( p );
         t.ok( String( fossa.place ).startsWith( 'space.popliteal_fossa' ) && fossa.tab === 'landmarks' && fossa.back, 'the popliteal fossa\'s row opens the fossa where it is painted', JSON.stringify( fossa ) );
-        const top = await inSight( p, [ '#card-back', '#card .card-head h2', '#card-panel-landmarks .landmark-card' ] );
+        const top = await inSight( p, [ '#card-back', '#card .card-head h2', '#card-panel-landmarks .landmark-title' ] );
         t.ok( top.every( Boolean ), 'its card starts at the top: the way back, the bone and the fossa are in sight', JSON.stringify( top ) );
         await t.shot( 'relations-popliteal-fossa' );
         await p.locator( '#card-back' ).tap();
@@ -2273,7 +2288,7 @@ export const CHECKS = [
         await until( q, () => window.skullApp.viewer.selected === 'manubrium' );
         const chest = await state( q );
         t.ok( chest.section === 'thorax' && chest.selected === 'manubrium', 'the manubrium\'s row opens the rib cage with the manubrium selected', JSON.stringify( chest ) );
-        await q.locator( '#card-tab-relations' ).tap();
+        await L.openCardTab( q, 'relations' );
         await ready( q );
         const muscles = ( await groups( q ) ).some( ( g ) => g.id === 'muscles' && g.rows ) ? await open( q, 'muscles' ) : [];
         t.ok( muscles.some( ( row ) => row.other === 'muscle.sternocleidomastoid' && row.go && row.name ), 'the manubrium, only the rib cage loaded, lists the sternocleidomastoid too', JSON.stringify( muscles ) );
@@ -2406,7 +2421,7 @@ export const CHECKS = [
       if ( t.orient !== 'portrait' ) return;
       // 4. from another region, in English: under "In other regions" with its region and layer; no Vietnamese
       {
-        const { ctx, page: q } = await t.open( '?lang=en' );
+        const { ctx, page: q } = await t.open( '?section=skull&lang=en' );
         await L.dismissHints( q );
         await type( q, 'acl' );
         const far = await hitOf( q, ACL ), s = await shown( q );
@@ -2421,7 +2436,7 @@ export const CHECKS = [
         t.ok( j.hits.some( ( h ) => h.head === 'In other layers' && h.layer === 'ligament' ), '"tmj": its ligaments under "In other layers"', JSON.stringify( j.hits ) );
         await t.shot( 'search-tmj-skull-en', q );
         // the hits follow the page language
-        await q.locator( '#lang-seg button[data-lang="vi"]' ).tap();
+        await L.setLanguage( q, 'vi' );
         await q.waitForFunction( () => document.querySelector( '#parts-other .other-head' )?.textContent === 'Ở lớp khác', null, { timeout: 20000 } ).catch( () => {} );
         const v = await shown( q );
         t.ok( v.hits.length > 0 && v.hits.every( ( h ) => h.name === cap( names[ h.id ]?.vi || '' ) ), 'switched to Vietnamese: the hits are in Vietnamese', JSON.stringify( v.hits ) );
@@ -2714,7 +2729,7 @@ export const CHECKS = [
       };
       const change = async ( tap ) => { const id = await p.evaluate( () => window.skullApp.section.id ); await tap();
         await p.waitForFunction( ( id ) => window.skullApp?.section?.id && window.skullApp.section.id !== id && window.skullApp.viewer?.parts?.size > 0, id, { timeout: 90000 } ).catch( () => {} ); await still(); };
-      const region = ( r ) => change( async () => { await p.tap( '#section-btn' ); await p.waitForTimeout( 800 ); await p.tap( '.picker-list .picker-row[data-region="' + r + '"]' ); await p.waitForTimeout( 400 ); await p.tap( '.picker-go' ); } );
+      const region = ( r ) => change( () => L.pickRegions( p, [ r ] ) );
       const layer = () => change( () => p.evaluate( () => [ ...document.querySelectorAll( '#layer-bar button' ) ].find( ( b ) => b.getAttribute( 'aria-pressed' ) !== 'true' && ! b.disabled )?.click() ) );
       await still();
       await p.evaluate( async () => { window.skullApp.pickFromList( 'humerus_r' ); await new Promise( ( ok ) => setTimeout( ok, 1500 ) ); } );
@@ -3018,17 +3033,17 @@ export const CHECKS = [
         t.ok( shown, c.id + ': the card of ' + part + ' has the See inside button' );
         if ( shown ) {
           // the parts panel open before the view opens (as when the part was found by the search)
-          if ( ! await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) ) await page.tap( '#parts-tab' );
+          await L.setList( page, true );
           await page.evaluate( () => document.getElementById( 'btn-inside' ).click() );
           await page.waitForFunction( ( id ) => new URL( location.href ).searchParams.get( 'section' ) === id, c.id, { timeout: 30000 } ).catch( () => {} );
           await L.waitReady( page );
           const title = await page.evaluate( () => document.querySelector( '#section-btn .section-name' )?.textContent.trim() );
           t.ok( title === c.label.vi, c.id + ': the view is named in the page language', title );
-          if ( ! await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) ) { await page.tap( '#parts-tab' ); await page.waitForTimeout( 400 ); }
+          await L.setList( page, true );
           const open = await reach( page );
           t.ok( open.drawer && open.ok, c.id + ': Close can be tapped while the parts panel is open', JSON.stringify( open ) );
           if ( c === cuts[ 0 ] ) await t.shot( 'inside-panel-open', page );
-          await page.tap( '#parts-tab' ); await page.waitForTimeout( 400 );
+          await L.setList( page, false );
           const shut = await reach( page );
           t.ok( ! shut.drawer && shut.ok, c.id + ': Close can be tapped with the panel closed', JSON.stringify( shut ) );
           t.ok( !! await L.bonePoint( page ), c.id + ': the cut model is drawn' );
@@ -3059,12 +3074,17 @@ export const CHECKS = [
         return { name: b.textContent.trim() || b.id, ok: !! hit && b.contains( hit ) && inside && r.height <= 48, at: [ r.left, r.top, r.right, r.bottom ].map( Math.round ).join( ',' ), under: hit && ! b.contains( hit ) ? ( hit.id || hit.className || hit.tagName ) : '' };
       } ), sel );
       const bad = ( list ) => list.filter( ( b ) => ! b.ok ).map( ( b ) => b.name + ' at ' + b.at + ( b.under ? ' under ' + b.under : '' ) ).join( ' | ' );
+      // under 600 px the layers stand behind one button at the top
+      const layers = async ( open ) => { if ( await L.visible( p, '#btn-layers' ) && !! await L.visible( p, '#layer-pop' ) !== open ) { await p.tap( '#btn-layers', { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 450 ); } };
       await L.dismissHints( p );
       for ( const lang of [ 'vi', 'en' ] ) {
-        if ( lang === 'en' ) { await p.setViewportSize( { width: 810, height: 1080 } ); await p.evaluate( () => [ ...document.querySelectorAll( 'button' ) ].find( ( b ) => b.textContent.trim() === 'EN' )?.click() ); await p.waitForTimeout( 600 ); }
+        if ( lang === 'en' ) { await size( p, 810, 1080 ); await L.setLanguage( p, 'en' ); }
         for ( const [ w, h ] of SIZES ) {
           await size( p, w, h );
-          const chips = await reach( p, '#layer-bar button' ), views = await reach( p, '#views button' );
+          const views = await reach( p, '#views button' );
+          await layers( true );
+          const chips = await reach( p, '#layer-bar button' );
+          await layers( false );
           t.ok( chips.length >= 4 && chips.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every layer button can be tapped (' + chips.length + ')', bad( chips ) );
           t.ok( views.length >= 7 && views.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every view button can be tapped', bad( views ) );
           if ( w === 584 || w === 375 ) await t.shot( lang + '-' + w );
@@ -3074,6 +3094,7 @@ export const CHECKS = [
       for ( const [ w, h ] of [ [ 584, 776 ], [ 375, 812 ] ] ) {
         await size( p, w, h );
         const sel = '#layer-bar .layer-bar-chip[data-layer="muscle"]', pressed = () => p.locator( sel ).getAttribute( 'aria-pressed' );
+        await layers( true );
         const before = await pressed();
         await p.tap( sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
         const once = await pressed();
@@ -3316,8 +3337,7 @@ export const CHECKS = [
         if ( ! a.apart ) t.ok( !! b.scr && Math.hypot( b.scr[ 0 ] - a.scr[ 0 ], b.scr[ 1 ] - a.scr[ 1 ] ) < 6, what + ': the view does not move (the part stays at the same place on screen)', JSON.stringify( b.scr ) + ' (was ' + JSON.stringify( a.scr ) + ')' );
       };
       const pickRegion = async ( region, has ) => {
-        await p.tap( '#section-btn' ); await p.waitForTimeout( 800 );
-        await p.tap( '.picker-list .picker-row[data-region="' + region + '"]' ); await p.waitForTimeout( 400 ); await p.tap( '.picker-go' );
+        await L.pickRegions( p, [ region ] );
         await p.waitForFunction( ( [ r, has ] ) => window.skullApp?.section?.id && /^mix-/.test( window.skullApp.section.id ) === true && window.skullApp.section.id.includes( r ) === has && window.skullApp.viewer?.parts?.size > 0, [ region, has ], { timeout: 90000 } ).catch( () => {} );
         await ready();
       };
@@ -3544,7 +3564,7 @@ export const CHECKS = [
       // a part shown alone, a note page over the model, the iPad turned behind it
       await pick( 'femur_r' ); await p.tap( '#btn-isolate' ); await calm( p );
       const e = await state( p, 'femur_r' );
-      await p.tap( '#card-tab-notes' ); await p.waitForTimeout( 700 ); await p.tap( '#note-page-add' ); await p.waitForTimeout( 700 ); await calm( p );
+      await L.openCardTab( p, 'notes' ); await p.tap( '#note-page-add' ); await p.waitForTimeout( 700 ); await calm( p );
       const m = await state( p ); // (the card stands at its full height now: far away is right for the strip that is left)
       await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); await p.waitForTimeout( 1500 );
       t.ok( await p.evaluate( () => document.getElementById( 'view' ).hidden ), 'a note page covers the model' );
@@ -3665,13 +3685,13 @@ export const CHECKS = [
           await page.waitForFunction( () => window.skullApp.review?.runner && window.skullApp.review.engine?.q?.size, null, { timeout: 90000 } );
           const bare = await page.evaluate( () => { const f = window.skullApp.review, go = () => { f.beginExam( 5, null, { kind: 'quick', timed: false, label: '' } ); return f.currentView(); };
             document.getElementById( 'btn-review' ).click(); f.mark = () => {}; let i = 0; while ( go()?.onModel && i < 600 ) i ++; delete f.mark; f.showCurrent(); return i < 600; } );
-          await page.waitForTimeout( 500 ); await page.evaluate( () => document.querySelector( '#review-panel .rv-x' ).click() );
+          await page.waitForTimeout( 500 ); await L.closeReview( page );
           await page.waitForTimeout( 500 ); await page.evaluate( markRest );
           const back = await page.evaluate( markNow ), now = await at(), far = Math.max( ...now.map( ( x, i ) => Math.abs( x - was[ i ] ) ) );
           t.ok( bare && right( back ) && back.id === m.id && far < 0.5, 'after a review the landmark is shown as it was', JSON.stringify( [ bare, back, + far.toFixed( 2 ) ] ) );
           // the iPad is turned while a note page covers the model: the landmark is in the picture once it is closed
           await open( cards[ 1 ] ); await page.evaluate( markRest );
-          await page.locator( '#card-tab-notes' ).tap(); await page.waitForTimeout( 500 );
+          await L.openCardTab( page, 'notes' );
           await page.locator( '#note-page-add' ).tap(); await page.waitForTimeout( 500 );
           await page.locator( '.note-bg-row', { hasText: /kẻ dòng|lined/i } ).first().tap();
           const paper = await page.waitForSelector( '#note-page', { timeout: 15000 } ).then( () => true, () => false ), size = page.viewportSize();
@@ -3989,9 +4009,7 @@ export const CHECKS = [
         return { sec: window.skullApp.section.id, shown: shown.length, seen, sel: v.selected, cam: c.position.toArray().concat( v.controls.target.toArray() ) }; } );
       const change = async ( p, taps ) => {
         const before = await p.evaluate( () => window.skullApp.section.id );
-        await p.tap( '#section-btn' ); await p.waitForTimeout( 800 );
-        for ( const r of taps ) { await p.tap( '.picker-list .picker-row[data-region="' + r + '"]' ); await p.waitForTimeout( 400 ); }
-        await p.tap( '.picker-go' );
+        await L.pickRegions( p, taps );
         await p.waitForFunction( ( b ) => window.skullApp?.section?.id && window.skullApp.section.id !== b && window.skullApp.viewer?.parts?.size > 0, before, { timeout: 90000 } ).catch( () => {} );
         await ready( p );
       };
@@ -4021,4 +4039,5 @@ export const CHECKS = [
       }
     },
   },
+  ...LAYOUT_CHECKS,
 ];

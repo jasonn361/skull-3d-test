@@ -1,6 +1,6 @@
 // The landmark feature uses the existing card, parts tree and Display menu.
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
-import { $, cardScroll, leadCard, notice, scrollCard } from './ui.js';
+import { $, cardScroll, notice, scrollCard, softName } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
@@ -32,7 +32,7 @@ function action( text, className, run ) {
 
 // the Draft mark only with ?dev=1
 function appendName( node, names, lang = getLang() ) {
-  node.append( names[ lang ] || names.en );
+  node.append( ...softName( names[ lang ] || names.en ) );
   const draft = lang === 'vi' && names.vi_draft && draftBadge();
   if ( draft ) node.append( ' ', draft );
 }
@@ -178,7 +178,7 @@ class LandmarkFeature {
     css.rel = 'stylesheet';
     // the page's ?v= stamp (this module was loaded through the import map with it)
     css.href = new URL( 'css/landmarks.css' + new URL( import.meta.url ).search, document.baseURI ).href;
-    css.addEventListener( 'load', () => this.host.layout( false, false ), { once: true } );
+    css.addEventListener( 'load', () => { this.host.layout( false, false ); this.app.tree.ui.settle(); }, { once: true } );
     document.head.append( css );
 
     const row = element( 'div', 'menu-row' );
@@ -378,7 +378,8 @@ class LandmarkFeature {
     this.card.showTab( 'landmarks' );
     if ( needsRefresh ) this.host.refreshCard();
     this.host.revealCard();
-    leadCard( this.panel.querySelector( '.landmark-card' ) ); // (upright the tab's switches go up under the tabs)
+    // (the Landmarks section, with the chosen landmark's card at its top, comes into view)
+    this.card.scrollToTab( 'landmarks' );
     if ( previousAddress !== this.addressed ) this.refreshTree();
     this.app.tree.ui.revealChild( entry.part, id, ! $( 'parts-drawer' ).hidden );
     this.markTreeSelection();
@@ -597,7 +598,8 @@ class LandmarkFeature {
 
   closeLandmark() {
     if ( this.card.active !== 'landmarks' || this.card.group || this.card.card.hidden || ! this.beforePartPick() ) return false;
-    scrollCard( this.listAt || undefined );
+    // back to the same place of the list; opened from the model or from a search, to the start of the list
+    if ( this.listAt ) { this.card.endTail(); scrollCard( this.listAt ); } else this.card.scrollToTab( 'landmarks' );
     return true;
   }
 
@@ -667,15 +669,17 @@ class LandmarkFeature {
     const selected = this.byId.get( this.active );
     const own = this.cardRows( part );
     const core = own.filter( ( entry ) => entry.card.depth === 'core' ).length;
+    // One landmark's card: a single row stands above it, the way back to the list and how much the card says, so
+    // that its text is in view at once. (The switch for every landmark's colour is the list's: the card has its own
+    // "Show on model".)
+    const open = selected && selected.part === part?.id && this.entitled( selected );
     // the Core | All switch is only there when the bone has extra landmarks; with none, Core is All
     const tools = element( 'div', 'landmark-tools' );
-    if ( core < own.length ) tools.append( this.depthControl( { core, all: own.length } ) );
-    tools.append( this.onModelSwitch() );
+    if ( open ) tools.append( action( t( 'back_to_landmarks' ), 'landmark-action landmark-back', () => this.closeLandmark() ) );
+    if ( core < own.length ) tools.append( this.depthControl( open ? null : { core, all: own.length } ) );
+    if ( ! open ) tools.append( this.onModelSwitch() );
     panel.replaceChildren( tools );
-    if ( selected && selected.part === part?.id && this.entitled( selected ) ) {
-      panel.append( this.landmarkCard( selected ) );
-      return;
-    }
+    if ( open ) { panel.append( this.landmarkCard( selected ) ); return; }
     const flash = this.flash && this.depth === 'all';
     this.flash = false;
     const rows = own.filter( ( entry ) => this.entitled( entry ) );
@@ -719,11 +723,11 @@ class LandmarkFeature {
     show.setAttribute( 'aria-pressed', String( this.app.state.landmarks === true ) );
     const sw = element( 'span', 'switch' );
     sw.setAttribute( 'aria-hidden', 'true' );
-    show.append( element( 'span', null, t( 'show_on_model' ) ), sw );
+    show.append( element( 'span', null, t( 'rel_on_model' ) ), sw );
     return show;
   }
 
-  // counts: how many landmarks of this bone each choice lists
+  // counts: how many landmarks of this bone each choice lists (none over one landmark's card)
   depthControl( counts ) {
     const control = element( 'div', 'seg landmark-depth' );
     control.id = 'landmark-depth';
@@ -755,7 +759,6 @@ class LandmarkFeature {
   landmarkCard( entry ) {
     const card = element( 'article', 'landmark-card' );
     card.dataset.landmarkId = entry.id;
-    card.append( action( t( 'back_to_landmarks' ), 'landmark-action landmark-back', () => this.closeLandmark() ) );
     const title = element( 'h3', 'landmark-title' );
     const name = element( 'span' );
     appendName( name, entry.card.names );
@@ -875,7 +878,7 @@ class LandmarkFeature {
     const word = ( id ) => { const key = 'region_' + id; return t( key ) === key ? '' : t( key ); };
     const regionNames = entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || word( id ) || nameOf( this.content.cards.get( id )?.names ) ).filter( Boolean );
     list.append( element( 'dt', null, t( 'kind_' + entry.kind ) ), element( 'dd', null, nameCap( bone ) ) );
-    if ( regionNames.length ) list.append( element( 'dt', null, t( 'group' ) ), element( 'dd', null, regionNames.join( ' · ' ) ) );
+    if ( regionNames.length ) list.append( element( 'dt', null, t( 'group' ) ), element( 'dd', null, regionNames.join( '\u00A0· ' ) ) );
     return list;
   }
 }
