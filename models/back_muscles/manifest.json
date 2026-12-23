@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/back_muscles/muscles_low.glb",
-   "triangles": 10774,
-   "vertices": 5473,
-   "bytes": 440232,
+   "triangles": 11078,
+   "vertices": 5751,
+   "bytes": 458740,
    "bbox": {
     "min": [
      -0.184747,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/back_muscles/muscles_medium.glb",
-   "triangles": 28690,
-   "vertices": 14431,
-   "bytes": 1085488,
+   "triangles": 29110,
+   "vertices": 14655,
+   "bytes": 1101452,
    "bbox": {
     "min": [
      -0.184747,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/back_muscles/muscles_full.glb",
-   "triangles": 155474,
-   "vertices": 77832,
-   "bytes": 5650756,
+   "triangles": 156788,
+   "vertices": 78503,
+   "bytes": 5698908,
    "bbox": {
     "min": [
      -0.184747,
@@ -460,26 +460,26 @@
    "material": "muscle",
    "source_object": "Spinalis thoracis muscle.r, Spinalis colli muscle.r, Spinalis capitis muscle.r",
    "triangles": {
-    "low": 224,
-    "medium": 532,
-    "full": 5272
+    "low": 330,
+    "medium": 742,
+    "full": 5934
    },
    "bbox": {
     "min": [
-     -0.043981,
-     1.034007,
-     -0.102958
+     -0.012383,
+     1.033623,
+     -0.102779
     ],
     "max": [
-     0.000881,
-     1.572771,
-     -0.024957
+     0.000964,
+     1.569353,
+     -0.043949
     ]
    },
    "center": [
-    -0.02155,
-    1.303389,
-    -0.063958
+    -0.00571,
+    1.301488,
+    -0.073364
    ]
   },
   {
@@ -493,7 +493,7 @@
    "material": "muscle",
    "source_object": "Semispinalis thoracis muscle.r, Semispinalis colli muscle.r, Semispinalis capitis muscle.r",
    "triangles": {
-    "low": 542,
+    "low": 518,
     "medium": 1078,
     "full": 1868
    },
@@ -1021,26 +1021,26 @@
    "material": "muscle",
    "source_object": "Spinalis thoracis muscle.l, Spinalis colli muscle.l, Spinalis capitis muscle.l",
    "triangles": {
-    "low": 224,
-    "medium": 532,
-    "full": 5272
+    "low": 330,
+    "medium": 742,
+    "full": 5924
    },
    "bbox": {
     "min": [
-     -0.000881,
-     1.034007,
-     -0.102958
+     -0.000975,
+     1.033749,
+     -0.102779
     ],
     "max": [
-     0.043981,
-     1.572771,
-     -0.024957
+     0.012383,
+     1.569353,
+     -0.043949
     ]
    },
    "center": [
-    0.02155,
-    1.303389,
-    -0.063958
+    0.005704,
+    1.301551,
+    -0.073364
    ]
   },
   {
@@ -1054,7 +1054,7 @@
    "material": "muscle",
    "source_object": "Semispinalis thoracis muscle.l, Semispinalis colli muscle.l, Semispinalis capitis muscle.l",
    "triangles": {
-    "low": 418,
+    "low": 534,
     "medium": 988,
     "full": 1710
    },

@@ -276,3 +276,18 @@ def erector_spinae(p, n, src, pid, region):
 
 for _m in ('longissimus', 'iliocostalis', 'spinalis'):
     RULES['muscle.' + _m] = erector_spinae
+
+
+def on_the_occiput(p):
+    """how far above the border of its short tendon a point of semispinalis capitis lies (metres)"""
+    return p[:, 1] - 1.5635 + 0.003 * _fringe(_right(p), np.array([0.0, 1.0, 0.0]))
+
+
+def semispinalis(p, n, src, pid, region):
+    """The short tendon of its head part on the occipital bone. Its shape comes from BodyParts3D, which marks no tendon; Z-Anatomy has the
+    same body once more, under the name of spinalis capitis (tools/trunk_muscles/doubled.py), and there the uppermost 8 to 9 mm are
+    tendon: the border runs at a height of 1562 to 1566 mm."""
+    return np.maximum(src, _mark(np.where(p[:, 1] > 1.5, on_the_occiput(p), -1.0)))
+
+
+RULES['muscle.semispinalis'] = semispinalis

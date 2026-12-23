@@ -603,7 +603,7 @@ def head_fields(rid, part, obj, work):
     return out
 
 
-def store(rid, part, f_by_lv, ci, z=Z):
+def store(rid, part, f_by_lv, ci, z=Z, look=None):
     """The mark (all levels) and the record's point/normal for one painted piece; None when empty."""
     mkd = {'z': z, 'k': K, 'c': ci % 12}
     for lv in LEVELS:
@@ -624,6 +624,8 @@ def store(rid, part, f_by_lv, ci, z=Z):
     c = mf['v'][inside].mean(axis=0)
     real = inside[np.abs(mf['n'][inside] - [0, 1, 0]).max(axis=1) > 1e-6]   # (a point whose faces cancel each other has the bake's stand-in normal)
     pick = real if len(real) else inside
+    if look:
+        facing = mf['n'][pick] @ (np.array(look) * (-1 if part.endswith('_l') else 1, 1, 1)); pick = pick[facing > facing.max() - 0.1 * np.linalg.norm(look)]
     vi = pick[np.argmin(np.linalg.norm(mf['v'][pick] - c, axis=1))]
     p, n = mf['v'][vi], mf['n'][vi] / (np.linalg.norm(mf['n'][vi]) + 1e-12)
     mkd['a'] = [[*r5(p), *[round(float(x), 3) for x in n]]]
@@ -636,6 +638,11 @@ def said(f):
 
 
 lower_first = attach_names.lower_first
+
+
+# from where an area is best looked at (card id: that way, for the right side; the page opens a landmark facing the place its name
+# stands on). Without an entry the name stands in the middle of the area, whichever way the muscle faces there
+LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.semispinalis.insertion': (0.0, 0.0, -1.0)}
 
 
 # ---------------------------------------------------------------- one region
@@ -729,7 +736,7 @@ def build(rid, work, only=()):
             en = h['en'] if lower_first(men) in h['en'] else f'{h["en"]} of {lower_first(men)}'
             pieces.append((f'{entity}.{h["id"]}', (vi, en), h.get('depth', 'core'), f, [], HEAD))
         for cid, (vi, en), depth, f, facts, how in pieces:
-            mkd, pn = store(rid, part, f, ci, Z - 0.1 if how == HEAD else Z)   # (a head is painted over its whole length: under the ends)
+            mkd, pn = store(rid, part, f, ci, Z - 0.1 if how == HEAD else Z, LOOK.get(cid))   # (a head is painted over its whole length: under the ends)
             ci += 5
             if mkd is None:
                 report.append(f'{part}: {cid}: empty on a level')
