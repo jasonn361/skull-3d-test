@@ -72,8 +72,11 @@ export class PlayPoses {
     const m = this.m, whole = [], REST = { t: 0, lead: 1 };   // (whole: a part that turns whole at some places and bends at others)
     while ( m._stepsLeft() ) yield;
     const first = yield* this._steps( m.plan, m._planned( 0 ), REST );
-    const steps = ( [ ...first.values() ].some( ( e ) => e.above || e.rides ) ? MANY : FEW ) - 1;
-    this.start = m.starts ? Math.min( 9, Math.max( 3, Math.ceil( m.starts / LEAD_DEG ) ) ) : 0;
+    // (a movement with ready-made shapes, js/muscle_drape.js, runs from one of them to the next in a curve of its own each time: the poses
+    // stand at those shapes and between them. 3 mm off at the shoulder where they stood elsewhere)
+    const D = m.drape, fit = ( want, own, each ) => ( own ? Math.max( each, Math.round( want / own ) ) * own : want );
+    const steps = fit( ( [ ...first.values() ].some( ( e ) => e.above || e.rides ) ? MANY : FEW ) - 1, D && ( D.back ? D.toStart : D.toEnd ), 2 );
+    this.start = m.starts ? fit( Math.min( 9, Math.max( 3, Math.ceil( m.starts / LEAD_DEG ) ) ), D?.toStart, 1 ) : 0;
     for ( let k = 0; k < this.start; k ++ ) this.places.push( { t: 0, lead: k / this.start } );
     for ( let k = 0; k <= steps; k ++ ) this.places.push( { t: k / steps, lead: 1 } );
     this._linesFrom();
