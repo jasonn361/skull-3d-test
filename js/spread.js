@@ -281,7 +281,9 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   still: 0, calmTouch: 0.25, calmLeft: 0.08, calmPart: 0.5, calmFar: 0.028, calmHold: 0.35, calmFew: 20, calmGood: 80,
   showMost: 0.1, showSoft: 0.4, showOver: 2500, showTries: 160, calmLoose: 10,
   // front: 1: a view of several layers as one world: only what stands in front of the selected part goes aside (see
-  // _front); the figures below are its own. frontEdge: the edge around the selected part that is kept clear too;
+  // _front); the figures below are its own. frontOpen: before that, the selected part's region opens up around it:
+  // how far a part goes at most (0: not at all), frontReach: the distance at which it has gone about two thirds of that,
+  // frontOn: how much farther a bone goes at most to stand in no bone nearer to the selected part. frontEdge: the edge around the selected part that is kept clear too;
   // frontTol: a part that hides less than this share of it (edge and all) does not count; frontSoft: a soft part
   // (with its set) stays where it hides less than this share of the selected part's own picture; frontHard: so does
   // a bone (with its group) before a soft part, times the root of how many times larger than that part it is in the
@@ -294,7 +296,7 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   // may come towards the eye (a soft part only where that sets it free, see liftAt), the latter in steps of frontLiftStep; frontHang: the most bones that follow a piece they
   // hang on (0: none do: what is not in the way stays); frontTries: the ways tried for a rigid piece; frontPerLift, frontPerPart, frontPerBad: what a metre
   // towards the eye, a bone taken along and a piece left standing in a bone count (metres of way)
-  front: 0, frontEdge: 0.003, frontTol: 0.003, frontSoft: 0.01, frontHard: 0.05, frontLeft: 0.1, frontMost: 0.6, frontOwn: 0.6, frontOff: 0.25, frontPiece: 0.06, frontJoin: 0.006, frontLift: 0.03, frontLiftHard: 0.06, frontLiftStep: 0.006,
+  front: 0, frontOpen: 0, frontReach: 0.09, frontOn: 0.04, frontEdge: 0.003, frontTol: 0.003, frontSoft: 0.01, frontHard: 0.05, frontLeft: 0.1, frontMost: 0.6, frontOwn: 0.6, frontOff: 0.25, frontPiece: 0.06, frontJoin: 0.006, frontLift: 0.03, frontLiftHard: 0.06, frontLiftStep: 0.006,
   frontHang: 0, frontTries: 6, frontPerLift: 0.5, frontPerPart: 0.003, frontPerBad: 0.1 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
@@ -702,6 +704,50 @@ export class SpreadWorld {
       for ( let x = 0; x < P.n; x ++ ) { const s = SM.get( K( P.I[ x ] + di, P.J[ x ] + dj ) ); if ( s !== undefined && P.hi[ x ] + dd > s + 2 * VOX && ++ n >= stop ) break; }
       return n;
     };
+    // ---- 0. everything around the selected part opens up (rule frontOpen. Person, 2026-12-23, of the two ways shown
+    // to them, this one and "only what is in the way moves": "I think b look better".) Each part of the selected
+    // part's own region, with what always goes together with it, goes away from the selected part on its own line,
+    // from that part's middle through its own: the farther off it is the farther it goes, frontOpen at most. So the
+    // order is kept and every part comes a little apart from its neighbours. The other regions stay where they are.
+    // What then still stands in front of the selected part goes aside as below, from where it stands by now.
+    if ( R.frontOpen > 0 ) {
+      const home = this.homeOf( sel ), done = new Set(), bones = [];
+      const inFront = ( ids, o ) => { const a = Math.round( dot( o, u ) / c ), b = Math.round( dot( o, w ) / c ), d = dot( o, e ); let n = 0; for ( const x of ids ) if ( here( x ) ) n += cover( x, a, b, d ); return n; };
+      for ( const k of this.parts.keys() ) {
+        if ( mine.has( k ) || done.has( k ) || this.homeOf( k ) !== home ) continue;
+        if ( due() ) { yield; mark = now(); }
+        const ids = idsOf( k ); let cu = [ 0, 0, 0 ];
+        for ( const x of ids ) { cu = plus3( cu, this.parts.get( x ).c ); done.add( x ); }
+        const r = sub( mul( cu, 1 / ids.length ), cS ), d = len( r );
+        if ( d < 1e-6 ) continue;
+        let o = mul( r, R.frontOpen * ( 1 - Math.exp( - d / R.frontReach ) ) / d );
+        const over = this.crosses( ids, o );
+        if ( over ) { const sd = home.side; o[ sd.axis ] -= sd.s * over; } // (not over to the body's other half, see crosses)
+        // (the opening puts nothing in front of the selected part that is not there at home: such a part, one in the
+        // hollow of a deltoid say, goes only as far on its line as it stays out of the way)
+        if ( inFront( ids, o ) > tol && inFront( ids, zero ) <= tol ) { let q = zero; for ( const f of [ 0.75, 0.5, 0.25 ] ) { const o2 = mul( o, f ); if ( inFront( ids, o2 ) <= tol ) { q = o2; break; } } o = q; }
+        if ( still( o ) ) continue;
+        for ( const x of ids ) off.set( x, o );
+        const hard = ids.filter( ( x ) => ! isSoft( x ) && here( x ) );
+        if ( hard.length ) bones.push( { ids, hard, d, o, dir: mul( r, 1 / d ) } );
+      }
+      // (A bone's own line is drawn through its middle, so two that lie in each other, the jaws or the small bones
+      // inside the face, can be sent into one another. Then the one farther from the selected part goes on along
+      // its line, frontOn at most, to where it stands in no bone nearer than itself, the selected part among them.)
+      bones.sort( ( a, b ) => a.d - b.d );
+      const set = [ ...mine ].filter( ( x ) => ! isSoft( x ) && here( x ) ), stepOn = 0.004;
+      for ( const U of bones ) {
+        const inOne = ( o ) => { for ( const a of U.hard ) for ( const b of set ) if ( this.hits( a, o, b, O( b ) ) ) return true; return false; };
+        for ( let t = 0; t <= R.frontOn + 1e-9; t += stepOn ) {
+          if ( due() ) { yield; mark = now(); }
+          const o = t ? plus3( U.o, mul( U.dir, t ) ) : U.o;
+          if ( inOne( o ) || ( t && this.crosses( U.ids, o ) ) ) continue;
+          if ( t ) for ( const x of U.ids ) off.set( x, o );
+          break;
+        }
+        set.push( ...U.hard );
+      }
+    }
     // ---- what stands in front of the selected part
     // (how many cells of the selected part's own picture the part k hides, where it stands)
     const hides = ( k ) => { const P = proj( k ), [ di, dj, dd ] = cellsOf( k ); let n = 0; for ( let x = 0; x < P.n; x ++ ) { const s = own.get( K( P.I[ x ] + di, P.J[ x ] + dj ) ); if ( s !== undefined && P.hi[ x ] + dd > s + 2 * VOX ) n ++; } return n; };
@@ -709,7 +755,7 @@ export class SpreadWorld {
     for ( const k of this.parts.keys() ) {
       if ( mine.has( k ) || ! here( k ) ) continue;
       if ( due() ) { yield; mark = now(); }
-      const n = cover( k, 0, 0, 0 );
+      const n = cover( k, ...cellsOf( k ) );
       if ( n > tol ) { const ids = idsOf( k ), b = front.get( ids ) || [ 0, 0, 0 ]; b[ 0 ] += n; b[ 1 ] += hides( k ); b[ 2 ] += proj( k ).n; front.set( ids, b ); }
     }
     // What hides a sliver stays (see frontSoft, frontHard). All that stays may hide frontLeft of the selected part
@@ -739,7 +785,7 @@ export class SpreadWorld {
     const units = [];
     for ( const [ ids, n ] of blocks ) {
       let cu = [ 0, 0, 0 ]; const lo = [ Infinity, Infinity, Infinity ], hi = [ - Infinity, - Infinity, - Infinity ];
-      for ( const k of ids ) { const p = this.parts.get( k ); cu = plus3( cu, p.c ); for ( let a = 0; a < 3; a ++ ) { lo[ a ] = Math.min( lo[ a ], p.min[ a ] ); hi[ a ] = Math.max( hi[ a ], p.max[ a ] ); } }
+      for ( const k of ids ) { const p = this.parts.get( k ), o = O( k ); cu = plus3( cu, plus3( p.c, o ) ); for ( let a = 0; a < 3; a ++ ) { lo[ a ] = Math.min( lo[ a ], p.min[ a ] + o[ a ] ); hi[ a ] = Math.max( hi[ a ], p.max[ a ] + o[ a ] ); } }
       const r = sub( mul( cu, 1 / ids.length ), cS ), r2 = [ dot( r, u ) / c, dot( r, w ) / c ], rl = Math.hypot( r2[ 0 ], r2[ 1 ] );
       const U = { ids, n, lo, hi, ownDir: rl > R.frontOff * sR ? [ r2[ 0 ] / rl, r2[ 1 ] / rl ] : null, hard: ids.some( ( k ) => ! isSoft( k ) ), ts: [] };
       for ( let d = 0; d < NDIR; d ++ ) U.ts.push( yield* clearAt( ids, WAYS[ d ] ) );
@@ -864,11 +910,11 @@ export class SpreadWorld {
       const P = best.with || { ids: [], dir: best.dir, t: best.t, h: best.h, v: best.v, over: 0 };
       if ( ! best.with ) hardPieces.push( P );
       if ( best.over ) P.over ++;
-      for ( const k of best.ids ) { P.ids.push( k ); pieceOf.set( k, P ); off.set( k, P.v ); }
+      for ( const k of best.ids ) { P.ids.push( k ); pieceOf.set( k, P ); off.set( k, plus3( O( k ), P.v ) ); }
     }
 
     // ---- 2. what lies on a piece that goes, goes with it
-    const coversAt = ( ids, v ) => { const a = Math.round( dot( v, u ) / c ), b = Math.round( dot( v, w ) / c ), up = dot( v, e ); for ( const k of ids ) if ( cover( k, a, b, up, 1 ) ) return true; return false; };
+    const coversAt = ( ids, v ) => { const a = Math.round( dot( v, u ) / c ), b = Math.round( dot( v, w ) / c ), up = dot( v, e ); for ( const k of ids ) { const [ di, dj, dd ] = cellsOf( k ); if ( cover( k, di + a, dj + b, dd + up, 1 ) ) return true; } return false; };
     const fixed = new Set();
     if ( hardPieces.length ) for ( let round = 0; round < 6; round ++ ) {
       const cands = new Set(); let any = false;
@@ -888,7 +934,7 @@ export class SpreadWorld {
         let P = null, n = 0; for ( const [ Q, x ] of by ) if ( x > n ) { n = x; P = Q; }
         if ( ! P || n <= stay ) { if ( round === 0 && bones > 0 ) for ( const k of ids ) fixed.add( k ); continue; } // (held by bones that stay: it stays, whatever its neighbours do)
         if ( coversAt( ids, P.v ) ) { for ( const k of ids ) fixed.add( k ); continue; } // (it would stand in the way there: it finds its own way below, or stays)
-        for ( const k of ids ) { pieceOf.set( k, P ); P.ids.push( k ); off.set( k, P.v ); }
+        for ( const k of ids ) { pieceOf.set( k, P ); P.ids.push( k ); off.set( k, plus3( O( k ), P.v ) ); }
         any = true;
       }
       if ( ! any && round > 0 ) break;
@@ -937,10 +983,10 @@ export class SpreadWorld {
         if ( t2 === t ) break;
         t = t2;
       }
-      G.list.forEach( ( U, x ) => { const v = vecOf( dir, t, hs[ x ] ); for ( const k of U.ids ) off.set( k, v ); } );
+      G.list.forEach( ( U, x ) => { const v = vecOf( dir, t, hs[ x ] ); for ( const k of U.ids ) off.set( k, plus3( O( k ), v ) ); } );
       plan.pieces.push( G.list.flatMap( ( U ) => U.ids ) ); plan.went.push( { ids: G.list.flatMap( ( U ) => U.ids ), v: vecOf( dir, t ), hard: 0, far: t * c, lift: Math.max( 0, ...hs ), over: 0 } );
     }
-    for ( const [ k, o ] of off ) if ( len( o ) > 1e-6 ) { plan.to.set( k, o.slice() ); plan.kind.set( k, pieceOf.has( k ) && ! blocks.has( idsOf( k ) ) ? 'with' : 'front' ); }
+    for ( const [ k, o ] of off ) if ( len( o ) > 1e-6 ) { plan.to.set( k, o.slice() ); plan.kind.set( k, blocks.has( idsOf( k ) ) ? 'front' : pieceOf.has( k ) ? 'with' : 'open' ); }
     // (the plan's units, as the other plans have them: what went by one offset; a spread that goes on from where the
     // parts stand reads them, see planFrom)
     const byWay = new Map();
