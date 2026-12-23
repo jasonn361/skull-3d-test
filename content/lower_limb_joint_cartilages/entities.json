@@ -1,0 +1,527 @@
+{
+ "version": 1,
+ "pack": "lower_limb_joint_cartilages",
+ "about": "Joint cartilage of the lower limb: tools/cartilage/build_content.py",
+ "entities": [
+  {
+   "id": "cart.acetabulum",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp ổ cối",
+    "vi_alt": [],
+    "en": "articular cartilage of the acetabulum"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.femoral_head",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp chỏm xương đùi",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the femur"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.femoral_condyles",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp lồi cầu xương đùi",
+    "vi_alt": [],
+    "en": "articular cartilage of the condyles of the femur"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.tibial_plateau",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của mặt khớp trên xương chày",
+    "vi_alt": [],
+    "en": "articular cartilage of the superior articular surfaces of the tibia"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.patella",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp xương bánh chè",
+    "vi_alt": [],
+    "en": "articular cartilage of the patella"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.fibular_facet_of_tibia",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của mặt khớp mác xương chày",
+    "vi_alt": [],
+    "en": "articular cartilage of the fibular articular facet of the tibia"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.head_of_fibula",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp chỏm mác",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the fibula"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.distal_tibia",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp đầu dưới xương chày",
+    "vi_alt": [],
+    "en": "articular cartilage of the distal end of the tibia"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.lateral_malleolus",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp mắt cá ngoài",
+    "vi_alt": [],
+    "en": "articular cartilage of the lateral malleolus"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.trochlea_of_talus",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp ròng rọc xương sên",
+    "vi_alt": [],
+    "en": "articular cartilage of the trochlea of the talus"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.subtalar",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp dưới sên",
+    "vi_alt": [],
+    "en": "articular cartilage of the subtalar joint"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.talocalcaneonavicular",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp sên – gót – ghe",
+    "vi_alt": [],
+    "en": "articular cartilage of the talocalcaneonavicular joint"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.calcaneocuboid",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp gót – hộp",
+    "vi_alt": [],
+    "en": "articular cartilage of the calcaneocuboid joint"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.cuneonavicular",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp chêm – ghe",
+    "vi_alt": [],
+    "en": "articular cartilage of the cuneonavicular joint"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.intercuneiform",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp gian chêm",
+    "vi_alt": [],
+    "en": "articular cartilage of the intercuneiform joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.cuneocuboid",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp chêm – hộp",
+    "vi_alt": [],
+    "en": "articular cartilage of the cuneocuboid joint"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.tarsometatarsal",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của các khớp cổ chân – đốt bàn chân",
+    "vi_alt": [],
+    "en": "articular cartilage of the tarsometatarsal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.intermetatarsal",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của các khớp gian đốt bàn chân",
+    "vi_alt": [],
+    "en": "articular cartilage of the intermetatarsal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.metatarsophalangeal",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của các khớp đốt bàn chân – đốt ngón chân",
+    "vi_alt": [],
+    "en": "articular cartilage of the metatarsophalangeal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.interphalangeal_foot",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của các khớp gian đốt ngón chân",
+    "vi_alt": [],
+    "en": "articular cartilage of the interphalangeal joints of the foot"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "hip_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chậu",
+    "en": "hip bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đùi",
+    "en": "femur"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "tibia",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chày",
+    "en": "tibia"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "patella",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bánh chè",
+    "en": "patella"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "fibula",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương mác",
+    "en": "fibula"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "talus",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sên",
+    "en": "talus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "calcaneus",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương gót",
+    "en": "calcaneus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "navicular",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương ghe",
+    "en": "navicular"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cuboid",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hộp",
+    "en": "cuboid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "medial_cuneiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chêm trong",
+    "en": "medial cuneiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "intermediate_cuneiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chêm giữa",
+    "en": "intermediate cuneiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lateral_cuneiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chêm ngoài",
+    "en": "lateral cuneiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân I",
+    "en": "first metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân II",
+    "en": "second metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân III",
+    "en": "third metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân IV",
+    "en": "fourth metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân V",
+    "en": "fifth metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân I",
+    "en": "proximal phalanx of the 1st toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân II",
+    "en": "proximal phalanx of the 2nd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân III",
+    "en": "proximal phalanx of the 3rd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân IV",
+    "en": "proximal phalanx of the 4th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân V",
+    "en": "proximal phalanx of the 5th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sesamoids_foot",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "các xương vừng bàn chân",
+    "en": "sesamoid bones of the foot"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón chân II",
+    "en": "middle phalanx of the 2nd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón chân III",
+    "en": "middle phalanx of the 3rd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón chân IV",
+    "en": "middle phalanx of the 4th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón chân V",
+    "en": "middle phalanx of the 5th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân I",
+    "en": "distal phalanx of the 1st toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân II",
+    "en": "distal phalanx of the 2nd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân III",
+    "en": "distal phalanx of the 3rd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân IV",
+    "en": "distal phalanx of the 4th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân V",
+    "en": "distal phalanx of the 5th toe"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

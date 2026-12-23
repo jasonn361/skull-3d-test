@@ -1,0 +1,729 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "cart.sternal_end_of_clavicle",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp đầu ức xương đòn",
+    "vi_alt": [],
+    "en": "articular cartilage of the sternal end of the clavicle",
+    "vi_draft": true
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: diện khớp ức ở đầu trong xương đòn, nơi tiếp khớp với cán xương ức và sụn sườn I.",
+      "en": "Covers: the sternal articular surface at the inner end of the clavicle, which meets the manubrium and the first costal cartilage.",
+      "facts_in_text": [
+       "f.cart.sternal_end_of_clavicle.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi xương đòn chuyển động theo vai.",
+      "en": "Function: makes the surface smooth and cuts friction as the clavicle moves with the shoulder.",
+      "facts_in_text": [
+       "f.cart.sternal_end_of_clavicle.a"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.cart.sternal_end_of_clavicle.o",
+    "f.cart.sternal_end_of_clavicle.a"
+   ]
+  },
+  {
+   "id": "cart.acromioclavicular",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp cùng vai – đòn",
+    "vi_alt": [],
+    "en": "articular cartilage of the acromioclavicular joint",
+    "vi_draft": true
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: diện khớp cùng vai của xương đòn và diện khớp đòn ở mỏm cùng vai.",
+      "en": "Covers: the acromial facet of the clavicle and the clavicular facet of the acromion.",
+      "facts_in_text": [
+       "f.cart.acromioclavicular.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm hai mặt khớp trơn nhẵn, giảm ma sát khi xương vai trượt nhẹ ở đầu ngoài xương đòn.",
+      "en": "Function: makes the two facets smooth and cuts friction as the scapula glides a little on the outer end of the clavicle.",
+      "facts_in_text": [
+       "f.cart.acromioclavicular.a"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.cart.acromioclavicular.o",
+    "f.cart.acromioclavicular.a"
+   ]
+  },
+  {
+   "id": "cart.head_of_humerus",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp chỏm xương cánh tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the humerus",
+    "vi_draft": true
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: chỏm xương cánh tay, khối tròn nhẵn tiếp khớp với ổ chảo.",
+      "en": "Covers: the head of the humerus, the smooth round part that meets the glenoid cavity.",
+      "facts_in_text": [
+       "f.cart.head_of_humerus.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm chỏm xương cánh tay trơn nhẵn, giảm ma sát khi chỏm xoay trong ổ chảo.",
+      "en": "Function: makes the head of the humerus smooth and cuts friction as it turns in the glenoid cavity.",
+      "facts_in_text": [
+       "f.cart.head_of_humerus.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.head_of_humerus.nature"
+      ]
+     },
+     {
+      "vi": "Ở khớp vai, sụn khớp của ổ chảo trung bình dày hơn sụn khớp của chỏm xương cánh tay.",
+      "en": "At the shoulder, the articular cartilage of the glenoid cavity is on average thicker than that of the head of the humerus.",
+      "facts_in_text": [
+       "f.cart.head_of_humerus.thicker_glenoid"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.head_of_humerus.o",
+    "f.cart.head_of_humerus.a",
+    "f.cart.head_of_humerus.nature",
+    "f.cart.head_of_humerus.thicker_glenoid"
+   ]
+  },
+  {
+   "id": "cart.glenoid_cavity",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp ổ chảo",
+    "vi_alt": [],
+    "en": "articular cartilage of the glenoid cavity",
+    "vi_draft": true
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: ổ chảo xương vai, phần lòng nằm trong vành sụn viền ổ chảo.",
+      "en": "Covers: the glenoid cavity of the scapula, the hollow inside the ring of the glenoid labrum.",
+      "facts_in_text": [
+       "f.cart.glenoid_cavity.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm ổ chảo trơn nhẵn, giảm ma sát khi chỏm xương cánh tay xoay trong đó.",
+      "en": "Function: makes the glenoid cavity smooth and cuts friction as the head of the humerus turns in it.",
+      "facts_in_text": [
+       "f.cart.glenoid_cavity.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.glenoid_cavity.nature"
+      ]
+     },
+     {
+      "vi": "Ở khớp vai, sụn khớp của ổ chảo trung bình dày hơn sụn khớp của chỏm xương cánh tay.",
+      "en": "At the shoulder, the articular cartilage of the glenoid cavity is on average thicker than that of the head of the humerus.",
+      "facts_in_text": [
+       "f.cart.glenoid_cavity.thicker_glenoid"
+      ]
+     },
+     {
+      "vi": "Ổ chảo nông; một vành sụn sợi là sụn viền ổ chảo làm cho nó sâu thêm.",
+      "en": "The glenoid cavity is shallow; a rim of fibrocartilage, the glenoid labrum, makes it deeper.",
+      "facts_in_text": [
+       "f.scapula.glenoid_cavity.labrum"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.glenoid_cavity.o",
+    "f.cart.glenoid_cavity.a",
+    "f.cart.glenoid_cavity.nature",
+    "f.cart.glenoid_cavity.thicker_glenoid"
+   ]
+  },
+  {
+   "id": "cart.distal_humerus",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp đầu dưới xương cánh tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the distal end of the humerus",
+    "vi_draft": true
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: chỏm con và ròng rọc ở đầu dưới xương cánh tay.",
+      "en": "Covers: the capitulum and the trochlea at the lower end of the humerus.",
+      "facts_in_text": [
+       "f.cart.distal_humerus.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm chỏm con và ròng rọc trơn nhẵn, giảm ma sát khi khuỷu tay gấp và duỗi.",
+      "en": "Function: makes the capitulum and the trochlea smooth and cuts friction as the elbow bends and straightens.",
+      "facts_in_text": [
+       "f.cart.distal_humerus.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.distal_humerus.nature"
+      ]
+     },
+     {
+      "vi": "Sụn phủ cả rãnh giữa chỏm con và ròng rọc; vành chỏm xương quay trượt trong rãnh này khi khuỷu tay gấp và duỗi.",
+      "en": "It also covers the groove between the capitulum and the trochlea; the rim of the head of the radius slides in it as the elbow bends and straightens.",
+      "facts_in_text": [
+       "f.cart.distal_humerus.groove"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.distal_humerus.o",
+    "f.cart.distal_humerus.a",
+    "f.cart.distal_humerus.nature",
+    "f.cart.distal_humerus.groove"
+   ]
+  },
+  {
+   "id": "cart.proximal_ulna",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp đầu trên xương trụ",
+    "vi_alt": [],
+    "en": "articular cartilage of the proximal end of the ulna",
+    "vi_draft": true
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: khuyết ròng rọc và khuyết quay ở đầu trên xương trụ.",
+      "en": "Covers: the trochlear notch and the radial notch at the upper end of the ulna.",
+      "facts_in_text": [
+       "f.cart.proximal_ulna.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm hai khuyết trơn nhẵn, giảm ma sát khi ròng rọc xương cánh tay và chỏm xương quay chuyển động trên đó.",
+      "en": "Function: makes the two notches smooth and cuts friction as the trochlea of the humerus and the head of the radius move in them.",
+      "facts_in_text": [
+       "f.cart.proximal_ulna.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.proximal_ulna.nature"
+      ]
+     },
+     {
+      "vi": "Ở phần lớn mọi người, một dải xương hẹp không có sụn chạy ngang qua giữa khuyết ròng rọc, ngăn sụn của mỏm khuỷu với sụn của mỏm vẹt.",
+      "en": "In most people a narrow strip of bare bone crosses the middle of the trochlear notch and separates the cartilage of the olecranon from that of the coronoid process.",
+      "facts_in_text": [
+       "f.cart.proximal_ulna.bare_strip"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.proximal_ulna.o",
+    "f.cart.proximal_ulna.a",
+    "f.cart.proximal_ulna.nature",
+    "f.cart.proximal_ulna.bare_strip"
+   ]
+  },
+  {
+   "id": "cart.head_of_radius",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp chỏm xương quay",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the radius",
+    "vi_draft": true
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: đài quay ở đỉnh chỏm xương quay và vành khăn quay ở quanh chỏm.",
+      "en": "Covers: the articular facet on top of the head of the radius and the articular circumference around it.",
+      "facts_in_text": [
+       "f.cart.head_of_radius.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm chỏm xương quay trơn nhẵn, giảm ma sát khi khuỷu tay gấp, duỗi và khi cẳng tay sấp, ngửa.",
+      "en": "Function: makes the head of the radius smooth and cuts friction as the elbow bends and straightens and the forearm turns.",
+      "facts_in_text": [
+       "f.cart.head_of_radius.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.head_of_radius.nature"
+      ]
+     },
+     {
+      "vi": "Sụn phủ kín đài quay nhưng chỉ phủ khoảng 240° của vành khăn quay; một phần ba còn lại, ở phía ngoài, không có sụn.",
+      "en": "It covers the whole articular facet but only about 240° of the articular circumference; the other third, on the outer side, is bare.",
+      "facts_in_text": [
+       "f.cart.head_of_radius.bare_third"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.head_of_radius.o",
+    "f.cart.head_of_radius.a",
+    "f.cart.head_of_radius.nature",
+    "f.cart.head_of_radius.bare_third"
+   ]
+  },
+  {
+   "id": "cart.head_of_ulna",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp chỏm xương trụ",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the ulna",
+    "vi_draft": true
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt bên của chỏm xương trụ, nơi tiếp khớp với xương quay, và mặt dưới của chỏm, nơi áp vào đĩa khớp.",
+      "en": "Covers: the side of the head of the ulna, where it meets the radius, and its lower face, which lies against the articular disc.",
+      "facts_in_text": [
+       "f.cart.head_of_ulna.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm chỏm xương trụ trơn nhẵn, giảm ma sát khi xương quay xoay quanh chỏm lúc cẳng tay sấp và ngửa.",
+      "en": "Function: makes the head of the ulna smooth and cuts friction as the radius turns around it when the forearm turns.",
+      "facts_in_text": [
+       "f.cart.head_of_ulna.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.head_of_ulna.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.head_of_ulna.o",
+    "f.cart.head_of_ulna.a",
+    "f.cart.head_of_ulna.nature"
+   ]
+  },
+  {
+   "id": "cart.ulnar_notch_of_radius",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp khuyết trụ xương quay",
+    "vi_alt": [],
+    "en": "articular cartilage of the ulnar notch of the radius",
+    "vi_draft": true
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: khuyết trụ ở mặt trong đầu dưới xương quay.",
+      "en": "Covers: the ulnar notch on the inner side of the lower end of the radius.",
+      "facts_in_text": [
+       "f.cart.ulnar_notch_of_radius.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm khuyết trụ trơn nhẵn, giảm ma sát khi xương quay xoay quanh chỏm xương trụ lúc cẳng tay sấp và ngửa.",
+      "en": "Function: makes the notch smooth and cuts friction as the radius turns around the head of the ulna when the forearm turns.",
+      "facts_in_text": [
+       "f.cart.ulnar_notch_of_radius.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.ulnar_notch_of_radius.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.ulnar_notch_of_radius.o",
+    "f.cart.ulnar_notch_of_radius.a",
+    "f.cart.ulnar_notch_of_radius.nature"
+   ]
+  },
+  {
+   "id": "cart.carpal_surface_of_radius",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của mặt khớp cổ tay xương quay",
+    "vi_alt": [],
+    "en": "articular cartilage of the carpal articular surface of the radius",
+    "vi_draft": true
+   },
+   "home": "wrist",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp cổ tay ở đầu dưới xương quay, nơi tiếp khớp với xương thuyền và xương nguyệt.",
+      "en": "Covers: the carpal articular surface at the lower end of the radius, which meets the scaphoid and the lunate.",
+      "facts_in_text": [
+       "f.cart.carpal_surface_of_radius.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi bàn tay gấp, duỗi và nghiêng sang hai bên ở cổ tay.",
+      "en": "Function: makes the surface smooth and cuts friction as the hand bends, straightens and tilts at the wrist.",
+      "facts_in_text": [
+       "f.cart.carpal_surface_of_radius.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.carpal_surface_of_radius.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.carpal_surface_of_radius.o",
+    "f.cart.carpal_surface_of_radius.a",
+    "f.cart.carpal_surface_of_radius.nature"
+   ]
+  },
+  {
+   "id": "cart.proximal_carpal_row",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp hàng trên xương cổ tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the proximal row of carpal bones",
+    "vi_draft": true
+   },
+   "home": "wrist",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt trên của xương thuyền, xương nguyệt và xương tháp, nơi tiếp khớp với xương quay và đĩa khớp.",
+      "en": "Covers: the upper surfaces of the scaphoid, lunate and triquetrum, which meet the radius and the articular disc.",
+      "facts_in_text": [
+       "f.cart.proximal_carpal_row.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi hàng trên xương cổ tay chuyển động dưới xương quay và đĩa khớp.",
+      "en": "Function: makes the surface smooth and cuts friction as the proximal row moves under the radius and the disc.",
+      "facts_in_text": [
+       "f.cart.proximal_carpal_row.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.proximal_carpal_row.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.proximal_carpal_row.o",
+    "f.cart.proximal_carpal_row.a",
+    "f.cart.proximal_carpal_row.nature"
+   ]
+  },
+  {
+   "id": "cart.intercarpal",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của các khớp gian cổ tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the intercarpal joints",
+    "vi_draft": true
+   },
+   "home": "wrist",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các mặt khớp giữa các xương cổ tay với nhau.",
+      "en": "Covers: the facets between the carpal bones.",
+      "facts_in_text": [
+       "f.cart.intercarpal.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương cổ tay trượt nhẹ trên nhau.",
+      "en": "Function: makes the facets smooth and cuts friction as the carpal bones glide a little on each other.",
+      "facts_in_text": [
+       "f.cart.intercarpal.a"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.cart.intercarpal.o",
+    "f.cart.intercarpal.a"
+   ]
+  },
+  {
+   "id": "cart.carpometacarpal",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp cổ tay – bàn tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the carpometacarpal joints",
+    "vi_draft": true
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các mặt khớp giữa hàng dưới xương cổ tay và nền năm xương đốt bàn tay.",
+      "en": "Covers: the facets between the distal row of carpal bones and the bases of the five metacarpals.",
+      "facts_in_text": [
+       "f.cart.carpometacarpal.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn tay chuyển động trên hàng dưới xương cổ tay.",
+      "en": "Function: makes the facets smooth and cuts friction as the bases of the metacarpals move on the distal row.",
+      "facts_in_text": [
+       "f.cart.carpometacarpal.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.carpometacarpal.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.carpometacarpal.o",
+    "f.cart.carpometacarpal.a",
+    "f.cart.carpometacarpal.nature"
+   ]
+  },
+  {
+   "id": "cart.intermetacarpal",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của các khớp gian đốt bàn tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the intermetacarpal joints",
+    "vi_draft": true
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các mặt khớp ở mặt bên của nền các xương đốt bàn tay II đến V kề nhau.",
+      "en": "Covers: the facets on the sides of the bases of the neighbouring second to fifth metacarpals.",
+      "facts_in_text": [
+       "f.cart.intermetacarpal.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn tay trượt nhẹ trên nhau.",
+      "en": "Function: makes the facets smooth and cuts friction as the bases of the metacarpals glide a little on each other.",
+      "facts_in_text": [
+       "f.cart.intermetacarpal.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.intermetacarpal.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.intermetacarpal.o",
+    "f.cart.intermetacarpal.a",
+    "f.cart.intermetacarpal.nature"
+   ]
+  },
+  {
+   "id": "cart.metacarpophalangeal",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp đốt bàn – đốt ngón tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the metacarpophalangeal joints",
+    "vi_draft": true
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: chỏm các xương đốt bàn tay và nền các đốt gần ngón tay.",
+      "en": "Covers: the heads of the metacarpals and the bases of the proximal phalanges.",
+      "facts_in_text": [
+       "f.cart.metacarpophalangeal.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các ngón tay cử động trên chỏm xương đốt bàn tay.",
+      "en": "Function: makes the surfaces smooth and cuts friction as the fingers move on the heads of the metacarpals.",
+      "facts_in_text": [
+       "f.cart.metacarpophalangeal.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.metacarpophalangeal.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.metacarpophalangeal.o",
+    "f.cart.metacarpophalangeal.a",
+    "f.cart.metacarpophalangeal.nature"
+   ]
+  },
+  {
+   "id": "cart.interphalangeal_hand",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp gian đốt ngón tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the interphalangeal joints of the hand",
+    "vi_draft": true
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: chỏm và nền các đốt ngón tay ở những chỗ chúng tiếp khớp với nhau.",
+      "en": "Covers: the heads and bases of the phalanges of the fingers where they meet.",
+      "facts_in_text": [
+       "f.cart.interphalangeal_hand.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các ngón tay gấp và duỗi.",
+      "en": "Function: makes the surfaces smooth and cuts friction as the fingers bend and straighten.",
+      "facts_in_text": [
+       "f.cart.interphalangeal_hand.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.interphalangeal_hand.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.interphalangeal_hand.o",
+    "f.cart.interphalangeal_hand.a",
+    "f.cart.interphalangeal_hand.nature"
+   ]
+  }
+ ]
+}
