@@ -600,8 +600,9 @@ export class Viewer {
       // state before the selected part's own spread (null: everything home), baseId: that part,
       // hand: she slid something since it was selected; seq counts events, selSeq: the
       // selection's; handAt: part -> seq of its last slide by hand; slideBase: part -> { to, seq },
-      // every offset as it stood when that part left its place on its rails
-      base: null, baseId: null, hand: false, seq: 0, selSeq: 0, handAt: new Map(), slideBase: new Map(),
+      // every offset as it stood when that part left its place on its rails; anew: the selected part's own spread is laid
+      // out once more, for another view (_apartAgain)
+      base: null, baseId: null, anew: false, hand: false, seq: 0, selSeq: 0, handAt: new Map(), slideBase: new Map(),
       // eye: the one the parts stand aside for (SpreadWorld.eyeOf); looked: { eye, seen } another one from which the
       // selected part shows well enough as they stand (see _turnSoon)
       eye: null, looked: null };
@@ -2062,9 +2063,9 @@ export class Viewer {
     const a = this._ap;
     if ( ! a.on ) return null;
     if ( id !== this.selected && this.riders.goes( id ) ) return this._apOff( this.riders.on.get( id )[ 0 ] );
-    const next = id === this.selected && a.id !== id && ! a.hand && a.baseId !== id && this.canApart();
-    const o = ( next ? a.base?.to.get( id ) : a.to.get( id ) ) || null;
-    return o && this._spreadK( id ) !== 1 ? o.clone().multiplyScalar( this._spreadK( id ) ) : o;
+    const picked = id === this.selected && a.id !== id && this.canApart(), next = picked && ! a.hand && a.baseId !== id;
+    const o = ( next ? a.base?.to.get( id ) : a.to.get( id ) ) || null, k = picked ? 1 : this._spreadK( id );
+    return o && k !== 1 ? o.clone().multiplyScalar( k ) : o;
   }
 
   // How far a part has still to go from where it is drawn, to where it stands once the spread has gone on around it (it is
@@ -2086,9 +2087,12 @@ export class Viewer {
   // selected one stands that many times as far off its home, on the same line; the selected part
   // stays where it is. Only the drawing (and what is measured from it) changes: the plan, its
   // checks and the offsets kept are the plan's own, so a scale never changes which parts move.
+  // The part that stays is the one the places were worked out around (_ap.baseId): one just picked keeps
+  // its distance until its own plan is there, and one whose card was closed does not jump away. What she
+  // slid by hand stays where she put it too, also while another part is picked.
   // (soft parts go SOFT_SPREAD times as far: a muscle is as thick as the room the plan makes, enough for thin
   // bones, so the gaps did not show)
-  _spreadK( id ) { return id === this.selected || id === this._ap.id ? 1 : ( this.spreadScale || 1 ) * ( this._byKind && ! this._ap.near && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
+  _spreadK( id ) { return id === this._ap.baseId || this._ap.handAt.has( id ) ? 1 : ( this.spreadScale || 1 ) * ( this._byKind && ! this._ap.near && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
   setSpreadScale( k ) {
     k = Math.min( 3, Math.max( 0.5, + k || 1 ) );
     if ( k === this.spreadScale ) return;
@@ -2272,15 +2276,19 @@ export class Viewer {
     this._apartAgain( a.anim ? a.anim.ms : this._apartMs( APART_MS ) );
   }
   // The spread is made again for another view: only around the part selected now (one just picked waits for its outline
-  // frame), or with none selected (apartAround), and while no part was moved by hand since it was picked (one layer: at all).
+  // frame), or with none selected (apartAround), and while no part was moved by hand since it was picked. (One layer: nor
+  // around a part whose spread is kept from before a slide by hand, as that is laid out once.)
   _apartFollows() {
     const a = this._ap;
-    return !! ( a.on && a.id && ! a.hand && ( ! a.base || this._layered ) && a.plan?.aside && ( ! this.selected || a.id === this.selected ) );
+    return !! ( a.on && a.id && ! a.hand && ( ! a.base || this._layered || ! a.base.applied.has( a.id ) ) && a.plan?.aside && ( ! this.selected || a.id === this.selected ) );
   }
-  // ... and is aimed so: what was moved by hand before that part was picked stays where it was put (SpreadWorld._frontFrom)
+  // ... and is aimed so: what was moved by hand before that part was picked stays where it was put. The others stand as the
+  // new plan has them (several layers, SpreadWorld._frontFrom), or it is laid on them as they stood before the pick
+  // (one layer: anew, see _apartNext).
   _apartAgain( ms ) {
     const a = this._ap;
-    if ( a.base ) a.applied.delete( a.id );
+    if ( a.base && this._layered ) a.applied.delete( a.id );
+    a.anew = !! a.base && ! this._layered;
     this._apartAim( a.id, ms, !! a.base );
   }
   // what SpreadWorld.covered asks, for the parts as they stand spread; and how much of the selected part they may cover
@@ -2398,20 +2406,19 @@ export class Viewer {
   // The offsets on screen at the fraction e (eased) of the way from `from` (the offsets on screen
   // when the animation began; u0 the shading value then) to the targets; at 1 exactly the targets,
   // and the identity for every part without one. The see-through overlay copies the selected
-  // part's matrix in the same step.
+  // part's matrix in the same step. (cur and from are the offsets as drawn, the slider's factor in them: a part's
+  // factor changes when it is picked or let go, and it goes there on its way instead of jumping in the first step.)
   _apartShow( e, from, u0 ) {
     const a = this._ap, done = e >= 1;
     const next = new Map();
     for ( const id of new Set( [ ...from.keys(), ...a.to.keys() ] ) ) {
       const p = this.parts.get( id ), t = a.to.get( id );
       if ( ! p ) continue; // (a sheet's share of a bone's way: riders)
-      let v = null;
-      if ( done ) v = t ? t.clone() : null;
-      else v = ( from.get( id ) || new THREE.Vector3() ).clone().lerp( t || _zero, e );
+      let v = t ? t.clone().multiplyScalar( this._spreadK( id ) ) : null;
+      if ( ! done ) v = ( from.get( id ) || new THREE.Vector3() ).clone().lerp( v || _zero, e );
       if ( v ) next.set( id, v );
       if ( ! p.mesh ) continue;
-      const sk = v ? this._spreadK( id ) : 1;
-      if ( v ) p.mesh.matrix.makeTranslation( v.x * sk, v.y * sk, v.z * sk ); else p.mesh.matrix.identity();
+      if ( v ) p.mesh.matrix.makeTranslation( v.x, v.y, v.z ); else p.mesh.matrix.identity();
       p.hullMesh.matrix.copy( p.mesh.matrix );
       p.mesh.matrixWorldNeedsUpdate = p.hullMesh.matrixWorldNeedsUpdate = true;
     }
@@ -2535,8 +2542,9 @@ export class Viewer {
   // what stands now becomes the next base. The same part selected again (after the card's X)
   // changes nothing. The id's targets.
   _apartNext( id ) {
-    const a = this._ap;
-    if ( ! a.hand && a.baseId === id ) return this._apartMore( id );
+    const a = this._ap, anew = a.anew;
+    a.anew = false;
+    if ( ! a.hand && a.baseId === id && ! anew ) return this._apartMore( id );
     if ( ! a.hand ) {
       if ( ! a.base ) { const to = this._apartTargets( id ); this._apartFresh( id ); return to; }
       this._apartRestore( a.base );
@@ -2548,7 +2556,7 @@ export class Viewer {
   // a spread laid out from home around id (null: off): no base, no moves of hers
   _apartFresh( id ) {
     const a = this._ap;
-    a.base = null; a.baseId = id; a.hand = false; a.selSeq = ++ a.seq; a.handAt = new Map(); a.slideBase = new Map();
+    a.base = null; a.baseId = id; a.anew = a.hand = false; a.selSeq = ++ a.seq; a.handAt = new Map(); a.slideBase = new Map();
   }
 
   // the state of the parts (offsets and what goes with them), and back to it
