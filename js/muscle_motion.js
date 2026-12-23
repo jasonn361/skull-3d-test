@@ -488,6 +488,7 @@ export class MuscleMotion {
       L.m1.push( p ); L.m2.push( q ); L.th.push( th );
       L.thin.push( Math.sqrt( 2 * Math.max( 0, ( pp + qq ) / 2 - Math.hypot( ( pp - qq ) / 2, pq ) ) ) );   // (a round belly: its radius)
     }
+    L.mid = [ ...L.thin ].sort( ( a, b ) => a - b )[ N / 2 ];
     return ( part._middle = L );
   }
 
@@ -659,12 +660,15 @@ export class MuscleMotion {
     const along = x * L.d[ 0 ] + y * L.d[ 1 ] + z * L.d[ 2 ], u = Math.min( 1, Math.abs( along / L.half ) );
     // (the ends stay on their bones; 2026-12-18: so does every point that lies on a bone, the broad origins
     // such as the gluteus medius on the ilium: no swelling within 3 mm of a bone, all of it from 20 mm)
-    const k = k0 * Math.cos( u * Math.PI / 2 ) ** 1.5 * this._free( part, R0 );
+    let k = k0 * Math.cos( u * Math.PI / 2 ) ** 1.5 * this._free( part, R0 );
     const f = Math.min( L.N - 1, Math.max( 0, ( along + L.half ) / ( 2 * L.half ) * L.N - 0.5 ) ), i = Math.min( L.N - 2, Math.floor( f ) ), v = f - i;
     const at = ( l ) => l[ i ] * ( 1 - v ) + l[ i + 1 ] * v;
     const p = x * L.e1[ 0 ] + y * L.e1[ 1 ] + z * L.e1[ 2 ] - at( L.m1 ), q = x * L.e2[ 0 ] + y * L.e2[ 1 ] + z * L.e2[ 2 ] - at( L.m2 );
     const cs = Math.cos( at( L.th ) ), sn = Math.sin( at( L.th ) ), thin = at( L.thin );
     const most = Math.min( thin, L.deep ), { clamp } = THREE.MathUtils;
+    // (2026-12-23) a sheet that lies round the trunk has its middle line inside the trunk: stretched, it did not get thinner but sank
+    // into what lies under it, and that came through (the serratus posterior inferior through the lats as the arm turns out)
+    if ( k < 0 ) k *= clamp( 5 - 4 * Math.max( thin, L.mid ) / L.deep, 0, 1 );
     const wide = clamp( p * cs + q * sn, - most, most ) * k, thick = clamp( q * cs - p * sn, - L.deep, L.deep ) * k;
     const g1 = wide * cs - thick * sn, g2 = wide * sn + thick * cs;
     _v2.set( L.e1[ 0 ] * g1 + L.e2[ 0 ] * g2, L.e1[ 1 ] * g1 + L.e2[ 1 ] * g2, L.e1[ 2 ] * g1 + L.e2[ 2 ] * g2 );

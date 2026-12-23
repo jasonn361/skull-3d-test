@@ -15,7 +15,8 @@ through. This tool works the shapes out beforehand and js/muscle_drape.js plays 
    blends (embedded deformation, Sumner 2007): about 10 KB a muscle.
 
 usage: python3 tools/motions/drape.py muscle.latissimus_dorsi_r [...]     (needs numpy, scipy, trimesh)
-writes content/drape/<muscle>.json (all the muscles that Play bends)
+       python3 tools/motions/drape.py sternoclavicular_elevation [...]    (a joint's own movement, content/joints.json)
+writes content/drape/<muscle or movement>.json (all the muscles that Play bends); which of them are played: DRAPE and MOVES in shoulder.py
 """
 import base64, json, os, re, sys, time
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spl
@@ -75,7 +76,7 @@ FOSSA = {'infraspinatus', 'supraspinatus', 'subscapularis', 'teres_minor'}
 GLENOID = np.array([-0.1674, 1.3819, -0.0266])   # (the shoulder joint's centre, content/joints.json)
 
 
-def base(pid): return re.sub(r'_[rl]$', '', pid[len('muscle.'):])
+def base(pid): return re.sub(r'^muscle\.(.*)_[rl]$', r'\1', pid)   # (a joint's movement: as it is)
 
 
 # ------------------------------------------------------------------ the models
@@ -391,8 +392,14 @@ class Scene:
     """the bones of a Play, turned as the engine turns them, and the muscles it bends"""
     def __init__(self, layer, pid, log=print):
         self.layer, self.pid, self.log = layer, pid, log
-        self.data = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
-        J = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['joints']
+        J = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))
+        if layer: self.data = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
+        else:   # (a joint's own movement: every layer's muscles that make it or help)
+            self.data = {**J, 'muscles': {pid: [pid]}, 'helps': {}}
+            for L in LAYERS:
+                for l in map(json.load(open(os.path.join(ROOT, 'content', L, 'motions.json'))).get, ('muscles', 'helps')):
+                    for m, x in (l or {}).items(): self.data['helps'][m] = self.data['helps'].get(m, []) + x
+        J = J['joints']
         for m in self.data['motions'].values():
             if m.get('joint') in J and not m.get('moving') and not self.data['joints'].get(m['joint'], {}).get('moving'): m['moving'] = J[m['joint']].get('moving')
         self.scale = (self.data.get('scale') or {}).get(pid, 1)
@@ -417,7 +424,9 @@ class Scene:
 
     def setup(self, only=None):
         t0 = time.time()
-        probe = self.groups(self.pose(-0.37)) if self.pose(-0.37) else self.groups(self.pose(0.41))
+        # (a Play that starts at rest: nothing moves on the way to its start, all bones would count as one)
+        moves = lambda T: any(not np.allclose(M, I4, atol=1e-6) for M in T.values())
+        probe = self.groups(self.pose(-0.37) if moves(self.pose(-0.37)) else self.pose(0.41))
         self.gr = [sorted(g[0]) for g in probe]
         self.of = {b: k for k, g in enumerate(self.gr) for b in g}
         trees = {b: cKDTree(np.vstack([m.vertices, trimesh.sample.sample_surface(m, max(200, int(m.area / 4e-6)), seed=1)[0]])) for b, m in self.bones.items() if len(m.faces)}
@@ -791,6 +800,9 @@ def solve(layer, pid, act=0.12, log=print):
     r = S.run(us, act=lambda p, u: act * (max(u, 0) if not back else 0) if base(p) in acting else 0.0, sub=SUB)
     parts = {}; frames = finish(S.mus, r, log)
     for m in S.mus:
+        # (the deltoid's own Play lifts the arm no higher than the shoulder: that far the muscles round the joint keep their shape when the
+        # page bends them itself, and there the shortening deltoid stands out, which these shapes held flat; the sheets of the trunk need them)
+        if base(pid) in WRAP and base(m.pid) in WRAP: continue
         P, f, e = frames[m.pid]
         log('  %-20s %3d frames, off by %.2f mm on average, at most %.1f mm' % (base(m.pid), len(P), 1000 * e.mean(), 1000 * e.max()))
         parts[m.pid] = {'n': len(P), 'p': b64(P), 'f': b64(f)}
@@ -803,5 +815,5 @@ def solve(layer, pid, act=0.12, log=print):
 
 if __name__ == '__main__':
     for a in sys.argv[1:]:
-        layer = next(L for L in LAYERS if a in json.load(open(os.path.join(ROOT, 'content', L, 'motions.json'))).get('muscles', {}))
+        layer = next(L for L in LAYERS if a in json.load(open(os.path.join(ROOT, 'content', L, 'motions.json'))).get('muscles', {})) if a.startswith('muscle.') else None
         solve(layer, a)

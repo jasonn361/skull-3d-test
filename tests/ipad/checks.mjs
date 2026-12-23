@@ -2909,7 +2909,7 @@ export const CHECKS = [
     // those views a joint moved its bones and no muscle took part. Looked at with one, two and three files.
     id: 'jointmuscles', title: 'A joint\'s movement has its muscles, also in a view with several motion files', orientations: [ 'portrait' ],
     async run( t ) {
-      const VIEWS = [ 'mix-lower_limb--bone-muscle', 'mix-skull--bone-muscle', 'mix-thorax-pelvis--bone-muscle', 'mix-skull-vertebral_column--bone-muscle' ];
+      const ARM = 'mix-thorax-upper_limb--bone-muscle', VIEWS = [ 'mix-lower_limb--bone-muscle', 'mix-skull--bone-muscle', 'mix-thorax-pelvis--bone-muscle', 'mix-skull-vertebral_column--bone-muscle', ARM ];
       let most = 0, shot = false;
       for ( const id of VIEWS ) {
         const { ctx, page } = await t.open( '?section=' + id );
@@ -2930,6 +2930,10 @@ export const CHECKS = [
           const want = new Map(), bad = [], played = [], same = ( a, b ) => JSON.stringify( a ) === JSON.stringify( b );
           files.forEach( ( f, i ) => { if ( ! f ) bad.push( urls[ i ] + ' does not load' ); else for ( const [ k, list ] of Object.entries( f.muscles || {} ) ) if ( v.parts.has( k ) ) want.set( k, list ); } );
           for ( const [ k, list ] of want ) if ( ! same( d.muscles?.[ k ], list ) ) bad.push( k + ( d.muscles?.[ k ] ? ' has another list of movements' : ' is not known to the joints' ) );
+          // (2026-12-23) and all else the files say of a muscle: who helps, which bones carry it, which muscles it pulls on
+          const own = await fetch( 'content/joints.json' ).then( ( x ) => x.json() ), rest = {};
+          for ( const f of files ) for ( const [ k, x ] of Object.entries( f || {} ) ) if ( ! ( k in own ) && x && typeof x === 'object' && ! Array.isArray( x ) ) rest[ k ] = { ...rest[ k ], ...x };
+          for ( const [ k, x ] of Object.entries( rest ) ) for ( const id of Object.keys( x ) ) if ( ! same( d[ k ]?.[ id ], x[ id ] ) ) { bad.push( '"' + k + '" of ' + id + ' is not known to the joints' ); break; }
           // one movement for each file: a muscle of it that makes a movement of a joint of this view turns red with it
           for ( let i = 0; i < files.length; i ++ ) {
             let found = null;
@@ -2953,6 +2957,26 @@ export const CHECKS = [
         t.ok( went.length > 0 && ! plain.length, id + ': a muscle turns red with a joint\'s movement that it makes, one of each file (' + went.map( ( x ) => x.muscle.replace( 'muscle.', '' ) + ' with ' + x.motion ).join( ', ' ) + ')',
           plain.map( ( x ) => x.muscle + ' stays as it is with ' + x.motion ).join( '; ' ) );
         if ( ! shot && r.files > 1 && r.last ) { shot = true; await t.shot( 'jointmuscles-' + id, page ); }
+        // (2026-12-23) the shoulder's button raises the arm: the muscles that raise it turn red, and those of the arm go with it. Their
+        // helpers were left out, so none turned red, and the ribs held on to the biceps, which hung up to 13 cm off the arm.
+        if ( id === ARM ) {
+          const a = await page.evaluate( async () => {
+            const app = window.skullApp, v = app.viewer, off = {};
+            app.joints.hold( [ 'glenohumeral_abduction' ], 1 );
+            await new Promise( ( ok ) => setTimeout( ok, 400 ) );
+            const B = v.parts.get( 'humerus_r' ).mesh.matrix, V = v.camera.position.constructor, P = new V(), Q = new V();
+            for ( const k of [ 'muscle.biceps_brachii_r', 'muscle.triceps_brachii_r', 'muscle.brachialis_r' ] ) {
+              const m = v.parts.get( k ).mesh, now = m.geometry.getAttribute( 'position' ).array, rest = m.geometry.userData.bent && m.geometry.userData.restPos || now, top = v.parts.get( 'humerus_r' ).def.bbox.max[ 1 ];
+              off[ k ] = 0;
+              for ( let i = 0; i < now.length; i += 3 ) if ( rest[ i + 1 ] < top - 0.2 ) off[ k ] = Math.max( off[ k ], P.fromArray( rest, i ).applyMatrix4( B ).distanceTo( Q.fromArray( now, i ).applyMatrix4( m.matrix ) ) );
+            }
+            return { red: [ 'muscle.deltoid_r', 'muscle.supraspinatus_r' ].filter( ( k ) => ( v.tinted || [] ).includes( k ) ), off, turned: B.elements[ 0 ] };
+          } );
+          t.ok( a.turned < 0.9 && a.red.length === 2, id + ': the deltoid and the supraspinatus turn red as the shoulder raises the arm', 'red: ' + ( a.red.join( ', ' ) || 'neither' ) );
+          const far = Object.entries( a.off ).filter( ( [ , x ] ) => x > 0.015 );
+          t.ok( ! far.length, id + ': from the middle of the arm down its own muscles go up with it', far.map( ( [ k, x ] ) => k + ' is ' + Math.round( x * 1000 ) + ' mm off the arm' ).join( '; ' ) );
+          await t.shot( 'jointmuscles-arm', page );
+        }
         const after = await page.evaluate( async () => { const v = window.skullApp.viewer; window.skullApp.joints.stop(); await new Promise( ( ok ) => setTimeout( ok, 300 ) ); return ( v.tinted || [] ).length; } );
         t.ok( after === 0, id + ': no muscle keeps the colour when the movement is over', after + ' still coloured' );
         t.ok( ! page.problems.length, id + ': no errors, nothing asked for that does not exist', page.problems.slice( 0, 5 ).join( ' | ' ) );
