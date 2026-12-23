@@ -137,6 +137,8 @@ the groups, the colour), `articular.py` + `surface_rules.py` (the builder), `she
 
 Rules of the shape (all in `articular.py`'s header):
 
+- The arm's wrist and hand stand elsewhere on the forearm than in the source (`tools/wrist`): `placed` in
+  `joints_upper_limb.py` takes the marks along with their bones. The places written in that file are those of the app's bones.
 - The shell is built on the app's own bone, on the area the source marks as joint surface. The
   source marks whole triangles, so its own border is a zigzag; the sheet ends along a smooth line
   through the middle of that zigzag which keeps the area of every piece. Where the sheets of two

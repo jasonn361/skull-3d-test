@@ -16,8 +16,10 @@ Thickness (mm, the mean of the surface) and where it comes from: THICKNESS_SOURC
 was found (the acromioclavicular joint, the wrist and the hand) the layer takes the room the model's bones
 leave, at most 1 mm."""
 import os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, '..', 'wrist')]
 from surface_rules import across, against, between, comp, face, flat, rough, side, strip, under  # noqa: E402
+from moved import moved  # noqa: E402
 
 MEMBER = 'upper_limb_joint_cartilages'
 REGION = 'upper_limb'
@@ -35,6 +37,13 @@ PP = tuple(f'proximal_phalanx_hand_{i}_r' for i in range(1, 6))
 MP = tuple(f'middle_phalanx_hand_{i}_r' for i in range(2, 6))
 DP = tuple(f'distal_phalanx_hand_{i}_r' for i in range(1, 6))
 FOREARM = ('radius_r', 'ulna_r')
+
+
+def placed(bone, places):
+    """The source's marks lie on its own bones, whose wrist and hand stand wrong on the forearm: they go with the bones
+    (tools/wrist). The places below are those of the app's bones, which stand right."""
+    return moved(places, bone)
+
 
 # how far a triangle may look for the bone it faces (m): the small bones of the hand lie side by side. The triquetrum
 # looks further: the articular disc is between it and the ulna.
@@ -80,19 +89,22 @@ EDITS = {
     'radius_r': [side(point=(-0.2384, 1.0873, -0.0313), axis=(-0.014, 0.996, 0.083), toward=(-0.758, -0.015, -0.652), degrees=116,
                       edge=((-0.23890, 1.08998, -0.02905), (0.057, 0.967, -0.249)), corner=0.002)],
     'scapula_r': [under('lig.glenoid_labrum_r')],
-    'scaphoid_r': [rough((-0.2729, 0.8576, 0.0117), (-0.2760, 0.8576, 0.0143), (-0.2807, 0.8569, 0.0192), (-0.2819, 0.8562, 0.0231),
-                         (-0.2818, 0.8557, 0.0210), (-0.2800, 0.8550, 0.0174), (-0.2772, 0.8541, 0.0139), (-0.2728, 0.8534, 0.0129)),
-                   rough((-0.2729, 0.8576, 0.0117), (-0.2728, 0.8534, 0.0129), (-0.2703, 0.8514, 0.0144), (-0.2690, 0.8515, 0.0126), (-0.2663, 0.8548, 0.0102)),
-                   rough((-0.2791, 0.8568, 0.0174), (-0.2808, 0.8575, 0.0213), (-0.2790, 0.8575, 0.0252), (-0.2790, 0.8548, 0.0258), (-0.2820, 0.8552, 0.0234), (-0.2802, 0.8550, 0.0177)),
-                   rough((-0.2813, 0.8566, 0.0228), (-0.2784, 0.8576, 0.0220), (-0.2736, 0.8568, 0.0229), (-0.2774, 0.8546, 0.0259), (-0.2808, 0.8554, 0.0253))],
-    'lunate_r': [rough((-0.2588, 0.8573, 0.0212), (-0.2498, 0.8568, 0.0239), (-0.2466, 0.8557, 0.0220), (-0.2533, 0.8495, 0.0232), (-0.2585, 0.8490, 0.0240), (-0.2606, 0.8528, 0.0243)),
-                 rough((-0.2443, 0.8572, 0.0163), (-0.2492, 0.8556, 0.0119), (-0.2533, 0.8542, 0.0104), (-0.2533, 0.8478, 0.0108), (-0.2527, 0.8478, 0.0109)),
-                 rough((-0.2510, 0.8549, 0.0112), (-0.2582, 0.8537, 0.0108), (-0.2585, 0.8478, 0.0107), (-0.2510, 0.8478, 0.0112))],
+    'scaphoid_r': [rough((-0.2826, 0.8551, 0.0197), (-0.2833, 0.8561, 0.0235), (-0.2837, 0.8575, 0.0302), (-0.2820, 0.8585, 0.0339),
+                         (-0.2831, 0.8571, 0.0325), (-0.2838, 0.8550, 0.0291), (-0.2835, 0.8528, 0.0251), (-0.2807, 0.8517, 0.0217)),
+                   rough((-0.2826, 0.8551, 0.0197), (-0.2807, 0.8517, 0.0217), (-0.2774, 0.8505, 0.0217), (-0.2775, 0.8498, 0.0196), (-0.2778, 0.8518, 0.0152)),
+                   rough((-0.2836, 0.8567, 0.0279), (-0.2826, 0.8589, 0.0315), (-0.2789, 0.8605, 0.0330), (-0.2779, 0.8583, 0.0342), (-0.2817, 0.8577, 0.0345), (-0.2837, 0.8552, 0.0294)),
+                   rough((-0.2819, 0.8587, 0.0332), (-0.2805, 0.8593, 0.0304), (-0.2761, 0.8589, 0.0281), (-0.2765, 0.8581, 0.0333), (-0.2797, 0.8586, 0.0349))],
+    'lunate_r': [rough((-0.2692, 0.8595, 0.0234), (-0.2607, 0.8596, 0.0274), (-0.2572, 0.8585, 0.0260), (-0.2637, 0.8521, 0.0266), (-0.2690, 0.8514, 0.0267), (-0.2713, 0.8551, 0.0265)),
+                 rough((-0.2542, 0.8598, 0.0206), (-0.2583, 0.8577, 0.0157), (-0.2621, 0.8561, 0.0137), (-0.2619, 0.8497, 0.0145), (-0.2613, 0.8497, 0.0147)),
+                 rough((-0.2599, 0.8569, 0.0148), (-0.2670, 0.8553, 0.0134), (-0.2670, 0.8494, 0.0136), (-0.2597, 0.8498, 0.0152))],
 }
 # Facets that the source leaves out (surface_rules.py; the check that both bones of a joint carry a facet found them):
 #   scaphoid    the inner part of its lower surface, for the trapezoid, beside the trapezium's (Gray 1918; Elsevier, "Trapezoid
 #               articular facet of scaphoid bone")
 #   lunate      the flat crescent on its outer side for the scaphoid (Gray; Wikipedia, "Lunate bone")
+#   triquetrum  the outer, rounded part of its upper surface, for the articular disc of the wrist (Gray 1918, "a lateral convex
+#               articular portion which articulates with the triangular articular disk of the wrist"; Wikipedia, "Wrist",
+#               "Radiocarpal joint": scaphoid, lunate and triquetrum below, the radius and the disc above)
 #   trapezium   the small oval one for the second metacarpal, on its inner side below the trapezoid's (Gray; Wikipedia, "Trapezium")
 #   second to fifth metacarpal   the bases carry facets for each other (VTT page 79: "Trừ xương đốt bàn tay I, mỗi xương
 #               đều khớp với xương đốt bàn tay bên cạnh"): one long one between the second and the third, two oval ones
@@ -100,7 +112,8 @@ EDITS = {
 #               On the model they are where the bases lie against each other
 MORE = {
     'scaphoid_r': [across('trapezoid_r', 0.005)],
-    'lunate_r': [flat((-0.2588, 0.8554, 0.0174), 28)],
+    'lunate_r': [flat((-0.2686, 0.8574, 0.0197), 28)],
+    'triquetrum_r': [against('lig.distal_radioulnar_disc_r', 0.010)],
     'trapezium_r': [against('metacarpal_2_r', 0.002)],
     'metacarpal_2_r': [against('trapezium_r', 0.002), against('metacarpal_3_r', 0.0015)],
     'metacarpal_3_r': [against('metacarpal_2_r', 0.002), against('metacarpal_4_r', 0.0015)],
