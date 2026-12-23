@@ -34,9 +34,35 @@ LAYERS = {'lower_limb': (('bone', 'lower_limb', 'lower_limb_full.glb'), ('muscle
 # the levels. groups: the groups of muscles as the textbooks divide the limb there, each with the vessels and nerves that run in
 # it; under: what lies between the deep fascia and the skin (a nerve named in both has branches in both: each lies where the
 # model has it); walls: the walls between two groups, by the textbooks' names; bands: parts of the muscle layer that are a
-# thickened band of the deep fascia; canal: a passage between the muscles that the textbooks name, with what runs in it;
-# roof: the sheet of fascia that closes the canal, and the muscle under which it lies
+# thickened band of the deep fascia; canal: a passage or room between the muscles that the textbooks name, with what runs in
+# it (True: a room that also takes the loose tissue which the muscles leave free beside it); roof: the sheet of fascia that
+# closes the canal, and the muscle under which it lies; beyond: what the models have at this height outside the limb (the
+# vessels and the nerve of the scrotum, which hangs before the top of the thigh): not part of the slice. lines: the walls
+# that lie on the muscles of one group and not midway between two (the thin sheet behind adductor magnus; the layer of the
+# gluteal fascia under gluteus maximus). covers: a wall that is one sheet with the deep fascia over the muscles of its group
+# (the gluteal fascia, which holds gluteus maximus between its two layers): there the deep fascia is that part. A wall that
+# bears the name of the fascia is a layer of it and one part with it
 VIEWS = {
+    'cut_thigh_upper': {
+        'limb': 'lower_limb', 'y': 0.77,
+        'groups': {
+            'anterior': ('muscle.rectus_femoris', 'muscle.vastus_lateralis', 'muscle.vastus_intermedius', 'muscle.vastus_medialis', 'muscle.sartorius',
+                         'artery.femoral', 'vein.femoral', 'nerve.saphenous', 'nerve.femoral', 'artery.lateral_circumflex_femoral'),
+            'medial': ('muscle.pectineus', 'muscle.adductor_longus', 'muscle.adductor_brevis', 'muscle.adductor_magnus', 'muscle.gracilis',
+                       'nerve.obturator', 'artery.deep_femoral', 'vein.deep_femoral'),
+            'posterior': ('muscle.biceps_femoris', 'muscle.semitendinosus', 'muscle.semimembranosus', 'nerve.sciatic', 'nerve.posterior_femoral_cutaneous'),
+            'gluteal': ('muscle.gluteus_maximus',)},
+        'under': ('vein.great_saphenous', 'nerve.lateral_femoral_cutaneous', 'nerve.femoral'),
+        'beyond': ('artery.superficial_external_pudendal', 'vein.external_pudendal', 'nerve.genitofemoral'),
+        'bands': ('muscle.iliotibial_tract',),
+        'canal': ('bc_femoral_triangle', ('artery.femoral', 'vein.femoral', 'nerve.saphenous'), True),
+        'walls': {'bc_medial_intermuscular_septum_thigh': [('anterior', 'medial')],
+                  'bc_posterior_intermuscular_septum_thigh': [('medial', 'posterior'), ('medial', 'gluteal')],
+                  'bc_gluteal_fascia': [('gluteal', 'anterior'), ('gluteal', 'medial'), ('gluteal', 'posterior')]},
+        'lines': {'bc_posterior_intermuscular_septum_thigh': 'medial', 'bc_gluteal_fascia': 'gluteal'},
+        'covers': {'bc_gluteal_fascia': 'gluteal'},
+        'bones': {'femur': 'femur'}, 'fascia': 'bc_fascia_lata',
+        'piece': ('muscle.rectus_femoris', (0.0, 1.0))},
     'cut_thigh_mid': {
         'limb': 'lower_limb', 'y': 0.657,
         'groups': {
@@ -51,6 +77,7 @@ VIEWS = {
         'walls': {'bc_lateral_intermuscular_septum_thigh': [('anterior', 'posterior')],
                   'bc_medial_intermuscular_septum_thigh': [('anterior', 'medial')],
                   'bc_posterior_intermuscular_septum_thigh': [('medial', 'posterior')]},
+        'lines': {'bc_posterior_intermuscular_septum_thigh': 'medial'},
         'bones': {'femur': 'femur'}, 'fascia': 'bc_fascia_lata',
         'piece': ('muscle.rectus_femoris', (0.0, 1.0))},
     'cut_leg_mid': {
@@ -79,12 +106,13 @@ UNDER = 4.0 * MM           # the least tissue under the skin
 THIN = 2.0 * MM            # and where the bone lies right under the fascia (the shin)
 OVER = 1.2 * MM            # the least of it over a vein or nerve that runs in it
 SWELL = 18.0 * MM          # how gently the skin swells over one (the radius of the swelling)
-PUSH = 2.5 * MM            # how far a vein or nerve of the skin may be moved outward when the model has it in or under the fascia
+PUSH = 3.0 * MM            # how far a vein or nerve of the skin may be moved outward when the model has it in or under the fascia
 RIM = 0.20 * MM            # the sheath of a muscle (epimysium) as it is drawn round its cut face
 STEP = 0.3 * MM            # how close the points lie from which the middle between two parts is worked out
-# the shaft of each bone and how thick its compact bone is there, as in the bone's own view (the femur: femur_cut.py draws
-# 7.0 mm on the inner and 6.5 mm on the outer side of the middle of its shaft)
-BONES = {**SPECS, 'femur': {'shaft': (0.19, 0.81), 'wall': 6.8 * MM}}
+# the shaft of each bone and how thick its compact bone is there, as in the bone's own view. The femur's (femur_cut.py) draws
+# 7.0 mm on the inner and 6.5 mm on the outer side of the middle of the shaft, and the outer side thinner toward the greater
+# trochanter: by up to 15 %, from 0.55 of the bone's length to the upper end of the shaft
+BONES = {**SPECS, 'femur': {'shaft': (0.19, 0.81), 'wall': (7.0 * MM, 6.5 * MM), 'thins': (0.55, 0.15)}}
 
 
 class Glb:
@@ -280,6 +308,33 @@ def sheet(g, bones, thick=WALL, reach=4 * MM):
     return _area(unary_union(out))
 
 
+def cavity(g, spec, share):
+    """The marrow cavity of a shaft cut across at one height (share of the bone's length): the bone's outline moved inward by
+    the thickness of its compact bone. Where the bone's own view draws the side toward the body's midline (+x: the views
+    show the right limb) and the far side unlike, the wall goes evenly from the one to the other round the bone."""
+    if not isinstance(spec['wall'], tuple):
+        return _area(g.buffer(-spec['wall'], join_style=1))
+    inner, outer = spec['wall']
+    if 'thins' in spec:
+        e0, most = spec['thins']
+        t = min(1.0, max(0.0, (share - e0) / (spec['shaft'][1] - e0)))
+        outer = outer * (1 - most * t * t * (3 - 2 * t))
+    if abs(inner - outer) < 1e-9:
+        return _area(g.buffer(-inner, join_style=1))
+    # (the wall is t = outer + (inner - outer) (1 + cos a) / 2 at the angle a from the direction of the midline: the cavity is
+    # what lies at least t deep, put together from the bone narrowed step by step, each step for the directions it holds for)
+    o, far = np.array(g.centroid.coords[0]), 2 * max(np.ptp(np.array(g.bounds).reshape(2, 2), axis=0))
+    out, n = [], 32
+    for i in range(n):
+        a0, a1 = math.pi * i / n, math.pi * (i + 1) / n
+        t = outer + (inner - outer) * (1 + math.cos(a0)) / 2          # (the thickest of this step's directions: nothing is drawn too thin)
+        arc = np.linspace(a0, a1 + 1e-3, 6)
+        for sign in (1, -1):
+            wedge = Polygon([o, *(o + far * np.array([math.cos(a), sign * math.sin(a)]) for a in arc)])
+            out.append(g.buffer(-t, join_style=1).intersection(wedge))
+    return _area(largest(unary_union(out).buffer(0.3 * MM, join_style=1).buffer(-0.6 * MM, join_style=1).buffer(0.3 * MM, join_style=1)))
+
+
 _LEVELS = {}
 
 
@@ -311,6 +366,7 @@ class Level:
                     continue
                 k = p['id'][:-2]
                 raw[k] = {'kind': k.split('.')[0] if kind == 'vessel' else kind, 'shape': g, 'P': P, 'belly': belly, 'row': p, 'folder': folder}
+        self.beyond = {k: raw.pop(k)['shape'] for k in v.get('beyond', ()) if k in raw}
         self.raw = raw
         of = {k: q['kind'] for k, q in raw.items()}
         tubes = {k: oval(q['shape']) for k, q in raw.items() if of[k] in ('nerve', 'artery', 'vein')}
@@ -338,8 +394,9 @@ class Level:
         # ---- a vessel or nerve that the model has in a bone or a membrane lies beside it
         deep = {k: put(k, [pushed(q, hard, 0.15 * MM, PUSH) for q in qs]) for k, qs in deep.items()}
         # ---- the deep fascia: drawn round everything that lies under it, as taut as the veins and nerves of the skin allow
-        # (one that the model has in or under the fascia is moved outward, but no farther than PUSH)
-        solid = unary_union([hard, *muscles.values(), *sheets.values(), *deep.values()])
+        # (one that the model has in or under the fascia is moved outward, but no farther than PUSH; a vessel that lies outermost
+        # among the muscles keeps its loose tissue under the fascia)
+        solid = unary_union([hard, *muscles.values(), *sheets.values(), *[g.buffer(SHEATH) for g in deep.values()]])
         for r in (10, 8, 6, 5, 4, 3):
             inside = largest(_filled(solid.buffer(r * MM, join_style=1).buffer(-r * MM, join_style=1)))
             try:
@@ -365,7 +422,7 @@ class Level:
         room = _area(free.difference(sheath))
         canal = {}
         if v.get('canal'):                                            # (a passage that the textbooks name: the pocket of what runs in it)
-            name, holds = v['canal']
+            name, holds = v['canal'][:2]
             canal[name] = _area(unary_union([q for q in polys_of(sheath) if any(q.intersects(deep[k]) for k in holds if k in deep)]).intersection(free))
             assert not canal[name].is_empty and all(canal[name].contains(deep[k]) for k in holds if k in deep), 'the canal does not hold what runs in it'
         muscles = {k: _area(g.intersection(room)) for k, g in muscles.items()}
@@ -424,6 +481,19 @@ class Level:
         grown = {k: _area(g.buffer(-0.2 * MM, join_style=1).buffer(0.2 * MM, join_style=1)) for k, g in grown.items()}      # (no hair-thin tongues)
         grown = {k: _area(unary_union([q for q in polys_of(g) if q.area > 0.02 * max(p.area for p in polys_of(g))])) for k, g in grown.items()}
         walls = {name: _area(band.intersection(inside).difference(hard)) for name, band in bands.items()}
+        for name, a in v.get('lines', {}).items():                    # (a sheet that lies on the muscles of one group: what they leave free on their side of the border lies beyond it)
+            on = unary_union([g for k, g in grown.items() if group[k] == a])
+            gap = [q for q in polys_of(own[a].difference(unary_union([on, sheath]))) if q.distance(walls[name]) < 0.05 * MM]
+            bed = unary_union([walls[name], *gap]).buffer(0.03 * MM, join_style=1)
+            on = unary_union([on, on.buffer(1.5 * MM, join_style=1).buffer(-1.5 * MM, join_style=1).intersection(bed)])       # (it does not follow a sharp notch between two of the muscles to its end)
+            line = on.buffer(WALL, join_style=1).difference(on).intersection(bed).buffer(0.05 * MM, join_style=1).buffer(-0.05 * MM, join_style=1)
+            walls[name] = _area(unary_union([q for q in polys_of(line) if q.area > 0.05 * MM ** 2]))
+        if len(v.get('canal', ())) > 2:                               # (a room between the muscles: with the loose tissue left free beside its vessels)
+            name = v['canal'][0]
+            left = room.difference(unary_union([*grown.values(), *walls.values(), every.intersection(inside)]))
+            left = _area(unary_union([q for q in polys_of(left) if q.distance(canal[name]) < 0.02 * MM] or [Polygon()]))
+            left = left.intersection(left.buffer(-0.4 * MM, join_style=1).buffer(0.85 * MM, join_style=1))                 # (no hair-thin tongues)
+            canal[name] = _area(unary_union([canal[name], *[q for q in polys_of(left) if q.distance(canal[name]) < 0.02 * MM]]).buffer(0.02 * MM, join_style=1).buffer(-0.02 * MM, join_style=1))
         if v.get('roof'):                                             # (the sheet that closes the canal lines the deep face of the muscle over it)
             name, over_it = v['roof']
             lining = [q for g in canal.values() for q in polys_of(g.buffer(WALL, join_style=1).difference(g).intersection(grown[over_it].buffer(0.05 * MM)))]
@@ -431,7 +501,18 @@ class Level:
             walls[name] = _area(max(lining, key=lambda q: q.area))
         self.groups = {k: _area(g) for k, g in own.items()}
         # ---- the fascia round it all, the tissue under the skin with its veins and nerves, the skin
-        fascia = _area(inside.buffer(FASCIA, join_style=1).difference(inside))
+        fascia = _area(unary_union([ring, walls.pop(v['fascia'], Polygon())]))
+        for name, a in v.get('covers', {}).items():                   # (a sheet that is the deep fascia over the muscles of its group: from where they lie against it)
+            on = unary_union([g for k, g in grown.items() if group[k] == a])
+            along = inside.exterior.intersection(on.buffer(0.3 * MM, join_style=1))
+            cover = ring.intersection(along.buffer(FASCIA + 0.05 * MM, cap_style=2)).difference(unary_union(list(sheets.values()) or [Polygon()]))
+            cover = unary_union([q for q in polys_of(cover) if q.area > 0.5 * MM ** 2])
+            assert not cover.is_empty, (name, 'the muscles of its group do not lie under the fascia')
+            # (a stretch of the fascia between this sheet and a band of the fascia that is too short to be drawn apart goes with the sheet)
+            short = [q for q in polys_of(ring.difference(unary_union([cover, *sheets.values()]))) if q.area < 12 * MM ** 2 and q.distance(cover) < 0.05 * MM]
+            walls[name] = _area(unary_union([walls[name], cover, *short]).buffer(0.05 * MM, join_style=1).buffer(-0.05 * MM, join_style=1))
+            fascia = fascia.difference(unary_union([walls[name], *sheets.values()]))
+            fascia = _area(unary_union([q for q in polys_of(fascia) if q.area > 0.05 * MM ** 2]))
         shell = inside.buffer(FASCIA, join_style=1)
         bare = unary_union([g.buffer(1.5 * MM) for g in bones.values()]).intersection(inside.exterior)        # where a bone lies right under the fascia
         fat = shell.buffer(UNDER, join_style=1)
@@ -448,6 +529,7 @@ class Level:
         fat = largest(_filled(fat.buffer(25 * MM, join_style=1).buffer(-25 * MM, join_style=1)))             # (the skin lies smooth over the grooves and the veins)
         assert all(fat.contains(g.buffer(0.7 * OVER)) for g in outer) and fat.contains(shell.buffer(0.9 * THIN))
         skin = _area(fat.buffer(SKIN, join_style=1).difference(fat))
+        assert all(not fat.buffer(SKIN).intersects(g) for g in self.beyond.values()), 'what is named as beyond the limb lies in it'
         # ---- the bones: the wall of compact bone round the marrow cavity, as thick as in the bone's own view
         marrow = {}
         for k, g in bones.items():
@@ -455,7 +537,7 @@ class Level:
             q = self.raw[k]['P'][:, 1]
             share = (y - q.min()) / (q.max() - q.min())
             assert spec['shaft'][0] < share < spec['shaft'][1], (k, 'the level lies outside the shaft', share)
-            marrow[k] = _area(g.buffer(-spec['wall'], join_style=1))
+            marrow[k] = cavity(g, spec, share)
         self.layers = {**tubes, **{'marrow:' + k: g for k, g in marrow.items()}, **bones, **ligs, **sheets, **walls, v['fascia']: fascia, **canal,
                        **grown, 'bc_loose_connective_tissue': _area(inside.difference(hard)), 'bc_subcutaneous_tissue': _area(fat.difference(inside)), 'bc_skin': skin}
         self.kind = {**of, **{k: 'wall' for k in walls}, **{'marrow:' + k: 'marrow' for k in marrow}, **{k: 'band' for k in sheets}}
@@ -469,14 +551,19 @@ class Level:
             self._drawn[tol] = fitted(self.layers, tol, slit=0.4 * MM)
         return self._drawn[tol]
 
-    def tendon(self, k, piece):
-        """Whether a piece of a muscle's cut face is tendon or aponeurosis there, by the marks of the muscle's own model."""
+    def mark(self, k, piece):
+        """How much of a piece of a muscle's cut face is belly, by the marks of the muscle's own model (1 belly, 0 tendon or
+        aponeurosis; the model goes from one to the other over a few centimetres at each end of the muscle)."""
         P, belly = self.raw[k]['P'], self.raw[k]['belly']
         near = np.abs(P[:, 1] - self.v['y']) < 12 * MM
         near = near if near.sum() > 10 else np.ones(len(P), bool)
         d, i = cKDTree(P[near][:, [0, 2]]).query(shapely.get_coordinates(shapely.segmentize(piece.exterior, 0.5 * MM)), k=4)
         w = 1 / (d + 1e-5)
-        return float(((belly[near][i] * w).sum(1) / w.sum(1)).mean()) < 0.5
+        return float(((belly[near][i] * w).sum(1) / w.sum(1)).mean())
+
+    def tendon(self, k, piece):
+        """Whether a piece of a muscle's cut face is tendon or aponeurosis there: where the app draws the muscle pale."""
+        return self.mark(k, piece) < 0.5
 
 
 # ------------------------------------------------------------------ the slice as a solid
@@ -703,6 +790,18 @@ def cuts(key):
 def pale(key):
     """The muscles of which the slice meets only tendon or aponeurosis: their cut face is drawn pale."""
     return [k for k in level(key).muscles if all(tendon for _q, tendon, _own in bundles_of(key, k, DETAIL['full']))]
+
+
+def marks(key):
+    """For the muscles whose cut face is drawn pale: the mean mark of the model there (0 tendon, under 0.5 drawn as tendon).
+    Near 0 the slice meets the tendon for certain; nearer 0.5 it lies where the model goes over into the belly, and where
+    that is in a real muscle no card may state (build_content.py)."""
+    L = level(key)
+    out = {}
+    for k in pale(key):
+        rows = [(q.area, L.mark(k, q)) for q in polys_of(L.layers[k])]
+        out[k] = round(sum(a * m for a, m in rows) / sum(a for a, _ in rows), 2)
+    return out
 
 
 def areas(key):

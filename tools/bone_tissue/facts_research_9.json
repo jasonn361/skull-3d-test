@@ -467,6 +467,6 @@
   "about": "What the drawing of the thigh follows beyond facts_research_8.json, 'measures' (tools/bone_tissue/limb_cut.py); real mm.",
   "from_the_models": "As in the leg. The iliotibial tract is a part of the muscle layer: its own outline, joined to the fascia lata where it lies and drawn pale like a tendon. The femoral nerve and the lateral femoral cutaneous nerve are met in several places, each a branch: a branch lies among the muscles or under the skin where the model has it.",
   "drawn_round_them": "The fascia lata 1.0 mm; the three septa 0.5 mm along the borders between the groups; the adductor canal is the pocket of loose tissue (0.8 mm) round the femoral artery, the femoral vein and the saphenous nerve; the sheet under sartorius 0.5 mm, lining the face of sartorius that lies on the canal. Every card of these says that the thickness, the position or the shape is approximate.",
-  "bone": "Compact bone of the femur's shaft 6.8 mm (the femur's own view, tools/bone_tissue/femur_cut.py, draws 7.0 mm on the inner and 6.5 mm on the outer side of the middle of the shaft)."
+  "bone": "Compact bone of the femur's shaft as in the femur's own view (tools/bone_tissue/femur_cut.py): 7.0 mm on the inner and 6.5 mm on the outer side of the middle of the shaft, going evenly from the one to the other round the bone."
  }
 }

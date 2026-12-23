@@ -1,0 +1,314 @@
+{
+ "about": "The upper third of the thigh cut across (region cut_thigh_upper, through the femoral triangle and the lowest part of gluteus maximus; tools/bone_tissue/limb_cut.py): the facts of the parts that this view adds to the thigh's (facts_research_9.json) and the limbs' (facts_research_8.json). Two publishers or more each; a source with = in front is one the app already has. Read 2026-12-23.",
+ "sources": [
+  {
+   "id": "wp-femoral-triangle",
+   "title": "Femoral triangle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Femoral_triangle",
+   "lang": "en"
+  },
+  {
+   "id": "wp-obturator-nerve",
+   "title": "Obturator nerve",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Obturator_nerve",
+   "lang": "en"
+  },
+  {
+   "id": "tma-obturator-nerve",
+   "title": "The Obturator Nerve",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/nerves/obturator-nerve/",
+   "lang": "en"
+  },
+  {
+   "id": "els-gluteal-fascia",
+   "title": "Gluteal fascia (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/gluteal-fascia-right/17710",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_femoral_triangle.identity",
+   "about": "bc_femoral_triangle",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Tam giác đùi là một vùng hình tam giác ở phần trên của đùi, phía trước trong, ngay dưới dây chằng bẹn.",
+    "en": "The femoral triangle is a triangular region in the upper part of the thigh, on its front and inner side, just below the inguinal ligament."
+   },
+   "sources": [
+    "wp-femoral-triangle",
+    "=tma-femoral-triangle",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_femoral_triangle.borders",
+   "about": "bc_femoral_triangle",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Nó được giới hạn ở trên bởi dây chằng bẹn, ở ngoài bởi cơ may và ở trong bởi bờ trong cơ khép dài.",
+    "en": "It is bounded above by the inguinal ligament, on its outer side by sartorius and on its inner side by the inner border of adductor longus."
+   },
+   "sources": [
+    "wp-femoral-triangle",
+    "=tma-femoral-triangle",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_femoral_triangle.floor",
+   "about": "bc_femoral_triangle",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Sàn của tam giác đùi do cơ thắt lưng chậu, cơ lược và cơ khép dài tạo nên, kể từ ngoài vào trong.",
+    "en": "Its floor is formed, from the outer to the inner side, by iliopsoas, pectineus and adductor longus."
+   },
+   "sources": [
+    "wp-femoral-triangle",
+    "=tma-femoral-triangle",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_femoral_triangle.roof",
+   "about": "bc_femoral_triangle",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Trần của nó do da và mạc đùi tạo nên.",
+    "en": "Its roof is formed by the skin and the fascia lata."
+   },
+   "sources": [
+    "wp-femoral-triangle",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_femoral_triangle.contents",
+   "about": "bc_femoral_triangle",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Tam giác đùi chứa thần kinh đùi, động mạch đùi và tĩnh mạch đùi, xếp theo thứ tự đó từ ngoài vào trong.",
+    "en": "It holds the femoral nerve, the femoral artery and the femoral vein, in that order from the outer to the inner side."
+   },
+   "sources": [
+    "wp-femoral-triangle",
+    "=tma-femoral-triangle"
+   ]
+  },
+  {
+   "id": "f.bc_femoral_triangle.apex",
+   "about": "bc_femoral_triangle",
+   "kind": "relation",
+   "depth": "extra",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Đỉnh của tam giác đùi liên tiếp với ống cơ khép.",
+    "en": "Its apex is continuous with the adductor canal."
+   },
+   "sources": [
+    "wp-femoral-triangle",
+    "=tma-adductor-canal",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_gluteal_fascia.identity",
+   "about": "bc_gluteal_fascia",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Mạc nông vùng mông là lớp mạc bọc các cơ vùng mông; ở dưới, nó liên tiếp với mạc đùi.",
+    "en": "The gluteal fascia is the fascia that wraps the muscles of the gluteal region; below, it is continuous with the fascia lata."
+   },
+   "sources": [
+    "=tyh-co-mong-dui",
+    "els-gluteal-fascia",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_gluteal_fascia.layers",
+   "about": "bc_gluteal_fascia",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Ở cơ mông lớn, mạc này tách thành hai lá bọc lấy cơ.",
+    "en": "At gluteus maximus it splits into two layers that enclose the muscle."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tyh-co-mong-dui",
+    "wp-fascia-lata"
+   ]
+  },
+  {
+   "id": "f.bc_gluteal_fascia.tract",
+   "about": "bc_gluteal_fascia",
+   "kind": "attachment",
+   "depth": "extra",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Ở phía ngoài, nó liên tiếp với dải chậu chày.",
+    "en": "On the outer side it is continuous with the iliotibial tract."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "els-gluteal-fascia",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_gluteal_region.maximus",
+   "about": "bc_gluteal_region",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Cơ mông lớn là cơ lớn nhất và nằm nông nhất trong các cơ vùng mông.",
+    "en": "Gluteus maximus is the largest of the muscles of the gluteal region and the most superficial."
+   },
+   "sources": [
+    "=tma-gluteal-region",
+    "=wp-gluteus-maximus",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_gluteal_region.insertion",
+   "about": "bc_gluteal_region",
+   "kind": "attachment",
+   "depth": "extra",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Cơ mông lớn bám tận vào dải chậu chày và vào lồi củ cơ mông của xương đùi.",
+    "en": "Gluteus maximus ends on the iliotibial tract and on the gluteal tuberosity of the femur."
+   },
+   "sources": [
+    "=tma-gluteal-region",
+    "=wp-gluteus-maximus"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_medial_compartment.layers",
+   "about": "bc_thigh_medial_compartment",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Cơ khép ngắn nằm sau cơ lược và cơ khép dài, trước cơ khép lớn.",
+    "en": "Adductor brevis lies behind pectineus and adductor longus and in front of adductor magnus."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=wp-adductor-brevis"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_medial_compartment.branches",
+   "about": "bc_thigh_medial_compartment",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Thần kinh bịt chia thành nhánh trước và nhánh sau; nhánh trước đi trước cơ khép ngắn, nhánh sau đi sau cơ này.",
+    "en": "The obturator nerve divides into an anterior and a posterior branch; the anterior branch runs in front of adductor brevis and the posterior branch behind it."
+   },
+   "sources": [
+    "wp-obturator-nerve",
+    "tma-obturator-nerve"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_posterior_compartment.origin",
+   "about": "bc_thigh_posterior_compartment",
+   "kind": "attachment",
+   "depth": "core",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Trừ đầu ngắn cơ nhị đầu đùi, các cơ vùng đùi sau đều có nguyên ủy ở ụ ngồi.",
+    "en": "All the muscles of the posterior compartment except the short head of biceps femoris arise from the ischial tuberosity."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-hamstrings"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_posterior_compartment.common_tendon",
+   "about": "bc_thigh_posterior_compartment",
+   "kind": "attachment",
+   "depth": "extra",
+   "where": [
+    "cut_thigh_upper"
+   ],
+   "text": {
+    "vi": "Đầu dài cơ nhị đầu đùi và cơ bán gân bám vào ụ ngồi bởi một gân chung.",
+    "en": "The long head of biceps femoris and semitendinosus arise from the ischial tuberosity by a common tendon."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=wp-biceps-femoris"
+   ]
+  }
+ ],
+ "not_in": {},
+ "notes": [
+  "The level. y 0.77 m of the model, three quarters up the femur and in its shaft: below the lesser trochanter (iliacus and psoas major end at y 0.772 and 0.776, mostly inside the femur's model, so a higher level would show slivers of them) and 27 mm below the ischial tuberosity. In the model the inner border of sartorius crosses the inner border of adductor longus between y 0.66 and 0.68, so this level lies in the femoral triangle and the middle of the thigh (y 0.657) in the adductor canal.",
+  "Names. 'Tam giác đùi': Y Hà Nội, and the app's own vessel cards. The Võ Trường Toản book (pages 112 to 121) has no text on it. English other name 'Scarpa's triangle': Wikipedia; no Vietnamese source was found for 'tam giác Scarpa', so there is no Vietnamese other name. Latin: Terminologia Anatomica 1998 A04.7.03.013 Trigonum femorale (the region of the surface is A01.2.08.008 Trigonum femoris).",
+  "The fascia round gluteus maximus. The book (page 112, heading 'Mạc nông' of 'vùng mông'): 'Mạc nông của vùng mông chia làm hai lá bọc lấy cơ mông lớn. Mạc nông đi xuống dưới dính vào mạc đùi và đi ra ngoài dính với dải chậu chày và cơ căng mạc đùi.' Y Hà Nội: 'Mạc của mông (mạc sâu hay mạc bọc cơ) liên tiếp ở dưới với mạc đùi. Ở vùng mông, nó tách ra để bao bọc cơ mông lớn', and 'mạc mông'. Elsevier Complete Anatomy: 'gluteal fascia', 'a deep epimysial fascia that covers the gluteal muscles', continuous with the iliotibial tract and the fascia lata. Wikipedia (after Gray 1918) describes the same two layers as the fascia lata itself. The two Vietnamese books and Elsevier keep it apart from the fascia lata, so it is its own part: 'mạc nông vùng mông' as the book says it (as the leg's 'mạc nông cẳng chân'), other name 'mạc mông' (Y Hà Nội). No Latin line: Terminologia Anatomica 1998 has only A04.7.02.009 Aponeurosis glutea, the thick part over gluteus medius, which this view does not show.",
+  "The group 'Vùng mông' (Terminologia Anatomica 1998 A01.2.08.002 Regio glutealis): the book treats gluteus maximus and this fascia under 'vùng mông' (page 112). How the muscles of the region are grouped differs (the book: three layers, and two kinds by their attachments; TeachMeAnatomy: a superficial and a deep group), so no card states a grouping; all agree that gluteus maximus is the largest and the most superficial.",
+  "Not stated because the sources differ, as in the middle of the thigh: to which group pectineus belongs and whether iliopsoas counts with the anterior group. The card of the femoral triangle says why iliopsoas is not in the picture (it ends on the lesser trochanter, above the slice): its place in the floor of the triangle is stated by three publishers. Not stated: that the inner border of the triangle is the outer border of adductor longus (Wikipedia and TeachMeAnatomy name it as another view; all three sources give the inner border).",
+  "Left out of the slice: the superficial external pudendal artery, the external pudendal vein and the end of the genitofemoral nerve. In the models they run at this height 7 to 14 mm in front of the thigh's skin, toward the scrotum, which hangs before the top of the thigh; the builder checks that they lie outside the skin. The perforating arteries and veins run across near y 0.74 and y 0.785 to 0.796 and are not met at this level.",
+  "Pale cut faces. The models mark each end of a muscle as tendon, going over into the belly along a few centimetres; the app and the cut draw a face pale where the mark is under one half. Here five faces are pale with marks between 0.33 and 0.49 (vastus intermedius 0.49, long head of biceps femoris 0.47, semitendinosus 0.40, gracilis 0.33, semimembranosus 0.33): the slice lies where the model goes over from tendon to belly, 27 mm below the origin of the hamstrings and near the upper ends of vastus intermedius and gracilis. Where that is in a real muscle no source read here measures, so their cards say that the place of the change is approximate, and not that the slice meets only the tendon (that sentence stays for a mark under one quarter: plantaris in the leg, 0.00). Told to the coordinator for the muscle models' thread."
+ ],
+ "measures": {
+  "about": "What the drawing of the upper thigh follows beyond facts_research_8.json and facts_research_9.json, 'measures' (tools/bone_tissue/limb_cut.py); real mm.",
+  "from_the_models": "As in the middle of the thigh. The femoral nerve is met in five places and the obturator nerve in two, each a branch (the obturator nerve's in front of and behind adductor brevis, where the model has them). The great saphenous vein lies 1.5 mm inside the model of adductor longus and is moved out under the skin by 2.8 mm (the limit is 3 mm).",
+  "drawn_round_them": "The fascia lata and the outer layer of the gluteal fascia 1.0 mm; the deep layer of the gluteal fascia 0.5 mm, lining the deep face of gluteus maximus; the medial septum 0.5 mm along the border between the anterior and the medial group; the thin sheet behind adductor magnus 0.5 mm, lying on that muscle. The femoral triangle is the room of loose tissue round the femoral artery, the femoral vein and the saphenous nerve with what the muscles leave free beside it. No lateral septum is drawn: at this level the anterior and the posterior group do not meet (gluteus maximus lies between them and reaches the bone). Every card of these says that the thickness, the position or the shape is approximate.",
+  "bone": "Compact bone of the femur's shaft as in the femur's own view (tools/bone_tissue/femur_cut.py): 7.0 mm on the inner side; on the outer side 6.5 mm, thinner by up to 15 % from 0.55 of the bone's length to the upper end of the shaft (5.7 mm at this level)."
+ }
+}

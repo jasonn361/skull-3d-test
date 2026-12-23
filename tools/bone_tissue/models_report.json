@@ -53351,6 +53351,9 @@
    "pale": [
     "muscle.plantaris"
    ],
+   "marks": {
+    "muscle.plantaris": 0.0
+   },
    "areas": {
     "muscle.tibialis_anterior": 432.1,
     "muscle.extensor_digitorum_longus": 111.0,
@@ -54249,6 +54252,9 @@
    "pale": [
     "muscle.plantaris"
    ],
+   "marks": {
+    "muscle.plantaris": 0.0
+   },
    "areas": {
     "muscle.tibialis_anterior": 432.1,
     "muscle.extensor_digitorum_longus": 111.0,
@@ -55147,6 +55153,9 @@
    "pale": [
     "muscle.plantaris"
    ],
+   "marks": {
+    "muscle.plantaris": 0.0
+   },
    "areas": {
     "muscle.tibialis_anterior": 432.1,
     "muscle.extensor_digitorum_longus": 111.0,
@@ -55178,11 +55187,11 @@
  },
  "cut_thigh_mid": {
   "low": {
-   "bytes": 356892,
+   "bytes": 353244,
    "parts": {
     "femur": {
-     "triangles": 328,
-     "vertices": 492,
+     "triangles": 324,
+     "vertices": 486,
      "bbox": {
       "min": [
        -0.081174,
@@ -55204,13 +55213,13 @@
      "vertices": 138,
      "bbox": {
       "min": [
-       -0.074368,
-       -0.002666,
+       -0.074612,
+       -0.002574,
        -0.008
       ],
       "max": [
-       -0.059776,
-       0.012758,
+       -0.059959,
+       0.012727,
        0.0
       ]
      },
@@ -55428,8 +55437,8 @@
      ]
     },
     "muscle.adductor_magnus": {
-     "triangles": 2470,
-     "vertices": 3303,
+     "triangles": 2459,
+     "vertices": 3290,
      "bbox": {
       "min": [
        -0.062205,
@@ -55437,7 +55446,7 @@
        -0.008
       ],
       "max": [
-       0.010661,
+       0.010578,
        0.024341,
        0.0
       ]
@@ -55447,8 +55456,8 @@
      ]
     },
     "muscle.gracilis": {
-     "triangles": 757,
-     "vertices": 996,
+     "triangles": 751,
+     "vertices": 987,
      "bbox": {
       "min": [
        -0.00019,
@@ -55523,8 +55532,8 @@
      ]
     },
     "muscle.biceps_femoris": {
-     "triangles": 2342,
-     "vertices": 3112,
+     "triangles": 2340,
+     "vertices": 3109,
      "bbox": {
       "min": [
        -0.085898,
@@ -55562,7 +55571,7 @@
     },
     "muscle.semitendinosus": {
      "triangles": 996,
-     "vertices": 1309,
+     "vertices": 1307,
      "bbox": {
       "min": [
        -0.035628,
@@ -55580,8 +55589,8 @@
      ]
     },
     "muscle.semimembranosus": {
-     "triangles": 1536,
-     "vertices": 2034,
+     "triangles": 1514,
+     "vertices": 2010,
      "bbox": {
       "min": [
        -0.034405,
@@ -55713,17 +55722,17 @@
      ]
     },
     "bc_posterior_intermuscular_septum_thigh": {
-     "triangles": 444,
-     "vertices": 672,
+     "triangles": 360,
+     "vertices": 546,
      "bbox": {
       "min": [
-       -0.062702,
-       -0.023939,
+       -0.062685,
+       -0.023919,
        -0.008
       ],
       "max": [
-       0.017287,
-       -0.008524,
+       0.017399,
+       -0.008425,
        0.0
       ]
      },
@@ -55732,8 +55741,8 @@
      ]
     },
     "bc_fascia_lata": {
-     "triangles": 1792,
-     "vertices": 2700,
+     "triangles": 1780,
+     "vertices": 2682,
      "bbox": {
       "min": [
        -0.126026,
@@ -55771,16 +55780,16 @@
      ]
     },
     "bc_loose_connective_tissue": {
-     "triangles": 3004,
-     "vertices": 4746,
+     "triangles": 2552,
+     "vertices": 4068,
      "bbox": {
       "min": [
        -0.121248,
-       -0.064671,
+       -0.06487,
        -0.008
       ],
       "max": [
-       0.017413,
+       0.017087,
        0.056976,
        0.0
       ]
@@ -56059,6 +56068,7 @@
     "nerve.femoral": 4
    },
    "pale": [],
+   "marks": {},
    "areas": {
     "muscle.sartorius": 208.4,
     "muscle.rectus_femoris": 987.2,
@@ -56068,9 +56078,9 @@
     "muscle.adductor_longus": 601.6,
     "muscle.adductor_magnus": 2163.1,
     "muscle.gracilis": 406.2,
-    "muscle.biceps_femoris": 1978.6,
+    "muscle.biceps_femoris": 1979.4,
     "muscle.short_head_of_biceps_femoris": 60.3,
-    "muscle.semitendinosus": 618.9,
+    "muscle.semitendinosus": 619.7,
     "muscle.semimembranosus": 1118.5,
     "muscle.iliotibial_tract": 261.0,
     "nerve.lateral_femoral_cutaneous": 1.5,
@@ -56086,14 +56096,14 @@
     "vein.deep_femoral": 10.8,
     "vein.great_saphenous": 13.4
    },
-   "triangles": 47136
+   "triangles": 46543
   },
   "medium": {
-   "bytes": 463012,
+   "bytes": 459724,
    "parts": {
     "femur": {
-     "triangles": 448,
-     "vertices": 672,
+     "triangles": 444,
+     "vertices": 666,
      "bbox": {
       "min": [
        -0.081174,
@@ -56115,13 +56125,13 @@
      "vertices": 204,
      "bbox": {
       "min": [
-       -0.074368,
-       -0.002666,
+       -0.074654,
+       -0.002574,
        -0.008
       ],
       "max": [
-       -0.059776,
-       0.012758,
+       -0.059959,
+       0.012727,
        0.0
       ]
      },
@@ -56339,8 +56349,8 @@
      ]
     },
     "muscle.adductor_magnus": {
-     "triangles": 4437,
-     "vertices": 6118,
+     "triangles": 4453,
+     "vertices": 6137,
      "bbox": {
       "min": [
        -0.062205,
@@ -56348,7 +56358,7 @@
        -0.008
       ],
       "max": [
-       0.010661,
+       0.010578,
        0.024346,
        0.0
       ]
@@ -56358,8 +56368,8 @@
      ]
     },
     "muscle.gracilis": {
-     "triangles": 1302,
-     "vertices": 1733,
+     "triangles": 1303,
+     "vertices": 1734,
      "bbox": {
       "min": [
        -0.00019,
@@ -56434,8 +56444,8 @@
      ]
     },
     "muscle.biceps_femoris": {
-     "triangles": 4291,
-     "vertices": 5867,
+     "triangles": 4289,
+     "vertices": 5865,
      "bbox": {
       "min": [
        -0.085968,
@@ -56472,8 +56482,8 @@
      ]
     },
     "muscle.semitendinosus": {
-     "triangles": 1736,
-     "vertices": 2330,
+     "triangles": 1762,
+     "vertices": 2360,
      "bbox": {
       "min": [
        -0.035628,
@@ -56491,8 +56501,8 @@
      ]
     },
     "muscle.semimembranosus": {
-     "triangles": 2660,
-     "vertices": 3618,
+     "triangles": 2636,
+     "vertices": 3588,
      "bbox": {
       "min": [
        -0.034405,
@@ -56628,13 +56638,13 @@
      "vertices": 822,
      "bbox": {
       "min": [
-       -0.062702,
-       -0.023939,
+       -0.062685,
+       -0.023919,
        -0.008
       ],
       "max": [
-       0.017287,
-       -0.008524,
+       0.017399,
+       -0.008425,
        0.0
       ]
      },
@@ -56643,8 +56653,8 @@
      ]
     },
     "bc_fascia_lata": {
-     "triangles": 2628,
-     "vertices": 3954,
+     "triangles": 2620,
+     "vertices": 3942,
      "bbox": {
       "min": [
        -0.126026,
@@ -56682,16 +56692,16 @@
      ]
     },
     "bc_loose_connective_tissue": {
-     "triangles": 4432,
-     "vertices": 7128,
+     "triangles": 3880,
+     "vertices": 6312,
      "bbox": {
       "min": [
        -0.121248,
-       -0.064671,
+       -0.065187,
        -0.008
       ],
       "max": [
-       0.017413,
+       0.017087,
        0.058596,
        0.0
       ]
@@ -56739,8 +56749,8 @@
      ]
     },
     "bc_subcutaneous_tissue": {
-     "triangles": 4254,
-     "vertices": 5940,
+     "triangles": 4244,
+     "vertices": 5927,
      "bbox": {
       "min": [
        -0.133158,
@@ -56970,6 +56980,7 @@
     "nerve.femoral": 4
    },
    "pale": [],
+   "marks": {},
    "areas": {
     "muscle.sartorius": 208.4,
     "muscle.rectus_femoris": 987.2,
@@ -56979,9 +56990,9 @@
     "muscle.adductor_longus": 601.6,
     "muscle.adductor_magnus": 2163.1,
     "muscle.gracilis": 406.2,
-    "muscle.biceps_femoris": 1978.6,
+    "muscle.biceps_femoris": 1979.4,
     "muscle.short_head_of_biceps_femoris": 60.3,
-    "muscle.semitendinosus": 618.9,
+    "muscle.semitendinosus": 619.7,
     "muscle.semimembranosus": 1118.5,
     "muscle.iliotibial_tract": 261.0,
     "nerve.lateral_femoral_cutaneous": 1.5,
@@ -56997,14 +57008,14 @@
     "vein.deep_femoral": 10.8,
     "vein.great_saphenous": 13.4
    },
-   "triangles": 65817
+   "triangles": 65260
   },
   "full": {
-   "bytes": 681148,
+   "bytes": 679536,
    "parts": {
     "femur": {
-     "triangles": 624,
-     "vertices": 936,
+     "triangles": 668,
+     "vertices": 1002,
      "bbox": {
       "min": [
        -0.081174,
@@ -57022,17 +57033,17 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 176,
-     "vertices": 270,
+     "triangles": 224,
+     "vertices": 342,
      "bbox": {
       "min": [
-       -0.074368,
-       -0.002666,
+       -0.074654,
+       -0.002617,
        -0.008
       ],
       "max": [
-       -0.059776,
-       0.012758,
+       -0.059959,
+       0.012727,
        0.0
       ]
      },
@@ -57250,8 +57261,8 @@
      ]
     },
     "muscle.adductor_magnus": {
-     "triangles": 9173,
-     "vertices": 12885,
+     "triangles": 9274,
+     "vertices": 13007,
      "bbox": {
       "min": [
        -0.062205,
@@ -57269,12 +57280,12 @@
      ]
     },
     "muscle.gracilis": {
-     "triangles": 2534,
-     "vertices": 3439,
+     "triangles": 2559,
+     "vertices": 3471,
      "bbox": {
       "min": [
        -0.00019,
-       -0.015641,
+       -0.01562,
        -0.008
       ],
       "max": [
@@ -57345,8 +57356,8 @@
      ]
     },
     "muscle.biceps_femoris": {
-     "triangles": 8217,
-     "vertices": 11556,
+     "triangles": 8222,
+     "vertices": 11564,
      "bbox": {
       "min": [
        -0.085968,
@@ -57383,8 +57394,8 @@
      ]
     },
     "muscle.semitendinosus": {
-     "triangles": 3777,
-     "vertices": 5110,
+     "triangles": 3796,
+     "vertices": 5135,
      "bbox": {
       "min": [
        -0.035628,
@@ -57535,17 +57546,17 @@
      ]
     },
     "bc_posterior_intermuscular_septum_thigh": {
-     "triangles": 748,
-     "vertices": 1128,
+     "triangles": 780,
+     "vertices": 1176,
      "bbox": {
       "min": [
-       -0.062702,
-       -0.023957,
+       -0.062685,
+       -0.023936,
        -0.008
       ],
       "max": [
-       0.017287,
-       -0.008524,
+       0.017413,
+       -0.008425,
        0.0
       ]
      },
@@ -57554,8 +57565,8 @@
      ]
     },
     "bc_fascia_lata": {
-     "triangles": 3570,
-     "vertices": 5370,
+     "triangles": 3562,
+     "vertices": 5358,
      "bbox": {
       "min": [
        -0.126026,
@@ -57593,12 +57604,12 @@
      ]
     },
     "bc_loose_connective_tissue": {
-     "triangles": 7712,
-     "vertices": 12906,
+     "triangles": 7080,
+     "vertices": 12006,
      "bbox": {
       "min": [
        -0.121248,
-       -0.064671,
+       -0.065187,
        -0.008
       ],
       "max": [
@@ -57650,8 +57661,8 @@
      ]
     },
     "bc_subcutaneous_tissue": {
-     "triangles": 6343,
-     "vertices": 8929,
+     "triangles": 6339,
+     "vertices": 8923,
      "bbox": {
       "min": [
        -0.133158,
@@ -57881,6 +57892,7 @@
     "nerve.femoral": 4
    },
    "pale": [],
+   "marks": {},
    "areas": {
     "muscle.sartorius": 208.4,
     "muscle.rectus_femoris": 987.2,
@@ -57890,9 +57902,9 @@
     "muscle.adductor_longus": 601.6,
     "muscle.adductor_magnus": 2163.1,
     "muscle.gracilis": 406.2,
-    "muscle.biceps_femoris": 1978.6,
+    "muscle.biceps_femoris": 1979.4,
     "muscle.short_head_of_biceps_femoris": 60.3,
-    "muscle.semitendinosus": 618.9,
+    "muscle.semitendinosus": 619.7,
     "muscle.semimembranosus": 1118.5,
     "muscle.iliotibial_tract": 261.0,
     "nerve.lateral_femoral_cutaneous": 1.5,
@@ -57908,7 +57920,2847 @@
     "vein.deep_femoral": 10.8,
     "vein.great_saphenous": 13.4
    },
-   "triangles": 104438
+   "triangles": 104068
+  }
+ },
+ "cut_thigh_upper": {
+  "low": {
+   "bytes": 347552,
+   "parts": {
+    "femur": {
+     "triangles": 396,
+     "vertices": 594,
+     "bbox": {
+      "min": [
+       -0.098697,
+       -0.013613,
+       -0.008
+      ],
+      "max": [
+       -0.066315,
+       0.014822,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 124,
+     "vertices": 192,
+     "bbox": {
+      "min": [
+       -0.092975,
+       -0.007396,
+       -0.008
+      ],
+      "max": [
+       -0.073446,
+       0.008591,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.rectus_femoris": {
+     "triangles": 2076,
+     "vertices": 2748,
+     "bbox": {
+      "min": [
+       -0.119396,
+       0.022677,
+       -0.008
+      ],
+      "max": [
+       -0.050558,
+       0.056744,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.vastus_lateralis": {
+     "triangles": 1180,
+     "vertices": 1579,
+     "bbox": {
+      "min": [
+       -0.120633,
+       -0.019455,
+       -0.008
+      ],
+      "max": [
+       -0.090223,
+       0.02882,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.vastus_intermedius": {
+     "triangles": 438,
+     "vertices": 558,
+     "bbox": {
+      "min": [
+       -0.099179,
+       0.003531,
+       -0.008
+      ],
+      "max": [
+       -0.070593,
+       0.025477,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.vastus_medialis": {
+     "triangles": 306,
+     "vertices": 388,
+     "bbox": {
+      "min": [
+       -0.071967,
+       0.010881,
+       -0.008
+      ],
+      "max": [
+       -0.066459,
+       0.025718,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.sartorius": {
+     "triangles": 592,
+     "vertices": 767,
+     "bbox": {
+      "min": [
+       -0.068141,
+       0.044663,
+       -0.008
+      ],
+      "max": [
+       -0.03526,
+       0.056853,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.femoral": {
+     "triangles": 79,
+     "vertices": 119,
+     "bbox": {
+      "min": [
+       -0.043227,
+       0.045146,
+       -0.008
+      ],
+      "max": [
+       -0.037417,
+       0.05094,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.femoral": {
+     "triangles": 109,
+     "vertices": 161,
+     "bbox": {
+      "min": [
+       -0.036781,
+       0.044415,
+       -0.008
+      ],
+      "max": [
+       -0.028318,
+       0.052495,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.saphenous": {
+     "triangles": 19,
+     "vertices": 35,
+     "bbox": {
+      "min": [
+       -0.046884,
+       0.043389,
+       -0.008
+      ],
+      "max": [
+       -0.045959,
+       0.044217,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.femoral": {
+     "triangles": 125,
+     "vertices": 217,
+     "bbox": {
+      "min": [
+       -0.072982,
+       0.040417,
+       -0.008
+      ],
+      "max": [
+       0.003872,
+       0.060304,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.lateral_circumflex_femoral": {
+     "triangles": 29,
+     "vertices": 49,
+     "bbox": {
+      "min": [
+       -0.094384,
+       0.022365,
+       -0.008
+      ],
+      "max": [
+       -0.092671,
+       0.024083,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.pectineus": {
+     "triangles": 1048,
+     "vertices": 1329,
+     "bbox": {
+      "min": [
+       -0.068284,
+       0.00691,
+       -0.008
+      ],
+      "max": [
+       -0.033996,
+       0.042131,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.adductor_longus": {
+     "triangles": 961,
+     "vertices": 1248,
+     "bbox": {
+      "min": [
+       -0.0345,
+       0.03126,
+       -0.008
+      ],
+      "max": [
+       0.006805,
+       0.054548,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.adductor_brevis": {
+     "triangles": 1273,
+     "vertices": 1626,
+     "bbox": {
+      "min": [
+       -0.051448,
+       0.016691,
+       -0.008
+      ],
+      "max": [
+       -0.004584,
+       0.037336,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.adductor_magnus": {
+     "triangles": 3053,
+     "vertices": 4102,
+     "bbox": {
+      "min": [
+       -0.078893,
+       -0.020961,
+       -0.008
+      ],
+      "max": [
+       0.013168,
+       0.02527,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.gracilis": {
+     "triangles": 390,
+     "vertices": 504,
+     "bbox": {
+      "min": [
+       -0.002472,
+       0.009396,
+       -0.008
+      ],
+      "max": [
+       0.015776,
+       0.04369,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.obturator": {
+     "triangles": 43,
+     "vertices": 77,
+     "bbox": {
+      "min": [
+       -0.019473,
+       0.02054,
+       -0.008
+      ],
+      "max": [
+       -0.009689,
+       0.034454,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.deep_femoral": {
+     "triangles": 74,
+     "vertices": 112,
+     "bbox": {
+      "min": [
+       -0.067013,
+       0.018196,
+       -0.008
+      ],
+      "max": [
+       -0.061598,
+       0.023752,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.deep_femoral": {
+     "triangles": 84,
+     "vertices": 126,
+     "bbox": {
+      "min": [
+       -0.064052,
+       0.024254,
+       -0.008
+      ],
+      "max": [
+       -0.058864,
+       0.029432,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.biceps_femoris": {
+     "triangles": 642,
+     "vertices": 814,
+     "bbox": {
+      "min": [
+       -0.059632,
+       -0.05199,
+       -0.008
+      ],
+      "max": [
+       -0.032072,
+       -0.021396,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.semitendinosus": {
+     "triangles": 416,
+     "vertices": 538,
+     "bbox": {
+      "min": [
+       -0.03626,
+       -0.049671,
+       -0.008
+      ],
+      "max": [
+       -0.007717,
+       -0.026918,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.semimembranosus": {
+     "triangles": 324,
+     "vertices": 424,
+     "bbox": {
+      "min": [
+       -0.03043,
+       -0.034052,
+       -0.008
+      ],
+      "max": [
+       -0.000117,
+       -0.01737,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.sciatic": {
+     "triangles": 114,
+     "vertices": 168,
+     "bbox": {
+      "min": [
+       -0.058898,
+       -0.025756,
+       -0.008
+      ],
+      "max": [
+       -0.050523,
+       -0.016962,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.posterior_femoral_cutaneous": {
+     "triangles": 44,
+     "vertices": 70,
+     "bbox": {
+      "min": [
+       -0.040296,
+       -0.05198,
+       -0.008
+      ],
+      "max": [
+       -0.038346,
+       -0.050064,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.gluteus_maximus": {
+     "triangles": 1478,
+     "vertices": 1992,
+     "bbox": {
+      "min": [
+       -0.099418,
+       -0.057809,
+       -0.008
+      ],
+      "max": [
+       -0.034581,
+       -0.011853,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_femoral_triangle": {
+     "triangles": 476,
+     "vertices": 696,
+     "bbox": {
+      "min": [
+       -0.052823,
+       0.037653,
+       -0.008
+      ],
+      "max": [
+       -0.025603,
+       0.053309,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_medial_intermuscular_septum_thigh": {
+     "triangles": 392,
+     "vertices": 594,
+     "bbox": {
+      "min": [
+       -0.068764,
+       0.010324,
+       -0.008
+      ],
+      "max": [
+       -0.025112,
+       0.050385,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_posterior_intermuscular_septum_thigh": {
+     "triangles": 364,
+     "vertices": 552,
+     "bbox": {
+      "min": [
+       -0.079412,
+       -0.021446,
+       -0.008
+      ],
+      "max": [
+       0.000267,
+       -0.009825,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_gluteal_fascia": {
+     "triangles": 628,
+     "vertices": 954,
+     "bbox": {
+      "min": [
+       -0.099939,
+       -0.058808,
+       -0.008
+      ],
+      "max": [
+       -0.033493,
+       -0.011582,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_fascia_lata": {
+     "triangles": 1212,
+     "vertices": 1830,
+     "bbox": {
+      "min": [
+       -0.116913,
+       -0.052713,
+       -0.024
+      ],
+      "max": [
+       0.129409,
+       0.05788,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece",
+      "slice"
+     ]
+    },
+    "muscle.iliotibial_tract": {
+     "triangles": 320,
+     "vertices": 486,
+     "bbox": {
+      "min": [
+       -0.123808,
+       -0.033114,
+       -0.008
+      ],
+      "max": [
+       -0.092269,
+       0.039592,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_loose_connective_tissue": {
+     "triangles": 2644,
+     "vertices": 4188,
+     "bbox": {
+      "min": [
+       -0.120565,
+       -0.052558,
+       -0.008
+      ],
+      "max": [
+       0.013433,
+       0.054598,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.great_saphenous": {
+     "triangles": 84,
+     "vertices": 126,
+     "bbox": {
+      "min": [
+       -0.005647,
+       0.055704,
+       -0.008
+      ],
+      "max": [
+       -0.001264,
+       0.060064,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.lateral_femoral_cutaneous": {
+     "triangles": 43,
+     "vertices": 77,
+     "bbox": {
+      "min": [
+       -0.12283,
+       -0.005165,
+       -0.008
+      ],
+      "max": [
+       -0.110196,
+       0.056617,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_subcutaneous_tissue": {
+     "triangles": 1780,
+     "vertices": 2628,
+     "bbox": {
+      "min": [
+       -0.127805,
+       -0.062806,
+       -0.008
+      ],
+      "max": [
+       0.020808,
+       0.062811,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_skin": {
+     "triangles": 9718,
+     "vertices": 14580,
+     "bbox": {
+      "min": [
+       -0.129409,
+       -0.064414,
+       -0.008
+      ],
+      "max": [
+       0.022409,
+       0.064414,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_epimysium": {
+     "triangles": 52,
+     "vertices": 84,
+     "bbox": {
+      "min": [
+       0.034409,
+       0.018044,
+       -0.024
+      ],
+      "max": [
+       0.129409,
+       0.028125,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_perimysium": {
+     "triangles": 84,
+     "vertices": 132,
+     "bbox": {
+      "min": [
+       0.034409,
+       -0.036875,
+       -0.024
+      ],
+      "max": [
+       0.129409,
+       0.023123,
+       0.0139
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fascicle": {
+     "triangles": 9269,
+     "vertices": 13925,
+     "bbox": {
+      "min": [
+       0.034409,
+       -0.036875,
+       -5e-05
+      ],
+      "max": [
+       0.129409,
+       0.020322,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fibre": {
+     "triangles": 2156,
+     "vertices": 3219,
+     "bbox": {
+      "min": [
+       0.064639,
+       -0.020942,
+       0.0
+      ],
+      "max": [
+       0.105824,
+       0.00778,
+       0.024
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_endomysium": {
+     "triangles": 356,
+     "vertices": 531,
+     "bbox": {
+      "min": [
+       0.064974,
+       -0.020625,
+       0.01395
+      ],
+      "max": [
+       0.105437,
+       0.007475,
+       0.019
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    }
+   },
+   "boxes": {
+    "slice": [
+     -0.1294,
+     -0.0644,
+     -0.008,
+     0.0224,
+     0.0644,
+     0.0
+    ],
+    "piece": [
+     0.0344,
+     -0.0369,
+     -0.024,
+     0.1294,
+     0.0369,
+     0.024
+    ]
+   },
+   "times": 25,
+   "spots": {
+    "nerve.lateral_femoral_cutaneous": [
+     -0.12283,
+     -0.0052,
+     -0.12185,
+     -0.00403
+    ],
+    "nerve.femoral": [
+     -0.04863,
+     0.04042,
+     -0.04669,
+     0.04236
+    ],
+    "nerve.saphenous": [
+     -0.0469,
+     0.04337,
+     -0.04592,
+     0.04434
+    ],
+    "nerve.obturator": [
+     -0.01952,
+     0.02051,
+     -0.00968,
+     0.03446
+    ],
+    "nerve.posterior_femoral_cutaneous": [
+     -0.0403,
+     -0.05198,
+     -0.03834,
+     -0.05005
+    ],
+    "nerve.sciatic": [
+     -0.0589,
+     -0.02576,
+     -0.05052,
+     -0.01696
+    ],
+    "artery.femoral": [
+     -0.0433,
+     0.04514,
+     -0.03742,
+     0.05101
+    ],
+    "artery.deep_femoral": [
+     -0.06701,
+     0.01817,
+     -0.0616,
+     0.02375
+    ],
+    "artery.lateral_circumflex_femoral": [
+     -0.09444,
+     0.02234,
+     -0.09265,
+     0.02415
+    ],
+    "vein.femoral": [
+     -0.03678,
+     0.0444,
+     -0.0283,
+     0.05251
+    ],
+    "vein.deep_femoral": [
+     -0.06405,
+     0.02425,
+     -0.05885,
+     0.02943
+    ],
+    "vein.great_saphenous": [
+     -0.00566,
+     0.05565,
+     -0.00125,
+     0.06011
+    ]
+   },
+   "cuts": {
+    "nerve.lateral_femoral_cutaneous": 2,
+    "nerve.femoral": 5,
+    "nerve.obturator": 2
+   },
+   "pale": [
+    "muscle.vastus_intermedius",
+    "muscle.gracilis",
+    "muscle.biceps_femoris",
+    "muscle.semitendinosus",
+    "muscle.semimembranosus"
+   ],
+   "marks": {
+    "muscle.vastus_intermedius": 0.49,
+    "muscle.gracilis": 0.33,
+    "muscle.biceps_femoris": 0.47,
+    "muscle.semitendinosus": 0.4,
+    "muscle.semimembranosus": 0.33
+   },
+   "areas": {
+    "muscle.gluteus_maximus": 1191.5,
+    "muscle.sartorius": 235.4,
+    "muscle.rectus_femoris": 1588.2,
+    "muscle.vastus_lateralis": 878.7,
+    "muscle.vastus_medialis": 51.9,
+    "muscle.vastus_intermedius": 288.3,
+    "muscle.pectineus": 410.1,
+    "muscle.adductor_longus": 570.8,
+    "muscle.adductor_brevis": 576.8,
+    "muscle.adductor_magnus": 2744.6,
+    "muscle.gracilis": 391.2,
+    "muscle.biceps_femoris": 556.4,
+    "muscle.semitendinosus": 394.3,
+    "muscle.semimembranosus": 348.3,
+    "muscle.iliotibial_tract": 270.8,
+    "nerve.lateral_femoral_cutaneous": 1.6,
+    "nerve.femoral": 6.1,
+    "nerve.saphenous": 0.7,
+    "nerve.obturator": 1.5,
+    "nerve.posterior_femoral_cutaneous": 3.0,
+    "nerve.sciatic": 57.8,
+    "artery.femoral": 27.1,
+    "artery.deep_femoral": 23.6,
+    "artery.lateral_circumflex_femoral": 2.5,
+    "vein.femoral": 54.0,
+    "vein.deep_femoral": 21.1,
+    "vein.great_saphenous": 15.4
+   },
+   "triangles": 44995
+  },
+  "medium": {
+   "bytes": 433288,
+   "parts": {
+    "femur": {
+     "triangles": 568,
+     "vertices": 852,
+     "bbox": {
+      "min": [
+       -0.098716,
+       -0.013613,
+       -0.008
+      ],
+      "max": [
+       -0.066315,
+       0.014822,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 200,
+     "vertices": 306,
+     "bbox": {
+      "min": [
+       -0.092975,
+       -0.007396,
+       -0.008
+      ],
+      "max": [
+       -0.073446,
+       0.008591,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.rectus_femoris": {
+     "triangles": 3541,
+     "vertices": 4822,
+     "bbox": {
+      "min": [
+       -0.119396,
+       0.022677,
+       -0.008
+      ],
+      "max": [
+       -0.050558,
+       0.056744,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.vastus_lateralis": {
+     "triangles": 2082,
+     "vertices": 2844,
+     "bbox": {
+      "min": [
+       -0.120644,
+       -0.019455,
+       -0.008
+      ],
+      "max": [
+       -0.090223,
+       0.02882,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.vastus_intermedius": {
+     "triangles": 674,
+     "vertices": 862,
+     "bbox": {
+      "min": [
+       -0.099179,
+       0.003531,
+       -0.008
+      ],
+      "max": [
+       -0.070577,
+       0.025493,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.vastus_medialis": {
+     "triangles": 520,
+     "vertices": 663,
+     "bbox": {
+      "min": [
+       -0.071967,
+       0.010834,
+       -0.008
+      ],
+      "max": [
+       -0.066459,
+       0.025718,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.sartorius": {
+     "triangles": 975,
+     "vertices": 1278,
+     "bbox": {
+      "min": [
+       -0.068141,
+       0.04465,
+       -0.008
+      ],
+      "max": [
+       -0.03526,
+       0.056888,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.femoral": {
+     "triangles": 114,
+     "vertices": 168,
+     "bbox": {
+      "min": [
+       -0.043299,
+       0.045146,
+       -0.008
+      ],
+      "max": [
+       -0.037417,
+       0.05101,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.femoral": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.036781,
+       0.044398,
+       -0.008
+      ],
+      "max": [
+       -0.028297,
+       0.052512,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.saphenous": {
+     "triangles": 29,
+     "vertices": 49,
+     "bbox": {
+      "min": [
+       -0.046884,
+       0.043389,
+       -0.008
+      ],
+      "max": [
+       -0.045959,
+       0.044336,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.femoral": {
+     "triangles": 190,
+     "vertices": 308,
+     "bbox": {
+      "min": [
+       -0.072982,
+       0.040417,
+       -0.008
+      ],
+      "max": [
+       0.003872,
+       0.060304,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.lateral_circumflex_femoral": {
+     "triangles": 59,
+     "vertices": 91,
+     "bbox": {
+      "min": [
+       -0.094442,
+       0.022365,
+       -0.008
+      ],
+      "max": [
+       -0.092654,
+       0.024143,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.pectineus": {
+     "triangles": 1596,
+     "vertices": 2079,
+     "bbox": {
+      "min": [
+       -0.068284,
+       0.00691,
+       -0.008
+      ],
+      "max": [
+       -0.033996,
+       0.042131,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.adductor_longus": {
+     "triangles": 1571,
+     "vertices": 2108,
+     "bbox": {
+      "min": [
+       -0.0345,
+       0.03126,
+       -0.008
+      ],
+      "max": [
+       0.006805,
+       0.05457,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.adductor_brevis": {
+     "triangles": 1936,
+     "vertices": 2548,
+     "bbox": {
+      "min": [
+       -0.051493,
+       0.016691,
+       -0.008
+      ],
+      "max": [
+       -0.004567,
+       0.037378,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.adductor_magnus": {
+     "triangles": 5415,
+     "vertices": 7474,
+     "bbox": {
+      "min": [
+       -0.078893,
+       -0.020961,
+       -0.008
+      ],
+      "max": [
+       0.013255,
+       0.02527,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.gracilis": {
+     "triangles": 620,
+     "vertices": 800,
+     "bbox": {
+      "min": [
+       -0.002502,
+       0.009285,
+       -0.008
+      ],
+      "max": [
+       0.01581,
+       0.04369,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.obturator": {
+     "triangles": 68,
+     "vertices": 112,
+     "bbox": {
+      "min": [
+       -0.01952,
+       0.02054,
+       -0.008
+      ],
+      "max": [
+       -0.009689,
+       0.034454,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.deep_femoral": {
+     "triangles": 114,
+     "vertices": 168,
+     "bbox": {
+      "min": [
+       -0.067013,
+       0.018196,
+       -0.008
+      ],
+      "max": [
+       -0.061598,
+       0.023752,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.deep_femoral": {
+     "triangles": 104,
+     "vertices": 154,
+     "bbox": {
+      "min": [
+       -0.064052,
+       0.024254,
+       -0.008
+      ],
+      "max": [
+       -0.058864,
+       0.029432,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.biceps_femoris": {
+     "triangles": 874,
+     "vertices": 1114,
+     "bbox": {
+      "min": [
+       -0.059632,
+       -0.05199,
+       -0.008
+      ],
+      "max": [
+       -0.032072,
+       -0.021396,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.semitendinosus": {
+     "triangles": 686,
+     "vertices": 886,
+     "bbox": {
+      "min": [
+       -0.03626,
+       -0.049671,
+       -0.008
+      ],
+      "max": [
+       -0.007717,
+       -0.026918,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.semimembranosus": {
+     "triangles": 486,
+     "vertices": 634,
+     "bbox": {
+      "min": [
+       -0.030457,
+       -0.034052,
+       -0.008
+      ],
+      "max": [
+       -0.000117,
+       -0.01737,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.sciatic": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.058898,
+       -0.025756,
+       -0.008
+      ],
+      "max": [
+       -0.050522,
+       -0.016962,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.posterior_femoral_cutaneous": {
+     "triangles": 59,
+     "vertices": 91,
+     "bbox": {
+      "min": [
+       -0.040296,
+       -0.05198,
+       -0.008
+      ],
+      "max": [
+       -0.038346,
+       -0.050064,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.gluteus_maximus": {
+     "triangles": 2601,
+     "vertices": 3572,
+     "bbox": {
+      "min": [
+       -0.099433,
+       -0.057809,
+       -0.008
+      ],
+      "max": [
+       -0.034581,
+       -0.011853,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_femoral_triangle": {
+     "triangles": 704,
+     "vertices": 1038,
+     "bbox": {
+      "min": [
+       -0.052823,
+       0.037653,
+       -0.008
+      ],
+      "max": [
+       -0.025603,
+       0.053309,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_medial_intermuscular_septum_thigh": {
+     "triangles": 496,
+     "vertices": 750,
+     "bbox": {
+      "min": [
+       -0.068764,
+       0.010324,
+       -0.008
+      ],
+      "max": [
+       -0.025112,
+       0.050385,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_posterior_intermuscular_septum_thigh": {
+     "triangles": 492,
+     "vertices": 744,
+     "bbox": {
+      "min": [
+       -0.079412,
+       -0.021468,
+       -0.008
+      ],
+      "max": [
+       0.000267,
+       -0.009825,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_gluteal_fascia": {
+     "triangles": 880,
+     "vertices": 1332,
+     "bbox": {
+      "min": [
+       -0.099939,
+       -0.058808,
+       -0.008
+      ],
+      "max": [
+       -0.033493,
+       -0.011582,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_fascia_lata": {
+     "triangles": 1812,
+     "vertices": 2730,
+     "bbox": {
+      "min": [
+       -0.116913,
+       -0.052713,
+       -0.024
+      ],
+      "max": [
+       0.129409,
+       0.05788,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece",
+      "slice"
+     ]
+    },
+    "muscle.iliotibial_tract": {
+     "triangles": 460,
+     "vertices": 696,
+     "bbox": {
+      "min": [
+       -0.123808,
+       -0.033114,
+       -0.008
+      ],
+      "max": [
+       -0.092269,
+       0.039609,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_loose_connective_tissue": {
+     "triangles": 3828,
+     "vertices": 6114,
+     "bbox": {
+      "min": [
+       -0.120565,
+       -0.052967,
+       -0.008
+      ],
+      "max": [
+       0.013433,
+       0.054598,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.great_saphenous": {
+     "triangles": 104,
+     "vertices": 154,
+     "bbox": {
+      "min": [
+       -0.005647,
+       0.055655,
+       -0.008
+      ],
+      "max": [
+       -0.001253,
+       0.060113,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.lateral_femoral_cutaneous": {
+     "triangles": 68,
+     "vertices": 112,
+     "bbox": {
+      "min": [
+       -0.12283,
+       -0.005165,
+       -0.008
+      ],
+      "max": [
+       -0.110196,
+       0.056617,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_subcutaneous_tissue": {
+     "triangles": 3935,
+     "vertices": 5483,
+     "bbox": {
+      "min": [
+       -0.127805,
+       -0.062806,
+       -0.008
+      ],
+      "max": [
+       0.020808,
+       0.062811,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_skin": {
+     "triangles": 10022,
+     "vertices": 15036,
+     "bbox": {
+      "min": [
+       -0.129409,
+       -0.064414,
+       -0.008
+      ],
+      "max": [
+       0.022409,
+       0.064414,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_epimysium": {
+     "triangles": 52,
+     "vertices": 84,
+     "bbox": {
+      "min": [
+       0.034409,
+       0.018044,
+       -0.024
+      ],
+      "max": [
+       0.129409,
+       0.028125,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_perimysium": {
+     "triangles": 84,
+     "vertices": 132,
+     "bbox": {
+      "min": [
+       0.034409,
+       -0.036875,
+       -0.024
+      ],
+      "max": [
+       0.129409,
+       0.023123,
+       0.0139
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fascicle": {
+     "triangles": 9269,
+     "vertices": 13925,
+     "bbox": {
+      "min": [
+       0.034409,
+       -0.036875,
+       -5e-05
+      ],
+      "max": [
+       0.129409,
+       0.020322,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fibre": {
+     "triangles": 2156,
+     "vertices": 3219,
+     "bbox": {
+      "min": [
+       0.064639,
+       -0.020942,
+       0.0
+      ],
+      "max": [
+       0.105824,
+       0.00778,
+       0.024
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_endomysium": {
+     "triangles": 356,
+     "vertices": 531,
+     "bbox": {
+      "min": [
+       0.064974,
+       -0.020625,
+       0.01395
+      ],
+      "max": [
+       0.105437,
+       0.007475,
+       0.019
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    }
+   },
+   "boxes": {
+    "slice": [
+     -0.1294,
+     -0.0644,
+     -0.008,
+     0.0224,
+     0.0644,
+     0.0
+    ],
+    "piece": [
+     0.0344,
+     -0.0369,
+     -0.024,
+     0.1294,
+     0.0369,
+     0.024
+    ]
+   },
+   "times": 25,
+   "spots": {
+    "nerve.lateral_femoral_cutaneous": [
+     -0.12283,
+     -0.0052,
+     -0.12185,
+     -0.00403
+    ],
+    "nerve.femoral": [
+     -0.04863,
+     0.04042,
+     -0.04669,
+     0.04236
+    ],
+    "nerve.saphenous": [
+     -0.0469,
+     0.04337,
+     -0.04592,
+     0.04434
+    ],
+    "nerve.obturator": [
+     -0.01952,
+     0.02051,
+     -0.00968,
+     0.03446
+    ],
+    "nerve.posterior_femoral_cutaneous": [
+     -0.0403,
+     -0.05198,
+     -0.03834,
+     -0.05005
+    ],
+    "nerve.sciatic": [
+     -0.0589,
+     -0.02576,
+     -0.05052,
+     -0.01696
+    ],
+    "artery.femoral": [
+     -0.0433,
+     0.04514,
+     -0.03742,
+     0.05101
+    ],
+    "artery.deep_femoral": [
+     -0.06701,
+     0.01817,
+     -0.0616,
+     0.02375
+    ],
+    "artery.lateral_circumflex_femoral": [
+     -0.09444,
+     0.02234,
+     -0.09265,
+     0.02415
+    ],
+    "vein.femoral": [
+     -0.03678,
+     0.0444,
+     -0.0283,
+     0.05251
+    ],
+    "vein.deep_femoral": [
+     -0.06405,
+     0.02425,
+     -0.05885,
+     0.02943
+    ],
+    "vein.great_saphenous": [
+     -0.00566,
+     0.05565,
+     -0.00125,
+     0.06011
+    ]
+   },
+   "cuts": {
+    "nerve.lateral_femoral_cutaneous": 2,
+    "nerve.femoral": 5,
+    "nerve.obturator": 2
+   },
+   "pale": [
+    "muscle.vastus_intermedius",
+    "muscle.gracilis",
+    "muscle.biceps_femoris",
+    "muscle.semitendinosus",
+    "muscle.semimembranosus"
+   ],
+   "marks": {
+    "muscle.vastus_intermedius": 0.49,
+    "muscle.gracilis": 0.33,
+    "muscle.biceps_femoris": 0.47,
+    "muscle.semitendinosus": 0.4,
+    "muscle.semimembranosus": 0.33
+   },
+   "areas": {
+    "muscle.gluteus_maximus": 1191.5,
+    "muscle.sartorius": 235.4,
+    "muscle.rectus_femoris": 1588.2,
+    "muscle.vastus_lateralis": 878.7,
+    "muscle.vastus_medialis": 51.9,
+    "muscle.vastus_intermedius": 288.3,
+    "muscle.pectineus": 410.1,
+    "muscle.adductor_longus": 570.8,
+    "muscle.adductor_brevis": 576.8,
+    "muscle.adductor_magnus": 2744.6,
+    "muscle.gracilis": 391.2,
+    "muscle.biceps_femoris": 556.4,
+    "muscle.semitendinosus": 394.3,
+    "muscle.semimembranosus": 348.3,
+    "muscle.iliotibial_tract": 270.8,
+    "nerve.lateral_femoral_cutaneous": 1.6,
+    "nerve.femoral": 6.1,
+    "nerve.saphenous": 0.7,
+    "nerve.obturator": 1.5,
+    "nerve.posterior_femoral_cutaneous": 3.0,
+    "nerve.sciatic": 57.8,
+    "artery.femoral": 27.1,
+    "artery.deep_femoral": 23.6,
+    "artery.lateral_circumflex_femoral": 2.5,
+    "vein.femoral": 54.0,
+    "vein.deep_femoral": 21.1,
+    "vein.great_saphenous": 15.4
+   },
+   "triangles": 60188
+  },
+  "full": {
+   "bytes": 595024,
+   "parts": {
+    "femur": {
+     "triangles": 944,
+     "vertices": 1416,
+     "bbox": {
+      "min": [
+       -0.098716,
+       -0.013613,
+       -0.008
+      ],
+      "max": [
+       -0.066283,
+       0.014829,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 440,
+     "vertices": 666,
+     "bbox": {
+      "min": [
+       -0.092975,
+       -0.007396,
+       -0.008
+      ],
+      "max": [
+       -0.073446,
+       0.008607,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.rectus_femoris": {
+     "triangles": 6981,
+     "vertices": 9767,
+     "bbox": {
+      "min": [
+       -0.119396,
+       0.022677,
+       -0.008
+      ],
+      "max": [
+       -0.050558,
+       0.056744,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.vastus_lateralis": {
+     "triangles": 4157,
+     "vertices": 5789,
+     "bbox": {
+      "min": [
+       -0.120644,
+       -0.019455,
+       -0.008
+      ],
+      "max": [
+       -0.090154,
+       0.028845,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.vastus_intermedius": {
+     "triangles": 1042,
+     "vertices": 1340,
+     "bbox": {
+      "min": [
+       -0.099179,
+       0.003531,
+       -0.008
+      ],
+      "max": [
+       -0.070577,
+       0.025493,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.vastus_medialis": {
+     "triangles": 905,
+     "vertices": 1157,
+     "bbox": {
+      "min": [
+       -0.07199,
+       0.010783,
+       -0.008
+      ],
+      "max": [
+       -0.066411,
+       0.025718,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.sartorius": {
+     "triangles": 1643,
+     "vertices": 2198,
+     "bbox": {
+      "min": [
+       -0.068142,
+       0.04465,
+       -0.008
+      ],
+      "max": [
+       -0.035173,
+       0.056888,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.femoral": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.043299,
+       0.045145,
+       -0.008
+      ],
+      "max": [
+       -0.037417,
+       0.05101,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.femoral": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.036781,
+       0.044398,
+       -0.008
+      ],
+      "max": [
+       -0.028297,
+       0.052512,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.saphenous": {
+     "triangles": 64,
+     "vertices": 98,
+     "bbox": {
+      "min": [
+       -0.046884,
+       0.043386,
+       -0.008
+      ],
+      "max": [
+       -0.045936,
+       0.044336,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.femoral": {
+     "triangles": 315,
+     "vertices": 483,
+     "bbox": {
+      "min": [
+       -0.072995,
+       0.040417,
+       -0.008
+      ],
+      "max": [
+       0.003907,
+       0.060306,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.lateral_circumflex_femoral": {
+     "triangles": 79,
+     "vertices": 119,
+     "bbox": {
+      "min": [
+       -0.094442,
+       0.022346,
+       -0.008
+      ],
+      "max": [
+       -0.092654,
+       0.024143,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.pectineus": {
+     "triangles": 2783,
+     "vertices": 3720,
+     "bbox": {
+      "min": [
+       -0.068284,
+       0.006858,
+       -0.008
+      ],
+      "max": [
+       -0.033996,
+       0.042133,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.adductor_longus": {
+     "triangles": 2861,
+     "vertices": 3938,
+     "bbox": {
+      "min": [
+       -0.0345,
+       0.03126,
+       -0.008
+      ],
+      "max": [
+       0.006858,
+       0.05457,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.adductor_brevis": {
+     "triangles": 3694,
+     "vertices": 4975,
+     "bbox": {
+      "min": [
+       -0.051493,
+       0.016691,
+       -0.008
+      ],
+      "max": [
+       -0.004567,
+       0.037378,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.adductor_magnus": {
+     "triangles": 10968,
+     "vertices": 15505,
+     "bbox": {
+      "min": [
+       -0.07891,
+       -0.020961,
+       -0.008
+      ],
+      "max": [
+       0.013273,
+       0.02527,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.gracilis": {
+     "triangles": 910,
+     "vertices": 1178,
+     "bbox": {
+      "min": [
+       -0.002502,
+       0.009285,
+       -0.008
+      ],
+      "max": [
+       0.01581,
+       0.043758,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.obturator": {
+     "triangles": 113,
+     "vertices": 175,
+     "bbox": {
+      "min": [
+       -0.01952,
+       0.02051,
+       -0.008
+      ],
+      "max": [
+       -0.009689,
+       0.034454,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.deep_femoral": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.067013,
+       0.018171,
+       -0.008
+      ],
+      "max": [
+       -0.061598,
+       0.023752,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.deep_femoral": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.064052,
+       0.024254,
+       -0.008
+      ],
+      "max": [
+       -0.058847,
+       0.029432,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.biceps_femoris": {
+     "triangles": 1194,
+     "vertices": 1534,
+     "bbox": {
+      "min": [
+       -0.059647,
+       -0.05199,
+       -0.008
+      ],
+      "max": [
+       -0.032035,
+       -0.021377,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.semitendinosus": {
+     "triangles": 1299,
+     "vertices": 1674,
+     "bbox": {
+      "min": [
+       -0.036262,
+       -0.049696,
+       -0.008
+      ],
+      "max": [
+       -0.00766,
+       -0.026907,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.semimembranosus": {
+     "triangles": 910,
+     "vertices": 1182,
+     "bbox": {
+      "min": [
+       -0.030457,
+       -0.034103,
+       -0.008
+      ],
+      "max": [
+       -7.3e-05,
+       -0.01736,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.sciatic": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.058898,
+       -0.025756,
+       -0.008
+      ],
+      "max": [
+       -0.050522,
+       -0.016962,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.posterior_femoral_cutaneous": {
+     "triangles": 74,
+     "vertices": 112,
+     "bbox": {
+      "min": [
+       -0.040296,
+       -0.05198,
+       -0.008
+      ],
+      "max": [
+       -0.038346,
+       -0.050064,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.gluteus_maximus": {
+     "triangles": 4992,
+     "vertices": 7035,
+     "bbox": {
+      "min": [
+       -0.099441,
+       -0.057813,
+       -0.008
+      ],
+      "max": [
+       -0.034559,
+       -0.011853,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_femoral_triangle": {
+     "triangles": 920,
+     "vertices": 1362,
+     "bbox": {
+      "min": [
+       -0.052823,
+       0.037653,
+       -0.008
+      ],
+      "max": [
+       -0.025603,
+       0.053309,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_medial_intermuscular_septum_thigh": {
+     "triangles": 692,
+     "vertices": 1044,
+     "bbox": {
+      "min": [
+       -0.068764,
+       0.010324,
+       -0.008
+      ],
+      "max": [
+       -0.025112,
+       0.050385,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_posterior_intermuscular_septum_thigh": {
+     "triangles": 800,
+     "vertices": 1206,
+     "bbox": {
+      "min": [
+       -0.079412,
+       -0.021468,
+       -0.008
+      ],
+      "max": [
+       0.000349,
+       -0.00982,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_gluteal_fascia": {
+     "triangles": 1308,
+     "vertices": 1974,
+     "bbox": {
+      "min": [
+       -0.099939,
+       -0.058808,
+       -0.008
+      ],
+      "max": [
+       -0.033493,
+       -0.011582,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_fascia_lata": {
+     "triangles": 2496,
+     "vertices": 3756,
+     "bbox": {
+      "min": [
+       -0.116913,
+       -0.052713,
+       -0.024
+      ],
+      "max": [
+       0.129409,
+       0.05788,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece",
+      "slice"
+     ]
+    },
+    "muscle.iliotibial_tract": {
+     "triangles": 680,
+     "vertices": 1026,
+     "bbox": {
+      "min": [
+       -0.123808,
+       -0.033114,
+       -0.008
+      ],
+      "max": [
+       -0.092269,
+       0.039609,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_loose_connective_tissue": {
+     "triangles": 6328,
+     "vertices": 10398,
+     "bbox": {
+      "min": [
+       -0.120565,
+       -0.053076,
+       -0.008
+      ],
+      "max": [
+       0.013433,
+       0.054598,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.great_saphenous": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.005658,
+       0.055655,
+       -0.008
+      ],
+      "max": [
+       -0.001253,
+       0.060113,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.lateral_femoral_cutaneous": {
+     "triangles": 118,
+     "vertices": 182,
+     "bbox": {
+      "min": [
+       -0.12283,
+       -0.005183,
+       -0.008
+      ],
+      "max": [
+       -0.110193,
+       0.056617,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_subcutaneous_tissue": {
+     "triangles": 5927,
+     "vertices": 8310,
+     "bbox": {
+      "min": [
+       -0.127805,
+       -0.062813,
+       -0.008
+      ],
+      "max": [
+       0.020808,
+       0.062811,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_skin": {
+     "triangles": 10446,
+     "vertices": 15672,
+     "bbox": {
+      "min": [
+       -0.129409,
+       -0.064414,
+       -0.008
+      ],
+      "max": [
+       0.022409,
+       0.064414,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_epimysium": {
+     "triangles": 52,
+     "vertices": 84,
+     "bbox": {
+      "min": [
+       0.034409,
+       0.018044,
+       -0.024
+      ],
+      "max": [
+       0.129409,
+       0.028125,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_perimysium": {
+     "triangles": 84,
+     "vertices": 132,
+     "bbox": {
+      "min": [
+       0.034409,
+       -0.036875,
+       -0.024
+      ],
+      "max": [
+       0.129409,
+       0.023123,
+       0.0139
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fascicle": {
+     "triangles": 9269,
+     "vertices": 13925,
+     "bbox": {
+      "min": [
+       0.034409,
+       -0.036875,
+       -5e-05
+      ],
+      "max": [
+       0.129409,
+       0.020322,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fibre": {
+     "triangles": 2156,
+     "vertices": 3219,
+     "bbox": {
+      "min": [
+       0.064639,
+       -0.020942,
+       0.0
+      ],
+      "max": [
+       0.105824,
+       0.00778,
+       0.024
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_endomysium": {
+     "triangles": 356,
+     "vertices": 531,
+     "bbox": {
+      "min": [
+       0.064974,
+       -0.020625,
+       0.01395
+      ],
+      "max": [
+       0.105437,
+       0.007475,
+       0.019
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    }
+   },
+   "boxes": {
+    "slice": [
+     -0.1294,
+     -0.0644,
+     -0.008,
+     0.0224,
+     0.0644,
+     0.0
+    ],
+    "piece": [
+     0.0344,
+     -0.0369,
+     -0.024,
+     0.1294,
+     0.0369,
+     0.024
+    ]
+   },
+   "times": 25,
+   "spots": {
+    "nerve.lateral_femoral_cutaneous": [
+     -0.12283,
+     -0.0052,
+     -0.12185,
+     -0.00403
+    ],
+    "nerve.femoral": [
+     -0.04863,
+     0.04042,
+     -0.04669,
+     0.04236
+    ],
+    "nerve.saphenous": [
+     -0.0469,
+     0.04337,
+     -0.04592,
+     0.04434
+    ],
+    "nerve.obturator": [
+     -0.01952,
+     0.02051,
+     -0.00968,
+     0.03446
+    ],
+    "nerve.posterior_femoral_cutaneous": [
+     -0.0403,
+     -0.05198,
+     -0.03834,
+     -0.05005
+    ],
+    "nerve.sciatic": [
+     -0.0589,
+     -0.02576,
+     -0.05052,
+     -0.01696
+    ],
+    "artery.femoral": [
+     -0.0433,
+     0.04514,
+     -0.03742,
+     0.05101
+    ],
+    "artery.deep_femoral": [
+     -0.06701,
+     0.01817,
+     -0.0616,
+     0.02375
+    ],
+    "artery.lateral_circumflex_femoral": [
+     -0.09444,
+     0.02234,
+     -0.09265,
+     0.02415
+    ],
+    "vein.femoral": [
+     -0.03678,
+     0.0444,
+     -0.0283,
+     0.05251
+    ],
+    "vein.deep_femoral": [
+     -0.06405,
+     0.02425,
+     -0.05885,
+     0.02943
+    ],
+    "vein.great_saphenous": [
+     -0.00566,
+     0.05565,
+     -0.00125,
+     0.06011
+    ]
+   },
+   "cuts": {
+    "nerve.lateral_femoral_cutaneous": 2,
+    "nerve.femoral": 5,
+    "nerve.obturator": 2
+   },
+   "pale": [
+    "muscle.vastus_intermedius",
+    "muscle.gracilis",
+    "muscle.biceps_femoris",
+    "muscle.semitendinosus",
+    "muscle.semimembranosus"
+   ],
+   "marks": {
+    "muscle.vastus_intermedius": 0.49,
+    "muscle.gracilis": 0.33,
+    "muscle.biceps_femoris": 0.47,
+    "muscle.semitendinosus": 0.4,
+    "muscle.semimembranosus": 0.33
+   },
+   "areas": {
+    "muscle.gluteus_maximus": 1191.5,
+    "muscle.sartorius": 235.4,
+    "muscle.rectus_femoris": 1588.2,
+    "muscle.vastus_lateralis": 878.7,
+    "muscle.vastus_medialis": 51.9,
+    "muscle.vastus_intermedius": 288.3,
+    "muscle.pectineus": 410.1,
+    "muscle.adductor_longus": 570.8,
+    "muscle.adductor_brevis": 576.8,
+    "muscle.adductor_magnus": 2744.6,
+    "muscle.gracilis": 391.2,
+    "muscle.biceps_femoris": 556.4,
+    "muscle.semitendinosus": 394.3,
+    "muscle.semimembranosus": 348.3,
+    "muscle.iliotibial_tract": 270.8,
+    "nerve.lateral_femoral_cutaneous": 1.6,
+    "nerve.femoral": 6.1,
+    "nerve.saphenous": 0.7,
+    "nerve.obturator": 1.5,
+    "nerve.posterior_femoral_cutaneous": 3.0,
+    "nerve.sciatic": 57.8,
+    "artery.femoral": 27.1,
+    "artery.deep_femoral": 23.6,
+    "artery.lateral_circumflex_femoral": 2.5,
+    "vein.femoral": 54.0,
+    "vein.deep_femoral": 21.1,
+    "vein.great_saphenous": 15.4
+   },
+   "triangles": 89164
   }
  }
 }

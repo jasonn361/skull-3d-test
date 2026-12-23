@@ -15251,6 +15251,42 @@
    "licence": "CC BY-SA 4.0; read and cite",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "bt-wp-femoral-triangle",
+   "title": "Femoral triangle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Femoral_triangle",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-obturator-nerve",
+   "title": "Obturator nerve",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Obturator_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tma-obturator-nerve",
+   "title": "The Obturator Nerve",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/nerves/obturator-nerve/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-els-gluteal-fascia",
+   "title": "Gluteal fascia (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/gluteal-fascia-right/17710",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }
