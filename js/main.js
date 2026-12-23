@@ -326,7 +326,7 @@ async function start() {
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
       keepLevels: true, // levels stay in memory: changing level costs nothing visible
     } );
-    viewer.keepAngle = regionsOf( section.id ).length > 1; // (several regions on: a pick from the list keeps the angle)
+    viewer.keepAngle = regionsOf( section.id ).length > 1; // (several regions on: a pick from the list keeps the angle where the part shows from it)
     if ( section.ghost && state.ghostSide === 'right' ) viewer.setGhostSide( state.ghostSide );
     // a layer's model file that could not be had (the viewer drew the rest): the same note
     viewer.on( 'skipped', ( ids ) => noteSkipped( ids ) );
@@ -2451,9 +2451,9 @@ function applyViewPresets() {
       if ( params.get( 'apart' ) === '1' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); viewer.setApart( true, 0 ); }
       else if ( params.get( 'apart' ) === '0' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); }
       // like picking from the list: turn the part towards the viewer (unless a view was asked for)
-      // (several regions on: found by the search in a layer that was off, seen from the angle the view had before)
-      const from = viewer.keepAngle && kept?.cam ? viewer._toFrame( new THREE.Vector3( ...kept.cam.p ).sub( new THREE.Vector3( ...kept.cam.t ) ) ) : null;
-      if ( addressed && ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0, from ); }
+      // (several regions on: found by the search in a layer that was off, seen from the angle the view had before where it shows from there)
+      const had = viewer.keepAngle && kept?.cam ? viewer._toFrame( new THREE.Vector3( ...kept.cam.p ).sub( new THREE.Vector3( ...kept.cam.t ) ) ) : null;
+      if ( addressed && ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0, null, had ); }
       if ( carried?.apart ) viewer.setApartSoon();
     }
     if ( carried?.cam ) {

@@ -467,6 +467,7 @@ export class Viewer {
     } );
     controls.addEventListener( 'start', () => {
       gesture = true;
+      if ( this._focusWait ) this._focusWait = this.focusId = null; // (see focusPart)
       this._glide = null; // a finger on the model catches a glide
       this._flick = { log: [], dist: 0 };
       // after a rest the controls still hold the damping of the last sharp frame (worked out from
@@ -487,6 +488,7 @@ export class Viewer {
     } );
     this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
     this.focusSide = null; // and the side found for it then (js/side.js): { id, theta, phi, study }
+    this._focusWait = null; // the part whose outline is drawn first (see focusPart)
     // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
     // button while keeping), until the user moves the camera; see fitId and reframe()
     this.framed = false;
@@ -1536,6 +1538,7 @@ export class Viewer {
     if ( id && ! this.parts.has( id ) ) id = null;
     if ( id === this.selected ) return;
     if ( id !== this.focusId ) this.focusId = null;
+    this._focusWait = null;
     this.selected = id;
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
     // (a part of a faded layer picked from the list: its layer is shown again)
@@ -1923,8 +1926,16 @@ export class Viewer {
 
   _apartMs( ms ) { return ms > 0 && ! reducedMotion() ? ms : 0; }
 
-  // the target offset of a part while spread (null: none)
-  _apOff( id ) { const o = this._ap.on ? this._ap.to.get( id ) || null : null; return o && this._spreadK( id ) !== 1 ? o.clone().multiplyScalar( this._spreadK( id ) ) : o; }
+  // The target offset of a part while spread (null: none). For a part just picked, whose own spread is aimed once its
+  // outline is drawn (select), it is where that spread will have it: the last part's spread is taken back first, unless she
+  // moved something by hand (_apartNext, wayLeft). The camera flew to where the last spread had put it, and then after it.
+  _apOff( id ) {
+    const a = this._ap;
+    if ( ! a.on ) return null;
+    const next = id === this.selected && a.id !== id && ! a.hand && a.baseId !== id && this.canApart();
+    const o = ( next ? a.base?.to.get( id ) : a.to.get( id ) ) || null;
+    return o && this._spreadK( id ) !== 1 ? o.clone().multiplyScalar( this._spreadK( id ) ) : o;
+  }
 
   // How far a part has still to go from where it is drawn, to where it stands once the spread has gone on around it (it is
   // selected: _apartNext takes the last selection's own spread back first, unless she moved something by hand) or is put
@@ -3075,44 +3086,67 @@ export class Viewer {
     return r / Math.sin( Math.atan( Math.min( tanV * fh, tanH * fw ) * fill ) );
   }
 
-  // Turn the camera so the part faces the viewer. In a view of several regions (keepAngle) the angle stays and the
-  // camera only moves to the part: the spread clears what stands in front of it. (The way from the middle of the view
-  // to the part is no guide there: with the arm on, the jaw was looked at from behind and above.) Without the spread
-  // (a review question) the view turns to the part as before.
-  // side: { theta, phi } to look from (else the part's own side)
-  focusPart( id, ms = 350, side = null ) {
-    this._focusPart( id, ms, side );
+  // Turn the camera so the part faces the viewer. In a view of several regions (keepAngle) the angle stays where the part
+  // shows from it, and the camera only moves to the part; it turns for a part that others cover there, a muscle of the back
+  // seen from the front, to the side where it shows (js/side.js. Person, 2026-12-23: "turn it so it's visible"). (The way
+  // from the middle of the view to the part is no guide there: with the arm on, the jaw was looked at from behind and
+  // above.) Without the spread (a review question) the view turns to the part as before.
+  // side: { theta, phi } to look from (else the part's own side); had: several regions on, the angle that stays where the part
+  // shows from it (else the one the view has now)
+  focusPart( id, ms = 350, side = null, had = null ) {
+    // (several regions on: the search for the side takes as long as a few frames. The outline of the part just picked is
+    // drawn first; then the camera goes, and then the spread is worked out for where it goes: select() put that into the
+    // same queue. Another flight, a hand on the model or another pick meanwhile calls this one off.)
+    if ( id && ! side && this._focusWait === id && this.focusId === id ) return;
+    if ( ms > 0 && ! side && id && id === this.selected && id !== this.focusId && this.keepAngle && this.spreadOnSelect && this.level && ! this.testing && ! this.suspended ) {
+      this._focusWait = this.focusId = id;
+      this.framed = false;
+      ( this._drawnQ ||= [] ).unshift( () => {
+        if ( this._focusWait !== id ) return;
+        this._focusWait = null;
+        if ( this.focusId !== id ) return;
+        this.focusId = null; // (just picked: the side is looked for)
+        this._focusPart( id, ms, null, had );
+        this._apartLook();
+      } );
+      this.requestRender();
+      return;
+    }
+    this._focusPart( id, ms, side, had );
     if ( id === this.selected ) this._apartLook();
   }
 
-  _focusPart( id, ms, side = null ) {
+  _focusPart( id, ms, side = null, had = null ) {
     if ( ! this.parts.has( id ) ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
     if ( this.keeping && this.frameShown( ms ) ) return;
-    const stay = ! side && this.keepAngle && this.spreadOnSelect;
+    const now = ! side && this.keepAngle && this.spreadOnSelect ? had || this._direction() : null;
     // The camera stands on this part already (the window was turned, a panel opened): it is framed again from the side
     // found for it then. What is drawn may have changed since (a layer switched off), and the view would turn for it.
-    const s = this.focusSide, again = ! side && ! stay && id === this.focusId && s && s.id === id && s.study === this.studySide ? s : null;
+    const s = this.focusSide, on = ! side && id === this.focusId, again = on && ! now && s && s.id === id && s.study === this.studySide ? s : null;
     this.focusId = id;
     this.framed = false;
-    const pose = this.poseOf( [ id ], stay ? this._direction() : side || again );
-    this.focusSide = side || stay ? null : { id, theta: pose.theta, phi: pose.phi, study: this.studySide };
-    this.flyTo( { ...pose, keepRoll: stay }, ms );
+    const pose = now && ! on ? this.poseOf( [ id ], null, { usual: now } ) : this.poseOf( [ id ], now || side || again );
+    this.focusSide = side || now ? null : { id, theta: pose.theta, phi: pose.phi, study: this.studySide };
+    this.flyTo( { ...pose, keepRoll: !! now && pose.theta === now.theta && pose.phi === now.phi }, ms );
   }
 
   // Where the camera goes for a part, or for several looked at together (a group a question asks about), seen from
   // side ({ theta, phi }; without it the side they can be seen from, js/side.js, or with open: false the side they lie on,
-  // whatever covers them there): { theta, phi, radius, target }
-  poseOf( ids, side = null, { open = true } = {} ) {
+  // whatever covers them there; usual: the side that stays where they show well enough from it, whichever they lie on):
+  // { theta, phi, radius, target }
+  poseOf( ids, side = null, { open = true, usual = null } = {} ) {
     const id = ids[ 0 ], one = ids.length === 1, p = this.parts.get( id );
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
     const all = one ? null : this._pointsOf( ids );
     const pc = one ? this.partCenter( id ) : new THREE.Box3().setFromArray( all ).getCenter( new THREE.Vector3() ).applyMatrix4( this.root.matrixWorld );
-    let { theta, phi } = side || {};
+    let { theta, phi } = side || usual || {};
     if ( ! side ) {
-      const fixed = one && this.section.partView[ id ];
-      const dir = pc.clone().sub( center );
-      if ( fixed || dir.length() < 0.018 ) {
+      const fixed = one && ! usual && this.section.partView[ id ];
+      // (by where it lies at rest, as js/side.js has it: with the parts spread around another one it may stand on the other side)
+      const dir = ( one ? new THREE.Vector3( ...p.def.center ).applyMatrix4( this.root.matrixWorld ) : pc.clone() ).sub( center );
+      if ( usual ) { /* (as given) */ }
+      else if ( fixed || dir.length() < 0.018 ) {
         const view = this.section.views[ fixed || 'front' ];
         theta = this._viewTheta( view );
         phi = view.phi;
@@ -3125,8 +3159,8 @@ export class Viewer {
       // In a view of both halves of the body the way from its middle to the part is the side the part lies on: it is left
       // only where others cover the part from there. In a limb's it says nothing: a kneecap was looked at from behind. There
       // it stays only for a part that cannot be seen from any side.
-      const limb = Math.abs( this.center.x ) > this.halfWidth / 2, flip = this.studySide === 'left' ? - 1 : 1; // (the left limb is the right one mirrored)
-      const seen = open && ! fixed && openSide( this, ids, { theta: flip * theta, phi }, ! limb );
+      const limb = ! usual && Math.abs( this.center.x ) > this.halfWidth / 2, flip = this.studySide === 'left' ? - 1 : 1; // (the left limb is the right one mirrored)
+      const seen = open && ! fixed && openSide( this, ids, { theta: flip * theta, phi }, ! limb, !! usual );
       if ( seen ) { theta = flip * seen.theta; phi = seen.phi; }
     }
     // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
@@ -3175,6 +3209,7 @@ export class Viewer {
   // (to.placed: see placed)
   flyTo( to, ms = 350 ) {
     const c = this.controls;
+    this._focusWait = null;
     this.placed = to.placed || null;
     // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
     // a part shown alone may just have changed: the camera would jump before it flies). The end

@@ -2607,7 +2607,7 @@ export const CHECKS = [
     // counted: two parts that touch, neither of them selected, that go to different places. Next to it the same
     // region on its own, planned from the same side. Then a real pick, and the spread kept, with a part selected and
     // with none, while regions and layers are added and taken away.
-    id: 'spreadmix', title: 'Spread with several regions on: what hangs together stays together, a pick from the list keeps the angle, and it is kept when regions change', orientations: [ 'portrait' ],
+    id: 'spreadmix', title: 'Spread with several regions on: what hangs together stays together, a pick from the list turns the view only to a hidden part, and it is kept when regions change', orientations: [ 'portrait' ],
     async run( t ) {
       // [ view, its regions, every nth part, parts asked too ]
       const VIEWS = [
@@ -2674,25 +2674,28 @@ export const CHECKS = [
         if ( r.limbN ) t.ok( r.limb.length <= 0.05 * r.limbN, id + ': an arm or leg beside the selected part stays in one piece (' + ( r.limbN - r.limb.length ) + ' of ' + r.limbN + ' spreads, at least 95%)', r.limb.slice( 0, 6 ).join( ', ' ) );
         await ctx.close();
       }
-      // a pick from the list: with several regions on the view keeps its angle and the part comes into view (the camera
-      // used to turn to the way from the middle of the whole view to the part: the jaw from behind and above, with the
-      // arm on); one region alone still turns to the part
-      for ( const [ id, sels, stays ] of [ [ 'mix-skull-upper_limb--bone', [ 'mandible', 'scapula_r', 'occipital_bone' ], true ], [ 'mix-vertebral_column-thorax-upper_limb--bone', [ 'vertebra_t9', 'rib_6_l' ], true ], [ 'skull', [ 'occipital_bone' ], false ] ] ) {
+      // a pick from the list: with several regions on the view keeps its angle where the part shows from it, and the part
+      // comes into view (the camera used to turn to the way from the middle of the whole view to the part: the jaw from
+      // behind and above, with the arm on). It turns to a part that others hide there (person, 2026-12-23: "turn it so
+      // it's visible"; the whole body with every layer: pickturn). One region alone turns to the part as before
+      for ( const [ id, sels ] of [ [ 'mix-skull-upper_limb--bone', { mandible: true, humerus_r: true, occipital_bone: false } ], [ 'mix-vertebral_column-thorax-upper_limb--bone', { sternum_body: true, rib_6_l: false } ], [ 'skull', { occipital_bone: false } ] ] ) {
         const { ctx, page } = await t.open( '?section=' + id );
         await L.dismissHints( page );
-        for ( const sel of sels ) {
+        for ( const [ sel, stays ] of Object.entries( sels ) ) {
           const r = await page.evaluate( async ( sel ) => {
             const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
             if ( app.spreadReady ) await app.spreadReady;
             const calm = async () => { let n = 0; for ( let i = 0; i < 300 && n < 4; i ++ ) { await wait( 200 ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; } };
             await calm();
+            // (each pick from the side the view opens with)
+            if ( window.__from === undefined ) window.__from = v._direction(); else { v.flyTo( { ...window.__from, radius: v.fitDistance() * 0.95, target: v.homeTarget() }, 0 ); v.focusId = null; await calm(); }
             const a = v._eyeDir(); app.pickFromList( sel ); await wait( 1000 ); await calm();
             const e = v._eyeDir(), W = v._world( v._spreadKinds.size > 1 ? v._spreadKind( sel ) : null ), pts = v._partPoints( sel ), q = v.controls.target.clone(), n = v.insets;
             let out = 0, all = 0; v.camera.updateMatrixWorld();
             for ( let i = 0; i < pts.length; i += 30 ) { q.set( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] ).applyMatrix4( v.root.matrixWorld ).project( v.camera ); const x = ( q.x + 1 ) / 2 * v.width, y = ( 1 - q.y ) / 2 * v.height; all ++; if ( x < n.left || x > v.width - n.right || y < n.top || y > v.height - n.bottom ) out ++; }
             return { turn: Math.round( Math.acos( Math.min( 1, a[ 0 ] * e[ 0 ] + a[ 1 ] * e[ 1 ] + a[ 2 ] * e[ 2 ] ) ) * 180 / Math.PI ), out: out / all, over: W.covered( sel, e, new Map( [ ...v._ap.to ].map( ( [ k, x ] ) => [ k, x.toArray() ] ) ) ), on: v.apart.on };
           }, sel );
-          t.ok( stays ? r.turn <= 1 : r.turn >= 30, id + ': ' + sel + ' picked from the list ' + ( stays ? 'keeps the angle of the view' : 'turns the view to it' ) + ' (' + r.turn + ' degrees)' );
+          t.ok( stays ? r.turn <= 1 : r.turn >= 30, id + ': ' + sel + ' picked from the list ' + ( stays ? 'shows from there: the view keeps its angle' : 'is hidden from there: the view turns to it' ) + ' (' + r.turn + ' degrees)' );
           t.ok( r.on && r.out <= 0.02 && r.over <= 0.3, id + ': ' + sel + ' picked from the list is in the free part of the picture and seen', JSON.stringify( r ) );
         }
         await t.shot( 'spreadmix-list-' + id.replace( /--.*/, '' ), page );
@@ -3842,6 +3845,72 @@ export const CHECKS = [
         }
         await ctx.close();
       } ) );
+    },
+  },
+  {
+    // (person, 2026-12-23, of picks from the list with several regions on: "turn it so it's visible") A muscle of the back
+    // picked while the chest was in front stayed behind the chest, and half the body moved aside for it. The view turns to a
+    // part that is hidden from where one looks, to the side where it shows; one that nowhere shows is looked at from where
+    // the fewest parts lie over it; and the angle stays for all others. The outline of the part comes first, then the view
+    // goes, then the parts, for the side it goes to. Whatever she does right after the pick calls the turn off.
+    id: 'pickturn', title: 'With every region and layer on, a pick from the list turns the view only to a part that is hidden from it', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&level=low',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const r = await p.evaluate( async () => {
+        const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { look } = await import( new URL( 'js/play_view.js', location.href ).href );
+        if ( app.spreadReady ) await app.spreadReady;
+        v.renderer.render = () => {}; // (only the camera and the places are read: no pictures drawn)
+        const calm = async () => { let n = 0; for ( let i = 0; i < 600 && n < 3; i ++ ) { await wait( 100 ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._focusWait && ! v._drawnQ?.length ? n + 1 : 0; } };
+        const V = v.center.constructor, drawn = ( id, part ) => part.mesh?.visible && ! part.aux, deg = ( a, b ) => Math.round( Math.acos( Math.min( 1, a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) ) * 180 / Math.PI );
+        const at = () => [ ...v.camera.position.toArray(), ...v.controls.target.toArray() ].map( ( x ) => x.toFixed( 4 ) ).join();
+        const from = async ( theta ) => { v.setApart( false, 0 ); v.select( null ); await wait( 50 ); await calm(); v.flyTo( { theta, phi: 1.4, radius: v.fitDistance() * 0.95, target: v.homeTarget() }, 0 ); v.focusId = null; await wait( 50 ); await calm(); return v._eyeDir(); };
+        const sides = []; for ( const y of [ - 0.3, 0.1, 0.6 ] ) for ( let k = 0; k < 12; k ++ ) sides.push( new V( Math.sin( k * Math.PI / 6 ), y, Math.cos( k * Math.PI / 6 ) ) );
+        // what shows of a part at rest from a side, as a share of what shows from its best one; null: it can be seen from nowhere
+        const share = ( id, eye, cells = 32 ) => { const best = Math.max( ...sides.map( ( d ) => look( v, [ id ], d, drawn, cells ).free ) ), l = look( v, [ id ], eye, drawn, cells ); return best > 0.3 * l.n ? + ( l.free / best ).toFixed( 2 ) : null; };
+        const out = { regions: v.keepAngle, picks: [], off: {}, poor: [], turned: 0, n: 0 };
+        for ( const [ theta, id, want ] of [
+          [ - 0.3, 'muscle.rhomboid_major_r', 'back' ], [ - 0.3, 'muscle.gluteus_maximus_r', 'back' ], [ - 0.3, 'muscle.trapezius_l', 'back' ], [ - 0.3, 'muscle.biceps_brachii_r', '' ], [ - 0.3, 'patella_r', '' ],
+          [ Math.PI, 'sternum_body', 'front' ], [ Math.PI, 'patella_r', 'front' ], [ Math.PI, 'muscle.gluteus_maximus_r', '' ], [ Math.PI, 'muscle.rhomboid_major_r', '' ] ] ) {
+          const a = await from( theta ), log = [], p0 = at(), off = v.on( 'frame', () => log.push( { wait: v._focusWait === id, sel: v.selected === id, fly: !! v.tween, on: v._ap.id === id, at: at() !== p0 } ) );
+          app.pickFromList( id ); const asked = at() === p0 && ! v.tween; await wait( 60 ); await calm(); off?.();
+          const e = v._eyeDir(), plan = v._ap.plan;
+          out.picks.push( { id, want, theta: + theta.toFixed( 1 ), turn: deg( a, e ), z: + e[ 2 ].toFixed( 2 ), shows: share( id, new V( ...e ) ), on: v._ap.on && v._ap.id === id, aimed: plan?.eye ? deg( plan.eye, e ) : null,
+            // (the first frame after the pick has the outline, the flight and the spread come after it)
+            first: asked && !! log[ 0 ]?.sel && ! log[ 0 ].fly && ! log[ 0 ].on, then: log.findIndex( ( x ) => x.fly ), spread: log.findIndex( ( x ) => x.on ), focus: v.focusId === id, roll: + v.rollNow().toFixed( 3 ) } );
+          // framed again (a panel opens): the same angle
+          if ( id === 'muscle.gluteus_maximus_r' && want ) { v.focusPart( id, 350 ); await calm(); out.off.again = deg( e, v._eyeDir() ); }
+        }
+        // right after the pick: a hand on the model, another pick, nothing picked any more, a button
+        const back = 'muscle.rhomboid_major_r', fore = 'muscle.biceps_brachii_r';
+        let a = await from( - 0.3 ); app.pickFromList( back ); v.controls.dispatchEvent( { type: 'start' } ); v.controls.dispatchEvent( { type: 'end' } ); await calm(); out.off.hand = [ deg( a, v._eyeDir() ), v.focusId, v._ap.id === back ];
+        a = await from( - 0.3 ); app.pickFromList( back ); app.pickFromList( fore ); await calm(); out.off.second = [ deg( a, v._eyeDir() ), v.focusId, v._ap.id === fore ];
+        a = await from( - 0.3 ); app.pickFromList( back ); v.select( null ); const p1 = at(); await calm(); out.off.none = [ at() === p1, v.focusId ];
+        a = await from( - 0.3 ); app.pickFromList( back ); v.view( 'left' ); await calm(); out.off.button = [ + v._eyeDir()[ 0 ].toFixed( 2 ), v.focusId ];
+        // parts of every region and layer, without the flight: none that can be seen from outside is looked at from a side that hides it
+        await from( - 0.3 ); const now = v._direction(); let i = 0;
+        for ( const [ id, part ] of v.parts ) {
+          if ( i ++ % 23 || ! drawn( id, part ) ) continue;
+          const q = v.poseOf( [ id ], null, { usual: now } ), l = look( v, [ id ], new V().setFromSphericalCoords( 1, q.phi, q.theta ).applyQuaternion( v.frameQi ), drawn, 48 ), best = Math.max( ...sides.map( ( d ) => look( v, [ id ], d, drawn, 48 ).free ) );
+          if ( best < 12 || best < 0.3 * l.n ) continue;
+          out.n ++; if ( q.theta !== now.theta ) out.turned ++; if ( l.free < best / 3 && l.free < 0.6 * l.n ) out.poor.push( id + ' ' + l.free + ' of ' + l.n + ', best ' + best ); await wait( 0 );
+        }
+        return out; } );
+      for ( const x of r.picks ) {
+        const name = x.id + ' seen from ' + ( x.theta > 1 ? 'behind' : 'in front' );
+        t.ok( x.want ? x.turn >= 60 && ( x.want === 'back' ? x.z < - 0.3 : x.z > 0.3 ) : x.turn <= 1, name + ( x.want ? ': hidden there, the view turns to the ' + x.want : ': the view keeps its angle' ) + ' (' + x.turn + ' degrees)', JSON.stringify( x ) );
+        if ( x.want ) t.ok( x.shows === null || x.shows >= 0.5, name + ': the side it is looked at from shows it' + ( x.shows === null ? ' (it lies under others from every side)' : ' (' + Math.round( 100 * x.shows ) + '% of what shows from its best side, at least half)' ) );
+        t.ok( x.on && x.aimed !== null && x.aimed <= 3 && x.focus && x.roll === 0, name + ': the parts make way for the side the view goes to', JSON.stringify( x ) );
+        t.ok( x.first && x.then > 0 && x.spread > 0, name + ': its outline is drawn first, then the view goes and the parts set off', JSON.stringify( x ) );
+      }
+      t.ok( r.off.again <= 1, 'framed again when a panel opens: from the same angle (' + r.off.again + ' degrees)' );
+      t.ok( r.off.hand[ 0 ] <= 1 && r.off.hand[ 1 ] === null && r.off.hand[ 2 ], 'a hand on the model right after the pick: the view stays with her, the parts still spread', JSON.stringify( r.off.hand ) );
+      t.ok( r.off.second[ 0 ] <= 1 && r.off.second[ 1 ] === 'muscle.biceps_brachii_r' && r.off.second[ 2 ], 'another part picked right after it: only that one counts', JSON.stringify( r.off.second ) );
+      t.ok( r.off.none[ 0 ] && r.off.none[ 1 ] === null, 'let go right after the pick: the view stays', JSON.stringify( r.off.none ) );
+      t.ok( r.off.button[ 0 ] > 0.9 && r.off.button[ 1 ] === null, 'a view button right after the pick: that view', JSON.stringify( r.off.button ) );
+      t.ok( r.n >= 12 && r.poor.length <= 0.1 * r.n, 'of ' + r.n + ' parts of every region and layer that can be seen from outside, ' + r.poor.length + ' would be looked at from a side where others hide them (less than a third of what their best side shows, and less than three fifths of their picture; at most 10%; the view turns for ' + r.turned + ')', r.poor.join( ', ' ) );
+      await p.evaluate( () => { delete window.skullApp.viewer.renderer.render; } );
     },
   },
   {
