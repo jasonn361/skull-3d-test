@@ -1,0 +1,1205 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "thorax_joint_cartilages",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.039355,
+   1.13995,
+   -0.086192
+  ],
+  "max": [
+   0.039355,
+   1.446433,
+   0.110688
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_joint_cartilages/cartilages_low.glb",
+   "triangles": 5758,
+   "vertices": 3039,
+   "bytes": 227856,
+   "bbox": {
+    "min": [
+     -0.039193,
+     1.139947,
+     -0.086124
+    ],
+    "max": [
+     0.039193,
+     1.446433,
+     0.110673
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_joint_cartilages/cartilages_medium.glb",
+   "triangles": 12982,
+   "vertices": 6647,
+   "bytes": 487728,
+   "bbox": {
+    "min": [
+     -0.039218,
+     1.13995,
+     -0.086479
+    ],
+    "max": [
+     0.039218,
+     1.446433,
+     0.110656
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_joint_cartilages/cartilages_full.glb",
+   "triangles": 20870,
+   "vertices": 10591,
+   "bytes": 771736,
+   "bbox": {
+    "min": [
+     -0.039355,
+     1.13995,
+     -0.086192
+    ],
+    "max": [
+     0.039355,
+     1.446433,
+     0.110688
+    ]
+   }
+  }
+ },
+ "classes": {
+  "joint_cartilage": {
+   "en": "Joint cartilage",
+   "vi": "Sụn khớp"
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.heads_of_ribs_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the heads of the ribs",
+   "vi": "Sụn khớp đầu sườn",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "rib_10_r, rib_11_r, rib_12_r, rib_1_r, rib_2_r, rib_3_r, rib_4_r, rib_5_r, rib_6_r, rib_7_r, rib_8_r, rib_9_r",
+   "triangles": {
+    "low": 1440,
+    "medium": 3200,
+    "full": 5098
+   },
+   "bbox": {
+    "min": [
+     -0.024664,
+     1.13995,
+     -0.070082
+    ],
+    "max": [
+     -0.014883,
+     1.442299,
+     -0.019927
+    ]
+   },
+   "center": [
+    -0.019773,
+    1.291125,
+    -0.045005
+   ],
+   "on": {
+    "low": [
+     [
+      "rib_1_r",
+      63
+     ],
+     [
+      "rib_2_r",
+      42
+     ],
+     [
+      "rib_3_r",
+      54
+     ],
+     [
+      "rib_4_r",
+      81
+     ],
+     [
+      "rib_5_r",
+      40
+     ],
+     [
+      "rib_6_r",
+      68
+     ],
+     [
+      "rib_7_r",
+      58
+     ],
+     [
+      "rib_8_r",
+      55
+     ],
+     [
+      "rib_9_r",
+      75
+     ],
+     [
+      "rib_10_r",
+      59
+     ],
+     [
+      "rib_11_r",
+      59
+     ],
+     [
+      "rib_12_r",
+      110
+     ]
+    ],
+    "medium": [
+     [
+      "rib_1_r",
+      81
+     ],
+     [
+      "rib_2_r",
+      70
+     ],
+     [
+      "rib_3_r",
+      128
+     ],
+     [
+      "rib_4_r",
+      140
+     ],
+     [
+      "rib_5_r",
+      93
+     ],
+     [
+      "rib_6_r",
+      228
+     ],
+     [
+      "rib_7_r",
+      142
+     ],
+     [
+      "rib_8_r",
+      118
+     ],
+     [
+      "rib_9_r",
+      175
+     ],
+     [
+      "rib_10_r",
+      133
+     ],
+     [
+      "rib_11_r",
+      125
+     ],
+     [
+      "rib_12_r",
+      209
+     ]
+    ],
+    "full": [
+     [
+      "rib_1_r",
+      125
+     ],
+     [
+      "rib_2_r",
+      124
+     ],
+     [
+      "rib_3_r",
+      155
+     ],
+     [
+      "rib_4_r",
+      263
+     ],
+     [
+      "rib_5_r",
+      159
+     ],
+     [
+      "rib_6_r",
+      381
+     ],
+     [
+      "rib_7_r",
+      190
+     ],
+     [
+      "rib_8_r",
+      175
+     ],
+     [
+      "rib_9_r",
+      285
+     ],
+     [
+      "rib_10_r",
+      211
+     ],
+     [
+      "rib_11_r",
+      195
+     ],
+     [
+      "rib_12_r",
+      328
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "rib_1_r",
+     43
+    ],
+    [
+     "rib_2_r",
+     54
+    ],
+    [
+     "rib_3_r",
+     61
+    ],
+    [
+     "rib_4_r",
+     101
+    ],
+    [
+     "rib_5_r",
+     67
+    ],
+    [
+     "rib_6_r",
+     113
+    ],
+    [
+     "rib_7_r",
+     78
+    ],
+    [
+     "rib_8_r",
+     79
+    ],
+    [
+     "rib_9_r",
+     107
+    ],
+    [
+     "rib_10_r",
+     81
+    ],
+    [
+     "rib_11_r",
+     53
+    ],
+    [
+     "rib_12_r",
+     60
+    ]
+   ]
+  },
+  {
+   "id": "cart.tubercles_of_ribs_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the tubercles of the ribs",
+   "vi": "Sụn khớp củ sườn",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "rib_10_r, rib_1_r, rib_2_r, rib_3_r, rib_4_r, rib_5_r, rib_6_r, rib_7_r, rib_8_r, rib_9_r",
+   "triangles": {
+    "low": 620,
+    "medium": 1382,
+    "full": 2102
+   },
+   "bbox": {
+    "min": [
+     -0.039355,
+     1.204325,
+     -0.086192
+    ],
+    "max": [
+     -0.028646,
+     1.446433,
+     -0.031022
+    ]
+   },
+   "center": [
+    -0.034,
+    1.325379,
+    -0.058607
+   ],
+   "on": {
+    "low": [
+     [
+      "rib_1_r",
+      39
+     ],
+     [
+      "rib_2_r",
+      15
+     ],
+     [
+      "rib_3_r",
+      49
+     ],
+     [
+      "rib_4_r",
+      24
+     ],
+     [
+      "rib_5_r",
+      48
+     ],
+     [
+      "rib_6_r",
+      41
+     ],
+     [
+      "rib_7_r",
+      26
+     ],
+     [
+      "rib_8_r",
+      27
+     ],
+     [
+      "rib_9_r",
+      35
+     ],
+     [
+      "rib_10_r",
+      26
+     ]
+    ],
+    "medium": [
+     [
+      "rib_1_r",
+      39
+     ],
+     [
+      "rib_2_r",
+      49
+     ],
+     [
+      "rib_3_r",
+      72
+     ],
+     [
+      "rib_4_r",
+      63
+     ],
+     [
+      "rib_5_r",
+      91
+     ],
+     [
+      "rib_6_r",
+      142
+     ],
+     [
+      "rib_7_r",
+      72
+     ],
+     [
+      "rib_8_r",
+      57
+     ],
+     [
+      "rib_9_r",
+      87
+     ],
+     [
+      "rib_10_r",
+      39
+     ]
+    ],
+    "full": [
+     [
+      "rib_1_r",
+      62
+     ],
+     [
+      "rib_2_r",
+      70
+     ],
+     [
+      "rib_3_r",
+      99
+     ],
+     [
+      "rib_4_r",
+      104
+     ],
+     [
+      "rib_5_r",
+      152
+     ],
+     [
+      "rib_6_r",
+      192
+     ],
+     [
+      "rib_7_r",
+      97
+     ],
+     [
+      "rib_8_r",
+      103
+     ],
+     [
+      "rib_9_r",
+      122
+     ],
+     [
+      "rib_10_r",
+      70
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "rib_1_r",
+     28
+    ],
+    [
+     "rib_2_r",
+     26
+    ],
+    [
+     "rib_3_r",
+     35
+    ],
+    [
+     "rib_4_r",
+     30
+    ],
+    [
+     "rib_5_r",
+     52
+    ],
+    [
+     "rib_6_r",
+     52
+    ],
+    [
+     "rib_7_r",
+     29
+    ],
+    [
+     "rib_8_r",
+     41
+    ],
+    [
+     "rib_9_r",
+     42
+    ],
+    [
+     "rib_10_r",
+     32
+    ]
+   ]
+  },
+  {
+   "id": "cart.costal_notches_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the costal notches of the sternum",
+   "vi": "Sụn khớp khuyết sườn xương ức",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "manubrium, sternum_body",
+   "triangles": {
+    "low": 722,
+    "medium": 1770,
+    "full": 2842
+   },
+   "bbox": {
+    "min": [
+     -0.024461,
+     1.240015,
+     0.071294
+    ],
+    "max": [
+     -0.008092,
+     1.358587,
+     0.110688
+    ]
+   },
+   "center": [
+    -0.016276,
+    1.299301,
+    0.090991
+   ],
+   "on": {
+    "low": [
+     [
+      "manubrium",
+      39
+     ],
+     [
+      "sternum_body",
+      336
+     ]
+    ],
+    "medium": [
+     [
+      "manubrium",
+      92
+     ],
+     [
+      "sternum_body",
+      807
+     ]
+    ],
+    "full": [
+     [
+      "manubrium",
+      170
+     ],
+     [
+      "sternum_body",
+      1265
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "manubrium",
+     42
+    ],
+    [
+     "sternum_body",
+     341
+    ]
+   ]
+  },
+  {
+   "id": "cart.clavicular_notch_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the clavicular notch",
+   "vi": "Sụn khớp khuyết đòn",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "manubrium",
+   "triangles": {
+    "low": 98,
+    "medium": 248,
+    "full": 446
+   },
+   "bbox": {
+    "min": [
+     -0.024302,
+     1.388158,
+     0.03392
+    ],
+    "max": [
+     -0.012674,
+     1.399534,
+     0.044904
+    ]
+   },
+   "center": [
+    -0.018488,
+    1.393846,
+    0.039412
+   ],
+   "on": "manubrium"
+  },
+  {
+   "id": "cart.heads_of_ribs_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the heads of the ribs",
+   "vi": "Sụn khớp đầu sườn",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "rib_10_l, rib_11_l, rib_12_l, rib_1_l, rib_2_l, rib_3_l, rib_4_l, rib_5_l, rib_6_l, rib_7_l, rib_8_l, rib_9_l",
+   "triangles": {
+    "low": 1430,
+    "medium": 3026,
+    "full": 5004
+   },
+   "bbox": {
+    "min": [
+     0.015023,
+     1.13995,
+     -0.070082
+    ],
+    "max": [
+     0.024664,
+     1.442299,
+     -0.019927
+    ]
+   },
+   "center": [
+    0.019843,
+    1.291125,
+    -0.045005
+   ],
+   "on": {
+    "low": [
+     [
+      "rib_1_l",
+      63
+     ],
+     [
+      "rib_2_l",
+      42
+     ],
+     [
+      "rib_3_l",
+      54
+     ],
+     [
+      "rib_4_l",
+      81
+     ],
+     [
+      "rib_5_l",
+      40
+     ],
+     [
+      "rib_6_l",
+      67
+     ],
+     [
+      "rib_7_l",
+      53
+     ],
+     [
+      "rib_8_l",
+      56
+     ],
+     [
+      "rib_9_l",
+      75
+     ],
+     [
+      "rib_10_l",
+      59
+     ],
+     [
+      "rib_11_l",
+      59
+     ],
+     [
+      "rib_12_l",
+      110
+     ]
+    ],
+    "medium": [
+     [
+      "rib_1_l",
+      81
+     ],
+     [
+      "rib_2_l",
+      70
+     ],
+     [
+      "rib_3_l",
+      102
+     ],
+     [
+      "rib_4_l",
+      129
+     ],
+     [
+      "rib_5_l",
+      83
+     ],
+     [
+      "rib_6_l",
+      220
+     ],
+     [
+      "rib_7_l",
+      132
+     ],
+     [
+      "rib_8_l",
+      116
+     ],
+     [
+      "rib_9_l",
+      167
+     ],
+     [
+      "rib_10_l",
+      133
+     ],
+     [
+      "rib_11_l",
+      113
+     ],
+     [
+      "rib_12_l",
+      209
+     ]
+    ],
+    "full": [
+     [
+      "rib_1_l",
+      125
+     ],
+     [
+      "rib_2_l",
+      122
+     ],
+     [
+      "rib_3_l",
+      155
+     ],
+     [
+      "rib_4_l",
+      260
+     ],
+     [
+      "rib_5_l",
+      145
+     ],
+     [
+      "rib_6_l",
+      369
+     ],
+     [
+      "rib_7_l",
+      183
+     ],
+     [
+      "rib_8_l",
+      174
+     ],
+     [
+      "rib_9_l",
+      281
+     ],
+     [
+      "rib_10_l",
+      209
+     ],
+     [
+      "rib_11_l",
+      195
+     ],
+     [
+      "rib_12_l",
+      326
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "rib_1_l",
+     43
+    ],
+    [
+     "rib_2_l",
+     54
+    ],
+    [
+     "rib_3_l",
+     61
+    ],
+    [
+     "rib_4_l",
+     102
+    ],
+    [
+     "rib_5_l",
+     67
+    ],
+    [
+     "rib_6_l",
+     113
+    ],
+    [
+     "rib_7_l",
+     79
+    ],
+    [
+     "rib_8_l",
+     80
+    ],
+    [
+     "rib_9_l",
+     107
+    ],
+    [
+     "rib_10_l",
+     81
+    ],
+    [
+     "rib_11_l",
+     53
+    ],
+    [
+     "rib_12_l",
+     60
+    ]
+   ]
+  },
+  {
+   "id": "cart.tubercles_of_ribs_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the tubercles of the ribs",
+   "vi": "Sụn khớp củ sườn",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "rib_10_l, rib_1_l, rib_2_l, rib_3_l, rib_4_l, rib_5_l, rib_6_l, rib_7_l, rib_8_l, rib_9_l",
+   "triangles": {
+    "low": 610,
+    "medium": 1300,
+    "full": 2042
+   },
+   "bbox": {
+    "min": [
+     0.028646,
+     1.204325,
+     -0.086192
+    ],
+    "max": [
+     0.039355,
+     1.446433,
+     -0.031022
+    ]
+   },
+   "center": [
+    0.034,
+    1.325379,
+    -0.058607
+   ],
+   "on": {
+    "low": [
+     [
+      "rib_1_l",
+      39
+     ],
+     [
+      "rib_2_l",
+      15
+     ],
+     [
+      "rib_3_l",
+      49
+     ],
+     [
+      "rib_4_l",
+      24
+     ],
+     [
+      "rib_5_l",
+      48
+     ],
+     [
+      "rib_6_l",
+      41
+     ],
+     [
+      "rib_7_l",
+      24
+     ],
+     [
+      "rib_8_l",
+      27
+     ],
+     [
+      "rib_9_l",
+      32
+     ],
+     [
+      "rib_10_l",
+      26
+     ]
+    ],
+    "medium": [
+     [
+      "rib_1_l",
+      39
+     ],
+     [
+      "rib_2_l",
+      49
+     ],
+     [
+      "rib_3_l",
+      72
+     ],
+     [
+      "rib_4_l",
+      63
+     ],
+     [
+      "rib_5_l",
+      85
+     ],
+     [
+      "rib_6_l",
+      135
+     ],
+     [
+      "rib_7_l",
+      58
+     ],
+     [
+      "rib_8_l",
+      57
+     ],
+     [
+      "rib_9_l",
+      75
+     ],
+     [
+      "rib_10_l",
+      37
+     ]
+    ],
+    "full": [
+     [
+      "rib_1_l",
+      62
+     ],
+     [
+      "rib_2_l",
+      62
+     ],
+     [
+      "rib_3_l",
+      99
+     ],
+     [
+      "rib_4_l",
+      102
+     ],
+     [
+      "rib_5_l",
+      150
+     ],
+     [
+      "rib_6_l",
+      190
+     ],
+     [
+      "rib_7_l",
+      89
+     ],
+     [
+      "rib_8_l",
+      103
+     ],
+     [
+      "rib_9_l",
+      122
+     ],
+     [
+      "rib_10_l",
+      62
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "rib_1_l",
+     28
+    ],
+    [
+     "rib_2_l",
+     26
+    ],
+    [
+     "rib_3_l",
+     35
+    ],
+    [
+     "rib_4_l",
+     30
+    ],
+    [
+     "rib_5_l",
+     52
+    ],
+    [
+     "rib_6_l",
+     52
+    ],
+    [
+     "rib_7_l",
+     29
+    ],
+    [
+     "rib_8_l",
+     41
+    ],
+    [
+     "rib_9_l",
+     42
+    ],
+    [
+     "rib_10_l",
+     32
+    ]
+   ]
+  },
+  {
+   "id": "cart.costal_notches_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the costal notches of the sternum",
+   "vi": "Sụn khớp khuyết sườn xương ức",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "manubrium, sternum_body",
+   "triangles": {
+    "low": 738,
+    "medium": 1784,
+    "full": 2916
+   },
+   "bbox": {
+    "min": [
+     0.008092,
+     1.240015,
+     0.071116
+    ],
+    "max": [
+     0.024461,
+     1.358671,
+     0.110688
+    ]
+   },
+   "center": [
+    0.016276,
+    1.299343,
+    0.090902
+   ],
+   "on": {
+    "low": [
+     [
+      "manubrium",
+      47
+     ],
+     [
+      "sternum_body",
+      336
+     ]
+    ],
+    "medium": [
+     [
+      "manubrium",
+      100
+     ],
+     [
+      "sternum_body",
+      806
+     ]
+    ],
+    "full": [
+     [
+      "manubrium",
+      200
+     ],
+     [
+      "sternum_body",
+      1272
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "manubrium",
+     54
+    ],
+    [
+     "sternum_body",
+     346
+    ]
+   ]
+  },
+  {
+   "id": "cart.clavicular_notch_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the clavicular notch",
+   "vi": "Sụn khớp khuyết đòn",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "manubrium",
+   "triangles": {
+    "low": 100,
+    "medium": 272,
+    "full": 420
+   },
+   "bbox": {
+    "min": [
+     0.012395,
+     1.388782,
+     0.033912
+    ],
+    "max": [
+     0.023925,
+     1.3995,
+     0.044691
+    ]
+   },
+   "center": [
+    0.01816,
+    1.394141,
+    0.039301
+   ],
+   "on": "manubrium"
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0), and on the manubrium the app's own landmark of the clavicular notches; the shell on them is made by tools/cartilage/articular.py",
+ "landmarks": {
+  "file": "models/thorax_joint_cartilages/landmarks.json",
+  "count": 0
+ }
+}

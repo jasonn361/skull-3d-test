@@ -637,12 +637,12 @@ async function namedHighlight( app, f, { check, stage, out } ) {
   check( 'name it: no tooth or group of teeth is asked as a bone', ! asBone.length, asBone.slice( 0, 5 ).join( ' ' ) );
   // only a bone is asked as a bone, and each kind's wording goes only to parts of that kind
   // (2026-12-22: a cartilage, a muscle, a ligament and a nerve were asked as "which bone").
-  // What a part is comes from the model's manifest here (its layer; a tooth by its material), not
+  // What a part is comes from the model's manifest here (its layer; a tooth by its material, a joint's cartilage by its class), not
   // from the engine's own answer; a group is judged by every member.
   const WORD = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
     q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel' };
   const isA = new Map();
-  for ( const p of app.manifest?.parts || [] ) { const id = p.id.replace( /_[rl]$/, '' ); if ( ! isA.has( id ) ) isA.set( id, p.material === 'tooth' ? 'tooth' : p.layer || 'bone' ); }
+  for ( const p of app.manifest?.parts || [] ) { const id = p.id.replace( /_[rl]$/, '' ); if ( ! isA.has( id ) ) isA.set( id, p.material === 'tooth' ? 'tooth' : p.class === 'joint_cartilage' ? 'cartilage' : p.layer || 'bone' ); }
   const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );
   // And the wording never gives the answer away: with choices, another choice is of the named kind
   // too ("which cartilages" above three groups of ribs would leave one answer); with one proposed

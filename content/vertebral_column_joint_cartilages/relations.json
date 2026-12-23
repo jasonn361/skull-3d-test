@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "pack": "vertebral_column_joint_cartilages",
+ "about": "what each cartilage is attached to (its checked facts)",
+ "relations": [
+  {
+   "id": "r.cart.dens.axis",
+   "type": "covers",
+   "a": "cart.dens",
+   "b": "axis",
+   "depth": "core",
+   "fact": "f.cart.dens.o"
+  },
+  {
+   "id": "r.cart.facet_for_dens.atlas",
+   "type": "covers",
+   "a": "cart.facet_for_dens",
+   "b": "atlas",
+   "depth": "core",
+   "fact": "f.cart.facet_for_dens.o"
+  },
+  {
+   "id": "r.cart.superior_articular_surface_of_atlas.atlas",
+   "type": "covers",
+   "a": "cart.superior_articular_surface_of_atlas",
+   "b": "atlas",
+   "depth": "core",
+   "fact": "f.cart.superior_articular_surface_of_atlas.o"
+  },
+  {
+   "id": "r.cart.lateral_atlanto_axial.atlas",
+   "type": "covers",
+   "a": "cart.lateral_atlanto_axial",
+   "b": "atlas",
+   "depth": "core",
+   "fact": "f.cart.lateral_atlanto_axial.o"
+  },
+  {
+   "id": "r.cart.lateral_atlanto_axial.axis",
+   "type": "covers",
+   "a": "cart.lateral_atlanto_axial",
+   "b": "axis",
+   "depth": "core",
+   "fact": "f.cart.lateral_atlanto_axial.o"
+  },
+  {
+   "id": "r.cart.zygapophysial.axis.inferior_articular_process",
+   "type": "covers",
+   "a": "cart.zygapophysial",
+   "b": "axis.inferior_articular_process",
+   "depth": "core",
+   "fact": "f.cart.zygapophysial.o"
+  },
+  {
+   "id": "r.cart.zygapophysial.vertebra_c4.superior_articular_process",
+   "type": "covers",
+   "a": "cart.zygapophysial",
+   "b": "vertebra_c4.superior_articular_process",
+   "depth": "core",
+   "fact": "f.cart.zygapophysial.o"
+  },
+  {
+   "id": "r.cart.zygapophysial.vertebra_c4.inferior_articular_process",
+   "type": "covers",
+   "a": "cart.zygapophysial",
+   "b": "vertebra_c4.inferior_articular_process",
+   "depth": "core",
+   "fact": "f.cart.zygapophysial.o"
+  },
+  {
+   "id": "r.cart.zygapophysial.vertebra_t8.superior_articular_process",
+   "type": "covers",
+   "a": "cart.zygapophysial",
+   "b": "vertebra_t8.superior_articular_process",
+   "depth": "core",
+   "fact": "f.cart.zygapophysial.o"
+  },
+  {
+   "id": "r.cart.zygapophysial.vertebra_t8.inferior_articular_process",
+   "type": "covers",
+   "a": "cart.zygapophysial",
+   "b": "vertebra_t8.inferior_articular_process",
+   "depth": "core",
+   "fact": "f.cart.zygapophysial.o"
+  },
+  {
+   "id": "r.cart.zygapophysial.vertebra_l3.superior_articular_process",
+   "type": "covers",
+   "a": "cart.zygapophysial",
+   "b": "vertebra_l3.superior_articular_process",
+   "depth": "core",
+   "fact": "f.cart.zygapophysial.o"
+  },
+  {
+   "id": "r.cart.zygapophysial.vertebra_l3.inferior_articular_process",
+   "type": "covers",
+   "a": "cart.zygapophysial",
+   "b": "vertebra_l3.inferior_articular_process",
+   "depth": "core",
+   "fact": "f.cart.zygapophysial.o"
+  },
+  {
+   "id": "r.cart.zygapophysial.sacrum.superior_articular_process",
+   "type": "covers",
+   "a": "cart.zygapophysial",
+   "b": "sacrum.superior_articular_process",
+   "depth": "core",
+   "fact": "f.cart.zygapophysial.o"
+  },
+  {
+   "id": "r.cart.costal_facets.vertebra_t8.superior_costal_facet",
+   "type": "covers",
+   "a": "cart.costal_facets",
+   "b": "vertebra_t8.superior_costal_facet",
+   "depth": "core",
+   "fact": "f.cart.costal_facets.o"
+  },
+  {
+   "id": "r.cart.costal_facets.vertebra_t8.inferior_costal_facet",
+   "type": "covers",
+   "a": "cart.costal_facets",
+   "b": "vertebra_t8.inferior_costal_facet",
+   "depth": "core",
+   "fact": "f.cart.costal_facets.o"
+  },
+  {
+   "id": "r.cart.transverse_costal_facets.vertebra_t8.transverse_costal_facet",
+   "type": "covers",
+   "a": "cart.transverse_costal_facets",
+   "b": "vertebra_t8.transverse_costal_facet",
+   "depth": "core",
+   "fact": "f.cart.transverse_costal_facets.o"
+  }
+ ],
+ "notes": []
+}

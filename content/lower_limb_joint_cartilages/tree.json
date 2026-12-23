@@ -1,0 +1,254 @@
+{
+ "version": 2,
+ "section": {
+  "id": "lower_limb_joint_cartilages"
+ },
+ "label": {
+  "vi": "Sụn khớp chi dưới",
+  "en": "Joint cartilage of the lower limb"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "l_hip",
+   "label": {
+    "vi": "Hông và mông",
+    "en": "Hip and gluteal region"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "l_hip_joint",
+       "label": {
+        "vi": "Khớp hông",
+        "en": "Hip joint"
+       },
+       "join": true,
+       "children": [
+        "cart.acetabulum",
+        "cart.femoral_head"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "l_knee",
+   "label": {
+    "vi": "Gối",
+    "en": "Knee"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "l_knee_joint",
+       "label": {
+        "vi": "Khớp gối",
+        "en": "Knee joint"
+       },
+       "join": true,
+       "children": [
+        "cart.femoral_condyles",
+        "cart.tibial_plateau",
+        "cart.patella"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_superior_tibiofibular",
+       "label": {
+        "vi": "Khớp chày mác trên",
+        "en": "Superior tibiofibular joint"
+       },
+       "join": true,
+       "children": [
+        "cart.fibular_facet_of_tibia",
+        "cart.head_of_fibula"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "l_ankle",
+   "label": {
+    "vi": "Cổ chân",
+    "en": "Ankle"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "l_ankle_joint",
+       "label": {
+        "vi": "Khớp cổ chân",
+        "en": "Ankle joint"
+       },
+       "join": true,
+       "children": [
+        "cart.distal_tibia",
+        "cart.lateral_malleolus",
+        "cart.trochlea_of_talus"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "l_foot",
+   "label": {
+    "vi": "Bàn chân",
+    "en": "Foot"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "l_foot_joints",
+       "label": {
+        "vi": "Khớp dưới sên",
+        "en": "Subtalar joint"
+       },
+       "join": true,
+       "children": [
+        "cart.subtalar"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_talocalcaneonavicular",
+       "label": {
+        "vi": "Khớp sên – gót – ghe",
+        "en": "Talocalcaneonavicular joint"
+       },
+       "join": true,
+       "children": [
+        "cart.talocalcaneonavicular"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_calcaneocuboid",
+       "label": {
+        "vi": "Khớp gót – hộp",
+        "en": "Calcaneocuboid joint"
+       },
+       "join": true,
+       "children": [
+        "cart.calcaneocuboid"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_cuneonavicular",
+       "label": {
+        "vi": "Khớp chêm – ghe",
+        "en": "Cuneonavicular joint"
+       },
+       "join": true,
+       "children": [
+        "cart.cuneonavicular"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_intercuneiform",
+       "label": {
+        "vi": "Khớp gian chêm",
+        "en": "Intercuneiform joints"
+       },
+       "join": true,
+       "children": [
+        "cart.intercuneiform"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_cuneocuboid",
+       "label": {
+        "vi": "Khớp chêm – hộp",
+        "en": "Cuneocuboid joint"
+       },
+       "join": true,
+       "children": [
+        "cart.cuneocuboid"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_tarsometatarsal",
+       "label": {
+        "vi": "Các khớp cổ chân – đốt bàn chân",
+        "en": "Tarsometatarsal joints"
+       },
+       "join": true,
+       "children": [
+        "cart.tarsometatarsal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_intermetatarsal",
+       "label": {
+        "vi": "Các khớp gian đốt bàn chân",
+        "en": "Intermetatarsal joints"
+       },
+       "join": true,
+       "children": [
+        "cart.intermetatarsal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_metatarsophalangeal",
+       "label": {
+        "vi": "Các khớp đốt bàn chân – đốt ngón chân",
+        "en": "Metatarsophalangeal joints"
+       },
+       "join": true,
+       "children": [
+        "cart.metatarsophalangeal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_interphalangeal_foot",
+       "label": {
+        "vi": "Các khớp gian đốt ngón chân",
+        "en": "Interphalangeal joints of the foot"
+       },
+       "join": true,
+       "children": [
+        "cart.interphalangeal_foot"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

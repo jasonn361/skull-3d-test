@@ -83,6 +83,10 @@
   "bone": {
    "en": "Bones",
    "vi": "Xương"
+  },
+  "cartilage": {
+   "en": "Cartilages",
+   "vi": "Sụn"
   }
  },
  "parts": [
@@ -979,7 +983,7 @@
   },
   {
    "id": "cartilage.costal_1_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 1 (right)",
    "vi": "Sụn sườn I (phải)",
@@ -1012,7 +1016,7 @@
   },
   {
    "id": "cartilage.costal_1_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 1 (left)",
    "vi": "Sụn sườn I (trái)",
@@ -1045,7 +1049,7 @@
   },
   {
    "id": "cartilage.costal_2_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 2 (right)",
    "vi": "Sụn sườn II (phải)",
@@ -1078,7 +1082,7 @@
   },
   {
    "id": "cartilage.costal_2_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 2 (left)",
    "vi": "Sụn sườn II (trái)",
@@ -1111,7 +1115,7 @@
   },
   {
    "id": "cartilage.costal_3_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 3 (right)",
    "vi": "Sụn sườn III (phải)",
@@ -1144,7 +1148,7 @@
   },
   {
    "id": "cartilage.costal_3_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 3 (left)",
    "vi": "Sụn sườn III (trái)",
@@ -1177,7 +1181,7 @@
   },
   {
    "id": "cartilage.costal_4_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 4 (right)",
    "vi": "Sụn sườn IV (phải)",
@@ -1210,7 +1214,7 @@
   },
   {
    "id": "cartilage.costal_4_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 4 (left)",
    "vi": "Sụn sườn IV (trái)",
@@ -1243,7 +1247,7 @@
   },
   {
    "id": "cartilage.costal_5_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 5 (right)",
    "vi": "Sụn sườn V (phải)",
@@ -1276,7 +1280,7 @@
   },
   {
    "id": "cartilage.costal_5_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 5 (left)",
    "vi": "Sụn sườn V (trái)",
@@ -1309,7 +1313,7 @@
   },
   {
    "id": "cartilage.costal_6_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 6 (right)",
    "vi": "Sụn sườn VI (phải)",
@@ -1342,7 +1346,7 @@
   },
   {
    "id": "cartilage.costal_6_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 6 (left)",
    "vi": "Sụn sườn VI (trái)",
@@ -1375,7 +1379,7 @@
   },
   {
    "id": "cartilage.costal_7_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 7 (right)",
    "vi": "Sụn sườn VII (phải)",
@@ -1408,7 +1412,7 @@
   },
   {
    "id": "cartilage.costal_7_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 7 (left)",
    "vi": "Sụn sườn VII (trái)",
@@ -1441,7 +1445,7 @@
   },
   {
    "id": "cartilage.costal_8_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 8 (right)",
    "vi": "Sụn sườn VIII (phải)",
@@ -1474,7 +1478,7 @@
   },
   {
    "id": "cartilage.costal_8_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 8 (left)",
    "vi": "Sụn sườn VIII (trái)",
@@ -1507,7 +1511,7 @@
   },
   {
    "id": "cartilage.costal_9_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 9 (right)",
    "vi": "Sụn sườn IX (phải)",
@@ -1540,7 +1544,7 @@
   },
   {
    "id": "cartilage.costal_9_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 9 (left)",
    "vi": "Sụn sườn IX (trái)",
@@ -1573,7 +1577,7 @@
   },
   {
    "id": "cartilage.costal_10_r",
-   "class": "bone",
+   "class": "cartilage",
    "side": "R",
    "en": "Costal cartilage 10 (right)",
    "vi": "Sụn sườn X (phải)",
@@ -1606,7 +1610,7 @@
   },
   {
    "id": "cartilage.costal_10_l",
-   "class": "bone",
+   "class": "cartilage",
    "side": "L",
    "en": "Costal cartilage 10 (left)",
    "vi": "Sụn sườn X (trái)",

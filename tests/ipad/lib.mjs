@@ -46,6 +46,7 @@ const IGNORED_CONSOLE = [ /GL Driver Message/i, /GPU stall/i, /WebGL.*performanc
 
 // A fresh iPad tab (own storage) on the app. Collects page errors, console errors and failed requests.
 // setup(page): run before the page opens (a check's network rules: the "flaky" check's simulated 503s).
+// wait(page): what counts as open (waitReady: everything is there; the "soon" check looks before that).
 // The cloud browser takes larger shaders than a tablet does. A program that asks for more uniform vectors than an iPad has
 // fails in every check as it fails there, and the page's own report of it fails the check. (2026-12-22: the whole body
 // with every layer had lost its outlines, tendons and smooth shading on an iPad while every check passed.)
@@ -66,7 +67,7 @@ function shadersAsOnIpad( most ) {
   };
 }
 
-export async function openApp( browser, base, query, orient, setup ) {
+export async function openApp( browser, base, query, orient, setup, wait = waitReady ) {
   const ctx = await browser.newContext( { viewport: ORIENTATIONS[ orient ], hasTouch: true, isMobile: true, deviceScaleFactor: 1, userAgent: IPAD_UA, locale: 'vi-VN' } );
   await ctx.addInitScript( shadersAsOnIpad, IPAD_UNIFORM_VECTORS );
   const page = await ctx.newPage();
@@ -77,7 +78,7 @@ export async function openApp( browser, base, query, orient, setup ) {
   page.on( 'response', ( r ) => { if ( r.url().startsWith( base ) && r.status() >= 400 ) page.problems.push( 'HTTP ' + r.status() + ' ' + r.url().slice( base.length ) ); } );
   page.on( 'requestfailed', ( r ) => { if ( r.url().startsWith( base ) ) page.problems.push( 'request failed: ' + r.url().slice( base.length ) + ' ' + ( r.failure()?.errorText || '' ) ); } );
   await page.goto( base + ( query || '' ) );
-  await waitReady( page );
+  await wait( page );
   return { ctx, page };
 }
 
@@ -103,6 +104,12 @@ export async function dismissHints( page ) {
     const l = page.locator( sel );
     for ( let i = 0; i < await l.count(); i ++ ) if ( await l.nth( i ).isVisible() ) { await l.nth( i ).tap().catch( () => {} ); await page.waitForTimeout( 300 ); }
   }
+  // (on a busy machine the card comes later than that, and then lay in the middle of the model: two fingers put on it zoomed
+  // nothing, 2026-12-23. It is closed as it comes)
+  await page.evaluate( () => {
+    if ( ( localStorage.getItem( 'install_hint' ) || '' ).includes( 'ok' ) ) return;
+    new MutationObserver( ( _, seen ) => { const ok = document.querySelector( '#install-hint .ih-ok' ); if ( ok ) { seen.disconnect(); ok.click(); } } ).observe( document.body, { childList: true, subtree: true } );
+  } );
 }
 
 export async function visible( page, sel ) {
@@ -174,6 +181,13 @@ export async function fingerPath( page, pts, stepMs = 16, holdMs = 0 ) {
   at( stepMs * pts.length + holdMs, { type: 'touchEnd', touchPoints: [] } );
   await Promise.all( sent );
   await page.waitForTimeout( 50 );
+}
+// the same with the Apple Pencil
+export async function penPath( page, pts, stepMs = 16 ) {
+  const c = await cdp( page ), ev = ( type, [ x, y ], buttons ) => c.send( 'Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons, clickCount: 1, pointerType: 'pen', force: buttons ? 0.5 : 0 } );
+  await ev( 'mousePressed', pts[ 0 ], 1 );
+  for ( const q of pts.slice( 1 ) ) { await ev( 'mouseMoved', q, 1 ); await page.waitForTimeout( stepMs ); }
+  await ev( 'mouseReleased', pts[ pts.length - 1 ], 0 );
 }
 export const line = ( x0, y0, x1, y1, n = 14 ) => Array.from( { length: n + 1 }, ( _, i ) => [ x0 + ( x1 - x0 ) * i / n, y0 + ( y1 - y0 ) * i / n ] );
 // a slow drag (the picture follows and stops) and a quick flick (it should keep gliding)

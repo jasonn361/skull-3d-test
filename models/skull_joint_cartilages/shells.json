@@ -1,0 +1,686 @@
+{
+ "member": "skull_joint_cartilages",
+ "levels": {
+  "full": {
+   "pieces": {
+    "cart.mandibular_fossa_r": [
+     [
+      "temporal_bone_r",
+      451
+     ]
+    ],
+    "cart.head_of_mandible_r": [
+     [
+      "mandible",
+      181
+     ]
+    ],
+    "cart.occipital_condyle_r": [
+     [
+      "occipital_bone",
+      207
+     ]
+    ],
+    "cart.mandibular_fossa_l": [
+     [
+      "temporal_bone_l",
+      437
+     ]
+    ],
+    "cart.head_of_mandible_l": [
+     [
+      "mandible",
+      179
+     ]
+    ],
+    "cart.occipital_condyle_l": [
+     [
+      "occipital_bone",
+      186
+     ]
+    ]
+   },
+   "stats": {
+    "cart.mandibular_fossa_r": [
+     {
+      "bone": "temporal_bone_r",
+      "cm2": 3.91,
+      "triangles": 898,
+      "faces": 449,
+      "border_edges": 121,
+      "asked_mm": 0.62,
+      "mean_mm": 0.13,
+      "p10_mm": 0.01,
+      "median_mm": 0.12,
+      "p90_mm": 0.31,
+      "max_mm": 0.4,
+      "held_by_bone": 0.1,
+      "held_by_cover": 0.059,
+      "cover_on_bone": 0.048,
+      "shows_through_cover": 0.013,
+      "folds_mm": 11.0
+     }
+    ],
+    "cart.head_of_mandible_r": [
+     {
+      "bone": "mandible",
+      "cm2": 2.09,
+      "triangles": 358,
+      "faces": 179,
+      "border_edges": 53,
+      "asked_mm": 0.46,
+      "mean_mm": 0.19,
+      "p10_mm": 0.01,
+      "median_mm": 0.23,
+      "p90_mm": 0.34,
+      "max_mm": 0.38,
+      "held_by_bone": 0.164,
+      "held_by_cover": 0.052,
+      "cover_on_bone": 0.028,
+      "shows_through_cover": 0.02,
+      "folds_mm": 10.9
+     }
+    ],
+    "cart.occipital_condyle_r": [
+     {
+      "bone": "occipital_bone",
+      "cm2": 2.01,
+      "triangles": 410,
+      "faces": 205,
+      "border_edges": 75,
+      "asked_mm": 0.9,
+      "mean_mm": 0.44,
+      "p10_mm": 0.0,
+      "median_mm": 0.58,
+      "p90_mm": 0.75,
+      "max_mm": 0.84,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.01,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.mandibular_fossa_l": [
+     {
+      "bone": "temporal_bone_l",
+      "cm2": 3.92,
+      "triangles": 870,
+      "faces": 435,
+      "border_edges": 115,
+      "asked_mm": 0.62,
+      "mean_mm": 0.13,
+      "p10_mm": 0.01,
+      "median_mm": 0.12,
+      "p90_mm": 0.27,
+      "max_mm": 0.39,
+      "held_by_bone": 0.098,
+      "held_by_cover": 0.068,
+      "cover_on_bone": 0.05,
+      "shows_through_cover": 0.009,
+      "folds_mm": 9.3
+     }
+    ],
+    "cart.head_of_mandible_l": [
+     {
+      "bone": "mandible",
+      "cm2": 2.09,
+      "triangles": 354,
+      "faces": 177,
+      "border_edges": 53,
+      "asked_mm": 0.46,
+      "mean_mm": 0.2,
+      "p10_mm": 0.01,
+      "median_mm": 0.24,
+      "p90_mm": 0.35,
+      "max_mm": 0.38,
+      "held_by_bone": 0.161,
+      "held_by_cover": 0.045,
+      "cover_on_bone": 0.022,
+      "shows_through_cover": 0.017,
+      "folds_mm": 10.9
+     }
+    ],
+    "cart.occipital_condyle_l": [
+     {
+      "bone": "occipital_bone",
+      "cm2": 2.03,
+      "triangles": 368,
+      "faces": 184,
+      "border_edges": 70,
+      "asked_mm": 0.9,
+      "mean_mm": 0.46,
+      "p10_mm": 0.0,
+      "median_mm": 0.63,
+      "p90_mm": 0.74,
+      "max_mm": 0.84,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.006,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.8
+     }
+    ]
+   },
+   "bones": {
+    "temporal_bone_r": {
+     "points": 286,
+     "triangles": 449,
+     "passes": 1,
+     "lowered": 352,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "temporal_bone_l": {
+     "points": 276,
+     "triangles": 435,
+     "passes": 1,
+     "lowered": 402,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "occipital_bone": {
+     "points": 269,
+     "triangles": 389,
+     "passes": 1,
+     "lowered": 34,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "mandible": {
+     "points": 233,
+     "triangles": 356,
+     "passes": 1,
+     "lowered": 61,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 3258
+  },
+  "medium": {
+   "pieces": {
+    "cart.mandibular_fossa_r": [
+     [
+      "temporal_bone_r",
+      175
+     ]
+    ],
+    "cart.head_of_mandible_r": [
+     [
+      "mandible",
+      106
+     ]
+    ],
+    "cart.occipital_condyle_r": [
+     [
+      "occipital_bone",
+      152
+     ]
+    ],
+    "cart.mandibular_fossa_l": [
+     [
+      "temporal_bone_l",
+      195
+     ]
+    ],
+    "cart.head_of_mandible_l": [
+     [
+      "mandible",
+      106
+     ]
+    ],
+    "cart.occipital_condyle_l": [
+     [
+      "occipital_bone",
+      151
+     ]
+    ]
+   },
+   "stats": {
+    "cart.mandibular_fossa_r": [
+     {
+      "bone": "temporal_bone_r",
+      "cm2": 3.9,
+      "triangles": 346,
+      "faces": 173,
+      "border_edges": 65,
+      "asked_mm": 0.62,
+      "mean_mm": 0.1,
+      "p10_mm": 0.01,
+      "median_mm": 0.11,
+      "p90_mm": 0.22,
+      "max_mm": 0.3,
+      "held_by_bone": 0.063,
+      "held_by_cover": 0.058,
+      "cover_on_bone": 0.051,
+      "shows_through_cover": 0.014,
+      "folds_mm": 20.6
+     }
+    ],
+    "cart.head_of_mandible_r": [
+     {
+      "bone": "mandible",
+      "cm2": 2.09,
+      "triangles": 208,
+      "faces": 104,
+      "border_edges": 34,
+      "asked_mm": 0.46,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.25,
+      "p90_mm": 0.34,
+      "max_mm": 0.37,
+      "held_by_bone": 0.15,
+      "held_by_cover": 0.061,
+      "cover_on_bone": 0.026,
+      "shows_through_cover": 0.01,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.occipital_condyle_r": [
+     {
+      "bone": "occipital_bone",
+      "cm2": 2.0,
+      "triangles": 300,
+      "faces": 150,
+      "border_edges": 48,
+      "asked_mm": 0.9,
+      "mean_mm": 0.45,
+      "p10_mm": 0.0,
+      "median_mm": 0.55,
+      "p90_mm": 0.73,
+      "max_mm": 0.83,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.021,
+      "cover_on_bone": 0.006,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.7
+     }
+    ],
+    "cart.mandibular_fossa_l": [
+     {
+      "bone": "temporal_bone_l",
+      "cm2": 3.91,
+      "triangles": 386,
+      "faces": 193,
+      "border_edges": 63,
+      "asked_mm": 0.62,
+      "mean_mm": 0.1,
+      "p10_mm": 0.01,
+      "median_mm": 0.11,
+      "p90_mm": 0.21,
+      "max_mm": 0.29,
+      "held_by_bone": 0.07,
+      "held_by_cover": 0.074,
+      "cover_on_bone": 0.049,
+      "shows_through_cover": 0.009,
+      "folds_mm": 19.6
+     }
+    ],
+    "cart.head_of_mandible_l": [
+     {
+      "bone": "mandible",
+      "cm2": 2.09,
+      "triangles": 208,
+      "faces": 104,
+      "border_edges": 34,
+      "asked_mm": 0.46,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.25,
+      "p90_mm": 0.34,
+      "max_mm": 0.37,
+      "held_by_bone": 0.15,
+      "held_by_cover": 0.061,
+      "cover_on_bone": 0.037,
+      "shows_through_cover": 0.01,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.occipital_condyle_l": [
+     {
+      "bone": "occipital_bone",
+      "cm2": 2.02,
+      "triangles": 298,
+      "faces": 149,
+      "border_edges": 49,
+      "asked_mm": 0.9,
+      "mean_mm": 0.47,
+      "p10_mm": 0.0,
+      "median_mm": 0.57,
+      "p90_mm": 0.78,
+      "max_mm": 0.85,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.024,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.9
+     }
+    ]
+   },
+   "bones": {
+    "temporal_bone_r": {
+     "points": 120,
+     "triangles": 173,
+     "passes": 0,
+     "lowered": 78,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "temporal_bone_l": {
+     "points": 129,
+     "triangles": 193,
+     "passes": 0,
+     "lowered": 238,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "occipital_bone": {
+     "points": 200,
+     "triangles": 299,
+     "passes": 1,
+     "lowered": 61,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "mandible": {
+     "points": 140,
+     "triangles": 208,
+     "passes": 1,
+     "lowered": 107,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 1746
+  },
+  "low": {
+   "pieces": {
+    "cart.mandibular_fossa_r": [
+     [
+      "temporal_bone_r",
+      52
+     ]
+    ],
+    "cart.head_of_mandible_r": [
+     [
+      "mandible",
+      37
+     ]
+    ],
+    "cart.occipital_condyle_r": [
+     [
+      "occipital_bone",
+      23
+     ]
+    ],
+    "cart.mandibular_fossa_l": [
+     [
+      "temporal_bone_l",
+      51
+     ]
+    ],
+    "cart.head_of_mandible_l": [
+     [
+      "mandible",
+      37
+     ]
+    ],
+    "cart.occipital_condyle_l": [
+     [
+      "occipital_bone",
+      17
+     ]
+    ]
+   },
+   "stats": {
+    "cart.mandibular_fossa_r": [
+     {
+      "bone": "temporal_bone_r",
+      "cm2": 3.89,
+      "triangles": 100,
+      "faces": 48,
+      "border_edges": 24,
+      "asked_mm": 0.52,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.15,
+      "max_mm": 0.18,
+      "held_by_bone": 0.014,
+      "held_by_cover": 0.174,
+      "cover_on_bone": 0.085,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.2
+     }
+    ],
+    "cart.head_of_mandible_r": [
+     {
+      "bone": "mandible",
+      "cm2": 2.07,
+      "triangles": 70,
+      "faces": 35,
+      "border_edges": 15,
+      "asked_mm": 0.43,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.29,
+      "max_mm": 0.29,
+      "held_by_bone": 0.006,
+      "held_by_cover": 0.132,
+      "cover_on_bone": 0.029,
+      "shows_through_cover": 0.029,
+      "folds_mm": 1.5
+     }
+    ],
+    "cart.occipital_condyle_r": [
+     {
+      "bone": "occipital_bone",
+      "cm2": 1.96,
+      "triangles": 42,
+      "faces": 21,
+      "border_edges": 13,
+      "asked_mm": 0.9,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.24,
+      "p90_mm": 0.45,
+      "max_mm": 0.45,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.0
+     }
+    ],
+    "cart.mandibular_fossa_l": [
+     {
+      "bone": "temporal_bone_l",
+      "cm2": 3.9,
+      "triangles": 98,
+      "faces": 48,
+      "border_edges": 24,
+      "asked_mm": 0.52,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.15,
+      "max_mm": 0.17,
+      "held_by_bone": 0.013,
+      "held_by_cover": 0.188,
+      "cover_on_bone": 0.094,
+      "shows_through_cover": 0.072,
+      "folds_mm": 10.9
+     }
+    ],
+    "cart.head_of_mandible_l": [
+     {
+      "bone": "mandible",
+      "cm2": 2.07,
+      "triangles": 70,
+      "faces": 35,
+      "border_edges": 15,
+      "asked_mm": 0.43,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.29,
+      "max_mm": 0.29,
+      "held_by_bone": 0.006,
+      "held_by_cover": 0.02,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     }
+    ],
+    "cart.occipital_condyle_l": [
+     {
+      "bone": "occipital_bone",
+      "cm2": 1.68,
+      "triangles": 30,
+      "faces": 15,
+      "border_edges": 11,
+      "asked_mm": 0.9,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.39,
+      "max_mm": 0.39,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.0
+     }
+    ]
+   },
+   "bones": {
+    "temporal_bone_r": {
+     "points": 37,
+     "triangles": 48,
+     "passes": 0,
+     "lowered": 15,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "temporal_bone_l": {
+     "points": 37,
+     "triangles": 48,
+     "passes": 0,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "occipital_bone": {
+     "points": 32,
+     "triangles": 36,
+     "passes": 1,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "mandible": {
+     "points": 52,
+     "triangles": 70,
+     "passes": 0,
+     "lowered": 57,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 410
+  }
+ },
+ "borders": {
+  "temporal_bone_r": {
+   "pieces": 1,
+   "marked_cm2": 3.917,
+   "inside_cm2": 3.917,
+   "border_mm": 69.4,
+   "levels": [
+    0.481
+   ]
+  },
+  "temporal_bone_l": {
+   "pieces": 1,
+   "marked_cm2": 3.926,
+   "inside_cm2": 3.926,
+   "border_mm": 69.6,
+   "levels": [
+    0.482
+   ]
+  },
+  "occipital_bone": {
+   "pieces": 2,
+   "marked_cm2": 6.8,
+   "inside_cm2": 4.043,
+   "border_mm": 114.2,
+   "levels": [
+    0.474,
+    0.474
+   ]
+  },
+  "atlas": {
+   "pieces": 4,
+   "marked_cm2": 7.196,
+   "inside_cm2": 7.196,
+   "border_mm": 202.1,
+   "levels": [
+    0.461,
+    0.47,
+    0.473,
+    0.473
+   ]
+  },
+  "mandible": {
+   "pieces": 2,
+   "marked_cm2": 4.183,
+   "inside_cm2": 4.183,
+   "border_mm": 91.8,
+   "levels": [
+    0.491,
+    0.491
+   ]
+  }
+ },
+ "lines": {
+  "cart.mandibular_fossa_r": [
+   [
+    "temporal_bone_r",
+    121
+   ]
+  ],
+  "cart.head_of_mandible_r": [
+   [
+    "mandible",
+    53
+   ]
+  ],
+  "cart.occipital_condyle_r": [
+   [
+    "occipital_bone",
+    75
+   ]
+  ],
+  "cart.mandibular_fossa_l": [
+   [
+    "temporal_bone_l",
+    115
+   ]
+  ],
+  "cart.head_of_mandible_l": [
+   [
+    "mandible",
+    53
+   ]
+  ],
+  "cart.occipital_condyle_l": [
+   [
+    "occipital_bone",
+    70
+   ]
+  ]
+ }
+}

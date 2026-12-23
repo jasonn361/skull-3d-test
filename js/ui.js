@@ -238,6 +238,26 @@ export function leave( el ) {
   setTimeout( done, 240 );
 }
 
+// The buttons of a feature that comes some seconds after the page (js/main.js wireSoon) stand there before it does. A tap
+// on one is a wish: it shows on the button (aria-busy: css/app.css) and is granted when the feature is there. One at a
+// time. A tap on anything else lets go of it; turning the model, which is no tap, does not.
+let wished = null;
+const elsewhere = ( e ) => { if ( ! wished.contains( e.target ) ) wish( null ); };
+export function wish( b ) {
+  if ( b === wished ) return;
+  wished?.removeAttribute( 'aria-busy' );
+  if ( ! wished ) document.addEventListener( 'click', elsewhere, true );
+  else if ( ! b ) document.removeEventListener( 'click', elsewhere, true );
+  wished = b;
+  b?.setAttribute( 'aria-busy', 'true' );
+}
+// was this the button tapped? (asked once, when what it opens is there)
+export function granted( b ) {
+  if ( ! b || b !== wished ) return false;
+  wish( null );
+  return true;
+}
+
 export function setPressed( groupId, attr, value ) {
   document.querySelectorAll( `#${ groupId } button` ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( b.dataset[ attr ] === String( value ) ) ) );
 }

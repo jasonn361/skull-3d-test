@@ -3,6 +3,9 @@
 // (js/muscle_motion.js keeps the resting points in geometry.userData.restPos while it is bent), so the point goes
 // with the mesh point nearest to it at rest, keeping its offset. The part's own matrix (a whole turn, a spread) is
 // applied by the caller as before.
+// the points of a part's mesh at rest: as they are, unless a motion has bent it or the spread moved it with its bones
+// (js/riders.js)
+export const restOf = ( g ) => ( g.userData.bent && g.userData.restPos ) || g.getAttribute( 'position' ).array;
 export function followLocal( mesh, local, cache, out ) {
   const g = mesh?.geometry, rest = g?.userData?.restPos;
   out.copy( local );
