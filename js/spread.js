@@ -886,8 +886,18 @@ export class SpreadWorld {
             if ( may || inFront( U.ids, o ) <= tol ) { to = o; break; }
             covers ||= o;
           }
+          // (a bone, free nowhere: a little behind one of those places, which the eye does not see)
+          if ( ! to && ! covers && bones ) for ( const o of [ U.o, ...line ] ) {
+            for ( let t = stepOn; ! to && t <= R.frontOn + 1e-9; t += stepOn ) {
+              if ( due() ) { yield; mark = now(); }
+              const b = plus3( o, mul( e, - t ) );
+              if ( self.crosses( U.ids, b ) || inOne( b ) ) continue;
+              if ( may || inFront( U.ids, b ) <= tol ) to = b; else covers ||= b;
+            }
+            if ( to ) break;
+          }
           to ||= covers;
-          // (a bone, free nowhere: where it stands the least in the bones nearer to the selected part, and in that part)
+          // (else where it stands the least in the bones nearer to the selected part, and in that part)
           if ( ! to && bones ) for ( let least = Infinity, x = - 1; x < tries.length; x ++ ) {
             if ( due() ) { yield; mark = now(); }
             const o = x < 0 ? U.o : tries[ x ]; let n = 0;

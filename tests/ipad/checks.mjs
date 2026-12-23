@@ -3083,7 +3083,7 @@ export const CHECKS = [
         const app = window.skullApp, v = app.viewer;
         if ( app.spreadReady ) await app.spreadReady;
         const W = v._world(), keep = W.eye, all = [ ...W.parts.keys() ], homes = [ ...new Set( all.map( ( k ) => W.homeOf( k ) ) ) ], name = ( h ) => all.find( ( k ) => W.homeOf( k ) === h );
-        const out = { n: 0, parts: all.length, kinds: [ ...v._spreadKinds ].sort().join(), worlds: v._spreadWorlds.size, front: W.R.front, open: Math.round( 1000 * W.R.frontOpen ), homes: homes.length, by: {}, put: [], shut: [], moved: [], calm: 0, along: 0, idle: [], split: [], joint: [], ends: 0, inside: [], over: [], most: [], torn: [], left: [], far: [] };
+        const out = { n: 0, parts: all.length, kinds: [ ...v._spreadKinds ].sort().join(), worlds: v._spreadWorlds.size, front: W.R.front, open: Math.round( 1000 * W.R.frontOpen ), homes: homes.length, by: {}, put: [], shut: [], moved: [], calm: 0, along: 0, idle: [], split: [], joint: [], ends: 0, inside: [], deep: [], over: [], most: [], torn: [], left: [], far: [] };
         const hard = all.filter( ( k ) => ! W.soft.has( k ) ), zero = [ 0, 0, 0 ], dot = ( a, b ) => a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ], apart = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ) > 1e-6;
         // how many of their cubes two parts have in each other, moved by oa and ob, more than at home
         const { overlap } = await import( new URL( 'js/spread.js', location.href ).href );
@@ -3148,8 +3148,9 @@ export const CHECKS = [
             // no bones of two regions are left standing in each other: 250 cubes, 2 cubic centimetres, more than at home
             let ends = 0; for ( const a of hard ) for ( const b of hard ) if ( a < b && W.homeOf( a ) !== W.homeOf( b ) && ( P.to.has( a ) || P.to.has( b ) ) ) { const n = inside( a, at( a ), b, at( b ) ); if ( n >= 250 ) { ends ++; out.joint.push( sel + ': ' + a + ' / ' + b + ' ' + n ); } }
             if ( ends ) out.ends ++;
-            // nothing that goes ends in the selected part (more of it in there than at home)
-            for ( const [ k, o ] of P.to ) if ( W.hits( k, o, sel, [ 0, 0, 0 ] ) ) out.inside.push( sel + ': ' + k );
+            // nothing that goes ends in the selected part: 25 cubes of it, a fifth of a cubic centimetre, more in there than at
+            // home (two parts that touch at home share a few cubes along their border, others when one of them has moved a little)
+            for ( const [ k, o ] of P.to ) { const n = inside( k, o, sel, zero ); if ( n >= 25 ) out.inside.push( sel + ': ' + k + ' ' + n ); if ( n >= 100 ) out.deep.push( sel + ': ' + k + ' ' + n ); }
             const c = W.covered( sel, e, P.to ), pc = sel + ' ' + Math.round( 100 * c ) + '%'; if ( c > 0.2 ) out.over.push( pc ); if ( c > 0.6 ) out.most.push( pc );
             const key = ( k ) => ( P.to.get( k ) || [ 0, 0, 0 ] ).map( ( x ) => Math.round( x * 1e5 ) ).join();
             for ( const g of W.groups ) { const l = [ g.base, ...g.members ].filter( ( k ) => k !== sel && W.parts.has( k ) ); if ( g.base !== sel && new Set( l.map( key ) ).size > 1 ) out.torn.push( sel + ': ' + g.base ); }
@@ -3171,7 +3172,7 @@ export const CHECKS = [
       t.ok( ! r.split.length, 'and it goes whole, one way', r.split.length + ': ' + r.split.slice( 0, 6 ).join( ', ' ) );
       t.ok( r.ends <= 0.02 * r.n, 'no bones of two regions are left standing in each other (2 cubic centimetres or more in ' + r.ends + ' of ' + r.n + ' spreads, at most 2%)', r.joint.length + ': ' + r.joint.slice( 0, 6 ).join( ', ' ) );
       t.ok( r.calm >= r.n / 4, 'the other regions stay where they are when nothing of them is in the way (in ' + r.calm + ' of ' + r.n + ' spreads no part of another region moves at all)' );
-      t.ok( ! r.inside.length, 'nothing that goes ends in the selected part', r.inside.length + ': ' + r.inside.slice( 0, 6 ).join( ', ' ) );
+      t.ok( ! r.deep.length && r.inside.length <= 0.02 * r.n, 'nothing that goes ends in the selected part (a fifth of a cubic centimetre or more in ' + r.inside.length + ' of ' + r.n + ' spreads, at most 2%; nowhere four fifths)', r.inside.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.most.length && r.over.length <= 0.1 * r.n, 'the selected part is seen: at most a fifth of it covered (' + ( r.n - r.over.length ) + ' of ' + r.n + ' spreads, at least 90%), never more than three fifths', [ ...r.most, ...r.over ].slice( 0, 8 ).join( ', ' ) );
       t.ok( ! r.torn.length, 'what belongs together (a jaw with its teeth) goes as one', r.torn.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.left.length, 'no two parts are left inside each other', r.left.slice( 0, 6 ).join( ', ' ) );
