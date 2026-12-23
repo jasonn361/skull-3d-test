@@ -214,7 +214,6 @@ const SECTION_TEXT = {
   landmark_onmodel_absent: {"vi": "Mô hình này không thể hiện chi tiết này.", "en": "This model does not show this detail."},
   landmark_onmodel_placed: {"vi": "Mô hình không tạc rõ chi tiết này; vùng tô màu chỉ đánh dấu vị trí của nó.", "en": "The model does not sculpt this detail clearly; the coloured area only marks its place."},
   show_landmarks: {"vi": "Hiện mốc", "en": "Show landmarks"},
-  landmark_alone_region: {"vi": "Xương khác che mốc này, nên đang chỉ hiện {name}.", "en": "Other bones cover this landmark. Shown now: {name}."},
   landmark_alone_tooth: {"vi": "Răng hoặc xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring tooth or bone covers this landmark, so {name} is shown alone."},
   landmark_none_tooth: {"vi": "Răng này chưa có mốc nào được đặt tên.", "en": "This tooth has no named landmarks yet."},
   landmark_none_core_tooth: {"vi": "Răng này không có mốc cốt lõi; chọn Đầy đủ để xem các mốc mở rộng.", "en": "This tooth has no core landmarks; choose Full detail to see the extra ones."},

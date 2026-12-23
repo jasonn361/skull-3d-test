@@ -1405,7 +1405,7 @@ export class Viewer {
       const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
       const away = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
-        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) );
+        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) || !! this._aside?.has( p.def.id ) );
       // or what lies in front of a deep muscle while its Play runs (js/play_view.js; it counts as shown)
       const front = show && ! asked && ! away && ! this.fallback && !! this.seeThrough?.has( p.def.id );
       p.mesh.visible = show; p.away = away;
@@ -1593,6 +1593,15 @@ export class Viewer {
     this.applyVisibility();
     this.requestRender();
   }
+  // Parts that cover an item over several bones step back: drawn faded as a layer beside the picked one is, never hidden
+  // (person, 2026-12-17: only the toggles hide something). A Set of ids; null: as before (js/feat_landmarks.js uncover)
+  setAside( ids ) {
+    const next = ids?.size ? ids : null;
+    if ( ! next && ! this._aside ) return;
+    this._aside = next;
+    this.applyVisibility();
+    this.requestRender();
+  }
   // the layers turned off that keep a part from being drawn: its own, and for a tooth the bones' (the teeth go
   // with the bones). A part opened from a row of a card turns them on again (js/feat_relations.js jump).
   layersOffOf( id ) {
@@ -1641,16 +1650,16 @@ export class Viewer {
   // "Only this": the part on its own, in the middle of the free area and filling it, seen from
   // the side it was seen from; from then on the camera turns about the part's own middle. The
   // parts shown from now on are kept: a pick from the list adds to them (see frameShown).
-  // (ids: the parts that stay with it)
-  isolate( id, ids = [ id ] ) {
+  isolate( id ) {
     if ( ! this.parts.has( id ) ) return;
     const dir = this._direction();
     // (person, 2026-12-17: in a view with layers, "only this" hides only the other parts of the part's own
     // kind: a muscle's other muscles, a bone's other bones; the other layers stay as their toggles have them)
     const kind = this._spreadKind( id );
-    for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = ! ids.includes( k );
+    for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = k !== id;
     this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
     this.keeping = true;
+    this.isolated = { id };   // (each time another object: whose doing it was, see js/feat_landmarks.js setAlone)
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );

@@ -6,7 +6,6 @@ import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
 import { installTwins } from './twins.js';
 import { ReviewModel } from './review_model.js';
-import { REGISTRY } from './sections.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 import { readJson, besideAll, joinJson } from './joined.js';
 import { renderAka, renderLatin } from './content.js';
@@ -145,7 +144,7 @@ class LandmarkFeature {
       this.byCard.get( card.id ).push( entry );
     }
     this.homes = data.homes || [];
-    this.alone = null;          // what a covered landmark's bone hid when it was shown alone (setAlone)
+    this.alone = null;          // what was hidden when a covered landmark's bone was shown alone (setAlone)
     this.active = null;
     this.family = null;   // the family of a tooth's landmarks that is shown while no landmark is open (null: the main parts)
     this.addressed = null;
@@ -338,6 +337,7 @@ class LandmarkFeature {
     if ( ! entry || ( source !== 'url' && ! this.entitled( entry ) ) ) return false;
     const bone = this.viewer.parts.get( entry.part );
     if ( ! bone?.mesh || bone.missing ) return false;
+    if ( source !== 'pin' ) this.release();
     if ( entry.card.whole === true && source !== 'pin' ) this.gather( entry );
     if ( bone.hidden ) this.viewer.setPartsHidden( [ entry.part ], false );
     if ( source === 'tree' ) this.host.startFraming?.();
@@ -386,7 +386,7 @@ class LandmarkFeature {
 
   // The camera goes to a landmark: to a single one as the review does (its bone framed, from the side that shows it; come
   // closer to when it is too small to make out from there; clear of the bars), to an item over several bones as wholePose
-  // says, without the bones of the other regions when those cover it. It stays there (viewer.placed) until she moves it.
+  // says, with what covers it see-through. It stays there (viewer.placed) until she moves it.
   // whole: false for the piece of such an item on this one bone (a row of the Relations tab: the bone stays as it is)
   look( id, ms = 350, whole = this.byId.get( id )?.card.whole === true ) {
     const entry = this.byId.get( id ), viewer = this.viewer, pose = whole && this.wholePose( id );
@@ -432,27 +432,28 @@ class LandmarkFeature {
     return !! x && x.all !== null && x.all < x.own / 4;
   }
 
-  // A landmark that a neighbour covers gets its bone alone. What that hid is noted: an item over several bones that is
-  // opened next needs those bones again (gather).
-  setAlone( part, ids ) {
+  // A landmark that a neighbour covers gets its bone alone, as "Only this" does. What that hid comes back with release().
+  setAlone( part ) {
     const viewer = this.viewer, was = viewer.shownNow();
-    if ( ! this.stillAlone() ) this.alone = { was, shown: new Set() };
-    viewer.isolate( part, ids );
-    this.alone.shown = new Set( viewer.shownNow().ids );
-  }
-  // nothing was shown or hidden since
-  stillAlone() {
-    const now = this.alone && this.viewer.keeping && this.viewer.shownNow().ids;
-    return !! now && now.length === this.alone.shown.size && now.every( ( id ) => this.alone.shown.has( id ) );
+    viewer.isolate( part );
+    this.alone = { was, by: viewer.isolated, shown: viewer.shownNow().ids };
   }
 
-  // An item over several bones is shown on them as they lie in the body: what a covered landmark hid before comes back,
-  // a bone of it that is hidden is shown, and a spread is put back together (it pulled the item's pieces apart, and the
-  // camera then went after the selected bone).
+  // Everything comes back that stepped aside for the open landmark: the bones hidden while its own was shown alone (not
+  // when she has shown, hidden or kept parts herself since) and the parts that went see-through.
+  release() {
+    const viewer = this.viewer, alone = this.alone;
+    viewer.setAside( null );
+    this.alone = null;
+    if ( ! alone || ! viewer.keeping || viewer.isolated !== alone.by ) return;
+    const now = viewer.shownNow().ids;
+    if ( now.length === alone.shown.length && now.every( ( id, i ) => id === alone.shown[ i ] ) ) viewer.showAgain( alone.was );
+  }
+
+  // An item over several bones is shown on them as they lie in the body: a bone of it that is hidden is shown, and a
+  // spread is put back together (it pulled the item's pieces apart, and the camera then went after the selected bone).
   gather( entry ) {
     const viewer = this.viewer;
-    if ( this.stillAlone() ) viewer.showAgain( this.alone.was );
-    this.alone = null;
     viewer.setPartsHidden( ( this.byCard.get( entry.card.id ) || [] ).map( ( e ) => e.part ), false );
     viewer.cancelApartSoon();
     if ( viewer.apart.on ) viewer.setApart( false, 0 );
@@ -468,19 +469,19 @@ class LandmarkFeature {
     return best ? { id: best.id, parts: new Set( [ ...best.parts, ...( this.byCard.get( cardId ) || [] ).map( ( e ) => e.part ) ] ) } : null;
   }
 
-  // bones of the other regions cover most of an item over several bones (the arm and the ribs lie over the thoracic
-  // spine): its own region is shown alone, as a covered landmark's bone is
+  // What covers most of an item over several bones goes see-through while it is open: the other layers (nothing spreads
+  // for such an item, so they do not step back by themselves), and the bones of the other regions (the arm and the ribs
+  // lie over the thoracic spine). Nothing is hidden: only the toggles do that.
   uncover( entry, pose ) {
-    const viewer = this.viewer, region = this.regionOf( entry.card.id );
-    if ( ! region ) return;
-    const kind = viewer._spreadKind( entry.part ), over = viewer.pickables().filter( ( m ) => ! region.parts.has( m.userData.partId ) && viewer._spreadKind( m.userData.partId ) === kind );
-    const share = this.pins.shareShown( ( this.byCard.get( entry.card.id ) || [] ).map( ( e ) => e.id ), pose, over );
-    if ( share === null || share >= 0.5 ) return;
-    this.setAlone( entry.part, [ ...region.parts ] );
-    const label = REGISTRY.regions.find( ( r ) => r.id === region.id )?.label;
-    if ( ! label || this.noticed ) return;
-    this.noticed = true;
-    notice( () => fill( t( 'landmark_alone_region' ), { name: nameOf( label ).toLocaleLowerCase( getLang() ) } ), 12000 );
+    const viewer = this.viewer, kind = viewer._spreadKind( entry.part ), region = this.regionOf( entry.card.id );
+    const shown = [ ...viewer.parts ].filter( ( [ , p ] ) => p.mesh?.visible ).map( ( [ id ] ) => id );
+    const layers = shown.filter( ( id ) => viewer._spreadKind( id ) !== kind );
+    const beside = region ? shown.filter( ( id ) => viewer._spreadKind( id ) === kind && ! region.parts.has( id ) ) : [];
+    const ids = ( this.byCard.get( entry.card.id ) || [] ).map( ( e ) => e.id );
+    const cover = ( parts ) => { const x = this.pins.shareShown( ids, pose, parts.map( ( id ) => viewer.parts.get( id ).mesh ) ); return x !== null && x < 0.5; };
+    const away = [ layers, beside ].filter( cover );
+    if ( ! away.length && layers.length && beside.length && cover( layers.concat( beside ) ) ) away.push( layers, beside );
+    viewer.setAside( new Set( away.flat() ) );
   }
 
   // the view of a pelvis-wide item: from the side its spot faces, every shown bone in the frame (of its own region, where
@@ -526,10 +527,11 @@ class LandmarkFeature {
   }
 
   // a landmark's "Show on model": turn to it and leave only it coloured on the bone (shown even
-  // with the colours switched off); pressed again, the bone's other landmarks come back
+  // with the colours switched off); pressed again, the bone's other landmarks come back, and the parts that stepped aside
   showOnModel( id ) {
     if ( this.solo && this.active === id ) {
       this.solo = false;
+      this.release();
       this.host.refreshCard();
       this.sync();
     } else {
@@ -544,6 +546,7 @@ class LandmarkFeature {
     this.active = null;
     this.solo = false;
     this.viewer.placed = null;
+    this.release();
     if ( this.addressed ) {
       this.addressed = null;
       this.refreshTree();

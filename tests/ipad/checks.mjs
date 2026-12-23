@@ -3196,6 +3196,8 @@ export const CHECKS = [
         const turn = () => page.evaluate( () => window.skullApp.viewer.nudge( 2.2, - 0.2 ) );
         const right = ( m ) => !! m && m.in >= 0.95 && m.px >= least && ( m.seen === null || ! least || m.seen >= 0.5 );
         const name = ( card ) => sec.replace( ALL, 'all regions' ) + ', ' + card;
+        // parts hidden, and parts drawn see-through
+        const gone = () => page.evaluate( () => { const p = [ ...window.skullApp.viewer.parts.values() ]; return { hidden: p.filter( ( x ) => x.hidden ).length, through: p.filter( ( x ) => x.away ).length }; } );
         for ( const card of cards ) {
           for ( const part of before || [] ) { await page.evaluate( ( id ) => window.skullApp.pickFromList( id ), part ); await page.evaluate( markRest ); }
           const there = await open( card );
@@ -3204,6 +3206,12 @@ export const CHECKS = [
           await turn(); await page.evaluate( markRest );
           const m = await press();
           t.ok( there && right( first ) && right( m ), name( card ) + ': in the picture when it is opened and after "Show on model"', JSON.stringify( [ first, m ] ) );
+          if ( before || cards !== CURVES ) continue;
+          // what covers a curve is see-through, never hidden, and comes back with the second tap and when the card closes
+          const during = await gone(); await press(); const again = await gone(); await press(); await page.evaluate( () => window.skullApp.landmarks.clearSelection() );
+          const after = await gone();
+          t.ok( during.hidden === 0 && ( during.through > 100 ) === ( sec === ALL && card === CURVES[ 1 ] ) && [ again, after ].every( ( x ) => x.hidden + x.through === 0 ),
+            name( card ) + ': nothing is hidden, and what was see-through comes back', JSON.stringify( [ during, again, after ] ) );
         }
         if ( sec === 'thorax' ) {
           // the last one's button is pressed: another landmark's own is not, so its first tap brings the camera
@@ -3225,6 +3233,9 @@ export const CHECKS = [
             for ( const e of lm.byId.values() ) if ( e.card.whole !== true && /^(femur|humerus|sphenoid)/.test( e.part ) ) { v.showAll(); if ( lm.pins.covered( e.id, lm.pins.focusPose( e.id, { asked: true } ) ) && lm.select( e.id, { source: 'tree', ms: 0 } ) && v.shownCount() === 1 ) return e.id; }
             return null; } );
           await page.evaluate( markRest );
+          // (its button: the first tap leaves the bone alone, the second brings the others back, the third hides them again)
+          const taps = []; for ( let i = 0; i < 3; i ++ ) { await press(); taps.push( ( await gone() ).hidden > 100 ); }
+          t.ok( String( taps ) === 'true,false,true', 'a landmark whose bone is shown alone (' + alone + '): the second tap on its button brings the other bones back', String( taps ) );
           await open( 'joint.elbow' ); await page.evaluate( markRest );
           const m = await page.evaluate( markNow );
           t.ok( !! alone && right( m ) && m.shown > 100, 'after a landmark whose bone was shown alone (' + alone + '): all bones are back and the elbow is in the picture', JSON.stringify( m ) );
