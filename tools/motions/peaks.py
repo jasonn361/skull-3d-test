@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Single points that stand out of a muscle in the worked-out shapes (content/drape/*.json).
+"""Single points that stand out of a muscle in the worked-out shapes (content/drape/*.json), and sheets that crumple.
 
 A point that is held on another bone than the points round it, or that was pushed out of a bone on its far side, shows as a little
 tent on the sheet (2026-12-23: the pectoralis major under the collarbone, 15 mm). Every point is measured against the mean of its
 neighbours, along the surface's own outward direction, less what it stands out at rest; only points that can be seen from some
 side count.
+
+A sheet that is pressed together folds up like paper: neighbouring triangles that lay flat at rest stand back to back. The length of
+such folds is summed for each muscle (2026-12-23: the trapezius beside the shoulder blade drawn forward, 2.5 m; the platysma's front
+edge in the shrug, 3.1 m); the worst muscles are named.
 
     python3 tools/motions/peaks.py [file ...]        all files, about 3 seconds each; the last line is PASS or FAIL
 """
@@ -46,6 +50,16 @@ def outs(V, F, Y):
     return f(V), f(Y), D.normals(Y, F)
 
 
+def folds(V, F, X):
+    """the length (m) of the edges whose two triangles stand back to back in each shape of X and did not at rest"""
+    m = trimesh.Trimesh(V, F, process=False); j, e = m.face_adjacency, m.face_adjacency_edges
+    def lean(Y):
+        n = np.cross(Y[F[:, 1]] - Y[F[:, 0]], Y[F[:, 2]] - Y[F[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+        return np.einsum('ij,ij->i', n[j[:, 0]], n[j[:, 1]])
+    flat = lean(V) > 0.3
+    return [np.linalg.norm(Y[e[:, 0]] - Y[e[:, 1]], axis=1)[flat & (lean(Y) < 0)].sum() for Y in X]
+
+
 def peaks(name):
     d = json.load(open(os.path.join(D.ROOT, 'content/drape', name + '.json'))); P = shapes(d); rows = []
     for s in range(len(next(iter(P.values()))[2])):
@@ -59,16 +73,17 @@ def peaks(name):
                 o = (N[q] @ w > 0.05) & ~seen
                 if o.any(): seen[np.flatnonzero(o)] = ~ray.intersects_any(X[s][q[o]] + 3e-4 * N[q[o]] + 2e-4 * w, np.tile(w, (o.sum(), 1)))
             rows += [(g[i], D.base(pid), s, np.round(1000 * V[i]).astype(int).tolist(), np.round(1000 * X[s][i]).astype(int).tolist()) for i in q[seen]]
-    return sorted(rows, reverse=True)
+    return sorted(rows, reverse=True), sorted(((max(q), D.base(pid), int(np.argmax(q))) for pid, x in P.items() for q in [folds(*x)]), reverse=True)
 
 
 def main():
     names = [os.path.basename(a).replace('.json', '') for a in sys.argv[1:]] or sorted(f[:-5] for f in os.listdir(os.path.join(D.ROOT, 'content/drape')) if f.endswith('.json'))
     bad = 0
     for n in names:
-        r = peaks(n); bad += sum(x[0] > MOST for x in r)
+        r, f = peaks(n); bad += sum(x[0] > MOST for x in r)
         print('%-40s %s' % (n, '%d points stand out by more than %.0f mm, at most %.1f' % (len(r), SAY, r[0][0]) if r else 'none by more than %.0f mm' % SAY))
         for x in r[:6]: print('    %.1f mm  %s, step %d, at rest %s, now %s' % x)
+        print('    folds: ' + ', '.join('%s %.1f m (step %d)' % (b, l, k) for l, b, k in f[:4]))
     print('PEAKS: ' + ('PASS' if not bad else 'FAIL (%d points over %.0f mm)' % (bad, MOST))); sys.exit(1 if bad else 0)
 
 

@@ -88,6 +88,12 @@ WRAP = {'deltoid', 'supraspinatus', 'infraspinatus', 'teres_minor', 'subscapular
 # on from step to step they folded up; every step begins anew with each point at its share of the blade's turn, from one end to the other
 STRAP = {'rhomboid_major', 'rhomboid_minor', 'levator_scapulae'}
 BED = {'latissimus_dorsi', 'pectoralis_major', 'trapezius', 'platysma'}
+# ... of these the trapezius lies on the shoulder blade's own muscles too, and they go with the blade: its bed goes along, by shares from the
+# spine to the blade (kept where it lies at rest it held the sheet up as the shoulder went forward, and the sheet crumpled beside the blade)
+ALONG = {'trapezius'}
+# the platysma lies in the fascia of the neck: as its fibres shorten it gets thicker, not wider, and where it goes with the neck rather than
+# with the collarbone it is held to it this much (free to buckle, it crumpled along its front edge and under the chin)
+FASCIA = {'platysma': 0.15}
 TRUNK = {'latissimus_dorsi', 'trapezius', 'pectoralis_major', 'pectoralis_minor', 'serratus_anterior', 'rhomboid_major', 'rhomboid_minor', 'platysma'}
 FOSSA = {'infraspinatus', 'supraspinatus', 'subscapularis', 'teres_minor'}
 GLENOID = np.array([-0.1674, 1.3819, -0.0266])   # (the shoulder joint's centre, content/joints.json)
@@ -325,9 +331,7 @@ class Muscle:
         self.along = spl.splu((sp.eye(n) + 2500 * Lf).tocsc()).solve
         self.bshare = np.maximum(self.along(self.belly), 0.05)
         self.mu = MU * np.median(self.deg)
-        A = (self.L + self.mu * sp.eye(n)).tocsc()
-        self.solve = spl.splu(A[self.free][:, self.free].tocsc()).solve if len(self.free) else None
-        self.Afc = A[self.free][:, self.fix]
+        self.tie(np.zeros(n))
         self.lam = np.ones(n); self.U = np.zeros((n, 3))
         # how much each point goes with each bone it is held to (a smooth share between the attachments): the first
         # guess of every step
@@ -340,6 +344,12 @@ class Muscle:
         B = np.maximum(B, 0) ** 3   # (sharper: the middle of a broad sheet stays, instead of being swung through the ribs)
         self.share = B / np.maximum(B.sum(1, keepdims=True), 1e-9)
         self.at = {b: I4 for b in self.hold_ids}
+
+    def tie(self, tau):
+        """tau: how strongly each point is held where its shares of the bones' turns put it; the solver's matrix with it"""
+        self.tau = tau; A = (self.L + sp.diags(self.mu + tau)).tocsc()
+        self.solve = spl.splu(A[self.free][:, self.free].tocsc()).solve if len(self.free) else None
+        self.Afc = A[self.free][:, self.fix]
 
     def _fibres(self):
         """each point's fibre direction: the way a smooth field runs from the origin to the insertion"""
@@ -427,6 +437,12 @@ def outward(X, N):
     return np.einsum('ij,ij->i', N, r / np.maximum(np.linalg.norm(r, axis=1, keepdims=True), 1e-9))
 
 
+def dense(X, F):
+    """a surface's points and its triangles' middles, and which way it faces there"""
+    n = np.cross(X[F[:, 1]] - X[F[:, 0]], X[F[:, 2]] - X[F[:, 0]])
+    return np.vstack([X, X[F].mean(1)]), np.vstack([normals(X, F), n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)])
+
+
 def outdir(X):
     r = X - np.array([0, 0, -0.01]); r[:, 1] = 0
     return r / np.maximum(np.linalg.norm(r, axis=1, keepdims=True), 1e-9)
@@ -510,10 +526,12 @@ class Scene:
             m.rg = m.clear(self.ground.at(m.V)[0])
             m.X = m.V.copy()
         for m in self.mus:
+            if base(m.pid) in FASCIA:
+                w = np.clip((m.even[:, [k for k, b in enumerate(m.hold_ids) if b not in self.of]].sum(1) - 0.15) / 0.35, 0, 1)
+                m.tie(FASCIA[base(m.pid)] * np.median(m.deg) * w * w * (3 - 2 * w))
             m.bed = None
             if base(m.pid) in BED:
-                c = m.V[m.F].mean(1); f = np.cross(m.V[m.F[:, 1]] - m.V[m.F[:, 0]], m.V[m.F[:, 2]] - m.V[m.F[:, 0]]); f /= np.maximum(np.linalg.norm(f, axis=1, keepdims=True), 1e-12)
-                P = np.vstack([m.V, c]); N = np.vstack([m.N, f]); o = outward(P, N) < -0.3
+                P, N = dense(m.V, m.F); m.deepside = o = outward(P, N) < -0.3
                 m.bed = (cKDTree(P[o]), P[o], -N[o])
                 d, i = m.bed[0].query(m.V); m.rb = np.minimum(np.einsum('ij,ij->i', m.V - m.bed[1][i], m.bed[2][i]), np.where(m.thick > 0, 0.7 * np.minimum(m.thick, 0.008), 0))
             m.under = [b for b in UNDER.get(base(m.pid), []) if b in self.of or not b.startswith('scapula')]; m.ease = 0.0
@@ -575,8 +593,7 @@ class Scene:
     @staticmethod
     def _skin(m, X):
         """a muscle's surface as others meet it: its points and its triangles' middles (a trunk sheet: its outer side)"""
-        n = np.cross(X[m.F[:, 1]] - X[m.F[:, 0]], X[m.F[:, 2]] - X[m.F[:, 0]])
-        P = np.vstack([X, X[m.F].mean(1)]); N = np.vstack([normals(X, m.F), n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)])
+        P, N = dense(X, m.F)
         if m.top is not None: o = np.r_[m.top > 0, m.top[m.F].sum(1) > 0]; P, N = P[o], N[o]
         return cKDTree(P), P, N
 
@@ -675,6 +692,8 @@ class Scene:
 
     def settle(self, m, x, T, live, act, iters):
         if base(m.pid) in WRAP: return self.wrap(m, x, T, live, act)
+        if m.bed and base(m.pid) in ALONG:
+            P, N = dense(turned(m.V, m.even, [T.get(b, I4) for b in m.hold_ids]), m.F); o = m.deepside; m.bed = (cKDTree(P[o]), P[o], -N[o])
         i, j, w = m.W.row, m.W.col, m.W.data
         e0 = m.V[i] - m.V[j]; fi = m.fib[i]
         al = np.einsum('ij,ij->i', e0, fi)[:, None] * fi; ac = e0 - al
@@ -686,7 +705,10 @@ class Scene:
         for k, b in enumerate(m.hold_ids):
             s = np.flatnonzero(m.hold == k); X[s] = trimesh.transform_points(m.V[s], T.get(b, I4))
         l0 = np.maximum(np.linalg.norm(e0, axis=1), 1e-9); al2 = (np.einsum('ij,ij->i', e0, fi) / l0) ** 2
-        ref = m.lam; P = X.copy()
+        ref = m.lam; P = X.copy(); ap = E = 0.0
+        if base(m.pid) in FASCIA:   # (ac: what gets thicker; ap: along the sheet, across its fibres)
+            E = turned(m.V, m.even, [T.get(b, I4) for b in m.hold_ids])
+            ap = ac; ac = np.einsum('ij,ij->i', ac, m.N[i])[:, None] * m.N[i]; ap = ap - ac
         for it in range(iters):
             # how long the fibres are here now, evened out along the muscle; its thickness answers
             r = np.linalg.norm(X[i] - X[j], axis=1) / l0
@@ -696,13 +718,13 @@ class Scene:
             lam = m.smooth(1 + m.along(lam - 1) / m.bshare * m.belly, 3)
             ref = 0.5 * ref + 0.5 * np.clip(lam, 0.45, 2.2)
             th = np.clip(ref ** -0.5, 0.72, 1.5) * (1 + act * m.belly)
-            ei = al * ref[i][:, None] + ac * th[i][:, None]; ej = al * ref[j][:, None] + ac * th[j][:, None]
+            ei = al * ref[i][:, None] + ac * th[i][:, None] + ap; ej = al * ref[j][:, None] + ac * th[j][:, None] + ap
             D = X[i] - X[j]
             Cm = np.zeros((len(X), 9)); np.add.at(Cm, i, (w[:, None, None] * D[:, :, None] * ei[:, None, :]).reshape(-1, 9))
             R = rotations(Cm.reshape(-1, 3, 3))
             v = 0.5 * w[:, None] * (np.einsum('ijk,ik->ij', R[i], ei) + np.einsum('ijk,ik->ij', R[j], ej))
             rhs = np.zeros_like(X); np.add.at(rhs, i, v)
-            rhs += m.mu * (P - m.U)
+            rhs += m.mu * (P - m.U) + m.tau[:, None] * E
             Y = X.copy(); Y[m.free] = m.solve(np.ascontiguousarray(rhs[m.free] - m.Afc @ X[m.fix]))
             P = self._push(Y + m.U, m, x, T, live)
             m.U += Y - P; m.U[m.fix] = 0
@@ -793,12 +815,13 @@ def raise_over(m, X, E, n0):
 
 def calm(m, X, lim=0.003):
     """a single point that goes elsewhere than all the points around it (pushed out of a bone on its far side, say) goes with
-    them; a point stood out of the sheet there. A place where the way changes from one side to the other stays as it is"""
-    cone(m, np.zeros(len(X))); a, b, _ = m.edge; d = X - m.V; n = len(X)
+    them; a point stood out of the sheet there. A place where the way changes from one side to the other stays as it is, and
+    so do the points next to an attachment, which go with the bone"""
+    cone(m, np.zeros(len(X))); a, b, _ = m.edge; d = X - m.V; n = len(X); loose = m.hold < 0; loose[a[m.hold[b] >= 0]] = False
     for _ in range(12):
         k = np.bincount(a, minlength=n) + 1e-9; at = lambda q: np.stack([np.bincount(a, q[b, j], n) for j in range(3)], 1) / k[:, None]
         mean = at(d); off = np.linalg.norm(d - mean, axis=1); wide = np.sqrt(np.bincount(a, ((d[b] - mean[a]) ** 2).sum(1), n) / k)
-        bad = (m.hold < 0) & (off > lim) & (off > 1.2 * wide)
+        bad = loose & (off > lim) & (off > 1.2 * wide)
         # (of two neighbours only the one that is further off: the other may be well)
         top = np.zeros(n); np.maximum.at(top, a, np.where(bad[b], off[b], 0)); bad &= off >= top
         if not bad.any(): break
