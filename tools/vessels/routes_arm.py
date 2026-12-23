@@ -430,7 +430,8 @@ GENTLE = {n: 18.0 for n in ['Brachial artery.r#0', 'Brachial veins.r#0', 'Radial
 # Y Hà Nội 1.1 to 1.6 and VTT 7.2.3, unless said otherwise (that a deep vein runs with its artery is checked from its way)
 BESIDE = [
     ('Lateral thoracic artery.r#0', (1.345, 1.300), 'muscle.pectoralis_minor', 7.0, 'it runs down along the outer border of pectoralis minor'),
-    ('Lateral thoracic artery.r#0', (1.325, 1.240), 'muscle.serratus_anterior', 11.0, 'it runs down the side of the chest on the slips of serratus anterior'),
+    # (the limit is the way across the gap between two slips)
+    ('Lateral thoracic artery.r#0', (1.325, 1.240), 'muscle.serratus_anterior', 12.0, 'it runs down the side of the chest on the slips of serratus anterior'),
     ('artery.thoracodorsal', (1.310, 1.250), 'nerve.thoracodorsal', 8.0, 'it runs with the thoracodorsal nerve to latissimus dorsi'),
     ('Posterior circumflex humeral artery.r#0', (1.347, 1.343), 'nerve.axillary', 9.0, 'it goes through the quadrangular space with the axillary nerve'),
     ('Anterior circumflex humeral artery.r#1', (1.385, 1.360), 'humerus', 5.0, 'a branch goes up in the intertubercular groove'),

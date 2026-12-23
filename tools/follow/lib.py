@@ -12,8 +12,20 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 #   view    the app's view the muscles' movement is recorded in (record.mjs): every region round the set, bones and muscles
 #   bones   the bone models of those regions (models/<region>/<region>_medium.glb)
 #   plays   the muscle layers of those regions: what their Plays do (content/<layer>/motions.json)
-#   apart   (part, muscle): a muscle that lies against a line of that part without the line running on it; it does not
-#           carry the line
+#   apart   (parts, muscles), both as patterns of whole names: muscles that lie against the lines of these parts without
+#           the lines running on them; they do not carry them
+#   past    (parts, bones), both as patterns of whole names: bones that these parts only run past, however near, and that
+#           have no share in how they go
+#   joins   (bone, bones), the second as a pattern: bones that no joint of content/joints.json joins and that lines pass
+#           between all the same
+#   open    whether lines in the open (further than shares.OPEN from every bone) may go with any bone that is near: they
+#           do in the wall of the belly, where a whole row of bones lies about equally far off. (Not so: they go with the
+#           bone they have and those joined to it, there too.)
+#   far     how far off a bone may lie that still has a share (metres; shares.FAR where nothing is said)
+# (what runs through the armpit to the arm and the shoulder, from the neck on)
+ARM_BUNDLE = (r'(artery|vein)\.(axillary|subscapular|circumflex_scapular|(anterior|posterior)_circumflex_humeral|(deep_)?brachial|basilic)_r'
+              r'|nerve\.((superior|middle|inferior)_trunk|(lateral|medial|posterior)_cord|((upper|lower)_sub|supra|dorsal_)scapular'
+              r'|musculocutaneous|median|ulnar|radial|axillary|medial_cutaneous_(arm|forearm))_r')
 SETS = {
     'lower_limb': {
         'layers': [('lower_limb_vessels', 'vessels'), ('lower_limb_nerves', 'nerves')],
@@ -22,13 +34,29 @@ SETS = {
         'plays': ['lower_limb_muscles', 'pelvic_muscles', 'back_muscles', 'thorax_muscles'],
         # the spermatic cord hangs down in front of the thigh, against the vein under the thigh's skin (the vessels'
         # own check accepts the two side by side: tools/vessels/routes_leg.py EXCEPT)
-        'apart': [('vein.great_saphenous', 'muscle.cremaster')],
+        'apart': [(r'vein\.great_saphenous_r', r'muscle\.cremaster_r')],
     },
     'upper_limb': {
         'layers': [('upper_limb_vessels', 'vessels'), ('upper_limb_nerves', 'nerves')],
         'view': 'mix-vertebral_column-thorax-upper_limb--bone-muscle',
         'bones': ['upper_limb', 'vertebral_column', 'thorax'],
         'plays': ['upper_limb_muscles', 'back_muscles', 'thorax_muscles'],
+        # The arm's lines go with the bones of their own side and with the neck; the spine below the first thoracic vertebra
+        # and the sternum carry none of them. What runs through the armpit to the arm hangs between the neck, the first rib,
+        # the scapula and the humerus: the other ribs behind it (each of them moves by itself) carry the vessels and nerves
+        # of the chest wall, and the clavicle in front of it rises off it when the shoulder is lifted. (What a trunk goes
+        # with its branches have to be allowed too: they start with its shares.)
+        'past': [(r'.*', r'.*_l|vertebra_(t([2-9]|1\d)|l\d)|sacrum|coccyx|manubrium|sternum_body|xiphoid_process'),
+                 (ARM_BUNDLE + r'|vein\.cephalic_r', r'rib_([2-9]|1\d)_r'),
+                 (ARM_BUNDLE + r'|(artery|vein)\.(superior_thoracic|lateral_thoracic|thoracodorsal)_r|nerve\.(long_thoracic|thoracodorsal)_r', r'clavicle_r')],
+        # the scapula glides on the chest wall without a joint, and what comes from the neck or the armpit passes from the
+        # one to the other; what lies on the chest wall passes from rib to rib
+        'joins': [('scapula_r', r'rib_\d+_r|vertebra_(c\d|t1)')] + [(f'rib_{i}_r', f'rib_{i + 1}_r') for i in range(1, 12)],
+        'open': False,
+        'far': 0.15,
+        # the two big muscles that reach from the trunk to the arm are the armpit's front and back wall: they stretch when
+        # the arm is raised, and what runs between them stays with the humerus
+        'apart': [(ARM_BUNDLE, r'muscle\.(pectoralis_major|latissimus_dorsi)_r')],
     },
     'trunk': {
         'layers': [('thorax_nerves', 'nerves')],

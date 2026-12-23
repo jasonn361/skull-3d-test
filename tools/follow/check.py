@@ -92,7 +92,7 @@ def forks(S, A, I, w, links):
     end[[l['first'] for l in S.lines]] = end[[l['first'] + l['n'] - 1 for l in S.lines]] = True
     kind = np.array([l['part'].split('.')[0] for l in S.lines])[S.line]
     meet = (end[li] | end[lj]) & (kind[li] == kind[lj]) & (gap + S.R[li] + S.R[lj] <= np.maximum(S.R[li], S.R[lj]) + 0.5 * MM)
-    (a, b, c, t), _ = shares.starts(S, shares.beside(S, links), np.where(meet, shares.JOIN, 0.0), end)
+    (a, b, c, t), *_ = shares.starts(S, shares.beside(S, links), np.where(meet, shares.JOIN, 0.0), end)
     t = t[:, None]
     worst, at = np.zeros(len(a)), np.zeros(len(a), int)
     was = np.linalg.norm(S.X[a] - (1 - t) * S.X[b] - t * S.X[c], axis=1)

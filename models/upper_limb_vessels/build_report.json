@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_vessels/vessels_low.glb",
-   "triangles": 21942,
-   "vertices": 11233,
-   "bytes": 884124,
+   "triangles": 21946,
+   "vertices": 11235,
+   "bytes": 884272,
    "bbox": {
     "min": [
      -0.334,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/upper_limb_vessels/vessels_medium.glb",
-   "triangles": 59972,
-   "vertices": 30248,
-   "bytes": 2253584,
+   "triangles": 59976,
+   "vertices": 30250,
+   "bytes": 2253732,
    "bbox": {
     "min": [
      -0.33421,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/upper_limb_vessels/vessels_full.glb",
-   "triangles": 81728,
-   "vertices": 41126,
-   "bytes": 3036888,
+   "triangles": 81784,
+   "vertices": 41154,
+   "bytes": 3038904,
    "bbox": {
     "min": [
      -0.334271,
@@ -111,31 +111,31 @@
     "built:superior_thoracic_artery"
    ],
    "triangles": {
-    "low": 142,
-    "medium": 384,
-    "full": 384
+    "low": 144,
+    "medium": 408,
+    "full": 408
    },
    "vertices": {
-    "low": 73,
-    "medium": 194,
-    "full": 194
+    "low": 74,
+    "medium": 206,
+    "full": 206
    },
    "bbox": {
     "min": [
-     -0.099055,
-     1.390495,
-     -0.006172
+     -0.099032,
+     1.390078,
+     -0.006178
     ],
     "max": [
-     -0.069959,
-     1.402453,
-     0.019402
+     -0.069513,
+     1.402465,
+     0.019032
     ]
    },
    "center": [
-    -0.084507,
-    1.396474,
-    0.006615
+    -0.084272,
+    1.396271,
+    0.006427
    ]
   },
   {
@@ -149,12 +149,12 @@
    ],
    "triangles": {
     "low": 528,
-    "medium": 1858,
+    "medium": 1854,
     "full": 2936
    },
    "vertices": {
     "low": 274,
-    "medium": 939,
+    "medium": 937,
     "full": 1478
    },
    "bbox": {
@@ -182,30 +182,30 @@
    ],
    "triangles": {
     "low": 402,
-    "medium": 1414,
+    "medium": 1410,
     "full": 2168
    },
    "vertices": {
     "low": 205,
-    "medium": 711,
+    "medium": 709,
     "full": 1088
    },
    "bbox": {
     "min": [
-     -0.131142,
-     1.184721,
-     -0.014188
+     -0.131381,
+     1.184955,
+     -0.014148
     ],
     "max": [
      -0.114983,
-     1.375906,
-     0.066059
+     1.375902,
+     0.067209
     ]
    },
    "center": [
-    -0.123062,
-    1.280313,
-    0.025935
+    -0.123182,
+    1.280428,
+    0.026531
    ]
   },
   {
@@ -448,12 +448,12 @@
    ],
    "triangles": {
     "low": 216,
-    "medium": 762,
+    "medium": 760,
     "full": 848
    },
    "vertices": {
     "low": 110,
-    "medium": 383,
+    "medium": 382,
     "full": 426
    },
    "bbox": {
@@ -514,12 +514,12 @@
    ],
    "triangles": {
     "low": 308,
-    "medium": 1084,
+    "medium": 1082,
     "full": 1464
    },
    "vertices": {
     "low": 156,
-    "medium": 544,
+    "medium": 543,
     "full": 734
    },
    "bbox": {
@@ -686,12 +686,12 @@
    ],
    "triangles": {
     "low": 432,
-    "medium": 1522,
+    "medium": 1518,
     "full": 2280
    },
    "vertices": {
     "low": 220,
-    "medium": 765,
+    "medium": 763,
     "full": 1144
    },
    "bbox": {
@@ -719,12 +719,12 @@
    ],
    "triangles": {
     "low": 264,
-    "medium": 926,
+    "medium": 924,
     "full": 1104
    },
    "vertices": {
     "low": 134,
-    "medium": 465,
+    "medium": 464,
     "full": 554
    },
    "bbox": {
@@ -851,12 +851,12 @@
    ],
    "triangles": {
     "low": 540,
-    "medium": 1896,
+    "medium": 1894,
     "full": 4976
    },
    "vertices": {
     "low": 284,
-    "medium": 962,
+    "medium": 961,
     "full": 2502
    },
    "bbox": {
@@ -954,12 +954,12 @@
    ],
    "triangles": {
     "low": 222,
-    "medium": 780,
+    "medium": 778,
     "full": 1472
    },
    "vertices": {
     "low": 115,
-    "medium": 394,
+    "medium": 393,
     "full": 740
    },
    "bbox": {
@@ -988,12 +988,12 @@
    ],
    "triangles": {
     "low": 228,
-    "medium": 804,
+    "medium": 802,
     "full": 1120
    },
    "vertices": {
     "low": 118,
-    "medium": 406,
+    "medium": 405,
     "full": 564
    },
    "bbox": {
@@ -1021,12 +1021,12 @@
    ],
    "triangles": {
     "low": 240,
-    "medium": 844,
+    "medium": 842,
     "full": 976
    },
    "vertices": {
     "low": 122,
-    "medium": 424,
+    "medium": 423,
     "full": 490
    },
    "bbox": {
@@ -1055,12 +1055,12 @@
    ],
    "triangles": {
     "low": 172,
-    "medium": 608,
+    "medium": 606,
     "full": 640
    },
    "vertices": {
     "low": 94,
-    "medium": 312,
+    "medium": 311,
     "full": 328
    },
    "bbox": {
@@ -1121,12 +1121,12 @@
    ],
    "triangles": {
     "low": 264,
-    "medium": 928,
+    "medium": 926,
     "full": 1568
    },
    "vertices": {
     "low": 138,
-    "medium": 470,
+    "medium": 469,
     "full": 790
    },
    "bbox": {
@@ -1154,12 +1154,12 @@
    ],
    "triangles": {
     "low": 324,
-    "medium": 1136,
+    "medium": 1134,
     "full": 2912
    },
    "vertices": {
     "low": 176,
-    "medium": 582,
+    "medium": 581,
     "full": 1470
    },
    "bbox": {
@@ -1186,14 +1186,14 @@
     "Axillary vein.r"
    ],
    "triangles": {
-    "low": 796,
-    "medium": 960,
-    "full": 960
+    "low": 798,
+    "medium": 992,
+    "full": 992
    },
    "vertices": {
-    "low": 400,
-    "medium": 482,
-    "full": 482
+    "low": 401,
+    "medium": 498,
+    "full": 498
    },
    "bbox": {
     "min": [
@@ -1202,14 +1202,14 @@
      -0.01683
     ],
     "max": [
-     -0.077853,
-     1.407435,
+     -0.077516,
+     1.407046,
      0.007433
     ]
    },
    "center": [
-    -0.117361,
-    1.348183,
+    -0.117193,
+    1.347989,
     -0.004699
    ]
   },
@@ -1232,18 +1232,18 @@
     "min": [
      -0.126047,
      1.29945,
-     -0.000415
+     -0.000414
     ],
     "max": [
      -0.106179,
-     1.38866,
+     1.388659,
      0.050805
     ]
    },
    "center": [
     -0.116113,
     1.344055,
-    0.025195
+    0.025196
    ]
   },
   {
@@ -1253,30 +1253,30 @@
    ],
    "triangles": {
     "low": 346,
-    "medium": 1218,
+    "medium": 1214,
     "full": 1920
    },
    "vertices": {
     "low": 175,
-    "medium": 611,
+    "medium": 609,
     "full": 962
    },
    "bbox": {
     "min": [
-     -0.131752,
-     1.189431,
-     -0.003545
+     -0.132025,
+     1.189797,
+     -0.00355
     ],
     "max": [
-     -0.117024,
-     1.368032,
-     0.052165
+     -0.117194,
+     1.368016,
+     0.051608
     ]
    },
    "center": [
-    -0.124388,
-    1.278731,
-    0.02431
+    -0.124609,
+    1.278907,
+    0.024029
    ]
   },
   {
@@ -1385,12 +1385,12 @@
    ],
    "triangles": {
     "low": 268,
-    "medium": 944,
+    "medium": 942,
     "full": 1008
    },
    "vertices": {
     "low": 138,
-    "medium": 476,
+    "medium": 475,
     "full": 508
    },
    "bbox": {
@@ -1418,12 +1418,12 @@
    ],
    "triangles": {
     "low": 248,
-    "medium": 870,
+    "medium": 868,
     "full": 912
    },
    "vertices": {
     "low": 126,
-    "medium": 437,
+    "medium": 436,
     "full": 458
    },
    "bbox": {
@@ -1583,12 +1583,12 @@
    ],
    "triangles": {
     "low": 368,
-    "medium": 1292,
+    "medium": 1290,
     "full": 1584
    },
    "vertices": {
     "low": 186,
-    "medium": 648,
+    "medium": 647,
     "full": 794
    },
    "bbox": {
@@ -1616,12 +1616,12 @@
    ],
    "triangles": {
     "low": 326,
-    "medium": 1144,
+    "medium": 1142,
     "full": 1440
    },
    "vertices": {
     "low": 165,
-    "medium": 574,
+    "medium": 573,
     "full": 722
    },
    "bbox": {
@@ -1748,12 +1748,12 @@
    ],
    "triangles": {
     "low": 744,
-    "medium": 2612,
+    "medium": 2608,
     "full": 6832
    },
    "vertices": {
     "low": 398,
-    "medium": 1332,
+    "medium": 1330,
     "full": 3442
    },
    "bbox": {
@@ -1848,12 +1848,12 @@
    ],
    "triangles": {
     "low": 654,
-    "medium": 2296,
+    "medium": 2292,
     "full": 7728
    },
    "vertices": {
     "low": 347,
-    "medium": 1168,
+    "medium": 1166,
     "full": 3884
    },
    "bbox": {
@@ -1929,13 +1929,13 @@
      -0.021131
     ],
     "max": [
-     -0.101432,
+     -0.101431,
      1.399382,
      0.020493
     ]
    },
    "center": [
-    -0.196435,
+    -0.196434,
     1.115984,
     -0.000319
    ]
@@ -1990,7 +1990,7 @@
    },
    "bbox": {
     "min": [
-     -0.237282,
+     -0.237281,
      1.085341,
      -0.021037
     ],
