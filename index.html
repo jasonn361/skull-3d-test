@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/app.css?v=11.3.0">
 <link rel="stylesheet" href="css/notes.css?v=11.3.0">
 <link rel="stylesheet" href="css/audit.css?v=11.3.0">
+<link rel="stylesheet" href="css/themes.css?v=11.3.0">
 <!-- the import map must come before any module load, modulepreload included -->
 <script type="importmap">
 {
@@ -99,6 +100,7 @@
     "./js/still.js": "./js/still.js?v=11.3.0",
     "./js/spread.js": "./js/spread.js?v=11.3.0",
     "./js/store.js": "./js/store.js?v=11.3.0",
+    "./js/themes.js": "./js/themes.js?v=11.3.0",
     "./js/tips_view.js": "./js/tips_view.js?v=11.3.0",
     "./js/tree.js": "./js/tree.js?v=11.3.0",
     "./js/ui.js": "./js/ui.js?v=11.3.0",
@@ -173,6 +175,18 @@
   var theme = q.get('bg') || s.themeMode || (s.theme === 'light' ? 'light' : '');
   if (theme !== 'light' && theme !== 'dark') theme = W.matchMedia && W.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', theme);
+  // the background chosen (js/themes.js, css/themes.css): the cats or one of the app's scenes is on before the
+  // first paint, at its strength. A picture of the student's own comes with the module: until then the page's
+  // own background. (The names here are js/themes.js BUILT_IN.)
+  var backdrop = q.get('backdrop') || s.backdrop;
+  if (/^(cats|hills|lanterns|sea|forest)$/.test(backdrop)) {
+    document.documentElement.setAttribute('data-backdrop', backdrop);
+    var calm = s.backdropCalm && s.backdropCalm[backdrop];
+    if (calm === 'vivid' || calm === 'soft') document.documentElement.setAttribute('data-calm', calm);
+    // the parts list opens with a wide window unless it was folded away: the picture stands beside it from the
+    // first paint on (js/main.js listStays and drawerWidth, in the same numbers)
+    if (W.matchMedia && W.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1) and (min-height: 481px)').matches && s.listFolded !== true && q.get('drawer') !== '0') document.documentElement.style.setProperty('--stage-l0', (W.innerWidth > 1180 ? 364 : 324) + 'px');
+  }
   // the page shown first (data-page: home or model): home=1 or home=0 in the address; else, at the address
   // this tab was left at, the page that was in view (main.js keeps both, so a reload stays on it); else the
   // Study page on a plain start (an address that names no content) and the model on any other (a link to a
@@ -551,6 +565,29 @@
         <button type="button" data-theme="auto" data-t="mode_auto">Tự động</button>
       </div>
       <p id="mode-note" class="menu-note" data-t="mode_auto_note" hidden>Theo chế độ sáng hoặc tối của thiết bị này.</p>
+    </div>
+    <div class="menu-row" id="backdrop-row">
+      <span class="menu-label" data-t="backdrop_label">Hình nền</span>
+      <div id="backdrop-grid" role="group" data-t-aria="backdrop_label">
+        <button type="button" data-backdrop="default"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_default">Mặc định</span></button>
+        <button type="button" data-backdrop="cats"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_cats">Mèo</span></button>
+        <button type="button" data-backdrop="hills"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_hills">Đồi cỏ</span></button>
+        <button type="button" data-backdrop="lanterns"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_lanterns">Đèn lồng</span></button>
+        <button type="button" data-backdrop="sea"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_sea">Bờ biển</span></button>
+        <button type="button" data-backdrop="forest"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_forest">Rừng cây</span></button>
+        <button type="button" id="backdrop-add"><span class="backdrop-view" aria-hidden="true">+</span><span data-t="backdrop_add">Thêm ảnh</span></button>
+      </div>
+      <div id="own-row" hidden>
+        <span class="menu-label" data-t="calm_label">Độ rõ của ảnh</span>
+        <div class="seg" role="group" id="calm-seg" data-t-aria="calm_label">
+          <button type="button" data-calm="vivid" data-t="calm_vivid">Rõ</button>
+          <button type="button" data-calm="medium" data-t="calm_medium">Vừa</button>
+          <button type="button" data-calm="soft" data-t="calm_soft">Dịu</button>
+        </div>
+        <button type="button" id="own-remove" data-t="own_remove">Xóa ảnh này</button>
+      </div>
+      <p class="own-note" data-t="own_note">Ảnh của bạn chỉ lưu trên thiết bị này.</p>
+      <input type="file" id="own-file" accept="image/*" multiple hidden>
     </div>
     <div class="menu-row">
       <span class="menu-label" data-t="colouring">Tô màu</span>
