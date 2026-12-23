@@ -23,7 +23,7 @@ from glb_edit import Glb  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 PLACES = os.path.join(ROOT, 'js', 'places.js')
-WAS = {'11.2.0': '3084e995', '11.3.0': '3c91495e', '11.4.0': 'ceb56980', '11.4.1': 'ce019487', '11.5.0': '85c0b2db'}
+WAS = {'11.2.0': '3084e995', '11.3.0': '3c91495e', '11.4.0': 'ceb56980', '11.4.1': 'ce019487', '11.5.0': '85c0b2db', '11.5.1': 'cfe950bd'}
 REGIONS = ('upper_limb', 'upper_limb_muscles', 'upper_limb_ligaments', 'upper_limb_nerves', 'upper_limb_joint_cartilages')
 SAME = 0.0003  # metres: a part whose places all fit to this only moved
 PIN, AREA = 0.002, 0.7  # a landmark is the same as before when its spot moved no further than this beside its bone and the smaller area is this much of the larger
