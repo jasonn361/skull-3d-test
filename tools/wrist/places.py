@@ -23,9 +23,10 @@ from glb_edit import Glb  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 PLACES = os.path.join(ROOT, 'js', 'places.js')
-WAS = {'11.2.0': '3084e995', '11.3.0': '3c91495e', '11.4.0': 'ceb56980', '11.4.1': 'ce019487'}
+WAS = {'11.2.0': '3084e995', '11.3.0': '3c91495e', '11.4.0': 'ceb56980', '11.4.1': 'ce019487', '11.5.0': '2b02ae0d'}
 REGIONS = ('upper_limb', 'upper_limb_muscles', 'upper_limb_ligaments', 'upper_limb_nerves')
 SAME = 0.0003  # metres: a part whose places all fit to this only moved
+PIN, AREA = 0.002, 0.7  # a landmark is the same as before when its spot moved no further than this beside its bone and the smaller area is this much of the larger
 WRIST = ('scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate')
 
 
@@ -39,32 +40,35 @@ def places(path):
 
 
 def compare():
-    """what did more than move since the versions before: parts and landmarks"""
-    other = set()
+    """what did more than move since the version just before (until then every page was drawn again with the model of the day):
+    parts, and landmarks whose painted area lies elsewhere now or has another size"""
+    other, rev = set(), list(WAS.values())[-1]
     for region in REGIONS:
         folder = 'models/' + region
-        model = json.load(open(os.path.join(ROOT, folder, 'manifest.json'), encoding='utf-8'))['levels']['full']['file']
-        now, paint = places(os.path.join(ROOT, model)), json.load(open(os.path.join(ROOT, folder, 'landmark_regions.json')))['marks']
-        part_of = {x['id']: x['part'] for x in json.load(open(os.path.join(ROOT, folder, 'landmarks.json'), encoding='utf-8'))['landmarks']}
-        for rev in WAS.values():
-            with tempfile.NamedTemporaryFile(suffix='.glb') as f:
-                f.write(then(rev, model))
-                f.flush()
-                old = places(f.name)
-            for k, p in now.items():
-                q = old.get(k)
-                k = k if k.endswith('_r') else k + '_r'
-                if q is None:
-                    continue  # (not there before: no page shows it)
-                if q.shape != p.shape:
-                    other.add(k)
-                    continue
-                moves = [M.matrix(k[:-2])] if region == 'upper_limb' else [np.eye(4), M.matrix('hamate')]
-                if min(np.abs(p - (q @ m[:3, :3].T + m[:3, 3])).max() for m in moves) > SAME:
-                    other.add(k)
-            before = json.loads(then(rev, folder + '/landmark_regions.json'))['marks']
-            other |= {k for k, v in paint.items() if k in before and part_of.get(k) not in other
-                      and any(before[k].get(lv, {}).get('t') != v.get(lv, {}).get('t') for lv in ('full', 'medium'))}
+        load = lambda f, r=None: json.loads(then(r, f'{folder}/{f}')) if r else json.load(open(os.path.join(ROOT, folder, f), encoding='utf-8'))
+        model = load('manifest.json')['levels']['full']['file']
+        now, paint, pins = places(os.path.join(ROOT, model)), load('landmark_regions.json')['marks'], load('landmarks.json')['landmarks']
+        with tempfile.NamedTemporaryFile(suffix='.glb') as f:
+            f.write(then(rev, model))
+            f.flush()
+            old = places(f.name)
+        ways = lambda k: [M.matrix(k[:-2])] if region == 'upper_limb' else [np.eye(4), M.matrix('hamate')]
+        for k, p in now.items():
+            q = old.get(k)
+            k = k if k.endswith('_r') else k + '_r'
+            if q is None:
+                continue  # (not there before: no page shows it)
+            if q.shape != p.shape or min(np.abs(p - (q @ m[:3, :3].T + m[:3, 3])).max() for m in ways(k)) > SAME:
+                other.add(k)
+        before, stood = load('landmark_regions.json', rev)['marks'], {x['id']: x for x in load('landmarks.json', rev)['landmarks']}
+        for x in pins:
+            k, was = x['id'], stood.get(x['id'])
+            if was is None or x['part'] in other or k not in paint or k not in before:
+                continue
+            q, a, b = np.array(was['p'], float), before[k].get('mm2') or 0, paint[k].get('mm2') or 0
+            off = min(np.linalg.norm(np.array(x['p'], float) - (m[:3, :3] @ q + m[:3, 3])) for m in ways(x['part']))
+            if off > PIN or not min(a, b) >= AREA * max(a, b):
+                other.add(k)
     return sorted(other)
 
 

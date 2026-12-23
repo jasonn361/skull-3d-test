@@ -485,8 +485,8 @@
    "tendon_share": 0.118
   },
   "muscle.extensor_digitorum_brevis_r": {
-   "from": "source",
-   "tendon_share": 0.091
+   "from": "textbook border",
+   "tendon_share": 0.308
   },
   "muscle.extensor_digitorum_longus_r": {
    "from": "source",
