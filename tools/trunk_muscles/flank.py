@@ -122,6 +122,23 @@ def lifted(p, t, kind, wall, level, side):
     return unrolled(q, side), float(need.max())
 
 
+def crossed(p, t, side):
+    """where the deep face of a sheet has come out through its outer face: by how much, and which triangles"""
+    a = A / ROUND; h, a = np.meshgrid(Y, a, indexing='ij'); s = -1 if side == 'r' else 1; o = np.stack([0 * h, h, 0 * h + AXIS], -1).reshape(-1, 3); d = np.stack([s * np.cos(a), 0 * a, -np.sin(a)], -1).reshape(-1, 3)
+    m = trimesh.Trimesh(p, t, process=False); at_, ray, tri = m.ray.intersects_location(o, d, multiple_hits=True); r = np.linalg.norm(at_ - o[ray], axis=1); k = np.lexsort((-r, ray)); ray, r, tri = ray[k], r[k], tri[k]
+    i = np.nonzero(np.r_[True, ray[1:] != ray[:-1]] & ((m.face_normals[tri] * d[ray]).sum(1) < 0))[0]; i = i[(i + 1 < len(r))]; i = i[ray[i + 1] == ray[i]]; return r[i] - r[i + 1], tri[i]
+
+
+def apart(p, t, kind, side):
+    """the two faces of the lightest sheet are only tenths of a millimetre apart: a deep face that came out through the outer one goes back in"""
+    mine = t[(kind[t] == 'c').all(1)]
+    for _ in range(ROUNDS):
+        gap, tri = crossed(p, mine, side)
+        if not len(gap) or gap.max() < 0.01: break
+        down = np.zeros(len(p)); np.maximum.at(down, mine[tri].ravel(), np.repeat(gap + 0.1, 3)); q = rolled(p, side); q[:, 2] -= down; p = unrolled(q, side)
+    return p
+
+
 def beside(p, t, kind, wall, bed, side):
     """the rib part's slips between the external oblique's: their ends go back along their ribs, the rest follows"""
     I = np.nonzero(kind == 'r')[0]; n = len(I); back = np.full(len(p), -1); back[I] = np.arange(n); f = back[t[(kind[t] == 'r').all(1)]]; q = rolled(p, side)[I]; go = np.zeros((n, 3)); fixed = q[:, 0] > HOLD
@@ -163,7 +180,7 @@ def made(close={}):
     for level in LEVELS:
         old = git_glb(level); muscles = stored(f'{WALL}/muscles_{level}.glb')
         for side in 'rl':
-            d = old[PART + side]; p0, t = shape(d); kind = bodies(p0, t); wall = faces(*shape(muscles[OVER + side]), side); p, left = lifted(p0, t, kind, wall, level, side)
+            d = old[PART + side]; p0, t = shape(d); kind = bodies(p0, t); wall = faces(*shape(muscles[OVER + side]), side); p, left = lifted(p0, t, kind, wall, level, side); p = apart(p, t, kind, side)
             if level == 'full':
                 border = p.copy(); p = beside(p, t, kind, wall, ground(side, level), side); close[side] = border, p, t[(kind[t] == 'r').all(1)]
             else:
