@@ -29,6 +29,7 @@ const RIBS = 'the costal cartilages 9 and 10 that bend with ribs 7 to 9 do not t
 export const KNOWN = {
   'muscle.tensor_fasciae_latae_r': 'its lower end does not go with the iliotibial tract when the thigh turns',
   'muscle.transversus_abdominis_r': RIBS, 'muscle.transversus_abdominis_l': RIBS, 'muscle.internal_oblique_r': RIBS, 'muscle.internal_oblique_l': RIBS,
+  'muscle.diaphragm': 'the 7th costal cartilage that bends with ribs 5 and 6 does not take it along',      // (in 11.4.1 too; its end was painted off the bones there and not looked at)
   'muscle.buccinator_r': 'its end on the jaw comes 7 mm off as the mouth opens', 'muscle.buccinator_l': 'its end on the jaw comes 7 mm off as the mouth opens',
 };
 export const jointButtons = async ( opt = {} ) => {
@@ -62,12 +63,15 @@ export const jointButtons = async ( opt = {} ) => {
   };
   // what the view's own files say of its muscles (read here, not from the app: whether the joints know it is what this is about),
   // and where their origins and insertions are painted
-  const says = { sheets: {}, ends: {}, beside: {}, fastened: {} }, painted = {};
+  const says = { sheets: {}, ends: {}, beside: {}, fastened: {} }, painted = {}, named = {};
   const { decodeRuns } = await import( new URL( 'js/regions.js', document.baseURI ).href );
   for ( const u of [].concat( app.section?.motionsUrl || [] ) ) {
     const f = await json( u ), m = await json( u.replace( /^content\//, 'models/' ).replace( 'motions.json', 'landmark_regions.json' ) );
     for ( const k in says ) Object.assign( says[ k ], f[ k ] );
     Object.assign( painted, m.marks );
+    // (the bones that each end's own facts name: "muscle.subclavius.insertion" -> clavicle)
+    for ( const x of ( await json( u.replace( 'motions.json', 'facts.json' ) ).catch( () => null ) )?.facts || [] )
+      if ( x.relation === 'origin' || x.relation === 'insertion' ) for ( const of of [].concat( x.about ) ) for ( const q of x.bones || [] ) ( named[ `${ of }.${ x.relation }` ] ||= new Set() ).add( q.split( '.' )[ 0 ] );
   }
   // does this bone hold the muscle at this place? Not one that the muscle only lies beside (the ribs under a hanging arm), that a
   // tendon is kept clear of, or that the muscle's facts do not name (the head of the humerus under the biceps' long tendon); and
@@ -81,10 +85,16 @@ export const jointButtons = async ( opt = {} ) => {
     for ( let j = 0; j < e.at.length; j += 3 ) if ( Math.hypot( e.at[ j ] - p.x, e.at[ j + 1 ] - p.y, e.at[ j + 2 ] - p.z ) < 0.008 ) return true;
     return false;
   };
+  // is this a bone of the muscle's other end? (between the collarbone and the first rib the subclavius lies on both; its insertion goes
+  // with the collarbone alone)
+  const others = ( id, end, b ) => {
+    const base = id.replace( /_[rl]$/, '' ), bone = one( b ).replace( /_[rl]$/, '' ), mine = named[ `${ base }.${ end }` ];
+    return !! mine && ! mine.has( bone ) && !! named[ `${ base }.${ end === 'origin' ? 'insertion' : 'origin' }` ]?.has( bone );
+  };
   const parts = soft.map( ( [ id, q ] ) => {
     const a = points( q ).slice(), n = a.length / 3, spot = ( i ) => ( { i, x: a[ 3 * i ], y: a[ 3 * i + 1 ], z: a[ 3 * i + 2 ] } ), held = [], free = [], own = new Map();
     const muscle = layer( q ) === 'muscle', self = bones.findIndex( ( [ k ] ) => k === id ), sheet = says.sheets[ id ]?.ends;
-    const hold = ( p, end ) => { const on = [ ...round( p, 0.0025 ) ].filter( ( [ b ] ) => holds( id, b, p ) ); if ( on.length ) held.push( { ...p, end: end + one( on[ 0 ][ 0 ] ), on: on.map( ( [ b, [ , k ] ] ) => [ b, k ] ) } ); return on.length; };
+    const hold = ( p, end ) => { const on = [ ...round( p, 0.0025 ) ].filter( ( [ b ] ) => holds( id, b, p ) && ! others( id, end, b ) ); if ( on.length ) held.push( { ...p, end: end + one( on[ 0 ][ 0 ] ), on: on.map( ( [ b, [ , k ] ] ) => [ b, k ] ) } ); return on.length; };
     if ( ! muscle ) {
       // a cartilage goes with the bones it lies on (the nose's and the ear's with the skull, a rib's with the rib and the sternum);
       // the larynx lies on none, it hangs in front of the spine

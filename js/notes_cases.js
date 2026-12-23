@@ -814,7 +814,7 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
           vb.click();
           await until( () => pg.viewEdit && pg.viewEdit.session );
           await frames( 2 );
-          const ed = pg.viewEdit, cv = document.querySelector( '.np-view-edit canvas' ), fr = document.querySelector( '.np-view-edit' );
+          const ed = pg.viewEdit, cv = document.querySelector( '.np-view-edit .np-view-canvas' ), fr = document.querySelector( '.np-view-edit' );
           const box0 = { x: q.x, y: q.y, w: q.w, hlc: q.hlc, id: q.pic.id };
           test( 'a tap opens the 3D view in the picture\'s frame, set as the picture was drawn, with "' + t( 'np_view_cancel' ) + '" and "' + t( 'np_view_done' ) + '" (44 px)',
             !! ed && !! cv && cv.width > 0 && v.frameCount > f0 && ed.session.frames > 0 && !! fr && Math.abs( parseFloat( fr.style.left ) - q.x ) < 0.5 && Math.abs( parseFloat( fr.style.width ) - q.w ) < 0.5
@@ -1037,10 +1037,11 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
             if ( go ) go.click();
             await until( () => lp2.lmView || ! openPage(), 8000 );
             await frames( 4 );
-            const lv = $( 'np-lm-view' ), cv = lv && lv.querySelector( 'canvas' );
+            const lv = $( 'np-lm-view' ), cv = lv && lv.querySelector( '.np-lm-canvas' );
+            const behind = () => $( 'view' ).hidden || !! lv && lv.contains( $( 'view' ) ); // (its canvas draws in the small view meanwhile: js/pic_view.js lend)
             test( 'choosing it opens a small 3D view on the page itself: the page stays open, the main 3D view stays hidden, nothing is chosen on the model',
-              !! lv && !! cv && cv.width > 0 && openPage() === page0 && ! lp2.closed && $( 'view' ).hidden && v.selected === sel0 && app.landmarks.active === act0 && lp2.lmView.session.frames > 0,
-              { lv: !! lv, open: openPage() === page0, hidden: $( 'view' ).hidden, sel: v.selected, sel0, act: app.landmarks.active, frames: lp2.lmView && lp2.lmView.session.frames } );
+              !! lv && !! cv && cv.width > 0 && openPage() === page0 && ! lp2.closed && behind() && v.selected === sel0 && app.landmarks.active === act0 && lp2.lmView.session.frames > 0,
+              { lv: !! lv, open: openPage() === page0, hidden: behind(), sel: v.selected, sel0, act: app.landmarks.active, frames: lp2.lmView && lp2.lmView.session.frames } );
             // (it grows out of the number as it opens: measured once it stands still)
             if ( lv ) await Promise.race( [ Promise.all( lv.getAnimations( { subtree: true } ).map( ( x ) => x.finished.catch( () => {} ) ) ), wait( 1000 ) ] );
             const lr2 = lv && lv.getBoundingClientRect();
@@ -1796,10 +1797,31 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
       try { localStorage.setItem( 'skull.notes.view3d', 'mini' ); } catch ( e ) { /* no storage */ }
       if ( openPage() ) await openPage().close();
       await show( partA );
-      const mp = await feature.openPageOf( feature.box.part, { bg: 'plain' } );
+      let mp = await feature.openPageOf( feature.box.part, { bg: 'plain' } );
       await until( () => !! ( mp && mp.mini && mp.mini.session.frames > 0 ), 5000 );
       const mini = $( 'np-mini' ), mr = mini && mini.getBoundingClientRect();
       test( 'a note page shows its part\'s live model in the corner, inside the window, with its mode switch, grip and hide button', !! mini && mr.right <= innerWidth && mr.bottom <= innerHeight && !! mini.querySelector( '.np-modes' ) && !! $( 'np-mini-grip' ) && !! $( 'np-mini-hide' ) && viewer.suspended === true );
+      // the book's next page takes the corner model over as it stands (note_page.js adoptMini)
+      {
+        const KEY = 'skull.notes.miniSize';
+        let sizeWas = null;
+        try { sizeWas = localStorage.getItem( KEY ); } catch ( e ) { /* no storage */ }
+        mp.makePage( 'plain' );
+        await until( () => !! openPage() && openPage() !== mp && !! openPage().mini && !! $( 'np-mini-grip' ), 8000 );
+        await frames( 3 );
+        const np = openPage(), box = $( 'np-mini' ), own = box && box.querySelector( '.np-mini-canvas' ), grip = $( 'np-mini-grip' ), g = grip && grip.getBoundingClientRect();
+        const wide = ( e ) => ( e ? Math.round( e.getBoundingClientRect().width ) : 0 ), w0 = wide( own ), got = {};
+        const pe = ( type, d ) => grip.dispatchEvent( new PointerEvent( type, { pointerId: 12, pointerType: 'touch', isPrimary: true, clientX: g.left + 8 - d, clientY: g.top + 8 - d, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true } ) );
+        if ( grip ) {
+          pe( 'pointerdown', 0 ); pe( 'pointermove', 40 );
+          Object.assign( got, { box: wide( box ), own: wide( own ), model: wide( viewer.canvas ), want: Math.min( np.miniMost(), w0 + 40 ) } );
+          pe( 'pointermove', 0 ); pe( 'pointerup', 0 );
+        }
+        await until( () => !! ( np && np.mini && np.mini.session.frames > 0 ), 5000 );
+        test( 'the corner model goes on to the next page as it stands, and its grip sizes the window and the model in it', box === mini && got.want > 0 && [ got.box, got.own, got.model ].every( ( w ) => Math.abs( w - got.want ) <= 2 ), { same: box === mini, w0, ...got } );
+        try { if ( sizeWas === null ) localStorage.removeItem( KEY ); else localStorage.setItem( KEY, sizeWas ); } catch ( e ) { /* no storage */ }
+        mp = np;
+      }
       const shot = takeStill( app );
       test( 'a still taken while it runs takes the 3D view back first (the corner model goes, comes back later)', !! shot && ! mp.mini && viewer.suspended === false );
       await mp.close();

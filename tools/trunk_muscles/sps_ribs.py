@@ -90,19 +90,23 @@ def at(G, a, b):
     return ndi.map_coordinates(G, [(np.asarray(b, float) - GB[0]) / STEP, (np.asarray(a, float) - GA[0]) / STEP], order=1, mode='nearest')
 
 
-def source(level):
-    """both sides of the muscle as the atlas build left them"""
+def atlas(level):
+    """the back muscles as the atlas build left them"""
     raw = subprocess.run(['git', '-C', ROOT, 'show', f'{SOURCE}:{DIR}/muscles_{level}.glb'], check=True, capture_output=True).stdout
     with tempfile.NamedTemporaryFile(suffix='.glb') as f:
-        f.write(raw); f.flush(); P = IX.parts_of(*IX.read_glb(f.name))
-    return {s: P[PART + s] for s in 'rl'}
+        f.write(raw); f.flush(); return IX.parts_of(*IX.read_glb(f.name))
 
 
-def solid(parts):
-    """some parts of the models as one mesh (mm), and which part each face belongs to"""
+def source(level):
+    """both sides of the muscle"""
+    P = atlas(level); return {s: P[PART + s] for s in 'rl'}
+
+
+def solid(parts, was=False):
+    """some parts of the models as one mesh (mm), and which part each face belongs to; was: the back muscles as the atlas has them"""
     vs, fs, owner, names, off = [], [], [], [], 0
     for path, ids in parts.items():
-        P = IX.parts_of(*IX.read_glb(os.path.join(ROOT, path)))
+        P = atlas('full') if was and path.startswith(DIR) else IX.parts_of(*IX.read_glb(os.path.join(ROOT, path)))
         for pid in ids:
             v = np.asarray(P[pid]['POSITION'], float) * 1000; f = np.asarray(P[pid]['indices']).reshape(-1, 3)
             vs.append(v); fs.append(f + off); owner += [len(names)] * len(f); names.append(pid); off += len(v)
@@ -119,8 +123,9 @@ def floor():
 
 
 def room(T):
-    """mm between the surface radius = T and what lies over the sheet, per cell (a large number where nothing does)"""
-    mesh, _, _ = solid(ROOF); aa, bb = np.meshgrid(GA, GB); th = aa.ravel() / R0
+    """mm between the surface radius = T and what lies over the sheet, per cell (a large number where nothing does). The rhomboids as
+    the atlas has them: spines.py moves them later, and lays them on this sheet"""
+    mesh, _, _ = solid(ROOF, True); aa, bb = np.meshgrid(GA, GB); th = aa.ravel() / R0
     org = uncyl(np.stack([aa.ravel(), bb.ravel(), T.ravel() - 0.5], 1)); loc, ray, _ = mesh.ray.intersects_location(org, np.stack([-np.sin(th), np.zeros_like(th), -np.cos(th)], 1), multiple_hits=False)
     out = np.full(len(th), 99.0); out[ray] = np.linalg.norm(loc - org[ray], axis=1) - 0.5; return out.reshape(aa.shape)
 

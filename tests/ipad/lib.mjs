@@ -239,7 +239,8 @@ export async function faintLines( page ) {
     const out = [], paper = document.getElementById( 'np-wrap' );
     document.querySelectorAll( '.np-label-answer' ).forEach( ( a, i ) => {
       const r = a.getBoundingClientRect(), k = r.width / parseFloat( a.style.width ), x = Math.round( r.left + r.width * 0.9 ), y = r.top - 2.5 * k;
-      if ( y < 10 || y > innerHeight - 10 || x > innerWidth - 2 || ! paper.contains( document.elementFromPoint( x, y ) ) ) return;
+      if ( y < 10 || y > innerHeight - 10 || x > innerWidth - 2 ) return;
+      const at = document.elementFromPoint( x, y ); if ( ! paper.contains( at ) || at.closest( '#np-pill' ) ) return;         // (the pill with the answers button lies on the paper)
       const bare = light( x, Math.round( y - 9 * k ) );
       let d = 0;
       for ( let yy = Math.floor( y - 3 * k ); yy <= Math.ceil( y + 2 * k ); yy ++ ) d = Math.max( d, bare - light( x, yy ) );

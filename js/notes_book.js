@@ -8,9 +8,9 @@
 // pages next to the open one are drawn (memory: an old iPad); the rest are read when they come next.
 // Another region is a stop ("Vùng tiếp: ..."): the switch reloads the app, so it waits for one more
 // pull past it, or a tap. The order is notesOrder() of js/notes_ui.js (region, part, page).
-import { paintSheet } from './ink.js';
+import { sheetPainting } from './ink.js';
 import { fill, nameCap, nameOf, t } from './i18n.js';
-import { lookOf, openPage, toInk, paintBoxes, picHoles, keptPics, readBlob, goLabel, GO_ROOM, GO_PULL, el, button, icon, BLANK_SHEET } from './note_page.js';
+import { lookOf, openPage, toInk, paintBoxes, picHoles, keptPics, readBlob, goLabel, GO_ROOM, GO_PULL, THUMB_LONG, el, button, icon, BLANK_SHEET } from './note_page.js';
 
 const $ = ( id ) => document.getElementById( id );
 // the joins between two pages (css px): pages of one part, a new part
@@ -102,6 +102,8 @@ export class Book {
     this.inView = null; // the page mostly in view when it is not the open one: 'prev' | 'next' | null
     this.ask = 0;
     this.pullF = { prev: 0, next: 0 };
+    this.own = null; // the open page as a picture: { canvas, ver, k } (makeOwn)
+    this.thumb = null; // its thumbnail: { ver, jpeg }
     this.carry = pg.o.carry || null; // the page she came from, as a picture: { dir, page, canvas, sheet, s, join }
     // it shows at once where it was, and the sheet has room for it (the order is read after)
     const c = this.carry;
@@ -260,8 +262,10 @@ export class Book {
     canvas.width = Math.max( 1, Math.round( css.w * ratio ) ); canvas.height = Math.max( 1, Math.round( css.h * ratio ) );
     const ctx = canvas.getContext( '2d' );
     if ( ctx ) {
-      paintSheet( ctx, { sheet, strokes: ( r.strokes || [] ).map( toInk ).filter( ( x ) => x.points.length ), marks: marksOf( r.marks ), kind, paper: look.paper, img,
-        holes: picHoles( boxes ), k: s * ratio, decor: boxes.length ? ( c ) => paintBoxes( c, boxes, kind !== 'blank', pics ) : null } );
+      // (a few milliseconds a frame, after the open page's own ink)
+      const whole = await pg.ink.aside( sheetPainting( ctx, { sheet, strokes: r.strokes, toInk, marks: marksOf( r.marks ), kind, paper: look.paper, img,
+        holes: picHoles( boxes ), k: s * ratio, decor: boxes.length ? ( c ) => paintBoxes( c, boxes, kind !== 'blank', pics ) : null } ) );
+      if ( ! whole || ! live() ) { free( canvas ); if ( img && img.close ) img.close(); return; }
     }
     if ( img && img.close ) img.close();
     const px = [ canvas.width, canvas.height ];
@@ -419,6 +423,45 @@ export class Book {
     if ( n && n.ready && ( v.oy + H + n.join < ah / 2 || ( ! gliding && this.inView === 'next' ) ) ) this.turn( 'next', gliding );
     else if ( p && p.ready && ( v.oy - p.join > ah / 2 || ( ! gliding && this.inView === 'prev' ) ) ) this.turn( 'prev', gliding );
   }
+  // This page as a picture, and its thumbnail, made while it rests (the ink's onQuiet), a few milliseconds a
+  // frame: a turn to the page beside it, and closing it, then draw nothing. Changed since: made again
+  // at the next rest, or on the spot.
+  ownSize( s ) {
+    const { w, h } = this.pg.page.sheet, cw = w * s, ch = h * s;
+    let ratio = Math.min( window.devicePixelRatio || 1, 2 );
+    if ( cw * ch * ratio * ratio > MAX_PIX ) ratio = Math.sqrt( MAX_PIX / ( cw * ch ) );
+    return { cw, ch, k: s * ratio, w: Math.max( 1, Math.round( cw * ratio ) ), h: Math.max( 1, Math.round( ch * ratio ) ) };
+  }
+  async makeOwn() {
+    const pg = this.pg, ink = pg.ink;
+    if ( pg.closed || pg.edit || this.making ) return;
+    this.making = true;
+    try {
+      const v = ink.getView(), z = this.ownSize( v.scale ), ver = ink.ver;
+      if ( this.on && ( this.leaf.prev || this.leaf.next ) && ! ( this.own && this.own.ver === ver && this.own.k === z.k ) ) {
+        const canvas = this.own ? this.own.canvas : document.createElement( 'canvas' );
+        this.own = null;
+        if ( canvas.width !== z.w || canvas.height !== z.h ) { canvas.width = z.w; canvas.height = z.h; }
+        const job = ink.painting( canvas.getContext( '2d' ), z.k );
+        if ( await ink.aside( job ) && job.ok && ! pg.closed ) this.own = { canvas, ver, k: z.k };
+        else { free( canvas ); return; }
+      }
+      // (a label page's answers never show on its thumbnail: with them shown it is made at the close)
+      if ( pg.stored && ( pg.changed || pg.o.needThumb ) && ! pg.answers && ! ( this.thumb && this.thumb.ver === ver ) ) {
+        const { w, h } = pg.page.sheet, k = Math.min( 1, THUMB_LONG / Math.max( w, h ) ), c = document.createElement( 'canvas' );
+        c.width = Math.max( 1, Math.round( w * k ) ); c.height = Math.max( 1, Math.round( h * k ) );
+        const job = ink.painting( c.getContext( '2d' ), k, true );
+        if ( await ink.aside( job ) && job.ok && ! pg.closed ) {
+          const blob = await new Promise( ( r ) => c.toBlob( r, 'image/jpeg', 0.8 ) );
+          if ( blob && blob.type === 'image/jpeg' ) this.thumb = { ver, jpeg: new Uint8Array( await blob.arrayBuffer() ) };
+        }
+        free( c );
+      }
+    } catch ( e ) { /* made on the spot when they are needed */ } finally { this.making = false; }
+  }
+  // the picture the page was seen as beside the last one is not needed any more (the ink's onUncover)
+  letGo( pic ) { free( pic ); }
+  thumbNow() { return this.thumb && this.thumb.ver === this.pg.ink.ver ? this.thumb.jpeg : null; }
   // the page drawn next to the open one becomes the open one, at the same place on the screen; the
   // page she leaves stays where it is, as a picture (it is the page next to the new one)
   async turn( dir, gliding = false ) {
@@ -427,19 +470,21 @@ export class Book {
     pg.going = true;
     const v = pg.ink.getView(), sheet = pg.page.sheet, H = sheet.h * v.scale, aw = pg.area.clientWidth;
     const top = dir === 'next' ? v.oy + H + L.join : v.oy - L.join - L.h;
-    const startView = { scale: L.s, ox: ( aw - L.w ) / 2, oy: top, glide: gliding ? pg.ink.holdGlide() : null };
+    const startView = { scale: L.s, ox: ( aw - L.w ) / 2, oy: top, glide: gliding ? pg.ink.holdGlide() : null, seen: { el: L.canvas, w: L.w } };
     // the page she leaves, drawn as it is now, at its place (it shows while the next one opens)
     let canvas = null;
     try {
-      let ratio = Math.min( window.devicePixelRatio || 1, 2 );
-      const cw = sheet.w * v.scale, ch = H;
-      if ( cw * ch * ratio * ratio > MAX_PIX ) ratio = Math.sqrt( MAX_PIX / ( cw * ch ) );
-      canvas = document.createElement( 'canvas' );
-      canvas.width = Math.max( 1, Math.round( cw * ratio ) ); canvas.height = Math.max( 1, Math.round( ch * ratio ) );
+      const z = this.ownSize( v.scale );
       pg.ink.flush();
-      pg.ink.paintInto( canvas.getContext( '2d' ), v.scale * ratio );
+      if ( this.own && this.own.ver === pg.ink.ver && this.own.k === z.k ) canvas = this.own.canvas;
+      else {
+        canvas = this.own ? this.own.canvas : document.createElement( 'canvas' );
+        canvas.width = z.w; canvas.height = z.h;
+        pg.ink.paintInto( canvas.getContext( '2d' ), z.k );
+      }
+      this.own = null;
       canvas.className = 'nb-sheet nb-freeze';
-      canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
+      canvas.style.width = z.cw + 'px'; canvas.style.height = z.ch + 'px';
       canvas.style.transform = 'translate(' + Math.round( v.ox ) + 'px,' + Math.round( v.oy ) + 'px)';
       pg.area.append( canvas );
     } catch ( e ) { canvas = null; }
@@ -507,6 +552,7 @@ export class Book {
   }
   release() {
     this.ask ++;
+    if ( this.own ) { free( this.own.canvas ); this.own = null; }
     for ( const dir of [ 'prev', 'next' ] ) { if ( ! this.pg.handoff ) this.dropLeaf( dir ); }
     if ( this.carry ) { this.carry.canvas.remove(); free( this.carry.canvas ); this.carry = null; }
   }

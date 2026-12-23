@@ -39,6 +39,7 @@ SPACES = ['kh-intercostal-muscles', 'tma-thoracic-cage-muscles']   # eleven inte
 MEDIAL, LATERAL = ('đầu trong', 'medial head'), ('đầu ngoài', 'lateral head')
 OBLIQUE, TRANSVERSE = ('đầu chéo', 'oblique head'), ('đầu ngang', 'transverse head')
 SUPERFICIAL, DEEP = ('đầu nông', 'superficial head'), ('đầu sâu', 'deep head')
+RIBS_PART = ('phần ức sườn', 'sternocostal head')
 BETWEEN = 'lig.interosseous_membrane_forearm'   # the membrane between the radius and the ulna
 HINDARM = [VTT, 'tma-posterior-forearm']
 RING, GALEA = 'muscle.common_tendinous_ring', 'muscle.epicranial_aponeurosis'
@@ -167,7 +168,11 @@ ENDS = {
         'insertion': [at('hyoid_bone.body', detail=('gân trung gian', 'intermediate tendon')), at('hyoid_bone.greater_horn', detail=('gân trung gian', 'intermediate tendon'))],
     },
     # ---- the arm
-    'pectoralis_major': {'origin': ['clavicle', 'manubrium', 'sternum_body', run('costal_cartilage', 1, 6)]},
+    'pectoralis_major': {   # (VTT p. 83: three parts; the sheath of rectus abdominis, not drawn, is the oblique's aponeurosis in front of the ribs)
+        'origin': ['clavicle', *(at(end, detail=RIBS_PART) for end in ('manubrium', 'sternum_body')), run('costal_cartilage', 1, 6, detail=RIBS_PART),
+                   *(at(end, detail=RIBS_PART) for end in ('rib_5', 'rib_6')),
+                   at('muscle.external_oblique', detail=('phần bụng', 'abdominal part'), fact='f.upper_limb_muscles.pectoralis_major.origin.2')],
+    },
     'pectoralis_minor': {'origin': [run('rib', 3, 5)]},
     'serratus_anterior': {'origin': [run('rib', 1, 8, but={'rib_2': 'rib_2.serratus_anterior_tuberosity'})]},
     'brachialis': {'insertion': ['ulna.tuberosity', at('ulna.coronoid_process', by=[VTT, 'wp-brachialis-muscle'])]},
@@ -181,7 +186,7 @@ ENDS = {
                    at('ulna.coronoid_process', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu cánh tay – trụ', 'humeroulnar head')),
                    at('radius.anterior_border', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu quay', 'radial head'))],
     },
-    'flexor_digitorum_profundus': {'origin': ['ulna.medial_surface', at(BETWEEN, by=[VTT, 'wp-flexor-digitorum-profundus'])]},
+    'flexor_digitorum_profundus': {'origin': ['ulna.medial_surface', 'ulna.anterior_surface', at(BETWEEN, by=[VTT, 'wp-flexor-digitorum-profundus'])]},
     'flexor_pollicis_longus': {'origin': ['radius.anterior_surface', at(BETWEEN, by=['tma-anterior-forearm', 'wp-list-skeletal-muscles'])]},
     'extensor_digiti_minimi': {'insertion': [at('proximal_phalanx_hand_5', by=[VTT, 'wp-list-skeletal-muscles'])]},
     'supinator': {
@@ -238,16 +243,16 @@ ENDS = {
     'short_head_of_biceps_femoris': {'insertion': [at('fibula.head', depth='extra'), at('tibia.lateral_condyle', by=[VTT, 'wp-biceps-femoris'], depth='extra')]},
     # ---- the leg
     'tibialis_anterior': {'origin': ['tibia.lateral_surface', at('tibia.lateral_condyle', by=[VTT, 'openstax-ap2e-lower-limb-muscles']), 'lig.interosseous_membrane_leg']},
-    'extensor_digitorum_longus': {'origin': ['tibia.lateral_condyle', 'fibula.body', at('lig.interosseous_membrane_leg', by=[VTT, 'openstax-ap2e-lower-limb-muscles', 'wp-extensor-digitorum-longus'])]},
-    'fibularis_tertius': {'origin': ['fibula.body', at('lig.interosseous_membrane_leg', by=[VTT, 'wp-fibularis-tertius'])]},
-    'extensor_hallucis_longus': {'origin': ['fibula.body', 'lig.interosseous_membrane_leg']},
+    'extensor_digitorum_longus': {'origin': ['tibia.lateral_condyle', 'fibula.medial_surface', at('lig.interosseous_membrane_leg', by=[VTT, 'openstax-ap2e-lower-limb-muscles', 'wp-extensor-digitorum-longus'])]},
+    'fibularis_tertius': {'origin': ['fibula.medial_surface', at('lig.interosseous_membrane_leg', by=[VTT, 'wp-fibularis-tertius'])]},
+    'extensor_hallucis_longus': {'origin': ['fibula.medial_surface', 'lig.interosseous_membrane_leg']},
     'tibialis_posterior': {
-        'origin': ['tibia.posterior_surface', 'fibula.body', 'lig.interosseous_membrane_leg'],
+        'origin': ['tibia.posterior_surface', 'fibula.posterior_surface', 'lig.interosseous_membrane_leg'],
         'insertion': ['calcaneus.sustentaculum_tali', 'navicular.tuberosity', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform',
                       *[at(f'metatarsal_{n}.base', by=[VTT, 'wp-tibialis-posterior']) for n in (2, 3, 4)]],
     },
     'flexor_digitorum_longus': {'origin': ['tibia.posterior_surface']},
-    'flexor_hallucis_longus': {'origin': ['fibula.body', 'lig.interosseous_membrane_leg']},
+    'flexor_hallucis_longus': {'origin': ['fibula.posterior_surface', 'lig.interosseous_membrane_leg']},
     'gastrocnemius': {'origin': [at('femur.medial_condyle', detail=MEDIAL), at('femur.lateral_condyle', detail=LATERAL)]},
     'calcaneal_tendon': {'origin': ['muscle.gastrocnemius', 'muscle.soleus'], 'insertion': ['calcaneus.tuberosity']},
     'plantaris': {'origin': ['femur.lateral_supracondylar_line']},

@@ -81,12 +81,12 @@
    "tendon_share": 0.0
   },
   "muscle.semispinalis_l": {
-   "from": "source",
-   "tendon_share": 0.0
+   "from": "textbook border",
+   "tendon_share": 0.056
   },
   "muscle.semispinalis_r": {
-   "from": "source",
-   "tendon_share": 0.0
+   "from": "textbook border",
+   "tendon_share": 0.056
   },
   "muscle.serratus_posterior_inferior_l": {
    "from": "source",
