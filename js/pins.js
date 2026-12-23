@@ -261,7 +261,8 @@ export class LandmarkPins {
     // A section that frames a part by its bounding sphere (the lower limb) frames the landmark's
     // bone the same way, so the margin and the rail arrows stay as for a plain selection.
     const sphere = viewer.section.focusFit === 'sphere' && viewer.stressCount === 1 ? viewer.fitSphere( pin.record.part ) : null;
-    if ( sphere ) return { theta, phi, radius: sphere.radius, target: sphere.target };
+    // (it stands where the spread puts the bone; this is where the bone is drawn now, as everything measured here)
+    if ( sphere ) return { theta, phi, radius: sphere.radius, target: sphere.target.sub( viewer._fromDrawn( pin.record.part, viewer._apOff( pin.record.part ) ) ) };
     const fill = viewer.section.smallPartRule( part.def ) ? viewer.section.focusFillSmall : viewer.section.focusFill;
     const fit = viewer.fitOutline( theta, phi, fill, points );
     if ( ! fit ) return null;

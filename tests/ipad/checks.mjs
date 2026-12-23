@@ -3213,6 +3213,21 @@ export const CHECKS = [
           t.ok( during.hidden === 0 && ( sec !== ALL ? during.through === 0 : during.through > 100 || ! /thoracic|lumbar/.test( card ) ) && [ again, after ].every( ( x ) => x.hidden + x.through === 0 ),
             name( card ) + ': nothing is hidden, and what was see-through comes back', JSON.stringify( [ during, again, after ] ) );
         }
+        // The bone of a landmark stood apart for the part picked before and slides back to its place once the camera is on its
+        // way: the view is the same as without that pick (it stopped up to 6 cm beside the landmark)
+        const moved = { thorax: [ 'rib_7_r', 'rib_8_r.tubercle' ], lower_limb: [ 'femur_r', 'tibia.tibial_tuberosity' ] }[ sec ];
+        if ( moved ) {
+          const from = async ( part ) => {
+            await page.evaluate( () => { const v = window.skullApp.viewer; v.select( null ); v.setApart( false, 0 ); v.showAll(); v.reset( 0 ); } );
+            if ( part ) await page.evaluate( ( id ) => window.skullApp.pickFromList( id ), part );
+            await page.evaluate( markRest );
+            const off = await page.evaluate( ( id ) => { const lm = window.skullApp.landmarks; return Math.hypot( ...window.skullApp.viewer.parts.get( lm.byId.get( id ).part ).mesh.matrix.elements.slice( 12, 15 ) ) * 1000; }, moved[ 1 ] );
+            await open( moved[ 1 ] ); await page.evaluate( markRest );
+            return { off, at: await page.evaluate( () => window.skullApp.viewer.camera.position.toArray() ) };
+          };
+          const a = await from( null ), b = await from( moved[ 0 ] ), far = Math.hypot( ...a.at.map( ( x, i ) => x - b.at[ i ] ) ) * 1000;
+          t.ok( a.off === 0 && b.off > 5 && far < 1, name( moved[ 1 ] ) + ': opened after ' + moved[ 0 ] + ' was picked, the camera stands where it does without that', JSON.stringify( { bone: + b.off.toFixed( 1 ), camera: + far.toFixed( 1 ) } ) + ' mm' );
+        }
         if ( sec === 'thorax' ) {
           // the last one's button is pressed: another landmark's own is not, so its first tap brings the camera
           await open( cards[ 0 ] ); await page.evaluate( markRest );

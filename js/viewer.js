@@ -476,8 +476,9 @@ export class Viewer {
     // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
     // button while keeping), until the user moves the camera; see fitId and reframe()
     this.framed = false;
-    // the camera sits on a place of a part (js/feat_landmarks.js look): { part, again( ms ) }, until any other flight or
-    // the user moves it. Meanwhile keepInView leaves it there, and again() keeps the place in the free area when that changes.
+    // the camera sits on a place of a part (js/feat_landmarks.js look): { part, again( ms ), follow( ms, bars ) }, until
+    // any other flight or the user moves it. again() keeps the place in the free area when that changes; follow() goes with
+    // the part when the spread moves it (keepInView does nothing else meanwhile).
     this.placed = null;
     // "Only this" was used: the parts shown are the ones the user keeps; picks from the list add to them
     this.keeping = false;
@@ -1946,6 +1947,21 @@ export class Viewer {
   // the target offset of a part while spread (null: none)
   _apOff( id ) { const o = this._ap.on ? this._ap.to.get( id ) || null : null; return o && this._spreadK( id ) !== 1 ? o.clone().multiplyScalar( this._spreadK( id ) ) : o; }
 
+  // How far a part has still to go from where it is drawn, to where it stands once the spread has gone on around it (it is
+  // selected: _apartNext takes the last selection's own spread back first, unless she moved something by hand) or is put
+  // back; world space. What only the plan can tell (a tooth comes out of its socket) is in it when the plan is there.
+  wayLeft( id ) {
+    const a = this._ap, aimed = a.id === id && ! this._planJob, to = ! a.on ? null : aimed || a.hand || a.baseId === id ? a.to.get( id ) : a.base?.to.get( id );
+    return this._fromDrawn( id, to );
+  }
+  // from where a part is drawn to where the offset to (model space; null: home) puts it, world space
+  _fromDrawn( id, to ) {
+    const a = this._ap, mesh = this.parts.get( id )?.mesh, way = new THREE.Vector3();
+    if ( ! mesh || ! a.on && ! a.cur.size ) return way;   // (no spread: a Play may have moved it, that is not measured here)
+    if ( to ) way.copy( to );
+    return way.sub( _v1.setFromMatrixPosition( mesh.matrix ) ).applyMatrix3( new THREE.Matrix3().setFromMatrix4( this.root.matrixWorld ) );
+  }
+
   // The spread's slider (spreadScale, 0.5 to 3; 1: the plan's own distances): every part but the
   // selected one stands that many times as far off its home, on the same line; the selected part
   // stays where it is. Only the drawing (and what is measured from it) changes: the plan, its
@@ -2043,6 +2059,7 @@ export class Viewer {
       this.requestRender();
     }
     this._zoomLimit();
+    if ( this.placed && ! later ) this.placed.follow( Math.max( ms, this.tween ? this.tween.t0 + this.tween.ms - performance.now() : 0 ) );
     if ( changed ) this.emit( 'apart', { on: a.on, id: a.id } );
     this.emit( 'rails', this.railState );
     // (apartAround: the parts are in their places, or something else was asked for meanwhile)
@@ -2706,9 +2723,12 @@ export class Viewer {
     this._kivWant = false;
     clearTimeout( this._kivTimer );
     if ( ! this.keepView || this.testing || ! this.level ) return false;
-    if ( this.placed && this.placed.part === this._ap.id ) return false; // (the view is on a landmark of it)
     if ( this._fingers.size || ( this.controls._pointers && this.controls._pointers.length ) ) { this._kivWant = true; return false; }
     if ( this.tween || this._ap.anim ) { this._kivSoon( 120 ); return false; }
+    if ( this.placed && this.placed.part === this._ap.id ) { // (the view is on a landmark of it: that is what stays in view)
+      const went = this.placed.follow( ms, true );
+      if ( went !== null ) return went;
+    }
     const mv = this.keepInViewMove();
     if ( ! mv ) return false;
     const d = this._direction();

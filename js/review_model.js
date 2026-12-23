@@ -173,7 +173,8 @@ export class ReviewModel {
   // The view of an asked landmark: the side that shows it, its bone framed; a place too small to make out from there
   // (the pit of the femur's head) is come closer to, its end of the bone still around it. whole: the bone stays framed.
   // both: of a landmark on both sides of a bone (a vertebra's tubercles) both stay in view, unless it is too small then.
-  showLandmark( entry, { ms = 350, whole = false, both = false } = {} ) {
+  // way: how far its part has still to go (viewer.wayLeft): seen from there
+  showLandmark( entry, { ms = 350, whole = false, both = false, way = null } = {} ) {
     const pins = this.app.landmarks.pins, v = this.viewer, id = entry.id, pose = pins.focusPose( id, { asked: true, way: this.way } );
     if ( ! pose ) return;
     if ( this.way ) pose.radius = Math.max( pose.radius, this.beside( entry.part ) );
@@ -191,6 +192,7 @@ export class ReviewModel {
       }
     }
     if ( ball && this.clearOfBars( pose, ball ) ) v._pivotHold = entry.part;
+    if ( way ) pose.target = pose.target.clone().add( way );
     v.focusId = null;
     v.flyTo( pose, ms );
   }

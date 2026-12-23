@@ -399,28 +399,40 @@ class LandmarkFeature {
     viewer.focusId = null;
     viewer.framed = false;
     if ( whole ) viewer.flyTo( pose, ms );
-    else ( this.seer ||= new ReviewModel( this.app, this.host ) ).showLandmark( entry, { ms, both: true } );
-    const placed = viewer.placed = { part: entry.part, again: ( ms2 ) => this.lookAgain( id, ms2 ) }, level = viewer.level;
+    else ( this.seer ||= new ReviewModel( this.app, this.host ) ).showLandmark( entry, { ms, both: true, way: viewer.wayLeft( entry.part ) } );
+    const placed = viewer.placed = { part: entry.part, whole, at: this.restOf( entry ), again: ( ms2 ) => this.lookAgain( id, placed, ms2 ),
+      follow: ( ms2, bars = false ) => ( whole ? false : this.lookAgain( id, placed, ms2, bars ) ) }, level = viewer.level;
     // (the paint of this level of detail is not read yet, and how much of the place shows is measured on it: once more then)
     if ( this.regions.load && ! this.regions.loaded.has( level ) ) this.regions.loadLevel( level ).then( () => { if ( viewer.placed === placed && viewer.level === level ) this.look( id, ms, whole ); }, () => {} );
     return true;
   }
 
-  // the free area has changed (the card grew, the iPad turned): from the side it is seen from, an item over several bones
-  // is framed again, a single landmark only moves out from under the bars
-  lookAgain( id, ms ) {
-    const viewer = this.viewer, placed = viewer.placed, entry = this.byId.get( id ), side = viewer._direction();
-    if ( this.active !== id || ! entry ) return;
-    let pose = null;
-    if ( entry.card.whole === true ) pose = this.wholePose( id, side );
+  // where a landmark's point stands once its bone has come to rest (it stood apart for the part picked before and goes back
+  // to its place, or a tooth comes out of its socket), world space
+  restOf( entry ) { return this.pins.worldPoint( entry.id )?.clone().add( this.viewer.wayLeft( entry.part ) ) || null; }
+
+  // The free area has changed (the card grew, the iPad turned) or the spread has moved the bone: from the side it is seen
+  // from, an item over several bones is framed again; a single landmark's camera goes along with its bone, and moves it out
+  // from under the bars (bars: false: not that). True when the camera moves; null: the landmark is not open any more.
+  lookAgain( id, placed, ms, bars = true ) {
+    const viewer = this.viewer, entry = this.byId.get( id ), side = viewer._direction();
+    if ( viewer.placed !== placed || this.active !== id && this.relationPaint?.selected !== id ) return null;
+    let pose;
+    if ( placed.whole ) pose = this.wholePose( id, side );
     else {
-      const at = viewer.tween?.b || { radius: viewer.camera.position.distanceTo( viewer.controls.target ), target: viewer.controls.target };
-      pose = { ...side, radius: at.radius, target: at.target.clone() };
-      const ball = this.pins.shown( id, pose, null, true )?.ball;
-      if ( ! ball || ! this.seer.clearOfBars( pose, ball ) ) return;
+      const to = viewer.tween?.b || { radius: viewer.camera.position.distanceTo( viewer.controls.target ), target: viewer.controls.target };
+      const at = this.restOf( entry ), way = viewer.wayLeft( entry.part ), went = !! at && !! placed.at && at.distanceTo( placed.at ) > 0.001;
+      pose = { ...side, radius: to.radius, target: to.target.clone() };
+      if ( went ) { pose.target.add( at ).sub( placed.at ); placed.at = at; }
+      // (measured where the bone is drawn now)
+      pose.target.sub( way );
+      const ball = bars && this.pins.shown( id, pose, null, true )?.ball, moved = !! ball && this.seer.clearOfBars( pose, ball );
+      if ( ! went && ! moved ) return false;
+      pose.target.add( way );
       viewer._pivotHold = entry.part;
     }
     if ( pose ) viewer.flyTo( { ...pose, placed }, ms );
+    return !! pose;
   }
 
   // Neighbours cover a landmark: its point, or (where no spread is about to clear it) nearly all of its paint (a tooth's
