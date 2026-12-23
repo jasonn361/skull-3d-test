@@ -349,13 +349,6 @@ export class PartsTree {
     return row;
   }
 
-  // (2026-12-18: a part whose two sides are parts of their own and share one name, the ligaments, the head and
-  // neck muscles: its side in brackets, as the bones write it, so the two rows can be told apart)
-  _sided( name, p, lang ) {
-    if ( ! name || ( p.side !== 'R' && p.side !== 'L' ) || ! this._pairOf( p.id ) || /\((phải|trái|right|left)\)|\b(phải|trái|right|left)$/i.test( name ) ) return name;
-    return name + ( lang === 'vi' ? ( p.side === 'R' ? ' (phải)' : ' (trái)' ) : ( p.side === 'R' ? ' (right)' : ' (left)' ) );
-  }
-
   // the part of the other side, when the model has one
   _pairOf( id ) {
     if ( ! this._ids ) this._ids = new Set( this.manifest.parts.map( ( q ) => q.id ) );
@@ -507,8 +500,9 @@ export class PartsTree {
     const cardOf = ( child ) => child.whole || String( child.id ).split( '@' )[ 0 ];
     for ( const [ id, branch ] of this.branches ) if ( ! this.off.has( id ) ) for ( const child of branch.rows ) here.add( cardOf( child ) );
     for ( const id of this.off ) {
-      const r = this.rows.get( id ), p = r.part, said = ( lang ) => ( p[ lang ] ? ( r.num ? r.num + ' ' : '' ) + this._sided( p[ lang ], p, lang ) : '' );
-      out.push( { id, part: id, card: contentPartId( id ), landmark: false, vi: said( 'vi' ), en: said( 'en' ), rec: { score: ( words, sure ) => this._rowScore( r, words, sure ) }, pick: () => this.o.onPick( id ) } );
+      // (as its row says it, in the page language; a short name says too little away from its group: the whole one)
+      const r = this.rows.get( id ), name = ( r.num ? r.num + ' ' : '' ) + ( r.short ? nameOf( r.part ) : r.name.querySelector( '.nm' ).textContent );
+      out.push( { id, part: id, card: contentPartId( id ), landmark: false, vi: name, en: name, rec: { score: ( words, sure ) => this._rowScore( r, words, sure ) }, pick: () => this.o.onPick( id ) } );
       for ( const child of this.branches.get( id )?.rows || [] ) {
         const card = cardOf( child );
         if ( here.has( card ) || child.visible?.() === false || ( marks.has( card ) && child.id !== card ) ) continue;
@@ -605,7 +599,11 @@ export class PartsTree {
     for ( const r of this.rows.values() ) {
       const id = r.part.id;
       const p = r.part, shown = this._shown( v, id );
-      const label = r.short ? nameOf( r.short ) : this._sided( nameOf( p ), p, lang );
+      let label = r.short ? nameOf( r.short ) : nameOf( p );
+      // (2026-12-18: a part whose two sides are parts of their own and share one name, the ligaments, the head and
+      // neck muscles: its side in brackets, as the bones write it, so the two rows can be told apart)
+      if ( ! r.short && ( p.side === 'R' || p.side === 'L' ) && this._pairOf( id ) && ! /\((phải|trái|right|left)\)|\b(phải|trái|right|left)$/i.test( label ) )
+        label += lang === 'vi' ? ( p.side === 'R' ? ' (phải)' : ' (trái)' ) : ( p.side === 'R' ? ' (right)' : ' (left)' );
       const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
       if ( nm.textContent !== label ) nm.textContent = label;
       const subText = '';   // one language only: no second name
