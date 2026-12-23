@@ -13,8 +13,8 @@ landmark's size). What the light model's own triangles cannot follow stays wrong
 
 An area is let be when it is right already (less than FINE wrong), when laying it again makes it little better (GAIN), and
 when it would be lost (a hole that the light model has closed). The areas of the joint surfaces (tools/cartilage/
-joint_areas.py) and the holes in the vertebrae and the sacrum (tools/bone_tissue) have tools of their own, on all three
-levels, and are let be here too. Lines and dots that are drawn from their own points at every level (the teeth's ridges and
+joint_areas.py), the holes in the vertebrae and the sacrum (tools/bone_tissue) and the diaphragm (tools/trunk_muscles/
+diaphragm_places.py) have tools of their own, on all three levels, and are let be here too. Lines and dots that are drawn from their own points at every level (the teeth's ridges and
 pits, the lips of the iliac crest) are not looked at, nor are the places that vary from person to person (typical_area): they
 are drawn from patches of their own (typical_area_patches.json), their stored area only takes the taps.
 
@@ -35,7 +35,7 @@ FINE = 0.10         # an area of which less than this share is wrong is let be
 GAIN = 0.03         # one that would be better by less than this share is let be too
 MANY = 12000        # points on an area at most: on a large one they lie further apart than repaint.py's STEP
 LEAST = 0.25        # an area that shrank below this share of its size on the light model is lost there
-THEIRS = re.compile(r'sacrum\.(an|pos)terior_sacral_foramina|(atlas|axis|vertebra_c\d)\.transverse_foramen')
+THEIRS = re.compile(r'sacrum\.(an|pos)terior_sacral_foramina|(atlas|axis|vertebra_c\d)\.transverse_foramen|muscle\.diaphragm\.')
 FACE = (0.003, 0.0007)      # m: points that face opposite ways count as this far apart to either side (the second: for holes
                             # and canals, whose walls the light model has at another slant)
 

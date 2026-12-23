@@ -24,6 +24,7 @@ the external oblique, the ribs and the intercostal muscles are read as they are.
 
     /tmp/v/bin/python tools/trunk_muscles/flank.py [--check]      (numpy, scipy, trimesh, embreex)
 then  WORK=<any folder> python tools/soft_landmarks/build.py back_muscles --only muscle.latissimus_dorsi_r,muscle.latissimus_dorsi_l
+and   python tools/landmark_levels/levels.py back_muscles      (the areas on the light models)
 --check writes nothing and exits 1 when the external oblique comes through, or the stored models are not what the tool makes."""
 import json, os, subprocess, sys, tempfile
 import numpy as np

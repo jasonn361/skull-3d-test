@@ -17,7 +17,9 @@ bone it lies on). A muscle more than 20 mm from all of its bones gets no piece t
 
 Painting: the muscle's vertices within (its closest gap to those bones + 3 mm) of them; 5 or 8 mm where that is under 25 mm2. Fields per level
 (full, medium, low; the light models grow a mm at a time when too coarse), stored like the bones' areas
-(models/<dir>/landmark_regions.json marks: {t, g, z, k, c, a, mm2}, models/<dir>/landmarks.json records).
+(models/<dir>/landmark_regions.json marks: {t, g, z, k, c, a, mm2}, models/<dir>/landmarks.json records). Tables further
+down name the muscles for which that rule is wrong (flat ones, those with a slip for every rib or vertebra ...).
+After painting, tools/landmark_levels/levels.py <region> lays the light models' areas as the full model has them.
 A part on the left (_l, a real part) gets the right's cards with ids "<card>@<part>" (js/twins.js).
 Cards (type landmark, depth core) go into content/<region>/cards.json with the checked sentences of their rows.
 
@@ -640,7 +642,8 @@ def tidy(m, f, least=0.1):
     g = np.zeros(n); g[same] = np.clip(f, -0.01, 0.01); was = shown_mm2(m, f)
     for _ in range(2):
         g = (g + W @ g / np.maximum(np.asarray(W.sum(axis=1)).ravel(), 1)) / 2
-    even = g[same]; f = even if shown_mm2(m, even) > 0.7 * was else f
+    even = np.where(np.abs(f) < 0.01, g[same], f)      # (far off the edge its own value: cut short, it gives long triangles teeth)
+    f = even if shown_mm2(m, even) > 0.7 * was else f
     k = np.zeros(n, bool); k[same[f < 0]] = True; e = e[k[e].all(axis=1)]
     lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)[1][same]; ids = np.unique(lab[k[same]])
     size = np.array([shown_mm2(m, np.where(lab == b, f, 0.001)) for b in ids]); out = f.copy()
@@ -676,7 +679,7 @@ def by_body(rid, part, P, band, one):
     """the part's surface on these points, every closed body of it (one: only the closest) by its own closest gap"""
     d = {lv: field_to(P, meshes(rid, lv)[part]['v']) for lv in LEVELS}; lab = {lv: body_of(rid, part, lv) for lv in LEVELS}
     gap = sorted((d['full'][lab['full'] == b].min(), b) for b in np.unique(lab['full'])); gap = [(g, b) for g, b in gap if g <= NEAR][:1 if one else None]
-    return {lv: np.select([lab[lv] == b for _, b in gap], [d[lv] - (g + band) for g, _ in gap], 0.001) for lv in LEVELS}
+    return {lv: np.select([lab[lv] == b for _, b in gap], [d[lv] - (g + band) for g, _ in gap], 0.1) for lv in LEVELS}
 
 
 def paint_skin(rid, part):
@@ -834,7 +837,7 @@ def clear(m, at, look):
 
 def store(rid, part, f_by_lv, ci, z=Z, look=None):
     """The mark (all levels) and the record's point/normal for one painted piece; None when empty."""
-    mkd = {'z': z, 'k': K, 'c': ci % 12}; span = rid in SHEETS or content_id(part) in OUTLINE or content_id(part) in MIXED or content_id(part) in SPINE_BORDER
+    mkd = {'z': z, 'k': K, 'c': ci % 12}; span = rid in SHEETS or content_id(part) in OUTLINE or content_id(part) in MIXED or content_id(part) in SPINE_BORDER | EACH_BONE
     for lv in LEVELS:
         m = meshes(rid, lv)[part]
         f = f_by_lv[lv]
