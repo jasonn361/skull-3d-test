@@ -282,14 +282,19 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   showMost: 0.1, showSoft: 0.4, showOver: 2500, showTries: 160, calmLoose: 10,
   // front: 1: a view of several layers as one world: only what stands in front of the selected part goes aside (see
   // _front); the figures below are its own. frontEdge: the edge around the selected part that is kept clear too;
-  // frontTol: a part that hides less than this share of it stays; frontMost: how far a part may go; frontOwn: how much a
+  // frontTol: a part that hides less than this share of it (edge and all) does not count; frontSoft: a soft part
+  // (with its set) stays where it hides less than this share of the selected part's own picture; frontHard: so does
+  // a bone (with its group) before a soft part, times the root of how many times larger than that part it is in the
+  // picture: a bone takes along what lies on it, so the edge of one over the end of a muscle is no reason to move it
+  // (before a bone or a tooth every bone in front goes: the jaw off the root of a tooth); frontLeft: what all that
+  // stays may hide together; frontMost: how far a part may go; frontOwn: how much a
   // way off a part's own line counts (0: the shortest way out), for a part whose middle is at least frontOff of the
   // selected part's half width off its middle; frontPiece: what one piece more counts (metres of way), frontJoin: how
   // near two parts' boxes are that may go as one piece; frontLift, frontLiftHard: how far a soft part, a rigid piece
-  // may come towards the eye, the latter in steps of frontLiftStep; frontHang: the most bones that follow a piece they
+  // may come towards the eye (a soft part only where that sets it free, see liftAt), the latter in steps of frontLiftStep; frontHang: the most bones that follow a piece they
   // hang on (0: none do: what is not in the way stays); frontTries: the ways tried for a rigid piece; frontPerLift, frontPerPart, frontPerBad: what a metre
   // towards the eye, a bone taken along and a piece left standing in a bone count (metres of way)
-  front: 0, frontEdge: 0.003, frontTol: 0.003, frontMost: 0.6, frontOwn: 0.6, frontOff: 0.25, frontPiece: 0.06, frontJoin: 0.006, frontLift: 0.03, frontLiftHard: 0.06, frontLiftStep: 0.006,
+  front: 0, frontEdge: 0.003, frontTol: 0.003, frontSoft: 0.01, frontHard: 0.05, frontLeft: 0.1, frontMost: 0.6, frontOwn: 0.6, frontOff: 0.25, frontPiece: 0.06, frontJoin: 0.006, frontLift: 0.03, frontLiftHard: 0.06, frontLiftStep: 0.006,
   frontHang: 0, frontTries: 6, frontPerLift: 0.5, frontPerPart: 0.003, frontPerBad: 0.1 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
@@ -698,13 +703,24 @@ export class SpreadWorld {
       return n;
     };
     // ---- what stands in front of the selected part
-    const blocks = new Map(); // unit (its id list) -> cells in front
+    // (how many cells of the selected part's own picture the part k hides, where it stands)
+    const hides = ( k ) => { const P = proj( k ), [ di, dj, dd ] = cellsOf( k ); let n = 0; for ( let x = 0; x < P.n; x ++ ) { const s = own.get( K( P.I[ x ] + di, P.J[ x ] + dj ) ); if ( s !== undefined && P.hi[ x ] + dd > s + 2 * VOX ) n ++; } return n; };
+    const front = new Map(); // unit (its id list) -> [ cells in front, cells of the selected part's own picture it hides, cells of the pictures of its parts that are in front ]
     for ( const k of this.parts.keys() ) {
       if ( mine.has( k ) || ! here( k ) ) continue;
       if ( due() ) { yield; mark = now(); }
       const n = cover( k, 0, 0, 0 );
-      if ( n > tol ) { const ids = idsOf( k ); blocks.set( ids, ( blocks.get( ids ) || 0 ) + n ); }
+      if ( n > tol ) { const ids = idsOf( k ), b = front.get( ids ) || [ 0, 0, 0 ]; b[ 0 ] += n; b[ 1 ] += hides( k ); b[ 2 ] += proj( k ).n; front.set( ids, b ); }
     }
+    // What hides a sliver stays (see frontSoft, frontHard). All that stays may hide frontLeft of the selected part
+    // together; beyond that the largest of them go too.
+    const blocks = new Map(), slivers = [], softSel = isSoft( sel ); // unit -> cells in front, of those that go
+    for ( const [ ids, [ n, n0, size ] ] of front ) {
+      const need = ! ids.some( ( k ) => ! isSoft( k ) ) ? R.frontSoft : softSel ? R.frontHard * Math.sqrt( Math.max( 1, size / own.size ) ) : 0;
+      if ( n0 >= need * own.size ) blocks.set( ids, n ); else slivers.push( [ ids, n, n0 ] );
+    }
+    slivers.sort( ( a, b ) => b[ 2 ] - a[ 2 ] );
+    for ( let sum = slivers.reduce( ( a, x ) => a + x[ 2 ], 0 ); slivers.length && sum > R.frontLeft * own.size; ) { const x = slivers.shift(); sum -= x[ 2 ]; blocks.set( x[ 0 ], x[ 1 ] ); }
     // the least number of cells along dir at which none of ids (brought towards the eye by up) covers the selected part
     const smax = Math.ceil( R.frontMost / c );
     const clearAt = function* ( ids, dir, from = 1, up = 0 ) {
@@ -882,8 +898,9 @@ export class SpreadWorld {
     // ---- 3. the soft parts in the way that did not go with a bone
     const softGroups = yield* joined( units.filter( ( U ) => ! U.hard && ! U.ids.some( ( k ) => pieceOf.has( k ) ) ) );
     const flying = new Set(); for ( const G of softGroups ) for ( const U of G.list ) for ( const k of U.ids ) flying.add( k );
-    // a part that would stand in something where it goes comes towards the eye, as far as puts its front before that
-    // (frontLift at most: a thin sheet stays on the bone it slides over)
+    // a part that would stand in something where it goes comes towards the eye, as far as puts its front before that:
+    // a thin sheet stays on the bone it slides over. Where frontLift is not enough for that (a thick muscle among
+    // others) it stays at its depth: nearer the eye it would only stand before more.
     const liftAt = function* ( ids, dir, t ) {
       const a = Math.round( t * dir[ 0 ] ), b = Math.round( t * dir[ 1 ] );
       let i0 = Infinity, i1 = - Infinity, j0 = Infinity, j1 = - Infinity, dBack = Infinity;
@@ -901,14 +918,22 @@ export class SpreadWorld {
       const most = R.frontLift;
       let h = 0;
       for ( let again = true, n = 0; again && n < 12 && h < most; n ++ ) { again = false; for ( let x = 0; x < over.length; x += 3 ) if ( over[ x + 1 ] < over[ x ] + h - VOX && over[ x + 2 ] + VOX > over[ x ] + h ) { h = over[ x + 2 ] + VOX - over[ x ]; again = true; } }
-      return Math.min( h, most );
+      return h > most ? 0 : h;
     };
     for ( const G of softGroups ) {
       const dir = WAYS[ G.d ];
       let t = G.t; const hs = G.list.map( () => 0 );
       for ( let n = 0; n < 6; n ++ ) {
         let t2 = t;
-        for ( let x = 0; x < G.list.length; x ++ ) { const U = G.list[ x ]; hs[ x ] = yield* liftAt( U.ids, dir, t ); const q = yield* clearAt( U.ids, dir, t, hs[ x ] ); if ( isFinite( q ) ) t2 = Math.max( t2, q ); }
+        for ( let x = 0; x < G.list.length; x ++ ) {
+          const U = G.list[ x ];
+          hs[ x ] = yield* liftAt( U.ids, dir, t );
+          let q = yield* clearAt( U.ids, dir, t, hs[ x ] );
+          // (nearer the eye it would hide the selected part from farther out: a thick muscle round a bone. It comes
+          // forward only where that does not send it farther aside than it comes forward)
+          if ( hs[ x ] > 0 && ( q - t ) * c > hs[ x ] ) { hs[ x ] = 0; q = yield* clearAt( U.ids, dir, t, 0 ); }
+          if ( isFinite( q ) ) t2 = Math.max( t2, q );
+        }
         if ( t2 === t ) break;
         t = t2;
       }
