@@ -65,10 +65,10 @@ WAY = {'muscle.flexor_retinaculum_hand_r': (-.2, 0, 1)}        # its end turns d
 STRAPS = m(0, 'superior_extensor_retinaculum', 'inferior_extensor_retinaculum', 'superior_fibular_retinaculum', 'inferior_fibular_retinaculum')
 ANKLE_ROUND = dict(p=(-.083, .045, -.035), q=(-.083, .135, -.032), up=(0, 0, 1), sides=(-175, 175), wide=70 * MM)
 NEXT = dict(gap=.1 * MM, below=1.2 * MM, deep=1.5 * MM, soft=3 * MM)      # a vein or a small artery beside a nerve that was moved clear of a strap
-PALM_BOX = dict(lo=(-.295, .762, .03), hi=(-.235, .842, .075), n=(0, 0, 1))
+PALM_BOX = dict(lo=(-.3003, .7604, .0331), hi=(-.2403, .8404, .0781), n=(0, 0, 1))
 THEN = {'arm': [(m(0, 'lumbricals_hand', 'flexor_digitorum_superficialis', 'flexor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_digiti_minimi_brevis_hand', 'abductor_digiti_minimi_hand', 'opponens_digiti_minimi'), front, PALM_BOX, {PALM: dict(gap=.05 * MM, below=2 * MM, deep=2 * MM, soft=2.5 * MM, bell=0)}),
-                ((PALMARIS, PALM), front, dict(lo=(-.290, .800, .03), hi=(-.244, .870, .05), n=(0, 0, 1)), {'nerve.median_r': SKIN, 'nerve.ulnar_r': SKIN}),
-                (('muscle.flexor_retinaculum_hand_r', 'muscle.flexor_carpi_ulnaris_r'), front, dict(lo=(-.2560, .8400, .03), hi=(-.2475, .8530, .037), n=WAY['muscle.flexor_retinaculum_hand_r']), {'nerve.ulnar_r': dict(gap=.15 * MM, below=3 * MM, deep=3 * MM)}),
+                ((PALMARIS, PALM), front, dict(lo=(-.2953, .7984, .0331), hi=(-.2493, .8700, .0531), n=(0, 0, 1)), {'nerve.median_r': SKIN, 'nerve.ulnar_r': SKIN}),
+                (('muscle.flexor_retinaculum_hand_r', 'muscle.flexor_carpi_ulnaris_r'), front, dict(lo=(-.2640, .8385, .0325), hi=(-.2550, .8565, .0395), n=WAY['muscle.flexor_retinaculum_hand_r']), {'nerve.ulnar_r': dict(gap=.15 * MM, below=3 * MM, deep=3 * MM)}),
                 ((forearm.FCU,), around, forearm.INNER_BACK, {'nerve.medial_cutaneous_forearm_r': dict(CLEAR, deep=2 * MM)})],
         'leg': [((*STRAPS, 'nerve.sural_r', 'nerve.superficial_fibular_r'), around, ANKLE_ROUND, {BACK_VEINS: NEXT, 'artery.fibular_r': NEXT})]}
 
