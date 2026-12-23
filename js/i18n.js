@@ -622,7 +622,6 @@ const SECTION_TEXT = {
   picker_group_tissue: {"vi": "Mô xương và mô sụn", "en": "Inside bone and cartilage"},
   picker_region: {"vi": "Vùng", "en": "Region"},
   picker_layers: {"vi": "Lớp", "en": "Layers"},
-  rectus_sheath: {"vi": "Bao cơ thẳng bụng", "en": "Rectus sheath"},
   picker_other: {"vi": "Ở vùng khác", "en": "In other regions"},
   // (2026-12-22: the search also lists the parts of the layers that are not in the view)
   picker_other_layers: {"vi": "Ở lớp khác", "en": "In other layers"},

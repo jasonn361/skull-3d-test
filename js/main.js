@@ -73,7 +73,6 @@ const prefs = ( () => {
     lang: s.lang === 'en' ? 'en' : 'vi',
     look: s.look === 'coded' ? 'coded' : 'natural',
     outlines: s.outlines !== false,
-    sheathOpen: s.sheathOpen !== false, // the front of the rectus sheath cut away, so that the six-pack shows
     // the look: `themeMode` is the choice made (light, dark, auto), kept only once one was made; without it the
     // page follows the device. `theme` is the look last chosen by name (older copies of the app read it). They wrote
     // their own start, "dark", along with every other setting, so "dark" there says nothing, but "light" was a
@@ -120,7 +119,6 @@ const urlOverrides = {
   look: oneOf( params.get( 'look' ), [ 'natural', 'coded' ] ),
   theme: oneOf( params.get( 'bg' ), [ 'dark', 'light' ] ),
   outlines: params.has( 'outline' ) ? params.get( 'outline' ) !== '0' : null,
-  sheathOpen: params.has( 'sheath' ) ? params.get( 'sheath' ) !== 'closed' : null,
   level: oneOf( params.get( 'level' ), LEVELS ),
   tipOpen: params.has( 'tip' ) ? params.get( 'tip' ) === '1' : null,
   ghost: oneOf( params.get( 'ghost' ), [ 'faint', 'off' ] ),
@@ -343,7 +341,7 @@ async function start() {
 
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
-      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ), windowOpen: state.sheathOpen,
+      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ),
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
@@ -431,7 +429,6 @@ async function start() {
   viewer.on( 'fallback', () => { ui.notice( () => t( 'fallback_note' ) ); refreshSpeedFacts(); } );
   // (2026-12-18) a layer turned on from elsewhere (a notes page of a part whose layer was off): the buttons follow
   viewer.on( 'layers', () => { chips?.sync(); layerBar?.sync(); syncStep(); } );
-  viewer.on( 'window', () => layerBar?.sync() );
   layerBar?.sync(); // (the dots take the model's own colours now that the viewer is there)
   viewer.on( 'firstframe', ( tm ) => {
     timings.firstFrame = tm;
@@ -1178,10 +1175,6 @@ function wireLayerChips() {
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName, colour: layerColour, onSync: syncLayerButton,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
     loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
-    // the rectus sheath (person, 2026-12-22 "Have both"): on = shut as on a body, off = its front cut away
-    cover: { shown: () => !! viewer?.hasWindow && loaded( 'muscle' ) && ! viewer.layerOff.has( 'muscle' ), name: () => t( 'rectus_sheath' ),
-      isOn: () => ! viewer?.windowOpen,
-      toggle: () => { state.sheathOpen = ! state.sheathOpen; blurSearch(); viewer.setWindowOpen( state.sheathOpen ); save( 'sheathOpen' ); } },
     add: ( id ) => addLayer( id ) } );
   if ( chips.shown || ! $( 'layer-bar' ).hidden ) loadLayers();
 }
@@ -1208,8 +1201,8 @@ function layerColour( id ) {
 
 // Where the layers' buttons stand: in the parts list while it is open beside the rail (wide), on
 // the stage's top strip otherwise (the list folded away, or upright where it lies over the stage).
-// The layers' bar changed size (the sheath's switch came or went, longer names in the other language, a
-// second row): on the stage, the model's free area starts under it
+// The layers' bar changed size (longer names in the other language, a second row): on the stage, the model's free area
+// starts under it
 let layerBarWatch = null;
 function watchLayerBar() {
   if ( layerBarWatch || ! window.ResizeObserver ) return;
@@ -2755,9 +2748,9 @@ function updateInsets( animate = true, framing = true ) {
   const strip = [ ...$( 'topbar' ).children ].filter( ( el ) => ! el.hidden && el.getClientRects().length && el.offsetHeight > 0 );
   const stripB = strip.length ? Math.round( Math.max( ...strip.map( ( el ) => el.getBoundingClientRect().bottom ) ) - app.top ) : 0;
   let barB = stripB;
-  // the model's free area begins under ONE row of the strip. A second row (the chip of a fifth layer, or of the rectus
-  // sheath) is as wide as that chip and comes with a region or a layer, and neither may move the model. (The names on
-  // the model do keep clear of it: coverTop below.)
+  // the model's free area begins under ONE row of the strip. A second row (the chip of a fifth layer) is as wide as
+  // that chip and comes with a region or a layer, and neither may move the model. (The names on the model do keep
+  // clear of it: coverTop below.)
   const oneRow = Math.round( ( parseFloat( getComputedStyle( $( 'topbar' ) ).top ) || 10 ) + 44 );
   // upright, the open list lies over the strip (and holds the layers meanwhile): the strip's place is
   // kept as it was, so the model does not move when the list opens or closes

@@ -286,17 +286,16 @@ body.list-open #parts-tab, body.list-open #stage-search { display: none; }
 #layer-bar[hidden] { display: none; }
 .layer-bar-k { display: none; font-size: 12.5px; font-weight: 650; color: var(--muted); }
 #layer-slot .layer-bar-k { display: block; width: 100%; margin: 0 4px 0; }
-.layer-bar-chip, .layer-bar-cover {
+.layer-bar-chip {
   position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 40px; padding: 0 9px;
   border-radius: 20px; border: 1.5px solid var(--line); background: var(--panel-solid); color: var(--text);
   font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-s);
 }
-.layer-bar-cover[hidden] { display: none; }
 /* 44 px to the finger */
-.layer-bar-chip::after, .layer-bar-cover::after { content: ""; position: absolute; inset: -3px 0; }
-.layer-bar-chip .name, .layer-bar-cover .name { opacity: 0.8; }
-.layer-bar-chip.on, .layer-bar-cover.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 11%, var(--panel-solid)); color: var(--text); }
-.layer-bar-chip.on .name, .layer-bar-cover.on .name { opacity: 1; }
+.layer-bar-chip::after { content: ""; position: absolute; inset: -3px 0; }
+.layer-bar-chip .name { opacity: 0.8; }
+.layer-bar-chip.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 11%, var(--panel-solid)); color: var(--text); }
+.layer-bar-chip.on .name { opacity: 1; }
 /* a layer's mark on its button (here, on the Study page, in the region picker): a dot in the layer's colour, and while
    the layer is on a larger one with a tick. Its box is the same either way and so is the name's weight: a button never
    changes its size, so none moves to another row under the finger. */
@@ -310,10 +309,7 @@ body.list-open #parts-tab, body.list-open #stage-search { display: none; }
   border: solid var(--layer-tick, var(--panel-solid)); border-width: 0 2px 2px 0;
 }
 .on > .layer-mark::after { opacity: 1; }
-/* one more switch after the layers, a cover that opens (the rectus sheath over the abs): no layer, so a ring stands for the dot */
-.layer-bar-cover .layer-mark { background: transparent; box-shadow: inset 0 0 0 2px var(--muted); }
-.layer-bar-cover.on .layer-mark { --layer-tick: #fff; background: var(--hl); box-shadow: none; }
-#topbar .layer-bar-chip, #topbar .layer-bar-cover { box-shadow: var(--shadow); }
+#topbar .layer-bar-chip { box-shadow: var(--shadow); }
 /* a cut view ("See inside"): the way back to the model */
 #cut-bar { flex: none; display: flex; align-items: center; }
 #cut-bar[hidden] { display: none; }
@@ -1335,7 +1331,7 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   #layer-pop { position: absolute; z-index: 30; padding: 10px 12px 14px; background: var(--panel-solid); overflow-y: auto; animation: pop-in var(--t-pop) var(--ease-out); }
   #layer-pop #layer-bar { gap: 8px; }
   #layer-pop .layer-bar-k { display: block; width: 100%; }
-  #layer-pop :is(.layer-bar-chip, .layer-bar-cover) { min-height: 44px; border-radius: 22px; }
+  #layer-pop .layer-bar-chip { min-height: 44px; border-radius: 22px; }
 }
 /* ==== a phone, or an iPad's slide-over and narrow split (js/main.js PHONE, the same string). As drawn for the
    redesign: the rail is a bar at the window's foot, what stands beside the model on a larger screen is a page over it
