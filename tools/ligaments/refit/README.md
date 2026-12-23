@@ -166,6 +166,10 @@ What holds a ligament (`holders` in `follow.py`):
   radius came through it when the hand was bent up or down (1,137 mm3 over all poses, 659 in the capsule before); with the firm hold the fold lies beyond that edge (221 mm3). Tried at the shoulder and
   the elbow too: no better there. The dorsal radioulnar ligament's end bridges a hollow of the radius: its middle, 2 mm off the bone, went with the ulna when the forearm turned.
   The palmar radiocarpal one stays with the radius for its first 3.6 mm, so it turns where the hand turns and not at the bone's edge.
+- `FOLD` in `follow.py`: a wall that a hinge folds together. The front of the elbow's capsule is pressed into a strip a few millimetres high when the arm is bent; worked out place by place its pieces overtook
+  each other and stood in spikes in the crook. Between its line on the humerus and its line on the forearm the share of the forearm now grows in step with the angle round the hinge (`fold()`), so it lies in
+  even folds: at 84 degrees the sharp folds that show went from 938 to 464 mm of edge on the full level, from 725 to 303 on the medium one. No more bone comes through it than before on the full level (319 mm3
+  over all poses, 455 before), more at the very end on the light ones, inside the crook. Looked at: the knee and the fingers have no such spikes.
 - `HOME` in `follow_region.py`: a ligament that is in no joint's fit is worked out with the movements that bend it (the interosseous membrane of the forearm with the elbow).
 
 **After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.
