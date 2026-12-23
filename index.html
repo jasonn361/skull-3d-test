@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
 <!-- release number: change only with node tools/bump_version.mjs (VERSIONING.md) -->
-<meta name="app-version" content="11.3.0">
-<meta name="skull-version" content="2026-12-09.11003000">
+<meta name="app-version" content="11.4.0">
+<meta name="skull-version" content="2026-12-09.11004000">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <meta name="apple-mobile-web-app-title" content="Giải phẫu 3D">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,10 +16,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="format-detection" content="telephone=no">
 <title>Xương đầu mặt</title>
-<link rel="stylesheet" href="css/fonts.css?v=11.3.0">
-<link rel="stylesheet" href="css/app.css?v=11.3.0">
-<link rel="stylesheet" href="css/notes.css?v=11.3.0">
-<link rel="stylesheet" href="css/audit.css?v=11.3.0">
+<link rel="stylesheet" href="css/fonts.css?v=11.4.0">
+<link rel="stylesheet" href="css/app.css?v=11.4.0">
+<link rel="stylesheet" href="css/notes.css?v=11.4.0">
+<link rel="stylesheet" href="css/audit.css?v=11.4.0">
+<link rel="stylesheet" href="css/themes.css?v=11.4.0">
 <!-- the import map must come before any module load, modulepreload included -->
 <script type="importmap">
 {
@@ -27,87 +28,89 @@
     "three": "./vendor/three/build/three.module.js",
     "three/addons/": "./vendor/three/addons/",
     "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js",
-    "./js/ahead.js": "./js/ahead.js?v=11.3.0",
-    "./js/apart_cases.js": "./js/apart_cases.js?v=11.3.0",
-    "./js/card.js": "./js/card.js?v=11.3.0",
-    "./js/cases_language.js": "./js/cases_language.js?v=11.3.0",
-    "./js/cases_landmarks.js": "./js/cases_landmarks.js?v=11.3.0",
-    "./js/cases_parts.js": "./js/cases_parts.js?v=11.3.0",
-    "./js/cases_regions.js": "./js/cases_regions.js?v=11.3.0",
-    "./js/cases_relations.js": "./js/cases_relations.js?v=11.3.0",
-    "./js/cases_review.js": "./js/cases_review.js?v=11.3.0",
-    "./js/cases_sections.js": "./js/cases_sections.js?v=11.3.0",
-    "./js/cases_spread_leg.js": "./js/cases_spread_leg.js?v=11.3.0",
-    "./js/cases_spread_spine.js": "./js/cases_spread_spine.js?v=11.3.0",
-    "./js/cases_spread_thorax.js": "./js/cases_spread_thorax.js?v=11.3.0",
-    "./js/cases_spread_trunk.js": "./js/cases_spread_trunk.js?v=11.3.0",
-    "./js/cel-material.js": "./js/cel-material.js?v=11.3.0",
-    "./js/content.js": "./js/content.js?v=11.3.0",
-    "./js/detail.js": "./js/detail.js?v=11.3.0",
-    "./js/curves.js": "./js/curves.js?v=11.3.0",
-    "./js/follow_shares.js": "./js/follow_shares.js?v=11.3.0",
-    "./js/riders.js": "./js/riders.js?v=11.3.0",
-    "./js/side.js": "./js/side.js?v=11.3.0",
-    "./js/tissue.js": "./js/tissue.js?v=11.3.0",
-    "./js/twins.js": "./js/twins.js?v=11.3.0",
-    "./js/feat_landmarks.js": "./js/feat_landmarks.js?v=11.3.0",
-    "./js/feat_relations.js": "./js/feat_relations.js?v=11.3.0",
-    "./js/feat_review.js": "./js/feat_review.js?v=11.3.0",
-    "./js/find_index.js": "./js/find_index.js?v=11.3.0",
-    "./js/exam.js": "./js/exam.js?v=11.3.0",
-    "./js/dash.js": "./js/dash.js?v=11.3.0",
-    "./js/dash_ui.js": "./js/dash_ui.js?v=11.3.0",
-    "./js/dental_marks.js": "./js/dental_marks.js?v=11.3.0",
-    "./js/install_hint.js": "./js/install_hint.js?v=11.3.0",
-    "./js/update_check.js": "./js/update_check.js?v=11.3.0",
-    "./js/guard.js": "./js/guard.js?v=11.3.0",
-    "./js/home.js": "./js/home.js?v=11.3.0",
-    "./js/i18n.js": "./js/i18n.js?v=11.3.0",
-    "./js/inner-lines.js": "./js/inner-lines.js?v=11.3.0",
-    "./js/joined.js": "./js/joined.js?v=11.3.0",
-    "./js/edge-ink.js": "./js/edge-ink.js?v=11.3.0",
-    "./js/ink-mask.js": "./js/ink-mask.js?v=11.3.0",
-    "./js/movesize.js": "./js/movesize.js?v=11.3.0",
-    "./js/selftime.js": "./js/selftime.js?v=11.3.0",
-    "./js/main.js": "./js/main.js?v=11.3.0",
-    "./js/menu.js": "./js/menu.js?v=11.3.0",
-    "./js/ink.js": "./js/ink.js?v=11.3.0",
-    "./js/label_group.js": "./js/label_group.js?v=11.3.0",
-    "./js/note_page.js": "./js/note_page.js?v=11.3.0",
-    "./js/notes_book.js": "./js/notes_book.js?v=11.3.0",
-    "./js/notes_cases.js": "./js/notes_cases.js?v=11.3.0",
-    "./js/notes_pack.js": "./js/notes_pack.js?v=11.3.0",
-    "./js/notes_share.js": "./js/notes_share.js?v=11.3.0",
-    "./js/notes_store.js": "./js/notes_store.js?v=11.3.0",
-    "./js/notes_ui.js": "./js/notes_ui.js?v=11.3.0",
-    "./js/page_room.js": "./js/page_room.js?v=11.3.0",
-    "./js/pic_view.js": "./js/pic_view.js?v=11.3.0",
-    "./js/pins.js": "./js/pins.js?v=11.3.0",
-    "./js/progress.js": "./js/progress.js?v=11.3.0",
-    "./js/questions.js": "./js/questions.js?v=11.3.0",
-    "./js/region_picker.js": "./js/region_picker.js?v=11.3.0",
-    "./js/regions.js": "./js/regions.js?v=11.3.0",
-    "./js/review_model.js": "./js/review_model.js?v=11.3.0",
-    "./js/review_ui.js": "./js/review_ui.js?v=11.3.0",
-    "./js/rails.js": "./js/rails.js?v=11.3.0",
-    "./js/review.js": "./js/review.js?v=11.3.0",
-    "./js/search_match.js": "./js/search_match.js?v=11.3.0",
-    "./js/sections.js": "./js/sections.js?v=11.3.0",
-    "./js/selftest.js": "./js/selftest.js?v=11.3.0",
-    "./js/speedtest.js": "./js/speedtest.js?v=11.3.0",
-    "./js/still.js": "./js/still.js?v=11.3.0",
-    "./js/spread.js": "./js/spread.js?v=11.3.0",
-    "./js/store.js": "./js/store.js?v=11.3.0",
-    "./js/tips_view.js": "./js/tips_view.js?v=11.3.0",
-    "./js/tree.js": "./js/tree.js?v=11.3.0",
-    "./js/ui.js": "./js/ui.js?v=11.3.0",
-    "./js/viewer.js": "./js/viewer.js?v=11.3.0",
-    "./js/follow.js": "./js/follow.js?v=11.3.0",
-    "./js/joint_motion.js": "./js/joint_motion.js?v=11.3.0",
-    "./js/motion_ui.js": "./js/motion_ui.js?v=11.3.0",
-    "./js/muscle_drape.js": "./js/muscle_drape.js?v=11.3.0",
-    "./js/muscle_motion.js": "./js/muscle_motion.js?v=11.3.0",
-    "./js/play_view.js": "./js/play_view.js?v=11.3.0"
+    "./js/ahead.js": "./js/ahead.js?v=11.4.0",
+    "./js/apart_cases.js": "./js/apart_cases.js?v=11.4.0",
+    "./js/card.js": "./js/card.js?v=11.4.0",
+    "./js/cases_language.js": "./js/cases_language.js?v=11.4.0",
+    "./js/cases_landmarks.js": "./js/cases_landmarks.js?v=11.4.0",
+    "./js/cases_parts.js": "./js/cases_parts.js?v=11.4.0",
+    "./js/cases_regions.js": "./js/cases_regions.js?v=11.4.0",
+    "./js/cases_relations.js": "./js/cases_relations.js?v=11.4.0",
+    "./js/cases_review.js": "./js/cases_review.js?v=11.4.0",
+    "./js/cases_sections.js": "./js/cases_sections.js?v=11.4.0",
+    "./js/cases_spread_leg.js": "./js/cases_spread_leg.js?v=11.4.0",
+    "./js/cases_spread_spine.js": "./js/cases_spread_spine.js?v=11.4.0",
+    "./js/cases_spread_thorax.js": "./js/cases_spread_thorax.js?v=11.4.0",
+    "./js/cases_spread_trunk.js": "./js/cases_spread_trunk.js?v=11.4.0",
+    "./js/cel-material.js": "./js/cel-material.js?v=11.4.0",
+    "./js/content.js": "./js/content.js?v=11.4.0",
+    "./js/detail.js": "./js/detail.js?v=11.4.0",
+    "./js/curves.js": "./js/curves.js?v=11.4.0",
+    "./js/follow_shares.js": "./js/follow_shares.js?v=11.4.0",
+    "./js/follow_tube.js": "./js/follow_tube.js?v=11.4.0",
+    "./js/riders.js": "./js/riders.js?v=11.4.0",
+    "./js/side.js": "./js/side.js?v=11.4.0",
+    "./js/tissue.js": "./js/tissue.js?v=11.4.0",
+    "./js/twins.js": "./js/twins.js?v=11.4.0",
+    "./js/feat_landmarks.js": "./js/feat_landmarks.js?v=11.4.0",
+    "./js/feat_relations.js": "./js/feat_relations.js?v=11.4.0",
+    "./js/feat_review.js": "./js/feat_review.js?v=11.4.0",
+    "./js/find_index.js": "./js/find_index.js?v=11.4.0",
+    "./js/exam.js": "./js/exam.js?v=11.4.0",
+    "./js/dash.js": "./js/dash.js?v=11.4.0",
+    "./js/dash_ui.js": "./js/dash_ui.js?v=11.4.0",
+    "./js/dental_marks.js": "./js/dental_marks.js?v=11.4.0",
+    "./js/install_hint.js": "./js/install_hint.js?v=11.4.0",
+    "./js/update_check.js": "./js/update_check.js?v=11.4.0",
+    "./js/guard.js": "./js/guard.js?v=11.4.0",
+    "./js/home.js": "./js/home.js?v=11.4.0",
+    "./js/i18n.js": "./js/i18n.js?v=11.4.0",
+    "./js/inner-lines.js": "./js/inner-lines.js?v=11.4.0",
+    "./js/joined.js": "./js/joined.js?v=11.4.0",
+    "./js/edge-ink.js": "./js/edge-ink.js?v=11.4.0",
+    "./js/ink-mask.js": "./js/ink-mask.js?v=11.4.0",
+    "./js/movesize.js": "./js/movesize.js?v=11.4.0",
+    "./js/selftime.js": "./js/selftime.js?v=11.4.0",
+    "./js/main.js": "./js/main.js?v=11.4.0",
+    "./js/menu.js": "./js/menu.js?v=11.4.0",
+    "./js/ink.js": "./js/ink.js?v=11.4.0",
+    "./js/label_group.js": "./js/label_group.js?v=11.4.0",
+    "./js/note_page.js": "./js/note_page.js?v=11.4.0",
+    "./js/notes_book.js": "./js/notes_book.js?v=11.4.0",
+    "./js/notes_cases.js": "./js/notes_cases.js?v=11.4.0",
+    "./js/notes_pack.js": "./js/notes_pack.js?v=11.4.0",
+    "./js/notes_share.js": "./js/notes_share.js?v=11.4.0",
+    "./js/notes_store.js": "./js/notes_store.js?v=11.4.0",
+    "./js/notes_ui.js": "./js/notes_ui.js?v=11.4.0",
+    "./js/page_room.js": "./js/page_room.js?v=11.4.0",
+    "./js/pic_view.js": "./js/pic_view.js?v=11.4.0",
+    "./js/pins.js": "./js/pins.js?v=11.4.0",
+    "./js/progress.js": "./js/progress.js?v=11.4.0",
+    "./js/questions.js": "./js/questions.js?v=11.4.0",
+    "./js/region_picker.js": "./js/region_picker.js?v=11.4.0",
+    "./js/regions.js": "./js/regions.js?v=11.4.0",
+    "./js/review_model.js": "./js/review_model.js?v=11.4.0",
+    "./js/review_ui.js": "./js/review_ui.js?v=11.4.0",
+    "./js/rails.js": "./js/rails.js?v=11.4.0",
+    "./js/review.js": "./js/review.js?v=11.4.0",
+    "./js/search_match.js": "./js/search_match.js?v=11.4.0",
+    "./js/sections.js": "./js/sections.js?v=11.4.0",
+    "./js/selftest.js": "./js/selftest.js?v=11.4.0",
+    "./js/speedtest.js": "./js/speedtest.js?v=11.4.0",
+    "./js/still.js": "./js/still.js?v=11.4.0",
+    "./js/spread.js": "./js/spread.js?v=11.4.0",
+    "./js/store.js": "./js/store.js?v=11.4.0",
+    "./js/themes.js": "./js/themes.js?v=11.4.0",
+    "./js/tips_view.js": "./js/tips_view.js?v=11.4.0",
+    "./js/tree.js": "./js/tree.js?v=11.4.0",
+    "./js/ui.js": "./js/ui.js?v=11.4.0",
+    "./js/viewer.js": "./js/viewer.js?v=11.4.0",
+    "./js/follow.js": "./js/follow.js?v=11.4.0",
+    "./js/joint_motion.js": "./js/joint_motion.js?v=11.4.0",
+    "./js/motion_ui.js": "./js/motion_ui.js?v=11.4.0",
+    "./js/muscle_drape.js": "./js/muscle_drape.js?v=11.4.0",
+    "./js/muscle_motion.js": "./js/muscle_motion.js?v=11.4.0",
+    "./js/play_view.js": "./js/play_view.js?v=11.4.0"
   }
 }
 </script>
@@ -117,20 +120,20 @@
 <link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="vendor/three/addons/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="vendor/three-mesh-bvh/index.module.js">
-<link rel="modulepreload" href="js/main.js?v=11.3.0">
-<link rel="modulepreload" href="js/viewer.js?v=11.3.0">
-<link rel="modulepreload" href="js/cel-material.js?v=11.3.0">
-<link rel="modulepreload" href="js/ui.js?v=11.3.0">
-<link rel="modulepreload" href="js/i18n.js?v=11.3.0">
-<link rel="modulepreload" href="js/detail.js?v=11.3.0">
-<link rel="modulepreload" href="js/guard.js?v=11.3.0">
-<link rel="modulepreload" href="js/tree.js?v=11.3.0">
-<link rel="modulepreload" href="js/menu.js?v=11.3.0">
-<link rel="modulepreload" href="js/sections.js?v=11.3.0">
-<link rel="modulepreload" href="js/joined.js?v=11.3.0">
-<link rel="modulepreload" href="js/region_picker.js?v=11.3.0">
-<link rel="modulepreload" href="js/home.js?v=11.3.0">
-<script src="js/mix.js?v=11.3.0"></script>
+<link rel="modulepreload" href="js/main.js?v=11.4.0">
+<link rel="modulepreload" href="js/viewer.js?v=11.4.0">
+<link rel="modulepreload" href="js/cel-material.js?v=11.4.0">
+<link rel="modulepreload" href="js/ui.js?v=11.4.0">
+<link rel="modulepreload" href="js/i18n.js?v=11.4.0">
+<link rel="modulepreload" href="js/detail.js?v=11.4.0">
+<link rel="modulepreload" href="js/guard.js?v=11.4.0">
+<link rel="modulepreload" href="js/tree.js?v=11.4.0">
+<link rel="modulepreload" href="js/menu.js?v=11.4.0">
+<link rel="modulepreload" href="js/sections.js?v=11.4.0">
+<link rel="modulepreload" href="js/joined.js?v=11.4.0">
+<link rel="modulepreload" href="js/region_picker.js?v=11.4.0">
+<link rel="modulepreload" href="js/home.js?v=11.4.0">
+<script src="js/mix.js?v=11.4.0"></script>
 <script>
 // Classic watchdog: runs on every browser. Shows the "no 3D" card when WebGL 2 is
 // missing or the module code does not start in time; also starts the downloads early.
@@ -172,6 +175,18 @@
   var theme = q.get('bg') || s.themeMode || (s.theme === 'light' ? 'light' : '');
   if (theme !== 'light' && theme !== 'dark') theme = W.matchMedia && W.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', theme);
+  // the background chosen (js/themes.js, css/themes.css): the cats or one of the app's scenes is on before the
+  // first paint, at its strength. A picture of the student's own comes with the module: until then the page's
+  // own background. (The names here are js/themes.js BUILT_IN.)
+  var backdrop = q.get('backdrop') || s.backdrop;
+  if (/^(cats|hills|lanterns|sea|forest)$/.test(backdrop)) {
+    document.documentElement.setAttribute('data-backdrop', backdrop);
+    var calm = s.backdropCalm && s.backdropCalm[backdrop];
+    if (calm === 'vivid' || calm === 'soft') document.documentElement.setAttribute('data-calm', calm);
+    // the parts list opens with a wide window unless it was folded away: the picture stands beside it from the
+    // first paint on (js/main.js listStays and drawerWidth, in the same numbers)
+    if (W.matchMedia && W.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1) and (min-height: 481px)').matches && s.listFolded !== true && q.get('drawer') !== '0') document.documentElement.style.setProperty('--stage-l0', (W.innerWidth > 1180 ? 364 : 324) + 'px');
+  }
   // the page shown first (data-page: home or model): home=1 or home=0 in the address; else, at the address
   // this tab was left at, the page that was in view (main.js keeps both, so a reload stays on it); else the
   // Study page on a plain start (an address that names no content) and the model on any other (a link to a
@@ -441,7 +456,7 @@
   }
 })();
 </script>
-<script type="module" src="js/main.js?v=11.3.0"></script>
+<script type="module" src="js/main.js?v=11.4.0"></script>
 </head>
 <body>
 <div id="app">
@@ -550,6 +565,29 @@
         <button type="button" data-theme="auto" data-t="mode_auto">Tự động</button>
       </div>
       <p id="mode-note" class="menu-note" data-t="mode_auto_note" hidden>Theo chế độ sáng hoặc tối của thiết bị này.</p>
+    </div>
+    <div class="menu-row" id="backdrop-row">
+      <span class="menu-label" data-t="backdrop_label">Hình nền</span>
+      <div id="backdrop-grid" role="group" data-t-aria="backdrop_label">
+        <button type="button" data-backdrop="default"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_default">Mặc định</span></button>
+        <button type="button" data-backdrop="cats"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_cats">Mèo</span></button>
+        <button type="button" data-backdrop="hills"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_hills">Đồi cỏ</span></button>
+        <button type="button" data-backdrop="lanterns"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_lanterns">Đèn lồng</span></button>
+        <button type="button" data-backdrop="sea"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_sea">Bờ biển</span></button>
+        <button type="button" data-backdrop="forest"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_forest">Rừng cây</span></button>
+        <button type="button" id="backdrop-add"><span class="backdrop-view" aria-hidden="true">+</span><span data-t="backdrop_add">Thêm ảnh</span></button>
+      </div>
+      <div id="own-row" hidden>
+        <span class="menu-label" data-t="calm_label">Độ rõ của ảnh</span>
+        <div class="seg" role="group" id="calm-seg" data-t-aria="calm_label">
+          <button type="button" data-calm="vivid" data-t="calm_vivid">Rõ</button>
+          <button type="button" data-calm="medium" data-t="calm_medium">Vừa</button>
+          <button type="button" data-calm="soft" data-t="calm_soft">Dịu</button>
+        </div>
+        <button type="button" id="own-remove" data-t="own_remove">Xóa ảnh này</button>
+      </div>
+      <p class="own-note" data-t="own_note">Ảnh của bạn chỉ lưu trên thiết bị này.</p>
+      <input type="file" id="own-file" accept="image/*" multiple hidden>
     </div>
     <div class="menu-row">
       <span class="menu-label" data-t="colouring">Tô màu</span>
