@@ -262,6 +262,19 @@ export function questionView( view, ctx ) {
     const under = after.getBoundingClientRect().bottom - foot.getBoundingClientRect().top;
     if ( options && page && under <= options.getBoundingClientRect().top - page.getBoundingClientRect().top - 4 ) page.scrollTop += Math.max( 0, under );
     else ( after.querySelector( '.rv-latin' ) || after.children[ 1 ] || after ).scrollIntoView( { block: 'nearest' } );
+    if ( page ) clearEdge( page );
+  };
+  // (no line of the question is cut in half by the edge it went under: the rest of that line goes too. At the end of
+  // what scrolls, the room for it is added under the answer)
+  const clearEdge = ( page ) => {
+    const edge = page.getBoundingClientRect().top, words = [ ...box.children ].find( ( x ) => x.tagName === 'P' && x.getBoundingClientRect().top < edge && x.getBoundingClientRect().bottom > edge );
+    if ( ! words ) return;
+    const line = parseFloat( getComputedStyle( words ).lineHeight ), over = ( edge - words.getBoundingClientRect().top ) % line;
+    if ( over <= 3 || line - over <= 3 ) return; // (the bare room over or under the letters)
+    const to = page.scrollTop + line - over;
+    page.scrollTop = to;
+    const lacks = to - page.scrollTop;
+    if ( lacks >= 1 ) { after.style.paddingBottom = parseFloat( getComputedStyle( after ).paddingBottom ) + lacks + 'px'; page.scrollTop = to; }
   };
   // in the exam a pick shows only which one she chose
   const marked = ( list, v, key ) => {

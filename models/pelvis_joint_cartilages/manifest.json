@@ -1,0 +1,313 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "pelvis_joint_cartilages",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.061781,
+   0.829191,
+   -0.062385
+  ],
+  "max": [
+   0.061781,
+   0.974611,
+   0.046897
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/pelvis_joint_cartilages/cartilages_low.glb",
+   "triangles": 918,
+   "vertices": 471,
+   "bytes": 42248,
+   "bbox": {
+    "min": [
+     -0.061705,
+     0.829193,
+     -0.061906
+    ],
+    "max": [
+     0.061646,
+     0.974568,
+     0.046657
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/pelvis_joint_cartilages/cartilages_medium.glb",
+   "triangles": 3680,
+   "vertices": 1852,
+   "bytes": 141748,
+   "bbox": {
+    "min": [
+     -0.061787,
+     0.829191,
+     -0.062354
+    ],
+    "max": [
+     0.061787,
+     0.974591,
+     0.046832
+    ]
+   }
+  },
+  "full": {
+   "file": "models/pelvis_joint_cartilages/cartilages_full.glb",
+   "triangles": 6510,
+   "vertices": 3267,
+   "bytes": 243640,
+   "bbox": {
+    "min": [
+     -0.061781,
+     0.829191,
+     -0.062385
+    ],
+    "max": [
+     0.061781,
+     0.974611,
+     0.046897
+    ]
+   }
+  }
+ },
+ "classes": {
+  "joint_cartilage": {
+   "en": "Joint cartilage",
+   "vi": "Sụn khớp"
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.auricular_surface_of_sacrum_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the auricular surface of the sacrum",
+   "vi": "Sụn khớp diện nhĩ xương cùng",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "sacrum",
+   "triangles": {
+    "low": 346,
+    "medium": 836,
+    "full": 1486
+   },
+   "bbox": {
+    "min": [
+     -0.061633,
+     0.912717,
+     -0.062384
+    ],
+    "max": [
+     -0.043559,
+     0.974599,
+     -0.017883
+    ]
+   },
+   "center": [
+    -0.052596,
+    0.943658,
+    -0.040134
+   ],
+   "on": "sacrum"
+  },
+  {
+   "id": "cart.auricular_surface_of_hip_bone_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the auricular surface of the hip bone",
+   "vi": "Sụn khớp diện nhĩ xương chậu",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "hip_bone_r",
+   "triangles": {
+    "low": 68,
+    "medium": 686,
+    "full": 1182
+   },
+   "bbox": {
+    "min": [
+     -0.061781,
+     0.915321,
+     -0.058337
+    ],
+    "max": [
+     -0.04359,
+     0.957772,
+     -0.020498
+    ]
+   },
+   "center": [
+    -0.052686,
+    0.936546,
+    -0.039417
+   ],
+   "on": "hip_bone_r"
+  },
+  {
+   "id": "cart.symphysial_surface_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Cartilage of the symphysial surface",
+   "vi": "Sụn mặt khớp mu",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "hip_bone_r",
+   "triangles": {
+    "low": 48,
+    "medium": 302,
+    "full": 568
+   },
+   "bbox": {
+    "min": [
+     -0.005596,
+     0.829191,
+     0.020742
+    ],
+    "max": [
+     -0.002066,
+     0.853317,
+     0.046897
+    ]
+   },
+   "center": [
+    -0.003831,
+    0.841254,
+    0.033819
+   ],
+   "on": "hip_bone_r"
+  },
+  {
+   "id": "cart.auricular_surface_of_sacrum_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the auricular surface of the sacrum",
+   "vi": "Sụn khớp diện nhĩ xương cùng",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "sacrum",
+   "triangles": {
+    "low": 340,
+    "medium": 872,
+    "full": 1504
+   },
+   "bbox": {
+    "min": [
+     0.04348,
+     0.912717,
+     -0.062385
+    ],
+    "max": [
+     0.061541,
+     0.974611,
+     -0.017883
+    ]
+   },
+   "center": [
+    0.052511,
+    0.943664,
+    -0.040134
+   ],
+   "on": "sacrum"
+  },
+  {
+   "id": "cart.auricular_surface_of_hip_bone_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the auricular surface of the hip bone",
+   "vi": "Sụn khớp diện nhĩ xương chậu",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "hip_bone_l",
+   "triangles": {
+    "low": 68,
+    "medium": 686,
+    "full": 1202
+   },
+   "bbox": {
+    "min": [
+     0.043593,
+     0.915321,
+     -0.058337
+    ],
+    "max": [
+     0.061781,
+     0.957772,
+     -0.020498
+    ]
+   },
+   "center": [
+    0.052687,
+    0.936546,
+    -0.039417
+   ],
+   "on": "hip_bone_l"
+  },
+  {
+   "id": "cart.symphysial_surface_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Cartilage of the symphysial surface",
+   "vi": "Sụn mặt khớp mu",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "hip_bone_l",
+   "triangles": {
+    "low": 48,
+    "medium": 298,
+    "full": 568
+   },
+   "bbox": {
+    "min": [
+     0.002066,
+     0.829191,
+     0.020742
+    ],
+    "max": [
+     0.005596,
+     0.853317,
+     0.046897
+    ]
+   },
+   "center": [
+    0.003831,
+    0.841254,
+    0.033819
+   ],
+   "on": "hip_bone_l"
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0); the shell on them is made by tools/cartilage/articular.py",
+ "landmarks": {
+  "file": "models/pelvis_joint_cartilages/landmarks.json",
+  "count": 0
+ }
+}

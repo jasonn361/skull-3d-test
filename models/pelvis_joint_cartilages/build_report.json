@@ -1,0 +1,274 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0); the shell on them is made by tools/cartilage/articular.py",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/pelvis_joint_cartilages/cartilages_low.glb",
+   "triangles": 918,
+   "vertices": 471,
+   "bytes": 42248,
+   "bbox": {
+    "min": [
+     -0.061705,
+     0.829193,
+     -0.061906
+    ],
+    "max": [
+     0.061646,
+     0.974568,
+     0.046657
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/pelvis_joint_cartilages/cartilages_medium.glb",
+   "triangles": 3680,
+   "vertices": 1852,
+   "bytes": 141748,
+   "bbox": {
+    "min": [
+     -0.061787,
+     0.829191,
+     -0.062354
+    ],
+    "max": [
+     0.061787,
+     0.974591,
+     0.046832
+    ]
+   }
+  },
+  "full": {
+   "file": "models/pelvis_joint_cartilages/cartilages_full.glb",
+   "triangles": 6510,
+   "vertices": 3267,
+   "bytes": 243640,
+   "bbox": {
+    "min": [
+     -0.061781,
+     0.829191,
+     -0.062385
+    ],
+    "max": [
+     0.061781,
+     0.974611,
+     0.046897
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.auricular_surface_of_sacrum_r",
+   "source_objects": [
+    "sacrum"
+   ],
+   "triangles": {
+    "low": 346,
+    "medium": 836,
+    "full": 1486
+   },
+   "vertices": {
+    "low": 175,
+    "medium": 420,
+    "full": 745
+   },
+   "bbox": {
+    "min": [
+     -0.061633,
+     0.912717,
+     -0.062384
+    ],
+    "max": [
+     -0.043559,
+     0.974599,
+     -0.017883
+    ]
+   },
+   "center": [
+    -0.052596,
+    0.943658,
+    -0.040134
+   ]
+  },
+  {
+   "id": "cart.auricular_surface_of_hip_bone_r",
+   "source_objects": [
+    "hip_bone_r"
+   ],
+   "triangles": {
+    "low": 68,
+    "medium": 686,
+    "full": 1182
+   },
+   "vertices": {
+    "low": 36,
+    "medium": 345,
+    "full": 593
+   },
+   "bbox": {
+    "min": [
+     -0.061781,
+     0.915321,
+     -0.058337
+    ],
+    "max": [
+     -0.04359,
+     0.957772,
+     -0.020498
+    ]
+   },
+   "center": [
+    -0.052686,
+    0.936546,
+    -0.039417
+   ]
+  },
+  {
+   "id": "cart.symphysial_surface_r",
+   "source_objects": [
+    "hip_bone_r"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 302,
+    "full": 568
+   },
+   "vertices": {
+    "low": 26,
+    "medium": 153,
+    "full": 286
+   },
+   "bbox": {
+    "min": [
+     -0.005596,
+     0.829191,
+     0.020742
+    ],
+    "max": [
+     -0.002066,
+     0.853317,
+     0.046897
+    ]
+   },
+   "center": [
+    -0.003831,
+    0.841254,
+    0.033819
+   ]
+  },
+  {
+   "id": "cart.auricular_surface_of_sacrum_l",
+   "source_objects": [
+    "sacrum"
+   ],
+   "triangles": {
+    "low": 340,
+    "medium": 872,
+    "full": 1504
+   },
+   "vertices": {
+    "low": 172,
+    "medium": 438,
+    "full": 754
+   },
+   "bbox": {
+    "min": [
+     0.04348,
+     0.912717,
+     -0.062385
+    ],
+    "max": [
+     0.061541,
+     0.974611,
+     -0.017883
+    ]
+   },
+   "center": [
+    0.052511,
+    0.943664,
+    -0.040134
+   ]
+  },
+  {
+   "id": "cart.auricular_surface_of_hip_bone_l",
+   "source_objects": [
+    "hip_bone_l"
+   ],
+   "triangles": {
+    "low": 68,
+    "medium": 686,
+    "full": 1202
+   },
+   "vertices": {
+    "low": 36,
+    "medium": 345,
+    "full": 603
+   },
+   "bbox": {
+    "min": [
+     0.043593,
+     0.915321,
+     -0.058337
+    ],
+    "max": [
+     0.061781,
+     0.957772,
+     -0.020498
+    ]
+   },
+   "center": [
+    0.052687,
+    0.936546,
+    -0.039417
+   ]
+  },
+  {
+   "id": "cart.symphysial_surface_l",
+   "source_objects": [
+    "hip_bone_l"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 298,
+    "full": 568
+   },
+   "vertices": {
+    "low": 26,
+    "medium": 151,
+    "full": 286
+   },
+   "bbox": {
+    "min": [
+     0.002066,
+     0.829191,
+     0.020742
+    ],
+    "max": [
+     0.005596,
+     0.853317,
+     0.046897
+    ]
+   },
+   "center": [
+    0.003831,
+    0.841254,
+    0.033819
+   ]
+  }
+ ]
+}

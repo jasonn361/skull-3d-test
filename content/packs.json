@@ -111,6 +111,38 @@
    "url": "content/cut_flat_bone/pack.json"
   },
   {
+   "id": "nose_cartilages",
+   "url": "content/nose_cartilages/pack.json"
+  },
+  {
+   "id": "lower_limb_joint_cartilages",
+   "url": "content/lower_limb_joint_cartilages/pack.json"
+  },
+  {
+   "id": "upper_limb_joint_cartilages",
+   "url": "content/upper_limb_joint_cartilages/pack.json"
+  },
+  {
+   "id": "ear_cartilages",
+   "url": "content/ear_cartilages/pack.json"
+  },
+  {
+   "id": "skull_joint_cartilages",
+   "url": "content/skull_joint_cartilages/pack.json"
+  },
+  {
+   "id": "pelvis_joint_cartilages",
+   "url": "content/pelvis_joint_cartilages/pack.json"
+  },
+  {
+   "id": "vertebral_column_joint_cartilages",
+   "url": "content/vertebral_column_joint_cartilages/pack.json"
+  },
+  {
+   "id": "thorax_joint_cartilages",
+   "url": "content/thorax_joint_cartilages/pack.json"
+  },
+  {
    "id": "lower_limb_vessels",
    "url": "content/lower_limb_vessels/pack.json"
   },

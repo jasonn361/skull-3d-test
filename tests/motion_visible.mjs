@@ -9,7 +9,7 @@ import { noDraw, share } from './motion_opts.mjs';
 const url = process.argv[2], only = process.argv.slice(3);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 await p.addInitScript(() => localStorage.setItem('install_hint', JSON.stringify({ ok: true })));
-p.on('pageerror', e => console.log('ERR', e.message));
+let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); });
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
 await p.waitForTimeout(2500); await noDraw(p);
 const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts].filter(([k, q]) => q.def.layer === 'muscle').map(([k]) => k)));
@@ -78,6 +78,6 @@ for (const id of ids) {
   if (why) { bad++; console.log('FAIL', id, why); }
   else console.log('ok  ', id, r.joint ? r.moved + ' bones move' : 'shortens in place', r.why ? '' : '(no "why it matters")');
 }
-console.log(`${ids.length} muscles, ${bad} failing`);
-console.log('MOTION VISIBLE: ' + (bad ? 'FAIL' : 'PASS'));
-await b.close(); process.exit(bad ? 1 : 0);
+console.log(`${ids.length} muscles, ${bad} failing, ${errs} page errors`);
+console.log('MOTION VISIBLE: ' + (bad || errs ? 'FAIL' : 'PASS'));
+await b.close(); process.exit(bad || errs ? 1 : 0);
