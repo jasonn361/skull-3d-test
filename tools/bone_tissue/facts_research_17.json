@@ -256,7 +256,9 @@
    "kind": "structure",
    "depth": "core",
    "where": [
-    "cut_wrist"
+    "cut_wrist",
+    "cut_ankle",
+    "cut_midfoot"
    ],
    "text": {
     "vi": "Bao khớp là lớp mô sợi bao quanh khớp và đóng kín ổ khớp; mặt trong của nó được lót bởi màng hoạt dịch.",

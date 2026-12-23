@@ -3,7 +3,7 @@
 #   groups: (card, name or None: that of the layer's card, its parts); own: what the notes of its parts and groups say first;
 #   pictures: what every note goes on with; near: the pieces on which a picked part is framed, if not on all of them;
 #   without: lines of those layers' cards that are left out here, as the card already says so;
-#   said: {a card that only this view has: (a card of those layers, the facts that it takes over from it)};
+#   said: {a card that only this view has: (a card of those layers, the facts that it takes over from it), or a list of these};
 #   pick: where the view opens from several parts, the one that it was opened from is picked in it.
 APPROX = {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'}
 STRUTS = {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'}
@@ -107,4 +107,90 @@ VIEWS['cut_wrist'] = {
              **{k: ['joint'] for k in ('bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow')}, 'bc_joint_capsules': ['half', 'across']},
     'about': 'the right wrist, cut lengthwise from side to side (the cut bends with its hollow) and across at the height of the pisiform, and from the first cut the place where radius, scaphoid, lunate and '
              'capitate meet, drawn {times} times larger than real.',
+}
+
+
+# ------------------------------------------------------------------ the ankle
+LEG, HINDFOOT = ('tibia', 'fibula'), ('talus', 'calcaneus', 'navicular', 'cuboid')
+ANKLE_TIES = tuple('lig.' + k for k in ('posterior_tibiofibular', 'deltoid', 'interosseous_talocalcaneal', 'lateral_talocalcaneal', 'talonavicular', 'plantar_calcaneocuboid', 'long_plantar'))
+CLEFTS = {              # as at the wrist
+    'bc_talocrural_cavity': ('joint.ankle', ('f.tibia.medial_malleolus.talus', 'f.talus.ankle_fibula')),
+    'bc_talocalcaneal_cavity': ('joint.subtalar', ('f.talus.calcaneus',)),
+    'bc_talocalcaneonavicular_cavity': ('joint.talonavicular', ('f.talus.navicular',)),
+    'bc_calcaneocuboid_cavity': ('joint.calcaneocuboid', ('f.calcaneus.cuboid',))}
+SINUS = {'vi': 'Mỡ và mạch máu trong xoang cổ chân không có trong hình.', 'en': 'The fat and the vessels in the tarsal sinus are not shown.'}
+SOLE = {'vi': 'Phần trước của dây chằng này không có trong hình.', 'en': 'The front part of this ligament is not shown.'}
+VIEWS['cut_ankle'] = {
+    'label': {'vi': 'Bên trong cổ chân', 'en': 'Inside the ankle'},
+    'cut_of': [f'{k}_{side}' for k in ('talus', 'calcaneus', *ANKLE_TIES) for side in 'rl'], 'pick': True, 'home': 'lower_limb', 'group': 'limbs',
+    'layers': ('lower_limb', 'lower_limb_ligaments'),
+    'groups': [
+        ('tarsals', None, [*HINDFOOT, 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow']),
+        ('bc_leg_bones', ('Xương cẳng chân', 'Bones of the leg'), list(LEG)),
+        ('l_inferior_tibiofibular', None, ['bc_interosseous_tibiofibular_ligament', 'lig.posterior_tibiofibular']),
+        ('l_ankle_joint', None, ['bc_talocrural_cavity', 'lig.deltoid']),
+        ('l_foot_joints', None, ['bc_talocalcaneal_cavity', 'lig.interosseous_talocalcaneal', 'lig.lateral_talocalcaneal']),
+        ('l_talocalcaneonavicular', None, ['bc_talocalcaneonavicular_cavity', 'lig.talonavicular']),
+        ('l_calcaneocuboid', None, ['bc_calcaneocuboid_cavity', 'lig.plantar_calcaneocuboid', 'lig.long_plantar']),
+        ('bc_synovial_joints', ('Khớp hoạt dịch', 'Synovial joints'), ['bc_articular_cartilage', 'bc_joint_capsules']),
+    ],
+    'said': {**CLEFTS, 'bc_leg_bones': ('region.leg', ('f.region.leg.identity', 'f.region.leg.two_bones')), 'l_inferior_tibiofibular': ('tibia.fibular_notch', ('f.tibia.fibular_notch.syndesmosis',)),
+             'l_ankle_joint': ('region.ankle', ('f.region.ankle.mortise',)), 'l_foot_joints': ('joint.subtalar', ('f.calcaneus.talus',)),
+             'l_talocalcaneonavicular': ('joint.talonavicular', ('f.navicular.talus',)), 'l_calcaneocuboid': ('joint.calcaneocuboid', ('f.cuboid.calcaneus',))},
+    'own': {**{k: said(APPROX, STRUTS) for k in (*HINDFOOT, *LEG)}, 'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_articular_cartilage': CARTILAGE, **{k: CAVITY for k in CLEFTS}, 'bc_joint_capsules': CAPSULE,
+            **{k: LIGAMENT for k in (*ANKLE_TIES, 'bc_interosseous_tibiofibular_ligament')}, 'lig.interosseous_talocalcaneal': said(LIGAMENT, SINUS), 'lig.long_plantar': said(LIGAMENT, SOLE)},
+    'pictures': {
+        'vi': 'Bên trái: cổ chân phải được cắt dọc, nửa ngoài nhìn từ phía trong, các ngón chân ở bên trái, gót chân ở bên phải; mặt cắt uốn theo các xương. '
+              'Phía trên bên phải: cắt từ bên này sang bên kia qua hai mắt cá, phần sau nhìn từ phía trước, mắt cá ngoài ở bên trái. '
+              'Phía dưới bên phải: chỗ xương chày, xương mác và xương sên gặp nhau trong mặt cắt thứ hai, được vẽ lớn hơn thực tế khoảng {times} lần.',
+        'en': 'Left: the right ankle cut lengthwise, the outer half seen from the inner side, the toes to the left and the heel to the right; the cut bends with the bones. '
+              'Top right: cut from side to side through both malleoli, the back part seen from the front, the lateral malleolus on the left. '
+              'Bottom right: where the tibia, the fibula and the talus meet in the second cut, drawn about {times} times larger than real.'},
+    'near': {**{k: ['half'] for k in (*HINDFOOT, 'tibia', *ANKLE_TIES, *CLEFTS)}, **{k: ['across'] for k in ('fibula', 'bc_talocrural_cavity', 'bc_interosseous_tibiofibular_ligament', 'lig.deltoid', 'lig.lateral_talocalcaneal')},
+             **{k: ['joint'] for k in ('bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow')}, 'bc_joint_capsules': ['half', 'across']},
+    'about': 'the right ankle, cut lengthwise through tibia, talus, navicular, calcaneus and cuboid (the cut bends with the bones) and from side to side through both malleoli, and from the second cut the place where '
+             'tibia, fibula and talus meet, drawn {times} times larger than real.',
+}
+
+
+# ------------------------------------------------------------------ the middle of the foot
+WEDGES, META = ('medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform'), tuple('metatarsal_%d' % i for i in range(1, 6))
+WEDGED, CUBED = (tuple('lig.%s_%s' % (side, k) for side in ('dorsal', 'plantar', 'interosseous')) for k in ('intercuneiform', 'cuneocuboid'))
+TIED = *WEDGED, *CUBED, 'lig.interosseous_cuneometatarsal', 'lig.interosseous_metatarsal'
+ROOMS = 'bc_talocalcaneonavicular_cavity', 'bc_calcaneocuboid_cavity', 'bc_cuneonavicular_cavity', 'bc_first_tarsometatarsal_cavity', 'bc_lateral_tarsometatarsal_cavity'
+APART = {'vi': 'Trong hình, các phần của ổ khớp này ở hai bên dây chằng có vẻ tách rời nhau; chúng thông nhau ở chỗ không có dây chằng.',
+         'en': 'In this view its parts on either side of the ligaments look separate; they connect where there is no ligament.'}
+VIEWS['cut_midfoot'] = {
+    'label': {'vi': 'Bên trong phần giữa bàn chân', 'en': 'Inside the midfoot'},
+    'cut_of': [f'{k}_{side}' for k in ('navicular', 'cuboid', *WEDGES, *TIED) for side in 'rl'], 'pick': True, 'home': 'lower_limb', 'group': 'limbs',
+    'layers': ('lower_limb', 'lower_limb_ligaments'),
+    'groups': [
+        ('tarsals', None, [*HINDFOOT, *WEDGES, 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow']),
+        ('metatarsals', None, list(META)),
+        ('l_talocalcaneonavicular', None, [ROOMS[0]]),
+        ('l_calcaneocuboid', None, [ROOMS[1]]),
+        ('l_cuneonavicular', None, [ROOMS[2]]),
+        ('l_intercuneiform', None, list(WEDGED)),
+        ('l_cuneocuboid', None, list(CUBED)),
+        ('l_tarsometatarsal', None, [*ROOMS[3:], TIED[-2]]),
+        ('l_intermetatarsal', None, [TIED[-1]]),
+        ('bc_synovial_joints', ('Khớp hoạt dịch', 'Synovial joints'), ['bc_articular_cartilage', 'bc_joint_capsules']),
+    ],
+    'said': {**{k: CLEFTS[k] for k in ROOMS[:2]}, ROOMS[3]: ('joint.tarsometatarsal_1', ('f.medial_cuneiform.metatarsal_1',)), ROOMS[4]: ('joint.tarsometatarsal_4_5', ('f.cuboid.metatarsals',)),
+             **{k: VIEWS['cut_ankle']['said'][k] for k in ('l_talocalcaneonavicular', 'l_calcaneocuboid')}, 'l_cuneonavicular': ('joint.cuneonavicular', ('f.navicular.cuneiforms',)),
+             'l_intercuneiform': ('joint.intercuneiform', ('f.joint.intercuneiform.identity',)), 'l_cuneocuboid': ('joint.cuneocuboid', ('f.lateral_cuneiform.cuboid',)),
+             'l_tarsometatarsal': ('metatarsals', ('f.metatarsals.bases_tarsals',)),
+             'l_intermetatarsal': [('joint.intermetatarsal_2_3', ('f.metatarsal_3.base.sides',)), ('joint.intermetatarsal_4_5', ('f.joint.intermetatarsal_4_5.identity',))]},
+    'own': {**{k: said(APPROX, STRUTS) for k in (*HINDFOOT, *WEDGES, *META)}, 'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_articular_cartilage': CARTILAGE, **{k: CAVITY for k in ROOMS},
+            ROOMS[2]: said(CAVITY, APART), 'bc_joint_capsules': CAPSULE, **{k: LIGAMENT for k in TIED}},
+    'pictures': {
+        'vi': 'Bên trái: phần giữa bàn chân phải được cắt chếch qua các khớp, phần phía gan chân nhìn từ trên xuống, các ngón chân ở phía trên, ngón cái ở bên trái; mặt cắt uốn theo các khớp. '
+              'Phía trên bên phải: cắt ngang qua ba xương chêm và xương hộp, phần sau nhìn từ phía trước, bờ trong bàn chân ở bên phải. '
+              'Phía dưới bên phải: chỗ xương chêm trong và xương chêm giữa gặp xương đốt bàn chân II trong mặt cắt thứ nhất, được vẽ lớn hơn thực tế khoảng {times} lần.',
+        'en': 'Left: the middle of the right foot cut on a slant through its joints, the part toward the sole seen from above, the toes at the top and the big toe on the left; the cut bends with the joints. '
+              'Top right: cut across through the three cuneiforms and the cuboid, the back part seen from the front, the inner edge of the foot on the right. '
+              'Bottom right: where the medial and the intermediate cuneiform meet metatarsal II in the first cut, drawn about {times} times larger than real.'},
+    'near': {**{k: ['half'] for k in (*HINDFOOT, *WEDGES, *META, *ROOMS, *TIED)}, **{k: ['across'] for k in (*WEDGED, *CUBED)}, **{k: ['joint'] for k in ('bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow')}},
+    'about': 'the middle of the right foot, cut on a slant through its joints (the cut bends with them) and across through the three cuneiforms and the cuboid, and from the first cut the place where the medial '
+             'and the intermediate cuneiform meet metatarsal II, drawn {times} times larger than real.',
 }

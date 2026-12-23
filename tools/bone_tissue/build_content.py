@@ -135,7 +135,16 @@ PARTS = {
     'bc_pisiform_cavity': ('ổ khớp xương đậu', 'cavity of the pisiform joint', [], [], '#3A3F47', '#8A5A3C', 'wrist', False),
     'bc_carpometacarpal_cavity': ('ổ khớp cổ tay – bàn tay', 'cavity of the carpometacarpal joints', [], [], '#3A3F47', '#A04A52', 'wrist', False),
     'bc_thumb_carpometacarpal_cavity': ('ổ khớp cổ tay – đốt bàn tay ngón cái', 'cavity of the carpometacarpal joint of the thumb', [], [], '#3A3F47', '#5F6E2E', 'wrist', False),
-    'bc_joint_capsules': ('bao khớp', 'joint capsules', [], [], '#A8A49E', '#C79BE8', 'wrist', False),
+    # the ankle and the middle of the foot (names: those of its joints in the app's own cards; the ligament's: facts_research_18.json, notes)
+    'bc_joint_capsules': ('bao khớp', 'joint capsules', [], [], '#A8A49E', '#C79BE8', 'ankle', False),
+    'bc_talocrural_cavity': ('ổ khớp cổ chân', 'cavity of the ankle joint', [], ['cavity of the talocrural joint'], '#3A3F47', '#3F5E8C', 'ankle', False),
+    'bc_talocalcaneal_cavity': ('ổ khớp dưới sên', 'cavity of the subtalar joint', [], ['cavity of the talocalcaneal joint'], '#3A3F47', '#7A4F8F', 'ankle', False),
+    'bc_talocalcaneonavicular_cavity': ('ổ khớp sên – gót – ghe', 'cavity of the talocalcaneonavicular joint', [], [], '#3A3F47', '#2F7D78', 'ankle', False),
+    'bc_calcaneocuboid_cavity': ('ổ khớp gót – hộp', 'cavity of the calcaneocuboid joint', [], [], '#3A3F47', '#8A5A3C', 'ankle', False),
+    'bc_interosseous_tibiofibular_ligament': ('dây chằng chày mác gian cốt', 'interosseous tibiofibular ligament', [], [], '#EDEBE7', '#E0A86A', 'ankle', True),
+    'bc_cuneonavicular_cavity': ('ổ khớp chêm – ghe', 'cavity of the cuneonavicular joint', [], [], '#3A3F47', '#3F5E8C', 'midfoot', False),
+    'bc_first_tarsometatarsal_cavity': ('ổ khớp cổ chân – đốt bàn chân I', 'cavity of the first tarsometatarsal joint', [], [], '#3A3F47', '#A04A52', 'midfoot', False),
+    'bc_lateral_tarsometatarsal_cavity': ('ổ khớp cổ chân – đốt bàn chân IV và V', 'cavity of the fourth and fifth tarsometatarsal joints', [], [], '#3A3F47', '#5F6E2E', 'midfoot', False),
     # the limbs cut across (names: facts_research_8.json, facts_research_9.json and facts_research_10.json, notes)
     'bc_crural_fascia': ('mạc nông cẳng chân', 'deep fascia of the leg', ['mạc cẳng chân'], ['crural fascia'], '#E8E4D6', '#8FB8E0', 'limb', False),
     'bc_anterior_intermuscular_septum_leg': ('vách gian cơ trước cẳng chân', 'anterior intermuscular septum of the leg', ['vách gian cơ cẳng chân trước'], ['anterior crural intermuscular septum'], '#E4DFCF', '#6FB7A8', 'limb', False),
@@ -487,7 +496,8 @@ for _k in _built:
 LIGAMENTS = {'cut_spine': 'vertebral_column_ligaments', 'cut_sacrum': 'pelvis_ligaments', 'cut_patella': 'lower_limb_ligaments'}
 # (the jaw's canal and the sinus of the teeth's views are spaces of the skull: the same, with the colours they have here)
 SPACES = {'space.mandibular_canal': ('#3E9C74', '#3E9C74'), 'space.maxillary_sinus': ('#3E9C74', '#3E9C74')}
-HOME_OF = {'spine': SPINE_HOME, 'patella': 'cut_patella', 'chest': CHEST_HOME, 'rib': RIB_HOME, 'wrist': 'cut_wrist'}      # (the home of the cards that only these views have, by the group in PARTS)
+HOME_OF = {'spine': SPINE_HOME, 'patella': 'cut_patella', 'chest': CHEST_HOME, 'rib': RIB_HOME, 'wrist': 'cut_wrist',
+           'ankle': 'cut_ankle', 'midfoot': 'cut_midfoot'}      # (the home of the cards that only these views have, by the group in PARTS)
 # what a view's parts are apart from bone tissue: the classes of the ligament layer and of the muscles' tendons
 CLASSES = {'cut_patella': ({'bone': {'en': 'Bone tissue', 'vi': 'Mô xương'}, 'tendon': {'en': 'Tendons', 'vi': 'Gân'}, 'ligament': {'en': 'Ligaments', 'vi': 'Dây chằng'}},
                            {'bc_quadriceps_tendon': 'tendon', 'lig.patellar': 'ligament'})}
@@ -843,7 +853,7 @@ def main():
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
     # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's,
     # the teeth's, the limbs' cut across and the chest's, in the same way
-    for n in range(5, 18):
+    for n in range(5, 19):
         more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
         R['sources'] += more['sources']
         R['facts'] += more['facts']
@@ -982,7 +992,10 @@ def region(cfg, rep, facts, by_about):
             text = {d: [t for t in rows if t['facts_in_text'] != [gone]] for d, rows in lent[cid]['text'].items()}
             assert text != lent[cid]['text'], (cid, gone)
             lent[cid] = {**lent[cid], 'text': text}
-        borrowed = {cid: rows_of(there[card], told) for cid, (card, told) in bone.get('said', {}).items()}
+        for cid, given in bone.get('said', {}).items():
+            for card_id, told in given if isinstance(given, list) else [given]:
+                for d, rows in rows_of(there[card_id], told).items():
+                    borrowed.setdefault(cid, {}).setdefault(d, []).extend(rows)
         row_of['bc_articular_cartilage'] = (*PARTS['bc_articular_cartilage'][:4], CARTILAGE, *PARTS['bc_articular_cartilage'][5:])
         assert not [p for p in ids if p not in lent and p not in PARTS], [p for p in ids if p not in lent and p not in PARTS]
     elif layer:
@@ -1007,6 +1020,8 @@ def region(cfg, rep, facts, by_about):
                     out['facts'] += [q for t in rows for q in t['facts_in_text']]
             for f in by_about.get(cid, []):
                 out['text'][f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
+                if 'facts' in out:
+                    out['facts'].append(f['id'])
             out['scale_note'] = note_of(cid)
             return out
         names = dict(names)  # stored lower case like every other name; the page capitalises it where it stands alone (tools/caps)

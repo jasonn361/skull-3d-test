@@ -421,6 +421,14 @@
   {
    "id": "cut_wrist",
    "url": "content/cut_wrist/pack.json"
+  },
+  {
+   "id": "cut_ankle",
+   "url": "content/cut_ankle/pack.json"
+  },
+  {
+   "id": "cut_midfoot",
+   "url": "content/cut_midfoot/pack.json"
   }
  ]
 }

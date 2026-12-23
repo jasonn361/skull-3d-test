@@ -1,0 +1,496 @@
+{
+ "about": "The ankle and the middle of the foot cut open (regions cut_ankle and cut_midfoot; tools/bone_tissue/foot_cut.py): facts on the bone of the tarsals, on the cartilage of the ankle, on the cavities of its joints and on the ligament between tibia and fibula. Two publishers or more each. Read 2026-12-23.",
+ "sources": [
+  {
+   "id": "gray-intertarsal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intertarsal articulations",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intertarsal_articulations.html",
+   "lang": "en"
+  },
+  {
+   "id": "gray-intermetatarsal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intermetatarsal articulations (with the synovial membranes of the tarsus and metatarsus)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intermetatarsal_articulations.html",
+   "lang": "en"
+  },
+  {
+   "id": "ufhealth-short-bones",
+   "title": "Short bones (UF Health)",
+   "publisher": "ufhealth",
+   "url": "https://ufhealth.org/conditions-and-treatments/short-bones",
+   "lang": "en"
+  },
+  {
+   "id": "wp-short-bone",
+   "title": "Short bone (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Short_bone",
+   "lang": "en"
+  },
+  {
+   "id": "desilva-devlin-2012",
+   "title": "DeSilva JM, Devlin MJ. A comparative study of the trabecular bony architecture of the talus in humans, non-human primates, and Australopithecus. Journal of Human Evolution 2012;63:536-551",
+   "publisher": "journal of human evolution",
+   "url": "https://sites.dartmouth.edu/desilva/files/2018/12/DeSilvaDevlinmCT2012JHE-2h2w1ax.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "tanta-2000-talus",
+   "title": "Study of the lamellae of 42 dry tali. Tanta Medical Journal 2000;28(1):959-976",
+   "publisher": "tanta medical journal",
+   "url": "https://search.bvsalud.org/gim/resource/es/emr-55908",
+   "lang": "en"
+  },
+  {
+   "id": "ebraheim-1999-talus",
+   "title": "Ebraheim NA, Sabry FF, Nadim Y. Internal architecture of the talus: implication for talar fracture. Foot & Ankle International 1999;20(12):794-796",
+   "publisher": "foot and ankle international",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10609708/",
+   "lang": "en"
+  },
+  {
+   "id": "weger-2013-calcaneus",
+   "title": "Weger C et al. Osteolytic lesions of the calcaneus: results from a multicentre study. International Orthopaedics 2013;37(9):1851-1856",
+   "publisher": "international orthopaedics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3764280/",
+   "lang": "en"
+  },
+  {
+   "id": "yu-2022-calcaneus",
+   "title": "Yu Q et al. Calcaneal fracture maps and their determinants. Journal of Orthopaedic Surgery and Research 2022;17:39",
+   "publisher": "journal-of-orthopaedic-surgery-and-research",
+   "url": "https://doi.org/10.1186/s13018-022-02930-y",
+   "lang": "en"
+  },
+  {
+   "id": "sabry-2000-calcaneus",
+   "title": "Sabry FF et al. Internal architecture of the calcaneus: implications for calcaneus fractures. Foot & Ankle International 2000;21(2):114-118",
+   "publisher": "foot and ankle international",
+   "url": "https://doi.org/10.1177/107110070002100204",
+   "lang": "en"
+  },
+  {
+   "id": "millington-2007-ankle",
+   "title": "Millington SA et al. Quantification of ankle articular cartilage topography and thickness using a high resolution stereophotography system. Osteoarthritis and Cartilage 2007;15(2):205-211",
+   "publisher": "osteoarthritis and cartilage",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16949841/",
+   "lang": "en"
+  },
+  {
+   "id": "al-ali-2002-hindfoot",
+   "title": "Al-Ali D et al. Quantitative cartilage imaging of the human hind foot: precision and inter-subject variability. Journal of Orthopaedic Research 2002;20(2):249-256",
+   "publisher": "journal of orthopaedic research",
+   "url": "https://searchworks.jioinstitute.edu.in/articles/cmedm__11918304",
+   "lang": "en"
+  },
+  {
+   "id": "hermans-2010-syndesmosis",
+   "title": "Hermans JJ et al. Anatomy of the distal tibiofibular syndesmosis in adults: a pictorial essay with a multimodality approach. Journal of Anatomy 2010;217(6):633-645",
+   "publisher": "journal of anatomy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3039176/",
+   "lang": "en"
+  },
+  {
+   "id": "kim-2007-recess",
+   "title": "Kim S et al. Chronic tibiofibular syndesmosis injury of ankle: evaluation with contrast-enhanced fat-suppressed 3D fast spoiled gradient-recalled acquisition in the steady state MR imaging. Radiology 2007;242(1):225-235",
+   "publisher": "radiology",
+   "url": "https://pubs.rsna.org/doi/abs/10.1148/radiol.2421051369",
+   "lang": "en"
+  },
+  {
+   "id": "sp-tibiofibular-syndesmosis",
+   "title": "Anatomy, Bony Pelvis and Lower Limb: Distal Tibiofibular Joint (Tibiofibular Syndesmosis) (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://statpearls.com/sp/al/13/32256/",
+   "lang": "en"
+  },
+  {
+   "id": "linklater-2009-subtalar",
+   "title": "Linklater J et al. Anatomy of the subtalar joint and imaging of talo-calcaneal coalition. Skeletal Radiology 2009;38:437-449",
+   "publisher": "skeletal radiology",
+   "url": "https://link.springer.com/article/10.1007/s00256-008-0615-4",
+   "lang": "en"
+  },
+  {
+   "id": "radshare-subtalar",
+   "title": "Subtalar joint: anatomy reference (RadShare)",
+   "publisher": "radshare",
+   "url": "https://radshare.net/topics/subtalar-joint",
+   "lang": "en"
+  },
+  {
+   "id": "rp-talocalcaneal-joint",
+   "title": "Talocalcaneal joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/talocalcaneal-joint?lang=gb",
+   "lang": "en"
+  },
+  {
+   "id": "kh-talocalcaneonavicular-joint",
+   "title": "Talocalcaneonavicular joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/talocalcaneonavicular-joint",
+   "lang": "en"
+  },
+  {
+   "id": "kh-transverse-tarsal-joint",
+   "title": "Transverse tarsal joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/transverse-tarsal-joint",
+   "lang": "en"
+  },
+  {
+   "id": "hansford-2019-midfoot",
+   "title": "Hansford BG et al. Naviculocuneiform and second and third tarsometatarsal articulations: underappreciated normal anatomy. American Journal of Roentgenology 2019;213(4):874-882",
+   "publisher": "american journal of roentgenology",
+   "url": "https://ohsu.elsevierpure.com/en/publications/naviculocuneiform-and-second-and-third-tarsometatarsal-articulati",
+   "lang": "en"
+  },
+  {
+   "id": "siddiqui-2014-tarsometatarsal",
+   "title": "Siddiqui NA et al. Evaluation of the tarsometatarsal joint using conventional radiography, CT, and MR imaging. RadioGraphics 2014;34(2)",
+   "publisher": "radiographics",
+   "url": "https://pubs.rsna.org/doi/10.1148/rg.342125215",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_compact_bone.tarsals",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "text": {
+    "vi": "Ở các xương cổ chân, xương đặc chỉ là một lớp mỏng bọc quanh xương xốp.",
+    "en": "In the tarsal bones the compact bone is only a thin layer around the spongy bone."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle",
+    "cut_midfoot"
+   ],
+   "sources": [
+    "ufhealth-short-bones",
+    "wp-short-bone"
+   ]
+  },
+  {
+   "id": "f.talus.trabeculae",
+   "about": "talus",
+   "kind": "structure",
+   "text": {
+    "vi": "Trong thân sên, các bè xương chạy gần như thẳng đứng từ ròng rọc sên xuống khớp dưới sên; ở cổ sên, chúng chạy ra trước vào chỏm sên.",
+    "en": "In the body of the talus the trabeculae run nearly straight down from the trochlea to the subtalar joint; in the neck they run forward into the head."
+   },
+   "depth": "extra",
+   "where": [
+    "cut_ankle"
+   ],
+   "sources": [
+    "desilva-devlin-2012",
+    "tanta-2000-talus",
+    "ebraheim-1999-talus"
+   ]
+  },
+  {
+   "id": "f.calcaneus.trabeculae",
+   "about": "calcaneus",
+   "kind": "structure",
+   "text": {
+    "vi": "Trong xương gót, các bè xương xếp thành nhiều nhóm; nhóm chính đi từ khớp dưới sên ra sau, tới ụ gót.",
+    "en": "In the calcaneus the trabeculae are arranged in groups; the main one runs from the subtalar joint back to the calcaneal tuberosity."
+   },
+   "depth": "extra",
+   "where": [
+    "cut_ankle"
+   ],
+   "sources": [
+    "weger-2013-calcaneus",
+    "yu-2022-calcaneus"
+   ]
+  },
+  {
+   "id": "f.calcaneus.neutral_triangle",
+   "about": "calcaneus",
+   "kind": "structure",
+   "text": {
+    "vi": "Giữa các nhóm này, ở phần trước xương gót, có một vùng hình tam giác gần như không có bè xương.",
+    "en": "Between these groups, in the front part of the calcaneus, lies a triangle with hardly any trabeculae."
+   },
+   "depth": "extra",
+   "where": [
+    "cut_ankle"
+   ],
+   "sources": [
+    "weger-2013-calcaneus",
+    "yu-2022-calcaneus",
+    "sabry-2000-calcaneus"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.ankle",
+   "about": "bc_articular_cartilage",
+   "kind": "structure",
+   "text": {
+    "vi": "Sụn khớp cổ chân mỏng, trung bình khoảng 1 mm.",
+    "en": "The cartilage of the ankle joint is thin, about 1 mm on average."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle"
+   ],
+   "sources": [
+    "millington-2007-ankle",
+    "al-ali-2002-hindfoot"
+   ]
+  },
+  {
+   "id": "f.bc_talocrural_cavity.recess",
+   "about": "bc_talocrural_cavity",
+   "kind": "structure",
+   "text": {
+    "vi": "Ổ khớp này còn lên một đoạn ngắn giữa đầu dưới xương chày và xương mác.",
+    "en": "This cavity also reaches up a short way between the lower ends of the tibia and the fibula."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle"
+   ],
+   "sources": [
+    "hermans-2010-syndesmosis",
+    "kim-2007-recess"
+   ]
+  },
+  {
+   "id": "f.bc_talocalcaneal_cavity.ligament",
+   "about": "bc_talocalcaneal_cavity",
+   "kind": "structure",
+   "text": {
+    "vi": "Dây chằng sên gót gian cốt ngăn ổ khớp này với ổ khớp sên – gót – ghe ở phía trước.",
+    "en": "The interosseous talocalcaneal ligament separates this cavity from that of the talocalcaneonavicular joint in front."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle"
+   ],
+   "sources": [
+    "gray-intertarsal",
+    "radshare-subtalar",
+    "rp-talocalcaneal-joint"
+   ]
+  },
+  {
+   "id": "f.bc_talocalcaneonavicular_cavity.socket",
+   "about": "bc_talocalcaneonavicular_cavity",
+   "kind": "structure",
+   "text": {
+    "vi": "Chỏm sên nằm trong một ổ do xương ghe, phần trước mặt trên xương gót và dây chằng gót ghe gan chân tạo thành.",
+    "en": "The head of the talus lies in a socket formed by the navicular, the front of the upper surface of the calcaneus and the plantar calcaneonavicular ligament."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle",
+    "cut_midfoot"
+   ],
+   "sources": [
+    "gray-intertarsal",
+    "kh-talocalcaneonavicular-joint"
+   ]
+  },
+  {
+   "id": "f.bc_talocalcaneonavicular_cavity.shared",
+   "about": "bc_talocalcaneonavicular_cavity",
+   "kind": "structure",
+   "text": {
+    "vi": "Khớp sên – ghe và phần trước của khớp giữa xương sên với xương gót có chung ổ khớp này.",
+    "en": "The talonavicular joint and the front part of the joint between the talus and the calcaneus share this cavity."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle",
+    "cut_midfoot"
+   ],
+   "sources": [
+    "linklater-2009-subtalar",
+    "radshare-subtalar",
+    "rp-talocalcaneal-joint"
+   ]
+  },
+  {
+   "id": "f.bc_calcaneocuboid_cavity.own",
+   "about": "bc_calcaneocuboid_cavity",
+   "kind": "structure",
+   "text": {
+    "vi": "Khớp gót – hộp có bao khớp và ổ khớp riêng.",
+    "en": "The calcaneocuboid joint has a capsule and a cavity of its own."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle",
+    "cut_midfoot"
+   ],
+   "sources": [
+    "gray-intertarsal",
+    "kh-transverse-tarsal-joint"
+   ]
+  },
+  {
+   "id": "f.bc_interosseous_tibiofibular_ligament.o",
+   "about": "bc_interosseous_tibiofibular_ligament",
+   "kind": "structure",
+   "text": {
+    "vi": "Chỗ bám: giữa đầu dưới xương chày và đầu dưới xương mác, ngay trên khớp cổ chân.",
+    "en": "Attachments: between the lower ends of the tibia and the fibula, just above the ankle joint."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle"
+   ],
+   "sources": [
+    "hermans-2010-syndesmosis",
+    "kim-2007-recess"
+   ]
+  },
+  {
+   "id": "f.bc_interosseous_tibiofibular_ligament.membrane",
+   "about": "bc_interosseous_tibiofibular_ligament",
+   "kind": "structure",
+   "text": {
+    "vi": "Dây chằng này là phần dưới cùng, dày lên, của màng gian cốt cẳng chân.",
+    "en": "This ligament is the thickened lowest part of the interosseous membrane of the leg."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle"
+   ],
+   "sources": [
+    "hermans-2010-syndesmosis",
+    "sp-tibiofibular-syndesmosis"
+   ]
+  },
+  {
+   "id": "f.bc_interosseous_tibiofibular_ligament.a",
+   "about": "bc_interosseous_tibiofibular_ligament",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: giữ đầu dưới xương chày và xương mác không tách rời nhau.",
+    "en": "Function: keeps the lower ends of the tibia and the fibula from being forced apart."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle"
+   ],
+   "sources": [
+    "hermans-2010-syndesmosis",
+    "sp-tibiofibular-syndesmosis"
+   ]
+  },
+  {
+   "id": "f.bc_cuneonavicular_cavity.extent",
+   "about": "bc_cuneonavicular_cavity",
+   "kind": "structure",
+   "text": {
+    "vi": "Ổ khớp này chung cho nhiều khớp: từ khớp chêm – ghe, nó len vào giữa các xương chêm, ra tới nền xương đốt bàn chân II và III.",
+    "en": "Several joints share this cavity: from the cuneonavicular joint it reaches forward between the cuneiforms to the bases of metatarsals II and III."
+   },
+   "depth": "core",
+   "where": [
+    "cut_midfoot"
+   ],
+   "sources": [
+    "gray-intermetatarsal",
+    "hansford-2019-midfoot"
+   ]
+  },
+  {
+   "id": "f.bc_first_tarsometatarsal_cavity.own",
+   "about": "bc_first_tarsometatarsal_cavity",
+   "kind": "structure",
+   "text": {
+    "vi": "Khớp giữa xương chêm trong và xương đốt bàn chân I có ổ khớp riêng.",
+    "en": "The joint between the medial cuneiform and metatarsal I has a cavity of its own."
+   },
+   "depth": "core",
+   "where": [
+    "cut_midfoot"
+   ],
+   "sources": [
+    "gray-intermetatarsal",
+    "siddiqui-2014-tarsometatarsal"
+   ]
+  },
+  {
+   "id": "f.bc_lateral_tarsometatarsal_cavity.own",
+   "about": "bc_lateral_tarsometatarsal_cavity",
+   "kind": "structure",
+   "text": {
+    "vi": "Khớp giữa xương hộp với xương đốt bàn chân IV và V có ổ khớp riêng.",
+    "en": "The joint of the cuboid with metatarsals IV and V has a cavity of its own."
+   },
+   "depth": "core",
+   "where": [
+    "cut_midfoot"
+   ],
+   "sources": [
+    "gray-intermetatarsal",
+    "siddiqui-2014-tarsometatarsal"
+   ]
+  },
+  {
+   "id": "f.bc_synovial_joints.foot",
+   "about": "bc_synovial_joints",
+   "kind": "structure",
+   "text": {
+    "vi": "Khớp cổ chân và các khớp giữa các xương của bàn chân là khớp hoạt dịch: sụn khớp phủ các mặt khớp, giữa chúng là ổ khớp, và bao khớp đóng kín ổ khớp này.",
+    "en": "The ankle joint and the joints between the bones of the foot are synovial joints: cartilage covers the joint surfaces, a cavity lies between them, and a capsule closes that cavity."
+   },
+   "depth": "core",
+   "where": [
+    "cut_ankle",
+    "cut_midfoot"
+   ],
+   "sources": [
+    "=bt-tma-synovial-joint",
+    "openstax-synovial-joints",
+    "=tma-ankle-joint"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_ankle",
+    "cut_midfoot"
+   ],
+   "why": "the osteons are not drawn here"
+  },
+  "f.bc_yellow_marrow.location": {
+   "views": [
+    "cut_ankle",
+    "cut_midfoot"
+   ],
+   "why": "no marrow cavity is cut here; the view takes the fact on the marrow of the limbs"
+  }
+ },
+ "notes": [
+  "The ankle. Three pieces: the right ankle cut lengthwise through tibia, talus, navicular, calcaneus and cuboid, the outer half seen from the inner side; the cut bends with the bones, because the calcaneus points outward under the head of the talus and a flat cut meets only one of the two in full. Cut from side to side through both malleoli, turned 19 degrees so that it meets both, the back part seen from the front. And the place where tibia, fibula and talus meet, from the second cut, 4 times larger than real.",
+  "The middle of the foot. Three pieces: the right foot cut on a slant through its joints, the part toward the sole seen from above; the cut bends so that it meets every joint and the ligaments between the bones, each at a height at which the app has it (Gray 1918, figure 352, shows the same section). Cut across through the three cuneiforms and the cuboid, the back part seen from the front. And the place where the medial and the intermediate cuneiform meet metatarsal II, with the ligament from the medial cuneiform to metatarsal II, from the first cut, 4 times larger than real. The metatarsals are cut off where their marrow cavities begin in the views of the toes.",
+  "The app's foot stands right: compared with a real foot from a CT scan (Zenodo 5192130, CC BY 4.0, for measuring only) every bone is turned as there, within about 5 degrees.",
+  "Borrowed. The bones, the ligaments and the joints keep the cards of their layers; the joints' cavities say what the app's cards of these joints say, and what is said of them here.",
+  "Room for the cartilage. As at the wrist: where two joint faces leave less room than two sheets of cartilage need, they give way, half each.",
+  "Cavities. The ankle joint's and the six of the foot (Gray 1918): talocalcaneal, talocalcaneonavicular, calcaneocuboid, the common one round the cuneiforms, the first tarsometatarsal one and that of the cuboid with metatarsals IV and V. None is drawn between navicular and cuboid: only some people have a joint there (the navicular's card says so).",
+  "Ligaments. As the app's models have them, somewhat thicker and grown onto their bones, as the models leave a thin gap there. The one between tibia and fibula is not in the models: it is drawn here only, from the top of the joint's recess upward.",
+  "Names. The cavities are named after the app's own cards of these joints. No Vietnamese book was found that names the interosseous tibiofibular ligament: its name follows the app's other ligaments between two bones and is marked as a draft; TA98 does not list this ligament, so it has no Latin line.",
+  "Not drawn: the fat and the vessels in the tarsal sinus, the plantar calcaneonavicular ligament (the lengthwise cut runs beside it), the tendons round the ankle and in the sole."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows (tools/bone_tissue/foot_cut.py); real mm. No card states these unless a fact above does.",
+  "cartilage": "Ankle, means: tibia 1.16, talus 1.10, fibula 0.85 (Millington 2007); the joints at the back of the foot 0.57 to 0.89 (Al-Ali 2002). Drawn 1.15, 1.1 and 0.85 in the ankle joint, 0.7 in every other joint, thinner where the joint leaves no room for it, and over 1.4 at its border, where it runs out (approximate: the card says so).",
+  "compact_bone": "Talus 0.45 on average (Tsegai 2017, https://doi.org/10.1002/ajpa.23249). Calcaneus toward the sole, before its tuberosity: 3.1 to 3.7 in the middle, 1.2 to 1.4 at its two sides (Characteristics of anterior inferior calcaneal cortex, Foot and Ankle Surgery 2019;25(3):323-326, https://murex.mahidol.ac.th/en/publications/characteristics-of-anterior-inferior-calcaneal-cortex/). Drawn 0.5 on the tarsal bones and so on that side of the calcaneus. Under its joint with the talus and in the angle before that 1.6; tibia, fibula and metatarsals 0.5 to 1.8, thicker up the shaft: approximate (the cards say so).",
+  "under_the_cartilage": "0.8 (approximate).",
+  "recess": "The ankle joint's recess between tibia and fibula goes up about 1 cm (Kim 2007, Hermans 2010). Drawn so.",
+  "struts": "Talus: upright from the trochlea to the joint with the calcaneus, forward through the neck into the head, fewer in the neck (DeSilva and Devlin 2012, the study of 42 tali 2000, Ebraheim 1999). Calcaneus: from the joint with the talus back to the tuberosity, from the joint with the cuboid back and up, along the sole and along the back, with the nearly empty triangle between them (Yu 2022, Weger 2013, Sabry 2000). Drawn thicker and further apart than real. In the other bones they show no direction: nothing was found on them.",
+  "soft_parts": "Capsules 0.8 to 1.0 thick, the ligaments 0.35 thicker on either side than in the models, which have them as thin sheets (approximate: the cards say so)."
+ }
+}

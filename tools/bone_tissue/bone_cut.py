@@ -22,7 +22,7 @@ from thorax_cut import FINE, HAIR, MM, Laid, cut, faced, ramp, slab, sunk, thin,
 
 FINER = 0.78              # the struts of the spongy bone, against those in the bigger bones of the chest: there is little room for them
 FILES = {'upper_limb': 'upper_limb_full.glb', 'upper_limb_ligaments': 'ligaments_full.glb', 'upper_limb_joint_cartilages': 'cartilages_full.glb',
-         'pelvis': 'pelvis_full.glb', 'lower_limb_ligaments': 'ligaments_full.glb', 'lower_limb_joint_cartilages': 'cartilages_full.glb'}
+         'pelvis': 'pelvis_full.glb', 'lower_limb': 'lower_limb_full.glb', 'lower_limb_ligaments': 'ligaments_full.glb', 'lower_limb_joint_cartilages': 'cartilages_full.glb'}
 
 
 def model(layer, name, h=0.0):

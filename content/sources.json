@@ -15881,6 +15881,204 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "bt-gray-intertarsal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intertarsal articulations",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intertarsal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-intermetatarsal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intermetatarsal articulations (with the synovial membranes of the tarsus and metatarsus)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intermetatarsal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ufhealth-short-bones",
+   "title": "Short bones (UF Health)",
+   "publisher": "ufhealth",
+   "url": "https://ufhealth.org/conditions-and-treatments/short-bones",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-short-bone",
+   "title": "Short bone (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Short_bone",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-desilva-devlin-2012",
+   "title": "DeSilva JM, Devlin MJ. A comparative study of the trabecular bony architecture of the talus in humans, non-human primates, and Australopithecus. Journal of Human Evolution 2012;63:536-551",
+   "publisher": "journal of human evolution",
+   "url": "https://sites.dartmouth.edu/desilva/files/2018/12/DeSilvaDevlinmCT2012JHE-2h2w1ax.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tanta-2000-talus",
+   "title": "Study of the lamellae of 42 dry tali. Tanta Medical Journal 2000;28(1):959-976",
+   "publisher": "tanta medical journal",
+   "url": "https://search.bvsalud.org/gim/resource/es/emr-55908",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ebraheim-1999-talus",
+   "title": "Ebraheim NA, Sabry FF, Nadim Y. Internal architecture of the talus: implication for talar fracture. Foot & Ankle International 1999;20(12):794-796",
+   "publisher": "foot and ankle international",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10609708/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-weger-2013-calcaneus",
+   "title": "Weger C et al. Osteolytic lesions of the calcaneus: results from a multicentre study. International Orthopaedics 2013;37(9):1851-1856",
+   "publisher": "international orthopaedics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3764280/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-yu-2022-calcaneus",
+   "title": "Yu Q et al. Calcaneal fracture maps and their determinants. Journal of Orthopaedic Surgery and Research 2022;17:39",
+   "publisher": "journal-of-orthopaedic-surgery-and-research",
+   "url": "https://doi.org/10.1186/s13018-022-02930-y",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-sabry-2000-calcaneus",
+   "title": "Sabry FF et al. Internal architecture of the calcaneus: implications for calcaneus fractures. Foot & Ankle International 2000;21(2):114-118",
+   "publisher": "foot and ankle international",
+   "url": "https://doi.org/10.1177/107110070002100204",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-millington-2007-ankle",
+   "title": "Millington SA et al. Quantification of ankle articular cartilage topography and thickness using a high resolution stereophotography system. Osteoarthritis and Cartilage 2007;15(2):205-211",
+   "publisher": "osteoarthritis and cartilage",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16949841/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-al-ali-2002-hindfoot",
+   "title": "Al-Ali D et al. Quantitative cartilage imaging of the human hind foot: precision and inter-subject variability. Journal of Orthopaedic Research 2002;20(2):249-256",
+   "publisher": "journal of orthopaedic research",
+   "url": "https://searchworks.jioinstitute.edu.in/articles/cmedm__11918304",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-hermans-2010-syndesmosis",
+   "title": "Hermans JJ et al. Anatomy of the distal tibiofibular syndesmosis in adults: a pictorial essay with a multimodality approach. Journal of Anatomy 2010;217(6):633-645",
+   "publisher": "journal of anatomy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3039176/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kim-2007-recess",
+   "title": "Kim S et al. Chronic tibiofibular syndesmosis injury of ankle: evaluation with contrast-enhanced fat-suppressed 3D fast spoiled gradient-recalled acquisition in the steady state MR imaging. Radiology 2007;242(1):225-235",
+   "publisher": "radiology",
+   "url": "https://pubs.rsna.org/doi/abs/10.1148/radiol.2421051369",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-sp-tibiofibular-syndesmosis",
+   "title": "Anatomy, Bony Pelvis and Lower Limb: Distal Tibiofibular Joint (Tibiofibular Syndesmosis) (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://statpearls.com/sp/al/13/32256/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-linklater-2009-subtalar",
+   "title": "Linklater J et al. Anatomy of the subtalar joint and imaging of talo-calcaneal coalition. Skeletal Radiology 2009;38:437-449",
+   "publisher": "skeletal radiology",
+   "url": "https://link.springer.com/article/10.1007/s00256-008-0615-4",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radshare-subtalar",
+   "title": "Subtalar joint: anatomy reference (RadShare)",
+   "publisher": "radshare",
+   "url": "https://radshare.net/topics/subtalar-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-talocalcaneal-joint",
+   "title": "Talocalcaneal joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/talocalcaneal-joint?lang=gb",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-talocalcaneonavicular-joint",
+   "title": "Talocalcaneonavicular joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/talocalcaneonavicular-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-transverse-tarsal-joint",
+   "title": "Transverse tarsal joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/transverse-tarsal-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-hansford-2019-midfoot",
+   "title": "Hansford BG et al. Naviculocuneiform and second and third tarsometatarsal articulations: underappreciated normal anatomy. American Journal of Roentgenology 2019;213(4):874-882",
+   "publisher": "american journal of roentgenology",
+   "url": "https://ohsu.elsevierpure.com/en/publications/naviculocuneiform-and-second-and-third-tarsometatarsal-articulati",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-siddiqui-2014-tarsometatarsal",
+   "title": "Siddiqui NA et al. Evaluation of the tarsometatarsal joint using conventional radiography, CT, and MR imaging. RadioGraphics 2014;34(2)",
+   "publisher": "radiographics",
+   "url": "https://pubs.rsna.org/doi/10.1148/rg.342125215",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

@@ -36,7 +36,7 @@ from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
 from bone_cut import MADE as BONES, View, view as bone_view
-import wrist_cut  # noqa: F401 (adds the wrist bones' view to bone_cut.MADE)
+import wrist_cut, foot_cut  # noqa: F401, E401 (add the views of the wrist and of the foot to bone_cut.MADE)
 from rib_cut import RIBS, pieces as rib_pieces, rib, rib_view
 from thorax_cut import CARTILAGE, PIECES as STERNUM_PIECES, STERNUM, TIMES as THORAX_TIMES, sternum_view
 from tooth_cut import CUTS as TEETH, tooth_view
@@ -633,6 +633,13 @@ ORDER = {
     'cut_wrist': ['radius', 'ulna', 'scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate', *('metacarpal_%d' % i for i in range(1, 6)), 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow',
                   'bc_articular_cartilage', 'bc_radiocarpal_cavity', 'bc_midcarpal_cavity', 'bc_carpometacarpal_cavity', 'bc_thumb_carpometacarpal_cavity', 'bc_distal_radioulnar_cavity', 'bc_pisiform_cavity', 'bc_joint_capsules',
                   'lig.distal_radioulnar_disc', 'lig.interosseous_intercarpal', 'lig.interosseous_metacarpal', 'lig.radial_collateral_wrist', 'lig.ulnar_collateral_wrist'],
+    'cut_ankle': ['tibia', 'fibula', 'talus', 'calcaneus', 'navicular', 'cuboid', 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'bc_articular_cartilage',
+                  'bc_talocrural_cavity', 'bc_talocalcaneal_cavity', 'bc_talocalcaneonavicular_cavity', 'bc_calcaneocuboid_cavity', 'bc_joint_capsules', 'bc_interosseous_tibiofibular_ligament',
+                  'lig.posterior_tibiofibular', 'lig.deltoid', 'lig.interosseous_talocalcaneal', 'lig.lateral_talocalcaneal', 'lig.talonavicular', 'lig.plantar_calcaneocuboid', 'lig.long_plantar'],
+    'cut_midfoot': ['talus', 'calcaneus', 'navicular', 'cuboid', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform', *('metatarsal_%d' % i for i in range(1, 6)), 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow',
+                    'bc_articular_cartilage', 'bc_talocalcaneonavicular_cavity', 'bc_calcaneocuboid_cavity', 'bc_cuneonavicular_cavity', 'bc_first_tarsometatarsal_cavity', 'bc_lateral_tarsometatarsal_cavity', 'bc_joint_capsules',
+                    'lig.dorsal_intercuneiform', 'lig.plantar_intercuneiform', 'lig.interosseous_intercuneiform', 'lig.dorsal_cuneocuboid', 'lig.plantar_cuneocuboid', 'lig.interosseous_cuneocuboid',
+                    'lig.interosseous_cuneometatarsal', 'lig.interosseous_metatarsal'],
     'cut_sternum': [*STERNUM, 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_manubriosternal_fibrocartilage', 'bc_articular_cartilage', 'bc_xiphisternal_cartilage',
                     *(CARTILAGE % _n for _n in range(1, 8)), 'bc_costal_notch_cartilage', 'bc_sternocostal_cavity', 'bc_sternocostal_capsule', 'lig.intra_articular_sternocostal',
                     'bc_clavicular_notch_cartilage'],
