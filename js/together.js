@@ -1,0 +1,574 @@
+// The parts drawn together (2026-12-23, the steady 60 frames a second goal).
+//
+// A part drawn on its own is set up by the page every frame: its colours and settings, its place, the layout of its
+// points, its draw; and a frame draws every part twice, into the outlines' map (edge-ink.js) and into the picture. With
+// every region and layer on that is 904 parts, and it took most of the time a frame has. So the shapes of all parts of a
+// level of detail lie in one row on the graphics chip, parts that look alike side by side, and what is side by side is
+// drawn in one go: the whole body takes some thirty draws.
+//
+// How it stays the picture it was:
+//  - each point knows its part, and where the part stands is read from a table of places: the model-view matrix that
+//    three.js would have given the part, worked out here in the same way, so every point lands on the same spot;
+//  - a look is one set of the settings a part's material has (cel-material.js); parts with the same set share a draw,
+//    and where nearly every part has tones of its own (Colour by bone) the tones come from a table as well;
+//  - the pale see-through parts ("Only this" leaves the other layers so) are drawn from the back to the front, in the
+//    very order three.js would have put them in;
+//  - what is drawn in a way of its own is drawn on its own, as before: the picked part and the parts a question asks
+//    about (their stencil), what lies in front of a muscle that plays, a part that something hangs on (its painted
+//    landmarks), a part that a Play bends (its points change every frame).
+// The parts' meshes stay where they are in the scene (picking, marks, spreads and Plays use them as ever); only
+// three.js' walk through the scene leaves out, for the length of a draw, those that are drawn together.
+//
+// A part's colours and settings may be changed anywhere: stale = true says so, and one that was changed without a word is
+// seen all the same (_changed).
+//
+// Off (together=0 in the address, a shader that does not compile, anything that throws, or a device that is faster at
+// drawing them one by one: js/selftime.js finds out while the page rests): every part on its own.
+//
+// Rules for the shaders (iPads draw WebGL through Metal, which the test browser does not show; memory: ipad-gpu-limits):
+//  - never "flat varying": Metal has no such thing the way WebGL wants it, and the browser then writes the corners of
+//    every draw anew, every frame. A number that is one for a whole triangle goes through a plain varying and is rounded;
+//  - the corners are never written again once they lie on the chip: a browser reads them back to look for wrong ones.
+import * as THREE from 'three';
+import { celTogether, fadeTogether, TONE_NAMES, shared } from './cel-material.js';
+import { ID_LAYER } from './edge-ink.js';
+
+const ROOM = 65536;      // points that are sent to the chip at a time
+const BLOCK = 131072;    // corners: no run reaches over the end of such a block. The browser looks through a run's corners when it is first drawn, so what comes and goes at the picture's edge must change short runs only
+const ROW = 64;          // parts in a row of the table of places (four texels a part)
+const TONE_ROW = 32;     // parts in a row of the table of tones (eight texels a part, five in use)
+const MANY = 48;         // more looks than this: the tones from the table
+const KEPT = 160;        // looks kept for when they come back
+const LOOK_EVERY = 16;   // a turning model: one part in so many is looked at a frame for a colour that changed without a word
+const PALES = 8;         // colours of the pale see-through parts
+const STILL_MS = 400;    // a bent shape has stood still for so long: into the row again
+const SLICE_MS = 5;      // work ahead, at a time
+
+const KNOWN = new Set( [ 'position', 'normal', 'snormal', 'aux', 'color' ] ); // what a part's points carry
+
+const noRaycast = () => {};
+const now = () => performance.now();
+
+// A mesh that draws some runs of its corners in one call, most of them at most. (three.js draws that way for what it
+// takes for a BatchedMesh: these are the fields its renderer reads of one. The tables are our own, in the material.)
+export function asRuns( mesh, most ) {
+  mesh.isBatchedMesh = true;
+  mesh._multiDrawStarts = new Int32Array( most );
+  mesh._multiDrawCounts = new Int32Array( most );
+  mesh._multiDrawCount = 0;
+  mesh._matricesTexture = mesh._indirectTexture = mesh._colorsTexture = null;
+  return mesh;
+}
+class Runs extends THREE.Mesh {
+  constructor( T, material, layer, order = 0 ) {
+    super( T.geometry, material );
+    asRuns( this, T.list.length );
+    this.renderOrder = order;
+    this.upTo = - 1;
+    this.frustumCulled = false;
+    this.matrixAutoUpdate = this.matrixWorldAutoUpdate = false; // (it stands nowhere: the parts' places come from the table)
+    this.raycast = noRaycast;
+    this.layers.set( layer );
+    this.visible = false;
+  }
+}
+
+const isPlain = ( a, Kind, n, normalized ) => !! a && ! a.isInterleavedBufferAttribute && a.array instanceof Kind && a.itemSize === n && a.normalized === normalized;
+
+export class Together {
+
+  constructor( viewer, { off = false } = {} ) {
+    this.v = viewer;
+    this.off = off;
+    this.why = off ? 'switched off' : ''; // why the parts are drawn one by one, if they are
+    this.tables = new Map();    // a level's shapes (viewer._put's set) -> their row on the chip { list, slots, geometry, ... }
+    this.table = null;          // the one on screen
+    this.stale = true;          // the parts' looks have to be sorted again (their colours or settings changed)
+    this._sorted = null;        // the row they were last sorted for
+    this._lookAt = 0;
+    this.looks = new Map();     // hash -> [ look ]
+    this.lookCount = 0;
+    this.pale = new Map();      // a see-through material -> its colour's number
+    this._paleMat = null; this._pales = null; this._paleNow = []; this._between = [];
+    this.open = [];             // the runs that draw something this frame
+    this.walkMap = [];          // what is left for three.js to walk through: for the outlines' map, and for the picture
+    this.walkMain = [];
+    this.places = null; this.tones = null;
+    this.last = { parts: 0, alone: 0, draws: 0, runs: 0 };
+    this._others = null;
+    this._home = new Map();
+    this._named = false;        // the parts' numbers for the outlines' map stand in the table of places
+    this.inMap = new Set();     // the parts whose face in the outlines' map is drawn together this frame
+    this._ps = new THREE.Matrix4(); this._mv = new THREE.Matrix4(); this._fr = new THREE.Frustum(); this._v4 = new THREE.Vector4();
+    this._soon = 0;
+    for ( const what of [ 'childadded', 'childremoved' ] ) viewer.root.addEventListener( what, () => { this._others = null; } );
+  }
+
+  // ---- the row of shapes ------------------------------------------------
+
+  // parts of the level on screen (set: viewer._put's): made now if they were not made ahead
+  show( set ) {
+    this.stale = true;
+    this._named = false;
+    this.table = null;
+    if ( this.off ) return;
+    try { this.table = this._made( set ); } catch ( e ) { this.fail( e ); }
+  }
+
+  // a level that has been loaded and is not on screen yet: its row a little at a time, while nothing moves
+  ahead( set ) {
+    if ( this.off || this.tables.get( set )?.done ) return;
+    this._next = set;
+    if ( this._soon ) return;
+    const step = () => {
+      this._soon = 0;
+      const next = this._next, v = this.v;
+      if ( this.off || ! next || ! v.level ) return;
+      if ( v.moving || v.suspended || v.contextLost > v.contextRestored ) { this._soon = setTimeout( step, 300 ); return; }
+      try { if ( this._make( next, SLICE_MS ).done ) { this._next = null; return; } } catch ( e ) { this.fail( e ); return; }
+      this._soon = setTimeout( step, 16 );
+    };
+    this._soon = setTimeout( step, 60 );
+  }
+
+  // a level that is not needed any more
+  forget( set ) {
+    const T = this.tables.get( set );
+    if ( this._next === set ) this._next = null;
+    if ( ! T ) return;
+    this.tables.delete( set );
+    if ( this.table === T ) this.table = null;
+    this._free( T );
+  }
+
+  _free( T ) {
+    T.group.removeFromParent();
+    if ( T.context !== this.v.contextRestored || this.v.contextLost > this.v.contextRestored ) return; // (deleting what a lost context had only draws warnings)
+    const gl = this.v.renderer.getContext();
+    T.geometry?.dispose();
+    for ( const b of T.buffers || [] ) gl.deleteBuffer( b );
+  }
+
+  _made( set ) { return this._make( set, Infinity ); }
+
+  // the row of a level, for so many ms (at least one room full)
+  _make( set, ms ) {
+    const v = this.v, t0 = now();
+    let T = this.tables.get( set );
+    if ( T && T.context !== v.contextRestored ) { this._free( T ); this.tables.delete( set ); T = null; } // (the chip has lost it)
+    if ( ! T ) { T = this._plan( set ); this.tables.set( set, T ); }
+    while ( T.at < T.list.length ) {
+      this._fill( T );
+      if ( now() - t0 >= ms ) break;
+    }
+    T.done = T.at >= T.list.length;
+    if ( T.done ) this._room = null;
+    T.ms += now() - t0;
+    return T;
+  }
+
+  // where each part goes in the row: the parts of one look side by side, in the order they are drawn in
+  _plan( set ) {
+    const v = this.v, list = [], T = { list, slots: new Map(), points: 0, corners: 0, at: 0, geometry: null, buffers: null, draws: new Map(), pales: [], mapDraw: null, done: false, ms: 0, context: v.contextRestored, group: new THREE.Group() };
+    let n = - 1;
+    for ( const [ id, p ] of v.parts ) {
+      n ++;
+      const g = set.geoms.get( id ), a = g?.attributes;
+      if ( ! g || ! g.index || ! a.position.count ) continue;
+      if ( Object.keys( a ).some( ( k ) => ! KNOWN.has( k ) ) ) continue; // (its points carry something that the row does not: on its own)
+      if ( ! isPlain( a.position, Float32Array, 3, false ) || ! isPlain( a.normal, Float32Array, 3, false ) || ! isPlain( a.snormal, Float32Array, 3, false )
+        || ! isPlain( a.aux, Float32Array, 4, false ) || ! isPlain( a.color, Uint16Array, 4, true ) ) continue;
+      list.push( { id, p, n, g, key: this._homeKey( p ), start: 0, count: g.index.count, point: 0, first: false, look: null, pos: a.position, nor: a.normal, posAt: 0, norAt: 0, seenAt: 0, seen: - 1, z: 0 } );
+    }
+    const first = new Map();
+    for ( const s of list ) if ( ! first.has( s.key ) ) first.set( s.key, s.n );
+    list.sort( ( a, b ) => first.get( a.key ) - first.get( b.key ) || a.n - b.n );
+    let block = 0;
+    for ( const s of list ) {
+      s.point = T.points; s.start = T.corners;
+      T.points += s.pos.count; T.corners += s.count;
+      const b = Math.floor( s.start / BLOCK );
+      s.first = b !== block; block = b;
+      T.slots.set( s.id, s );
+    }
+    T.group.matrixAutoUpdate = false;
+    T.group.visible = false;
+    T.group.raycast = noRaycast;
+    v.root.add( T.group );
+    return T;
+  }
+
+  // the look a part has when nothing is picked, tinted or coloured by bone
+  _homeKey( p ) {
+    const known = this._home.get( p );
+    if ( known !== undefined ) return known;
+    const u = p.mat.uniforms, t = p.natural, hex = ( c ) => c.getHexString();
+    const own = Object.keys( u ).filter( ( k ) => ! ( k in shared ) && ! TONE_NAMES.includes( k ) && ! /^(uMottle|uCavFine|uFx)/.test( k ) );
+    const key = [ t.base, t.mid, t.shade, t.cavity, t.line ].map( hex ).join() + ( p.def.mottle ? JSON.stringify( p.def.mottle ) : '' )
+      + own.map( ( k ) => { const x = u[ k ].value; return typeof x === 'number' ? x : x.toArray().join(); } ).join( '|' );
+    this._home.set( p, key );
+    return key;
+  }
+
+  // the room in the chip's memory for a whole row, still empty
+  _empty( T ) {
+    const gl = this.v.renderer.getContext(), g = T.geometry = new THREE.BufferGeometry();
+    const make = ( target, bytes ) => { const b = gl.createBuffer(); gl.bindBuffer( target, b ); gl.bufferData( target, bytes, gl.STATIC_DRAW ); return b; };
+    const put = ( name, type, n, bytes, normalized = false ) => {
+      const b = make( gl.ARRAY_BUFFER, T.points * n * bytes );
+      g.setAttribute( name, new THREE.GLBufferAttribute( b, type, n, bytes, T.points, normalized ) );
+      return b;
+    };
+    T.buffers = [ put( 'position', gl.FLOAT, 3, 4 ), put( 'normal', gl.FLOAT, 3, 4 ), put( 'snormal', gl.FLOAT, 3, 4 ), put( 'aux', gl.FLOAT, 4, 4 ), put( 'color', gl.UNSIGNED_SHORT, 4, 2, true ) ];
+    const ib = make( gl.ELEMENT_ARRAY_BUFFER, T.corners * 4 );
+    T.buffers.push( ib );
+    g.setIndex( new THREE.GLBufferAttribute( ib, gl.UNSIGNED_INT, 1, 4, T.corners ) );
+    g.boundingSphere = new THREE.Sphere(); // (three.js reads its middle to put things in order; one row, one middle)
+  }
+
+  // the points and corners of the next parts of a row, to the chip
+  _fill( T ) {
+    const gl = this.v.renderer.getContext(), list = T.list, from = T.at;
+    let to = from, points = 0, corners = 0;
+    while ( to < list.length && ( to === from || points + list[ to ].pos.count <= ROOM ) ) { points += list[ to ].pos.count; corners += list[ to ].count; to ++; }
+    // (the same room for one load after the other)
+    let R = this._room;
+    if ( ! R || R.points < points ) { const n = Math.max( ROOM, points ); R = this._room = { points: n, P: new Float32Array( n * 3 ), N: new Float32Array( n * 3 ), S: new Float32Array( n * 3 ), A: new Float32Array( n * 4 ), C: new Uint16Array( n * 4 ), I: R?.I }; }
+    if ( ! R.I || R.I.length < corners ) R.I = new Uint32Array( Math.ceil( corners * 1.1 ) );
+    const { P, N, S, A, C, I } = R, point0 = list[ from ].point, corner0 = list[ from ].start;
+    for ( let j = from; j < to; j ++ ) {
+      const s = list[ j ], a = s.g.attributes, at = s.point - point0, ix = s.g.index.array, up = s.point;
+      P.set( a.position.array, at * 3 ); N.set( a.normal.array, at * 3 ); S.set( a.snormal.array, at * 3 ); A.set( a.aux.array, at * 4 );
+      C.set( a.color.array, at * 4 );
+      for ( let k = at * 4, end = k + s.pos.count * 4; k < end; k += 4 ) C[ k ] = s.n; // (r: the part's number; the grey that was there is for the fallback look alone)
+      for ( let k = 0, i = s.start - corner0, end = ix.length; k < end; k ++, i ++ ) I[ i ] = ix[ k ] + up;
+      s.posAt = a.position.version; s.norAt = a.normal.version;
+    }
+    // (the corners' buffer belongs to whatever layout of points is bound: none of three.js' while it is made and filled)
+    const bound = gl.getParameter( gl.VERTEX_ARRAY_BINDING );
+    gl.bindVertexArray( null );
+    if ( ! T.buffers ) this._empty( T );
+    const send = ( target, i, n, bytes, array, at, count ) => { gl.bindBuffer( target, T.buffers[ i ] ); gl.bufferSubData( target, at * n * bytes, array, 0, count * n ); gl.bindBuffer( target, null ); };
+    send( gl.ARRAY_BUFFER, 0, 3, 4, P, point0, points );
+    send( gl.ARRAY_BUFFER, 1, 3, 4, N, point0, points );
+    send( gl.ARRAY_BUFFER, 2, 3, 4, S, point0, points );
+    send( gl.ARRAY_BUFFER, 3, 4, 4, A, point0, points );
+    send( gl.ARRAY_BUFFER, 4, 4, 2, C, point0, points );
+    send( gl.ELEMENT_ARRAY_BUFFER, 5, 1, 4, I, corner0, corners );
+    gl.bindVertexArray( bound );
+    T.at = to;
+  }
+
+  // A part whose points changed (a Play bent it, or it is back at rest) and have stood still since: into the row
+  // again. Nothing on screen changes by it, so no frame is asked for.
+  _resend( T ) {
+    if ( this._again ) return;
+    this._again = setTimeout( () => {
+      this._again = 0;
+      const v = this.v, gl = v.renderer.getContext(), t0 = now();
+      if ( this.off || this.table !== T || v.contextLost > v.contextRestored ) return;
+      let left = false;
+      for ( const s of T.slots.values() ) {
+        if ( s.posAt === s.pos.version && s.norAt === s.nor.version ) continue;
+        const seen = s.pos.version + s.nor.version;
+        if ( s.seen !== seen ) { s.seen = seen; s.seenAt = t0; }
+        if ( v.moving || t0 - s.seenAt < STILL_MS || now() - t0 > SLICE_MS ) { left = true; continue; }
+        const [ P, N ] = T.buffers;
+        gl.bindBuffer( gl.ARRAY_BUFFER, P ); gl.bufferSubData( gl.ARRAY_BUFFER, s.point * 12, s.pos.array );
+        gl.bindBuffer( gl.ARRAY_BUFFER, N ); gl.bufferSubData( gl.ARRAY_BUFFER, s.point * 12, s.nor.array );
+        gl.bindBuffer( gl.ARRAY_BUFFER, null );
+        s.posAt = s.pos.version; s.norAt = s.nor.version;
+      }
+      if ( left ) this._resend( T );
+    }, STILL_MS / 2 );
+  }
+
+  // ---- the looks --------------------------------------------------------
+
+  // Every part's settings, and the parts that share them. Run once after something changed them.
+  _sortLooks( T ) {
+    this.stale = false;
+    this._sorted = T;
+    const v = this.v, list = T.list;
+    if ( ! this._own ) {
+      const u = list[ 0 ].p.mat.uniforms;
+      this._own = [ ...TONE_NAMES, ...Object.keys( u ).filter( ( k ) => ! ( k in shared ) && ! TONE_NAMES.includes( k ) ) ].map( ( k ) => {
+        const x = u[ k ].value;
+        return { k, n: typeof x === 'number' ? 1 : x.isColor ? 3 : x.toArray().length, colour: !! x.isColor };
+      } );
+      this._size = this._own.reduce( ( s, o ) => s + o.n, 0 );
+      this._toneSize = TONE_NAMES.length * 3;
+    }
+    const size = this._size, all = this._values?.length === size * list.length ? this._values : this._values = new Float64Array( size * list.length );
+    let at = 0;
+    for ( const s of list ) {
+      const u = s.p.mat.uniforms;
+      for ( const o of this._own ) {
+        const x = u[ o.k ].value;
+        if ( o.n === 1 ) all[ at ++ ] = x;
+        else if ( o.colour ) { all[ at ++ ] = x.r; all[ at ++ ] = x.g; all[ at ++ ] = x.b; }
+        else { all[ at ++ ] = x.x; all[ at ++ ] = x.y; if ( o.n > 2 ) all[ at ++ ] = x.z; }
+      }
+    }
+    // the same settings, tones and all; or, when hardly any two parts have the same tones, all but the tones
+    const kinds = new Set();
+    for ( let i = 0; i < list.length && kinds.size <= MANY; i ++ ) kinds.add( this._hash( all, i * size, 0 ) );
+    const own = kinds.size > MANY;
+    for ( let i = 0; i < list.length; i ++ ) list[ i ].look = this._look( list[ i ].p, all, i * size, own );
+    if ( own ) this._writeTones( list, all, size );
+    // (looks of long ago)
+    if ( this.lookCount > KEPT ) {
+      const used = new Set( list.map( ( s ) => s.look ) );
+      for ( const [ h, bucket ] of this.looks ) {
+        const keep = bucket.filter( ( L ) => used.has( L ) );
+        for ( const L of bucket ) if ( ! used.has( L ) ) this._dropLook( L );
+        if ( keep.length ) this.looks.set( h, keep ); else this.looks.delete( h );
+      }
+      this.lookCount = used.size;
+    }
+  }
+
+  // Has something changed a part's settings without saying so (stale)? A picture drawn while nothing moves looks at every
+  // part, one of a turn at one part in LOOK_EVERY: there it shows a quarter of a second later.
+  _changed( T ) {
+    if ( this._sorted !== T ) return true;
+    const list = T.list, all = this._values, own = this._own, size = this._size, step = this.v.moving && ! this.v.suspended ? LOOK_EVERY : 1;
+    this._lookAt = ( this._lookAt + 1 ) % step;
+    for ( let i = this._lookAt; i < list.length; i += step ) {
+      const s = list[ i ], u = s.own ||= own.map( ( o ) => s.p.mat.uniforms[ o.k ] );
+      let at = i * size;
+      for ( let k = 0; k < own.length; k ++ ) {
+        const x = u[ k ].value, o = own[ k ];
+        if ( o.n === 1 ) { if ( all[ at ++ ] !== x ) return true; }
+        else if ( o.colour ) { if ( all[ at ] !== x.r || all[ at + 1 ] !== x.g || all[ at + 2 ] !== x.b ) return true; at += 3; }
+        else { if ( all[ at ] !== x.x || all[ at + 1 ] !== x.y || o.n > 2 && all[ at + 2 ] !== x.z ) return true; at += o.n; }
+      }
+    }
+    return false;
+  }
+
+  _hash( all, at, from ) {
+    let h = 7;
+    for ( let i = at + from; i < at + this._size; i ++ ) h = ( Math.imul( h, 31 ) + Math.trunc( all[ i ] * 65536 ) ) | 0;
+    return h;
+  }
+
+  _look( p, all, at, own ) {
+    const from = own ? this._toneSize : 0, h = this._hash( all, at, from ) ^ ( own ? 0x5bd1e995 : 0 );
+    let bucket = this.looks.get( h );
+    if ( ! bucket ) this.looks.set( h, bucket = [] );
+    find: for ( const L of bucket ) {
+      if ( L.own !== own ) continue;
+      for ( let i = from; i < this._size; i ++ ) if ( L.values[ i ] !== all[ at + i ] ) continue find;
+      return L;
+    }
+    const L = { own, values: all.slice( at, at + this._size ), material: celTogether( p.mat, this._tablePlaces(), own ? this._tableTones() : null ) };
+    bucket.push( L );
+    this.lookCount ++;
+    return L;
+  }
+
+  // the number of this see-through material's colour, - 1: no room for one more
+  _paleOf( mat ) {
+    let i = this.pale.get( mat );
+    if ( i !== undefined ) return i;
+    if ( ! this._paleMat ) this._paleMat = fadeTogether( mat, this._tablePlaces(), this._pales = { value: Array.from( { length: PALES }, () => new THREE.Color() ) } );
+    i = this.pale.size < PALES ? this.pale.size : - 1;
+    if ( i >= 0 ) this._pales.value[ i ] = mat.uniforms.uColor.value; // (the very same colour: the page's look changes it there)
+    this.pale.set( mat, i );
+    return i;
+  }
+
+  // What a button may ask for that nothing drew before: made ready while the page rests (js/ahead.js)
+  readyAhead( ahead, mat, pale ) {
+    if ( this.off ) return;
+    try {
+      ahead.add( celTogether( mat, this._tablePlaces(), this._tableTones() ), null, true, { runs: true } ); // (Colour by bone)
+      if ( pale && this._paleOf( pale ) >= 0 ) ahead.add( this._paleMat, null, true, { runs: true } );      // ("Only this")
+    } catch ( e ) { this.fail( e ); }
+  }
+
+  _dropLook( L ) {
+    for ( const T of this.tables.values() ) { T.draws.get( L )?.removeFromParent(); T.draws.delete( L ); }
+    L.material.dispose();
+  }
+
+  // ---- the tables -------------------------------------------------------
+
+  _tablePlaces() {
+    if ( ! this.places ) {
+      const n = Math.ceil( this.v.parts.size / ROW ), t = new THREE.DataTexture( new Float32Array( ROW * 4 * 4 * n ), ROW * 4, n, THREE.RGBAFormat, THREE.FloatType );
+      t.needsUpdate = true;
+      this.places = { value: t };
+    }
+    return this.places;
+  }
+
+  _tableTones() {
+    if ( ! this.tones ) {
+      const n = Math.ceil( this.v.parts.size / TONE_ROW ), t = new THREE.DataTexture( new Float32Array( TONE_ROW * 8 * 4 * n ), TONE_ROW * 8, n, THREE.RGBAFormat, THREE.FloatType );
+      t.needsUpdate = true;
+      this.tones = { value: t };
+    }
+    return this.tones;
+  }
+
+  _writeTones( list, all, size ) {
+    const t = this._tableTones().value, a = t.image.data;
+    list.forEach( ( s, i ) => {
+      const to = s.n * 32, from = i * size;
+      for ( let k = 0; k < TONE_NAMES.length; k ++ ) { a[ to + k * 4 ] = all[ from + k * 3 ]; a[ to + k * 4 + 1 ] = all[ from + k * 3 + 1 ]; a[ to + k * 4 + 2 ] = all[ from + k * 3 + 2 ]; }
+    } );
+    t.needsUpdate = true;
+  }
+
+  // ---- a frame ----------------------------------------------------------
+
+  // The parts sorted for a frame seen by cam. hulls: the outline hulls are drawn (the ink is off). False: every part on
+  // its own, as ever.
+  begin( cam, hulls = false ) {
+    const T = this.table;
+    if ( this.off || ! T ) return false;
+    try { return this._begin( T, cam, hulls ); } catch ( e ) { this.fail( e ); return false; }
+  }
+
+  _begin( T, cam, hulls ) {
+    const v = this.v, root = v.root;
+    if ( T.context !== v.contextRestored ) { // (the chip has lost the row: made again)
+      const set = [ ...this.tables ].find( ( [ , t ] ) => t === T )?.[ 0 ];
+      this.table = null;
+      for ( const [ s, t ] of [ ...this.tables ] ) if ( t.context !== v.contextRestored ) { this._free( t ); this.tables.delete( s ); }
+      if ( ! set ) return false;
+      this.show( set );
+      if ( ! this.table ) return false;
+      T = this.table;
+    }
+    if ( this.stale || this._changed( T ) ) this._sortLooks( T );
+    v.scene.updateMatrixWorld(); // (all parts: three.js' own walk will not come by those drawn together)
+    cam.updateMatrixWorld();
+    const places = this._tablePlaces().value, table = places.image.data, mv = this._mv, e = mv.elements;
+    this._ps.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse );
+    this._fr.setFromProjectionMatrix( this._ps, cam.coordinateSystem, cam.reversedDepth );
+    for ( const d of this.open ) { d._multiDrawCount = 0; d.visible = false; }
+    this.open.length = 0;
+    if ( ! this._others ) {
+      const own = new Set();
+      for ( const p of v.parts.values() ) if ( p.mesh ) { own.add( p.mesh ); own.add( p.hullMesh ); }
+      const groups = new Set( [ ...this.tables.values() ].map( ( t ) => t.group ) );
+      this._others = root.children.filter( ( o ) => ! own.has( o ) && ! groups.has( o ) );
+    }
+    let changed = false, bent = false, parts = 0;
+    if ( ! this._named ) {
+      this._named = changed = true;
+      for ( const s of T.list ) { const u = s.p.mesh?.userData.idMat?.uniforms; if ( u ) { table[ s.n * 16 + 12 ] = u.uId.value; table[ s.n * 16 + 13 ] = u.uNum ? u.uNum.value : 0; } }
+    }
+    const map = this.walkMap, main = this.walkMain, pales = this._paleNow, between = this._between;
+    map.length = main.length = pales.length = between.length = 0;
+    map.push( T.group ); main.push( T.group );
+    for ( const o of this._others ) { map.push( o ); main.push( o ); }
+    this.inMap.clear();
+    for ( const [ id, p ] of v.parts ) {
+      const m = p.mesh;
+      if ( ! m ) continue;
+      if ( hulls && p.hullMesh.visible ) main.push( p.hullMesh );
+      if ( ! m.visible ) continue;
+      const s = T.slots.get( id ), pale = m.material !== p.mat && !! m.material.userData.away;
+      const same = !! s && s.g === m.geometry && s.pos === s.g.attributes.position, still = same && s.posAt === s.pos.version && s.norAt === s.nor.version;
+      if ( ! still ) { bent ||= same; map.push( m ); main.push( m ); if ( pale ) between.push( m ); continue; }
+      // (its face in the outlines' map is the same whatever it is drawn with; a see-through one is not in it)
+      const inMap = m.layers.isEnabled( ID_LAYER ), hue = pale ? this._paleOf( m.material ) : 0;
+      let hung = false; // something is drawn along with it
+      for ( const c of m.children ) if ( c.visible ) { hung = true; if ( c.material?.transparent && c.renderOrder === 2 ) between.push( c ); }
+      const alone = hung || ( pale ? hue < 0 || m.renderOrder !== 2 : m.material !== p.mat || p.mat.stencilRef !== 0 || m.renderOrder !== 0 );
+      if ( inMap ) this.inMap.add( m );
+      if ( alone ) { main.push( m ); if ( pale ) between.push( m ); if ( ! inMap ) continue; }
+      if ( m.frustumCulled && ! this._fr.intersectsObject( m ) ) { if ( ! alone ) parts ++; continue; }
+      // its place, as three.js works it out: the rows of the matrix
+      mv.multiplyMatrices( cam.matrixWorldInverse, m.matrixWorld );
+      const at = s.n * 16;
+      if ( ! changed ) for ( let i = 0; i < 12; i ++ ) if ( table[ at + i ] !== Math.fround( e[ ( i & 3 ) * 4 + ( i >> 2 ) ] ) ) { changed = true; break; }
+      if ( changed ) for ( let i = 0; i < 12; i ++ ) table[ at + i ] = e[ ( i & 3 ) * 4 + ( i >> 2 ) ];
+      if ( ! alone ) {
+        parts ++;
+        if ( pale ) { if ( table[ at + 14 ] !== hue ) { table[ at + 14 ] = hue; changed = true; } s.z = this._depth( m ); pales.push( s ); }
+        else this._add( this._draw( T, s.look ), s );
+      }
+      if ( inMap ) this._add( T.mapDraw ||= this._runs( T, this.v.ink.togetherMaterial( this._tablePlaces() ), ID_LAYER ), s );
+    }
+    if ( pales.length ) this._fromBehind( T, pales, between );
+    if ( changed ) places.needsUpdate = true;
+    // (sent before the first draw: in the middle of a picture it would cut the chip's work in two)
+    const r = v.renderer;
+    r.initTexture( places );
+    if ( this.tones ) r.initTexture( this.tones.value );
+    if ( bent ) this._resend( T );
+    this.last.parts = parts; this.last.alone = main.length - 1 - this._others.length;
+    this.last.draws = this.last.runs = 0;
+    for ( const d of this.open ) if ( d.layers.mask === 1 ) { this.last.draws ++; this.last.runs += d._multiDrawCount; }
+    return true;
+  }
+
+  // the see-through parts, the furthest first: the very order three.js puts them in (WebGLRenderLists). What it draws among
+  // them itself (between: a part that a Play bends, the red over one) cuts the row in two there.
+  _fromBehind( T, list, between ) {
+    list.sort( ( a, b ) => b.z - a.z || a.p.mesh.id - b.p.mesh.id );
+    const cuts = between.map( ( m ) => ( { z: this._depth( m ), id: m.id } ) ).sort( ( a, b ) => b.z - a.z || a.id - b.id );
+    let d = null, k = 0, n = 0;
+    for ( const s of list ) {
+      let cut = ! d;
+      while ( k < cuts.length && ( cuts[ k ].z > s.z || cuts[ k ].z === s.z && cuts[ k ].id < s.p.mesh.id ) ) { k ++; cut = true; }
+      if ( cut ) {
+        d = T.pales[ n ] ||= this._runs( T, this._paleMat, 0, 2 );
+        n ++;
+        // (where it stands in the order: its first part's middle)
+        ( d.boundingSphere ||= new THREE.Sphere() ).center.copy( s.g.boundingSphere.center ).applyMatrix4( s.p.mesh.matrixWorld );
+      }
+      this._add( d, s );
+    }
+  }
+  _depth( m ) {
+    if ( ! m.geometry.boundingSphere ) m.geometry.computeBoundingSphere();
+    return this._v4.copy( m.geometry.boundingSphere.center ).applyMatrix4( m.matrixWorld ).applyMatrix4( this._ps ).z;
+  }
+
+  _add( d, s ) {
+    const n = d._multiDrawCount;
+    if ( n && d.upTo === s.start && ! s.first ) d._multiDrawCounts[ n - 1 ] += s.count;
+    else { d._multiDrawStarts[ n ] = s.start * 4; d._multiDrawCounts[ n ] = s.count; d._multiDrawCount = n + 1; }
+    d.upTo = s.start + s.count;
+    if ( ! n ) { d.visible = true; this.open.push( d ); }
+  }
+
+  _draw( T, look ) {
+    let d = T.draws.get( look );
+    if ( ! d ) T.draws.set( look, d = this._runs( T, look.material, 0 ) );
+    return d;
+  }
+  _runs( T, material, layer, order ) { const d = new Runs( T, material, layer, order ); T.group.add( d ); return d; }
+
+  // draw() with three.js walking only through what is not drawn together
+  forMap( draw ) { this._with( this.walkMap, draw ); }
+  forPicture( draw ) { this._with( this.walkMain, draw ); }
+  _with( list, draw ) {
+    const root = this.v.root, all = root.children, group = this.table.group;
+    root.children = list; group.visible = true;
+    try { draw(); } finally { root.children = all; group.visible = false; }
+  }
+
+  // every part on its own from now on, and why (js/selftime.js: this device is slower at drawing them together)
+  leave( why ) {
+    if ( this.off ) return;
+    this.off = true; this.why = why;
+    this.table = null;
+    setTimeout( () => { for ( const set of [ ...this.tables.keys() ] ) this.forget( set ); this.v.requestRender(); }, 0 ); // (not in the middle of a picture)
+  }
+  // it does not work here
+  fail( e ) {
+    if ( this.off ) return;
+    const why = String( e && e.message || e );
+    this.leave( why );
+    console.error( 'parts drawn together failed, drawing them one by one: ' + why );
+  }
+
+  facts() { return { on: ! this.off && !! this.table, why: this.why, ...this.last, corners: this.table ? this.table.corners : 0, looks: this.lookCount, ms: this.table ? Math.round( this.table.ms ) : 0 }; }
+}

@@ -17,7 +17,7 @@ chest wall to the arm (the pectorals, the latissimus dorsi).
 The serratus anterior (from the ribs to the shoulder blade) goes evenly between its two ends too. It lies on the ribs all the
 way, so there it is not the nearest bone that tells how far along a point lies but the places where it is fastened ("at":
 points of them): the painted insertion, and the tips of its slips on the ribs. (The pectoralis minor did not need it: it
-came off the chest wall, into the pectoralis major.)
+came off the chest wall, into the pectoralis major.) The sternocleidomastoid's upper end has such places too, see HEAD.
 
 The lateral cricoarytenoid lies on the cricoid nearly all the way too, and the little of it that does not took up all of the
 arytenoid's turn: its tip crumpled as the glottis closed. It shortens between the places where it touches the two, the pull felt mostly
@@ -79,7 +79,15 @@ OVER = {'muscle.platysma': [['mandible'], ['clavicle', 'manubrium', 'scapula']]}
 # how far along the strap the pull of the shoulder's end is felt: 1 evenly; more, and the half next to the spine keeps lying against it
 # (found with tests/motion_clip.mjs: the levator scapulae and the rhomboids came off it into their neighbours; the trapezius at 2
 # let the upper corner of the shoulder blade through; the platysma a little sooner than evenly, like the straps under it)
-POWER = {'muscle.levator_scapulae': 2, 'muscle.rhomboid_major': 2, 'muscle.rhomboid_minor': 2, 'muscle.trapezius': 1.5, 'muscle.platysma': 0.8}
+POWER = {'muscle.levator_scapulae': 2, 'muscle.rhomboid_major': 2, 'muscle.rhomboid_minor': 2, 'muscle.trapezius': 1.5, 'muscle.platysma': 0.8, 'muscle.sternocleidomastoid': 0.8}
+# (2026-12-23) how near the head a point lies is told for this one by the same places as for the platysma, which lies on it: the lower border
+# of the jaw as well as its own insertion. By its insertion alone it was further from the head than the platysma right over it: as the head
+# bent, that one went ahead into the neck and the sternocleidomastoid came through it in two stripes (tests/motion_through.mjs)
+HEAD = 'muscle.sternocleidomastoid'
+# (2026-12-23) the omohyoid's tendon between its two bellies is held down to the collarbone by a sling of the deep fascia of the neck
+# (Wikipedia "Omohyoid muscle", TeachMeAnatomy "Infrahyoid muscles"): there it goes with the collarbone, and only behind it with the shoulder
+# blade. Drawn straight from the hyoid bone to the blade it came up through the platysma as the blade turned down
+SLING = {'muscle.omohyoid': ['clavicle']}
 # (a small muscle that lies on one of its two ends nearly all the way: how much of its length next to the other end does not count as held there, and its power)
 LAID = {'muscle.lateral_crico_arytenoid': (0.3, 2.5)}
 SLIPS = {'muscle.serratus_anterior_r': range(1, 10)}   # (the ribs its slips lie on in the model; its card names the first eight, its fact's bones only rib 1)
@@ -104,6 +112,18 @@ def slips(m, ribs):
         if on.any(): tips.append(V[on & (far > 0.88 * far[on].max())])
     at = lambda P: [round(float(x), 4) for x in thin(P, 0.012).ravel()]
     return [{'on': [f'rib_{i}_r' for i in ribs], 'at': at(np.vstack(tips))}, {'on': ['scapula_r'], 'at': at(there)}]
+
+
+def head(m):
+    """points of the jaw's lower border, where the platysma on that side comes from, and of this muscle's own insertion"""
+    skull, side = trimesh.load(os.path.join(ROOT, 'models/skull_full.glb')), m[-2:]
+    def near(bones, muscle, far):
+        V = []
+        for b in bones: T, g = skull.graph[b]; V.append(trimesh.transform_points(skull.geometry[g].vertices, T))
+        V = np.vstack(V); V = V[cKDTree(drape.muscle_mesh('neck_muscles', muscle)[0]).query(V)[0] < far]
+        return V[np.argsort(V[:, 1])]
+    P = np.vstack([thin(near(['mandible'], 'muscle.platysma' + side, 0.004), 0.009), thin(near(['temporal_bone' + side, 'occipital_bone'], m, 0.003), 0.011)])
+    return [round(float(x), 4) for x in P.ravel()]
 
 
 def laid(layer, m, on, free, power):
@@ -132,9 +152,10 @@ def main():
             at = [tuple(map(set, e))] if bare(m) in OVER else [(a, b) for a, b in (e, e[::-1]) if a <= NECK and b <= arm | TOP]
             if at:
                 sided = lambda l: [b + m[-2:] if b not in SPINE and b + m[-2:] in every else b for b in l]
-                two[m] = [{'on': sided(sorted(at[0][0], key=lambda b: SPINE.index(b) if b in SPINE else 99))}, {'on': sided(sorted(at[0][1]))}]
+                two[m] = [{'on': sided(sorted(at[0][0], key=lambda b: SPINE.index(b) if b in SPINE else 99))}, {'on': sided(sorted([*at[0][1], *SLING.get(bare(m), [])]))}]
                 if bare(m) in ALSO: two[m][0]['also'] = ALSO[bare(m)]
                 if bare(m) in POWER: two[m][1]['power'] = POWER[bare(m)]
+                if bare(m) == HEAD: two[m][0]['at'] = head(m)
                 continue
             if m in SLIPS: two[m] = slips(m, SLIPS[m])
             if bare(m) in LAID: two[m] = laid(layer, m, [[b if b == 'larynx.cricoid_cartilage' else b + m[-2:] for b in sorted(x)] for x in e], *LAID[bare(m)])

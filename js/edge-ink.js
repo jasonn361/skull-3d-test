@@ -34,7 +34,7 @@
 // Cost: the parts are drawn once more with a trivial shader (the hulls, which this replaces,
 // cost the same), plus one full-screen pass of 8 to 16 texture reads per pixel.
 import * as THREE from 'three';
-import { shared } from './cel-material.js';
+import { shared, PLACE_GLSL } from './cel-material.js';
 import { InkMask } from './ink-mask.js';
 
 export const HULL_LAYER = 1; // the hull outlines: drawn only while the ink pass is off
@@ -110,6 +110,28 @@ const ID_FRAG_BATCH_STRAND = fit( 'batch', ID_FRAG_BATCH, [
   [ 'varying float vId;\n', 'varying float vId;\nvarying float vNum;\n' + STRAND_GLSL + '\n' ],
   [ 'void main() {\n', 'void main() {\n  if ( abs( vId - 127.0 / 255.0 ) < 0.002 ) { gl_FragColor = strandOut( floor( vNum + 0.5 ), vZ ); return; }\n' ],
 ] );
+
+// the same for the parts drawn together (js/together.js): the part's number and its place come from the table of places,
+// the number after the matrix. (Never as a "flat varying": js/together.js, its rules for shaders.)
+const ID_VERT_TOGETHER = /* glsl */`
+attribute vec4 color;
+varying float vZ;
+${ PLACE_GLSL }
+varying float vId;
+void main() {
+  ivec2 at = partAt( color.r );
+  vec4 numbers = texelFetch( uPlaces, at + ivec2( 3, 0 ), 0 );
+  vId = numbers.x;
+  vec4 mv = placeOf( at ) * vec4( position, 1.0 );
+  vZ = - mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+const ID_FRAG_TOGETHER = ID_FRAG_BATCH.replace( '// ink-batch', '// drawn-together' );
+const ID_VERT_TOGETHER_STRAND = fit( 'together', ID_VERT_TOGETHER, [
+  [ 'varying float vId;\n', 'varying float vId;\nvarying float vNum;\n' ],
+  [ '  vId = numbers.x;\n', '  vId = numbers.x;\n  vNum = numbers.y;\n' ],
+] );
+const ID_FRAG_TOGETHER_STRAND = ID_FRAG_BATCH_STRAND && ID_FRAG_BATCH_STRAND.replace( '// ink-batch', '// drawn-together' );
 
 // a shader made from another by putting new text for old: null when a piece is no longer there
 // (the shader it is made from was changed), and the strands are then drawn as any other part
@@ -592,6 +614,21 @@ export class EdgeInk {
     } );
   }
 
+  // what the parts drawn together are drawn with into the off-screen picture (js/together.js); places: their table
+  togetherMaterial( places ) {
+    if ( ! this._togetherMat ) {
+      const strands = STRANDS && ID_VERT_TOGETHER_STRAND && [ ...this.viewer.parts.values() ].some( ( p ) => p.mesh?.userData.idMat.uniforms.uNum );
+      this._togetherMat = new THREE.ShaderMaterial( {
+        name: 'partid-together',
+        vertexShader: strands ? ID_VERT_TOGETHER_STRAND : ID_VERT_TOGETHER,
+        fragmentShader: strands ? ID_FRAG_TOGETHER_STRAND : ID_FRAG_TOGETHER,
+        side: THREE.DoubleSide,
+        uniforms: { uFar: this.far, uPlaces: places },
+      } );
+    }
+    return this._togetherMat;
+  }
+
   // the parts as one batch (a copy of their shapes), made when there are many of them
   _makeBatch( meshes ) {
     this._dropBatch();
@@ -838,8 +875,9 @@ export class EdgeInk {
   }
 
   // Before the frame itself: the off-screen picture of the parts. meshes: every surface mesh
-  // drawn ([ mesh, idMaterial ] pairs are read from mesh.userData.idMat).
-  prepass( meshes ) {
+  // drawn ([ mesh, idMaterial ] pairs are read from mesh.userData.idMat). together: the parts that are drawn together
+  // this frame (js/together.js, sorted for this camera already), or null.
+  prepass( meshes, together = null ) {
     const v = this.viewer, r = v.renderer, cam = v.camera;
     r.getDrawingBufferSize( this._size );
     const w = Math.max( 1, this._size.x ), h = Math.max( 1, this._size.y );
@@ -870,7 +908,7 @@ export class EdgeInk {
     const swapped = this._swapped;
     swapped.length = 0;
     this._lastMeshes = meshes;
-    v.scene.updateMatrixWorld();
+    if ( ! together ) v.scene.updateMatrixWorld();
     const live = this._live( meshes ), alone = this._alone || ( this._alone = [] );
     // a nerve or a vessel on screen: the ink pass that knows one (the same pass as ever otherwise)
     const strands = this.strandMaterial !== null && live.some( ( m ) => m.userData.idMat.uniforms.uNum );
@@ -880,15 +918,16 @@ export class EdgeInk {
     this.lastStrands = strands;
     this._setMask( live, cam, w, h );
     alone.length = 0;
-    if ( this.noBatch || v.stressGroups && v.stressGroups.length ) { this._dropBatch(); for ( const m of live ) alone.push( m ); }
+    if ( together ) { this._dropBatch(); for ( const m of live ) if ( ! together.inMap.has( m ) ) alone.push( m ); }
+    else if ( this.noBatch || v.stressGroups && v.stressGroups.length ) { this._dropBatch(); for ( const m of live ) alone.push( m ); }
     else this._sortBatch( live, alone, cam );
     // (oneByOne: for the tests, the same picture drawn the old way, the batch kept)
     // a part not in the batch yet (it just came, or changed its level of detail): until the batch
     // is made again, every part on its own as before, so the order the parts are drawn in, which
     // decides between two surfaces at the very same depth, never changes
     const one = this.oneByOne || alone.length > 0;
-    if ( one ) { alone.length = 0; for ( const m of live ) alone.push( m ); }
-    const batch = one ? null : this._batch;
+    if ( one && ! together ) { alone.length = 0; for ( const m of live ) alone.push( m ); }
+    const batch = one || together ? null : this._batch;
     if ( ! batch ) for ( const m of alone ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
     const mask = cam.layers.mask, alpha = r.getClearAlpha(), prev = r.getRenderTarget();
     r.getClearColor( this._clear );
@@ -907,11 +946,12 @@ export class EdgeInk {
           for ( const m of live ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
         }
       }
-      if ( ! drawn ) r.render( v.scene, cam );
+      if ( together ) together.forMap( () => r.render( v.scene, cam ) );
+      else if ( ! drawn ) r.render( v.scene, cam );
       calls += r.info.render.calls; tris += r.info.render.triangles;
       this.lastCalls = calls;
       this.lastTriangles = tris;
-      this.lastBatched = drawn ? live.length : 0;
+      this.lastBatched = together ? live.length - alone.length : drawn ? live.length : 0;
     } finally {
       r.setRenderTarget( prev );
       r.setClearColor( this._clear, alpha );
