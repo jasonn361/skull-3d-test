@@ -93,7 +93,7 @@
    "side": "R",
    "en": "Pectoralis major",
    "vi": "Cơ ngực lớn",
-   "color": "#C0453B",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Clavicular head of pectoralis major muscle.r, Sternocostal head of pectoralis major muscle.r, (Abdominal part of pectoralis major muscle).r",
    "triangles": {
@@ -126,7 +126,7 @@
    "side": "R",
    "en": "Pectoralis minor",
    "vi": "Cơ ngực bé",
-   "color": "#9E3B33",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Pectoralis minor muscle.r",
    "triangles": {
@@ -159,7 +159,7 @@
    "side": "R",
    "en": "Subclavius",
    "vi": "Cơ dưới đòn",
-   "color": "#C0453B",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Subclavius muscle.r",
    "triangles": {
@@ -192,7 +192,7 @@
    "side": "R",
    "en": "Serratus anterior",
    "vi": "Cơ răng trước",
-   "color": "#9E3B33",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Serratus anterior muscle.r",
    "triangles": {
@@ -225,7 +225,7 @@
    "side": "R",
    "en": "Deltoid",
    "vi": "Cơ delta",
-   "color": "#C0453B",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Clavicular part of deltoid muscle.r, Acromial part of deltoid muscle.r, Scapular spinal part of deltoid muscle.r",
    "triangles": {
@@ -258,7 +258,7 @@
    "side": "R",
    "en": "Supraspinatus",
    "vi": "Cơ trên gai",
-   "color": "#9E3B33",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Supraspinatus muscle.r",
    "triangles": {
@@ -291,7 +291,7 @@
    "side": "R",
    "en": "Infraspinatus",
    "vi": "Cơ dưới gai",
-   "color": "#C0453B",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Infraspinatus muscle.r",
    "triangles": {
@@ -324,7 +324,7 @@
    "side": "R",
    "en": "Teres minor",
    "vi": "Cơ tròn bé",
-   "color": "#9E3B33",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Teres minor muscle.r",
    "triangles": {
@@ -357,7 +357,7 @@
    "side": "R",
    "en": "Teres major",
    "vi": "Cơ tròn lớn",
-   "color": "#C0453B",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Teres major muscle.r",
    "triangles": {
@@ -390,7 +390,7 @@
    "side": "R",
    "en": "Subscapularis",
    "vi": "Cơ dưới vai",
-   "color": "#9E3B33",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Subscapularis muscle.r",
    "triangles": {
@@ -423,7 +423,7 @@
    "side": "R",
    "en": "Biceps brachii",
    "vi": "Cơ nhị đầu cánh tay",
-   "color": "#C0453B",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Long head of biceps brachii.r, Short head of biceps brachii.r",
    "triangles": {
@@ -456,7 +456,7 @@
    "side": "R",
    "en": "Coracobrachialis",
    "vi": "Cơ quạ cánh tay",
-   "color": "#9E3B33",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Coracobrachialis muscle.r",
    "triangles": {
@@ -489,7 +489,7 @@
    "side": "R",
    "en": "Brachialis",
    "vi": "Cơ cánh tay",
-   "color": "#C0453B",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Brachialis muscle.r",
    "triangles": {
@@ -522,7 +522,7 @@
    "side": "R",
    "en": "Triceps brachii",
    "vi": "Cơ tam đầu cánh tay",
-   "color": "#9E3B33",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Long head of triceps brachii.r, Lateral head of triceps brachii.r, Medial head of triceps brachii.r",
    "triangles": {
@@ -555,7 +555,7 @@
    "side": "R",
    "en": "Anconeus",
    "vi": "Cơ khuỷu",
-   "color": "#C95C55",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Anconeus muscle.r",
    "triangles": {
@@ -588,7 +588,7 @@
    "side": "R",
    "en": "Pronator teres",
    "vi": "Cơ sấp tròn",
-   "color": "#A8433A",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Superficial head of pronator teres.r, Deep head of pronator teres.r",
    "triangles": {
@@ -621,7 +621,7 @@
    "side": "R",
    "en": "Flexor carpi radialis",
    "vi": "Cơ gấp cổ tay quay",
-   "color": "#C95C55",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Flexor carpi radialis.r",
    "triangles": {
@@ -654,7 +654,7 @@
    "side": "R",
    "en": "Palmaris longus",
    "vi": "Cơ gan tay dài",
-   "color": "#A8433A",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Palmaris longus muscle.r",
    "triangles": {
@@ -687,7 +687,7 @@
    "side": "R",
    "en": "Flexor carpi ulnaris",
    "vi": "Cơ gấp cổ tay trụ",
-   "color": "#C95C55",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Humeral head of flexor carpi ulnaris.r, Ulnar head of flexor carpi ulnaris.r",
    "triangles": {
@@ -720,7 +720,7 @@
    "side": "R",
    "en": "Flexor digitorum superficialis",
    "vi": "Cơ gấp các ngón nông",
-   "color": "#A8433A",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Humero-ulnar head of flexor digitorum superficialis.r, Radial head of flexor digitorum superficialis.r",
    "triangles": {
@@ -753,7 +753,7 @@
    "side": "R",
    "en": "Flexor digitorum profundus",
    "vi": "Cơ gấp các ngón sâu",
-   "color": "#C95C55",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Flexor digitorum profundus.r",
    "triangles": {
@@ -786,7 +786,7 @@
    "side": "R",
    "en": "Flexor pollicis longus",
    "vi": "Cơ gấp ngón cái dài",
-   "color": "#A8433A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Flexor pollicis longus.r",
    "triangles": {
@@ -819,7 +819,7 @@
    "side": "R",
    "en": "Pronator quadratus",
    "vi": "Cơ sấp vuông",
-   "color": "#C95C55",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Pronator quadratus.r",
    "triangles": {
@@ -852,7 +852,7 @@
    "side": "R",
    "en": "Brachioradialis",
    "vi": "Cơ cánh tay quay",
-   "color": "#A8433A",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Brachioradialis muscle.r",
    "triangles": {
@@ -885,7 +885,7 @@
    "side": "R",
    "en": "Extensor carpi radialis longus",
    "vi": "Cơ duỗi cổ tay quay dài",
-   "color": "#C95C55",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Extensor carpi radialis longus.r",
    "triangles": {
@@ -918,7 +918,7 @@
    "side": "R",
    "en": "Extensor carpi radialis brevis",
    "vi": "Cơ duỗi cổ tay quay ngắn",
-   "color": "#A8433A",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Extensor carpi radialis brevis.r",
    "triangles": {
@@ -951,7 +951,7 @@
    "side": "R",
    "en": "Supinator",
    "vi": "Cơ ngửa",
-   "color": "#C95C55",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Supinator.r",
    "triangles": {
@@ -984,7 +984,7 @@
    "side": "R",
    "en": "Extensor digitorum",
    "vi": "Cơ duỗi các ngón",
-   "color": "#A8433A",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Extensor digitorum.r",
    "triangles": {
@@ -1017,7 +1017,7 @@
    "side": "R",
    "en": "Extensor digiti minimi",
    "vi": "Cơ duỗi ngón út",
-   "color": "#C95C55",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Extensor digiti minimi.r",
    "triangles": {
@@ -1050,7 +1050,7 @@
    "side": "R",
    "en": "Extensor carpi ulnaris",
    "vi": "Cơ duỗi cổ tay trụ",
-   "color": "#A8433A",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Humeral head of extensor carpi ulnaris.r, Ulnar head of extensor carpi ulnaris.r",
    "triangles": {
@@ -1083,7 +1083,7 @@
    "side": "R",
    "en": "Abductor pollicis longus",
    "vi": "Cơ dạng ngón cái dài",
-   "color": "#C0453B",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Abductor pollicis longus.r",
    "triangles": {
@@ -1116,7 +1116,7 @@
    "side": "R",
    "en": "Extensor pollicis brevis",
    "vi": "Cơ duỗi ngón cái ngắn",
-   "color": "#9E3B33",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Extensor pollicis brevis.r",
    "triangles": {
@@ -1149,7 +1149,7 @@
    "side": "R",
    "en": "Extensor pollicis longus",
    "vi": "Cơ duỗi ngón cái dài",
-   "color": "#C0453B",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Extensor pollicis longus.r",
    "triangles": {
@@ -1182,7 +1182,7 @@
    "side": "R",
    "en": "Extensor indicis",
    "vi": "Cơ duỗi ngón trỏ",
-   "color": "#9E3B33",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Extensor indicis.r",
    "triangles": {
@@ -1215,7 +1215,7 @@
    "side": "R",
    "en": "Abductor pollicis brevis",
    "vi": "Cơ dạng ngón cái ngắn",
-   "color": "#C0453B",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Abductor pollicis brevis.r",
    "triangles": {
@@ -1248,7 +1248,7 @@
    "side": "R",
    "en": "Flexor pollicis brevis",
    "vi": "Cơ gấp ngón cái ngắn",
-   "color": "#9E3B33",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Superficial head of flexor pollicis brevis.r, Deep head of flexor pollicis brevis.r",
    "triangles": {
@@ -1281,7 +1281,7 @@
    "side": "R",
    "en": "Opponens pollicis",
    "vi": "Cơ đối ngón cái",
-   "color": "#C0453B",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Opponens pollicis muscle.r",
    "triangles": {
@@ -1314,7 +1314,7 @@
    "side": "R",
    "en": "Adductor pollicis",
    "vi": "Cơ khép ngón cái",
-   "color": "#9E3B33",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Oblique head of adductor pollicis.r, Transverse head of adductor pollicis.r",
    "triangles": {
@@ -1347,7 +1347,7 @@
    "side": "R",
    "en": "Abductor digiti minimi of the hand",
    "vi": "Cơ dạng ngón út",
-   "color": "#C0453B",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Abductor digiti minimi of hand.r",
    "triangles": {
@@ -1380,7 +1380,7 @@
    "side": "R",
    "en": "Flexor digiti minimi brevis of the hand",
    "vi": "Cơ gấp ngón út ngắn",
-   "color": "#9E3B33",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Flexor digiti minimi of hand.r",
    "triangles": {
@@ -1413,7 +1413,7 @@
    "side": "R",
    "en": "Opponens digiti minimi",
    "vi": "Cơ đối ngón út",
-   "color": "#C0453B",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Opponens digiti minimi muscle of hand.r",
    "triangles": {
@@ -1446,7 +1446,7 @@
    "side": "R",
    "en": "Lumbricals of the hand",
    "vi": "Các cơ giun",
-   "color": "#9E3B33",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Lumbrical muscles of hand.r",
    "triangles": {
@@ -1479,7 +1479,7 @@
    "side": "R",
    "en": "Palmar interossei",
    "vi": "Các cơ gian cốt gan tay",
-   "color": "#C0453B",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Palmar interossei muscles.r",
    "triangles": {
@@ -1512,7 +1512,7 @@
    "side": "R",
    "en": "Dorsal interossei of the hand",
    "vi": "Các cơ gian cốt mu tay",
-   "color": "#9E3B33",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Dorsal interossei muscles of hand.r",
    "triangles": {
