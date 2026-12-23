@@ -3692,6 +3692,73 @@ export const CHECKS = [
     }
   },
   {
+    // (2026-12-23) with several layers on, the plans and the solids they are made with are the work of a worker beside the page
+    // (js/spread_worker.js): with every region on they took the page 0.1 to 1 s a pick, and seven seconds after it opened, in
+    // turns between its frames. The parts must stand where the page's own plans put them, and where no worker is to be had the
+    // page must go on by itself
+    id: 'spreadbeside', title: 'With every layer on, the spread is worked out beside the page: the same places, and by the page itself where that cannot be', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&level=low',
+    async run( t ) {
+      const walk = async ( p ) => {
+        await L.dismissHints( p );
+        return p.evaluate( async () => {
+          const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { plansState } = await import( './js/spread_plans.js' );
+          if ( app.spreadReady ) await app.spreadReady;
+          v.renderer.render = () => {}; // (only places and times are read: no pictures drawn)
+          // the longest the page is held by one turn of the spread's work
+          let held = [ 0, '' ];
+          for ( const f of [ '_apartAim', '_planBeside', '_turnBeside', '_tapBeside', '_sendShapes', '_planMade' ] ) { const was = v[ f ]; v[ f ] = function ( ...a ) { const t0 = performance.now(); try { return was.apply( this, a ); } finally { const ms = performance.now() - t0; if ( ms > held[ 0 ] ) held = [ Math.round( ms ), f ]; } }; }
+          for ( let i = 0; i < 1200 && ( v._solidsBusy || ! v.treesReady ); i ++ ) await wait( 25 );
+          const hash = ( s ) => { let h = 5381; for ( let i = 0; i < s.length; i ++ ) h = ( h * 33 ^ s.charCodeAt( i ) ) >>> 0; return h.toString( 36 ); };
+          // (the worker makes the solids ahead, too)
+          for ( let i = 0; i < 400 && plansState() === 'worker'; i ++ ) await wait( 50 );
+          const out = { state: plansState(), steps: [], loose: [] };
+          // once the model is calm: where every part stands, its rails, what is spread
+          const say = async ( name ) => {
+            let n = 0;
+            for ( let i = 0; i < 400 && n < 3; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._glide ? n + 1 : 0; }
+            if ( n < 3 ) out.loose.push( name );
+            const a = v._ap, to = [ ...a.to ].map( ( [ k, x ] ) => k + x.toArray().map( ( q ) => q.toFixed( 7 ) ).join() ).sort();
+            out.steps.push( name + ': ' + [ v.selected, a.on, to.length, hash( to.join() ), v.rails.map( ( r ) => r.len.toFixed( 5 ) + r.dir.toArray().map( ( x ) => x.toFixed( 5 ) ) ), a.rail.i, a.rail.t ].join( ' ' ) );
+          };
+          const face = ( theta ) => v.flyTo( { theta, phi: 1.4, radius: v.fitDistance() * 0.95, target: v.homeTarget() }, 0 );
+          face( - 0.5 ); await say( 'opened' );
+          v.select( 'femur_r' ); await say( 'femur' );
+          face( 2.4 ); await say( 'turned to the back' );
+          v.select( 'muscle.vastus_medialis_r' ); await say( 'vastus medialis' );
+          face( - 0.5 ); await say( 'turned to the front' );
+          v.railTo( 0, 0.02 ); await say( 'slid by hand' );
+          v.select( 'femur_r' ); await say( 'the femur after it' );
+          face( 2.4 ); await say( 'turned after it' );
+          face( - 0.5 ); await say( 'and back' );
+          v.select( 'muscle.vastus_medialis_r' ); await say( 'the vastus again' );
+          v.setApart( false, 0 ); await say( 'put back' );
+          v.select( 'rib_5_r' ); await say( 'rib' );
+          v.select( 'hip_bone_r' ); await wait( 20 ); v.setHidden( 'femur_r', true ); await say( 'hip bone, the femur hidden meanwhile' );
+          v.setHidden( 'femur_r', false ); await say( 'shown again' );
+          v.select( 'scapula_r' ); await wait( 5 ); face( 1.2 ); await say( 'scapula, turned meanwhile' );
+          v.select( 'mandible' ); await wait( 5 ); v.select( 'sacrum' ); await wait( 5 ); v.select( 'humerus_r' ); await say( 'three picks at once' );
+          // (a sheet of cartilage goes with its bone; picked, it is planned for as a part of its own)
+          const sheet = [ ...( v.riders?.on.keys() || [] ) ].find( ( k ) => v.riders.on.get( k ).includes( 'femur_r' ) );
+          if ( sheet ) { v.select( sheet ); await say( 'the cartilage ' + sheet ); v.select( 'femur_r' ); await say( 'the femur under it' ); }
+          // (a bone that is off has its place in the plan while the cartilage on it is drawn, but it covers nothing: a turn asks
+          // both. Until the walk through random steps of 2026-12-23 the worker laid the parts out anew where they were in sight)
+          v.setLayerOff( 'bone', true ); v.setLayerOff( 'muscle', true );
+          for ( const id of [ 'lig.trapezoid_r', 'nerve.maxillary_l' ] ) { face( - 0.5 ); await say( 'to the front' ); v.select( id ); await say( id + ', bones and muscles off' ); face( 2.4 ); await say( id + ' from the back' ); }
+          return { ...out, end: plansState(), solids: v._world()._solid.size, parts: v._world().parts.size, held };
+        } );
+      };
+      const a = await walk( t.page ), others = await Promise.all( [ 'main', 'broken' ].map( async ( how ) => { const o = await t.open( this.query + '&plans=' + how ), r = await walk( o.page ); await o.ctx.close(); return r; } ) );
+      const [ m, x ] = others, unlike = ( r ) => a.steps.filter( ( s, i ) => s !== r.steps[ i ] ).map( ( s, i ) => s.slice( 0, 120 ) );
+      t.ok( a.end.startsWith( 'worker' ), 'the plans are asked of a worker (' + a.parts + ' parts)', a.state + ', at the end ' + a.end );
+      t.ok( a.solids === 0 && a.state === 'worker, ' + a.parts + ' solids made', 'which has made all the solids before the first pick; the page makes none', a.state + ', on the page ' + a.solids );
+      t.ok( [ a, m, x ].every( ( r ) => ! r.loose.length ), 'every step comes to its end', JSON.stringify( [ a.loose, m.loose, x.loose ] ) );
+      t.ok( a.steps.length >= 14 && m.end.startsWith( 'page' ) && ! unlike( m ).length, 'the parts stand where the page\'s own plans put them, after each of ' + a.steps.length + ' steps (picks, turns, a slide by hand, parts hidden and the view turned meanwhile, a sheet of cartilage, layers off)', m.end + ': ' + unlike( m ).slice( 0, 4 ).join( '; ' ) );
+      t.ok( x.end.startsWith( 'page' ) && x.solids > 0 && ! unlike( x ).length, 'without a worker the page works them out by itself, the same (' + x.end.slice( 0, 60 ) + ')', unlike( x ).slice( 0, 4 ).join( '; ' ) );
+      t.ok( a.held[ 0 ] <= 50, 'the page is never held by the spread (longest turn ' + a.held[ 0 ] + ' ms, at most 50)', a.held.join( ' ' ) );
+    }
+  },
+  {
     // the person (2026-12-18): "Add all joints to everything". Generic: every ready region. Every joint of
     // content/joints.json whose bones are in the view: each of its movements turns the bones past the joint
     // (and only keeps them whole: the joint's own centre stays within the joint), the joint's bone on the
