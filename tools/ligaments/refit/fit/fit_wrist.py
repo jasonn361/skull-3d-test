@@ -207,27 +207,37 @@ def deep_first(B):
     return [i for i in range(len(B)) if i not in (star, long)] + [star, long]
 
 
+def room_key():
+    """bones and wrist cartilage as one skin"""
+    near = lambda v: (v[:, 1].min() < 884) & (v[:, 1].max() > 800)
+    C = geo.glb(f"{ROOM}/upper_limb_cartilage_wanted_full.glb")
+    return "room:" + "+".join(k + "_r" for k in CARP) + "|" + "+".join(k for k in C if near(C[k][0]))
+
+
+def lay(W, k, R, under, P={}):
+    """one ligament of the wrist on the bones and on those under it"""
+    h = 0.85
+    return W.band(
+        k,
+        B,
+        on=[(R, h)],
+        under=under,
+        m=h,
+        faces=(lambda v, f: P[k]) if k in P else None,
+        order=deep_first if k == "palmar_intercarpal_r" else None,
+        **(dict(short=0, soft=0.5) if k in P else {}),
+        edit=(lambda i, v, f: cut(v, f, (0, 874.2, 0), (0, -1, 0)) if i < 2 else (v, f)) if k == "palmar_ulnocarpal_r" else None,
+    )  # its tip on the ulna lies under the palmar radioulnar ligament
+
+
 def fit(W):
-    from_room = [k for k in geo.glb(f"{ROOM}/upper_limb_cartilage_wanted_full.glb")]
-    near = lambda k: (lambda v: (v[:, 1].min() < 884) & (v[:, 1].max() > 800))(W.mesh(k)[0])
-    R = "room:" + "+".join(k + "_r" for k in CARP) + "|" + "+".join(k for k in from_room if near(k))
+    R = room_key()
     g = raw("upper_limb")
     for k in IN:
         W.shape(k, *g(k))
     P = {**{k: straps(W, k) for k in STRAPS}, "radial_collateral_wrist_r": radial(W)}
     for i, k in enumerate(LIG):
-        h = 0.85
-        W.band(
-            k,
-            B,
-            on=[(R, h)],
-            under=LIG[:i],
-            m=h,
-            faces=(lambda v, f, k=k: P[k]) if k in P else None,
-            order=deep_first if k == "palmar_intercarpal_r" else None,
-            **(dict(short=0, soft=0.5) if k in P else {}),
-            edit=(lambda i, v, f: cut(v, f, (0, 874.2, 0), (0, -1, 0)) if i < 2 else (v, f)) if k == "palmar_ulnocarpal_r" else None,
-        )  # its tip on the ulna lies under the palmar radioulnar ligament
+        lay(W, k, R, LIG[:i], P)
     W.skin(
         "wrist_capsule_r",
         B,

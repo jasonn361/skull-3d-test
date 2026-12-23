@@ -232,7 +232,7 @@
    "color": "#73B79A",
    "natural": "#C9D0D2",
    "material": "ligament",
-   "source_object": "Lateral temporomandibular ligament.l",
+   "source_object": "Lateral temporomandibular ligament.r",
    "triangles": {
     "low": 44,
     "medium": 108,
@@ -266,7 +266,7 @@
    "color": "#73B79A",
    "natural": "#C9D0D2",
    "material": "ligament",
-   "source_object": "Lateral temporomandibular ligament.r",
+   "source_object": "Lateral temporomandibular ligament.l",
    "triangles": {
     "low": 44,
     "medium": 108,

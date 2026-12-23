@@ -288,11 +288,29 @@
    ]
   },
   {
+   "id": "lig.dorsal_ulnocarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng trụ cổ tay mu tay",
+    "en": "dorsal ulnocarpal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
    "id": "lig.palmar_ulnocarpal",
    "layer": "ligament",
    "names": {
     "vi": "dây chằng trụ cổ tay gan tay",
     "en": "palmar ulnocarpal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.radiate_carpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng tia cổ tay",
+    "en": "radiate carpal ligament"
    },
    "vi_status": "draft"
   },
@@ -360,6 +378,66 @@
    "vi_status": "draft"
   },
   {
+   "id": "lig.interosseous_carpometacarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cổ tay đốt bàn tay gian cốt",
+    "en": "interosseous carpometacarpal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.thumb_carpometacarpal_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "articular capsule of the carpometacarpal joint of the thumb"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.anterior_oblique_thumb",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chéo trước khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "anterior oblique ligament of the carpometacarpal joint of the thumb"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vjst-khop-thang-ban"
+   ]
+  },
+  {
+   "id": "lig.posterior_oblique_thumb",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chéo sau khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "posterior oblique ligament of the carpometacarpal joint of the thumb"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsoradial_thumb",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng mặt lưng bên quay khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "dorsoradial ligament of the carpometacarpal joint of the thumb"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vjst-khop-thang-ban"
+   ]
+  },
+  {
+   "id": "lig.first_intermetacarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gian đốt bàn tay thứ nhất",
+    "en": "first intermetacarpal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
    "id": "lig.dorsal_metacarpal",
    "layer": "ligament",
    "names": {
@@ -401,6 +479,15 @@
    "names": {
     "vi": "dây chằng bên khớp đốt bàn – đốt ngón tay",
     "en": "collateral ligaments of the metacarpophalangeal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.palmar_metacarpophalangeal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gan tay khớp đốt bàn – đốt ngón tay",
+    "en": "palmar ligaments of the metacarpophalangeal joints"
    },
    "vi_status": "draft"
   },
@@ -1188,6 +1275,38 @@
    "names": {
     "vi": "xương bàn tay IV",
     "en": "fourth metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_1.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_1",
+   "names": {
+    "vi": "nền xương bàn tay I",
+    "en": "base of the first metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay I",
+    "en": "first metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "trapezium.tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "trapezium",
+   "names": {
+    "vi": "củ xương thang",
+    "en": "tubercle of the trapezium"
    },
    "vi_status": "checked"
   },

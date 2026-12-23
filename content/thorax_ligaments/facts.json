@@ -58,6 +58,62 @@
    "neighbours": []
   },
   {
+   "id": "f.l.intra_articular_sternocostal.o",
+   "about": "lig.intra_articular_sternocostal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng trong khớp ức – sườn",
+    "en": "intra-articular sternocostal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng trong khớp ức – sườn là một tấm mỏng nằm ngang trong khớp của sụn sườn II, đi từ đầu trong của sụn tới sụn sợi giữa cán ức và thân ức.",
+    "en": "Attachments: the intra-articular sternocostal ligament is a thin level plate in the joint of the second costal cartilage, from the inner end of the cartilage to the fibrocartilage between the manubrium and the body of the sternum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-sternocostal-joints"
+    },
+    {
+     "ref": "gray-sternocostal"
+    },
+    {
+     "ref": "wp-sternocostal-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intra_articular_sternocostal.a",
+   "about": "lig.intra_articular_sternocostal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng trong khớp ức – sườn",
+    "en": "intra-articular sternocostal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng chia khớp ức – sườn II thành ổ khớp trên và ổ khớp dưới.",
+    "en": "Function: it divides the second sternocostal joint into an upper and a lower cavity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-sternocostal-joints"
+    },
+    {
+     "ref": "gray-sternocostal"
+    },
+    {
+     "ref": "wp-sternocostal-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.sternal_membrane.o",
    "about": "lig.sternal_membrane",
    "kind": "attachment",

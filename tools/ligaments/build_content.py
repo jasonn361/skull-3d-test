@@ -208,7 +208,8 @@ write(C + 'cards.json', {'version': 1, 'cards': cards})
 write(C + 'facts.json', {'version': 1, 'facts': facts})
 write(C + 'tips.json', {'version': 1, 'about': 'memory tips two sources share (tools/ligaments/lig_info.py); "checked": the sources looked at where none was found',
                         'parts': tips_parts, 'checked': tips_checked})
-write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
+if not os.path.exists(os.path.join(ROOT, C + 'questions.json')):  # (they come after: tools/soft_questions/build.py, which keeps the choices of the ones that are there)
+    write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Ligaments the lower limb data does not name (tools/ligaments/build_content.py).', 'entities': entities})
 _rel = [{'id': f'r.l.{n}.{b}', 'type': 'attaches_to', 'a': 'lig.' + n, 'b': b, 'depth': 'core', 'fact': f'f.l.{n}.o'}
         for n, bones in list(ATTACH.items()) + list(_foot.ATTACH.items()) + list(_knee.ATTACH.items()) for b in bones]

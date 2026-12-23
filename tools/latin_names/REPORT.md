@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1795 entities have a Latin name; 166 have none (TA98 has no term, or held).
+1803 entities have a Latin name; 176 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -103,11 +103,21 @@
 - lateral_cuneiform.cuboid_facet: facet for the cuboid
 - lateral_cuneiform.metatarsal_3_facet: facet for the third metatarsal
 - lateral_cuneiform.navicular_facet: facet for the navicular
+- lig.anterior_atlantoaxial: anterior atlanto-axial membrane
+- lig.anterior_oblique_thumb: anterior oblique ligament of the carpometacarpal joint of the thumb
+- lig.atlanto_occipital_capsule: articular capsule of the atlanto-occipital joint
 - lig.dorsal_radioulnar: dorsal radio-ulnar ligament
+- lig.dorsoradial_thumb: dorsoradial ligament of the carpometacarpal joint of the thumb
+- lig.first_intermetacarpal: first intermetacarpal ligament
 - lig.intercornual: intercornual ligament
+- lig.interosseous_carpometacarpal: interosseous carpometacarpal ligaments
+- lig.lateral_atlantoaxial_capsule: articular capsule of the lateral atlanto-axial joint
 - lig.palmar_radioulnar: palmar radio-ulnar ligament
+- lig.posterior_atlantoaxial: posterior atlanto-axial membrane
+- lig.posterior_oblique_thumb: posterior oblique ligament of the carpometacarpal joint of the thumb
 - lig.sacrococcygeal: sacrococcygeal disc
 - lig.sacroiliac: sacroiliac ligaments
+- lig.zygapophysial_capsules: articular capsules of the facet (zygapophysial) joints
 - m_abdominal_anterolateral: muscles of the anterolateral abdominal wall
 - m_abdominal_posterior: muscles of the posterior abdominal wall
 - m_back_intermediate: intermediate back muscles

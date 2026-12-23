@@ -20,6 +20,22 @@
    "fact": "f.l.cricothyroid_capsule.o"
   },
   {
+   "id": "r.l.ceratocricoid.larynx.thyroid_cartilage.inferior_horn",
+   "type": "attaches_to",
+   "a": "lig.ceratocricoid",
+   "b": "larynx.thyroid_cartilage.inferior_horn",
+   "depth": "core",
+   "fact": "f.l.ceratocricoid.o"
+  },
+  {
+   "id": "r.l.ceratocricoid.larynx.cricoid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.ceratocricoid",
+   "b": "larynx.cricoid_cartilage",
+   "depth": "core",
+   "fact": "f.l.ceratocricoid.o"
+  },
+  {
    "id": "r.l.cricoarytenoid_capsule.larynx.arytenoid_cartilage.base",
    "type": "attaches_to",
    "a": "lig.cricoarytenoid_capsule",

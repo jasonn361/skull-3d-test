@@ -1919,6 +1919,11 @@
 "ta": "A03.6.10.011",
 "ta_en": "calcaneofibular ligament"
 },
+"lig.ceratocricoid": {
+"la": "lig. ceratocricoideum",
+"ta": "A06.2.03.008",
+"ta_en": "ceratocricoid ligament"
+},
 "lig.collateral_interphalangeal_hand": {
 "la": "ligg. collateralia",
 "ta": "A03.5.11.602",
@@ -2048,6 +2053,11 @@
 "la": "ligg. tarsometatarsalia dorsalia",
 "ta": "A03.6.10.602",
 "ta_en": "dorsal tarsometatarsal ligaments"
+},
+"lig.dorsal_ulnocarpal": {
+"la": "lig. ulnocarpale dorsale",
+"ta": "A03.5.11.005",
+"ta_en": "dorsal ulnocarpal ligament"
 },
 "lig.external_intercostal_membrane": {
 "la": "membrana intercostalis externa",
@@ -2184,6 +2194,11 @@
 "ta": "A03.3.04.004",
 "ta_en": "intra-articular ligament of head of rib"
 },
+"lig.intra_articular_sternocostal": {
+"la": "lig. sternocostale intraarticulare",
+"ta": "A03.3.05.002",
+"ta_en": "intra-articular sternocostal ligament"
+},
 "lig.ip_collateral_foot": {
 "la": "ligg. collateralia",
 "ta": "A03.6.10.902",
@@ -2198,6 +2213,11 @@
 "la": "lig. ischiofemorale",
 "ta": "A03.6.07.006",
 "ta_en": "ischiofemoral ligament"
+},
+"lig.lateral_atlanto_occipital": {
+"la": "lig. atlantooccipitale laterale",
+"ta": "A03.1.08.005",
+"ta_en": "lateral atlanto-occipital ligament"
 },
 "lig.lateral_costotransverse": {
 "la": "lig. costotransversarium laterale",
@@ -2318,6 +2338,11 @@
 "la": "ligg. metacarpalia palmaria",
 "ta": "A03.5.11.403",
 "ta_en": "palmar metacarpal ligaments"
+},
+"lig.palmar_metacarpophalangeal": {
+"la": "ligg. palmaria",
+"ta": "A03.5.11.503",
+"ta_en": "palmar ligaments"
 },
 "lig.palmar_radiocarpal": {
 "la": "lig. radiocarpale palmare",
@@ -2458,6 +2483,11 @@
 "la": "lig. collaterale carpi radiale",
 "ta": "A03.5.11.008",
 "ta_en": "radial collateral ligament of wrist joint"
+},
+"lig.radiate_carpal": {
+"la": "lig. carpi radiatum",
+"ta": "A03.5.11.103",
+"ta_en": "radiate carpal ligament"
 },
 "lig.radiate_head_of_rib": {
 "la": "lig. radiatum capitis costae",

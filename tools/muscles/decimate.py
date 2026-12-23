@@ -8,7 +8,8 @@ import sys, os, json
 import numpy as np
 import bpy, bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from parts import PARTS
+from parts import PARTS, SHAPED
+PARTS = [(p, n) for p, n in PARTS if p not in SHAPED]
 from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]

@@ -21,12 +21,13 @@ for up, lo in zip(V[1:-1], V[2:]):
     DISCS.append((f'intervertebral_disc_{LEVEL[up].lower()}_{LEVEL[lo].lower()}', up, lo))
 
 TREE = {'vertebrae': [
-    ('joint.atlanto_occipital', None, None, ['anterior_atlanto_occipital', 'posterior_atlanto_occipital']),
-    ('joint.atlanto_axial_median', None, None, ['transverse_atlas', 'alar', 'apical_dens', 'tectorial']),
+    ('joint.atlanto_occipital', None, None, ['anterior_atlanto_occipital', 'posterior_atlanto_occipital', 'atlanto_occipital_capsule', 'lateral_atlanto_occipital']),
+    ('joint.atlanto_axial_median', None, None, ['transverse_atlas', 'cruciform_longitudinal', 'alar', 'apical_dens', 'tectorial', 'anterior_atlantoaxial', 'posterior_atlantoaxial']),
+    ('joint.atlanto_axial_lateral', None, None, ['lateral_atlantoaxial_capsule']),
     ('lg_vertebral_bodies', 'các khớp giữa các thân đốt sống', 'joints of the vertebral bodies',
      [d[0] for d in DISCS] + ['anterior_longitudinal', 'posterior_longitudinal']),
     ('lg_vertebral_arches', 'các khớp giữa các cung đốt sống', 'joints of the vertebral arches',
-     ['ligamenta_flava', 'interspinous', 'supraspinous', 'nuchal', 'intertransverse']),
+     ['ligamenta_flava', 'interspinous', 'supraspinous', 'nuchal', 'intertransverse', 'zygapophysial_capsules']),
 ]}
 VTT = 'vtt-bai-giang-giai-phau-2026'
 SPINE = ['tma-vertebral-column', 'kh-joints-ligaments-vertebral-column']
@@ -142,141 +143,110 @@ L.update({
            ['wp-posterior-atlanto-occipital-membrane', 'els-posterior-atlanto-occipital'])),
 })
 
+# joints of atlas, axis and skull base, and the facet joints (models: tools/ligaments/refit/fit/fit_neck.py, shaped on the app's own bones and
+# joint surfaces; the source atlas has none of them, 2026-12-23). Grouping: TA98, and Kenhub's "Atlantoaxial joint" for the two membranes.
+# Latin only where TA98 has a term. "bó dọc", "dây chằng hình chữ thập": two hospital pages; "khớp giữa các mỏm khớp": VTT p. 56.
+# Left out because the sources differ: how strong the two longitudinal bands are.
+KHA, KHO, KHZ = 'kh-atlantoaxial-joint', 'kh-atlanto-occipital-joint', 'kh-zygapophyseal-joints'
+L.update({
+    'atlanto_occipital_capsule': dict(
+        vi='bao khớp đội – chẩm', en='articular capsule of the atlanto-occipital joint', draft=True, bones=['occipital_bone', 'atlas'],
+        A=('The capsule surrounds the occipital condyle and the superior articular surface of the atlas and is fixed around their edges, one on each side; it is thin and loose.',
+           'Bao khớp bọc quanh lồi cầu chẩm và mặt khớp trên của đốt đội, bám quanh bờ của chúng, mỗi bên có một bao; bao mỏng và lỏng.',
+           [KHO, 'gray-vertebral-column-cranium', 'els-atlanto-occipital-capsule'], ['occipital_bone.condyle', 'atlas.superior_articular_surface']),
+        F=('It is loose enough for the head to nod, and it helps to hold the joint steady.', 'Bao khớp đủ lỏng để đầu gật được, đồng thời góp phần giữ vững khớp.',
+           ['els-atlanto-occipital-capsule', KHO])),
+    'lateral_atlanto_occipital': dict(
+        vi='dây chằng đội – chẩm bên', en='lateral atlanto-occipital ligament', la='lig. atlantooccipitale laterale', draft=True, bones=['atlas', 'occipital_bone'],
+        A=('The lateral atlanto-occipital ligament runs obliquely up and inwards from the transverse process of the atlas to the jugular process of the occipital bone, one on each side.',
+           'Dây chằng đội – chẩm bên đi chếch lên trên và vào trong, từ mỏm ngang đốt đội tới mỏm cảnh của xương chẩm, mỗi bên có một dây chằng.',
+           ['gray-vertebral-column-cranium', 'utmb-lateral-atlanto-occipital', 'els-lateral-atlanto-occipital'], ['atlas.transverse_process', 'occipital_bone']),
+        F=('It limits bending of the head to the side and steadies the atlanto-occipital joint.', 'Dây chằng hạn chế đầu nghiêng sang bên và giữ vững khớp đội – chẩm.',
+           ['utmb-lateral-atlanto-occipital', 'dc-lateral-atlanto-occipital'])),
+    'lateral_atlantoaxial_capsule': dict(
+        vi='bao khớp đội – trục bên', en='articular capsule of the lateral atlanto-axial joint', draft=True, bones=['atlas', 'axis'],
+        A=('The capsule is fixed around the edges of the inferior articular surface of the atlas and of the superior articular facet of the axis, one on each side; it is thin and loose.',
+           'Bao khớp bám quanh bờ mặt khớp dưới của đốt đội và bờ diện khớp trên của đốt trục, mỗi bên có một bao; bao mỏng và lỏng.',
+           ['gray-atlas-axis', KHA, 'els-lateral-atlantoaxial-capsule'], ['atlas.inferior_articular_surface', 'axis.superior_articular_facet']),
+        F=('It is loose enough for the atlas to turn on the axis with the head, and it helps to stop the turn from going too far.',
+           'Bao khớp đủ lỏng để đốt đội cùng với đầu xoay trên đốt trục, đồng thời góp phần ngăn xoay quá mức.',
+           ['els-lateral-atlantoaxial-capsule', 'jns-craniovertebral-junction'])),
+    'anterior_atlantoaxial': dict(
+        vi='màng đội – trục trước', en='anterior atlanto-axial membrane', draft=True, bones=['atlas', 'axis'],
+        A=('The anterior atlanto-axial membrane runs from the lower border of the anterior arch of the atlas to the front of the body of the axis.',
+           'Màng đội – trục trước đi từ bờ dưới cung trước đốt đội tới mặt trước thân đốt trục.',
+           ['gray-atlas-axis', 'wp-anterior-atlantoaxial-ligament', KHA], ['atlas.anterior_arch', 'axis.body']),
+        F=('It joins the atlas to the axis in front; in the middle the upper end of the anterior longitudinal ligament strengthens it.',
+           'Màng nối đốt đội với đốt trục ở phía trước; phần giữa được đầu trên của dây chằng dọc trước tăng cường.',
+           ['gray-atlas-axis', 'wp-anterior-atlantoaxial-ligament'])),
+    'posterior_atlantoaxial': dict(
+        vi='màng đội – trục sau', en='posterior atlanto-axial membrane', draft=True, bones=['atlas', 'axis'],
+        A=('The posterior atlanto-axial membrane is a broad, thin sheet from the lower border of the posterior arch of the atlas to the upper borders of the laminae of the axis.',
+           'Màng đội – trục sau là một màng rộng và mỏng, đi từ bờ dưới cung sau đốt đội tới bờ trên hai mảnh cung đốt trục.',
+           ['gray-atlas-axis', 'wp-posterior-atlantoaxial-ligament', KHA], ['atlas.posterior_arch', 'axis.lamina']),
+        F=('It joins the atlas to the axis behind, in the place of the ligamenta flava, which begin below the axis.',
+           'Màng nối đốt đội với đốt trục ở phía sau, thay cho dây chằng vàng, vốn chỉ bắt đầu từ đốt trục trở xuống.',
+           ['gray-atlas-axis', 'wp-posterior-atlantoaxial-ligament', KHA])),
+    'cruciform_longitudinal': dict(
+        vi='các bó dọc của dây chằng hình chữ thập', en='longitudinal bands of the cruciate ligament of the atlas', la='fasciculi longitudinales', src=['vn-bachmai-cot-song-co-cao', 'vn-nguyentriphuong-khop-cot-song-co'],
+        bones=['occipital_bone', 'axis'],
+        A=('Two bands run up and down from the middle of the transverse ligament of the atlas: the upper one to the basilar part of the occipital bone, the lower one to the back of the body of the axis.',
+           'Hai bó đi lên và đi xuống từ phần giữa dây chằng ngang đốt đội: bó trên tới phần nền xương chẩm, bó dưới tới mặt sau thân đốt trục.',
+           [KHA, 'els-cruciform-longitudinal', 'wp-cruciate-ligament-of-atlas'], ['occipital_bone.basilar_part', 'axis.body']),
+        F=('With the transverse ligament they form the cross-shaped cruciate ligament, which keeps the dens against the anterior arch of the atlas.',
+           'Cùng với dây chằng ngang đốt đội, các bó dọc tạo thành dây chằng hình chữ thập, giữ mỏm răng áp vào cung trước đốt đội.',
+           ['els-cruciform-longitudinal', 'rp-cruciform-ligament'])),
+    'zygapophysial_capsules': dict(
+        vi='bao khớp của các khớp giữa các mỏm khớp', en='articular capsules of the facet (zygapophysial) joints', src=[VTT], bones=V[1:],
+        A=('Each capsule surrounds one facet joint: it is fixed around the edges of the joint facets on the articular processes of two neighbouring vertebrae, from the axis down to the sacrum.',
+           'Mỗi bao khớp bọc quanh một khớp giữa các mỏm khớp: bao bám quanh bờ các diện khớp trên mỏm khớp của hai đốt sống kề nhau, từ đốt trục xuống tới xương cùng.',
+           [KHZ, 'rp-facet-joint-capsule', 'gray-vertebral-column'], ['vertebra_t6.superior_articular_process', 'vertebra_t6.inferior_articular_process']),
+        F=('Thin and loose, the capsules hold the articular processes together and still let them glide on each other; they are loosest in the neck.',
+           'Bao khớp mỏng và lỏng, vừa giữ các mỏm khớp với nhau vừa cho chúng trượt lên nhau; ở cổ, bao khớp lỏng nhất.',
+           ['rp-facet-joint-capsule', 'gray-vertebral-column', KHZ, 'els-zygapophysial-capsule'])),
+})
+
 SOURCES = [
     S('kh-joints-ligaments-vertebral-column', 'Joints and ligaments of the vertebral column (Kenhub)', 'kenhub',
       'https://www.kenhub.com/en/library/anatomy/joints-and-ligaments-of-the-vertebral-column'),
     S('vn-kham-cot-song', 'Khám cột sống, xương chậu (bài 8, tài liệu khám lâm sàng)', 'google docs', 'https://docs.google.com/document/d/1ZuxpLHrq24kMLM8ruC1bPOFbwNdDf_IY', lang='vi', use='names'),
     S('els-intertransverse', 'Intertransverse ligaments, thoracic region (Elsevier Complete Anatomy)', 'elsevier',
       'https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/intertransverse-ligaments-thoracic-region-left/17423'),
+    S(KHA, 'Atlantoaxial joint (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint'),
+    S(KHO, 'Atlanto-occipital joint (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/atlanto-occipital-joint'),
+    S(KHZ, 'Zygapophyseal joints (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/zygapophyseal-joints'),
+    S('gray-atlas-axis', "Articulation of the atlas with the epistropheus or axis (Gray's Anatomy, 1918, theodora.com)", 'gray',
+      'https://www.theodora.com/anatomy/articulation_of_the_atlas_with_the_epistropheus_or_axis.html', licence='public domain'),
+    S('gray-vertebral-column-cranium', "Articulations of the vertebral column with the cranium (Gray's Anatomy, 1918, theodora.com)", 'gray',
+      'https://www.theodora.com/anatomy/articulations_of_the_vertebral_column_with_the_cranium.html', licence='public domain'),
+    S('gray-vertebral-column', "Articulations of the vertebral column (Gray's Anatomy, 1918, theodora.com)", 'gray',
+      'https://www.theodora.com/anatomy/articulations_of_the_vertebral_column.html', licence='public domain'),
+    S('els-atlanto-occipital-capsule', 'Articular capsule of the atlanto-occipital joint (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/articular-capsule-of-atlantooccipital-joint-left/18379'),
+    S('els-lateral-atlanto-occipital', 'Lateral atlanto-occipital ligament (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/lateral-atlantooccipital-ligament-right/20865'),
+    S('els-lateral-atlantoaxial-capsule', 'Articular capsule of the lateral atlanto-axial joint (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/articular-capsule-of-lateral-atlantoaxial-joint-left/17086'),
+    S('els-cruciform-longitudinal', 'Longitudinal bands of the cruciform ligament (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/longitudinal-bands-of-cruciform-ligament/22678'),
+    S('els-zygapophysial-capsule', 'Articular capsule of the zygapophyseal joint, lumbar part (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/articular-capsule-of-zygapophyseal-joint-lumbar-part-right/17029'),
+    S('rp-cruciform-ligament', 'Cruciate ligament of the atlas (Radiopaedia)', 'radiopaedia', 'https://radiopaedia.org/articles/cruciform-ligament'),
+    S('rp-facet-joint-capsule', 'Facet joint capsule (Radiopaedia)', 'radiopaedia', 'https://radiopaedia.org/articles/facet-joint-capsule'),
+    S('utmb-lateral-atlanto-occipital', 'The lateral atlantooccipital ligament (Tubbs et al. 2007, abstract)', 'utmb',
+      'https://researchexperts.utmb.edu/en/publications/the-lateral-atlantooccipital-ligament/'),
+    S('dc-lateral-atlanto-occipital', 'Ligamentum atlantooccipitale laterale (DocCheck Flexikon)', 'doccheck',
+      'https://flexikon.doccheck.com/de/Corpus:Lateral_atlantooccipital_ligament', lang='de'),
+    S('jns-craniovertebral-junction', 'Anatomy and biomechanics of the craniovertebral junction (Lopez et al., Neurosurgical Focus 2015)', 'jns',
+      'https://thejns.org/focus/view/journals/neurosurg-focus/38/4/article-pE2.xml'),
+    S('vn-bachmai-cot-song-co-cao', 'Giải phẫu và các tổn thương giải phẫu cột sống cổ cao (Bệnh viện Bạch Mai)', 'bach mai',
+      'https://chanthuongvacotsong.bachmai.gov.vn/giai-phau-va-cac-ton-thuong-giai-phau-cot-song-co-cao-ung-dung-trong-phau-thuat/', lang='vi', use='names'),
+    S('vn-nguyentriphuong-khop-cot-song-co', 'Các khớp của cột sống cổ (Bệnh viện Nguyễn Tri Phương)', 'nguyen tri phuong',
+      'https://bvnguyentriphuong.com.vn/ngoai-than-kinh/cac-khop-cua-cot-song-co', lang='vi', use='names'),
 ] + wp('Intervertebral disc', 'Anterior longitudinal ligament', 'Posterior longitudinal ligament', 'Ligamenta flava', 'Interspinous ligament',
-       'Supraspinous ligament', 'Nuchal ligament', 'Intertransverse ligament', 'Transverse ligament of atlas', 'Alar ligament',
+       'Supraspinous ligament', 'Nuchal ligament', 'Intertransverse ligament', 'Transverse ligament of atlas', 'Alar ligament', 'Anterior atlantoaxial ligament', 'Posterior atlantoaxial ligament', 'Cruciate ligament of atlas',
        'Apical ligament of dens', 'Tectorial membrane of atlanto-axial joint', 'Anterior atlanto-occipital membrane', 'Posterior atlanto-occipital membrane') + [
     S('els-anterior-atlanto-occipital', 'Anterior atlantooccipital membrane (Elsevier Complete Anatomy)', 'elsevier',
       'https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/anterior-atlantooccipital-membrane/18214'),
     S('els-posterior-atlanto-occipital', 'Posterior atlantooccipital membrane (Elsevier Complete Anatomy)', 'elsevier',
       'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/posterior-atlantooccipital-membrane/17684')]
-
-# ---------------------------------------------------------------- larynx (2026-12-18)
-# Names: ykhoa.org "Giải phẫu số 22: thanh quản" (VTT has no larynx chapter). Grouping as that text: the joints, the
-# membranes, the ligaments of the larynx. Models: tools/ligaments/larynx.py + two misnamed Z-Anatomy objects (see
-# tools/muscles/regions/vertebral_column_ligament.py). Bones: the larynx cartilages (member region larynx_cartilages)
-# and the hyoid (skull).
-MORE_BONE_REGIONS = ['skull', 'larynx_cartilages']
-YK = 'vn-ykhoa-thanh-quan'
-TMA_LX = 'tma-larynx-ligaments'
-WSU = 'wsu-larynx'
-THY, CRI, ARY, EPI, HYO = 'larynx.thyroid_cartilage', 'larynx.cricoid_cartilage', 'larynx.arytenoid_cartilage', 'larynx.epiglottis', 'hyoid_bone'
-TREE['larynx'] = [
-    ('lg_larynx_joints', 'các khớp thanh quản', 'joints of the larynx', ['cricothyroid_capsule', 'cricoarytenoid_capsule']),
-    ('lg_larynx_membranes', 'các màng thanh quản', 'membranes of the larynx', ['thyrohyoid_membrane', 'quadrangular_membrane', 'conus_elasticus']),
-    ('lg_larynx_ligaments', 'các dây chằng thanh quản', 'ligaments of the larynx',
-     ['median_thyrohyoid', 'lateral_thyrohyoid', 'median_cricothyroid', 'vestibular', 'vocal', 'thyroepiglottic', 'hyoepiglottic', 'cricotracheal']),
-]
-L.update({
-    'thyrohyoid_membrane': dict(
-        vi='màng giáp móng', en='thyrohyoid membrane', la='membrana thyrohyoidea', draft=True, src=[YK], bones=[THY, HYO],
-        A=('The thyrohyoid membrane runs from the upper border of the thyroid cartilage to the hyoid bone (the upper margin of the back of its body and greater horns).',
-           'Màng giáp móng đi từ bờ trên sụn giáp tới xương móng (bờ trên mặt sau thân và sừng lớn).',
-           ['wp-thyrohyoid-membrane', TMA_LX, YK], [THY, HYO + '.body', HYO + '.greater_horn']),
-        F=('Its thinner side parts are pierced by the superior laryngeal vessels and the internal branch of the superior laryngeal nerve.',
-           'Phần bên mỏng của màng có bó mạch thanh quản trên và nhánh trong thần kinh thanh quản trên xuyên qua.',
-           ['wp-thyrohyoid-membrane', TMA_LX, WSU])),
-    'median_thyrohyoid': dict(
-        vi='dây chằng giáp móng giữa', en='median thyrohyoid ligament', la='lig. thyrohyoideum medianum', draft=True, src=[YK], bones=[THY, HYO],
-        A=('The median thyrohyoid ligament is the thick middle part of the thyrohyoid membrane, between the thyroid cartilage and the body of the hyoid bone.',
-           'Dây chằng giáp móng giữa là phần dày ở giữa của màng giáp móng, giữa sụn giáp và thân xương móng.',
-           ['wp-median-thyrohyoid-ligament', TMA_LX, YK], [THY, HYO + '.body']),
-        F=('It is the thickest part of the thyrohyoid membrane.', 'Đây là phần dày nhất của màng giáp móng.',
-           ['wp-median-thyrohyoid-ligament', TMA_LX])),
-    'lateral_thyrohyoid': dict(
-        vi='dây chằng giáp móng bên', en='lateral thyrohyoid ligament', la='lig. thyrohyoideum laterale', draft=True, src=[YK], bones=[THY, HYO],
-        A=('The lateral thyrohyoid ligament is the thickened back edge of the thyrohyoid membrane, from the tip of the superior horn of the thyroid cartilage to the end of the greater horn of the hyoid bone.',
-           'Dây chằng giáp móng bên là bờ sau dày lên của màng giáp móng, đi từ đầu sừng trên sụn giáp tới đầu sừng lớn xương móng.',
-           ['wp-lateral-thyrohyoid-ligament', 'els-lateral-thyrohyoid'], [THY + '.superior_horn', HYO + '.greater_horn']),
-        F=('It often contains a small cartilage nodule, the triticeal cartilage.', 'Trong dây chằng thường có một nhân sụn nhỏ là sụn thóc.',
-           ['wp-lateral-thyrohyoid-ligament', YK])),
-    'conus_elasticus': dict(
-        vi='nón đàn hồi', en='conus elasticus', la='conus elasticus', alt=['màng nhẫn thanh âm'], draft=True, src=[YK], bones=[CRI, THY],
-        A=('The conus elasticus runs from the upper border of the cricoid cartilage up to the vocal ligament, attached in front to the thyroid cartilage and behind to the vocal process of the arytenoid.',
-           'Nón đàn hồi đi từ bờ trên sụn nhẫn lên tới dây chằng thanh âm, phía trước bám vào sụn giáp, phía sau bám vào mỏm thanh âm sụn phễu.',
-           ['wp-cricothyroid-ligament', TMA_LX, YK], [CRI, THY, ARY + '.vocal_process']),
-        F=('Its free upper edge is thickened to form the vocal ligament.', 'Bờ trên tự do của nón dày lên tạo thành dây chằng thanh âm.',
-           ['wp-cricothyroid-ligament', TMA_LX, WSU, YK])),
-    'median_cricothyroid': dict(
-        vi='dây chằng nhẫn giáp', en='median cricothyroid ligament', la='lig. cricothyroideum medianum', draft=True, src=[YK], bones=[CRI, THY],
-        A=('The median cricothyroid ligament is the thick front part of the cricothyroid ligament, joining the arch of the cricoid cartilage to the lower border of the thyroid cartilage.',
-           'Dây chằng nhẫn giáp là phần trước dày của nón đàn hồi, nối cung sụn nhẫn với bờ dưới sụn giáp.',
-           ['wp-cricothyroid-ligament', TMA_LX, YK], [CRI + '.arch', THY]),
-        F=('It is the membrane cut in an emergency cricothyrotomy to open the airway.', 'Đây là màng được rạch khi mở màng nhẫn giáp cấp cứu để khai thông đường thở.',
-           ['wp-cricothyroid-ligament', WSU])),
-    'quadrangular_membrane': dict(
-        vi='màng tứ giác', en='quadrangular membrane', la='membrana quadrangularis', draft=True, src=[YK], bones=[EPI, ARY, THY],
-        A=('The quadrangular membrane runs between the lateral margin of the epiglottis (and the thyroid angle) in front and the arytenoid cartilage behind.',
-           'Màng tứ giác căng giữa bờ bên sụn nắp (và góc sụn giáp) ở phía trước với sụn phễu ở phía sau.',
-           ['wp-quadrangular-membrane', TMA_LX, YK], [EPI, ARY, THY]),
-        F=('Its free lower edge is thickened to form the vestibular ligament.', 'Bờ dưới tự do của màng dày lên tạo thành dây chằng tiền đình.',
-           ['wp-quadrangular-membrane', TMA_LX, WSU])),
-    'vestibular': dict(
-        vi='dây chằng tiền đình', en='vestibular ligament', la='lig. vestibulare', draft=True, src=[YK], bones=[THY, ARY],
-        A=('The vestibular ligament runs from the inner side of the thyroid angle to the anterolateral surface of the arytenoid cartilage, a little above the vocal process.',
-           'Dây chằng tiền đình đi từ mặt trong góc sụn giáp tới mặt trước ngoài sụn phễu, ở trên mỏm thanh âm một chút.',
-           ['wp-vestibular-fold', WSU], [THY, ARY]),
-        F=('Covered with mucous membrane it forms the vestibular fold (the false vocal cord).', 'Được niêm mạc phủ, dây chằng tạo thành nếp tiền đình (dây thanh giả).',
-           ['wp-vestibular-fold', TMA_LX, WSU])),
-    'vocal': dict(
-        vi='dây chằng thanh âm', en='vocal ligament', la='lig. vocale', draft=True, src=[YK], bones=[THY, ARY],
-        A=('The vocal ligament runs from the inner side of the thyroid angle to the vocal process of the arytenoid cartilage.',
-           'Dây chằng thanh âm đi từ mặt trong góc sụn giáp tới mỏm thanh âm sụn phễu.',
-           ['wp-cricothyroid-ligament', WSU, YK], [THY, ARY + '.vocal_process']),
-        F=('Covered with mucous membrane it forms the vocal fold, which vibrates to make the voice.', 'Được niêm mạc phủ, dây chằng tạo thành nếp thanh âm, rung lên để phát ra tiếng.',
-           [WSU, 'wp-vocal-cords'])),
-    'thyroepiglottic': dict(
-        vi='dây chằng giáp nắp', en='thyroepiglottic ligament', la='lig. thyroepiglotticum', draft=True, src=[YK], bones=[EPI, THY],
-        A=('The thyroepiglottic ligament joins the stalk of the epiglottis to the inner surface of the thyroid cartilage.',
-           'Dây chằng giáp nắp nối cuống sụn nắp với mặt trong sụn giáp.',
-           ['els-thyroepiglottic', YK], [EPI + '.stalk', THY]),
-        F=('It holds the lower end of the epiglottis to the thyroid cartilage.', 'Dây chằng giữ đầu dưới sụn nắp vào sụn giáp.',
-           ['els-thyroepiglottic', YK])),
-    'hyoepiglottic': dict(
-        vi='dây chằng móng nắp', en='hyoepiglottic ligament', la='lig. hyoepiglotticum', draft=True, src=[YK], bones=[EPI, HYO],
-        A=('The hyoepiglottic ligament joins the front surface of the epiglottis to the upper border of the body of the hyoid bone.',
-           'Dây chằng móng nắp nối mặt trước sụn nắp với bờ trên thân xương móng.',
-           ['wp-hyoepiglottic-ligament', TMA_LX, YK], [EPI, HYO + '.body']),
-        F=('In direct laryngoscopy, lifting the base of the tongue pulls the epiglottis forward through this ligament.',
-           'Khi soi thanh quản trực tiếp, nâng đáy lưỡi sẽ kéo sụn nắp ra trước qua dây chằng này.',
-           ['wp-hyoepiglottic-ligament', 'litfl-direct-laryngoscopy'])),
-    'cricotracheal': dict(
-        vi='dây chằng nhẫn khí quản', en='cricotracheal ligament', la='lig. cricotracheale', draft=True, src=[YK], bones=[CRI],
-        A=('The cricotracheal ligament joins the lower border of the cricoid cartilage to the upper border of the first tracheal ring.',
-           'Dây chằng nhẫn khí quản nối bờ dưới sụn nhẫn với bờ trên vòng sụn khí quản thứ nhất.',
-           ['wp-cricotracheal-ligament', YK, WSU], [CRI]),
-        F=('It joins the larynx to the trachea.', 'Dây chằng nối thanh quản với khí quản.', [TMA_LX, WSU])),
-    'cricothyroid_capsule': dict(
-        vi='bao khớp nhẫn giáp', en='capsule of the cricothyroid joint', la='capsula articularis cricothyroidea', draft=True, src=[YK], bones=[THY, CRI],
-        A=('The capsule surrounds the cricothyroid joint, between the inferior horn of the thyroid cartilage and the side of the cricoid cartilage.',
-           'Bao khớp bọc khớp nhẫn giáp, giữa sừng dưới sụn giáp và mặt bên sụn nhẫn.',
-           ['wp-cricothyroid-joint', WSU, YK], [THY + '.inferior_horn', CRI]),
-        F=('The joint lets the thyroid cartilage tilt on the cricoid, changing the tension and length of the vocal folds.',
-           'Khớp cho sụn giáp nghiêng trên sụn nhẫn, làm thay đổi độ căng và độ dài của nếp thanh âm.',
-           ['wp-cricothyroid-joint', WSU])),
-    'cricoarytenoid_capsule': dict(
-        vi='bao khớp nhẫn phễu', en='capsule of the cricoarytenoid joint', la='capsula articularis cricoarytenoidea', draft=True, src=[YK], bones=[ARY, CRI],
-        A=('The capsule surrounds the cricoarytenoid joint, between the base of the arytenoid cartilage and the upper border of the lamina of the cricoid cartilage.',
-           'Bao khớp bọc khớp nhẫn phễu, giữa đáy sụn phễu và bờ trên mảnh sụn nhẫn.',
-           ['wp-cricoarytenoid-joint', WSU, YK], [ARY + '.base', CRI + '.lamina']),
-        F=('The joint lets the arytenoid rotate and glide, opening and closing the vocal folds.',
-           'Khớp cho sụn phễu xoay và trượt, làm mở và khép nếp thanh âm.',
-           ['wp-cricoarytenoid-joint', WSU])),
-})
-SOURCES += [
-    S(YK, 'Giải phẫu số 22: thanh quản (ykhoa.org)', 'ykhoa.org', 'https://ykhoa.org/giai-phau-so-22-thanh-quan', lang='vi'),
-    S(TMA_LX, 'Laryngeal ligaments and folds (TeachMeAnatomy)', 'teachmeanatomy', 'https://teachmeanatomy.info/neck/viscera/larynx/ligaments-folds'),
-    S(WSU, 'The larynx (WSU gross anatomy textbook)', 'wsu', 'https://learning.medicine.wsu.edu/gross-anatomy/textbook/36-larynx'),
-    S('els-lateral-thyrohyoid', 'Lateral thyrohyoid ligament (Elsevier Complete Anatomy)', 'elsevier',
-      'https://www.elsevier.com/resources/anatomy/respiratory-system/upper-respiratory-system/lateral-thyrohyoid-ligament/19426'),
-    S('els-thyroepiglottic', 'Thyroepiglottic ligament (Elsevier Complete Anatomy)', 'elsevier',
-      'https://www.elsevier.com/resources/anatomy/respiratory-system/upper-respiratory-system/thyroepiglottic-ligament/17338'),
-    S('litfl-direct-laryngoscopy', 'Direct laryngoscopy (LITFL)', 'litfl', 'https://litfl.com/direct-laryngoscopy/'),
-] + wp('Thyrohyoid membrane', 'Median thyrohyoid ligament', 'Lateral thyrohyoid ligament', 'Cricothyroid ligament', 'Quadrangular membrane',
-       'Vestibular fold', 'Vocal cords', 'Hyoepiglottic ligament', 'Cricotracheal ligament', 'Cricothyroid joint', 'Cricoarytenoid joint')
-TIPS_SEARCHED += [TMA_LX, WSU, YK]

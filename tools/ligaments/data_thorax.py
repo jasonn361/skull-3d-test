@@ -20,7 +20,7 @@ TV = [f'vertebra_t{i}' for i in range(1, 13)]
 VTT = 'vtt-bai-giang-giai-phau-2026'
 
 TREE = {'thoracic_cage': [
-    ('joint.sternocostal', None, None, ['radiate_sternocostal', 'sternal_membrane', 'costoxiphoid']),
+    ('joint.sternocostal', None, None, ['radiate_sternocostal', 'intra_articular_sternocostal', 'sternal_membrane', 'costoxiphoid']),
     ('joint.costovertebral', None, None, ['radiate_head_of_rib', 'intra_articular_costal']),
     ('joint.costotransverse', None, None, ['costotransverse', 'superior_costotransverse', 'lateral_costotransverse', 'lumbocostal']),
     (None, None, None, ['external_intercostal_membrane', 'internal_intercostal_membrane']),
@@ -79,6 +79,15 @@ L = {
         F=('They hold the costal cartilages to the sternum, strengthening the sternocostal joints in front and behind.',
            'Chúng giữ các sụn sườn vào xương ức, tăng cường các khớp ức – sườn ở phía trước và phía sau.',
            ['els-radiate-sternochondral', 'kh-sternocostal-joints', 'uams-thorax-joints'])),
+    # (2026-12-23) only at the second joint: now and then a third one is found (Kenhub), it is not built
+    'intra_articular_sternocostal': dict(
+        vi='dây chằng trong khớp ức – sườn', en='intra-articular sternocostal ligament', la='lig. sternocostale intraarticulare', draft=True,
+        bones=['cartilage.costal_2', 'manubrium', 'sternum_body'],
+        A=('The intra-articular sternocostal ligament is a thin level plate in the joint of the second costal cartilage, from the inner end of the cartilage to the fibrocartilage between the manubrium and the body of the sternum.',
+           'Dây chằng trong khớp ức – sườn là một tấm mỏng nằm ngang trong khớp của sụn sườn II, đi từ đầu trong của sụn tới sụn sợi giữa cán ức và thân ức.',
+           ['kh-sternocostal-joints', 'gray-sternocostal', 'wp-sternocostal-joints'], ['cartilage.costal_2', 'manubrium.costal_notches', 'sternum_body.costal_notches']),
+        F=('It divides the second sternocostal joint into an upper and a lower cavity.',
+           'Dây chằng chia khớp ức – sườn II thành ổ khớp trên và ổ khớp dưới.', ['kh-sternocostal-joints', 'gray-sternocostal', 'wp-sternocostal-joints'])),
     'sternal_membrane': dict(
         vi='màng ức', en='sternal membrane', la='membrana sterni', draft=True,
         bones=['manubrium', 'sternum_body'],

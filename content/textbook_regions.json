@@ -500,8 +500,11 @@
    "parts": [
     "lig.alar",
     "lig.anterior_atlanto_occipital",
+    "lig.anterior_atlantoaxial",
     "lig.anterior_longitudinal",
     "lig.apical_dens",
+    "lig.atlanto_occipital_capsule",
+    "lig.cruciform_longitudinal",
     "lig.interspinous",
     "lig.intertransverse",
     "lig.intervertebral_disc_c2_c3",
@@ -527,13 +530,17 @@
     "lig.intervertebral_disc_t7_t8",
     "lig.intervertebral_disc_t8_t9",
     "lig.intervertebral_disc_t9_t10",
+    "lig.lateral_atlanto_occipital",
+    "lig.lateral_atlantoaxial_capsule",
     "lig.ligamenta_flava",
     "lig.nuchal",
     "lig.posterior_atlanto_occipital",
+    "lig.posterior_atlantoaxial",
     "lig.posterior_longitudinal",
     "lig.supraspinous",
     "lig.tectorial",
-    "lig.transverse_atlas"
+    "lig.transverse_atlas",
+    "lig.zygapophysial_capsules"
    ]
   },
   "larynx_ligaments": {

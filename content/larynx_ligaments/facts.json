@@ -55,6 +55,56 @@
    "neighbours": []
   },
   {
+   "id": "f.l.ceratocricoid.o",
+   "about": "lig.ceratocricoid",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sừng nhẫn",
+    "en": "ceratocricoid ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng sừng nhẫn gồm ba dải nhỏ ở mỗi bên, nằm phía trước, phía bên và phía sau khớp nhẫn giáp, đi từ các bờ của sừng dưới sụn giáp tới mặt bên và mặt sau sụn nhẫn.",
+    "en": "Attachments: the ceratocricoid ligament is three small bands on each side, in front of, beside and behind the cricothyroid joint, from the edges of the inferior horn of the thyroid cartilage to the side and the back of the cricoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-larynx-two-joints"
+    },
+    {
+     "ref": "entokey-larynx-function"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ceratocricoid.a",
+   "about": "lig.ceratocricoid",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sừng nhẫn",
+    "en": "ceratocricoid ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng tăng cường bao khớp nhẫn giáp và hạn chế hai sụn trượt lên nhau.",
+    "en": "Function: it strengthens the capsule of the cricothyroid joint and limits how far the two cartilages slide on each other."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "imaios-ceratocricoid"
+    },
+    {
+     "ref": "entokey-larynx-function"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.cricoarytenoid_capsule.o",
    "about": "lig.cricoarytenoid_capsule",
    "kind": "attachment",
@@ -696,6 +746,5 @@
    ],
    "neighbours": []
   }
- ],
- "muscles": []
+ ]
 }

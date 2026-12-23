@@ -1,5 +1,5 @@
 """follow_region.py <region> <level> <group> [redo=ligament,ligament] : the shares of one group of joints on one level > REFIT_WORK/fw_<region>_<group>_<level>.pkl
-redo: only these (names without "lig.") and what lies on them, the others as in the file that is there (redo=glued: those that are part of the wall they lie on); joints=<file>: other movements than content/joints.json; tag=<text>: into another file, fw_<region>_<group><text>_<level>.pkl; how=<level>: each ligament only the way (slide, on) that served best on that level
+redo: only these (names without "lig.") and what lies on them, the others as in the file that is there (redo=glued: those that are part of the wall they lie on); joints=<file>: other movements than content/joints.json; tag=<text>: into another file, fw_<region>_<group><text>_<level>.pkl; how=<level>: each ligament only the way (slide, on) that served best on that level; jobs=<n>: n ligaments side by side, each as soon as what it lies on is finished (the same shares, sooner)
 """
 
 import sys, json, os, glob, pickle, time
@@ -73,7 +73,7 @@ GROUPS = {
             + T("elbow_flexion+radioulnar_pronation", 0.7),
         ),
         "wrist": (
-            ["wrist"],
+            ["wrist", "hand"],
             T("radioulnar_pronation", 0.5, 1.0)
             + [x for m in ("flexion", "extension") for x in T("radiocarpal_" + m, 0.5, 1.0)]
             + T("radiocarpal_abduction", 1.0)
@@ -82,8 +82,16 @@ GROUPS = {
             + T("cmc_1_extension", 1.0)
             + T("little_finger_opposition", 1.0),
         ),
+        "thumb": (  # the saddle joint of the thumb: its ligaments are named in HOME
+            [],
+            T("thumb_opposition", 0.5, 1.0)
+            + T("cmc_1_extension", 0.5, 1.0)
+            + [x for m in ("flexion", "abduction", "medial_rotation") for x in T("cmc_1_" + m, 1.0)]
+            + T("cmc_1_abduction+cmc_1_extension", 1.0)
+            + [x for m in ("flexion", "extension") for x in T("radiocarpal_" + m, 1.0)],
+        ),
         "fingers": (
-            ["fingers"],
+            ["fingers", "plates"],
             T("fingers_flexion+thumb_flexion", 0.35, 0.7, 1.0)
             + T("fingers_extension", 1.0)
             + T("thumb_opposition", 1.0)
@@ -104,7 +112,7 @@ GROUPS = {
     "vertebral_column": {"spine": (["spine"], SP)},
     "larynx": {
         "larynx": (
-            ["larynx"],
+            ["larynx", "larynx_joints"],
             T("cricothyroid_tilt", 0.5, 1.0)
             + T("larynx_elevation", 1.0)
             + T("larynx_depression", 1.0)
@@ -113,7 +121,7 @@ GROUPS = {
     },
     "thorax": {
         "ribs": (["ribs"], T("ribs_elevation", 1.0) + T("ribs_depression", 1.0) + SP),
-        "sternum": (["sternum"], T("ribs_elevation", 1.0) + T("ribs_depression", 1.0)),
+        "sternum": (["sternum", "second_rib"], T("ribs_elevation", 1.0) + T("ribs_depression", 1.0)),
     },
     "pelvis": {
         "pelvis": (
@@ -140,11 +148,13 @@ GROUPS = {
 HOME = {
     "lig.interosseous_membrane_forearm": "elbow",
     "lig.oblique_cord": "elbow",
-}  # a ligament that is in no joint's fit: worked out with the movements that bend it (all others with the region's first group)
+    **{f"lig.{k}": "thumb" for k in ("thumb_carpometacarpal_capsule", "anterior_oblique_thumb", "posterior_oblique_thumb", "dorsoradial_thumb", "first_intermetacarpal")},
+}  # worked out with the movements that bend it, whatever joint's fit it is in; a ligament that is in no joint's fit goes with the region's first group
 
 
-def home(region, k):
-    return HOME.get(F.cid(k), next(iter(GROUPS[region])))
+def home(region, k, known={}):
+    """the group of joints a ligament goes with. known: ligament > group, by the fits of the joints"""
+    return HOME.get(F.cid(k)) or known.get(k) or next(iter(GROUPS[region]))
 
 
 def bones(level, root=ROOT):
@@ -181,12 +191,9 @@ if __name__ == "__main__":
     opt = dict(a.split("=") for a in sys.argv[4:])
     t0 = time.time()
     js, poses = GROUPS[region][group]
-    ids = set()
-    for j in js:
-        ids |= set(pickle.load(open(f"{WORK}/{j}_{level}.pkl", "rb")))
     L = models(region, level)
-    known = {x for g in GROUPS[region].values() for j in g[0] for x in pickle.load(open(f"{WORK}/{j}_{level}.pkl", "rb"))}
-    lig = {k: L[k] for k in L if k in ids or (k not in known and home(region, k) == group)}
+    known = {x: g for g in GROUPS[region] for j in GROUPS[region][g][0] for x in pickle.load(open(f"{WORK}/{j}_{level}.pkl", "rb"))}
+    lig = {k: L[k] for k in L if home(region, k, known) == group}
     B, C = bones(level)
     lo, hi = np.min([v.min(0) for v, _ in lig.values()], 0) - 12, np.max([v.max(0) for v, _ in lig.values()], 0) + 12
     near = {k: x for k, x in B.items() if (x[0].min(0) < hi).all() and (x[0].max(0) > lo).all() and not k.startswith(("tooth", "teeth"))}
@@ -196,6 +203,7 @@ if __name__ == "__main__":
     out = f"{WORK}/fw_{region}_{group}{tag_}_{level}.pkl"
     how = opt.pop("how", "")
     opt_way = opt.pop("way", "")
+    jobs = int(opt.pop("jobs", "1"))
     fl = F.Follow(
         lig,
         near,
@@ -244,7 +252,7 @@ if __name__ == "__main__":
     for x in [x for x in opt_way.split(",") if x]:
         n_, a_, b_ = x.split(":")
         fl.way["lig." + n_] = (int(a_), float(b_))  # way=<ligament>:<slide>:<on>,...: these the given way
-    fl.run()
+    fl.run(jobs)
     pickle.dump(
         dict(bones=fl.bones, parts={k: (fl.L[k][0], fl.X[k]) for k in fl.L}, rep=fl.rep, seq=fl.seq, poses=fl.poses, how=fl.how),
         open(out, "wb"),

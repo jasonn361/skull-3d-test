@@ -32,6 +32,7 @@ layer in `index.html` carries `"baked_lines": true`.
     python ../collect.py lower_limb knee hip ankle foot toes
     sh tuck_all.sh                               # muscles on: the ligaments give way under tendons (tuck.py), then the last tiny spots (specks.py)
     python tuck_apply.py lower_limb              # those points into shapes/lower_limb.npz (once after every collect.py)
+    sh crumbs_all.sh lower_limb                  # crumbs of a ligament that came out of its bone again go back in (crumbs.py); when the movement below is worked out already, its points move along
 
 The folders are set in `fit/paths.py`. The source of the ligaments is the raw build (`raw.npz`); the bones and the old ligaments the checks compare with come from a
 checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866a35` (9.27.0). Joints of each file (a later joint wins where two hold the same part):
@@ -39,9 +40,9 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
 | region | joints |
 | --- | --- |
 | lower_limb | knee hip ankle foot toes |
-| upper_limb | wrist shoulder sc elbow fingers |
-| thorax | sternum ribs |
-| vertebral_column | spine larynx (one build; the larynx becomes its own layer afterwards) |
+| upper_limb | wrist fingers elbow shoulder sc hand plates forearm |
+| thorax | sternum ribs second_rib |
+| vertebral_column | spine larynx neck larynx_joints (one build; the larynx becomes its own layer afterwards) |
 | pelvis | pelvis symphysis |
 | skull | jaw |
 
@@ -72,6 +73,31 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
 9. **Long thin bands** (`SPLIT` in `tuck_apply.py`): the supraspinous and the deep transverse metatarsal ligament get more points beside the bones they hold. Their shape stays,
    but the attachment marks need triangles there that are not longer than the mark.
 
+10. **Crumbs** (`crumbs.py`). A ligament ends inside the bone it holds. Where the bone's face is uneven, a crumb of it, up to 2 mm2, came out again beyond its border, ringed in ink.
+   The points round it go a little further in, at most 1.2 mm. `EVEN` there gives a band that was cut narrower its straight sides back on every level (the upper end of the anterior longitudinal ligament).
+
+## Ligaments the source atlas lacks
+
+The textbooks name ligaments that Z-Anatomy has not drawn (the list with its sources: thread "Fix overlapping ligaments", 2026-12-23). They are made here alone:
+
+- In `tools/muscles/regions/<region>_ligament.py` such a part is listed as "... (refit)" (`SHAPED` in `tools/muscles/parts.py`): the build takes no object for it and `apply.py` puts its shape in.
+  A part whose raw shape is taken out of another one's object changes the triangles of every plain part of that layer (they share one budget by area), so those parts belong in `shapes/` too.
+- A module that lays its parts into the finished world of another joint names that joint in `BASE` and has a function `given(k, record)`: the finished levels of the others, only there for the new ones to lie on.
+  `NEW` = the parts it makes, `OUT` = what it writes (new ones and those it changes), `CUT` = parts of the other joint that lose a wrong piece, `JOIN` = a body laid on its own that belongs to
+  another part, `SPLIT` = a body of a finished part that becomes a part of its own. Run the joint named in `BASE` first.
+- `fit_forearm.py` and `fit_second_rib.py` write their three levels themselves (no `lv.py`).
+
+| module | laid into | makes |
+| --- | --- | --- |
+| `fit_neck.py` | spine | capsules of the facet joints (C2 to S1), of the lateral atlantoaxial and of the atlanto-occipital joints; lateral atlanto-occipital ligament, membranes between atlas and axis in front and behind, upright bands of the cruciform ligament. Again: the upper end of the anterior longitudinal ligament; the yellow and interspinous ligaments without a piece between atlas and axis |
+| `fit_hand.py` | wrist | saddle joint of the thumb: capsule, anterior oblique, posterior oblique, dorsoradial and first intermetacarpal ligament; interosseous carpometacarpal, radiate carpal and dorsal ulnocarpal ligament. Again: the radiocarpal and palmar ulnocarpal bands and the ulnar collateral ligament of the wrist; the tiles of the thumb leave the ligaments of the fingers II to V |
+| `fit_plates.py` | fingers | palmar ligaments of the metacarpophalangeal joints, the deep transverse metacarpal ligament again on their edges |
+| `fit_forearm.py` | (none) | the oblique cord again, on both bones |
+| `fit_second_rib.py` | (none) | the ligament inside the second sternocostal joint |
+| `fit_larynx_joints.py` | larynx | the ceratocricoid ligaments; the capsules of the cricothyroid and cricoarytenoid joints again, round the joints |
+
+A new part of the larynx goes into `models/larynx_ligaments/manifest.json` (its id is enough) before the spine is built: `split_larynx.py` gives every other new part to the spine. Parts that are already there keep their colour (`build_region.py`).
+
 ## When a joint bends (`js/follow_shares.js`)
 
 In a movement every point of a ligament goes with the bones it belongs to, not with whatever bone is nearest: its ends stay on the bones it is attached to, in between it gives way evenly like a strap,
@@ -85,6 +111,8 @@ and where a bone or a deeper ligament would come through it in one of the app's 
   `redo=a,b` works out only these ligaments and what lies on them and keeps the rest of the file that is there; `joints=<file>` takes other movements than `content/joints.json`;
   `tag=<text>` writes into a file of its own (`fw_<region>_<group><text>_<level>.pkl`), for a trial; `redo=glued` works out again the ligaments that are part of the wall they lie on;
   `how=<level>` takes for each ligament the way that served best on that level (from its log); `way=<ligament>:<slide>:<on>,...` sets the way of single ligaments by hand, for a trial.
+  `jobs=<n>` works out that many ligaments side by side, with the same result. What lies on a changed ligament, and every ligament whose shape is another than in the file, is worked out again too.
+  It reads the shapes from the models in `models/`: **build the models first** (step `run_all.sh`), then the shares, then the models again.
 - `fit/follow_collect.py <region>` brings it into the form the app reads, three bones a point: `shapes/follow_<region>.npz`.
 - `put_shares.py <region>` writes it into the models (attributes `_FOLLOW_I`, `_FOLLOW_W`, and the list of bones in the primitive's extras); `after_build.sh` calls it.
 - `fit/check_hold.py <region> <level>` lists attachments that lose hold of their bone in a movement (more than 1.5 mm from their place on it). `check_shares.py` looks at the written models:

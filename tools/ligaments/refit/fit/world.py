@@ -735,8 +735,8 @@ class World:
         )
 
     # ------------------------------------------------ levels
-    def level(s, lv, targets, only=None, margin=1.0, step=1.3):
-        """targets: id > triangles wanted at this level"""
+    def level(s, lv, targets, given=None, margin=1.0, step=1.3):
+        """targets: id > triangles wanted at this level; given: id > the finished level of a part that is only there for the others to lie on"""
         old = s.lv
         s.low = getattr(s, "low", {})
         s.low[lv] = {}
@@ -746,6 +746,9 @@ class World:
         marks = []
         try:
             for pid in s.order:
+                if pid in (given or {}):
+                    s.low[lv][pid] = given[pid]
+                    continue
                 r = s.parts[pid]
                 tg = int(targets.get(pid, 0))
                 if r.get("make"):  # a solid between bones: made again from the same rules on this level's bones
@@ -881,9 +884,10 @@ class World:
     def save(s, path):
         pickle.dump(dict(region=s.region, members=s.members, room=s.roomf, parts=s.parts, order=s.order), open(path, "wb"))
 
-    def dump(s, path, lv=None, shell=0.3):
-        """id > (v, f); a capsule, one skin until now, gets its inner face (shell mm inside) and becomes a closed solid"""
+    def dump(s, path, lv=None, shell=0.3, only=None, join={}):
+        """id > (v, f); a capsule, one skin until now, gets its inner face (shell mm inside) and becomes a closed solid. only: these parts; join: {laid as a part of its own: the part it belongs to}"""
         P = s.parts if lv in (None, "full*") else s.low[lv]
+        P = {k: r for k, r in P.items() if only is None or k in only}
         out = {}
         top = {}
         for k, r in P.items():
@@ -893,6 +897,10 @@ class World:
             else:
                 out["lig." + k] = (r["V"], r["F"])
                 top["lig." + k] = r.get("top", np.ones(len(r["V"]), bool))
+        for a, b in join.items():
+            (v, f), (w, g) = out["lig." + b], out.pop("lig." + a)
+            out["lig." + b] = np.vstack([v, w]), np.vstack([f, np.asarray(g) + len(v)])
+            top["lig." + b] = np.concatenate([top["lig." + b], top.pop("lig." + a)])
         pickle.dump(out, open(path, "wb"))
         pickle.dump(
             top, open(path[:-4] + "_top.pkl", "wb")

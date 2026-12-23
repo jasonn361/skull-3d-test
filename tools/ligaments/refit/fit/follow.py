@@ -6,6 +6,7 @@ a ligament bends like a strap and not in a step. Where a bone, or a ligament tha
 The turns are blended as dual quaternions: a point halfway along goes round the joint at the same distance, it does not cut the corner."""
 
 import sys, json, os, time, collections
+import multiprocessing as mp, multiprocessing.connection
 from paths import WORK, REPO, CARTILAGES
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl, igl
 from scipy.spatial import cKDTree
@@ -439,18 +440,53 @@ class Follow:
         up = h(c + 0.4 * fn) > h(c - 0.4 * fn)
         return f[up] if 0.2 < fa[up].sum() / fa.sum() < 0.8 else None
 
-    def run(s):
+    def run(s, jobs=1):
         t0 = time.time()
         s.seq = s.order()
+        todo = []
         for k in s.seq:
             if s.old and k in s.old[0] and k not in s.redo and not s.redo & set(s.down[k]) and not (s.reglue and s.glued(k)):
                 s.keep(k, *[x[k] for x in s.old])
                 continue
             s.redo.add(k)
-            s.one_ligament(k)
+            todo.append(k)
+        if jobs > 1:
+            s.side_by_side(todo, jobs)
+        else:
+            [s.one_ligament(k) for k in todo]
         if s.say:
             print("order and shares", round(time.time() - t0, 1), "s")
         return s
+
+    def side_by_side(s, todo, jobs):
+        """every ligament in a process of its own as soon as all it lies on is finished: the same shares as one after the other, only sooner. What the most others wait for goes first"""
+        ctx = mp.get_context("fork")
+        wait = {}
+        for k in reversed(todo):
+            wait[k] = len(s.L[k][0]) + max([wait[q] for q in wait if k in s.down[q]], default=0)
+        left = sorted(todo, key=lambda k: -wait[k])
+        now = {}
+
+        def part(k, out):
+            s.one_ligament(k)
+            out.send((s.X[k], s.rep[k], s.how.get(k)))
+
+        while left or now:
+            for k in [k for k in left if not set(s.down[k]) & (set(left) | set(now))][: jobs - len(now)]:
+                a, b = ctx.Pipe(False)
+                p = ctx.Process(target=part, args=(k, b))
+                p.start()
+                b.close()
+                now[k] = (p, a)
+                left.remove(k)
+            ready = mp.connection.wait([a for _, a in now.values()])
+            for k in [k for k in now if now[k][1] in ready]:
+                p, a = now.pop(k)
+                X, rep, how = a.recv()
+                p.join()
+                s.keep(k, X, rep)
+                if how is not None:
+                    s.how[k] = how
 
     def keep(s, k, X, viol):
         s.X[k] = X

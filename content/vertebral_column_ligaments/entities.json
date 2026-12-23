@@ -22,11 +22,69 @@
    "vi_status": "draft"
   },
   {
+   "id": "lig.atlanto_occipital_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp đội – chẩm",
+    "en": "articular capsule of the atlanto-occipital joint"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.lateral_atlanto_occipital",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng đội – chẩm bên",
+    "en": "lateral atlanto-occipital ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.cruciform_longitudinal",
+   "layer": "ligament",
+   "names": {
+    "vi": "các bó dọc của dây chằng hình chữ thập",
+    "en": "longitudinal bands of the cruciate ligament of the atlas"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-bachmai-cot-song-co-cao",
+    "vn-nguyentriphuong-khop-cot-song-co"
+   ]
+  },
+  {
    "id": "lig.tectorial",
    "layer": "ligament",
    "names": {
     "vi": "màng mái",
     "en": "tectorial membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.anterior_atlantoaxial",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng đội – trục trước",
+    "en": "anterior atlanto-axial membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.posterior_atlantoaxial",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng đội – trục sau",
+    "en": "posterior atlanto-axial membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.lateral_atlantoaxial_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp đội – trục bên",
+    "en": "articular capsule of the lateral atlanto-axial joint"
    },
    "vi_status": "draft"
   },
@@ -467,6 +525,18 @@
    ]
   },
   {
+   "id": "lig.zygapophysial_capsules",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp của các khớp giữa các mỏm khớp",
+    "en": "articular capsules of the facet (zygapophysial) joints"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
    "id": "lig.transverse_atlas",
    "layer": "ligament",
    "names": {
@@ -565,6 +635,39 @@
    "vi_status": "checked"
   },
   {
+   "id": "occipital_bone.condyle",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "lồi cầu chẩm",
+    "en": "occipital condyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.superior_articular_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "hố khớp trên đốt đội",
+    "en": "superior articular surface of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "mỏm ngang đốt đội",
+    "en": "transverse process of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "atlas.tubercle_for_transverse_ligament",
    "layer": "bone",
    "external": true,
@@ -587,13 +690,24 @@
    "vi_status": "checked"
   },
   {
-   "id": "axis.dens",
+   "id": "occipital_bone.basilar_part",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "phần nền xương chẩm",
+    "en": "basilar part of occipital bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.body",
    "layer": "bone",
    "external": true,
    "part": "axis",
    "names": {
-    "vi": "răng đốt trục",
-    "en": "dens of the axis"
+    "vi": "thân đốt trục",
+    "en": "body of the axis"
    },
    "vi_status": "checked"
   },
@@ -608,13 +722,13 @@
    "vi_status": "checked"
   },
   {
-   "id": "occipital_bone.condyle",
+   "id": "axis.dens",
    "layer": "bone",
    "external": true,
-   "part": "occipital_bone",
+   "part": "axis",
    "names": {
-    "vi": "lồi cầu chẩm",
-    "en": "occipital condyle"
+    "vi": "răng đốt trục",
+    "en": "dens of the axis"
    },
    "vi_status": "checked"
   },
@@ -630,13 +744,35 @@
    "vi_status": "checked"
   },
   {
-   "id": "axis.body",
+   "id": "axis.lamina",
    "layer": "bone",
    "external": true,
    "part": "axis",
    "names": {
-    "vi": "thân đốt trục",
-    "en": "body of the axis"
+    "vi": "mảnh cung đốt trục",
+    "en": "lamina of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.inferior_articular_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "mặt khớp dưới đốt đội",
+    "en": "inferior articular surface of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.superior_articular_facet",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "diện khớp trên đốt trục",
+    "en": "superior articular facet of the axis"
    },
    "vi_status": "checked"
   },
@@ -1138,17 +1274,6 @@
    "vi_status": "checked"
   },
   {
-   "id": "axis.lamina",
-   "layer": "bone",
-   "external": true,
-   "part": "axis",
-   "names": {
-    "vi": "mảnh cung đốt trục",
-    "en": "lamina of the axis"
-   },
-   "vi_status": "checked"
-  },
-  {
    "id": "vertebra_t6.lamina",
    "layer": "bone",
    "part": "vertebra_t6",
@@ -1219,6 +1344,26 @@
    "names": {
     "vi": "mỏm ngang đốt sống ngực VI",
     "en": "transverse process of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.superior_articular_process",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mỏm khớp trên đốt sống ngực VI",
+    "en": "superior articular process of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.inferior_articular_process",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mỏm khớp dưới đốt sống ngực VI",
+    "en": "inferior articular process of the T6 vertebra"
    },
    "vi_status": "checked"
   }

@@ -27,11 +27,12 @@
         "vi": "Các khớp thanh quản",
         "en": "Joints of the larynx"
        },
+       "card": "lg_larynx_joints",
        "children": [
         "lig.cricothyroid_capsule",
+        "lig.ceratocricoid",
         "lig.cricoarytenoid_capsule"
-       ],
-       "card": "lg_larynx_joints"
+       ]
       },
       {
        "kind": "group",
@@ -40,12 +41,12 @@
         "vi": "Các màng thanh quản",
         "en": "Membranes of the larynx"
        },
+       "card": "lg_larynx_membranes",
        "children": [
         "lig.thyrohyoid_membrane",
         "lig.quadrangular_membrane",
         "lig.conus_elasticus"
-       ],
-       "card": "lg_larynx_membranes"
+       ]
       },
       {
        "kind": "group",
@@ -54,6 +55,7 @@
         "vi": "Các dây chằng thanh quản",
         "en": "Ligaments of the larynx"
        },
+       "card": "lg_larynx_ligaments",
        "children": [
         "lig.median_thyrohyoid",
         "lig.lateral_thyrohyoid",
@@ -63,8 +65,7 @@
         "lig.thyroepiglottic",
         "lig.hyoepiglottic",
         "lig.cricotracheal"
-       ],
-       "card": "lg_larynx_ligaments"
+       ]
       }
      ]
     }

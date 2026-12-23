@@ -1,9 +1,17 @@
 {
  "version": 1,
- "about": "memory tips two sources share (tools/ligaments/data_vertebral_column.py); \"checked\": the sources looked at where none was found",
+ "about": "memory tips two sources share (tools/ligaments/data_larynx.py); \"checked\": the sources looked at where none was found",
  "parts": {},
  "checked": {
   "lig.cricothyroid_capsule": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column",
+   "tma-larynx-ligaments",
+   "wsu-larynx",
+   "vn-ykhoa-thanh-quan"
+  ],
+  "lig.ceratocricoid": [
    "tma-vertebral-column",
    "kh-joints-ligaments-vertebral-column",
    "kh-vertebral-column",

@@ -18,55 +18,55 @@
  "levels": {
   "low": {
    "file": "models/vertebral_column_ligaments/ligaments_low.glb",
-   "triangles": 9717,
-   "vertices": 5197,
-   "bytes": 477248,
+   "triangles": 13935,
+   "vertices": 7316,
+   "bytes": 665488,
    "bbox": {
     "min": [
      -0.050052,
-     0.929362,
+     0.92931,
      -0.101754
     ],
     "max": [
      0.050049,
      1.584565,
-     0.019965
+     0.019828
     ]
    }
   },
   "medium": {
    "file": "models/vertebral_column_ligaments/ligaments_medium.glb",
-   "triangles": 20091,
-   "vertices": 10384,
-   "bytes": 892544,
+   "triangles": 29623,
+   "vertices": 15160,
+   "bytes": 1293492,
    "bbox": {
     "min": [
      -0.050052,
-     0.929362,
+     0.92931,
      -0.101754
     ],
     "max": [
      0.050049,
      1.584565,
-     0.019965
+     0.019828
     ]
    }
   },
   "full": {
    "file": "models/vertebral_column_ligaments/ligaments_full.glb",
-   "triangles": 40120,
-   "vertices": 20399,
-   "bytes": 1694012,
+   "triangles": 55686,
+   "vertices": 28192,
+   "bytes": 2336364,
    "bbox": {
     "min": [
      -0.050052,
-     0.929362,
+     0.92931,
      -0.101754
     ],
     "max": [
      0.050049,
      1.584565,
-     0.019965
+     0.019828
     ]
    }
   }
@@ -860,31 +860,31 @@
     "Anterior longitudinal ligament"
    ],
    "triangles": {
-    "low": 1180,
-    "medium": 2244,
-    "full": 4796
+    "low": 1212,
+    "medium": 2336,
+    "full": 5144
    },
    "vertices": {
-    "low": 592,
-    "medium": 1124,
-    "full": 2400
+    "low": 608,
+    "medium": 1170,
+    "full": 2574
    },
    "bbox": {
     "min": [
-     -0.018053,
-     0.929362,
-     -0.045485
+     -0.009783,
+     0.92931,
+     -0.04015
     ],
     "max": [
-     0.01803,
-     1.540654,
-     0.019965
+     0.009451,
+     1.540423,
+     0.019828
     ]
    },
    "center": [
-    -1.2e-05,
-    1.235008,
-    -0.01276
+    -0.000166,
+    1.234866,
+    -0.010161
    ]
   },
   {
@@ -926,31 +926,31 @@
     "Ligamenta flava"
    ],
    "triangles": {
-    "low": 1660,
-    "medium": 2612,
-    "full": 4428
+    "low": 1600,
+    "medium": 2492,
+    "full": 4208
    },
    "vertices": {
-    "low": 926,
-    "medium": 1402,
-    "full": 2310
+    "low": 892,
+    "medium": 1338,
+    "full": 2196
    },
    "bbox": {
     "min": [
      -0.016217,
      0.956819,
-     -0.089317
+     -0.089339
     ],
     "max": [
      0.016268,
-     1.539262,
-     -0.024923
+     1.519556,
+     -0.025198
     ]
    },
    "center": [
     2.5e-05,
-    1.24804,
-    -0.05712
+    1.238188,
+    -0.057268
    ]
   },
   {
@@ -959,14 +959,14 @@
     "Interspinous ligaments"
    ],
    "triangles": {
-    "low": 374,
-    "medium": 794,
-    "full": 1452
+    "low": 364,
+    "medium": 772,
+    "full": 1414
    },
    "vertices": {
-    "low": 229,
-    "medium": 439,
-    "full": 768
+    "low": 222,
+    "medium": 426,
+    "full": 747
    },
    "bbox": {
     "min": [
@@ -976,13 +976,13 @@
     ],
     "max": [
      0.000802,
-     1.537878,
+     1.516074,
      -0.033077
     ]
    },
    "center": [
     1e-06,
-    1.247092,
+    1.23619,
     -0.067023
    ]
   },
@@ -1076,13 +1076,13 @@
     "max": [
      -0.017671,
      1.538278,
-     -0.010033
+     -0.009977
     ]
    },
    "center": [
     -0.033861,
     1.269211,
-    -0.048629
+    -0.048601
    ]
   },
   {
@@ -1109,13 +1109,13 @@
     "max": [
      0.050049,
      1.538278,
-     -0.010033
+     -0.010047
     ]
    },
    "center": [
     0.033861,
     1.269211,
-    -0.048629
+    -0.048637
    ]
   },
   {
@@ -1347,6 +1347,369 @@
     8e-06,
     1.549783,
     -0.037806
+   ]
+  },
+  {
+   "id": "lig.anterior_atlantoaxial",
+   "source_objects": [
+    "Anterior atlanto-axial membrane (refit)"
+   ],
+   "triangles": {
+    "low": 52,
+    "medium": 104,
+    "full": 188
+   },
+   "vertices": {
+    "low": 28,
+    "medium": 54,
+    "full": 96
+   },
+   "bbox": {
+    "min": [
+     -0.010299,
+     1.528691,
+     -0.005432
+    ],
+    "max": [
+     0.010233,
+     1.541718,
+     -0.000304
+    ]
+   },
+   "center": [
+    -3.3e-05,
+    1.535205,
+    -0.002868
+   ]
+  },
+  {
+   "id": "lig.posterior_atlantoaxial",
+   "source_objects": [
+    "Posterior atlanto-axial membrane (refit)"
+   ],
+   "triangles": {
+    "low": 76,
+    "medium": 172,
+    "full": 304
+   },
+   "vertices": {
+    "low": 40,
+    "medium": 88,
+    "full": 154
+   },
+   "bbox": {
+    "min": [
+     -0.015583,
+     1.523017,
+     -0.039339
+    ],
+    "max": [
+     0.015746,
+     1.5377,
+     -0.022905
+    ]
+   },
+   "center": [
+    8.1e-05,
+    1.530358,
+    -0.031122
+   ]
+  },
+  {
+   "id": "lig.cruciform_longitudinal",
+   "source_objects": [
+    "Longitudinal bands of cruciate ligament of atlas (refit)"
+   ],
+   "triangles": {
+    "low": 56,
+    "medium": 134,
+    "full": 260
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 71,
+    "full": 134
+   },
+   "bbox": {
+    "min": [
+     -0.00324,
+     1.526272,
+     -0.016962
+    ],
+    "max": [
+     0.00324,
+     1.562961,
+     -0.00855
+    ]
+   },
+   "center": [
+    0,
+    1.544616,
+    -0.012756
+   ]
+  },
+  {
+   "id": "lig.atlanto_occipital_capsule_r",
+   "source_objects": [
+    "Atlanto-occipital joint capsule (refit).r"
+   ],
+   "triangles": {
+    "low": 168,
+    "medium": 388,
+    "full": 580
+   },
+   "vertices": {
+    "low": 84,
+    "medium": 194,
+    "full": 290
+   },
+   "bbox": {
+    "min": [
+     -0.032956,
+     1.544246,
+     -0.030079
+    ],
+    "max": [
+     -0.008458,
+     1.560135,
+     -0.003484
+    ]
+   },
+   "center": [
+    -0.020707,
+    1.55219,
+    -0.016781
+   ]
+  },
+  {
+   "id": "lig.atlanto_occipital_capsule_l",
+   "source_objects": [
+    "Atlanto-occipital joint capsule (refit).l"
+   ],
+   "triangles": {
+    "low": 168,
+    "medium": 392,
+    "full": 580
+   },
+   "vertices": {
+    "low": 84,
+    "medium": 196,
+    "full": 290
+   },
+   "bbox": {
+    "min": [
+     0.008286,
+     1.544277,
+     -0.030153
+    ],
+    "max": [
+     0.032629,
+     1.560272,
+     -0.00268
+    ]
+   },
+   "center": [
+    0.020457,
+    1.552274,
+    -0.016416
+   ]
+  },
+  {
+   "id": "lig.lateral_atlanto_occipital_r",
+   "source_objects": [
+    "Lateral atlanto-occipital ligament (refit).r"
+   ],
+   "triangles": {
+    "low": 40,
+    "medium": 72,
+    "full": 130
+   },
+   "vertices": {
+    "low": 22,
+    "medium": 38,
+    "full": 67
+   },
+   "bbox": {
+    "min": [
+     -0.04302,
+     1.541416,
+     -0.02436
+    ],
+    "max": [
+     -0.031427,
+     1.559299,
+     -0.016341
+    ]
+   },
+   "center": [
+    -0.037223,
+    1.550357,
+    -0.02035
+   ]
+  },
+  {
+   "id": "lig.lateral_atlanto_occipital_l",
+   "source_objects": [
+    "Lateral atlanto-occipital ligament (refit).l"
+   ],
+   "triangles": {
+    "low": 40,
+    "medium": 72,
+    "full": 130
+   },
+   "vertices": {
+    "low": 22,
+    "medium": 38,
+    "full": 67
+   },
+   "bbox": {
+    "min": [
+     0.031429,
+     1.541417,
+     -0.024365
+    ],
+    "max": [
+     0.04302,
+     1.559299,
+     -0.01634
+    ]
+   },
+   "center": [
+    0.037224,
+    1.550358,
+    -0.020352
+   ]
+  },
+  {
+   "id": "lig.lateral_atlantoaxial_capsule_r",
+   "source_objects": [
+    "Lateral atlanto-axial joint capsule (refit).r"
+   ],
+   "triangles": {
+    "low": 152,
+    "medium": 332,
+    "full": 496
+   },
+   "vertices": {
+    "low": 76,
+    "medium": 166,
+    "full": 248
+   },
+   "bbox": {
+    "min": [
+     -0.026613,
+     1.52906,
+     -0.023253
+    ],
+    "max": [
+     -0.005751,
+     1.541694,
+     -0.000759
+    ]
+   },
+   "center": [
+    -0.016182,
+    1.535377,
+    -0.012006
+   ]
+  },
+  {
+   "id": "lig.lateral_atlantoaxial_capsule_l",
+   "source_objects": [
+    "Lateral atlanto-axial joint capsule (refit).l"
+   ],
+   "triangles": {
+    "low": 152,
+    "medium": 328,
+    "full": 496
+   },
+   "vertices": {
+    "low": 76,
+    "medium": 164,
+    "full": 248
+   },
+   "bbox": {
+    "min": [
+     0.005948,
+     1.529243,
+     -0.023244
+    ],
+    "max": [
+     0.026308,
+     1.542338,
+     -0.000782
+    ]
+   },
+   "center": [
+    0.016128,
+    1.53579,
+    -0.012013
+   ]
+  },
+  {
+   "id": "lig.zygapophysial_capsules_r",
+   "source_objects": [
+    "Zygapophysial joint capsules (refit).r"
+   ],
+   "triangles": {
+    "low": 1684,
+    "medium": 3800,
+    "full": 6176
+   },
+   "vertices": {
+    "low": 844,
+    "medium": 1902,
+    "full": 3090
+   },
+   "bbox": {
+    "min": [
+     -0.032112,
+     0.956094,
+     -0.082761
+    ],
+    "max": [
+     -0.003516,
+     1.525149,
+     -0.012977
+    ]
+   },
+   "center": [
+    -0.017814,
+    1.240621,
+    -0.047869
+   ]
+  },
+  {
+   "id": "lig.zygapophysial_capsules_l",
+   "source_objects": [
+    "Zygapophysial joint capsules (refit).l"
+   ],
+   "triangles": {
+    "low": 1668,
+    "medium": 3788,
+    "full": 6136
+   },
+   "vertices": {
+    "low": 836,
+    "medium": 1896,
+    "full": 3070
+   },
+   "bbox": {
+    "min": [
+     0.003499,
+     0.956141,
+     -0.082565
+    ],
+    "max": [
+     0.032176,
+     1.524972,
+     -0.013039
+    ]
+   },
+   "center": [
+    0.017837,
+    1.240557,
+    -0.047802
    ]
   }
  ]

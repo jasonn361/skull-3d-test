@@ -2141,5 +2141,154 @@
    "sacrum",
    "coccyx"
   ]
+ },
+ "lig.atlanto_occipital_capsule": {
+  "attachments": [
+   "occipital_bone",
+   "atlas"
+  ]
+ },
+ "lig.lateral_atlanto_occipital": {
+  "attachments": [
+   "atlas",
+   "occipital_bone"
+  ]
+ },
+ "lig.cruciform_longitudinal": {
+  "attachments": [
+   "occipital_bone",
+   "axis"
+  ]
+ },
+ "lig.anterior_atlantoaxial": {
+  "attachments": [
+   "atlas",
+   "axis"
+  ]
+ },
+ "lig.posterior_atlantoaxial": {
+  "attachments": [
+   "atlas",
+   "axis"
+  ]
+ },
+ "lig.lateral_atlantoaxial_capsule": {
+  "attachments": [
+   "atlas",
+   "axis"
+  ]
+ },
+ "lig.zygapophysial_capsules": {
+  "attachments": [
+   "axis",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_c7",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5",
+   "sacrum"
+  ]
+ },
+ "lig.dorsal_ulnocarpal": {
+  "attachments": [
+   "ulna",
+   "triquetrum"
+  ]
+ },
+ "lig.radiate_carpal": {
+  "attachments": [
+   "capitate",
+   "scaphoid",
+   "lunate",
+   "triquetrum",
+   "trapezium",
+   "trapezoid",
+   "hamate",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4"
+  ]
+ },
+ "lig.interosseous_carpometacarpal": {
+  "attachments": [
+   "capitate",
+   "hamate",
+   "metacarpal_3",
+   "metacarpal_4"
+  ]
+ },
+ "lig.thumb_carpometacarpal_capsule": {
+  "attachments": [
+   "trapezium",
+   "metacarpal_1"
+  ]
+ },
+ "lig.anterior_oblique_thumb": {
+  "attachments": [
+   "trapezium",
+   "metacarpal_1"
+  ]
+ },
+ "lig.posterior_oblique_thumb": {
+  "attachments": [
+   "trapezium",
+   "metacarpal_1"
+  ]
+ },
+ "lig.dorsoradial_thumb": {
+  "attachments": [
+   "trapezium",
+   "metacarpal_1"
+  ]
+ },
+ "lig.first_intermetacarpal": {
+  "attachments": [
+   "metacarpal_1",
+   "metacarpal_2"
+  ]
+ },
+ "lig.palmar_metacarpophalangeal": {
+  "attachments": [
+   "metacarpal_1",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5",
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5"
+  ]
+ },
+ "lig.intra_articular_sternocostal": {
+  "attachments": [
+   "cartilage.costal_2",
+   "manubrium",
+   "sternum_body"
+  ]
+ },
+ "lig.ceratocricoid": {
+  "attachments": [
+   "larynx.thyroid_cartilage",
+   "larynx.cricoid_cartilage"
+  ]
  }
 }

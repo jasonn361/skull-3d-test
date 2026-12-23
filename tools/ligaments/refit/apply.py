@@ -6,6 +6,8 @@ triangles of each part on its own makes more of it. See README.md."""
 import json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'muscles'))
+from parts import SHAPED  # (parts that only the refit makes: not in the geom files yet)
 work, region = sys.argv[1:3]
 path = os.path.join(HERE, 'shapes', region + '.npz')
 if not os.path.exists(path): sys.exit(0)
@@ -16,9 +18,9 @@ for lv in ('full', 'medium', 'low'):
         l, k = key.split('/')
         if l != lv or not k.endswith('__v'): continue
         pid = k[:-3]
-        if k not in G: sys.exit(f'{pid} is not a part of this build')
+        if k not in G and pid not in SHAPED: sys.exit(f'{pid} is not a part of this build')
         G[k] = S[key].astype(np.float32); G[pid + '__f'] = S[f'{lv}/{pid}__f'].astype(np.int32); n += 1
-        rep['parts'][pid][lv] = {'refitted': True, 'triangles': int(len(G[pid + '__f'])), 'vertices': int(len(G[k]))}
+        rep['parts'].setdefault(pid, {'source_triangles': 0})[lv] = {'refitted': True, 'triangles': int(len(G[pid + '__f'])), 'vertices': int(len(G[k]))}
     np.savez_compressed(p, **G)
     rep['levels'][lv]['triangles'] = int(sum(len(G[k]) for k in G if k.endswith('__f')))
     print('refitted', lv, n, 'parts, all parts', rep['levels'][lv]['triangles'], 'triangles')

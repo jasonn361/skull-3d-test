@@ -26,27 +26,27 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_ligaments/ligaments_low.glb",
-   "triangles": 13356,
-   "vertices": 6928,
-   "bytes": 639812,
+   "triangles": 14114,
+   "vertices": 7319,
+   "bytes": 686136,
    "bbox": {
     "min": [
-     -0.331105,
+     -0.558804,
      0.705175,
      -0.061338
     ],
     "max": [
      -1.7e-05,
-     1.425116,
+     1.733423,
      0.086282
     ]
    }
   },
   "medium": {
    "file": "models/upper_limb_ligaments/ligaments_medium.glb",
-   "triangles": 26620,
-   "vertices": 13560,
-   "bytes": 1170676,
+   "triangles": 28426,
+   "vertices": 14475,
+   "bytes": 1258996,
    "bbox": {
     "min": [
      -0.330949,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/upper_limb_ligaments/ligaments_full.glb",
-   "triangles": 42350,
-   "vertices": 21425,
-   "bytes": 1800216,
+   "triangles": 45248,
+   "vertices": 22886,
+   "bytes": 1932272,
    "bbox": {
     "min": [
      -0.330815,
@@ -948,26 +948,26 @@
    "material": "ligament",
    "source_object": "Oblique cord.r",
    "triangles": {
-    "low": 12,
-    "medium": 12,
-    "full": 12
+    "low": 64,
+    "medium": 140,
+    "full": 280
    },
    "bbox": {
     "min": [
-     -0.236226,
-     1.042066,
-     -0.029626
+     -0.236479,
+     1.041546,
+     -0.031931
     ],
     "max": [
-     -0.224585,
-     1.070168,
-     -0.022717
+     -0.225594,
+     1.069654,
+     -0.023014
     ]
    },
    "center": [
-    -0.230406,
-    1.056117,
-    -0.026172
+    -0.231037,
+    1.0556,
+    -0.027472
    ]
   },
   {
@@ -988,19 +988,19 @@
    },
    "bbox": {
     "min": [
-     -0.258706,
+     -0.258711,
      0.859064,
      0.009759
     ],
     "max": [
      -0.244286,
-     0.865443,
+     0.865464,
      0.021623
     ]
    },
    "center": [
-    -0.251496,
-    0.862253,
+    -0.251498,
+    0.862264,
     0.015691
    ]
   },
@@ -1153,25 +1153,25 @@
    "source_object": "Ulnar collateral ligament of wrist joint.r",
    "triangles": {
     "low": 80,
-    "medium": 156,
+    "medium": 168,
     "full": 276
    },
    "bbox": {
     "min": [
-     -0.244478,
-     0.844249,
-     0.011473
+     -0.244542,
+     0.844274,
+     0.011451
     ],
     "max": [
-     -0.239072,
-     0.858811,
-     0.02976
+     -0.239157,
+     0.858779,
+     0.029758
     ]
    },
    "center": [
-    -0.241775,
-    0.85153,
-    0.020617
+    -0.241849,
+    0.851527,
+    0.020605
    ]
   },
   {
@@ -1187,25 +1187,25 @@
    "source_object": "Dorsal radiocarpal ligament.r",
    "triangles": {
     "low": 100,
-    "medium": 216,
-    "full": 332
+    "medium": 220,
+    "full": 328
    },
    "bbox": {
     "min": [
-     -0.277873,
-     0.847375,
-     0.007326
+     -0.277865,
+     0.84712,
+     0.007259
     ],
     "max": [
-     -0.244815,
-     0.860538,
-     0.013686
+     -0.244592,
+     0.860673,
+     0.013689
     ]
    },
    "center": [
-    -0.261344,
-    0.853956,
-    0.010506
+    -0.261229,
+    0.853897,
+    0.010474
    ]
   },
   {
@@ -1220,9 +1220,9 @@
    "material": "ligament",
    "source_object": "Radioscaphocapitate ligament.r, Radiocapitate ligament.r",
    "triangles": {
-    "low": 60,
-    "medium": 96,
-    "full": 140
+    "low": 92,
+    "medium": 144,
+    "full": 216
    },
    "bbox": {
     "min": [
@@ -1231,15 +1231,49 @@
      0.022699
     ],
     "max": [
-     -0.263758,
-     0.866752,
-     0.028001
+     -0.254218,
+     0.868176,
+     0.028314
     ]
    },
    "center": [
-    -0.271409,
-    0.855471,
-    0.02535
+    -0.266638,
+    0.856183,
+    0.025507
+   ]
+  },
+  {
+   "id": "lig.dorsal_ulnocarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Dorsal ulnocarpal ligament",
+   "vi": "Dây chằng trụ cổ tay mu tay",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Dorsal ulnocarpal ligament (refit).r",
+   "triangles": {
+    "low": 36,
+    "medium": 56,
+    "full": 92
+   },
+   "bbox": {
+    "min": [
+     -0.249589,
+     0.849423,
+     0.006948
+    ],
+    "max": [
+     -0.242557,
+     0.85956,
+     0.013514
+    ]
+   },
+   "center": [
+    -0.246073,
+    0.854491,
+    0.010231
    ]
   },
   {
@@ -1254,26 +1288,60 @@
    "material": "ligament",
    "source_object": "Ulnolunate ligament.r, Ulnotriquetral ligament.r, Ulnocapitate ligament.r",
    "triangles": {
-    "low": 156,
+    "low": 164,
     "medium": 304,
-    "full": 480
+    "full": 476
    },
    "bbox": {
     "min": [
-     -0.267347,
-     0.840072,
-     0.012908
+     -0.267344,
+     0.840078,
+     0.012905
     ],
     "max": [
-     -0.239349,
-     0.874886,
-     0.028616
+     -0.239342,
+     0.874927,
+     0.02878
     ]
    },
    "center": [
-    -0.253348,
-    0.857479,
-    0.020762
+    -0.253343,
+    0.857503,
+    0.020843
+   ]
+  },
+  {
+   "id": "lig.radiate_carpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Radiate carpal ligament",
+   "vi": "Dây chằng tia cổ tay",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Radiate carpal ligament.r",
+   "triangles": {
+    "low": 224,
+    "medium": 484,
+    "full": 756
+   },
+   "bbox": {
+    "min": [
+     -0.274497,
+     0.833579,
+     0.022851
+    ],
+    "max": [
+     -0.255648,
+     0.857881,
+     0.030524
+    ]
+   },
+   "center": [
+    -0.265073,
+    0.84573,
+    0.026688
    ]
   },
   {
@@ -1320,16 +1388,16 @@
    "color": "#86C2A8",
    "natural": "#C9D0D2",
    "material": "ligament",
-   "source_object": "Radiate carpal ligament.r, Scaphocapitate ligament.r, Triquetrocapitate ligament.r, Palmar scaphotriquetral ligament.r, Palmar lunotriquetral ligament.r, Palmar capitohamate ligament.r, Palmar trapezoideocapitate ligament.r, Triquetrohamate ligament.r, Scaphotrapeziotrapezoidal ligament.r",
+   "source_object": "Scaphocapitate ligament.r, Triquetrocapitate ligament.r, Palmar scaphotriquetral ligament.r, Palmar lunotriquetral ligament.r, Palmar capitohamate ligament.r, Palmar trapezoideocapitate ligament.r, Triquetrohamate ligament.r, Scaphotrapeziotrapezoidal ligament.r",
    "triangles": {
-    "low": 480,
-    "medium": 784,
-    "full": 1164
+    "low": 256,
+    "medium": 300,
+    "full": 408
    },
    "bbox": {
     "min": [
      -0.274609,
-     0.833579,
+     0.837266,
      0.021086
     ],
     "max": [
@@ -1340,7 +1408,7 @@
    },
    "center": [
     -0.258862,
-    0.845804,
+    0.847647,
     0.027163
    ]
   },
@@ -1458,26 +1526,26 @@
    "material": "ligament",
    "source_object": "Dorsal carpometacarpal ligaments.r",
    "triangles": {
-    "low": 384,
-    "medium": 384,
-    "full": 444
+    "low": 312,
+    "medium": 312,
+    "full": 364
    },
    "bbox": {
     "min": [
-     -0.293271,
+     -0.286398,
      0.827157,
      0.00891
     ],
     "max": [
      -0.243937,
-     0.85033,
-     0.026122
+     0.839579,
+     0.020756
     ]
    },
    "center": [
-    -0.268604,
-    0.838743,
-    0.017516
+    -0.265168,
+    0.833368,
+    0.014833
    ]
   },
   {
@@ -1492,26 +1560,230 @@
    "material": "ligament",
    "source_object": "Palmar carpometacarpal ligaments.r",
    "triangles": {
-    "low": 276,
-    "medium": 420,
-    "full": 624
+    "low": 248,
+    "medium": 368,
+    "full": 536
    },
    "bbox": {
     "min": [
-     -0.291828,
+     -0.281403,
      0.8315,
      0.022719
     ],
     "max": [
      -0.248504,
-     0.849752,
-     0.0359
+     0.843777,
+     0.032776
     ]
    },
    "center": [
-    -0.270166,
-    0.840626,
-    0.029309
+    -0.264954,
+    0.837638,
+    0.027747
+   ]
+  },
+  {
+   "id": "lig.interosseous_carpometacarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Interosseous carpometacarpal ligaments",
+   "vi": "Dây chằng cổ tay đốt bàn tay gian cốt",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Interosseous carpometacarpal ligaments (refit).r",
+   "triangles": {
+    "low": 56,
+    "medium": 110,
+    "full": 180
+   },
+   "bbox": {
+    "min": [
+     -0.264251,
+     0.830681,
+     0.021432
+    ],
+    "max": [
+     -0.257158,
+     0.837258,
+     0.025757
+    ]
+   },
+   "center": [
+    -0.260705,
+    0.83397,
+    0.023595
+   ]
+  },
+  {
+   "id": "lig.thumb_carpometacarpal_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsule of the carpometacarpal joint of the thumb",
+   "vi": "Bao khớp cổ tay – đốt bàn tay ngón cái",
+   "color": "#3F8C70",
+   "natural": "#93A9B8",
+   "material": "ligament",
+   "source_object": "Articular capsule of carpometacarpal joint of thumb (refit).r",
+   "triangles": {
+    "low": 300,
+    "medium": 712,
+    "full": 960
+   },
+   "bbox": {
+    "min": [
+     -0.293526,
+     0.834187,
+     0.019471
+    ],
+    "max": [
+     -0.278439,
+     0.851076,
+     0.037366
+    ]
+   },
+   "center": [
+    -0.285983,
+    0.842631,
+    0.028418
+   ]
+  },
+  {
+   "id": "lig.anterior_oblique_thumb_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Anterior oblique ligament of the carpometacarpal joint of the thumb",
+   "vi": "Dây chằng chéo trước khớp cổ tay – đốt bàn tay ngón cái",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior oblique ligament of thumb (refit).r",
+   "triangles": {
+    "low": 32,
+    "medium": 68,
+    "full": 108
+   },
+   "bbox": {
+    "min": [
+     -0.282936,
+     0.837557,
+     0.032574
+    ],
+    "max": [
+     -0.276389,
+     0.849643,
+     0.036825
+    ]
+   },
+   "center": [
+    -0.279662,
+    0.8436,
+    0.0347
+   ]
+  },
+  {
+   "id": "lig.posterior_oblique_thumb_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Posterior oblique ligament of the carpometacarpal joint of the thumb",
+   "vi": "Dây chằng chéo sau khớp cổ tay – đốt bàn tay ngón cái",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior oblique ligament of thumb (refit).r",
+   "triangles": {
+    "low": 36,
+    "medium": 60,
+    "full": 96
+   },
+   "bbox": {
+    "min": [
+     -0.291998,
+     0.834887,
+     0.017123
+    ],
+    "max": [
+     -0.285294,
+     0.843996,
+     0.023678
+    ]
+   },
+   "center": [
+    -0.288646,
+    0.839441,
+    0.0204
+   ]
+  },
+  {
+   "id": "lig.dorsoradial_thumb_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Dorsoradial ligament of the carpometacarpal joint of the thumb",
+   "vi": "Dây chằng mặt lưng bên quay khớp cổ tay – đốt bàn tay ngón cái",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Dorsoradial ligament of thumb (refit).r",
+   "triangles": {
+    "low": 40,
+    "medium": 76,
+    "full": 116
+   },
+   "bbox": {
+    "min": [
+     -0.296866,
+     0.841004,
+     0.021161
+    ],
+    "max": [
+     -0.287523,
+     0.852025,
+     0.028376
+    ]
+   },
+   "center": [
+    -0.292194,
+    0.846514,
+    0.024768
+   ]
+  },
+  {
+   "id": "lig.first_intermetacarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "First intermetacarpal ligament",
+   "vi": "Dây chằng gian đốt bàn tay thứ nhất",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "First intermetacarpal ligament (refit).r",
+   "triangles": {
+    "low": 26,
+    "medium": 80,
+    "full": 130
+   },
+   "bbox": {
+    "min": [
+     -0.287796,
+     0.831205,
+     0.020662
+    ],
+    "max": [
+     -0.281432,
+     0.838709,
+     0.032861
+    ]
+   },
+   "center": [
+    -0.284614,
+    0.834957,
+    0.026761
    ]
   },
   {
@@ -1526,26 +1798,26 @@
    "material": "ligament",
    "source_object": "Dorsal metacarpal ligaments.r",
    "triangles": {
-    "low": 144,
-    "medium": 148,
-    "full": 196
+    "low": 108,
+    "medium": 112,
+    "full": 160
    },
    "bbox": {
     "min": [
-     -0.289883,
+     -0.278332,
      0.823464,
      0.013006
     ],
     "max": [
      -0.248158,
-     0.835497,
-     0.02439
+     0.830565,
+     0.021078
     ]
    },
    "center": [
-    -0.26902,
-    0.82948,
-    0.018698
+    -0.263245,
+    0.827015,
+    0.017042
    ]
   },
   {
@@ -1560,26 +1832,26 @@
    "material": "ligament",
    "source_object": "Palmar metacarpal ligaments.r",
    "triangles": {
-    "low": 140,
-    "medium": 152,
-    "full": 200
+    "low": 108,
+    "medium": 108,
+    "full": 120
    },
    "bbox": {
     "min": [
-     -0.285279,
+     -0.271554,
      0.827222,
      0.024914
     ],
     "max": [
      -0.252895,
-     0.836182,
-     0.032228
+     0.832504,
+     0.028361
     ]
    },
    "center": [
-    -0.269087,
-    0.831702,
-    0.028571
+    -0.262224,
+    0.829863,
+    0.026637
    ]
   },
   {
@@ -1594,26 +1866,26 @@
    "material": "ligament",
    "source_object": "Interosseous metacarpal ligaments.r",
    "triangles": {
-    "low": 48,
-    "medium": 48,
-    "full": 48
+    "low": 36,
+    "medium": 36,
+    "full": 36
    },
    "bbox": {
     "min": [
-     -0.28654,
+     -0.275765,
      0.826063,
      0.019272
     ],
     "max": [
      -0.250964,
-     0.835922,
-     0.028922
+     0.832409,
+     0.023794
     ]
    },
    "center": [
-    -0.268752,
-    0.830992,
-    0.024097
+    -0.263365,
+    0.829236,
+    0.021533
    ]
   },
   {
@@ -1685,6 +1957,40 @@
    ]
   },
   {
+   "id": "lig.palmar_metacarpophalangeal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Palmar ligaments of the metacarpophalangeal joints",
+   "vi": "Dây chằng gan tay khớp đốt bàn – đốt ngón tay",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Palmar ligaments of metacarpophalangeal joints (refit).r",
+   "triangles": {
+    "low": 320,
+    "medium": 664,
+    "full": 1104
+   },
+   "bbox": {
+    "min": [
+     -0.319787,
+     0.765459,
+     0.036537
+    ],
+    "max": [
+     -0.232702,
+     0.822919,
+     0.056956
+    ]
+   },
+   "center": [
+    -0.276244,
+    0.794189,
+    0.046746
+   ]
+  },
+  {
    "id": "lig.deep_transverse_metacarpal_r",
    "class": "ligament",
    "layer": "ligament",
@@ -1697,25 +2003,25 @@
    "source_object": "Deep transverse metacarpal ligament.r",
    "triangles": {
     "low": 108,
-    "medium": 108,
-    "full": 128
+    "medium": 112,
+    "full": 200
    },
    "bbox": {
     "min": [
-     -0.288737,
-     0.771221,
-     0.04157
+     -0.288869,
+     0.771195,
+     0.041113
     ],
     "max": [
-     -0.243718,
-     0.78736,
-     0.045936
+     -0.243549,
+     0.787374,
+     0.045979
     ]
    },
    "center": [
-    -0.266227,
-    0.77929,
-    0.043753
+    -0.266209,
+    0.779285,
+    0.043546
    ]
   },
   {
@@ -1866,6 +2172,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/upper_limb_ligaments/landmarks.json",
-  "count": 197
+  "count": 233
  }
 }

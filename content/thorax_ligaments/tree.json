@@ -30,6 +30,7 @@
        "card": "lgg.sternocostal",
        "children": [
         "lig.radiate_sternocostal",
+        "lig.intra_articular_sternocostal",
         "lig.sternal_membrane",
         "lig.costoxiphoid"
        ]

@@ -27,6 +27,8 @@ for s in ('r', 'l'):
         (f'lig.lumbocostal_{s}', [f'Lumbocostal ligament (built).{s}']),
     ]
 THORAX += [('lig.sternal_membrane', ['Sternal membrane (built)'])]
+# shaped by tools/ligaments/refit/fit/fit_second_rib.py alone
+THORAX += [(f'lig.intra_articular_sternocostal_{s}', [f'Intra-articular sternocostal ligament (refit).{s}']) for s in ('r', 'l')]
 PELVIS = []
 for s in ('r', 'l'):
     PELVIS += [

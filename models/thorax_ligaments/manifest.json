@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_ligaments/ligaments_low.glb",
-   "triangles": 10448,
-   "vertices": 5646,
-   "bytes": 484532,
+   "triangles": 10536,
+   "vertices": 5694,
+   "bytes": 493064,
    "bbox": {
     "min": [
      -0.13131,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_ligaments/ligaments_medium.glb",
-   "triangles": 19688,
-   "vertices": 10264,
-   "bytes": 854176,
+   "triangles": 19872,
+   "vertices": 10360,
+   "bytes": 866556,
    "bbox": {
     "min": [
      -0.131224,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_ligaments/ligaments_full.glb",
-   "triangles": 31236,
-   "vertices": 16036,
-   "bytes": 1316024,
+   "triangles": 31588,
+   "vertices": 16216,
+   "bytes": 1335156,
    "bbox": {
     "min": [
      -0.1315,
@@ -152,6 +152,74 @@
     -0.017775,
     1.300782,
     0.084443
+   ]
+  },
+  {
+   "id": "lig.intra_articular_sternocostal_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Intra-articular sternocostal ligament",
+   "vi": "Dây chằng trong khớp ức – sườn",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intra-articular sternocostal ligament (refit).l",
+   "triangles": {
+    "low": 44,
+    "medium": 92,
+    "full": 176
+   },
+   "bbox": {
+    "min": [
+     0.01137,
+     1.350965,
+     0.071084
+    ],
+    "max": [
+     0.019401,
+     1.353375,
+     0.080349
+    ]
+   },
+   "center": [
+    0.015386,
+    1.35217,
+    0.075717
+   ]
+  },
+  {
+   "id": "lig.intra_articular_sternocostal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Intra-articular sternocostal ligament",
+   "vi": "Dây chằng trong khớp ức – sườn",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intra-articular sternocostal ligament (refit).r",
+   "triangles": {
+    "low": 44,
+    "medium": 92,
+    "full": 176
+   },
+   "bbox": {
+    "min": [
+     -0.019484,
+     1.350799,
+     0.071065
+    ],
+    "max": [
+     -0.011612,
+     1.353274,
+     0.080352
+    ]
+   },
+   "center": [
+    -0.015548,
+    1.352036,
+    0.075709
    ]
   },
   {
@@ -812,6 +880,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/thorax_ligaments/landmarks.json",
-  "count": 294
+  "count": 300
  }
 }
