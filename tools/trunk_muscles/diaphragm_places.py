@@ -113,6 +113,13 @@ LOOK = {
 }
 
 
+# Places seen from above or from below: the surface there points almost straight up or down, so its own direction would turn the body any
+# way round. They are looked at from in front of the body: front at the lower edge from above, at the upper edge from below (the openings
+# from below, as VTT p. 66, fig. 3.19 shows the muscle; from above the ribs and the breastbone stand before them).
+OVER, FROM_BELOW = (0, 0.940, 0.342), (0, -0.940, 0.342)
+VIEW = {'central_tendon': OVER, 'caval_opening': FROM_BELOW, 'right_dome': (0, 0.8, 0.6), 'left_dome': (0, 0.8, 0.6), 'oesophageal_hiatus': FROM_BELOW}
+
+
 def spots(v, n, f, sides):
     """the places for a name: of the points that look the way it is seen from (the app turns the model so that this place faces the
     viewer) the one deepest inside the area"""
@@ -151,7 +158,7 @@ def main():
     Lm['landmarks'] = [x for x in Lm['landmarks'] if x['id'] not in ids]
     for k, m in mk.items():
         lid = f'{PART}.{k}'; R['marks'][lid] = m
-        Lm['landmarks'].append({'id': lid, 'card': lid, 'part': PART, 'kind': 'area', 'pos': 'G', 'source_label': TAG, 'p': m['a'][0][:3], 'n': m['a'][0][3:], 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
+        Lm['landmarks'].append({'id': lid, 'card': lid, 'part': PART, 'kind': 'area', 'pos': 'G', 'source_label': TAG, 'p': m['a'][0][:3], 'n': list(VIEW.get(k, m['a'][0][3:])), 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
         print(f"{k:26s} {m['mm2']:9.1f} mm2, {len(m['a'])} places for its name")
     with open(rp, 'w', encoding='utf-8') as h:
         h.write(json.dumps(R, ensure_ascii=False, separators=(',', ':')))
