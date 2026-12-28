@@ -71,7 +71,7 @@ export class ReviewModel {
       // the landmark she had open on its card (put back when the panel closes), and what stepped aside for it (all of it
       // is there for the questions)
       landmark: lm && lm.active || null, stand: lm && lm.active && lm.stand ? lm.stand() : null,
-      hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ),
+      hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ), only: v.keeping ? v.shownNow() : null,
       // a spread still being prepared counts as on (it would start under the questions)
       apart: v.apart.on || v.apartPending,
       spreadOnSelect: v.spreadOnSelect,
@@ -89,7 +89,8 @@ export class ReviewModel {
     if ( ! s ) return;
     this.saved = null;
     v.setTints( null );
-    if ( this.shown.size ) v.setPartsHidden( [ ...this.shown ], true );
+    // ("Only this" as it was: a question that brought every part back had ended it)
+    if ( this.shown.size && ! ( s.only && v.keepOnly( s.only.ids, s.only.rest?.kind, s.only.rest?.gone ) ) ) v.setPartsHidden( [ ...this.shown ], true );
     this.shown = new Set();
     // the selection comes back without spreading by itself: the spread is put back below only if
     // it was on ("Put back" before the panel stays put back)
@@ -105,6 +106,7 @@ export class ReviewModel {
     // the spread put back at once; if the viewer cannot yet (its preparation still running), the
     // way the card's button waits for it
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
+    if ( s.home ) { this.host.layout?.( false, false ); v.view( 'home', 0 ); return; }   // (in the room that the closed panel leaves)
     v._pivotHold = s.hold;
     v.framed = s.framed;
     const sph = v._toFrame( s.pos.clone().sub( s.target ) );
@@ -112,11 +114,21 @@ export class ReviewModel {
     // (the spread put back may leave the bone somewhere else than where the camera was put)
     if ( stand && stand.placed ) { stand.placed.at = stand.at; stand.placed.follow( 0 ); }
   }
+  // Reset was tapped: nothing she had hidden is hidden again when the panel closes. all: neither do the part, the spread and
+  // the view of before come back (a round keeps them: only the model was put right there)
+  forget( all ) {
+    const s = this.saved;
+    if ( ! s ) return;
+    this.shown.clear();
+    s.hidden = [];
+    s.only = null;
+    if ( all ) Object.assign( s, { part: null, landmark: null, stand: null, apart: false, framed: false, whole: true, home: true } );
+  }
   // The dashboard: a model that stood whole on the screen stands whole in the part the panel leaves free too, from the
   // side it was seen from. (Where the panel covers the whole screen, a phone, nothing moves.)
   standWhole() {
     const s = this.saved, v = this.viewer;
-    if ( s?.whole && v.areaMoved( s.insets ) ) v.frameWhole( v._toFrame( s.pos.clone().sub( s.target ) ) );
+    if ( s?.whole && v.areaMoved( s.insets ) ) v.frameWhole( s.home ? { theta: v._viewTheta( v.section.views.home ), phi: v.section.views.home.phi } : v._toFrame( s.pos.clone().sub( s.target ) ) );
   }
 
   // parts shown for one question are hidden again when it ends
@@ -430,7 +442,9 @@ export class ReviewModel {
   * bareSteps( parts, among = false ) {
     const v = this.viewer;
     const layers = new Set( parts.map( ( id ) => partLayer( v.parts.get( id )?.def ) ) );
-    this.showParts( parts, among ? [ ...v.parts ].filter( ( [ , p ] ) => layers.has( partLayer( p.def ) ) ).map( ( [ id ] ) => id ) : parts );
+    const all = among ? [ ...v.parts ].filter( ( [ , p ] ) => layers.has( partLayer( p.def ) ) ).map( ( [ id ] ) => id ) : parts;
+    // (and what "Only this" alone hides of it)
+    this.showParts( among ? all.filter( ( id ) => parts.includes( id ) || v.keptOut( v.parts.get( id ) ) ) : parts, all );
     v.setTints( null );
     yield FRESH;
     this.deselect();

@@ -42,10 +42,10 @@
 :root[data-backdrop="cats"] { --bg-art: url(../themes/cats_night.svg); --bg-art-at: center bottom 66px; --bg-lift: 1; }
 :root[data-backdrop="cats"][data-theme="light"] { --bg-art: url(../themes/cats_day.svg); }
 /* parts spread, "Only this": the slider or the switch (css/app.css #spread-amount, #rest-pale) comes over the view buttons, and the cats go up over it
-   (data-slider: js/themes.js) */
+   (data-slider, data-rest: js/themes.js; each while it is really there: body.stage-short, stage-least, rv-focus in css/app.css) */
 :root[data-backdrop="cats"] body::before { transition: transform 0ms cubic-bezier(0.65, 0, 0.35, 1), translate 180ms cubic-bezier(0.65, 0, 0.35, 1); }
-:root[data-backdrop="cats"][data-slider] body:not(.stage-short)::before { translate: 0 -56px; }
-:root[data-backdrop="cats"][data-slider="2"] body:not(.stage-short)::before { translate: 0 -112px; }
+:root[data-backdrop="cats"][data-slider] body:not(.stage-short)::before, :root[data-backdrop="cats"][data-rest] body:not(.stage-least, .rv-focus)::before { translate: 0 -56px; }
+:root[data-backdrop="cats"][data-slider][data-rest] body:not(.stage-short, .rv-focus)::before { translate: 0 -112px; }
 @media (prefers-reduced-motion: reduce) { :root[data-backdrop] body::before { transition: none; } }
 
 /* ---- the app's painted scenes: a day picture for the light page, a night one for the dark page ---- */

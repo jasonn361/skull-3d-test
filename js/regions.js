@@ -37,6 +37,7 @@ attribute vec2 mark;
 attribute vec3 tint;
 attribute float deep;
 uniform vec2 uViewport;
+uniform float uNearer;
 varying float vG;
 varying vec3 vBow;
 varying vec2 vPlace;
@@ -65,6 +66,7 @@ void main() {
 
 const FRAGMENT = /* glsl */ `
 uniform float uSel;
+uniform float uLines;                        // 1: a landmark that is a line stays from far off too
 uniform float uPx;
 uniform vec3 uLight;
 uniform vec3 uPale;
@@ -87,7 +89,7 @@ void main() {
   bool sel = abs( vMark.x - uSel ) < 0.5;
   float kind = vMark.y;                      // 1: an extra landmark, 2: a zone under the others
   float near = sel ? 1.0 : vNear;
-  if ( kind > 31.5 ) { kind -= 32.0; alpha *= near; }   // 32: the landmark is a line itself
+  if ( kind > 31.5 ) { kind -= 32.0; alpha *= max( near, uLines ); }   // 32: the landmark is a line itself
   if ( kind > 7.5 ) {                        // 8: where others lie on a zone: drawn while it is picked; 16: what they leave of
     if ( kind > 15.5 ? sel : ! sel ) discard;       // it there: drawn at any other time
     kind = mod( kind, 8.0 );
@@ -118,6 +120,7 @@ const SOFT_VERTEX = /* glsl */ `
 attribute float r;
 attribute vec2 tp;
 uniform vec2 uViewport;
+uniform float uNearer;
 varying float vR;
 varying vec2 vT;
 varying float vNear;
@@ -170,7 +173,7 @@ const softMaterial = ( colour, a ) => new THREE.ShaderMaterial( {
   name: 'typical area',
   uniforms: {
     uTint: { value: new THREE.Color( colour ) }, uState: { value: 0 }, uPx: { value: 1 },
-    uAB: { value: new THREE.Vector2( a[ 0 ] * 1000, a[ 1 ] * 1000 ) }, uViewport: shared.uViewport,
+    uAB: { value: new THREE.Vector2( a[ 0 ] * 1000, a[ 1 ] * 1000 ) }, uViewport: shared.uViewport, uNearer: shared.uNearer,
   },
   vertexShader: SOFT_VERTEX, fragmentShader: SOFT_FRAGMENT,
   transparent: true, depthTest: true, depthWrite: false, side: THREE.DoubleSide,
@@ -568,7 +571,7 @@ export class LandmarkRegions {
       uniforms: {
         uSel: { value: - 1 }, uPx: { value: 1 },
         uLight: { value: new THREE.Vector3( - 0.55, 0.62, 0.56 ).normalize() },
-        uPale: { value: new THREE.Color( PALE ) }, uViewport: shared.uViewport,
+        uPale: { value: new THREE.Color( PALE ) }, uViewport: shared.uViewport, uNearer: shared.uNearer, uLines: { value: 0 },
       },
       vertexShader: VERTEX, fragmentShader: FRAGMENT,
       transparent: true, depthTest: true, depthWrite: false,
@@ -619,15 +622,17 @@ export class LandmarkRegions {
 
   // part: the bone whose regions are painted (null: none); ids: the landmarks to paint on it
   // colours (optional): a Map of landmark id -> colour that replaces the landmark's own (the
-  // Relations tab paints attachments by kind); names: false paints without the name labels
-  setDisplay( { part, ids, selected, lang, colours = null, names = true } ) {
+  // Relations tab paints attachments by kind); names: false paints without the name labels;
+  // lines: landmarks that are lines stay from far off (js/far.js)
+  setDisplay( { part, ids, selected, lang, colours = null, names = true, lines = false } ) {
     const old = this.display;
     const key = ( d ) => d.part + '|' + d.ids.join() + '|' + ( d.colours ? d.ids.map( ( id ) => d.colours.get( id ) || '' ).join() : '' ) + '|' + ( d.names === false ? 0 : 1 );
-    const next = { part: part && ids.length ? part : null, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, lang, colours, names };
+    const next = { part: part && ids.length ? part : null, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, lang, colours, names, lines };
     if ( ! next.ids.length ) next.part = null;
     // (the cartilage on a bone goes see-through, or it would cover the joint surfaces' paint)
     if ( next.part !== old?.part ) this.viewer.setBare?.( next.part ? [ next.part ] : [] );
     this.display = next;
+    this.material.uniforms.uLines.value = lines ? 1 : 0;
     if ( key( old ) !== key( next ) ) {
       this._drop();
       this._build();
