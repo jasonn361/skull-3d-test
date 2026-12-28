@@ -1,0 +1,175 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "BodyParts3D (CC BY-SA 2.1 Japan): colon, rectum, anal canal; the pelvic loop of the sigmoid colon laid out again in this pelvis, its mesentery built behind it (tools/organs/belly).",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/pelvis_digestive/organs_low.glb",
+   "triangles": 4138,
+   "vertices": 2077,
+   "bytes": 153856,
+   "bbox": {
+    "min": [
+     -0.039152,
+     0.793087,
+     -0.07373
+    ],
+    "max": [
+     0.09425,
+     0.976844,
+     0.050783
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/pelvis_digestive/organs_medium.glb",
+   "triangles": 10346,
+   "vertices": 5181,
+   "bytes": 377356,
+   "bbox": {
+    "min": [
+     -0.039212,
+     0.793082,
+     -0.073723
+    ],
+    "max": [
+     0.094156,
+     0.977006,
+     0.050817
+    ]
+   }
+  },
+  "full": {
+   "file": "models/pelvis_digestive/organs_full.glb",
+   "triangles": 22998,
+   "vertices": 11507,
+   "bytes": 832844,
+   "bbox": {
+    "min": [
+     -0.039195,
+     0.793082,
+     -0.073721
+    ],
+    "max": [
+     0.094155,
+     0.977006,
+     0.050793
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "organ.sigmoid_colon",
+   "source_objects": [
+    "built:sigmoid_colon+sigmoid_mesocolon (BodyParts3D colon, its pelvic loop laid out again in this pelvis, with its mesentery built behind it (tools/organs/belly/gut.py, sheets.py))"
+   ],
+   "triangles": {
+    "low": 2576,
+    "medium": 6440,
+    "full": 15000
+   },
+   "vertices": {
+    "low": 1292,
+    "medium": 3224,
+    "full": 7504
+   },
+   "bbox": {
+    "min": [
+     -0.039195,
+     0.875894,
+     -0.071449
+    ],
+    "max": [
+     0.094155,
+     0.977006,
+     0.050793
+    ]
+   },
+   "center": [
+    0.02748,
+    0.92645,
+    -0.010328
+   ]
+  },
+  {
+   "id": "organ.rectum",
+   "source_objects": [
+    "built:rectum (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
+   ],
+   "triangles": {
+    "low": 1198,
+    "medium": 2996,
+    "full": 6000
+   },
+   "vertices": {
+    "low": 601,
+    "medium": 1500,
+    "full": 3002
+   },
+   "bbox": {
+    "min": [
+     -0.022202,
+     0.813518,
+     -0.073721
+    ],
+    "max": [
+     0.020228,
+     0.909392,
+     -0.032866
+    ]
+   },
+   "center": [
+    -0.000987,
+    0.861455,
+    -0.053293
+   ]
+  },
+  {
+   "id": "organ.anal_canal",
+   "source_objects": [
+    "built:anal_canal (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
+   ],
+   "triangles": {
+    "low": 364,
+    "medium": 910,
+    "full": 1998
+   },
+   "vertices": {
+    "low": 184,
+    "medium": 457,
+    "full": 1001
+   },
+   "bbox": {
+    "min": [
+     -0.007726,
+     0.793082,
+     -0.068661
+    ],
+    "max": [
+     0.00774,
+     0.822551,
+     -0.042799
+    ]
+   },
+   "center": [
+    0.000007,
+    0.807817,
+    -0.05573
+   ]
+  }
+ ]
+}
