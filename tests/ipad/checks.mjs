@@ -602,7 +602,7 @@ export const CHECKS = [
       // a look at rest, once, a moment after the last picture; then nothing more is done
       const ready = () => does( async () => {
         const v = window.skullApp.viewer, G = v.together, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
-        for ( let i = 0; i < 1500 && ! ( v.treesReady && ! v.moving && ! v._solidsBusy && G.table?.light && G.seen.dots && ! v.ahead.left.length ) && ! G.seen.off; i ++ ) await wait( 100 );
+        for ( let i = 0; i < 1500 && ! ( v.treesReady && ! v.moving && ! v._solidsBusy && G.table?.light && G.seen.fresh && ! v.ahead.left.length ) && ! G.seen.off; i ++ ) await wait( 100 );
         const f0 = v.frameCount, l0 = G.seen.looks; await wait( 1500 );
         return { ...G.facts().seen, drawn: v.frameCount - f0, more: G.seen.looks - l0, inView: G.last.parts };
       } );

@@ -11,6 +11,7 @@ export const hiddenTurn = async ( [ deg, frames ] ) => {
   v.requestRender = () => {}; performance.now = () => T;
   S._told = ( a ) => queue.push( { a, at: f + lag } );
   clearTimeout( S._timer );
+  for ( let i = 0; i < 500 && v._raf; i ++ ) await wait( 10 );   // (a frame that the app had asked for before: it would come between the two pictures of a pair)
   try {
     for ( ; f < frames; f ++ ) {
       T += 1000 / 60;

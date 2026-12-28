@@ -62,5 +62,6 @@ export const togetherSame = () => {
   } finally { T.off = was; v.requestRender = ask; v.renderNow(); }
 };
 // (a pixel or two that rounds the other way by a few steps aside; posed: a Play put together by the graphics chip, see above)
-export const togetherFine = ( r ) => r.on && ( r.posed ? r.map <= 6 && r.others <= 12 : r.map === 0 && r.others <= 6 && r.by <= 6 );
+// (the test machine draws for Safari's engine with colours that are rounded by 1 or 2 of 255 differently from one way to the other)
+export const togetherFine = ( r ) => r.on && ( r.posed ? r.map <= 6 && r.others <= 12 : r.map === 0 && ( r.others <= 6 && r.by <= 6 || r.others <= 150 && r.by <= 2 ) );
 export const togetherSaid = ( r ) => r.differ + ' of ' + r.drawn + ' pixels differ, ' + ( r.differ ? ( r.differ - r.others ) + ' of them where two parts share a surface, the others by ' + r.by + ' of 255 at most' + ( r.at.length ? ' (at ' + r.at.join( ' ' ) + ')' : '' ) + '; ' : '' ) + r.calls + ' draws in place of ' + r.before;
