@@ -3766,7 +3766,7 @@ export const CHECKS = [
             const other = [ ...v.parts.keys() ].filter( ( k ) => k !== A && W.parts.has( k ) && apart( at( k ), ( P.to.get( k ) || [ 0, 0, 0 ] ).map( ( x, i ) => x + b[ i ] ) ) > 0.01 );
             // (it stops short of its place only where it would stand in the part that was slid: 5 mm nearer it does)
             const off = apart( b, [ 0, 0, 0 ] ), idle = off > 0.01 && ! W.hits( B, b.map( ( x ) => x * Math.max( 0, 1 - 5 / off ) ), A, at( A ) );
-            o.picks.push( { B, ms, moved: + apart( at( A ), slid ).toFixed( 3 ), in: W.hits( B, b, A, at( A ) ), off: Math.round( off ), idle, other: other.length } );
+            o.picks.push( { B, ms, moved: + apart( at( A ), slid ).toFixed( 3 ), in: W.hits( B, b, A, at( A ) ), off: Math.round( off ), idle, other: other.filter( ( k ) => ! /^(artery|vein)\./.test( k ) ).length, vessels: other.filter( ( k ) => /^(artery|vein)\./.test( k ) ).length } );
           }
           await pick( A );
           o.back = same( all(), left ).slice( 0, 5 ); o.out = v.railState.i >= 0 && v.railState.t > 0;
@@ -3782,7 +3782,8 @@ export const CHECKS = [
       t.ok( picks.length >= 5 && picks.every( ( x ) => x.moved === 0 ), 'a part slid by hand stays where it was put when other parts are picked after it (' + picks.length + ' picks)', J( picks ) );
       t.ok( picks.every( ( x ) => x.ms <= 150 ), 'such a pick does not hold the page (' + picks.map( ( x ) => x.ms ).join( ', ' ) + ' ms, at most 150)', J( picks ) );
       t.ok( picks.every( ( x ) => ! x.in && ! x.idle && x.off <= 40 ), 'the part picked then goes to its place, or as near as it is free of the one that was slid (' + picks.map( ( x ) => x.off ).join( ', ' ) + ' mm off)', J( picks ) );
-      t.ok( picks.every( ( x ) => x.other <= 20 ), 'and the others open up around it as after any pick, but for the few that make room (' + picks.map( ( x ) => x.other ).join( ', ' ) + ' parts, at most 20)', J( picks ) );
+      // (arteries and veins on their own: there are ever more of them with every region that gets its vessels)
+      t.ok( picks.every( ( x ) => x.other <= 20 && x.vessels <= 20 ), 'and the others open up around it as after any pick, but for the few that make room (' + picks.map( ( x ) => x.other ).join( ', ' ) + ' parts, at most 20, and ' + picks.map( ( x ) => x.vessels ).join( ', ' ) + ' arteries and veins, at most 20)', J( picks ) );
       t.ok( r.every( ( o ) => ! o.back.length && o.out ), 'the slid part picked again: its spread is as it was left, the part out on its rail', J( r ) );
       t.ok( r.every( ( o ) => ! o.home.length ), 'and sent back it stands as if it had never been moved', J( r ) );
       t.ok( r.every( ( o ) => o.put === 0 ), '"Put back" brings every part home', J( r ) );
