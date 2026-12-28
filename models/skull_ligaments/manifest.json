@@ -4,7 +4,7 @@
  "up": "Y",
  "section": "skull_ligaments",
  "body": "m",
- "data_version": "2026-12-18.1",
+ "data_version": "2026-12-23.1",
  "orientation": {
   "anterior": "+Z",
   "superior": "+Y",
@@ -236,7 +236,7 @@
    "color": "#73B79A",
    "natural": "#EDEBE7",
    "material": "ligament",
-   "source_object": "Lateral temporomandibular ligament.l",
+   "source_object": "Lateral temporomandibular ligament.r",
    "triangles": {
     "low": 44,
     "medium": 108,
@@ -270,7 +270,7 @@
    "color": "#73B79A",
    "natural": "#EDEBE7",
    "material": "ligament",
-   "source_object": "Lateral temporomandibular ligament.r",
+   "source_object": "Lateral temporomandibular ligament.l",
    "triangles": {
     "low": 44,
     "medium": 108,

@@ -14,6 +14,8 @@
 //  2. an old sentence that tools/wording/tables has a new wording for: a build tool brought it back. Run
 //     `python3 tools/wording/fix.py` after the build, and `python3 tools/wording/fix.py --sources` once to
 //     correct the sentence where the builder keeps it.
+//  3. a list of names that the page's code puts into a sentence with commas only ("only in the upper limb, lower
+//     limb so far"): js/i18n.js listOf() writes "and" / "và" before the last name.
 // known.json lists the cards, facts and questions whose texts broke a rule on the day the check was written
 // and have not been reworded yet (the rewording goes pack by pack). It only ever gets shorter: a NEW text never
 // goes into it. A new text that breaks a rule is written again; when a rule is wrong for it, its id goes under
@@ -139,6 +141,16 @@ for ( const t of texts() ) {
   if ( ! whys.length || fine.has( key ) ) continue;
   today.add( t.where );
   for ( const why of whys ) ( waiting.has( t.where ) ? old : findings ).push( { ...t, id: key, why } );
+}
+
+// names joined for a sentence: the value of a slot of fill(), or of a .replace( '{slot}', … ), made with .join( ', ' )
+const JOINED = /(\{\s*\w+\s*:[^{}]*\.join\(\s*(['"]), \2\s*\))|(\.replace\(\s*['"]\{\w+\}['"]\s*,[^;]*\.join\(\s*(['"]), \4\s*\))/;
+for ( const f of fs.readdirSync( path.join( ROOT, 'js' ) ).sort() ) {
+  if ( ! f.endsWith( '.js' ) || /cases|selftest|devicetest|speedtest/.test( f ) ) continue;
+  fs.readFileSync( path.join( ROOT, 'js', f ), 'utf8' ).split( '\n' ).forEach( ( line, i ) => {
+    if ( JOINED.test( line ) ) findings.push( { file: 'js/' + f, at: 'line ' + ( i + 1 ), where: 'js/' + f + '#list', lang: '*', kind: 'ui', text: line.trim(), id: id( '*', f + line.trim() ),
+      why: 'a list of names inside a sentence is joined with commas only: use listOf() of js/i18n.js ("a, b and c", "a, b và c")' } );
+  } );
 }
 
 if ( args.includes( '--known' ) ) {

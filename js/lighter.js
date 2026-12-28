@@ -157,10 +157,10 @@ export class Lighter {
     this.ms += now() - t0;
     if ( B.next < B.parts.length ) { this._soon( 16 ); return; }
     // (no picture is drawn between these two lines)
-    const old = T.buffers[ 5 ];
-    T.buffers[ 5 ] = B.buffer;
-    T.geometry.setIndex( new THREE.GLBufferAttribute( B.buffer, gl.UNSIGNED_INT, 1, 4, B.corners ) );
-    gl.deleteBuffer( old );
+    const old = T.buffers.get( 'index' ), all = new THREE.GLBufferAttribute( B.buffer, gl.UNSIGNED_INT, 1, 4, B.corners );
+    T.buffers.set( 'index', all );
+    T.geometry.setIndex( all );
+    gl.deleteBuffer( old.buffer );
     T.list.forEach( ( s, n ) => { s.lighter = B.lists[ n ].length ? B.lists[ n ] : null; s.off = /^(nerve|vessel)$/.test( s.p.def.layer || '' ) ? STRAND : 1; } );
     T.light = { corners: B.corners - T.corners };
     B.buffer = null;

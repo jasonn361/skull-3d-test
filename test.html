@@ -30,6 +30,7 @@
 <link rel="modulepreload" href="js/speedtest.js">
 <link rel="modulepreload" href="js/devicetest.js">
 <link rel="modulepreload" href="js/devicetest-report.js">
+<script src="js/page_lang.js"></script>
 <script>
 // ---------------------------------------------------------------------------------------------
 // Device test, classic part. Plain ES5 (var and function only) so that it runs on any browser of
@@ -40,7 +41,7 @@
 (function () {
   'use strict';
   var W = window, D = document;
-  var VERSION = '11.7.1'; // the app's release number: changed only by tools/bump_version.mjs
+  var VERSION = '11.9.0'; // the app's release number: changed only by tools/bump_version.mjs
   var SCHEMA = 3; // stored data of any other schema is ignored and removed
   var now = (W.performance && performance.now) ? function () { return performance.now(); } : function () { return new Date().getTime(); };
 
@@ -289,9 +290,9 @@
     return null;
   };
 
-  // ---- language: ?lang= presets it, else the app's own setting (skull.settings, field lang) ----
+  // ---- language: the app's own (js/page_lang.js: ?lang=, else the one kept in skull.settings, field lang) ----
   function settings() { var s = DT.store.get('skull.settings'); return (s && typeof s === 'object') ? s : {}; }
-  var lang = (Q.lang === 'en' || Q.lang === 'vi') ? Q.lang : (settings().lang === 'en' ? 'en' : 'vi');
+  var lang = W.PageLang ? W.PageLang.now : 'vi';
   DT.lang = function () { return lang; };
   DT.tIn = function (l, key, vars) {
     var e = TEXT[key], s = e ? e[l === 'en' ? 1 : 0] : key;
@@ -308,6 +309,7 @@
     var btns = D.querySelectorAll('#lang-seg button');
     for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-lang') === lang));
     if (!/^DEVTEST/.test(D.title)) D.title = t('title');
+    D.documentElement.classList.remove('t-wait');
   }
   DT.setLang = function (l, save) {
     lang = l === 'en' ? 'en' : 'vi';
@@ -317,6 +319,8 @@
     for (var i = 0; i < DT.langHooks.length; i++) { try { DT.langHooks[i](lang); } catch (e) { DT.errors.push('language hook: ' + e.message); } }
   };
   D.documentElement.lang = lang;
+  // the words in the page are Vietnamese: on the English page they stay out of sight until they are filled (applyText)
+  if (lang === 'en') D.documentElement.classList.add('t-wait');
 
   // ---- window errors: kept short (file name only, never a full address) ----
   function shortName(u) { return String(u || '').split('?')[0].split('#')[0].split('/').pop() || String(u || '').slice(0, 40); }

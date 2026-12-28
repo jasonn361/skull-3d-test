@@ -44,12 +44,13 @@ export async function runCases( app, { check, stage, out } ) {
   const collided = ids.filter( ( id ) => plans.get( id ).left.length );
   check( SP + 'no plan leaves a bone in another', ! collided.length, JSON.stringify( collided ) );
   // the bones that touch the selected one (the vertebra above and below) all move, the selected one stays
-  // and stands clear of every other
+  // and stands clear of every other (everything opens up in proportion: between the small vertebrae of the neck the gap
+  // is two thirds of the distance of their middles)
   const lonely = [], selMoves = [], inSel = [];
   for ( const id of ids ) {
     const p = plans.get( id );
     if ( p.to.has( id ) && Math.hypot( ...p.to.get( id ) ) > 1e-9 ) selMoves.push( id );
-    for ( const k of W.near( id ) ) if ( Math.hypot( ...off( p, k ) ) < R.gapMin - 1e-6 ) lonely.push( id + ':' + k );
+    for ( const k of W.near( id ) ) if ( Math.hypot( ...off( p, k ) ) < Math.min( R.gapMin, 2 / 3 * dist( W.parts.get( id ).c, W.parts.get( k ).c ) ) - 1e-6 ) lonely.push( id + ':' + k );
     for ( const k of ids ) if ( k !== id && W.hits( id, [ 0, 0, 0 ], k, off( p, k ) ) ) inSel.push( id + ':' + k );
   }
   check( SP + 'around every bone the bones that touch it move (by the smallest gap or more), it stays, and nothing is left in it', ! lonely.length && ! selMoves.length && ! inSel.length,

@@ -48,6 +48,7 @@ NEAR = 0.0015       # m: a point this far from the border counts for little when
 HOLD = 1e-3         # how much each corner's own distance counts beside the points
 WRONG = 0.0001      # m: from this depth on a point on the wrong side counts in full
 WORSE = 0.001       # m: one that lies so far on the wrong side of the sheet's border counts twice (one 3 mm off ten times)
+SPECK = 5e-8        # m2: a spot of the area away from its place that is smaller than this is let be
 ABOUT = 0.02        # a distance to the border may be this share too long (far less work far from it)
 FACE = 0.003        # m: points that face opposite ways count as this far apart to either side
 SPOT = 0.0005       # m: a spot this far inside the border may stay
@@ -280,9 +281,10 @@ def apart(bone, one, two):
     return float(size[((w * a[t][tri]).sum(1) < 0) != ((w * b[t][tri]).sum(1) < 0)].sum())
 
 
-def fit(bone, far, boxes, step=STEP):
+def fit(bone, far, boxes, step=STEP, clean=0.0):
     """The painted area of one level: a number at each point of the bone (m, below nought inside), its size, what it misses,
-    the size it ought to have."""
+    the size it ought to have. clean: no spot further than this (m) from where the area ends (0: such spots of a large
+    triangle are let be)."""
     v, f = bone['v'], bone['f']; take, tri, w, a, p, n = points_near(bone, boxes, step)
     d = far(p, n)
     # (the corners of the bone's triangles: a corner that the model holds several times, once for each fold, is one)
@@ -297,9 +299,22 @@ def fit(bone, far, boxes, step=STEP):
     g = own.copy()
     if len(k):
         weight = np.minimum(1 + (d / WORSE) ** 2, 10) * a * share / a.max(); g[free] = lay(M[k][:, free], d[k], weight[k], own[free])
+        for much in (10, 100, 1000) if clean else ():     # (a corner drawn far below nought for the border's sake shows again on the triangles behind it)
+            stray = np.where((M @ g < 0) & (d > clean))[0]
+            if a[stray].sum() < SPECK:
+                break
+            k = np.union1d(k, stray); free = np.unique(one[c[tri[k]]]); weight[stray] = much * a[stray] / a.max(); g[free] = lay(M[k][:, free], d[k], weight[k], own[free])
     inside = M @ g < 0
     out = np.full(len(v), np.abs(own).max()); out[used] = g[one]
     return out, float(a[inside].sum()), float(a[inside != (d < 0)].sum()), float(a[d < 0].sum())
+
+
+def tidied(bone, far, boxes, clean, step=STEP):
+    """fit(), and once more for an area with a spot further than clean (m) from its place, now with an eye on the triangles
+    round it."""
+    got = fit(bone, far, boxes, step); wide = [(lo - 2 * clean, hi + 2 * clean) for lo, hi in boxes]
+    take, tri, w, a, p, n = points_near(bone, wide, step); shown = (w * got[0][bone['f'][take]][tri]).sum(1) < 0
+    return fit(bone, far, wide, step, clean) if a[shown & (far(p, n) > clean)].sum() >= SPECK else got
 
 
 class Painted:
@@ -326,16 +341,16 @@ class Painted:
         return B.r5(self.p[k]), [round(float(x), 3) for x in self.n[k]]
 
 
-def renew(where, l, old, model, bone, got, asked=B.LEVELS, same=SAME):
+def renew(where, l, old, model, bone, got, asked=B.LEVELS, same=SAME, clean=0.0):
     """One landmark with its area painted again on every level, and its spots and its pin moved where they no longer lie well
     inside: (its record, its area, what to say). No record and no area: it is right already. l, old: its record and area as
     they are; model: the page whose model has the bone; got: the boxes the new area lies in, a function: how far points of
     the detailed model are from its border; asked: the levels that say whether it is right already, same: how much of it may
-    differ there."""
+    differ there; clean: as fit() has it."""
     boxes, far = got; full = B.meshes(model, 'full')[bone]; light = carried(full, far, boxes); l, mark, g, text, differs = dict(l), dict(old), {}, [], False
     for lv in B.LEVELS:
         m = B.meshes(model, lv)[bone]
-        g[lv], size, missed, want = fit(m, light if lv != 'full' else far, boxes); new = packed(m, g[lv])
+        how = (m, light if lv != 'full' else far, boxes); g[lv], size, missed, want = tidied(*how, clean) if clean else fit(*how); new = packed(m, g[lv])
         if new is None:
             text.append(f'{lv} lost, let be'); continue
         text.append(f'{lv} {size * 1e6:.0f}' + (f' (missed {missed * 1e6:.1f})' if missed > 0.03 * want else ''))

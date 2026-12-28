@@ -924,6 +924,19 @@ LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.trapezius.inser
 
 
 # ---------------------------------------------------------------- one region
+def new_colours(R, L, new):
+    """Places that are new on a part already painted: each gets the colour of the palette that stands out most from the part's
+    other places, those near by before those far off (counted on, two places side by side could get the same one)."""
+    rgb = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in R['palette']], float)
+    at = {l['id']: l for l in L['landmarks'] if l['id'] in R['marks']}
+    todo = set(new)
+    for k in new:
+        todo.discard(k)
+        others = [(np.linalg.norm(np.array(at[k]['p']) - l['p']), R['marks'][i]['c'] % len(rgb)) for i, l in at.items() if l['part'] == at[k]['part'] and i != k and i not in todo]
+        if others:
+            R['marks'][k]['c'] = int(max(range(len(rgb)), key=lambda c: min((np.linalg.norm(rgb[c] - rgb[j]) + 15) * (1 + d / 0.02) for d, j in others)))
+
+
 def build(rid, work, only=()):
     ends = {}   # (a part named with an end, "muscle.x_r:origin": that end alone; with none: every piece of the part)
     for o in only:
@@ -1040,6 +1053,7 @@ def build(rid, work, only=()):
     if only:   # (the records made anew take the old ones' places; every other one stays)
         fresh = {l['id']: l for l in L['landmarks'] if l['id'] in mine}
         L['landmarks'] = [fresh.pop(l['id'], l) for l in kept_marks] + list(fresh.values())
+        new_colours(R, L, [l['id'] for l in L['landmarks'] if l['id'] in mine and colour.get(l['id']) is None])
         old = {c['id']: c for c in kept_cards}
         for k, c in cards.items():   # (a card of a named part keeps its place and names, and says what its rows say now)
             if k in old and any(old[k].get(key) != c[key] for key in ('text', 'facts', 'found_by')):

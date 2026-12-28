@@ -10,6 +10,7 @@ export function followLocal( mesh, local, cache, out ) {
   const g = mesh?.geometry, rest = g?.userData?.restPos;
   out.copy( local );
   if ( ! rest || ! g.userData.bent ) return out;
+  g.userData.fresh?.();   // (the graphics chip bends it: its points as they are now, js/muscle_motion.js _light)
   let vi = cache.get( local );
   if ( vi === undefined || cache.g !== g ) {
     if ( cache.g !== g ) { cache.clear(); cache.g = g; }

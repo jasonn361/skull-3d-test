@@ -1,0 +1,1187 @@
+{
+ "version": 1,
+ "pack": "upper_limb_vessels",
+ "about": "The vessels of the upper limb (tools/vessels/build_content.py arm).",
+ "entities": [
+  {
+   "id": "artery.axillary",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch nách",
+    "en": "axillary artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superior_thoracic",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch ngực trên",
+    "en": "superior thoracic artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.thoracoacromial",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch cùng vai ngực",
+    "en": "thoracoacromial artery",
+    "vi_alt": [
+     "động mạch ngực – cùng vai"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.lateral_thoracic",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch ngực ngoài",
+    "en": "lateral thoracic artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.subscapular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch dưới vai",
+    "en": "subscapular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.circumflex_scapular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mũ vai",
+    "en": "circumflex scapular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.thoracodorsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch ngực lưng",
+    "en": "thoracodorsal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_circumflex_humeral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mũ cánh tay trước",
+    "en": "anterior circumflex humeral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.posterior_circumflex_humeral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mũ cánh tay sau",
+    "en": "posterior circumflex humeral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.brachial",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch cánh tay",
+    "en": "brachial artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_brachial",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch cánh tay sâu",
+    "en": "deep artery of arm"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.middle_collateral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch bên giữa",
+    "en": "medial collateral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.radial_collateral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch bên quay",
+    "en": "radial collateral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superior_ulnar_collateral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch bên trụ trên",
+    "en": "superior ulnar collateral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.inferior_ulnar_collateral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch bên trụ dưới",
+    "en": "inferior ulnar collateral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.ulnar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch trụ",
+    "en": "ulnar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.ulnar_recurrent",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược trụ",
+    "en": "ulnar recurrent artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.common_interosseous",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gian cốt chung",
+    "en": "common interosseous artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_interosseous",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gian cốt trước",
+    "en": "anterior interosseous artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.posterior_interosseous",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gian cốt sau",
+    "en": "posterior interosseous artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.recurrent_interosseous",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược gian cốt",
+    "en": "recurrent interosseous artery",
+    "vi_alt": [
+     "động mạch gian cốt quặt ngược"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superficial_palmar_arch",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung động mạch gan tay nông",
+    "en": "superficial palmar arch",
+    "vi_alt": [
+     "cung gan tay nông"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.common_palmar_digital",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch gan ngón tay chung",
+    "en": "common palmar digital arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.proper_palmar_digital",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch gan ngón tay riêng",
+    "en": "proper palmar digital arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.radial",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch quay",
+    "en": "radial artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.radial_recurrent",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược quay",
+    "en": "radial recurrent artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.first_dorsal_metacarpal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mu đốt bàn tay thứ nhất",
+    "en": "first dorsal metacarpal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.princeps_pollicis",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chính ngón cái",
+    "en": "princeps pollicis artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.radialis_indicis",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch quay ngón trỏ",
+    "en": "radialis indicis artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_palmar_arch",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung động mạch gan tay sâu",
+    "en": "deep palmar arch",
+    "vi_alt": [
+     "cung gan tay sâu"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.palmar_metacarpal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch gan đốt bàn tay",
+    "en": "palmar metacarpal arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.dorsal_metacarpal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch mu đốt bàn tay",
+    "en": "dorsal metacarpal arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.dorsal_digital_hand",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch mu ngón tay",
+    "en": "dorsal digital arteries of hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.axillary",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch nách",
+    "en": "axillary vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.thoracoacromial",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch cùng vai ngực",
+    "en": "thoracoacromial vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.lateral_thoracic",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch ngực ngoài",
+    "en": "lateral thoracic vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.subscapular",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch dưới vai",
+    "en": "subscapular vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.circumflex_scapular",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch mũ vai",
+    "en": "circumflex scapular vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.thoracodorsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch ngực lưng",
+    "en": "thoracodorsal vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.anterior_circumflex_humeral",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch mũ cánh tay trước",
+    "en": "anterior circumflex humeral vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.posterior_circumflex_humeral",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch mũ cánh tay sau",
+    "en": "posterior circumflex humeral vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.brachial",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch cánh tay",
+    "en": "brachial veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.deep_brachial",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch cánh tay sâu",
+    "en": "deep veins of arm"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.radial",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch quay",
+    "en": "radial veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.ulnar",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch trụ",
+    "en": "ulnar veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.anterior_interosseous",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gian cốt trước",
+    "en": "anterior interosseous veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.posterior_interosseous",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gian cốt sau",
+    "en": "posterior interosseous veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.deep_palmar_arch",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung tĩnh mạch gan tay sâu",
+    "en": "deep venous palmar arch"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.palmar_metacarpal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan đốt bàn tay",
+    "en": "palmar metacarpal veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.superficial_palmar_arch",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung tĩnh mạch gan tay nông",
+    "en": "superficial venous palmar arch"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.palmar_digital",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan ngón tay",
+    "en": "palmar digital veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.dorsal_venous_network_hand",
+   "layer": "vessel",
+   "names": {
+    "vi": "mạng lưới tĩnh mạch mu tay",
+    "en": "dorsal venous network of hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.dorsal_metacarpal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mu đốt bàn tay",
+    "en": "dorsal metacarpal veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.dorsal_digital_hand",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mu ngón tay",
+    "en": "dorsal digital veins of hand"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "vein.intercapitular_hand",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gian chỏm bàn tay",
+    "en": "intercapitular veins of hand"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "vein.cephalic",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch đầu",
+    "en": "cephalic vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.basilic",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch nền",
+    "en": "basilic vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.median_cubital",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch giữa khuỷu",
+    "en": "median cubital vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.median_antebrachial",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch giữa cẳng tay",
+    "en": "median antebrachial vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.subclavian",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch dưới đòn",
+    "en": "subclavian artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.subclavian",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch dưới đòn",
+    "en": "subclavian vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pectoralis_major",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pectoralis_minor",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ ngực bé",
+    "en": "pectoralis minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.subclavius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dưới đòn",
+    "en": "subclavius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.serratus_anterior",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ răng trước",
+    "en": "serratus anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.deltoid",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.teres_minor",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ tròn bé",
+    "en": "teres minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.teres_major",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ tròn lớn",
+    "en": "teres major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.subscapularis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dưới vai",
+    "en": "subscapularis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.latissimus_dorsi",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ lưng rộng",
+    "en": "latissimus dorsi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.biceps_brachii",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.coracobrachialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ quạ cánh tay",
+    "en": "coracobrachialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.brachialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ cánh tay",
+    "en": "brachialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.triceps_brachii",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.brachioradialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ cánh tay quay",
+    "en": "brachioradialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pronator_teres",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.palmaris_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gan tay dài",
+    "en": "palmaris longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_carpi_ulnaris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_superficialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_carpi_radialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp cổ tay quay",
+    "en": "flexor carpi radialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_profundus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp các ngón sâu",
+    "en": "flexor digitorum profundus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_pollicis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón cái dài",
+    "en": "flexor pollicis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pronator_quadratus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ sấp vuông",
+    "en": "pronator quadratus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi cổ tay quay dài",
+    "en": "extensor carpi radialis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi cổ tay quay ngắn",
+    "en": "extensor carpi radialis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_carpi_ulnaris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.supinator",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ ngửa",
+    "en": "supinator"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.anconeus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khuỷu",
+    "en": "anconeus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digitorum",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi các ngón",
+    "en": "extensor digitorum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digiti_minimi",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón út",
+    "en": "extensor digiti minimi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_pollicis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dạng ngón cái dài",
+    "en": "abductor pollicis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_pollicis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón cái ngắn",
+    "en": "extensor pollicis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_pollicis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón cái dài",
+    "en": "extensor pollicis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_indicis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón trỏ",
+    "en": "extensor indicis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_pollicis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "en": "abductor pollicis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_pollicis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.opponens_pollicis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ đối ngón cái",
+    "en": "opponens pollicis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_pollicis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_digiti_minimi_hand",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dạng ngón út",
+    "en": "abductor digiti minimi of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digiti_minimi_brevis_hand",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón út ngắn",
+    "en": "flexor digiti minimi brevis of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.opponens_digiti_minimi",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ đối ngón út",
+    "en": "opponens digiti minimi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.lumbricals_hand",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ giun",
+    "en": "lumbricals of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.palmar_interossei",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ gian cốt gan tay",
+    "en": "palmar interossei"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.dorsal_interossei_hand",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ gian cốt mu tay",
+    "en": "dorsal interossei of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "clavicle.body",
+   "layer": "bone",
+   "external": true,
+   "part": "clavicle",
+   "names": {
+    "vi": "thân xương đòn",
+    "en": "body of the clavicle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "clavicle",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đòn",
+    "en": "clavicle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn I",
+    "en": "first rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus.surgical_neck",
+   "layer": "bone",
+   "external": true,
+   "part": "humerus",
+   "names": {
+    "vi": "cổ phẫu thuật",
+    "en": "surgical neck"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cánh tay",
+    "en": "humerus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus.intertubercular_sulcus",
+   "layer": "bone",
+   "external": true,
+   "part": "humerus",
+   "names": {
+    "vi": "rãnh gian củ",
+    "en": "intertubercular sulcus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus.radial_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "humerus",
+   "names": {
+    "vi": "rãnh thần kinh quay",
+    "en": "radial groove"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus.medial_epicondyle",
+   "layer": "bone",
+   "external": true,
+   "part": "humerus",
+   "names": {
+    "vi": "mỏm trên lồi cầu trong",
+    "en": "medial epicondyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus.lateral_epicondyle",
+   "layer": "bone",
+   "external": true,
+   "part": "humerus",
+   "names": {
+    "vi": "mỏm trên lồi cầu ngoài",
+    "en": "lateral epicondyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.interosseous_membrane_forearm",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "màng gian cốt cẳng tay",
+    "en": "interosseous membrane of the forearm"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "pisiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đậu",
+    "en": "pisiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "space.anatomical_snuffbox",
+   "layer": "space",
+   "external": true,
+   "names": {
+    "vi": "hõm lào giải phẫu",
+    "en": "anatomical snuffbox"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_2.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_2",
+   "names": {
+    "vi": "nền xương bàn tay II",
+    "en": "base of the second metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay II",
+    "en": "second metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_3.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_3",
+   "names": {
+    "vi": "nền xương bàn tay III",
+    "en": "base of the third metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay III",
+    "en": "third metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_4.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metacarpal_4",
+   "names": {
+    "vi": "nền xương bàn tay IV",
+    "en": "base of the fourth metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay IV",
+    "en": "fourth metacarpal"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

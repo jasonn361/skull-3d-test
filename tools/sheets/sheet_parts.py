@@ -54,7 +54,7 @@ ARM = {
              'The median cubital vein, a common site for taking blood, lies superficial to it; the brachial artery and the median nerve lie deep to it.',
              ['wp-bicipital-aponeurosis', 'els-bicipital-aponeurosis', 'tma-cubital-fossa'])],
         joins=[('origin', 'muscle.biceps_brachii', 'attachments')],
-        under=['nerve.median'], under_line='function',
+        under=['artery.brachial', 'nerve.median'], under_line='function',
         tips=[words('Really Need Beer To Be At My Nicest',
                     'các thành phần trong hố khuỷu, từ ngoài vào trong', 'the contents of the cubital fossa from lateral to medial',
                     'Radial Nerve (thần kinh quay), Biceps Tendon (gân cơ nhị đầu cánh tay), Brachial Artery (động mạch cánh tay), Median Nerve (thần kinh giữa)',

@@ -67,13 +67,24 @@ function shadersAsOnIpad( most ) {
   };
 }
 
-export async function openApp( browser, base, query, orient, setup, wait = waitReady ) {
+// An iPad that has never seen the app: nothing of it is in its storage (the app opens in English there: js/page_lang.js,
+// the check `firstlang`).
+export async function newIpad( browser, orient ) {
   const ctx = await browser.newContext( { viewport: ORIENTATIONS[ orient ], hasTouch: true, isMobile: true, deviceScaleFactor: 1, userAgent: IPAD_UA, locale: 'vi-VN' } );
   await ctx.addInitScript( shadersAsOnIpad, IPAD_UNIFORM_VECTORS );
+  return ctx;
+}
+
+// The app on an iPad set to Vietnamese, the language the checks read the screen in (lang=en in a query: that visit in
+// English).
+export async function openApp( browser, base, query, orient, setup, wait = waitReady ) {
+  const ctx = await newIpad( browser, orient );
+  await ctx.addInitScript( () => { try { if ( ! localStorage.getItem( 'skull.settings' ) ) localStorage.setItem( 'skull.settings', '{"lang":"vi"}' ); } catch ( e ) { /* no storage */ } } );
   const page = await ctx.newPage();
   if ( setup ) await setup( page );
   page.problems = [];
-  page.on( 'pageerror', ( e ) => page.problems.push( 'page error: ' + e.message ) );
+  // (the browser drops its own fade between two pages, css @view-transition, when the new one stood there first: no fault)
+  page.on( 'pageerror', ( e ) => { if ( ! /^Transition was (aborted|skipped)/.test( e.message ) ) page.problems.push( 'page error: ' + e.message ); } );
   page.on( 'console', ( m ) => { if ( m.type() === 'error' && ! IGNORED_CONSOLE.some( ( r ) => r.test( m.text() ) ) ) page.problems.push( 'console error: ' + m.text().slice( 0, 300 ) ); } );
   page.on( 'response', ( r ) => { if ( r.url().startsWith( base ) && r.status() >= 400 ) page.problems.push( 'HTTP ' + r.status() + ' ' + r.url().slice( base.length ) ); } );
   page.on( 'requestfailed', ( r ) => { if ( r.url().startsWith( base ) ) page.problems.push( 'request failed: ' + r.url().slice( base.length ) + ' ' + ( r.failure()?.errorText || '' ) ); } );

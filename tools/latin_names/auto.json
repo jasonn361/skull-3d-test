@@ -4,6 +4,16 @@
 "ta": "A02.1.00.028",
 "ta_en": "anterior fontanelle"
 },
+"artery.anterior_circumflex_humeral": {
+"la": "a. circumflexa humeri anterior",
+"ta": "A12.2.09.016",
+"ta_en": "anterior circumflex humeral artery"
+},
+"artery.anterior_interosseous": {
+"la": "a. interossea anterior",
+"ta": "A12.2.09.048",
+"ta_en": "anterior interosseous artery"
+},
 "artery.anterior_lateral_malleolar": {
 "la": "a. malleolaris anterior lateralis",
 "ta": "A12.2.16.045",
@@ -34,15 +44,50 @@
 "ta": "A12.2.16.051",
 "ta_en": "arcuate artery"
 },
+"artery.axillary": {
+"la": "arteria axillaris",
+"ta": "A12.2.09.002",
+"ta_en": "axillary artery"
+},
+"artery.brachial": {
+"la": "arteria brachialis",
+"ta": "A12.2.09.018",
+"ta_en": "brachial artery"
+},
+"artery.circumflex_scapular": {
+"la": "a. circumflexa scapulae",
+"ta": "A12.2.09.015",
+"ta_en": "circumflex scapular artery"
+},
 "artery.common_carotid": {
 "la": "arteria carotis communis",
 "ta": "A12.2.04.006",
 "ta_en": "common carotid artery"
 },
+"artery.common_interosseous": {
+"la": "a. interossea communis",
+"ta": "A12.2.09.047",
+"ta_en": "common interosseous artery"
+},
+"artery.common_palmar_digital": {
+"la": "aa. digitales palmares communes",
+"ta": "A12.2.09.057",
+"ta_en": "common palmar digital arteries"
+},
 "artery.common_plantar_digital": {
 "la": "aa. digitales plantares communes",
 "ta": "A12.2.16.068",
 "ta_en": "common plantar digital arteries"
+},
+"artery.deep_brachial": {
+"la": "a. profunda brachii",
+"ta": "A12.2.09.020",
+"ta_en": "profunda brachii artery"
+},
+"artery.deep_brachial.deltoid_branch": {
+"la": "r. deltoideus",
+"ta": "A12.2.09.022",
+"ta_en": "deltoid branch"
 },
 "artery.deep_external_pudendal": {
 "la": "a. pudenda externa profunda",
@@ -53,6 +98,11 @@
 "la": "arteria profunda femoris",
 "ta": "A12.2.16.020",
 "ta_en": "deep artery of thigh"
+},
+"artery.deep_palmar_arch": {
+"la": "arcus palmaris profundus",
+"ta": "A12.2.09.038",
+"ta_en": "deep palmar arch"
 },
 "artery.deep_plantar": {
 "la": "a. plantaris profunda",
@@ -68,6 +118,11 @@
 "la": "a. descendens genus",
 "ta": "A12.2.16.017",
 "ta_en": "descending genicular artery"
+},
+"artery.dorsal_metacarpal": {
+"la": "aa. metacarpales dorsales",
+"ta": "A12.2.09.034",
+"ta_en": "dorsal metacarpal arteries"
 },
 "artery.dorsal_metatarsal": {
 "la": "aa. metatarsales dorsales",
@@ -93,6 +148,16 @@
 "la": "arteria fibularis",
 "ta": "A12.2.16.071",
 "ta_en": "fibular artery"
+},
+"artery.fibular.calcaneal_branches": {
+"la": "rr. calcanei",
+"ta": "A12.2.16.075",
+"ta_en": "calcaneal branches"
+},
+"artery.fibular.perforating_branch": {
+"la": "r. perforans",
+"ta": "A12.2.16.072",
+"ta_en": "perforating branch"
 },
 "artery.genicular_anastomosis": {
 "la": "rete articulare genus",
@@ -124,6 +189,11 @@
 "ta": "A12.2.16.039",
 "ta_en": "inferior medial genicular artery"
 },
+"artery.inferior_ulnar_collateral": {
+"la": "a. collateralis ulnaris inferior",
+"ta": "A12.2.09.026",
+"ta_en": "inferior ulnar collateral artery"
+},
 "artery.internal_carotid": {
 "la": "arteria carotis interna",
 "ta": "A12.2.06.001",
@@ -144,6 +214,11 @@
 "ta": "A12.2.16.027",
 "ta_en": "lateral circumflex femoral artery"
 },
+"artery.lateral_circumflex_femoral.descending_branch": {
+"la": "r. descendens",
+"ta": "A12.2.16.029",
+"ta_en": "descending branch"
+},
 "artery.lateral_plantar": {
 "la": "arteria plantaris lateralis",
 "ta": "A12.2.16.064",
@@ -153,6 +228,11 @@
 "la": "a. tarsalis lateralis",
 "ta": "A12.2.16.049",
 "ta_en": "lateral tarsal artery"
+},
+"artery.lateral_thoracic": {
+"la": "a. thoracica lateralis",
+"ta": "A12.2.09.011",
+"ta_en": "lateral thoracic artery"
 },
 "artery.lesser_palatine": {
 "la": "aa. palatinae minores",
@@ -174,10 +254,20 @@
 "ta": "A12.2.16.061",
 "ta_en": "medial plantar artery"
 },
+"artery.medial_plantar.superficial_branch": {
+"la": "r. superficialis",
+"ta": "A12.2.16.063",
+"ta_en": "superficial branch"
+},
 "artery.medial_tarsal": {
 "la": "aa. tarsales mediales",
 "ta": "A12.2.16.050",
 "ta_en": "medial tarsal arteries"
+},
+"artery.middle_collateral": {
+"la": "a. collateralis media",
+"ta": "A12.2.09.023",
+"ta_en": "medial collateral artery"
 },
 "artery.middle_genicular": {
 "la": "a. media genus",
@@ -199,6 +289,11 @@
 "ta": "A12.2.06.016",
 "ta_en": "ophthalmic artery"
 },
+"artery.palmar_metacarpal": {
+"la": "aa. metacarpales palmares",
+"ta": "A12.2.09.039",
+"ta_en": "palmar metacarpal arteries"
+},
 "artery.perforating": {
 "la": "aa. perforantes",
 "ta": "A12.2.16.031",
@@ -208,6 +303,11 @@
 "la": "aa. metatarsales plantares",
 "ta": "A12.2.16.066",
 "ta_en": "plantar metatarsal arteries"
+},
+"artery.plantar_metatarsal.perforating_branches": {
+"la": "rr. perforantes",
+"ta": "A12.2.16.067",
+"ta_en": "perforating branches"
 },
 "artery.popliteal": {
 "la": "arteria poplitea",
@@ -219,6 +319,11 @@
 "ta": "A12.2.09.017",
 "ta_en": "posterior circumflex humeral artery"
 },
+"artery.posterior_interosseous": {
+"la": "a. interossea posterior",
+"ta": "A12.2.09.050",
+"ta_en": "posterior interosseous artery"
+},
 "artery.posterior_superior_alveolar": {
 "la": "a. alveolaris superior posterior",
 "ta": "A12.2.05.075",
@@ -229,15 +334,75 @@
 "ta": "A12.2.16.055",
 "ta_en": "posterior tibial artery"
 },
+"artery.posterior_tibial.calcaneal_branches": {
+"la": "rr. calcanei",
+"ta": "A12.2.16.059",
+"ta_en": "calcaneal branches"
+},
+"artery.posterior_tibial.circumflex_fibular_branch": {
+"la": "r. circumflexus fibularis",
+"ta": "A12.2.16.056",
+"ta_en": "circumflex fibular branch"
+},
 "artery.posterior_tibial_recurrent": {
 "la": "a. recurrens tibialis posterior",
 "ta": "A12.2.16.044",
 "ta_en": "posterior tibial recurrent artery"
 },
+"artery.princeps_pollicis": {
+"la": "a. princeps pollicis",
+"ta": "A12.2.09.036",
+"ta_en": "princeps pollicis artery"
+},
 "artery.profunda_brachii": {
 "la": "a. profunda brachii",
 "ta": "A12.2.09.020",
 "ta_en": "profunda brachii artery"
+},
+"artery.proper_palmar_digital": {
+"la": "aa. digitales palmares propriae",
+"ta": "A12.2.09.058",
+"ta_en": "proper palmar digital arteries"
+},
+"artery.radial": {
+"la": "arteria radialis",
+"ta": "A12.2.09.027",
+"ta_en": "radial artery"
+},
+"artery.radial.dorsal_carpal_branch": {
+"la": "r. carpalis dorsalis",
+"ta": "A12.2.09.032",
+"ta_en": "dorsal carpal branch"
+},
+"artery.radial.palmar_carpal_branch": {
+"la": "r. carpalis palmaris",
+"ta": "A12.2.09.030",
+"ta_en": "palmar carpal branch"
+},
+"artery.radial.superficial_palmar_branch": {
+"la": "r. palmaris superficialis",
+"ta": "A12.2.09.031",
+"ta_en": "superficial palmar branch"
+},
+"artery.radial_collateral": {
+"la": "a. collateralis radialis",
+"ta": "A12.2.09.024",
+"ta_en": "radial collateral artery"
+},
+"artery.radial_recurrent": {
+"la": "a. recurrens radialis",
+"ta": "A12.2.09.028",
+"ta_en": "radial recurrent artery"
+},
+"artery.radialis_indicis": {
+"la": "a. radialis indicis",
+"ta": "A12.2.09.037",
+"ta_en": "radialis indicis artery"
+},
+"artery.recurrent_interosseous": {
+"la": "a. interossea recurrens",
+"ta": "A12.2.09.052",
+"ta_en": "recurrent interosseous artery"
 },
 "artery.sphenopalatine": {
 "la": "a. sphenopalatina",
@@ -248,6 +413,11 @@
 "la": "arteria subclavia",
 "ta": "A12.2.08.001",
 "ta_en": "subclavian artery"
+},
+"artery.subscapular": {
+"la": "a. subscapularis",
+"ta": "A12.2.09.013",
+"ta_en": "subscapular artery"
 },
 "artery.superficial_circumflex_iliac": {
 "la": "a. circumflexa ilium superficialis",
@@ -264,6 +434,11 @@
 "ta": "A12.2.16.013",
 "ta_en": "superficial external pudendal artery"
 },
+"artery.superficial_palmar_arch": {
+"la": "arcus palmaris superficialis",
+"ta": "A12.2.09.056",
+"ta_en": "superficial palmar arch"
+},
 "artery.superior_gluteal": {
 "la": "a. glutea superior",
 "ta": "A12.2.15.013",
@@ -279,10 +454,60 @@
 "ta": "A12.2.16.035",
 "ta_en": "superior medial genicular artery"
 },
+"artery.superior_thoracic": {
+"la": "a. thoracica superior",
+"ta": "A12.2.09.004",
+"ta_en": "superior thoracic artery"
+},
+"artery.superior_ulnar_collateral": {
+"la": "a. collateralis ulnaris superior",
+"ta": "A12.2.09.025",
+"ta_en": "superior ulnar collateral artery"
+},
 "artery.sural": {
 "la": "aa. surales",
 "ta": "A12.2.16.037",
 "ta_en": "sural arteries"
+},
+"artery.thoracodorsal": {
+"la": "a. thoracodorsalis",
+"ta": "A12.2.09.014",
+"ta_en": "thoracodorsal artery"
+},
+"artery.ulnar": {
+"la": "arteria ulnaris",
+"ta": "A12.2.09.041",
+"ta_en": "ulnar artery"
+},
+"artery.ulnar.deep_palmar_branch": {
+"la": "r. palmaris profundus",
+"ta": "A12.2.09.055",
+"ta_en": "deep palmar branch"
+},
+"artery.ulnar.dorsal_carpal_branch": {
+"la": "r. carpalis dorsalis",
+"ta": "A12.2.09.053",
+"ta_en": "dorsal carpal branch"
+},
+"artery.ulnar.palmar_carpal_branch": {
+"la": "r. carpalis palmaris",
+"ta": "A12.2.09.054",
+"ta_en": "palmar carpal branch"
+},
+"artery.ulnar_recurrent": {
+"la": "a. recurrens ulnaris",
+"ta": "A12.2.09.042",
+"ta_en": "ulnar recurrent artery"
+},
+"artery.ulnar_recurrent.anterior_branch": {
+"la": "r. anterior",
+"ta": "A12.2.09.043",
+"ta_en": "anterior branch"
+},
+"artery.ulnar_recurrent.posterior_branch": {
+"la": "r. posterior",
+"ta": "A12.2.09.044",
+"ta_en": "posterior branch"
 },
 "artery.vertebral": {
 "la": "arteria vertebralis",
@@ -2004,6 +2229,11 @@
 "ta": "A03.6.08.003",
 "ta_en": "anterior meniscofemoral ligament"
 },
+"lig.anterior_sacrococcygeal": {
+"la": "lig. sacrococcygeum anterius",
+"ta": "A03.2.08.004",
+"ta_en": "anterior sacrococcygeal ligament"
+},
 "lig.anterior_sacroiliac": {
 "la": "lig. sacroiliacum anterius",
 "ta": "A03.6.03.002",
@@ -2043,6 +2273,11 @@
 "la": "lig. calcaneofibulare",
 "ta": "A03.6.10.011",
 "ta_en": "calcaneofibular ligament"
+},
+"lig.ceratocricoid": {
+"la": "lig. ceratocricoideum",
+"ta": "A06.2.03.008",
+"ta_en": "ceratocricoid ligament"
 },
 "lig.collateral_interphalangeal_hand": {
 "la": "ligg. collateralia",
@@ -2103,6 +2338,11 @@
 "la": "lig. cricotracheale",
 "ta": "A06.2.03.010",
 "ta_en": "cricotracheal ligament"
+},
+"lig.deep_posterior_sacrococcygeal": {
+"la": "lig. sacrococcygeum posterius profundum",
+"ta": "A03.2.08.003",
+"ta_en": "deep posterior sacrococcygeal ligament"
 },
 "lig.deep_transverse_metacarpal": {
 "la": "lig. metacarpale transversum profundum",
@@ -2304,6 +2544,11 @@
 "ta": "A03.3.04.004",
 "ta_en": "intra-articular ligament of head of rib"
 },
+"lig.intra_articular_sternocostal": {
+"la": "lig. sternocostale intraarticulare",
+"ta": "A03.3.05.002",
+"ta_en": "intra-articular sternocostal ligament"
+},
 "lig.ip_collateral_foot": {
 "la": "ligg. collateralia",
 "ta": "A03.6.10.902",
@@ -2319,6 +2564,11 @@
 "ta": "A03.6.07.006",
 "ta_en": "ischiofemoral ligament"
 },
+"lig.lateral_atlanto_occipital": {
+"la": "lig. atlantooccipitale laterale",
+"ta": "A03.1.08.005",
+"ta_en": "lateral atlanto-occipital ligament"
+},
 "lig.lateral_costotransverse": {
 "la": "lig. costotransversarium laterale",
 "ta": "A03.3.04.008",
@@ -2333,6 +2583,11 @@
 "la": "retinaculum patellae laterale",
 "ta": "A03.6.08.017",
 "ta_en": "lateral patellar retinaculum"
+},
+"lig.lateral_sacrococcygeal": {
+"la": "lig. sacrococcygeum laterale",
+"ta": "A03.2.08.005",
+"ta_en": "lateral sacrococcygeal ligament"
 },
 "lig.lateral_talocalcaneal": {
 "la": "lig. talocalcaneum laterale",
@@ -2628,6 +2883,11 @@
 "la": "lig. stylomandibulare",
 "ta": "A03.1.07.008",
 "ta_en": "stylomandibular ligament"
+},
+"lig.superficial_posterior_sacrococcygeal": {
+"la": "lig. sacrococcygeum posterius superficiale",
+"ta": "A03.2.08.002",
+"ta_en": "superficial posterior sacrococcygeal ligament"
 },
 "lig.superior_costotransverse": {
 "la": "lig. costotransversarium superius",
@@ -3334,6 +3594,16 @@
 "ta": "A04.7.02.060",
 "ta_en": "adductor hallucis"
 },
+"muscle.adductor_hallucis.oblique_head": {
+"la": "caput obliquum",
+"ta": "A04.7.02.061",
+"ta_en": "oblique head"
+},
+"muscle.adductor_hallucis.transverse_head": {
+"la": "caput transversum",
+"ta": "A04.7.02.062",
+"ta_en": "transverse head"
+},
 "muscle.adductor_longus": {
 "la": "m. adductor longus",
 "ta": "A04.7.02.026",
@@ -3349,6 +3619,16 @@
 "ta": "A04.6.02.059",
 "ta_en": "adductor pollicis"
 },
+"muscle.adductor_pollicis.oblique_head": {
+"la": "caput obliquum",
+"ta": "A04.6.02.060",
+"ta_en": "oblique head"
+},
+"muscle.adductor_pollicis.transverse_head": {
+"la": "caput transversum",
+"ta": "A04.6.02.061",
+"ta_en": "transverse head"
+},
 "muscle.anconeus": {
 "la": "m. anconeus",
 "ta": "A04.6.02.023",
@@ -3363,6 +3643,16 @@
 "la": "m. biceps brachii",
 "ta": "A04.6.02.013",
 "ta_en": "biceps brachii"
+},
+"muscle.biceps_brachii.long_head": {
+"la": "caput longum",
+"ta": "A04.6.02.014",
+"ta_en": "long head"
+},
+"muscle.biceps_brachii.short_head": {
+"la": "caput breve",
+"ta": "A04.6.02.015",
+"ta_en": "short head"
 },
 "muscle.biceps_femoris": {
 "la": "m. biceps femoris",
@@ -3429,6 +3719,16 @@
 "ta": "A06.2.08.001",
 "ta_en": "cricothyroid"
 },
+"muscle.cricothyroid.oblique_part": {
+"la": "pars obliqua",
+"ta": "A06.2.08.003",
+"ta_en": "oblique part"
+},
+"muscle.cricothyroid.straight_part": {
+"la": "pars recta",
+"ta": "A06.2.08.002",
+"ta_en": "straight part"
+},
 "muscle.deep_transverse_perineal": {
 "la": "m. transversus perinei profundus",
 "ta": "A09.5.03.004M",
@@ -3438,6 +3738,21 @@
 "la": "m. deltoideus",
 "ta": "A04.6.02.002",
 "ta_en": "deltoid"
+},
+"muscle.deltoid.acromial_part": {
+"la": "pars acromialis",
+"ta": "A04.6.02.004",
+"ta_en": "acromial part"
+},
+"muscle.deltoid.clavicular_part": {
+"la": "pars clavicularis",
+"ta": "A04.6.02.003",
+"ta_en": "clavicular part"
+},
+"muscle.deltoid.spinal_part": {
+"la": "pars spinalis",
+"ta": "A04.6.02.005",
+"ta_en": "spinal part"
 },
 "muscle.depressor_anguli_oris": {
 "la": "m. depressor anguli oris",
@@ -3459,10 +3774,80 @@
 "ta": "A04.4.02.001",
 "ta_en": "diaphragm"
 },
+"muscle.diaphragm.aortic_hiatus": {
+"la": "hiatus aorticus",
+"ta": "A04.4.02.010",
+"ta_en": "aortic hiatus"
+},
+"muscle.diaphragm.caval_opening": {
+"la": "foramen venae cavae",
+"ta": "A04.4.02.014",
+"ta_en": "caval opening"
+},
+"muscle.diaphragm.central_tendon": {
+"la": "centrum tendineum",
+"ta": "A04.4.02.013",
+"ta_en": "central tendon"
+},
+"muscle.diaphragm.costal_part": {
+"la": "pars costalis diaphragmatis",
+"ta": "A04.4.02.008",
+"ta_en": "costal part"
+},
+"muscle.diaphragm.lateral_arcuate_ligament": {
+"la": "lig. arcuatum laterale",
+"ta": "A04.4.02.007",
+"ta_en": "lateral arcuate ligament"
+},
+"muscle.diaphragm.left_crus": {
+"la": "crus sinistrum",
+"ta": "A04.4.02.004",
+"ta_en": "left crus"
+},
+"muscle.diaphragm.lumbar_part": {
+"la": "pars lumbalis diaphragmatis",
+"ta": "A04.4.02.002",
+"ta_en": "lumbar part"
+},
+"muscle.diaphragm.medial_arcuate_ligament": {
+"la": "lig. arcuatum mediale",
+"ta": "A04.4.02.006",
+"ta_en": "medial arcuate ligament"
+},
+"muscle.diaphragm.median_arcuate_ligament": {
+"la": "lig. arcuatum medianum",
+"ta": "A04.4.02.005",
+"ta_en": "median arcuate ligament"
+},
+"muscle.diaphragm.oesophageal_hiatus": {
+"la": "hiatus oesophageus",
+"ta": "A04.4.02.011",
+"ta_en": "oesophageal hiatus"
+},
+"muscle.diaphragm.right_crus": {
+"la": "crus dextrum",
+"ta": "A04.4.02.003",
+"ta_en": "right crus"
+},
+"muscle.diaphragm.sternal_part": {
+"la": "pars sternalis diaphragmatis",
+"ta": "A04.4.02.009",
+"ta_en": "sternal part"
+},
 "muscle.digastric": {
 "la": "m. digastricus",
 "ta": "A04.2.03.002",
 "ta_en": "digastric"
+},
+"muscle.digastric.anterior_belly": {
+"la": "venter anterior",
+"ta": "A04.2.03.003",
+"ta_en": "anterior belly"
+},
+"muscle.digastric.posterior_belly": {
+"la": "venter posterior",
+"ta": "A04.2.03.004",
+"ta_en": "posterior belly"
 },
 "muscle.dorsal_interossei": {
 "la": "mm. interossei dorsales",
@@ -3488,6 +3873,16 @@
 "la": "m. extensor carpi ulnaris",
 "ta": "A04.6.02.045",
 "ta_en": "extensor carpi ulnaris"
+},
+"muscle.extensor_carpi_ulnaris.humeral_head": {
+"la": "caput humerale",
+"ta": "A04.6.02.026",
+"ta_en": "humeral head"
+},
+"muscle.extensor_carpi_ulnaris.ulnar_head": {
+"la": "caput ulnare",
+"ta": "A04.6.02.027",
+"ta_en": "ulnar head"
 },
 "muscle.extensor_digiti_minimi": {
 "la": "m. extensor digiti minimi",
@@ -3574,6 +3969,16 @@
 "ta": "A04.6.02.030",
 "ta_en": "flexor carpi ulnaris"
 },
+"muscle.flexor_carpi_ulnaris.humeral_head": {
+"la": "caput humerale",
+"ta": "A04.6.02.026",
+"ta_en": "humeral head"
+},
+"muscle.flexor_carpi_ulnaris.ulnar_head": {
+"la": "caput ulnare",
+"ta": "A04.6.02.027",
+"ta_en": "ulnar head"
+},
 "muscle.flexor_digiti_minimi_brevis": {
 "la": "m. brevis flexor digiti minimi",
 "ta": "A04.6.02.063",
@@ -3599,10 +4004,30 @@
 "ta": "A04.6.02.033",
 "ta_en": "flexor digitorum superficialis"
 },
+"muscle.flexor_digitorum_superficialis.humero_ulnar_head": {
+"la": "caput humeroulnare",
+"ta": "A04.6.02.034",
+"ta_en": "humero-ulnar head"
+},
+"muscle.flexor_digitorum_superficialis.radial_head": {
+"la": "caput radiale",
+"ta": "A04.6.02.035",
+"ta_en": "radial head"
+},
 "muscle.flexor_hallucis_brevis": {
 "la": "m. brevis flexor hallucis",
 "ta": "A04.7.02.057",
 "ta_en": "flexor hallucis brevis"
+},
+"muscle.flexor_hallucis_brevis.lateral_head": {
+"la": "caput laterale",
+"ta": "A04.7.02.045",
+"ta_en": "lateral head"
+},
+"muscle.flexor_hallucis_brevis.medial_head": {
+"la": "caput mediale",
+"ta": "A04.7.02.046",
+"ta_en": "medial head"
 },
 "muscle.flexor_hallucis_longus": {
 "la": "m. flexor hallucis longus",
@@ -3613,6 +4038,11 @@
 "la": "m. brevis flexor pollicis",
 "ta": "A04.6.02.055",
 "ta_en": "flexor pollicis brevis"
+},
+"muscle.flexor_pollicis_brevis.superficial_head": {
+"la": "caput superficiale",
+"ta": "A04.6.02.056",
+"ta_en": "superficial head"
 },
 "muscle.flexor_pollicis_longus": {
 "la": "m. flexor pollicis longus",
@@ -3628,6 +4058,16 @@
 "la": "m. gastrocnemius",
 "ta": "A04.7.02.044",
 "ta_en": "gastrocnemius"
+},
+"muscle.gastrocnemius.lateral_head": {
+"la": "caput laterale",
+"ta": "A04.7.02.045",
+"ta_en": "lateral head"
+},
+"muscle.gastrocnemius.medial_head": {
+"la": "caput mediale",
+"ta": "A04.7.02.046",
+"ta_en": "medial head"
 },
 "muscle.genioglossus": {
 "la": "m. genioglossus",
@@ -3673,6 +4113,16 @@
 "la": "m. iliocostalis",
 "ta": "A04.3.02.005",
 "ta_en": "iliocostalis"
+},
+"muscle.iliocostalis.muscle.iliocostalis.cervicis": {
+"la": "m. iliocostalis cervicis",
+"ta": "A04.3.02.009",
+"ta_en": "iliocostalis cervicis"
+},
+"muscle.iliocostalis.muscle.iliocostalis.lumborum": {
+"la": "m. iliocostalis lumborum",
+"ta": "A04.3.02.006",
+"ta_en": "iliocostalis lumborum"
 },
 "muscle.iliopsoas": {
 "la": "m. iliopsoas",
@@ -3729,6 +4179,16 @@
 "ta": "A04.3.02.301",
 "ta_en": "interspinales"
 },
+"muscle.interspinales.muscle.interspinales.lumborum": {
+"la": "pars lumbalis",
+"ta": "A04.3.02.007",
+"ta_en": "lumbar part"
+},
+"muscle.interspinales.muscle.interspinales.thoracis": {
+"la": "pars thoracica",
+"ta": "A04.3.02.008",
+"ta_en": "thoracic part"
+},
 "muscle.intertransversarii": {
 "la": "musculi intertransversarii",
 "ta": "A04.3.02.401",
@@ -3749,6 +4209,16 @@
 "ta": "A04.1.04.006",
 "ta_en": "lateral pterygoid"
 },
+"muscle.lateral_pterygoid.inferior_head": {
+"la": "caput inferius",
+"ta": "A04.1.04.008",
+"ta_en": "lower head"
+},
+"muscle.lateral_pterygoid.superior_head": {
+"la": "caput superius",
+"ta": "A04.1.04.007",
+"ta_en": "upper head"
+},
 "muscle.lateral_rectus": {
 "la": "m. rectus lateralis",
 "ta": "A15.2.07.013",
@@ -3768,6 +4238,26 @@
 "la": "m. levator ani",
 "ta": "A04.5.04.002",
 "ta_en": "levator ani"
+},
+"muscle.levator_ani.muscle.levator_ani.iliococcygeus": {
+"la": "m. iliococcygeus",
+"ta": "A04.5.04.008",
+"ta_en": "iliococcygeus"
+},
+"muscle.levator_ani.muscle.levator_ani.puboanalis": {
+"la": "m. puborectalis",
+"ta": "A04.5.04.007",
+"ta_en": "puborectalis"
+},
+"muscle.levator_ani.muscle.levator_ani.pubococcygeus": {
+"la": "m. pubococcygeus",
+"ta": "A04.5.04.003",
+"ta_en": "pubococcygeus"
+},
+"muscle.levator_ani.muscle.levator_ani.tendinous_arch": {
+"la": "arcus tendineus musculi levatoris ani",
+"ta": "A04.5.04.009",
+"ta_en": "tendinous arch of levator ani"
 },
 "muscle.levator_labii_superioris": {
 "la": "m. levator labii superioris",
@@ -3794,6 +4284,16 @@
 "ta": "A04.4.01.009",
 "ta_en": "levatores costarum"
 },
+"muscle.levatores_costarum.muscle.levatores_costarum.breves": {
+"la": "mm. levatores costarum breves",
+"ta": "A04.4.01.011",
+"ta_en": "levatores costarum breves"
+},
+"muscle.levatores_costarum.muscle.levatores_costarum.longi": {
+"la": "mm. levatores costarum longi",
+"ta": "A04.4.01.010",
+"ta_en": "levatores costarum longi"
+},
 "muscle.linea_alba": {
 "la": "linea alba",
 "ta": "A04.5.01.022",
@@ -3803,6 +4303,21 @@
 "la": "m. longissimus",
 "ta": "A04.3.02.010",
 "ta_en": "longissimus"
+},
+"muscle.longissimus.muscle.longissimus.capitis": {
+"la": "m. longissimus capitis",
+"ta": "A04.3.02.014",
+"ta_en": "longissimus capitis"
+},
+"muscle.longissimus.muscle.longissimus.cervicis": {
+"la": "m. longissimus cervicis",
+"ta": "A04.3.02.013",
+"ta_en": "longissimus cervicis"
+},
+"muscle.longissimus.muscle.longissimus.thoracis": {
+"la": "m. longissimus thoracis",
+"ta": "A04.3.02.011",
+"ta_en": "longissimus thoracis"
 },
 "muscle.longus_capitis": {
 "la": "m. longus capitis",
@@ -3824,6 +4339,16 @@
 "ta": "A04.1.04.002",
 "ta_en": "masseter"
 },
+"muscle.masseter.deep_part": {
+"la": "pars profunda",
+"ta": "A04.1.04.004",
+"ta_en": "deep part"
+},
+"muscle.masseter.superficial_part": {
+"la": "pars superficialis",
+"ta": "A04.1.04.003",
+"ta_en": "superficial part"
+},
 "muscle.medial_pterygoid": {
 "la": "m. pterygoideus medialis",
 "ta": "A04.1.04.009",
@@ -3843,6 +4368,16 @@
 "la": "mm. multifidi",
 "ta": "A04.3.02.202",
 "ta_en": "multifidus"
+},
+"muscle.multifidus.muscle.multifidus.lumborum": {
+"la": "pars lumbalis",
+"ta": "A04.3.02.007",
+"ta_en": "lumbar part"
+},
+"muscle.multifidus.muscle.multifidus.thoracis": {
+"la": "pars thoracica",
+"ta": "A04.3.02.008",
+"ta_en": "thoracic part"
 },
 "muscle.mylohyoid": {
 "la": "m. mylohyoideus",
@@ -3904,6 +4439,16 @@
 "ta": "A04.1.03.013",
 "ta_en": "orbicularis oculi"
 },
+"muscle.orbicularis_oculi.orbital_part": {
+"la": "pars orbitalis",
+"ta": "A04.1.03.017",
+"ta_en": "orbital part"
+},
+"muscle.orbicularis_oculi.palpebral_part": {
+"la": "pars palpebralis",
+"ta": "A04.1.03.014",
+"ta_en": "palpebral part"
+},
 "muscle.orbicularis_oris": {
 "la": "m. orbicularis oris",
 "ta": "A04.1.03.023",
@@ -3943,6 +4488,21 @@
 "la": "m. pectoralis major",
 "ta": "A04.4.01.002",
 "ta_en": "pectoralis major"
+},
+"muscle.pectoralis_major.abdominal_part": {
+"la": "pars abdominalis",
+"ta": "A04.4.01.005",
+"ta_en": "abdominal part"
+},
+"muscle.pectoralis_major.clavicular_head": {
+"la": "pars clavicularis",
+"ta": "A04.4.01.003",
+"ta_en": "clavicular head"
+},
+"muscle.pectoralis_major.sternocostal_head": {
+"la": "pars sternocostalis",
+"ta": "A04.4.01.004",
+"ta_en": "sternocostal head"
 },
 "muscle.pectoralis_minor": {
 "la": "m. pectoralis minor",
@@ -3998,6 +4558,16 @@
 "la": "m. pronator teres",
 "ta": "A04.6.02.025",
 "ta_en": "pronator teres"
+},
+"muscle.pronator_teres.humeral_head": {
+"la": "caput humerale",
+"ta": "A04.6.02.026",
+"ta_en": "humeral head"
+},
+"muscle.pronator_teres.ulnar_head": {
+"la": "caput ulnare",
+"ta": "A04.6.02.027",
+"ta_en": "ulnar head"
 },
 "muscle.psoas_major": {
 "la": "m. psoas major",
@@ -4124,6 +4694,21 @@
 "ta": "A04.3.02.206",
 "ta_en": "semispinalis"
 },
+"muscle.semispinalis.muscle.semispinalis.capitis": {
+"la": "m. semispinalis capitis",
+"ta": "A04.3.02.209",
+"ta_en": "semispinalis capitis"
+},
+"muscle.semispinalis.muscle.semispinalis.cervicis": {
+"la": "m. semispinalis cervicis",
+"ta": "A04.3.02.208",
+"ta_en": "semispinalis cervicis"
+},
+"muscle.semispinalis.muscle.semispinalis.thoracis": {
+"la": "m. semispinalis thoracis",
+"ta": "A04.3.02.207",
+"ta_en": "semispinalis thoracis"
+},
 "muscle.semitendinosus": {
 "la": "m. semitendinosus",
 "ta": "A04.7.02.035",
@@ -4158,6 +4743,21 @@
 "la": "m. spinalis",
 "ta": "A04.3.02.015",
 "ta_en": "spinalis"
+},
+"muscle.spinalis.muscle.spinalis.capitis": {
+"la": "m. spinalis capitis",
+"ta": "A04.3.02.018",
+"ta_en": "spinalis capitis"
+},
+"muscle.spinalis.muscle.spinalis.cervicis": {
+"la": "m. spinalis cervicis",
+"ta": "A04.3.02.017",
+"ta_en": "spinalis cervicis"
+},
+"muscle.spinalis.muscle.spinalis.thoracis": {
+"la": "m. spinalis thoracis",
+"ta": "A04.3.02.016",
+"ta_en": "spinalis thoracis"
 },
 "muscle.splenius_capitis": {
 "la": "m. splenius capitis",
@@ -4279,6 +4879,11 @@
 "ta": "A06.2.08.008",
 "ta_en": "thyro-arytenoid"
 },
+"muscle.thyro_arytenoid.thyro_epiglottic_part": {
+"la": "pars thyroepiglottica",
+"ta": "A06.2.08.009",
+"ta_en": "thyro-epiglottic part"
+},
 "muscle.thyrohyoid": {
 "la": "m. thyrohyoideus",
 "ta": "A04.2.04.007",
@@ -4314,10 +4919,40 @@
 "ta": "A04.3.01.001",
 "ta_en": "trapezius"
 },
+"muscle.trapezius.muscle.trapezius.ascending_part": {
+"la": "pars ascendens",
+"ta": "A04.3.01.004",
+"ta_en": "ascending part"
+},
+"muscle.trapezius.muscle.trapezius.descending_part": {
+"la": "pars descendens",
+"ta": "A04.3.01.002",
+"ta_en": "descending part"
+},
+"muscle.trapezius.muscle.trapezius.transverse_part": {
+"la": "pars transversa",
+"ta": "A04.3.01.003",
+"ta_en": "transverse part"
+},
 "muscle.triceps_brachii": {
 "la": "m. triceps brachii",
 "ta": "A04.6.02.019",
 "ta_en": "triceps brachii"
+},
+"muscle.triceps_brachii.lateral_head": {
+"la": "caput laterale",
+"ta": "A04.6.02.021",
+"ta_en": "lateral head"
+},
+"muscle.triceps_brachii.long_head": {
+"la": "caput longum",
+"ta": "A04.6.02.014",
+"ta_en": "long head"
+},
+"muscle.triceps_brachii.medial_head": {
+"la": "caput mediale",
+"ta": "A04.6.02.022",
+"ta_en": "medial head"
 },
 "muscle.vastus_intermedius": {
 "la": "m. vastus intermedius",
@@ -4384,6 +5019,16 @@
 "ta": "A14.2.03.059",
 "ta_en": "axillary nerve"
 },
+"nerve.axillary.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.03.060",
+"ta_en": "muscular branches"
+},
+"nerve.axillary.superior_lateral_cutaneous_arm": {
+"la": "n. cutaneus lateralis superior brachii",
+"ta": "A14.2.03.061",
+"ta_en": "superior lateral cutaneous nerve of arm"
+},
 "nerve.cauda_equina": {
 "la": "cauda equina",
 "ta": "A14.2.00.036",
@@ -4394,10 +5039,20 @@
 "ta": "A14.2.07.047",
 "ta_en": "common fibular nerve"
 },
+"nerve.common_fibular.sural_communicating_branch": {
+"la": "r. communicans fibularis",
+"ta": "A14.2.07.049",
+"ta_en": "sural communicating branch"
+},
 "nerve.deep_fibular": {
 "la": "n. fibularis profundus",
 "ta": "A14.2.07.055",
 "ta_en": "deep fibular nerve"
+},
+"nerve.deep_fibular.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.07.056",
+"ta_en": "muscular branches"
 },
 "nerve.deep_temporal": {
 "la": "nn. temporales profundi",
@@ -4414,15 +5069,60 @@
 "ta": "A14.2.01.099",
 "ta_en": "facial nerve [VII]"
 },
+"nerve.facial.buccal_branches": {
+"la": "rr. buccales",
+"ta": "A14.2.01.111",
+"ta_en": "buccal branches"
+},
+"nerve.facial.cervical_branch": {
+"la": "r. colli",
+"ta": "A14.2.01.114",
+"ta_en": "cervical branch"
+},
+"nerve.facial.chorda_tympani": {
+"la": "chorda tympani",
+"ta": "A14.2.01.118",
+"ta_en": "chorda tympani"
+},
+"nerve.facial.marginal_mandibular_branch": {
+"la": "r. marginalis mandibularis",
+"ta": "A14.2.01.113",
+"ta_en": "marginal mandibular branch"
+},
+"nerve.facial.temporal_branches": {
+"la": "rr. temporales",
+"ta": "A14.2.01.109",
+"ta_en": "temporal branches"
+},
+"nerve.facial.zygomatic_branches": {
+"la": "rr. zygomatici",
+"ta": "A14.2.01.110",
+"ta_en": "zygomatic branches"
+},
 "nerve.femoral": {
 "la": "n. femoralis",
 "ta": "A14.2.07.020",
 "ta_en": "femoral nerve"
 },
+"nerve.femoral.anterior_cutaneous_branches": {
+"la": "rr. cutanei anteriores",
+"ta": "A14.2.07.022",
+"ta_en": "anterior cutaneous branches"
+},
 "nerve.genitofemoral": {
 "la": "n. genitofemoralis",
 "ta": "A14.2.07.008",
 "ta_en": "genitofemoral nerve"
+},
+"nerve.genitofemoral.femoral_branch": {
+"la": "r. femoralis",
+"ta": "A14.2.07.010",
+"ta_en": "femoral branch"
+},
+"nerve.genitofemoral.genital_branch": {
+"la": "r. genitalis",
+"ta": "A14.2.07.009",
+"ta_en": "genital branch"
 },
 "nerve.glossopharyngeal": {
 "la": "nervus glossopharyngeus [IX]",
@@ -4474,6 +5174,16 @@
 "ta": "A14.2.07.069",
 "ta_en": "lateral plantar nerve"
 },
+"nerve.lateral_plantar.common_plantar_digital": {
+"la": "nn. digitales plantares communes",
+"ta": "A14.2.07.071",
+"ta_en": "common plantar digital nerves"
+},
+"nerve.lateral_plantar.proper_plantar_digital": {
+"la": "nn. digitales plantares proprii",
+"ta": "A14.2.07.072",
+"ta_en": "proper plantar digital nerves"
+},
 "nerve.lateral_sural_cutaneous": {
 "la": "n. cutaneus lateralis surae",
 "ta": "A14.2.07.048",
@@ -4504,6 +5214,31 @@
 "ta": "A14.2.01.064",
 "ta_en": "mandibular nerve"
 },
+"nerve.mandibular.buccal_nerve": {
+"la": "n. buccalis",
+"ta": "A14.2.01.073",
+"ta_en": "buccal nerve"
+},
+"nerve.mandibular.inferior_alveolar_nerve": {
+"la": "n. alveolaris inferior",
+"ta": "A14.2.01.089",
+"ta_en": "inferior alveolar nerve"
+},
+"nerve.mandibular.lingual_nerve": {
+"la": "n. lingualis",
+"ta": "A14.2.01.081",
+"ta_en": "lingual nerve"
+},
+"nerve.mandibular.mental_nerve": {
+"la": "n. mentalis",
+"ta": "A14.2.01.094",
+"ta_en": "mental nerve"
+},
+"nerve.mandibular.nerve_to_mylohyoid": {
+"la": "n. mylohyoideus",
+"ta": "A14.2.01.090",
+"ta_en": "nerve to mylohyoid"
+},
 "nerve.masseteric": {
 "la": "n. massetericus",
 "ta": "A14.2.01.070",
@@ -4523,6 +5258,16 @@
 "la": "n. cutaneus medialis antebrachii",
 "ta": "A14.2.03.028",
 "ta_en": "medial cutaneous nerve of forearm"
+},
+"nerve.medial_cutaneous_forearm.anterior_branch": {
+"la": "r. anterior",
+"ta": "A14.2.03.029",
+"ta_en": "anterior branch"
+},
+"nerve.medial_cutaneous_forearm.posterior_branch": {
+"la": "r. posterior",
+"ta": "A14.2.03.030",
+"ta_en": "posterior branch"
 },
 "nerve.medial_pectoral": {
 "la": "n. pectoralis medialis",
@@ -4544,6 +5289,46 @@
 "ta": "A14.2.03.031",
 "ta_en": "median nerve"
 },
+"nerve.median.anterior_interosseous": {
+"la": "n. interosseus antebrachii anterior",
+"ta": "A14.2.03.034",
+"ta_en": "anterior interosseous nerve"
+},
+"nerve.median.common_palmar_digital": {
+"la": "nn. digitales palmares communes",
+"ta": "A14.2.03.038",
+"ta_en": "common palmar digital nerves"
+},
+"nerve.median.communicating_branch_ulnar": {
+"la": "r. communicans ulnaris",
+"ta": "A14.2.03.037",
+"ta_en": "communicating branch with ulnar nerve"
+},
+"nerve.median.lateral_root": {
+"la": "radix lateralis nervi mediani",
+"ta": "A14.2.03.033",
+"ta_en": "lateral root of median nerve"
+},
+"nerve.median.medial_root": {
+"la": "radix medialis nervi mediani",
+"ta": "A14.2.03.032",
+"ta_en": "medial root of median nerve"
+},
+"nerve.median.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.03.035",
+"ta_en": "muscular branches"
+},
+"nerve.median.palmar_branch": {
+"la": "r. palmaris",
+"ta": "A14.2.03.036",
+"ta_en": "palmar branch"
+},
+"nerve.median.proper_palmar_digital": {
+"la": "nn. digitales palmares proprii",
+"ta": "A14.2.03.039",
+"ta_en": "proper palmar digital nerves"
+},
 "nerve.mental": {
 "la": "n. mentalis",
 "ta": "A14.2.01.094",
@@ -4554,6 +5339,11 @@
 "ta": "A14.2.03.024",
 "ta_en": "musculocutaneous nerve"
 },
+"nerve.musculocutaneous.lateral_cutaneous_forearm": {
+"la": "n. cutaneus lateralis antebrachii",
+"ta": "A14.2.03.026",
+"ta_en": "lateral cutaneous nerve of forearm"
+},
 "nerve.nasopalatine": {
 "la": "n. nasopalatinus",
 "ta": "A14.2.01.043",
@@ -4563,6 +5353,16 @@
 "la": "n. obturatorius",
 "ta": "A14.2.07.012",
 "ta_en": "obturator nerve"
+},
+"nerve.obturator.anterior_branch": {
+"la": "r. anterior",
+"ta": "A14.2.07.013",
+"ta_en": "anterior branch"
+},
+"nerve.obturator.posterior_branch": {
+"la": "r. posterior",
+"ta": "A14.2.07.016",
+"ta_en": "posterior branch"
 },
 "nerve.oculomotor": {
 "la": "nervus oculomotorius [III]",
@@ -4599,6 +5399,36 @@
 "ta": "A14.2.03.049",
 "ta_en": "radial nerve"
 },
+"nerve.radial.deep_branch": {
+"la": "r. profundus",
+"ta": "A14.2.03.054",
+"ta_en": "deep branch"
+},
+"nerve.radial.inferior_lateral_cutaneous_arm": {
+"la": "n. cutaneus lateralis inferior brachii",
+"ta": "A14.2.03.051",
+"ta_en": "inferior lateral cutaneous nerve of arm"
+},
+"nerve.radial.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.03.053",
+"ta_en": "muscular branches"
+},
+"nerve.radial.posterior_cutaneous_forearm": {
+"la": "n. cutaneus antebrachii posterior",
+"ta": "A14.2.03.052",
+"ta_en": "posterior cutaneous nerve of forearm"
+},
+"nerve.radial.posterior_interosseous": {
+"la": "n. interosseus antebrachii posterior",
+"ta": "A14.2.03.055",
+"ta_en": "posterior interosseous nerve"
+},
+"nerve.radial.superficial_branch": {
+"la": "r. superficialis",
+"ta": "A14.2.03.056",
+"ta_en": "superficial branch"
+},
 "nerve.sacral": {
 "la": "nervi sacrales",
 "ta": "A14.2.06.008",
@@ -4608,6 +5438,11 @@
 "la": "n. saphenus",
 "ta": "A14.2.07.023",
 "ta_en": "saphenous nerve"
+},
+"nerve.saphenous.infrapatellar_branch": {
+"la": "r. infrapatellaris",
+"ta": "A14.2.07.024",
+"ta_en": "infrapatellar branch"
 },
 "nerve.sciatic": {
 "la": "n. ischiadicus",
@@ -4638,6 +5473,16 @@
 "la": "n. fibularis superficialis",
 "ta": "A14.2.07.050",
 "ta_en": "superficial fibular nerve"
+},
+"nerve.superficial_fibular.intermediate_dorsal_cutaneous": {
+"la": "n. cutaneus dorsalis intermedius",
+"ta": "A14.2.07.053",
+"ta_en": "intermediate dorsal cutaneous nerve"
+},
+"nerve.superficial_fibular.medial_dorsal_cutaneous": {
+"la": "n. cutaneus dorsalis medialis",
+"ta": "A14.2.07.052",
+"ta_en": "medial dorsal cutaneous nerve"
 },
 "nerve.superior_gluteal": {
 "la": "n. gluteus superior",
@@ -4709,6 +5554,41 @@
 "ta": "A14.2.03.040",
 "ta_en": "ulnar nerve"
 },
+"nerve.ulnar.deep_branch": {
+"la": "r. profundus",
+"ta": "A14.2.03.048",
+"ta_en": "deep branch"
+},
+"nerve.ulnar.dorsal_branch": {
+"la": "r. dorsalis",
+"ta": "A14.2.03.042",
+"ta_en": "dorsal branch"
+},
+"nerve.ulnar.dorsal_digital": {
+"la": "nn. digitales dorsales",
+"ta": "A14.2.03.043",
+"ta_en": "dorsal digital nerves"
+},
+"nerve.ulnar.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.03.041",
+"ta_en": "muscular branches"
+},
+"nerve.ulnar.palmar_branch": {
+"la": "r. palmaris",
+"ta": "A14.2.03.044",
+"ta_en": "palmar branch"
+},
+"nerve.ulnar.proper_palmar_digital": {
+"la": "nn. digitales palmares proprii",
+"ta": "A14.2.03.047",
+"ta_en": "proper palmar digital nerves"
+},
+"nerve.ulnar.superficial_branch": {
+"la": "r. superficialis",
+"ta": "A14.2.03.045",
+"ta_en": "superficial branch"
+},
 "nerve.vagus": {
 "la": "nervus vagus [X]",
 "ta": "A14.2.01.153",
@@ -4718,6 +5598,11 @@
 "la": "nervus vestibulocochlearis [VIII]",
 "ta": "A14.2.01.121",
 "ta_en": "vestibulocochlear nerve [VIII]"
+},
+"nerve.vestibulocochlear.vestibular_nerve": {
+"la": "nervus vestibularis",
+"ta": "A14.2.01.122",
+"ta_en": "vestibular nerve"
 },
 "nose.major_alar_cartilage": {
 "la": "cartilago alaris major",
@@ -6629,15 +7514,60 @@
 "ta": "A02.4.06.004",
 "ta_en": "tuberosity of ulna"
 },
+"vein.anterior_circumflex_humeral": {
+"la": "v. circumflexa humeri anterior",
+"ta": "A12.3.08.010",
+"ta_en": "anterior circumflex humeral vein"
+},
+"vein.anterior_interosseous": {
+"la": "vv. interosseae anteriores",
+"ta": "A12.3.08.032",
+"ta_en": "anterior interosseous veins"
+},
 "vein.anterior_tibial": {
 "la": "vv. tibiales anteriores",
 "ta": "A12.3.11.031",
 "ta_en": "anterior tibial veins"
 },
+"vein.axillary": {
+"la": "vena axillaris",
+"ta": "A12.3.08.005",
+"ta_en": "axillary vein"
+},
+"vein.basilic": {
+"la": "v. basilica",
+"ta": "A12.3.08.018",
+"ta_en": "basilic vein"
+},
+"vein.brachial": {
+"la": "vv. brachiales",
+"ta": "A12.3.08.029",
+"ta_en": "brachial veins"
+},
+"vein.cephalic": {
+"la": "v. cephalica",
+"ta": "A12.3.08.015",
+"ta_en": "cephalic vein"
+},
+"vein.circumflex_scapular": {
+"la": "v. circumflexa scapulae",
+"ta": "A12.3.08.007",
+"ta_en": "circumflex scapular vein"
+},
 "vein.deep_femoral": {
 "la": "v. profunda femoris",
 "ta": "A12.3.11.024",
 "ta_en": "profunda femoris vein"
+},
+"vein.deep_palmar_arch": {
+"la": "arcus venosus palmaris profundus",
+"ta": "A12.3.08.034",
+"ta_en": "deep venous palmar arch"
+},
+"vein.dorsal_metacarpal": {
+"la": "vv. metacarpales dorsales",
+"ta": "A12.3.08.025",
+"ta_en": "dorsal metacarpal veins"
 },
 "vein.dorsal_metatarsal": {
 "la": "vv. metatarsales dorsales",
@@ -6648,6 +7578,11 @@
 "la": "arcus venosus dorsalis pedis",
 "ta": "A12.3.11.012",
 "ta_en": "dorsal venous arch of foot"
+},
+"vein.dorsal_venous_network_hand": {
+"la": "rete venosum dorsale manus",
+"ta": "A12.3.08.023",
+"ta_en": "dorsal venous network of hand"
 },
 "vein.external_iliac": {
 "la": "vena iliaca externa",
@@ -6704,15 +7639,40 @@
 "ta": "A12.3.11.026",
 "ta_en": "lateral circumflex femoral veins"
 },
+"vein.lateral_thoracic": {
+"la": "v. thoracica lateralis",
+"ta": "A12.3.08.011",
+"ta_en": "lateral thoracic vein"
+},
 "vein.medial_circumflex_femoral": {
 "la": "vv. circumflexae femoris mediales",
 "ta": "A12.3.11.025",
 "ta_en": "medial circumflex femoral veins"
 },
+"vein.median_antebrachial": {
+"la": "v. mediana antebrachii",
+"ta": "A12.3.08.020",
+"ta_en": "median antebrachial vein"
+},
+"vein.median_cubital": {
+"la": "v. mediana cubiti",
+"ta": "A12.3.08.019",
+"ta_en": "median cubital vein"
+},
 "vein.obturator": {
 "la": "vv. obturatoriae",
 "ta": "A12.3.10.007",
 "ta_en": "obturator veins"
+},
+"vein.palmar_digital": {
+"la": "vv. digitales palmares",
+"ta": "A12.3.08.027",
+"ta_en": "palmar digital veins"
+},
+"vein.palmar_metacarpal": {
+"la": "vv. metacarpales palmares",
+"ta": "A12.3.08.035",
+"ta_en": "palmar metacarpal veins"
 },
 "vein.perforating": {
 "la": "vv. perforantes",
@@ -6739,10 +7699,25 @@
 "ta": "A12.3.11.028",
 "ta_en": "popliteal vein"
 },
+"vein.posterior_circumflex_humeral": {
+"la": "v. circumflexa humeri posterior",
+"ta": "A12.3.08.009",
+"ta_en": "posterior circumflex humeral vein"
+},
+"vein.posterior_interosseous": {
+"la": "vv. interosseae posteriores",
+"ta": "A12.3.08.033",
+"ta_en": "posterior interosseous veins"
+},
 "vein.posterior_tibial": {
 "la": "vv. tibiales posteriores",
 "ta": "A12.3.11.032",
 "ta_en": "posterior tibial veins"
+},
+"vein.radial": {
+"la": "vv. radiales",
+"ta": "A12.3.08.031",
+"ta_en": "radial veins"
 },
 "vein.small_saphenous": {
 "la": "v. saphena parva",
@@ -6754,6 +7729,11 @@
 "ta": "A12.3.08.002",
 "ta_en": "subclavian vein"
 },
+"vein.subscapular": {
+"la": "v. subscapularis",
+"ta": "A12.3.08.006",
+"ta_en": "subscapular vein"
+},
 "vein.superficial_circumflex_iliac": {
 "la": "v. circumflexa ilium superficialis",
 "ta": "A12.3.11.005",
@@ -6764,6 +7744,11 @@
 "ta": "A12.3.11.006",
 "ta_en": "superficial epigastric vein"
 },
+"vein.superficial_palmar_arch": {
+"la": "arcus venosus palmaris superficialis",
+"ta": "A12.3.08.026",
+"ta_en": "superficial venous palmar arch"
+},
 "vein.superior_gluteal": {
 "la": "vv. gluteae superiores",
 "ta": "A12.3.10.005",
@@ -6773,6 +7758,16 @@
 "la": "vena ophthalmica superior",
 "ta": "A12.3.06.102",
 "ta_en": "superior ophthalmic vein"
+},
+"vein.thoracodorsal": {
+"la": "v. thoracodorsalis",
+"ta": "A12.3.08.008",
+"ta_en": "thoracodorsal vein"
+},
+"vein.ulnar": {
+"la": "vv. ulnares",
+"ta": "A12.3.08.030",
+"ta_en": "ulnar veins"
 },
 "vein.vertebral": {
 "la": "v. vertebralis",

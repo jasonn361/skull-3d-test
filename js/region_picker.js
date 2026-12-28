@@ -7,7 +7,7 @@
 // - The layer buttons (Bones, Teeth ...) show only when the region has two layers or more.
 // - A search also lists what the page has not loaded: the parts of the other ready regions and of the layers
 //   that are not in the view (js/find_index.js).
-import { t, fill, nameOf, getLang } from './i18n.js';
+import { t, fill, listOf, nameOf, getLang } from './i18n.js';
 import { wordsOf } from './search_match.js';
 
 const el = ( tag, cls, text ) => {
@@ -290,7 +290,7 @@ export class RegionPicker {
         nameLayer( c, name, short );
         c.addEventListener( 'click', () => this.toggleLayer( id ) );
         if ( ! usable || ( on && this.ticked.size && [ ...this.ticked ].some( ( r ) => ! ( MIX()?.layersOf( this.registry, r ) || [] ).includes( id ) ) ) )
-          notes.push( fill( t( 'picker_layer_only' ), { layer: name, regions: anywhere.get( id ).map( ( r ) => nameOf( r.label ).toLowerCase() ).join( ', ' ) } ) );
+          notes.push( fill( t( 'picker_layer_only' ), { layer: name, regions: listOf( anywhere.get( id ).map( ( r ) => nameOf( r.label ).toLowerCase() ) ) } ) );
       }
       markLayer( c, this.extra.colour?.( id ) );
       this.layerBox.append( c );

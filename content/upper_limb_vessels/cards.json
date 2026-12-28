@@ -1,0 +1,5586 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "artery.axillary",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch nách",
+    "vi_alt": [],
+    "en": "axillary artery",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch nách chạy tiếp theo động mạch dưới đòn, bắt đầu ở bờ ngoài xương sườn I, sau điểm giữa xương đòn.",
+      "en": "The axillary artery is the continuation of the subclavian artery, beginning at the lateral border of the first rib, behind the midpoint of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_axillary.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch nách chạy chếch xuống dưới và ra ngoài qua hố nách; cơ ngực bé bắt chéo phía trước, chia động mạch thành ba đoạn: trên, sau và dưới cơ ngực bé.",
+      "en": "The axillary artery runs obliquely downwards and laterally through the axilla; pectoralis minor crosses in front of it and divides it into three parts: above, behind and below the muscle.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_axillary.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thắt động mạch nách ở giữa động mạch dưới vai và các động mạch mũ cánh tay rất nguy hiểm, vì các vòng nối quanh vai và quanh ngực không nối với vòng nối ở cánh tay.",
+      "en": "Tying the axillary artery between the subscapular and the circumflex humeral arteries is dangerous, because the anastomoses around the shoulder and the chest do not join those of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_axillary.ligature"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.superior_thoracic",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch ngực trên",
+    "vi_alt": [],
+    "en": "superior thoracic artery",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch ngực trên là nhánh đầu tiên của động mạch nách, tách ra ở phía trên cơ ngực bé.",
+      "en": "The superior thoracic artery is the first branch of the axillary artery, arising above pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superior_thoracic.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch ngực trên chạy vào trong tới khoang gian sườn thứ nhất, cấp máu cho các cơ ngực và thành ngực.",
+      "en": "The superior thoracic artery runs medially to the first intercostal space and supplies the pectoral muscles and the chest wall.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superior_thoracic.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.thoracoacromial",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch cùng vai ngực",
+    "vi_alt": [
+     "động mạch ngực – cùng vai"
+    ],
+    "en": "thoracoacromial artery",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch cùng vai ngực là một thân ngắn tách từ đoạn thứ hai của động mạch nách, ở sau cơ ngực bé.",
+      "en": "The thoracoacromial artery is a short trunk from the second part of the axillary artery, behind pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracoacromial.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch cùng vai ngực chạy ra trước, xuyên qua mạc đòn – ngực rồi chia thành bốn nhánh: nhánh ngực, nhánh delta, nhánh cùng vai và nhánh đòn.",
+      "en": "The thoracoacromial artery runs forwards, pierces the clavipectoral fascia and divides into four branches: pectoral, deltoid, acromial and clavicular.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracoacromial.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch cùng vai ngực cấp máu cho cơ ngực lớn, cơ ngực bé và cơ dưới đòn.",
+      "en": "The thoracoacromial artery supplies pectoralis major, pectoralis minor and subclavius.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.pectoralis_major.thoracoacromial",
+       "f.upper_limb_vessels.supply.pectoralis_minor.thoracoacromial",
+       "f.upper_limb_vessels.supply.subclavius.thoracoacromial"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.lateral_thoracic",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch ngực ngoài",
+    "vi_alt": [],
+    "en": "lateral thoracic artery",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch ngực ngoài tách từ đoạn thứ hai của động mạch nách, ở sau cơ ngực bé.",
+      "en": "The lateral thoracic artery arises from the second part of the axillary artery, behind pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_lateral_thoracic.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch ngực ngoài đi xuống dọc bờ ngoài cơ ngực bé ở mặt bên của ngực, cấp máu cho cơ răng trước và các cơ ngực.",
+      "en": "The lateral thoracic artery descends along the lateral border of pectoralis minor on the side of the chest and supplies serratus anterior and the pectoral muscles.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_lateral_thoracic.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch ngực ngoài cấp máu cho cơ răng trước.",
+      "en": "The lateral thoracic artery supplies serratus anterior.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.serratus_anterior.lateral_thoracic"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.subscapular",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch dưới vai",
+    "vi_alt": [],
+    "en": "subscapular artery",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch dưới vai là nhánh lớn nhất của động mạch nách, tách ra ở phía dưới cơ ngực bé.",
+      "en": "The subscapular artery is the largest branch of the axillary artery, arising below pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_subscapular.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch dưới vai chạy ra sau, chia thành động mạch mũ vai và động mạch ngực lưng, cấp máu cho thành sau hố nách.",
+      "en": "The subscapular artery runs backwards, divides into the circumflex scapular and thoracodorsal arteries and supplies the posterior wall of the axilla.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_subscapular.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch dưới vai cấp máu cho cơ dưới vai.",
+      "en": "The subscapular artery supplies subscapularis.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.subscapularis.subscapular"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.circumflex_scapular",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch mũ vai",
+    "vi_alt": [],
+    "en": "circumflex scapular artery",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ vai là một nhánh của động mạch dưới vai.",
+      "en": "The circumflex scapular artery is a branch of the subscapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_circumflex_scapular.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch mũ vai vòng quanh bờ ngoài xương vai, qua tam giác bả vai ra sau và tiếp nối với động mạch trên vai.",
+      "en": "The circumflex scapular artery curves around the lateral border of the scapula through the triangular space to the back and joins the suprascapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_circumflex_scapular.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch mũ vai cấp máu cho cơ tròn bé và cơ tròn lớn.",
+      "en": "The circumflex scapular artery supplies teres minor and teres major.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.teres_minor.circumflex_scapular",
+       "f.upper_limb_vessels.supply.teres_major.circumflex_scapular"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.thoracodorsal",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch ngực lưng",
+    "vi_alt": [],
+    "en": "thoracodorsal artery",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch ngực lưng là một nhánh của động mạch dưới vai.",
+      "en": "The thoracodorsal artery is a branch of the subscapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracodorsal.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch ngực lưng đi xuống cùng thần kinh ngực – lưng và cấp máu cho cơ lưng rộng.",
+      "en": "The thoracodorsal artery descends with the thoracodorsal nerve and supplies latissimus dorsi.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracodorsal.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch ngực lưng cấp máu cho cơ lưng rộng.",
+      "en": "The thoracodorsal artery supplies latissimus dorsi.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.latissimus_dorsi.thoracodorsal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.anterior_circumflex_humeral",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch mũ cánh tay trước",
+    "vi_alt": [],
+    "en": "anterior circumflex humeral artery",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ cánh tay trước tách từ đoạn động mạch nách ở phía dưới cơ ngực bé.",
+      "en": "The anterior circumflex humeral artery arises from the part of the axillary artery below pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_anterior_circumflex_humeral.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch mũ cánh tay trước chạy ra ngoài ở trước cổ phẫu thuật xương cánh tay và tiếp nối với động mạch mũ cánh tay sau.",
+      "en": "The anterior circumflex humeral artery runs laterally in front of the surgical neck of the humerus and joins the posterior circumflex humeral artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_anterior_circumflex_humeral.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.posterior_circumflex_humeral",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch mũ cánh tay sau",
+    "vi_alt": [],
+    "en": "posterior circumflex humeral artery",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ cánh tay sau tách từ đoạn động mạch nách ở phía dưới cơ ngực bé.",
+      "en": "The posterior circumflex humeral artery arises from the part of the axillary artery below pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_posterior_circumflex_humeral.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch mũ cánh tay sau cùng thần kinh nách đi qua lỗ tứ giác, vòng quanh mặt sau cổ phẫu thuật xương cánh tay và cấp máu cho cơ delta.",
+      "en": "The posterior circumflex humeral artery passes through the quadrangular space with the axillary nerve, winds around the posterior aspect of the surgical neck of the humerus and supplies deltoid.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_posterior_circumflex_humeral.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch mũ cánh tay sau cấp máu cho cơ delta.",
+      "en": "The posterior circumflex humeral artery supplies deltoid.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.deltoid.posterior_circumflex_humeral"
+      ]
+     },
+     {
+      "vi": "Gãy cổ phẫu thuật xương cánh tay có thể làm tổn thương động mạch mũ cánh tay sau và thần kinh nách.",
+      "en": "A fracture of the surgical neck of the humerus can injure the posterior circumflex humeral artery and the axillary nerve.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_posterior_circumflex_humeral.fracture"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.brachial",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch cánh tay",
+    "vi_alt": [],
+    "en": "brachial artery",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch cánh tay chạy tiếp theo động mạch nách, bắt đầu ở giới hạn dưới của hố nách: bờ dưới cơ ngực lớn ở phía trước, bờ dưới cơ tròn lớn ở phía sau.",
+      "en": "The brachial artery is the continuation of the axillary artery, beginning at the lower limit of the axilla: the lower border of pectoralis major in front, that of teres major behind.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_brachial.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch cánh tay đi xuống dọc bờ trong cơ nhị đầu cánh tay cùng thần kinh giữa, tới hố khuỷu ở mặt trước khuỷu thì chia thành động mạch quay và động mạch trụ.",
+      "en": "The brachial artery descends along the medial border of biceps brachii with the median nerve and divides in the cubital fossa into the radial and ulnar arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_brachial.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch cánh tay cấp máu cho cơ nhị đầu cánh tay và cơ quạ cánh tay.",
+      "en": "The brachial artery supplies biceps brachii and coracobrachialis.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.biceps_brachii.brachial",
+       "f.upper_limb_vessels.supply.coracobrachialis.brachial"
+      ]
+     },
+     {
+      "vi": "Mạch đập của động mạch cánh tay sờ thấy được ở mặt trước khuỷu, ngay phía trong gân cơ nhị đầu cánh tay; huyết áp thường được đo ở động mạch này.",
+      "en": "The brachial pulse can be felt in front of the elbow, just medial to the tendon of biceps brachii; blood pressure is usually measured on this artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_brachial.pulse"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.deep_brachial",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch cánh tay sâu",
+    "vi_alt": [],
+    "en": "deep artery of arm",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch cánh tay sâu là nhánh đầu tiên của động mạch cánh tay, tách ra ngay dưới bờ dưới cơ tròn lớn.",
+      "en": "The deep artery of arm is the first branch of the brachial artery, arising just below the lower border of teres major.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_brachial.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch cánh tay sâu cùng thần kinh quay chạy trong rãnh thần kinh quay ở mặt sau xương cánh tay và cấp máu cho vùng cánh tay sau.",
+      "en": "The deep artery of arm runs with the radial nerve in the radial groove on the posterior surface of the humerus and supplies the posterior region of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_brachial.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch cánh tay sâu cấp máu cho cơ tam đầu cánh tay.",
+      "en": "The deep artery of arm supplies triceps brachii.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.triceps_brachii.deep_brachial"
+      ]
+     },
+     {
+      "vi": "Gãy thân xương cánh tay có thể làm tổn thương động mạch cánh tay sâu và thần kinh quay trong rãnh thần kinh quay.",
+      "en": "A fracture of the shaft of the humerus can injure the deep artery of arm and the radial nerve in the radial groove.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_brachial.fracture"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.middle_collateral",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch bên giữa",
+    "vi_alt": [],
+    "en": "medial collateral artery",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch bên giữa là một trong hai nhánh tận của động mạch cánh tay sâu.",
+      "en": "The medial collateral artery is one of the two terminal branches of the deep artery of arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_middle_collateral.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch bên giữa đi xuống trong đầu trong cơ tam đầu cánh tay và tiếp nối với động mạch quặt ngược gian cốt ở sau khuỷu.",
+      "en": "The medial collateral artery descends in the medial head of triceps brachii and joins the recurrent interosseous artery behind the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_middle_collateral.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.radial_collateral",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch bên quay",
+    "vi_alt": [],
+    "en": "radial collateral artery",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch bên quay là một trong hai nhánh tận của động mạch cánh tay sâu.",
+      "en": "The radial collateral artery is one of the two terminal branches of the deep artery of arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial_collateral.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch bên quay cùng thần kinh quay xuyên qua vách gian cơ ngoài ra trước và tiếp nối với động mạch quặt ngược quay.",
+      "en": "The radial collateral artery passes forwards through the lateral intermuscular septum with the radial nerve and joins the radial recurrent artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial_collateral.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.superior_ulnar_collateral",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch bên trụ trên",
+    "vi_alt": [],
+    "en": "superior ulnar collateral artery",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch bên trụ trên tách từ động mạch cánh tay ở gần giữa cánh tay.",
+      "en": "The superior ulnar collateral artery arises from the brachial artery near the middle of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superior_ulnar_collateral.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch bên trụ trên cùng thần kinh trụ xuyên qua vách gian cơ trong, đi xuống sau mỏm trên lồi cầu trong và tiếp nối với nhánh sau của động mạch quặt ngược trụ.",
+      "en": "The superior ulnar collateral artery pierces the medial intermuscular septum with the ulnar nerve, descends behind the medial epicondyle and joins the posterior branch of the ulnar recurrent artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superior_ulnar_collateral.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.inferior_ulnar_collateral",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch bên trụ dưới",
+    "vi_alt": [],
+    "en": "inferior ulnar collateral artery",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch bên trụ dưới tách từ động mạch cánh tay ở khoảng 5 cm trên khuỷu.",
+      "en": "The inferior ulnar collateral artery arises from the brachial artery about 5 cm above the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_inferior_ulnar_collateral.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch bên trụ dưới đi xuống trên cơ cánh tay và tiếp nối với các nhánh của động mạch quặt ngược trụ quanh mỏm trên lồi cầu trong.",
+      "en": "The inferior ulnar collateral artery descends on brachialis and joins the branches of the ulnar recurrent artery around the medial epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_inferior_ulnar_collateral.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.ulnar",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch trụ",
+    "vi_alt": [],
+    "en": "ulnar artery",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch trụ là một trong hai nhánh tận của động mạch cánh tay, bắt đầu trong hố khuỷu ở mặt trước khuỷu, ngay dưới nếp gấp khuỷu.",
+      "en": "The ulnar artery is one of the two terminal branches of the brachial artery, beginning in the cubital fossa just below the elbow crease.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch trụ đi xuống ở phía trong cẳng tay, dưới sự che phủ của cơ gấp cổ tay trụ, qua cổ tay ở phía ngoài xương đậu rồi tạo nên cung động mạch gan tay nông.",
+      "en": "The ulnar artery descends on the medial side of the forearm, covered by flexor carpi ulnaris, crosses the wrist lateral to the pisiform and forms the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch trụ cấp máu cho cơ sấp tròn, cơ gan tay dài, cơ gấp cổ tay trụ, cơ gấp các ngón nông, cơ gấp cổ tay quay, cơ duỗi cổ tay trụ, cơ dạng ngón út, cơ gấp ngón út ngắn và cơ đối ngón út.",
+      "en": "The ulnar artery supplies pronator teres, palmaris longus, flexor carpi ulnaris, flexor digitorum superficialis, flexor carpi radialis, extensor carpi ulnaris, abductor digiti minimi of the hand, flexor digiti minimi brevis of the hand and opponens digiti minimi.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.pronator_teres.ulnar",
+       "f.upper_limb_vessels.supply.palmaris_longus.ulnar",
+       "f.upper_limb_vessels.supply.flexor_carpi_ulnaris.ulnar",
+       "f.upper_limb_vessels.supply.flexor_digitorum_superficialis.ulnar",
+       "f.upper_limb_vessels.supply.flexor_carpi_radialis.ulnar",
+       "f.upper_limb_vessels.supply.extensor_carpi_ulnaris.ulnar",
+       "f.upper_limb_vessels.supply.abductor_digiti_minimi_hand.ulnar",
+       "f.upper_limb_vessels.supply.flexor_digiti_minimi_brevis_hand.ulnar",
+       "f.upper_limb_vessels.supply.opponens_digiti_minimi.ulnar"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.ulnar_recurrent",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược trụ",
+    "vi_alt": [],
+    "en": "ulnar recurrent artery",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quặt ngược trụ tách từ động mạch trụ ngay dưới khuỷu, gồm nhánh trước và nhánh sau.",
+      "en": "The ulnar recurrent artery arises from the ulnar artery just below the elbow and has an anterior and a posterior branch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar_recurrent.origin"
+      ]
+     },
+     {
+      "vi": "Nhánh trước của động mạch quặt ngược trụ chạy lên trước, nhánh sau chạy lên sau mỏm trên lồi cầu trong; cả hai tiếp nối với các động mạch bên trụ.",
+      "en": "The anterior branch of the ulnar recurrent artery ascends in front of the medial epicondyle and the posterior branch behind it; both join the ulnar collateral arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar_recurrent.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.common_interosseous",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch gian cốt chung",
+    "vi_alt": [],
+    "en": "common interosseous artery",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch gian cốt chung là một thân ngắn tách từ động mạch trụ, chia ngay thành động mạch gian cốt trước và động mạch gian cốt sau.",
+      "en": "The common interosseous artery is a short trunk from the ulnar artery that divides at once into the anterior and posterior interosseous arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_common_interosseous.origin"
+      ]
+     },
+     {
+      "vi": "Qua hai nhánh tận, động mạch gian cốt chung cấp máu cho các cấu trúc ở sâu của cẳng tay.",
+      "en": "Through its two terminal branches the common interosseous artery supplies the deep structures of the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_common_interosseous.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.anterior_interosseous",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch gian cốt trước",
+    "vi_alt": [],
+    "en": "anterior interosseous artery",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch gian cốt trước là một trong hai nhánh tận của động mạch gian cốt chung.",
+      "en": "The anterior interosseous artery is one of the two terminal branches of the common interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_anterior_interosseous.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch gian cốt trước đi xuống ở mặt trước màng gian cốt, giữa cơ gấp các ngón sâu và cơ gấp ngón cái dài, tới cơ sấp vuông; động mạch này cấp máu cho các cơ lớp sâu ở mặt trước cẳng tay.",
+      "en": "The anterior interosseous artery descends on the anterior surface of the interosseous membrane, between flexor digitorum profundus and flexor pollicis longus, to pronator quadratus and supplies the deep muscles on the anterior aspect of the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_anterior_interosseous.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch gian cốt trước cấp máu cho cơ gấp các ngón sâu, cơ gấp ngón cái dài và cơ sấp vuông.",
+      "en": "The anterior interosseous artery supplies flexor digitorum profundus, flexor pollicis longus and pronator quadratus.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.flexor_digitorum_profundus.anterior_interosseous",
+       "f.upper_limb_vessels.supply.flexor_pollicis_longus.anterior_interosseous",
+       "f.upper_limb_vessels.supply.pronator_quadratus.anterior_interosseous"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.posterior_interosseous",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch gian cốt sau",
+    "vi_alt": [],
+    "en": "posterior interosseous artery",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch gian cốt sau là một trong hai nhánh tận của động mạch gian cốt chung.",
+      "en": "The posterior interosseous artery is one of the two terminal branches of the common interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_posterior_interosseous.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch gian cốt sau chạy ra sau ở phía trên bờ trên màng gian cốt, rồi đi xuống giữa hai lớp cơ ở mặt sau cẳng tay và cấp máu cho các cơ này.",
+      "en": "The posterior interosseous artery passes backwards above the upper border of the interosseous membrane, then descends between the two layers of muscles of the back of the forearm and supplies them.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_posterior_interosseous.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch gian cốt sau cấp máu cho cơ duỗi các ngón, cơ duỗi ngón út, cơ dạng ngón cái dài, cơ duỗi ngón cái ngắn, cơ duỗi ngón cái dài và cơ duỗi ngón trỏ.",
+      "en": "The posterior interosseous artery supplies extensor digitorum, extensor digiti minimi, abductor pollicis longus, extensor pollicis brevis, extensor pollicis longus and extensor indicis.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.extensor_digitorum.posterior_interosseous",
+       "f.upper_limb_vessels.supply.extensor_digiti_minimi.posterior_interosseous",
+       "f.upper_limb_vessels.supply.abductor_pollicis_longus.posterior_interosseous",
+       "f.upper_limb_vessels.supply.extensor_pollicis_brevis.posterior_interosseous",
+       "f.upper_limb_vessels.supply.extensor_pollicis_longus.posterior_interosseous",
+       "f.upper_limb_vessels.supply.extensor_indicis.posterior_interosseous"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.recurrent_interosseous",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược gian cốt",
+    "vi_alt": [
+     "động mạch gian cốt quặt ngược"
+    ],
+    "en": "recurrent interosseous artery",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quặt ngược gian cốt tách từ động mạch gian cốt sau.",
+      "en": "The recurrent interosseous artery arises from the posterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_recurrent_interosseous.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch quặt ngược gian cốt chạy lên dưới cơ khuỷu tới phía sau mỏm trên lồi cầu ngoài và tiếp nối với động mạch bên giữa.",
+      "en": "The recurrent interosseous artery ascends beneath anconeus to the posterior aspect of the lateral epicondyle and joins the medial collateral artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_recurrent_interosseous.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch quặt ngược gian cốt cấp máu cho cơ ngửa và cơ khuỷu.",
+      "en": "The recurrent interosseous artery supplies supinator and anconeus.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.supinator.recurrent_interosseous",
+       "f.upper_limb_vessels.supply.anconeus.recurrent_interosseous"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.superficial_palmar_arch",
+   "type": "vessel",
+   "names": {
+    "vi": "cung động mạch gan tay nông",
+    "vi_alt": [
+     "cung gan tay nông"
+    ],
+    "en": "superficial palmar arch",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cung động mạch gan tay nông chủ yếu do động mạch trụ tạo nên, nối với nhánh gan tay nông của động mạch quay.",
+      "en": "The superficial palmar arch is formed mainly by the ulnar artery, joined by the superficial palmar branch of the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superficial_palmar_arch.origin"
+      ]
+     },
+     {
+      "vi": "Cung động mạch gan tay nông cong ngang qua gan tay, ở sau cân gan tay và trước các gân gấp, tách ra các động mạch gan ngón tay chung.",
+      "en": "The superficial palmar arch curves across the palm behind the palmar aponeurosis and in front of the flexor tendons and gives off the common palmar digital arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superficial_palmar_arch.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cung động mạch gan tay nông cấp máu cho các cơ giun.",
+      "en": "The superficial palmar arch supplies lumbricals of the hand.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.lumbricals_hand.superficial_palmar_arch"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.common_palmar_digital",
+   "type": "vessel",
+   "names": {
+    "vi": "các động mạch gan ngón tay chung",
+    "vi_alt": [],
+    "en": "common palmar digital arteries",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ba động mạch gan ngón tay chung tách từ cung động mạch gan tay nông.",
+      "en": "The three common palmar digital arteries arise from the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_common_palmar_digital.origin"
+      ]
+     },
+     {
+      "vi": "Các động mạch gan ngón tay chung chạy tới các kẽ ngón, nhận các động mạch gan đốt bàn tay, rồi mỗi động mạch chia thành hai động mạch gan ngón tay riêng.",
+      "en": "The common palmar digital arteries run to the clefts of the fingers, receive the palmar metacarpal arteries and each divide into two proper palmar digital arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_common_palmar_digital.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.proper_palmar_digital",
+   "type": "vessel",
+   "names": {
+    "vi": "các động mạch gan ngón tay riêng",
+    "vi_alt": [],
+    "en": "proper palmar digital arteries",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Mỗi động mạch gan ngón tay chung chia thành hai động mạch gan ngón tay riêng; động mạch cho bờ trong ngón út tách thẳng từ cung động mạch gan tay nông.",
+      "en": "Each common palmar digital artery divides into two proper palmar digital arteries; the artery for the medial side of the little finger arises directly from the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_proper_palmar_digital.origin"
+      ]
+     },
+     {
+      "vi": "Các động mạch gan ngón tay riêng chạy dọc hai bờ của mỗi ngón, ngay sau thần kinh gan ngón tay, cấp máu cho mặt gan ngón tay và mặt lưng của đốt xa.",
+      "en": "The proper palmar digital arteries run along both sides of each finger, just behind the digital nerves, and supply the palmar side of the finger and the back of its end segment.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_proper_palmar_digital.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.radial",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch quay",
+    "vi_alt": [],
+    "en": "radial artery",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quay là một trong hai nhánh tận của động mạch cánh tay, bắt đầu trong hố khuỷu ở mặt trước khuỷu, ngay dưới nếp gấp khuỷu.",
+      "en": "The radial artery is one of the two terminal branches of the brachial artery, beginning in the cubital fossa just below the elbow crease.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch quay đi xuống ở phía ngoài mặt trước cẳng tay, vòng quanh phía ngoài cổ tay qua hõm lào giải phẫu, đi giữa hai đầu cơ gian cốt mu tay thứ nhất vào gan tay và trở thành cung động mạch gan tay sâu.",
+      "en": "The radial artery descends on the lateral side of the front of the forearm, winds around the lateral side of the wrist through the anatomical snuffbox, passes between the two heads of the first dorsal interosseous into the palm and becomes the deep palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch quay cấp máu cho cơ gấp cổ tay quay, cơ duỗi cổ tay quay dài, cơ duỗi cổ tay quay ngắn, cơ dạng ngón cái ngắn, cơ gấp ngón cái ngắn và cơ đối ngón cái.",
+      "en": "The radial artery supplies flexor carpi radialis, extensor carpi radialis longus, extensor carpi radialis brevis, abductor pollicis brevis, flexor pollicis brevis and opponens pollicis.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.flexor_carpi_radialis.radial",
+       "f.upper_limb_vessels.supply.extensor_carpi_radialis_longus.radial",
+       "f.upper_limb_vessels.supply.extensor_carpi_radialis_brevis.radial",
+       "f.upper_limb_vessels.supply.abductor_pollicis_brevis.radial",
+       "f.upper_limb_vessels.supply.flexor_pollicis_brevis.radial",
+       "f.upper_limb_vessels.supply.opponens_pollicis.radial"
+      ]
+     },
+     {
+      "vi": "Mạch đập của động mạch quay sờ thấy được ở ngay trên cổ tay, trước đầu dưới xương quay, và trong hõm lào giải phẫu.",
+      "en": "The radial pulse can be felt just above the wrist, in front of the lower end of the radius, and in the anatomical snuffbox.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.pulse"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.radial_recurrent",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược quay",
+    "vi_alt": [],
+    "en": "radial recurrent artery",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quặt ngược quay tách từ động mạch quay ngay dưới khuỷu.",
+      "en": "The radial recurrent artery arises from the radial artery just below the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial_recurrent.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch quặt ngược quay chạy lên bên cạnh thần kinh quay, giữa cơ cánh tay quay và cơ cánh tay, và tiếp nối với động mạch bên quay.",
+      "en": "The radial recurrent artery ascends beside the radial nerve between brachioradialis and brachialis and joins the radial collateral artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial_recurrent.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Động mạch quặt ngược quay cấp máu cho cơ cánh tay, cơ cánh tay quay và cơ ngửa.",
+      "en": "The radial recurrent artery supplies brachialis, brachioradialis and supinator.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.brachialis.radial_recurrent",
+       "f.upper_limb_vessels.supply.brachioradialis.radial_recurrent",
+       "f.upper_limb_vessels.supply.supinator.radial_recurrent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.first_dorsal_metacarpal",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch mu đốt bàn tay thứ nhất",
+    "vi_alt": [],
+    "en": "first dorsal metacarpal artery",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mu đốt bàn tay thứ nhất tách thẳng từ động mạch quay.",
+      "en": "The first dorsal metacarpal artery arises directly from the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_first_dorsal_metacarpal.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch mu đốt bàn tay thứ nhất cấp máu cho hai bờ kề nhau ở mặt mu của ngón cái và ngón trỏ.",
+      "en": "The first dorsal metacarpal artery supplies the adjacent sides of the dorsal surfaces of the thumb and the index finger.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_first_dorsal_metacarpal.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.princeps_pollicis",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch chính ngón cái",
+    "vi_alt": [],
+    "en": "princeps pollicis artery",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch chính ngón cái tách từ động mạch quay khi động mạch này đi vào gan tay.",
+      "en": "The princeps pollicis artery arises from the radial artery as it enters the palm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_princeps_pollicis.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch chính ngón cái chạy giữa cơ gian cốt mu tay thứ nhất và cơ khép ngón cái, rồi chia thành hai nhánh cho hai bờ ngón cái.",
+      "en": "The princeps pollicis artery runs between the first dorsal interosseous and adductor pollicis and divides into two branches for the sides of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_princeps_pollicis.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.radialis_indicis",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch quay ngón trỏ",
+    "vi_alt": [],
+    "en": "radialis indicis artery",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quay ngón trỏ tách từ động mạch quay, ở gần động mạch chính ngón cái.",
+      "en": "The radialis indicis artery arises from the radial artery, close to the princeps pollicis artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radialis_indicis.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch quay ngón trỏ chạy dọc bờ ngoài ngón trỏ, tương đương với một động mạch gan ngón tay riêng.",
+      "en": "The radialis indicis artery runs along the lateral side of the index finger, like a proper palmar digital artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radialis_indicis.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.deep_palmar_arch",
+   "type": "vessel",
+   "names": {
+    "vi": "cung động mạch gan tay sâu",
+    "vi_alt": [
+     "cung gan tay sâu"
+    ],
+    "en": "deep palmar arch",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cung động mạch gan tay sâu chủ yếu do động mạch quay tạo nên, nối với nhánh gan tay sâu của động mạch trụ.",
+      "en": "The deep palmar arch is formed mainly by the radial artery, joined by the deep palmar branch of the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_palmar_arch.origin"
+      ]
+     },
+     {
+      "vi": "Cung động mạch gan tay sâu chạy ngang qua gan tay ở sau các gân gấp, trên nền các xương bàn tay và các cơ gian cốt, cùng nhánh sâu của thần kinh trụ.",
+      "en": "The deep palmar arch runs across the palm deep to the flexor tendons, on the bases of the metacarpals and the interossei, beside the deep branch of the ulnar nerve.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_palmar_arch.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cung động mạch gan tay sâu cấp máu cho cơ khép ngón cái.",
+      "en": "The deep palmar arch supplies adductor pollicis.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.adductor_pollicis.deep_palmar_arch"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.palmar_metacarpal",
+   "type": "vessel",
+   "names": {
+    "vi": "các động mạch gan đốt bàn tay",
+    "vi_alt": [],
+    "en": "palmar metacarpal arteries",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ba động mạch gan đốt bàn tay tách từ cung động mạch gan tay sâu.",
+      "en": "The three palmar metacarpal arteries arise from the deep palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_palmar_metacarpal.origin"
+      ]
+     },
+     {
+      "vi": "Các động mạch gan đốt bàn tay chạy trên các cơ gian cốt tới gần khớp bàn ngón tay và nối với các động mạch gan ngón tay chung.",
+      "en": "The palmar metacarpal arteries run on the interossei to near the metacarpophalangeal joints and join the common palmar digital arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_palmar_metacarpal.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các động mạch gan đốt bàn tay cấp máu cho các cơ gian cốt gan tay và các cơ gian cốt mu tay.",
+      "en": "The palmar metacarpal arteries supply palmar interossei and dorsal interossei of the hand.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.palmar_interossei.palmar_metacarpal",
+       "f.upper_limb_vessels.supply.dorsal_interossei_hand.palmar_metacarpal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.dorsal_metacarpal",
+   "type": "vessel",
+   "names": {
+    "vi": "các động mạch mu đốt bàn tay",
+    "vi_alt": [],
+    "en": "dorsal metacarpal arteries",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các động mạch mu đốt bàn tay thứ hai đến thứ tư tách từ cung mu cổ tay, do các nhánh mu cổ tay của động mạch quay và động mạch trụ tạo nên.",
+      "en": "The second to fourth dorsal metacarpal arteries arise from the dorsal carpal arch, which the dorsal carpal branches of the radial and ulnar arteries form.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_dorsal_metacarpal.origin"
+      ]
+     },
+     {
+      "vi": "Các động mạch mu đốt bàn tay chạy trên các cơ gian cốt mu tay, nhận các nhánh xuyên từ cung động mạch gan tay sâu, rồi mỗi động mạch chia thành hai động mạch mu ngón tay.",
+      "en": "The dorsal metacarpal arteries run on the dorsal interossei, receive perforating branches from the deep palmar arch and each divide into two dorsal digital arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_dorsal_metacarpal.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các động mạch mu đốt bàn tay cấp máu cho các cơ gian cốt mu tay.",
+      "en": "The dorsal metacarpal arteries supply dorsal interossei of the hand.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.supply.dorsal_interossei_hand.dorsal_metacarpal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "artery.dorsal_digital_hand",
+   "type": "vessel",
+   "names": {
+    "vi": "các động mạch mu ngón tay",
+    "vi_alt": [],
+    "en": "dorsal digital arteries of hand",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Mỗi động mạch mu đốt bàn tay chia thành hai động mạch mu ngón tay.",
+      "en": "Each dorsal metacarpal artery divides into two dorsal digital arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_dorsal_digital_hand.origin"
+      ]
+     },
+     {
+      "vi": "Các động mạch mu ngón tay cấp máu cho mặt lưng các ngón tay, trừ đốt xa, nơi do các động mạch gan ngón tay riêng cấp máu.",
+      "en": "The dorsal digital arteries supply the backs of the fingers except the end segments, which the proper palmar digital arteries supply.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_dorsal_digital_hand.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.axillary",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch nách",
+    "vi_alt": [],
+    "en": "axillary vein",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch nách do tĩnh mạch nền và các tĩnh mạch cánh tay hợp thành ở bờ dưới cơ tròn lớn; tới bờ ngoài xương sườn I, tĩnh mạch nách đổi tên thành tĩnh mạch dưới đòn.",
+      "en": "The axillary vein is formed by the union of the basilic vein and the brachial veins at the lower border of teres major; at the lateral border of the first rib it becomes the subclavian vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_axillary.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch nách nằm ở phía trong động mạch nách, nhận tĩnh mạch đầu, tĩnh mạch dưới vai, tĩnh mạch ngực ngoài, tĩnh mạch cùng vai ngực và các tĩnh mạch mũ cánh tay, và dẫn máu của chi trên về tĩnh mạch dưới đòn.",
+      "en": "The axillary vein lies on the medial side of the axillary artery, receives the cephalic, subscapular, lateral thoracic, thoracoacromial and circumflex humeral veins and carries the blood of the upper limb to the subclavian vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_axillary.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.thoracoacromial",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch cùng vai ngực",
+    "vi_alt": [],
+    "en": "thoracoacromial vein",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch cùng vai ngực đổ vào tĩnh mạch nách.",
+      "en": "The thoracoacromial vein drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_thoracoacromial.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch cùng vai ngực đi kèm động mạch cùng vai ngực, dẫn máu từ vùng vai và vùng ngực.",
+      "en": "The thoracoacromial vein accompanies the thoracoacromial artery and drains the shoulder and chest region.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_thoracoacromial.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.lateral_thoracic",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch ngực ngoài",
+    "vi_alt": [],
+    "en": "lateral thoracic vein",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch ngực ngoài đổ vào tĩnh mạch nách.",
+      "en": "The lateral thoracic vein drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_lateral_thoracic.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch ngực ngoài đi kèm động mạch ngực ngoài, dẫn máu từ cơ răng trước và các cơ ngực.",
+      "en": "The lateral thoracic vein accompanies the lateral thoracic artery and drains serratus anterior and the pectoral muscles.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_lateral_thoracic.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.subscapular",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch dưới vai",
+    "vi_alt": [],
+    "en": "subscapular vein",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch dưới vai do tĩnh mạch mũ vai và tĩnh mạch ngực lưng hợp thành, rồi đổ vào tĩnh mạch nách.",
+      "en": "The subscapular vein is formed by the circumflex scapular and thoracodorsal veins and drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_subscapular.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch dưới vai đi kèm động mạch dưới vai, dẫn máu từ các cơ vùng vai.",
+      "en": "The subscapular vein accompanies the subscapular artery and drains the muscles of the scapular region.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_subscapular.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.circumflex_scapular",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch mũ vai",
+    "vi_alt": [],
+    "en": "circumflex scapular vein",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch mũ vai hợp với tĩnh mạch ngực lưng thành tĩnh mạch dưới vai.",
+      "en": "The circumflex scapular vein unites with the thoracodorsal vein to form the subscapular vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_circumflex_scapular.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch mũ vai cùng động mạch mũ vai đi qua tam giác bả vai.",
+      "en": "The circumflex scapular vein passes through the triangular space with the circumflex scapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_circumflex_scapular.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.thoracodorsal",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch ngực lưng",
+    "vi_alt": [],
+    "en": "thoracodorsal vein",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch ngực lưng hợp với tĩnh mạch mũ vai thành tĩnh mạch dưới vai.",
+      "en": "The thoracodorsal vein unites with the circumflex scapular vein to form the subscapular vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_thoracodorsal.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch ngực lưng đi cùng động mạch ngực lưng và thần kinh ngực – lưng, dẫn máu từ cơ lưng rộng.",
+      "en": "The thoracodorsal vein runs with the thoracodorsal artery and nerve and drains latissimus dorsi.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_thoracodorsal.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.anterior_circumflex_humeral",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch mũ cánh tay trước",
+    "vi_alt": [],
+    "en": "anterior circumflex humeral vein",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch mũ cánh tay trước đổ vào tĩnh mạch nách.",
+      "en": "The anterior circumflex humeral vein drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_anterior_circumflex_humeral.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch mũ cánh tay trước đi kèm động mạch mũ cánh tay trước ở trước cổ phẫu thuật xương cánh tay.",
+      "en": "The anterior circumflex humeral vein accompanies the anterior circumflex humeral artery in front of the surgical neck of the humerus.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_anterior_circumflex_humeral.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.posterior_circumflex_humeral",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch mũ cánh tay sau",
+    "vi_alt": [],
+    "en": "posterior circumflex humeral vein",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch mũ cánh tay sau đổ vào tĩnh mạch nách.",
+      "en": "The posterior circumflex humeral vein drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_posterior_circumflex_humeral.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch mũ cánh tay sau cùng động mạch mũ cánh tay sau và thần kinh nách đi qua lỗ tứ giác.",
+      "en": "The posterior circumflex humeral vein passes through the quadrangular space with the posterior circumflex humeral artery and the axillary nerve.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_posterior_circumflex_humeral.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.brachial",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch cánh tay",
+    "vi_alt": [],
+    "en": "brachial veins",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch cánh tay do các tĩnh mạch quay và các tĩnh mạch trụ hợp thành ở khuỷu; tới bờ dưới cơ tròn lớn, các tĩnh mạch cánh tay hợp với tĩnh mạch nền thành tĩnh mạch nách.",
+      "en": "The brachial veins are formed by the union of the radial and ulnar veins at the elbow; at the lower border of teres major they join the basilic vein to form the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_brachial.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch cánh tay thường là hai tĩnh mạch chạy hai bên động mạch cánh tay, dẫn máu từ các cơ của cánh tay.",
+      "en": "The brachial veins are usually two veins that run on either side of the brachial artery and drain the muscles of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_brachial.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.deep_brachial",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch cánh tay sâu",
+    "vi_alt": [],
+    "en": "deep veins of arm",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch cánh tay sâu thường đổ vào các tĩnh mạch cánh tay ở phần trên cánh tay.",
+      "en": "The deep veins of arm usually drain into the brachial veins in the upper arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_deep_brachial.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch cánh tay sâu cùng động mạch cánh tay sâu chạy trong rãnh thần kinh quay, dẫn máu từ vùng cánh tay sau.",
+      "en": "The deep veins of arm run with the deep artery of arm in the radial groove and drain the back of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_deep_brachial.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.radial",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch quay",
+    "vi_alt": [],
+    "en": "radial veins",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch quay bắt đầu từ cung tĩnh mạch gan tay sâu và hợp với các tĩnh mạch trụ ở khuỷu thành các tĩnh mạch cánh tay.",
+      "en": "The radial veins begin from the deep venous palmar arch and unite with the ulnar veins at the elbow to form the brachial veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_radial.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch quay thường là hai tĩnh mạch đi kèm động mạch quay, dẫn máu từ phía ngoài cẳng tay và bàn tay.",
+      "en": "The radial veins are usually two veins that accompany the radial artery and drain the lateral side of the forearm and hand.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_radial.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.ulnar",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch trụ",
+    "vi_alt": [],
+    "en": "ulnar veins",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch trụ bắt đầu từ các cung tĩnh mạch gan tay và hợp với các tĩnh mạch quay ở khuỷu thành các tĩnh mạch cánh tay.",
+      "en": "The ulnar veins begin from the venous arches of the palm and unite with the radial veins at the elbow to form the brachial veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_ulnar.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch trụ thường là hai tĩnh mạch đi kèm động mạch trụ, dẫn máu từ phía trong cẳng tay và nhận các tĩnh mạch gian cốt ở gần khuỷu.",
+      "en": "The ulnar veins are usually two veins that accompany the ulnar artery; they drain the medial side of the forearm and receive the interosseous veins near the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_ulnar.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.anterior_interosseous",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gian cốt trước",
+    "vi_alt": [],
+    "en": "anterior interosseous veins",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gian cốt trước đổ vào các tĩnh mạch trụ ở gần khuỷu.",
+      "en": "The anterior interosseous veins drain into the ulnar veins near the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_anterior_interosseous.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch gian cốt trước đi kèm động mạch gian cốt trước ở mặt trước màng gian cốt, dẫn máu từ các cơ mặt trước cẳng tay.",
+      "en": "The anterior interosseous veins accompany the anterior interosseous artery on the anterior surface of the interosseous membrane and drain the muscles on the anterior aspect of the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_anterior_interosseous.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.posterior_interosseous",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gian cốt sau",
+    "vi_alt": [],
+    "en": "posterior interosseous veins",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gian cốt sau đổ vào các tĩnh mạch trụ ở gần khuỷu.",
+      "en": "The posterior interosseous veins drain into the ulnar veins near the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_posterior_interosseous.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch gian cốt sau đi kèm động mạch gian cốt sau, dẫn máu từ các cơ mặt sau cẳng tay.",
+      "en": "The posterior interosseous veins accompany the posterior interosseous artery and drain the muscles of the back of the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_posterior_interosseous.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.deep_palmar_arch",
+   "type": "vessel",
+   "names": {
+    "vi": "cung tĩnh mạch gan tay sâu",
+    "vi_alt": [],
+    "en": "deep venous palmar arch",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cung tĩnh mạch gan tay sâu nhận các tĩnh mạch gan đốt bàn tay và đổ vào các tĩnh mạch quay và các tĩnh mạch trụ.",
+      "en": "The deep venous palmar arch receives the palmar metacarpal veins and drains into the radial and ulnar veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_deep_palmar_arch.origin"
+      ]
+     },
+     {
+      "vi": "Cung tĩnh mạch gan tay sâu đi kèm cung động mạch gan tay sâu, trên nền các xương bàn tay.",
+      "en": "The deep venous palmar arch accompanies the deep palmar arch on the bases of the metacarpals.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_deep_palmar_arch.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.palmar_metacarpal",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan đốt bàn tay",
+    "vi_alt": [],
+    "en": "palmar metacarpal veins",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gan đốt bàn tay đổ vào cung tĩnh mạch gan tay sâu.",
+      "en": "The palmar metacarpal veins drain into the deep venous palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_palmar_metacarpal.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch gan đốt bàn tay đi kèm các động mạch gan đốt bàn tay.",
+      "en": "The palmar metacarpal veins accompany the palmar metacarpal arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_palmar_metacarpal.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.superficial_palmar_arch",
+   "type": "vessel",
+   "names": {
+    "vi": "cung tĩnh mạch gan tay nông",
+    "vi_alt": [],
+    "en": "superficial venous palmar arch",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cung tĩnh mạch gan tay nông nhận các tĩnh mạch gan ngón tay và đổ vào các tĩnh mạch trụ và các tĩnh mạch quay.",
+      "en": "The superficial venous palmar arch receives the palmar digital veins and drains into the ulnar and radial veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_superficial_palmar_arch.origin"
+      ]
+     },
+     {
+      "vi": "Cung tĩnh mạch gan tay nông đi kèm cung động mạch gan tay nông.",
+      "en": "The superficial venous palmar arch accompanies the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_superficial_palmar_arch.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.palmar_digital",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan ngón tay",
+    "vi_alt": [],
+    "en": "palmar digital veins",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gan ngón tay đổ vào cung tĩnh mạch gan tay nông.",
+      "en": "The palmar digital veins drain into the superficial venous palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_palmar_digital.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch gan ngón tay dẫn máu từ mặt gan các ngón tay và nối với các tĩnh mạch mu ngón tay qua các tĩnh mạch gian chỏm.",
+      "en": "The palmar digital veins drain the palmar side of the fingers and are connected with the dorsal digital veins by the intercapitular veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_palmar_digital.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.dorsal_venous_network_hand",
+   "type": "vessel",
+   "names": {
+    "vi": "mạng lưới tĩnh mạch mu tay",
+    "vi_alt": [],
+    "en": "dorsal venous network of hand",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Mạng lưới tĩnh mạch mu tay nhận các tĩnh mạch mu đốt bàn tay; đầu ngoài của mạng lưới liên tiếp với tĩnh mạch đầu, đầu trong liên tiếp với tĩnh mạch nền.",
+      "en": "The dorsal venous network of the hand receives the dorsal metacarpal veins; its lateral end continues as the cephalic vein and its medial end as the basilic vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_venous_network_hand.origin"
+      ]
+     },
+     {
+      "vi": "Mạng lưới tĩnh mạch mu tay nằm ngay dưới da mu tay, dẫn máu từ mặt lưng các ngón tay và mu tay.",
+      "en": "The dorsal venous network of the hand lies just beneath the skin of the back of the hand and drains the backs of the fingers and of the hand.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_venous_network_hand.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.dorsal_metacarpal",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mu đốt bàn tay",
+    "vi_alt": [],
+    "en": "dorsal metacarpal veins",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ba tĩnh mạch mu đốt bàn tay do các tĩnh mạch mu ngón tay ở hai bờ kề nhau của các ngón hợp thành và đổ vào mạng lưới tĩnh mạch mu tay.",
+      "en": "The three dorsal metacarpal veins are formed by the dorsal digital veins of the adjoining sides of the fingers and drain into the dorsal venous network.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_metacarpal.origin"
+      ]
+     },
+     {
+      "vi": "Mỗi tĩnh mạch mu đốt bàn tay dẫn máu từ mặt lưng của hai ngón tay kề nhau.",
+      "en": "Each dorsal metacarpal vein drains the backs of two adjoining fingers.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_metacarpal.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.dorsal_digital_hand",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mu ngón tay",
+    "vi_alt": [],
+    "en": "dorsal digital veins of hand",
+    "vi_draft": true
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch mu ngón tay ở hai bờ kề nhau của các ngón hợp thành các tĩnh mạch mu đốt bàn tay; tĩnh mạch của ngón cái, của bờ ngoài ngón trỏ và của bờ trong ngón út đổ thẳng vào mạng lưới tĩnh mạch mu tay.",
+      "en": "The dorsal digital veins of the adjoining sides of the fingers unite into the dorsal metacarpal veins; those of the thumb, of the lateral side of the index finger and of the medial side of the little finger drain straight into the dorsal venous network.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_digital_hand.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch mu ngón tay chạy dọc hai bờ mặt lưng của mỗi ngón và dẫn máu từ các ngón tay.",
+      "en": "The dorsal digital veins run along both sides of the back of each finger and drain it.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_digital_hand.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.intercapitular_hand",
+   "type": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gian chỏm bàn tay",
+    "vi_alt": [],
+    "en": "intercapitular veins of hand",
+    "vi_draft": true
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gian chỏm bàn tay chạy giữa chỏm các xương bàn tay, nối các tĩnh mạch gan ngón tay với các tĩnh mạch mu ngón tay.",
+      "en": "The intercapitular veins of the hand run between the heads of the metacarpals and connect the palmar with the dorsal digital veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_intercapitular_hand.origin"
+      ]
+     },
+     {
+      "vi": "Các tĩnh mạch gian chỏm bàn tay cho máu đi từ các tĩnh mạch gan ngón tay sang các tĩnh mạch mu ngón tay.",
+      "en": "The intercapitular veins of the hand let the blood pass from the palmar to the dorsal digital veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_intercapitular_hand.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.cephalic",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch đầu",
+    "vi_alt": [],
+    "en": "cephalic vein",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch đầu bắt đầu từ đầu ngoài mạng lưới tĩnh mạch mu tay và đổ vào tĩnh mạch nách ở ngay dưới xương đòn.",
+      "en": "The cephalic vein begins from the lateral end of the dorsal venous network of the hand and drains into the axillary vein just below the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_cephalic.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch đầu chạy lên ở phía ngoài cẳng tay và phía ngoài cơ nhị đầu cánh tay, rồi qua rãnh delta – ngực; tĩnh mạch này dẫn máu từ lớp nông ở phía ngoài bàn tay và cẳng tay.",
+      "en": "The cephalic vein ascends on the lateral side of the forearm and of biceps brachii, then in the deltopectoral groove; it drains the superficial layer of the lateral side of the hand and forearm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_cephalic.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Ở cổ tay, tĩnh mạch đầu chạy qua hõm lào giải phẫu, ngay dưới da.",
+      "en": "At the wrist the cephalic vein crosses the anatomical snuffbox, just beneath the skin.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_cephalic.snuffbox"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "vein.basilic",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch nền",
+    "vi_alt": [],
+    "en": "basilic vein",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch nền bắt đầu từ đầu trong mạng lưới tĩnh mạch mu tay; tới bờ dưới cơ tròn lớn, tĩnh mạch nền hợp với các tĩnh mạch cánh tay thành tĩnh mạch nách.",
+      "en": "The basilic vein begins from the medial end of the dorsal venous network of the hand; at the lower border of teres major it unites with the brachial veins to form the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_basilic.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch nền chạy lên ở phía trong cẳng tay và cánh tay, tới giữa cánh tay thì xuyên qua mạc vào sâu; tĩnh mạch này dẫn máu từ lớp nông ở phía trong bàn tay và cẳng tay.",
+      "en": "The basilic vein ascends on the medial side of the forearm and arm and pierces the deep fascia at the middle of the arm; it drains the superficial layer of the medial side of the hand and forearm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_basilic.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.median_cubital",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch giữa khuỷu",
+    "vi_alt": [],
+    "en": "median cubital vein",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch giữa khuỷu tách từ tĩnh mạch đầu, chạy chếch lên trên và vào trong rồi đổ vào tĩnh mạch nền ở trước khuỷu.",
+      "en": "The median cubital vein leaves the cephalic vein, runs obliquely upwards and medially and joins the basilic vein in front of the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_median_cubital.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch giữa khuỷu nằm ngay dưới da trong hố khuỷu ở mặt trước khuỷu, phía trước cân cơ nhị đầu.",
+      "en": "The median cubital vein lies just beneath the skin in the cubital fossa, in front of the bicipital aponeurosis.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_median_cubital.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Tĩnh mạch giữa khuỷu là nơi thường dùng để lấy máu và tiêm tĩnh mạch.",
+      "en": "The median cubital vein is a common site for taking blood and for intravenous injection.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_median_cubital.venipuncture"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "vein.median_antebrachial",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch giữa cẳng tay",
+    "vi_alt": [],
+    "en": "median antebrachial vein",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch giữa cẳng tay bắt đầu từ cung tĩnh mạch gan tay nông và đổ vào tĩnh mạch nền hoặc tĩnh mạch giữa khuỷu.",
+      "en": "The median antebrachial vein begins from the superficial venous palmar arch and drains into the basilic or the median cubital vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_median_antebrachial.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch giữa cẳng tay chạy lên ở mặt trước cẳng tay, dẫn máu từ lớp nông của gan tay và mặt trước cẳng tay.",
+      "en": "The median antebrachial vein ascends on the front of the forearm and drains the superficial layer of the palm and of the front of the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_median_antebrachial.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "v_ul_arteries",
+   "type": "group",
+   "names": {
+    "vi": "Động mạch chi trên",
+    "vi_alt": [],
+    "en": "Arteries of the upper limb",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chi trên do động mạch nách, động mạch cánh tay, động mạch quay, động mạch trụ và các nhánh của những động mạch này cấp máu.",
+      "en": "The upper limb is supplied by the axillary, brachial, radial and ulnar arteries and their branches.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.v_ul_arteries"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "v_ul_axillary",
+   "type": "group",
+   "names": {
+    "vi": "Động mạch nách",
+    "vi_alt": [],
+    "en": "Axillary artery",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch nách có sáu nhánh: động mạch ngực trên, động mạch cùng vai ngực, động mạch ngực ngoài, động mạch dưới vai, động mạch mũ cánh tay trước và động mạch mũ cánh tay sau.",
+      "en": "The axillary artery has six branches: the superior thoracic, thoracoacromial, lateral thoracic, subscapular, anterior circumflex humeral and posterior circumflex humeral arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.v_ul_axillary"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "v_ul_brachial",
+   "type": "group",
+   "names": {
+    "vi": "Động mạch cánh tay",
+    "vi_alt": [],
+    "en": "Brachial artery",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch cánh tay tách ra động mạch cánh tay sâu, động mạch bên trụ trên và động mạch bên trụ dưới, rồi chia thành động mạch quay và động mạch trụ.",
+      "en": "The brachial artery gives off the deep artery of arm and the superior and inferior ulnar collateral arteries, then divides into the radial and ulnar arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.v_ul_brachial"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "v_ul_ulnar",
+   "type": "group",
+   "names": {
+    "vi": "Động mạch trụ",
+    "vi_alt": [],
+    "en": "Ulnar artery",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch trụ tách ra động mạch quặt ngược trụ, động mạch gian cốt chung, nhánh gan cổ tay, nhánh mu cổ tay và nhánh gan tay sâu, rồi tạo nên cung động mạch gan tay nông.",
+      "en": "The ulnar artery gives off the ulnar recurrent and common interosseous arteries and the palmar carpal, dorsal carpal and deep palmar branches, then forms the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.v_ul_ulnar"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "v_ul_radial",
+   "type": "group",
+   "names": {
+    "vi": "Động mạch quay",
+    "vi_alt": [],
+    "en": "Radial artery",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quay tách ra động mạch quặt ngược quay, nhánh gan cổ tay, nhánh gan tay nông, nhánh mu cổ tay, động mạch mu đốt bàn tay thứ nhất, động mạch chính ngón cái và động mạch quay ngón trỏ, rồi trở thành cung động mạch gan tay sâu.",
+      "en": "The radial artery gives off the radial recurrent artery, the palmar carpal, superficial palmar and dorsal carpal branches, the first dorsal metacarpal artery, the princeps pollicis and the radialis indicis, then becomes the deep palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.v_ul_radial"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "v_ul_veins",
+   "type": "group",
+   "names": {
+    "vi": "Tĩnh mạch chi trên",
+    "vi_alt": [],
+    "en": "Veins of the upper limb",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Máu của chi trên trở về tĩnh mạch dưới đòn theo các tĩnh mạch sâu và các tĩnh mạch nông.",
+      "en": "The blood of the upper limb returns to the subclavian vein through the deep veins and the superficial veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.v_ul_veins"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "v_ul_deep_veins",
+   "type": "group",
+   "names": {
+    "vi": "Các tĩnh mạch sâu",
+    "vi_alt": [],
+    "en": "Deep veins of the upper limb",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch sâu đi kèm theo động mạch và mang tên như động mạch.",
+      "en": "The deep veins accompany the arteries and share their names.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.v_ul_deep_veins"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "v_ul_superficial_veins",
+   "type": "group",
+   "names": {
+    "vi": "Các tĩnh mạch nông",
+    "vi_alt": [],
+    "en": "Superficial veins of the upper limb",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch nông chạy ngay dưới da; các tĩnh mạch nông quan trọng là tĩnh mạch đầu, tĩnh mạch nền và tĩnh mạch giữa khuỷu.",
+      "en": "The superficial veins run just beneath the skin; the important ones are the cephalic, basilic and median cubital veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.v_ul_superficial_veins"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.axillary.origin",
+   "type": "landmark",
+   "part": "artery.axillary",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch nách",
+    "vi_alt": [],
+    "en": "origin of the axillary artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch nách chạy tiếp theo động mạch dưới đòn, bắt đầu ở bờ ngoài xương sườn I, sau điểm giữa xương đòn.",
+      "en": "The axillary artery is the continuation of the subclavian artery, beginning at the lateral border of the first rib, behind the midpoint of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_axillary.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_axillary.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.axillary.above_pectoralis_minor",
+   "type": "landmark",
+   "part": "artery.axillary",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "đoạn động mạch nách ở trên cơ ngực bé",
+    "vi_alt": [],
+    "en": "axillary artery above pectoralis minor",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Đoạn thứ nhất của động mạch nách nằm trên cơ ngực bé và cho một nhánh: động mạch ngực trên.",
+      "en": "The first part of the axillary artery lies above pectoralis minor and gives off one branch, the superior thoracic artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_axillary.above_pectoralis_minor"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_axillary.above_pectoralis_minor"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.axillary.behind_pectoralis_minor",
+   "type": "landmark",
+   "part": "artery.axillary",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "đoạn động mạch nách ở sau cơ ngực bé",
+    "vi_alt": [],
+    "en": "axillary artery behind pectoralis minor",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Đoạn thứ hai của động mạch nách nằm sau cơ ngực bé và cho hai nhánh: động mạch cùng vai ngực và động mạch ngực ngoài.",
+      "en": "The second part of the axillary artery lies behind pectoralis minor and gives off two branches, the thoracoacromial and lateral thoracic arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_axillary.behind_pectoralis_minor"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_axillary.behind_pectoralis_minor"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.axillary.below_pectoralis_minor",
+   "type": "landmark",
+   "part": "artery.axillary",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "đoạn động mạch nách ở dưới cơ ngực bé",
+    "vi_alt": [],
+    "en": "axillary artery below pectoralis minor",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Đoạn thứ ba của động mạch nách nằm dưới cơ ngực bé và cho ba nhánh: động mạch dưới vai, động mạch mũ cánh tay trước và động mạch mũ cánh tay sau.",
+      "en": "The third part of the axillary artery lies below pectoralis minor and gives off three branches, the subscapular and the anterior and posterior circumflex humeral arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_axillary.below_pectoralis_minor"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_axillary.below_pectoralis_minor"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.superior_thoracic.origin",
+   "type": "landmark",
+   "part": "artery.superior_thoracic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch ngực trên",
+    "vi_alt": [],
+    "en": "origin of the superior thoracic artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch ngực trên là nhánh đầu tiên của động mạch nách, tách ra ở phía trên cơ ngực bé.",
+      "en": "The superior thoracic artery is the first branch of the axillary artery, arising above pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superior_thoracic.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_superior_thoracic.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.thoracoacromial.origin",
+   "type": "landmark",
+   "part": "artery.thoracoacromial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch cùng vai ngực",
+    "vi_alt": [],
+    "en": "origin of the thoracoacromial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch cùng vai ngực là một thân ngắn tách từ đoạn thứ hai của động mạch nách, ở sau cơ ngực bé.",
+      "en": "The thoracoacromial artery is a short trunk from the second part of the axillary artery, behind pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracoacromial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_thoracoacromial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.thoracoacromial.pectoral_branches",
+   "type": "landmark",
+   "part": "artery.thoracoacromial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "các nhánh ngực động mạch cùng vai ngực",
+    "vi_alt": [],
+    "en": "pectoral branches of the thoracoacromial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các nhánh ngực của động mạch cùng vai ngực đi xuống ở mặt sâu cơ ngực lớn, giữa cơ này và cơ ngực bé.",
+      "en": "The pectoral branches of the thoracoacromial artery descend on the deep surface of pectoralis major, between it and pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracoacromial.pectoral_branches"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_thoracoacromial.pectoral_branches"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.thoracoacromial.clavicular_branch",
+   "type": "landmark",
+   "part": "artery.thoracoacromial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nhánh đòn động mạch cùng vai ngực",
+    "vi_alt": [],
+    "en": "clavicular branch of the thoracoacromial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh đòn của động mạch cùng vai ngực chạy vào trong tới khớp ức – đòn.",
+      "en": "The clavicular branch of the thoracoacromial artery runs medially to the sternoclavicular joint.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracoacromial.clavicular_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_thoracoacromial.clavicular_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.thoracoacromial.acromial_branch",
+   "type": "landmark",
+   "part": "artery.thoracoacromial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nhánh cùng vai động mạch cùng vai ngực",
+    "vi_alt": [],
+    "en": "acromial branch of the thoracoacromial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh cùng vai của động mạch cùng vai ngực chạy ra ngoài tới mạng mạch ở mỏm cùng vai và nối ở đó với các nhánh của động mạch trên vai và động mạch mũ cánh tay sau.",
+      "en": "The acromial branch of the thoracoacromial artery runs laterally to the arterial network on the acromion, where it joins branches of the suprascapular and posterior circumflex humeral arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracoacromial.acromial_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_thoracoacromial.acromial_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.thoracoacromial.deltoid_branch",
+   "type": "landmark",
+   "part": "artery.thoracoacromial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nhánh delta động mạch cùng vai ngực",
+    "vi_alt": [],
+    "en": "deltoid branch of the thoracoacromial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh delta của động mạch cùng vai ngực đi xuống trong rãnh delta – ngực, giữa cơ delta và cơ ngực lớn, cùng tĩnh mạch đầu.",
+      "en": "The deltoid branch of the thoracoacromial artery descends in the deltopectoral groove, between deltoid and pectoralis major, with the cephalic vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracoacromial.deltoid_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_thoracoacromial.deltoid_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.lateral_thoracic.origin",
+   "type": "landmark",
+   "part": "artery.lateral_thoracic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch ngực ngoài",
+    "vi_alt": [],
+    "en": "origin of the lateral thoracic artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch ngực ngoài tách từ đoạn thứ hai của động mạch nách, ở sau cơ ngực bé.",
+      "en": "The lateral thoracic artery arises from the second part of the axillary artery, behind pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_lateral_thoracic.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_lateral_thoracic.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.subscapular.origin",
+   "type": "landmark",
+   "part": "artery.subscapular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch dưới vai",
+    "vi_alt": [],
+    "en": "origin of the subscapular artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch dưới vai là nhánh lớn nhất của động mạch nách, tách ra ở phía dưới cơ ngực bé.",
+      "en": "The subscapular artery is the largest branch of the axillary artery, arising below pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_subscapular.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_subscapular.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.circumflex_scapular.origin",
+   "type": "landmark",
+   "part": "artery.circumflex_scapular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch mũ vai",
+    "vi_alt": [],
+    "en": "origin of the circumflex scapular artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ vai là một nhánh của động mạch dưới vai.",
+      "en": "The circumflex scapular artery is a branch of the subscapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_circumflex_scapular.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_circumflex_scapular.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.circumflex_scapular.triangular_space",
+   "type": "landmark",
+   "part": "artery.circumflex_scapular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "đoạn động mạch mũ vai trong tam giác bả vai",
+    "vi_alt": [],
+    "en": "circumflex scapular artery in the triangular space",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ vai vòng quanh bờ ngoài xương vai, qua tam giác bả vai ra sau và tiếp nối với động mạch trên vai.",
+      "en": "The circumflex scapular artery curves around the lateral border of the scapula through the triangular space to the back and joins the suprascapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_circumflex_scapular.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_circumflex_scapular.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.thoracodorsal.origin",
+   "type": "landmark",
+   "part": "artery.thoracodorsal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch ngực lưng",
+    "vi_alt": [],
+    "en": "origin of the thoracodorsal artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch ngực lưng là một nhánh của động mạch dưới vai.",
+      "en": "The thoracodorsal artery is a branch of the subscapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_thoracodorsal.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_thoracodorsal.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.anterior_circumflex_humeral.origin",
+   "type": "landmark",
+   "part": "artery.anterior_circumflex_humeral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch mũ cánh tay trước",
+    "vi_alt": [],
+    "en": "origin of the anterior circumflex humeral artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ cánh tay trước tách từ đoạn động mạch nách ở phía dưới cơ ngực bé.",
+      "en": "The anterior circumflex humeral artery arises from the part of the axillary artery below pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_anterior_circumflex_humeral.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_anterior_circumflex_humeral.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.anterior_circumflex_humeral.ascending_branch",
+   "type": "landmark",
+   "part": "artery.anterior_circumflex_humeral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nhánh lên động mạch mũ cánh tay trước",
+    "vi_alt": [],
+    "en": "ascending branch of the anterior circumflex humeral artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh lên của động mạch mũ cánh tay trước chạy lên trong rãnh gian củ, cấp máu cho chỏm xương cánh tay và khớp vai.",
+      "en": "The ascending branch of the anterior circumflex humeral artery runs up the intertubercular sulcus and supplies the head of the humerus and the shoulder joint.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_anterior_circumflex_humeral.ascending_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_anterior_circumflex_humeral.ascending_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.anterior_circumflex_humeral.surgical_neck",
+   "type": "landmark",
+   "part": "artery.anterior_circumflex_humeral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "đoạn động mạch mũ cánh tay trước ở trước cổ phẫu thuật xương cánh tay",
+    "vi_alt": [],
+    "en": "anterior circumflex humeral artery in front of the surgical neck of the humerus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ cánh tay trước chạy ra ngoài ở trước cổ phẫu thuật xương cánh tay và tiếp nối với động mạch mũ cánh tay sau.",
+      "en": "The anterior circumflex humeral artery runs laterally in front of the surgical neck of the humerus and joins the posterior circumflex humeral artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_anterior_circumflex_humeral.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_anterior_circumflex_humeral.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.posterior_circumflex_humeral.origin",
+   "type": "landmark",
+   "part": "artery.posterior_circumflex_humeral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch mũ cánh tay sau",
+    "vi_alt": [],
+    "en": "origin of the posterior circumflex humeral artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ cánh tay sau tách từ đoạn động mạch nách ở phía dưới cơ ngực bé.",
+      "en": "The posterior circumflex humeral artery arises from the part of the axillary artery below pectoralis minor.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_posterior_circumflex_humeral.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_posterior_circumflex_humeral.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.posterior_circumflex_humeral.quadrangular_space",
+   "type": "landmark",
+   "part": "artery.posterior_circumflex_humeral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "đoạn động mạch mũ cánh tay sau trong lỗ tứ giác",
+    "vi_alt": [],
+    "en": "posterior circumflex humeral artery in the quadrangular space",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ cánh tay sau cùng thần kinh nách đi qua lỗ tứ giác, vòng quanh mặt sau cổ phẫu thuật xương cánh tay và cấp máu cho cơ delta.",
+      "en": "The posterior circumflex humeral artery passes through the quadrangular space with the axillary nerve, winds around the posterior aspect of the surgical neck of the humerus and supplies deltoid.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_posterior_circumflex_humeral.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_posterior_circumflex_humeral.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.posterior_circumflex_humeral.surgical_neck",
+   "type": "landmark",
+   "part": "artery.posterior_circumflex_humeral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "đoạn động mạch mũ cánh tay sau ở sau cổ phẫu thuật xương cánh tay",
+    "vi_alt": [],
+    "en": "posterior circumflex humeral artery behind the surgical neck of the humerus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Thần kinh nách và động mạch mũ cánh tay sau nằm sát cổ phẫu thuật.",
+      "en": "The axillary nerve and the posterior circumflex humeral artery lie close against the surgical neck.",
+      "facts_in_text": [
+       "f.humerus.surgical_neck.axillary_nerve"
+      ]
+     },
+     {
+      "vi": "Động mạch mũ cánh tay sau cùng thần kinh nách đi qua lỗ tứ giác, vòng quanh mặt sau cổ phẫu thuật xương cánh tay và cấp máu cho cơ delta.",
+      "en": "The posterior circumflex humeral artery passes through the quadrangular space with the axillary nerve, winds around the posterior aspect of the surgical neck of the humerus and supplies deltoid.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_posterior_circumflex_humeral.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.surgical_neck.axillary_nerve",
+    "f.upper_limb_vessels.artery_posterior_circumflex_humeral.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.brachial.origin",
+   "type": "landmark",
+   "part": "artery.brachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch cánh tay",
+    "vi_alt": [],
+    "en": "origin of the brachial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch cánh tay chạy tiếp theo động mạch nách, bắt đầu ở giới hạn dưới của hố nách: bờ dưới cơ ngực lớn ở phía trước, bờ dưới cơ tròn lớn ở phía sau.",
+      "en": "The brachial artery is the continuation of the axillary artery, beginning at the lower limit of the axilla: the lower border of pectoralis major in front, that of teres major behind.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_brachial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_brachial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.brachial.cubital_fossa",
+   "type": "landmark",
+   "part": "artery.brachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đoạn động mạch cánh tay trong hố khuỷu ở mặt trước khuỷu",
+    "vi_alt": [],
+    "en": "brachial artery in the cubital fossa",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Mạch đập của động mạch cánh tay sờ thấy được ở mặt trước khuỷu, ngay phía trong gân cơ nhị đầu cánh tay; huyết áp thường được đo ở động mạch này.",
+      "en": "The brachial pulse can be felt in front of the elbow, just medial to the tendon of biceps brachii; blood pressure is usually measured on this artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_brachial.pulse"
+      ]
+     },
+     {
+      "vi": "Động mạch cánh tay đi xuống dọc bờ trong cơ nhị đầu cánh tay cùng thần kinh giữa, tới hố khuỷu ở mặt trước khuỷu thì chia thành động mạch quay và động mạch trụ.",
+      "en": "The brachial artery descends along the medial border of biceps brachii with the median nerve and divides in the cubital fossa into the radial and ulnar arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_brachial.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_brachial.pulse",
+    "f.upper_limb_vessels.artery_brachial.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.deep_brachial.origin",
+   "type": "landmark",
+   "part": "artery.deep_brachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch cánh tay sâu",
+    "vi_alt": [],
+    "en": "origin of the deep artery of arm",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch cánh tay sâu là nhánh đầu tiên của động mạch cánh tay, tách ra ngay dưới bờ dưới cơ tròn lớn.",
+      "en": "The deep artery of arm is the first branch of the brachial artery, arising just below the lower border of teres major.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_brachial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_deep_brachial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.deep_brachial.deltoid_branch",
+   "type": "landmark",
+   "part": "artery.deep_brachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nhánh delta động mạch cánh tay sâu",
+    "vi_alt": [],
+    "en": "deltoid branch of the deep artery of arm",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh delta của động mạch cánh tay sâu chạy lên và nối với động mạch mũ cánh tay sau.",
+      "en": "The deltoid branch of the deep artery of arm runs upwards and joins the posterior circumflex humeral artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_brachial.deltoid_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_deep_brachial.deltoid_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.deep_brachial.triangular_interval",
+   "type": "landmark",
+   "part": "artery.deep_brachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đoạn động mạch cánh tay sâu trong tam giác cánh tay tam đầu",
+    "vi_alt": [],
+    "en": "deep artery of arm in the triangular interval",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch cánh tay sâu cùng thần kinh quay đi qua tam giác cánh tay tam đầu, ngay dưới cơ tròn lớn, để ra khu cánh tay sau.",
+      "en": "The deep artery of arm passes with the radial nerve through the triangular interval, just below teres major, to the back of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_brachial.triangular_interval"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_deep_brachial.triangular_interval"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.deep_brachial.radial_groove",
+   "type": "landmark",
+   "part": "artery.deep_brachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đoạn động mạch cánh tay sâu trong rãnh thần kinh quay",
+    "vi_alt": [],
+    "en": "deep artery of arm in the radial groove",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Thần kinh quay và động mạch cánh tay sâu nằm trong rãnh này.",
+      "en": "The radial nerve and the profunda brachii artery lie in this groove.",
+      "facts_in_text": [
+       "f.humerus.radial_groove.radial_nerve"
+      ]
+     },
+     {
+      "vi": "Động mạch cánh tay sâu cùng thần kinh quay chạy trong rãnh thần kinh quay ở mặt sau xương cánh tay và cấp máu cho vùng cánh tay sau.",
+      "en": "The deep artery of arm runs with the radial nerve in the radial groove on the posterior surface of the humerus and supplies the posterior region of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_brachial.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.radial_groove.radial_nerve",
+    "f.upper_limb_vessels.artery_deep_brachial.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.middle_collateral.origin",
+   "type": "landmark",
+   "part": "artery.middle_collateral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch bên giữa",
+    "vi_alt": [],
+    "en": "origin of the medial collateral artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch bên giữa là một trong hai nhánh tận của động mạch cánh tay sâu.",
+      "en": "The medial collateral artery is one of the two terminal branches of the deep artery of arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_middle_collateral.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_middle_collateral.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radial_collateral.origin",
+   "type": "landmark",
+   "part": "artery.radial_collateral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch bên quay",
+    "vi_alt": [],
+    "en": "origin of the radial collateral artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch bên quay là một trong hai nhánh tận của động mạch cánh tay sâu.",
+      "en": "The radial collateral artery is one of the two terminal branches of the deep artery of arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial_collateral.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radial_collateral.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.superior_ulnar_collateral.origin",
+   "type": "landmark",
+   "part": "artery.superior_ulnar_collateral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch bên trụ trên",
+    "vi_alt": [],
+    "en": "origin of the superior ulnar collateral artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch bên trụ trên tách từ động mạch cánh tay ở gần giữa cánh tay.",
+      "en": "The superior ulnar collateral artery arises from the brachial artery near the middle of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superior_ulnar_collateral.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_superior_ulnar_collateral.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.superior_ulnar_collateral.behind_medial_epicondyle",
+   "type": "landmark",
+   "part": "artery.superior_ulnar_collateral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đoạn động mạch bên trụ trên ở sau mỏm trên lồi cầu trong",
+    "vi_alt": [],
+    "en": "superior ulnar collateral artery behind the medial epicondyle",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch bên trụ trên cùng thần kinh trụ xuyên qua vách gian cơ trong, đi xuống sau mỏm trên lồi cầu trong và tiếp nối với nhánh sau của động mạch quặt ngược trụ.",
+      "en": "The superior ulnar collateral artery pierces the medial intermuscular septum with the ulnar nerve, descends behind the medial epicondyle and joins the posterior branch of the ulnar recurrent artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superior_ulnar_collateral.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_superior_ulnar_collateral.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.inferior_ulnar_collateral.origin",
+   "type": "landmark",
+   "part": "artery.inferior_ulnar_collateral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch bên trụ dưới",
+    "vi_alt": [],
+    "en": "origin of the inferior ulnar collateral artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch bên trụ dưới tách từ động mạch cánh tay ở khoảng 5 cm trên khuỷu.",
+      "en": "The inferior ulnar collateral artery arises from the brachial artery about 5 cm above the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_inferior_ulnar_collateral.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_inferior_ulnar_collateral.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.inferior_ulnar_collateral.posterior_branch",
+   "type": "landmark",
+   "part": "artery.inferior_ulnar_collateral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nhánh sau động mạch bên trụ dưới",
+    "vi_alt": [],
+    "en": "posterior branch of the inferior ulnar collateral artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh sau của động mạch bên trụ dưới xuyên qua vách gian cơ trong, vòng ra sau xương cánh tay ở phía trên khuỷu và nối với động mạch bên giữa.",
+      "en": "The posterior branch of the inferior ulnar collateral artery pierces the medial intermuscular septum, winds around the posterior aspect of the humerus above the elbow and joins the medial collateral artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_inferior_ulnar_collateral.posterior_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_inferior_ulnar_collateral.posterior_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.ulnar.origin",
+   "type": "landmark",
+   "part": "artery.ulnar",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch trụ",
+    "vi_alt": [],
+    "en": "origin of the ulnar artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch trụ là một trong hai nhánh tận của động mạch cánh tay, bắt đầu trong hố khuỷu ở mặt trước khuỷu, ngay dưới nếp gấp khuỷu.",
+      "en": "The ulnar artery is one of the two terminal branches of the brachial artery, beginning in the cubital fossa just below the elbow crease.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_ulnar.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.ulnar.deep_palmar_branch",
+   "type": "landmark",
+   "part": "artery.ulnar",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nhánh gan tay sâu động mạch trụ",
+    "vi_alt": [],
+    "en": "deep palmar branch of the ulnar artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh gan tay sâu của động mạch trụ đi vào sâu giữa các cơ mô út và nối với động mạch quay để tạo nên cung động mạch gan tay sâu.",
+      "en": "The deep palmar branch of the ulnar artery passes deep between the hypothenar muscles and joins the radial artery to complete the deep palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar.deep_palmar_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_ulnar.deep_palmar_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.ulnar.palmar_carpal_branch",
+   "type": "landmark",
+   "part": "artery.ulnar",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nhánh gan cổ tay động mạch trụ",
+    "vi_alt": [],
+    "en": "palmar carpal branch of the ulnar artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh gan cổ tay của động mạch trụ chạy ngang trước cổ tay, ở sau các gân gấp, và nối với nhánh gan cổ tay của động mạch quay.",
+      "en": "The palmar carpal branch of the ulnar artery runs across the front of the wrist behind the flexor tendons and joins the palmar carpal branch of the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar.palmar_carpal_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_ulnar.palmar_carpal_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.ulnar.dorsal_carpal_branch",
+   "type": "landmark",
+   "part": "artery.ulnar",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nhánh mu cổ tay động mạch trụ",
+    "vi_alt": [],
+    "en": "dorsal carpal branch of the ulnar artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh mu cổ tay của động mạch trụ chạy ra mu cổ tay và nối với nhánh mu cổ tay của động mạch quay thành cung mu cổ tay.",
+      "en": "The dorsal carpal branch of the ulnar artery runs to the back of the wrist and joins the dorsal carpal branch of the radial artery to form the dorsal carpal arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar.dorsal_carpal_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_ulnar.dorsal_carpal_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.ulnar.lateral_to_pisiform",
+   "type": "landmark",
+   "part": "artery.ulnar",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đoạn động mạch trụ ở phía ngoài xương đậu",
+    "vi_alt": [],
+    "en": "ulnar artery lateral to the pisiform",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch trụ đi xuống ở phía trong cẳng tay, dưới sự che phủ của cơ gấp cổ tay trụ, qua cổ tay ở phía ngoài xương đậu rồi tạo nên cung động mạch gan tay nông.",
+      "en": "The ulnar artery descends on the medial side of the forearm, covered by flexor carpi ulnaris, crosses the wrist lateral to the pisiform and forms the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_ulnar.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.ulnar_recurrent.origin",
+   "type": "landmark",
+   "part": "artery.ulnar_recurrent",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch quặt ngược trụ",
+    "vi_alt": [],
+    "en": "origin of the ulnar recurrent artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quặt ngược trụ tách từ động mạch trụ ngay dưới khuỷu, gồm nhánh trước và nhánh sau.",
+      "en": "The ulnar recurrent artery arises from the ulnar artery just below the elbow and has an anterior and a posterior branch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar_recurrent.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_ulnar_recurrent.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.ulnar_recurrent.anterior_branch",
+   "type": "landmark",
+   "part": "artery.ulnar_recurrent",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nhánh trước động mạch quặt ngược trụ",
+    "vi_alt": [],
+    "en": "anterior branch of the ulnar recurrent artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh trước của động mạch quặt ngược trụ chạy lên giữa cơ cánh tay và cơ sấp tròn, rồi nối với động mạch bên trụ dưới ở trước mỏm trên lồi cầu trong.",
+      "en": "The anterior branch of the ulnar recurrent artery ascends between brachialis and pronator teres and joins the inferior ulnar collateral artery in front of the medial epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar_recurrent.anterior_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_ulnar_recurrent.anterior_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.ulnar_recurrent.posterior_branch",
+   "type": "landmark",
+   "part": "artery.ulnar_recurrent",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nhánh sau động mạch quặt ngược trụ",
+    "vi_alt": [],
+    "en": "posterior branch of the ulnar recurrent artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh sau của động mạch quặt ngược trụ chạy lên sau mỏm trên lồi cầu trong, giữa hai đầu cơ gấp cổ tay trụ, và nối với các động mạch bên trụ.",
+      "en": "The posterior branch of the ulnar recurrent artery ascends behind the medial epicondyle, between the two heads of flexor carpi ulnaris, and joins the ulnar collateral arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_ulnar_recurrent.posterior_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_ulnar_recurrent.posterior_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.common_interosseous.origin",
+   "type": "landmark",
+   "part": "artery.common_interosseous",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch gian cốt chung",
+    "vi_alt": [],
+    "en": "origin of the common interosseous artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch gian cốt chung là một thân ngắn tách từ động mạch trụ, chia ngay thành động mạch gian cốt trước và động mạch gian cốt sau.",
+      "en": "The common interosseous artery is a short trunk from the ulnar artery that divides at once into the anterior and posterior interosseous arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_common_interosseous.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_common_interosseous.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.anterior_interosseous.origin",
+   "type": "landmark",
+   "part": "artery.anterior_interosseous",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch gian cốt trước",
+    "vi_alt": [],
+    "en": "origin of the anterior interosseous artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch gian cốt trước là một trong hai nhánh tận của động mạch gian cốt chung.",
+      "en": "The anterior interosseous artery is one of the two terminal branches of the common interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_anterior_interosseous.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_anterior_interosseous.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.anterior_interosseous.posterior_branch",
+   "type": "landmark",
+   "part": "artery.anterior_interosseous",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nhánh sau động mạch gian cốt trước",
+    "vi_alt": [],
+    "en": "posterior branch of the anterior interosseous artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh sau của động mạch gian cốt trước xuyên qua màng gian cốt cẳng tay ở bờ trên cơ sấp vuông ra mặt sau cẳng tay, rồi đi xuống nối với cung mu cổ tay.",
+      "en": "The posterior branch of the anterior interosseous artery pierces the interosseous membrane at the upper border of pronator quadratus, reaches the back of the forearm and descends to join the dorsal carpal arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_anterior_interosseous.posterior_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_anterior_interosseous.posterior_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.posterior_interosseous.origin",
+   "type": "landmark",
+   "part": "artery.posterior_interosseous",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch gian cốt sau",
+    "vi_alt": [],
+    "en": "origin of the posterior interosseous artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch gian cốt sau là một trong hai nhánh tận của động mạch gian cốt chung.",
+      "en": "The posterior interosseous artery is one of the two terminal branches of the common interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_posterior_interosseous.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_posterior_interosseous.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.recurrent_interosseous.origin",
+   "type": "landmark",
+   "part": "artery.recurrent_interosseous",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch quặt ngược gian cốt",
+    "vi_alt": [],
+    "en": "origin of the recurrent interosseous artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quặt ngược gian cốt tách từ động mạch gian cốt sau.",
+      "en": "The recurrent interosseous artery arises from the posterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_recurrent_interosseous.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_recurrent_interosseous.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.recurrent_interosseous.behind_lateral_epicondyle",
+   "type": "landmark",
+   "part": "artery.recurrent_interosseous",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đoạn động mạch quặt ngược gian cốt ở sau mỏm trên lồi cầu ngoài",
+    "vi_alt": [],
+    "en": "recurrent interosseous artery behind the lateral epicondyle",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quặt ngược gian cốt chạy lên dưới cơ khuỷu tới phía sau mỏm trên lồi cầu ngoài và tiếp nối với động mạch bên giữa.",
+      "en": "The recurrent interosseous artery ascends beneath anconeus to the posterior aspect of the lateral epicondyle and joins the medial collateral artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_recurrent_interosseous.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_recurrent_interosseous.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.superficial_palmar_arch.origin",
+   "type": "landmark",
+   "part": "artery.superficial_palmar_arch",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cung động mạch gan tay nông",
+    "vi_alt": [],
+    "en": "origin of the superficial palmar arch",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cung động mạch gan tay nông chủ yếu do động mạch trụ tạo nên, nối với nhánh gan tay nông của động mạch quay.",
+      "en": "The superficial palmar arch is formed mainly by the ulnar artery, joined by the superficial palmar branch of the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_superficial_palmar_arch.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_superficial_palmar_arch.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.common_palmar_digital.origin",
+   "type": "landmark",
+   "part": "artery.common_palmar_digital",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy các động mạch gan ngón tay chung",
+    "vi_alt": [],
+    "en": "origin of the common palmar digital arteries",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Ba động mạch gan ngón tay chung tách từ cung động mạch gan tay nông.",
+      "en": "The three common palmar digital arteries arise from the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_common_palmar_digital.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_common_palmar_digital.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.proper_palmar_digital.origin",
+   "type": "landmark",
+   "part": "artery.proper_palmar_digital",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy các động mạch gan ngón tay riêng",
+    "vi_alt": [],
+    "en": "origin of the proper palmar digital arteries",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Mỗi động mạch gan ngón tay chung chia thành hai động mạch gan ngón tay riêng; động mạch cho bờ trong ngón út tách thẳng từ cung động mạch gan tay nông.",
+      "en": "Each common palmar digital artery divides into two proper palmar digital arteries; the artery for the medial side of the little finger arises directly from the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_proper_palmar_digital.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_proper_palmar_digital.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radial.origin",
+   "type": "landmark",
+   "part": "artery.radial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch quay",
+    "vi_alt": [],
+    "en": "origin of the radial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quay là một trong hai nhánh tận của động mạch cánh tay, bắt đầu trong hố khuỷu ở mặt trước khuỷu, ngay dưới nếp gấp khuỷu.",
+      "en": "The radial artery is one of the two terminal branches of the brachial artery, beginning in the cubital fossa just below the elbow crease.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radial.palmar_carpal_branch",
+   "type": "landmark",
+   "part": "artery.radial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nhánh gan cổ tay động mạch quay",
+    "vi_alt": [],
+    "en": "palmar carpal branch of the radial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh gan cổ tay của động mạch quay chạy ngang trước cổ tay, ở sau các gân gấp, và nối với nhánh gan cổ tay của động mạch trụ.",
+      "en": "The palmar carpal branch of the radial artery runs across the front of the wrist behind the flexor tendons and joins the palmar carpal branch of the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.palmar_carpal_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radial.palmar_carpal_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radial.superficial_palmar_branch",
+   "type": "landmark",
+   "part": "artery.radial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nhánh gan tay nông động mạch quay",
+    "vi_alt": [],
+    "en": "superficial palmar branch of the radial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh gan tay nông của động mạch quay tách ra ngay trước khi động mạch vòng quanh phía ngoài cổ tay, đi vào các cơ mô cái và thường nối với động mạch trụ để tạo nên cung động mạch gan tay nông.",
+      "en": "The superficial palmar branch of the radial artery arises just before the artery winds around the lateral side of the wrist, enters the thenar muscles and usually joins the ulnar artery to complete the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.superficial_palmar_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radial.superficial_palmar_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radial.dorsal_carpal_branch",
+   "type": "landmark",
+   "part": "artery.radial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nhánh mu cổ tay động mạch quay",
+    "vi_alt": [],
+    "en": "dorsal carpal branch of the radial artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Nhánh mu cổ tay của động mạch quay chạy ngang vào trong ở mu cổ tay và nối với nhánh mu cổ tay của động mạch trụ thành cung mu cổ tay.",
+      "en": "The dorsal carpal branch of the radial artery runs medially across the back of the wrist and joins the dorsal carpal branch of the ulnar artery to form the dorsal carpal arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.dorsal_carpal_branch"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radial.dorsal_carpal_branch"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radial.front_of_radius",
+   "type": "landmark",
+   "part": "artery.radial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đoạn động mạch quay ở trước đầu dưới xương quay",
+    "vi_alt": [],
+    "en": "radial artery in front of the lower end of the radius",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Mạch đập của động mạch quay sờ thấy được ở ngay trên cổ tay, trước đầu dưới xương quay, và trong hõm lào giải phẫu.",
+      "en": "The radial pulse can be felt just above the wrist, in front of the lower end of the radius, and in the anatomical snuffbox.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.pulse"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radial.pulse"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radial.anatomical_snuffbox",
+   "type": "landmark",
+   "part": "artery.radial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đoạn động mạch quay trong hõm lào giải phẫu",
+    "vi_alt": [],
+    "en": "radial artery in the anatomical snuffbox",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quay đi xuống ở phía ngoài mặt trước cẳng tay, vòng quanh phía ngoài cổ tay qua hõm lào giải phẫu, đi giữa hai đầu cơ gian cốt mu tay thứ nhất vào gan tay và trở thành cung động mạch gan tay sâu.",
+      "en": "The radial artery descends on the lateral side of the front of the forearm, winds around the lateral side of the wrist through the anatomical snuffbox, passes between the two heads of the first dorsal interosseous into the palm and becomes the deep palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.function"
+      ]
+     },
+     {
+      "vi": "Mạch đập của động mạch quay sờ thấy được ở ngay trên cổ tay, trước đầu dưới xương quay, và trong hõm lào giải phẫu.",
+      "en": "The radial pulse can be felt just above the wrist, in front of the lower end of the radius, and in the anatomical snuffbox.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.pulse"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radial.function",
+    "f.upper_limb_vessels.artery_radial.pulse"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radial.first_interosseous",
+   "type": "landmark",
+   "part": "artery.radial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đoạn động mạch quay giữa hai đầu cơ gian cốt mu tay thứ nhất",
+    "vi_alt": [],
+    "en": "radial artery between the two heads of the first dorsal interosseous",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quay đi xuống ở phía ngoài mặt trước cẳng tay, vòng quanh phía ngoài cổ tay qua hõm lào giải phẫu, đi giữa hai đầu cơ gian cốt mu tay thứ nhất vào gan tay và trở thành cung động mạch gan tay sâu.",
+      "en": "The radial artery descends on the lateral side of the front of the forearm, winds around the lateral side of the wrist through the anatomical snuffbox, passes between the two heads of the first dorsal interosseous into the palm and becomes the deep palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radial.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radial_recurrent.origin",
+   "type": "landmark",
+   "part": "artery.radial_recurrent",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch quặt ngược quay",
+    "vi_alt": [],
+    "en": "origin of the radial recurrent artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quặt ngược quay tách từ động mạch quay ngay dưới khuỷu.",
+      "en": "The radial recurrent artery arises from the radial artery just below the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radial_recurrent.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radial_recurrent.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.first_dorsal_metacarpal.origin",
+   "type": "landmark",
+   "part": "artery.first_dorsal_metacarpal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch mu đốt bàn tay thứ nhất",
+    "vi_alt": [],
+    "en": "origin of the first dorsal metacarpal artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mu đốt bàn tay thứ nhất tách thẳng từ động mạch quay.",
+      "en": "The first dorsal metacarpal artery arises directly from the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_first_dorsal_metacarpal.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_first_dorsal_metacarpal.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.princeps_pollicis.origin",
+   "type": "landmark",
+   "part": "artery.princeps_pollicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch chính ngón cái",
+    "vi_alt": [],
+    "en": "origin of the princeps pollicis artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch chính ngón cái tách từ động mạch quay khi động mạch này đi vào gan tay.",
+      "en": "The princeps pollicis artery arises from the radial artery as it enters the palm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_princeps_pollicis.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_princeps_pollicis.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.radialis_indicis.origin",
+   "type": "landmark",
+   "part": "artery.radialis_indicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy động mạch quay ngón trỏ",
+    "vi_alt": [],
+    "en": "origin of the radialis indicis artery",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quay ngón trỏ tách từ động mạch quay, ở gần động mạch chính ngón cái.",
+      "en": "The radialis indicis artery arises from the radial artery, close to the princeps pollicis artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_radialis_indicis.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_radialis_indicis.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.deep_palmar_arch.origin",
+   "type": "landmark",
+   "part": "artery.deep_palmar_arch",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cung động mạch gan tay sâu",
+    "vi_alt": [],
+    "en": "origin of the deep palmar arch",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cung động mạch gan tay sâu chủ yếu do động mạch quay tạo nên, nối với nhánh gan tay sâu của động mạch trụ.",
+      "en": "The deep palmar arch is formed mainly by the radial artery, joined by the deep palmar branch of the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_palmar_arch.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_deep_palmar_arch.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.deep_palmar_arch.perforating_branches",
+   "type": "landmark",
+   "part": "artery.deep_palmar_arch",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "các nhánh xuyên cung động mạch gan tay sâu",
+    "vi_alt": [],
+    "en": "perforating branches of the deep palmar arch",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các nhánh xuyên của cung động mạch gan tay sâu đi qua các khoang giữa các xương bàn tay ra mu tay và nối với các động mạch mu đốt bàn tay.",
+      "en": "The perforating branches of the deep palmar arch pass between the metacarpals to the back of the hand and join the dorsal metacarpal arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_deep_palmar_arch.perforating_branches"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_deep_palmar_arch.perforating_branches"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.palmar_metacarpal.origin",
+   "type": "landmark",
+   "part": "artery.palmar_metacarpal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy các động mạch gan đốt bàn tay",
+    "vi_alt": [],
+    "en": "origin of the palmar metacarpal arteries",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Ba động mạch gan đốt bàn tay tách từ cung động mạch gan tay sâu.",
+      "en": "The three palmar metacarpal arteries arise from the deep palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_palmar_metacarpal.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_palmar_metacarpal.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.dorsal_metacarpal.origin",
+   "type": "landmark",
+   "part": "artery.dorsal_metacarpal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy các động mạch mu đốt bàn tay",
+    "vi_alt": [],
+    "en": "origin of the dorsal metacarpal arteries",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các động mạch mu đốt bàn tay thứ hai đến thứ tư tách từ cung mu cổ tay, do các nhánh mu cổ tay của động mạch quay và động mạch trụ tạo nên.",
+      "en": "The second to fourth dorsal metacarpal arteries arise from the dorsal carpal arch, which the dorsal carpal branches of the radial and ulnar arteries form.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_dorsal_metacarpal.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_dorsal_metacarpal.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "artery.dorsal_digital_hand.origin",
+   "type": "landmark",
+   "part": "artery.dorsal_digital_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy các động mạch mu ngón tay",
+    "vi_alt": [],
+    "en": "origin of the dorsal digital arteries of hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Mỗi động mạch mu đốt bàn tay chia thành hai động mạch mu ngón tay.",
+      "en": "Each dorsal metacarpal artery divides into two dorsal digital arteries.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.artery_dorsal_digital_hand.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.artery_dorsal_digital_hand.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.axillary.origin",
+   "type": "landmark",
+   "part": "vein.axillary",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy tĩnh mạch nách",
+    "vi_alt": [],
+    "en": "origin of the axillary vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch nách do tĩnh mạch nền và các tĩnh mạch cánh tay hợp thành ở bờ dưới cơ tròn lớn; tới bờ ngoài xương sườn I, tĩnh mạch nách đổi tên thành tĩnh mạch dưới đòn.",
+      "en": "The axillary vein is formed by the union of the basilic vein and the brachial veins at the lower border of teres major; at the lateral border of the first rib it becomes the subclavian vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_axillary.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_axillary.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.axillary.end",
+   "type": "landmark",
+   "part": "vein.axillary",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch nách",
+    "vi_alt": [],
+    "en": "end of the axillary vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch nách do tĩnh mạch nền và các tĩnh mạch cánh tay hợp thành ở bờ dưới cơ tròn lớn; tới bờ ngoài xương sườn I, tĩnh mạch nách đổi tên thành tĩnh mạch dưới đòn.",
+      "en": "The axillary vein is formed by the union of the basilic vein and the brachial veins at the lower border of teres major; at the lateral border of the first rib it becomes the subclavian vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_axillary.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_axillary.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.thoracoacromial.end",
+   "type": "landmark",
+   "part": "vein.thoracoacromial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch cùng vai ngực",
+    "vi_alt": [],
+    "en": "end of the thoracoacromial vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch cùng vai ngực đổ vào tĩnh mạch nách.",
+      "en": "The thoracoacromial vein drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_thoracoacromial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_thoracoacromial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.lateral_thoracic.end",
+   "type": "landmark",
+   "part": "vein.lateral_thoracic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch ngực ngoài",
+    "vi_alt": [],
+    "en": "end of the lateral thoracic vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch ngực ngoài đổ vào tĩnh mạch nách.",
+      "en": "The lateral thoracic vein drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_lateral_thoracic.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_lateral_thoracic.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.subscapular.end",
+   "type": "landmark",
+   "part": "vein.subscapular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch dưới vai",
+    "vi_alt": [],
+    "en": "end of the subscapular vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch dưới vai do tĩnh mạch mũ vai và tĩnh mạch ngực lưng hợp thành, rồi đổ vào tĩnh mạch nách.",
+      "en": "The subscapular vein is formed by the circumflex scapular and thoracodorsal veins and drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_subscapular.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_subscapular.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.circumflex_scapular.end",
+   "type": "landmark",
+   "part": "vein.circumflex_scapular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch mũ vai",
+    "vi_alt": [],
+    "en": "end of the circumflex scapular vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch mũ vai hợp với tĩnh mạch ngực lưng thành tĩnh mạch dưới vai.",
+      "en": "The circumflex scapular vein unites with the thoracodorsal vein to form the subscapular vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_circumflex_scapular.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_circumflex_scapular.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.thoracodorsal.end",
+   "type": "landmark",
+   "part": "vein.thoracodorsal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch ngực lưng",
+    "vi_alt": [],
+    "en": "end of the thoracodorsal vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch ngực lưng hợp với tĩnh mạch mũ vai thành tĩnh mạch dưới vai.",
+      "en": "The thoracodorsal vein unites with the circumflex scapular vein to form the subscapular vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_thoracodorsal.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_thoracodorsal.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.anterior_circumflex_humeral.end",
+   "type": "landmark",
+   "part": "vein.anterior_circumflex_humeral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch mũ cánh tay trước",
+    "vi_alt": [],
+    "en": "end of the anterior circumflex humeral vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch mũ cánh tay trước đổ vào tĩnh mạch nách.",
+      "en": "The anterior circumflex humeral vein drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_anterior_circumflex_humeral.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_anterior_circumflex_humeral.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.posterior_circumflex_humeral.end",
+   "type": "landmark",
+   "part": "vein.posterior_circumflex_humeral",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch mũ cánh tay sau",
+    "vi_alt": [],
+    "en": "end of the posterior circumflex humeral vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch mũ cánh tay sau đổ vào tĩnh mạch nách.",
+      "en": "The posterior circumflex humeral vein drains into the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_posterior_circumflex_humeral.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_posterior_circumflex_humeral.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.brachial.origin",
+   "type": "landmark",
+   "part": "vein.brachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy các tĩnh mạch cánh tay",
+    "vi_alt": [],
+    "en": "origin of the brachial veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch cánh tay do các tĩnh mạch quay và các tĩnh mạch trụ hợp thành ở khuỷu; tới bờ dưới cơ tròn lớn, các tĩnh mạch cánh tay hợp với tĩnh mạch nền thành tĩnh mạch nách.",
+      "en": "The brachial veins are formed by the union of the radial and ulnar veins at the elbow; at the lower border of teres major they join the basilic vein to form the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_brachial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_brachial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.brachial.end",
+   "type": "landmark",
+   "part": "vein.brachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch cánh tay",
+    "vi_alt": [],
+    "en": "end of the brachial veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch cánh tay do các tĩnh mạch quay và các tĩnh mạch trụ hợp thành ở khuỷu; tới bờ dưới cơ tròn lớn, các tĩnh mạch cánh tay hợp với tĩnh mạch nền thành tĩnh mạch nách.",
+      "en": "The brachial veins are formed by the union of the radial and ulnar veins at the elbow; at the lower border of teres major they join the basilic vein to form the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_brachial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_brachial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.deep_brachial.end",
+   "type": "landmark",
+   "part": "vein.deep_brachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch cánh tay sâu",
+    "vi_alt": [],
+    "en": "end of the deep veins of arm",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch cánh tay sâu thường đổ vào các tĩnh mạch cánh tay ở phần trên cánh tay.",
+      "en": "The deep veins of arm usually drain into the brachial veins in the upper arm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_deep_brachial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_deep_brachial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.radial.origin",
+   "type": "landmark",
+   "part": "vein.radial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy các tĩnh mạch quay",
+    "vi_alt": [],
+    "en": "origin of the radial veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch quay bắt đầu từ cung tĩnh mạch gan tay sâu và hợp với các tĩnh mạch trụ ở khuỷu thành các tĩnh mạch cánh tay.",
+      "en": "The radial veins begin from the deep venous palmar arch and unite with the ulnar veins at the elbow to form the brachial veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_radial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_radial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.radial.end",
+   "type": "landmark",
+   "part": "vein.radial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch quay",
+    "vi_alt": [],
+    "en": "end of the radial veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch quay bắt đầu từ cung tĩnh mạch gan tay sâu và hợp với các tĩnh mạch trụ ở khuỷu thành các tĩnh mạch cánh tay.",
+      "en": "The radial veins begin from the deep venous palmar arch and unite with the ulnar veins at the elbow to form the brachial veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_radial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_radial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.ulnar.origin",
+   "type": "landmark",
+   "part": "vein.ulnar",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy các tĩnh mạch trụ",
+    "vi_alt": [],
+    "en": "origin of the ulnar veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch trụ bắt đầu từ các cung tĩnh mạch gan tay và hợp với các tĩnh mạch quay ở khuỷu thành các tĩnh mạch cánh tay.",
+      "en": "The ulnar veins begin from the venous arches of the palm and unite with the radial veins at the elbow to form the brachial veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_ulnar.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_ulnar.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.ulnar.end",
+   "type": "landmark",
+   "part": "vein.ulnar",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch trụ",
+    "vi_alt": [],
+    "en": "end of the ulnar veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch trụ bắt đầu từ các cung tĩnh mạch gan tay và hợp với các tĩnh mạch quay ở khuỷu thành các tĩnh mạch cánh tay.",
+      "en": "The ulnar veins begin from the venous arches of the palm and unite with the radial veins at the elbow to form the brachial veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_ulnar.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_ulnar.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.anterior_interosseous.end",
+   "type": "landmark",
+   "part": "vein.anterior_interosseous",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch gian cốt trước",
+    "vi_alt": [],
+    "en": "end of the anterior interosseous veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gian cốt trước đổ vào các tĩnh mạch trụ ở gần khuỷu.",
+      "en": "The anterior interosseous veins drain into the ulnar veins near the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_anterior_interosseous.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_anterior_interosseous.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.posterior_interosseous.end",
+   "type": "landmark",
+   "part": "vein.posterior_interosseous",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch gian cốt sau",
+    "vi_alt": [],
+    "en": "end of the posterior interosseous veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gian cốt sau đổ vào các tĩnh mạch trụ ở gần khuỷu.",
+      "en": "The posterior interosseous veins drain into the ulnar veins near the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_posterior_interosseous.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_posterior_interosseous.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.deep_palmar_arch.end",
+   "type": "landmark",
+   "part": "vein.deep_palmar_arch",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "tận cùng cung tĩnh mạch gan tay sâu",
+    "vi_alt": [],
+    "en": "end of the deep venous palmar arch",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cung tĩnh mạch gan tay sâu nhận các tĩnh mạch gan đốt bàn tay và đổ vào các tĩnh mạch quay và các tĩnh mạch trụ.",
+      "en": "The deep venous palmar arch receives the palmar metacarpal veins and drains into the radial and ulnar veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_deep_palmar_arch.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_deep_palmar_arch.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.palmar_metacarpal.end",
+   "type": "landmark",
+   "part": "vein.palmar_metacarpal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch gan đốt bàn tay",
+    "vi_alt": [],
+    "en": "end of the palmar metacarpal veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gan đốt bàn tay đổ vào cung tĩnh mạch gan tay sâu.",
+      "en": "The palmar metacarpal veins drain into the deep venous palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_palmar_metacarpal.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_palmar_metacarpal.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.superficial_palmar_arch.end",
+   "type": "landmark",
+   "part": "vein.superficial_palmar_arch",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "tận cùng cung tĩnh mạch gan tay nông",
+    "vi_alt": [],
+    "en": "end of the superficial venous palmar arch",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cung tĩnh mạch gan tay nông nhận các tĩnh mạch gan ngón tay và đổ vào các tĩnh mạch trụ và các tĩnh mạch quay.",
+      "en": "The superficial venous palmar arch receives the palmar digital veins and drains into the ulnar and radial veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_superficial_palmar_arch.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_superficial_palmar_arch.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.palmar_digital.end",
+   "type": "landmark",
+   "part": "vein.palmar_digital",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch gan ngón tay",
+    "vi_alt": [],
+    "en": "end of the palmar digital veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gan ngón tay đổ vào cung tĩnh mạch gan tay nông.",
+      "en": "The palmar digital veins drain into the superficial venous palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_palmar_digital.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_palmar_digital.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.dorsal_venous_network_hand.medial_end",
+   "type": "landmark",
+   "part": "vein.dorsal_venous_network_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "đầu trong mạng lưới tĩnh mạch mu tay",
+    "vi_alt": [],
+    "en": "medial end of the dorsal venous network of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Mạng lưới tĩnh mạch mu tay nhận các tĩnh mạch mu đốt bàn tay; đầu ngoài của mạng lưới liên tiếp với tĩnh mạch đầu, đầu trong liên tiếp với tĩnh mạch nền.",
+      "en": "The dorsal venous network of the hand receives the dorsal metacarpal veins; its lateral end continues as the cephalic vein and its medial end as the basilic vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_venous_network_hand.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_dorsal_venous_network_hand.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.dorsal_venous_network_hand.lateral_end",
+   "type": "landmark",
+   "part": "vein.dorsal_venous_network_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "đầu ngoài mạng lưới tĩnh mạch mu tay",
+    "vi_alt": [],
+    "en": "lateral end of the dorsal venous network of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Mạng lưới tĩnh mạch mu tay nhận các tĩnh mạch mu đốt bàn tay; đầu ngoài của mạng lưới liên tiếp với tĩnh mạch đầu, đầu trong liên tiếp với tĩnh mạch nền.",
+      "en": "The dorsal venous network of the hand receives the dorsal metacarpal veins; its lateral end continues as the cephalic vein and its medial end as the basilic vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_venous_network_hand.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_dorsal_venous_network_hand.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.dorsal_metacarpal.end",
+   "type": "landmark",
+   "part": "vein.dorsal_metacarpal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch mu đốt bàn tay",
+    "vi_alt": [],
+    "en": "end of the dorsal metacarpal veins",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Ba tĩnh mạch mu đốt bàn tay do các tĩnh mạch mu ngón tay ở hai bờ kề nhau của các ngón hợp thành và đổ vào mạng lưới tĩnh mạch mu tay.",
+      "en": "The three dorsal metacarpal veins are formed by the dorsal digital veins of the adjoining sides of the fingers and drain into the dorsal venous network.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_metacarpal.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_dorsal_metacarpal.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.dorsal_digital_hand.end",
+   "type": "landmark",
+   "part": "vein.dorsal_digital_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "tận cùng các tĩnh mạch mu ngón tay",
+    "vi_alt": [],
+    "en": "end of the dorsal digital veins of hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch mu ngón tay ở hai bờ kề nhau của các ngón hợp thành các tĩnh mạch mu đốt bàn tay; tĩnh mạch của ngón cái, của bờ ngoài ngón trỏ và của bờ trong ngón út đổ thẳng vào mạng lưới tĩnh mạch mu tay.",
+      "en": "The dorsal digital veins of the adjoining sides of the fingers unite into the dorsal metacarpal veins; those of the thumb, of the lateral side of the index finger and of the medial side of the little finger drain straight into the dorsal venous network.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_dorsal_digital_hand.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_dorsal_digital_hand.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.intercapitular_hand.between_metacarpal_heads",
+   "type": "landmark",
+   "part": "vein.intercapitular_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "đoạn các tĩnh mạch gian chỏm giữa chỏm các xương bàn tay",
+    "vi_alt": [],
+    "en": "intercapitular veins between the heads of the metacarpals",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các tĩnh mạch gian chỏm bàn tay chạy giữa chỏm các xương bàn tay, nối các tĩnh mạch gan ngón tay với các tĩnh mạch mu ngón tay.",
+      "en": "The intercapitular veins of the hand run between the heads of the metacarpals and connect the palmar with the dorsal digital veins.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_intercapitular_hand.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_intercapitular_hand.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.cephalic.origin",
+   "type": "landmark",
+   "part": "vein.cephalic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy tĩnh mạch đầu",
+    "vi_alt": [],
+    "en": "origin of the cephalic vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch đầu bắt đầu từ đầu ngoài mạng lưới tĩnh mạch mu tay và đổ vào tĩnh mạch nách ở ngay dưới xương đòn.",
+      "en": "The cephalic vein begins from the lateral end of the dorsal venous network of the hand and drains into the axillary vein just below the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_cephalic.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_cephalic.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.cephalic.end",
+   "type": "landmark",
+   "part": "vein.cephalic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch đầu",
+    "vi_alt": [],
+    "en": "end of the cephalic vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch đầu bắt đầu từ đầu ngoài mạng lưới tĩnh mạch mu tay và đổ vào tĩnh mạch nách ở ngay dưới xương đòn.",
+      "en": "The cephalic vein begins from the lateral end of the dorsal venous network of the hand and drains into the axillary vein just below the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_cephalic.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_cephalic.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.cephalic.deltopectoral_groove",
+   "type": "landmark",
+   "part": "vein.cephalic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đoạn tĩnh mạch đầu trong rãnh delta – ngực",
+    "vi_alt": [],
+    "en": "cephalic vein in the deltopectoral groove",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch đầu chạy lên ở phía ngoài cẳng tay và phía ngoài cơ nhị đầu cánh tay, rồi qua rãnh delta – ngực; tĩnh mạch này dẫn máu từ lớp nông ở phía ngoài bàn tay và cẳng tay.",
+      "en": "The cephalic vein ascends on the lateral side of the forearm and of biceps brachii, then in the deltopectoral groove; it drains the superficial layer of the lateral side of the hand and forearm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_cephalic.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_cephalic.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.basilic.origin",
+   "type": "landmark",
+   "part": "vein.basilic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy tĩnh mạch nền",
+    "vi_alt": [],
+    "en": "origin of the basilic vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch nền bắt đầu từ đầu trong mạng lưới tĩnh mạch mu tay; tới bờ dưới cơ tròn lớn, tĩnh mạch nền hợp với các tĩnh mạch cánh tay thành tĩnh mạch nách.",
+      "en": "The basilic vein begins from the medial end of the dorsal venous network of the hand; at the lower border of teres major it unites with the brachial veins to form the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_basilic.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_basilic.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.basilic.end",
+   "type": "landmark",
+   "part": "vein.basilic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch nền",
+    "vi_alt": [],
+    "en": "end of the basilic vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch nền bắt đầu từ đầu trong mạng lưới tĩnh mạch mu tay; tới bờ dưới cơ tròn lớn, tĩnh mạch nền hợp với các tĩnh mạch cánh tay thành tĩnh mạch nách.",
+      "en": "The basilic vein begins from the medial end of the dorsal venous network of the hand; at the lower border of teres major it unites with the brachial veins to form the axillary vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_basilic.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_basilic.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.basilic.through_fascia",
+   "type": "landmark",
+   "part": "vein.basilic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đoạn tĩnh mạch nền xuyên qua mạc cánh tay",
+    "vi_alt": [],
+    "en": "basilic vein piercing the deep fascia of the arm",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch nền chạy lên ở phía trong cẳng tay và cánh tay, tới giữa cánh tay thì xuyên qua mạc vào sâu; tĩnh mạch này dẫn máu từ lớp nông ở phía trong bàn tay và cẳng tay.",
+      "en": "The basilic vein ascends on the medial side of the forearm and arm and pierces the deep fascia at the middle of the arm; it drains the superficial layer of the medial side of the hand and forearm.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_basilic.function"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_basilic.function"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.median_cubital.origin",
+   "type": "landmark",
+   "part": "vein.median_cubital",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy tĩnh mạch giữa khuỷu",
+    "vi_alt": [],
+    "en": "origin of the median cubital vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch giữa khuỷu tách từ tĩnh mạch đầu, chạy chếch lên trên và vào trong rồi đổ vào tĩnh mạch nền ở trước khuỷu.",
+      "en": "The median cubital vein leaves the cephalic vein, runs obliquely upwards and medially and joins the basilic vein in front of the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_median_cubital.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_median_cubital.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.median_cubital.end",
+   "type": "landmark",
+   "part": "vein.median_cubital",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch giữa khuỷu",
+    "vi_alt": [],
+    "en": "end of the median cubital vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch giữa khuỷu tách từ tĩnh mạch đầu, chạy chếch lên trên và vào trong rồi đổ vào tĩnh mạch nền ở trước khuỷu.",
+      "en": "The median cubital vein leaves the cephalic vein, runs obliquely upwards and medially and joins the basilic vein in front of the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_median_cubital.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_median_cubital.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.median_antebrachial.origin",
+   "type": "landmark",
+   "part": "vein.median_antebrachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy tĩnh mạch giữa cẳng tay",
+    "vi_alt": [],
+    "en": "origin of the median antebrachial vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch giữa cẳng tay bắt đầu từ cung tĩnh mạch gan tay nông và đổ vào tĩnh mạch nền hoặc tĩnh mạch giữa khuỷu.",
+      "en": "The median antebrachial vein begins from the superficial venous palmar arch and drains into the basilic or the median cubital vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_median_antebrachial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_median_antebrachial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  },
+  {
+   "id": "vein.median_antebrachial.end",
+   "type": "landmark",
+   "part": "vein.median_antebrachial",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "tận cùng tĩnh mạch giữa cẳng tay",
+    "vi_alt": [],
+    "en": "end of the median antebrachial vein",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch giữa cẳng tay bắt đầu từ cung tĩnh mạch gan tay nông và đổ vào tĩnh mạch nền hoặc tĩnh mạch giữa khuỷu.",
+      "en": "The median antebrachial vein begins from the superficial venous palmar arch and drains into the basilic or the median cubital vein.",
+      "facts_in_text": [
+       "f.upper_limb_vessels.vein_median_antebrachial.origin"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_vessels.vein_median_antebrachial.origin"
+   ],
+   "source": "made by tools/vessels/landmarks.py"
+  }
+ ]
+}

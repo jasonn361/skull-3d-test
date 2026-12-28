@@ -27,14 +27,14 @@
         "vi": "Khớp cùng chậu",
         "en": "Sacroiliac joint"
        },
+       "card": "lgg.sacroiliac",
        "children": [
         "lig.anterior_sacroiliac",
         "lig.interosseous_sacroiliac",
         "lig.posterior_sacroiliac",
         "lig.sacrotuberous",
         "lig.sacrospinous"
-       ],
-       "card": "lgg.sacroiliac"
+       ]
       },
       "lig.iliolumbar",
       "lig.obturator_membrane",
@@ -45,12 +45,12 @@
         "vi": "Khớp mu",
         "en": "Pubic symphysis"
        },
+       "card": "lgg.pubic_symphysis",
        "children": [
         "lig.interpubic_disc",
         "lig.superior_pubic",
         "lig.inferior_pubic"
-       ],
-       "card": "lgg.pubic_symphysis"
+       ]
       },
       {
        "kind": "group",
@@ -59,11 +59,15 @@
         "vi": "Khớp cùng – cụt",
         "en": "Sacrococcygeal joint"
        },
+       "card": "lgg.sacrococcygeal",
        "children": [
         "lig.sacrococcygeal",
-        "lig.intercornual"
-       ],
-       "card": "lgg.sacrococcygeal"
+        "lig.intercornual",
+        "lig.anterior_sacrococcygeal",
+        "lig.deep_posterior_sacrococcygeal",
+        "lig.superficial_posterior_sacrococcygeal",
+        "lig.lateral_sacrococcygeal"
+       ]
       }
      ]
     }

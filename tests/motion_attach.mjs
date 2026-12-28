@@ -8,8 +8,8 @@
 // blade's own muscles; motions.json "beside" and "ends") does not count for it. Run it for every muscle layer
 // before asking for a merge (the release list in tools/layer_check.py points here).
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
-import { noDraw, share } from './motion_opts.mjs';
-const url = process.argv[2], only = process.argv.slice(3);
+import { noDraw, share, byEngine } from './motion_opts.mjs';
+const url = byEngine(process.argv[2]), only = process.argv.slice(3);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); });   // (a Play that broke off in the middle has moved nothing away: 2026-12-23 that passed)
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });

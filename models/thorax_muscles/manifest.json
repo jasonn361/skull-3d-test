@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 38294,
-   "vertices": 20409,
-   "bytes": 1496428,
+   "triangles": 39366,
+   "vertices": 20945,
+   "bytes": 1535032,
    "bbox": {
     "min": [
      -0.140991,
@@ -302,7 +302,7 @@
    "source_object": "Rectus abdominis muscle.r",
    "triangles": {
     "low": 1396,
-    "medium": 4042,
+    "medium": 4578,
     "full": 13012
    },
    "bbox": {
@@ -777,7 +777,7 @@
    "source_object": "Rectus abdominis muscle.l",
    "triangles": {
     "low": 1396,
-    "medium": 4042,
+    "medium": 4578,
     "full": 13012
    },
    "bbox": {

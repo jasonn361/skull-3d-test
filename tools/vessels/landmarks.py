@@ -9,17 +9,29 @@
                                    anastomosis, the plantar venous arch): the 15 mm around each such junction.
                                    Card text = the vessel's checked origin fact.
   end      ("tận cùng <vein>")     vein: the 15 mm with which it enters the vein it drains into (LINKS; outside the model:
-                                   its thickest end). Card text = the fact that tells where it drains (the origin fact,
+                                   its thickest end); an arch between two veins that take its blood: both ends. Card text = the fact that tells where it drains (the origin fact,
                                    or VEIN_END_FACT).
   ends of an arch (ARCH_ENDS)      the 15 mm at each end of a venous arch whose ends carry on as other veins
   whole    (WHOLE)                 a vein whose fact gives a place and no direction, painted along its whole length
   branches ("nhánh ...")           each named branch kept inside the vessel's part (BRANCHES), the whole branch painted;
+                                   BRANCH_BEYOND: the vessel's own line from the place where another branch leaves it on;
                                    card text = the branch's own fact (BRANCH_FACTS, or the vessel's fact BRANCH_SHOWS names)
-  course   (COURSE)                the 20 mm of the vessel nearest a bone landmark it passes, or at the height of one
-                                   (in front of or behind a malleolus), or the stretch before / under a muscle that
-                                   covers it seen from the front (the femoral artery in the femoral triangle and in the
-                                   adductor canal, split where the sartorius crosses it).
-                                   Card text = the place's own fact, then the vessel's facts the row names.
+  course   (COURSE)                a stretch of the vessel at a place the books name (see place()). Card text = the
+                                   place's own fact, then the vessel's facts the row names.
+                                     [landmark, ...]       the 20 mm nearest them (a bone's id: the middle of the bone)
+                                     ('level', landmark)   the 20 mm at its height (in front of or behind a malleolus)
+                                     ('height', y)         the 20 mm at this height of the model (m)
+                                     ('below', landmark)   from its height to the vessel's lower end
+                                     ('past', landmark)    the 20 mm where the vessel crosses the middle of the landmark's
+                                                           bone, seen from the front, in front of it or behind it
+                                     ('before', muscle), ('under', muscle)   the stretch before the vessel passes under the
+                                                           muscle, seen from the front, and all from there on (the femoral
+                                                           artery in the femoral triangle and in the adductor canal)
+                                     ('behind', muscle), ('after', muscle)   only the stretch under it, and what follows
+                                                           (the three parts of the axillary artery)
+                                     ('space', muscle, muscle)    the 20 mm that pass through the gap between two muscles
+                                                           (the quadrangular and the triangular space)
+                                     ('groove', muscle, muscle)   the stretch that runs along between two muscles
 
 A junction is found from the geometry (the line ends within 6 mm of the other vessel), not from the direction a line
 was drawn in: the source draws some lines against the blood flow.
@@ -54,6 +66,7 @@ LINES = json.load(open(os.path.join(os.environ.get('WORK') or config.WORK, 'line
 NEAR = 0.006        # a line end this close to another vessel's centre line joins it
 STRETCH = 0.015     # origin / end
 PLACE = 0.020       # course place
+GROOVE = 0.008      # a vessel in the groove between two muscles lies this close to both
 # palette numbers (models/<region>/landmark_regions.json "palette") a landmark may take: an artery is red (no red-pink,
 # no orange-red), a vein is blue (no blue, no indigo, no violet)
 TINTS = {'artery': [1, 2, 3, 4, 5, 6, 7, 9, 10, 11], 'vein': [0, 2, 3, 5, 6, 7, 8, 10, 11]}
@@ -143,6 +156,17 @@ def ends_at(part, target):
         out.append((a, tree.query(a[0, :3])[0] <= tree.query(a[-1, :3])[0]))
         out.append(best[0])      # (the gap, for the report)
     return out
+
+
+def drains(part, eids, side):
+    """ends_at for a vein that drains into several veins: an arch between two of them ends at both"""
+    out = []
+    for e in eids:
+        target = cloud([e], side)
+        found = ends_at(part, target) if target is not None else [None]
+        if isinstance(found[-1], tuple):
+            out += [f for f in found if not any(f[0] is g[0] and f[1] == g[1] for g in out)]
+    return out or ends_at(part, cloud(eids, side))
 
 
 def thick_end(part):
@@ -260,6 +284,21 @@ def junctions(part, feeders, side):
     return (np.vstack(Q) if Q else None), n
 
 
+def beyond(part, src, parent):
+    """the vessel's own line from the place where its branch src leaves it to the end away from its parent vessel"""
+    a, at_start = ends_at(part, parent)[0]
+    tree = cKDTree(np.array([l[k, :3] for l in BRANCH[part][src] for k in (0, -1)]))
+    i = int(np.argmin(tree.query(a[:, :3])[0]))
+    return a[i:] if at_start else a[:i + 1]
+
+
+def to_muscle(name, side, pts):
+    """how far each point lies from the muscle's surface"""
+    import trimesh
+    m = SL.meshes(D.MUSCLE_REGION, 'full')[f'{name}_{side}']
+    return trimesh.proximity.closest_point(trimesh.Trimesh(m['v'], m['f'], process=False), pts[:, :3])[1]
+
+
 MUSCLE = {}
 
 
@@ -281,6 +320,82 @@ def covered(muscle_part, pts):
         hit = (u >= 0) & (v >= 0) & (w >= 0)
         out.append(bool(hit.any() and (u[hit] * A[hit, 2] + v[hit] * B[hit, 2] + w[hit] * C[hit, 2] > p[2]).any()))
     return np.array(out)
+
+
+def place(part, side, where, P):
+    """(the stretch of the vessel at a place on its course, what was found) or (None, why not); `where`: see the docstring"""
+    def spot(m):
+        """a bone landmark's point on this side; for the id of a whole bone the middle of the bone"""
+        if m in P:
+            p = P[m].copy()
+        else:
+            box = [b for r in SL.REG[RID].get('layer_of', []) for k, b in SL.meshes(r, 'full').items() if k in (m, f'{m}_{side}')][0]['v']
+            p = (box.min(axis=0) + box.max(axis=0)) / 2
+        if abs(p[0]) > 0.003 and (p[0] > 0) != (side == 'l'):       # (a mark recorded on the other side: mirror it)
+            p[0] = -p[0]
+        return p
+
+    def around(a, i):
+        s = arc(a)
+        return a[np.abs(s - s[i]) <= PLACE / 2]
+
+    def crossing(axis, at, near):
+        """(distance to `near`, line, index) where the vessel passes the plane axis = at, nearest that point; None"""
+        found = None
+        for a in MAIN[part]:
+            up = a[:, axis] > at
+            for j in np.nonzero(up[1:] != up[:-1])[0]:
+                d = float(np.linalg.norm(a[j, :3] - near)) if near is not None else 0.0
+                if found is None or d < found[0]:
+                    found = (d, a, j)
+        return found
+
+    if not isinstance(where, tuple):
+        target = np.mean([spot(m) for m in where], axis=0)
+        best = min(MAIN[part], key=lambda a: float(np.min(np.linalg.norm(a[:, :3] - target, axis=1))))
+        i = int(np.argmin(np.linalg.norm(best[:, :3] - target, axis=1)))
+        return around(best, i), f'nearest {np.linalg.norm(best[i, :3] - target) * 1000:.1f} mm from {where}'
+    how, first_name = where[:2]
+    longest = max(MAIN[part], key=len)
+    down = longest if longest[0, 1] >= longest[-1, 1] else longest[::-1]           # (from above down)
+    if how in ('level', 'height', 'below'):
+        p = spot(first_name) if how != 'height' else None
+        found = crossing(1, p[1] if p is not None else first_name, p)
+        if found is None:
+            return None, f'never at the height of {first_name}'
+        d, a, j = found
+        if how == 'below':
+            a = a if a[0, 1] >= a[-1, 1] else a[::-1]
+            Q = a[a[:, 1] <= p[1]]
+            return Q, f'{arc(Q)[-1] * 1000:.0f} mm below the height of {first_name}'
+        return around(a, j), f'at the height of {first_name}' + (f', {d * 1000:.1f} mm from it' if p is not None else '')
+    if how == 'past':
+        p = spot(first_name)
+        bone = [b for r in SL.REG[RID].get('layer_of', []) for k, b in SL.meshes(r, 'full').items() if k == f'{first_name.split(".")[0]}_{side}'][0]['v']
+        ring = bone[np.abs(bone[:, 1] - p[1]) < 0.004]
+        mid = (ring.min(axis=0) + ring.max(axis=0)) / 2
+        found = crossing(0, mid[0], p)
+        if found is None:
+            return None, f'never crosses the middle of the bone at {first_name}'
+        d, a, j = found
+        return around(a, j), f'{"in front of" if a[j, 2] > mid[2] else "behind"} the bone at {first_name}, {abs(a[j, 1] - p[1]) * 1000:.0f} mm from its height'
+    if how in ('before', 'under', 'behind', 'after'):
+        a, cov = down, covered(f'{first_name}_{side}', down)
+        if not cov.any():
+            return None, f'never under {first_name}'
+        i, j = int(np.argmax(cov)), len(cov) - int(np.argmax(cov[::-1]))
+        s = arc(a) * 1000
+        return ({'before': a[:i], 'under': a[i:], 'behind': a[i:j], 'after': a[j:]}[how],
+                f'passes under {first_name} {s[i]:.0f} to {s[j - 1]:.0f} mm from its upper end of {s[-1]:.0f} mm')
+    a, b = (to_muscle(m, side, down) for m in where[1:])
+    if how == 'space':
+        i = int(np.argmin(a + b))
+        return around(down, i), f'between {where[1]} ({a[i] * 1000:.0f} mm) and {where[2]} ({b[i] * 1000:.0f} mm), {arc(down)[i] * 1000:.0f} mm from its upper end'
+    edge = np.flatnonzero(np.diff(np.concatenate([[0], ((a < GROOVE) & (b < GROOVE)).astype(int), [0]])))     # ('groove')
+    if not len(edge):
+        return None, f'never along {where[1]} and {where[2]}'
+    i, j = max(zip(edge[::2], edge[1::2]), key=lambda r: r[1] - r[0])
+    return down[i:j], f'{(arc(down)[j - 1] - arc(down)[i]) * 1000:.0f} mm along {where[1]} and {where[2]}'
 
 
 def main():
@@ -349,13 +464,18 @@ def main():
                     if not isinstance(found[-1], tuple):      # (no end of the vein on them: the source draws it on past the junction)
                         found = passing(part, D.VEIN_BEGINS[eid], side, cloud(sinks.get(eid, []), side)) or found
                     job(f'{eid}.origin', (f'nguyên ủy {nvi}', f'origin of the {nen}'), 'core', found, origin_fact, 'origin')
-            snk = cloud(sinks.get(eid, []), side)
+            into = sinks.get(eid, [])
             ef = f_of(getattr(D, 'VEIN_END_FACT', {}).get(eid, 'origin'))
             job(f'{eid}.end', (f'tận cùng {nvi}', f'end of the {nen}'), 'core',
-                ends_at(part, snk) if snk is not None else thick_end(part), [ef] if ef else [], 'end')
+                drains(part, into, side) if cloud(into, side) is not None else thick_end(part), [ef] if ef else [], 'end')
         # branches
+        named = {}      # (a branch of two pieces of the source is one landmark)
         for src, ls in BRANCH[part].items():
-            bid, bvi, ben = D.BRANCHES[src]
+            named.setdefault(D.BRANCHES[src], []).extend(ls)
+        if eid in getattr(D, 'BRANCH_BEYOND', {}):
+            bid, bvi, ben, src = D.BRANCH_BEYOND[eid]
+            named[bid, bvi, ben] = [beyond(part, src, cloud(parents[eid], side))]
+        for (bid, bvi, ben), ls in named.items():
             bf = f_of(bid) or f_of(getattr(D, 'BRANCH_SHOWS', {}).get((eid, bid), '-'))
             jobs.append((f'{eid}.{bid}', (bvi, ben), 'core', np.vstack(ls), [bf] if bf else []))
         # course places
@@ -366,49 +486,11 @@ def main():
             if any(x is None for x in fs[1:]):
                 problems.append(f'{part}: {cid}: a fact it names is missing')
             fs = [x for x in fs if x]
-            if isinstance(where, tuple) and where[0] == 'level':
-                p_ = P[where[1]].copy()
-                if abs(p_[0]) > 0.003 and (p_[0] > 0) != (side == 'l'):       # (a mark recorded on the other side: mirror it)
-                    p_[0] = -p_[0]
-                found = None
-                for a in MAIN[part]:
-                    up = a[:, 1] > p_[1]
-                    for j in np.nonzero(up[1:] != up[:-1])[0]:
-                        d = float(np.linalg.norm(a[j, :3] - p_))
-                        if found is None or d < found[0]:
-                            found = (d, a, j)
-                if found is None:
-                    problems.append(f'{part}: {cid}: never at the height of {where[1]}')
-                    continue
-                d, a, j = found
-                s = arc(a)
-                Qc = a[np.abs(s - s[j]) <= PLACE / 2]
-                report.append(f'{part}: {cid} at the height of {where[1]}, {d * 1000:.1f} mm from it')
-            elif isinstance(where, tuple):
-                side_of, muscle = where
-                a = max(MAIN[part], key=len)
-                if a[0, 1] < a[-1, 1]:
-                    a = a[::-1]                               # (from above down)
-                cov = covered(f'{muscle}_{side}', a)
-                if not cov.any():
-                    problems.append(f'{part}: {cid}: never under {muscle}')
-                    continue
-                i = int(np.argmax(cov))
-                Qc = a[:i] if side_of == 'before' else a[i:]
-                report.append(f'{part}: {cid}: passes under {muscle} {arc(a)[i] * 1000:.0f} mm from its upper end of {arc(a)[-1] * 1000:.0f} mm')
-            else:
-                pts = []
-                for m in where:
-                    p_ = P[m].copy()
-                    if abs(p_[0]) > 0.003 and (p_[0] > 0) != (side == 'l'):   # (a mark recorded on the other side: mirror it)
-                        p_[0] = -p_[0]
-                    pts.append(p_)
-                target = np.mean(pts, axis=0)
-                best = min(MAIN[part], key=lambda a: float(np.min(np.linalg.norm(a[:, :3] - target, axis=1))))
-                i = int(np.argmin(np.linalg.norm(best[:, :3] - target, axis=1)))
-                s = arc(best)
-                Qc = best[np.abs(s - s[i]) <= PLACE / 2]
-                report.append(f'{part}: {cid} nearest {np.linalg.norm(best[i, :3] - target) * 1000:.1f} mm from {where}')
+            Qc, note = place(part, side, where, P)
+            if Qc is None:
+                problems.append(f'{part}: {cid}: {note}')
+                continue
+            report.append(f'{part}: {cid} {note}')
             jobs.append((f'{eid}.{cid}', (cvi, cen), 'core', Qc, fs))
         for cid, (vi, en), depth, Qx, fs in jobs:
             f = fields(part, Qx)

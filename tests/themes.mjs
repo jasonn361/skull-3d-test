@@ -611,7 +611,8 @@ if ( run( 'model' ) || run( 'notes' ) ) {
 
 // ---- the student's own pictures, the untouched page, the first paint ------------------------------
 if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
-  const { ctx, page } = await open( '?section=skull&lang=vi&bg=light', 'portrait' );
+  // (hold=0: a change of region brings up the page's cover, which `boot` looks at; else the old page's picture stays there, js/next_view.js)
+  const { ctx, page } = await open( '?section=skull&lang=vi&bg=light&hold=0', 'portrait' );
   const state = () => page.evaluate( async () => {
     const r = document.documentElement, dbs = indexedDB.databases ? await indexedDB.databases() : [];
     return { backdrop: r.getAttribute( 'data-backdrop' ), calm: r.getAttribute( 'data-calm' ), own: r.style.getPropertyValue( '--bg-own' ), glide: r.hasAttribute( 'data-glide' ), slider: r.hasAttribute( 'data-slider' ),

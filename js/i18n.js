@@ -21,6 +21,7 @@ const EXTRA = {
   load_error: { en: 'Could not load the model.', vi: 'Không tải được mô hình.' },
   retry: { en: 'Try again', vi: 'Thử lại' },
   layer_skipped: { en: 'The {layers} layer did not load this time. Everything else works as usual.', vi: 'Lớp {layers} chưa tải được lần này. Các phần khác vẫn dùng bình thường.' },
+  layer_skipped_many: { en: 'The {layers} layers did not load this time. Everything else works as usual.', vi: 'Các lớp {layers} chưa tải được lần này. Các phần khác vẫn dùng bình thường.' },
   layer_skipped_any: { en: 'Part of the model did not load this time. Everything else works as usual.', vi: 'Một phần của mô hình chưa tải được lần này. Các phần khác vẫn dùng bình thường.' },
   fallback_note: { en: 'Simple shading (fallback)', vi: 'Tô bóng đơn giản (dự phòng)' },
   // the line under the name card's buttons ({isolate} and {parts} are the real button labels)
@@ -1067,6 +1068,13 @@ export function inSentence( value, before ) {
   return v.charAt( 0 ).toLocaleLowerCase( lang ) + v.slice( 1 );
 }
 export function fill( text, values ) { return text.replace( /\{(\w+)\}/g, ( m, k, at ) => ( k in values ? inSentence( values[ k ], text.slice( 0, at ) ) : m ) ); }
+// Names that stand as a list inside a sentence: "the upper limb and the lower limb", "a, b and c"; "chi trên và chi dưới",
+// "a, b và c". A list after a label ("Kinds: a, b, c") stays a plain comma list and is not made here.
+export function listOf( names, l = lang ) {
+  const all = names.filter( Boolean );
+  if ( all.length < 2 ) return all.join( '' );
+  return all.slice( 0, -1 ).join( ', ' ) + ( l === 'en' ? ' and ' : ' và ' ) + all[ all.length - 1 ];
+}
 
 // Fill every [data-t] element; [data-t-aria] sets aria-label / title.
 export function applyText( root = document ) {

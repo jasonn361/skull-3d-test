@@ -15,11 +15,14 @@ import moved as M  # noqa: E402
 
 UP, HAND = M.ALONG / np.linalg.norm(M.ALONG), np.array(M.HAND) / 1000
 FRONT, BACK = (50, -5), (17, -10)                              # where the way over begins and ends: mm along the radius above the old middle of the capitate
-ON_BACK = ('dorsal', 'radial nerve', 'posterior')              # (in the name of what runs on the back)
+# (in the name of what runs on the back or lies on the radius to its end, as the radial artery does; the ulnar artery's dorsal carpal
+# branch comes round the inner side from the front)
+ON_BACK = ('dorsal', 'radial nerve', 'radial artery', 'posterior', 'cephalic', 'basilic', 'palmar carpal')
+FROM_FRONT = ('dorsal carpal branch of ulnar artery',)
 
 
 def on_back(name):
-    return any(w in name.lower() for w in ON_BACK) and 'palmar' not in name.lower()
+    return any(w in name.lower() for w in ON_BACK) and not any(w in name.lower() for w in FROM_FRONT)
 
 
 def set_right(name, P):

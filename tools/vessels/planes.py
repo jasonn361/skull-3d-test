@@ -55,6 +55,7 @@ GAP = 0.0002          # tubes end up 0.2 mm apart
 SOFT = 0.0010         # a centre line comes to lie this far outside a muscle, where there is room
 STEP_MAX = 0.0008     # no point moves further than this in one round
 BEND = 35.0           # degrees a line may turn from the 6 mm before a point to the 6 mm after it (a bend of about 1 cm radius)
+STRAPS = ('retinaculum', 'aponeurosis')      # the thin sheets of tendon among the muscles: a tube lies on one, not in its surface
 SHARP = 15.0          # the check fails where it turns that much more than it may
 
 
@@ -121,6 +122,9 @@ def signed(surf, P):
     return np.where(ins, -d, d)
 
 
+strap = lambda name: any(s in name for s in STRAPS)
+
+
 class World:
     """What the lines of a region have to keep out of."""
 
@@ -133,17 +137,30 @@ class World:
         self.nerves = {k: None for k in self.m.g if k.startswith('nerve.') and own(k)}
         self.sheets = {k: None for k in self.m.g if k.startswith('lig.interosseous_membrane') and own(k)}
         self.joints = {k: None for k in self.m.g if k.startswith('lig.') and own(k) and any(n in k for n in ('capsule', 'meniscus', 'labrum'))}
-        self.around = {**self.muscles, **self.joints}              # (what a line passes on the outside of, unless THROUGH names it)
+        self.passed = getattr(routes_of(region), 'BANDS', None)    # (a region's file may ask for all its ligaments: BANDS)
+        self.line = ()                                             # (the line in hand, its names in the source: see way_past)
+        own_lig = lambda k: self.passed is not None and k.startswith('lig.') and own(k) and k not in self.sheets
+        self.bands = {k: None for k in self.m.g if own_lig(k) and k not in self.joints}
+        self.around = {**self.muscles, **self.joints, **self.bands}        # (what a line passes on the outside of, unless THROUGH names it)
+        self.ligaments = {k for k in self.around if own_lig(k)}
+        self.firm = {k for k in self.around if strap(k)} | self.ligaments  # (a tube lies on one, not in its surface)
         self.bone = {k: None for k in self.bones.m.g if own(k)}
         self.box = {k: (np.asarray(g.vertices).min(0), np.asarray(g.vertices).max(0)) for g_ in (self.m.g, self.bones.m.g) for k, g in g_.items()}
 
     def side(self, name):
-        for d in (self.muscles, self.nerves, self.sheets, self.joints, self.bone):
+        for d in (self.muscles, self.nerves, self.sheets, self.joints, self.bands, self.bone):
             if name in d:
                 if d[name] is None:
                     d[name] = Side((self.bones.m if d is self.bone else self.m)(name))
                 return d[name]
         raise KeyError(name)
+
+    def way_past(self, name):
+        """The side on which the routes file wants this ligament passed, by the line in hand or by all lines; None: it names none."""
+        for k in [(line, short(name)) for line in self.line] + [short(name)]:
+            if k in self.passed:
+                return np.array(self.passed[k], float) / np.linalg.norm(self.passed[k])
+        return None
 
     def near(self, names, P, pad):
         """The names whose box the line comes into, with the points that do."""
@@ -259,6 +276,17 @@ def eased(E, n, w=None):
     return E
 
 
+def off_bones(world, P):
+    """For every point, the direction away from the bone nearest to it."""
+    U, best = np.zeros_like(P), np.full(len(P), np.inf)
+    for b, at in world.near(world.bone, P, 0.03):
+        q, d = world.bones.m(b).closest(P[at])
+        m = d < best[at]
+        v = (P[at] - q) * np.sign(signed(world.bones.m(b), P[at]))[:, None]
+        U[at[m]], best[at[m]] = v[m], d[m]
+    return U / np.maximum(np.linalg.norm(U, axis=1), 1e-9)[:, None]
+
+
 class Keep:
     """One structure a line keeps out of. It is asked only about the points that can have come near it since the last
     time (a point that lay 9 mm away and has moved 2 mm since need not be asked). A point that has moved 2 mm is also no
@@ -286,21 +314,41 @@ class Keep:
         if first:
             self.at = p.copy()
         self.sd[ask], self.at[ask] = d, p[ask]
-        return self.sel[ask], self.w * n * np.clip(self.c[ask] - d, 0, None)[:, None]
+        return self.sel[ask], self.w * self.way_out(ask, d, n) * np.clip(self.c[ask] - d, 0, None)[:, None]
+
+    def way_out(self, ask, d, n):
+        return n
+
+
+class Band(Keep):
+    """A ligament or a joint capsule: thin, so the nearest way out of it may lead to its wrong side, onto the bone. A line
+    passes it on the side away from the bones, or on the one that the routes file names (BANDS: ligament -> direction, or
+    (line, ligament) -> direction)."""
+
+    def __init__(self, world, name, sel, clearance, weight, S):
+        super().__init__(world, name, sel, clearance, weight)
+        side = world.way_past(name)
+        self.named = side is not None
+        self.way = np.repeat(side[None], len(sel), axis=0) if self.named else off_bones(world, S[sel])
+
+    def way_out(self, ask, d, n):
+        way = self.way[ask]
+        along = np.einsum('ij,ij->i', n, way)
+        return np.where(((along < 0) & (d < 0) | self.named & (along < -0.3))[:, None], way, n)
 
 
 def cross(a, b):
     return np.stack([a[:, 1] * b[:, 2] - a[:, 2] * b[:, 1], a[:, 2] * b[:, 0] - a[:, 0] * b[:, 2], a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]], axis=1)
 
 
-def crossings(surf, Q, U, far):
-    """For every ray from Q along U: where it first and last meets the surface (inf, -inf: never)."""
-    first, last = np.full(len(Q), np.inf), np.full(len(Q), -np.inf)
+def hits(surf, Q, U, far):
+    """For every ray from Q along U, no longer than `far`: where it meets the surface, in order."""
+    out = [np.zeros(0)] * len(Q)
     ends = np.vstack([Q, Q + far * U])
     tri = surf.tri                                                         # (none longer than 4 mm)
     tri = tri[np.all(tri.max(axis=1) > ends.min(0), axis=1) & np.all(tri.min(axis=1) < ends.max(0), axis=1)]
     if not len(tri):
-        return first, last
+        return out
     mid = tri.mean(axis=1)
     for i, (q, u) in enumerate(zip(Q, U)):
         v = mid - q
@@ -316,10 +364,53 @@ def crossings(surf, Q, U, far):
         x = f * np.einsum('ij,ij->i', s, h)
         g = cross(s, e1)
         y, t = f * (g @ u), f * np.einsum('ij,ij->i', e2, g)
-        t = t[(x >= -1e-9) & (y >= -1e-9) & (x + y <= 1 + 1e-9) & (t > 0) & (t < far)]
-        if len(t):
-            first[i], last[i] = t.min(), t.max()
-    return first, last
+        out[i] = np.sort(t[(x >= -1e-9) & (y >= -1e-9) & (x + y <= 1 + 1e-9) & (t > 0) & (t < far)])
+    return out
+
+
+def crossings(surf, Q, U, far):
+    """For every ray from Q along U: where it first and last meets the surface (inf, -inf: never)."""
+    T = hits(surf, Q, U, far)
+    return np.array([t[0] if len(t) else np.inf for t in T]), np.array([t[-1] if len(t) else -np.inf for t in T])
+
+
+COVER = 0.008         # so far above a line a ligament is looked for that lies over it
+
+
+def beneath(world, name, P):
+    """For the points P that lie in a ligament or a joint capsule, or between it and the bones: the way out, and how far out
+    its outer face is (-inf: it does not lie over this point)."""
+    side, surf = world.way_past(name), world.m(name)
+    U = off_bones(world, P) if side is None else np.repeat(side[None], len(P), axis=0)
+    T, inside = hits(surf, P, U, COVER), signed(surf, P) < 0
+    out = np.array([-np.inf if not len(t) else t[0] if i or len(t) == 1 else t[1] for t, i in zip(T, inside)])
+    met = np.where(np.isfinite(out) & ~inside)[0]
+    if side is None and len(met):                          # (not one of the next bone, which the ray meets from its outer face)
+        V = off_bones(world, P[met] + np.array([T[i][0] for i in met])[:, None] * U[met])
+        out[met[np.einsum('ij,ij->i', V, U[met]) < 0.2]] = -np.inf
+    return U, out
+
+
+def over(world, S, R, w, soft):
+    """The line brought out from beneath the ligaments and joint capsules, onto their outer face; the move runs out along it."""
+    S = S.copy()
+    for _ in range(8):
+        lo, W = np.zeros(len(S)), np.zeros_like(S)
+        for k, sel in soft(world.near(world.ligaments, S, COVER), S):
+            U, out = beneath(world, k, S[sel])
+            need = out + R[sel] + GAP
+            m = np.isfinite(need) & (need > lo[sel])
+            lo[sel[m]], W[sel[m]] = need[m], U[m]
+        lo *= w
+        if lo.max() < 2e-4:
+            break
+        W = eased(W, 30)
+        W /= np.maximum(np.linalg.norm(W, axis=1), 1e-9)[:, None]
+        E = lo
+        for _ in range(10):
+            E = np.maximum(eased(E, 12), lo)
+        S += (eased(E, 2) * w)[:, None] * W
+    return S
 
 
 REACH = 0.030         # how far from a vessel, to either side, the muscles it runs over or under are looked for
@@ -478,7 +569,9 @@ def pusher(world, S, R, w, soft, tubes, slack=0.0, muscle=0.5):
     """push(S, rounds): the line S moved until nothing it may not lie in holds it; the move is spread along the line.
     slack: how far its centre line may lie in a muscle, muscle: how strongly the muscles hold it."""
     pad = 0.012                                           # (nothing further away than this is met)
-    keep = [Keep(world, k, sel, np.minimum(R, SOFT) - slack, muscle) for k, sel in soft(world.near(world.around, S, pad), S)]
+    near = list(soft(world.near(world.around, S, pad), S))
+    keep = [Band(world, k, sel, R + GAP, 0.7, S) for k, sel in near if k in world.ligaments]
+    keep += [Keep(world, k, sel, *((R + GAP, 0.7) if k in world.firm else (np.minimum(R, SOFT) - slack, muscle))) for k, sel in near if k not in world.ligaments]
     thin = [Keep(world, k, sel, R + GAP, 0.7) for k, sel in world.near(world.nerves, S, pad)]
     keep += [Keep(world, k, sel, R, 0.5) for k, sel in world.near(world.sheets, S, pad)]
     bones = [Keep(world, k, sel, R + GAP, 1.0) for k, sel in world.near(world.bone, S, pad)]
@@ -559,7 +652,7 @@ def beside(world, A, RA, r, soft, tubes, sides=()):
         price[sel] += np.clip(1000 * (need - signed(world.side(name).s, P[sel])), 0, None) ** 2
     pad = float(R.max()) + 0.001
     for k, sel in soft(world.near(world.around, P, pad), P):
-        held(k, sel, np.minimum(R[sel], SOFT))
+        held(k, sel, R[sel] + GAP if k in world.firm else np.minimum(R[sel], SOFT))
     for group, gap in ((world.nerves, GAP), (world.sheets, 0.0), (world.bone, GAP)):
         for k, sel in world.near(group, P, pad):
             held(k, sel, R[sel] + gap)
@@ -717,6 +810,7 @@ def settle(za, objects, region, log=None):
                 A.append(o['P'][j]); RA.append(o['R'][j]); arteries.append(number[art])
             A, RA = np.vstack(A), np.concatenate(RA)
             r = np.interp(np.linspace(0, 1, len(A)), np.linspace(0, 1, len(l['R0'])), np.minimum(l['R0'], l['widest']))
+            world.line = (name,)
             soft = lambda near, S: ((k, s) for k, sel in near for s in [sel[~through(routes, [name], short(k), S[sel])]] if len(s))
             pad = 0.012
             tubes = [(cKDTree(o['P']), o['R']) for m, o in enumerate(L) if 'P' in o and m not in arteries
@@ -784,6 +878,7 @@ def settle(za, objects, region, log=None):
             l['map'] = l['map'] * (len(S) - 1) / max(n - 1, 1)
             l['R'] = R
         name = f"{l['obj']}#{l['k']}"
+        world.line = (name,)
 
         def soft(near, S, name=name):                                    # (the muscles it keeps out of, and where)
             for k, sel in near:
@@ -812,6 +907,8 @@ def settle(za, objects, region, log=None):
         rule = routes.ORDER.get(f"{l['obj']}#{l['k']}", routes.ORDER.get(l['obj']))
         if rule:
             S = laid(world, S, R, w, rule)
+        if world.ligaments:
+            S = over(world, S, R, w, soft)
         limit = bends(routes, l, S)
         l['P'] = relax(world, S, R, w, soft, tubes, limit)
         if stiff:                                                        # (what the pushing left of small waves)
@@ -909,6 +1006,7 @@ def check(region, work, log=print):
                 bad.append(f"{obj}#{k} turns {b['degrees']} degrees within a centimetre at {b['at']} ({b['allowed']} allowed)")
     for pid, ls in lines.items():
         for piece, P, R, source in ls:
+            world.line = source
             on_bone = np.zeros(len(P), bool)                               # (it rests on a bone: a muscle that reaches into that bone)
             for b, sel in world.near(world.bone, P, 0.006):
                 on_bone[sel] |= world.bones.m(b).closest(P[sel])[1] < R[sel] + 0.0010
@@ -921,6 +1019,18 @@ def check(region, work, log=print):
                 if deep.sum() >= 6 and not ok(pid[:-2], short(k)):
                     ys = P[sel][deep][:, 1]
                     bad.append(f'{pid} ({piece}) runs {d.max() * 1000:.1f} mm deep in {short(k)} over {int(deep.sum())} mm, y {ys.max():.3f} to {ys.min():.3f}')
+            for k, sel in world.near(world.firm, P, R.max()):
+                sel = sel[~through(routes, source, short(k), P[sel])]
+                deep = R[sel] - signed(world.m(k), P[sel]) if len(sel) else np.zeros(0)
+                if (deep > 0.0004).sum() >= 4 and not ok(pid[:-2], short(k)):
+                    ys = P[sel][deep > 0.0004][:, 1]
+                    bad.append(f'{pid} ({piece}) lies {deep.max() * 1000:.1f} mm in {short(k)} over {int((deep > 0.0004).sum())} mm, y {ys.max():.3f} to {ys.min():.3f}')
+            for k, sel in world.near(world.ligaments, P, COVER):
+                sel = sel[~through(routes, source, short(k), P[sel])]
+                under = np.isfinite(beneath(world, k, P[sel])[1]) if len(sel) else np.zeros(0, bool)
+                if under.sum() >= 4 and not ok(pid[:-2], short(k)):
+                    ys = P[sel][under][:, 1]
+                    bad.append(f'{pid} ({piece}) runs beneath {short(k)} over {int(under.sum())} mm, y {ys.max():.3f} to {ys.min():.3f}')
             left = np.linalg.norm(world.bones.need(P, R * 0.8), axis=1)
             if (left > 0.0005).sum() >= 3:
                 ys = P[left > 0.0005][:, 1]

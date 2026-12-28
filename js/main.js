@@ -1,6 +1,7 @@
 // Start-up and wiring between the 3D view and the page controls.
+import './page_lang.js'; // (window.PageLang; as a rule the page's head has loaded it already)
 import { Viewer, THREE, partLayer } from './viewer.js';
-import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
+import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill, listOf } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
@@ -19,7 +20,7 @@ import { SectionCard } from './card.js';
 import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
 import { NextView } from './next_view.js';
-import { nextTurn } from './turns.js';
+import { nextTurn, byHand, afterPaint } from './turns.js';
 import { CARTILAGE_COLOUR, isCartilage } from './tissue.js';
 import { Themes } from './themes.js';
 import { Home, partPicture } from './home.js';
@@ -77,7 +78,7 @@ function applyPalette( manifest ) {
 const prefs = ( () => {
   const s = readSettings();
   return {
-    lang: s.lang === 'en' ? 'en' : 'vi',
+    lang: window.PageLang.kept, // the one kept on this device, or the start: English on a new device (js/page_lang.js)
     look: s.look === 'coded' ? 'coded' : 'natural',
     outlines: s.outlines !== false,
     // the look: `themeMode` is the choice made (light, dark, auto), kept only once one was made; without it the
@@ -293,7 +294,7 @@ function showSkipped() {
     const lang = getLang() === 'en' ? 'en' : 'vi';
     const names = [ ...new Set( [ ...skippedLayers ].map( ( id ) => ( REGISTRY.regions || [] ).find( ( r ) => r.id === id )?.layers?.[ 0 ] ) ) ]
       .map( ( l ) => SKIP_NAMES[ l ]?.[ lang ] ).filter( Boolean );
-    return names.length ? t( 'layer_skipped' ).replace( '{layers}', names.join( ', ' ) ) : t( 'layer_skipped_any' );
+    return names.length ? t( names.length > 1 ? 'layer_skipped_many' : 'layer_skipped' ).replace( '{layers}', listOf( names, lang ) ) : t( 'layer_skipped_any' );
   };
   ui.notice( text, 0, { label: () => t( 'retry' ), fn: () => location.reload() } );
 }
@@ -368,6 +369,7 @@ async function start() {
       // (together=0: every part drawn on its own, to compare: js/together.js. So does a device that turned out to be faster that way)
       lighter: params.get( 'lighter' ) !== '0', // (js/lighter.js: 0 = every moving picture from the full lists)
       together: params.has( 'together' ) ? params.get( 'together' ) !== '0' : ! fasterApart( storageOf( 'localStorage' ), VERSION ),
+      poses: params.get( 'poses' ) !== '0', // (poses=0: the engine does every frame of a Play itself: js/play_ahead.js)
       moveStart: savedMove,
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
@@ -403,10 +405,14 @@ async function start() {
   startGovernor( SELFTEST ? null : savedDetail );
   // the spread's data: asked for now, used when it is there (a spread that is on is worked out again)
   const spreadReady = loadSpreadFile().then( ( d ) => { if ( d ) viewer.setSpreadData( d ); return d; } );
+  // (a view that goes on from another one: the text is read at once. The old page's picture stands there until the picked
+  // part's card and its landmarks are back too, endCover)
+  const text = sectionCard && window.__skull?.cover?.holds() ? loadSectionContent( section ) : null;
+  text?.catch( () => {} ); // (told below)
   const contentReady = sectionCard ? new Promise( ( resolve ) => {
     viewer.on( 'firstframe', () => {
       // Request study text once a frame has actually been drawn.
-      queueMicrotask( () => loadSectionContent( section ).then( ( content ) => {
+      queueMicrotask( () => ( text || loadSectionContent( section ) ).then( ( content ) => {
         sectionCard.content = content;
         onSelect( viewer.selected, true );
         refreshTree(); // the intro lines of the Parts panel come from the cards
@@ -526,7 +532,12 @@ async function start() {
       const content = await contentReady;
       if ( SELFTEST && params.get( 'packs' ) ) section.packsUrl = 'test-assets/' + params.get( 'packs' ).replace( /[^\w-]/g, '' ) + '/packs.json';
       const near = window.SkullMix?.membersOf( REGISTRY, regionsOf( section.id ), window.SkullMix.LAYERS ) || [];
-      const index = await loadRelations( section, { content, parts: manifest.parts, near } );
+      // (a member region's parts, the leg's muscles, are of the regions it is a layer of; a cut bone's of its bone's region)
+      const layersOf = ( id ) => {
+        const home = homeOf( section, id, manifest ), region = REGISTRY.regions.find( ( r ) => r.id === home );
+        return ( region?.layer_of || [ region?.cut_home || home ] ).flatMap( ( r ) => window.SkullMix?.layersOf( REGISTRY, r ) || [] );
+      };
+      const index = await loadRelations( section, { content, parts: manifest.parts, near, layersOf } );
       if ( ! index ) return null;
       await app.featuresReady;
       const { mountRelations } = await import( './feat_relations.js' );
@@ -1098,7 +1109,8 @@ function carryView() {
     const only = mine.length > 1 && mine.every( ( [ k, p ] ) => ( k === sel ) === ! p.hidden );
     sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel, only,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden && ! p.aux ).map( ( [ k ] ) => k ),
-      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1, beside: uprightInset, list: tree && ! tree.data.fallback ? tree.place() : null,
+      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1, stood: v.apart?.on ? [ ...v._ap.cur ].map( ( [ k, o ] ) => [ k, ...o.toArray().map( ( x ) => + x.toFixed( 6 ) ) ] ) : null,
+      marks: !! window.skullApp?.landmarks?.byPart.has( sel ), beside: uprightInset, list: tree && ! tree.data.fallback ? tree.place() : null,
       cam: { p: c.position.toArray(), t: v.controls.target.toArray(), up: c.up.toArray(), zoom: c.zoom } } ) );
   } catch ( e ) { /* (no store: the new page opens as before) */ }
 }
@@ -1397,12 +1409,14 @@ async function endCover() {
     if ( ready ) await Promise.race( [ ready.then( ( n ) => n?.addressOpen ).catch( () => {} ), new Promise( ( r ) => setTimeout( r, Math.max( 0, until - performance.now() ) ) ) ] );
   }
   await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
-  // (the old page's picture stands there: it goes when all is back as it was in it, the spread and the camera too)
+  // (the old page's picture stands there: it goes when all is back as it was in it, the camera, the spread and the picked
+  // part's landmarks too, their colours on it and their rows on its card. Parts that stand where they stood in the old page
+  // have not to wait for this page's own plan)
   if ( cover.holds() ) {
-    const list = carriedView()?.list;
-    const until = performance.now() + 2500;
-    while ( performance.now() < until && ( viewer.apartPending || viewer._planJob || viewer._ap.anim || viewer.tween ) ) await new Promise( ( r ) => setTimeout( r, 30 ) );
-    if ( list && tree ) tree.toPlace( list );
+    const back = carriedView(), until = performance.now() + 2500;
+    const waits = () => viewer.apartPending || ( viewer._planJob && ! viewer.apart.offsets.size ) || viewer._ap.anim || viewer.tween || ( back?.marks && ! window.skullApp?.landmarks );
+    while ( performance.now() < until && waits() ) await new Promise( ( r ) => setTimeout( r, 30 ) );
+    if ( back?.list && tree ) tree.toPlace( back.list );
     await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
   }
   cover.hide( ! reducedMotion() );
@@ -1512,6 +1526,7 @@ function wireControls() {
       history.replaceState( history.state, '', url.href );
     }
     setLang( state.lang ); applyText(); save( 'lang' ); syncControls();
+    window.PageLang.icon( state.lang ); // (an iPad's Home Screen icon added from here starts in this language)
     langMenu?.close(); // (the choice is made: the menu goes, the button says the language in use)
     // a notice that is up is written again (the slow-model note keeps its mark: it goes when the model arrives)
     { const was = slowNote?.isConnected; ui.refreshNotice(); if ( was ) slowNote = $( 'notice' ).firstChild; }
@@ -1569,7 +1584,7 @@ function wireControls() {
     syncApart();
   } );
   railArrows = new RailArrows( {
-    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'rail' ), $( 'parts-tab' ), $( 'stage-search' ), $( 'layer-bar' ), $( 'cut-bar' ), $( 'parts-drawer' ), $( 'views' ), $( 'spread-amount' ), $( 'hint' ), $( 'notice' ), $( 'update-banner' ), $( 'btn-putback' ) ],
+    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'rail' ), $( 'parts-tab' ), $( 'stage-search' ), $( 'layer-bar' ), $( 'btn-layers' ), $( 'cut-bar' ), $( 'parts-drawer' ), $( 'views' ), $( 'spread-amount' ), $( 'hint' ), $( 'notice' ), $( 'update-banner' ), $( 'btn-putback' ) ],
     // the arrows went away with the keyboard focus: to the card's spread button, else the model
     focusOut: () => { const b = $( 'btn-apart' ); return ! $( 'card' ).hidden && ! b.disabled && b.getClientRects().length ? b : $( 'view' ); },
     // a tap on "back in place": a second tap of a double tap where it stood picks nothing
@@ -1817,6 +1832,7 @@ function setPartsOpen( open, { remember = true, layout = true } = {} ) {
   open = !! open;
   if ( remember && listStays() && state.listFolded !== ! open ) { state.listFolded = ! open; save( 'listFolded' ); }
   if ( open === drawerOpen() ) return;
+  const app = $( 'app' ).getBoundingClientRect();   // (asked for before anything changes: after that the whole page would be laid out for it)
   const field = $( 'parts-search' ), drawer = $( 'parts-drawer' );
   // focus inside the closing list would be lost: it goes to the chip that opens it
   const focusBack = ! open && drawer.contains( document.activeElement );
@@ -1829,9 +1845,11 @@ function setPartsOpen( open, { remember = true, layout = true } = {} ) {
   syncDrawerLabel();
   // upright: the framing inset of a list that was open goes when it closes
   if ( ! open ) uprightInset = false;
-  if ( layout ) updateInsets();
+  if ( layout ) updateInsets( true, true, app );
   if ( focusBack ) $( 'parts-tab' ).focus( { preventScroll: true } );
-  if ( open && tree ) { refreshTree(); if ( viewer?.selected ) tree.scrollTo( viewer.selected ); }
+  // (its rows were kept up while it was closed; they are gone through once more, by hand after the picture that shows the list)
+  const rows = () => { if ( ! open || ! tree || ! drawerOpen() ) return; refreshTree(); if ( viewer?.selected ) tree.scrollTo( viewer.selected ); };
+  if ( open && byHand() ) afterPaint( rows ); else rows();
 }
 
 // Upright in a short window: the list opening over a sheet at half (or tall) leaves it too
@@ -2410,7 +2428,7 @@ function placePutBack() {
   b.hidden = false;
   const app = $( 'app' ).getBoundingClientRect(), W = app.width, H = app.height, ins = viewer.insets;
   const w = b.offsetWidth, h = b.offsetHeight;
-  const boxes = [ 'rail', 'parts-tab', 'stage-search', 'layer-bar', 'cut-bar', 'parts-drawer', 'card', 'hint', 'notice', 'update-banner', 'display-menu', 'speed', 'views', 'spread-amount' ]
+  const boxes = [ 'rail', 'parts-tab', 'stage-search', 'layer-bar', 'btn-layers', 'cut-bar', 'parts-drawer', 'card', 'hint', 'notice', 'update-banner', 'display-menu', 'speed', 'views', 'spread-amount' ]
     .map( ( id ) => $( id ) ).filter( ( el ) => el && ! el.hidden && el.getClientRects().length )
     .map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 && r.height > 0 )
     .map( ( r ) => ( { l: r.left - app.left, r: r.right - app.left, t: r.top - app.top, b: r.bottom - app.top } ) );
@@ -2947,9 +2965,8 @@ const lastSize = { w: 0, h: 0 }; // the app's size at the last call
 let lastWide = null; // the layout at the last call
 let stripKept = null; // upright: the top strip's bottom while the parts list was last closed
 let frameOwed = false; // a framing left out while a note page covered the view
-// framing: false when a framing of the page's own follows at once (it is not done twice)
-function updateInsets( animate = true, framing = true ) {
-  const app = $( 'app' ).getBoundingClientRect();
+// framing: false when a framing of the page's own follows at once (it is not done twice); app: the app's place, if it is known
+function updateInsets( animate = true, framing = true, app = $( 'app' ).getBoundingClientRect() ) {
   const W = app.width, H = app.height;
   // while the search field has focus, a change of the window's height alone (the on-screen
   // keyboard) moves nothing: no re-framing, no new insets
@@ -3251,9 +3268,9 @@ function applyViewPresets() {
     }
     // (the spread, once the camera stands where it was: the others go aside for what is seen from there. Before, the plan
     // was made for the opening view first and then once more)
-    if ( carried?.apart && sel && viewer.selected === sel ) viewer.setApartSoon();
-    // (with no part selected, a tap beside the model after a pick: the same)
-    if ( carried?.apart && ! carried.selected && carried.around ) viewer.apartAround( carried.around );
+    // (with no part selected, a tap beside the model after a pick: the same. The parts stand where they stood until the plan is there)
+    if ( carried?.apart && sel && viewer.selected === sel ) { if ( ! viewer.apartFrom( sel, carried.stood ) ) viewer.setApartSoon(); }
+    else if ( carried?.apart && ! carried.selected && carried.around && ! viewer.apartFrom( carried.around, carried.stood ) ) viewer.apartAround( carried.around );
     viewer.requestRender();
   } finally { applyingViewPresets = false; }
 }

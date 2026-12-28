@@ -6,7 +6,7 @@
 // home and the viewer gets back its camera, size, scene (hidden parts, selection, spread) and look.
 //
 // meta (stored with the picture's JPEG, note_page.js picMeta): { v: 1, kind: 'part' | 'view', section,
-// part, selected, hidden, apart: { on, id }, look: { mode, theme, outlines },
+// part, selected, hidden, apart: { on, id, way } (way: js/still.js), look: { mode, theme, outlines },
 // cam: { p, t, up (3 numbers each), fov (degrees), aspect } }: a camera with no view offset whose whole
 // picture at that aspect is the stored still.
 import * as THREE from 'three';
@@ -78,7 +78,7 @@ export function partMeta( app, ids ) {
   const cv = currentView( app );
   const r5 = ( a ) => a.toArray().map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
   return { v: 1, kind: 'part', section: app.section.id, part: list[ 0 ], selected: cv.selected || null, hidden: cv.hidden || [],
-    apart: { on: !! ( cv.apart && cv.apart.on ), id: ( cv.apart && cv.apart.id ) || null }, look: cv.look || null, solo: list[ 0 ], ...( list.length > 1 ? { soloParts: list } : {} ), keep: true, places: PLACES,
+    apart: cv.apart, look: cv.look || null, solo: list[ 0 ], ...( list.length > 1 ? { soloParts: list } : {} ), keep: true, places: PLACES,
     cam: { p: r5( p ), t: r5( sphere.center ), up: r5( cam.up ), fov, aspect: 1 } };
 }
 // opts (2026-12-16, notes pinned in 3D): onFrame( cam ) after each frame (the page moves its pins);
@@ -483,10 +483,10 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     const k = at.clone().sub( o ).dot( f ) / ( d.dot( f ) || 1 );
     return { p: r5( o.clone().add( d.clone().multiplyScalar( k ) ) ), n: r5( f.clone().negate() ), on: false };
   };
-  // the same for a picture from before the wrist was set right (js/places.js; m: the camera it was taken with): the
-  // spot of the part it shows there, where that is now, and z: how far it was from the camera. Beside the bones of a
-  // group: with the nearest of them. null: off the model
-  const anchorThen = ( m, fx, fy ) => {
+  // the same for an older picture, whose parts stood elsewhere (js/places.js; m: the camera it was taken with, meta: what
+  // is stored with it): the spot of the part it shows there, where that is now, and z: how far it was from the camera.
+  // Beside the bones of a group: with the nearest of them. null: off the model
+  const anchorThen = ( m, fx, fy, meta ) => {
     const c = new THREE.PerspectiveCamera( m.fov || 30, m.aspect || 1, 0.001, 1000 ), rc = new THREE.Raycaster();
     c.position.fromArray( m.p ); c.up.fromArray( m.up ); c.lookAt( ...m.t ); c.updateMatrixWorld();
     const f = c.getWorldDirection( new THREE.Vector3() ), ids = soloIds.length ? soloIds : [ opts.pinPart ].flat();
@@ -495,7 +495,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       let best = null;
       for ( const id of ids ) {
         const mesh = v.parts.get( id )?.mesh;
-        const hit = mesh && mesh.visible && castThen( id, app, ( M ) => {
+        const hit = mesh && mesh.visible && castThen( id, meta, app, ( M ) => {
           rc.ray.copy( ray ).applyMatrix4( M );
           const h = rc.intersectObject( mesh, false )[ 0 ];
           return h && { point: h.point, distance: h.distance, n: h.face.normal.clone().transformDirection( mesh.matrixWorld ), way: rc.ray.direction.clone(), M };
