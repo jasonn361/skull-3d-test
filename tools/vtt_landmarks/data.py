@@ -132,7 +132,7 @@ LANDMARKS.update({
                   ('taper', 'shape', 'Phần bên rộng ở trên và hẹp dần xuống dưới.', 'The lateral part is broad above and narrows below.', ['elsevier-lateral-part-of-sacrum-right', 'wp-sacrum', VTT]),
                   ('upper_half', 'shape', 'Nửa trên của mặt bên có diện tai ở phía trước và lồi củ cùng ở phía sau.', 'On the upper half of its lateral surface lie the auricular surface in front and the sacral tuberosity behind.',
                    [VTT, 'wp-sacrum', 'elsevier-lateral-surface-of-sacrum-left']),
-                  ('lower_half', 'relation', 'Dây chằng cùng ụ ngồi và dây chằng cùng gai ngồi bám vào nửa dưới, mỏng, của phần bên.', 'The sacrotuberous and sacrospinous ligaments are attached to its thin lower half.',
+                  ('lower_half', 'relation', 'Dây chằng cùng ụ ngồi và dây chằng cùng gai ngồi bám vào nửa dưới mỏng của phần bên.', 'The sacrotuberous and sacrospinous ligaments are attached to its thin lower half.',
                    [VTT, 'wp-sacrum', 'elsevier-lateral-surface-of-sacrum-left'])], 'first': 2, 'more': []},
     'femur.intercondylar_line': {
         'names': ('đường gian lồi cầu', 'intercondylar line', 'linea intercondylaris', []), 'kind': 'line', 'depth': 'all', 'after': 'intercondylar_fossa',
@@ -174,7 +174,7 @@ LANDMARKS.update({
                    'The transverse arch of the foot is formed by the three cuneiforms, the cuboid and the bases of the five metatarsals.', ['tma-foot-arches', 'kh-arches-of-the-foot', 'wp-arches-of-the-foot', 'radiopaedia-transverse-arch-of-the-foot']),
                   ('fibularis_longus', 'relation', 'Gân cơ mác dài chạy chéo qua gan chân và giữ độ cong của vòm ngang.', 'The tendon of fibularis longus crosses the sole and maintains the curve of the transverse arch.',
                    ['kh-arches-of-the-foot', 'wp-arches-of-the-foot', 'tma-foot-arches'])],
-        'more': [('Ba xương chêm có hình nêm, nhờ vậy mà vòm ngang được giữ vững.', 'The wedge shape of the cuneiforms helps to form the transverse arch.', ['f.tarsals.transverse_arch'], False)]},
+        'more': [('Nhờ có hình nêm, ba xương chêm góp phần tạo nên vòm ngang.', 'The wedge shape of the cuneiforms helps to form the transverse arch.', ['f.tarsals.transverse_arch'], False)]},
 })
 # Their names in Terminologia Anatomica (1998), each read on its page there (ifaa.unifr.ch, 2026-12-28; the code stands behind it); None:
 # it has no term. tools/latin_names/manual.json gets them; its build.py holds them against the whole of TA98 when it runs again.
@@ -212,10 +212,10 @@ ROWS = [
     ('lower_limb', 'r.lig.knee_capsule.attaches_to.femur.intercondylar_line', 'attaches_to', 'lig.knee_capsule', 'femur.intercondylar_line', 'extra', 'f.femur.intercondylar_line.capsule', {}, None),
 ]
 # Landmarks that are there already and stood under All, though the book's own figures label them: they belong to the first ones, Core.
-# Figure 3.5 (p. 46) the two facets of the dens, 3.9 (p. 50) the intermediate sacral crest, 3.11 (p. 54) the crest of a rib's head,
+# Figure 3.5 (p. 46) the two facets of the dens, 3.9 (p. 50) the intermediate sacral crest, 3.11 (p. 54) the crest of a rib's head and its body,
 # 3.12 (p. 56) the first costal notch, 4.3 (p. 77) the grooves for the extensors on the radius. (Its surfaces and borders stay under All.)
 CORE = ['axis.anterior_articular_facet_of_dens', 'axis.posterior_articular_facet_of_dens', 'sacrum.intermediate_sacral_crest', *(f'rib_{i}.crest_of_head' for i in range(3, 10)),
-        'manubrium.costal_notches', 'radius.extensor_grooves']
+        'rib_2.body', 'rib_10.body', 'manubrium.costal_notches', 'radius.extensor_grooves']
 # Typed answers: where on the bones does this muscle attach? The new place is a right answer too (fact of the question, the place
 # it named until now, the new one).
 TYPED = [('f.hip_bone.ilium.gluteus_medius', 'hip_bone.ilium', 'hip_bone.gluteal_surface'), ('f.hip_bone.ilium.gluteus_minimus', 'hip_bone.ilium', 'hip_bone.gluteal_surface'), ('f.metatarsals.fibularis_longus', 'metatarsal_1.base', 'metatarsal_1.tuberosity')]

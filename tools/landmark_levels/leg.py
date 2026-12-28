@@ -351,7 +351,7 @@ def transverse_arch(V, have):
     for b in row:
         q = Solid.of(PAGE, b + '_r').p; mid[b] = q[q[:, 2] < (q[:, 2].min() + 0.016 if row is BASES else 1)].mean(0)
     q = np.array(list(mid.values())); u = np.linalg.svd((q - q.mean(0))[:, [0, 2]], full_matrices=False)[2][0]; ahead = np.array([-u[1], 0, u[0]]); ahead *= np.sign(ahead[2])
-    return V.tidy((np.abs((V.p - mid[V.name]) @ ahead - (0.002 if row is TARSUS else -0.001)) < BAND) & (V.n[:, 1] < -0.25), piece=1e-5, hole=2e-5), 0.001
+    return V.tidy((np.abs((V.p - mid[V.name]) @ ahead - (0.002 if row is TARSUS else -0.001)) < BAND) & V.even(V.n[:, 1] < -0.25, 0.002), piece=1e-5, hole=2e-5), 0.001       # (over a narrow fold of the sole as well)
 
 
 def toe_tuft(V, have):

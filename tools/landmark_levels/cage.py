@@ -26,6 +26,8 @@ Joints              cartilage and breastbone, one cartilage and the next (sixth 
 Costal margin       the lower border of the joined seventh to tenth cartilages (WP, KH): on each of them from its front end to
                     where the next one meets it, on the tenth to its rib. The infrasternal angle lies between the two margins
                     at the breastbone.
+Costal notches      of the manubrium: on each side the place for the first costal cartilage and the upper half of the one for the
+                    second, where it meets the body of the breastbone (GA, VTT).
 Jugular notch       the upper border of the manubrium between the two notches for the clavicles (GA, VTT).
 Upper opening       the first vertebra's body, the inner border of the first rib, the upper border of the manubrium (GA, VTT).
 Lower opening       the twelfth vertebra's body, the lower borders of the twelfth and the eleventh rib, the costal margin
@@ -50,6 +52,7 @@ ANGLES = {2: 44, 3: 58, 4: 61, 5: 76, 6: 76, 7: 75, 8: 74, 9: 76, 10: 74}       
 SLANT = 5           # mm: it begins so much nearer to the head at the upper border, and ends so much further off at the lower one
 GROOVES = {2: (40, 95), 10: (79, 172)}      # mm from the end of the head: the costal groove of the ribs whose source has none
 CLOSE = 0.003       # m: two parts that meet lie no further apart than this
+BENT = 0.7          # a line across the head of a rib ends where the bone faces another way than in its middle (the cosine)
 BELOW = np.array([0, 1.05, 0.09])       # a place in the middle of the belly, under the costal margin
 
 
@@ -165,7 +168,8 @@ def crest_of_head(name):
     V = bone(name); at = V.pieces(V.tidy(facets_of_head(name)[0] if number(name) == 2 else V.painted(marks()[f'{name}.articular_facets_of_head']['full']), piece=8e-6)); size = np.bincount(at[at >= 0], V.a[at >= 0])
     one, two = (V.p[at == k] for k in np.argsort(size)[-2:]); (da, a), (db, b) = (cKDTree(q).query(V.p) for q in (one, two)); q = V.p[(np.abs(da - db) < 0.0008) & (((one[a] - V.p) * (two[b] - V.p)).sum(1) < -0.4 * da * db)]
     way = unit(np.cross(V.n[at >= 0].mean(0), one.mean(0) - two.mean(0))); s = q @ way; line = [q[np.abs(s - c) < 0.001].mean(0) for c in np.arange(s.min(), s.max(), 0.001) if (np.abs(s - c) < 0.001).any()]
-    return V.onto(calmed(along(np.array(line), 0.0005), 4)), None
+    line = V.onto(calmed(along(np.array(line), 0.0005), 4)); n = calmed(V.n[V.tree_of_places.query(line)[1]], 2); far = np.flatnonzero(unit(n) @ unit(n[len(n) // 3:-(len(n) // 3)].mean(0)) < BENT); mid = len(n) // 2
+    return line[max(far[far < mid], default=-1) + 1:min(far[far > mid], default=len(line))], None       # (not on round the rim of the head)
 
 
 def groove(name, inner, outer, wide):
@@ -180,6 +184,13 @@ def groove(name, inner, outer, wide):
 def meets(name, *others):
     """The ground of a part that looks at these others and lies close to them."""
     V = bone(name); return V.tidy(V.looks_at(np.vstack([bone(o).p for o in others]), CLOSE, 0.3, 0.0008), piece=4e-5, hole=1.5e-4), 0.001
+
+
+def costal_notches(name):
+    """The places of the manubrium for the first and the second costal cartilage of both sides, beside those for the clavicles and the
+    body of the breastbone."""
+    V = bone(name); have = lambda k: V.painted(marks()[k]['full']); own = have('joint.manubriosternal@manubrium') | have('manubrium.clavicular_notch')
+    q = np.vstack([cartilage(i).p * way for i in (1, 2) for way in ((1, 1, 1), MIRROR)]); return V.tidy(V.looks_at(q, CLOSE, 0.3, 0.0008) & ~own, piece=2e-5, hole=1.5e-4), 0.001
 
 
 def end_of(name):
@@ -235,6 +246,7 @@ RULES = {r'(sternum_body)\.transverse_ridges': cross_ridges, rf'({RIB})\.crest_o
          rf'({RIB})\.body': body, rf'({RIB})\.neck': neck, rf'({RIB})\.crest_of_head': crest_of_head, r'(rib_1_r)\.groove_for_subclavian_vein': lambda n: groove(n, -23, -16, 11), r'(rib_1_r)\.groove_for_subclavian_artery': lambda n: groove(n, 9.5, -3, 10),
          rf'joint\.costochondral@({RIB}|{OWN})': end_of,
          rf'joint\.sternocostal@({OWN})': lambda n: meets(n, 'manubrium', 'sternum_body'), rf'joint\.interchondral@({OWN})': lambda n: meets(n, *next_ones(number(n))),
+         r'(?:joint\.sternocostal@|)(manubrium)(?:\.costal_notches|)': costal_notches,
          r'joint\.manubriosternal@(manubrium)': lambda n: meets(n, 'sternum_body'), r'joint\.manubriosternal@(sternum_body)': lambda n: meets(n, 'manubrium'), r'joint\.xiphisternal@(sternum_body)': lambda n: meets(n, 'xiphoid_process'),
          r'(?:joint\.xiphisternal@|space\.inferior_thoracic_aperture@|thoracic_cage\.infrasternal_angle@|)(xiphoid_process)(?:\.xiphisternal_joint|)': lambda n: meets(n, 'sternum_body'),
          rf'(?:thoracic_cage\.costal_margin|space\.inferior_thoracic_aperture)@({OWN})': costal_margin, rf'thoracic_cage\.infrasternal_angle@({OWN})': lambda n: costal_margin(n, 30),
