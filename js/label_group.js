@@ -18,7 +18,7 @@
 import * as THREE from 'three';
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { shared } from './cel-material.js';
-import { takeStill, canTakeStill } from './still.js';
+import { takeStill, canTakeStill, showAlone, noPale } from './still.js';
 import { atRest } from './places.js';
 import { labelKit, labelColour, el, button } from './note_page.js';
 
@@ -439,18 +439,19 @@ export function withRest( app, ids, fn ) {
     v.requestRender();
   }
 }
-// these parts alone, from a figure's camera, with tints (part id -> colour) while fn runs
+// these parts alone, from a figure's camera, with tints (part id -> colour) while fn runs. fn( alone ): alone() again after
+// the painted landmarks changed
 function withParts( app, ids, cam, tints, fn ) {
-  const v = app.viewer, c = v.camera, keep = new Set( ids );
+  const v = app.viewer, c = v.camera, keep = new Set( ids ), alone = () => showAlone( v, keep );
   v.cover( ids );
+  const pale = noPale( v );
   const was = { p: c.position.clone(), q: c.quaternion.clone(), up: c.up.clone(), fov: c.fov, near: c.near, far: c.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, tints: v._tints, through: v._through, tinted: v.tinted, vis: [] };
   try {
-    for ( const [ id, p ] of v.parts ) {
+    for ( const p of v.parts.values() ) {
       if ( ! p.mesh ) continue;
       was.vis.push( [ p, p.mesh.visible, p.hullMesh ? p.hullMesh.visible : null ] );
-      p.mesh.visible = keep.has( id ) && ! p.missing;
-      if ( p.hullMesh && ( ! keep.has( id ) || ! v.outlines ) ) p.hullMesh.visible = false;
     }
+    alone();
     // the tints first: they redraw the selection's blue outline and x-ray, which a figure leaves out
     v.setTints( tints && tints.map && tints.map.size ? tints.map : null );
     for ( const m of v.marks ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
@@ -458,7 +459,7 @@ function withParts( app, ids, cam, tints, fn ) {
     c.position.fromArray( cam.p ); c.quaternion.fromArray( cam.q );
     c.fov = cam.fov; c.near = cam.near; c.far = cam.far;
     c.updateProjectionMatrix(); c.updateMatrixWorld( true );
-    return fn();
+    return fn( alone );
   } finally {
     for ( const [ p, m, h ] of was.vis ) { if ( ! p ) { m.visible = h; continue; } p.mesh.visible = m; if ( p.hullMesh && h !== null ) p.hullMesh.visible = h; }
     v._tints = was.tints; v._through = was.through; v.tinted = was.tinted; v.applyColours();
@@ -466,6 +467,7 @@ function withParts( app, ids, cam, tints, fn ) {
     c.position.copy( was.p ); c.quaternion.copy( was.q ); c.up.copy( was.up );
     c.fov = was.fov; c.near = was.near; c.far = was.far;
     c.updateProjectionMatrix(); c.updateMatrixWorld( true );
+    pale();
     v.requestRender();
   }
 }
@@ -480,7 +482,7 @@ function grab( app, fig, k ) {
 // the patches of landmarks on several parts in one picture: the regions draw one part's patches at a
 // time, so the figure is drawn once bare and once per part with its patches; the pixels each part's
 // patches changed are put into the bare picture (what hides a patch hides it in its own drawing too)
-function figWithPatches( app, fig, mine, k ) {
+function figWithPatches( app, fig, mine, k, alone ) {
   const regions = app.landmarks && app.landmarks.regions;
   const byPart = new Map();
   for ( const [ q, i ] of mine ) {
@@ -489,8 +491,8 @@ function figWithPatches( app, fig, mine, k ) {
     if ( ! byPart.has( part ) ) byPart.set( part, [] );
     byPart.get( part ).push( [ q, i ] );
   }
-  const show = ( part, list ) => { try { regions.setDisplay( { part, ids: list.map( ( [ q ] ) => q.id ), selected: null, lang: getLang(), names: false, colours: new Map( list.map( ( [ q, i ] ) => [ q.id, labelColour( i ) ] ) ) } ); } catch ( e ) { /* without */ } };
-  const none = () => { try { regions.setDisplay( { part: null, ids: [], selected: null, lang: getLang(), names: false, colours: new Map() } ); } catch ( e ) { /* */ } };
+  const show = ( part, list ) => { try { regions.setDisplay( { part, ids: list.map( ( [ q ] ) => q.id ), selected: null, lang: getLang(), names: false, colours: new Map( list.map( ( [ q, i ] ) => [ q.id, labelColour( i ) ] ) ) } ); } catch ( e ) { /* without */ } alone(); };
+  const none = () => { try { regions.setDisplay( { part: null, ids: [], selected: null, lang: getLang(), names: false, colours: new Map() } ); } catch ( e ) { /* */ } alone(); };
   if ( byPart.size <= 1 || ! regions ) {
     const [ [ part, list ] = [ null, [] ] ] = [ ...byPart ];
     if ( part ) show( part, list ); else none();
@@ -624,7 +626,7 @@ export function paintGroup( app, label, sheet ) {
         x.fill();
         const marks = mine.filter( ( [ q ] ) => ! own[ q.id ] );
         if ( regions && was && ! marks.length ) { try { regions.setDisplay( { part: null, ids: [], selected: null, lang: getLang(), names: false, colours: new Map() } ); } catch ( e ) { /* */ } }
-        const pic = withParts( app, fig.parts || label.group.parts, fig.cam, { map: tints }, () => marks.length ? figWithPatches( app, fig, marks, k ) : grab( app, fig, k ) );
+        const pic = withParts( app, fig.parts || label.group.parts, fig.cam, { map: tints }, ( alone ) => marks.length ? figWithPatches( app, fig, marks, k, alone ) : grab( app, fig, k ) );
         if ( ! pic ) return false;
         x.save(); x.clip();
         x.drawImage( pic.c, 0, 0, pic.W, pic.H, p.x, p.y, p.w, p.h );
