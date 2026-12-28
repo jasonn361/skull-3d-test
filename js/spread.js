@@ -698,11 +698,13 @@ export class SpreadWorld {
   // goes the same way, the spine on the pelvis, the chest on the spine, the arm on the chest: beyond the region that
   // opens the body stays whole, and what goes keeps out of the selected part, bone or not (that counts frontInto times).
   // opened: the bones of the region that opens; O( k ): where a part stands by now; keep: the selected part with its own
-  // members; here( k ): whether a part is drawn; aside( k ): whether it hides the selected part from where it stands (it
-  // goes aside from there anyway, and takes no region along, unless by a bone that goes aside, too). As steps (see
-  // _front); the value: Map region -> way, and plan.along tells what was found: of, on: a bone of the region and of the
-  // one it hangs on, cubes, left: in each other before and after.
-  *_alongSteps( home, opened, O, keep, here, aside, plan ) {
+  // members; here( k ): whether a part is drawn; aside( k ): whether it hides the selected part from where it stands. Such
+  // a bone goes aside from there anyway and takes no region along, unless the bone it runs into goes aside, too
+  // (goesToo( k ): also one that hides only a sliver, where the slivers together are too much): the two would go one way
+  // and stay in each other, the thigh bone in the hip bone. As steps (see _front); the value: Map region -> way, and
+  // plan.along tells what was found: of, on: a bone of the region and of the one it hangs on, cubes, left: in each other
+  // before and after.
+  *_alongSteps( home, opened, O, keep, here, aside, goesToo, plan ) {
     const R = this.R, self = this, zero = [ 0, 0, 0 ], goes = new Map(), others = this.homes.filter( ( H ) => H !== home ), bones = new Map( others.map( ( H ) => [ H, [] ] ) );
     for ( const k of this.parts.keys() ) if ( ! this.soft.has( k ) && here( k ) ) bones.get( this.homeOf( k ) )?.push( k );
     const times = new Map( keep.map( ( k ) => [ k, R.frontInto ] ) ), known = new Map(), leaves = ( k ) => { let x = known.get( k ); if ( x === undefined ) known.set( k, ( x = aside( k ) ) ); return x; };
@@ -724,7 +726,7 @@ export class SpreadWorld {
       for ( const [ a, b ] of pairs ) {
         if ( due() ) { yield; mark = now(); }
         const x = self.inside( a, O( a ), b, v ) * ( times.get( a ) || 1 );
-        if ( x <= 0 || ( ! times.has( a ) && leaves( a ) && ! leaves( b ) ) ) continue;
+        if ( x <= 0 || ( ! times.has( a ) && leaves( a ) && ! leaves( b ) && ! ( yield* goesToo( b ) ) ) ) continue;
         n += x; by.set( a, ( by.get( a ) || 0 ) + x );
         if ( n > most ) break;
       }
@@ -879,6 +881,25 @@ export class SpreadWorld {
     const hides = ( k ) => { const P = proj( k ), [ di, dj, dd ] = cellsOf( k ); let n = 0; for ( let x = 0; x < P.n; x ++ ) { const s = own.get( K( P.I[ x ] + di, P.J[ x ] + dj ) ); if ( s !== undefined && P.hi[ x ] + dd > s + 2 * VOX ) n ++; } return n; };
     // (and from which share of it on the parts ids go aside; size: the cells of their own pictures; see frontSoft, frontHard)
     const softSel = isSoft( sel ), need = ( ids, size ) => ! ids.some( ( k ) => ! isSoft( k ) ) ? R.frontSoft : softSel ? R.frontHard * Math.sqrt( Math.max( 1, size / own.size ) ) : 0;
+    // What stands in front of the selected part and goes aside: unit (its id list) -> cells in front. What hides a sliver
+    // stays (see frontSoft, frontHard). All that stays may hide frontLeft of the selected part together; beyond that the
+    // largest of them go too.
+    const inWay = function* () {
+      const front = new Map(); // unit -> [ cells in front, cells of the selected part's own picture it hides, cells of the pictures of its parts that are in front ]
+      for ( const k of self.parts.keys() ) {
+        if ( mine.has( k ) || ! here( k ) ) continue;
+        if ( due() ) { yield; mark = now(); }
+        const n = cover( k, ...cellsOf( k ) );
+        if ( n > tol ) { const ids = idsOf( k ), b = front.get( ids ) || [ 0, 0, 0 ]; b[ 0 ] += n; b[ 1 ] += hides( k ); b[ 2 ] += proj( k ).n; front.set( ids, b ); }
+      }
+      const blocks = new Map(), slivers = [];
+      for ( const [ ids, [ n, n0, size ] ] of front ) {
+        if ( n0 >= need( ids, size ) * own.size ) blocks.set( ids, n ); else slivers.push( [ ids, n, n0 ] );
+      }
+      slivers.sort( ( a, b ) => b[ 2 ] - a[ 2 ] );
+      for ( let sum = slivers.reduce( ( a, x ) => a + x[ 2 ], 0 ); slivers.length && sum > R.frontLeft * own.size; ) { const x = slivers.shift(); sum -= x[ 2 ]; blocks.set( x[ 0 ], x[ 1 ] ); }
+      return blocks;
+    };
     // ---- 0. everything around the selected part opens up (rule frontOpen. Person, 2026-12-23, of the two ways shown
     // to them, this one and "only what is in the way moves": "I think b look better".) Each part of the selected
     // part's own region, with what always goes together with it, goes away from the selected part on its own line,
@@ -985,7 +1006,8 @@ export class SpreadWorld {
       for ( const U of opened ) { yield* place( U ); set.push( ...U.hard ); }
       if ( R.frontAlong > 0 ) {
         const aside = ( ids ) => { let n0 = 0, size = 0; for ( const x of ids ) if ( here( x ) && cover( x, ...cellsOf( x ) ) > tol ) { n0 += hides( x ); size += proj( x ).n; } return size > 0 && n0 >= need( ids, size ) * own.size; };
-        for ( const [ H, v ] of yield* this._alongSteps( home, opened.flatMap( ( U ) => U.hard ), O, keep, here, ( k ) => aside( idsOf( k ) ), plan ) ) for ( const k of this.parts.keys() ) if ( this.homeOf( k ) === H ) { off.set( k, v ); along.add( k ); }
+        let way = null; const goesToo = function* ( k ) { way ||= yield* inWay(); return way.has( idsOf( k ) ); };
+        for ( const [ H, v ] of yield* this._alongSteps( home, opened.flatMap( ( U ) => U.hard ), O, keep, here, ( k ) => aside( idsOf( k ) ), goesToo, plan ) ) for ( const k of this.parts.keys() ) if ( this.homeOf( k ) === H ) { off.set( k, v ); along.add( k ); }
         // (a soft part of such a region that would end in the selected part: on along its line, or less far)
         const seen = new Set();
         for ( const k of along ) {
@@ -997,22 +1019,7 @@ export class SpreadWorld {
         }
       }
     }
-    // ---- what stands in front of the selected part
-    const front = new Map(); // unit (its id list) -> [ cells in front, cells of the selected part's own picture it hides, cells of the pictures of its parts that are in front ]
-    for ( const k of this.parts.keys() ) {
-      if ( mine.has( k ) || ! here( k ) ) continue;
-      if ( due() ) { yield; mark = now(); }
-      const n = cover( k, ...cellsOf( k ) );
-      if ( n > tol ) { const ids = idsOf( k ), b = front.get( ids ) || [ 0, 0, 0 ]; b[ 0 ] += n; b[ 1 ] += hides( k ); b[ 2 ] += proj( k ).n; front.set( ids, b ); }
-    }
-    // What hides a sliver stays (see frontSoft, frontHard). All that stays may hide frontLeft of the selected part
-    // together; beyond that the largest of them go too.
-    const blocks = new Map(), slivers = []; // unit -> cells in front, of those that go
-    for ( const [ ids, [ n, n0, size ] ] of front ) {
-      if ( n0 >= need( ids, size ) * own.size ) blocks.set( ids, n ); else slivers.push( [ ids, n, n0 ] );
-    }
-    slivers.sort( ( a, b ) => b[ 2 ] - a[ 2 ] );
-    for ( let sum = slivers.reduce( ( a, x ) => a + x[ 2 ], 0 ); slivers.length && sum > R.frontLeft * own.size; ) { const x = slivers.shift(); sum -= x[ 2 ]; blocks.set( x[ 0 ], x[ 1 ] ); }
+    const blocks = yield* inWay();
     // the least number of cells along dir at which none of ids (brought towards the eye by up) covers the selected part
     const smax = Math.ceil( R.frontMost / c );
     const clearAt = function* ( ids, dir, from = 1, up = 0 ) {
@@ -1221,17 +1228,41 @@ export class SpreadWorld {
       // upper arm: that region goes with it, whole, as beside a region that opens, and so does the one this one would
       // end in; as far as that leaves less of them in each other)
       if ( best.over && R.frontAlong > 0 ) {
-        const crossing = function* () { const at = new Map(); let n = 0; for ( const a of P.ids ) if ( isHard( a ) && here( a ) ) for ( const b of hardAll ) { if ( pieceOf.has( b ) || mine.has( b ) ) continue; if ( due() ) { yield; mark = now(); } const x = self.inside( a, O( a ), b, O( b ) ), H = self.homeOf( b ); if ( x > 0 ) { n += x; if ( H !== self.homeOf( sel ) ) at.set( H, ( at.get( H ) || 0 ) + x ); } } return { n, at }; };
+        const crossing = function* () { const at = new Map(); let n = 0; for ( const a of P.ids ) if ( isHard( a ) && here( a ) ) for ( const b of hardAll ) { if ( pieceOf.has( b ) || mine.has( b ) ) continue; if ( due() ) { yield; mark = now(); } const x = self.inside( a, O( a ), b, O( b ) ), H = self.homeOf( b ); if ( x > 0 ) { n += x; if ( H !== home1 ) at.set( H, ( at.get( H ) || 0 ) + x ); } } return { n, at }; };
+        // the region it stands in most, by frontAlong cubes or more, and what of it goes with nothing yet
+        const most = ( at ) => { const [ H, n ] = [ ...at ].sort( ( a, b ) => b[ 1 ] - a[ 1 ] )[ 0 ] || [ null, 0 ]; return n < R.frontAlong ? [ null, [] ] : [ H, [ ...this.parts.keys() ].filter( ( k ) => this.homeOf( k ) === H && ! pieceOf.has( k ) && ! mine.has( k ) ) ]; };
+        const move = ( ids, v ) => { for ( const k of ids ) off.set( k, plus3( O( k ), v ) ); }, bones = ( ids ) => ids.filter( ( k ) => isHard( k ) && here( k ) );
+        const rides = ( k ) => isHard( k ) || ! here( k ) || ! ( coversAt( [ k ], P.v ) || keep.some( ( b ) => this.hits( k, plus3( O( k ), P.v ), b, zero ) ) );
+        const join = ( ids ) => { for ( const k of ids ) { P.ids.push( k ); pieceOf.set( k, P ); } move( ids, P.v ); };
         const taken = []; let x = yield* crossing(), least = x.n, good = 0;
         while ( taken.length < 4 ) {
-          const [ H, n ] = [ ...x.at ].sort( ( a, b ) => b[ 1 ] - a[ 1 ] )[ 0 ] || [ null, 0 ], rest = n < R.frontAlong ? [] : [ ...this.parts.keys() ].filter( ( k ) => this.homeOf( k ) === H && ! pieceOf.has( k ) && ! mine.has( k ) );
-          if ( ! rest.length || coversAt( rest.filter( ( k ) => isHard( k ) && here( k ) ), P.v ) ) break; // (not where it would hide the selected part)
-          taken.push( rest.filter( ( k ) => isHard( k ) || ! here( k ) || ! coversAt( [ k ], P.v ) ) );
-          for ( const k of taken.at( - 1 ) ) { P.ids.push( k ); pieceOf.set( k, P ); off.set( k, plus3( O( k ), P.v ) ); }
+          const rest = most( x.at )[ 1 ];
+          if ( ! rest.length || coversAt( bones( rest ), P.v ) ) break; // (not where it would hide the selected part)
+          taken.push( rest.filter( rides ) );
+          join( taken.at( - 1 ) );
           x = yield* crossing();
           if ( x.n < least ) { least = x.n; good = taken.length; }
         }
-        for ( const k of taken.slice( good ).flat() ) { P.ids.splice( P.ids.indexOf( k ), 1 ); pieceOf.delete( k ); off.set( k, sub( O( k ), P.v ) ); }
+        const back = taken.slice( good ).flat();
+        for ( const k of back ) { P.ids.splice( P.ids.indexOf( k ), 1 ); pieceOf.delete( k ); }
+        move( back, mul( P.v, - 1 ) );
+        // (That region would hide the selected part there: the skull does a ligament under it, for which the sphenoid and the
+        // occipital bone were drawn out of its middle. Then all of it goes as one piece, those of its bones that went already
+        // too, on to where it hides nothing and stands in no bone, frontPerBad farther at most.)
+        const [ H, rest ] = least < R.frontAlong || best.with ? [ null, [] ] : most( ( yield* crossing() ).at );
+        if ( rest.length ) {
+          const parts = hardPieces.filter( ( Q ) => Q === P || ( ! Q.own && Q.ids.every( ( k ) => this.homeOf( k ) === H ) ) ), all = bones( [ ...parts.flatMap( ( Q ) => Q.ids ), ...rest ] ), ways = [];
+          for ( const Q of parts ) { move( Q.ids, mul( Q.v, - 1 ) ); for ( const k of Q.ids ) pieceOf.delete( k ); }
+          for ( const dir of WAYS ) { const t = yield* clearAt( all, dir ); if ( isFinite( t ) ) ways.push( { dir, t, s: t * pf( dir ) } ); }
+          let g = null;
+          for ( const way of ways.sort( ( a, b ) => a.s - b.s ).slice( 0, R.frontTries ) ) { const q = yield* grow( all, pf, way.dir, way.t, 0 ); if ( q && ! q.over && ( ! g || q.cost < g.cost ) ) g = q; }
+          if ( g && ( g.t - P.t ) * c <= R.frontPerBad ) {
+            const ids = new Set( [ ...g.ids, ...parts.flatMap( ( Q ) => Q.ids ), ...rest ] );
+            for ( const Q of parts ) if ( Q !== P ) hardPieces.splice( hardPieces.indexOf( Q ), 1 );
+            Object.assign( P, { ids: [], dir: g.dir, t: g.t, h: g.h, v: g.v, over: 0 } );
+            join( [ ...ids ].filter( rides ) );
+          } else for ( const Q of parts ) { move( Q.ids, Q.v ); for ( const k of Q.ids ) pieceOf.set( k, Q ); }
+        }
       }
     }
 
