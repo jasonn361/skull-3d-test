@@ -314,3 +314,7 @@ ROWS = [
 ]
 
 EXCEPT = []
+
+
+# Ligaments and joint capsules (planes.py holds every line of the region against them).
+BANDS = {'deep_transverse_metatarsal': SOLE}
