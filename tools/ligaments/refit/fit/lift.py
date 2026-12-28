@@ -149,7 +149,7 @@ def along(lv, part, by, bare):
     fo = f[top[f].all(1)]
     n, out = fnormals(v, fo)[0], []
     lo, hi = v[np.abs(by).max(1) > 0].min(0) - NEAR[1], v[np.abs(by).max(1) > 0].max(0) + NEAR[1]
-    for k in [q[:-3] for q in S if q.startswith(lv + "/") and q.endswith("__v") and q != at + "v"]:
+    for k in [q[:-3] for q in S if q.startswith(lv + "/") and q.endswith("__v") and q != at + "v" and not any(x in q for x in F.INNER)]:
         p = S[k + "__v"].astype(float) * 1000
         if not ((p > lo) & (p < hi)).all(1).any():
             continue
