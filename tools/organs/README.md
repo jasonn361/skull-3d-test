@@ -73,6 +73,7 @@ why; most write a report (`*_report.json`) with what they measured.
     python3 tools/organs/build_content.py     # manifest, cards, facts, tips, relations, registry of all six members
     $P tools/organs/landmarks.py thorax       # the landmarks on the models and their cards (then: neck)
     python3 tools/soft_questions/build.py thorax_heart thorax_lymphatic thorax_respiratory thorax_digestive neck_respiratory neck_digestive
+    python3 tools/organs/asks.py              # what the organs do, their levels and neighbours, from the cards' facts (heart_vessels too, after its own run of tools/soft_questions)
     then the Latin names (tools/latin_names/README.md), python3 tools/relations/names.py, node tools/relations/across.mjs
     and the checks: python3 tools/layer_check.py, node tools/relations/check.mjs, tools/outward/turn.py thorax --check
 

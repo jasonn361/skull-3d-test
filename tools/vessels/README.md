@@ -45,7 +45,7 @@ sources of the courses and the widths). dump_za.py, build_paths.py and planes.py
     LAYER=vessel REGION=heart NO_PREVIEW=1 sh tools/muscles/run_all.sh "" /tmp/heart_vessels_build
     python3 tools/vessels/build_content.py heart
     LAYER=vessel REGION=heart /tmp/bvenv/bin/python tools/vessels/check_links.py heart
-    then the Latin names, landmarks.py heart_vessels, tools/soft_questions/build.py heart_vessels, names.py and across.mjs as above
+    then the Latin names, landmarks.py heart_vessels, tools/soft_questions/build.py heart_vessels, tools/organs/asks.py, names.py and across.mjs as above
 
 A change of these vessels changes the room the heart makes for them: tools/organs/build_raw.py and everything after it in
 tools/organs/README.md run again too.
