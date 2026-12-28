@@ -296,7 +296,9 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   // and a length more; frontGive: how far a bone goes at most to come out of another one it would be left in;
   // frontSlim: a soft part with fewer cubes inside than this share of its surface is slim (see _front, the rail).
   // frontEdge: the edge around the selected part that is kept clear too;
-  // frontTol: a part that hides less than this share of it (edge and all) does not count; frontSoft: a soft part
+  // frontTol: a part that hides less than this share of it (edge and all) does not count; frontVeil: a part that lies over
+  // more than this share of its own picture goes aside, too, however thin the two are, until it lies over no more than
+  // frontVeilLeft of it; frontSoft: a soft part
   // (with its set) stays where it hides less than this share of the selected part's own picture; frontHard: so does
   // a bone (with its group) before a soft part, times the root of how many times larger than that part it is in the
   // picture: a bone takes along what lies on it, so the edge of one over the end of a muscle is no reason to move it
@@ -308,7 +310,7 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   // may come towards the eye (a soft part only where that sets it free, see liftAt), the latter in steps of frontLiftStep; frontHang: the most bones that follow a piece they
   // hang on (a limb does, half a body does not; 0: none do); frontTries: the ways tried for a rigid piece; frontPerLift, frontPerPart, frontPerBad: what a metre
   // towards the eye, a bone taken along and a piece left standing in a bone count (metres of way)
-  front: 0, frontOpen: 0, frontReach: 0.09, frontOn: 0.04, frontAlong: 250, frontOne: 0.5, frontSide: 0.024, frontBeside: 0.012, frontInto: 4, frontSlim: 0.1, frontOnward: 2.5, frontOnMore: 0.01, frontGive: 0.024, frontEdge: 0.003, frontTol: 0.003, frontSoft: 0.01, frontHard: 0.05, frontLeft: 0.1, frontMost: 0.6, frontOwn: 0.6, frontOff: 0.25, frontPiece: 0.06, frontJoin: 0.006, frontLift: 0.03, frontLiftHard: 0.06, frontLiftStep: 0.006,
+  front: 0, frontOpen: 0, frontReach: 0.09, frontOn: 0.04, frontAlong: 250, frontOne: 0.5, frontSide: 0.024, frontBeside: 0.012, frontInto: 4, frontSlim: 0.1, frontOnward: 2.5, frontOnMore: 0.01, frontGive: 0.024, frontEdge: 0.003, frontTol: 0.003, frontVeil: 0.15, frontVeilLeft: 0.05, frontSoft: 0.01, frontHard: 0.05, frontLeft: 0.1, frontMost: 0.6, frontOwn: 0.6, frontOff: 0.25, frontPiece: 0.06, frontJoin: 0.006, frontLift: 0.03, frontLiftHard: 0.06, frontLiftStep: 0.006,
   frontHang: 40, frontTries: 6, frontPerLift: 0.5, frontPerPart: 0.003, frontPerBad: 0.1 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
@@ -684,7 +686,9 @@ export class SpreadWorld {
       if ( k === sel || skip( k ) ) continue;
       if ( lax && lax( k, sub( pos.get( k ) || zero, at ) ) ) continue;
       const v = sub( pos.get( k ) || zero, at ), P = this._seen( [ k ], e, axes, c ), by = Math.round( dot( v, axes[ 0 ] ) / c ) * 8192 + Math.round( dot( v, axes[ 1 ] ) / c ), dd = dot( v, e );
-      for ( let i = 0; i < P.n; i ++ ) { const d = own.m.get( P.q[ i ] + by ); if ( d !== undefined && P.d[ i ] + dd > d + 2 * VOX ) over.add( P.q[ i ] + by ); }
+      const thin = []; let n = 0; // (what lies over it by less than two cubes counts where a part does so with frontVeil of it: that one goes aside, see _front)
+      for ( let i = 0; i < P.n; i ++ ) { const d = own.m.get( P.q[ i ] + by ), up = P.d[ i ] + dd - d; if ( up > 2 * VOX ) { over.add( P.q[ i ] + by ); n ++; } else if ( up > 0 ) thin.push( P.q[ i ] + by ); }
+      if ( this.R.front > 0 && n + thin.length > this.R.frontVeil * own.n ) for ( const q of thin ) over.add( q );
       yield;
     }
     return own.n ? over.size / own.n : 0;
@@ -877,6 +881,17 @@ export class SpreadWorld {
       for ( let x = 0; x < P.n; x ++ ) { const s = SM.get( K( P.I[ x ] + di, P.J[ x ] + dj ) ); if ( s !== undefined && P.hi[ x ] + dd > s + 2 * VOX && ++ n >= stop ) break; }
       return n;
     };
+    // how many cells of the selected part's own picture the part k lies over there, however thinly: cover counts from two
+    // cubes on, and a membrane on the breastbone, or the vein beside an artery, is nearer to it than that
+    const veils = ( k, di, dj, dd ) => {
+      const b = boxOf( k );
+      if ( b.i1 + di < si0 - 1 || b.i0 + di > si1 + 1 || b.j1 + dj < sj0 - 1 || b.j0 + dj > sj1 + 1 || b.d1 + dd < sBack ) return 0;
+      const P = proj( k ); let n = 0;
+      if ( P ) for ( let x = 0; x < P.n; x ++ ) { const s = own.get( K( P.I[ x ] + di, P.J[ x ] + dj ) ); if ( s !== undefined && P.hi[ x ] + dd > s ) n ++; }
+      return n;
+    };
+    // (whether k, on its way aside, still hides something of the selected part at the cells to)
+    const shuts = ( k, to ) => cover( k, ...to, 1 ) > 0 || veils( k, ...to ) > R.frontVeilLeft * own.size;
     // (how many cells of the selected part's own picture the part k hides, where it stands)
     const hides = ( k ) => { const P = proj( k ), [ di, dj, dd ] = cellsOf( k ); let n = 0; for ( let x = 0; x < P.n; x ++ ) { const s = own.get( K( P.I[ x ] + di, P.J[ x ] + dj ) ); if ( s !== undefined && P.hi[ x ] + dd > s + 2 * VOX ) n ++; } return n; };
     // (and from which share of it on the parts ids go aside; size: the cells of their own pictures; see frontSoft, frontHard)
@@ -889,8 +904,8 @@ export class SpreadWorld {
       for ( const k of self.parts.keys() ) {
         if ( mine.has( k ) || ! here( k ) ) continue;
         if ( due() ) { yield; mark = now(); }
-        const n = cover( k, ...cellsOf( k ) );
-        if ( n > tol ) { const ids = idsOf( k ), b = front.get( ids ) || [ 0, 0, 0 ]; b[ 0 ] += n; b[ 1 ] += hides( k ); b[ 2 ] += proj( k ).n; front.set( ids, b ); }
+        const at = cellsOf( k ), n = cover( k, ...at ), veil = n > tol ? 0 : veils( k, ...at );
+        if ( n > tol || veil > R.frontVeil * own.size ) { const ids = idsOf( k ), b = front.get( ids ) || [ 0, 0, 0 ]; b[ 0 ] += Math.max( n, veil ); b[ 1 ] += Math.max( hides( k ), veil ); b[ 2 ] += proj( k ).n; front.set( ids, b ); }
       }
       const blocks = new Map(), slivers = [];
       for ( const [ ids, [ n, n0, size ] ] of front ) {
@@ -912,7 +927,7 @@ export class SpreadWorld {
       const inFront = ( ids, o ) => { const a = Math.round( dot( o, u ) / c ), b = Math.round( dot( o, w ) / c ), d = dot( o, e ); let n = 0; for ( const x of ids ) if ( here( x ) ) n += cover( x, a, b, d ); return n; };
       // (how many cells of the selected part's own picture the parts ids lie over at home, however thinly: a sheet of
       // muscle on a bone is before it by less than cover counts, and is seen before it all the same)
-      const liesOn = ( ids ) => { let n = 0; for ( const x of ids ) { if ( ! here( x ) ) continue; const b = boxOf( x ); if ( b.i1 < si0 - 1 || b.i0 > si1 + 1 || b.j1 < sj0 - 1 || b.j0 > sj1 + 1 || b.d1 < sBack ) continue; const P = proj( x ); if ( ! P ) continue; for ( let i = 0; i < P.n; i ++ ) { const s = own.get( K( P.I[ i ], P.J[ i ] ) ); if ( s !== undefined && P.hi[ i ] > s ) n ++; } } return n; };
+      const liesOn = ( ids ) => ids.reduce( ( n, x ) => n + ( here( x ) ? veils( x, 0, 0, 0 ) : 0 ), 0 );
       const mayCover = ( ids ) => inFront( ids, zero ) > tol || liesOn( ids ) > tol, less = [ 0.75, 0.5, 0.25, 0 ]; // (less: the shares of its way a part goes that must not go all of it)
       // (a tooth has its own way out of the jaw, see out: the jaw draws back off it along that way, as far as the tooth
       // can be slid at least, and the other jaw, which the tooth would meet on it, goes ahead of it. Off to the side
@@ -1027,7 +1042,7 @@ export class SpreadWorld {
       for ( let s = from; s <= smax; s ++ ) {
         const a = Math.round( s * dir[ 0 ] ), b = Math.round( s * dir[ 1 ] );
         let hit = false;
-        for ( let x = 0; x < ids.length && ! hit; x ++ ) hit = cover( ids[ x ], at[ x ][ 0 ] + a, at[ x ][ 1 ] + b, at[ x ][ 2 ] + up, 1 ) > 0;
+        for ( let x = 0; x < ids.length && ! hit; x ++ ) hit = shuts( ids[ x ], [ at[ x ][ 0 ] + a, at[ x ][ 1 ] + b, at[ x ][ 2 ] + up ] );
         if ( ! hit ) return s;
         if ( due() ) { yield; mark = now(); }
       }
@@ -1146,7 +1161,7 @@ export class SpreadWorld {
     };
     // (whether one of them hides a cell of the selected part where v takes it. The whole way is rounded to cells at once,
     // as it will be measured once it stands there: rounded in two steps it came out a cell off now and then)
-    const coversAt = ( ids, v ) => ids.some( ( k ) => cover( k, ...cellsAt( plus3( O( k ), v ) ), 1 ) > 0 );
+    const coversAt = ( ids, v ) => ids.some( ( k ) => shuts( k, cellsAt( plus3( O( k ), v ) ) ) );
     const cells = ( G ) => G.list.reduce( ( a, U ) => a + U.n, 0 );
     // First each bone of the selected part's own region that is in the way goes on along its own line, from that part's
     // middle through its own, to where it hides nothing of it, and those beyond it that it would run into go on along
