@@ -90,7 +90,7 @@
    },
    "text": {
     "vi": "Chức năng: ngăn khớp hông duỗi quá mức.",
-    "en": "Function: stops the hip from overextending."
+    "en": "Function: prevents hyperextension of the hip joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -118,7 +118,7 @@
    },
    "text": {
     "vi": "Chỗ bám: ngành trên xương mu tới phần dưới đường gian mấu.",
-    "en": "Attachments: the superior pubic ramus to the lower intertrochanteric line."
+    "en": "Attachments: the superior pubic ramus to the lower part of the intertrochanteric line."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -174,7 +174,7 @@
    },
    "text": {
     "vi": "Chỗ bám: xương ngồi ở sau dưới ổ cối, cuốn quanh cổ xương đùi tới vùng mấu chuyển lớn.",
-    "en": "Attachments: the ischium behind and below the acetabulum, winding round the femoral neck to the greater trochanter region."
+    "en": "Attachments: the ischium behind and below the acetabulum, winding around the neck of the femur to the region of the greater trochanter."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -199,7 +199,7 @@
    },
    "text": {
     "vi": "Chức năng: tăng cường mặt sau bao khớp hông.",
-    "en": "Function: reinforces the back of the hip capsule."
+    "en": "Function: reinforces the capsule of the hip joint posteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -224,7 +224,7 @@
    },
    "text": {
     "vi": "Chỗ bám: các thớ vòng của bao khớp tạo thành vòng quanh cổ xương đùi.",
-    "en": "Attachments: circular fibres of the capsule forming a ring round the femoral neck."
+    "en": "Attachments: circular fibres of the capsule forming a ring around the neck of the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -249,7 +249,7 @@
    },
    "text": {
     "vi": "Chức năng: ôm cổ xương đùi như một vòng đai.",
-    "en": "Function: holds the femoral neck like a collar."
+    "en": "Function: encircles the neck of the femur like a collar."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -352,7 +352,7 @@
    },
    "text": {
     "vi": "Chức năng: biến khuyết ổ cối thành một lỗ cho mạch và thần kinh vào khớp.",
-    "en": "Function: closes the notch into a foramen through which vessels and nerves enter the joint."
+    "en": "Function: converts the notch into a foramen through which vessels and nerves enter the joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -405,7 +405,7 @@
    },
    "text": {
     "vi": "Chức năng: mang một nhánh nhỏ của động mạch bịt tới chỏm xương đùi; ít góp phần giữ vững khớp.",
-    "en": "Function: carries a small branch of the obturator artery to the femoral head; adds little to stability."
+    "en": "Function: conveys a small branch of the obturator artery to the head of the femur; contributes little to stability."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -480,7 +480,7 @@
    },
    "text": {
     "vi": "Chỗ bám: mỏm trên lồi cầu trong xương đùi tới lồi cầu trong và phần trên mặt trong xương chày.",
-    "en": "Attachments: the medial femoral epicondyle to the medial condyle and upper medial surface of the tibia."
+    "en": "Attachments: the medial epicondyle of the femur to the medial condyle and the upper part of the medial surface of the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -508,7 +508,7 @@
    },
    "text": {
     "vi": "Chức năng: ngăn khớp gối bị mở ra ở phía trong (chống lực vẹo ngoài).",
-    "en": "Function: stops the knee opening on its inner side (resists valgus force)."
+    "en": "Function: prevents the knee joint from opening on its medial side (resists valgus force)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -561,7 +561,7 @@
    },
    "text": {
     "vi": "Chức năng: ngăn khớp gối bị mở ra ở phía ngoài.",
-    "en": "Function: stops the knee opening on its outer side."
+    "en": "Function: prevents the knee joint from opening on its lateral side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -586,7 +586,7 @@
    },
    "text": {
     "vi": "Chỗ bám: diện gian lồi cầu trước xương chày tới mặt trong lồi cầu ngoài xương đùi.",
-    "en": "Attachments: the anterior intercondylar area of the tibia to the inner side of the lateral femoral condyle."
+    "en": "Attachments: the anterior intercondylar area of the tibia to the medial surface of the lateral condyle of the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -614,7 +614,7 @@
    },
    "text": {
     "vi": "Chức năng: ngăn xương chày trượt ra trước so với xương đùi.",
-    "en": "Function: stops the tibia sliding forward on the femur."
+    "en": "Function: prevents the tibia from sliding forwards on the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -670,7 +670,7 @@
    },
    "text": {
     "vi": "Chức năng: ngăn xương chày trượt ra sau so với xương đùi.",
-    "en": "Function: stops the tibia sliding backward on the femur."
+    "en": "Function: prevents the tibia from sliding backwards on the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -698,7 +698,7 @@
    },
    "text": {
     "vi": "Chỗ bám: hai sừng bám vào diện gian lồi cầu xương chày; dính với dây chằng bên chày.",
-    "en": "Attachments: both horns to the intercondylar area of the tibia; joined to the tibial collateral ligament."
+    "en": "Attachments: both horns to the intercondylar area of the tibia; attached to the tibial collateral ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -807,7 +807,7 @@
    },
    "text": {
     "vi": "Chỗ bám: nối bờ trước sụn chêm ngoài với sụn chêm trong.",
-    "en": "Attachments: joins the front edges of the lateral and medial menisci."
+    "en": "Attachments: connects the anterior margins of the lateral and medial menisci."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -832,7 +832,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững sừng trước hai sụn chêm khi gối cử động.",
-    "en": "Function: steadies the front horns of the menisci as the knee moves."
+    "en": "Function: stabilises the anterior horns of the menisci as the knee moves."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -857,7 +857,7 @@
    },
    "text": {
     "vi": "Chỗ bám: một trẽ của gân cơ bán màng tới lồi cầu ngoài xương đùi.",
-    "en": "Attachments: an expansion of the semimembranosus tendon to the lateral femoral condyle."
+    "en": "Attachments: an expansion of the tendon of semimembranosus to the lateral condyle of the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -882,7 +882,7 @@
    },
    "text": {
     "vi": "Chức năng: tăng cường mặt sau bao khớp gối.",
-    "en": "Function: reinforces the back of the knee capsule."
+    "en": "Function: reinforces the capsule of the knee joint posteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -907,7 +907,7 @@
    },
    "text": {
     "vi": "Chỗ bám: mặt sau chỏm xương mác, uốn cong trên gân cơ khoeo tới mặt sau bao khớp.",
-    "en": "Attachments: the back of the fibular head, arching over the popliteus tendon to the back of the capsule."
+    "en": "Attachments: the posterior surface of the head of the fibula, arching over the tendon of popliteus to the posterior part of the capsule."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -932,7 +932,7 @@
    },
    "text": {
     "vi": "Chức năng: tăng cường phần sau ngoài bao khớp gối.",
-    "en": "Function: reinforces the back and outer part of the knee capsule."
+    "en": "Function: reinforces the posterolateral part of the capsule of the knee joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -985,7 +985,7 @@
    },
    "text": {
     "vi": "Chức năng: phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày.",
-    "en": "Function: the lower continuation of the quadriceps femoris tendon, from the patella to the tibia."
+    "en": "Function: the downward continuation of the tendon of quadriceps femoris, from the patella to the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1010,7 +1010,7 @@
    },
    "text": {
     "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
-    "en": "Attachments: the posterior horn of the lateral meniscus, up and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
+    "en": "Attachments: the posterior horn of the lateral meniscus, upwards and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1041,7 +1041,7 @@
    },
    "text": {
     "vi": "Chức năng: giúp giữ sụn chêm ngoài tại chỗ; không phải gối nào cũng có.",
-    "en": "Function: helps hold the lateral meniscus in place; not present in every knee."
+    "en": "Function: helps to hold the lateral meniscus in place; not present in every knee."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1069,7 +1069,7 @@
    },
    "text": {
     "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
-    "en": "Attachments: the posterior horn of the lateral meniscus, up and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
+    "en": "Attachments: the posterior horn of the lateral meniscus, upwards and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1100,7 +1100,7 @@
    },
    "text": {
     "vi": "Chức năng: giúp giữ sụn chêm ngoài tại chỗ; không phải gối nào cũng có.",
-    "en": "Function: helps hold the lateral meniscus in place; not present in every knee."
+    "en": "Function: helps to hold the lateral meniscus in place; not present in every knee."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1153,7 +1153,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ xương bánh chè tại chỗ, chống trượt xương bánh chè ra ngoài.",
-    "en": "Function: holds the patella in place and resists its sliding laterally."
+    "en": "Function: holds the patella in place and resists its lateral displacement."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1178,7 +1178,7 @@
    },
    "text": {
     "vi": "Chỗ bám: từ cơ rộng ngoài và dải chậu chày tới bờ ngoài xương bánh chè và dây chằng bánh chè, rồi ra sau tới lồi cầu ngoài xương chày.",
-    "en": "Attachments: from the vastus lateralis and the iliotibial tract to the lateral border of the patella and the patellar ligament, and back to the lateral condyle of the tibia."
+    "en": "Attachments: from vastus lateralis and the iliotibial tract to the lateral border of the patella and the patellar ligament, and back to the lateral condyle of the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1203,7 +1203,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ xương bánh chè tại chỗ, chống xương bánh chè lệch hoặc nghiêng vào trong.",
-    "en": "Function: holds the patella in place and resists its shifting or tilting medially."
+    "en": "Function: holds the patella in place and resists its medial displacement or tilting."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1278,7 +1278,7 @@
    },
    "text": {
     "vi": "Chỗ bám: mặt trước chỏm xương mác tới mặt trước lồi cầu ngoài xương chày.",
-    "en": "Attachments: the front of the fibular head to the front of the lateral tibial condyle."
+    "en": "Attachments: the anterior surface of the head of the fibula to the anterior surface of the lateral condyle of the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1303,7 +1303,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ chỏm xương mác áp vào xương chày.",
-    "en": "Function: holds the fibular head to the tibia."
+    "en": "Function: holds the head of the fibula against the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1328,7 +1328,7 @@
    },
    "text": {
     "vi": "Chỗ bám: mặt sau chỏm xương mác tới mặt sau lồi cầu ngoài xương chày.",
-    "en": "Attachments: the back of the fibular head to the back of the lateral tibial condyle."
+    "en": "Attachments: the posterior surface of the head of the fibula to the posterior surface of the lateral condyle of the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1353,7 +1353,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ chỏm xương mác áp vào xương chày.",
-    "en": "Function: holds the fibular head to the tibia."
+    "en": "Function: holds the head of the fibula against the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1403,7 +1403,7 @@
    },
    "text": {
     "vi": "Chức năng: nối thân xương chày với thân xương mác.",
-    "en": "Function: joins the shafts of the tibia and fibula."
+    "en": "Function: connects the shafts of the tibia and fibula."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1428,7 +1428,7 @@
    },
    "text": {
     "vi": "Chỗ bám: mặt trước đầu dưới xương chày tới mặt trước mắt cá ngoài.",
-    "en": "Attachments: the front of the lower tibia to the front of the lateral malleolus."
+    "en": "Attachments: the anterior surface of the lower end of the tibia to the anterior surface of the lateral malleolus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1453,7 +1453,7 @@
    },
    "text": {
     "vi": "Chức năng: nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân.",
-    "en": "Function: binds the lower tibia and fibula, keeping the ankle mortise intact."
+    "en": "Function: binds the lower ends of the tibia and fibula together, maintaining the ankle mortise."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1478,7 +1478,7 @@
    },
    "text": {
     "vi": "Chỗ bám: mặt sau đầu dưới xương chày tới mặt sau mắt cá ngoài.",
-    "en": "Attachments: the back of the lower tibia to the back of the lateral malleolus."
+    "en": "Attachments: the posterior surface of the lower end of the tibia to the posterior surface of the lateral malleolus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1503,7 +1503,7 @@
    },
    "text": {
     "vi": "Chức năng: nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân.",
-    "en": "Function: binds the lower tibia and fibula, keeping the ankle mortise intact."
+    "en": "Function: binds the lower ends of the tibia and fibula together, maintaining the ankle mortise."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1556,7 +1556,7 @@
    },
    "text": {
     "vi": "Chức năng: chống nghiêng bàn chân ra ngoài quá mức.",
-    "en": "Function: resists over-eversion of the foot."
+    "en": "Function: resists excessive eversion of the foot."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1612,7 +1612,7 @@
    },
    "text": {
     "vi": "Chức năng: chống nghiêng bàn chân vào trong, nhất là khi gấp gan chân; dây chằng hay bị rách nhất khi bong gân cổ chân.",
-    "en": "Function: resists inversion, mostly with the foot pointed; the ligament most often torn in an ankle sprain."
+    "en": "Function: resists inversion, especially when the foot is plantarflexed; it is the ligament most often torn in an ankle sprain."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1724,7 +1724,7 @@
    },
    "text": {
     "vi": "Chức năng: là một phần của dây chằng bên ngoài, giữ vững khớp cổ chân.",
-    "en": "Function: part of the lateral ligament that steadies the ankle."
+    "en": "Function: part of the lateral ligament, which stabilises the ankle joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1999,7 +1999,7 @@
    },
    "text": {
     "vi": "Chỗ bám: bờ trước mỏm đỡ sên của xương gót tới mặt gan chân xương ghe.",
-    "en": "Attachments: the front of the sustentaculum tali of the calcaneus to the plantar surface of the navicular."
+    "en": "Attachments: the anterior margin of the sustentaculum tali of the calcaneus to the plantar surface of the navicular."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2027,7 +2027,7 @@
    },
    "text": {
     "vi": "Chức năng: đỡ chỏm xương sên như một phần ổ khớp và giúp giữ vòm dọc trong của bàn chân.",
-    "en": "Function: carries the head of the talus as part of its socket and helps keep up the medial longitudinal arch of the foot."
+    "en": "Function: supports the head of the talus as part of its socket and helps to maintain the medial longitudinal arch of the foot."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2052,7 +2052,7 @@
    },
    "text": {
     "vi": "Chỗ bám: mặt trên phần trước xương gót, chia đôi hình chữ Y ở trước thành một phần tới xương hộp và một phần tới xương ghe.",
-    "en": "Attachments: the upper surface of the front of the calcaneus, splitting in front in a Y into a part to the cuboid and a part to the navicular."
+    "en": "Attachments: the superior surface of the anterior part of the calcaneus, dividing anteriorly in the shape of a Y into a part to the cuboid and a part to the navicular."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2177,7 +2177,7 @@
    },
    "text": {
     "vi": "Chức năng: nằm sâu dưới dây chằng gan chân dài, nối xương gót với xương hộp ở gan chân.",
-    "en": "Function: lies deep to the long plantar ligament and joins the calcaneus to the cuboid on the sole."
+    "en": "Function: lies deep to the long plantar ligament and connects the calcaneus to the cuboid on the plantar aspect."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2202,7 +2202,7 @@
    },
    "text": {
     "vi": "Chỗ bám: mặt gan chân xương gót tới lồi củ xương hộp, các thớ nông đi tiếp tới nền các xương đốt bàn chân.",
-    "en": "Attachments: the plantar surface of the calcaneus to the tuberosity of the cuboid, its superficial fibres going on to the bases of the metatarsals."
+    "en": "Attachments: the plantar surface of the calcaneus to the tuberosity of the cuboid, its superficial fibres continuing to the bases of the metatarsals."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2230,7 +2230,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng dài nhất của bàn chân; biến rãnh dưới xương hộp thành đường hầm cho gân cơ mác dài.",
-    "en": "Function: the longest ligament of the foot; it turns the groove under the cuboid into a tunnel for the fibularis longus tendon."
+    "en": "Function: the longest ligament of the foot; it converts the groove on the inferior surface of the cuboid into a tunnel for the tendon of fibularis longus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2280,7 +2280,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững khớp hộp – ghe.",
-    "en": "Function: holds the cuboideonavicular joint together."
+    "en": "Function: stabilises the cuboideonavicular joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2330,7 +2330,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững khớp hộp – ghe.",
-    "en": "Function: holds the cuboideonavicular joint together."
+    "en": "Function: stabilises the cuboideonavicular joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2380,7 +2380,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững khớp chêm – ghe.",
-    "en": "Function: hold the cuneonavicular joint together."
+    "en": "Function: stabilise the cuneonavicular joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2430,7 +2430,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững khớp chêm – ghe.",
-    "en": "Function: hold the cuneonavicular joint together."
+    "en": "Function: stabilise the cuneonavicular joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2455,7 +2455,7 @@
    },
    "text": {
     "vi": "Chỗ bám: các dải ngang nối mặt mu các xương chêm kề nhau.",
-    "en": "Attachments: transverse bands between the dorsal surfaces of neighbouring cuneiforms."
+    "en": "Attachments: transverse bands between the dorsal surfaces of adjacent cuneiforms."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2480,7 +2480,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững các khớp gian chêm.",
-    "en": "Function: hold the intercuneiform joints together."
+    "en": "Function: stabilise the intercuneiform joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2505,7 +2505,7 @@
    },
    "text": {
     "vi": "Chỗ bám: các dải nối mặt gan chân các xương chêm kề nhau, sắp xếp như các dây chằng mu chân.",
-    "en": "Attachments: bands between the plantar surfaces of neighbouring cuneiforms, arranged like the dorsal ones."
+    "en": "Attachments: bands between the plantar surfaces of adjacent cuneiforms, arranged like the dorsal ones."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2530,7 +2530,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững các khớp gian chêm.",
-    "en": "Function: hold the intercuneiform joints together."
+    "en": "Function: stabilise the intercuneiform joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2580,7 +2580,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững các khớp gian chêm.",
-    "en": "Function: hold the intercuneiform joints together."
+    "en": "Function: stabilise the intercuneiform joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2630,7 +2630,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững khớp chêm – hộp.",
-    "en": "Function: holds the cuneocuboid joint together."
+    "en": "Function: stabilises the cuneocuboid joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2680,7 +2680,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững khớp chêm – hộp.",
-    "en": "Function: holds the cuneocuboid joint together."
+    "en": "Function: stabilises the cuneocuboid joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2730,7 +2730,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững khớp chêm – hộp.",
-    "en": "Function: holds the cuneocuboid joint together."
+    "en": "Function: stabilises the cuneocuboid joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2780,7 +2780,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững các khớp cổ chân – đốt bàn chân.",
-    "en": "Function: hold the tarsometatarsal joints together."
+    "en": "Function: stabilise the tarsometatarsal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2830,7 +2830,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững các khớp cổ chân – đốt bàn chân.",
-    "en": "Function: hold the tarsometatarsal joints together."
+    "en": "Function: stabilise the tarsometatarsal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2880,7 +2880,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững các khớp cổ chân – đốt bàn chân.",
-    "en": "Function: hold the tarsometatarsal joints together."
+    "en": "Function: stabilise the tarsometatarsal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2930,7 +2930,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững các khớp gian đốt bàn chân.",
-    "en": "Function: hold the intermetatarsal joints together."
+    "en": "Function: stabilise the intermetatarsal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2980,7 +2980,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững các khớp gian đốt bàn chân.",
-    "en": "Function: hold the intermetatarsal joints together."
+    "en": "Function: stabilise the intermetatarsal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3030,7 +3030,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững các khớp gian đốt bàn chân.",
-    "en": "Function: hold the intermetatarsal joints together."
+    "en": "Function: stabilise the intermetatarsal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3055,7 +3055,7 @@
    },
    "text": {
     "vi": "Chỗ bám: bao quanh mỗi khớp giữa chỏm xương đốt bàn chân và nền đốt ngón gần.",
-    "en": "Attachments: round each joint between the head of a metatarsal and the base of the proximal phalanx."
+    "en": "Attachments: around each joint between the head of a metatarsal and the base of the proximal phalanx."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3079,7 +3079,7 @@
     "en": "articular capsules of the metatarsophalangeal joints"
    },
    "text": {
-    "vi": "Chức năng: bao các khớp đốt bàn chân – đốt ngón chân; dây chằng gan chân và hai dây chằng bên tăng cường.",
+    "vi": "Chức năng: bao các khớp đốt bàn chân – đốt ngón chân bọc quanh các khớp này và được dây chằng gan chân cùng hai dây chằng bên tăng cường.",
     "en": "Function: enclose the metatarsophalangeal joints; the plantar and two collateral ligaments strengthen them."
    },
    "depth": "core",
@@ -3130,7 +3130,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững hai bên các khớp đốt bàn chân – đốt ngón chân.",
-    "en": "Function: steady the metatarsophalangeal joints from side to side."
+    "en": "Function: stabilise the metatarsophalangeal joints on each side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3155,7 +3155,7 @@
    },
    "text": {
     "vi": "Chỗ bám: ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn và bám chắc vào nền đốt ngón.",
-    "en": "Attachments: the plantar side of each metatarsophalangeal joint, loosely on the metatarsal and firmly on the base of the phalanx."
+    "en": "Attachments: the plantar aspect of each metatarsophalangeal joint, attached loosely to the metatarsal and firmly to the base of the phalanx."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3180,7 +3180,7 @@
    },
    "text": {
     "vi": "Chức năng: tăng cường mặt gan chân của bao khớp đốt bàn chân – đốt ngón chân.",
-    "en": "Function: strengthen the plantar side of the capsule of the metatarsophalangeal joints."
+    "en": "Function: reinforce the plantar part of the capsule of the metatarsophalangeal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3205,7 +3205,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dải hẹp nối ngang chỏm các xương đốt bàn chân, liền với các dây chằng gan chân của khớp đốt bàn chân – đốt ngón chân.",
-    "en": "Attachments: a narrow band across the heads of the metatarsals, joining the plantar ligaments of the metatarsophalangeal joints."
+    "en": "Attachments: a narrow band across the heads of the metatarsals, continuous with the plantar ligaments of the metatarsophalangeal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3255,7 +3255,7 @@
    },
    "text": {
     "vi": "Chỗ bám: bao quanh mỗi khớp gian đốt ngón chân.",
-    "en": "Attachments: round each interphalangeal joint of the toes."
+    "en": "Attachments: around each interphalangeal joint of the toes."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3279,7 +3279,7 @@
     "en": "articular capsules of the interphalangeal joints of the foot"
    },
    "text": {
-    "vi": "Chức năng: bao các khớp gian đốt ngón chân (khớp bản lề); mỗi khớp có một dây chằng gan chân và hai dây chằng bên tăng cường.",
+    "vi": "Chức năng: bao các khớp gian đốt ngón chân bọc quanh các khớp này (khớp bản lề); mỗi khớp được một dây chằng gan chân và hai dây chằng bên tăng cường.",
     "en": "Function: enclose the interphalangeal (hinge) joints; one plantar and two collateral ligaments strengthen each."
    },
    "depth": "core",
@@ -3355,7 +3355,7 @@
    },
    "text": {
     "vi": "Chỗ bám: ở mặt gan chân mỗi khớp gian đốt ngón chân.",
-    "en": "Attachments: the plantar side of each interphalangeal joint of the toes."
+    "en": "Attachments: the plantar aspect of each interphalangeal joint of the toes."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3380,7 +3380,7 @@
    },
    "text": {
     "vi": "Chức năng: hạn chế mức duỗi của các khớp gian đốt ngón chân.",
-    "en": "Function: limit how far the toe joints extend."
+    "en": "Function: limit extension of the interphalangeal joints of the toes."
    },
    "depth": "core",
    "status": "cross_checked",

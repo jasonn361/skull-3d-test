@@ -19,7 +19,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: ụ chẩm ngoài, đường gáy trên, dây chằng gáy và các mỏm gai từ đốt sống cổ VII đến đốt sống ngực XII.",
-    "en": "Origin: external occipital protuberance, superior nuchal line, ligamentum nuchae and the spinous processes of C7 to T12."
+    "en": "Origin: the external occipital protuberance, the superior nuchal line, the nuchal ligament and the spinous processes of C7 to T12."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -75,7 +75,7 @@
    "bones": [],
    "text": {
     "vi": "Phần trên nâng xương vai, phần giữa kéo xương vai vào trong, phần dưới hạ xương vai; phần trên và dưới cùng xoay xương vai lên trên.",
-    "en": "Upper fibres elevate the scapula, middle fibres retract it, lower fibres depress it; upper and lower fibres together rotate it upward."
+    "en": "Upper fibres elevate the scapula, middle fibres retract it, lower fibres depress it; upper and lower fibres together rotate it upwards."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -716,7 +716,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.",
-    "en": "Origin: ligamentum nuchae and the spinous processes of C6 to T2."
+    "en": "Origin: the nuchal ligament and the spinous processes of C6 to T2."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -747,7 +747,7 @@
    ],
    "text": {
     "vi": "Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.",
-    "en": "Insertion: the upper borders and outer surfaces of ribs 1 to 4."
+    "en": "Insertion: the superior borders and external surfaces of ribs 1 to 4."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -999,7 +999,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.",
-    "en": "Origin: ligamentum nuchae and the spinous processes of C7 to T3."
+    "en": "Origin: the nuchal ligament and the spinous processes of C7 to T3."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1054,7 +1054,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: xoay đầu về cùng bên; hai bên co: ngửa đầu.",
-    "en": "One side: turns the head to the same side; both sides: extend the head."
+    "en": "Acting alone: rotates the head to the same side; acting together: extend the head."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1193,7 +1193,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: xoay cổ về cùng bên; hai bên co: ngửa cổ.",
-    "en": "One side: turns the neck to the same side; both sides: extend the neck."
+    "en": "Acting alone: rotates the neck to the same side; acting together: extend the neck."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1274,7 +1274,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: gân chung của cơ dựng sống ở vùng thắt lưng cùng.",
-    "en": "Origin: the common tendon of erector spinae, low in the back."
+    "en": "Origin: the common tendon of erector spinae in the lumbosacral region."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1331,7 +1331,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.",
-    "en": "One side: bends the vertebral column to the same side; both sides: extend it."
+    "en": "Acting alone: bends the vertebral column to the same side; acting together: extend it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1471,7 +1471,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: nghiêng cột sống (và đầu) sang cùng bên; hai bên co: duỗi cột sống.",
-    "en": "One side: bends the vertebral column (and head) to the same side; both sides: extend it."
+    "en": "Acting alone: bends the vertebral column (and head) to the same side; acting together: extend it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1610,7 +1610,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.",
-    "en": "One side: bends the vertebral column to the same side; both sides: extend it."
+    "en": "Acting alone: bends the vertebral column to the same side; acting together: extend it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1758,7 +1758,7 @@
    "bones": [],
    "text": {
     "vi": "Duỗi đầu và cột sống; một bên co thì xoay sang bên đối diện.",
-    "en": "Extends the head and vertebral column; one side turns them to the opposite side."
+    "en": "Extends the head and vertebral column; acting alone, rotates them to the opposite side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2039,7 +2039,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Có nhiều thụ thể cảm giác bản thể: báo vị trí các đốt sống.",
+    "vi": "Có nhiều thụ thể cảm giác bản thể, giúp nhận biết vị trí của các đốt sống.",
     "en": "Rich in proprioceptors: they sense the position of the vertebrae."
    },
    "depth": "core",
@@ -2414,7 +2414,7 @@
    },
    "text": {
     "vi": "Phần xuống đi từ đường gáy trên, ụ chẩm ngoài và dây chằng gáy xuống 1/3 ngoài xương đòn.",
-    "en": "The descending part runs from the superior nuchal line, the external occipital protuberance and the nuchal ligament down to the outer third of the clavicle."
+    "en": "The descending part passes downwards from the superior nuchal line, the external occipital protuberance and the nuchal ligament to the lateral third of the clavicle."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2438,7 +2438,7 @@
    },
    "text": {
     "vi": "Phần này nâng xương vai.",
-    "en": "It raises the scapula."
+    "en": "It elevates the scapula."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2489,7 +2489,7 @@
    },
    "text": {
     "vi": "Phần này kéo xương vai về phía cột sống.",
-    "en": "It pulls the scapula towards the vertebral column."
+    "en": "It retracts the scapula, drawing it towards the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2540,7 +2540,7 @@
    },
    "text": {
     "vi": "Phần này hạ xương vai.",
-    "en": "It lowers the scapula."
+    "en": "It depresses the scapula."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2864,7 +2864,7 @@
    },
    "text": {
     "vi": "Phần thắt lưng đi từ xương cùng và mỏm núm vú các đốt sống thắt lưng chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.",
-    "en": "The lumbar part runs from the sacrum and the mammillary processes of the lumbar vertebrae up and inwards to the spinous processes above."
+    "en": "The lumbar part runs from the sacrum and the mammillary processes of the lumbar vertebrae upwards and medially to the spinous processes of the vertebrae above."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2891,7 +2891,7 @@
    },
    "text": {
     "vi": "Phần ngực đi từ mỏm ngang các đốt sống ngực chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.",
-    "en": "The thoracic part runs from the transverse processes of the thoracic vertebrae up and inwards to the spinous processes above."
+    "en": "The thoracic part runs from the transverse processes of the thoracic vertebrae upwards and medially to the spinous processes of the vertebrae above."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2918,7 +2918,7 @@
    },
    "text": {
     "vi": "Phần cổ đi từ mỏm khớp các đốt sống cổ IV đến VII chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.",
-    "en": "The cervical part runs from the articular processes of C4 to C7 up and inwards to the spinous processes above."
+    "en": "The cervical part runs from the articular processes of C4 to C7 upwards and medially to the spinous processes of the vertebrae above."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2942,7 +2942,7 @@
    },
    "text": {
     "vi": "Phần thắt lưng nối mỏm gai các đốt sống thắt lưng kề nhau, từ I đến V.",
-    "en": "The lumbar part joins the spinous processes of neighbouring lumbar vertebrae, L1 to L5."
+    "en": "The lumbar part connects the spinous processes of adjacent lumbar vertebrae, L1 to L5."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2966,7 +2966,7 @@
    },
    "text": {
     "vi": "Phần ngực không liên tục: thường chỉ có ở đầu trên (đốt sống ngực I và II) và đầu dưới (đốt sống ngực XI và XII) của cột sống ngực.",
-    "en": "The thoracic part has gaps: it is usually found only at the top (T1 and T2) and at the bottom (T11 and T12) of the thoracic spine."
+    "en": "The thoracic part is not continuous: it is usually present only at the upper end (T1 and T2) and the lower end (T11 and T12) of the thoracic part of the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2990,7 +2990,7 @@
    },
    "text": {
     "vi": "Phần cổ gồm sáu đôi cơ, từ giữa đốt sống cổ II và III xuống đến giữa đốt sống cổ VII và đốt sống ngực I.",
-    "en": "The cervical part is made of six pairs, from between C2 and C3 down to between C7 and T1."
+    "en": "The cervical part consists of six pairs, from the interval between C2 and C3 down to that between C7 and T1."
    },
    "depth": "core",
    "status": "cross_checked",

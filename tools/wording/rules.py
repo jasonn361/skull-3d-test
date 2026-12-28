@@ -1,0 +1,50 @@
+"""Wordings that come from a template: one rule rewords every text of that shape, also the ones a later build adds.
+
+RULES: (pattern, replacement) per language. A pattern must match the WHOLE text (re.fullmatch); what it keeps goes
+into named groups, so that no name, number or id can change. Free sentences are not written here: they stand,
+old beside new, in tables/.
+
+SWAPS: (pattern, replacement) per language for a word that has one right form wherever it stands. They run on
+every sentence after the tables and the rules. Keep this list very short: a swap cannot read the sentence.
+"""
+
+RULES = {
+    'vi': [
+        # blood supply, built from the vessel's name: the textbook's order is "do … cấp máu" (as "do … chi phối")
+        (r'^(?P<a>[^,;:.]+?) được cấp máu bởi (?P<b>[^;:.]+)\.$', r'\g<a> do \g<b> cấp máu.'),
+        # tooth numbering: "được" stood twice; now the same shape as the FDI and Universal questions
+        (r'^Răng được tô sáng được ghi thế nào theo hệ thống Palmer\?$', 'Răng được tô sáng mang ký hiệu nào theo hệ thống Palmer?'),
+        # a muscle's origin on a landmark's card: "nguyên ủy" is a noun, the textbook writes "có nguyên ủy ở …"
+        (r'^(?P<a>Cơ [^,;:.]+?) nguyên ủy (?P<p>một phần )?từ (?P<b>[^;:.]+)\.$', r'\g<a> có nguyên ủy \g<p>ở \g<b>.'),
+        # a muscle named after its attachments (tools/head_neck/tips.py): no "nó"; the parts of the name are a list
+        (r'^Tên (?P<a>[^:]+) kể chỗ bám của nó: (?P<b>.+)\.$',
+         lambda m: f'Tên {m.group("a")} cho biết chỗ bám của cơ này: ' + m.group('b').replace(' – “', ', “') + '.'),
+    ],
+    'en': [
+        (r'^(?P<a>[^,;:.]+?) is supplied with blood by (?P<b>[^;:.]+)\.$', r'\g<a> receives its blood supply from \g<b>.'),
+        (r'^(?P<a>[^,;:.]+?) are supplied with blood by (?P<b>[^;:.]+)\.$', r'\g<a> receive their blood supply from \g<b>.'),
+        # the question before a part's features are shown ("Femur: clinical significance?" is its neighbour)
+        (r'^(?P<a>.+): what is notable\?(?P<n> \(\d+/\d+\))?$', r'\g<a>: notable features?\g<n>'),
+        # orientation of a bone (the page's own wording of this question is q_orientation in js/i18n.js)
+        (r'^How do you hold this bone the right way up, and which side is it\?$', 'How is this bone oriented, and which side does it belong to?'),
+        (r'^The name (?P<a>[^:]+) spells its attachments: (?P<b>.+)$', r'The name \g<a> spells out its attachments: \g<b>'),
+        # the teeth: neighbours and opposing teeth of each tooth (one sentence shape for all 28)
+        (r'^Towards the midline(?: \(mesial\))? it touches (?P<a>\d+)(?P<p>, its partner across the midline)?; away from the midline \(distal\) it touches (?P<b>\d+)\.$',
+         r'Mesially (towards the midline) it is in contact with tooth \g<a>\g<p>; distally (away from the midline) with tooth \g<b>.'),
+        (r'^Towards the midline \(mesial\) it touches (?P<a>\d+); behind it \(distal\) the model has no tooth; in life the wisdom tooth (?P<b>\d+) sits there when present\.$',
+         r'Mesially (towards the midline) it is in contact with tooth \g<a>; distally the model has no tooth: in life the wisdom tooth \g<b> lies there when present.'),
+        (r'^In a normal bite it meets (?P<r>.+)$', r'In normal occlusion it occludes with \g<r>'),
+    ],
+}
+
+SWAPS = {
+    'vi': [],
+    'en': [
+        (r'\b([Bb])ig toe(s?)\b', lambda m: ('G' if m.group(1) == 'B' else 'g') + 'reat toe' + m.group(2)),  # Terminologia Anatomica: great toe (hallux)
+        (r'\b([Tt])oward\b', r'\1owards'),  # British spelling, as in the rest of the app
+        # the adverb of direction ends in -wards; "a forward projection" (before a noun) is left as it is
+        (r'\b([Uu]p|[Dd]own|[Ff]or|[Bb]ack|[Ii]n|[Oo]ut)ward(?=[,.;:)]|$| \(| (?:and|or|to|from|on|into|onto|over|across|along'
+         r'|through|towards|at|by|in|as|behind|between|beyond|than|with|until|when|while|past|round|around|under'
+         r'|beneath|above|below|against|so|but)\b)', r'\1wards'),
+    ],
+}

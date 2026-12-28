@@ -1,0 +1,12 @@
+{
+ "note": "old: the cards, facts and questions (file#id#language) whose texts broke a wording rule when the check was written and still wait for their rewording. This list only gets shorter (node tools/wording/check.mjs --known drops what has been reworded). A new text is never added: write it again, or put its id under \"fine\" with the reason.",
+ "fine": {
+  "ca6fb7a": "a mnemonic's own word: “My Little Eye Sits” (S for the sphenoid)",
+  "fb27340": "a mnemonic's own word: “… That They Can't Handle” (C for the capitate)",
+  "091cd6d": "two sutures meet (the rule is for bones): “It meets the lambdoid suture at the asterion.”",
+  "8ab62f0": "two sutures meet (the rule is for bones): “At its posterior end it meets the parietomastoid suture.”",
+  "c5c321a": "two sutures meet (the rule is for bones): “… where it meets the coronal suture, … where it meets the lambdoid suture.”",
+  "3a08b4b": "two sutures meet (the rule is for bones): “In the midline it meets the sagittal suture at the bregma.”"
+ },
+ "old": []
+}

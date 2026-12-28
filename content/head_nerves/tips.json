@@ -32,7 +32,7 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“Standing Room Only” (giữ nguyên tiếng Anh): ba nhánh của dây sinh ba ra khỏi sọ. S: khe ổ mắt trên (nhánh mắt); R: lỗ tròn (nhánh hàm trên); O: lỗ bầu dục (nhánh hàm dưới).",
+      "vi": "“Standing Room Only” (giữ nguyên tiếng Anh): ba nhánh của thần kinh sinh ba ra khỏi sọ. S: khe ổ mắt trên (nhánh mắt); R: lỗ tròn (nhánh hàm trên); O: lỗ bầu dục (nhánh hàm dưới).",
       "en": "Standing Room Only: the three trigeminal divisions leave by the Superior orbital fissure (ophthalmic), foramen Rotundum (maxillary) and foramen Ovale (mandibular)."
      },
      "why": {
@@ -70,7 +70,7 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“Khách Tràn Bến”: ba nhánh của dây sinh ba ra khỏi sọ. Khe ổ mắt trên (nhánh mắt), lỗ tròn (nhánh hàm trên), lỗ bầu dục (nhánh hàm dưới)."
+      "vi": "“Khách Tràn Bến”: ba nhánh của thần kinh sinh ba ra khỏi sọ. Khe ổ mắt trên (nhánh mắt), lỗ tròn (nhánh hàm trên), lỗ bầu dục (nhánh hàm dưới)."
      },
      "why": {
       "vi": "K – Khách: khe ổ mắt trên, cho nhánh mắt\nT – Tràn: lỗ tròn, cho nhánh hàm trên\nB – Bến: lỗ bầu dục, cho nhánh hàm dưới\nBến đông khách đến tràn ra: ba lối ra chật kín người. Cả ba lỗ đều ở xương bướm, xếp từ trước ra sau."
@@ -120,7 +120,7 @@
      },
      "why": {
       "vi": "Dây thần kinh mặt ra khỏi sọ qua lỗ trâm chũm của xương thái dương, rồi mới chia năm nhánh trong tuyến mang tai.",
-      "en": "The facial nerve leaves the skull through the stylomastoid foramen of the temporal bone, then splits into these five in the parotid gland."
+      "en": "The facial nerve leaves the skull through the stylomastoid foramen of the temporal bone, then divides into these five branches in the parotid gland."
      },
      "refers_to": [
       "nerve.facial"
@@ -245,7 +245,7 @@
      },
      "why": {
       "vi": "Mỗi chữ cái đầu là một dây: khứu giác, thị giác, vận nhãn, ròng rọc, sinh ba, vận nhãn ngoài, mặt, tiền đình – ốc tai, lưỡi – hầu, lang thang, phụ, hạ thiệt. Chữ “And” là dây thính giác (auditory), tức dây tiền đình – ốc tai.",
-      "en": "Each first letter is one nerve, from olfactory to hypoglossal; 'And' stands for the auditory (vestibulocochlear) nerve."
+      "en": "Each first letter is one nerve, from olfactory to hypoglossal; “And” stands for the auditory (vestibulocochlear) nerve."
      },
      "refers_to": [
       "n_cranial_nerves"

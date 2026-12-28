@@ -50,51 +50,51 @@ def nm(vi, en, vi_alt=(), en_alt=()):
 CONTENT = {
     'calvaria': ('frontal_bone', N, nm('vòm sọ', 'calvaria', en_alt=['skullcap']), [
         ('identity', 'Vòm sọ là phần trên tròn của hộp sọ, do phần trên của xương trán, hai xương đỉnh và xương chẩm tạo nên.',
-         'The calvaria (skullcap) is the rounded top of the skull, made by the upper parts of the frontal, parietal and occipital bones.',
+         'The calvaria (skullcap) is the rounded roof of the skull, formed by the upper parts of the frontal, parietal and occipital bones.',
          ['bt-w-calvaria', 'kh-calvaria', 'openstax-ap2e-skull'])]),
     'cranial_base': ('sphenoid_bone', N, nm('nền sọ', 'cranial base', en_alt=['base of the skull']), [
         ('identity', 'Nền sọ là sàn của hộp sọ não; mặt trong chia thành ba hố sọ: hố sọ trước, hố sọ giữa và hố sọ sau.',
-         'The cranial base is the floor of the brain case; inside, it is divided into the anterior, middle and posterior cranial fossae.',
+         'The cranial base is the floor of the neurocranium; its internal surface is divided into the anterior, middle and posterior cranial fossae.',
          ['openstax-ap2e-skull', 'kh-skull-base-superior'])]),
     'occipital_bone.groove_transverse_sinus': ('occipital_bone', N, nm('rãnh xoang ngang', 'groove for transverse sinus'), [
         ('identity', 'Xoang ngang chạy sang hai bên trong một rãnh ở mặt trong xương chẩm.',
-         'The transverse sinus runs sideways in a groove on the inner surface of the occipital bone.',
+         'The transverse sinus runs laterally in a groove on the internal surface of the occipital bone.',
          ['wp-transverse-sinuses', 'openstax-ap2e-skull'])]),
     'temporal_bone.groove_sigmoid_sinus': ('temporal_bone', N, nm('rãnh xoang tĩnh mạch sigma', 'groove for sigmoid sinus', vi_alt=['rãnh xoang sigma', 'rãnh xoang xích ma']), [
         ('identity', 'Xoang tĩnh mạch sigma để lại một rãnh cong ở thành trong hố sọ sau, đi xuống tận hết ở lỗ tĩnh mạch cảnh.',
-         'The sigmoid sinus leaves a curved groove on the inner wall of the posterior cranial fossa that runs down to the jugular foramen.',
+         'The sigmoid sinus leaves a curved groove on the internal surface of the posterior cranial fossa, which descends to the jugular foramen.',
          ['openstax-ap2e-skull', 'kh-skull-base-superior', 'wp-transverse-sinuses'])]),
     'grooves_middle_meningeal_artery': ('temporal_bone', N, nm('rãnh động mạch màng não giữa', 'grooves for middle meningeal artery'), [
-        ('identity', 'Động mạch màng não giữa vào hộp sọ qua lỗ gai; các nhánh của nó để lại những rãnh ở mặt trong hộp sọ.',
-         'The middle meningeal artery enters the skull through the foramen spinosum; its branches leave grooves on the inner surface of the skull.',
+        ('identity', 'Động mạch màng não giữa vào hộp sọ qua lỗ gai; các nhánh của động mạch này để lại những rãnh ở mặt trong hộp sọ.',
+         'The middle meningeal artery enters the skull through the foramen spinosum; its branches leave grooves on the internal surface of the skull.',
          ['openstax-ap2e-skull', 'wp-middle-meningeal-artery'])]),
     'temporal_bone.petrous_ridge': ('temporal_bone', N, nm('bờ trên phần đá', 'petrous ridge', en_alt=['superior border of petrous part']), [
         ('identity', 'Bờ trên phần đá chạy chéo trên sàn hộp sọ, giữa hố sọ giữa ở trước và hố sọ sau ở sau.',
-         'The petrous ridge is the upper border of the petrous part: it runs diagonally across the floor of the skull, between the middle cranial fossa in front and the posterior cranial fossa behind.',
+         'The petrous ridge is the superior border of the petrous part: it runs obliquely across the floor of the cranial cavity, between the middle cranial fossa in front and the posterior cranial fossa behind.',
          ['openstax-ap2e-skull', 'wp-petrous-part'])]),
     'clivus': ('occipital_bone', N, nm('mặt dốc', 'clivus'), [
         ('identity', 'Mặt dốc là mặt nghiêng đi từ lưng yên xương bướm xuống bờ trước lỗ lớn xương chẩm, do thân xương bướm và phần nền xương chẩm tạo nên.',
-         'The clivus is the sloping surface from the dorsum sellae of the sphenoid down to the front of the foramen magnum, made by the body of the sphenoid and the basilar part of the occipital bone.',
+         'The clivus is the sloping surface from the dorsum sellae of the sphenoid down to the anterior margin of the foramen magnum, formed by the body of the sphenoid and the basilar part of the occipital bone.',
          ['wp-clivus', 'kh-skull-base-superior'])]),
     'bony_nasal_septum': ('vomer', F_, nm('vách mũi', 'bony nasal septum', en_alt=['nasal septum']), [
         ('bones', SAME, 'f.joint.vomer_ethmoid.septum')]),
     'ethmoid_bone.ethmoidal_cells': ('ethmoid_bone', N, nm('xoang sàng', 'ethmoidal cells', vi_alt=['tế bào khí sàng'], en_alt=['ethmoid air cells', 'ethmoidal sinus']), [
         ('identity', 'Xoang sàng là những khoang khí nhỏ nằm trong mê đạo sàng, phần hai bên của xương sàng.',
-         'The ethmoidal cells are small air spaces inside the labyrinths, the side parts of the ethmoid bone.',
+         'The ethmoidal cells are small air spaces within the ethmoidal labyrinths, the lateral parts of the ethmoid bone.',
          ['openstax-ap2e-skull', 'wp-ethmoid-bone'])]),
     'sphenoid_bone.sphenoidal_sinus': ('sphenoid_bone', N, nm('xoang bướm', 'sphenoidal sinus'), [
         ('identity', SAME, 'f.sphenoid_bone.sphenoidal_sinus_aperture.lm_identity')]),
     'anterior_fontanelle': ('frontal_bone', N, nm('thóp trước', 'anterior fontanelle'), [
         ('identity', 'Ở trẻ nhỏ, thóp trước là một chỗ mềm hình thoi nơi đường khớp vành gặp đường khớp dọc (tại điểm bregma); thóp này thường đóng trong khoảng 1 đến 2 tuổi.',
-         'In a baby the anterior fontanelle is a diamond-shaped soft spot where the coronal and sagittal sutures meet (at bregma); it usually closes between about 1 and 2 years of age.',
+         'In an infant the anterior fontanelle is a diamond-shaped soft spot where the coronal and sagittal sutures meet (at bregma); it usually closes between about 1 and 2 years of age.',
          ['wp-fontanelle', 'lt-fontanelles', 'kh-cranial-sutures'])]),
     'posterior_fontanelle': ('occipital_bone', N, nm('thóp sau', 'posterior fontanelle'), [
         ('identity', 'Ở trẻ nhỏ, thóp sau nằm nơi đường khớp dọc gặp đường khớp lambda (tại điểm lambda); thóp này thường đóng sau sinh 2 đến 3 tháng.',
-         'In a baby the posterior fontanelle lies where the sagittal suture meets the lambdoid suture (at lambda); it usually closes 2 to 3 months after birth.',
+         'In an infant the posterior fontanelle lies where the sagittal suture meets the lambdoid suture (at lambda); it usually closes 2 to 3 months after birth.',
          ['wp-fontanelle', 'lt-fontanelles', 'kh-cranial-sutures'])]),
     'mastoid_fontanelle': ('occipital_bone', N, nm('thóp chũm', 'mastoid fontanelle', en_alt=['posterolateral fontanelle']), [
         ('identity', 'Ở trẻ nhỏ, thóp chũm nằm tại điểm asterion, giữa xương đỉnh, xương chẩm và xương thái dương; thóp này đóng trong khoảng 6 đến 18 tháng.',
-         'In a baby the mastoid fontanelle lies at asterion, between the parietal, occipital and temporal bones; it closes between 6 and 18 months.',
+         'In an infant the mastoid fontanelle lies at asterion, between the parietal, occipital and temporal bones; it closes between 6 and 18 months.',
          ['wp-fontanelle', 's2-pearson-omy-of-the-newborn-skull-fontanelles-and'])]),
     'mandible.symphysis': ('mandible', F_, nm('khớp dính cằm', 'mandibular symphysis'), [
         ('fusion', SAME, 'f.point.pogonion.symphysis')]),

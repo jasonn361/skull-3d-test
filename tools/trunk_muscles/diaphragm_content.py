@@ -44,47 +44,47 @@ SOURCES = [
 PLACES = {
     'caval_opening': (('lỗ tĩnh mạch chủ của cơ hoành', ['lỗ tĩnh mạch chủ dưới'], 'caval opening', ['vena caval foramen', 'foramen for the inferior vena cava']), 'foramen venae cavae', [
         ('identity', 'Lỗ tĩnh mạch chủ nằm trong trung tâm gân, giữa lá phải và lá trước, ngang mức đốt sống ngực VIII.',
-         'The caval opening lies in the central tendon, between its right and its front leaf, at the level of the eighth thoracic vertebra.', (TMA, RP, WP)),
+         'The caval opening lies in the central tendon, between its right and anterior leaves, at the level of the eighth thoracic vertebra.', (TMA, RP, WP)),
         ('passes', 'Đi qua lỗ này có tĩnh mạch chủ dưới và các nhánh của thần kinh hoành phải.',
          'The inferior vena cava and branches of the right phrenic nerve pass through it.', (YHN, TMA, CAVAL))]),
     'oesophageal_hiatus': (('lỗ thực quản của cơ hoành', ['khe thực quản'], 'oesophageal hiatus', ['oesophageal opening']), 'hiatus oesophageus', [
         ('identity', 'Lỗ thực quản nằm trong phần cơ, hơi lệch về bên trái đường giữa, ngang mức đốt sống ngực X; các sợi của cột trụ phải ôm quanh lỗ.',
-         'The oesophageal hiatus lies in the fleshy part, a little to the left of the midline, at the level of the tenth thoracic vertebra; fibres of the right crus run round it.', (YHN, TMA, WP)),
+         'The oesophageal hiatus lies in the muscular part, slightly to the left of the midline, at the level of the tenth thoracic vertebra; fibres of the right crus encircle it.', (YHN, TMA, WP)),
         ('passes', 'Đi qua lỗ này có thực quản, thân trước và thân sau của thần kinh lang thang, và các nhánh thực quản của mạch vị trái.',
          'The oesophagus, the anterior and posterior vagal trunks and the oesophageal branches of the left gastric vessels pass through it.', (YHN, OESOPH, RP))]),
     'aortic_hiatus': (('lỗ động mạch chủ của cơ hoành', ['khe động mạch chủ'], 'aortic hiatus', ['aortic opening']), 'hiatus aorticus', [
         ('identity', 'Lỗ động mạch chủ nằm trước cột sống, giữa hai cột trụ và sau dây chằng cung giữa, ngang mức đốt sống ngực XII.',
-         'The aortic hiatus lies in front of the spine, between the two crura and behind the median arcuate ligament, at the level of the twelfth thoracic vertebra.', (VTT, YHN, AORTIC)),
+         'The aortic hiatus lies in front of the vertebral column, between the two crura and behind the median arcuate ligament, at the level of the twelfth thoracic vertebra.', (VTT, YHN, AORTIC)),
         ('passes', 'Đi qua lỗ này có động mạch chủ và ống ngực.', 'The aorta and the thoracic duct pass through it.', (VTT, YHN, TMA))]),
     'central_tendon': (('trung tâm gân của cơ hoành', ['gân trung tâm của cơ hoành'], 'central tendon of the diaphragm', []), 'centrum tendineum', [
         ('identity', 'Trung tâm gân là tấm gân hình ba lá nằm gần giữa cơ hoành, hơi lệch ra trước; các sợi cơ từ mọi phía bám tận vào đây.',
-         'The central tendon is a sheet of tendon with three leaves, near the middle of the diaphragm and a little towards the front; the muscle fibres from all sides end on it.', (YHN, WP, RP)),
+         'The central tendon is a thin aponeurosis with three leaves, lying near the centre of the diaphragm but slightly nearer the front; the muscle fibres from all sides are inserted into it.', (YHN, WP, RP)),
         ('pericardium', 'Mặt trên của trung tâm gân dính vào ngoại tâm mạc sợi.', 'Its upper surface is fused to the fibrous pericardium.', (TMA, RP, WP))]),
     'right_crus': (('cột trụ phải của cơ hoành', ['trụ phải của cơ hoành'], 'right crus of the diaphragm', []), 'crus dextrum', [
-        ('identity', 'Cột trụ phải bám vào mặt trước của thân ba đốt sống thắt lưng trên (I đến III) và các đĩa gian đốt sống ở giữa; nó to và dài hơn cột trụ trái.',
-         'The right crus arises from the front of the bodies of the upper three lumbar vertebrae (L1 to L3) and the discs between them; it is larger and longer than the left crus.', (YHN, CRUS, RP)),
-        ('fibres', 'Một số sợi của cột trụ phải vắt sang bên trái và ôm quanh lỗ thực quản.', 'Some of its fibres cross to the left and run round the oesophageal hiatus.', (YHN, TMA, CRUS))]),
+        ('identity', 'Cột trụ phải bám vào mặt trước của thân ba đốt sống thắt lưng trên (I đến III) và các đĩa gian đốt sống ở giữa; cột trụ này to và dài hơn cột trụ trái.',
+         'The right crus arises from the anterior surfaces of the bodies of the upper three lumbar vertebrae (L1 to L3) and the intervertebral discs between them; it is larger and longer than the left crus.', (YHN, CRUS, RP)),
+        ('fibres', 'Một số sợi của cột trụ phải bắt chéo sang bên trái và ôm quanh lỗ thực quản.', 'Some of its fibres cross to the left and encircle the oesophageal hiatus.', (YHN, TMA, CRUS))]),
     'left_crus': (('cột trụ trái của cơ hoành', ['trụ trái của cơ hoành'], 'left crus of the diaphragm', []), 'crus sinistrum', [
-        ('identity', 'Cột trụ trái bám vào mặt trước của thân hai đốt sống thắt lưng trên (I và II) và đĩa gian đốt sống ở giữa; nó ngắn hơn cột trụ phải.',
-         'The left crus arises from the front of the bodies of the upper two lumbar vertebrae (L1 and L2) and the disc between them; it is shorter than the right crus.', (YHN, CRUS, TMA))]),
+        ('identity', 'Cột trụ trái bám vào mặt trước của thân hai đốt sống thắt lưng trên (I và II) và đĩa gian đốt sống ở giữa; cột trụ này ngắn hơn cột trụ phải.',
+         'The left crus arises from the anterior surfaces of the bodies of the upper two lumbar vertebrae (L1 and L2) and the intervertebral disc between them; it is shorter than the right crus.', (YHN, CRUS, TMA))]),
     'median_arcuate_ligament': (('dây chằng cung giữa', [], 'median arcuate ligament', []), 'lig. arcuatum medianum', [
-        ('identity', 'Dây chằng cung giữa là cung gân do bờ trong của hai cột trụ gặp nhau ở đường giữa tạo nên; cung này vắt ngang trước động mạch chủ.',
-         'The median arcuate ligament is the tendinous arch formed where the inner edges of the two crura meet in the midline; it crosses in front of the aorta.', (YHN, RP, CRUS))]),
+        ('identity', 'Dây chằng cung giữa là cung gân do bờ trong của hai cột trụ hợp lại ở đường giữa tạo nên; cung này bắt ngang qua phía trước động mạch chủ.',
+         'The median arcuate ligament is the tendinous arch formed where the medial borders of the two crura unite in the midline; it crosses in front of the aorta.', (YHN, RP, CRUS))]),
     'medial_arcuate_ligament': (('dây chằng cung trong', [], 'medial arcuate ligament', ['medial lumbocostal arch']), 'lig. arcuatum mediale', [
         ('identity', 'Dây chằng cung trong là chỗ dày lên của mạc phủ phần trên cơ thắt lưng lớn, đi từ thân các đốt sống thắt lưng I và II đến mỏm ngang đốt sống thắt lưng I.',
-         'The medial arcuate ligament is a thickening of the fascia over the upper part of psoas major; it runs from the bodies of the first and second lumbar vertebrae to the transverse process of the first.', (YHN, RP)),
+         'The medial arcuate ligament is a thickening of the fascia covering the upper part of psoas major; it extends from the bodies of the first and second lumbar vertebrae to the transverse process of the first.', (YHN, RP)),
         ('behind', 'Thân giao cảm đi sau dây chằng này.', 'The sympathetic trunk passes behind it.', (YHN, RP, WP))]),
     'lateral_arcuate_ligament': (('dây chằng cung ngoài', [], 'lateral arcuate ligament', ['lateral lumbocostal arch']), 'lig. arcuatum laterale', [
         ('identity', 'Dây chằng cung ngoài là chỗ dày lên của mạc phủ phần trên cơ vuông thắt lưng, đi từ mỏm ngang đốt sống thắt lưng I đến xương sườn XII.',
-         'The lateral arcuate ligament is a thickening of the fascia over the upper part of quadratus lumborum; it runs from the transverse process of the first lumbar vertebra to the twelfth rib.', (RP, WP)),
+         'The lateral arcuate ligament is a thickening of the fascia covering the upper part of quadratus lumborum; it extends from the transverse process of the first lumbar vertebra to the twelfth rib.', (RP, WP)),
         ('behind', 'Thần kinh dưới sườn đi sau dây chằng này.', 'The subcostal nerve passes behind it.', (RP, WP))]),
     'sternal_part': (('phần ức của cơ hoành', [], 'sternal part of the diaphragm', []), 'pars sternalis diaphragmatis', [
-        ('identity', 'Phần ức gồm các sợi ngắn bám vào mặt sau mỏm mũi kiếm.', 'The sternal part is made of short fibres that arise from the back of the xiphoid process.', (YHN, CRUS, LCT))]),
+        ('identity', 'Phần ức gồm các sợi ngắn bám vào mặt sau mỏm mũi kiếm.', 'The sternal part consists of short fibres that arise from the posterior surface of the xiphoid process.', (YHN, CRUS, LCT))]),
     'costal_part': (('phần sườn của cơ hoành', [], 'costal part of the diaphragm', []), 'pars costalis diaphragmatis', [
-        ('identity', 'Phần sườn bám vào mặt trong của sáu xương sườn dưới và sụn sườn của chúng.', 'The costal part arises from the inner surfaces of the lower six ribs and their cartilages.', (YHN, RP, LCT))]),
+        ('identity', 'Phần sườn bám vào mặt trong của sáu xương sườn dưới và các sụn sườn tương ứng.', 'The costal part arises from the internal surfaces of the lower six ribs and their cartilages.', (YHN, RP, LCT))]),
     'lumbar_part': (('phần thắt lưng của cơ hoành', [], 'lumbar part of the diaphragm', []), 'pars lumbalis diaphragmatis', [
         ('identity', 'Phần thắt lưng bám vào các đốt sống thắt lưng bằng hai cột trụ, và vào dây chằng cung trong và dây chằng cung ngoài ở mỗi bên.',
-         'The lumbar part arises from the lumbar vertebrae by the two crura, and from the medial and the lateral arcuate ligament on each side.', (YHN, RP, TMA))]),
+         'The lumbar part arises from the lumbar vertebrae by the two crura, and from the medial and lateral arcuate ligaments on each side.', (YHN, RP, TMA))]),
     'right_dome': (('vòm hoành phải', [], 'right dome of the diaphragm', []), None, [
         ('identity', 'Vòm hoành phải úp lên gan và cao hơn vòm hoành trái.', 'The right dome of the diaphragm lies over the liver and is higher than the left dome.', (TMA, RP, LCT, VTT))]),
     'left_dome': (('vòm hoành trái', [], 'left dome of the diaphragm', []), None, [

@@ -12,7 +12,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng cùng chậu trước là phần dày lên ở mặt trước bao khớp, đi từ mặt trước phần bên xương cùng tới bờ mặt nhĩ xương chậu.",
-    "en": "Attachments: the anterior sacro-iliac ligament is a thickening of the front of the joint capsule, from the front of the lateral part of the sacrum to the edge of the auricular surface of the ilium."
+    "en": "Attachments: the anterior sacro-iliac ligament is a thickening of the anterior part of the joint capsule, from the anterior surface of the lateral part of the sacrum to the margin of the auricular surface of the ilium."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -40,7 +40,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng mỏng, yếu nhất trong các dây chằng cùng chậu; dây chằng tăng cường mặt trước khớp.",
-    "en": "Function: it is thin and the weakest of the sacro-iliac ligaments; it strengthens the front of the joint."
+    "en": "Function: it is thin and the weakest of the sacro-iliac ligaments; it reinforces the joint anteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -65,7 +65,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng cùng chậu gian cốt nằm sau trên khớp, nối lồi củ xương cùng với lồi chậu bằng những thớ ngắn và khỏe.",
-    "en": "Attachments: the interosseous sacro-iliac ligament lies behind and above the joint and joins the tuberosities of the sacrum and the ilium by short strong fibres."
+    "en": "Attachments: the interosseous sacro-iliac ligament lies behind and above the joint and connects the tuberosities of the sacrum and the ilium by short strong fibres."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -90,7 +90,7 @@
    },
    "text": {
     "vi": "Chức năng: đây là dây chằng cùng chậu khỏe nhất; dây chằng giữ chặt xương cùng với xương chậu và góp phần chịu sức nặng phần trên cơ thể.",
-    "en": "Function: it is the strongest sacro-iliac ligament; it holds the sacrum and the ilium together and helps carry the weight of the upper body."
+    "en": "Function: it is the strongest sacro-iliac ligament; it binds the sacrum to the ilium and helps to bear the weight of the upper part of the body."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -118,7 +118,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng cùng chậu sau nằm sau khớp, phủ lên dây chằng gian cốt, đi từ mặt sau xương cùng tới lồi chậu và gai chậu sau trên.",
-    "en": "Attachments: the posterior sacro-iliac ligament lies behind the joint over the interosseous ligament, from the back of the sacrum to the iliac tuberosity and the posterior superior iliac spine."
+    "en": "Attachments: the posterior sacro-iliac ligament lies behind the joint over the interosseous ligament, from the posterior surface of the sacrum to the iliac tuberosity and the posterior superior iliac spine."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -171,7 +171,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng cùng ụ ngồi đi từ phía sau xương chậu, bờ bên xương cùng và xương cụt tới ụ ngồi.",
-    "en": "Attachments: the sacrotuberous ligament runs from the back of the ilium, the side of the sacrum and the coccyx to the ischial tuberosity."
+    "en": "Attachments: the sacrotuberous ligament runs from the posterior part of the ilium, the lateral border of the sacrum and the coccyx to the ischial tuberosity."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -196,7 +196,7 @@
    },
    "text": {
     "vi": "Chức năng: cùng dây chằng cùng gai ngồi, dây chằng biến các khuyết ngồi thành lỗ ngồi lớn và lỗ ngồi bé.",
-    "en": "Function: with the sacrospinous ligament it turns the sciatic notches into the greater and lesser sciatic foramina."
+    "en": "Function: with the sacrospinous ligament it converts the sciatic notches into the greater and lesser sciatic foramina."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -224,7 +224,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng cùng gai ngồi đi từ bờ bên phần dưới xương cùng và xương cụt tới gai ngồi.",
-    "en": "Attachments: the sacrospinous ligament runs from the side of the lower sacrum and the coccyx to the ischial spine."
+    "en": "Attachments: the sacrospinous ligament runs from the lateral border of the lower part of the sacrum and the coccyx to the ischial spine."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -249,7 +249,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng biến khuyết ngồi lớn thành lỗ ngồi lớn và, cùng dây chằng cùng ụ ngồi, biến khuyết ngồi bé thành lỗ ngồi bé.",
-    "en": "Function: it turns the greater sciatic notch into the greater sciatic foramen and, with the sacrotuberous ligament, the lesser notch into the lesser sciatic foramen."
+    "en": "Function: it converts the greater sciatic notch into the greater sciatic foramen and, with the sacrotuberous ligament, the lesser notch into the lesser sciatic foramen."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -277,7 +277,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng chậu thắt lưng đi từ đầu mỏm ngang đốt sống thắt lưng V, đôi khi cả đốt sống thắt lưng IV, tới phần sau mép trong mào chậu.",
-    "en": "Attachments: the iliolumbar ligament runs from the tip of the transverse process of the fifth lumbar vertebra, sometimes also of the fourth, to the back of the inner lip of the iliac crest."
+    "en": "Attachments: the iliolumbar ligament runs from the tip of the transverse process of the fifth lumbar vertebra, sometimes also of the fourth, to the posterior part of the inner lip of the iliac crest."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -302,7 +302,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng giữ vững vùng nối thắt lưng – cùng và hạn chế cử động ở đây.",
-    "en": "Function: it steadies the lumbosacral junction and limits its movement."
+    "en": "Function: it stabilises the lumbosacral junction and limits its movement."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -327,7 +327,7 @@
    },
    "text": {
     "vi": "Chỗ bám: màng bịt bám vào bờ lỗ bịt và đóng gần kín lỗ này, chỉ chừa lại ống bịt ở phía trên.",
-    "en": "Attachments: the obturator membrane is attached to the margin of the obturator foramen and closes almost all of it, leaving the obturator canal at the top."
+    "en": "Attachments: the obturator membrane is attached to the margin of the obturator foramen and almost closes it, leaving the obturator canal superiorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -355,7 +355,7 @@
    },
    "text": {
     "vi": "Chức năng: màng là chỗ bám rộng cho cơ bịt trong và cơ bịt ngoài.",
-    "en": "Function: it gives a large surface for the attachment of the obturator internus and obturator externus muscles."
+    "en": "Function: it provides a wide surface for the attachment of obturator internus and obturator externus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -405,7 +405,7 @@
    },
    "text": {
     "vi": "Chức năng: đĩa nối hai xương chậu ở khớp mu, chỉ cho phép cử động rất ít và hấp thụ lực khi đi và chạy.",
-    "en": "Function: it joins the two hip bones at the pubic symphysis, allowing only very small movement and absorbing stress when walking and running."
+    "en": "Function: it unites the two hip bones at the pubic symphysis, allowing only very slight movement and absorbing stress during walking and running."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -430,7 +430,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng mu trên nằm dọc phía trên khớp mu và trải ra tới các củ mu.",
-    "en": "Attachments: the superior pubic ligament lies along the top of the pubic symphysis and reaches out to the pubic tubercles."
+    "en": "Attachments: the superior pubic ligament lies along the superior border of the pubic symphysis and extends laterally to the pubic tubercles."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -455,7 +455,7 @@
    },
    "text": {
     "vi": "Chức năng: cùng đĩa gian mu và dây chằng mu dưới, dây chằng giữ vững khớp mu; dây chằng tăng cường khớp ở phía trên.",
-    "en": "Function: with the interpubic disc and the inferior pubic ligament it keeps the pubic symphysis stable; it strengthens the joint from above."
+    "en": "Function: with the interpubic disc and the inferior pubic ligament it stabilises the pubic symphysis; it reinforces the joint superiorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -508,7 +508,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng tăng cường khớp mu ở phía dưới; phần giữa dây chằng tạo nên đỉnh cung mu.",
-    "en": "Function: it strengthens the pubic symphysis from below; its middle forms the top of the pubic arch."
+    "en": "Function: it reinforces the pubic symphysis inferiorly; its middle part forms the apex of the pubic arch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -564,7 +564,7 @@
    },
    "text": {
     "vi": "Chức năng: đĩa nối xương cùng với xương cụt và chỉ cho phép gấp duỗi thụ động rất ít, ví dụ khi đại tiện và khi sinh.",
-    "en": "Function: it joins the sacrum and the coccyx and allows only small passive bending, for example during defecation and childbirth."
+    "en": "Function: it unites the sacrum and the coccyx and allows only slight passive flexion and extension, for example during defecation and childbirth."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -639,7 +639,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng cùng – cụt trước đi từ mặt chậu hông xương cùng, bắc qua khớp cùng – cụt, tới mặt trước xương cụt.",
-    "en": "Attachments: the anterior sacrococcygeal ligament runs from the pelvic surface of the sacrum, across the sacrococcygeal joint, to the front of the coccyx."
+    "en": "Attachments: the anterior sacrococcygeal ligament runs from the pelvic surface of the sacrum, across the sacrococcygeal joint, to the anterior surface of the coccyx."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -667,7 +667,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng là phần tiếp nối xuống dưới của dây chằng dọc trước và góp phần giữ xương cùng với xương cụt.",
-    "en": "Function: it continues the anterior longitudinal ligament downwards and helps hold the sacrum and the coccyx together."
+    "en": "Function: it continues the anterior longitudinal ligament downwards and helps to hold the sacrum and the coccyx together."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -695,7 +695,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng cùng – cụt sau sâu đi từ mặt sau thân đốt sống cùng V tới mặt sau xương cụt, nằm dưới dây chằng cùng – cụt sau nông.",
-    "en": "Attachments: the deep posterior sacrococcygeal ligament runs from the back of the body of the fifth sacral vertebra to the back of the coccyx, under the superficial ligament."
+    "en": "Attachments: the deep posterior sacrococcygeal ligament runs from the posterior surface of the body of the fifth sacral vertebra to the posterior surface of the coccyx, deep to the superficial ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -726,7 +726,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng tương ứng với dây chằng dọc sau của cột sống và góp phần giữ xương cùng với xương cụt.",
-    "en": "Function: it corresponds to the posterior longitudinal ligament of the spine and helps hold the sacrum and the coccyx together."
+    "en": "Function: it corresponds to the posterior longitudinal ligament of the vertebral column and helps to hold the sacrum and the coccyx together."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -751,7 +751,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng cùng – cụt sau nông đi từ bờ khe cùng tới mặt sau xương cụt, phủ lên dây chằng cùng – cụt sau sâu.",
-    "en": "Attachments: the superficial posterior sacrococcygeal ligament runs from the edge of the sacral hiatus to the back of the coccyx, over the deep ligament."
+    "en": "Attachments: the superficial posterior sacrococcygeal ligament runs from the margin of the sacral hiatus to the posterior surface of the coccyx, covering the deep ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -804,7 +804,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng cùng – cụt bên đi từ góc dưới ngoài xương cùng tới mỏm ngang xương cụt, mỗi bên có một dây chằng.",
-    "en": "Attachments: the lateral sacrococcygeal ligament runs from the lower outer angle of the sacrum to the transverse process of the coccyx, one on each side."
+    "en": "Attachments: the lateral sacrococcygeal ligament runs from the inferolateral angle of the sacrum to the transverse process of the coccyx, one on each side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -832,7 +832,7 @@
    },
    "text": {
     "vi": "Chức năng: cùng các dây chằng cùng – cụt khác, dây chằng giữ vững khớp; cùng với xương cùng và xương cụt, dây chằng giới hạn một lỗ cho nhánh trước của dây thần kinh cùng thứ năm đi qua.",
-    "en": "Function: with the other sacrococcygeal ligaments it steadies the joint; with the sacrum and the coccyx it closes an opening for the front branch of the fifth sacral nerve."
+    "en": "Function: with the other sacrococcygeal ligaments it stabilises the joint; with the sacrum and the coccyx it bounds a foramen for the anterior ramus of the fifth sacral nerve."
    },
    "depth": "core",
    "status": "cross_checked",

@@ -57,16 +57,16 @@ HEADS = {
         'trapezius': {
             'descending_part': (None, 'pars descendens', [
                 (IS, 'Phần xuống đi từ đường gáy trên, ụ chẩm ngoài và dây chằng gáy xuống 1/3 ngoài xương đòn.',
-                 'The descending part runs from the superior nuchal line, the external occipital protuberance and the nuchal ligament down to the outer third of the clavicle.', (KH_TRAP, 'wp-trapezius')),
-                ('action', 'Phần này nâng xương vai.', 'It raises the scapula.', (KH_TRAP, T_TRAP, 'wp-trapezius'))]),
+                 'The descending part passes downwards from the superior nuchal line, the external occipital protuberance and the nuchal ligament to the lateral third of the clavicle.', (KH_TRAP, 'wp-trapezius')),
+                ('action', 'Phần này nâng xương vai.', 'It elevates the scapula.', (KH_TRAP, T_TRAP, 'wp-trapezius'))]),
             'transverse_part': (None, 'pars transversa', [
                 (IS, 'Phần ngang đi từ mỏm gai các đốt sống cổ VII đến ngực III sang mỏm cùng vai và gai vai.',
                  'The transverse part runs from the spinous processes of C7 to T3 across to the acromion and the spine of the scapula.', (KH_TRAP, 'wp-trapezius')),
-                ('action', 'Phần này kéo xương vai về phía cột sống.', 'It pulls the scapula towards the vertebral column.', (KH_TRAP, T_TRAP, 'wp-trapezius'))]),
+                ('action', 'Phần này kéo xương vai về phía cột sống.', 'It retracts the scapula, drawing it towards the vertebral column.', (KH_TRAP, T_TRAP, 'wp-trapezius'))]),
             'ascending_part': (None, 'pars ascendens', [
                 (IS, 'Phần lên đi từ mỏm gai các đốt sống ngực IV đến XII lên đầu trong gai vai.',
                  'The ascending part runs from the spinous processes of T4 to T12 up to the medial end of the spine of the scapula.', (KH_TRAP, 'wp-trapezius')),
-                ('action', 'Phần này hạ xương vai.', 'It lowers the scapula.', (KH_TRAP, T_TRAP, 'wp-trapezius'))])},
+                ('action', 'Phần này hạ xương vai.', 'It depresses the scapula.', (KH_TRAP, T_TRAP, 'wp-trapezius'))])},
         'iliocostalis': {
             'lumborum': (None, 'm. iliocostalis lumborum', [
                 (IS, 'Cơ chậu sườn thắt lưng đi từ mào chậu và xương cùng lên góc các xương sườn dưới.',
@@ -109,22 +109,22 @@ HEADS = {
         'multifidus': {
             'lumborum': (None, 'm. multifidus lumborum', [
                 (IS, 'Phần thắt lưng đi từ xương cùng và mỏm núm vú các đốt sống thắt lưng chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.',
-                 'The lumbar part runs from the sacrum and the mammillary processes of the lumbar vertebrae up and inwards to the spinous processes above.', (KH_BACK, W_MULT, T_BACK))]),
+                 'The lumbar part runs from the sacrum and the mammillary processes of the lumbar vertebrae upwards and medially to the spinous processes of the vertebrae above.', (KH_BACK, W_MULT, T_BACK))]),
             'thoracis': (None, 'm. multifidus thoracis', [
                 (IS, 'Phần ngực đi từ mỏm ngang các đốt sống ngực chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.',
-                 'The thoracic part runs from the transverse processes of the thoracic vertebrae up and inwards to the spinous processes above.', (KH_BACK, W_MULT, VTT))]),
+                 'The thoracic part runs from the transverse processes of the thoracic vertebrae upwards and medially to the spinous processes of the vertebrae above.', (KH_BACK, W_MULT, VTT))]),
             'cervicis': (None, 'm. multifidus cervicis', [
                 (IS, 'Phần cổ đi từ mỏm khớp các đốt sống cổ IV đến VII chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.',
-                 'The cervical part runs from the articular processes of C4 to C7 up and inwards to the spinous processes above.', (KH_BACK, W_MULT))])},
+                 'The cervical part runs from the articular processes of C4 to C7 upwards and medially to the spinous processes of the vertebrae above.', (KH_BACK, W_MULT))])},
         'interspinales': {
             'lumborum': (None, 'mm. interspinales lumborum', [
-                (IS, 'Phần thắt lưng nối mỏm gai các đốt sống thắt lưng kề nhau, từ I đến V.', 'The lumbar part joins the spinous processes of neighbouring lumbar vertebrae, L1 to L5.', (KH_BACK, W_INTER))]),
+                (IS, 'Phần thắt lưng nối mỏm gai các đốt sống thắt lưng kề nhau, từ I đến V.', 'The lumbar part connects the spinous processes of adjacent lumbar vertebrae, L1 to L5.', (KH_BACK, W_INTER))]),
             'thoracis': (None, 'mm. interspinales thoracis', [
                 (IS, 'Phần ngực không liên tục: thường chỉ có ở đầu trên (đốt sống ngực I và II) và đầu dưới (đốt sống ngực XI và XII) của cột sống ngực.',
-                 'The thoracic part has gaps: it is usually found only at the top (T1 and T2) and at the bottom (T11 and T12) of the thoracic spine.', (KH_BACK, W_INTER))]),
+                 'The thoracic part is not continuous: it is usually present only at the upper end (T1 and T2) and the lower end (T11 and T12) of the thoracic part of the vertebral column.', (KH_BACK, W_INTER))]),
             'cervicis': (None, 'mm. interspinales cervicis', [
                 (IS, 'Phần cổ gồm sáu đôi cơ, từ giữa đốt sống cổ II và III xuống đến giữa đốt sống cổ VII và đốt sống ngực I.',
-                 'The cervical part is made of six pairs, from between C2 and C3 down to between C7 and T1.', (KH_BACK, W_INTER))])},
+                 'The cervical part consists of six pairs, from the interval between C2 and C3 down to that between C7 and T1.', (KH_BACK, W_INTER))])},
     },
     'thorax_muscles': {
         'levatores_costarum': {
@@ -133,77 +133,77 @@ HEADS = {
                  'Each short muscle runs from the transverse process of a vertebra (C7 to T11) down to the rib just below it.', (KH_LEV, 'wp-levatores-costarum'))]),
             'longi': (None, 'mm. levatores costarum longi', [
                 (IS, 'Các cơ dài chỉ có ở bốn cơ nâng sườn dưới cùng: mỗi cơ vượt qua một xương sườn và bám vào xương sườn thứ hai bên dưới.',
-                 'Only the lowest four levatores costarum have long muscles: each passes over one rib and ends on the second rib below.', (KH_LEV, 'wp-levatores-costarum'))])},
+                 'Only the lowest four levatores costarum have long muscles: each crosses one rib and is inserted into the second rib below.', (KH_LEV, 'wp-levatores-costarum'))])},
     },
     'pelvic_muscles': {
         'levator_ani': {
             'pubococcygeus': (('cơ mu cụt', 'pubococcygeus'), 'm. pubococcygeus', [
                 (IS, 'Cơ mu cụt đi từ mặt sau thân xương mu và phần trước cung gân ra sau đến xương cụt.',
-                 'Pubococcygeus runs from the back of the body of the pubis and the front of the tendinous arch back to the coccyx.', (VTT, YT, 'wp-levator-ani'))]),
+                 'Pubococcygeus passes backwards from the posterior surface of the body of the pubis and the anterior part of the tendinous arch to the coccyx.', (VTT, YT, 'wp-levator-ani'))]),
             'puboanalis': (('cơ mu trực tràng', 'puborectalis'), 'm. puborectalis', [
-                (IS, 'Cơ mu trực tràng đi từ mặt sau thân xương mu ra sau ống hậu môn, nối với cơ bên đối diện thành một quai cơ.',
-                 'Puborectalis runs from the back of the body of the pubis to behind the anal canal, where it joins the muscle of the other side in a sling.', (VTT, YT, T_FLOOR, 'wp-levator-ani')),
-                ('action', 'Quai cơ này giữ cho chỗ nối trực tràng với ống hậu môn gập lại, giúp nhịn đại tiện; khi đại tiện cơ giãn ra.',
-                 'The sling keeps the bend between the rectum and the anal canal, which helps to hold back the stool; it relaxes during defecation.', (VTT, T_FLOOR, 'wp-levator-ani'))]),
+                (IS, 'Cơ mu trực tràng đi từ mặt sau thân xương mu ra sau ống hậu môn, hợp với cơ bên đối diện tạo nên một quai cơ.',
+                 'Puborectalis passes from the posterior surface of the body of the pubis to behind the anal canal, where it unites with the muscle of the opposite side to form a sling.', (VTT, YT, T_FLOOR, 'wp-levator-ani')),
+                ('action', 'Quai cơ này giữ cho chỗ nối giữa trực tràng và ống hậu môn gập góc, nhờ đó giúp nhịn đại tiện; khi đại tiện, cơ này giãn ra.',
+                 'The sling maintains the angle between the rectum and the anal canal, which contributes to faecal continence; the muscle relaxes during defecation.', (VTT, T_FLOOR, 'wp-levator-ani'))]),
             'iliococcygeus': (('cơ chậu cụt', 'iliococcygeus'), 'm. iliococcygeus', [
                 (IS, 'Cơ chậu cụt đi từ gai ngồi và phần sau cung gân đến xương cụt và dây chằng hậu môn cụt; cơ này thường mỏng.',
-                 'Iliococcygeus runs from the ischial spine and the back of the tendinous arch to the coccyx and the anococcygeal ligament; it is usually thin.', (VTT, T_FLOOR, 'wp-levator-ani'))]),
+                 'Iliococcygeus passes from the ischial spine and the posterior part of the tendinous arch to the coccyx and the anococcygeal ligament; it is usually thin.', (VTT, T_FLOOR, 'wp-levator-ani'))]),
             'tendinous_arch': (None, 'arcus tendineus musculi levatoris ani', [
                 (IS, 'Cung gân là chỗ dày lên của mạc cơ bịt trong, đi từ mặt sau xương mu đến gai ngồi; một phần cơ nâng hậu môn bám vào đây.',
-                 'The tendinous arch is a thickened line of the fascia on obturator internus, from the back of the pubis to the ischial spine; part of levator ani arises from it.', (ARCH, 'wp-levator-ani'))])},
+                 'The tendinous arch is a thickened band of the fascia covering obturator internus, extending from the posterior surface of the pubis to the ischial spine; part of levator ani arises from it.', (ARCH, 'wp-levator-ani'))])},
     },
     'head_muscles': {
         'orbicularis_oculi': {
             'orbital_part': (None, 'pars orbitalis', [
-                (IS, 'Phần ổ mắt đi từ bờ trong ổ mắt và chạy vòng quanh cả ổ mắt.', 'The orbital part arises from the medial margin of the orbit and runs in a ring round the whole orbit.', (VTT, W_ORB, YC)),
-                ('action', 'Phần này nhắm chặt mắt.', 'It closes the eye tightly.', (T_FACE, W_ORB))]),
+                (IS, 'Phần ổ mắt đi từ bờ trong ổ mắt và chạy vòng quanh cả ổ mắt.', 'The orbital part arises from the medial margin of the orbit and encircles the whole orbit.', (VTT, W_ORB, YC)),
+                ('action', 'Phần này nhắm chặt mắt.', 'It closes the eyelids tightly.', (T_FACE, W_ORB))]),
             'palpebral_part': (None, 'pars palpebralis', [
-                (IS, 'Phần mi đi từ dây chằng mi trong và chạy trong hai mi đến góc mắt ngoài.', 'The palpebral part arises from the medial palpebral ligament and runs through both eyelids to the outer corner of the eye.', (VTT, W_ORB)),
+                (IS, 'Phần mi đi từ dây chằng mi trong và chạy trong hai mi đến góc mắt ngoài.', 'The palpebral part arises from the medial palpebral ligament and passes through both eyelids to the lateral angle of the eye.', (VTT, W_ORB)),
                 ('action', 'Phần này nhắm mắt nhẹ nhàng, như khi chớp mắt.', 'It closes the eyelids gently, as in blinking.', (T_FACE, W_ORB))])},
         'masseter': {
             'superficial_part': (None, 'pars superficialis', [
                 (IS, 'Phần nông đi từ 2/3 trước bờ dưới cung gò má chếch xuống dưới và ra sau, đến ngành và góc xương hàm dưới.',
-                 'The superficial part runs from the front two thirds of the lower border of the zygomatic arch down and back to the ramus and the angle of the mandible.', (VTT, 'wp-masseter'))]),
+                 'The superficial part passes downwards and backwards from the anterior two thirds of the inferior border of the zygomatic arch to the ramus and the angle of the mandible.', (VTT, 'wp-masseter'))]),
             'deep_part': (None, 'pars profunda', [
                 (IS, 'Phần sâu đi từ mặt trong cung gò má xuống phần trên ngành xương hàm dưới và mỏm vẹt.',
-                 'The deep part runs from the inner surface of the zygomatic arch down to the upper part of the ramus of the mandible and the coronoid process.', (VTT, 'wp-masseter'))])},
+                 'The deep part passes downwards from the medial surface of the zygomatic arch to the upper part of the ramus of the mandible and the coronoid process.', (VTT, 'wp-masseter'))])},
         'lateral_pterygoid': {
             'superior_head': (None, 'caput superius', [
                 (IS, 'Bó trên có nguyên ủy ở mặt dưới và mào dưới thái dương của cánh lớn xương bướm.',
-                 'The superior head arises from the underside and the infratemporal crest of the greater wing of the sphenoid.', (VTT, 'wp-lateral-pterygoid'))]),
+                 'The superior head arises from the inferior surface and the infratemporal crest of the greater wing of the sphenoid.', (VTT, 'wp-lateral-pterygoid'))]),
             'inferior_head': (None, 'caput inferius', [
-                (IS, 'Bó dưới có nguyên ủy ở mặt ngoài mảnh ngoài mỏm chân bướm.', 'The inferior head arises from the outer surface of the lateral pterygoid plate.', (VTT, 'wp-lateral-pterygoid', YC))])},
+                (IS, 'Bó dưới có nguyên ủy ở mặt ngoài mảnh ngoài mỏm chân bướm.', 'The inferior head arises from the lateral surface of the lateral pterygoid plate.', (VTT, 'wp-lateral-pterygoid', YC))])},
         'digastric': {
             'anterior_belly': (None, 'venter anterior', [
-                (IS, 'Bụng trước đi từ hố cơ hai bụng của xương hàm dưới ra sau đến gân trung gian.', 'The anterior belly runs from the digastric fossa of the mandible back to the intermediate tendon.', (VTT, 'wp-digastric', YT)),
+                (IS, 'Bụng trước đi từ hố cơ hai bụng của xương hàm dưới ra sau đến gân trung gian.', 'The anterior belly passes backwards from the digastric fossa of the mandible to the intermediate tendon.', (VTT, 'wp-digastric', YT)),
                 ('nerve', 'Bụng trước do thần kinh cơ hàm móng (nhánh của thần kinh hàm dưới, V3) chi phối.', 'It is supplied by the nerve to mylohyoid, from the mandibular nerve (V3).', (YT, 'wp-digastric'))]),
             'posterior_belly': (None, 'venter posterior', [
-                (IS, 'Bụng sau đi từ khuyết chũm xương thái dương chếch xuống dưới và ra trước đến gân trung gian.', 'The posterior belly runs from the mastoid notch of the temporal bone down and forwards to the intermediate tendon.', (VTT, 'wp-digastric', YT)),
+                (IS, 'Bụng sau đi từ khuyết chũm xương thái dương chếch xuống dưới và ra trước đến gân trung gian.', 'The posterior belly passes downwards and forwards from the mastoid notch of the temporal bone to the intermediate tendon.', (VTT, 'wp-digastric', YT)),
                 ('nerve', 'Bụng sau do thần kinh mặt (dây VII) chi phối.', 'It is supplied by the facial nerve (CN VII).', (YT, 'wp-digastric', 'tma-suprahyoid'))]),
             'intermediate_tendon': (None, None, [
                 (IS, 'Gân trung gian nối hai bụng cơ; gân xuyên qua cơ trâm móng và được giữ vào thân và sừng lớn xương móng.',
-                 'The intermediate tendon joins the two bellies; it passes through stylohyoid and is held to the body and the greater horn of the hyoid bone.', (VTT, 'wp-digastric'))])},
+                 'The intermediate tendon connects the two bellies; it passes through stylohyoid and is attached to the body and the greater horn of the hyoid bone.', (VTT, 'wp-digastric'))])},
     },
     'neck_muscles': {
         'cricothyroid': {
             'straight_part': (None, 'pars recta', [
-                (IS, 'Phần thẳng đi từ sụn nhẫn gần như thẳng lên trên, đến bờ dưới mảnh sụn giáp.', 'The straight part runs steeply up from the cricoid cartilage to the lower border of the lamina of the thyroid cartilage.', (VTT, W_CRICO))]),
+                (IS, 'Phần thẳng đi từ sụn nhẫn gần như thẳng lên trên, đến bờ dưới mảnh sụn giáp.', 'The straight part ascends almost vertically from the cricoid cartilage to the inferior border of the lamina of the thyroid cartilage.', (VTT, W_CRICO))]),
             'oblique_part': (None, 'pars obliqua', [
-                (IS, 'Phần chéo đi từ sụn nhẫn chếch ra sau và ra ngoài, đến sừng dưới sụn giáp.', 'The oblique part runs back and outwards from the cricoid cartilage to the inferior horn of the thyroid cartilage.', (VTT, W_CRICO))])},
+                (IS, 'Phần chéo đi từ sụn nhẫn chếch ra sau và ra ngoài, đến sừng dưới sụn giáp.', 'The oblique part passes backwards and laterally from the cricoid cartilage to the inferior horn of the thyroid cartilage.', (VTT, W_CRICO))])},
         'thyro_arytenoid': {
             'external_part': (None, None, [
-                (IS, 'Phần ngoài đi từ mặt trong góc sụn giáp ra sau đến mặt trước – ngoài sụn phễu.', 'The external part runs from the inner surface of the angle of the thyroid cartilage back to the front and side of the arytenoid cartilage.', (VTT, W_THYRO, T_LARYNX))]),
+                (IS, 'Phần ngoài đi từ mặt trong góc sụn giáp ra sau đến mặt trước – ngoài sụn phễu.', 'The external part passes backwards from the internal surface of the angle of the thyroid cartilage to the anterolateral surface of the arytenoid cartilage.', (VTT, W_THYRO, T_LARYNX))]),
             'thyro_epiglottic_part': (None, 'pars thyroepiglottica', [
                 (IS, 'Cơ giáp nắp gồm các sợi đi từ mặt trong mảnh sụn giáp lên bờ sụn nắp thanh môn và nếp phễu nắp.',
-                 'The thyro-epiglottic part is made of fibres that run from the inner surface of the thyroid cartilage up to the edge of the epiglottis and the aryepiglottic fold.', (VTT, W_THYRO))])},
+                 'The thyro-epiglottic part consists of fibres that pass upwards from the internal surface of the thyroid cartilage to the margin of the epiglottis and the aryepiglottic fold.', (VTT, W_THYRO))])},
     },
     'lower_limb_muscles': {
         'gastrocnemius': {
             'medial_head': (None, 'caput mediale', [
-                (IS, 'Đầu trong có nguyên ủy ở lồi cầu trong xương đùi và phần xương quanh lồi cầu này.', 'The medial head arises from the medial condyle of the femur and the bone round it.', (VTT, 'wp-gastrocnemius', YL))]),
+                (IS, 'Đầu trong có nguyên ủy ở lồi cầu trong xương đùi và phần xương quanh lồi cầu này.', 'The medial head arises from the medial condyle of the femur and the adjacent bone.', (VTT, 'wp-gastrocnemius', YL))]),
             'lateral_head': (None, 'caput laterale', [
-                (IS, 'Đầu ngoài có nguyên ủy ở lồi cầu ngoài xương đùi và phần xương quanh lồi cầu này.', 'The lateral head arises from the lateral condyle of the femur and the bone round it.', (VTT, 'wp-gastrocnemius', YL)),
-                ('sesamoid', 'Trong đầu này có thể có một xương vừng nhỏ.', 'It may hold a small sesamoid bone, the fabella.', (VTT, 'wp-gastrocnemius'))])},
+                (IS, 'Đầu ngoài có nguyên ủy ở lồi cầu ngoài xương đùi và phần xương quanh lồi cầu này.', 'The lateral head arises from the lateral condyle of the femur and the adjacent bone.', (VTT, 'wp-gastrocnemius', YL)),
+                ('sesamoid', 'Trong đầu này có thể có một xương vừng nhỏ.', 'It may contain a small sesamoid bone, the fabella.', (VTT, 'wp-gastrocnemius'))])},
         'flexor_hallucis_brevis': {
             'medial_head': (None, 'caput mediale', [
                 (IS, 'Đầu trong bám tận vào phía trong nền đốt gần ngón chân cái; gân của đầu này chứa xương vừng trong.',
@@ -223,7 +223,7 @@ HEADS = {
         'pectoralis_major': {'clavicular_head': (None, 'pars clavicularis', []), 'sternocostal_head': (None, 'pars sternocostalis', []), 'abdominal_part': (None, 'pars abdominalis', [])},
         'deltoid': {
             'clavicular_part': (None, 'pars clavicularis', [
-                (IS, 'Phần đòn có nguyên ủy ở 1/3 ngoài xương đòn.', 'The clavicular part arises from the outer third of the clavicle.', (VTT, 'wp-deltoid-muscle', T_SHOULDER)),
+                (IS, 'Phần đòn có nguyên ủy ở 1/3 ngoài xương đòn.', 'The clavicular part arises from the lateral third of the clavicle.', (VTT, 'wp-deltoid-muscle', T_SHOULDER)),
                 ('action', 'Phần này gấp cánh tay và xoay cánh tay vào trong.', 'It flexes the arm and rotates it medially.', ('wp-deltoid-muscle', T_SHOULDER))]),
             'acromial_part': (None, 'pars acromialis', [
                 (IS, 'Phần cùng vai có nguyên ủy ở mỏm cùng vai.', 'The acromial part arises from the acromion.', (VTT, 'wp-deltoid-muscle', T_SHOULDER)),
@@ -240,9 +240,9 @@ HEADS = {
             'long_head': (None, 'caput longum', [
                 (IS, 'Đầu dài có nguyên ủy ở củ dưới ổ chảo xương vai.', 'The long head arises from the infraglenoid tubercle of the scapula.', (VTT, T_ARM, 'wp-triceps'))]),
             'lateral_head': (None, 'caput laterale', [
-                (IS, 'Đầu ngoài có nguyên ủy ở mặt sau xương cánh tay, trên rãnh thần kinh quay.', 'The lateral head arises from the back of the humerus, above the radial groove.', (VTT, T_ARM, 'wp-triceps'))]),
+                (IS, 'Đầu ngoài có nguyên ủy ở mặt sau xương cánh tay, trên rãnh thần kinh quay.', 'The lateral head arises from the posterior surface of the humerus, above the radial groove.', (VTT, T_ARM, 'wp-triceps'))]),
             'medial_head': (None, 'caput mediale', [
-                (IS, 'Đầu trong có nguyên ủy ở mặt sau xương cánh tay, dưới rãnh thần kinh quay.', 'The medial head arises from the back of the humerus, below the radial groove.', (VTT, T_ARM, 'wp-triceps'))])},
+                (IS, 'Đầu trong có nguyên ủy ở mặt sau xương cánh tay, dưới rãnh thần kinh quay.', 'The medial head arises from the posterior surface of the humerus, below the radial groove.', (VTT, T_ARM, 'wp-triceps'))])},
         'pronator_teres': {
             'humeral_head': (None, 'caput humerale', [
                 (IS, 'Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay.', 'The humeral head arises from the medial epicondyle of the humerus.', (VTT, T_FRONT, 'wp-pronator-teres-muscle'))]),
@@ -273,7 +273,7 @@ HEADS = {
             'oblique_head': (None, 'caput obliquum', [
                 (IS, 'Đầu chéo có nguyên ủy ở xương cả và nền xương bàn tay II, III.', 'The oblique head arises from the capitate and the bases of the second and third metacarpals.', (VTT, T_HAND, W_ADD))]),
             'transverse_head': (None, 'caput transversum', [
-                (IS, 'Đầu ngang có nguyên ủy ở mặt trước xương bàn tay III.', 'The transverse head arises from the front of the third metacarpal.', (VTT, T_HAND, W_ADD))])},
+                (IS, 'Đầu ngang có nguyên ủy ở mặt trước xương bàn tay III.', 'The transverse head arises from the anterior surface of the third metacarpal.', (VTT, T_HAND, W_ADD))])},
     },
 }
 LONG = {'back_muscles', 'thorax_muscles', 'pelvic_muscles'}      # (packs whose heads' ids repeat the muscle's: kept, notes point at them)

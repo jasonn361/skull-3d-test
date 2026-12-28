@@ -63,8 +63,8 @@ TEXT = [
     (r'lower_limb_ligaments/.*', 'dây chằng bắt chéo sau', 'dây chằng chéo sau'),
     (r'lower_limb_nerves/.*', 'dây chằng cùng gai', 'dây chằng cùng gai ngồi'),
     (r'lower_limb_muscles/.*', 'các động mạch cơ bụng chân', 'các động mạch bụng chân'),
-    # ("hố cơ hai bụng" is the bone's own name; the memory tips need the word, see TIPS)
-    (r'(skull|head_nerves)/(cards|facts|relations)', '(?<!hố )cơ hai bụng', 'cơ nhị thân'),
+    # ("hố cơ hai bụng" is the bone's own name, also at the start of a sentence; the memory tips need the word, see TIPS)
+    (r'(skull|head_nerves)/(cards|facts|relations)', '(?<![Hh]ố )cơ hai bụng', 'cơ nhị thân'),
     (r'skull/.*', 'cơ thổi kèn', 'cơ mút'),
     (r'skull/.*', 'cơ cằm – lưỡi', 'cơ cằm lưỡi'),
     (r'skull/.*', 'cơ cằm – móng', 'cơ cằm móng'),

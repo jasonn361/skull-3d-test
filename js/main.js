@@ -1,7 +1,7 @@
 // Start-up and wiring between the 3D view and the page controls.
 import './page_lang.js'; // (window.PageLang; as a rule the page's head has loaded it already)
 import { Viewer, THREE, partLayer } from './viewer.js';
-import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
+import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill, listOf } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
@@ -294,7 +294,7 @@ function showSkipped() {
     const lang = getLang() === 'en' ? 'en' : 'vi';
     const names = [ ...new Set( [ ...skippedLayers ].map( ( id ) => ( REGISTRY.regions || [] ).find( ( r ) => r.id === id )?.layers?.[ 0 ] ) ) ]
       .map( ( l ) => SKIP_NAMES[ l ]?.[ lang ] ).filter( Boolean );
-    return names.length ? t( 'layer_skipped' ).replace( '{layers}', names.join( ', ' ) ) : t( 'layer_skipped_any' );
+    return names.length ? t( names.length > 1 ? 'layer_skipped_many' : 'layer_skipped' ).replace( '{layers}', listOf( names, lang ) ) : t( 'layer_skipped_any' );
   };
   ui.notice( text, 0, { label: () => t( 'retry' ), fn: () => location.reload() } );
 }

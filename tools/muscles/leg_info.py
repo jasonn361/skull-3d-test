@@ -57,10 +57,10 @@ INFO = {
         'n': ('inferior gluteal nerve', 'thần kinh mông dưới', [GL, W]),
         'b': ('superior and inferior gluteal arteries', 'động mạch mông trên và động mạch mông dưới', [GL, W])},
     'gluteus_medius': {
-        'o': ('the outer (gluteal) surface of the ilium', 'mặt ngoài (mặt mông) xương cánh chậu', [GL, X]),
+        'o': ('the gluteal (external) surface of the ilium', 'mặt ngoài (mặt mông) xương cánh chậu', [GL, X]),
         'i': ('the lateral surface of the greater trochanter', 'mặt ngoài mấu chuyển lớn', [GL])},
     'gluteus_minimus': {
-        'o': ('the outer (gluteal) surface of the ilium', 'mặt ngoài (mặt mông) xương cánh chậu', [GL, X]),
+        'o': ('the gluteal (external) surface of the ilium', 'mặt ngoài (mặt mông) xương cánh chậu', [GL, X]),
         'i': ('the anterior surface of the greater trochanter', 'mặt trước mấu chuyển lớn', [GL])},
     'tensor_fasciae_latae': {
         'o': ('the anterior iliac crest and the anterior superior iliac spine', 'phần trước mào chậu và gai chậu trước trên', [GL, X]),
@@ -71,29 +71,29 @@ INFO = {
     'piriformis': {
         'o': ('the anterior (pelvic) surface of the sacrum', 'mặt trước (mặt chậu hông) xương cùng', [GL, X]),
         'i': ('the greater trochanter of the femur', 'mấu chuyển lớn xương đùi', [GL]),
-        'a': ('rotates the thigh laterally and steadies the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
+        'a': ('rotates the thigh laterally and stabilises the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
         'n': ('nerve to piriformis', 'thần kinh cơ hình lê', [GL, W]),
         'b': ('superior and inferior gluteal arteries', 'động mạch mông trên và động mạch mông dưới', [GL, W])},
     'superior_gemellus': {
         'o': ('the ischial spine', 'gai ngồi', [GL, X]),
         'i': ('the greater trochanter of the femur', 'mấu chuyển lớn xương đùi', [GL]),
-        'a': ('rotates the thigh laterally and steadies the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
+        'a': ('rotates the thigh laterally and stabilises the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
         'n': ('nerve to obturator internus', 'thần kinh cơ bịt trong', [GL, W]),
         'b': ('inferior gluteal artery', 'động mạch mông dưới', ['wp-gemelli', 'kh-superior-gemellus-muscle'])},
     'inferior_gemellus': {
         'o': ('the ischial tuberosity', 'ụ ngồi', [GL, X]),
         'i': ('the greater trochanter of the femur', 'mấu chuyển lớn xương đùi', [GL]),
-        'a': ('rotates the thigh laterally and steadies the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
+        'a': ('rotates the thigh laterally and stabilises the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
         'n': ('nerve to quadratus femoris', 'thần kinh cơ vuông đùi', [GL, W]),
         'b': ('differ', 'inferior gluteal artery (Wikipedia) or medial circumflex femoral artery (Kenhub)', ['wp-gemelli', 'kh-inferior-gemellus-muscle'])},
     'obturator_internus': {
-        'o': ('the inner surface of the obturator membrane and the margins of the obturator foramen', 'mặt trong màng bịt và bờ lỗ bịt', [GL, X]),
+        'o': ('the internal surface of the obturator membrane and the margins of the obturator foramen', 'mặt trong màng bịt và bờ lỗ bịt', [GL, X]),
         'i': ('the greater trochanter of the femur', 'mấu chuyển lớn xương đùi', [GL]),
-        'a': ('rotates the thigh laterally and steadies the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
+        'a': ('rotates the thigh laterally and stabilises the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
         'n': ('nerve to obturator internus', 'thần kinh cơ bịt trong', [GL, W]),
         'b': ('differ', 'inferior gluteal artery (Radiopaedia) or obturator and internal pudendal arteries (Kenhub)', ['rp-obturator-internus', 'kh-obturator-internus-muscle'])},
     'obturator_externus': {
-        'o': ('the outer surface of the obturator membrane and the bone around the obturator foramen', 'mặt ngoài màng bịt và phần xương quanh lỗ bịt', [MT]),
+        'o': ('the external surface of the obturator membrane and the bone around the obturator foramen', 'mặt ngoài màng bịt và phần xương quanh lỗ bịt', [MT]),
         'i': ('the trochanteric fossa, behind the greater trochanter', 'hố mấu chuyển, phía sau mấu chuyển lớn', [MT]),
         'a': ('adducts the thigh and rotates it laterally', 'khép đùi và xoay ngoài đùi', [MT, W]),
         'n': ('obturator nerve', 'thần kinh bịt', [MT, W]),
@@ -189,7 +189,7 @@ INFO = {
     'short_head_of_biceps_femoris': {
         'o': ('the linea aspera of the femur', 'đường ráp xương đùi', [HA, X, W]),
         'i': ('the head of the fibula (common tendon with the long head)', 'chỏm xương mác (gân chung với đầu dài)', [HA, W]),
-        'a': ('flexes the knee and rotates the leg laterally when the knee is bent', 'gấp cẳng chân tại khớp gối và xoay ngoài cẳng chân khi gối gấp', [HA, X]),
+        'a': ('flexes the knee and rotates the leg laterally when the knee is flexed', 'gấp cẳng chân tại khớp gối và xoay ngoài cẳng chân khi gối gấp', [HA, X]),
         'n': ('common fibular part of the sciatic nerve', 'phần mác chung của thần kinh ngồi', [HA, W]),
         'b': ('perforating arteries', 'các động mạch xuyên', [HA, W])},
     'semitendinosus': {
@@ -232,7 +232,7 @@ INFO = {
     # lateral leg
     'fibularis_longus': {
         'o': ('the head and upper lateral surface of the fibula', 'chỏm và phần trên mặt ngoài xương mác', [LL, X]),
-        'i': ('the medial cuneiform and the base of the first metatarsal, crossing under the foot', 'xương chêm trong và nền xương đốt bàn chân I, sau khi băng qua gan chân', [LL]),
+        'i': ('the medial cuneiform and the base of the first metatarsal, after crossing the sole of the foot', 'xương chêm trong và nền xương đốt bàn chân I, sau khi bắt chéo qua gan chân', [LL]),
         'a': ('everts and plantarflexes the foot and supports its arches', 'nghiêng bàn chân ra ngoài, gấp gan chân và đỡ các vòm gan chân', [LL, X]),
         'n': ('superficial fibular nerve', 'thần kinh mác nông', [LL, W]),
         'b': ('fibular artery', 'động mạch mác', [W, 'ttuhsc-leg-foot', 'kh-peroneal-muscles'])},
@@ -362,7 +362,7 @@ INFO = {
         'n': ('lateral plantar nerve', 'thần kinh gan chân ngoài', [FT, W]),
         'b': ('plantar metatarsal arteries', 'các động mạch gan đốt bàn chân', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'dorsal_interossei': {
-        'o': ('the facing sides of neighbouring metatarsals (each from two)', 'mặt đối diện của hai xương đốt bàn chân kề nhau (mỗi cơ từ hai xương)', [FT, X, W]),
+        'o': ('the facing sides of adjacent metatarsals (each from two)', 'mặt đối diện của hai xương đốt bàn chân kề nhau (mỗi cơ từ hai xương)', [FT, X, W]),
         'i': ('the proximal phalanges of toes 2–4', 'đốt gần các ngón chân II–IV', [FT, W]),
         'a': ('abduct toes 2–4 and flex them at the metatarsophalangeal joints', 'dạng các ngón chân II–IV và gấp ở khớp bàn ngón', [FT, X]),
         'n': ('lateral plantar nerve', 'thần kinh gan chân ngoài', [FT, W]),
@@ -371,11 +371,11 @@ INFO = {
     'iliotibial_tract': {
         'o': ('the iliac crest, with fibres from tensor fasciae latae and gluteus maximus', 'mào chậu, nhận thớ của cơ căng mạc đùi và cơ mông lớn', ['tma-fascia-lata', X]),
         'i': ('the lateral condyle of the tibia', 'lồi cầu ngoài xương chày', ['tma-fascia-lata', GL]),
-        'a': ('steadies the hip and the lateral side of the knee', 'giữ vững khớp hông và mặt ngoài khớp gối', ['tma-fascia-lata', X])},
+        'a': ('stabilises the hip and the lateral side of the knee', 'giữ vững khớp hông và mặt ngoài khớp gối', ['tma-fascia-lata', X])},
     'calcaneal_tendon': {
-        'o': ('the joined tendons of gastrocnemius and soleus', 'gân chung của cơ bụng chân và cơ dép', [PL, X]),
+        'o': ('the united tendons of gastrocnemius and soleus', 'gân chung của cơ bụng chân và cơ dép', [PL, X]),
         'i': ('the calcaneal tuberosity', 'ụ gót', [PL, W]),
-        'a': ('carries the pull of the calf muscles to the heel, plantarflexing the foot', 'truyền lực kéo của các cơ cẳng chân sau tới gót, làm gấp gan chân', [PL, X])},
+        'a': ('transmits the pull of the calf muscles to the heel, producing plantarflexion of the foot', 'truyền lực kéo của các cơ cẳng chân sau tới gót, làm gấp gan chân', [PL, X])},
 }
 
 # shared group statements where a single muscle's line above is shorter (gluteus medius/minimus: action, nerve, vessels)
@@ -404,31 +404,31 @@ def _name(vi, en, why_vi, why_en, src=NAME_SRC):
 
 
 TIPS = {
-    'sartorius': [_name('Tên “sartorius” đến từ tiếng Latin sartor, nghĩa là thợ may; tên tiếng Việt “cơ may” dịch đúng nghĩa đó.',
+    'sartorius': [_name('Tên “sartorius” bắt nguồn từ tiếng Latin sartor, có nghĩa là thợ may; tên tiếng Việt “cơ may” dịch đúng nghĩa đó.',
                         'The name sartorius comes from the Latin sartor, a tailor.',
                         'Cơ gấp, dạng và xoay ngoài đùi, gấp gối: đúng tư thế ngồi xếp bằng của người thợ may ngày xưa.',
                         'It flexes, abducts and laterally rotates the hip and flexes the knee: the cross-legged pose of an old-time tailor.')],
     'gracilis': [_name('Tên “gracilis” trong tiếng Latin nghĩa là mảnh, thon; tên tiếng Việt “cơ thon” dịch đúng nghĩa đó.',
                        'Gracilis is Latin for slender.',
-                       'Đây là cơ dài và mảnh nhất ở mặt trong đùi.', 'It is the long, thin muscle of the inner thigh.')],
+                       'Đây là cơ dài và mảnh nhất ở mặt trong đùi.', 'It is the long, slender muscle on the medial side of the thigh.')],
     'piriformis': [_name('Tên “piriformis” nghĩa là hình quả lê; tên tiếng Việt “cơ hình lê” dịch đúng nghĩa đó.',
                          'Piriformis means pear-shaped.',
                          'Cơ rộng ở xương cùng rồi thon dần tới mấu chuyển lớn, như một quả lê.',
                          'It is broad at the sacrum and narrows to the greater trochanter, like a pear.')],
     'gastrocnemius': [_name('Tên “gastrocnemius” nghĩa là “bụng của cẳng chân”; tên tiếng Việt “cơ bụng chân” giữ đúng ý đó.',
                             'Gastrocnemius means the belly of the leg.',
-                            'Hai đầu cơ tạo thành phần phình to nhất ở bắp chân.', 'Its two heads make the bulge of the calf.')],
-    'soleus': [_name('Tên “soleus” đến từ tiếng Latin solea, chiếc dép; tên tiếng Việt “cơ dép” dịch đúng nghĩa đó.',
+                            'Hai đầu cơ tạo thành phần phình to nhất ở bắp chân.', 'Its two heads form the bulge of the calf.')],
+    'soleus': [_name('Tên “soleus” bắt nguồn từ tiếng Latin solea, có nghĩa là chiếc dép; tên tiếng Việt “cơ dép” dịch đúng nghĩa đó.',
                      'Soleus comes from the Latin solea, a sandal.',
-                     'Cơ dẹt và rộng, nằm dưới cơ bụng chân, như một chiếc đế dép.', 'It is a flat, broad muscle under gastrocnemius, like the sole of a sandal.')],
-    'lumbricals': [_name('Tên “lumbricals” đến từ tiếng Latin lumbricus, con giun đất; tên tiếng Việt “các cơ giun” dịch đúng nghĩa đó.',
+                     'Cơ dẹt và rộng, nằm dưới cơ bụng chân, như một chiếc đế dép.', 'It is a flat, broad muscle deep to gastrocnemius, like the sole of a sandal.')],
+    'lumbricals': [_name('Tên “lumbricals” bắt nguồn từ tiếng Latin lumbricus, có nghĩa là con giun đất; tên tiếng Việt “các cơ giun” dịch đúng nghĩa đó.',
                          'Lumbricals comes from the Latin lumbricus, an earthworm.',
                          'Bốn cơ nhỏ, dài và mảnh, bám vào các gân cơ gấp các ngón chân dài, trông như những con giun.',
                          'The four small, thin muscles on the long flexor tendons look like worms.')],
     'superior_gemellus': [_name('Tên “gemellus” nghĩa là sinh đôi; tên tiếng Việt “cơ sinh đôi” dịch đúng nghĩa đó.',
                                 'Gemellus means twin.',
                                 'Cơ sinh đôi trên và dưới là một cặp cơ nhỏ giống nhau, kẹp gân cơ bịt trong ở giữa.',
-                                'The superior and inferior gemelli are a matched pair of small muscles on either side of the obturator internus tendon.',
+                                'The superior and inferior gemelli are a matched pair of small muscles on either side of the tendon of obturator internus.',
                                 ['wp-gemelli', 'meals-muscle-monikers-2'])],
     'quadratus_femoris': [_name('Tên “quadratus” nghĩa là vuông; tên tiếng Việt “cơ vuông đùi” dịch đúng nghĩa đó.',
                                 'Quadratus means square.', 'Cơ có hình gần vuông, đi ngang từ ụ ngồi tới xương đùi.',
@@ -440,12 +440,12 @@ TIPS['inferior_gemellus'] = [TIPS['superior_gemellus'][0]]
 
 # circulating English mnemonics (shown in the English view only)
 _SGT = ('rule', 'circulating-en',
-        {'vi': 'Chữ tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân bám thành chân ngỗng ở mặt trong xương chày, từ trước ra sau.',
-         'en': '“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial tibia, from front to back.'},
+        {'vi': 'Câu tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân tạo nên chân ngỗng ở mặt trong xương chày, từ trước ra sau.',
+         'en': '“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial surface of the tibia, from front to back.'},
         {'vi': 'Ba chữ cái giữ đúng thứ tự từ trước ra sau.', 'en': 'The three letters keep the front-to-back order.'},
         ['rp-pes-anserinus-mnemonic', 'epomedicine-pes-anserinus'], ['en'])
 _TDH = ('rule', 'circulating-en',
-        {'vi': 'Chữ tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần sau mắt cá trong, từ trước ra sau.',
+        {'vi': 'Câu tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần đi sau mắt cá trong, từ trước ra sau.',
          'en': '“Tom, Dick And Very Nervous Harry”: behind the medial malleolus, from front to back: tibialis posterior, flexor digitorum longus, posterior tibial artery, vein and tibial nerve, flexor hallucis longus.'},
         {'vi': 'Thứ tự các chữ cái giữ đúng thứ tự các thành phần.', 'en': 'The initials keep the structures in order.'},
         ['rp-posterior-ankle-tendons-mnemonic', 'wsu-posterior-leg'], ['en'])
@@ -486,7 +486,7 @@ INFO['psoas_minor'] = {
     'n': ('anterior ramus of the first lumbar nerve (L1)', 'nhánh trước thần kinh thắt lưng I (L1)', ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'tma-posterior-abdominal-wall']),
     'b': ('mainly the lumbar arteries', 'chủ yếu các động mạch thắt lưng', ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'rp-psoas-minor'])}
 INFO['articularis_genus'] = {
-    'o': ('the front of the lower part of the femoral shaft, beneath vastus intermedius', 'mặt trước phần dưới thân xương đùi, nằm dưới cơ rộng giữa',
+    'o': ('the anterior surface of the lower part of the femoral shaft, deep to vastus intermedius', 'mặt trước phần dưới thân xương đùi, nằm dưới cơ rộng giữa',
           ['elsevier-articularis-genus', 'wp-articularis-genus', 'rp-articularis-genu', 'pmc-6133144']),
     'i': ('the capsule of the knee joint at the suprapatellar bursa, above the patella', 'bao khớp gối, tại túi hoạt dịch trên xương bánh chè',
           ['pmc-6133144', 'elsevier-articularis-genus', 'rp-articularis-genu']),
@@ -494,11 +494,11 @@ INFO['articularis_genus'] = {
           ['elsevier-articularis-genus', 'wp-articularis-genus', W]),
     'n': ('femoral nerve', 'thần kinh đùi', ['elsevier-articularis-genus', 'wp-articularis-genus', 'pmc-6133144']),
     'b': ('branches of the femoral artery', 'các nhánh của động mạch đùi', ['elsevier-articularis-genus', 'wp-articularis-genus', W])}
-TIPS['psoas_minor'] = [_name('Tên “psoas” đến từ tiếng Hy Lạp psoa, nghĩa là cơ vùng thắt lưng, còn “minor” nghĩa là bé hơn; tên tiếng Việt “cơ thắt lưng bé” dịch đúng nghĩa đó.',
+TIPS['psoas_minor'] = [_name('Tên “psoas” bắt nguồn từ tiếng Hy Lạp psoa, có nghĩa là cơ vùng thắt lưng, còn “minor” có nghĩa là bé hơn; tên tiếng Việt “cơ thắt lưng bé” dịch đúng nghĩa đó.',
                              'Psoas comes from the Greek psoa, a muscle of the loins; minor means the smaller one.',
                              'Cơ nhỏ và mảnh, nằm trước cơ thắt lưng lớn.', 'It is a small, slender muscle in front of psoas major.',
                              ['dictionary-psoas', 'wp-psoas-minor'])]
 TIPS['articularis_genus'] = [_name('Tên “articularis genus” trong tiếng Latin nghĩa là “thuộc khớp gối”; tên tiếng Việt “cơ khớp gối” dịch đúng nghĩa đó.',
                                    'Articularis genus is Latin for “of the knee joint”.',
-                                   'Cơ bám vào bao khớp gối và kéo bao lên khi duỗi gối.', 'It ends on the capsule of the knee joint and pulls it up when the knee extends.',
+                                   'Cơ bám vào bao khớp gối và kéo bao lên khi duỗi gối.', 'It is attached to the capsule of the knee joint and pulls the capsule upwards as the knee extends.',
                                    ['dictionary-articulary', 'dictionary-genu', 'wiktionary-genu'])]

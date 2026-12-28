@@ -226,8 +226,8 @@ WORDS = {LEG: {
     'gastrocnemius': ('gấp gan chân', 'plantarflexes the foot'), 'plantaris': ('góp phần gấp gan chân', 'helps plantarflex the foot'),
     'adductor_hallucis': ('khép ngón chân cái', 'adducts the big toe'),
 }, ARM: {
-    'anconeus': ('phụ duỗi cẳng tay', 'helps extend the elbow'), 'subclavius': ('kéo xương đòn xuống', 'pulls the clavicle down'),
-    'flexor_digitorum_profundus': ('gấp các ngón tay II đến V, kể cả ở khớp gian đốt xa', 'flexes fingers II to V, at the tip joints too'),
+    'anconeus': ('hỗ trợ duỗi cẳng tay', 'helps extend the elbow'), 'subclavius': ('kéo xương đòn xuống', 'pulls the clavicle down'),
+    'flexor_digitorum_profundus': ('gấp các ngón tay II đến V, kể cả ở khớp gian đốt xa', 'flexes fingers II to V, including at the distal interphalangeal joints'),
 }, NECK: {
     'sternocleidomastoid': ('nghiêng đầu sang cùng bên và xoay mặt sang bên đối diện', 'tilts the head to the same side and turns the face to the other side'),
     **dict.fromkeys(['scalenus_anterior', 'scalenus_medius', 'scalenus_posterior'], ('nghiêng cổ sang cùng bên', 'tilts the neck to the same side')),
