@@ -237,6 +237,7 @@ export class Home {
   renderToday() {
     const e = this.el, d = this.data;
     e.today.hidden = this.review === 'none';
+    e.last.classList.toggle( 'alone', e.today.hidden ); // (the only one of the two takes the row)
     if ( e.today.hidden ) return;
     const where = this.o.sectionName?.() || '';
     e.where.textContent = where ? ' · ' + where : '';
@@ -266,6 +267,7 @@ export class Home {
   renderLast() {
     const e = this.el, last = this.kept.last;
     e.last.hidden = ! last;
+    e.today.classList.toggle( 'alone', ! last );
     if ( ! last ) return;
     const l = getLang(), pick = ( x ) => ( x && ( x[ l ] || x.en ) ) || '';
     const name = capFirst( pick( last.name ) );

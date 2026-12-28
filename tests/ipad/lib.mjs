@@ -46,7 +46,10 @@ export const launchArgs = ( gpu ) => gpu ? [] : [ '--use-angle=swiftshader', '--
 // own build of it; WEBKIT names its pw_run.sh when it lies somewhere else)
 export function launch( name = 'chromium', gpu = false ) {
   const pw = loadPlaywright(), own = process.env.WEBKIT || path.join( os.homedir(), '.cache', 'ipad-webkit', 'pw_run.sh' );
-  return name === 'webkit' ? pw.webkit.launch( fs.existsSync( own ) ? { executablePath: own } : {} ) : pw.chromium.launch( { args: launchArgs( gpu ) } );
+  if ( name !== 'webkit' ) return pw.chromium.launch( { args: launchArgs( gpu ) } );
+  // (Chrome's engine asks the machine for its way out to the web, this one is told: for --url with the live app)
+  const way = process.env.HTTPS_PROXY || process.env.https_proxy;
+  return pw.webkit.launch( { ...( fs.existsSync( own ) ? { executablePath: own } : {} ), ...( way ? { proxy: { server: way, bypass: '127.0.0.1,localhost' } } : {} ) } );
 }
 
 const IGNORED_CONSOLE = [ /GL Driver Message/i, /GPU stall/i, /WebGL.*performance/i, /Automatic fallback to software WebGL/i ];
@@ -81,6 +84,12 @@ export async function newIpad( browser, orient ) {
   await ctx.addInitScript( shadersAsOnIpad, IPAD_UNIFORM_VECTORS );
   // (Playwright's WebKit takes touches but says that there is no touch screen; an iPad says five fingers)
   if ( browser.browserType().name() === 'webkit' ) await ctx.addInitScript( () => Object.defineProperty( Navigator.prototype, 'maxTouchPoints', { get: () => 5, configurable: true } ) );
+  // (WebKit never says what draws; here it is the processor. Told so, the app does as in a Chrome that draws in software: it
+  // does not time its own drawing once it is at rest, js/selftime.js, where the checks look that nothing is drawn)
+  if ( browser.browserType().name() === 'webkit' ) await ctx.addInitScript( () => {
+    const P = window.WebGL2RenderingContext?.prototype, get = P?.getParameter, UNMASKED_RENDERER = 0x9246;
+    if ( P ) P.getParameter = function ( what ) { return what === UNMASKED_RENDERER ? 'software (WebKit in the cloud)' : get.call( this, what ); };
+  } );
   return ctx;
 }
 
@@ -93,10 +102,12 @@ export async function openApp( browser, base, query, orient, setup, wait = waitR
   if ( setup ) await setup( page );
   page.problems = [];
   // (the browser drops its own fade between two pages, css @view-transition, when the new one stood there first: no fault)
-  page.on( 'pageerror', ( e ) => { if ( ! /^Transition was (aborted|skipped)/.test( e.message ) ) page.problems.push( 'page error: ' + e.message ); } );
-  page.on( 'console', ( m ) => { if ( m.type() === 'error' && ! IGNORED_CONSOLE.some( ( r ) => r.test( m.text() ) ) ) page.problems.push( 'console error: ' + m.text().slice( 0, 300 ) ); } );
+  // (WebKit reports what was still loading when the page is left, here for the next view, as failed: no fault either)
+  const left = ( text ) => inSafari( page ) && /due to access control checks|Load request cancelled/.test( text );
+  page.on( 'pageerror', ( e ) => { if ( ! /^Transition was (aborted|skipped)/.test( e.message ) && ! left( e.message ) ) page.problems.push( 'page error: ' + e.message ); } );
+  page.on( 'console', ( m ) => { if ( m.type() === 'error' && ! left( m.text() ) && ! IGNORED_CONSOLE.some( ( r ) => r.test( m.text() ) ) ) page.problems.push( 'console error: ' + m.text().slice( 0, 300 ) ); } );
   page.on( 'response', ( r ) => { if ( r.url().startsWith( base ) && r.status() >= 400 ) page.problems.push( 'HTTP ' + r.status() + ' ' + r.url().slice( base.length ) ); } );
-  page.on( 'requestfailed', ( r ) => { if ( r.url().startsWith( base ) ) page.problems.push( 'request failed: ' + r.url().slice( base.length ) + ' ' + ( r.failure()?.errorText || '' ) ); } );
+  page.on( 'requestfailed', ( r ) => { if ( r.url().startsWith( base ) && ! left( r.failure()?.errorText || '' ) ) page.problems.push( 'request failed: ' + r.url().slice( base.length ) + ' ' + ( r.failure()?.errorText || '' ) ); } );
   await page.goto( base + ( query || '' ) );
   await wait( page );
   return { ctx, page };
@@ -210,8 +221,18 @@ export async function fingerPath( page, pts, stepMs = 16, holdMs = 0 ) {
   await Promise.all( sent );
   await page.waitForTimeout( 50 );
 }
-// the same with the Apple Pencil
+// the same with the Apple Pencil. WebKit takes no pen from outside: there the page is handed the Pencil's pointer events
 export async function penPath( page, pts, stepMs = 16 ) {
+  if ( inSafari( page ) ) {
+    const ev = ( type, [ clientX, clientY ], down ) => page.evaluate( ( [ type, o ] ) => {
+      const to = ( type !== 'pointerdown' && window.__penOn ) || document.elementFromPoint( o.clientX, o.clientY );
+      window.__penOn = type === 'pointerup' ? null : to;
+      to.dispatchEvent( new PointerEvent( type, { ...o, pointerId: 77, pointerType: 'pen', isPrimary: true, bubbles: true, cancelable: true, composed: true } ) );
+    }, [ type, { clientX, clientY, button: type === 'pointermove' ? - 1 : 0, buttons: down ? 1 : 0, pressure: down ? 0.5 : 0 } ] );
+    await ev( 'pointerdown', pts[ 0 ], true );
+    for ( const q of pts.slice( 1 ) ) { await ev( 'pointermove', q, true ); await page.waitForTimeout( stepMs ); }
+    return ev( 'pointerup', pts[ pts.length - 1 ], false );
+  }
   const c = await cdp( page ), ev = ( type, [ x, y ], buttons ) => c.send( 'Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons, clickCount: 1, pointerType: 'pen', force: buttons ? 0.5 : 0 } );
   await ev( 'mousePressed', pts[ 0 ], 1 );
   for ( const q of pts.slice( 1 ) ) { await ev( 'mouseMoved', q, 1 ); await page.waitForTimeout( stepMs ); }
@@ -241,6 +262,52 @@ export async function turnDuring( page, ms ) {
   if ( ! a || ! b ) return null;
   const d = Math.hypot( ...a ) * Math.hypot( ...b );
   return Math.acos( Math.min( 1, ( a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) / d ) ) * 180 / Math.PI;
+}
+
+// Where the look of one thing hangs on whether another is shown, the code says so with a class (a style rule that asks for it
+// itself is dear in Safari: tests/style_rules.mjs). Each of them must say what is so: returns those that do not. Asked at the
+// end of every check (run.mjs).
+export function classesRight( page ) {
+  return page.evaluate( () => {
+    const out = [], $ = ( s ) => document.querySelector( s ), up = ( s ) => !! $( s ) && ! $( s ).hidden;
+    const same = ( e, name, want ) => { if ( e && e.classList.contains( name ) !== want ) out.push( ( e.id ? '#' + e.id : '.' + e.classList[ 0 ] ) + '.' + name + ( want ? ' is missing' : ' stands there for nothing' ) ); };
+    if ( ! window.skullApp?.viewer?.picture ) return out;   // (a build from before these classes)
+    same( $( '#notice' )?.parentElement, 'notice-on', up( '#notice' ) );
+    same( $( '.card-head' ), 'no-step', ! up( '#card-step' ) );
+    same( $( '.card-head' ), 'has-back', up( '#card-back' ) );
+    same( $( '#card-path' ), 'and-facts', [ ...$( '#card-facts' )?.children || [] ].some( ( x ) => ! x.hidden ) );
+    same( $( '#parts-tree' ), 'all-off', up( '#parts-off' ) );
+    if ( document.documentElement.dataset.page === 'home' ) { same( $( '#home-today' ), 'alone', ! up( '#home-last' ) ); same( $( '#home-last' ), 'alone', ! up( '#home-today' ) ); }
+    same( $( '#home' ), 'under-news', up( '#update-banner' ) );
+    if ( up( '#install-hint' ) ) same( $( '#install-hint' ), 'card-open', up( '#card' ) );
+    const all = [ ...document.querySelectorAll( '#card .card-actions > *' ) ], shown = all.filter( ( x ) => ! x.hidden );
+    for ( const x of all ) same( x, 'alone', shown.length % 2 === 1 && x === shown[ shown.length - 1 ] );
+    return out;
+  } );
+}
+
+// The 3D view goes on as ever, but nothing is drawn any more: on this machine the processor would draw it, on an iPad the graphics chip does. For checks of
+// the page's own work. (Most parts are drawn many in one call, through an extension with calls of its own.)
+export const noDrawing = ( page ) => page.evaluate( () => {
+  const gl = window.skullApp.viewer.renderer.getContext(), many = gl.getExtension( 'WEBGL_multi_draw' );
+  for ( const f of [ 'drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'clear', 'blitFramebuffer' ] ) gl[ f ] = () => {};
+  if ( many ) for ( const f of [ 'multiDrawElementsWEBGL', 'multiDrawArraysWEBGL', 'multiDrawElementsInstancedWEBGL', 'multiDrawArraysInstancedWEBGL' ] ) many[ f ] = () => {};
+} );
+// The longest time (ms) for which the page could do nothing else while `act` and the `ms` after it ran: { own, drawn }. In Safari's engine from its own
+// time line, `own` = script, style and layout: this test browser paints the page and puts it together on the processor (up to 0.7 s for one picture of
+// an iPad's size), which on an iPad the graphics chip does, so that stands apart, in `drawn`. In Chrome's from a clock that ticks as often as it can
+export async function longestHold( page, act, ms = 1200 ) {
+  const S = inSafari( page ) ? page._connection?.toImpl?.( page )?.delegate?._session : null;
+  if ( S ) {
+    const seen = [], on = ( e ) => seen.push( e.record ), long = ( x ) => ( x.endTime - x.startTime ) * 1000, draws = ( x ) => x.type === 'Paint' || x.type === 'Composite';
+    S.on( 'Timeline.eventRecorded', on ); await S.send( 'Timeline.enable' ).catch( () => {} ); await S.send( 'Timeline.start', { maxCallStackDepth: 1 } );
+    try { await act(); await page.waitForTimeout( ms ); } finally { await S.send( 'Timeline.stop' ).catch( () => {} ); S.off( 'Timeline.eventRecorded', on ); }
+    const tasks = seen.filter( ( x ) => x.endTime ).map( ( x ) => ( x.type === 'RenderingFrame' ? ( x.children || [] ).filter( ( c ) => c.endTime ) : [ x ] ) ), most = ( want ) => Math.round( Math.max( 0, ...tasks.map( ( t ) => t.filter( want ).reduce( ( a, x ) => a + long( x ), 0 ) ) ) );
+    return { own: most( ( x ) => ! draws( x ) ), drawn: most( draws ), tasks: tasks.length };
+  }
+  await page.evaluate( () => { const H = window.__held = { at: performance.now(), most: 0, on: true, n: 0 }, beat = () => { const now = performance.now(); H.most = Math.max( H.most, now - H.at ); H.at = now; H.n ++; if ( H.on ) setTimeout( beat, 0 ); }; setTimeout( beat, 0 ); } );
+  await act(); await page.waitForTimeout( ms );
+  return page.evaluate( () => { const H = window.__held; H.on = false; return { own: Math.round( Math.max( H.most, performance.now() - H.at ) ), drawn: 0, tasks: H.n }; } );
 }
 
 // ---- pictures, analysed inside the page (decoded by the browser itself)

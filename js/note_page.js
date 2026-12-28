@@ -845,6 +845,7 @@ function figAngleName( angle, partId ) {
 // all the pages of a part's label: [ { tier, figs } ] (at most SHEET_FIGS figures each, tiers never mixed)
 function figSheets( app, part ) {
   freeViewer( app ); // the corner model gives the 3D view back first
+  app.viewer.cover( [ part.id ] );
   const v = app.viewer, P = v.parts.get( part.id ), mesh = P && P.mesh;
   const entries = labelEntries( app, part.id );
   if ( ! entries.length || ! mesh || ! canTakeStill( app ) ) return [];
@@ -1015,6 +1016,7 @@ function insetOutline( app, x, ids, box, crop, k ) {
 }
 function withWhole( app, partId, fig, fn ) {
   freeViewer( app ); // the corner model gives the 3D view back first
+  app.viewer.cover();
   const v = app.viewer, cam = v.camera;
   let sph = null;
   for ( const p of v.parts.values() ) {
@@ -2046,7 +2048,8 @@ class NotePage {
     let hit = null, most = near ? Math.max( TAG_HIT, 22 / this.ink.getView().scale ) : TAG_HIT;
     for ( const h of this.tagHits ) { const d = Math.hypot( x - h.x, y - h.y ); if ( d <= most ) { most = d; hit = h; } }
     // (a tap beside a tag that has just closed a menu or a strip has done its work)
-    return hit && ( () => { if ( ! ( near && this.shut ) ) this.offerTag( hit.i, hit.b ); } );
+    // (Safari hands the click after a tap beside a button to that button: it must not close what the tap opened, tagTapT)
+    return hit && ( () => { this.tagTapT = performance.now(); if ( ! ( near && this.shut ) ) this.offerTag( hit.i, hit.b ); } );
   }
   offerTag( i, anchor ) {
     if ( this.closed ) return;

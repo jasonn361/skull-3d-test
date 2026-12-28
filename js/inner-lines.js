@@ -316,12 +316,10 @@ export class InnerLines {
   // the part geometries of a level (slot -> geometry, null where the part is not in it)
   _src( level ) {
     const v = this.viewer, kept = v.kept?.get( level );
-    return this.ids.map( ( id ) => {
-      const p = v.parts.get( id );
-      if ( level === v.level ) return p.mesh && ! p.missing ? p.mesh.geometry : null;
-      return kept ? kept.geoms.get( id ) || null : null;
-    } );
+    return this.ids.map( ( id ) => ( level === v.level ? this._shape( id ) : kept ? kept.geoms.get( id ) || null : null ) );
   }
+  // a part's shape in the level on screen
+  _shape( id ) { const v = this.viewer, p = v.parts.get( id ); return p.mesh && ! p.missing && v.ownShape( id ) ? p.mesh.geometry : null; }
 
   _ready( level, src ) {
     const L = this.levels.get( level );
@@ -487,13 +485,12 @@ export class InnerLines {
   sync() {
     const v = this.viewer;
     // a level newly kept in memory: its lines are found while nothing moves, before it is shown
-    const keptN = v.kept ? v.kept.size : 0;
+    const keptN = v.keptCount || 0;
     if ( keptN !== this._keptN ) { this._keptN = keptN; this._schedule( 0 ); }
     const L = v.level && this.levels.get( v.level );
     let ready = !! L;
     for ( let i = 0; ready && i < this.ids.length; i ++ ) {
-      const p = v.parts.get( this.ids[ i ] );
-      ready = L.src[ i ] === ( p.mesh && ! p.missing ? p.mesh.geometry : null );
+      ready = L.src[ i ] === this._shape( this.ids[ i ] );
     }
     // the named lines: laid again when the level on screen changed (not while anything moves)
     const namedOk = this._namedReady();
@@ -577,7 +574,7 @@ export class InnerLines {
       this.viewer.root.add( m );
       return m;
     } );
-    return ( this._posed = { runs: keys.runs, meshes, frameOf: ( i, at ) => ( at === keys.held ? made[ i ].heldAt( at ) : made[ i ].frames[ at.k ] ), drop: () => { for ( const q of made ) q.drop(); } } );
+    return ( this._posed = { runs: keys.runs, meshes, frameOf: ( i, at ) => ( at.parts ? made[ i ].heldAt( at ) : made[ i ].frames[ at.k ] ), drop: () => { for ( const q of made ) q.drop(); } } );
   }
   dropPlay() {
     for ( const m of this._posed?.meshes || [] ) m.removeFromParent();

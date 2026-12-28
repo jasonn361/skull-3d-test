@@ -191,6 +191,7 @@ function withPlayParts( section, list ) {
   if ( ! own.length ) return m;   // (none of them could be had: a Play then moves what is in the view)
   const bones = joinManifests( { id: section.id, members: own, auxMembers: aux.slice( own.length ), auxMirror: section.auxMirror }, list.slice( n ) );
   const mine = new Set( m.parts.map( ( p ) => p.id ) );
+  m.playMembers = bones.members;   // (whose files come after the members' own)
   m.playParts = [ ...bones.parts.map( ( def ) => ( { def, aux: false } ) ), ...( bones.auxParts || [] ).map( ( def ) => ( { def, aux: true } ) ) ].filter( ( p ) => ! mine.has( p.def.id ) );
   for ( const [ name, level ] of Object.entries( m.levels ) ) {
     const more = bones.levels[ name ];

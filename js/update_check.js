@@ -22,12 +22,12 @@ const CSS = `
 #update-banner { position: absolute; z-index: 10; left: calc((var(--foot-l, 0px) + 100% - var(--top-r, 0px)) / 2); transform: translateX(-50%); top: calc(var(--bar-b, 62px) + 10px);
   display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(520px, calc(100% - var(--foot-l, 0px) - var(--top-r, 0px) - 24px));
   padding: 4px 4px 4px 16px; border-radius: 999px; background: rgba(24, 29, 39, 0.97); color: #E9EDF3;
-  box-shadow: 0 6px 24px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 15px; }
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35); font-size: 15px; }
 #update-banner[hidden] { display: none; }
 /* the Study page has no model: a strip of its own at the top, and the page begins under it */
 html[data-page="home"] #update-banner { z-index: 14; top: calc(var(--safe-t, 0px) + 8px); left: calc(50% + (var(--safe-l, 0px) + var(--rail-w, 0px)) / 2);
   max-width: min(520px, calc(100% - var(--safe-l, 0px) - var(--rail-w, 0px) - 24px)); }
-#home:has(~ #update-banner:not([hidden])) { padding-top: calc(var(--safe-t, 0px) + 48px); }
+#home.under-news { padding-top: calc(var(--safe-t, 0px) + 48px); }
 #update-banner .ub-text { line-height: 1.3; }
 #update-banner button { flex: none; white-space: nowrap; min-height: 40px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-weight: 600;
   cursor: pointer; background: #E9EDF3; color: #151A22; }
@@ -113,6 +113,7 @@ export function startUpdateCheck( { win = window, current, url, every = EVERY_MS
     if ( show && ! st.shown ) write();
     st.shown = show;
     banner.hidden = ! show;
+    doc.getElementById( 'home' )?.classList.toggle( 'under-news', show );
   };
   // her notes are saved first: holdsUnsaved tries the kept writes once more and runs go() only when
   // nothing is left; it shows its own line (and the page stays) when something could not be written
