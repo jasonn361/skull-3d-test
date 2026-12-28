@@ -10,8 +10,10 @@ whole part of a bone, k 0 or less) its colour mixed with the one that shines thr
 side by side should be GOOD apart, with all landmarks shown and with the core ones alone; what they fall short of that counts,
 the more the longer their border is, and twice where the core ones alone show it. A wash and the landmark that shines through
 it should not mix to a dull brown or gray, and two cards on the same part should not have the same colour, if it can be. A card
-that takes another colour than it had costs STAY, so that most keep theirs. On cartilage, which is green, no landmark is green or teal, and on a muscle
-none is red.
+that takes another colour than it had costs STAY, so that most keep theirs. On cartilage, which is green, no landmark is green
+or teal, and on a muscle none is red. Of the colours that would do about equally well a card takes the one whose hue is
+farthest from those beside it and from its ground, and no dark one (TASTE): so the heads of a muscle are green and violet, not
+light and dark green, which on a round muscle look like light and shade.
 
 The colours themselves are set here (PALETTE), for every page. None of them is a blue that could be taken for the highlight:
 a picked part has a blue line and a blue glow round it (js/viewer.js SEL_COLOR), and beside a blue suture or round a muscle
@@ -40,6 +42,7 @@ GOOD, FAR = 0.16, 0.05      # so far apart (seen()) should be what one sees of t
 VIVID, WIDE = 0.12, 0.0001  # a wash and what shines through it should mix to a colour at least so far from gray; m2: a place this large or larger counts in full
 BESIDE, ALIKE = 10, 20      # what a border between two of one colour counts beside two cards of one colour that do not touch, and what it counts besides
 STAY = 1.0          # what it costs that a card gets another colour
+TASTE, HUES = 0.3, 0.3      # what counts between colours that do about equally well, and how far apart two hues (lightness counts half) are far enough
 PALETTE = ('#F0616D #0F6B6B #2FBF86 #F3A21B #9A6CF0 #F06FB3 #17B3C1 #93C535 #F07C38 #4F3DB8 #E7C320 #BD56C6 '
            '#74284C #A83A6A #7C2F8A #C86A93').split()     # the landmarks' own twelve, and four wine reds for the joints and sutures of the skull
 OWN, MOST = 12, len(PALETTE)
@@ -125,6 +128,8 @@ class Choice:
         shown = seen(np.vstack([own, (own[:, None] / 2 + under[None] / 2).reshape(-1, 3)])); self.far = np.linalg.norm(shown[:, None] - shown[None], axis=2); dull = np.maximum(0, 1 - np.hypot(*shown[:, 1:].T) / VIVID) ** 2
         self.price = BESIDE * np.pad(np.maximum(0, 1 - self.far / GOOD) ** 2 + ALIKE / BESIDE * (self.far < 0.02), (0, 1)); self.price[-1, :-1] = self.price[:-1, -1] = BESIDE * dull
         self.far = np.pad(self.far, (0, 1), constant_values=9); self.same = np.maximum(0, 1 - self.far[:MOST, :MOST] / FAR) ** 2
+        hue = shown * [0.5, 1, 1]; near = lambda a, b: np.maximum(0, 1 - np.linalg.norm(a[:, None] - b[None], axis=2) / HUES) ** 2; self.near = np.pad(near(hue, hue), (0, 1))
+        self.stand = {g: near(hue[:MOST], seen(rgb(c))[None] * [0.5, 1, 1])[:, 0] + (shown[:MOST, 0] < 0.5) for g, c in GROUND.items()}
 
     def shown(self, upper, lower, now, k=None, q=None):
         """The number of what one sees where a card is the upper one (None: the last one, for a mixed colour as it is); of card k
@@ -144,10 +149,11 @@ def chosen(cards, sides, mates, colour, look, lies, choice):
             mine.setdefault(k, []).append(side)
 
     def weigh(k):
-        may = np.array(suits(k, look[k], lies[k])); q = np.append(may, now[k]); cost = STAY * (q != colour[k]) + choice.same[q][:, [now[b] for b in mates[k]]].sum(1)
+        may = np.array(suits(k, look[k], lies[k])); q = np.append(may, now[k]); others = [now[b] for b in mates[k]]
+        cost = STAY * (q != colour[k]) + choice.same[q][:, others].sum(1); taste = np.max([choice.stand[g][q] for g in lies[k]], axis=0) + choice.near[q][:, others].sum(1) / 2
         for a, b, c, d in mine.get(k, ()):
-            cost = cost + sides[a, b, c, d] * choice.price[choice.shown(a, b, now, k, q), choice.shown(c, d, now, k, q)]
-        i = int(cost[:-1].argmin()); best[k] = (round(cost[-1] - cost[i] + 1000 * (now[k] not in may), 6), int(may[i]))
+            both = choice.shown(a, b, now, k, q), choice.shown(c, d, now, k, q); cost = cost + sides[a, b, c, d] * choice.price[both]; taste = taste + sides[a, b, c, d] * choice.near[both]
+        gain = np.round(cost[-1] - cost[:-1] + 1000 * (now[k] not in may), 6); i = int(np.where(gain > 0, cost[:-1] + TASTE * taste[:-1], np.inf).argmin()); best[k] = (gain[i], int(may[i]))
     for k in cards:
         weigh(k)
     while best and best[k := max(cards, key=lambda k: (best[k][0], k))][0] > 0:
