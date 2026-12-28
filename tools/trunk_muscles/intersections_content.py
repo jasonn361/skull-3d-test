@@ -162,8 +162,8 @@ def main():
         'kind': 'rule', 'rating': 'clean', 'langs': ['vi', 'en'],
         'origin': {'type': 'from-facts', 'label': 'Mẹo nhớ', 'facts': [FACT], 'sources': [{'ref': 'wp-tendinous-intersection'}, {'ref': 'kh-anterior-abdominal-muscles'}],
                    'wording_copied': False},
-        'text': {'vi': '“Sáu múi” bụng là hai cơ thẳng bụng, mỗi cơ bị ba trẽ gân ngang chia thành ba múi ở phía trên rốn.',
-                 'en': 'The “six-pack” is the two recti, each cut by three tendinous intersections into three bellies above the umbilicus.'},
+        'text': {'vi': '“Sáu múi” bụng là hai cơ thẳng bụng, mỗi cơ được ba trẽ gân ngang chia thành ba múi ở phía trên rốn.',
+                 'en': 'The “six-pack” is the two recti, each divided by three tendinous intersections into three bellies above the umbilicus.'},
         'why': {'vi': 'Các trẽ gân dính vào lá trước bao cơ, nên kéo bề mặt thành rãnh ngang: ngang mỏm mũi kiếm, ngang rốn và ở giữa.',
                 'en': 'The intersections are fused to the anterior layer of the sheath, so they pull the surface into transverse grooves: at the xiphoid, at the umbilicus and midway.'},
         'id': ENT + '.t1', 'subject': ENT, 'refers_to': [ENT, CID], 'checked': {'vi_reader': None, 'status': 'checked'}}]}

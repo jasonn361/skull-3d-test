@@ -3,7 +3,8 @@
 
     python3 tools/wording/fix.py            rewrite the data files in place (content/, models/*/landmarks.json …)
     python3 tools/wording/fix.py --check    change nothing; exit 1 when a file still holds an old sentence
-    python3 tools/wording/fix.py --sources  also the sentences kept in the build tools (tools/**/*.py, *.json, *.mjs)
+    python3 tools/wording/fix.py --sources  also the sentences kept in the build tools (tools/**/*.py, *.json, *.mjs),
+                                            whole or as the text after a label ("Origin: " + text + ".")
     python3 tools/wording/fix.py --check --built   also list the texts that follow a sentence or a rule
 
 It swaps whole texts: each old sentence in tables/<lang>-*.json for its new one; a text built from such a sentence
@@ -49,16 +50,35 @@ def quoted(s):
     return forms
 
 
-def fix_source(text, tables):
+LABEL = re.compile(r'^([^:.]{2,30}): (.+?)\.?$', re.S)
+
+
+def body(old, new):
+    """A labelled line as some builders keep it, without its label and its full stop ("Origin: " + text + "."):
+    (old text, new text), or None when the two lines do not carry the same label or the text is too short to be told
+    from a name."""
+    a, b = LABEL.match(old), LABEL.match(new)
+    if a and b and a.group(1) == b.group(1) and len(a.group(2)) >= 12 and a.group(2) != b.group(2):
+        return a.group(2), b.group(2)
+    return None
+
+
+# tools whose short texts are the Play row's words, not a card's line without its label: only whole sentences there
+NO_BODY = ('tools/motions/',)
+
+
+def fix_source(text, tables, rel=''):
     n = 0
+    bare = not rel.startswith(NO_BODY)
     for lang in texts.LANGS:
         for old, new in tables[lang].items():
-            if old not in text and old.replace("'", "\\'") not in text and old.replace('"', '\\"') not in text:
-                continue
-            for form, q in quoted(old):
-                if form in text:
-                    text = text.replace(form, q + new.replace('\\', '\\\\').replace(q, '\\' + q) + q)
-                    n += 1
+            for a, b in filter(None, ((old, new), body(old, new) if bare else None)):
+                if a not in text and a.replace("'", "\\'") not in text and a.replace('"', '\\"') not in text:
+                    continue
+                for form, q in quoted(a):
+                    if form in text:
+                        text = text.replace(form, q + b.replace('\\', '\\\\').replace(q, '\\' + q) + q)
+                        n += 1
     return text, n
 
 
@@ -88,7 +108,7 @@ def main():
                 if rel.endswith('.json'):
                     new, n = fix_json(text, rewriter)
                 else:
-                    new, n = fix_source(text, tables)
+                    new, n = fix_source(text, tables, rel)
                 if n and new != text:
                     changed += n
                     print(f'{"old wording" if check else "fixed"}: {n:>5}  {rel}')

@@ -57,10 +57,10 @@ INFO = {
         'n': ('inferior gluteal nerve', 'thần kinh mông dưới', [GL, W]),
         'b': ('superior and inferior gluteal arteries', 'động mạch mông trên và động mạch mông dưới', [GL, W])},
     'gluteus_medius': {
-        'o': ('the outer (gluteal) surface of the ilium', 'mặt ngoài (mặt mông) xương cánh chậu', [GL, X]),
+        'o': ('the gluteal (external) surface of the ilium', 'mặt ngoài (mặt mông) xương cánh chậu', [GL, X]),
         'i': ('the lateral surface of the greater trochanter', 'mặt ngoài mấu chuyển lớn', [GL])},
     'gluteus_minimus': {
-        'o': ('the outer (gluteal) surface of the ilium', 'mặt ngoài (mặt mông) xương cánh chậu', [GL, X]),
+        'o': ('the gluteal (external) surface of the ilium', 'mặt ngoài (mặt mông) xương cánh chậu', [GL, X]),
         'i': ('the anterior surface of the greater trochanter', 'mặt trước mấu chuyển lớn', [GL])},
     'tensor_fasciae_latae': {
         'o': ('the anterior iliac crest and the anterior superior iliac spine', 'phần trước mào chậu và gai chậu trước trên', [GL, X]),
@@ -71,29 +71,29 @@ INFO = {
     'piriformis': {
         'o': ('the anterior (pelvic) surface of the sacrum', 'mặt trước (mặt chậu hông) xương cùng', [GL, X]),
         'i': ('the greater trochanter of the femur', 'mấu chuyển lớn xương đùi', [GL]),
-        'a': ('rotates the thigh laterally and steadies the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
+        'a': ('rotates the thigh laterally and stabilises the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
         'n': ('nerve to piriformis', 'thần kinh cơ hình lê', [GL, W]),
         'b': ('superior and inferior gluteal arteries', 'động mạch mông trên và động mạch mông dưới', [GL, W])},
     'superior_gemellus': {
         'o': ('the ischial spine', 'gai ngồi', [GL, X]),
         'i': ('the greater trochanter of the femur', 'mấu chuyển lớn xương đùi', [GL]),
-        'a': ('rotates the thigh laterally and steadies the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
+        'a': ('rotates the thigh laterally and stabilises the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
         'n': ('nerve to obturator internus', 'thần kinh cơ bịt trong', [GL, W]),
         'b': ('inferior gluteal artery', 'động mạch mông dưới', ['wp-gemelli', 'kh-superior-gemellus-muscle'])},
     'inferior_gemellus': {
         'o': ('the ischial tuberosity', 'ụ ngồi', [GL, X]),
         'i': ('the greater trochanter of the femur', 'mấu chuyển lớn xương đùi', [GL]),
-        'a': ('rotates the thigh laterally and steadies the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
+        'a': ('rotates the thigh laterally and stabilises the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
         'n': ('nerve to quadratus femoris', 'thần kinh cơ vuông đùi', [GL, W]),
         'b': ('differ', 'inferior gluteal artery (Wikipedia) or medial circumflex femoral artery (Kenhub)', ['wp-gemelli', 'kh-inferior-gemellus-muscle'])},
     'obturator_internus': {
-        'o': ('the inner surface of the obturator membrane and the margins of the obturator foramen', 'mặt trong màng bịt và bờ lỗ bịt', [GL, X]),
+        'o': ('the internal surface of the obturator membrane and the margins of the obturator foramen', 'mặt trong màng bịt và bờ lỗ bịt', [GL, X]),
         'i': ('the greater trochanter of the femur', 'mấu chuyển lớn xương đùi', [GL]),
-        'a': ('rotates the thigh laterally and steadies the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
+        'a': ('rotates the thigh laterally and stabilises the hip joint', 'xoay ngoài đùi và giữ vững khớp hông', [GL, X]),
         'n': ('nerve to obturator internus', 'thần kinh cơ bịt trong', [GL, W]),
         'b': ('differ', 'inferior gluteal artery (Radiopaedia) or obturator and internal pudendal arteries (Kenhub)', ['rp-obturator-internus', 'kh-obturator-internus-muscle'])},
     'obturator_externus': {
-        'o': ('the outer surface of the obturator membrane and the bone around the obturator foramen', 'mặt ngoài màng bịt và phần xương quanh lỗ bịt', [MT]),
+        'o': ('the external surface of the obturator membrane and the bone around the obturator foramen', 'mặt ngoài màng bịt và phần xương quanh lỗ bịt', [MT]),
         'i': ('the trochanteric fossa, behind the greater trochanter', 'hố mấu chuyển, phía sau mấu chuyển lớn', [MT]),
         'a': ('adducts the thigh and rotates it laterally', 'khép đùi và xoay ngoài đùi', [MT, W]),
         'n': ('obturator nerve', 'thần kinh bịt', [MT, W]),
@@ -189,7 +189,7 @@ INFO = {
     'short_head_of_biceps_femoris': {
         'o': ('the linea aspera of the femur', 'đường ráp xương đùi', [HA, X, W]),
         'i': ('the head of the fibula (common tendon with the long head)', 'chỏm xương mác (gân chung với đầu dài)', [HA, W]),
-        'a': ('flexes the knee and rotates the leg laterally when the knee is bent', 'gấp cẳng chân tại khớp gối và xoay ngoài cẳng chân khi gối gấp', [HA, X]),
+        'a': ('flexes the knee and rotates the leg laterally when the knee is flexed', 'gấp cẳng chân tại khớp gối và xoay ngoài cẳng chân khi gối gấp', [HA, X]),
         'n': ('common fibular part of the sciatic nerve', 'phần mác chung của thần kinh ngồi', [HA, W]),
         'b': ('perforating arteries', 'các động mạch xuyên', [HA, W])},
     'semitendinosus': {
@@ -232,7 +232,7 @@ INFO = {
     # lateral leg
     'fibularis_longus': {
         'o': ('the head and upper lateral surface of the fibula', 'chỏm và phần trên mặt ngoài xương mác', [LL, X]),
-        'i': ('the medial cuneiform and the base of the first metatarsal, crossing under the foot', 'xương chêm trong và nền xương đốt bàn chân I, sau khi băng qua gan chân', [LL]),
+        'i': ('the medial cuneiform and the base of the first metatarsal, after crossing the sole of the foot', 'xương chêm trong và nền xương đốt bàn chân I, sau khi bắt chéo qua gan chân', [LL]),
         'a': ('everts and plantarflexes the foot and supports its arches', 'nghiêng bàn chân ra ngoài, gấp gan chân và đỡ các vòm gan chân', [LL, X]),
         'n': ('superficial fibular nerve', 'thần kinh mác nông', [LL, W]),
         'b': ('fibular artery', 'động mạch mác', [W, 'ttuhsc-leg-foot', 'kh-peroneal-muscles'])},
@@ -362,7 +362,7 @@ INFO = {
         'n': ('lateral plantar nerve', 'thần kinh gan chân ngoài', [FT, W]),
         'b': ('plantar metatarsal arteries', 'các động mạch gan đốt bàn chân', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'dorsal_interossei': {
-        'o': ('the facing sides of neighbouring metatarsals (each from two)', 'mặt đối diện của hai xương đốt bàn chân kề nhau (mỗi cơ từ hai xương)', [FT, X, W]),
+        'o': ('the facing sides of adjacent metatarsals (each from two)', 'mặt đối diện của hai xương đốt bàn chân kề nhau (mỗi cơ từ hai xương)', [FT, X, W]),
         'i': ('the proximal phalanges of toes 2–4', 'đốt gần các ngón chân II–IV', [FT, W]),
         'a': ('abduct toes 2–4 and flex them at the metatarsophalangeal joints', 'dạng các ngón chân II–IV và gấp ở khớp bàn ngón', [FT, X]),
         'n': ('lateral plantar nerve', 'thần kinh gan chân ngoài', [FT, W]),
@@ -371,11 +371,11 @@ INFO = {
     'iliotibial_tract': {
         'o': ('the iliac crest, with fibres from tensor fasciae latae and gluteus maximus', 'mào chậu, nhận thớ của cơ căng mạc đùi và cơ mông lớn', ['tma-fascia-lata', X]),
         'i': ('the lateral condyle of the tibia', 'lồi cầu ngoài xương chày', ['tma-fascia-lata', GL]),
-        'a': ('steadies the hip and the lateral side of the knee', 'giữ vững khớp hông và mặt ngoài khớp gối', ['tma-fascia-lata', X])},
+        'a': ('stabilises the hip and the lateral side of the knee', 'giữ vững khớp hông và mặt ngoài khớp gối', ['tma-fascia-lata', X])},
     'calcaneal_tendon': {
-        'o': ('the joined tendons of gastrocnemius and soleus', 'gân chung của cơ bụng chân và cơ dép', [PL, X]),
+        'o': ('the united tendons of gastrocnemius and soleus', 'gân chung của cơ bụng chân và cơ dép', [PL, X]),
         'i': ('the calcaneal tuberosity', 'ụ gót', [PL, W]),
-        'a': ('carries the pull of the calf muscles to the heel, plantarflexing the foot', 'truyền lực kéo của các cơ cẳng chân sau tới gót, làm gấp gan chân', [PL, X])},
+        'a': ('transmits the pull of the calf muscles to the heel, producing plantarflexion of the foot', 'truyền lực kéo của các cơ cẳng chân sau tới gót, làm gấp gan chân', [PL, X])},
 }
 
 # shared group statements where a single muscle's line above is shorter (gluteus medius/minimus: action, nerve, vessels)
@@ -486,7 +486,7 @@ INFO['psoas_minor'] = {
     'n': ('anterior ramus of the first lumbar nerve (L1)', 'nhánh trước thần kinh thắt lưng I (L1)', ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'tma-posterior-abdominal-wall']),
     'b': ('mainly the lumbar arteries', 'chủ yếu các động mạch thắt lưng', ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'rp-psoas-minor'])}
 INFO['articularis_genus'] = {
-    'o': ('the front of the lower part of the femoral shaft, beneath vastus intermedius', 'mặt trước phần dưới thân xương đùi, nằm dưới cơ rộng giữa',
+    'o': ('the anterior surface of the lower part of the femoral shaft, deep to vastus intermedius', 'mặt trước phần dưới thân xương đùi, nằm dưới cơ rộng giữa',
           ['elsevier-articularis-genus', 'wp-articularis-genus', 'rp-articularis-genu', 'pmc-6133144']),
     'i': ('the capsule of the knee joint at the suprapatellar bursa, above the patella', 'bao khớp gối, tại túi hoạt dịch trên xương bánh chè',
           ['pmc-6133144', 'elsevier-articularis-genus', 'rp-articularis-genu']),

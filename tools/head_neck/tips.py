@@ -21,7 +21,7 @@ EYE = ['levator_palpebrae_superioris', 'superior_rectus', 'inferior_rectus', 'me
 EOM = [{'kind': 'rule', 'rating': 'clean', 'langs': ['en'],
         'origin': {'type': 'circulating-en', 'label': 'Mẹo nhớ quốc tế', 'sources': [{'ref': 'radiopaedia-eom-mnemonic'}, {'ref': 'knowmedge-eom-mnemonic'}], 'wording_copied': True},
         'text': {'vi': '“LR6 SO4, R3” (giữ nguyên tiếng Anh): thần kinh của các cơ ngoài nhãn cầu. Cơ thẳng ngoài (Lateral Rectus): dây VI; cơ chéo trên (Superior Oblique): dây IV; các cơ còn lại (Rest): dây III.',
-                 'en': 'LR6 SO4, R3: the nerves of the eye muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III.'},
+                 'en': 'LR6 SO4, R3: the nerves of the extra-ocular muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III.'},
         'why': {'vi': 'Cơ nâng mi trên cũng do dây III chi phối.', 'en': 'Levator palpebrae superioris is also supplied by CN III.'}}]
 # a Vietnamese word in a name -> the structure it means, and the English stem that names the same structure
 WORD = {'ức': ('xương ức', 'sterno', 'sternum'), 'đòn': ('xương đòn', 'cleido', 'clavicle'), 'chũm': ('mỏm chũm', 'mastoid', 'mastoid process'),

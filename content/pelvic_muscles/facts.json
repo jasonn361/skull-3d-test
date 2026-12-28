@@ -16,7 +16,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: mặt sau thân xương mu, cung gân cơ nâng hậu môn (trên mạc cơ bịt trong) và gai ngồi.",
-    "en": "Origin: back of the body of the pubis, the tendinous arch of levator ani (on the obturator fascia) and the ischial spine."
+    "en": "Origin: the posterior surface of the body of the pubis, the tendinous arch of levator ani (on the obturator fascia) and the ischial spine."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -44,7 +44,7 @@
    ],
    "text": {
     "vi": "Bám tận: xương cụt, trung tâm gân đáy chậu (còn gọi là thể đáy chậu), dây chằng hậu môn cụt và cơ bên đối diện ở đường giữa.",
-    "en": "Insertion: coccyx, perineal body, anococcygeal ligament and the opposite muscle in the midline."
+    "en": "Insertion: the coccyx, the perineal body, the anococcygeal ligament and the muscle of the opposite side in the midline."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -150,7 +150,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: gai ngồi.",
-    "en": "Origin: ischial spine."
+    "en": "Origin: the ischial spine."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -179,7 +179,7 @@
    ],
    "text": {
     "vi": "Bám tận: đầu dưới xương cùng và bờ xương cụt.",
-    "en": "Insertion: lower end of the sacrum and the edge of the coccyx."
+    "en": "Insertion: the lower end of the sacrum and the border of the coccyx."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -473,7 +473,7 @@
    "bones": [],
    "text": {
     "vi": "Bám tận: vật xốp (mặt trên) và màng đáy chậu.",
-    "en": "Insertion: the corpus spongiosum (upper side) and the perineal membrane."
+    "en": "Insertion: the corpus spongiosum (upper surface) and the perineal membrane."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -498,8 +498,8 @@
    },
    "bones": [],
    "text": {
-    "vi": "Ép hành dương vật, tống những giọt nước tiểu và tinh dịch cuối cùng.",
-    "en": "Compresses the bulb, expelling the last urine and semen."
+    "vi": "Ép hành dương vật để tống những giọt nước tiểu và tinh dịch cuối cùng ra ngoài.",
+    "en": "Compresses the bulb of the penis, expelling the last drops of urine and semen."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -984,8 +984,8 @@
     "hip_bone.ischiopubic_ramus"
    ],
    "text": {
-    "vi": "Nguyên ủy: chỗ nối ngành dưới xương mu và ngành xương ngồi.",
-    "en": "Origin: where the inferior pubic ramus meets the ischial ramus."
+    "vi": "Nguyên ủy: chỗ nối giữa ngành dưới xương mu và ngành xương ngồi.",
+    "en": "Origin: the junction of the inferior pubic ramus and the ischial ramus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1013,8 +1013,8 @@
    },
    "bones": [],
    "text": {
-    "vi": "Bám tận: các thớ vòng quanh niệu đạo màng, gặp bên đối diện ở đường giữa.",
-    "en": "Insertion: its fibres encircle the membranous urethra and meet the other side in the midline."
+    "vi": "Bám tận: các thớ cơ vòng quanh niệu đạo màng và hợp với các thớ bên đối diện ở đường giữa.",
+    "en": "Insertion: its fibres encircle the membranous urethra and unite with those of the opposite side in the midline."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1116,7 +1116,7 @@
    },
    "text": {
     "vi": "Cơ mu cụt đi từ mặt sau thân xương mu và phần trước cung gân ra sau đến xương cụt.",
-    "en": "Pubococcygeus runs from the back of the body of the pubis and the front of the tendinous arch back to the coccyx."
+    "en": "Pubococcygeus passes backwards from the posterior surface of the body of the pubis and the anterior part of the tendinous arch to the coccyx."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1142,8 +1142,8 @@
     "en": "levator ani"
    },
    "text": {
-    "vi": "Cơ mu trực tràng đi từ mặt sau thân xương mu ra sau ống hậu môn, nối với cơ bên đối diện thành một quai cơ.",
-    "en": "Puborectalis runs from the back of the body of the pubis to behind the anal canal, where it joins the muscle of the other side in a sling."
+    "vi": "Cơ mu trực tràng đi từ mặt sau thân xương mu ra sau ống hậu môn, hợp với cơ bên đối diện tạo nên một quai cơ.",
+    "en": "Puborectalis passes from the posterior surface of the body of the pubis to behind the anal canal, where it unites with the muscle of the opposite side to form a sling."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1172,8 +1172,8 @@
     "en": "levator ani"
    },
    "text": {
-    "vi": "Quai cơ này giữ cho chỗ nối trực tràng với ống hậu môn gập lại, giúp nhịn đại tiện; khi đại tiện cơ giãn ra.",
-    "en": "The sling keeps the bend between the rectum and the anal canal, which helps to hold back the stool; it relaxes during defecation."
+    "vi": "Quai cơ này giữ cho chỗ nối giữa trực tràng và ống hậu môn gập góc, nhờ đó giúp nhịn đại tiện; khi đại tiện, cơ này giãn ra.",
+    "en": "The sling maintains the angle between the rectum and the anal canal, which contributes to faecal continence; the muscle relaxes during defecation."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1200,7 +1200,7 @@
    },
    "text": {
     "vi": "Cơ chậu cụt đi từ gai ngồi và phần sau cung gân đến xương cụt và dây chằng hậu môn cụt; cơ này thường mỏng.",
-    "en": "Iliococcygeus runs from the ischial spine and the back of the tendinous arch to the coccyx and the anococcygeal ligament; it is usually thin."
+    "en": "Iliococcygeus passes from the ischial spine and the posterior part of the tendinous arch to the coccyx and the anococcygeal ligament; it is usually thin."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1227,7 +1227,7 @@
    },
    "text": {
     "vi": "Cung gân là chỗ dày lên của mạc cơ bịt trong, đi từ mặt sau xương mu đến gai ngồi; một phần cơ nâng hậu môn bám vào đây.",
-    "en": "The tendinous arch is a thickened line of the fascia on obturator internus, from the back of the pubis to the ischial spine; part of levator ani arises from it."
+    "en": "The tendinous arch is a thickened band of the fascia covering obturator internus, extending from the posterior surface of the pubis to the ischial spine; part of levator ani arises from it."
    },
    "depth": "core",
    "status": "cross_checked",

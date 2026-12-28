@@ -47,7 +47,7 @@ RIBS = ['rib_%d_r' % n for n in (1, 2, 3, 4)]
 FACTS = {
     # rectus abdominis, p. 63: from the xiphoid process and the cartilages down to the pubis
     ('thorax_muscles', 'f.rectus_abdominis.origin'): dict(
-        vi='Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.', en='Origin: front of the xiphoid process and costal cartilages 5 to 7.',
+        vi='Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.', en='Origin: the anterior surface of the xiphoid process and costal cartilages 5 to 7.',
         bones=['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'],
         sources=[VTT, 'duke-abdominal-wall', 'wp-rectus-abdominis']),
     ('thorax_muscles', 'f.rectus_abdominis.insertion'): dict(
@@ -60,7 +60,7 @@ FACTS = {
     ('pelvis', 'f.hip_bone.pubic_crest.rectus_abdominis'): dict(relation='insertion', sources=[VTT, 'wp-pubis', 'grays-hip-bone']),
     # levator labii superioris, p. 32
     ('head_muscles', 'f.muscle.levator_labii_superioris.origin'): dict(
-        vi='Nguyên ủy: bờ ngoài ổ mắt và mặt ngoài xương gò má.', en='Origin: the outer rim of the orbit and the outer surface of the zygomatic bone.',
+        vi='Nguyên ủy: bờ ngoài ổ mắt và mặt ngoài xương gò má.', en='Origin: the lateral margin of the orbit and the lateral surface of the zygomatic bone.',
         bones=['zygomatic_bone'], sources=[VTT, YHN_HEAD]),
     # platysma, p. 36
     ('neck_muscles', 'f.muscle.platysma.insertion'): dict(
@@ -114,11 +114,11 @@ FACTS = {
         bones=[], sources=[VTT, 'tma-pectoral-muscles', 'wp-pectoralis-major']),
     # serratus posterior superior, p. 69
     ('back_muscles', 'f.serratus_posterior_superior.origin'): dict(
-        vi='Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.', en='Origin: ligamentum nuchae and the spinous processes of C6 to T2.',
+        vi='Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.', en='Origin: the nuchal ligament and the spinous processes of C6 to T2.',
         bones=['vertebra_c6.spinous_process', 'vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process'],
         sources=[VTT, YHN_TRUNK]),
     ('back_muscles', 'f.serratus_posterior_superior.insertion'): dict(
-        vi='Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.', en='Insertion: the upper borders and outer surfaces of ribs 1 to 4.',
+        vi='Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.', en='Insertion: the superior borders and external surfaces of ribs 1 to 4.',
         bones=RIBS, sources=[VTT, YHN_TRUNK]),
     ('back_muscles', 'f.serratus_posterior_superior.action'): dict(
         vi='Nâng các xương sườn trên.', en='Elevates the upper ribs.', sources=[VTT, 'tma-back-intermediate', 'wp-serratus-posterior-superior']),
