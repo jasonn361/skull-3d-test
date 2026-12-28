@@ -111,12 +111,14 @@ export const jointButtons = async ( opt = {} ) => {
       if ( ! on ) for ( const i of S ) { const p = spot( i ); for ( const [ b, [ r, k ] ] of round( p, 0.012 ) ) if ( holds( id, b, p ) && ! ( own.get( b )?.r <= r ) ) own.set( b, { ...p, r, k } ); }
     }
     for ( const p of held ) for ( const [ b, k ] of p.on ) if ( ! own.has( b ) ) own.set( b, { ...p, k } );
-    // (a point goes with the bones within 3 cm, or with those at the muscle's own ends that are not far from it for its length)
+    // (a point goes with the bones within 3 cm and those hardly farther from it than the nearest: the thick of the calf behind the knee
+    // is 28 mm from the femur and 31 from the tibia. Or with those at the muscle's own ends that are not far from it for its length)
     const c = q.def.bbox, reach = Math.max( 0.06, 0.55 * Math.hypot( ...c.max.map( ( x, k ) => x - c.min[ k ] ) ) ), dist = ( p, o ) => Math.hypot( p.x - o.x, p.y - o.y, p.z - o.z );
     const ends = held.concat( [ ...own ].map( ( [ b, o ] ) => ( { ...o, on: [ [ b, o.k ] ] } ) ) );
     for ( let i = 0, s = Math.max( 1, Math.floor( n / 150 ) ); i < n; i += s ) {
-      const p = spot( i ), near = new Map( [ ...round( p, 0.03 ) ].filter( ( [ b ] ) => ! says.beside[ id ]?.includes( name( b ) ) ).map( ( [ b, [ , k ] ] ) => [ b, k ] ) );
-      if ( ! near.size ) continue;
+      const p = spot( i ), around = [ ...round( p, 0.045 ) ].filter( ( [ b ] ) => ! says.beside[ id ]?.includes( name( b ) ) ), least = Math.min( ...around.map( ( [ , [ r ] ] ) => r ) );
+      if ( ! ( least < 0.03 ) ) continue;
+      const near = new Map( around.filter( ( [ , [ r ] ] ) => r < Math.max( 0.03, 1.5 * least ) ).map( ( [ b, [ , k ] ] ) => [ b, k ] ) );
       const chest = new Set();   // (the bones that the ribs' cartilages beside it hang between: their rib, the ribs above it down from the fifth, the sternum)
       for ( const [ b ] of near ) {
         const c = /^cartilage\.costal_(\d+)(_[rl])$/.exec( name( b ) );
