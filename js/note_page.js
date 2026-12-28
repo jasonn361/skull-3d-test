@@ -960,11 +960,10 @@ function withFigure( app, partId, fig, fn ) {
       if ( ! p.mesh ) continue;
       was.vis.push( [ p, p.mesh.visible, p.hullMesh ? p.hullMesh.visible : null ] );
     }
-    // the others hidden; the part's own selection outline off (the ink outline draws its edge)
+    for ( const m of v.marks ) was.vis.push( [ null, m, m.visible ] );
+    // the others hidden, and the selected part's blue outline and x-ray overlay (the ink outline draws the part's edge)
     showAlone( v, new Set( [ partId ] ) );
-    // the selected part's blue outline and x-ray overlay: not in a figure
-    for ( const m of v.marks ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
-    v._viewName = null; v.ghostOn = false; shared.uIso.value = 1;
+    v._viewName = null; v.ghostOn = false;
     cam.position.fromArray( fig.cam.p ); cam.quaternion.fromArray( fig.cam.q );
     cam.fov = fig.cam.fov; cam.near = fig.cam.near; cam.far = fig.cam.far;
     cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );

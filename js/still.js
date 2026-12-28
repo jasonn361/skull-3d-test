@@ -78,8 +78,11 @@ function paintBackdrop( ctx, w, h ) {
 // seen: a picture of the view as it stands (so without a size of its own): from far off it has as few lines as the view has.
 // Everything else is a figure, which keeps its lines however small it is drawn (js/far.js)
 // A figure shows its parts in their own colours and nothing else, also one that the view itself hides or draws pale ("Only this").
-// keep: a Set of part ids. (Painting a landmark's bone, regions.setDisplay, may set every part's visibility again: call it after that)
-export function showAlone( v, keep ) {
+// keep: a Set of part ids; iso: the fine shadow of a part on its own; without the picked part's outline and see-through layer (v.marks). (Painting
+// a landmark's bone, regions.setDisplay, may set every part's visibility and those marks again: call it after that)
+export function showAlone( v, keep, iso = 1 ) {
+  for ( const m of v.marks ) m.visible = false;
+  shared.uIso.value = iso;
   for ( const [ id, p ] of v.parts ) {
     if ( ! p.mesh ) continue;
     const was = p.mesh.visible, on = p.mesh.visible = keep.has( id ) && ! p.missing;
