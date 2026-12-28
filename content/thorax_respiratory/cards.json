@@ -1443,7 +1443,7 @@
      },
      {
       "vi": "Qua cơ hoành, mặt này của phổi phải nằm trên gan, còn mặt này của phổi trái nằm trên đáy vị của dạ dày.",
-      "en": "This surface of the right lung lies above the liver, and that of the left lung above the fundus of the stomach, separated from them by the diaphragm.",
+      "en": "The diaphragm separates this surface of the right lung from the liver, and that of the left lung from the liver, the stomach and the spleen.",
       "facts_in_text": [
        "f.organ.lung.diaphragmatic_surface.more"
       ]
@@ -1508,7 +1508,7 @@
     "core": [
      {
       "vi": "Đỉnh phổi nhô lên nền cổ qua lỗ trên của lồng ngực, cao hơn xương đòn khoảng 3 cm.",
-      "en": "The apex of the lung extends into the root of the neck through the superior thoracic aperture, about 3 cm above the clavicle.",
+      "en": "The apex of the lung extends into the root of the neck through the superior thoracic aperture, 2 to 3 cm above the medial third of the clavicle.",
       "facts_in_text": [
        "f.organ.lung.apex.identity"
       ]

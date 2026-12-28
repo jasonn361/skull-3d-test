@@ -143,6 +143,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
     }
    ]
   },
@@ -184,6 +187,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
     }
    ]
   },
@@ -225,6 +231,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
     }
    ]
   },
@@ -266,6 +275,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
     }
    ]
   },
@@ -304,6 +316,12 @@
     },
     {
      "ref": "wp-esophagus"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
+    },
+    {
+     "ref": "dartmouth-bha-ch21"
     }
    ]
   },
@@ -323,6 +341,9 @@
     },
     {
      "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "gray-pericardium"
     }
    ]
   },
@@ -424,6 +445,12 @@
     },
     {
      "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "wp-heart"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
     }
    ]
   },
@@ -443,6 +470,12 @@
     },
     {
      "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "gray-heart"
+    },
+    {
+     "ref": "tma-heart-surfaces"
     }
    ]
   },
@@ -452,7 +485,7 @@
    "kind": "relation",
    "text": {
     "vi": "Rãnh vành chia mặt này thành phần tâm nhĩ hẹp và phần tâm thất rộng hơn.",
-    "en": "The coronary sulcus divides this surface into a narrow atrial part and a wider ventricular part."
+    "en": "It is formed mainly by the two ventricles, which the coronary sulcus separates from the atria."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -462,6 +495,12 @@
     },
     {
      "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "gray-heart"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
     }
    ]
   },
@@ -471,7 +510,7 @@
    "kind": "identity",
    "text": {
     "vi": "Mặt phổi của tim hướng sang trái, áp vào phổi trái; mặt này do tâm thất trái và tiểu nhĩ trái tạo nên.",
-    "en": "The left pulmonary surface of the heart faces to the left and lies against the left lung; it is formed by the left ventricle and the left auricle."
+    "en": "The left pulmonary surface of the heart faces to the left and lies against the left lung; it is formed mainly by the left ventricle."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -481,6 +520,12 @@
     },
     {
      "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
     }
    ]
   },
@@ -490,7 +535,7 @@
    "kind": "identity",
    "text": {
     "vi": "Đáy tim hướng ra sau và sang phải, do mặt sau của hai tâm nhĩ tạo nên.",
-    "en": "The base of the heart faces backwards and to the right and is formed by the posterior surfaces of the two atria."
+    "en": "The base of the heart faces backwards and to the right; it is formed mainly by the left atrium and, to a lesser extent, by the right atrium."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -500,6 +545,12 @@
     },
     {
      "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "gray-heart"
+    },
+    {
+     "ref": "gpnotebook-posterior-surface-heart"
     }
    ]
   },
@@ -509,7 +560,7 @@
    "kind": "identity",
    "text": {
     "vi": "Đỉnh tim hướng ra trước và sang trái, nằm ngay sau thành ngực, ngang mức khoang gian sườn V bên trái.",
-    "en": "The apex of the heart is directed forwards and to the left and lies just behind the thoracic wall, at the level of the left fifth intercostal space."
+    "en": "The apex of the heart is formed by the left ventricle; it is directed downwards, forwards and to the left and lies behind the left fifth intercostal space."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -519,6 +570,12 @@
     },
     {
      "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "gray-heart"
+    },
+    {
+     "ref": "tma-heart-chambers"
     }
    ]
   },
@@ -538,6 +595,9 @@
     },
     {
      "ref": "wp-anterior-interventricular-sulcus"
+    },
+    {
+     "ref": "gray-heart"
     }
    ]
   },
@@ -579,6 +639,9 @@
     },
     {
      "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "wp-coronary-sulcus"
     }
    ]
   },
@@ -601,6 +664,9 @@
     },
     {
      "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "wp-anterior-interventricular-sulcus"
     }
    ]
   },
@@ -620,6 +686,9 @@
     },
     {
      "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "wp-anterior-interventricular-sulcus"
     }
    ]
   },
@@ -639,6 +708,12 @@
     },
     {
      "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "wp-posterior-interventricular-sulcus"
     }
    ]
   },
@@ -658,6 +733,9 @@
     },
     {
      "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "wp-posterior-interventricular-sulcus"
     }
    ]
   },
@@ -667,7 +745,7 @@
    "kind": "identity",
    "text": {
     "vi": "Rãnh gian nhĩ chạy dọc ở đáy tim, ngăn cách tâm nhĩ phải với tâm nhĩ trái.",
-    "en": "The interatrial groove runs vertically on the base of the heart and separates the right atrium from the left atrium."
+    "en": "The interatrial groove separates the right atrium from the left atrium; it is only faintly marked on the posterior surface of the heart and is hidden anteriorly by the ascending aorta and the pulmonary trunk."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -677,6 +755,12 @@
     },
     {
      "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "gray-heart"
+    },
+    {
+     "ref": "els-right-atrium"
     }
    ]
   },
@@ -696,6 +780,9 @@
     },
     {
      "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "gray-heart"
     }
    ]
   },
@@ -715,6 +802,9 @@
     },
     {
      "ref": "wp-crista-terminalis"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
     }
    ]
   },
@@ -737,6 +827,9 @@
     },
     {
      "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-heart"
     }
    ]
   },
@@ -759,6 +852,9 @@
     },
     {
      "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-heart"
     }
    ]
   },
@@ -778,6 +874,9 @@
     },
     {
      "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "gray-heart"
     }
    ]
   },
@@ -800,6 +899,9 @@
     },
     {
      "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "gray-heart"
     }
    ]
   },
@@ -819,6 +921,12 @@
     },
     {
      "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
+    },
+    {
+     "ref": "wp-infundibulum-heart"
     }
    ]
   },
@@ -841,6 +949,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
     }
    ]
   },
@@ -882,6 +993,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
     }
    ]
   },
@@ -964,6 +1078,9 @@
     },
     {
      "ref": "kh-heart-valves"
+    },
+    {
+     "ref": "gray-heart"
     }
    ]
   },
@@ -1005,6 +1122,9 @@
     },
     {
      "ref": "umn-cardiac-valve-nomenclature"
+    },
+    {
+     "ref": "gray-heart"
     }
    ]
   },
@@ -1068,6 +1188,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
     }
    ]
   },
@@ -1087,6 +1210,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
     }
    ]
   },
@@ -1106,6 +1232,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
     }
    ]
   },
@@ -1125,6 +1254,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
     }
    ]
   },
@@ -1144,6 +1276,9 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
     }
    ]
   },
@@ -1182,6 +1317,12 @@
     },
     {
      "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "gray-heart"
+    },
+    {
+     "ref": "dartmouth-bha-ch23"
     }
    ]
   },
@@ -1204,6 +1345,9 @@
     },
     {
      "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "gray-pericardium"
     }
    ]
   },
@@ -1245,6 +1389,9 @@
     },
     {
      "ref": "wp-pericardial-sinus"
+    },
+    {
+     "ref": "tma-heart-surfaces"
     }
    ]
   }
