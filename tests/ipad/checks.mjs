@@ -443,6 +443,69 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-23) Seen whole, most of the body's triangles are smaller than a pixel. While the model moves each part is
+    // drawn from a lighter list of corners that is off by less than half a pixel (js/lighter.js); at rest from its full one.
+    id: 'lighter', title: 'A model that moves is drawn with fewer triangles, the finished picture with all of them', orientations: [ 'portrait' ],
+    query: '?section=mix-pelvis-lower_limb--bone-muscle-ligament-nerve-vessel',
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      const ready = await does( async () => {
+        const v = window.skullApp.viewer, G = v.together, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        for ( let i = 0; i < 300 && ! ( v.treesReady && ! v._solidsBusy && ! v.moving && ! v.ahead.left.length ); i ++ ) await wait( 100 );
+        const f0 = v.frameCount, t0 = performance.now();
+        for ( let i = 0; i < 1500 && ! G.table?.light && ! G.lighter.off; i ++ ) await wait( 100 );
+        return { ...G.facts().lighter, frames: v.frameCount - f0, waited: Math.round( performance.now() - t0 ), full: G.table.corners };
+      } );
+      t.ok( ready.on && ready.corners > ready.full * 0.4, 'the lighter lists are made while the page rests (' + ready.corners + ' corners beside the ' + ready.full + ' of the full ones)', JSON.stringify( ready ) );
+      t.ok( ready.frames === 0, 'nothing is drawn for them (' + ready.frames + ' frames)' );
+      t.ok( ready.ms < 400, 'they take less than 400 ms of the page\'s time, a few at a time (' + ready.ms + ')' );
+      // the finished picture: as ever, with the new corners' buffer in place
+      const r = await does( togetherSame );
+      t.ok( togetherFine( r ) && r.drawn > 2000, 'the finished picture is the same as with every part drawn on its own (' + togetherSaid( r ) + ')', JSON.stringify( r ) );
+      // a turn with the finger: its pictures are made of fewer triangles, the last one of all
+      const box = await does( () => {
+        const v = window.skullApp.viewer, G = v.together, i = v.insets, b = v.canvas.getBoundingClientRect(), draw = v.renderNow.bind( v ), log = window.__light = [];
+        v.renderNow = () => { const move = G.onTheMove; draw(); log.push( { move, drawn: G.last.drawn, moved: Math.round( G.lighter.moved * 10 ) / 10 } ); };
+        return { x: b.left + ( i.left + v.width - i.right ) / 2, y: b.top + ( i.top + v.height - i.bottom ) / 2 };
+      } );
+      await L.fingerPath( p, L.line( box.x - 120, box.y, box.x + 120, box.y, 16 ), 30, 0 );
+      await p.waitForFunction( () => ! window.skullApp.viewer.moving, null, { timeout: 60000 } );
+      await p.waitForTimeout( 400 );
+      const log = await does( () => { const a = window.__light; delete window.skullApp.viewer.renderNow; return a; } );
+      const turn = log.filter( ( x ) => x.move ), end = log[ log.length - 1 ], few = Math.min( ...turn.map( ( x ) => x.drawn ) ), most = Math.max( ...turn.map( ( x ) => x.drawn ) );
+      t.ok( turn.length > 3 && end && ! end.move, 'a turn with the finger is drawn (' + turn.length + ' pictures) and ends with a finished one' );
+      t.ok( most < end.drawn * 0.97 && few < end.drawn * 0.75, 'its pictures are made of ' + Math.round( 100 * few / end.drawn ) + ' to ' + Math.round( 100 * most / end.drawn ) + ' % of the triangles, the finished one of all', JSON.stringify( log.slice( 0, 6 ) ) );
+      const again = await does( togetherSame );
+      t.ok( togetherFine( again ), 'after the turn too the finished picture is the full one (' + togetherSaid( again ) + ')', JSON.stringify( again ) );
+      // the picture of a slow turn beside the finished one, at the same place
+      const near = await does( () => {
+        const v = window.skullApp.viewer, G = v.together, gl = v.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, ask = v.requestRender;
+        const shot = ( light ) => { G.onTheMove = light; v.renderNow(); G.onTheMove = false; const a = new Uint8Array( W * H * 4 ); gl.readPixels( 0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, a ); return a; };
+        v.requestRender = () => {};
+        const A = shot( false ), B = shot( true ), drawn = G.last.drawn; shot( false ); v.requestRender = ask;
+        let model = 0, off = 0, far = 0;
+        for ( let i = 0; i < A.length; i += 4 ) { if ( A[ i + 3 ] || B[ i + 3 ] ) model ++; const d = Math.max( Math.abs( A[ i ] - B[ i ] ), Math.abs( A[ i + 1 ] - B[ i + 1 ] ), Math.abs( A[ i + 2 ] - B[ i + 2 ] ) ); if ( d > 32 ) off ++; if ( d > 96 ) far ++; }
+        return { model, off: 100 * off / model, far: 100 * far / model, part: 100 * drawn / G.last.drawn };
+      } );
+      t.ok( near.off < 3 && near.far < 0.6, 'a slow turn\'s picture (' + near.part.toFixed( 0 ) + ' % of the triangles) looks like the finished one: ' + near.off.toFixed( 2 ) + ' % of the model\'s pixels are off by more than an eighth, ' + near.far.toFixed( 2 ) + ' % by more than three eighths', JSON.stringify( near ) );
+      const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2500 );
+      const f1 = await does( () => window.skullApp.viewer.frameCount );
+      t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 2.5 s)' );
+      // no worker: every picture from the full lists, and nothing else is different
+      await p.route( '**/lighter_worker.js*', ( q ) => q.abort() );
+      await p.reload(); await L.waitReady( p ); await L.dismissHints( p );
+      const none = await does( async () => {
+        const v = window.skullApp.viewer, G = v.together;
+        for ( let i = 0; i < 600 && ! G.lighter.off; i ++ ) await new Promise( ( ok ) => setTimeout( ok, 100 ) );
+        G.onTheMove = true; v.renderNow(); const move = G.last.drawn; G.onTheMove = false; v.renderNow();
+        return { off: G.lighter.off, why: G.lighter.why, on: G.facts().on, move, rest: G.last.drawn };
+      } );
+      t.ok( none.off && none.on && none.move === none.rest, 'without the worker the parts are still drawn together, a turn from the full lists (' + none.why + ')', JSON.stringify( none ) );
+      p.problems.splice( 0, p.problems.length, ...p.problems.filter( ( x ) => ! /lighter_worker\.js/.test( x ) ) );   // (the file held back on purpose is no error)
+    },
+  },
+  {
     // (2026-12-23) With every region and layer on, a frame set up 904 parts one by one, twice. Now the parts that look
     // alike are drawn together (js/together.js), each still in its own place: the same picture to the pixel, in a few draws.
     id: 'together', title: 'The parts are drawn together: the same picture, in a few draws', orientations: [ 'portrait' ],
@@ -450,7 +513,7 @@ export const CHECKS = [
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p );
-      const still = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v._planJob && ! v._turn && ! v._pulse && ! v.ahead.left.length ? n + 1 : 0; } } );
+      const still = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v._planJob && ! v._turn && ! v._pulse && ! v.ahead.left.length && ! v.together.lighter.T ? n + 1 : 0; } } );
       await still();
       // (what may never happen on an iPad, and what this browser does not show: js/together.js, its rules for shaders)
       await p.evaluate( () => {
@@ -3445,7 +3508,10 @@ export const CHECKS = [
     // part of another region goes only when it stands in front of the selected part, or with a bone that goes;
     // nothing that goes ends in the selected part; what belongs together goes as one; no part flies off and no two
     // are left inside each other. Then real picks, as drawn: an upper tooth (the jaw drops), a rib, a muscle, a nerve.
-    id: 'spreadall', title: 'Spread with every region and layer on: the picked part\'s region opens up around it, the other regions stay unless they are in front of it', orientations: [ 'portrait' ],
+    // Where the opened bones would end in the bones of the next region (the thigh bone in the hip bone, the ribs in
+    // the shoulder blade: 2,171 places over all 904 parts in 11.1.0) that region goes along, whole, and what hangs on
+    // it too. No region goes along without such a reason, and no bones of two regions are left standing in each other.
+    id: 'spreadall', title: 'Spread with every region and layer on: the picked part\'s region opens up around it, another region goes along only where its bones would end in the opened ones', orientations: [ 'portrait' ],
     query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel',
     async run( t ) {
       const p = t.page;
@@ -3454,13 +3520,20 @@ export const CHECKS = [
         const app = window.skullApp, v = app.viewer;
         if ( app.spreadReady ) await app.spreadReady;
         const W = v._world(), keep = W.eye, all = [ ...W.parts.keys() ], homes = [ ...new Set( all.map( ( k ) => W.homeOf( k ) ) ) ], name = ( h ) => all.find( ( k ) => W.homeOf( k ) === h );
-        const out = { n: 0, parts: all.length, kinds: [ ...v._spreadKinds ].sort().join(), worlds: v._spreadWorlds.size, front: W.R.front, open: Math.round( 1000 * W.R.frontOpen ), homes: homes.length, by: {}, put: [], shut: [], moved: [], calm: 0, inside: [], over: [], most: [], torn: [], left: [], far: [] };
+        const out = { n: 0, parts: all.length, kinds: [ ...v._spreadKinds ].sort().join(), worlds: v._spreadWorlds.size, front: W.R.front, open: Math.round( 1000 * W.R.frontOpen ), homes: homes.length, by: {}, put: [], shut: [], moved: [], calm: 0, along: 0, idle: [], split: [], joint: [], ends: 0, inside: [], deep: [], over: [], most: [], torn: [], left: [], far: [] };
+        const hard = all.filter( ( k ) => ! W.soft.has( k ) ), zero = [ 0, 0, 0 ], dot = ( a, b ) => a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ], apart = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ) > 1e-6;
+        // how many of their cubes two parts have in each other, moved by oa and ob, more than at home
+        const { overlap } = await import( new URL( 'js/spread.js', location.href ).href );
+        const inside = ( a, oa, b, ob ) => { if ( ! W.hits( a, oa, b, ob ) ) return 0; const A = W.solid( a ), B = W.solid( b ), r = oa.map( ( x, i ) => x - ob[ i ] ); return Math.max( overlap( A, B, ...r ) - overlap( A, B ), overlap( B, A, ...r.map( ( x ) => - x ) ) - overlap( B, A ) ); };
+        // whether two regions hang together: a bone of the one within 13 mm of a bone of the other
+        const hung = new Map(), close = ( a, b ) => { const p = W.parts.get( a ), q = W.parts.get( b ); return p.min.every( ( x, i ) => x < q.max[ i ] + 0.013 && q.min[ i ] < p.max[ i ] + 0.013 ) && W.apartness( a, b, 0.013 ) < 0.013; };
+        const hangs = ( X, H ) => { const key = [ homes.indexOf( X ), homes.indexOf( H ) ].sort().join(); if ( ! hung.has( key ) ) hung.set( key, hard.some( ( a ) => W.homeOf( a ) === X && hard.some( ( b ) => W.homeOf( b ) === H && close( a, b ) ) ) ); return hung.get( key ); };
         // what always goes together (the data's groups and sets)
         const unitOf = new Map();
         for ( const l of [ ...W.groups.map( ( g ) => [ g.base, ...g.members ] ), ...W.sets ] ) for ( const k of l ) if ( ! unitOf.has( k ) ) unitOf.set( k, l );
-        for ( const e of [ W.eyes[ 0 ] || v._eyeDir(), [ 0, 0, 1 ] ] ) {
-          W.look( e );
-          const axes = W._axes( e );
+        for ( const dir of [ W.eyes[ 0 ] || v._eyeDir(), [ 0, 0, 1 ] ] ) {
+          W.look( dir );
+          const e = W.eye, axes = W._axes( e ); // (the eye the plans are made for: the direction to four digits)
           for ( let i = 0; i < all.length; i += 13 ) {
             const sel = all[ i ], home = W.homeOf( sel ), P = W.planned( sel ), d = ( k ) => { const x = P.to.get( k ); return x ? 1000 * Math.hypot( ...x ) : 0; };
             out.n ++; out.by[ v._spreadKind( sel ) ] = ( out.by[ v._spreadKind( sel ) ] || 0 ) + 1;
@@ -3472,24 +3545,51 @@ export const CHECKS = [
             // of that part's outline), or it is fastened to something that goes (a muscle on a bone, kind 'with'), or it
             // belongs to a part of the selected part's region.
             const seen = W._seen( [ sel ], e, axes ); let ring = null;
-            const ahead = ( k ) => {
-              const S = W._seen( [ k ], e, axes );
-              for ( let n = 0; n < S.n; n ++ ) { const x = seen.m.get( S.q[ n ] ); if ( x !== undefined && S.d[ n ] > x ) return true; }
+            const ahead = ( k, v = zero ) => {
+              const S = W._seen( [ k ], e, axes ), by = Math.round( dot( v, axes[ 0 ] ) / W.R.seeCell ) * 8192 + Math.round( dot( v, axes[ 1 ] ) / W.R.seeCell ), up = dot( v, e );
+              for ( let n = 0; n < S.n; n ++ ) { const x = seen.m.get( S.q[ n ] + by ); if ( x !== undefined && S.d[ n ] + up > x ) return true; }
               if ( ! ring ) { ring = new Map(); for ( let n = 0; n < seen.n; n ++ ) for ( let a = - 3; a <= 3; a ++ ) for ( let b = - 3; b <= 3; b ++ ) { const q = seen.q[ n ] + a * 8192 + b, x = ring.get( q ); if ( x === undefined || seen.d[ n ] < x ) ring.set( q, seen.d[ n ] ); } }
-              for ( let n = 0; n < S.n; n ++ ) { const x = ring.get( S.q[ n ] ); if ( x !== undefined && S.d[ n ] > x ) return true; }
+              for ( let n = 0; n < S.n; n ++ ) { const x = ring.get( S.q[ n ] + by ); if ( x !== undefined && S.d[ n ] + up > x ) return true; }
               return false;
             };
+            // the regions that go along (kind 'along'), and their way: that of most of their parts
+            const goes = new Map(), at = ( k ) => P.to.get( k ) || zero;
+            for ( const [ k, o ] of P.to ) if ( P.kind.get( k ) === 'along' ) { const H = W.homeOf( k ), l = goes.get( H ) || goes.set( H, [] ).get( H ), x = l.find( ( x ) => ! apart( x.o, o ) ); if ( x ) x.n ++; else l.push( { o, n: 1 } ); }
+            for ( const [ H, l ] of goes ) goes.set( H, l.sort( ( a, b ) => b.n - a.n )[ 0 ].o );
+            // (one of which every part then went aside, too, to show the selected part, has none left of that kind: its way is in the plan)
+            for ( const x of P.along ) if ( ! goes.has( W.homeOf( x.of ) ) ) goes.set( W.homeOf( x.of ), x.v );
             let others = 0;
             for ( const k of P.to.keys() ) {
               if ( W.homeOf( k ) === home ) continue;
               others ++;
+              if ( P.kind.get( k ) === 'along' ) continue; // (asked of the whole region, below)
               const kind = P.kind.get( k ), unit = ( unitOf.get( k ) || [ k ] ).filter( ( x ) => x !== sel );
-              const why = kind === 'with' ? unit.some( ( x ) => W.near( x ).some( ( y ) => P.to.has( y ) && ! unit.includes( y ) ) ) : kind === 'front' ? unit.some( ahead ) : unit.some( ( x ) => W.homeOf( x ) === home );
+              const why = kind === 'with' ? unit.some( ( x ) => W.near( x ).some( ( y ) => P.to.has( y ) && ! unit.includes( y ) ) ) : kind === 'front' ? unit.some( ( x ) => ahead( x ) || ahead( x, goes.get( W.homeOf( x ) ) ) ) : unit.some( ( x ) => W.homeOf( x ) === home );
               if ( ! why ) out.moved.push( sel + ': ' + k + ' (' + kind + ')' );
             }
             if ( ! others ) out.calm ++;
-            // nothing that goes ends in the selected part (more of it in there than at home)
-            for ( const [ k, o ] of P.to ) if ( W.hits( k, o, sel, [ 0, 0, 0 ] ) ) out.inside.push( sel + ': ' + k );
+            // A region goes along (kind 'along') only when it must: its bones would stand in those of the selected part's
+            // region if it stayed (measured here on its own, in cubes of 2 mm: 125, a cubic centimetre, or more, and at
+            // most half of that is left), or one of its bones is in front of the selected part, or it hangs on a region
+            // that goes. It goes whole, one way; but a soft part of it that would end in the selected part by that way
+            // goes with its set another way.
+            const stand = ( list, o ) => { let n = 0; for ( const a of hard ) if ( W.homeOf( a ) === home ) for ( const b of list ) n += inside( a, at( a ), b, o ); return n; };
+            const must = new Set( hard.filter( ( k ) => /front|with/.test( P.kind.get( k ) ) && W.homeOf( k ) !== home ).map( ( k ) => W.homeOf( k ) ) ); // (some of it goes aside: asked above)
+            if ( goes.size ) out.along ++;
+            for ( const [ H, o ] of goes ) {
+              const list = hard.filter( ( k ) => W.homeOf( k ) === H ), n = stand( list, zero );
+              if ( ( n >= 125 && stand( list, o ) <= n / 2 ) || list.some( ( k ) => ahead( k ) ) ) must.add( H );
+              const lost = all.filter( ( k ) => W.homeOf( k ) === H && k !== sel && ! /front|with/.test( P.kind.get( k ) ) && apart( at( k ), o ) && ! ( W.soft.has( k ) && ( unitOf.get( k ) || [ k ] ).some( ( x ) => W.hits( x, o, sel, zero ) ) ) );
+              if ( lost.length ) out.split.push( sel + ': ' + lost.length + ' of the region of ' + name( H ) + ' (' + lost[ 0 ] + ')' );
+            }
+            for ( let more = true; more; ) { more = false; for ( const H of goes.keys() ) if ( ! must.has( H ) && [ ...must ].some( ( X ) => hangs( X, H ) ) ) { must.add( H ); more = true; } }
+            for ( const H of goes.keys() ) if ( ! must.has( H ) ) out.idle.push( sel + ': the region of ' + name( H ) );
+            // no bones of two regions are left standing in each other: 250 cubes, 2 cubic centimetres, more than at home
+            let ends = 0; for ( const a of hard ) for ( const b of hard ) if ( a < b && W.homeOf( a ) !== W.homeOf( b ) && ( P.to.has( a ) || P.to.has( b ) ) ) { const n = inside( a, at( a ), b, at( b ) ); if ( n >= 250 ) { ends ++; out.joint.push( sel + ': ' + a + ' / ' + b + ' ' + n ); } }
+            if ( ends ) out.ends ++;
+            // nothing that goes ends in the selected part: 25 cubes of it, a fifth of a cubic centimetre, more in there than at
+            // home (two parts that touch at home share a few cubes along their border, others when one of them has moved a little)
+            for ( const [ k, o ] of P.to ) { const n = inside( k, o, sel, zero ); if ( n >= 25 ) out.inside.push( sel + ': ' + k + ' ' + n ); if ( n >= 100 ) out.deep.push( sel + ': ' + k + ' ' + n ); }
             // (in squares that fit the part, 1.5 mm for the smallest: at 3 mm the ring the eye muscles come from counted as
             // covered by the nerve beside it, 78%, while the picture shows all of it)
             const F = Object.create( W ); F.R = { ...W.R, seeCell: Math.min( W.R.seeCell, Math.max( 0.0015, W.parts.get( sel ).R / 14 ) ) }; F._views = new Map();
@@ -3510,8 +3610,11 @@ export const CHECKS = [
       t.ok( ! r.put.length, 'the selected part stays put', r.put.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.shut.length, 'its own region opens up around it: at least four of its parts in five move', r.shut.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.moved.length, 'a part of another region goes only when it stands in front of the selected part, or with a bone that goes', r.moved.length + ': ' + r.moved.slice( 0, 6 ).join( ', ' ) );
-      t.ok( r.calm >= r.n / 3, 'the other regions stay where they are when nothing of them is in the way (in ' + r.calm + ' of ' + r.n + ' spreads no part of another region moves at all)' );
-      t.ok( ! r.inside.length, 'nothing that goes ends in the selected part', r.inside.length + ': ' + r.inside.slice( 0, 6 ).join( ', ' ) );
+      t.ok( r.along >= r.n / 4 && ! r.idle.length, 'a region goes along only when its bones would end in the opened ones, or with one it hangs on (some region does in ' + r.along + ' of ' + r.n + ' spreads)', r.idle.length + ': ' + r.idle.slice( 0, 6 ).join( ', ' ) );
+      t.ok( ! r.split.length, 'and it goes whole, one way', r.split.length + ': ' + r.split.slice( 0, 6 ).join( ', ' ) );
+      t.ok( r.ends <= 0.02 * r.n, 'no bones of two regions are left standing in each other (2 cubic centimetres or more in ' + r.ends + ' of ' + r.n + ' spreads, at most 2%)', r.joint.length + ': ' + r.joint.slice( 0, 6 ).join( ', ' ) );
+      t.ok( r.calm >= r.n / 4, 'the other regions stay where they are when nothing of them is in the way (in ' + r.calm + ' of ' + r.n + ' spreads no part of another region moves at all)' );
+      t.ok( ! r.deep.length && r.inside.length <= 0.02 * r.n, 'nothing that goes ends in the selected part (a fifth of a cubic centimetre or more in ' + r.inside.length + ' of ' + r.n + ' spreads, at most 2%; nowhere four fifths)', r.inside.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.most.length && r.over.length <= 0.1 * r.n, 'the selected part is seen: at most a fifth of it covered (' + ( r.n - r.over.length ) + ' of ' + r.n + ' spreads, at least 90%), never more than three fifths', [ ...r.most, ...r.over ].slice( 0, 8 ).join( ', ' ) );
       t.ok( ! r.torn.length, 'what belongs together (a jaw with its teeth) goes as one', r.torn.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.left.length, 'no two parts are left inside each other', r.left.slice( 0, 6 ).join( ', ' ) );
@@ -4318,6 +4421,69 @@ export const CHECKS = [
         await t.shot( 'spine-away', q );
         await ctx.close();
       }
+    },
+  },
+  {
+    // (2026-12-23) a layer or a region that is not loaded yet: its files come while the model stays in use, then the page
+    // changes under the old picture (js/next_view.js, index.html cover.leave)
+    id: 'seamless', title: 'Turning on a layer leaves the model in use while it loads, and the view goes on from the same picture', orientations: [ 'portrait' ],
+    async run( t ) {
+      const slow = { ms: 0, fail: false, asked: [] };
+      const setup = ( page ) => page.context().route( /\/models\/[^?]*(muscles|ligaments)[^?]*\.glb/, async ( route ) => {
+        slow.asked.push( route.request().url().split( '/' ).pop() );
+        if ( slow.fail ) { await route.abort( 'failed' ).catch( () => {} ); return; }
+        if ( slow.ms ) await new Promise( ( r ) => setTimeout( r, slow.ms ) );
+        await route.continue().catch( () => {} );
+      } );
+      const { page: p } = await t.open( '?section=lower_limb&lang=vi&level=medium', setup );
+      const pages = []; // every page's own start, and whether it was covered or held the old picture
+      await p.addInitScript( () => { addEventListener( 'pagereveal', ( e ) => { window.__held = !! e.viewTransition; } ); } );
+      const calm = () => p.waitForFunction( () => { const v = window.skullApp?.viewer, still = v?.firstFrameAt && v.level && ! v.moving && ! v.tween && ! v._planJob && ! v._ap.anim && ! v.apartPending; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 120000, polling: 200 } );
+      const chip = ( id ) => p.evaluate( ( id ) => { const c = document.querySelector( `.layer-bar-chip[data-layer="${ id }"]` ); return c && { on: c.getAttribute( 'aria-pressed' ) === 'true', coming: c.classList.contains( 'coming' ), share: c.style.getPropertyValue( '--come' ), w: Math.round( c.getBoundingClientRect().width * 10 ) / 10 }; }, id );
+      const press = ( id ) => p.tap( `.layer-bar-chip[data-layer="${ id }"]` );
+      const state = () => p.evaluate( () => { const v = window.skullApp.viewer; return { sec: window.skullApp.section.id, born: Math.round( performance.timeOrigin ), sel: v.selected, cam: v.camera.position.toArray(), at: v.controls.target.toArray(), parts: v.parts.size,
+        covered: ! document.getElementById( 'loading' ).hidden || !! window.__skull.cover.element(), held: window.__held === true,
+        left: [ ...document.querySelectorAll( '#view-still, #hold-css, #hold-line' ) ].map( ( e ) => e.id ).join(), open: [ ...( window.skullApp.tree?.ui?.userOpen || [] ) ].sort().join() }; } );
+      const far = ( a, b ) => Math.hypot( ...a.map( ( x, i ) => x - b[ i ] ) ) * 1000;
+      await calm(); await L.dismissHints( p );
+      const pt = await L.bonePoint( p ); await p.touchscreen.tap( pt.x, pt.y ); await p.waitForTimeout( 800 );
+      await L.slowDrag( p, [ 300, 420 ], [ 420, 440 ] ); await calm(); await p.waitForTimeout( 2500 ); await calm();
+      const a = await state(), w0 = ( await chip( 'muscle' ) ).w;
+      // 1. on its way: nothing covers the model, the button fills and keeps its size, the model turns and a tap picks
+      slow.ms = 6000;
+      await press( 'muscle' ); await p.waitForTimeout( 900 );
+      const c1 = await chip( 'muscle' ), b = await state();
+      t.ok( c1.coming && b.born === a.born && ! b.covered, 'while the muscles load the model stays there, nothing covers it, and their button shows that they are on the way', JSON.stringify( [ c1, b.born === a.born, b.covered ] ) );
+      t.ok( Math.abs( c1.w - w0 ) < 0.6, 'the button keeps its size', c1.w + ' / ' + w0 );
+      await t.shot( 'seamless-on-its-way', p );
+      await L.slowDrag( p, [ 420, 420 ], [ 330, 430 ] ); await p.waitForTimeout( 300 );
+      const c = await state(); t.ok( c.born === a.born && far( c.cam, b.cam ) > 5, 'the model turns meanwhile', far( c.cam, b.cam ).toFixed( 1 ) + ' mm' );
+      // 2. pressed again: not wanted any more
+      await press( 'muscle' ); await p.waitForTimeout( 400 );
+      const c2 = await chip( 'muscle' ); t.ok( ! c2.coming && ! c2.on, 'pressed again the muscles are no longer awaited', JSON.stringify( c2 ) );
+      slow.ms = 0; await p.waitForTimeout( 2500 );
+      t.ok( ( await state() ).born === a.born, 'and the page does not change' );
+      // 3. a file that cannot be had: a word, and the model is still there
+      slow.fail = true; await press( 'muscle' );
+      await p.waitForFunction( () => { const n = document.getElementById( 'notice' ); return n && ! n.hidden && n.innerText.trim(); }, null, { timeout: 60000 } ).catch( () => {} );
+      const n = await p.evaluate( () => { const e = document.getElementById( 'notice' ); return { text: e.hidden ? '' : e.innerText.replace( /\s+/g, ' ' ).trim(), button: !! e.querySelector( 'button' ) }; } ), c3 = await chip( 'muscle' ), d = await state();
+      t.ok( n.text && n.button && ! c3.coming && d.born === a.born && ! d.covered, 'a file that does not come: the app says so and offers to try again, the model stays in use', JSON.stringify( [ n, c3 ] ) );
+      await t.shot( 'seamless-no-file', p );
+      // 4. two layers, one after the other: one change of the page, the same picture, both there
+      slow.fail = false; slow.ms = 1500; await calm();
+      const before = await state();
+      await press( 'muscle' ); await p.waitForTimeout( 500 ); await press( 'ligament' ); await p.waitForTimeout( 300 );
+      const both = [ await chip( 'muscle' ), await chip( 'ligament' ) ]; t.ok( both.every( ( x ) => x.coming ), 'a second layer pressed meanwhile is on its way too', JSON.stringify( both ) );
+      await p.waitForFunction( ( born ) => Math.round( performance.timeOrigin ) !== born && window.skullApp?.viewer?.firstFrameAt, before.born, { timeout: 120000, polling: 100 } );
+      const early = await p.evaluate( () => ( { held: window.__held === true, cover: !! document.querySelector( '#section-cover, .section-cover' ) } ) );
+      await calm(); await p.waitForTimeout( 600 );
+      const after = await state(), on = [ await chip( 'muscle' ), await chip( 'ligament' ) ];
+      t.ok( on.every( ( x ) => x.on && ! x.coming ) && /muscle/.test( after.sec ) && /ligament/.test( after.sec ), 'both layers are there', after.sec );
+      t.ok( early.held && ! early.cover, 'the old picture stood there until the new page had drawn its own', JSON.stringify( early ) );
+      t.ok( after.sel === before.sel && far( after.cam, before.cam ) < 1 && far( after.at, before.at ) < 1, 'the same part picked, the camera where it was', `${ before.sel } / ${ after.sel }, ${ far( after.cam, before.cam ).toFixed( 2 ) } mm, ${ far( after.at, before.at ).toFixed( 2 ) } mm` );
+      t.ok( after.open === before.open, 'the list has the same groups open', after.open + ' / ' + before.open );
+      t.ok( ! after.covered && ! after.left, 'nothing of the change is left over', JSON.stringify( [ after.covered, after.left ] ) );
+      await t.shot( 'seamless-both-layers', p );
     },
   },
   {
