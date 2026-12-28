@@ -20,28 +20,28 @@ LEG, ARM = 'lower_limb_muscles', 'upper_limb_muscles'
 VIEW = {LEG: 'leg_muscles_view', ARM: 'arm_muscles_view'}
 FIELDS = [('o', 'attachment', 'origin', 'Nguyên ủy', 'Origin'), ('i', 'attachment', 'insertion', 'Bám tận', 'Insertion'), ('a', 'function', None, 'Động tác', 'Action'),
           ('n', 'innervation', None, 'Thần kinh', 'Nerve'), ('b', 'blood_supply', None, 'Mạch máu', 'Blood supply')]
-NOTE = ('Mô hình của cơ này được dựng trên chính bộ xương của trang theo các số đo đã công bố, vì chưa có mô hình nào dùng được tự do.',
-        'The model of this muscle is drawn on this site’s own bones from published measurements, because no freely usable model of it exists yet.')
+NOTE = ('Mô hình của cơ này được dựng trên chính bộ xương của ứng dụng theo các số đo đã công bố, vì chưa có mô hình miễn phí nào dùng được.',
+        'The model of this muscle is drawn on this site\'s own bones from published measurements, because no freely usable model of it exists yet.')
 # vi and en name (the VTT book's: p. 66, p. 116, p. 94; Terminologia Anatomica), region and group of the tree, the muscle it
 # stands next to, after or before it (the book's order), a line more, why it matters (sources read for it)
 OWN = {
     'psoas_minor': {'layer': LEG, 'vi': 'cơ thắt lưng bé', 'en': 'psoas minor', 'home': 'hip', 'group': 'm_iliopsoas', 'after': 'psoas_major',
-                    'more': [('v', 'variant', 'Cơ này thường không có: các nghiên cứu chỉ gặp ở khoảng 40–60% số người.',
+                    'more': [('v', 'variant', 'Cơ này nhiều khi không có: các nghiên cứu chỉ gặp cơ ở khoảng 40–60% số người.',
                               'It is often absent: studies found it in only about 40 to 60% of people.',
                               ['folia-2024-psoas-minor', 'pmc-5991928', 'tma-posterior-abdominal-wall', 'wp-psoas-minor'])],
                     'role': ('Helps bend the trunk forward; many people do not have this muscle at all.', 'Góp phần gấp thân ra trước; nhiều người hoàn toàn không có cơ này.',
                              ['tma-posterior-abdominal-wall', 'wp-psoas-minor'], [['flexi', 'flexor'], ['present']])},
     'articularis_genus': {'layer': LEG, 'vi': 'cơ khớp gối', 'en': 'articularis genus', 'home': 'thigh', 'group': 'm_thigh_ant', 'after': 'vastus_medialis',
                           'more': [('s', 'structure', 'Cơ gồm vài bó nhỏ, dẹt; đôi khi các bó này dính liền với cơ rộng giữa.',
-                                    'It is made of several small, flat bundles, sometimes joined to vastus intermedius.',
+                                    'It consists of several small, flat bundles, sometimes blended with vastus intermedius.',
                                     ['wp-articularis-genus', 'pmc-6133144', 'rp-articularis-genu'])],
-                          'role': ('Pulls the lining of the knee joint up when the knee straightens, so that it is not pinched under the patella.',
+                          'role': ('Pulls the synovial lining of the knee joint upwards when the knee straightens, so that it is not pinched under the patella.',
                                    'Kéo lớp hoạt dịch của khớp gối lên khi duỗi gối, để lớp này không bị kẹt dưới xương bánh chè.',
                                    ['wp-articularis-genus', 'rp-articularis-genu'], [['pinch'], ['synovial']])},
     'palmaris_brevis': {'layer': ARM, 'vi': supply.OWN_NAMES['palmaris_brevis'][0], 'vi_alt': supply.OWN_NAMES['palmaris_brevis'][1], 'en': supply.OWN_NAMES['palmaris_brevis'][2],
                         'home': 'hand', 'group': 'm_hypothenar', 'before': 'abductor_digiti_minimi_hand', 'motions': ['draw_palm_skin'],
                         'role': ('Deepens the hollow of the palm and tightens the skin over it, so that the hand grips more firmly.',
-                                 'Làm lòng bàn tay lõm sâu thêm và căng da ở đó, để bàn tay nắm chắc hơn.', ['wp-palmaris-brevis', 'tma-hand-muscles'], [['grip'], ['deepen']])},
+                                 'Làm lòng bàn tay lõm sâu thêm và làm căng da vùng này, để bàn tay nắm chắc hơn.', ['wp-palmaris-brevis', 'tma-hand-muscles'], [['grip'], ['deepen']])},
 }
 
 

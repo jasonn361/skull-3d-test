@@ -16,7 +16,7 @@ SYSTEMS = {
             lambda q, n: q + str(n), ['f.teeth.fdi', 'f.teeth.fdi_quadrants']),
     'universal': ({'vi': 'Răng được tô sáng mang số nào theo hệ thống Universal?', 'en': 'Which Universal number does the highlighted tooth have?'},
                   lambda q, n: str(UNI[q](n)), ['f.teeth_numbering.universal']),
-    'palmer': ({'vi': 'Răng được tô sáng được ghi thế nào theo hệ thống Palmer?', 'en': 'How is the highlighted tooth written in Palmer notation?'},
+    'palmer': ({'vi': 'Răng được tô sáng mang ký hiệu nào theo hệ thống Palmer?', 'en': 'How is the highlighted tooth written in Palmer notation?'},
                lambda q, n: SYM[q].format(n=n), ['f.teeth_numbering.palmer']),
 }
 CURVE_NAMES = {
@@ -65,17 +65,17 @@ def make(cards, facts, ok_fact):
     fw = ['f.occlusion.overjet.identity', 'f.occlusion.overbite.identity', 'f.occlusion.curve_of_spee.identity', 'f.occlusion.curve_of_wilson.identity']
     inc = ['tooth_11', 'tooth_21', 'tooth_12', 'tooth_22']
     concept('tooth_11', 'mcq.articulation:tooth_11:overjet',
-            {'vi': 'Độ chồng theo chiều ngang (răng cửa hàm trên nằm trước răng cửa hàm dưới bao xa) gọi là gì?',
-             'en': 'What is the horizontal overlap called (how far the upper incisors stand in front of the lower incisors)?'},
+            {'vi': 'Độ chồng theo chiều ngang (mức độ răng cửa hàm trên nằm ra trước so với răng cửa hàm dưới) gọi là gì?',
+             'en': 'What is the horizontal overlap (the distance by which the upper incisors lie in front of the lower incisors) called?'},
             inc, four, 'tooth_11', ['f.occlusion.overjet.identity'], fw)
     concept('tooth_11', 'mcq.articulation:tooth_11:overbite',
-            {'vi': 'Độ chồng theo chiều đứng (răng cửa hàm trên phủ xuống trước răng cửa hàm dưới bao nhiêu) gọi là gì?',
-             'en': 'What is the vertical overlap called (how far the upper incisors come down over the lower incisors)?'},
+            {'vi': 'Độ chồng theo chiều đứng (mức độ răng cửa hàm trên phủ xuống trước răng cửa hàm dưới) gọi là gì?',
+             'en': 'What is the vertical overlap (the distance by which the upper incisors extend down over the lower incisors) called?'},
             inc, four, 'tooth_21', ['f.occlusion.overbite.identity'], fw)
     m1 = ['teeth.lower_first_molar.' + x for x in ('mesiobuccal_cusp', 'distobuccal_cusp', 'mesiolingual_cusp', 'distolingual_cusp')]
     concept(m1[0], 'mcq.articulation:' + m1[0] + ':curve_of_spee',
             {'vi': 'Đường cong trước – sau đi từ đỉnh múi răng nanh qua các đỉnh múi ngoài của răng cối nhỏ và răng cối lớn hàm dưới (như múi được tô sáng) gọi là gì?',
-             'en': "What is the front-to-back curve called that runs from the lower canine's cusp tip along the buccal cusp tips of the premolars and molars (such as the highlighted cusp)?"},
+             'en': "What is the name of the anteroposterior curve that runs from the cusp tip of the lower canine along the buccal cusp tips of the premolars and molars (such as the highlighted cusp)?"},
             m1, [four[2], four[3], four[0], four[1]], m1[0], ['f.occlusion.curve_of_spee.identity'], [fw[2], fw[3], fw[0], fw[1]])
     concept(m1[1], 'mcq.articulation:' + m1[1] + ':curve_of_spee_shape',
             {'vi': 'Ở hàm dưới, đường cong Spee (đi qua múi được tô sáng) có hình gì?', 'en': 'In the lower arch, what shape is the curve of Spee (through the highlighted cusp)?'},
@@ -84,7 +84,7 @@ def make(cards, facts, ok_fact):
     m2 = ['teeth.lower_second_molar.' + x for x in ('mesiobuccal_cusp', 'mesiolingual_cusp', 'distobuccal_cusp', 'distolingual_cusp')]
     concept(m2[0], 'mcq.articulation:' + m2[0] + ':curve_of_wilson',
             {'vi': 'Đường cong ngang (từ bên này sang bên kia) nối múi ngoài và múi trong của các răng cối lớn cùng tên hai bên (như múi được tô sáng) gọi là gì?',
-             'en': 'What is the side-to-side curve called that joins the buccal and lingual cusps of matching left and right molars (such as the highlighted cusp)?'},
+             'en': 'What is the name of the side-to-side curve that joins the buccal and lingual cusps of the corresponding left and right molars (such as the highlighted cusp)?'},
             m2, [four[3], four[2], four[0], four[1]], m2[0], ['f.occlusion.curve_of_wilson.identity'], [fw[3], fw[2], fw[0], fw[1]])
     u1 = ['teeth.upper_first_molar.' + x for x in ('mesiobuccal_cusp', 'distobuccal_cusp', 'mesiopalatal_cusp')]
     where = [{'vi': 'nằm đúng vào rãnh ngoài', 'en': 'in the buccal groove'},
@@ -94,6 +94,6 @@ def make(cards, facts, ok_fact):
     for cls, ans, fid in (('I', 0, cls_f[0]), ('II', 1, cls_f[1]), ('III', 2, cls_f[2])):
         concept(u1[0], f'mcq.articulation:{u1[0]}:angle_class_{cls}',
                 {'vi': f'Theo phân loại Angle, ở khớp cắn loại {cls}, múi được tô sáng (múi gần ngoài của răng cối lớn thứ nhất hàm trên) nằm ở đâu so với rãnh ngoài của răng cối lớn thứ nhất hàm dưới?',
-                 'en': f"In Angle's Class {cls}, where does the highlighted cusp (the upper first molar's mesiobuccal cusp) sit against the buccal groove of the lower first molar?"},
+                 'en': f"In Angle's class {cls}, where does the highlighted cusp (the mesiobuccal cusp of the upper first molar) lie in relation to the buccal groove of the lower first molar?"},
                 u1, where, u1[ans], [fid, 'f.occlusion.angle.basis'], cls_f)
     return out

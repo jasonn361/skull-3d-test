@@ -12,6 +12,8 @@
 import * as THREE from 'three';
 import { Paint } from './regions.js';
 import { followPaint } from './follow.js';
+import { shared } from './cel-material.js';
+import { FADES, nearness } from './far.js';
 
 const RADIUS = 0.0009;    // as js/curves.js
 const INK = 0.0015;
@@ -19,7 +21,7 @@ const noRaycast = () => {};
 
 export function installTwins( feature ) {
   const viewer = feature.viewer, regions = feature.regions;
-  const shown = [];   // { mesh, dispose }
+  const shown = [];   // { mesh, dispose, line: a drawn line's { mats, middle, picked } }
   let current = null;  // the selected record's id while its twins are drawn
 
   const twinsOf = ( id ) => {
@@ -54,6 +56,7 @@ export function installTwins( feature ) {
     buffers.lay( cut, new THREE.Color( given || record.colour ), index, record.zone ? 2 : 0 );   // region 0 with uSel 0: drawn as the selected one
     const geometry = buffers.geometry();
     const material = regions.material.clone();
+    material.uniforms.uViewport = regions.material.uniforms.uViewport;
     material.uniforms.uSel.value = sel;
     const paint = new THREE.Mesh( geometry, material );
     paint.renderOrder = record.zone ? 5 : 6;
@@ -65,11 +68,12 @@ export function installTwins( feature ) {
     shown.push( { mesh: paint, dispose: () => { geometry.dispose(); material.dispose(); } } );
   };
 
-  const paintCurve = ( twin, mesh, given = null ) => {
+  // picked: the landmark that is picked is one of its card's (its line stays from far off)
+  const paintCurve = ( twin, mesh, given = null, picked = false ) => {
     const lines = twin.curve[ viewer.level ] || twin.curve.full;
     const colour = new THREE.Color( given || regions.colourOf( twin.id ) || '#cccccc' ).lerp( new THREE.Color( 1, 1, 1 ), 0.1 );
-    const mat = new THREE.MeshBasicMaterial( { toneMapped: false, color: colour } );
-    const ink = new THREE.MeshBasicMaterial( { toneMapped: false, depthWrite: false, color: new THREE.Color( 0.015, 0.012, 0.02 ) } );
+    const mat = new THREE.MeshBasicMaterial( { toneMapped: false, color: colour, ...FADES } );
+    const ink = new THREE.MeshBasicMaterial( { toneMapped: false, depthWrite: false, color: new THREE.Color( 0.015, 0.012, 0.02 ), ...FADES } );
     const group = new THREE.Group();
     group.userData.landmarkTwin = twin.id;
     const geometries = [];
@@ -85,7 +89,8 @@ export function installTwins( feature ) {
       geometries.push( a, b );
     }
     mesh.add( group );
-    shown.push( { mesh: group, dispose: () => { geometries.forEach( ( g ) => g.dispose() ); mat.dispose(); ink.dispose(); } } );
+    const middle = new THREE.Vector3().fromArray( lines?.[ 0 ]?.[ lines[ 0 ].length >> 1 ] || [ 0, 0, 0 ] );
+    shown.push( { mesh: group, line: { mats: [ mat, ink ], middle, picked }, dispose: () => { geometries.forEach( ( g ) => g.dispose() ); mat.dispose(); ink.dispose(); } } );
   };
 
   const update = ( display ) => {
@@ -106,18 +111,27 @@ export function installTwins( feature ) {
       const twin = mirrorOf( id );
       if ( ! twin ) continue;
       const mesh = viewer.parts.get( twin.part ).mesh;
-      if ( twin.curve ) paintCurve( twin, mesh, given( id ) ); else paintRegion( twin, mesh, twin === selMirror ? 0 : 1, sel ? 0 : - 1, given( id ) );
+      if ( twin.curve ) paintCurve( twin, mesh, given( id ), twin === selMirror ); else paintRegion( twin, mesh, twin === selMirror ? 0 : 1, sel ? 0 : - 1, given( id ) );
     }
     if ( sel ) for ( const twin of twinsOf( sel ) ) {
       if ( twin === selMirror ) continue;
       const mesh = viewer.parts.get( twin.part ).mesh;
-      if ( twin.curve ) paintCurve( twin, mesh, given( sel ) ); else paintRegion( twin, mesh, 0, 0, given( sel ) );
+      if ( twin.curve ) paintCurve( twin, mesh, given( sel ), true ); else paintRegion( twin, mesh, 0, 0, given( sel ) );
     }
     stepBack();
     viewer.requestRender?.();
   };
   // (they step back with the picked side's colours while the muscle plays in red: js/feat_landmarks.js)
   const stepBack = () => { for ( const item of shown ) item.mesh.visible = ! regions.quiet; };
+  // (and from far off the drawn lines go, as the picked side's do: js/curves.js)
+  const at = new THREE.Vector3();
+  const fade = ( camera ) => {
+    for ( const { mesh, line } of shown ) if ( line ) {
+      const near = line.picked ? 1 : nearness( camera, at.copy( line.middle ).applyMatrix4( mesh.matrixWorld ), shared.uViewport.value.y );
+      mesh.visible = ! regions.quiet && near > 0;
+      for ( const m of line.mats ) m.opacity = near;
+    }
+  };
 
   // only when some card here lies on several parts: one item across several bones (card.whole), or the same
   // landmark on both sides of a pair of real parts
@@ -128,5 +142,7 @@ export function installTwins( feature ) {
   const setQuiet = regions.setQuiet.bind( regions );
   regions.setQuiet = ( on ) => { setQuiet( on ); stepBack(); };
   viewer.on( 'level', () => { current = null; update( last ); } );
+  const prev = viewer.scene.onBeforeRender;
+  viewer.scene.onBeforeRender = ( ...args ) => { prev.apply( viewer.scene, args ); fade( args[ 2 ] ); };
   return { twinsOf, shown: () => shown.map( ( item ) => item.mesh.userData.landmarkTwin ) };
 }

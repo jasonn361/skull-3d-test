@@ -47,20 +47,20 @@ RIBS = ['rib_%d_r' % n for n in (1, 2, 3, 4)]
 FACTS = {
     # rectus abdominis, p. 63: from the xiphoid process and the cartilages down to the pubis
     ('thorax_muscles', 'f.rectus_abdominis.origin'): dict(
-        vi='Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.', en='Origin: front of the xiphoid process and costal cartilages 5 to 7.',
+        vi='Nguyên ủy: mặt trước mỏm mũi kiếm và các sụn sườn V đến VII.', en='Origin: the anterior surface of the xiphoid process and costal cartilages 5 to 7.',
         bones=['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'],
         sources=[VTT, 'duke-abdominal-wall', 'wp-rectus-abdominis']),
     ('thorax_muscles', 'f.rectus_abdominis.insertion'): dict(
         vi='Bám tận: xương mu, ở mào mu và khớp mu.', en='Insertion: pubis, at the pubic crest and pubic symphysis.',
         bones=['hip_bone.pubic_crest', 'joint.pubic_symphysis'], sources=[VTT, 'duke-abdominal-wall', 'wp-rectus-abdominis']),
     ('thorax', 'f.xiphoid_process.rectus_abdominis'): dict(
-        vi='Cơ thẳng bụng bám vào mặt trước mỏm mũi kiếm.', en='Rectus abdominis attaches to the front of the xiphoid process.',
+        vi='Cơ thẳng bụng bám vào mặt trước mỏm mũi kiếm.', en='Rectus abdominis attaches to the anterior surface of the xiphoid process.',
         relation='origin', sources=[VTT, 'kh-sternum', 'wp-xiphoid-process']),
     ('lower_limb', 'f.hip_bone.pubic_crest.rectus_abdominis'): dict(relation='insertion', sources=[VTT, 'wp-pubis', 'grays-hip-bone']),
     ('pelvis', 'f.hip_bone.pubic_crest.rectus_abdominis'): dict(relation='insertion', sources=[VTT, 'wp-pubis', 'grays-hip-bone']),
     # levator labii superioris, p. 32
     ('head_muscles', 'f.muscle.levator_labii_superioris.origin'): dict(
-        vi='Nguyên ủy: bờ ngoài ổ mắt và mặt ngoài xương gò má.', en='Origin: the outer rim of the orbit and the outer surface of the zygomatic bone.',
+        vi='Nguyên ủy: bờ ngoài ổ mắt và mặt ngoài xương gò má.', en='Origin: the lateral margin of the orbit and the lateral surface of the zygomatic bone.',
         bones=['zygomatic_bone'], sources=[VTT, YHN_HEAD]),
     # platysma, p. 36
     ('neck_muscles', 'f.muscle.platysma.insertion'): dict(
@@ -72,8 +72,8 @@ FACTS = {
         sources=[VTT, 'wp-flexor-hallucis-brevis']),
     # adductor hallucis, p. 131
     ('lower_limb_muscles', 'f.m.adductor_hallucis.o'): dict(
-        vi='Nguyên ủy: đầu chéo: xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang: các khớp đốt bàn chân – đốt ngón chân III đến V.',
-        en='Origin: oblique head: the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; transverse head: the metatarsophalangeal joints of toes 3 to 5.',
+        vi='Nguyên ủy: đầu chéo ở xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang ở các khớp đốt bàn chân – đốt ngón chân III đến V.',
+        en='Origin: the oblique head arises from the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; the transverse head from the metatarsophalangeal joints of toes 3 to 5.',
         sources=[VTT, YHN_FOOT]),
     # flexor digiti minimi brevis of the foot, p. 132
     ('lower_limb_muscles', 'f.m.flexor_digiti_minimi_brevis.o'): dict(
@@ -90,22 +90,22 @@ FACTS = {
         bones=['metacarpal_2.base'], sources=[VTT, 'wp-flexor-carpi-radialis']),
     # extensor digiti minimi, p. 90
     ('upper_limb_muscles', 'f.upper_limb_muscles.extensor_digiti_minimi.insertion.2'): dict(
-        vi='Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.', en='Extensor digiti minimi inserts on the back of the proximal phalanx of the little finger.',
+        vi='Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.', en='Extensor digiti minimi inserts on the dorsal surface of the proximal phalanx of the little finger.',
         bones=['proximal_phalanx_hand_5'], sources=[VTT, 'wp-list-skeletal-muscles']),
     # pectoralis major, p. 83 and 84: "Phần đòn: bám vào 2/3 trong bờ trước xương đòn. Phần ức sườn: bám vào xương ức, sụn sườn I
     # đến 6 và xương sườn 5 đến 6. Phần bụng: bám vào bao cơ thẳng bụng." (in front of the ribs that sheath is the aponeurosis of
     # the external oblique alone, as the other two texts say)
     ('upper_limb', 'f.clavicle.pectoralis_major'): dict(
         vi='Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.',
-        en='The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.',
+        en='The clavicular head of pectoralis major arises from the anterior surface of the medial two-thirds of the clavicle.',
         sources=[VTT, 'tma-pectoral-muscles', 'wp-clavicle']),
     ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major'): dict(
         depth='core', vi='Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.',
-        en='The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.',
+        en='The clavicular head of pectoralis major arises from the anterior surface of the medial two-thirds of the clavicle.',
         sources=[VTT, 'tma-pectoral-muscles', 'wp-clavicle']),
     ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.origin.1'): dict(
-        vi='Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.',
-        en='The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.',
+        vi='Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, các sụn sườn I đến VI và xương sườn V, VI.',
+        en='The sternocostal head of pectoralis major arises from the anterior surface of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.',
         sources=[VTT, 'tma-pectoral-muscles', 'wp-list-skeletal-muscles']),
     ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.origin.2'): dict(
         after='f.upper_limb_muscles.pectoralis_major.origin.1',
@@ -114,11 +114,11 @@ FACTS = {
         bones=[], sources=[VTT, 'tma-pectoral-muscles', 'wp-pectoralis-major']),
     # serratus posterior superior, p. 69
     ('back_muscles', 'f.serratus_posterior_superior.origin'): dict(
-        vi='Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.', en='Origin: ligamentum nuchae and the spinous processes of C6 to T2.',
+        vi='Nguyên ủy: dây chằng gáy và mỏm gai các đốt sống từ cổ VI đến ngực II.', en='Origin: the nuchal ligament and the spinous processes of C6 to T2.',
         bones=['vertebra_c6.spinous_process', 'vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process'],
         sources=[VTT, YHN_TRUNK]),
     ('back_muscles', 'f.serratus_posterior_superior.insertion'): dict(
-        vi='Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.', en='Insertion: the upper borders and outer surfaces of ribs 1 to 4.',
+        vi='Bám tận: bờ trên và mặt ngoài các xương sườn I đến IV.', en='Insertion: the superior borders and external surfaces of ribs 1 to 4.',
         bones=RIBS, sources=[VTT, YHN_TRUNK]),
     ('back_muscles', 'f.serratus_posterior_superior.action'): dict(
         vi='Nâng các xương sườn trên.', en='Elevates the upper ribs.', sources=[VTT, 'tma-back-intermediate', 'wp-serratus-posterior-superior']),

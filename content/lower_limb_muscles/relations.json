@@ -95,7 +95,7 @@
    "a": "muscle.psoas_major",
    "b": "set.body.t12_l4",
    "text": {
-    "vi": "Nguyên ủy: thân đốt sống ngực XII đến đốt sống thắt lưng IV.",
+    "vi": "Nguyên ủy: thân các đốt sống từ ngực XII đến thắt lưng IV.",
     "en": "Origin: the bodies of T12 to L4."
    },
    "depth": "core",
@@ -118,7 +118,7 @@
    "a": "muscle.psoas_major",
    "b": "set.transverse_process.l1_l5",
    "text": {
-    "vi": "Nguyên ủy: mỏm sườn đốt sống thắt lưng I đến V.",
+    "vi": "Nguyên ủy: mỏm sườn các đốt sống thắt lưng I đến V.",
     "en": "Origin: the transverse processes of L1 to L5."
    },
    "depth": "core",

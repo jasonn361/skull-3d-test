@@ -16,7 +16,7 @@
     "vertebra_t11.transverse_process"
    ],
    "text": {
-    "vi": "Nguyên ủy: mỏm ngang đốt sống cổ VII đến đốt sống ngực XI.",
+    "vi": "Nguyên ủy: mỏm ngang các đốt sống từ cổ VII đến ngực XI.",
     "en": "Origin: transverse processes of C7 to T11."
    },
    "depth": "core",
@@ -97,7 +97,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Nhánh sau các thần kinh sống cùng đoạn.",
+    "vi": "Nhánh sau các thần kinh gai sống cùng đoạn.",
     "en": "Posterior rami of the spinal nerves at the same levels."
    },
    "depth": "extra",
@@ -126,7 +126,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: các động mạch gian sườn sau.",
+    "vi": "Mạch máu: các động mạch gian sườn sau.",
     "en": "Blood supply: the posterior intercostal arteries."
    },
    "depth": "extra",
@@ -221,7 +221,7 @@
    "bones": [],
    "text": {
     "vi": "Nâng các xương sườn khi hít vào.",
-    "en": "Elevate the ribs in breathing in."
+    "en": "Elevate the ribs during inspiration."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -275,7 +275,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: các động mạch gian sườn.",
+    "vi": "Mạch máu: các động mạch gian sườn.",
     "en": "Blood supply: the intercostal arteries."
    },
    "depth": "extra",
@@ -366,8 +366,8 @@
    },
    "bones": [],
    "text": {
-    "vi": "Nằm dưới các cơ gian sườn ngoài, thớ cơ chạy chéo ngược chiều.",
-    "en": "Deep to the external intercostals, with fibres running the opposite way."
+    "vi": "Nằm sâu dưới các cơ gian sườn ngoài; các thớ cơ chạy chéo theo hướng ngược lại.",
+    "en": "Deep to the external intercostals, with fibres running in the opposite direction."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -393,7 +393,7 @@
    "bones": [],
    "text": {
     "vi": "Giữ vững các xương sườn khi thở bình thường.",
-    "en": "Hold the ribs steady in quiet breathing."
+    "en": "Stabilise the ribs during quiet breathing."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -444,7 +444,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: các động mạch gian sườn.",
+    "vi": "Mạch máu: các động mạch gian sườn.",
     "en": "Blood supply: the intercostal arteries."
    },
    "depth": "extra",
@@ -533,7 +533,7 @@
    "bones": [],
    "text": {
     "vi": "Lớp trong cùng của thành ngực, sâu hơn bó mạch thần kinh gian sườn.",
-    "en": "The deepest layer of the chest wall, deep to the intercostal nerves and vessels."
+    "en": "The deepest layer of the thoracic wall, deep to the intercostal nerves and vessels."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -559,7 +559,7 @@
    "bones": [],
    "text": {
     "vi": "Hạ các xương sườn khi thở ra.",
-    "en": "Depress the ribs in breathing out."
+    "en": "Depress the ribs during expiration."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -610,7 +610,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: các động mạch gian sườn.",
+    "vi": "Mạch máu: các động mạch gian sườn.",
     "en": "Blood supply: the intercostal arteries."
    },
    "depth": "extra",
@@ -643,7 +643,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: mặt sau phần dưới xương ức và mỏm mũi kiếm.",
-    "en": "Origin: back of the lower sternum and the xiphoid process."
+    "en": "Origin: the posterior surface of the lower part of the sternum and the xiphoid process."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -671,7 +671,7 @@
     "cartilage.costal_6_r"
    ],
    "text": {
-    "vi": "Bám tận: sụn sườn II đến VI.",
+    "vi": "Bám tận: các sụn sườn II đến VI.",
     "en": "Insertion: costal cartilages 2 to 6."
    },
    "depth": "core",
@@ -749,7 +749,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: động mạch ngực trong.",
+    "vi": "Mạch máu: động mạch ngực trong.",
     "en": "Blood supply: the internal thoracic artery."
    },
    "depth": "extra",
@@ -783,7 +783,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (cột trụ phải tới L3, cột trụ trái tới L2).",
-    "en": "Origin: xiphoid process, inner surface of the lower six ribs and their cartilages, and the lumbar vertebral bodies (right crus to L3, left crus to L2)."
+    "en": "Origin: the xiphoid process, the internal surfaces of the lower six ribs and their cartilages, and the bodies of the lumbar vertebrae (right crus to L3, left crus to L2)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -835,7 +835,7 @@
    "bones": [],
    "text": {
     "vi": "Cơ hô hấp chính: co lại và hạ xuống khi hít vào.",
-    "en": "The main muscle of breathing: it contracts and flattens in breathing in."
+    "en": "The principal muscle of respiration: it contracts and flattens during inspiration."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -886,7 +886,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: động mạch hoành trên, động mạch hoành dưới và động mạch cơ hoành.",
+    "vi": "Mạch máu: động mạch hoành trên, động mạch hoành dưới và động mạch cơ hoành.",
     "en": "Blood supply: the superior and inferior phrenic arteries and the musculophrenic artery."
    },
    "depth": "extra",
@@ -920,8 +920,8 @@
     "cartilage.costal_7_r"
    ],
    "text": {
-    "vi": "Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.",
-    "en": "Origin: front of the xiphoid process and costal cartilages 5 to 7."
+    "vi": "Nguyên ủy: mặt trước mỏm mũi kiếm và các sụn sườn V đến VII.",
+    "en": "Origin: the anterior surface of the xiphoid process and costal cartilages 5 to 7."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -981,7 +981,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Gập thân (gập cột sống thắt lưng).",
+    "vi": "Gấp thân (gấp cột sống thắt lưng).",
     "en": "Flexes the trunk (lumbar spine)."
    },
    "depth": "core",
@@ -1036,7 +1036,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: động mạch thượng vị trên và động mạch thượng vị dưới.",
+    "vi": "Mạch máu: động mạch thượng vị trên và động mạch thượng vị dưới.",
     "en": "Blood supply: the superior and inferior epigastric arteries."
    },
    "depth": "extra",
@@ -1171,7 +1171,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: động mạch thượng vị dưới.",
+    "vi": "Mạch máu: động mạch thượng vị dưới.",
     "en": "Blood supply: the inferior epigastric artery."
    },
    "depth": "extra",
@@ -1201,7 +1201,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: mặt ngoài 8 xương sườn dưới.",
-    "en": "Origin: outer surfaces of the lower eight ribs."
+    "en": "Origin: the external surfaces of the lower eight ribs."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1257,7 +1257,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Gập thân.",
+    "vi": "Gấp thân.",
     "en": "Flexes the trunk."
    },
    "depth": "core",
@@ -1309,7 +1309,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
+    "vi": "Mạch máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
     "en": "Blood supply: the arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery)."
    },
    "depth": "extra",
@@ -1339,7 +1339,7 @@
    ],
    "text": {
     "vi": "Đi từ gai chậu trước trên tới củ mu; do bờ dưới cân cơ chéo bụng ngoài tạo nên.",
-    "en": "Runs from the anterior superior iliac spine to the pubic tubercle; formed by the lower edge of the external oblique aponeurosis."
+    "en": "Extends from the anterior superior iliac spine to the pubic tubercle; formed by the lower border of the aponeurosis of external oblique."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1425,7 +1425,7 @@
    "bones": [],
    "text": {
     "vi": "Nghiêng thân sang bên.",
-    "en": "Bends the trunk to the side."
+    "en": "Flexes the trunk laterally."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1476,7 +1476,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
+    "vi": "Mạch máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
     "en": "Blood supply: the arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery)."
    },
    "depth": "extra",
@@ -1613,7 +1613,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
+    "vi": "Mạch máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
     "en": "Blood supply: the arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery)."
    },
    "depth": "extra",
@@ -1645,8 +1645,8 @@
     "joint.pubic_symphysis"
    ],
    "text": {
-    "vi": "Dải xơ ở đường giữa thành bụng, từ mỏm mũi kiếm tới khớp mu; do cân của ba cơ bụng rộng hai bên đan vào nhau.",
-    "en": "Fibrous band in the midline of the abdominal wall, from the xiphoid process to the pubic symphysis, where the aponeuroses of the three flat abdominal muscles meet."
+    "vi": "Dải xơ ở đường giữa thành bụng, từ mỏm mũi kiếm tới khớp mu; do cân của ba cơ bụng rộng ở hai bên đan vào nhau tạo nên.",
+    "en": "A fibrous band in the midline of the abdominal wall, from the xiphoid process to the pubic symphysis, formed by the interlacing aponeuroses of the three flat abdominal muscles of the two sides."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1674,7 +1674,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: phần sau mào chậu.",
-    "en": "Origin: back part of the iliac crest."
+    "en": "Origin: the posterior part of the iliac crest."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1732,7 +1732,7 @@
    "bones": [],
    "text": {
     "vi": "Nghiêng cột sống sang bên.",
-    "en": "Bends the vertebral column to the side."
+    "en": "Flexes the vertebral column laterally."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1786,7 +1786,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: các động mạch thắt lưng, cùng các nhánh lân cận.",
+    "vi": "Mạch máu: các động mạch thắt lưng và các nhánh lân cận.",
     "en": "Blood supply: the lumbar arteries, among others."
    },
    "depth": "extra",
@@ -1816,7 +1816,7 @@
    ],
    "text": {
     "vi": "Nguyên ủy: mặt trong một xương sườn dưới.",
-    "en": "Origin: inner surface of a lower rib."
+    "en": "Origin: the internal surface of a lower rib."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1871,7 +1871,7 @@
    "bones": [],
    "text": {
     "vi": "Các bó cơ mỏng ở mặt trong thành ngực sau, rõ nhất ở phần dưới lồng ngực.",
-    "en": "Thin slips on the inner surface of the back of the thoracic wall, best developed in the lower thorax."
+    "en": "Thin slips on the internal surface of the posterior thoracic wall, best developed in the lower part of the thorax."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1897,7 +1897,7 @@
    "bones": [],
    "text": {
     "vi": "Hạ các xương sườn khi thở ra.",
-    "en": "Depress the ribs in breathing out."
+    "en": "Depress the ribs during expiration."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1951,7 +1951,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: các động mạch gian sườn.",
+    "vi": "Mạch máu: các động mạch gian sườn.",
     "en": "Blood supply: the intercostal arteries."
    },
    "depth": "extra",
@@ -2007,7 +2007,7 @@
    "bones": [],
    "text": {
     "vi": "Nguyên ủy: cơ chéo bụng trong.",
-    "en": "Origin: the internal oblique."
+    "en": "Origin: internal oblique."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2059,7 +2059,7 @@
    "bones": [],
    "text": {
     "vi": "Kéo tinh hoàn lên (điều hòa nhiệt độ).",
-    "en": "Raises the testis (temperature control)."
+    "en": "Elevates the testis (temperature regulation)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2110,7 +2110,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Cấp máu: động mạch cơ bìu (nhánh của động mạch thượng vị dưới).",
+    "vi": "Mạch máu: động mạch cơ bìu (nhánh của động mạch thượng vị dưới).",
     "en": "Blood supply: the cremasteric artery (a branch of the inferior epigastric artery)."
    },
    "depth": "extra",
@@ -2141,7 +2141,7 @@
     "xiphoid_process"
    ],
    "text": {
-    "vi": "Ba trẽ gân ngang chia cơ thẳng bụng thành nhiều múi: một ngang mức rốn, một ngang đầu mỏm mũi kiếm và một ở khoảng giữa; chúng dính chặt vào lá trước bao cơ thẳng bụng.",
+    "vi": "Ba trẽ gân ngang chia cơ thẳng bụng thành nhiều múi: một ngang mức rốn, một ngang đầu mỏm mũi kiếm và một ở khoảng giữa; các trẽ gân này dính chặt vào lá trước bao cơ thẳng bụng.",
     "en": "Three tendinous intersections divide rectus abdominis into bellies: one at the level of the umbilicus, one at the tip of the xiphoid process and one about midway between; they are fused to the anterior layer of the rectus sheath."
    },
    "depth": "core",
@@ -2166,7 +2166,7 @@
    },
    "text": {
     "vi": "Lỗ tĩnh mạch chủ nằm trong trung tâm gân, giữa lá phải và lá trước, ngang mức đốt sống ngực VIII.",
-    "en": "The caval opening lies in the central tendon, between its right and its front leaf, at the level of the eighth thoracic vertebra."
+    "en": "The caval opening lies in the central tendon, between its right and anterior leaves, at the level of the eighth thoracic vertebra."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2220,7 +2220,7 @@
    },
    "text": {
     "vi": "Lỗ thực quản nằm trong phần cơ, hơi lệch về bên trái đường giữa, ngang mức đốt sống ngực X; các sợi của cột trụ phải ôm quanh lỗ.",
-    "en": "The oesophageal hiatus lies in the fleshy part, a little to the left of the midline, at the level of the tenth thoracic vertebra; fibres of the right crus run round it."
+    "en": "The oesophageal hiatus lies in the muscular part, slightly to the left of the midline, at the level of the tenth thoracic vertebra; fibres of the right crus encircle it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2274,7 +2274,7 @@
    },
    "text": {
     "vi": "Lỗ động mạch chủ nằm trước cột sống, giữa hai cột trụ và sau dây chằng cung giữa, ngang mức đốt sống ngực XII.",
-    "en": "The aortic hiatus lies in front of the spine, between the two crura and behind the median arcuate ligament, at the level of the twelfth thoracic vertebra."
+    "en": "The aortic hiatus lies in front of the vertebral column, between the two crura and behind the median arcuate ligament, at the level of the twelfth thoracic vertebra."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2328,7 +2328,7 @@
    },
    "text": {
     "vi": "Trung tâm gân là tấm gân hình ba lá nằm gần giữa cơ hoành, hơi lệch ra trước; các sợi cơ từ mọi phía bám tận vào đây.",
-    "en": "The central tendon is a sheet of tendon with three leaves, near the middle of the diaphragm and a little towards the front; the muscle fibres from all sides end on it."
+    "en": "The central tendon is an aponeurosis with three leaves, lying near the centre of the diaphragm but slightly nearer the front; the muscle fibres from all sides are inserted into it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2381,8 +2381,8 @@
     "en": "diaphragm"
    },
    "text": {
-    "vi": "Cột trụ phải bám vào mặt trước của thân ba đốt sống thắt lưng trên (I đến III) và các đĩa gian đốt sống ở giữa; nó to và dài hơn cột trụ trái.",
-    "en": "The right crus arises from the front of the bodies of the upper three lumbar vertebrae (L1 to L3) and the discs between them; it is larger and longer than the left crus."
+    "vi": "Cột trụ phải bám vào mặt trước của thân ba đốt sống thắt lưng trên (I đến III) và các đĩa gian đốt sống ở giữa; cột trụ này to và dài hơn cột trụ trái.",
+    "en": "The right crus arises from the anterior surfaces of the bodies of the upper three lumbar vertebrae (L1 to L3) and the intervertebral discs between them; it is larger and longer than the left crus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2408,8 +2408,8 @@
     "en": "diaphragm"
    },
    "text": {
-    "vi": "Một số sợi của cột trụ phải vắt sang bên trái và ôm quanh lỗ thực quản.",
-    "en": "Some of its fibres cross to the left and run round the oesophageal hiatus."
+    "vi": "Một số sợi của cột trụ phải bắt chéo sang bên trái và ôm quanh lỗ thực quản.",
+    "en": "Some of its fibres cross to the left and encircle the oesophageal hiatus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2435,8 +2435,8 @@
     "en": "diaphragm"
    },
    "text": {
-    "vi": "Cột trụ trái bám vào mặt trước của thân hai đốt sống thắt lưng trên (I và II) và đĩa gian đốt sống ở giữa; nó ngắn hơn cột trụ phải.",
-    "en": "The left crus arises from the front of the bodies of the upper two lumbar vertebrae (L1 and L2) and the disc between them; it is shorter than the right crus."
+    "vi": "Cột trụ trái bám vào mặt trước của thân hai đốt sống thắt lưng trên (I và II) và đĩa gian đốt sống ở giữa; cột trụ này ngắn hơn cột trụ phải.",
+    "en": "The left crus arises from the anterior surfaces of the bodies of the upper two lumbar vertebrae (L1 and L2) and the intervertebral disc between them; it is shorter than the right crus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2462,8 +2462,8 @@
     "en": "diaphragm"
    },
    "text": {
-    "vi": "Dây chằng cung giữa là cung gân do bờ trong của hai cột trụ gặp nhau ở đường giữa tạo nên; cung này vắt ngang trước động mạch chủ.",
-    "en": "The median arcuate ligament is the tendinous arch formed where the inner edges of the two crura meet in the midline; it crosses in front of the aorta."
+    "vi": "Dây chằng cung giữa là cung gân do bờ trong của hai cột trụ hợp lại ở đường giữa tạo nên; cung này bắc ngang qua phía trước động mạch chủ.",
+    "en": "The median arcuate ligament is the tendinous arch formed where the medial borders of the two crura unite in the midline; it crosses in front of the aorta."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2490,7 +2490,7 @@
    },
    "text": {
     "vi": "Dây chằng cung trong là chỗ dày lên của mạc phủ phần trên cơ thắt lưng lớn, đi từ thân các đốt sống thắt lưng I và II đến mỏm ngang đốt sống thắt lưng I.",
-    "en": "The medial arcuate ligament is a thickening of the fascia over the upper part of psoas major; it runs from the bodies of the first and second lumbar vertebrae to the transverse process of the first."
+    "en": "The medial arcuate ligament is a thickening of the fascia covering the upper part of psoas major; it extends from the bodies of the first and second lumbar vertebrae to the transverse process of the first."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2541,7 +2541,7 @@
    },
    "text": {
     "vi": "Dây chằng cung ngoài là chỗ dày lên của mạc phủ phần trên cơ vuông thắt lưng, đi từ mỏm ngang đốt sống thắt lưng I đến xương sườn XII.",
-    "en": "The lateral arcuate ligament is a thickening of the fascia over the upper part of quadratus lumborum; it runs from the transverse process of the first lumbar vertebra to the twelfth rib."
+    "en": "The lateral arcuate ligament is a thickening of the fascia covering the upper part of quadratus lumborum; it extends from the transverse process of the first lumbar vertebra to the twelfth rib."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2589,7 +2589,7 @@
    },
    "text": {
     "vi": "Phần ức gồm các sợi ngắn bám vào mặt sau mỏm mũi kiếm.",
-    "en": "The sternal part is made of short fibres that arise from the back of the xiphoid process."
+    "en": "The sternal part consists of short fibres that arise from the posterior surface of the xiphoid process."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2615,8 +2615,8 @@
     "en": "diaphragm"
    },
    "text": {
-    "vi": "Phần sườn bám vào mặt trong của sáu xương sườn dưới và sụn sườn của chúng.",
-    "en": "The costal part arises from the inner surfaces of the lower six ribs and their cartilages."
+    "vi": "Phần sườn bám vào mặt trong của sáu xương sườn dưới và các sụn sườn tương ứng.",
+    "en": "The costal part arises from the internal surfaces of the lower six ribs and their cartilages."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2643,7 +2643,7 @@
    },
    "text": {
     "vi": "Phần thắt lưng bám vào các đốt sống thắt lưng bằng hai cột trụ, và vào dây chằng cung trong và dây chằng cung ngoài ở mỗi bên.",
-    "en": "The lumbar part arises from the lumbar vertebrae by the two crura, and from the medial and the lateral arcuate ligament on each side."
+    "en": "The lumbar part arises from the lumbar vertebrae by the two crura, and from the medial and lateral arcuate ligaments on each side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2751,7 +2751,7 @@
    },
    "text": {
     "vi": "Các cơ dài chỉ có ở bốn cơ nâng sườn dưới cùng: mỗi cơ vượt qua một xương sườn và bám vào xương sườn thứ hai bên dưới.",
-    "en": "Only the lowest four levatores costarum have long muscles: each passes over one rib and ends on the second rib below."
+    "en": "Only the lowest four levatores costarum have long muscles: each crosses one rib and is inserted into the second rib below."
    },
    "depth": "core",
    "status": "cross_checked",

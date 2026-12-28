@@ -1,5 +1,5 @@
 // The landmark feature uses the existing card, parts tree and Display menu.
-import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
+import { fill, getLang, listOf, nameCap, nameOf, t } from './i18n.js';
 import { $, cardScroll, notice, scrollCard, softName } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { allNow, FRESH, inTurns } from './turns.js';
@@ -494,16 +494,29 @@ class LandmarkFeature {
     this.alone = { was, by: viewer.isolated, shown: viewer.shownNow().ids };
   }
 
-  // Everything comes back that stepped aside for the open landmark: the bones hidden while its own was shown alone (not
-  // when she has shown, hidden or kept parts herself since) and the parts that went see-through. True: bones came back.
-  release() {
+  // What was shown before the open landmark's bone was left alone; null when none is, or when she has shown, hidden or kept
+  // parts herself since
+  before() {
     const viewer = this.viewer, alone = this.alone;
+    if ( ! alone || ! viewer.keeping || viewer.isolated !== alone.by ) return null;
+    const now = viewer.shownNow().ids;
+    return now.length === alone.shown.length && now.every( ( id, i ) => id === alone.shown[ i ] ) ? alone.was : null;
+  }
+
+  // Reset: no landmark open, the colours of all of them on the model (the parts that stepped aside: the caller's)
+  reset() {
+    this.clearSelection();
+    if ( this.app.state.landmarks !== true ) this.setGlobal( true );
+  }
+
+  // Everything comes back that stepped aside for the open landmark: the parts hidden while its bone was shown alone and
+  // those that went see-through. True: hidden parts came back.
+  release() {
+    const viewer = this.viewer, was = this.before();
     viewer.setAside( null );
     this.alone = this.through = null;
-    if ( ! alone || ! viewer.keeping || viewer.isolated !== alone.by ) return false;
-    const now = viewer.shownNow().ids;
-    if ( now.length !== alone.shown.length || now.some( ( id, i ) => id !== alone.shown[ i ] ) ) return false;
-    viewer.showAgain( alone.was );
+    if ( ! was ) return false;
+    viewer.showAgain( was );
     return true;
   }
 
@@ -836,8 +849,8 @@ class LandmarkFeature {
     // nothing checked to say yet: name what it is and where, never an empty block
     if ( last === metadata && ! facts.length && ! sites.length ) {
       const regions = this.app.tree.ui.groups;
-      const region = entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || t( 'region_' + id ) )
-        .join( ', ' ).toLocaleLowerCase( getLang() );
+      const region = listOf( entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || t( 'region_' + id ) ) )
+        .toLocaleLowerCase( getLang() );
       const line = fill( t( region ? 'landmark_plain' : 'landmark_plain_bone' ), {
         name: nameOf( entry.card.names ), region,
         bone: nameOf( this.viewer.parts.get( entry.part )?.def ).toLocaleLowerCase( getLang() ),

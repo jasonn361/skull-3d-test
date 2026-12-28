@@ -318,7 +318,7 @@ NERVES = [
     (run('intercostal_nerve', 9, 11, by=['kh-serratus-posterior', 'wp-serratus-posterior-inferior']), 'serratus_posterior_inferior'),
     (at('nerve.subcostal', by=['kh-serratus-posterior', 'wp-serratus-posterior-inferior']), 'serratus_posterior_inferior'),
     (at(POSTERIOR, detail=('C3, C4', 'C3, C4')), 'splenius_capitis'),
-    (at(POSTERIOR, detail=('các thần kinh sống cổ dưới', 'lower cervical nerves')), 'splenius_cervicis'),
+    (at(POSTERIOR, detail=('các thần kinh gai sống cổ dưới', 'lower cervical nerves')), 'splenius_cervicis'),
     (POSTERIOR, 'iliocostalis longissimus spinalis semispinalis multifidus rotatores interspinales intertransversarii levatores_costarum'),
     (ANTERIOR, 'intertransversarii'),
     (CHEST, 'rectus_abdominis external_oblique'),
@@ -383,8 +383,8 @@ NAMES = {
     'nerve.phrenic': ('thorax_muscles', 'thần kinh hoành', 'phrenic nerve'),
     'nerve.to_levator_ani': ('pelvic_muscles', 'thần kinh cơ nâng hậu môn', 'nerve to levator ani'),
     'nerve.ansa_cervicalis': ('neck_muscles', 'quai cổ', 'ansa cervicalis'),
-    'nerve.posterior_rami': ('back_muscles', 'nhánh sau các thần kinh sống', 'posterior rami of the spinal nerves'),
-    'nerve.anterior_rami': ('neck_muscles', 'nhánh trước các thần kinh sống', 'anterior rami of the spinal nerves'),
+    'nerve.posterior_rami': ('back_muscles', 'nhánh sau các thần kinh gai sống', 'posterior rami of the spinal nerves'),
+    'nerve.anterior_rami': ('neck_muscles', 'nhánh trước các thần kinh gai sống', 'anterior rami of the spinal nerves'),
 }
 
 # What a bone's pack says of a whole that the app shows as several muscles, and is true of each of them: its row says so

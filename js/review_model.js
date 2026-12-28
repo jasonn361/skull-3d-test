@@ -131,7 +131,7 @@ export class ReviewModel {
   }
 
   // a part she had hidden is shown for the question (and hidden again when the panel closes); so is a part whose layer
-  // she turned off or that "Only this" faded, for as long as the question asks about it (the layer stays off)
+  // she turned off, for as long as the question asks about it (the layer stays off)
   showParts( ids, asked = ids ) {
     const v = this.viewer;
     v.setAsked( asked );
