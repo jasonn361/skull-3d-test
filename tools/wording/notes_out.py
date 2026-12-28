@@ -18,12 +18,20 @@ the VTT book's division alone:
   only). They stay in the file, and a note that a student made from them keeps its text. The tip for the deciduous
   teeth stays: its ages are not disputed.
 
-It changes the three packs in place and keeps their layout (one line each); a second run changes nothing.
+A third kind (the person, 2026-12-28: "did i not say the vietnamese should have the memory tips adapted in Vietnamese? Why is
+this just a translation from english to Vietnamese"): a memory tip of the Vietnamese page that quotes an English mnemonic
+("... (giữ nguyên tiếng Anh)"), or only translates one ("Một quý bà đứng giữa hai ông lớn", the lady between two majors). It
+helps nobody who learns in Vietnamese, so it is marked "retired", which hides it like every tip that is not "checked"; the
+English page keeps the English mnemonic. A tip that works in Vietnamese words, sounds or first letters may take its place,
+under an id of its own.
+
+It changes the packs in place and keeps their layout; a second run changes nothing.
 
     python3 tools/wording/notes_out.py            make the changes
     python3 tools/wording/notes_out.py --check    change nothing; exit 1 when a note is back
-Run it after fix.py whenever content/lower_limb, content/thorax or content/skull was taken from an older copy.
+Run it after fix.py whenever a pack was taken from an older copy, and after a tool that writes a pack's tips.json.
 """
+import glob
 import json
 import os
 import sys
@@ -117,8 +125,30 @@ def tooth_tips(text):
     return text
 
 
+QUOTED = 'giữ nguyên tiếng Anh'                                     # so these tips named their own English quote
+TRANSLATED = {'humerus.intertubercular_sulcus.t1.vi'}               # an English mnemonic in Vietnamese words
+
+
+def english(tip):
+    """A tip of the Vietnamese page that is an English mnemonic, quoted or translated."""
+    return tip.get('origin', {}).get('type') == 'adapted-vi' and (QUOTED in tip['text']['vi'] or tip['id'] in TRANSLATED)
+
+
+def english_tips(text):
+    """No English mnemonic on the Vietnamese page."""
+    doc = json.loads(text)
+    how = next(k for k in ({'separators': (',', ':')}, {}, {'indent': 1}) if json.dumps(doc, ensure_ascii=False, **k) == text.rstrip('\n'))
+    for tip in [tip for part in doc['parts'].values() for tip in part['tips'] if english(tip) and tip['checked']['status'] == 'checked']:
+        tip['checked']['status'] = 'retired'
+    return json.dumps(doc, ensure_ascii=False, **how) + text[len(text.rstrip('\n')):]
+
+
+def packs_of_tips():
+    return sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'content', '*', 'tips.json')))
+
+
 STEPS = [('content/lower_limb/facts.json', tarsal_fact), ('content/lower_limb/cards.json', tarsal_card), ('content/thorax/facts.json', ribs_fact),
-         ('content/skull/tips.json', tooth_tips)]
+         ('content/skull/tips.json', tooth_tips)] + [(p, english_tips) for p in packs_of_tips()]
 
 
 def state():
@@ -144,6 +174,9 @@ def state():
             out.append(f'the tip {tip} is gone from content/skull/tips.json: it is hidden, not deleted')
         elif tips[tip]['checked']['status'] != 'disputed' or fact not in tips[tip]['refers_to']:
             out.append(f'the tip {tip} is not marked disputed, or does not name {fact}')
+    for p in packs_of_tips():
+        for part in json.load(open(os.path.join(ROOT, p), encoding='utf-8'))['parts'].values():
+            out += [f'{p}: the Vietnamese tip {tip["id"]} is an English mnemonic and is shown' for tip in part['tips'] if english(tip) and tip['checked']['status'] == 'checked']
     return out
 
 
@@ -163,7 +196,7 @@ def main():
     left = state()
     for line in left:
         print(line)
-    print('NOTES OUT: ' + ('FAIL' if left else 'PASS') + ' (tarsal bones: the two rows of the VTT book alone; the note on ribs 8 to 12 and the two tips on the order of eruption: hidden)')
+    print('NOTES OUT: ' + ('FAIL' if left else 'PASS') + ' (tarsal bones: the two rows of the VTT book alone; the note on ribs 8 to 12, the two tips on the order of eruption and the Vietnamese tips that quote an English mnemonic: hidden)')
     sys.exit(1 if left else 0)
 
 
