@@ -2,13 +2,14 @@
 // (tools/wrist), and js/places.js brings along what was stored before: pinned notes, writing on 3D pictures, cameras.
 // Here are corners of bones and tendons as they stood in 11.2.0: each must lie on the same corner of the same part now,
 // on either arm, and a view of a bone must show the bone as it did. If a bone of the arm is ever moved or built anew,
-// this says FAIL: old notes need to be told where it went. No browser, a second or two:
+// this says FAIL: old notes need to be told where it went. The same for what a later release drew anew (ANEW).
+// No browser, a second or two:
 //   node tests/places.mjs        (last line PLACES: PASS|FAIL)
 import fs from 'node:fs'; import { register } from 'node:module';
 
 const root = new URL( '../', import.meta.url ), three = new URL( 'vendor/three/build/three.module.js', root ).href;
 register( 'data:text/javascript,' + encodeURIComponent( `export const resolve = ( name, from, next ) => next( name === 'three' ? '${ three }' : name, from );` ) );
-const { spotNow, spotThen, viewNow, PLACES } = await import( new URL( 'js/places.js', root ).href );
+const { spotNow, spotThen, viewNow, PLACES } = await import( new URL( 'js/places.js', root ).href ), THREE = await import( three );
 
 const BONES = {
   scaphoid_r: [ [ - 0.257529, 0.856655, 0.014045 ], [ - 0.281956, 0.855695, 0.023949 ], [ - 0.272883, 0.857565, 0.011682 ], [ - 0.272961, 0.847128, 0.020175 ] ],
@@ -31,14 +32,21 @@ const SOFT = { // (clear of the straps, which push the tendons under them by a m
   'muscle.opponens_pollicis_r': [ [ - 0.285846, 0.830113, 0.040164 ] ],
   'muscle.brachioradialis_r': [ [ - 0.287047, 0.875925, 0.011417 ] ],
 };
+// parts that were drawn anew since: places of their surface as it was before the release that did it, where it moved most.
+// [ how many steps js/places.js had then, the model's file, { part: places } ]. A note there must lie on the part, close by
+const ANEW = [
+];
 
-// the places of every part of a model's file, [ x, y, z, ... ]
+// the places of every part of a model's file, [ x, y, z, ... ]; faces: its triangles
+const faces = new Map();
 function read( file ) {
   const b = fs.readFileSync( new URL( file, root ) ), n = b.readUInt32LE( 12 ), j = JSON.parse( b.toString( 'utf8', 20, 20 + n ) ), out = new Map();
   for ( const node of j.nodes ) {
     if ( node.mesh === undefined ) continue;
     const a = j.accessors[ j.meshes[ node.mesh ].primitives[ 0 ].attributes.POSITION ], v = j.bufferViews[ a.bufferView ], at = 28 + n + ( v.byteOffset || 0 ) + ( a.byteOffset || 0 ), step = v.byteStride || 12;
-    out.set( node.name.replace( /_r$/, '' ) + '_r', Float32Array.from( { length: a.count * 3 }, ( _, i ) => b.readFloatLE( at + Math.floor( i / 3 ) * step + i % 3 * 4 ) ) );
+    const id = node.name.replace( /_r$/, '' ) + '_r', f = j.accessors[ j.meshes[ node.mesh ].primitives[ 0 ].indices ], w = f.componentType === 5125 ? 4 : 2, from = 28 + n + ( j.bufferViews[ f.bufferView ].byteOffset || 0 ) + ( f.byteOffset || 0 );
+    out.set( id, Float32Array.from( { length: a.count * 3 }, ( _, i ) => b.readFloatLE( at + Math.floor( i / 3 ) * step + i % 3 * 4 ) ) );
+    faces.set( id, Uint32Array.from( { length: f.count }, ( _, i ) => ( w === 4 ? b.readUInt32LE( from + i * 4 ) : b.readUInt16LE( from + i * 2 ) ) ) );
   }
   return out;
 }
@@ -47,6 +55,17 @@ const middle = ( p ) => [ 0, 1, 2 ].map( ( k ) => { let lo = Infinity, hi = - In
 const attribute = ( p ) => ( { count: p.length / 3, getX: ( i ) => p[ i * 3 ], getY: ( i ) => p[ i * 3 + 1 ], getZ: ( i ) => p[ i * 3 + 2 ] } );
 for ( const id of [ ...Object.keys( BONES ), ...Object.keys( SOFT ) ] ) parts.set( id, { def: { center: middle( now.get( id ) ) }, mesh: { geometry: { attributes: { position: attribute( now.get( id ) ) } } } } );
 const app = { viewer: { parts, studySide: 'right' }, section: { id: 'upper_limb' } };
+// the nearest place of a part's surface, as the app asks for it
+const surface = ( id ) => ( { closestPointToPoint( at ) {
+  const p = now.get( id ), f = faces.get( id ), t = new THREE.Triangle(), q = new THREE.Vector3(), point = new THREE.Vector3();
+  let distance = Infinity;
+  for ( let i = 0; i < f.length; i += 3 ) {
+    t.a.fromArray( p, f[ i ] * 3 ); t.b.fromArray( p, f[ i + 1 ] * 3 ); t.c.fromArray( p, f[ i + 2 ] * 3 );
+    const d = t.closestPointToPoint( at, q ).distanceTo( at );
+    if ( d < distance ) { distance = d; point.copy( q ); }
+  }
+  return { distance, point };
+} } );
 
 const far = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ) * 1000, other = ( a ) => [ - a[ 0 ], a[ 1 ], a[ 2 ] ];
 const off = ( id, p ) => { const q = now.get( id ); let d = Infinity; for ( let i = 0; i < q.length; i += 3 ) d = Math.min( d, far( p, [ q[ i ], q[ i + 1 ], q[ i + 2 ] ] ) ); return d; };
@@ -66,6 +85,17 @@ for ( const [ set, most ] of [ [ BONES, 0.02 ], [ SOFT, 0.8 ] ] ) for ( const [ 
   const cam = { p: [ p[ 0 ] + 0.03, p[ 1 ] + 0.004, p[ 2 ] + 0.09 ], t: [ p[ 0 ] + 0.004, p[ 1 ] + 0.004, p[ 2 ] ], up: [ 0, 1, 0 ] }, view = viewNow( { kind: 'part', part: id, cam }, app );
   ok( name + ', seen in its picture', far( seen( view.cam, spot.p ), seen( cam, p ) ), 0.03 );
 } );
+for ( const [ places, file, set ] of ANEW ) {
+  for ( const [ id, p ] of read( file ) ) if ( set[ id ] ) { now.set( id, p ); parts.set( id, { def: { center: middle( p ) }, mesh: { geometry: { attributes: { position: attribute( p ) }, boundsTree: surface( id ) } } } ); }
+  for ( const [ id, spots ] of Object.entries( set ) ) spots.forEach( ( p, i ) => {
+    const n = [ 0, 0, 1 ], spot = spotNow( { p, n, places }, [ id ], app ), name = `${ id } ${ i + 1 }, drawn anew`;
+    ok( name, surface( id ).closestPointToPoint( new THREE.Vector3( ...spot.p ) ).distance * 1000, 0.5 );
+    ok( name + ', close by', far( spot.p, p ), 9 );
+    ok( name + ', the other arm', far( other( spotNow( { p: other( p ), n, places }, [ id ], app ).p ), spot.p ), 0.02 );
+    ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, { places }, [ id ], app ).p, p ), id.startsWith( 'nerve.' ) ? 1 : 5 );   // (only a line knows its way back)
+    ok( name + ', stored since then', far( spotNow( { p, n, places: PLACES }, [ id ], app ).p, p ), 0 );
+  } );
+}
 for ( const x of bad ) console.log( 'OFF', x );
 console.log( `${ done } looked at, ${ bad.length } wrong` );
 console.log( bad.length ? 'PLACES: FAIL' : 'PLACES: PASS' );
