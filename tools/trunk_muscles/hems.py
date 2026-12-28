@@ -24,8 +24,10 @@ again when the belly wall changes. tools/tendons/apply.py leaves this mark alone
 then  python -I tools/tendons/even.py upper_limb_muscles
 then  WORK=<any folder> python tools/soft_landmarks/build.py upper_limb_muscles --only muscle.pectoralis_major_r
 then  python tools/outward/turn.py upper_limb_muscles --check
---check writes nothing and exits 1 when the stored models are not what the tool makes (the pale mark is even.py's to check)."""
-import json, os, subprocess, sys, tempfile
+--check writes nothing and exits 1 when the stored models are not what the tool makes (the pale mark is even.py's to check). Where
+tools/muscles/apart.py has laid the muscle beside subclavius and pectoralis minor since, only the points it moved may differ; after a
+new run of this tool, run that one again."""
+import json, os, subprocess, sys, tempfile, zlib
 import numpy as np
 import shapely
 import shapely.geometry as SG
@@ -301,13 +303,22 @@ def made():
     return out
 
 
+def laid_apart(level, d, p):
+    """whether the stored muscle is as tools/muscles/apart.py left it, with nine tenths and more of the points p this tool made still in it"""
+    shape = zlib.crc32(np.asarray(d['indices']).astype(np.uint32).tobytes(), zlib.crc32(np.asarray(d['POSITION']).astype(np.float32).tobytes()))
+    with open(os.path.join(ROOT, 'tools', 'muscles', 'APART.json'), encoding='utf-8') as fh:
+        pairs = json.load(fh).get('upper_limb_muscles', {}).get(level, {})
+    left = {s for k, v in pairs.items() for n, s in zip(k.split(' x '), v) if f'muscle.{n}_r' == PART}
+    return f'{shape:08x}' in left and (cKDTree(np.asarray(d['POSITION'], float)).query(p)[0] < 2e-6).mean() > 0.9
+
+
 def main():
     new = made(); bad = []; B = None if '--check' in sys.argv else IX.bake_module(); mp = os.path.join(ROOT, DIR, 'manifest.json'); raw = open(mp, encoding='utf-8').read(); man = json.loads(raw); note = next(q for q in man['parts'] if q['id'] == PART)
     for level in LEVELS:
         path = os.path.join(ROOT, DIR, f'muscles_{level}.glb'); j, b = IX.read_glb(path); P = IX.parts_of(j, b); p, f, mark = new[level]; old = P[PART]
         if B is None:
             have = np.asarray(old['POSITION'], float)
-            if have.shape != p.shape or np.abs(have - p).max() > 2e-6 or not np.array_equal(np.asarray(old['indices']).reshape(-1, 3), f): bad.append(level)
+            if (have.shape != p.shape or np.abs(have - p).max() > 2e-6 or not np.array_equal(np.asarray(old['indices']).reshape(-1, 3), f)) and not laid_apart(level, old, p): bad.append(level)
             continue
         put = {PART: {**{k: x for k, x in old.items() if k not in ('POSITION', 'indices', 'COLOR_0')}, 'POSITION': p, 'indices': f.ravel(), 'COLOR_0': np.stack([mark] * 4, 1)}}; P[PART] = put[PART]
         shade(B, P, put, level, BEHIND); IX.write_glb(path, j, b, put); note['triangles'][level] = len(f); print(level, 'written')
