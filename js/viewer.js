@@ -1088,15 +1088,16 @@ export class Viewer {
   }
   _shows( p ) { return ! p.hidden && ! ( p.aux && ! this.auxOn?.has( p.aux ) ); }
   // The files that a shown part needs: its own and those that go with it. A muscle, which may play, is bent by the muscles and bones round it, hidden or
-  // not (js/muscle_motion.js reckons with those within 4 cm): beside a coarser latissimus dorsi the biceps had a notch
+  // not (js/muscle_motion.js reckons with those within 4 cm): beside a coarser latissimus dorsi the biceps had a notch. And what may move brings the
+  // hidden bones that only a movement shows (aux), else the model turned coarser as it began
   _filesFor( id, p ) {
     const F = this._files, had = F.need.get( id );
     if ( had ) return had;
-    const own = F.of.get( id ), out = new Set( [ own, ...F.go[ own ] ] ), b = p.def.layer === 'muscle' && p.def.bbox;
-    if ( b ) for ( const [ other, q ] of [ ...this.parts, ...( this.playParts || [] ) ] ) {
+    const own = F.of.get( id ), out = new Set( [ own, ...F.go[ own ] ] ), solid = ( q ) => [ 'muscle', 'bone', 'cartilage' ].includes( q.def.layer || 'bone' ), b = p.def.layer === 'muscle' && p.def.bbox;
+    if ( solid( p ) ) for ( const [ other, q ] of [ ...this.parts, ...( this.playParts || [] ) ] ) {
       const i = F.of.get( other ), c = q.def.bbox;
-      if ( i === undefined || out.has( i ) || ! c || ! [ 'muscle', 'bone', 'cartilage' ].includes( q.def.layer || 'bone' ) ) continue;
-      if ( c.min.every( ( x, k ) => x <= b.max[ k ] + 0.04 && c.max[ k ] >= b.min[ k ] - 0.04 ) ) out.add( i );
+      if ( i === undefined || out.has( i ) ) continue;
+      if ( q.aux || b && c && solid( q ) && c.min.every( ( x, k ) => x <= b.max[ k ] + 0.04 && c.max[ k ] >= b.min[ k ] - 0.04 ) ) out.add( i );
     }
     F.need.set( id, [ ...out ] );
     return F.need.get( id );
