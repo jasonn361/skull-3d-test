@@ -1,9 +1,8 @@
 """crumbs.py REGION LEVEL ; crumbs.py REGION apply : the last touch on the finished shapes, after tuck_apply.py (crumbs_all.sh runs it for all regions, levels side by side).
 The first form works out the moves (WORK/crumbs_REGION_LEVEL.pkl), the second puts those of the three levels into shapes/REGION.npz.
 
-1. Even sides (EVEN): a band that was cut narrower gets its outline back on one line at every level.
-2. Crumbs: a ligament ends inside the bone it holds, and here and there a crumb of it, up to 2 mm2, came out of the bone again beyond its border, ringed in ink.
-   Every ligament is looked at from 26 sides, straight on; the points round a crumb go a little further into the bone, at most MOST mm.
+Crumbs: a ligament ends inside the bone it holds, and here and there a crumb of it, up to 2 mm2, came out of the bone again beyond its border, ringed in ink.
+Every ligament is looked at from 26 sides, straight on; the points round a crumb go a little further into the bone, at most MOST mm.
 
 Points only move, their number and order stay. So the shares of shapes/follow_REGION.npz still count: only the points in that file move along.
 """
@@ -25,29 +24,6 @@ PX, WIDE, CELL, AIR = 0.15, 0.2, 60.0, 25.0  # mm a pixel, and for long parts, w
 MOST, UNDER, ROUND, STEP = 1.2, 0.15, 3.0, 0.25  # mm: a point moves no further; so far under the bone's face; so far round a crumb it is worked on; sampled every
 ROUNDS, TURNS = 6, 4
 LARYNX = {"vertebral_column": "larynx"}  # (one file of shapes for both layers, the shares are apart)
-# part > the stretch (height y, mm) and half its width at some heights, for both sides
-EVEN = {
-    "vertebral_column": {
-        "lig.anterior_longitudinal": [(1523.0, 6.9), (1528.0, 5.75), (1532.0, 4.85), (1535.0, 4.05), (1537.5, 3.2), (1539.5, 3.05)],
-    }
-}
-
-
-def even(v, f, top, line):
-    """the border of the outer face goes sideways onto the line, and nothing of the band (its edge, its inner face) stands out beyond it"""
-    y, w = np.array(line).T
-    fo = f[top[f].all(1)]
-    e = np.sort(np.vstack([fo[:, [0, 1]], fo[:, [1, 2]], fo[:, [2, 0]]]), 1)
-    u, c = np.unique(e, axis=0, return_counts=True)
-    rim = np.zeros(len(v), bool)
-    rim[u[c == 1]] = True
-    to = np.interp(v[:, 1], y, w)
-    x = np.abs(v[:, 0])
-    rim &= x > 0.6 * to  # (not the end across the band)
-    soft = np.clip(np.minimum(v[:, 1] - y[0], y[-1] - v[:, 1]) / 1.0, 0, 1)
-    out = v.copy()
-    out[:, 0] = np.sign(v[:, 0]) * (x + soft * (np.where(rim, to, np.minimum(x, to)) - x))
-    return out
 
 
 class View:
@@ -276,14 +252,7 @@ if __name__ == "__main__":
     P = os.path.join(REPO, "tools", "ligaments", "refit", "shapes")
     S = dict(np.load(f"{P}/{region}.npz"))
     if what != "apply":
-        for k, line in EVEN.get(region, {}).items():
-            q = f"{what}/{k}__"
-            v = S[q + "v"].astype(float) * 1000
-            w = even(v, S[q + "f"].astype(np.int64), S[q + "o"] > 0, line)
-            print(region, what, k, "sides even, points moved at most", round(float(np.linalg.norm(w - v, axis=1).max()), 2), "mm", flush=True)
-            S[q + "v"] = (w / 1000).astype(np.float32)
-        D = {k: S[f"{what}/{k}__v"].astype(float) * 1000 for k in EVEN.get(region, {})}
-        pickle.dump({**D, **clean(region, what, S)}, open(f"{WORK}/crumbs_{region}_{what}.pkl", "wb"))
+        pickle.dump(clean(region, what, S), open(f"{WORK}/crumbs_{region}_{what}.pkl", "wb"))
         sys.exit()
     F = {r: dict(np.load(f"{P}/follow_{r}.npz")) for r in (region, LARYNX.get(region)) if r}
     for lv in ("full", "medium", "low"):

@@ -77,7 +77,9 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
    but the attachment marks need triangles there that are not longer than the mark.
 
 10. **Crumbs** (`crumbs.py`). A ligament ends inside the bone it holds. Where the bone's face is uneven, a crumb of it, up to 2 mm2, came out again beyond its border, ringed in ink.
-   The points round it go a little further in, at most 1.2 mm. `EVEN` there gives a band that was cut narrower its straight sides back on every level (the upper end of the anterior longitudinal ligament).
+   The points round it go a little further in, at most 1.2 mm.
+11. **The front long ligament's upper end** (`cord.py`, after `collect.py` of the spine). Above the axis it is a narrow cord in the midline (Gray, Kenhub), the source's is 15 mm wide up there. The points of its last
+   20 mm go inwards and lie in front of the membrane between atlas and axis; everything below the axis keeps the source's width (32 mm in the lower back). Shape and shares go along together.
    Its moves belong to the shapes they were worked out for: after any change of the shapes work them out again before `apply`, which puts them in once.
 
 ## Ligaments the source atlas lacks
@@ -93,7 +95,7 @@ The textbooks name ligaments that Z-Anatomy has not drawn (the list with its sou
 
 | module | laid into | makes |
 | --- | --- | --- |
-| `fit_neck.py` | spine | capsules of the facet joints (C2 to S1), of the lateral atlantoaxial and of the atlanto-occipital joints; lateral atlanto-occipital ligament, membranes between atlas and axis in front and behind, upright bands of the cruciform ligament. Again: the upper end of the anterior longitudinal ligament; the yellow and interspinous ligaments without a piece between atlas and axis |
+| `fit_neck.py` | spine | capsules of the facet joints (C2 to S1), of the lateral atlantoaxial and of the atlanto-occipital joints; lateral atlanto-occipital ligament, membranes between atlas and axis in front and behind, upright bands of the cruciform ligament. (The upper end of the anterior longitudinal ligament: `cord.py`.) Again: the yellow and interspinous ligaments without a piece between atlas and axis |
 | `fit_hand.py` | wrist | saddle joint of the thumb: capsule, anterior oblique, posterior oblique, dorsoradial and first intermetacarpal ligament; interosseous carpometacarpal, radiate carpal and dorsal ulnocarpal ligament. Again: the radiocarpal and palmar ulnocarpal bands and the ulnar collateral ligament of the wrist; the tiles of the thumb leave the ligaments of the fingers II to V |
 | `fit_plates.py` | fingers | palmar ligaments of the metacarpophalangeal joints, the deep transverse metacarpal ligament again on their edges |
 | `fit_forearm.py` | (none) | the oblique cord again, on both bones |

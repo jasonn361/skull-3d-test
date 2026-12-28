@@ -273,7 +273,7 @@ def fit(bone, far, boxes, step=STEP, clean=0.0):
     """The painted area of one level: a number at each point of the bone (m, below nought inside), its size, what it misses,
     the size it ought to have. clean: no spot further than this (m) from where the area ends (0: such spots of a large
     triangle are let be)."""
-    v, f = bone['v'], bone['f']; take, tri, w, a, p, n = points_near(bone, [(lo - 2 * clean, hi + 2 * clean) for lo, hi in boxes], step)
+    v, f = bone['v'], bone['f']; take, tri, w, a, p, n = points_near(bone, boxes, step)
     d = far(p, n)
     # (the corners of the bone's triangles: a corner that the model holds several times, once for each fold, is one)
     used, c = np.unique(f[take], return_inverse=True); c = c.reshape(-1, 3)
@@ -295,6 +295,14 @@ def fit(bone, far, boxes, step=STEP, clean=0.0):
     inside = M @ g < 0
     out = np.full(len(v), np.abs(own).max()); out[used] = g[one]
     return out, float(a[inside].sum()), float(a[inside != (d < 0)].sum()), float(a[d < 0].sum())
+
+
+def tidied(bone, far, boxes, clean, step=STEP):
+    """fit(), and once more for an area with a spot further than clean (m) from its place, now with an eye on the triangles
+    round it."""
+    got = fit(bone, far, boxes, step); wide = [(lo - 2 * clean, hi + 2 * clean) for lo, hi in boxes]
+    take, tri, w, a, p, n = points_near(bone, wide, step); shown = (w * got[0][bone['f'][take]][tri]).sum(1) < 0
+    return fit(bone, far, wide, step, clean) if a[shown & (far(p, n) > clean)].sum() >= SPECK else got
 
 
 class Painted:
@@ -329,7 +337,7 @@ def renew(where, l, old, model, bone, got, asked=B.LEVELS, same=SAME, clean=0.0)
     boxes, far = got; full = B.meshes(model, 'full')[bone]; light = carried(full, far, boxes); l, mark, g, text, differs = dict(l), dict(old), {}, [], False
     for lv in B.LEVELS:
         m = B.meshes(model, lv)[bone]
-        g[lv], size, missed, want = fit(m, light if lv != 'full' else far, boxes, clean=clean); new = packed(m, g[lv])
+        how = (m, light if lv != 'full' else far, boxes); g[lv], size, missed, want = tidied(*how, clean) if clean else fit(*how); new = packed(m, g[lv])
         if new is None:
             text.append(f'{lv} lost, let be'); continue
         text.append(f'{lv} {size * 1e6:.0f}' + (f' (missed {missed * 1e6:.1f})' if missed > 0.03 * want else ''))

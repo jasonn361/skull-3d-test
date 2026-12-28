@@ -92,7 +92,7 @@ L.update({
         F=('It is the upward continuation of the supraspinous ligament and gives attachment to the trapezius and other neck muscles.',
            'Dây chằng là phần liên tiếp lên trên của dây chằng trên gai và là chỗ bám của cơ thang và các cơ khác ở cổ.', ['tma-cervical-spine', 'wp-nuchal-ligament'])),
     'intertransverse': dict(
-        vi='dây chằng gian ngang', en='intertransverse ligaments', la='ligg. intertransversaria', alt=['dây chằng gian mỏm ngang'], src=[VTT], bones=V[1:-1],
+        vi='dây chằng gian ngang', en='intertransverse ligaments', la='ligg. intertransversaria', alt=['dây chằng gian mỏm ngang'], src=[VTT], bones=V[:-1],
         A=('The intertransverse ligaments join the transverse processes of neighbouring vertebrae.', 'Các dây chằng gian ngang nối các mỏm ngang của các đốt sống kề nhau.',
            SPINE + ['wp-intertransverse-ligament'], ['vertebra_t6.transverse_process']),
         F=('They limit bending of the spine to the side.', 'Dây chằng hạn chế cột sống nghiêng sang bên.', ['kh-joints-ligaments-vertebral-column', 'els-intertransverse'])),
