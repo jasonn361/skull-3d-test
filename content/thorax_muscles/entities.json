@@ -493,7 +493,7 @@
    "id": "set.transverse_process.c7_t11",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống cổ VII đến đốt sống ngực XI",
+    "vi": "mỏm ngang các đốt sống từ cổ VII đến ngực XI",
     "en": "transverse processes of C7 to T11"
    },
    "members": [
@@ -516,7 +516,7 @@
    "id": "set.rib.1_12",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn I đến XII",
+    "vi": "các xương sườn I đến XII",
     "en": "ribs 1 to 12"
    },
    "members": [
@@ -539,7 +539,7 @@
    "id": "set.rib.1_11",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn I đến XI",
+    "vi": "các xương sườn I đến XI",
     "en": "ribs 1 to 11"
    },
    "members": [
@@ -561,7 +561,7 @@
    "id": "set.rib.2_12",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn II đến XII",
+    "vi": "các xương sườn II đến XII",
     "en": "ribs 2 to 12"
    },
    "members": [
@@ -583,7 +583,7 @@
    "id": "set.costal_groove.1_11",
    "layer": "bone",
    "names": {
-    "vi": "rãnh sườn I đến XI",
+    "vi": "rãnh sườn của các xương sườn I đến XI",
     "en": "costal grooves of ribs 1 to 11"
    },
    "members": [
@@ -605,7 +605,7 @@
    "id": "set.rib.6_9",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn VI đến IX",
+    "vi": "các xương sườn VI đến IX",
     "en": "ribs 6 to 9"
    },
    "members": [
@@ -620,7 +620,7 @@
    "id": "set.rib.8_11",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn VIII đến XI",
+    "vi": "các xương sườn VIII đến XI",
     "en": "ribs 8 to 11"
    },
    "members": [
@@ -635,7 +635,7 @@
    "id": "set.costal_cartilage.2_6",
    "layer": "bone",
    "names": {
-    "vi": "sụn sườn II đến VI",
+    "vi": "các sụn sườn II đến VI",
     "en": "costal cartilages 2 to 6"
    },
    "members": [
@@ -651,7 +651,7 @@
    "id": "set.costal_cartilage.5_7",
    "layer": "bone",
    "names": {
-    "vi": "sụn sườn V đến VII",
+    "vi": "các sụn sườn V đến VII",
     "en": "costal cartilages 5 to 7"
    },
    "members": [
@@ -665,7 +665,7 @@
    "id": "set.intercostal_nerve.7_11",
    "layer": "nerve",
    "names": {
-    "vi": "thần kinh gian sườn VII đến XI",
+    "vi": "các thần kinh gian sườn VII đến XI",
     "en": "intercostal nerves 7 to 11"
    },
    "members": [
@@ -681,7 +681,7 @@
    "id": "set.rib.5_12",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn V đến XII",
+    "vi": "các xương sườn V đến XII",
     "en": "ribs 5 to 12"
    },
    "members": [
@@ -700,7 +700,7 @@
    "id": "set.rib.10_12",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn X đến XII",
+    "vi": "các xương sườn X đến XII",
     "en": "ribs 10 to 12"
    },
    "members": [
@@ -714,7 +714,7 @@
    "id": "set.costal_cartilage.7_10",
    "layer": "bone",
    "names": {
-    "vi": "sụn sườn VII đến X",
+    "vi": "các sụn sườn VII đến X",
     "en": "costal cartilages 7 to 10"
    },
    "members": [
@@ -729,7 +729,7 @@
    "id": "set.transverse_process.l1_l4",
    "layer": "bone",
    "names": {
-    "vi": "mỏm sườn đốt sống thắt lưng I đến IV",
+    "vi": "mỏm sườn các đốt sống thắt lưng I đến IV",
     "en": "transverse processes of L1 to L4"
    },
    "members": [
@@ -744,7 +744,7 @@
    "id": "set.rib.7_12",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn VII đến XII",
+    "vi": "các xương sườn VII đến XII",
     "en": "ribs 7 to 12"
    },
    "members": [
@@ -761,7 +761,7 @@
    "id": "set.body.l1_l3",
    "layer": "bone",
    "names": {
-    "vi": "thân đốt sống thắt lưng I đến III",
+    "vi": "thân các đốt sống thắt lưng I đến III",
     "en": "bodies of L1 to L3"
    },
    "members": [
@@ -1025,7 +1025,7 @@
    "layer": "nerve",
    "external": true,
    "names": {
-    "vi": "nhánh sau các thần kinh sống",
+    "vi": "nhánh sau các thần kinh gai sống",
     "en": "posterior rami of the spinal nerves"
    },
    "vi_status": "checked"
@@ -1322,7 +1322,7 @@
    "layer": "nerve",
    "external": true,
    "names": {
-    "vi": "nhánh trước các thần kinh sống",
+    "vi": "nhánh trước các thần kinh gai sống",
     "en": "anterior rami of the spinal nerves"
    },
    "vi_status": "checked"

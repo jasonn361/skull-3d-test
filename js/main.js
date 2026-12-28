@@ -1,7 +1,7 @@
 // Start-up and wiring between the 3D view and the page controls.
 import './page_lang.js'; // (window.PageLang; as a rule the page's head has loaded it already)
 import { Viewer, THREE, partLayer } from './viewer.js';
-import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
+import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill, listOf } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
@@ -295,7 +295,7 @@ function showSkipped() {
     const lang = getLang() === 'en' ? 'en' : 'vi';
     const names = [ ...new Set( [ ...skippedLayers ].map( ( id ) => ( REGISTRY.regions || [] ).find( ( r ) => r.id === id )?.layers?.[ 0 ] ) ) ]
       .map( ( l ) => SKIP_NAMES[ l ]?.[ lang ] ).filter( Boolean );
-    return names.length ? t( 'layer_skipped' ).replace( '{layers}', names.join( ', ' ) ) : t( 'layer_skipped_any' );
+    return names.length ? t( names.length > 1 ? 'layer_skipped_many' : 'layer_skipped' ).replace( '{layers}', listOf( names, lang ) ) : t( 'layer_skipped_any' );
   };
   ui.notice( text, 0, { label: () => t( 'retry' ), fn: () => location.reload() } );
 }
@@ -1227,10 +1227,13 @@ function setRestPale( on ) {
 // everything about the view as it was at first: the card closed and nothing picked, a Play at rest, the spread together and
 // its slider at 1, "Only this" over and its switch off, no part hidden, "Show on model" as at first, the home view. What is
 // loaded and which layers are on stays, and so do the settings of the Display menu and the notes.
-// A question or open notes have the model for themselves: there only the parts and the view come back
+// A round of the review (a question, the answers gone through) or open notes have the model for themselves: there only the
+// parts and the view come back
 function resetView() {
   framingStarts();
-  if ( ! featureAction( 'blockPartPick' ) && ! window.skullApp?.partLock ) {
+  const whole = ! document.body.classList.contains( 'rv-focus' ) && ! window.skullApp?.partLock;
+  window.skullApp?.review?.viewReset?.( whole );
+  if ( whole ) {
     window.__motion?.reset?.();
     window.skullApp?.joints?.stop?.();
     viewer.cancelApartSoon();
@@ -1240,9 +1243,9 @@ function resetView() {
     viewer.select( null );
     relationsFeature()?.reset?.();
     setRestPale( false );
-    if ( viewer.spreadScale !== 1 ) setSpread( 1 );
   }
   viewer.reset();
+  if ( whole && viewer.spreadScale !== 1 ) setSpread( 1 );   // (the parts are on their way home by now: no jump)
 }
 
 const reducedMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
@@ -2129,7 +2132,7 @@ function leaveListPage() { if ( matchMedia( FEW ).matches && drawerOpen() ) setP
 // batch that would leave nothing on screen; the eyes are disabled then anyway.
 function eyeTap( ids, hidden ) {
   if ( viewer.keeping && viewer.framed ) framingStarts();
-  viewer.setPartsHidden( ids, hidden );
+  viewer.setPartsHidden( ids, hidden, true );
 }
 
 function wireDrawer() {
@@ -2507,6 +2510,8 @@ function footChanged() { placeFootBoxes(); placeToasts(); if ( ! $( 'hint' ).hid
 function syncRest() {
   const b = $( 'rest-pale' );
   if ( ! b || ! viewer ) return false;
+  // (a page's picture may have brought its own: that is over with its "Only this")
+  if ( ! viewer.keeping && viewer.restPale !== state.restPale ) viewer.restPale = state.restPale;
   const on = String( viewer.restPale ), show = viewer.hasRest, turns = b.hidden === show;
   if ( b.getAttribute( 'aria-checked' ) !== on ) b.setAttribute( 'aria-checked', on );
   if ( ! turns ) return false;
@@ -2525,7 +2530,7 @@ function syncRest() {
 // when it goes moves to the model.
 const PUTBACK_GAP = 12;
 // The spread's slider and the switch of "Only this" (and Reset, where it stands over the row of views) lie on the model's free
-// area: they come and go, so the area does not count them (but for the switch on a low stage, see updateInsets). The names on
+// area: they come and go, so the area does not count them (but for the switch, see updateInsets). The names on
 // the model keep clear of them.
 let footBoxes = [];
 function placeFootBoxes( app = $( 'app' ).getBoundingClientRect() ) {
@@ -3199,8 +3204,9 @@ function updateInsets( animate = true, framing = true, app = $( 'app' ).getBound
   // a stage too short for them (a tall sheet; a phone's sheet at half): the spread's slider and the switch are put away
   document.body.classList.toggle( 'stage-short', H - bottom - top < ( phone ? 230 : 150 ) );
   document.body.classList.toggle( 'stage-least', H - bottom - top < 150 ); // (the switch of "Only this" needs less)
-  // (on a low stage, a phone's, the switch would lie over a good part of what is shown on its own: it counts there)
-  if ( H - bottom - top < 420 && $( 'rest-pale' ).getClientRects().length ) bottom += 56;
+  // (the switch of "Only this" counts: what is shown on its own would reach under it, and where the slider comes as well
+  // the two hid the lower end of two parts)
+  if ( $( 'rest-pale' ).getClientRects().length ) bottom += 56;
   // upright: the list lies over the model; a framing that starts while it is open keeps clear of it (see framingStarts)
   if ( ! frame && ! wide && ! phone && drawerOpen() && uprightInset ) left = railR + dw + 6;
   // (the names on the model keep clear of it at once: one stood half under the list, its first letters covered)
@@ -3350,7 +3356,8 @@ function applyViewPresets() {
     // a view that stood beside it on the page before does so here: see framingStarts)
     if ( ( kept?.beside || params.has( 'select' ) ) && drawerOpen() && ! isWide() && ! isPhone() ) { uprightInset = true; updateInsets( false, false ); }
     if ( kept ) {
-      const there = kept.hidden.filter( ( k ) => viewer.parts.has( k ) ), keep = ( kept.keep || [] ).filter( ( k ) => viewer.parts.has( k ) );
+      // (nothing of what "Only this" kept is here, its layer or region was taken out: only what was hidden before it is)
+      const there = ( kept.keep ? kept.gone : kept.hidden ).filter( ( k ) => viewer.parts.has( k ) ), keep = ( kept.keep || [] ).filter( ( k ) => viewer.parts.has( k ) );
       if ( keep.length ) {
         viewer.keepOnly( keep, kept.kind, kept.gone );
         if ( keep.length === 1 && keep[ 0 ] === kept.selected ) viewer.frameShown(); // (its picture: until the camera stands where it was)

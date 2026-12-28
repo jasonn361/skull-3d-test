@@ -17,7 +17,7 @@
    "a": "muscle.levatores_costarum",
    "b": "set.rib.1_12",
    "text": {
-    "vi": "Bám tận: xương sườn I đến XII.",
+    "vi": "Bám tận: các xương sườn I đến XII.",
     "en": "Insertion: ribs 1 to 12."
    },
    "depth": "core",
@@ -48,7 +48,7 @@
    "a": "muscle.external_intercostals",
    "b": "set.rib.1_11",
    "text": {
-    "vi": "Nguyên ủy: xương sườn I đến XI.",
+    "vi": "Nguyên ủy: các xương sườn I đến XI.",
     "en": "Origin: ribs 1 to 11."
    },
    "depth": "core",
@@ -71,7 +71,7 @@
    "a": "muscle.external_intercostals",
    "b": "set.rib.2_12",
    "text": {
-    "vi": "Bám tận: xương sườn II đến XII.",
+    "vi": "Bám tận: các xương sườn II đến XII.",
     "en": "Insertion: ribs 2 to 12."
    },
    "depth": "core",
@@ -103,7 +103,7 @@
    "a": "muscle.internal_intercostals",
    "b": "set.costal_groove.1_11",
    "text": {
-    "vi": "Nguyên ủy: rãnh sườn I đến XI.",
+    "vi": "Nguyên ủy: rãnh sườn của các xương sườn I đến XI.",
     "en": "Origin: the costal grooves of ribs 1 to 11."
    },
    "depth": "core",
@@ -129,7 +129,7 @@
    "a": "muscle.internal_intercostals",
    "b": "set.rib.2_12",
    "text": {
-    "vi": "Bám tận: xương sườn II đến XII.",
+    "vi": "Bám tận: các xương sườn II đến XII.",
     "en": "Insertion: ribs 2 to 12."
    },
    "depth": "core",
@@ -164,7 +164,7 @@
    "a": "muscle.innermost_intercostals",
    "b": "set.costal_groove.1_11",
    "text": {
-    "vi": "Nguyên ủy: rãnh sườn I đến XI.",
+    "vi": "Nguyên ủy: rãnh sườn của các xương sườn I đến XI.",
     "en": "Origin: the costal grooves of ribs 1 to 11."
    },
    "depth": "core",
@@ -187,7 +187,7 @@
    "a": "muscle.innermost_intercostals",
    "b": "set.rib.2_12",
    "text": {
-    "vi": "Bám tận: xương sườn II đến XII.",
+    "vi": "Bám tận: các xương sườn II đến XII.",
     "en": "Insertion: ribs 2 to 12."
    },
    "depth": "core",
@@ -411,7 +411,7 @@
    "a": "muscle.internal_oblique",
    "b": "set.rib.10_12",
    "text": {
-    "vi": "Bám tận: xương sườn X đến XII.",
+    "vi": "Bám tận: các xương sườn X đến XII.",
     "en": "Insertion: ribs 10 to 12."
    },
    "depth": "core",
@@ -461,7 +461,7 @@
    "a": "muscle.internal_oblique",
    "b": "set.intercostal_nerve.7_11",
    "text": {
-    "vi": "Thần kinh gian sườn VII đến XI.",
+    "vi": "Các thần kinh gian sườn VII đến XI.",
     "en": "Intercostal nerves 7 to 11."
    },
    "depth": "core",
@@ -587,7 +587,7 @@
    "a": "muscle.transversus_abdominis",
    "b": "set.intercostal_nerve.7_11",
    "text": {
-    "vi": "Thần kinh gian sườn VII đến XI.",
+    "vi": "Các thần kinh gian sườn VII đến XI.",
     "en": "Intercostal nerves 7 to 11."
    },
    "depth": "core",
@@ -658,7 +658,7 @@
    "a": "muscle.quadratus_lumborum",
    "b": "set.transverse_process.l1_l4",
    "text": {
-    "vi": "Bám tận: mỏm sườn đốt sống thắt lưng I đến IV.",
+    "vi": "Bám tận: mỏm sườn các đốt sống thắt lưng I đến IV.",
     "en": "Insertion: the transverse processes of L1 to L4."
    },
    "depth": "core",
@@ -693,7 +693,7 @@
     "en": "L1–L4"
    },
    "text": {
-    "vi": "Nhánh trước các thần kinh sống (L1–L4).",
+    "vi": "Nhánh trước các thần kinh gai sống (L1–L4).",
     "en": "Anterior rami of the spinal nerves (L1–L4)."
    },
    "depth": "core",

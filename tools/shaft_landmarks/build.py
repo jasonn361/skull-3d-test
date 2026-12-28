@@ -34,48 +34,48 @@ BONES = {'ulna': ('upper_limb', 'all', ['forearm'], 'xương trụ'), 'femur': (
 # what its card says beyond them: (vi, en, facts)
 LANDMARKS = {
     'ulna.anterior_surface': (('mặt trước xương trụ', 'anterior surface of the ulna', 'facies anterior', ['mặt trước']), [
-        ('identity', 'identity', 'Mặt trước là mặt của thân xương trụ nằm giữa bờ trước và bờ gian cốt.', 'The anterior surface is the front of the shaft of the ulna, between its anterior and interosseous borders.', ['elsevier-anterior-surface-of-ulna', 'wp-ulna']),
-        ('hollow', 'shape', 'Nửa trên của mặt trước hơi lõm và có lỗ nuôi xương.', 'The upper half of the anterior surface is slightly hollow and has the nutrient foramen.', [VTT, 'wp-ulna'])],
-        [('Cơ gấp các ngón sâu bám ở mặt này và mặt trong; cơ sấp vuông bám ở một phần tư dưới của nó.', 'Flexor digitorum profundus arises from it and from the medial surface; pronator quadratus arises from its lower quarter.',
+        ('identity', 'identity', 'Mặt trước là mặt của thân xương trụ nằm giữa bờ trước và bờ gian cốt.', 'The anterior surface of the shaft of the ulna lies between its anterior and interosseous borders.', ['elsevier-anterior-surface-of-ulna', 'wp-ulna']),
+        ('hollow', 'shape', 'Nửa trên của mặt trước hơi lõm và có lỗ nuôi xương.', 'The upper half of the anterior surface is slightly concave and bears the nutrient foramen.', [VTT, 'wp-ulna'])],
+        [('Cơ gấp các ngón sâu có nguyên ủy ở mặt này và mặt trong; cơ sấp vuông có nguyên ủy ở một phần tư dưới của mặt trước.', 'Flexor digitorum profundus arises from this surface and from the medial surface; pronator quadratus arises from its lower quarter.',
           ['f.ulna.medial_surface.fdp', 'f.ulna.body.pronator_quadratus'])]),
     'femur.anterior_surface': (('mặt trước', 'anterior surface', None, []), [
-        ('identity', 'identity', 'Mặt trước là mặt nhẵn và lồi của thân xương đùi, nằm giữa bờ ngoài và bờ trong.', 'The anterior surface is the smooth, convex front of the femoral shaft, between its lateral and medial borders.', ['wp-body-of-femur', 'elsevier-anterior-surface-of-femur', 'kh-femur', VTT])],
-        [('Cơ rộng giữa bám từ mặt này và mặt ngoài.', 'Vastus intermedius arises from it and from the lateral surface.', ['f.femur.body.vastus_intermedius'])]),
+        ('identity', 'identity', 'Mặt trước là mặt nhẵn và lồi của thân xương đùi, nằm giữa bờ ngoài và bờ trong.', 'The anterior surface of the femoral shaft is smooth and convex and lies between the lateral and medial borders.', ['wp-body-of-femur', 'elsevier-anterior-surface-of-femur', 'kh-femur', VTT])],
+        [('Cơ rộng giữa có nguyên ủy ở mặt này và mặt ngoài.', 'Vastus intermedius arises from it and from the lateral surface.', ['f.femur.body.vastus_intermedius'])]),
     'femur.lateral_surface': (('mặt ngoài', 'lateral surface', None, []), [
-        ('identity', 'identity', 'Mặt ngoài là mặt của thân xương đùi nằm giữa bờ ngoài và đường ráp.', 'The lateral surface is the face of the femoral shaft between the lateral border and the linea aspera.', ['wp-body-of-femur', 'elsevier-lateral-surface-of-femur', 'kh-femur', VTT])],
-        [('Cơ rộng giữa bám từ mặt này và mặt trước.', 'Vastus intermedius arises from it and from the anterior surface.', ['f.femur.body.vastus_intermedius'])]),
+        ('identity', 'identity', 'Mặt ngoài là mặt của thân xương đùi nằm giữa bờ ngoài và đường ráp.', 'The lateral surface is the surface of the femoral shaft between the lateral border and the linea aspera.', ['wp-body-of-femur', 'elsevier-lateral-surface-of-femur', 'kh-femur', VTT])],
+        [('Cơ rộng giữa có nguyên ủy ở mặt này và mặt trước.', 'Vastus intermedius arises from it and from the anterior surface.', ['f.femur.body.vastus_intermedius'])]),
     'femur.medial_surface': (('mặt trong', 'medial surface', None, []), [
-        ('identity', 'identity', 'Mặt trong là mặt của thân xương đùi nằm giữa bờ trong và đường ráp.', 'The medial surface is the face of the femoral shaft between the medial border and the linea aspera.', ['wp-body-of-femur', 'elsevier-medial-surface-of-femur', 'kh-femur', VTT])], []),
+        ('identity', 'identity', 'Mặt trong là mặt của thân xương đùi nằm giữa bờ trong và đường ráp.', 'The medial surface is the surface of the femoral shaft between the medial border and the linea aspera.', ['wp-body-of-femur', 'elsevier-medial-surface-of-femur', 'kh-femur', VTT])], []),
     'femur.medial_border': (('bờ trong', 'medial border', None, []), [
         ('identity', 'identity', 'Bờ trong chạy từ đầu dưới đường gian mấu xuống phía trước lồi cầu trong, giữa mặt trước và mặt trong của thân xương đùi.',
-         'The medial border runs from the lower end of the intertrochanteric line down to the front of the medial condyle, between the anterior and medial surfaces of the femoral shaft.', ['wp-body-of-femur', 'elsevier-medial-border-of-femur']),
-        ('faint', 'shape', 'Bờ trong của xương đùi không rõ nét.', 'The medial border of the femur is only faintly marked.', [VTT, 'wp-body-of-femur', 'elsevier-medial-border-of-femur'])], []),
+         'The medial border runs from the lower end of the intertrochanteric line down to the anterior part of the medial condyle, between the anterior and medial surfaces of the femoral shaft.', ['wp-body-of-femur', 'elsevier-medial-border-of-femur']),
+        ('faint', 'shape', 'Bờ trong của xương đùi không rõ nét.', 'The medial border of the femur is indistinct.', [VTT, 'wp-body-of-femur', 'elsevier-medial-border-of-femur'])], []),
     'femur.lateral_border': (('bờ ngoài', 'lateral border', None, []), [
         ('identity', 'identity', 'Bờ ngoài chạy từ góc trước dưới của mấu chuyển lớn xuống phía trước lồi cầu ngoài, giữa mặt trước và mặt ngoài của thân xương đùi.',
-         'The lateral border runs from the lower front corner of the greater trochanter down to the front of the lateral condyle, between the anterior and lateral surfaces of the femoral shaft.', ['wp-body-of-femur', 'elsevier-lateral-border-of-femur']),
-        ('faint', 'shape', 'Bờ ngoài của xương đùi không rõ nét.', 'The lateral border of the femur is only faintly marked.', [VTT, 'wp-body-of-femur', 'elsevier-lateral-border-of-femur'])], []),
+         'The lateral border runs from the anteroinferior angle of the greater trochanter down to the anterior part of the lateral condyle, between the anterior and lateral surfaces of the femoral shaft.', ['wp-body-of-femur', 'elsevier-lateral-border-of-femur']),
+        ('faint', 'shape', 'Bờ ngoài của xương đùi không rõ nét.', 'The lateral border of the femur is indistinct.', [VTT, 'wp-body-of-femur', 'elsevier-lateral-border-of-femur'])], []),
     'fibula.anterior_border': (('bờ trước', 'anterior border', 'margo anterior', []), [
         ('identity', 'identity', 'Bờ trước chạy từ phía trước chỏm mác xuống phía trước mắt cá ngoài, giữa mặt ngoài và mặt trong của thân xương mác.',
-         'The anterior border runs from the front of the head of the fibula down to the front of the lateral malleolus, between the lateral and medial surfaces of the shaft.', ['elsevier-anterior-border-of-fibula', 'grays-fibula-1918', VTT]),
-        ('fork', 'shape', 'Ở đầu dưới, bờ trước đi ra ngoài rồi chia đôi, ôm lấy mắt cá ngoài.', 'At its lower end the anterior border turns outward and splits in two, embracing the lateral malleolus.', [VTT, 'grays-fibula-1918']),
+         'The anterior border runs from the anterior aspect of the head of the fibula down to the anterior aspect of the lateral malleolus, between the lateral and medial surfaces of the shaft.', ['elsevier-anterior-border-of-fibula', 'grays-fibula-1918', VTT]),
+        ('fork', 'shape', 'Ở đầu dưới, bờ trước đi ra ngoài rồi chia đôi, ôm lấy mắt cá ngoài.', 'At its lower end the anterior border turns laterally and divides in two, embracing the lateral malleolus.', [VTT, 'grays-fibula-1918']),
         ('septum', 'relation', 'Vách gian cơ trước cẳng chân bám vào bờ trước, ngăn cách các cơ duỗi với các cơ mác.',
          'The anterior intermuscular septum of the leg attaches to the anterior border and separates the extensor muscles from the fibular muscles.', [VTT, 'grays-fibula-1918', 'elsevier-anterior-border-of-fibula'])], []),
     'fibula.posterior_border': (('bờ sau', 'posterior border', 'margo posterior', ['bờ ngoài']), [
         ('identity', 'identity', 'Bờ sau chạy từ phía sau chỏm mác xuống bờ sau mắt cá ngoài, giữa mặt ngoài và mặt sau của thân xương mác.',
-         'The posterior border runs from the back of the head of the fibula down to the back of the lateral malleolus, between the lateral and posterior surfaces of the shaft.', ['elsevier-posterior-border-of-fibula', 'grays-fibula-1918', VTT]),
-        ('turn', 'shape', 'Ở phần trên thân xương, bờ sau nằm ở phía ngoài hơn là phía sau; xuống dưới nó mới quay ra sau.', 'In the upper part of the shaft the posterior border faces outward rather than backward; lower down it turns to the back.', [VTT, 'grays-fibula-1918']),
+         'The posterior border runs from the posterior aspect of the head of the fibula down to the posterior aspect of the lateral malleolus, between the lateral and posterior surfaces of the shaft.', ['elsevier-posterior-border-of-fibula', 'grays-fibula-1918', VTT]),
+        ('turn', 'shape', 'Ở phần trên thân xương, bờ sau hướng ra ngoài nhiều hơn là ra sau; xuống dưới, bờ này mới quay ra sau.', 'In the upper part of the shaft the posterior border faces laterally rather than backwards; lower down it turns to face backwards.', [VTT, 'grays-fibula-1918']),
         ('septum', 'relation', 'Vách gian cơ sau cẳng chân bám vào bờ sau, ngăn cách các cơ mác với các cơ ở phía sau cẳng chân.',
-         'The posterior intermuscular septum of the leg attaches to the posterior border and separates the fibular muscles from the muscles at the back of the leg.', [VTT, 'grays-fibula-1918', 'elsevier-posterior-border-of-fibula'])], []),
+         'The posterior intermuscular septum of the leg attaches to the posterior border and separates the fibular muscles from the posterior muscles of the leg.', [VTT, 'grays-fibula-1918', 'elsevier-posterior-border-of-fibula'])], []),
     'fibula.lateral_surface': (('mặt ngoài', 'lateral surface', 'facies lateralis', []), [
-        ('identity', 'identity', 'Mặt ngoài là mặt của thân xương mác nằm giữa bờ trước và bờ sau.', 'The lateral surface is the face of the fibular shaft between the anterior and posterior borders.', [VTT, 'elsevier-lateral-surface-of-fibula', 'grays-fibula-1918'])],
+        ('identity', 'identity', 'Mặt ngoài là mặt của thân xương mác nằm giữa bờ trước và bờ sau.', 'The lateral surface is the surface of the shaft of the fibula between the anterior and posterior borders.', [VTT, 'elsevier-lateral-surface-of-fibula', 'grays-fibula-1918'])],
         [('Cơ mác dài bám ở phần trên, cơ mác ngắn bám ở phần dưới của mặt này.', 'Fibularis longus arises from its upper part, fibularis brevis from its lower part.', ['f.fibula.body.fibularis_longus', 'f.fibula.body.fibularis_brevis'])]),
     'fibula.medial_surface': (('mặt trong', 'medial surface', 'facies medialis', []), [
-        ('identity', 'identity', 'Mặt trong là mặt hẹp của thân xương mác nằm giữa bờ trước và bờ gian cốt.', 'The medial surface is the narrow face of the fibular shaft between the anterior and interosseous borders.', [VTT, 'elsevier-medial-surface-of-fibula', 'grays-fibula-1918'])],
+        ('identity', 'identity', 'Mặt trong là mặt hẹp của thân xương mác nằm giữa bờ trước và bờ gian cốt.', 'The medial surface is the narrow surface of the shaft of the fibula between the anterior and interosseous borders.', [VTT, 'elsevier-medial-surface-of-fibula', 'grays-fibula-1918'])],
         [('Cơ duỗi các ngón chân dài, cơ duỗi ngón chân cái dài và cơ mác ba bám ở mặt này.', 'Extensor digitorum longus, extensor hallucis longus and fibularis tertius arise from it.',
           ['f.fibula.body.extensor_digitorum_longus', 'f.fibula.body.extensor_hallucis_longus', 'f.fibula.body.fibularis_tertius'])]),
     'fibula.posterior_surface': (('mặt sau', 'posterior surface', 'facies posterior', []), [
-        ('identity', 'identity', 'Mặt sau là mặt của thân xương mác nằm giữa bờ gian cốt và bờ sau.', 'The posterior surface is the face of the fibular shaft between the interosseous and posterior borders.', [VTT, 'elsevier-posterior-surface-of-fibula'])],
-        [('Cơ dép bám ở phần trên của mặt này; cơ gấp ngón chân cái dài và cơ chày sau cũng bám ở đây.', 'Soleus arises from its upper part; flexor hallucis longus and tibialis posterior arise here too.',
+        ('identity', 'identity', 'Mặt sau là mặt của thân xương mác nằm giữa bờ gian cốt và bờ sau.', 'The posterior surface is the surface of the shaft of the fibula between the interosseous and posterior borders.', [VTT, 'elsevier-posterior-surface-of-fibula'])],
+        [('Cơ dép bám ở phần trên của mặt này; cơ gấp ngón chân cái dài và cơ chày sau cũng bám ở đây.', 'Soleus arises from its upper part; flexor hallucis longus and tibialis posterior also arise from this surface.',
           ['f.fibula.body.soleus', 'f.fibula.body.flexor_hallucis_longus', 'f.fibula.body.tibialis_posterior'])]),
 }
 
@@ -96,10 +96,10 @@ MUSCLES = {
 }
 FACE = {fact: faces[0] for _, fact, faces, _ in MUSCLES.values() if len(faces) == 1}
 # A fact that named the whole shaft too: now as the textbook and its second source have it.
-SAID = {'f.fibula.body.tibialis_posterior': ('Cơ chày sau có một phần nguyên ủy ở mặt sau thân xương mác.', 'Tibialis posterior takes part of its origin from the back of the shaft of the fibula.', [VTT, 'tma-posterior-compartment-leg'])}
+SAID = {'f.fibula.body.tibialis_posterior': ('Cơ chày sau có một phần nguyên ủy ở mặt sau thân xương mác.', 'Tibialis posterior takes part of its origin from the posterior surface of the shaft of the fibula.', [VTT, 'tma-posterior-compartment-leg'])}
 # The line of the shaft's own card that says so: its facts, the line.
 LINE = {'fibula.body': (['f.fibula.body.soleus', 'f.fibula.body.flexor_hallucis_longus', 'f.fibula.body.tibialis_posterior'],
-                        'Mặt sau là nguyên ủy của cơ dép (ở phần trên), cơ chày sau và cơ gấp ngón chân cái dài.', 'The back gives origin to soleus (upper part), tibialis posterior and flexor hallucis longus.')}
+                        'Mặt sau là nguyên ủy của cơ dép (ở phần trên), cơ chày sau và cơ gấp ngón chân cái dài.', 'The posterior surface gives origin to soleus (upper part), tibialis posterior and flexor hallucis longus.')}
 
 
 def put(rows, new, after=None):
@@ -201,7 +201,7 @@ def asked(k, cards, facts, named):
     yield {**base, 'id': f'point_it.identity:{k}', 'kind': 'point_it', 'template': 'identity', 'facts': [], 'prompt': {'vi': f'Chạm vào: {named(k)["vi"]}', 'en': f'Tap: {named(k)["en"]}'}}
     yield {**base, 'id': f'fill.identity:{k}', 'kind': 'fill', 'template': 'identity', 'fact': own, 'facts': [own], 'text': {'vi': f'{cap(bone["vi"])}: {blank["vi"]}', 'en': f'{cap(bone["en"])}: {blank["en"]}'}, 'accept_text': typed}
     for f in (facts[i] for i in c['facts'] if facts[i]['kind'] in ('shape', 'relation')):
-        yield {**base, 'depth': f['depth'], 'id': f'reveal.shape:{k}:{f["id"]}', 'kind': 'reveal', 'template': 'shape', 'fact': f['id'], 'facts': [f['id']], 'prompt': {'vi': f'{cap(named(k)["vi"])}: có đặc điểm gì?', 'en': f'{cap(named(k)["en"])}: what is notable?'}}
+        yield {**base, 'depth': f['depth'], 'id': f'reveal.shape:{k}:{f["id"]}', 'kind': 'reveal', 'template': 'shape', 'fact': f['id'], 'facts': [f['id']], 'prompt': {'vi': f'{cap(named(k)["vi"])}: có đặc điểm gì?', 'en': f'{cap(named(k)["en"])}: notable features?'}}
     for m, (_, fact, faces, others) in MUSCLES.items():
         if k in faces:
             some = {facts[i]['object']['en']: (i, facts[i]['object'], named(k if i == fact else FACE.get(i, facts[i]['about']))) for i in (fact, *others)}

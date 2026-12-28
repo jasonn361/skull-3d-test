@@ -168,8 +168,9 @@ export class Themes {
   glides( on ) { const r = document.documentElement; r.toggleAttribute( 'data-glide', on && r.hasAttribute( 'data-backdrop' ) ); }
   // the cats sit on the view buttons, or on what stands over them
   _seat() {
-    const r = document.documentElement, n = this.current === 'cats' ? this.over.filter( ( el ) => ! el.hidden ).length : 0;
-    if ( n ) r.setAttribute( 'data-slider', n ); else r.removeAttribute( 'data-slider' );
+    const r = document.documentElement, on = ( id ) => this.current === 'cats' && this.over.some( ( el ) => el.id === id && ! el.hidden );
+    r.toggleAttribute( 'data-slider', on( 'spread-amount' ) );
+    r.toggleAttribute( 'data-rest', on( 'rest-pale' ) );
   }
 
   // a scene's day and night picture both, once the page is quiet: a change between the light and the dark

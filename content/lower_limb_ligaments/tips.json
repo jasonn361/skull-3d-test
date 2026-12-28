@@ -32,8 +32,8 @@
       "f.femur.intercondylar_fossa.pcl"
      ],
      "why": {
-      "vi": "Bốn chữ cái ghép mỗi dây chằng chéo với một thành của hố gian lồi cầu: dây chằng chéo trước bám mặt trong lồi cầu ngoài, dây chằng chéo sau bám mặt ngoài lồi cầu trong.",
-      "en": "Four letters pair each cruciate ligament with its wall of the intercondylar fossa. The ACL takes the inner side of the lateral condyle, the PCL the outer side of the medial condyle."
+      "vi": "Bốn chữ cái ghép mỗi dây chằng chéo với một thành của hố gian lồi cầu: dây chằng chéo trước bám vào mặt trong của lồi cầu ngoài, dây chằng chéo sau bám vào mặt ngoài của lồi cầu trong.",
+      "en": "Four letters pair each cruciate ligament with its wall of the intercondylar fossa. The anterior cruciate ligament attaches to the medial surface of the lateral condyle, the posterior cruciate ligament to the lateral surface of the medial condyle."
      },
      "origin": {
       "type": "circulating-en",
@@ -80,7 +80,7 @@
      },
      "text": {
       "vi": "Bắt chéo ngón giữa lên ngón trỏ, rồi đặt bàn tay ấy lên đầu gối cùng bên: ngón giữa là dây chằng chéo trước, ngón trỏ là dây chằng chéo sau.",
-      "en": "Cross your long finger over your index finger and lay that hand over the knee on the same side: the long finger is the ACL, the index finger the PCL."
+      "en": "Cross your middle finger over your index finger and lay that hand on the knee of the same side: the middle finger is the anterior cruciate ligament, the index finger the posterior cruciate ligament."
      },
      "why": {
       "vi": "Hai ngón bắt chéo cho thấy hai dây chằng chéo bắt chéo nhau trong hố gian lồi cầu.",
@@ -126,8 +126,8 @@
       "f.femur.intercondylar_fossa.pcl"
      ],
      "why": {
-      "vi": "Bốn chữ cái ghép mỗi dây chằng chéo với một thành của hố gian lồi cầu: dây chằng chéo trước bám mặt trong lồi cầu ngoài, dây chằng chéo sau bám mặt ngoài lồi cầu trong.",
-      "en": "Four letters pair each cruciate ligament with its wall of the intercondylar fossa. The ACL takes the inner side of the lateral condyle, the PCL the outer side of the medial condyle."
+      "vi": "Bốn chữ cái ghép mỗi dây chằng chéo với một thành của hố gian lồi cầu: dây chằng chéo trước bám vào mặt trong của lồi cầu ngoài, dây chằng chéo sau bám vào mặt ngoài của lồi cầu trong.",
+      "en": "Four letters pair each cruciate ligament with its wall of the intercondylar fossa. The anterior cruciate ligament attaches to the medial surface of the lateral condyle, the posterior cruciate ligament to the lateral surface of the medial condyle."
      },
      "origin": {
       "type": "circulating-en",
@@ -174,7 +174,7 @@
      },
      "text": {
       "vi": "Bắt chéo ngón giữa lên ngón trỏ, rồi đặt bàn tay ấy lên đầu gối cùng bên: ngón giữa là dây chằng chéo trước, ngón trỏ là dây chằng chéo sau.",
-      "en": "Cross your long finger over your index finger and lay that hand over the knee on the same side: the long finger is the ACL, the index finger the PCL."
+      "en": "Cross your middle finger over your index finger and lay that hand on the knee of the same side: the middle finger is the anterior cruciate ligament, the index finger the posterior cruciate ligament."
      },
      "why": {
       "vi": "Hai ngón bắt chéo cho thấy hai dây chằng chéo bắt chéo nhau trong hố gian lồi cầu.",

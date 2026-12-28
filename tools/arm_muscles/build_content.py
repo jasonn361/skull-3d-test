@@ -90,7 +90,7 @@ for m in HOME:
                   'text': {'vi': f'{cap(vi)} do {nv} chi phối.', 'en': f'{subj} {verb} supplied by {ne}.'}, 'depth': 'core',
                   'status': 'cross_checked', 'sources': [{'ref': SRC[s]} for s in NERVE_SRC], 'neighbours': []})
     facts.append({'id': f'f.{MID}.{m}.blood', 'about': 'muscle.' + m, 'kind': 'blood_supply', 'object': {'vi': vi, 'en': en},
-                  'text': {'vi': f'{cap(vi)} được cấp máu bởi {bv}.', 'en': f'{subj} {verb} supplied with blood by {be}.'}, 'depth': 'extra',
+                  'text': {'vi': f'{cap(vi)} do {bv} cấp máu.', 'en': f'{subj} {"receive their" if m in PLURAL else "receives its"} blood supply from {be}.'}, 'depth': 'extra',
                   'status': 'cross_checked', 'sources': [{'ref': SRC[s]} for s in BLOOD[m][1]], 'neighbours': []})
 # the arm's own checked attachment rows about these muscles become this layer's facts too (same text and sources)
 for f in arm_facts:

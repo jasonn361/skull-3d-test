@@ -88,7 +88,7 @@
    "id": "set.body.t12_l4",
    "layer": "bone",
    "names": {
-    "vi": "thân đốt sống ngực XII đến đốt sống thắt lưng IV",
+    "vi": "thân các đốt sống từ ngực XII đến thắt lưng IV",
     "en": "bodies of T12 to L4"
    },
    "members": [
@@ -104,7 +104,7 @@
    "id": "set.transverse_process.l1_l5",
    "layer": "bone",
    "names": {
-    "vi": "mỏm sườn đốt sống thắt lưng I đến V",
+    "vi": "mỏm sườn các đốt sống thắt lưng I đến V",
     "en": "transverse processes of L1 to L5"
    },
    "members": [
@@ -734,7 +734,7 @@
    "layer": "nerve",
    "external": true,
    "names": {
-    "vi": "nhánh trước các thần kinh sống",
+    "vi": "nhánh trước các thần kinh gai sống",
     "en": "anterior rami of the spinal nerves"
    },
    "vi_status": "checked"

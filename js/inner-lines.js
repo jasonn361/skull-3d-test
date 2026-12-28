@@ -63,6 +63,7 @@ attribute vec3 aN2;
 attribute float aPart;
 uniform highp sampler2D uPart; // see PART_COLS: the rows of the part's matrix (model space); its ink, w 1 = drawn
 uniform vec2 uViewport;        // canvas size, CSS pixels
+uniform float uNearer;
 uniform float uLineW;          // line width, CSS pixels
 uniform float uPull;           // share of the distance by which a line comes towards the camera
 varying vec4 vInk;             // a: 1 close by, 0 from far off (js/far.js)
@@ -246,7 +247,7 @@ export class InnerLines {
       side: viewer.ghostModel ? THREE.DoubleSide : THREE.FrontSide,
       uniforms: {
         uPart: { value: this.table },
-        uViewport: shared.uViewport,
+        uViewport: shared.uViewport, uNearer: shared.uNearer,
         uLineW: { value: 1.1 },
         uPull: { value: 0.0015 },
       },
@@ -265,7 +266,7 @@ export class InnerLines {
     this.namedFor = null;   // the part geometries the lines were laid on
     this.namedFacts = null;
     this.namedMaterial = this.material.clone();
-    for ( const k of [ 'uPart', 'uViewport' ] ) this.namedMaterial.uniforms[ k ] = this.material.uniforms[ k ];
+    for ( const k of [ 'uPart', 'uViewport', 'uNearer' ] ) this.namedMaterial.uniforms[ k ] = this.material.uniforms[ k ];
     this.namedMaterial.uniforms.uLineW.value = 1.6;
     this.namedMaterial.uniforms.uPull.value = 0.002;
     this.namedMesh = new THREE.Mesh( new THREE.InstancedBufferGeometry(), this.namedMaterial );

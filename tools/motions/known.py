@@ -164,7 +164,7 @@ AWAY = ('xoay cột sống sang bên đối diện', 'turns the spine to the oth
 PLAYS = {
     'deltoid': (ARM, ['raise_gh', 'raise_ac', 'raise_sc'], 'dạng cánh tay lên ngang vai', 'raises the arm to the side, up to shoulder height'),
     'teres_major': (ARM, ['lower_gh', 'lower_ac', 'lower_sc'], 'khép cánh tay, từ ngang vai xuống sát thân', 'adducts the arm, from shoulder height down to the side'),
-    'supraspinatus': (ARM, ['start_gh'], 'khởi động động tác dạng cánh tay', 'starts abduction of the arm'),
+    'supraspinatus': (ARM, ['start_gh'], 'khởi đầu động tác dạng cánh tay', 'starts abduction of the arm'),
     'infraspinatus': (ARM, ['turn_out_hold', 'turn_out_gh'], 'xoay ngoài cánh tay', 'rotates the arm laterally'),
     'teres_minor': (ARM, ['turn_out_hold', 'turn_out_gh'], 'xoay ngoài cánh tay', 'rotates the arm laterally'),
     'subscapularis': (ARM, ['turn_in_hold', 'turn_in_gh'], 'xoay trong cánh tay', 'rotates the arm medially'),
@@ -181,12 +181,12 @@ PLAYS = {
     'fibularis_brevis': (LEG, ['subtalar_eversion', 'ankle_plantarflexion'], 'nghiêng ngoài bàn chân và gấp gan chân', 'everts and plantarflexes the foot'),
     'tibialis_posterior': (LEG, ['subtalar_inversion', 'ankle_plantarflexion'], 'nghiêng trong bàn chân và gấp gan chân', 'inverts and plantarflexes the foot'),
     # the sole's spreaders and closers (p. 130 to 132): the movement they are named for; the bending is their help
-    'abductor_hallucis': (LEG, ['mtp_1_abduction'], 'dạng ngón chân cái', 'abducts the big toe'),
+    'abductor_hallucis': (LEG, ['mtp_1_abduction'], 'dạng ngón chân cái', 'abducts the great toe'),
     'abductor_digiti_minimi': (LEG, ['mtp_5_abduction'], 'dạng ngón chân út', 'abducts the little toe'),
     'dorsal_interossei': (LEG, ['mtp_2_abduction_medial', 'mtp_2_abduction_lateral', 'mtp_3_abduction', 'mtp_4_abduction'], 'dạng các ngón chân II–IV', 'abduct toes II to IV'),
     'plantar_interossei': (LEG, [f'mtp_{i}_adduction' for i in (3, 4, 5)], 'khép các ngón chân III–V về phía ngón II', 'adduct toes III to V towards toe II'),
     # psoas minor (p. 66; its fact: Kenhub, Wikipedia): the lower back bends forwards, as in the Play of rectus abdominis
-    'psoas_minor': (LEG, [f'intervertebral_{x}_flexion' for x in LOWER_BACK[3:]], 'góp phần gấp thân ra trước', 'helps bend the trunk forward'),
+    'psoas_minor': (LEG, [f'intervertebral_{x}_flexion' for x in LOWER_BACK[3:]], 'góp phần gấp thân ra trước', 'helps bend the trunk forwards'),
     'articularis_genus': (LEG, ['knee_extension', 'draw_knee_capsule'], 'kéo túi hoạt dịch trên xương bánh chè lên trên khi duỗi gối', 'pulls the suprapatellar bursa upwards as the knee extends'),
     'subclavius': (ARM, ['sink_hang', 'sink_sc'], None, None),
     'palmaris_brevis': (ARM, ['draw_palm_skin'], 'kéo da bờ trong bàn tay về phía giữa gan tay, làm căng da gan bàn tay', 'draws the skin of the medial border of the hand towards the middle of the palm and tenses it'),
@@ -200,7 +200,7 @@ PLAYS = {
     # (between the neck's vertebrae, C1 to C7, and between the lumbar ones)
     'intertransversarii': (BACK, lambda s: to_same(HEAD[1:] + iv(LOWER_BACK[3:]), s), 'nghiêng cột sống cổ và cột sống thắt lưng sang cùng bên', 'bends the cervical and lumbar spine to the same side'),
     # (p. 69: the first four ribs; the atlas had ribs 2 to 5, tools/trunk_muscles/sps_ribs.py)
-    'serratus_posterior_superior': (BACK, lambda s: upper_ribs(s, 4), 'nâng các xương sườn 1–4', 'elevates ribs 1–4'),
+    'serratus_posterior_superior': (BACK, lambda s: upper_ribs(s, 4), 'nâng các xương sườn I–IV', 'elevates ribs 1–4'),
     # the lumbar spine alone turns by 4 degrees: the trunk turns in the thoracic spine
     'external_oblique': (TRUNK, lambda s: to_other(iv(SPINE), s), 'xoay thân sang bên đối diện', 'rotates the trunk to the other side'),
     'inguinal_ligament': (TRUNK, lambda s: to_other(iv(SPINE), s), None, None),   # (the lower edge of its tendon: it goes with it)
@@ -224,10 +224,10 @@ WORDS = {LEG: {
     **dict.fromkeys(['pectineus', 'adductor_magnus', 'gracilis'], ('khép đùi', 'adducts the thigh')),
     **dict.fromkeys(['biceps_femoris', 'short_head_of_biceps_femoris', 'semitendinosus', 'semimembranosus'], ('gấp cẳng chân tại khớp gối', 'flexes the knee')),
     'gastrocnemius': ('gấp gan chân', 'plantarflexes the foot'), 'plantaris': ('góp phần gấp gan chân', 'helps plantarflex the foot'),
-    'adductor_hallucis': ('khép ngón chân cái', 'adducts the big toe'),
+    'adductor_hallucis': ('khép ngón chân cái', 'adducts the great toe'),
 }, ARM: {
-    'anconeus': ('phụ duỗi cẳng tay', 'helps extend the elbow'), 'subclavius': ('kéo xương đòn xuống', 'pulls the clavicle down'),
-    'flexor_digitorum_profundus': ('gấp các ngón tay II đến V, kể cả ở khớp gian đốt xa', 'flexes fingers II to V, at the tip joints too'),
+    'anconeus': ('hỗ trợ duỗi cẳng tay', 'helps extend the elbow'), 'subclavius': ('kéo xương đòn xuống', 'pulls the clavicle down'),
+    'flexor_digitorum_profundus': ('gấp các ngón tay II đến V, kể cả ở khớp gian đốt xa', 'flexes fingers II to V, including at the distal interphalangeal joints'),
 }, NECK: {
     'sternocleidomastoid': ('nghiêng đầu sang cùng bên và xoay mặt sang bên đối diện', 'tilts the head to the same side and turns the face to the other side'),
     **dict.fromkeys(['scalenus_anterior', 'scalenus_medius', 'scalenus_posterior'], ('nghiêng cổ sang cùng bên', 'tilts the neck to the same side')),
@@ -237,7 +237,7 @@ WORDS = {LEG: {
 }, SKULL: {
     'digastric': ('hạ hàm dưới (há miệng)', 'lowers the mandible (opens the mouth)'),
     'mylohyoid': ('nâng sàn miệng và xương móng', 'raises the floor of the mouth and the hyoid'),
-    'lateral_pterygoid': ('đưa hàm dưới ra trước', 'pushes the mandible forward'),
+    'lateral_pterygoid': ('đưa hàm dưới ra trước', 'pushes the mandible forwards'),
     **dict.fromkeys(['medial_pterygoid', 'temporalis'], ('nâng hàm dưới', 'raises the mandible')),
     'nasalis': ('làm hẹp lỗ mũi', 'narrows the nostrils'), 'orbicularis_oculi': ('nhắm mắt', 'closes the eye'),
 }, PELVIS: {

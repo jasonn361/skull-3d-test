@@ -56,7 +56,7 @@ export function installTwins( feature ) {
     buffers.lay( cut, new THREE.Color( given || record.colour ), index, record.zone ? 2 : 0 );   // region 0 with uSel 0: drawn as the selected one
     const geometry = buffers.geometry();
     const material = regions.material.clone();
-    material.uniforms.uViewport = regions.material.uniforms.uViewport;
+    for ( const k of [ 'uViewport', 'uNearer', 'uLines' ] ) material.uniforms[ k ] = regions.material.uniforms[ k ];
     material.uniforms.uSel.value = sel;
     const paint = new THREE.Mesh( geometry, material );
     paint.renderOrder = record.zone ? 5 : 6;
@@ -127,7 +127,7 @@ export function installTwins( feature ) {
   const at = new THREE.Vector3();
   const fade = ( camera ) => {
     for ( const { mesh, line } of shown ) if ( line ) {
-      const near = line.picked ? 1 : nearness( camera, at.copy( line.middle ).applyMatrix4( mesh.matrixWorld ), shared.uViewport.value.y );
+      const near = line.picked || last?.lines ? 1 : nearness( camera, at.copy( line.middle ).applyMatrix4( mesh.matrixWorld ), shared.uViewport.value.y );
       mesh.visible = ! regions.quiet && near > 0;
       for ( const m of line.mats ) m.opacity = near;
     }

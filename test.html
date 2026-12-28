@@ -41,7 +41,7 @@
 (function () {
   'use strict';
   var W = window, D = document;
-  var VERSION = '11.9.7'; // the app's release number: changed only by tools/bump_version.mjs
+  var VERSION = '11.10.0'; // the app's release number: changed only by tools/bump_version.mjs
   var SCHEMA = 3; // stored data of any other schema is ignored and removed
   var now = (W.performance && performance.now) ? function () { return performance.now(); } : function () { return new Date().getTime(); };
 
@@ -245,7 +245,7 @@
     no: ['không', 'no'],
     // "3D does not run"
     no3d_head: ['Mô hình 3D không chạy trên máy này', '3D does not run on this device'],
-    no3d_note: ['Đây vẫn là một kết quả hữu ích: nhờ nó, ứng dụng sẽ có cách hiển thị khác phù hợp với máy này.', 'This is still a useful result: it shows that the app needs another way for this device.'],
+    no3d_note: ['Đây vẫn là một kết quả hữu ích: nhờ kết quả này, ứng dụng sẽ có cách hiển thị khác phù hợp với máy này.', 'This is still a useful result: it shows that the app needs another way for this device.'],
     no3d_slow_head: ['Chưa tải xong phần 3D', 'The 3D part did not finish loading'],
     no3d_slow_note: ['Có thể do kết nối mạng chậm. Hãy kiểm tra kết nối mạng rồi bấm “Chạy lại”.', 'The connection may be slow. Check the connection, then tap “Run again”.'],
     no3d_reason: ['Lý do (tiếng Anh):', 'Reason:'],

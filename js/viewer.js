@@ -1998,6 +1998,7 @@ export class Viewer {
     if ( ! p ) return;
     const spread = this._ap.on; // never re-framed while spread (the camera stays)
     p.hidden = true;
+    this._rest?.gone.add( id );   // (by hand: not one of the rest that stands pale round "Only this")
     if ( this.selected === id ) this.select( null );
     this.applyVisibility();
     this.requestRender();
@@ -2065,7 +2066,7 @@ export class Viewer {
     const keep = new Set( ids.filter( ( id ) => this.parts.has( id ) ) );
     if ( ! keep.size ) return false;
     this._rest = { kind: kind ?? this._spreadKind( ids.find( ( id ) => keep.has( id ) ) ),
-      gone: gone ? new Set( gone ) : this.keeping && this._rest?.gone || new Set( [ ...this.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ) ) };
+      gone: new Set( gone || [ ...this.parts ].filter( ( [ id, p ] ) => p.hidden && ( ! ( this.keeping && this._rest ) || this._rest.gone.has( id ) ) ).map( ( [ id ] ) => id ) ) };
     for ( const [ id, p ] of this.parts ) if ( ! p.aux ) p.hidden = ! keep.has( id );
     this.keeping = true;
     this.applyVisibility();
@@ -2075,7 +2076,9 @@ export class Viewer {
   }
   // Is the part one of the rest round what "Only this" keeps, that is of another layer and shown before? With the switch on
   // the rest is drawn pale. It counts as hidden all the same: not picked, framed, spread or counted, its eye is shut
-  isRest( p, on = this.restPale ) { return !! on && this.keeping && !! this._rest && p.hidden && ! p.aux && ! this._rest.gone.has( p.def.id ) && this._spreadKind( p.def.id ) !== this._rest.kind; }
+  isRest( p, on = this.restPale ) { return !! on && this.keptOut( p ) && this._spreadKind( p.def.id ) !== this._rest.kind; }
+  // only "Only this" hides it (whatever its layer)
+  keptOut( p ) { return this.keeping && !! this._rest && p.hidden && ! p.aux && ! this._rest.gone.has( p.def.id ); }
   // the switch has something to show: a layer that is on beside the kept parts
   get hasRest() { return this.keeping && [ ...this.parts.values() ].some( ( p ) => ! p.missing && this.isRest( p, true ) && ! this._isLayerOff( p ) ); }
   setRestPale( on ) {
@@ -2281,13 +2284,15 @@ export class Viewer {
     return id;
   }
   // ids may also name a class of the manifest (cranial, facial, hyoid, teeth_upper, teeth_lower)
-  setHidden( ids ) { this._rest = null; for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
+  // ("Only this" is over: just these are hidden)
+  setHidden( ids ) { if ( this.keeping && ! ids.length ) this.framed = false; this._rest = null; this.keeping = false; for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
   // Hide or show several parts in one batch (an eye in the parts tree): every part named is set,
   // visibility is applied once, one 'visibility' event, at most one re-framing (as hide(): only
   // while parts are kept and the camera still sits where a framing put it). A selected part that
   // gets hidden is deselected, as hide() does. A call that would leave no part on screen changes
   // nothing and returns false; true when something changed (unknown ids are left out).
-  setPartsHidden( ids, hidden ) {
+  // byHand: her own doing (an eye), so not drawn pale either round what "Only this" keeps
+  setPartsHidden( ids, hidden, byHand = false ) {
     hidden = !! hidden;
     const list = [ ...new Set( typeof ids === 'string' ? [ ids ] : ids || [] ) ].map( ( id ) => this.parts.get( id ) ).filter( ( p ) => p && p.hidden !== hidden );
     if ( ! list.length ) return false;
@@ -2299,6 +2304,7 @@ export class Viewer {
     }
     const spread = this._ap.on; // never re-framed while spread (the camera stays)
     for ( const p of list ) p.hidden = hidden;
+    if ( byHand && hidden && this._rest ) for ( const id of [].concat( ids ) ) this._rest.gone.add( id );   // (of a group also those that stood pale)
     // select( null ) applies the visibility itself (with the new flags): once in either case
     if ( this.selected && this.parts.get( this.selected ).hidden ) this.select( null );
     else this.applyVisibility();
