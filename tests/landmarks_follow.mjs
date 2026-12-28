@@ -89,6 +89,7 @@ const one = (id, other) => p.evaluate(async ([id, other, LIMIT, AT]) => {
     v.renderNow?.();
     const live = lay();
     if (mesh.geometry !== g || live !== paint) { again = true; break; }
+    v._motionFresh?.();   // (a Play the graphics chip puts together: the parts' points as this picture has them)
     const now = g.getAttribute('position').array, M = mesh.matrixWorld;
     let moved = 0;
     for (let i = 0; i < rest.length; i += 3) moved = Math.max(moved, (now[i] - rest[i]) ** 2 + (now[i + 1] - rest[i + 1]) ** 2 + (now[i + 2] - rest[i + 2]) ** 2);

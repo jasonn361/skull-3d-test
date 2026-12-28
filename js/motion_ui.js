@@ -5,7 +5,9 @@
 // (registry "motions").
 import { MuscleMotion, SHORT_COLOUR, LONG_COLOUR } from './muscle_motion.js';
 import { MuscleDrape } from './muscle_drape.js';
-import { playView, ownSide, throughNow } from './play_view.js';
+import { motionAhead } from './play_ahead.js';
+import { playView, ownSide, throughNow, Sights, drawnNow, drawnWith } from './play_view.js';
+import { allNow, byHand } from './turns.js';
 import { getLang, t } from './i18n.js';
 import * as THREE from 'three';
 
@@ -91,27 +93,34 @@ export function mountMotion( viewer, card, url ) {
 
   // What hides a deep muscle goes see-through while its Play runs (js/play_view.js); never what works with it, what is
   // stretched, what it pulls along, a bone it is fastened to (data.fastened: tools/motions/attached.py) or a tendon.
-  let under = null; // { ids, aux, solid, eye: where the eye stood at the last look, at }
+  let under = null; // { ids, aux, solid, eye: where the eye stood at the last look, at; first: the steps of a first look that is not done (viewSteps) }
+  const looking = () => !! under?.first && viewer._focusWait?.steps === under.first;
+  function* peel( u ) { viewer.setSeeThrough( yield* throughNow( viewer, u.ids, u.aux, u.solid ) ); }
+  const peelSoon = ( u = under ) => viewer._afterDrawn( () => under === u && viewer.inSteps( peel( u ), () => under === u ) );
   // the model was turned by hand: what lies in front now (at most twice a second, after 12 degrees)
   const lookAgain = ( now = performance.now() ) => {
-    if ( ! under || ! motion || viewer.tween || now - under.at < 500 ) return;
+    if ( ! under || ! motion || viewer.tween || now - under.at < 500 || looking() ) return;
     const eye = viewer._eyeDir();
     if ( eye[ 0 ] * under.eye[ 0 ] + eye[ 1 ] * under.eye[ 1 ] + eye[ 2 ] * under.eye[ 2 ] > 0.978 ) return;
     under.eye = eye; under.at = now;
-    viewer.setSeeThrough( throughNow( viewer, under.ids, under.aux, under.solid ) );
+    peelSoon();
   };
   viewer.controls?.addEventListener?.( 'end', () => { if ( under ) setTimeout( lookAgain, 520 ); } );
+
+  // (2026-12-23) the Play of the card that is open is made ready while the page rests, before anyone asks for it
+  const ahead = motionAhead( viewer );
 
   const stop = () => {
     if ( raf ) cancelAnimationFrame( raf );
     raf = 0;
     const was = motion;
     if ( motion ) motion.stop();
+    if ( looking() ) viewer._focusWait = null;
     motion = under = null;
     viewer.setSeeThrough?.( null );
     if ( was ) tell();
   };
-  viewer.on( 'select', stop );
+  viewer.on( 'select', ( id ) => { stop(); if ( ahead.key !== id ) ahead.drop(); } );
   // (redesign) the model is covered (the Study page): a playing animation stands still where it is, as after a
   // tap on Pause, instead of running on behind the page
   const pause = () => {
@@ -119,6 +128,7 @@ export function mountMotion( viewer, card, url ) {
     cancelAnimationFrame( raf );
     raf = 0;
     showPlaying( document.getElementById( 'motion-play' ), false );
+    ahead.stands();
   };
   // a group's card opened or closed: whatever played goes back to rest
   for ( const name of [ 'openGroup', 'closeGroup' ] ) {
@@ -126,18 +136,76 @@ export function mountMotion( viewer, card, url ) {
     card[ name ] = ( ...args ) => { stop(); return own( ...args ); };
   }
   // a new level of detail (the first Play's turn of the view loads the detailed level): the motion goes on, on it
-  viewer.on( 'level', () => { if ( motion ) motion.relevel(); } );
+  viewer.on( 'level', () => {
+    if ( motion ) motion.relevel();
+    if ( ahead.m && ahead.m !== motion ) ahead.m.relevel();
+    ahead.relevel();
+    lookAhead();
+  } );
+
+  // the motion of a card's Play, being made ready
+  const readyFor = ( key, ids ) => {
+    const m = ahead.of( key ) || new MuscleMotion( viewer, data, ids, data.plays?.[ key ] ), d = drapeOf( ids, key );
+    if ( ! m.ok || ahead.m === m ) return m;
+    if ( d ) { m.drape = d.it; if ( ! d.it ) d.ready.then( () => { m.drape = d.it; } ); }
+    ahead.take( key, m, d && ! d.it ? d.ready : null );
+    own = m;
+    lookAhead();
+    return m;
+  };
+
+  // Where the Play m is looked at from, and what goes see-through for it (js/play_view.js), in steps. drawn: what is drawn when it is
+  // asked for. ready: only what that takes to know is found out.
+  let sights = null; // what is known already, as long as the same is drawn (of)
+  function* viewSteps( m, key, drawn, ready = false ) {
+    // what the picture has to hold: the muscle, and all the places the movement takes the bones to. A small movement that
+    // turns no joint (the face's, the throat's) is come nearer to
+    const first = m.motions[ 0 ], aux = new Set(), keep = new Set( m.acting ), to = { ...m.extent(), closer: ! first };
+    for ( const q of m.motions ) {
+      const moving = m.moving( q );
+      for ( const b of moving ) keep.add( b );
+      for ( const b of [ ...( data.joints[ q.joint ]?.bones || [] ), ...moving, ...( q.rests_on || [] ) ] ) { const p = viewer.parts.get( b ); if ( p?.aux ) aux.add( p.aux ); }
+    }
+    // the side it is seen from, should it have to be turned to: the one its data names (tools/motions/known.py; a Play put
+    // together from several turns; the belly wall: from behind one would look at its inside; with a fourth number, whatever
+    // hides the muscle there), else where the least lies in front of the muscle
+    const play = data.plays?.[ key ], from = play?.from || data.seen_from?.[ play?.like || key ] || [ ...m.motions, ...m.contracts ].find( ( q ) => q.frame?.from )?.frame.from;
+    const axis = first && new THREE.Vector3( ...( first.axis || data.joints[ first.joint ].axis ) ).normalize(), named = from && new THREE.Vector3( ...from.slice( 0, 3 ) ).normalize();
+    to.must = from?.[ 3 ];
+    // (what stays solid is asked for only when something may go see-through: what the muscle pulls along takes the whole plan to know)
+    const acting = [ ...m.acting ];
+    let all = null;
+    const solid = { has: ( id ) => ( all ||= new Set( [ ...keep, ...m.affected, ...acting.flatMap( ( a ) => data.fastened?.[ a ] || [] ) ] ) ).has( id ) };
+    const of = [ viewer.level, key, ...drawn ].join();
+    if ( sights?.of !== of ) sights = Object.assign( new Sights( viewer, acting, drawnWith( aux, drawn ), solid ), { of } );
+    const S = sights;
+    if ( ! ready ) under = { ids: acting, aux, solid, eye: [ 0, 0, 0 ], at: performance.now() };   // (should a hand on the model call this look off)
+    to.dir = named && from[ 3 ] !== undefined ? named : yield* ownSide( S, { axis, way: to.way, keep, from: named } );
+    // (it turns only when the muscle is hidden from where one looks: js/play_view.js)
+    const seen = yield* playView( S, to, keep, ready );
+    if ( ready ) return;
+    viewer.motionView = seen; // (for the tests)
+    // (moved: the view stays on the joint, not glided back onto the muscle)
+    if ( seen.did !== 'kept' ) viewer._pivotHold = viewer.selected;
+    under = seen.deep || seen.through.size ? { ids: acting, aux, solid, eye: viewer._eyeDir(), at: performance.now() } : null;
+    viewer.setSeeThrough( seen.through );
+  }
+  // (2026-12-28) That held the page for 30 to 50 ms at the tap on Play. It is found out while the card is open and the page rests, for
+  // where one looks from then; the model was turned: once more for where one looks from now
+  let own = null; // the motion that is made ready for a muscle's card
+  const lookAhead = () => { if ( own && ahead.m === own && ! raf ) ahead.also( viewSteps( own, ahead.key, drawnNow( viewer ), true ) ); };
+  viewer.on( 'rest', lookAhead );
 
   // key: the card's id (a muscle, or a group of them); ids: the muscles that act
   // glide: the spread goes home in its own animation first (a Play; see the step's wait), else at once (the scrub)
   const start = ( key, ids, glide = false ) => {
     if ( ! motion || motion.id !== key ) {
       stop();
-      motion = new MuscleMotion( viewer, data, ids, data.plays?.[ key ] );
+      motion = readyFor( key, ids );
       motion.id = key;
-      Object.assign( motion, opts );
+      Object.assign( motion, { t: 0, lead: 1, framed: false }, opts );
       const m = motion, d = drapeOf( ids, key );
-      if ( d ) { m.drape = d.it; if ( ! d.it ) d.ready.then( () => { if ( d.it && motion === m ) { m.drape = d.it; if ( m.plan.size ) m.set( m.t ); } } ); }
+      if ( d && ! d.it ) d.ready.then( () => { if ( d.it && motion === m && m.plan.size ) m.set( m.t ); } );
       tell();
     }
     // the spread would move the parts the motion turns: every part home first
@@ -151,28 +219,11 @@ export function mountMotion( viewer, card, url ) {
     // (person, 2026-12-18) on Play the view turns to the side where the muscle is, when it cannot be seen from here
     if ( ! motion.framed ) {
       motion.framed = true;
-      // what the picture has to hold: the muscle, and all the places the movement takes the bones to. A small movement that
-      // turns no joint (the face's, the throat's) is come nearer to
-      const first = motion.motions[ 0 ], aux = new Set(), keep = new Set( motion.acting ), to = { ...motion.extent(), closer: ! first };
-      for ( const m of motion.motions ) {
-        const moving = motion.moving( m );
-        for ( const b of moving ) keep.add( b );
-        for ( const b of [ ...( data.joints[ m.joint ]?.bones || [] ), ...moving, ...( m.rests_on || [] ) ] ) { const q = viewer.parts.get( b ); if ( q?.aux ) aux.add( q.aux ); }
-      }
-      // the side it is seen from, should it have to be turned to: the one its data names (tools/motions/known.py; a Play put
-      // together from several turns; the belly wall: from behind one would look at its inside; with a fourth number, whatever
-      // hides the muscle there), else where the least lies in front of the muscle
-      const play = data.plays?.[ key ], from = play?.from || data.seen_from?.[ play?.like || key ] || [ ...motion.motions, ...motion.contracts ].find( ( m ) => m.frame?.from )?.frame.from;
-      const axis = first && new THREE.Vector3( ...( first.axis || data.joints[ first.joint ].axis ) ).normalize();
-      to.must = from?.[ 3 ];
-      const acting = [ ...motion.acting ], solid = new Set( [ ...keep, ...motion.affected, ...acting.flatMap( ( id ) => data.fastened?.[ id ] || [] ) ] ), named = from && new THREE.Vector3( ...from.slice( 0, 3 ) ).normalize();
-      to.dir = named && from[ 3 ] !== undefined ? named : ownSide( viewer, acting, { aux, axis, way: to.way, keep, solid, from: named } );
-      // (it turns only when the muscle is hidden from where one looks: js/play_view.js)
-      const seen = viewer.motionView = playView( viewer, acting, to, aux, keep, solid ); // (motionView: for the tests)
-      // (moved: the view stays on the joint, not glided back onto the muscle)
-      if ( seen.did !== 'kept' ) viewer._pivotHold = viewer.selected;
-      under = seen.deep || seen.through.size ? { ids: acting, aux, solid, eye: viewer._eyeDir(), at: performance.now() } : null;
-      viewer.setSeeThrough( seen.through );
+      // (got ready while the card was open: known at once. Else its colours and its first pictures come first, then this, a little at a
+      // time; a hand on the model meanwhile calls it off, and what hides the muscle is looked for when it is let go: lookAgain)
+      const steps = viewSteps( motion, key, drawnNow( viewer ) );
+      if ( ! byHand() ) allNow( steps );
+      else if ( ! steps.next().done ) { under.first = steps; viewer.lookSoon( steps ); }
     }
     return motion;
   };
@@ -189,9 +240,8 @@ export function mountMotion( viewer, card, url ) {
   };
 
   const row_ = ( key, ids, box ) => {
-    const probe = new MuscleMotion( viewer, data, ids, data.plays?.[ key ] );
+    const probe = readyFor( key, ids );
     if ( ! probe.ok ) return;
-    drapeOf( ids, key );
     const acts = [ ...probe.motions, ...probe.contracts ].map( ( m ) => m.id );
     const lang = getLang();
     row = element( 'div', 'motion-row' );
@@ -213,17 +263,20 @@ export function mountMotion( viewer, card, url ) {
       const fresh = motion?.id !== key;
       const m = start( key, ids, ! raf );
       // (2026-12-22) a Play that starts away from rest (the arm overhead) goes there first, not in one jump
-      if ( fresh && [ ...m.motions, ...m.contracts ].some( ( x ) => x.from ) ) m.lead = 0;
+      if ( fresh && m.starts ) m.lead = 0;
       let led = null;
-      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; showPlaying( play, false ); return; }
+      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; showPlaying( play, false ); ahead.stands(); return; }
       showPlaying( play, true );
+      ahead.play();
+      m.look();   // (its colours at once, should it have to wait a moment)
       more.hidden = false;
       let t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
-      let wait = !! viewer._ap?.anim;
+      let wait = !! viewer._ap?.anim || ahead.waits;
       const step = ( now ) => {
-        // the spread still on its way home: the parts are not touched until it is (then the motion starts from here)
+        // the spread still on its way home: the parts are not touched until it is (then the motion starts from here); nor
+        // until the movement is ready
         if ( wait ) {
-          if ( viewer._ap?.anim ) { t0 = now; raf = requestAnimationFrame( step ); return; }
+          if ( viewer._ap?.anim || ahead.waits ) { t0 = now; raf = requestAnimationFrame( step ); return; }
           wait = false; t0 = now - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
         }
         if ( m.lead < 1 ) {
@@ -250,6 +303,7 @@ export function mountMotion( viewer, card, url ) {
       more.hidden = false;
       m.lead = 1;
       m.set( + range.value );
+      ahead.stands();
     } );
     const controls = element( 'div', 'motion-controls' ), more = element( 'div', 'motion-more' );
     controls.append( play, range );
@@ -263,7 +317,7 @@ export function mountMotion( viewer, card, url ) {
       input.addEventListener( 'change', () => {
         opts[ key ] = input.checked;
         if ( key === 'only' && input.checked && ! motion ) start( key, ids ).set( + range.value );
-        if ( motion ) { Object.assign( motion, opts ); motion.look(); if ( under ) viewer.setSeeThrough( throughNow( viewer, under.ids, under.aux, under.solid ) ); }
+        if ( motion ) { Object.assign( motion, opts ); motion.look(); if ( under && ! looking() ) if ( byHand() ) peelSoon(); else allNow( peel( under ) ); }
         tell();
       } );
       box.append( input, element( 'span', null, t( word ) ) );

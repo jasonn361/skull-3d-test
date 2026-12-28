@@ -7,10 +7,10 @@ import { REGISTRY, SECTIONS } from './sections.js';
 import { $, granted } from './ui.js';
 import { openStore } from './store.js';
 import { loadRenames, nowId } from './content.js';
-import { ASK_KINDS, makeReview } from './progress.js';
+import { ASK_KINDS, reviewSteps } from './progress.js';
 import { btn, dashBack, doneLine, el, questionView, startPage, storageLine, studyBlock, sureTap } from './review_ui.js';
 import { ReviewModel } from './review_model.js';
-import { FRESH, afterPaint, allNow, byHand } from './turns.js';
+import { FRESH, afterPaint, allNow, byHand, inTurns } from './turns.js';
 import { Sequence } from './questions.js';
 import { schedule } from './review.js';
 import { EXAM_COUNTS, SECONDS_PER_QUESTION, clock, examBlock, examHead, examResult, pickExam } from './exam.js';
@@ -535,7 +535,7 @@ class ReviewFeature {
       // review opens its own, so her answers are still kept
       const store = notes && notes.store ? notes.store : await openStore( new URLSearchParams( location.search ).get( 'selftest' ) === '1' ? { backend: 'memory' } : {} );
       if ( store !== notes?.store ) store.setRenames?.( await loadRenames() );
-      this.useStore( store );
+      await inTurns( this._useSteps( store ), () => true, 6 ); // (the page is in her hands already)
       if ( notes && typeof notes.loadFile === 'function' ) {
         // after a file load the plan and the dot are worked out again (S6)
         const load = notes.loadFile.bind( notes );
@@ -563,10 +563,11 @@ class ReviewFeature {
   }
 
   // (also for the self-test: a fresh memory store, then back)
-  useStore( store, { now } = {} ) {
-    this.store = store;
-    const r = makeReview( { tree: this.treeData, content: this.content, questions: this.questionsData, manifest: this.app.manifest,
+  useStore( store, { now } = {} ) { return allNow( this._useSteps( store, now ) ); }
+  * _useSteps( store, now ) {
+    const r = yield * reviewSteps( { tree: this.treeData, content: this.content, questions: this.questionsData, manifest: this.app.manifest,
       section: this.section, store, now, zone: null, mode: this.saved.mode, typeName: this.saved.typeName, askKinds: ASK_KINDS, landmarks: this.landmarks() } );
+    this.store = store;
     this.engine = r.engine;
     this.runner = r.runner;
     this.engines = ( this.engines || 0 ) + 1;

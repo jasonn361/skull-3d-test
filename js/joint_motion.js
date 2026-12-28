@@ -7,6 +7,7 @@
 // Selecting another part, another landmark or another level puts everything back at rest.
 import { MuscleMotion } from './muscle_motion.js';
 import { MuscleDrape } from './muscle_drape.js';
+import { motionAhead } from './play_ahead.js';
 import { getLang, t, textIn } from './i18n.js';
 import * as THREE from 'three';
 
@@ -78,11 +79,27 @@ export function mountJointMotion( viewer, app ) {
     } ).catch( () => {} );
   };
 
-  const stop = () => {
+  // (2026-12-23) the first movement of the card that is open is made ready while the page rests, any other one when it is
+  // asked for (js/play_ahead.js): what the parts round a joint go by is the same for all of its movements
+  const ahead = motionAhead( viewer );
+  let mine = null; // the one being made ready, or that plays
+  const ready = ( key, ids ) => {
+    if ( mine = ahead.of( key ) ) return mine;
+    mine = new JointMotion( viewer, data, ids );
+    ahead.take( key, mine, drape( mine ) );
+    return mine;
+  };
+
+  const rest = () => {
     if ( raf ) cancelAnimationFrame( raf );
     raf = 0;
     if ( motion ) motion.stop();
     motion = null; playing = null;
+  };
+  const stop = () => {
+    rest();
+    if ( mine && ahead.m === mine ) ahead.drop();
+    mine = null;
   };
   viewer.on( 'select', stop );
   viewer.on( 'level', stop );
@@ -101,22 +118,24 @@ export function mountJointMotion( viewer, app ) {
   // (2026-12-23) the shoulder girdle's movements have shapes worked out for the broad muscles over it, as some muscles' Plays do
   // (motions.json "drape", here by the movement's id; js/muscle_drape.js): lifted, its blade came through the latissimus dorsi
   const shapes = new Map();
+  // (what it returns: when they are there, null: they are, or it has none)
   const drape = ( m ) => {
     const own = m.motions.filter( ( x ) => x.kind !== 'follow' ), url = own.length === 1 && data.drape?.[ own[ 0 ].id ];
-    if ( ! url ) return;
+    if ( ! url ) return null;
     let d = shapes.get( url );
     if ( ! d ) {
       shapes.set( url, d = { it: null, ready: null } );
       d.ready = fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( j ) => { if ( j ) d.it = new MuscleDrape( j ); } ).catch( () => { shapes.delete( url ); } );
     }
-    if ( d.it ) m.drape = d.it;
-    else d.ready.then( () => { if ( d.it && motion === m ) { m.drape = d.it; if ( m.plan.size ) m.set( m.t ); } } );
+    if ( d.it ) { m.drape = d.it; return null; }
+    return d.ready.then( () => { if ( d.it ) { m.drape = d.it; if ( motion === m && m.plan.size ) m.set( m.t ); } } );
   };
 
   const start = ( key, ids ) => {
     if ( ! motion || playing !== key ) {
-      stop();
-      drape( motion = new JointMotion( viewer, data, ids ) );
+      rest();
+      motion = ready( key, ids );
+      Object.assign( motion, { t: 0, lead: 1 } );
       playing = key;
       if ( viewer.apart?.on ) viewer.setApart( false, 0 );
       const own = motion.motions.filter( ( m ) => m.kind !== 'follow' ), f = own[ 0 ]?.frame; // (the kneecap goes along with the knee)
@@ -168,10 +187,12 @@ export function mountJointMotion( viewer, app ) {
     let current = null;
     const buttons = new Map();
     const mark = () => { for ( const [ k, b ] of buttons ) { b.setAttribute( 'aria-pressed', String( k === current && !! raf ) ); b.classList.toggle( 'is-current', k === current ); } };
-    const pause = () => { if ( raf ) cancelAnimationFrame( raf ); raf = 0; mark(); };
+    const pause = () => { if ( raf ) { cancelAnimationFrame( raf ); ahead.stands(); } raf = 0; mark(); };
     pauseRow = pause;
+    const keyOf = ( kind ) => cardId + '|' + entry.part + '|' + kind;
+    if ( ! motion ) { const [ kind, ids ] = groups.entries().next().value; ready( keyOf( kind ), ids ); }
     const play = ( kind ) => {
-      const key = cardId + '|' + entry.part + '|' + kind;
+      const key = keyOf( kind );
       if ( current === kind && raf ) { pause(); return; }
       if ( raf ) { cancelAnimationFrame( raf ); raf = 0; }
       const fresh = ! motion || playing !== key, m = start( key, groups.get( kind ) );
@@ -179,9 +200,14 @@ export function mountJointMotion( viewer, app ) {
       // (2026-12-23) one that starts away from rest (the bent knee is straightened) goes there first, not in one jump, as the
       // muscles' Plays do (js/motion_ui.js)
       if ( fresh && m.motions.some( ( x ) => x.from ) ) m.lead = 0;
-      let led = null;
-      let t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
+      ahead.play();
+      const from = ( now ) => now - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
+      let led = null, t0 = from( performance.now() ), wait = ahead.waits;
       const step = ( now ) => {
+        if ( wait ) {   // (not until it is ready)
+          if ( ahead.waits ) { raf = requestAnimationFrame( step ); return; }
+          wait = false; t0 = from( now );
+        }
         if ( m.lead < 1 ) {
           led ??= now - ( 0.5 - Math.sin( Math.asin( 1 - 2 * m.lead ) / 3 ) ) * LEAD_MS; // (paused half way there: on from there)
           const q = Math.min( 1, ( now - led ) / LEAD_MS );
@@ -217,9 +243,10 @@ export function mountJointMotion( viewer, app ) {
     range.addEventListener( 'input', () => {
       if ( ! current ) current = groups.keys().next().value;
       pause();
-      const m = start( cardId + '|' + entry.part + '|' + current, groups.get( current ) );
+      const m = start( keyOf( current ), groups.get( current ) );
       m.lead = 1;
       m.set( + range.value );
+      ahead.stands();
       mark();
     } );
     box.append( list, range );

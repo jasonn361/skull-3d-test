@@ -12,12 +12,14 @@
 // (a few milliseconds per level, in small slices while nothing moves) and drawn for the whole
 // skull in ONE instanced draw call: one instance per edge, a quad a little over one CSS pixel
 // wide, built in the vertex shader, depth-tested against the surfaces, not writing depth.
-// Each part's offset (Spread apart), visibility and ink colour come from a small table the vertex
-// shader reads (uPart), so a part hidden, spread or recoloured costs nothing here. An edge is drawn only while at least
+// Each part's place (Spread apart; a bone that a Play turns), visibility and ink colour come from a small table the vertex
+// shader reads (uPart), so a part hidden, moved or recoloured costs nothing here. An edge is drawn only while at least
 // one of its two faces turns towards the camera, so the far side never shows through.
+// The lines on what a Play bends are moved point by point (js/muscle_motion.js _lines), or, when the graphics chip puts its
+// pictures together from poses (js/play_poses.js), drawn from a small mesh of their own that has their ends at every pose.
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
-import { shared, frameLook } from './cel-material.js';
+import { shared, frameLook, POSE } from './cel-material.js';
 import { readJson } from './joined.js';
 
 // crease angle between the two faces of an edge, degrees: [ ridge, valley ] per material and
@@ -45,8 +47,9 @@ const fleshy = ( g ) => {
   return false;
 };
 const NO_LINES = { n: 0, a: new Float32Array( 0 ), b: new Float32Array( 0 ), n1: new Float32Array( 0 ), n2: new Float32Array( 0 ) };
-// The table of the parts, a float texture: a column for each part, rows of PART_COLS parts, two texels
-// each (its offset and 1 = drawn; below it its ink). A view may hold any number of parts. (2026-12-22:
+// The table of the parts, a float texture: a column for each part, rows of PART_COLS parts, four texels
+// each, one below the other (the three rows of its matrix; its ink and 1 = drawn, 2 = drawn from a Play's poses). A view may
+// hold any number of parts. (2026-12-22:
 // these were uniform arrays, and the whole body with every layer, 865 parts, needed 1744 uniform
 // vectors. An iPad takes 1024: the shader failed there and the page went over to its plain look, without
 // outlines, tendons or smooth shading.)
@@ -57,28 +60,30 @@ attribute vec3 aB;
 attribute vec3 aN1;
 attribute vec3 aN2;
 attribute float aPart;
-uniform sampler2D uPart;       // see PART_COLS: xyz the part's offset (model space), w 1 = drawn; its ink
+uniform highp sampler2D uPart; // see PART_COLS: the rows of the part's matrix (model space); its ink, w 1 = drawn
 uniform vec2 uViewport;        // canvas size, CSS pixels
 uniform float uLineW;          // line width, CSS pixels
 uniform float uPull;           // share of the distance by which a line comes towards the camera
 varying vec3 vInk;
 void main() {
   int i = int( aPart + 0.5 );
-  ivec2 at = ivec2( i % PART_COLS, i / PART_COLS * 2 );
-  vec4 off = texelFetch( uPart, at, 0 );
-  vInk = texelFetch( uPart, at + ivec2( 0, 1 ), 0 ).rgb;
-  vec4 va = modelViewMatrix * vec4( aA + off.xyz, 1.0 );
-  vec4 vb = modelViewMatrix * vec4( aB + off.xyz, 1.0 );
+  ivec2 at = ivec2( i % PART_COLS, i / PART_COLS * 4 );
+  vec4 x = texelFetch( uPart, at, 0 ), y = texelFetch( uPart, at + ivec2( 0, 1 ), 0 ), z = texelFetch( uPart, at + ivec2( 0, 2 ), 0 ), ink = texelFetch( uPart, at + ivec2( 0, 3 ), 0 );
+  mat4 place = mat4( x.x, y.x, z.x, 0.0, x.y, y.y, z.y, 0.0, x.z, y.z, z.z, 0.0, x.w, y.w, z.w, 1.0 );
+  vInk = ink.rgb;
+  vec4 va = modelViewMatrix * ( place * vec4( aA, 1.0 ) );
+  vec4 vb = modelViewMatrix * ( place * vec4( aB, 1.0 ) );
   // at least one of the two faces turns towards the camera (view space, perspective)
   vec3 toCam = - 0.5 * ( va.xyz + vb.xyz );
-  float facing = max( dot( normalMatrix * aN1, toCam ), dot( normalMatrix * aN2, toCam ) );
+  mat3 turn = normalMatrix * mat3( place );
+  float facing = max( dot( turn * aN1, toCam ), dot( turn * aN2, toCam ) );
   va.xyz *= 1.0 - uPull;
   vb.xyz *= 1.0 - uPull;
   vec4 ca = projectionMatrix * va;
   vec4 cb = projectionMatrix * vb;
   // an end in front of the near plane (the camera close to the model) would blow the line up into
   // a large quad across the screen: such a line is not drawn
-  if ( off.w < 0.5 || facing <= 0.0 || ca.w <= 1e-4 || cb.w <= 1e-4 || ca.z < - ca.w || cb.z < - cb.w ) {
+  if ( ink.w != DRAWN || facing <= 0.0 || ca.w <= 1e-4 || cb.w <= 1e-4 || ca.z < - ca.w || cb.z < - cb.w ) {
     gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); // outside the clip volume: nothing drawn
     return;
   }
@@ -96,6 +101,11 @@ void main() {
   c.xy += px * 2.0 / uViewport * c.w;
   gl_Position = c;
 }`;
+// the same for lines whose ends come in poses, four of them round the moment (js/cel-material.js posed)
+const LINE_VERT_POSED = LINE_VERT
+  .replace( 'uniform highp sampler2D uPart;', 'attribute vec3 aA1, aA2, aA3, aB1, aB2, aB3;\nuniform vec4 uPose;\nuniform highp sampler2D uPart;' )
+  .replace( 'vec4( aA, 1.0 )', 'vec4( aA * uPose.x + aA1 * uPose.y + aA2 * uPose.z + aA3 * uPose.w, 1.0 )' )
+  .replace( 'vec4( aB, 1.0 )', 'vec4( aB * uPose.x + aB1 * uPose.y + aB2 * uPose.z + aB3 * uPose.w, 1.0 )' );
 
 const LINE_FRAG = /* glsl */`
 varying vec3 vInk;
@@ -219,14 +229,14 @@ export class InnerLines {
     this._job = null; // the level being worked on: { level, src, i, found, ms }
     this._timer = 0;
     this._keptN = 0;
-    const rows = 2 * Math.max( 1, Math.ceil( this.ids.length / PART_COLS ) );
+    const rows = 4 * Math.max( 1, Math.ceil( this.ids.length / PART_COLS ) );
     this.table = new THREE.DataTexture( new Float32Array( PART_COLS * rows * 4 ), PART_COLS, rows, THREE.RGBAFormat, THREE.FloatType );
     this.table.needsUpdate = true;
     this.material = new THREE.ShaderMaterial( {
       name: 'innerlines',
       vertexShader: LINE_VERT,
       fragmentShader: LINE_FRAG,
-      defines: { PART_COLS },
+      defines: { PART_COLS, DRAWN: '1.0' },
       depthWrite: false,
       // These quads are built in screen space, so their winding stays fixed when a model mirrors.
       side: viewer.ghostModel ? THREE.DoubleSide : THREE.FrontSide,
@@ -261,6 +271,11 @@ export class InnerLines {
     this.namedMesh.matrixAutoUpdate = false;
     this.namedMesh.visible = false;
     viewer.root.add( this.namedMesh );
+    this._posed = null;     // a Play's own lines, in poses (forPlay)
+    if ( viewer.section.motionsUrl ) {   // (their program: made while the page rests)
+      const end = [ Float32Array, 3, false, 'each' ], face = [ Int8Array, 3, true, 'each' ];
+      viewer.ahead?.add( this.posedMaterial(), { aA: end, aA1: end, aA2: end, aA3: end, aB: end, aB1: end, aB2: end, aB3: end, aN1: face, aN2: face, aPart: [ Uint16Array, 1, false, 'each' ] }, true );
+    }
     // baked lines: part id -> { n, a, b, n1, n2 } (the detailed model's crease edges)
     this.baked = null;
     const bakedUrl = viewer.section.bakedLinesUrl;
@@ -495,35 +510,93 @@ export class InnerLines {
       this.mesh.geometry = L.geom;
       v._motionRelines?.(); // (lines found on resting shapes during a motion: bent with the muscles once on screen)
       v.riders?.lines();
+      v.emit( 'lines' );
     }
+    // (a Play that the graphics chip puts together: the lines on what bends have their own meshes)
+    const keys = v._motionPoses || null, inPoses = keys ? keys.groups.bent : null, moved = keys ? null : v._motionLines;
     // (the table goes to the graphics chip again only when something in it changed)
-    const table = this.table.image.data;
+    const table = this.table.image.data, ROW = PART_COLS * 4;
     let any = false, changed = false;
-    const put = ( at, x, y, z ) => {
-      if ( table[ at ] === Math.fround( x ) && table[ at + 1 ] === Math.fround( y ) && table[ at + 2 ] === Math.fround( z ) ) return;
-      table[ at ] = x; table[ at + 1 ] = y; table[ at + 2 ] = z; changed = true;
-    };
+    const put = ( at, x ) => { x = Math.fround( x ); if ( table[ at ] !== x ) { table[ at ] = x; changed = true; } };
     for ( const [ id, p ] of v.parts ) {
-      const s = this.slot.get( id ), at = ( Math.floor( s / PART_COLS ) * 2 * PART_COLS + s % PART_COLS ) * 4;
-      // (a bone turned to where it once stood, for an older page's picture, js/places.js: without its fine lines, which
-      // only shift with a part)
-      const on = p.hullMesh && p.hullMesh.visible && p.mesh.visible && ( p.hullMesh.matrix.elements[ 0 ] === 1 || v._motionParts?.has( id ) ) ? 1 : 0;
-      if ( table[ at + 3 ] !== on ) { table[ at + 3 ] = on; changed = true; }
+      const s = this.slot.get( id ), at = ( Math.floor( s / PART_COLS ) * 4 * PART_COLS + s % PART_COLS ) * 4;
+      const on = ! p.hullMesh || ! p.hullMesh.visible || ! p.mesh.visible ? 0 : inPoses?.has( id ) ? 2 : 1;
+      put( at + 3 * ROW + 3, on );
       if ( ! on ) continue;
-      const e = p.hullMesh.matrix.elements; // the part's offset (a translation; Spread apart)
-      // (a part the muscle motion turns or bends: js/muscle_motion.js moves its lines' points itself)
-      if ( v._motionParts?.has( id ) ) put( at, 0, 0, 0 ); else put( at, e[ 12 ], e[ 13 ], e[ 14 ] );
+      // the part's place (Spread apart, a bone's turn; what js/muscle_motion.js moves point by point: its lines' points are moved as well)
+      const e = moved?.has( id ) ? STILL : p.hullMesh.matrix.elements;
+      for ( let r = 0; r < 3; r ++ ) for ( let c = 0; c < 4; c ++ ) put( at + r * ROW + c, e[ c * 4 + r ] );
       // the outline's ink: the part's own, also on the selected part (its blue outline is a
       // separate mesh, see viewer.js selLine)
       const ink = p.hullMat.uniforms.uColor.value;
-      put( at + PART_COLS * 4, ink.r, ink.g, ink.b );
+      put( at + 3 * ROW, ink.r ); put( at + 3 * ROW + 1, ink.g ); put( at + 3 * ROW + 2, ink.b );
       any = true;
     }
     if ( changed ) this.table.needsUpdate = true;
     this.mesh.visible = any;
     this.namedMesh.visible = any && namedOk;
+    const P = keys && any ? this.forPlay( keys ) : this._posed;
+    if ( P ) P.meshes.forEach( ( m, i ) => { m.visible = !! keys && any && m.userData.n > 0 && ( ! i || namedOk ); if ( m.visible ) m.geometry = P.frameOf( i, keys.now ); } );
+  }
+
+  // The lines on what a Play bends (js/play_poses.js runs), in poses: two small meshes, the creases and the named lines, with the
+  // ends of every line at every pose. Made once for a Play, ahead of it (js/motion_ui.js).
+  forPlay( keys ) {
+    if ( this._posed?.runs === keys.runs ) return this._posed;
+    this.dropPlay();
+    const runs = [ ...keys.runs.values() ], attribute = ( a, n = 3, normalized = false ) => new THREE.InstancedBufferAttribute( a, n, normalized );
+    const quad = new THREE.Float32BufferAttribute( QUAD, 3 ), made = [];
+    const meshes = [ this.mesh, this.namedMesh ].map( ( own, i ) => {
+      const list = runs.filter( ( r ) => r.named === ( i === 1 ) ), n = list.reduce( ( s, r ) => s + r.n, 0 ), from = own.geometry;
+      const all = ( Kind, put ) => { const a = new Kind( n * 3 ); let at = 0; for ( const r of list ) { a.set( put( r ), at * 3 ); at += r.n; } return attribute( a, 3, Kind === Int8Array ); };
+      const poses = [ 0, 1 ].map( ( j ) => Array.from( { length: keys.n }, ( _, k ) => ( n ? all( Float32Array, ( r ) => r.P[ j ][ k ] ) : null ) ) );
+      const slots = new Uint16Array( n ); let at = 0; for ( const r of list ) { slots.fill( r.slot, at, at + r.n ); at += r.n; }
+      const same = n ? { aN1: all( Int8Array, ( r ) => from.getAttribute( 'aN1' ).array.subarray( r.start * 3, ( r.start + r.n ) * 3 ) ), aN2: all( Int8Array, ( r ) => from.getAttribute( 'aN2' ).array.subarray( r.start * 3, ( r.start + r.n ) * 3 ) ), aPart: attribute( slots, 1 ) } : {};
+      const geometry = ( A, B ) => {
+        const g = new THREE.InstancedBufferGeometry();
+        g.setAttribute( 'position', quad ); g.setIndex( [ 0, 2, 1, 1, 2, 3 ] );
+        for ( const [ name, a ] of Object.entries( { ...same, aA: A[ 0 ], aA1: A[ 1 ], aA2: A[ 2 ], aA3: A[ 3 ], aB: B[ 0 ], aB1: B[ 1 ], aB2: B[ 2 ], aB3: B[ 3 ] } ) ) g.setAttribute( name, a );
+        g.instanceCount = n;
+        return g;
+      };
+      const frames = n ? Array.from( { length: keys.n - 3 }, ( _, k ) => geometry( poses[ 0 ].slice( k, k + 4 ), poses[ 1 ].slice( k, k + 4 ) ) ) : [];
+      let held = null, heldOf = null;   // (where the movement stands still)
+      const heldAt = ( H ) => {
+        if ( heldOf === H ) return held;
+        heldOf = H;
+        held?.dispose();
+        const at = [ 0, 1 ].map( ( j ) => all( Float32Array, ( r ) => H.runs.get( r.ends )?.[ j ] || r.ends[ j ] ) );
+        return ( held = geometry( [ at[ 0 ], ...poses[ 0 ].slice( 0, 3 ) ], [ at[ 1 ], ...poses[ 1 ].slice( 0, 3 ) ] ) );
+      };
+      made.push( { frames, heldAt, drop: () => { for ( const g of [ ...frames, held ] ) g?.dispose(); } } );
+      const m = new THREE.Mesh( frames[ 0 ] || new THREE.InstancedBufferGeometry(), this.posedMaterial( i === 1 ) );
+      m.frustumCulled = m.matrixAutoUpdate = m.visible = false;
+      m.raycast = () => {};
+      m.renderOrder = own.renderOrder;
+      m.userData.n = n;
+      this.viewer.root.add( m );
+      return m;
+    } );
+    return ( this._posed = { runs: keys.runs, meshes, frameOf: ( i, at ) => ( at === keys.held ? made[ i ].heldAt( at ) : made[ i ].frames[ at.k ] ), drop: () => { for ( const q of made ) q.drop(); } } );
+  }
+  dropPlay() {
+    for ( const m of this._posed?.meshes || [] ) m.removeFromParent();
+    this._posed?.drop();
+    this._posed = null;
+  }
+
+  posedMaterial( named = false ) {
+    return ( this._posedMats ||= [ this.material, this.namedMaterial ].map( ( like ) => {
+      const m = like.clone();
+      m.name = 'innerlines-posed';
+      m.vertexShader = LINE_VERT_POSED;
+      m.defines = { ...like.defines, DRAWN: '2.0' };
+      m.uniforms = { ...like.uniforms, uPose: POSE };
+      return m;
+    } ) )[ named ? 1 : 0 ];
   }
 }
+const STILL = new THREE.Matrix4().elements;
 
 // A part's baked lines laid on a level's surface: each end moved to the nearest point of the part
 // (its search tree; without one yet, as baked). Ends further than 4 mm from it stay as baked; with `near` such a line
