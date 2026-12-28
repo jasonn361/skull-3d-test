@@ -19,7 +19,7 @@ import { SectionCard } from './card.js';
 import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
 import { NextView } from './next_view.js';
-import { nextTurn } from './turns.js';
+import { nextTurn, byHand, afterPaint } from './turns.js';
 import { CARTILAGE_COLOUR, isCartilage } from './tissue.js';
 import { Themes } from './themes.js';
 import { Home, partPicture } from './home.js';
@@ -1818,6 +1818,7 @@ function setPartsOpen( open, { remember = true, layout = true } = {} ) {
   open = !! open;
   if ( remember && listStays() && state.listFolded !== ! open ) { state.listFolded = ! open; save( 'listFolded' ); }
   if ( open === drawerOpen() ) return;
+  const app = $( 'app' ).getBoundingClientRect();   // (asked for before anything changes: after that the whole page would be laid out for it)
   const field = $( 'parts-search' ), drawer = $( 'parts-drawer' );
   // focus inside the closing list would be lost: it goes to the chip that opens it
   const focusBack = ! open && drawer.contains( document.activeElement );
@@ -1830,9 +1831,11 @@ function setPartsOpen( open, { remember = true, layout = true } = {} ) {
   syncDrawerLabel();
   // upright: the framing inset of a list that was open goes when it closes
   if ( ! open ) uprightInset = false;
-  if ( layout ) updateInsets();
+  if ( layout ) updateInsets( true, true, app );
   if ( focusBack ) $( 'parts-tab' ).focus( { preventScroll: true } );
-  if ( open && tree ) { refreshTree(); if ( viewer?.selected ) tree.scrollTo( viewer.selected ); }
+  // (its rows were kept up while it was closed; they are gone through once more, by hand after the picture that shows the list)
+  const rows = () => { if ( ! open || ! tree || ! drawerOpen() ) return; refreshTree(); if ( viewer?.selected ) tree.scrollTo( viewer.selected ); };
+  if ( open && byHand() ) afterPaint( rows ); else rows();
 }
 
 // Upright in a short window: the list opening over a sheet at half (or tall) leaves it too
@@ -2948,9 +2951,8 @@ const lastSize = { w: 0, h: 0 }; // the app's size at the last call
 let lastWide = null; // the layout at the last call
 let stripKept = null; // upright: the top strip's bottom while the parts list was last closed
 let frameOwed = false; // a framing left out while a note page covered the view
-// framing: false when a framing of the page's own follows at once (it is not done twice)
-function updateInsets( animate = true, framing = true ) {
-  const app = $( 'app' ).getBoundingClientRect();
+// framing: false when a framing of the page's own follows at once (it is not done twice); app: the app's place, if it is known
+function updateInsets( animate = true, framing = true, app = $( 'app' ).getBoundingClientRect() ) {
   const W = app.width, H = app.height;
   // while the search field has focus, a change of the window's height alone (the on-screen
   // keyboard) moves nothing: no re-framing, no new insets
