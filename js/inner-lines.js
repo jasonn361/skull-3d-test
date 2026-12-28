@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { shared, frameLook, POSE } from './cel-material.js';
 import { readJson } from './joined.js';
+import { FADES, NEARNESS, reach } from './far.js';
 
 // crease angle between the two faces of an edge, degrees: [ ridge, valley ] per material and
 // level. Coarser levels turn by more on the same rounded rim, so they need a larger angle.
@@ -64,13 +65,13 @@ uniform highp sampler2D uPart; // see PART_COLS: the rows of the part's matrix (
 uniform vec2 uViewport;        // canvas size, CSS pixels
 uniform float uLineW;          // line width, CSS pixels
 uniform float uPull;           // share of the distance by which a line comes towards the camera
-varying vec3 vInk;
+varying vec4 vInk;             // a: 1 close by, 0 from far off (js/far.js)
+${ NEARNESS }
 void main() {
   int i = int( aPart + 0.5 );
   ivec2 at = ivec2( i % PART_COLS, i / PART_COLS * 4 );
   vec4 x = texelFetch( uPart, at, 0 ), y = texelFetch( uPart, at + ivec2( 0, 1 ), 0 ), z = texelFetch( uPart, at + ivec2( 0, 2 ), 0 ), ink = texelFetch( uPart, at + ivec2( 0, 3 ), 0 );
   mat4 place = mat4( x.x, y.x, z.x, 0.0, x.y, y.y, z.y, 0.0, x.z, y.z, z.z, 0.0, x.w, y.w, z.w, 1.0 );
-  vInk = ink.rgb;
   vec4 va = modelViewMatrix * ( place * vec4( aA, 1.0 ) );
   vec4 vb = modelViewMatrix * ( place * vec4( aB, 1.0 ) );
   // at least one of the two faces turns towards the camera (view space, perspective)
@@ -83,7 +84,8 @@ void main() {
   vec4 cb = projectionMatrix * vb;
   // an end in front of the near plane (the camera close to the model) would blow the line up into
   // a large quad across the screen: such a line is not drawn
-  if ( ink.w != DRAWN || facing <= 0.0 || ca.w <= 1e-4 || cb.w <= 1e-4 || ca.z < - ca.w || cb.z < - cb.w ) {
+  vInk = vec4( ink.rgb, nearness( 0.5 * ( ca.w + cb.w ) ) );
+  if ( ink.w != DRAWN || vInk.a <= 0.0 || facing <= 0.0 || ca.w <= 1e-4 || cb.w <= 1e-4 || ca.z < - ca.w || cb.z < - cb.w ) {
     gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); // outside the clip volume: nothing drawn
     return;
   }
@@ -108,9 +110,9 @@ const LINE_VERT_POSED = LINE_VERT
   .replace( 'vec4( aB, 1.0 )', 'vec4( aB * uPose.x + aB1 * uPose.y + aB2 * uPose.z + aB3 * uPose.w, 1.0 )' );
 
 const LINE_FRAG = /* glsl */`
-varying vec3 vInk;
+varying vec4 vInk;
 void main() {
-  gl_FragColor = vec4( vInk, 1.0 );
+  gl_FragColor = vInk;
   #include <colorspace_fragment>
 }`;
 
@@ -222,6 +224,7 @@ export class InnerLines {
     this.viewer = viewer;
     this.ids = [ ...viewer.parts.keys() ];
     this.slot = new Map( this.ids.map( ( id, i ) => [ id, i ] ) );
+    this.parts = [ ...viewer.parts.values() ]; // (by the slot, too: every picture asks all of them)
     this.deg = CREASE_DEG;
     this.minRun = MIN_RUN;
     this.levels = new Map(); // level -> { geom, src: part geometries it was found on }
@@ -238,6 +241,7 @@ export class InnerLines {
       fragmentShader: LINE_FRAG,
       defines: { PART_COLS, DRAWN: '1.0' },
       depthWrite: false,
+      ...FADES,
       // These quads are built in screen space, so their winding stays fixed when a model mirrors.
       side: viewer.ghostModel ? THREE.DoubleSide : THREE.FrontSide,
       uniforms: {
@@ -272,10 +276,11 @@ export class InnerLines {
     this.namedMesh.visible = false;
     viewer.root.add( this.namedMesh );
     this._posed = null;     // a Play's own lines, in poses (forPlay)
-    if ( viewer.section.motionsUrl ) {   // (their program: made while the page rests)
-      const end = [ Float32Array, 3, false, 'each' ], face = [ Int8Array, 3, true, 'each' ];
-      viewer.ahead?.add( this.posedMaterial(), { aA: end, aA1: end, aA2: end, aA3: end, aB: end, aB1: end, aB2: end, aB3: end, aN1: face, aN2: face, aPart: [ Uint16Array, 1, false, 'each' ] }, true );
-    }
+    // (the programs of both: made while the page rests. From far off no line is drawn, see sync: the first look from close
+    // by would wait for the one, the first Play for the other)
+    const end = [ Float32Array, 3, false, 'each' ], face = [ Int8Array, 3, true, 'each' ], like = { aA: end, aB: end, aN1: face, aN2: face, aPart: [ Uint16Array, 1, false, 'each' ] };
+    viewer.ahead?.add( this.material, like, true );
+    if ( viewer.section.motionsUrl ) viewer.ahead?.add( this.posedMaterial(), { ...like, aA1: end, aA2: end, aA3: end, aB1: end, aB2: end, aB3: end }, true );
     // baked lines: part id -> { n, a, b, n1, n2 } (the detailed model's crease edges)
     this.baked = null;
     const bakedUrl = viewer.section.bakedLinesUrl;
@@ -310,7 +315,7 @@ export class InnerLines {
     // before each frame is put together (after the world matrices, before the draw list): the
     // lines, and the look values that follow what is shown (see frameLook)
     const prev = viewer.scene.onBeforeRender;
-    viewer.scene.onBeforeRender = ( ...args ) => { prev.apply( viewer.scene, args ); frameLook( viewer ); this.sync(); };
+    viewer.scene.onBeforeRender = ( ...args ) => { prev.apply( viewer.scene, args ); frameLook( viewer ); this.sync( args[ 2 ] ); };
   }
 
   // the part geometries of a level (slot -> geometry, null where the part is not in it)
@@ -535,17 +540,22 @@ export class InnerLines {
     this.viewer.requestRender();
   }
 
-  // Each frame: the lines of the level on screen (when found), and each part's offset,
+  // Each picture that shows lines: the lines of the level on screen (when found), and each part's offset,
   // visibility and ink. A part's lines are drawn exactly when its outline hull is drawn (so the
-  // Outlines setting, a hidden part and the fallback look need nothing here).
-  sync() {
+  // Outlines setting, a hidden part and the fallback look need nothing here). Where the camera is so far off that no line
+  // of any part would show (js/far.js), nothing is drawn.
+  sync( camera = this.viewer.camera ) {
+    if ( ! camera.layers.test( this.mesh.layers ) ) return;   // (the outlines' map: it has no lines)
     const v = this.viewer;
     // a level newly kept in memory: its lines are found while nothing moves, before it is shown
     const keptN = v.keptCount || 0;
     if ( keptN !== this._keptN ) { this._keptN = keptN; this._schedule( 0 ); }
     const near = v.near, L = near ? v._set.lines : v.level && this.levels.get( v.level );
-    let ready = !! L;
-    if ( ! near ) for ( let i = 0; ready && i < this.ids.length; i ++ ) ready = L.src[ i ] === this._shape( this.ids[ i ] );
+    // (only the view has changed since the last picture: the parts are what they were, js/together.js)
+    const same = !! v._order && v._order === this._of && L === this._ofL;
+    const ready = same || !! L && ( !! near || this._fits( L.src ) );
+    this._of = ready ? v._order : null; this._ofL = L;
+    if ( ! same ) { this._told = false; this._balls = null; }
     // the named lines: laid again when the level on screen changed (not while anything moves)
     const namedOk = this._namedReady();
     if ( this.named && ! namedOk && ! this._namedTimer ) this._namedTimer = setTimeout( () => { this._namedTimer = 0; this._layNamed(); }, 60 );
@@ -564,30 +574,69 @@ export class InnerLines {
       v.emit( 'lines' );
     }
     // (a Play that the graphics chip puts together: the lines on what bends have their own meshes)
-    const keys = v._motionPoses || null, inPoses = keys ? keys.groups.bent : null, moved = keys ? null : v._motionLines;
-    // (the table goes to the graphics chip again only when something in it changed)
-    const table = this.table.image.data, ROW = PART_COLS * 4;
-    let any = false, changed = false;
-    const put = ( at, x ) => { x = Math.fround( x ); if ( table[ at ] !== x ) { table[ at ] = x; changed = true; } };
-    for ( const [ id, p ] of v.parts ) {
-      const s = this.slot.get( id ), at = ( Math.floor( s / PART_COLS ) * 4 * PART_COLS + s % PART_COLS ) * 4;
-      const on = ! p.hullMesh || ! p.hullMesh.visible || ! p.mesh.visible ? 0 : inPoses?.has( id ) ? 2 : 1;
-      put( at + 3 * ROW + 3, on );
-      if ( ! on ) continue;
-      // the part's place (Spread apart, a bone's turn; what js/muscle_motion.js moves point by point: its lines' points are moved as well)
-      const e = moved?.has( id ) ? STILL : p.hullMesh.matrix.elements;
-      for ( let r = 0; r < 3; r ++ ) for ( let c = 0; c < 4; c ++ ) put( at + r * ROW + c, e[ c * 4 + r ] );
-      // the outline's ink: the part's own, also on the selected part (its blue outline is a
-      // separate mesh, see viewer.js selLine)
-      const ink = p.hullMat.uniforms.uColor.value;
-      put( at + 3 * ROW, ink.r ); put( at + 3 * ROW + 1, ink.g ); put( at + 3 * ROW + 2, ink.b );
-      any = true;
-    }
-    if ( changed ) this.table.needsUpdate = true;
+    const keys = v._motionPoses || null, inPoses = keys ? keys.groups.bent : null;
+    const any = this._closeBy( camera, inPoses, same );
+    if ( any && ! this._told ) { this._tell( inPoses, keys ? null : v._motionLines ); this._told = true; }
     this.mesh.visible = any;
     this.namedMesh.visible = any && namedOk;
     const P = keys && any ? this.forPlay( keys ) : this._posed;
     if ( P ) P.meshes.forEach( ( m, i ) => { m.visible = !! keys && any && m.userData.n > 0 && ( ! i || namedOk ); if ( m.visible ) m.geometry = P.frameOf( i, keys.now ); } );
+  }
+
+  // Do the parts on screen have the very shapes that these lines were found on? (Asked for every picture: most have, seen at once)
+  _fits( src ) {
+    const { parts, ids } = this;
+    for ( let i = 0; i < parts.length; i ++ ) {
+      const p = parts[ i ];
+      if ( ( p.mesh && ! p.missing ? p.mesh.geometry : null ) !== src[ i ] && this._shape( ids[ i ] ) !== src[ i ] ) return false;
+    }
+    return true;
+  }
+
+  // Is any part with lines so close to the camera that one of them shows? (One that a Play bends may be anywhere: its lines look for themselves.)
+  // While only the view changes: asked of the balls round the parts, side by side
+  _closeBy( camera, inPoses, same ) {
+    const far = reach( camera, shared.uViewport.value.y ), c = camera.matrixWorldInverse.elements, a = c[ 2 ], b = c[ 6 ], d = c[ 10 ], z0 = c[ 14 ], { parts, ids } = this;
+    if ( same && this._balls ) {
+      const B = this._balls;
+      for ( let i = 0; i < B.length; i += 4 ) if ( - ( a * B[ i ] + b * B[ i + 1 ] + d * B[ i + 2 ] + z0 ) - B[ i + 3 ] < far ) return true;
+      return false;
+    }
+    const balls = [];
+    for ( let i = 0; i < parts.length; i ++ ) {
+      const { mesh, hullMesh } = parts[ i ];
+      if ( ! hullMesh || ! hullMesh.visible || ! mesh.visible ) continue;
+      if ( inPoses !== null && inPoses.has( ids[ i ] ) ) return true;
+      const g = mesh.geometry, { center, radius } = g.boundingSphere || ( g.computeBoundingSphere(), g.boundingSphere ), { x, y, z } = _q.copy( center ).applyMatrix4( mesh.matrixWorld ), r = radius * 1.1 + 0.03;
+      if ( ! same && - ( a * x + b * y + d * z + z0 ) - r < far ) return true;
+      balls.push( x, y, z, r );
+    }
+    if ( ! same ) return false;
+    this._balls = new Float64Array( balls );
+    return this._closeBy( camera, inPoses, true );
+  }
+
+  // The table of the parts for the graphics chip: which of them have lines now, where each stands, its ink. moved: the parts whose lines
+  // js/muscle_motion.js moves point by point. (It goes to the chip again only when something in it changed)
+  _tell( inPoses, moved ) {
+    const table = this.table.image.data, { parts, ids } = this, ROW = PART_COLS * 4;
+    let changed = false;
+    for ( let i = 0; i < parts.length; i ++ ) {
+      const p = parts[ i ], h = p.hullMesh, at = ( Math.floor( i / PART_COLS ) * 4 * PART_COLS + i % PART_COLS ) * 4, last = at + 3 * ROW;
+      const on = ! h || ! h.visible || ! p.mesh.visible ? 0 : inPoses !== null && inPoses.has( ids[ i ] ) ? 2 : 1;
+      if ( table[ last + 3 ] !== on ) { table[ last + 3 ] = on; changed = true; }
+      if ( on === 0 ) continue;
+      // the part's place (Spread apart, a bone's turn), by rows; and the outline's ink: the part's own, also on the selected part (its blue
+      // outline is a separate mesh, see viewer.js selLine)
+      const e = moved && moved.has( ids[ i ] ) ? STILL : h.matrix.elements, ink = p.hullMat.uniforms.uColor.value;
+      let same = table[ last ] === Math.fround( ink.r ) && table[ last + 1 ] === Math.fround( ink.g ) && table[ last + 2 ] === Math.fround( ink.b );
+      for ( let r = 0; same && r < 3; r ++ ) { const t = at + r * ROW; same = table[ t ] === Math.fround( e[ r ] ) && table[ t + 1 ] === Math.fround( e[ 4 + r ] ) && table[ t + 2 ] === Math.fround( e[ 8 + r ] ) && table[ t + 3 ] === Math.fround( e[ 12 + r ] ); }
+      if ( same ) continue;
+      for ( let r = 0; r < 3; r ++ ) for ( let c = 0; c < 4; c ++ ) table[ at + r * ROW + c ] = e[ c * 4 + r ];
+      table[ last ] = ink.r; table[ last + 1 ] = ink.g; table[ last + 2 ] = ink.b;
+      changed = true;
+    }
+    if ( changed ) { this.table.needsUpdate = true; this.viewer.renderer.initTexture( this.table ); }   // (now, before anything of this picture is drawn: in the middle of it the chip would have to stop for it)
   }
 
   // The lines on what a Play bends (js/play_poses.js runs), in poses: two small meshes, the creases and the named lines, with the

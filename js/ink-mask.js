@@ -67,11 +67,11 @@ export class InkMask {
   }
 
   // One part. e: the sixteen numbers of projection x view x the part's own place (column by column, as
-  // three keeps them); b: the box round its points, [ min x, y, z, max x, y, z ].
-  box( e, b ) {
+  // three keeps them); b: the box round its points, [ min x, y, z, max x, y, z ], from the k-th number on.
+  box( e, b, k = 0 ) {
     const cx = this.cx, cy = this.cy, cw = this.cw, sx = this.sx, sy = this.sy, w = this.w, h = this.h;
     // the eight corners before the division: the first one, and what each side of the box adds
-    const bx = b[ 0 ], by = b[ 1 ], bz = b[ 2 ], dx = b[ 3 ] - bx, dy = b[ 4 ] - by, dz = b[ 5 ] - bz;
+    const bx = b[ k ], by = b[ k + 1 ], bz = b[ k + 2 ], dx = b[ k + 3 ] - bx, dy = b[ k + 4 ] - by, dz = b[ k + 5 ] - bz;
     const X0 = e[ 0 ] * bx + e[ 4 ] * by + e[ 8 ] * bz + e[ 12 ], Y0 = e[ 1 ] * bx + e[ 5 ] * by + e[ 9 ] * bz + e[ 13 ], W0 = e[ 3 ] * bx + e[ 7 ] * by + e[ 11 ] * bz + e[ 15 ];
     const Xx = e[ 0 ] * dx, Yx = e[ 1 ] * dx, Wx = e[ 3 ] * dx, Xy = e[ 4 ] * dy, Yy = e[ 5 ] * dy, Wy = e[ 7 ] * dy, Xz = e[ 8 ] * dz, Yz = e[ 9 ] * dz, Wz = e[ 11 ] * dz;
     let front = 0;

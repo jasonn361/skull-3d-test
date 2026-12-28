@@ -849,25 +849,27 @@ export class EdgeInk {
   // The squares the ink pass is drawn on this frame (ink-mask.js). live: the parts drawn into the
   // off-screen picture; w, h: its size. Returns how many numbers of the squares' triangles are
   // used, or - 1 for the whole screen (nearly every square taken).
-  _maskSquares( live, cam, w, h ) {
+  // together: the parts' order of this picture (js/together.js), order: the same one as long as nothing but the view changes (else null)
+  _maskSquares( live, cam, w, h, together = null, order = null ) {
     let K = this._maskK;
-    if ( ! K ) K = this._maskK = { mask: new InkMask(), pos: null, geo: null, attr: null, ps: new THREE.Matrix4(), m: new THREE.Matrix4(), restored: - 1 };
+    if ( ! K ) K = this._maskK = { mask: new InkMask(), pos: null, geo: null, attr: null, ps: new THREE.Matrix4(), m: new THREE.Matrix4(), restored: - 1, of: null, n: 0, box: null, at: [], who: null };
     const M = K.mask, u = this.material.uniforms;
     // how far from its pixel a read can be: the outer ring's radius, rounded to whole pixels along
     // each axis (stepOf), and one pixel more for a part's edge between the middles of two pixels
     const reach = Math.ceil( Math.max( u.uReach.value * u.uPx.value, 1 ) + 0.5 ) + 1;
     K.ps.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse );
     M.begin( w, h, this.maskTile, reach );
-    // (most parts stand where the model stands: projection x view x that place is worked out again
-    // only for a part that stands elsewhere than the one before it)
-    let at = null, e = null;
-    const poses = this.viewer._motionPoses;   // (a Play put together on the graphics chip: the page has the bent parts' boxes only)
-    for ( const mesh of live ) {
-      const b = poses?.box( mesh.userData.partId ) || this._boxOf( mesh.geometry );
-      if ( b === null ) continue;
-      const q = mesh.matrixWorld.elements;
-      if ( at === null || ! sameNumbers( q, at ) ) { at = q; e = K.m.multiplyMatrices( K.ps, mesh.matrixWorld ).elements; }
-      M.box( e, b );
+    // (the boxes and the places, side by side: 1,100 parts, and in a turn they stay the same from picture to picture)
+    if ( ! order || K.of !== order ) this._maskBoxes( K, live );
+    K.of = order;
+    // (what is known to lie hidden behind other parts while the model moves has no line that shows)
+    const none = together?.hides || null, least = none && together.seen.misses;
+    let e = null;
+    for ( let i = 0, k = 0; i < K.n; i ++, k += 6 ) {
+      // (most parts stand where the one before stands: projection x view x that place is worked out again only for a part that stands elsewhere)
+      if ( K.at[ i ] !== null ) e = K.m.multiplyMatrices( K.ps, K.at[ i ] ).elements;
+      if ( none !== null && none[ K.who[ i ] ] >= least ) continue;
+      M.box( e, K.box, k );
     }
     const n = M.end();
     this.lastMask = { on: M.on, all: M.all };
@@ -889,13 +891,29 @@ export class EdgeInk {
     return n;
   }
 
+  // The box round the points of each of these parts, its number, and where it stands (null: where the one before it stands)
+  _maskBoxes( K, live ) {
+    const v = this.viewer, poses = v._motionPoses;   // (a Play put together on the graphics chip: the page has the bent parts' boxes only)
+    if ( ! K.box || K.box.length < live.length * 6 ) { K.box = new Float64Array( live.length * 6 ); K.who = new Uint16Array( live.length ); }
+    let at = null;
+    K.n = K.at.length = 0;
+    for ( const mesh of live ) {
+      const id = mesh.userData.partId, b = poses?.box( id ) || this._boxOf( mesh.geometry );
+      if ( b === null ) continue;
+      const q = mesh.matrixWorld.elements, there = at !== null && sameNumbers( q, at );
+      K.box.set( b, K.n * 6 ); K.who[ K.n ] = v._slots.get( id );
+      K.at.push( there ? null : mesh.matrixWorld );
+      at = q; K.n ++;
+    }
+  }
+
   // the ink pass's own shape for this frame: the squares a line can be on, or the whole screen
-  _setMask( live, cam, w, h ) {
+  _setMask( live, cam, w, h, together, order ) {
     let n = - 1;
     this.lastMask = null;
     if ( this.masked && this._maskRest > 0 ) this._maskRest --;
     else if ( this.masked ) {
-      try { n = this._maskSquares( live, cam, w, h ); }
+      try { n = this._maskSquares( live, cam, w, h, together, order ); }
       catch ( e ) { this.masked = false; console.error( 'ink outlines: drawn on the whole screen from now on: ' + ( e && e.message ) ); }
     }
     this.mesh.geometry = n < 0 ? this._whole : this._maskK.geo;
@@ -909,7 +927,8 @@ export class EdgeInk {
 
   // Before the frame itself: the off-screen picture of the parts. meshes: every surface mesh
   // drawn ([ mesh, idMaterial ] pairs are read from mesh.userData.idMat). together: the parts that are drawn together
-  // this frame (js/together.js, sorted for this camera already), or null.
+  // this frame (js/together.js, sorted for this camera already), or null. (While only the view changes their order is the same one from
+  // picture to picture, viewer._order, and so is all that follows from it here.)
   prepass( meshes, together = null ) {
     const v = this.viewer, r = v.renderer, cam = v.camera;
     r.getDrawingBufferSize( this._size );
@@ -945,16 +964,19 @@ export class EdgeInk {
     swapped.length = 0;
     this._lastMeshes = meshes;
     if ( ! together ) v.scene.updateMatrixWorld();
-    const live = this._live( meshes ), alone = this._alone || ( this._alone = [] );
+    const order = together ? v._order : null, same = !! order && order === this._of, alone = this._alone || ( this._alone = [] );
+    this._of = order;
+    const live = same ? this._liveNow : this._liveNow = this._live( meshes );
     // a nerve or a vessel on screen: the ink pass that knows one (the same pass as ever otherwise)
-    const strands = this.strandMaterial !== null && live.some( ( m ) => m.userData.idMat.uniforms.uNum );
+    const strands = same ? this.lastStrands : this.strandMaterial !== null && live.some( ( m ) => m.userData.idMat.uniforms.uNum );
     if ( strands ) this.strandMaterial.uniforms.uStrand.value = this.strandLines ? 1 : 0;
     this.mesh.material = strands ? this.strandMaterial : this.material;
     if ( strands && ! this._plainAhead ) { this._plainAhead = true; this.viewer.ahead?.add( this.material, {}, true ); } // (needed once she switches the nerves and vessels off: js/ahead.js)
     this.lastStrands = strands;
-    this._setMask( live, cam, w, h );
-    alone.length = 0;
-    if ( together ) { this._dropBatch(); for ( const m of live ) if ( ! together.inMap.has( m ) ) alone.push( m ); }
+    this._setMask( live, cam, w, h, together, order );
+    if ( ! same ) alone.length = 0;
+    if ( same ) { /* (alone: those of the picture before) */ }
+    else if ( together ) { this._dropBatch(); for ( const m of live ) if ( ! together.inMap.has( m ) ) alone.push( m ); }
     else if ( this.noBatch || v.stressGroups && v.stressGroups.length ) { this._dropBatch(); for ( const m of live ) alone.push( m ); }
     else this._sortBatch( live, alone, cam );
     // (oneByOne: for the tests, the same picture drawn the old way, the batch kept)
