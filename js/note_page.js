@@ -845,6 +845,7 @@ function figAngleName( angle, partId ) {
 // all the pages of a part's label: [ { tier, figs } ] (at most SHEET_FIGS figures each, tiers never mixed)
 function figSheets( app, part ) {
   freeViewer( app ); // the corner model gives the 3D view back first
+  app.viewer.cover( [ part.id ] );
   const v = app.viewer, P = v.parts.get( part.id ), mesh = P && P.mesh;
   const entries = labelEntries( app, part.id );
   if ( ! entries.length || ! mesh || ! canTakeStill( app ) ) return [];
@@ -1015,6 +1016,7 @@ function insetOutline( app, x, ids, box, crop, k ) {
 }
 function withWhole( app, partId, fig, fn ) {
   freeViewer( app ); // the corner model gives the 3D view back first
+  app.viewer.cover();
   const v = app.viewer, cam = v.camera;
   let sph = null;
   for ( const p of v.parts.values() ) {

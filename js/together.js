@@ -553,6 +553,7 @@ export class Together {
       if ( this.v.section.motionsUrl ) {   // (a Play)
         const three = [ Float32Array, 3, false ], short = [ Int16Array, 4, true ], part = { position: three, normal: short, snormal: three, aux: [ Float32Array, 4, false ], color: [ Uint16Array, 4, true ], position1: three, position2: three, position3: three, normal1: short, normal2: short, normal3: short };
         ahead.add( celTogether( mat, this._tablePlaces(), null, true ), part, true, { runs: true } );
+        ahead.add( celTogether( mat, this._tablePlaces(), null, true ), { ...part, normal: three }, true, { runs: true } ); // (where it stands: _frameOf)
         ahead.add( this.v.ink.togetherMaterial( this._tablePlaces(), true ), part, true, { runs: true, layer: ID_LAYER } );
       }
     } catch ( e ) { this.fail( e ); }

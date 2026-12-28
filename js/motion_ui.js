@@ -135,11 +135,10 @@ export function mountMotion( viewer, card, url ) {
     const own = card[ name ].bind( card );
     card[ name ] = ( ...args ) => { stop(); return own( ...args ); };
   }
-  // a new level of detail (the first Play's turn of the view loads the detailed level): the motion goes on, on it
+  // a new level of detail (the first Play's turn of the view loads the detailed level): the motion goes on, on it (the one that is made
+  // ready ahead: js/play_ahead.js)
   viewer.on( 'level', () => {
-    if ( motion ) motion.relevel();
-    if ( ahead.m && ahead.m !== motion ) ahead.m.relevel();
-    ahead.relevel();
+    if ( motion && motion !== ahead.m ) motion.relevel();
     lookAhead();
   } );
 

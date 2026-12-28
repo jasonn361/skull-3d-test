@@ -46,7 +46,10 @@ export const launchArgs = ( gpu ) => gpu ? [] : [ '--use-angle=swiftshader', '--
 // own build of it; WEBKIT names its pw_run.sh when it lies somewhere else)
 export function launch( name = 'chromium', gpu = false ) {
   const pw = loadPlaywright(), own = process.env.WEBKIT || path.join( os.homedir(), '.cache', 'ipad-webkit', 'pw_run.sh' );
-  return name === 'webkit' ? pw.webkit.launch( fs.existsSync( own ) ? { executablePath: own } : {} ) : pw.chromium.launch( { args: launchArgs( gpu ) } );
+  if ( name !== 'webkit' ) return pw.chromium.launch( { args: launchArgs( gpu ) } );
+  // (Chrome's engine asks the machine for its way out to the web, this one is told: for --url with the live app)
+  const way = process.env.HTTPS_PROXY || process.env.https_proxy;
+  return pw.webkit.launch( { ...( fs.existsSync( own ) ? { executablePath: own } : {} ), ...( way ? { proxy: { server: way, bypass: '127.0.0.1,localhost' } } : {} ) } );
 }
 
 const IGNORED_CONSOLE = [ /GL Driver Message/i, /GPU stall/i, /WebGL.*performance/i, /Automatic fallback to software WebGL/i ];
