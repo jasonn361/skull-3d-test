@@ -7,6 +7,7 @@ import { REGISTRY, SECTIONS } from './sections.js';
 import { $, granted, showAction } from './ui.js';
 import { openStore } from './store.js';
 import { loadRenames, nowId } from './content.js';
+import { hasLangs, joinSoon, listIn, readFiles, treeIn } from './joined.js';
 import { ASK_KINDS, reviewSteps } from './progress.js';
 import { btn, dashBack, doneLine, el, questionView, startPage, storageLine, studyBlock, sureTap } from './review_ui.js';
 import { ReviewModel } from './review_model.js';
@@ -46,7 +47,7 @@ const groupCache = new Map();
 function groupNamesOf( id ) {
   if ( ! groupCache.has( id ) ) {
     groupCache.set( id, fetch( `content/${ id }/tree.json`, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( tr ) => {
-      const list = tr && ( Array.isArray( tr.nodes ) ? tr.nodes : Array.isArray( tr.regions ) ? tr.regions : [] );
+      const list = tr && ( Array.isArray( tr.nodes ) ? treeIn( tr, getLang() ).nodes : Array.isArray( tr.regions ) ? tr.regions : [] );
       return ( list || [] ).filter( ( n ) => n && n.label ).map( ( n ) => n.label );
     } ).catch( () => [] ) );
   }
@@ -142,6 +143,12 @@ class ReviewFeature {
   scopeFocus() {
     const f = this.saved.scope === 'custom' ? this.saved.focus : null;
     return f && this.engine && this.engine.partItems( f ).length ? f : null;
+  }
+  // the parts list in the page's language (a list may differ by language, js/joined.js treeIn)
+  get treeData() {
+    const l = this.lists, lang = getLang();
+    if ( l && l.lang !== lang ) { l.lang = lang; if ( l.files.some( hasLangs ) ) l.tree = listIn( l.files, lang ); }
+    return l ? l.tree : null;
   }
   sectionName() { return cap( nameOf( this.section.label ) ) || t( this.section.labelKey ); }
   // a group of the region (tree.json's own name; never its id)
@@ -524,12 +531,13 @@ class ReviewFeature {
   async start() {
     try {
       if ( ! this.viewer.firstFrameAt ) await new Promise( ( resolve ) => this.viewer.on( 'firstframe', resolve ) );
-      const [ content, questions, tree, layers ] = await Promise.all( [ this.app.contentReady, this.fetchJson( this.section.questionsUrl ), this.fetchJson( this.section.treeUrl ),
+      const [ content, questions, lists, layers ] = await Promise.all( [ this.app.contentReady, this.fetchJson( this.section.questionsUrl ), readFiles( this.section.treeUrl ).catch( () => [] ),
         this.fetchJson( REGISTRY.layers || 'content/layers.json' ).catch( () => null ) ] );
       if ( ! content || ! questions ) return false;
       this.layerNames = Array.isArray( layers?.layers ) ? layers.layers : [];
       this.questionsData = questions;
-      this.treeData = tree;
+      const lang = getLang();
+      this.lists = { files: lists, lang, tree: await joinSoon( lists.map( ( f ) => treeIn( f, lang ) ) ) };
       this.content = content;
       const notes = await this.app.notesReady;
       // her one progress store is the notes' (they share its device id); without the notes the

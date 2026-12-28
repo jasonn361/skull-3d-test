@@ -2,7 +2,7 @@
 // must hold", 1 to 13): one tree schema, one row form, the three drawing rules, the intro lines,
 // the search and its extra words, what is open at first, the eyes of groups.
 import { PartsTree, checkTree, fallbackTree, fold, LAYER_ORDER } from './tree.js';
-import { readJson as joinedJson } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
+import { listIn, readFiles } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
 import { getLang, nameOf } from './i18n.js';
 
 const $ = ( id ) => document.getElementById( id );
@@ -99,7 +99,7 @@ export async function runPartsCases( app, { check, stage, out, tapBox } ) {
   const test = ( name, ok, detail ) => check( 'parts panel: ' + name, !! ok, detail === undefined ? undefined : typeof detail === 'string' ? detail : J( detail ) );
   if ( ! section.treeUrl ) { test( 'a section without a tree file shows one region per class', ui.data.fallback === true ); return; }
   if ( ! want ) { test( 'the section has its list of expected rows in cases_parts.js', false, section.id ); return; }
-  const raw0 = await joinedJson( section.treeUrl );
+  const raw0 = listIn( await readFiles( section.treeUrl ), getLang() );
   const raw = section.members ? { ...raw0, section: { id: section.id }, label: section.label || raw0.label } : raw0;
   const layers = ( await ( await fetch( 'content/layers.json', { cache: 'no-cache' } ) ).json() ).layers;
   const ids = manifest.parts.map( ( p ) => p.id );

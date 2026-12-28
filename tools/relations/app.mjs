@@ -51,11 +51,13 @@ for ( const region of [ ...reg.regions ].sort( ( a, b ) => place( a.id ) - place
     const named = listOf( file( 'entities' ), 'entities' ), rows = listOf( file( 'relations' ), 'relations' );
     packs.push( { id: region.id, entities: named, relations: rows, cards: own, facts: said, tips: file( 'tips' )?.parts || {}, defs: manifest.parts.filter( ( def ) => ! def.aux ) } );
   }
-  // the groups of the parts list, with their parts
+  // the groups of the parts list, with their parts (a group that both languages' lists have, each with parts of its own: all)
   const walk = ( node ) => {
     const ids = ( node.children || [] ).flatMap( ( child ) => ( typeof child === 'string' ? [ contentPartId( child ) ] : child.part ? [ contentPartId( child.part ) ] : walk( child ) ) );
     const card = node.card || node.id;
-    if ( node.kind !== 'layer' && node.id && ! groups.has( card ) ) groups.set( card, { region: region.id, names: node.label || node.names || {}, parts: new Set( ids ) } );
+    const held = groups.get( card );
+    if ( node.kind !== 'layer' && node.id && ! held ) groups.set( card, { region: region.id, names: node.label || node.names || {}, parts: new Set( ids ) } );
+    else if ( node.langs && held?.region === region.id ) for ( const id of ids ) held.parts.add( id );
     return ids;
   };
   const tree = file( 'tree' );

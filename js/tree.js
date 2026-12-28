@@ -41,6 +41,7 @@ function otherNames( id ) {
 //   { kind: 'part', id (the model's id), num, short, find }
 // groupCards: model part id -> the card of the nearest group above it that has one.
 // (That a card or a tip exists is checked by the content check tool, not here.)
+// data: the list of ONE language (js/joined.js treeIn). A heading of one language ("langs") needs its name in that one.
 // joined: the tree is the join of the member regions' trees (js/joined.js): a part two members share (the
 // sacrum of the spine and of the pelvis) is listed again by the second one, and a group of it may come back with
 // the same id; the repeat is left out (the part stays where it was listed first), not taken as a broken file.
@@ -52,7 +53,7 @@ export function checkTree( data, manifest, joined = false ) {
     const known = new Set( manifest.parts.map( ( p ) => p.id ) );
     const seen = new Set(), ids = new Set(), groupCards = new Map();
     const str = ( x ) => typeof x === 'string' && x.trim().length > 0;
-    const named = ( n ) => str( n.label?.vi ) && str( n.label?.en );
+    const named = ( n ) => ( n.langs || [ 'vi', 'en' ] ).every( ( l ) => str( n.label?.[ l ] ) );
     const words = ( n ) => {
       if ( n.find === undefined ) return [];
       if ( ! Array.isArray( n.find ) || ! n.find.every( str ) ) throw new Error( 'find' );
@@ -94,7 +95,7 @@ export function checkTree( data, manifest, joined = false ) {
       if ( joined && n.kind === 'group' && str( nid ) && ids.has( nid ) ) { let k = 2; while ( ids.has( nid + '-' + k ) ) k ++; nid = nid + '-' + k; }
       if ( ! str( nid ) || ! /^[\w-]+$/.test( nid ) || ids.has( nid ) || ! named( n ) ) throw new Error( 'id' );
       ids.add( nid );
-      const out = { kind: n.kind, id: nid, names: { vi: n.label.vi, en: n.label.en }, card: opt( n.card ), tip: opt( n.tip ), num: opt( n.num ), find: words( n ) };
+      const out = { kind: n.kind, id: nid, names: { vi: n.label.vi || n.label.en, en: n.label.en || n.label.vi }, card: opt( n.card ), tip: opt( n.tip ), num: opt( n.num ), find: words( n ) };
       // more cards of the region or group that are about no single part (the teeth's numbering and occlusion
       // cards): one more link each in its intro
       if ( n.extra_cards !== undefined ) {

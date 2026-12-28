@@ -17,7 +17,7 @@ import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './reg
 import { FindIndex, loadShort, found as findLoaded } from './find_index.js';
 import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
-import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
+import { readJson, readFiles, readSpread, joinManifests, joinSoon, allUrls, hasLangs, treeIn, listIn, otherHeadings } from './joined.js';
 import { fetchRetry } from './net.js';
 import { NextView } from './next_view.js';
 import { nextTurn, byHand, afterPaint } from './turns.js';
@@ -346,7 +346,7 @@ async function start() {
   themes.mount( $( 'display-menu' ) );
   applyText();
   refreshTree(); // the count on the tab (the tree itself comes with its file)
-  treeReady = treeLoad.then( ( d ) => buildTree( d ) );
+  treeReady = treeLoad.then( ( d ) => { buildTree( d ); if ( treeFiles && treeLang !== getLang() ) listByLang(); return tree.data; } ); // (the language may have changed meanwhile)
   menu = new DisplayMenu( { button: $( 'btn-display' ), menu: $( 'display-menu' ), side: 'beside',
     onChange: ( open ) => { if ( open ) closeMenus( menu ); } } );
   // (redesign) the languages: a small menu beside the rail's language button
@@ -1605,7 +1605,7 @@ function wireControls() {
     langMenu?.close(); // (the choice is made: the menu goes, the button says the language in use)
     // a notice that is up is written again (the slow-model note keeps its mark: it goes when the model arrives)
     { const was = slowNote?.isConnected; ui.refreshNotice(); if ( was ) slowNote = $( 'notice' ).firstChild; }
-    refreshTree();
+    listByLang();
     picker?.refresh(); layerBar?.build(); home?.refresh();
     $( 'region-row' ).querySelector( '.region-row-v' ).textContent = t( section.labelKey );
     // a search text is read again in the new language (a short form counts Vietnamese first letters on the
@@ -1969,17 +1969,31 @@ function loadSpreadFile() {
   return readSpread( section ).catch( () => null );
 }
 
+// (the files are kept: a list that differs by language is made from them again, js/joined.js treeIn)
+let treeFiles = null, treeLang = null;
+const ownList = ( d ) => ( d && section.members ? { ...d, section: { id: section.id }, label: section.label || d.label } : d );
 function loadTreeFile() {
   if ( ! section.treeUrl ) return Promise.resolve( null );
   // (a region with members: their trees one after the other, each member a group of its own)
-  return readJson( section.treeUrl )
-    .then( ( d ) => ( d && section.members ? { ...d, section: { id: section.id }, label: section.label || d.label } : d ) )
+  return readFiles( section.treeUrl )
+    .then( ( files ) => { treeFiles = files.some( hasLangs ) ? files : null; treeLang = getLang(); return joinSoon( files.map( ( f ) => treeIn( f, treeLang ) ) ); } )
+    .then( ownList )
     .catch( ( e ) => { console.warn( 'parts tree not loaded:', e && e.message ); return null; } );
+}
+
+// The page's language has changed: the list is made again where the other language's has other headings. What was open
+// stays open, also under the headings that this language does not have, and the list stands where it stood.
+function listByLang() {
+  if ( ! treeFiles || ! tree || tree.data.fallback || treeLang === getLang() ) return refreshTree();
+  treeLang = getLang();
+  const at = tree.place();
+  buildTree( ownList( listIn( treeFiles, treeLang ) ), [ ...at.open, ...( state.open[ tree.data.section ] || [] ) ] );
+  if ( ! viewer?.selected ) tree.toPlace( at );
 }
 
 // Builds the tree from the file's data, or (data missing or wrong) one flat group per class. The
 // search text, the open groups and the selection carry over.
-function buildTree( data ) {
+function buildTree( data, open = null ) {
   let checked = data ? checkTree( data, manifest, !! section.members ) : null;
   if ( data && ! checked ) console.warn( 'parts tree: the file does not match the manifest; one flat group per class is shown' );
   if ( ! checked ) checked = fallbackTree( manifest, section );
@@ -2003,7 +2017,7 @@ function buildTree( data ) {
       } } );
   }
   // (a view that goes on with a layer or a region more or less: the groups that were open there)
-  const saved = ( ! SELFTEST && carriedView()?.list?.open ) || state.open[ checked.section ];
+  const saved = open || ( ! SELFTEST && carriedView()?.list?.open ) || state.open[ checked.section ];
   tree.build( checked, Array.isArray( saved ) ? saved.slice() : [] );
   treeBuilds ++;
   // the layer headings' names: asked for only when a region shows two layers or more
@@ -2038,8 +2052,10 @@ function refreshTree() {
 // the tree file is missing never writes over the remembered open groups of the real tree
 function saveOpen( ids ) {
   if ( tree.data.fallback ) return;
-  const open = SELFTEST ? state.open : { ...state.open, ...readOpen( readSettings().open ) };
-  state.open = { ...open, [ tree.data.section ]: ids };
+  const open = SELFTEST ? state.open : { ...state.open, ...readOpen( readSettings().open ) }, id = tree.data.section;
+  // (what stands open under the other language's own headings stays so)
+  const other = treeFiles ? treeFiles.flatMap( ( f ) => otherHeadings( f, treeLang ) ).map( ( n ) => n.id ) : [];
+  state.open = { ...open, [ id ]: [ ...ids, ...( open[ id ] || [] ).filter( ( x ) => other.includes( x ) ) ] };
   save( 'open' );
 }
 
