@@ -9,7 +9,7 @@ import fs from 'node:fs'; import { register } from 'node:module';
 
 const root = new URL( '../', import.meta.url ), three = new URL( 'vendor/three/build/three.module.js', root ).href;
 register( 'data:text/javascript,' + encodeURIComponent( `export const resolve = ( name, from, next ) => next( name === 'three' ? '${ three }' : name, from );` ) );
-const { spotNow, spotThen, viewNow, PLACES } = await import( new URL( 'js/places.js', root ).href ), THREE = await import( three );
+const { spotNow, spotThen, viewNow, sameModel, PLACES } = await import( new URL( 'js/places.js', root ).href ), THREE = await import( three );
 
 const BONES = {
   scaphoid_r: [ [ - 0.257529, 0.856655, 0.014045 ], [ - 0.281956, 0.855695, 0.023949 ], [ - 0.272883, 0.857565, 0.011682 ], [ - 0.272961, 0.847128, 0.020175 ] ],
@@ -35,6 +35,20 @@ const SOFT = { // (clear of the straps, which push the tendons under them by a m
 // parts that were drawn anew since: places of their surface as it was before the release that did it, where it moved most.
 // [ how many steps js/places.js had then, the model's file, { part: places } ]. A note there must lie on the part, close by
 const ANEW = [
+  // 2026-12-28: the arm's nerves brought out of its ligaments
+  [ 1, 'models/upper_limb_nerves/nerves_full.glb', {
+    'nerve.median_r': [ [ - 0.293389, 0.771108, 0.045195 ], [ - 0.311755, 0.727991, 0.066053 ], [ - 0.331608, 0.784027, 0.072754 ], [ - 0.316507, 0.809637, 0.056097 ] ],
+    'nerve.radial_r': [ [ - 0.238407, 1.103483, - 0.02413 ], [ - 0.242757, 1.071734, - 0.014261 ], [ - 0.236602, 1.122899, - 0.032138 ], [ - 0.249551, 1.085405, - 0.026522 ] ],
+    'nerve.ulnar_r': [ [ - 0.200027, 1.098232, - 0.040634 ], [ - 0.251577, 0.775993, 0.047375 ], [ - 0.197712, 1.070595, - 0.037182 ], [ - 0.188099, 1.12163, - 0.044251 ] ],
+  } ],
+  // its joint capsules raised off the bone
+  [ 1, 'models/upper_limb_ligaments/ligaments_full.glb', {
+    'lig.shoulder_capsule_r': [ [ - 0.163133, 1.368834, - 0.04535 ], [ - 0.148642, 1.365661, - 0.023325 ] ],
+  } ],
+  // and the biceps' tendon sheet laid over the vessels
+  [ 1, 'models/upper_limb_muscles/muscles_full.glb', {
+    'muscle.bicipital_aponeurosis_r': [ [ - 0.213889, 1.111788, - 0.014333 ], [ - 0.207597, 1.139692, - 0.012297 ] ],
+  } ],
 ];
 
 // the places of every part of a model's file, [ x, y, z, ... ]; faces: its triangles
@@ -95,6 +109,14 @@ for ( const [ places, file, set ] of ANEW ) {
     ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, { places }, [ id ], app ).p, p ), id.startsWith( 'nerve.' ) ? 1 : 5 );   // (only a line knows its way back)
     ok( name + ', stored since then', far( spotNow( { p, n, places: PLACES }, [ id ], app ).p, p ), 0 );
   } );
+}
+// a stored page's picture is drawn again only when it would come out as it was: not with a part that was drawn anew since
+for ( const [ what, places, ids, same ] of [
+  [ 'a page of the leg from before', undefined, [ 'femur_r', 'muscle.sartorius_r' ], true ],
+  ...ANEW.flatMap( ( [ step, , set ] ) => Object.keys( set ).flatMap( ( id ) => [ [ `a page with ${ id } from before it was drawn anew`, step, [ 'humerus_r', id ], false ], [ `a page with ${ id } made since`, PLACES, [ 'humerus_r', id ], true ] ] ) ),
+] ) {
+  done ++;
+  if ( sameModel( { model: 'x', view: { places } }, 'x', ids, app ) !== same ) bad.push( `${ what }: ${ same ? 'not ' : '' }drawn again` );
 }
 for ( const x of bad ) console.log( 'OFF', x );
 console.log( `${ done } looked at, ${ bad.length } wrong` );
