@@ -136,7 +136,7 @@
      },
      {
       "vi": "Xoang tĩnh mạch vành nhận phần lớn máu tĩnh mạch của tim.",
-      "en": "The coronary sinus receives most of the heart’s venous blood.",
+      "en": "The coronary sinus receives most of the heart's venous blood.",
       "facts_in_text": [
        "f.heart_vessels.vein_coronary_sinus.function"
       ]
@@ -341,7 +341,7 @@
     "core": [
      {
       "vi": "Phần lớn máu tĩnh mạch của tim đổ về xoang tĩnh mạch vành rồi vào tâm nhĩ phải; các tĩnh mạch nhỏ hơn đổ thẳng vào các buồng tim.",
-      "en": "Most of the heart’s venous blood drains through the coronary sinus into the right atrium; smaller veins open directly into the chambers.",
+      "en": "Most of the heart's venous blood drains through the coronary sinus into the right atrium; smaller veins open directly into the chambers.",
       "facts_in_text": [
        "f.heart_vessels.v_heart_veins"
       ]

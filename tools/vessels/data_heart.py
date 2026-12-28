@@ -63,7 +63,7 @@ GROUP_FACTS = {
     'v_heart_arteries': ({'vi': 'Tim do hai động mạch vành, phải và trái, cấp máu; cả hai đều tách từ đoạn đầu của động mạch chủ lên.',
                           'en': 'The heart is supplied by two coronary arteries, right and left, both of which arise from the first part of the ascending aorta.'}, [V, Y, T]),
     'v_heart_veins': ({'vi': 'Phần lớn máu tĩnh mạch của tim đổ về xoang tĩnh mạch vành rồi vào tâm nhĩ phải; các tĩnh mạch nhỏ hơn đổ thẳng vào các buồng tim.',
-                       'en': 'Most of the heart’s venous blood drains through the coronary sinus into the right atrium; smaller veins open directly into the chambers.'}, [V, Y, T]),
+                       'en': "Most of the heart's venous blood drains through the coronary sinus into the right atrium; smaller veins open directly into the chambers."}, [V, Y, T]),
 }
 
 # vessel: (vi, [còn gọi], en, [English alternates], Latin TA98 or None, home, draft VI name)
@@ -163,7 +163,7 @@ FUNCTION = {
           [V, K, T]),
     GREAT: ('Tĩnh mạch vành lớn nhận máu từ hai tâm thất và tâm nhĩ trái.', 'The great cardiac vein drains both ventricles and the left atrium.',
             ['wp-great-cardiac-vein', K, SP]),
-    SINUS: ('Xoang tĩnh mạch vành nhận phần lớn máu tĩnh mạch của tim.', 'The coronary sinus receives most of the heart’s venous blood.', [V, Y, T]),
+    SINUS: ('Xoang tĩnh mạch vành nhận phần lớn máu tĩnh mạch của tim.', "The coronary sinus receives most of the heart's venous blood.", [V, Y, T]),
     'vein.anterior_cardiac': ('Các tĩnh mạch tim trước nhận máu từ mặt trước của tâm thất phải.', 'The anterior cardiac veins drain the anterior surface of the right ventricle.',
                               ['wp-anterior-cardiac-veins', K, SP]),
     'vein.middle_cardiac': ('Tĩnh mạch tim giữa nhận máu từ thành sau của cả hai tâm thất.', 'The middle cardiac vein drains the posterior walls of both ventricles.',

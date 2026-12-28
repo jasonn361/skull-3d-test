@@ -86,7 +86,7 @@ WHICH = [
     # the heart's own vessels
     (LCA, 'function', 'Động mạch vành nào cấp máu cho phần lớn vách gian thất?', 'Which coronary artery supplies most of the interventricular septum?', [RCA]),
     (GCV, 'origin', 'Tĩnh mạch nào bắt đầu ở đỉnh tim và đi lên trong rãnh gian thất trước?', 'Which vein begins at the apex of the heart and ascends in the anterior interventricular sulcus?', [MCV, SCV, PVL]),
-    (SINUS, 'function', 'Mạch nào nhận phần lớn máu tĩnh mạch của tim?', 'Which vessel receives most of the heart’s venous blood?', [ACV, SCV, OVL]),
+    (SINUS, 'function', 'Mạch nào nhận phần lớn máu tĩnh mạch của tim?', "Which vessel receives most of the heart's venous blood?", [ACV, SCV, OVL]),
     (ACV, 'origin', 'Mạch nào của tim đổ thẳng vào tâm nhĩ phải, không qua xoang tĩnh mạch vành?', 'Which vessel of the heart opens directly into the right atrium, not through the coronary sinus?', [GCV, MCV, SCV]),
     (MCV, 'origin', 'Tĩnh mạch nào đi trong rãnh gian thất sau?', 'Which vein runs in the posterior interventricular sulcus?', [GCV, SCV, ACV]),
     (SCV, 'origin', 'Tĩnh mạch nào của tim đi cùng nhánh bờ phải của động mạch vành phải?', 'Which vein of the heart runs with the right marginal branch of the right coronary artery?', [GCV, MCV, OVL]),
@@ -117,7 +117,7 @@ WHICH = [
     (LOW, 'more', 'Dịch trong ổ màng phổi đọng lại ở ngách nào?', 'In which recess does fluid in the pleural cavity collect?', [FRONT]),
     (FRONT, 'identity', 'Ngách màng phổi nào chạy dọc bờ trước của phổi?', 'Which pleural recess lies along the anterior border of the lung?', [LOW]),
     # gullet
-    (OES + '.diaphragmatic_constriction', 'identity', 'Chỗ hẹp nào của thực quản nằm ở nơi thực quản chui qua cơ hoành?', 'Which narrowing of the oesophagus lies where it passes through the diaphragm?', [OES + '.aortic_constriction', OEC + '.cricoid_constriction']),
+    (OES + '.diaphragmatic_constriction', 'identity', 'Chỗ hẹp nào của thực quản nằm thấp nhất?', 'Which narrowing of the oesophagus is the lowest?', [OES + '.aortic_constriction', OEC + '.cricoid_constriction']),
 ]
 
 OTHER = [
