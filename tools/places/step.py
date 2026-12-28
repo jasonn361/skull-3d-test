@@ -2,7 +2,8 @@
 pinned on them before stay on them.
 
     python tools/places/step.py STEP REV FOLDER ... [--lines FOLDER=OLD.json,NEW.json] [--nearest FOLDER] [--check]
-    python tools/places/step.py 2 fdad0d72 upper_limb_nerves upper_limb_ligaments upper_limb_muscles
+    python tools/places/step.py 2 8157eac5 upper_limb_nerves upper_limb_ligaments upper_limb_muscles lower_limb_ligaments \
+        vertebral_column_ligaments thorax_ligaments pelvis_ligaments larynx_ligaments skull_ligaments      (step 2 as it was run)
 STEP: its number in js/places.js (the block between "// <step 2>" and "// </step 2>"). REV: the version before the release (git).
 FOLDER: the models that changed, in models/. Nerves and vessels have their middle lines in tools/follow/lines; --lines names the
 files where they are kept elsewhere (the head's: WORK/lines.json of its two builds). A line is compared with the one that has its
@@ -10,7 +11,8 @@ name and number in the new models. --nearest: the nerves of this folder were dra
 order; a place goes on to the nearest one of its nerve then.
 Bones that only moved, as a whole, get a step of their own kind (tools/wrist/places.py).
 
-ANEW: every part with a place that lies more than MOVED from its old surface. LAID: the stretches of a line that moved, right side:
+ANEW: every part with a place that lies more than MOVED from its old surface (a left part under its right one's name, as
+js/places.js asks for it; one of the middle under its own). LAID: the stretches of a line that moved, right side:
 [x, y, z, how far it went in x, y, z], tenths of a millimetre.
 Run it when the models are final, before tests/places.mjs, and never after the release: the next one is another step."""
 import argparse
@@ -81,7 +83,7 @@ def drawn_anew(folder, rev):
         if len(P) == len(Q) and np.abs(P - Q).max() < MOVED:
             continue
         if off(Q, (P, F)).max() > MOVED:
-            out.append(k if k.endswith(('_r', '_l')) else k + '_r')
+            out.append(k[:-1] + 'r' if k.endswith('_l') else k)   # (js/places.js asks for a left part by its right one's name)
     return out
 
 
@@ -177,8 +179,8 @@ def block(step, name, a, given):
             if got:
                 laid.setdefault(key[0], []).extend(got)
     short = lambda x: json.dumps(x, separators=(',', ':'))
-    print(f'step {step}: {len(laid)} nerves or vessels laid anew ({sum(len(r) for v in laid.values() for r in v)} rows), {len(anew)} parts drawn anew')
-    return '\n'.join([f'const {name}_LAID = {{', *(f"  {json.dumps(k)}: {short(v)}," for k, v in sorted(laid.items())), '};', f'const {name}_ANEW = {json.dumps(sorted(anew))};'])
+    print(f'step {step}: {len(laid)} nerves or vessels laid anew ({sum(len(r) for v in laid.values() for r in v)} rows), {len(set(anew))} parts drawn anew')
+    return '\n'.join([f'const {name}_LAID = {{', *(f"  {json.dumps(k)}: {short(v)}," for k, v in sorted(laid.items())), '};', f'const {name}_ANEW = {json.dumps(sorted(set(anew)))};'])
 
 
 def main():

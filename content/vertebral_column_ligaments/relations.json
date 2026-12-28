@@ -36,6 +36,38 @@
    "fact": "f.l.posterior_atlanto_occipital.o"
   },
   {
+   "id": "r.l.atlanto_occipital_capsule.occipital_bone.condyle",
+   "type": "attaches_to",
+   "a": "lig.atlanto_occipital_capsule",
+   "b": "occipital_bone.condyle",
+   "depth": "core",
+   "fact": "f.l.atlanto_occipital_capsule.o"
+  },
+  {
+   "id": "r.l.atlanto_occipital_capsule.atlas.superior_articular_surface",
+   "type": "attaches_to",
+   "a": "lig.atlanto_occipital_capsule",
+   "b": "atlas.superior_articular_surface",
+   "depth": "core",
+   "fact": "f.l.atlanto_occipital_capsule.o"
+  },
+  {
+   "id": "r.l.lateral_atlanto_occipital.atlas.transverse_process",
+   "type": "attaches_to",
+   "a": "lig.lateral_atlanto_occipital",
+   "b": "atlas.transverse_process",
+   "depth": "core",
+   "fact": "f.l.lateral_atlanto_occipital.o"
+  },
+  {
+   "id": "r.l.lateral_atlanto_occipital.occipital_bone",
+   "type": "attaches_to",
+   "a": "lig.lateral_atlanto_occipital",
+   "b": "occipital_bone",
+   "depth": "core",
+   "fact": "f.l.lateral_atlanto_occipital.o"
+  },
+  {
    "id": "r.l.transverse_atlas.atlas.tubercle_for_transverse_ligament",
    "type": "attaches_to",
    "a": "lig.transverse_atlas",
@@ -50,6 +82,22 @@
    "b": "atlas.lateral_mass",
    "depth": "core",
    "fact": "f.l.transverse_atlas.o"
+  },
+  {
+   "id": "r.l.cruciform_longitudinal.occipital_bone.basilar_part",
+   "type": "attaches_to",
+   "a": "lig.cruciform_longitudinal",
+   "b": "occipital_bone.basilar_part",
+   "depth": "core",
+   "fact": "f.l.cruciform_longitudinal.o"
+  },
+  {
+   "id": "r.l.cruciform_longitudinal.axis.body",
+   "type": "attaches_to",
+   "a": "lig.cruciform_longitudinal",
+   "b": "axis.body",
+   "depth": "core",
+   "fact": "f.l.cruciform_longitudinal.o"
   },
   {
    "id": "r.l.alar.axis.dens",
@@ -98,6 +146,54 @@
    "b": "occipital_bone.foramen_magnum",
    "depth": "core",
    "fact": "f.l.tectorial.o"
+  },
+  {
+   "id": "r.l.anterior_atlantoaxial.atlas.anterior_arch",
+   "type": "attaches_to",
+   "a": "lig.anterior_atlantoaxial",
+   "b": "atlas.anterior_arch",
+   "depth": "core",
+   "fact": "f.l.anterior_atlantoaxial.o"
+  },
+  {
+   "id": "r.l.anterior_atlantoaxial.axis.body",
+   "type": "attaches_to",
+   "a": "lig.anterior_atlantoaxial",
+   "b": "axis.body",
+   "depth": "core",
+   "fact": "f.l.anterior_atlantoaxial.o"
+  },
+  {
+   "id": "r.l.posterior_atlantoaxial.atlas.posterior_arch",
+   "type": "attaches_to",
+   "a": "lig.posterior_atlantoaxial",
+   "b": "atlas.posterior_arch",
+   "depth": "core",
+   "fact": "f.l.posterior_atlantoaxial.o"
+  },
+  {
+   "id": "r.l.posterior_atlantoaxial.axis.lamina",
+   "type": "attaches_to",
+   "a": "lig.posterior_atlantoaxial",
+   "b": "axis.lamina",
+   "depth": "core",
+   "fact": "f.l.posterior_atlantoaxial.o"
+  },
+  {
+   "id": "r.l.lateral_atlantoaxial_capsule.atlas.inferior_articular_surface",
+   "type": "attaches_to",
+   "a": "lig.lateral_atlantoaxial_capsule",
+   "b": "atlas.inferior_articular_surface",
+   "depth": "core",
+   "fact": "f.l.lateral_atlantoaxial_capsule.o"
+  },
+  {
+   "id": "r.l.lateral_atlantoaxial_capsule.axis.superior_articular_facet",
+   "type": "attaches_to",
+   "a": "lig.lateral_atlantoaxial_capsule",
+   "b": "axis.superior_articular_facet",
+   "depth": "core",
+   "fact": "f.l.lateral_atlantoaxial_capsule.o"
   },
   {
    "id": "r.l.intervertebral_disc_c2_c3.axis.body",
@@ -570,6 +666,22 @@
    "b": "vertebra_t6.transverse_process",
    "depth": "core",
    "fact": "f.l.intertransverse.o"
+  },
+  {
+   "id": "r.l.zygapophysial_capsules.vertebra_t6.superior_articular_process",
+   "type": "attaches_to",
+   "a": "lig.zygapophysial_capsules",
+   "b": "vertebra_t6.superior_articular_process",
+   "depth": "core",
+   "fact": "f.l.zygapophysial_capsules.o"
+  },
+  {
+   "id": "r.l.zygapophysial_capsules.vertebra_t6.inferior_articular_process",
+   "type": "attaches_to",
+   "a": "lig.zygapophysial_capsules",
+   "b": "vertebra_t6.inferior_articular_process",
+   "depth": "core",
+   "fact": "f.l.zygapophysial_capsules.o"
   }
  ],
  "notes": []

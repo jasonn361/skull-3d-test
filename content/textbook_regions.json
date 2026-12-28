@@ -43,17 +43,21 @@
    "layer": "ligament",
    "textbook": "the region's own chapter (VTT / Y Hà Nội) and TA98, as built",
    "parts": [
+    "lig.anterior_sacrococcygeal",
     "lig.anterior_sacroiliac",
+    "lig.deep_posterior_sacrococcygeal",
     "lig.iliolumbar",
     "lig.inferior_pubic",
     "lig.intercornual",
     "lig.interosseous_sacroiliac",
     "lig.interpubic_disc",
+    "lig.lateral_sacrococcygeal",
     "lig.obturator_membrane",
     "lig.posterior_sacroiliac",
     "lig.sacrococcygeal",
     "lig.sacrospinous",
     "lig.sacrotuberous",
+    "lig.superficial_posterior_sacrococcygeal",
     "lig.superior_pubic"
    ]
   },
@@ -86,6 +90,7 @@
     "lig.external_intercostal_membrane",
     "lig.internal_intercostal_membrane",
     "lig.intra_articular_costal",
+    "lig.intra_articular_sternocostal",
     "lig.lateral_costotransverse",
     "lig.lumbocostal",
     "lig.radiate_head_of_rib",
@@ -519,8 +524,11 @@
    "parts": [
     "lig.alar",
     "lig.anterior_atlanto_occipital",
+    "lig.anterior_atlantoaxial",
     "lig.anterior_longitudinal",
     "lig.apical_dens",
+    "lig.atlanto_occipital_capsule",
+    "lig.cruciform_longitudinal",
     "lig.interspinous",
     "lig.intertransverse",
     "lig.intervertebral_disc_c2_c3",
@@ -546,13 +554,17 @@
     "lig.intervertebral_disc_t7_t8",
     "lig.intervertebral_disc_t8_t9",
     "lig.intervertebral_disc_t9_t10",
+    "lig.lateral_atlanto_occipital",
+    "lig.lateral_atlantoaxial_capsule",
     "lig.ligamenta_flava",
     "lig.nuchal",
     "lig.posterior_atlanto_occipital",
+    "lig.posterior_atlantoaxial",
     "lig.posterior_longitudinal",
     "lig.supraspinous",
     "lig.tectorial",
-    "lig.transverse_atlas"
+    "lig.transverse_atlas",
+    "lig.zygapophysial_capsules"
    ]
   },
   "larynx_ligaments": {
@@ -560,6 +572,7 @@
    "layer": "ligament",
    "textbook": "Đầu mặt cổ (Mai Văn Thìn); TA98 laryngeal joints, membranes and ligaments",
    "parts": [
+    "lig.ceratocricoid",
     "lig.conus_elasticus",
     "lig.cricoarytenoid_capsule",
     "lig.cricothyroid_capsule",

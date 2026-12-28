@@ -144,7 +144,7 @@ def job(arg):
     rid, model, part, ids, rules, records, marks, slip = arg; V, found = sys.modules[rules].shapes(part, ids, marks, rid); out = []
     for at, (points, soft) in found.items():            # (points: a mask and how far its border is evened out, or the places of something drawn)
         one = f'{rid} {at}', records[at], marks[at], model, part; how = drawn if 'curve' in records[at] else {None: band, 'dots': dots, 'usual': usual}.get(soft) if soft is None or isinstance(soft, str) else None
-        out.append((at, *(how(*one, points) if how else P.renew(*one, V.outline(points, soft), asked=('full',), same=slip if (own := getattr(sys.modules[rules], 'FROM_OWN', None)) and own.fullmatch(at) else P.SAME))))
+        out.append((at, *(how(*one, points) if how else P.renew(*one, V.outline(points, soft), asked=('full',), same=slip if (own := getattr(sys.modules[rules], 'FROM_OWN', None)) and own.fullmatch(at) else P.SAME, clean=getattr(sys.modules[rules], 'CLEAN', 0.0)))))
     return out
 
 
