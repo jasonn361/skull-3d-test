@@ -4,6 +4,7 @@ Two things are not as in the source: its interosseous cuneometatarsal pieces ran
 
 import os, sys
 from world import *
+from ruled import along
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 import shapes
@@ -34,6 +35,22 @@ def fork(W, i, v, f):
     v, f = isocut(v, f, heat(v, f, np.where(np.abs(h) < 3.5, l, 3.0), 0.5) - 0.75)
     lb = eng.bodies(len(v), f)[f[:, 0]]
     return compact(v, f[lb == np.bincount(lb, fnormals(v, f)[1]).argmax()])
+
+
+def to_deltoid(i, v, f):
+    """The plantar calcaneonavicular (spring) ligament up to the deltoid ligament. The source has only its strap below the head of the talus, 5 to 10 mm short of the deltoid's lower edge, so the
+    head's cartilage lay bare on the inner side of the foot. Its inner border blends with the front part of the deltoid ligament (en.wikipedia Plantar calcaneonavicular ligament, Deltoid ligament):
+    that is the superomedial calcaneonavicular ligament, from the sustentaculum tali to the upper inner part of the navicular (radiopaedia 81853). One sheet: outer edge and inner edge of the
+    source's strap, then the lower edge of the deltoid ligament, each from the calcaneus forward to the navicular."""
+    outer = [(-66.4, 49.4, -27.6), (-68.7, 49.3, -25.0), (-69.4, 50.0, -22.0), (-70.1, 51.0, -18.0), (-70.6, 51.7, -14.0), (-70.9, 51.8, -10.4)]
+    inner = [(-62.1, 51.9, -29.8), (-62.9, 52.3, -26.0), (-63.6, 52.5, -22.0), (-64.3, 52.9, -18.0), (-65.1, 53.1, -14.0), (-65.8, 52.9, -9.6)]
+    upper = [(-59.4, 55.2, -32.2), (-58.5, 56.8, -27.0), (-58.0, 56.8, -22.5), (-57.2, 56.1, -18.0), (-56.2, 55.4, -13.6), (-54.9, 55.1, -9.4)]
+    rows = []
+    for a, b, c in zip(*(along(np.array(P), 25) for P in (outer, inner, upper))):  # (across the ligament: the curve through its three places)
+        k = np.linalg.norm(b - a) / (np.linalg.norm(b - a) + np.linalg.norm(c - b))
+        rows.append([a * (t - k) * (t - 1) / k + b * t * (t - 1) / (k * (k - 1)) + c * t * (t - k) / (1 - k) for t in np.linspace(0, 1, 15)])
+    m = shapes.loft_rows(rows, 1.0)
+    return np.asarray(m.vertices), np.asarray(m.faces)
 
 
 # the interosseous cuneometatarsal ligaments: end on the cuneiform, end on the metatarsal (each a little inside the bone), half height, half thickness
@@ -94,7 +111,7 @@ def fit(W):
         "plantar_calcaneonavicular_r",
         "plantar_calcaneocuboid_r",
     ):
-        g(k, D, **(dict(edit=outer_three) if k == "plantar_metatarsal_r" else {}))
+        g(k, D, **({"plantar_metatarsal_r": dict(edit=outer_three), "plantar_calcaneonavicular_r": dict(edit=to_deltoid)}.get(k, {})))
         D.append(k)
     # the long plantar ligament: its lower face as one even sheet (torn and ragged along the inner edge in the source)
     h = 0.45
@@ -151,7 +168,7 @@ TARGETS = {
         plantar_cuneonavicular_r=260,
         plantar_tarsometatarsal_r=360,
         plantar_metatarsal_r=200,
-        plantar_calcaneonavicular_r=110,
+        plantar_calcaneonavicular_r=260,
         plantar_calcaneocuboid_r=200,
         long_plantar_r=1300,
     )

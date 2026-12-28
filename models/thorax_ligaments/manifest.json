@@ -4,7 +4,7 @@
  "up": "Y",
  "section": "thorax_ligaments",
  "body": "m",
- "data_version": "2026-12-18.1",
+ "data_version": "2026-12-23.1",
  "orientation": {
   "anterior": "+Z",
   "superior": "+Y",
@@ -14,26 +14,26 @@
  "bbox": {
   "min": [
    -0.1315,
-   1.077421,
-   -0.094304
+   1.077666,
+   -0.093072
   ],
   "max": [
    0.131306,
    1.451405,
-   0.113231
+   0.113089
   ]
  },
  "levels": {
   "low": {
    "file": "models/thorax_ligaments/ligaments_low.glb",
-   "triangles": 10448,
-   "vertices": 5646,
-   "bytes": 484532,
+   "triangles": 11656,
+   "vertices": 6254,
+   "bytes": 538112,
    "bbox": {
     "min": [
      -0.13131,
      1.077579,
-     -0.093932
+     -0.092752
     ],
     "max": [
      0.13135,
@@ -44,14 +44,14 @@
   },
   "medium": {
    "file": "models/thorax_ligaments/ligaments_medium.glb",
-   "triangles": 19688,
-   "vertices": 10264,
-   "bytes": 854176,
+   "triangles": 21220,
+   "vertices": 11034,
+   "bytes": 920776,
    "bbox": {
     "min": [
      -0.131224,
      1.077623,
-     -0.094355
+     -0.092977
     ],
     "max": [
      0.131165,
@@ -62,19 +62,19 @@
   },
   "full": {
    "file": "models/thorax_ligaments/ligaments_full.glb",
-   "triangles": 31236,
-   "vertices": 16036,
-   "bytes": 1316024,
+   "triangles": 33548,
+   "vertices": 17196,
+   "bytes": 1413928,
    "bbox": {
     "min": [
      -0.1315,
-     1.077421,
-     -0.094304
+     1.077666,
+     -0.093072
     ],
     "max": [
      0.131306,
      1.451405,
-     0.113231
+     0.113089
     ]
    }
   }
@@ -152,6 +152,74 @@
     -0.017775,
     1.300782,
     0.084443
+   ]
+  },
+  {
+   "id": "lig.intra_articular_sternocostal_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Intra-articular sternocostal ligament",
+   "vi": "Dây chằng trong khớp ức – sườn",
+   "color": "#4E9A7C",
+   "natural": "#EDEBE7",
+   "material": "ligament",
+   "source_object": "Intra-articular sternocostal ligament (refit).l",
+   "triangles": {
+    "low": 44,
+    "medium": 92,
+    "full": 176
+   },
+   "bbox": {
+    "min": [
+     0.01137,
+     1.350965,
+     0.071084
+    ],
+    "max": [
+     0.019401,
+     1.353375,
+     0.080349
+    ]
+   },
+   "center": [
+    0.015386,
+    1.35217,
+    0.075717
+   ]
+  },
+  {
+   "id": "lig.intra_articular_sternocostal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Intra-articular sternocostal ligament",
+   "vi": "Dây chằng trong khớp ức – sườn",
+   "color": "#4E9A7C",
+   "natural": "#EDEBE7",
+   "material": "ligament",
+   "source_object": "Intra-articular sternocostal ligament (refit).r",
+   "triangles": {
+    "low": 44,
+    "medium": 92,
+    "full": 176
+   },
+   "bbox": {
+    "min": [
+     -0.019484,
+     1.350799,
+     0.071065
+    ],
+    "max": [
+     -0.011612,
+     1.353274,
+     0.080352
+    ]
+   },
+   "center": [
+    -0.015548,
+    1.352036,
+    0.075709
    ]
   },
   {
@@ -240,8 +308,8 @@
    },
    "bbox": {
     "min": [
-     -0.018497,
-     1.225002,
+     -0.018494,
+     1.224986,
      0.098238
     ],
     "max": [
@@ -251,8 +319,8 @@
     ]
    },
    "center": [
-    -0.009917,
-    1.229997,
+    -0.009916,
+    1.229989,
     0.104508
    ]
   },
@@ -336,14 +404,14 @@
    "material": "ligament",
    "source_object": "Intra-articular ligament of head of rib",
    "triangles": {
-    "low": 108,
-    "medium": 108,
-    "full": 108
+    "low": 96,
+    "medium": 96,
+    "full": 96
    },
    "bbox": {
     "min": [
      0.013023,
-     1.22229,
+     1.250053,
      -0.06726
     ],
     "max": [
@@ -354,7 +422,7 @@
    },
    "center": [
     0.016773,
-    1.324226,
+    1.338107,
     -0.047695
    ]
   },
@@ -370,14 +438,14 @@
    "material": "ligament",
    "source_object": "Intra-articular ligament of head of rib.r",
    "triangles": {
-    "low": 108,
-    "medium": 108,
-    "full": 108
+    "low": 96,
+    "medium": 96,
+    "full": 96
    },
    "bbox": {
     "min": [
      -0.020524,
-     1.22229,
+     1.250053,
      -0.06726
     ],
     "max": [
@@ -388,7 +456,7 @@
    },
    "center": [
     -0.016773,
-    1.324226,
+    1.338107,
     -0.047695
    ]
   },
@@ -404,14 +472,14 @@
    "material": "ligament",
    "source_object": "Costotransverse ligament.l",
    "triangles": {
-    "low": 270,
-    "medium": 396,
-    "full": 396
+    "low": 246,
+    "medium": 360,
+    "full": 360
    },
    "bbox": {
     "min": [
      0.013455,
-     1.177638,
+     1.210811,
      -0.079933
     ],
     "max": [
@@ -422,7 +490,7 @@
    },
    "center": [
     0.023509,
-    1.311207,
+    1.327794,
     -0.053338
    ]
   },
@@ -438,14 +506,14 @@
    "material": "ligament",
    "source_object": "Costotransverse ligament.r",
    "triangles": {
-    "low": 270,
-    "medium": 396,
-    "full": 396
+    "low": 246,
+    "medium": 360,
+    "full": 360
    },
    "bbox": {
     "min": [
      -0.033563,
-     1.177638,
+     1.210811,
      -0.079933
     ],
     "max": [
@@ -456,7 +524,7 @@
    },
    "center": [
     -0.023509,
-    1.311207,
+    1.327794,
     -0.053338
    ]
   },
@@ -483,13 +551,13 @@
      -0.087076
     ],
     "max": [
-     0.040522,
+     0.040246,
      1.441415,
      -0.033084
     ]
    },
    "center": [
-    0.030215,
+    0.030077,
     1.293659,
     -0.06008
    ]
@@ -610,24 +678,24 @@
    "triangles": {
     "low": 44,
     "medium": 92,
-    "full": 148
+    "full": 196
    },
    "bbox": {
     "min": [
-     0.028767,
-     1.111032,
-     -0.044238
+     0.034169,
+     1.11181,
+     -0.054462
     ],
     "max": [
-     0.038948,
-     1.134335,
-     -0.035506
+     0.039456,
+     1.131053,
+     -0.042315
     ]
    },
    "center": [
-    0.033857,
-    1.122683,
-    -0.039872
+    0.036813,
+    1.121432,
+    -0.048389
    ]
   },
   {
@@ -642,26 +710,26 @@
    "material": "ligament",
    "source_object": "Lumbocostal ligament (built).r",
    "triangles": {
-    "low": 40,
+    "low": 44,
     "medium": 92,
-    "full": 144
+    "full": 196
    },
    "bbox": {
     "min": [
-     -0.038963,
-     1.111028,
-     -0.044226
+     -0.039413,
+     1.111837,
+     -0.05441
     ],
     "max": [
-     -0.028796,
-     1.134372,
-     -0.035503
+     -0.033954,
+     1.131052,
+     -0.042347
     ]
    },
    "center": [
-    -0.03388,
-    1.1227,
-    -0.039864
+    -0.036684,
+    1.121445,
+    -0.048379
    ]
   },
   {
@@ -676,9 +744,9 @@
    "material": "ligament",
    "source_object": "External intercostal membrane.l",
    "triangles": {
-    "low": 1208,
-    "medium": 2396,
-    "full": 3792
+    "low": 1360,
+    "medium": 2664,
+    "full": 4216
    },
    "bbox": {
     "min": [
@@ -688,14 +756,14 @@
     ],
     "max": [
      0.131306,
-     1.355233,
-     0.113231
+     1.389579,
+     0.112746
     ]
    },
    "center": [
     0.073679,
-    1.216449,
-    0.065748
+    1.233623,
+    0.065505
    ]
   },
   {
@@ -710,25 +778,25 @@
    "material": "ligament",
    "source_object": "External intercostal membrane.r",
    "triangles": {
-    "low": 1204,
-    "medium": 2400,
-    "full": 3788
+    "low": 1352,
+    "medium": 2680,
+    "full": 4192
    },
    "bbox": {
     "min": [
      -0.1315,
-     1.077421,
+     1.077736,
      0.018359
     ],
     "max": [
      -0.016036,
-     1.355284,
+     1.389586,
      0.112706
     ]
    },
    "center": [
     -0.073768,
-    1.216352,
+    1.233661,
     0.065532
    ]
   },
@@ -744,26 +812,26 @@
    "material": "ligament",
    "source_object": "Internal intercostal membrane.l",
    "triangles": {
-    "low": 1244,
-    "medium": 2216,
-    "full": 3460
+    "low": 1716,
+    "medium": 2660,
+    "full": 4016
    },
    "bbox": {
     "min": [
-     0.026028,
-     1.139943,
-     -0.094304
+     0.028548,
+     1.125439,
+     -0.093058
     ],
     "max": [
-     0.094155,
-     1.425909,
-     -0.026283
+     0.095555,
+     1.437602,
+     -0.0031
     ]
    },
    "center": [
-    0.060091,
-    1.282926,
-    -0.060294
+    0.062052,
+    1.281521,
+    -0.048079
    ]
   },
   {
@@ -778,26 +846,26 @@
    "material": "ligament",
    "source_object": "Internal intercostal membrane.r",
    "triangles": {
-    "low": 1256,
-    "medium": 2220,
-    "full": 3460
+    "low": 1672,
+    "medium": 2672,
+    "full": 4032
    },
    "bbox": {
     "min": [
-     -0.094107,
-     1.140704,
-     -0.093429
+     -0.095579,
+     1.125302,
+     -0.093072
     ],
     "max": [
-     -0.025563,
-     1.425087,
-     -0.025701
+     -0.029687,
+     1.437494,
+     -0.0031
     ]
    },
    "center": [
-    -0.059835,
-    1.282896,
-    -0.059565
+    -0.062633,
+    1.281398,
+    -0.048086
    ]
   }
  ],
@@ -812,6 +880,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/thorax_ligaments/landmarks.json",
-  "count": 294
+  "count": 308
  }
 }

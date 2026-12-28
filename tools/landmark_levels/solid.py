@@ -258,9 +258,10 @@ class Solid:
         out[i] = connected_components(coo_matrix((np.ones(on.sum()), (a[on], b[on])), shape=(len(i),) * 2), directed=False)[1]
         return out
 
-    def tidy(self, mask, piece=0.0, hole=0.0, largest=False):
+    def tidy(self, mask, piece=0.0, hole=0.0, largest=False, inside=False):
         """A set of points without its pieces smaller than a size and without holes smaller than another (m2); largest: only
-        its largest piece."""
+        its largest piece. inside: what goes on round an edge of the part is no hole (the narrow side of a thin band, which
+        is a piece of its own because it faces another way)."""
         for on, least in ((mask, piece), (None, hole)):
             s = on if on is not None else ~mask; at = self.pieces(s)
             if not s.any():
@@ -268,6 +269,9 @@ class Solid:
             size = np.bincount(at[s], self.a[s]); drop = size < least
             if on is None:                              # (a hole lies in the area: a loose tip of the part is none)
                 r, k = self.ring; edge = s & ((r < 3 * self.step) & mask[k]).any(1); drop &= np.isin(np.arange(len(size)), at[edge])
+                if inside and drop.any():
+                    i = np.where(s & drop[at])[0]; near = self.tree_of_places.query_ball_point(self.p[i], 1.6 * self.step)
+                    drop[[at[j] for j, x in zip(i, near) if (s[x] & (at[x] != at[j])).any()]] = False
             elif largest:
                 drop = np.arange(len(size)) != size.argmax()
             gone = s & drop[at]; mask = mask & ~gone if on is not None else mask | gone

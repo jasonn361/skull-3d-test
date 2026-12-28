@@ -108,6 +108,112 @@
    "neighbours": []
   },
   {
+   "id": "f.l.atlanto_occipital_capsule.o",
+   "about": "lig.atlanto_occipital_capsule",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "bao khớp đội – chẩm",
+    "en": "articular capsule of the atlanto-occipital joint"
+   },
+   "text": {
+    "vi": "Chỗ bám: bao khớp bọc quanh lồi cầu chẩm và mặt khớp trên của đốt đội, bám quanh bờ của chúng, mỗi bên có một bao; bao mỏng và lỏng.",
+    "en": "Attachments: the capsule surrounds the occipital condyle and the superior articular surface of the atlas and is fixed around their edges, one on each side; it is thin and loose."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlanto-occipital-joint"
+    },
+    {
+     "ref": "gray-vertebral-column-cranium"
+    },
+    {
+     "ref": "els-atlanto-occipital-capsule"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.atlanto_occipital_capsule.a",
+   "about": "lig.atlanto_occipital_capsule",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "bao khớp đội – chẩm",
+    "en": "articular capsule of the atlanto-occipital joint"
+   },
+   "text": {
+    "vi": "Chức năng: bao khớp đủ lỏng để đầu gật được, đồng thời góp phần giữ vững khớp.",
+    "en": "Function: it is loose enough for the head to nod, and it helps to hold the joint steady."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-atlanto-occipital-capsule"
+    },
+    {
+     "ref": "kh-atlanto-occipital-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_atlanto_occipital.o",
+   "about": "lig.lateral_atlanto_occipital",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng đội – chẩm bên",
+    "en": "lateral atlanto-occipital ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng đội – chẩm bên đi chếch lên trên và vào trong, từ mỏm ngang đốt đội tới mỏm cảnh của xương chẩm, mỗi bên có một dây chằng.",
+    "en": "Attachments: the lateral atlanto-occipital ligament runs obliquely up and inwards from the transverse process of the atlas to the jugular process of the occipital bone, one on each side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray-vertebral-column-cranium"
+    },
+    {
+     "ref": "utmb-lateral-atlanto-occipital"
+    },
+    {
+     "ref": "els-lateral-atlanto-occipital"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_atlanto_occipital.a",
+   "about": "lig.lateral_atlanto_occipital",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng đội – chẩm bên",
+    "en": "lateral atlanto-occipital ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng hạn chế đầu nghiêng sang bên và giữ vững khớp đội – chẩm.",
+    "en": "Function: it limits bending of the head to the side and steadies the atlanto-occipital joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "utmb-lateral-atlanto-occipital"
+    },
+    {
+     "ref": "dc-lateral-atlanto-occipital"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.transverse_atlas.o",
    "about": "lig.transverse_atlas",
    "kind": "attachment",
@@ -159,6 +265,59 @@
     },
     {
      "ref": "wp-transverse-ligament-of-atlas"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.cruciform_longitudinal.o",
+   "about": "lig.cruciform_longitudinal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các bó dọc của dây chằng hình chữ thập",
+    "en": "longitudinal bands of the cruciate ligament of the atlas"
+   },
+   "text": {
+    "vi": "Chỗ bám: hai bó đi lên và đi xuống từ phần giữa dây chằng ngang đốt đội: bó trên tới phần nền xương chẩm, bó dưới tới mặt sau thân đốt trục.",
+    "en": "Attachments: two bands run up and down from the middle of the transverse ligament of the atlas: the upper one to the basilar part of the occipital bone, the lower one to the back of the body of the axis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "els-cruciform-longitudinal"
+    },
+    {
+     "ref": "wp-cruciate-ligament-of-atlas"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.cruciform_longitudinal.a",
+   "about": "lig.cruciform_longitudinal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các bó dọc của dây chằng hình chữ thập",
+    "en": "longitudinal bands of the cruciate ligament of the atlas"
+   },
+   "text": {
+    "vi": "Chức năng: cùng với dây chằng ngang đốt đội, các bó dọc tạo thành dây chằng hình chữ thập, giữ mỏm răng áp vào cung trước đốt đội.",
+    "en": "Function: with the transverse ligament they form the cross-shaped cruciate ligament, which keeps the dens against the anterior arch of the atlas."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-cruciform-longitudinal"
+    },
+    {
+     "ref": "rp-cruciform-ligament"
     }
    ],
    "neighbours": []
@@ -309,6 +468,168 @@
     },
     {
      "ref": "wp-tectorial-membrane-of-atlanto-axial-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_atlantoaxial.o",
+   "about": "lig.anterior_atlantoaxial",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "màng đội – trục trước",
+    "en": "anterior atlanto-axial membrane"
+   },
+   "text": {
+    "vi": "Chỗ bám: màng đội – trục trước đi từ bờ dưới cung trước đốt đội tới mặt trước thân đốt trục.",
+    "en": "Attachments: the anterior atlanto-axial membrane runs from the lower border of the anterior arch of the atlas to the front of the body of the axis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray-atlas-axis"
+    },
+    {
+     "ref": "wp-anterior-atlantoaxial-ligament"
+    },
+    {
+     "ref": "kh-atlantoaxial-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_atlantoaxial.a",
+   "about": "lig.anterior_atlantoaxial",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "màng đội – trục trước",
+    "en": "anterior atlanto-axial membrane"
+   },
+   "text": {
+    "vi": "Chức năng: màng nối đốt đội với đốt trục ở phía trước; phần giữa được đầu trên của dây chằng dọc trước tăng cường.",
+    "en": "Function: it joins the atlas to the axis in front; in the middle the upper end of the anterior longitudinal ligament strengthens it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray-atlas-axis"
+    },
+    {
+     "ref": "wp-anterior-atlantoaxial-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_atlantoaxial.o",
+   "about": "lig.posterior_atlantoaxial",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "màng đội – trục sau",
+    "en": "posterior atlanto-axial membrane"
+   },
+   "text": {
+    "vi": "Chỗ bám: màng đội – trục sau là một màng rộng và mỏng, đi từ bờ dưới cung sau đốt đội tới bờ trên hai mảnh cung đốt trục.",
+    "en": "Attachments: the posterior atlanto-axial membrane is a broad, thin sheet from the lower border of the posterior arch of the atlas to the upper borders of the laminae of the axis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray-atlas-axis"
+    },
+    {
+     "ref": "wp-posterior-atlantoaxial-ligament"
+    },
+    {
+     "ref": "kh-atlantoaxial-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_atlantoaxial.a",
+   "about": "lig.posterior_atlantoaxial",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "màng đội – trục sau",
+    "en": "posterior atlanto-axial membrane"
+   },
+   "text": {
+    "vi": "Chức năng: màng nối đốt đội với đốt trục ở phía sau, thay cho dây chằng vàng, vốn chỉ bắt đầu từ đốt trục trở xuống.",
+    "en": "Function: it joins the atlas to the axis behind, in the place of the ligamenta flava, which begin below the axis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray-atlas-axis"
+    },
+    {
+     "ref": "wp-posterior-atlantoaxial-ligament"
+    },
+    {
+     "ref": "kh-atlantoaxial-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_atlantoaxial_capsule.o",
+   "about": "lig.lateral_atlantoaxial_capsule",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "bao khớp đội – trục bên",
+    "en": "articular capsule of the lateral atlanto-axial joint"
+   },
+   "text": {
+    "vi": "Chỗ bám: bao khớp bám quanh bờ mặt khớp dưới của đốt đội và bờ diện khớp trên của đốt trục, mỗi bên có một bao; bao mỏng và lỏng.",
+    "en": "Attachments: the capsule is fixed around the edges of the inferior articular surface of the atlas and of the superior articular facet of the axis, one on each side; it is thin and loose."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray-atlas-axis"
+    },
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "els-lateral-atlantoaxial-capsule"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_atlantoaxial_capsule.a",
+   "about": "lig.lateral_atlantoaxial_capsule",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "bao khớp đội – trục bên",
+    "en": "articular capsule of the lateral atlanto-axial joint"
+   },
+   "text": {
+    "vi": "Chức năng: bao khớp đủ lỏng để đốt đội cùng với đầu xoay trên đốt trục, đồng thời góp phần ngăn xoay quá mức.",
+    "en": "Function: it is loose enough for the atlas to turn on the axis with the head, and it helps to stop the turn from going too far."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-lateral-atlantoaxial-capsule"
+    },
+    {
+     "ref": "jns-craniovertebral-junction"
     }
    ],
    "neighbours": []
@@ -1971,7 +2292,65 @@
     }
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.l.zygapophysial_capsules.o",
+   "about": "lig.zygapophysial_capsules",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "bao khớp của các khớp giữa các mỏm khớp",
+    "en": "articular capsules of the facet (zygapophysial) joints"
+   },
+   "text": {
+    "vi": "Chỗ bám: mỗi bao khớp bọc quanh một khớp giữa các mỏm khớp: bao bám quanh bờ các diện khớp trên mỏm khớp của hai đốt sống kề nhau, từ đốt trục xuống tới xương cùng.",
+    "en": "Attachments: each capsule surrounds one facet joint: it is fixed around the edges of the joint facets on the articular processes of two neighbouring vertebrae, from the axis down to the sacrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-zygapophyseal-joints"
+    },
+    {
+     "ref": "rp-facet-joint-capsule"
+    },
+    {
+     "ref": "gray-vertebral-column"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.zygapophysial_capsules.a",
+   "about": "lig.zygapophysial_capsules",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "bao khớp của các khớp giữa các mỏm khớp",
+    "en": "articular capsules of the facet (zygapophysial) joints"
+   },
+   "text": {
+    "vi": "Chức năng: bao khớp mỏng và lỏng, vừa giữ các mỏm khớp với nhau vừa cho chúng trượt lên nhau; ở cổ, bao khớp lỏng nhất.",
+    "en": "Function: thin and loose, the capsules hold the articular processes together and still let them glide on each other; they are loosest in the neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-facet-joint-capsule"
+    },
+    {
+     "ref": "gray-vertebral-column"
+    },
+    {
+     "ref": "kh-zygapophyseal-joints"
+    },
+    {
+     "ref": "els-zygapophysial-capsule"
+    }
+   ],
+   "neighbours": []
   }
- ],
- "muscles": []
+ ]
 }
