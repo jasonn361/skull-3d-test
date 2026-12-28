@@ -139,7 +139,7 @@
    ],
    "text": {
     "vi": "Xương sườn là xương dẹt: một lớp xương đặc mỏng bọc quanh xương xốp.",
-    "en": "A rib is a flat bone: a thin layer of compact bone around spongy bone."
+    "en": "A rib is a flat bone: a thin layer of compact bone surrounding spongy bone."
    },
    "sources": [
     "medlineplus-flat-bones",
@@ -174,7 +174,7 @@
    ],
    "text": {
     "vi": "Ở xương sườn, xương đặc chỉ là một lớp mỏng bọc quanh xương xốp.",
-    "en": "In a rib the compact bone is only a thin layer around the spongy bone."
+    "en": "In a rib the compact bone is only a thin layer surrounding the spongy bone."
    },
    "sources": [
     "gray-ribs",
@@ -190,8 +190,8 @@
     "cut_rib_6"
    ],
    "text": {
-    "vi": "Ở khoảng giữa chiều dài xương sườn VI, lớp xương đặc ở phía phổi dày hơn ở mặt ngoài.",
-    "en": "About midway along the sixth rib the compact bone is thicker on the side of the lung than on the outside."
+    "vi": "Ở khoảng giữa chiều dài xương sườn VI, lớp xương đặc ở mặt trong, phía phổi, dày hơn ở mặt ngoài.",
+    "en": "About midway along the sixth rib the compact bone is thicker on the internal surface, facing the lung, than on the external surface."
    },
    "sources": [
     "holcombe-2019",
@@ -217,7 +217,7 @@
    ],
    "text": {
     "vi": "Màng sụn là màng mô liên kết bọc mặt ngoài của sụn sườn.",
-    "en": "The perichondrium is the connective tissue membrane that covers the outside of the costal cartilage."
+    "en": "The perichondrium is the connective tissue membrane that covers the external surface of the costal cartilage."
    },
    "sources": [
     "basel-rib-cartilage",
@@ -242,8 +242,8 @@
     "cut_rib_10"
    ],
    "text": {
-    "vi": "Sụn không có mạch máu riêng; các mạch máu của màng sụn nuôi dưỡng nó.",
-    "en": "Cartilage has no blood vessels of its own; the vessels of the perichondrium nourish it."
+    "vi": "Sụn không có mạch máu riêng mà do các mạch máu của màng sụn nuôi dưỡng.",
+    "en": "Cartilage has no blood vessels of its own; it is nourished by the vessels of the perichondrium."
    },
    "sources": [
     "kh-hyaline-histology",
@@ -288,8 +288,8 @@
     "cut_rib_12"
    ],
    "text": {
-    "vi": "Lớp sụn này phủ mặt khớp của đầu sườn, nơi đầu sườn khớp với thân của một đốt sống.",
-    "en": "This cartilage covers the facet of the head of the rib, where it meets the body of a single vertebra."
+    "vi": "Lớp sụn này phủ mặt khớp của đầu sườn, nơi đầu sườn tiếp khớp với thân của một đốt sống.",
+    "en": "This cartilage covers the articular facet of the head of the rib, where the head articulates with the body of a single vertebra."
    },
    "sources": [
     "=gray-costovertebral",
@@ -384,7 +384,7 @@
    ],
    "text": {
     "vi": "Động mạch gian sườn cấp máu cho thành ngực.",
-    "en": "The intercostal artery supplies the wall of the chest."
+    "en": "The intercostal artery supplies the thoracic wall."
    },
    "sources": [
     "kh-intercostal-vessels",
@@ -406,8 +406,8 @@
     "cut_rib_9"
    ],
    "text": {
-    "vi": "Khi chọc hút dịch màng phổi, người ta đưa kim vào sát bờ trên của xương sườn để tránh bó mạch – thần kinh chạy ở bờ dưới.",
-    "en": "When fluid is drawn from the pleural cavity, the needle goes in close above the upper border of a rib, to avoid the vessels and the nerve that run along the lower border."
+    "vi": "Khi chọc hút dịch màng phổi, kim được đưa vào sát bờ trên của xương sườn để tránh bó mạch – thần kinh chạy dọc bờ dưới.",
+    "en": "When fluid is aspirated from the pleural cavity, the needle is inserted just above the superior border of a rib, to avoid the vessels and the nerve that run along the inferior border."
    },
    "sources": [
     "msd-thoracentesis",

@@ -153,7 +153,7 @@
    ],
    "text": {
     "vi": "Mạc nông cẳng chân là lớp mạc bọc quanh các cơ của cẳng chân.",
-    "en": "The deep fascia of the leg is the sheet of fascia that wraps the muscles of the leg."
+    "en": "The deep fascia of the leg is the layer of fascia that invests the muscles of the leg."
    },
    "sources": [
     "wp-deep-fascia-of-leg",
@@ -171,7 +171,7 @@
    ],
    "text": {
     "vi": "Ở những chỗ xương nằm ngay dưới da, mạc này dính vào màng xương.",
-    "en": "Where bone lies directly under the skin, this fascia is joined to the periosteum."
+    "en": "Where bone lies immediately beneath the skin, this fascia is attached to the periosteum."
    },
    "sources": [
     "wp-deep-fascia-of-leg",
@@ -187,8 +187,8 @@
     "cut_leg_*"
    ],
    "text": {
-    "vi": "Từ mặt sâu của mạc tách ra hai vách gian cơ, vách trước và vách sau, đi vào bám vào xương mác.",
-    "en": "From its deep surface two intermuscular septa, an anterior and a posterior one, pass inward to the fibula."
+    "vi": "Từ mặt sâu của mạc tách ra hai vách gian cơ, vách trước và vách sau, đi vào trong và bám vào xương mác.",
+    "en": "From its deep surface two intermuscular septa, an anterior and a posterior, pass inwards to the fibula."
    },
    "sources": [
     "wp-deep-fascia-of-leg",
@@ -206,7 +206,7 @@
     "cut_leg_*"
    ],
    "text": {
-    "vi": "Mặt sâu của mạc còn là chỗ bám cho cơ chày trước và cơ duỗi các ngón chân dài.",
+    "vi": "Mặt sâu của mạc còn là chỗ bám của cơ chày trước và cơ duỗi các ngón chân dài.",
     "en": "Its deep surface also gives attachment to tibialis anterior and extensor digitorum longus."
    },
    "sources": [
@@ -241,7 +241,7 @@
     "cut_leg_*"
    ],
    "text": {
-    "vi": "Vách này ngăn khu cẳng chân trước với khu cẳng chân ngoài.",
+    "vi": "Vách này ngăn cách khu cẳng chân trước với khu cẳng chân ngoài.",
     "en": "It separates the anterior compartment of the leg from the lateral compartment."
    },
    "sources": [
@@ -277,7 +277,7 @@
     "cut_leg_*"
    ],
    "text": {
-    "vi": "Vách này ngăn khu cẳng chân ngoài với vùng cẳng chân sau.",
+    "vi": "Vách này ngăn cách khu cẳng chân ngoài với vùng cẳng chân sau.",
     "en": "It separates the lateral compartment of the leg from the posterior compartment."
    },
    "sources": [
@@ -335,7 +335,7 @@
    ],
    "text": {
     "vi": "Da là lớp phủ ngoài của cơ thể và bảo vệ cơ thể.",
-    "en": "The skin is the outer covering of the body and protects it."
+    "en": "The skin is the external covering of the body and protects it."
    },
    "sources": [
     "wp-human-skin",
@@ -355,7 +355,7 @@
    ],
    "text": {
     "vi": "Mô dưới da nằm ngay dưới da và nối da với lớp mạc bên dưới.",
-    "en": "The subcutaneous tissue lies directly beneath the skin and connects it to the fascia below."
+    "en": "The subcutaneous tissue lies directly beneath the skin and connects it to the underlying fascia."
    },
    "sources": [
     "openstax-ap2e-layers-of-the-skin",
@@ -375,7 +375,7 @@
    ],
    "text": {
     "vi": "Mô này gồm mô liên kết thưa và mô mỡ; đây là một nơi dự trữ mỡ của cơ thể.",
-    "en": "It is made of loose connective tissue and fat tissue, and is one of the places where the body stores fat."
+    "en": "It consists of loose connective tissue and adipose tissue and is one of the sites where the body stores fat."
    },
    "sources": [
     "openstax-ap2e-layers-of-the-skin",
@@ -453,7 +453,7 @@
    ],
    "text": {
     "vi": "Màng ngoài cơ là lớp mô liên kết bọc quanh cả một cơ.",
-    "en": "The epimysium is the sheath of connective tissue that wraps a whole muscle."
+    "en": "The epimysium is the sheath of connective tissue that invests a whole muscle."
    },
    "sources": [
     "openstax-ap2e-skeletal-muscle",
@@ -474,7 +474,7 @@
    ],
    "text": {
     "vi": "Màng bao cơ là lớp mô liên kết bọc quanh từng bó cơ.",
-    "en": "The perimysium is the sheath of connective tissue round each bundle of muscle fibres."
+    "en": "The perimysium is the sheath of connective tissue around each fascicle of muscle fibres."
    },
    "sources": [
     "openstax-ap2e-skeletal-muscle",
@@ -495,7 +495,7 @@
    ],
    "text": {
     "vi": "Bó cơ là một bó gồm nhiều sợi cơ, được màng bao cơ bọc quanh.",
-    "en": "A muscle fascicle is a bundle of muscle fibres wrapped in perimysium."
+    "en": "A muscle fascicle is a bundle of muscle fibres enclosed by perimysium."
    },
    "sources": [
     "wp-muscle-fascicle",
@@ -516,7 +516,7 @@
    ],
    "text": {
     "vi": "Mỗi sợi cơ là một tế bào cơ dài.",
-    "en": "Each muscle fibre is one long muscle cell."
+    "en": "Each muscle fibre is a single elongated muscle cell."
    },
    "sources": [
     "openstax-ap2e-skeletal-muscle",
@@ -537,7 +537,7 @@
    ],
    "text": {
     "vi": "Sợi cơ có thể dày tới khoảng 0,1 mm.",
-    "en": "A muscle fibre can be up to about 0.1 mm thick."
+    "en": "A muscle fibre may be up to about 0.1 mm thick."
    },
    "sources": [
     "openstax-ap2e-skeletal-muscle",
@@ -557,7 +557,7 @@
    ],
    "text": {
     "vi": "Màng nội cơ là lớp mô liên kết mỏng bọc quanh từng sợi cơ.",
-    "en": "The endomysium is the thin layer of connective tissue round each muscle fibre."
+    "en": "The endomysium is the thin layer of connective tissue around each muscle fibre."
    },
    "sources": [
     "openstax-ap2e-skeletal-muscle",
@@ -578,7 +578,7 @@
    ],
    "text": {
     "vi": "Mô liên kết bọc cơ ở ba mức: màng ngoài cơ bọc cả cơ, màng bao cơ bọc từng bó cơ, màng nội cơ bọc từng sợi cơ.",
-    "en": "Connective tissue wraps a muscle at three levels: the epimysium round the whole muscle, the perimysium round each bundle and the endomysium round each fibre."
+    "en": "Connective tissue invests a muscle at three levels: the epimysium around the whole muscle, the perimysium around each fascicle and the endomysium around each fibre."
    },
    "sources": [
     "openstax-ap2e-skeletal-muscle",
@@ -596,7 +596,7 @@
    ],
    "text": {
     "vi": "Khu cẳng chân trước có bốn cơ: cơ chày trước, cơ duỗi các ngón chân dài, cơ duỗi ngón chân cái dài và cơ mác ba.",
-    "en": "The anterior compartment of the leg holds four muscles: tibialis anterior, extensor digitorum longus, extensor hallucis longus and fibularis tertius."
+    "en": "The anterior compartment of the leg contains four muscles: tibialis anterior, extensor digitorum longus, extensor hallucis longus and fibularis tertius."
    },
    "sources": [
     "=tma-anterior-compartment-leg",
@@ -613,8 +613,8 @@
     "cut_leg_*"
    ],
    "text": {
-    "vi": "Thần kinh mác sâu chi phối các cơ này; động mạch chày trước cấp máu cho khu này.",
-    "en": "The deep fibular nerve supplies these muscles, and the anterior tibial artery supplies the compartment."
+    "vi": "Các cơ này do thần kinh mác sâu chi phối; khu này do động mạch chày trước cấp máu.",
+    "en": "These muscles are supplied by the deep fibular nerve, and the compartment receives its blood supply from the anterior tibial artery."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -631,8 +631,8 @@
     "cut_leg_*"
    ],
    "text": {
-    "vi": "Khu cẳng chân ngoài có hai cơ: cơ mác dài và cơ mác ngắn; thần kinh mác nông chi phối cả hai.",
-    "en": "The lateral compartment of the leg holds two muscles, fibularis longus and fibularis brevis; the superficial fibular nerve supplies both."
+    "vi": "Khu cẳng chân ngoài có hai cơ: cơ mác dài và cơ mác ngắn; cả hai do thần kinh mác nông chi phối.",
+    "en": "The lateral compartment of the leg contains two muscles, fibularis longus and fibularis brevis; both are supplied by the superficial fibular nerve."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -651,7 +651,7 @@
    ],
    "text": {
     "vi": "Lớp nông của vùng cẳng chân sau gồm cơ bụng chân, cơ dép và cơ gan chân.",
-    "en": "The superficial layer of the posterior compartment holds gastrocnemius, soleus and plantaris."
+    "en": "The superficial layer of the posterior compartment contains gastrocnemius, soleus and plantaris."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -668,8 +668,8 @@
     "cut_leg_*"
    ],
    "text": {
-    "vi": "Thần kinh chày chi phối các cơ này.",
-    "en": "The tibial nerve supplies these muscles."
+    "vi": "Các cơ này do thần kinh chày chi phối.",
+    "en": "These muscles are supplied by the tibial nerve."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -687,7 +687,7 @@
    ],
    "text": {
     "vi": "Lớp sâu của vùng cẳng chân sau gồm cơ khoeo, cơ gấp ngón chân cái dài, cơ chày sau và cơ gấp các ngón chân dài.",
-    "en": "The deep layer of the posterior compartment holds popliteus, flexor hallucis longus, tibialis posterior and flexor digitorum longus."
+    "en": "The deep layer of the posterior compartment contains popliteus, flexor hallucis longus, tibialis posterior and flexor digitorum longus."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -704,8 +704,8 @@
     "cut_leg_*"
    ],
    "text": {
-    "vi": "Thần kinh chày chi phối các cơ này.",
-    "en": "The tibial nerve supplies these muscles."
+    "vi": "Các cơ này do thần kinh chày chi phối.",
+    "en": "These muscles are supplied by the tibial nerve."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -723,7 +723,7 @@
    ],
    "text": {
     "vi": "Thần kinh chày và động mạch chày sau đi xuống giữa hai lớp cơ, trên mặt các cơ lớp sâu.",
-    "en": "The tibial nerve and the posterior tibial artery descend between the two layers of muscles, on the deep muscles."
+    "en": "The tibial nerve and the posterior tibial artery descend between the two layers of muscles, on the surface of the deep muscles."
    },
    "sources": [
     "dartmouth-bha-ch16",
@@ -741,7 +741,7 @@
    ],
    "text": {
     "vi": "Cẳng chân có hai xương: xương chày ở phía trong và xương mác ở phía ngoài.",
-    "en": "The leg has two bones: the tibia on the inner side and the fibula on the outer side."
+    "en": "The leg has two bones: the tibia medially and the fibula laterally."
    },
    "sources": [
     "=wp-tibia",
@@ -761,7 +761,7 @@
    ],
    "text": {
     "vi": "Màng gian cốt nối bờ gian cốt của hai xương này với nhau.",
-    "en": "The interosseous membrane joins the interosseous borders of the two bones."
+    "en": "The interosseous membrane connects the interosseous borders of the two bones."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -799,7 +799,7 @@
    ],
    "text": {
     "vi": "Mạc cẳng chân sâu lại chia vùng cẳng chân sau thành lớp nông và lớp sâu.",
-    "en": "The deep transverse fascia in turn divides the posterior compartment into a superficial and a deep layer."
+    "en": "The deep transverse fascia of the leg in turn divides the posterior compartment into a superficial and a deep layer."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -821,7 +821,7 @@
    ],
    "text": {
     "vi": "Da và mô dưới da phủ ngoài lớp mạc bọc các cơ.",
-    "en": "The skin and the subcutaneous tissue cover the fascia that wraps the muscles."
+    "en": "The skin and the subcutaneous tissue cover the fascia that invests the muscles."
    },
    "sources": [
     "openstax-ap2e-layers-of-the-skin",

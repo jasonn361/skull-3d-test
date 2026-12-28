@@ -6,16 +6,16 @@
 #   said: {a card that only this view has: (a card of those layers, the facts that it takes over from it), or a list of these};
 #   pick: where the view opens from several parts, the one that it was opened from is picked in it.
 APPROX = {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'}
-STRUTS = {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'}
-MEMBRANE = {'vi': 'Màng xương chỉ được vẽ ở hình phóng to; độ dày của nó chỉ là gần đúng.', 'en': 'The periosteum is drawn only where the view is enlarged; its thickness is approximate.'}
+STRUTS = {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and more widely spaced than in life so that they can be seen.'}
+MEMBRANE = {'vi': 'Màng xương chỉ được vẽ ở hình phóng to; độ dày của màng xương chỉ là gần đúng.', 'en': 'The periosteum is drawn only where the view is enlarged; its thickness is approximate.'}
 CARTILAGE = {'vi': 'Trong hình, độ dày của sụn chỉ là gần đúng.', 'en': 'In this view, the thickness of the cartilage is approximate.'}
 HUMERUS = {'vi': 'Xương cánh tay và bao khớp không có trong hình.', 'en': 'The humerus and the joint capsule are not shown.'}
-FEMUR = {'vi': 'Xương đùi, dây chằng chỏm đùi, bao khớp và lớp mỡ ở đáy ổ cối không có trong hình.', 'en': 'The femur, the ligament of its head, the joint capsule and the fat at the floor of the acetabulum are not shown.'}
+FEMUR = {'vi': 'Xương đùi, dây chằng chỏm đùi, bao khớp và lớp mỡ ở đáy ổ cối không có trong hình.', 'en': 'The femur, the ligament of the head of the femur, the joint capsule and the fat in the floor of the acetabulum are not shown.'}
 SOCKET = {'vi': 'Trong hình chỉ có lớp sụn của ổ cối, độ dày chỉ là gần đúng.', 'en': 'Only the cartilage of the acetabulum is shown; its thickness is approximate.'}
 
 
-CAVITY = {'vi': 'Trong hình, ổ khớp được vẽ rộng hơn thực tế để dễ nhìn.', 'en': 'In this view the cavity is drawn wider than real so that it can be seen.'}
-CAPSULE = {'vi': 'Trong hình, độ dày và chỗ bám của bao khớp chỉ là gần đúng.', 'en': 'In this view, the thickness of the capsule and the lines where it is attached are approximate.'}
+CAVITY = {'vi': 'Trong hình, ổ khớp được vẽ rộng hơn thực tế để dễ nhìn.', 'en': 'In this view the cavity is drawn wider than in life so that it can be seen.'}
+CAPSULE = {'vi': 'Trong hình, độ dày và chỗ bám của bao khớp chỉ là gần đúng.', 'en': 'In this view, the thickness of the capsule and its lines of attachment are approximate.'}
 LIGAMENT = {'vi': 'Trong hình, độ dày của dây chằng chỉ là gần đúng.', 'en': 'In this view, the thickness of the ligament is approximate.'}
 
 
@@ -35,14 +35,14 @@ VIEWS = {
         ],
         'own': {'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_periosteum': MEMBRANE, 'cart.glenoid_cavity': said(CARTILAGE, HUMERUS), 'lig.glenoid_labrum': HUMERUS, 'lgg.glenohumeral': HUMERUS},
         'pictures': {
-            'vi': 'Bên trái: xương vai bên phải được cắt dọc qua gai vai, nửa ngoài nhìn từ phía cột sống, mặt trước ở bên trái. '
+            'vi': 'Bên trái: xương vai bên phải được cắt dọc qua gai vai, nửa ngoài nhìn từ phía trong, mặt trước ở bên trái. '
                   'Phía trên bên phải: cắt ngang ngay dưới gai vai, nửa dưới nhìn từ trên xuống, mặt trước ở phía trên. '
-                  'Phía dưới bên phải: ổ chảo và cổ xương vai của chính mặt cắt này, được vẽ lớn hơn thực tế khoảng {times} lần.',
-            'en': 'Left: the right scapula cut lengthwise through its spine, the outer half seen from the side of the vertebral column, its front on the left. '
-                  'Top right: cut across just below the spine of the scapula, the lower half seen from above, its front at the top. '
-                  'Bottom right: the glenoid cavity and the neck from this same cut, drawn about {times} times larger than real.'},
+                  'Phía dưới bên phải: ổ chảo và cổ xương vai của chính mặt cắt này, được vẽ lớn gấp khoảng {times} lần kích thước thật.',
+            'en': 'Left: the right scapula cut longitudinally through its spine, the lateral half seen from the medial side, with its anterior surface on the left. '
+                  'Top right: a transverse cut just below the spine of the scapula, the lower half seen from above, with its anterior surface at the top. '
+                  'Bottom right: the glenoid cavity and the neck of the scapula in this same cut, drawn at about {times} times life size.'},
         'near': {'bc_periosteum': ['joint'], 'cart.glenoid_cavity': ['joint'], 'lig.glenoid_labrum': ['joint']},
-        'about': 'the right shoulder blade, cut lengthwise through its spine and across below it, and from this second cut the glenoid cavity with its cartilage and labrum, drawn {times} times larger than real.',
+        'about': 'the right shoulder blade, cut lengthwise through its spine and across below it, and from this second cut the glenoid cavity with its cartilage and labrum, drawn {times} times larger than in life.',
     },
     'cut_hip_bone': {
         'label': {'vi': 'Bên trong xương chậu', 'en': 'Inside the hip bone'},
@@ -56,13 +56,13 @@ VIEWS = {
         'pictures': {
             'vi': 'Bên trái: xương chậu bên phải được cắt dọc theo mặt phẳng đứng ngang qua ổ cối, nửa sau nhìn từ phía trước, phía ngoài ở bên trái. '
                   'Phía trên bên phải: cắt ngang qua ổ cối, nửa dưới nhìn từ trên xuống, mặt trước ở phía trên, phía ngoài ở bên phải. '
-                  'Phía dưới bên phải: bờ ngoài của trần ổ cối trong mặt cắt thứ nhất, được vẽ lớn hơn thực tế khoảng {times} lần.',
-            'en': 'Left: the right hip bone cut in the frontal plane through the acetabulum, the back half seen from the front, its outer side on the left. '
-                  'Top right: cut across through the acetabulum, the lower half seen from above, its front at the top and its outer side on the right. '
-                  'Bottom right: the outer edge of the roof of the acetabulum from the first cut, drawn about {times} times larger than real.'},
+                  'Phía dưới bên phải: bờ ngoài của trần ổ cối trong mặt cắt thứ nhất, được vẽ lớn gấp khoảng {times} lần kích thước thật.',
+            'en': 'Left: the right hip bone cut in the frontal plane through the acetabulum, the posterior half seen from the front, with its lateral side on the left. '
+                  'Top right: a transverse cut through the acetabulum, the lower half seen from above, with its anterior side at the top and its lateral side on the right. '
+                  'Bottom right: the lateral margin of the roof of the acetabulum in the first cut, drawn at about {times} times life size.'},
         'near': {'bc_periosteum': ['joint'], 'cart.acetabulum': ['joint'], 'lig.acetabular_labrum': ['joint'], 'lig.transverse_acetabular': ['half', 'across']},
         'without': {'lig.acetabular_labrum': 'f.hip_bone.acetabular_margin.labrum', 'lig.transverse_acetabular': 'f.hip_bone.acetabular_notch.transverse'},
-        'about': 'the right hip bone, cut in the frontal plane and across, both through the acetabulum, and from the first cut the outer edge of the roof of the acetabulum with its cartilage and labrum, drawn {times} times larger than real.',
+        'about': 'the right hip bone, cut in the frontal plane and across, both through the acetabulum, and from the first cut the outer edge of the roof of the acetabulum with its cartilage and labrum, drawn {times} times larger than in life.',
     },
 }
 
@@ -99,14 +99,14 @@ VIEWS['cut_wrist'] = {
     'pictures': {
         'vi': 'Bên trái: cổ tay phải được cắt dọc từ bên này sang bên kia, nửa sau nhìn từ phía gan tay, ngón cái ở bên trái; mặt cắt uốn theo chỗ lõm của cổ tay. '
               'Phía trên bên phải: cắt ngang qua xương đậu, phần phía cẳng tay nhìn từ phía các ngón tay, gan tay ở phía trên, ngón cái ở bên trái. '
-              'Phía dưới bên phải: chỗ xương quay, xương thuyền, xương nguyệt và xương cả gặp nhau trong mặt cắt thứ nhất, được vẽ lớn hơn thực tế khoảng {times} lần.',
-        'en': 'Left: the right wrist cut lengthwise from side to side, the back half seen from the palm, the thumb on the left; the cut bends with the hollow of the wrist. '
-              'Top right: cut across through the pisiform, the part toward the forearm seen from the fingers, the palm at the top and the thumb on the left. '
-              'Bottom right: where the radius, the scaphoid, the lunate and the capitate meet in the first cut, drawn about {times} times larger than real.'},
+              'Phía dưới bên phải: vùng giữa xương quay, xương thuyền, xương nguyệt và xương cả trong mặt cắt thứ nhất, được vẽ lớn gấp khoảng {times} lần kích thước thật.',
+        'en': 'Left: the right wrist cut longitudinally in the frontal plane, the dorsal half seen from the palmar side, with the thumb on the left; the cut follows the concavity of the wrist. '
+              'Top right: a transverse cut through the pisiform, the proximal part seen from the distal side, with the palm at the top and the thumb on the left. '
+              'Bottom right: the region between the radius, the scaphoid, the lunate and the capitate in the first cut, drawn at about {times} times life size.'},
     'near': {**{k: ['half'] for k in (*WRIST, *ARM, *HAND, *TIES, *CAVITIES)}, **{k: ['across'] for k in ('pisiform', 'bc_pisiform_cavity')},
              **{k: ['joint'] for k in ('bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow')}, 'bc_joint_capsules': ['half', 'across']},
     'about': 'the right wrist, cut lengthwise from side to side (the cut bends with its hollow) and across at the height of the pisiform, and from the first cut the place where radius, scaphoid, lunate and '
-             'capitate meet, drawn {times} times larger than real.',
+             'capitate meet, drawn {times} times larger than in life.',
 }
 
 
@@ -119,7 +119,7 @@ CLEFTS = {              # as at the wrist
     'bc_talocalcaneonavicular_cavity': ('joint.talonavicular', ('f.talus.navicular',)),
     'bc_calcaneocuboid_cavity': ('joint.calcaneocuboid', ('f.calcaneus.cuboid',))}
 SINUS = {'vi': 'Mỡ và mạch máu trong xoang cổ chân không có trong hình.', 'en': 'The fat and the vessels in the tarsal sinus are not shown.'}
-SOLE = {'vi': 'Phần trước của dây chằng này không có trong hình.', 'en': 'The front part of this ligament is not shown.'}
+SOLE = {'vi': 'Phần trước của dây chằng này không có trong hình.', 'en': 'The anterior part of this ligament is not shown.'}
 VIEWS['cut_ankle'] = {
     'label': {'vi': 'Bên trong cổ chân', 'en': 'Inside the ankle'},
     'cut_of': [f'{k}_{side}' for k in ('talus', 'calcaneus', *ANKLE_TIES) for side in 'rl'], 'pick': True, 'home': 'lower_limb', 'group': 'limbs',
@@ -142,14 +142,14 @@ VIEWS['cut_ankle'] = {
     'pictures': {
         'vi': 'Bên trái: cổ chân phải được cắt dọc, nửa ngoài nhìn từ phía trong, các ngón chân ở bên trái, gót chân ở bên phải; mặt cắt uốn theo các xương. '
               'Phía trên bên phải: cắt từ bên này sang bên kia qua hai mắt cá, phần sau nhìn từ phía trước, mắt cá ngoài ở bên trái. '
-              'Phía dưới bên phải: chỗ xương chày, xương mác và xương sên gặp nhau trong mặt cắt thứ hai, được vẽ lớn hơn thực tế khoảng {times} lần.',
-        'en': 'Left: the right ankle cut lengthwise, the outer half seen from the inner side, the toes to the left and the heel to the right; the cut bends with the bones. '
-              'Top right: cut from side to side through both malleoli, the back part seen from the front, the lateral malleolus on the left. '
-              'Bottom right: where the tibia, the fibula and the talus meet in the second cut, drawn about {times} times larger than real.'},
+              'Phía dưới bên phải: vùng tiếp giáp giữa xương chày, xương mác và xương sên trong mặt cắt thứ hai, được vẽ lớn gấp khoảng {times} lần kích thước thật.',
+        'en': 'Left: the right ankle cut longitudinally, the lateral half seen from the medial side, with the toes on the left and the heel on the right; the cut follows the bones. '
+              'Top right: a cut in the frontal plane through both malleoli, the posterior part seen from the front, with the lateral malleolus on the left. '
+              'Bottom right: the junction of the tibia, the fibula and the talus in the second cut, drawn at about {times} times life size.'},
     'near': {**{k: ['half'] for k in (*HINDFOOT, 'tibia', *ANKLE_TIES, *CLEFTS)}, **{k: ['across'] for k in ('fibula', 'bc_talocrural_cavity', 'bc_interosseous_tibiofibular_ligament', 'lig.deltoid', 'lig.lateral_talocalcaneal')},
              **{k: ['joint'] for k in ('bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow')}, 'bc_joint_capsules': ['half', 'across']},
     'about': 'the right ankle, cut lengthwise through tibia, talus, navicular, calcaneus and cuboid (the cut bends with the bones) and from side to side through both malleoli, and from the second cut the place where '
-             'tibia, fibula and talus meet, drawn {times} times larger than real.',
+             'tibia, fibula and talus meet, drawn {times} times larger than in life.',
 }
 
 
@@ -158,8 +158,8 @@ WEDGES, META = ('medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform
 WEDGED, CUBED = (tuple('lig.%s_%s' % (side, k) for side in ('dorsal', 'plantar', 'interosseous')) for k in ('intercuneiform', 'cuneocuboid'))
 TIED = *WEDGED, *CUBED, 'lig.interosseous_cuneometatarsal', 'lig.interosseous_metatarsal'
 ROOMS = 'bc_talocalcaneonavicular_cavity', 'bc_calcaneocuboid_cavity', 'bc_cuneonavicular_cavity', 'bc_first_tarsometatarsal_cavity', 'bc_lateral_tarsometatarsal_cavity'
-APART = {'vi': 'Trong hình, các phần của ổ khớp này ở hai bên dây chằng có vẻ tách rời nhau; chúng thông nhau ở chỗ không có dây chằng.',
-         'en': 'In this view its parts on either side of the ligaments look separate; they connect where there is no ligament.'}
+APART = {'vi': 'Trong hình, các phần của ổ khớp này ở hai bên dây chằng có vẻ tách rời nhau; các phần này thông nhau ở chỗ không có dây chằng.',
+         'en': 'In this view its parts on either side of the ligaments appear separate; they communicate where there is no ligament.'}
 VIEWS['cut_midfoot'] = {
     'label': {'vi': 'Bên trong phần giữa bàn chân', 'en': 'Inside the midfoot'},
     'cut_of': [f'{k}_{side}' for k in ('navicular', 'cuboid', *WEDGES, *TIED) for side in 'rl'], 'pick': True, 'home': 'lower_limb', 'group': 'limbs',
@@ -186,20 +186,20 @@ VIEWS['cut_midfoot'] = {
     'pictures': {
         'vi': 'Bên trái: phần giữa bàn chân phải được cắt chếch qua các khớp, phần phía gan chân nhìn từ trên xuống, các ngón chân ở phía trên, ngón cái ở bên trái; mặt cắt uốn theo các khớp. '
               'Phía trên bên phải: cắt ngang qua ba xương chêm và xương hộp, phần sau nhìn từ phía trước, bờ trong bàn chân ở bên phải. '
-              'Phía dưới bên phải: chỗ xương chêm trong và xương chêm giữa gặp xương đốt bàn chân II trong mặt cắt thứ nhất, được vẽ lớn hơn thực tế khoảng {times} lần.',
-        'en': 'Left: the middle of the right foot cut on a slant through its joints, the part toward the sole seen from above, the toes at the top and the big toe on the left; the cut bends with the joints. '
-              'Top right: cut across through the three cuneiforms and the cuboid, the back part seen from the front, the inner edge of the foot on the right. '
-              'Bottom right: where the medial and the intermediate cuneiform meet metatarsal II in the first cut, drawn about {times} times larger than real.'},
+              'Phía dưới bên phải: chỗ xương chêm trong và xương chêm giữa tiếp khớp với xương đốt bàn chân II trong mặt cắt thứ nhất, được vẽ lớn gấp khoảng {times} lần kích thước thật.',
+        'en': 'Left: the middle of the right foot cut obliquely through its joints, the plantar part seen from above, with the toes at the top and the great toe on the left; the cut follows the joints. '
+              'Top right: a transverse cut through the three cuneiforms and the cuboid, the posterior part seen from the front, with the medial border of the foot on the right. '
+              'Bottom right: the place where the medial and the intermediate cuneiform articulate with the second metatarsal in the first cut, drawn at about {times} times life size.'},
     'near': {**{k: ['half'] for k in (*HINDFOOT, *WEDGES, *META, *ROOMS, *TIED)}, **{k: ['across'] for k in (*WEDGED, *CUBED)}, **{k: ['joint'] for k in ('bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow')}},
     'about': 'the middle of the right foot, cut on a slant through its joints (the cut bends with them) and across through the three cuneiforms and the cuboid, and from the first cut the place where the medial '
-             'and the intermediate cuneiform meet metatarsal II, drawn {times} times larger than real.',
+             'and the intermediate cuneiform meet metatarsal II, drawn {times} times larger than in life.',
 }
 
 
 # ------------------------------------------------------------------ the skull
-SCANNED = {'vi': 'Xương xốp và các xoang được vẽ theo phim chụp cắt lớp vi tính độ phân giải rất cao của một hộp sọ thật; trong hình, hình dạng và kích thước của chúng chỉ là gần đúng.',
-           'en': 'The spongy bone and the sinuses follow a very fine CT scan of a real skull; in this view their shape and size are approximate.'}
-LINING = {'vi': 'Lớp niêm mạc lót các xoang cũng được vẽ; độ dày của nó chỉ là gần đúng.', 'en': 'The mucous membrane that lines the sinuses is drawn too; its thickness is approximate.'}
+SCANNED = {'vi': 'Xương xốp và các xoang được vẽ theo phim chụp cắt lớp vi tính độ phân giải rất cao của một hộp sọ thật; trong hình, hình dạng và kích thước của xương xốp và các xoang chỉ là gần đúng.',
+           'en': 'The spongy bone and the sinuses are drawn after a very high-resolution CT scan of a real skull; in this view their shape and size are approximate.'}
+LINING = {'vi': 'Lớp niêm mạc lót các xoang cũng được vẽ; độ dày của lớp này chỉ là gần đúng.', 'en': 'The mucous membrane lining the sinuses is also drawn; its thickness is approximate.'}
 VAULT = 'frontal_bone', 'parietal_bone', 'occipital_bone', 'temporal_bone', 'sphenoid_bone', 'ethmoid_bone'
 FACE = 'nasal_bone', 'maxilla', 'palatine_bone', 'lacrimal_bone', 'inferior_nasal_concha', 'vomer', 'zygomatic_bone'
 SINUSES = {'frontal_bone.frontal_sinus': ('#D98F8C', '#C3313E'), 'sphenoid_bone.sphenoidal_sinus': ('#D98F8C', '#3F5E8C'), 'ethmoid_bone.ethmoidal_cells': ('#D98F8C', '#3E9C74')}
@@ -221,12 +221,12 @@ VIEWS['cut_skull'] = {
     'pictures': {
         'vi': 'Bên trái: hộp sọ được cắt dọc ngay bên phải đường giữa, nửa phải nhìn từ phía trong, mặt ở bên trái; mặt cắt đi sát vách mũi và răng cửa, qua các lỗ của mảnh sàng và lỗ xoang bướm. '
               'Bên phải: hộp sọ được cắt ngang ngay trên hai ổ mắt, phần dưới nhìn từ trên xuống, mặt ở phía trên. '
-              'Phía dưới bên trái: xoang trán của mặt cắt dọc, được vẽ lớn hơn thực tế khoảng {times} lần. Xương hàm dưới không có trong hình.',
-        'en': 'Left: the skull cut lengthwise just to the right of the midline, the right half seen from the inside, the face on the left; the cut passes beside the nasal septum and the incisors and goes through the holes of the cribriform plate and the opening of the sphenoidal sinus. '
-              'Right: the skull cut across just above the orbits, the lower part seen from above, the face at the top. '
-              'Bottom left: the frontal sinus of the lengthwise cut, drawn about {times} times larger than real. The mandible is not shown.'},
+              'Phía dưới bên trái: xoang trán của mặt cắt dọc, được vẽ lớn gấp khoảng {times} lần kích thước thật. Xương hàm dưới không có trong hình.',
+        'en': 'Left: the skull cut longitudinally just to the right of the midline, the right half seen from the medial side, with the face on the left; the cut passes beside the nasal septum and the incisors and through the foramina of the cribriform plate and the opening of the sphenoidal sinus. '
+              'Right: the skull cut transversely just above the orbits, the lower part seen from above, with the face at the top. '
+              'Bottom left: the frontal sinus in the longitudinal cut, drawn at about {times} times life size. The mandible is not shown.'},
     'near': {**{k: ['half'] for k in (*VAULT, *FACE, 'sphenoid_bone.sphenoidal_sinus', 'teeth_upper')}, **{k: ['across'] for k in ('temporal_bone', 'zygomatic_bone', 'vomer')}, 'frontal_bone.frontal_sinus': ['joint', 'half'], 'ethmoid_bone.ethmoidal_cells': ['joint'],
              **{k: ['joint'] for k in (*TABLES, 'bc_compact_bone', 'bc_red_marrow')}},
     'about': 'the skull without its lower jaw, cut lengthwise just beside the midline (past the nasal septum and the incisors, through the holes of the cribriform plate and the opening of the sphenoidal sinus) and across just above the orbits, and from the first cut the frontal sinus, '
-             'drawn {times} times larger than real. The spongy bone and the sinuses follow a micro-CT scan: Thomas Kirchner, "A micro-CT of a human skull" (2022), https://doi.org/10.5281/zenodo.6108435, CC BY 4.0.',
+             'drawn {times} times larger than in life. The spongy bone and the sinuses follow a micro-CT scan: Thomas Kirchner, "A micro-CT of a human skull" (2022), https://doi.org/10.5281/zenodo.6108435, CC BY 4.0.',
 }

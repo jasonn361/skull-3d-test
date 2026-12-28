@@ -352,14 +352,14 @@ LIMBS = {
             ('bc_limb_skin', ('Da và mô dưới da', 'Skin and subcutaneous tissue'), ['bc_subcutaneous_tissue', 'bc_skin', 'vein.great_saphenous', 'vein.small_saphenous', 'nerve.saphenous', 'nerve.sural']),
             LIMB_TISSUE],
         # where the cut lies and what it is seen from, and which muscle the enlarged piece is taken from
-        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 giữa cẳng chân phải, nhìn từ dưới lên; phía trước ở trên, xương chày ở bên phải. Bên phải: một mẩu ở bờ trước cơ chày trước của chính lát cắt này, vẽ lớn hơn thực tế khoảng %s lần.',
-                  'en': 'Left: a slice across the middle third of the right leg, seen from below; the front is at the top and the tibia on the right. Right: a piece from the front edge of tibialis anterior in this same cut, drawn about %s times larger than real.'},
+        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 giữa cẳng chân phải, nhìn từ dưới lên; phía trước ở trên, xương chày ở bên phải. Bên phải: một mẩu ở bờ trước cơ chày trước của chính lát cắt này, được vẽ lớn gấp khoảng %s lần kích thước thật.',
+                  'en': 'Left: a transverse section through the middle third of the right leg, seen from below; anterior is at the top and the tibia is on the right. Right: a piece from the anterior border of tibialis anterior in this same section, drawn at about %s times life size.'},
         # muscles of these groups that the slice does not meet: their group's card says so
-        'missed': {'bc_leg_anterior_compartment': {'vi': 'Cơ mác ba nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis tertius lies below this slice and is not in the picture.'},
-                   'bc_leg_posterior_deep': {'vi': 'Cơ khoeo nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Popliteus lies above this slice and is not in the picture.'}},
+        'missed': {'bc_leg_anterior_compartment': {'vi': 'Cơ mác ba nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis tertius lies below the level of this section and is not shown.'},
+                   'bc_leg_posterior_deep': {'vi': 'Cơ khoeo nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Popliteus lies above the level of this section and is not shown.'}},
         'more': {
-            'muscle.gastrocnemius': {'vi': 'Lát cắt đi qua phần dưới của cả hai đầu cơ: đầu trong ở bên phải hình, đầu ngoài ở bên trái; đường nhạt giữa hai đầu là màng ngoài cơ của chúng.',
-                                     'en': 'The slice passes through the lower part of both heads of the muscle: the medial head on the right of the picture and the lateral head on the left; the pale line between the two is their epimysium.'}},
+            'muscle.gastrocnemius': {'vi': 'Lát cắt đi qua phần dưới của cả hai đầu cơ: đầu trong ở bên phải hình, đầu ngoài ở bên trái; đường nhạt giữa hai đầu là màng ngoài cơ của hai đầu này.',
+                                     'en': 'The section passes through the lower part of both heads of the muscle: the medial head on the right of the picture and the lateral head on the left; the pale line between them is their epimysium.'}},
     },
     'cut_leg_upper': {
         'limb': 'lower_limb', 'home': 'lower_limb', 'label': {'vi': 'Thiết đồ ngang 1/3 trên cẳng chân', 'en': 'Cross-section of the upper third of the leg'},
@@ -378,23 +378,23 @@ LIMBS = {
             ('bc_limb_skin', ('Da và mô dưới da', 'Skin and subcutaneous tissue'),
              ['bc_subcutaneous_tissue', 'bc_skin', 'vein.great_saphenous', 'vein.small_saphenous', 'nerve.saphenous', 'nerve.lateral_sural_cutaneous', 'nerve.common_fibular']),
             LIMB_TISSUE],
-        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 trên cẳng chân phải, nhìn từ dưới lên; phía trước ở trên, xương chày ở bên phải. Bên phải: một mẩu ở bờ trước cơ chày trước của chính lát cắt này, vẽ lớn hơn thực tế khoảng %s lần.',
-                  'en': 'Left: a slice across the upper third of the right leg, seen from below; the front is at the top and the tibia on the right. Right: a piece from the front edge of tibialis anterior in this same cut, drawn about %s times larger than real.'},
+        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 trên cẳng chân phải, nhìn từ dưới lên; phía trước ở trên, xương chày ở bên phải. Bên phải: một mẩu ở bờ trước cơ chày trước của chính lát cắt này, được vẽ lớn gấp khoảng %s lần kích thước thật.',
+                  'en': 'Left: a transverse section through the upper third of the right leg, seen from below; anterior is at the top and the tibia is on the right. Right: a piece from the anterior border of tibialis anterior in this same section, drawn at about %s times life size.'},
         'missed': {'bc_leg_anterior_compartment': {'vi': 'Cơ duỗi ngón chân cái dài và cơ mác ba nằm thấp hơn lát cắt này nên không có trong hình.',
-                                                   'en': 'Extensor hallucis longus and fibularis tertius lie below this slice and are not in the picture.'},
-                   'bc_leg_lateral_compartment': {'vi': 'Cơ mác ngắn nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis brevis lies below this slice and is not in the picture.'},
+                                                   'en': 'Extensor hallucis longus and fibularis tertius lie below the level of this section and are not shown.'},
+                   'bc_leg_lateral_compartment': {'vi': 'Cơ mác ngắn nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis brevis lies below the level of this section and is not shown.'},
                    'bc_leg_posterior_deep': {'vi': 'Cơ khoeo nằm cao hơn và cơ gấp ngón chân cái dài nằm thấp hơn lát cắt này nên không có trong hình.',
-                                             'en': 'Popliteus lies above and flexor hallucis longus below this slice; neither is in the picture.'}},
+                                             'en': 'Popliteus lies above and flexor hallucis longus below the level of this section; neither is shown.'}},
         # what this level shows of a part that its card does not say: put before the part's note
         'more': {
-            'muscle.gastrocnemius': {'vi': 'Lát cắt đi qua cả hai đầu của cơ: đầu trong ở bên phải hình, đầu ngoài ở bên trái; đường nhạt giữa hai đầu là màng ngoài cơ của chúng.',
-                                     'en': 'The slice passes through both heads of the muscle: the medial head on the right of the picture and the lateral head on the left; the pale line between the two is their epimysium.'},
-            'nerve.medial_sural_cutaneous': {'vi': 'Trong hình, thần kinh nằm dưới mạc nông cẳng chân, trong rãnh giữa hai đầu cơ bụng chân; vị trí của nó so với mạc chỉ là gần đúng.',
-                                             'en': 'In this view the nerve lies under the deep fascia of the leg, in the groove between the two heads of gastrocnemius; its place relative to the fascia is approximate.'},
-            'nerve.lateral_sural_cutaneous': {'vi': 'Trong hình, thần kinh nằm trong mô dưới da; vị trí của nó so với mạc chỉ là gần đúng.',
-                                              'en': 'In this view the nerve lies in the subcutaneous tissue; its place relative to the fascia is approximate.'},
-            'nerve.common_fibular': {'vi': 'Ở mức này lát cắt chỉ gặp nhánh nối mác của thần kinh mác chung, nằm trong mô dưới da ở mặt sau bắp chân; thân của thần kinh nằm cao hơn lát cắt này. Vị trí của nhánh so với mạc chỉ là gần đúng.',
-                                     'en': 'At this level the slice meets only the sural communicating branch of the common fibular nerve, in the subcutaneous tissue at the back of the calf; the trunk of the nerve lies above this slice. The place of the branch relative to the fascia is approximate.'}},
+            'muscle.gastrocnemius': {'vi': 'Lát cắt đi qua cả hai đầu của cơ: đầu trong ở bên phải hình, đầu ngoài ở bên trái; đường nhạt giữa hai đầu là màng ngoài cơ của hai đầu này.',
+                                     'en': 'The section passes through both heads of the muscle: the medial head on the right of the picture and the lateral head on the left; the pale line between them is their epimysium.'},
+            'nerve.medial_sural_cutaneous': {'vi': 'Trong hình, thần kinh nằm dưới mạc nông cẳng chân, trong rãnh giữa hai đầu cơ bụng chân; vị trí của thần kinh so với mạc chỉ là gần đúng.',
+                                             'en': 'In this view the nerve lies deep to the deep fascia of the leg, in the groove between the two heads of gastrocnemius; its position relative to the fascia is approximate.'},
+            'nerve.lateral_sural_cutaneous': {'vi': 'Trong hình, thần kinh nằm trong mô dưới da; vị trí của thần kinh so với mạc chỉ là gần đúng.',
+                                              'en': 'In this view the nerve lies in the subcutaneous tissue; its position relative to the fascia is approximate.'},
+            'nerve.common_fibular': {'vi': 'Ở mức này lát cắt chỉ đi qua nhánh nối mác của thần kinh mác chung, nằm trong mô dưới da ở mặt sau bắp chân; thân của thần kinh nằm cao hơn lát cắt này. Vị trí của nhánh so với mạc chỉ là gần đúng.',
+                                     'en': 'At this level the section passes only through the sural communicating branch of the common fibular nerve, in the subcutaneous tissue of the posterior aspect of the calf; the trunk of the nerve lies above the level of this section. The position of the branch relative to the fascia is approximate.'}},
         # parts of which the slice meets only a branch: See inside on their card does not open this view
         'only_branch': ['nerve.common_fibular'],
     },
@@ -415,21 +415,21 @@ LIMBS = {
             ('bc_limb_skin', ('Da và mô dưới da', 'Skin and subcutaneous tissue'),
              ['bc_subcutaneous_tissue', 'bc_skin', 'vein.great_saphenous', 'vein.small_saphenous', 'nerve.saphenous', 'nerve.sural', 'nerve.superficial_fibular']),
             LIMB_TISSUE],
-        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 dưới cẳng chân phải, nhìn từ dưới lên; phía trước ở trên, xương chày ở bên phải. Bên phải: một mẩu ở bờ trước cơ chày trước của chính lát cắt này, vẽ lớn hơn thực tế khoảng %s lần.',
-                  'en': 'Left: a slice across the lower third of the right leg, seen from below; the front is at the top and the tibia on the right. Right: a piece from the front edge of tibialis anterior in this same cut, drawn about %s times larger than real.'},
-        'missed': {'bc_leg_anterior_compartment': {'vi': 'Cơ mác ba nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis tertius lies below this slice and is not in the picture.'},
-                   'bc_leg_posterior_superficial': {'vi': 'Cơ bụng chân nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Gastrocnemius lies above this slice and is not in the picture.'},
-                   'bc_leg_posterior_deep': {'vi': 'Cơ khoeo nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Popliteus lies above this slice and is not in the picture.'}},
+        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 dưới cẳng chân phải, nhìn từ dưới lên; phía trước ở trên, xương chày ở bên phải. Bên phải: một mẩu ở bờ trước cơ chày trước của chính lát cắt này, được vẽ lớn gấp khoảng %s lần kích thước thật.',
+                  'en': 'Left: a transverse section through the lower third of the right leg, seen from below; anterior is at the top and the tibia is on the right. Right: a piece from the anterior border of tibialis anterior in this same section, drawn at about %s times life size.'},
+        'missed': {'bc_leg_anterior_compartment': {'vi': 'Cơ mác ba nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis tertius lies below the level of this section and is not shown.'},
+                   'bc_leg_posterior_superficial': {'vi': 'Cơ bụng chân nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Gastrocnemius lies above the level of this section and is not shown.'},
+                   'bc_leg_posterior_deep': {'vi': 'Cơ khoeo nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Popliteus lies above the level of this section and is not shown.'}},
         # (the tendon is a part of its own: its face is pale all through, and it has no bundles)
         'notes': {'muscle.calcaneal_tendon': {'vi': 'Trong hình, mặt cắt của gân có màu nhạt; ở mức này gân nằm ngay sau cơ dép.',
-                                              'en': "In this view the tendon's cut face is pale; at this level the tendon lies directly behind soleus."},
+                                              'en': "In this view the cut surface of the tendon is pale; at this level the tendon lies directly behind soleus."},
                   # (the deep muscles reach past the medial border of the tibia here: the sheet over them ends on the deep fascia)
                   'bc_transverse_intermuscular_septum_leg': {
-                      'vi': 'Trong hình, vị trí và độ dày của mạc này chỉ là gần đúng; ở phía xương mác, nó được vẽ nối vào vách gian cơ sau cẳng chân, còn ở phía trong nó được vẽ nối vào mạc nông cẳng chân.',
-                      'en': 'In this view, the position and the thickness of this fascia are approximate; on the side of the fibula it is drawn joining the posterior intermuscular septum, and on the inner side joining the deep fascia of the leg.'}},
+                      'vi': 'Trong hình, vị trí và độ dày của mạc này chỉ là gần đúng; ở phía xương mác, mạc được vẽ nối vào vách gian cơ sau cẳng chân, còn ở phía trong thì nối vào mạc nông cẳng chân.',
+                      'en': 'In this view, the position and the thickness of this fascia are approximate; on the fibular side it is drawn joining the posterior intermuscular septum, and on the medial side joining the deep fascia of the leg.'}},
         'more': {
-            'nerve.superficial_fibular': {'vi': 'Trong hình, thần kinh nằm trong mô dưới da; vị trí của nó so với mạc chỉ là gần đúng.',
-                                          'en': 'In this view the nerve lies in the subcutaneous tissue; its place relative to the fascia is approximate.'}},
+            'nerve.superficial_fibular': {'vi': 'Trong hình, thần kinh nằm trong mô dưới da; vị trí của thần kinh so với mạc chỉ là gần đúng.',
+                                          'en': 'In this view the nerve lies in the subcutaneous tissue; its position relative to the fascia is approximate.'}},
     },
     'cut_thigh_mid': {
         'limb': 'lower_limb', 'home': 'lower_limb', 'label': {'vi': 'Thiết đồ ngang 1/3 giữa đùi', 'en': 'Cross-section of the middle third of the thigh'},
@@ -447,9 +447,9 @@ LIMBS = {
               'bc_anteromedial_intermuscular_septum', 'bc_loose_connective_tissue']),
             ('bc_limb_skin', ('Da và mô dưới da', 'Skin and subcutaneous tissue'), ['bc_subcutaneous_tissue', 'bc_skin', 'vein.great_saphenous', 'nerve.lateral_femoral_cutaneous']),
             LIMB_TISSUE],
-        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 giữa đùi phải, nhìn từ dưới lên; phía trước ở trên, mặt trong đùi ở bên phải. Bên phải: một mẩu ở bờ trước cơ thẳng đùi của chính lát cắt này, vẽ lớn hơn thực tế khoảng %s lần.',
-                  'en': 'Left: a slice across the middle third of the right thigh, seen from below; the front is at the top and the inner side of the thigh on the right. Right: a piece from the front edge of rectus femoris in this same cut, drawn about %s times larger than real.'},
-        'missed': {'bc_thigh_medial_compartment': {'vi': 'Cơ khép ngắn nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Adductor brevis lies above this slice and is not in the picture.'}},
+        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 giữa đùi phải, nhìn từ dưới lên; phía trước ở trên, mặt trong đùi ở bên phải. Bên phải: một mẩu ở bờ trước cơ thẳng đùi của chính lát cắt này, được vẽ lớn gấp khoảng %s lần kích thước thật.',
+                  'en': 'Left: a transverse section through the middle third of the right thigh, seen from below; anterior is at the top and the medial side of the thigh is on the right. Right: a piece from the anterior border of rectus femoris in this same section, drawn at about %s times life size.'},
+        'missed': {'bc_thigh_medial_compartment': {'vi': 'Cơ khép ngắn nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Adductor brevis lies above the level of this section and is not shown.'}},
         # small parts that a picked view frames from close by (with the vessels and nerves, which every view frames so)
         'close': ['bc_adductor_canal', 'bc_anteromedial_intermuscular_septum'],
     },
@@ -470,23 +470,23 @@ LIMBS = {
              ['bc_fascia_lata', 'muscle.iliotibial_tract', 'bc_medial_intermuscular_septum_thigh', 'bc_posterior_intermuscular_septum_thigh', 'bc_loose_connective_tissue']),
             ('bc_limb_skin', ('Da và mô dưới da', 'Skin and subcutaneous tissue'), ['bc_subcutaneous_tissue', 'bc_skin', 'vein.great_saphenous', 'nerve.lateral_femoral_cutaneous']),
             LIMB_TISSUE],
-        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 trên đùi phải, nhìn từ dưới lên; phía trước ở trên, mặt trong đùi ở bên phải. Bên phải: một mẩu ở bờ trước cơ thẳng đùi của chính lát cắt này, vẽ lớn hơn thực tế khoảng %s lần.',
-                  'en': 'Left: a slice across the upper third of the right thigh, seen from below; the front is at the top and the inner side of the thigh on the right. Right: a piece from the front edge of rectus femoris in this same cut, drawn about %s times larger than real.'},
-        'missed': {'bc_thigh_posterior_compartment': {'vi': 'Đầu ngắn cơ nhị đầu đùi nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'The short head of biceps femoris lies below this slice and is not in the picture.'},
-                   'bc_gluteal_region': {'vi': 'Các cơ khác của vùng mông nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'The other muscles of the gluteal region lie above this slice and are not in the picture.'}},
+        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 trên đùi phải, nhìn từ dưới lên; phía trước ở trên, mặt trong đùi ở bên phải. Bên phải: một mẩu ở bờ trước cơ thẳng đùi của chính lát cắt này, được vẽ lớn gấp khoảng %s lần kích thước thật.',
+                  'en': 'Left: a transverse section through the upper third of the right thigh, seen from below; anterior is at the top and the medial side of the thigh is on the right. Right: a piece from the anterior border of rectus femoris in this same section, drawn at about %s times life size.'},
+        'missed': {'bc_thigh_posterior_compartment': {'vi': 'Đầu ngắn cơ nhị đầu đùi nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'The short head of biceps femoris lies below the level of this section and is not shown.'},
+                   'bc_gluteal_region': {'vi': 'Các cơ khác của vùng mông nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'The other muscles of the gluteal region lie above the level of this section and are not shown.'}},
         # what this level alone draws round the models (a part's note here stands in place of the one that all levels share)
         'notes': {
-            'bc_femoral_triangle': {'vi': 'Trong hình, tam giác đùi là khoảng mô liên kết thưa quanh động mạch đùi, tĩnh mạch đùi và thần kinh hiển, nằm dưới mạc đùi, giữa cơ may, cơ thẳng đùi, cơ lược và cơ khép dài; hình dạng của nó chỉ là gần đúng. '
+            'bc_femoral_triangle': {'vi': 'Trong hình, tam giác đùi là khoảng mô liên kết thưa quanh động mạch đùi, tĩnh mạch đùi và thần kinh hiển, nằm dưới mạc đùi, giữa cơ may, cơ thẳng đùi, cơ lược và cơ khép dài; hình dạng của tam giác đùi chỉ là gần đúng. '
                                           'Cơ thắt lưng chậu bám tận vào mấu chuyển bé, cao hơn lát cắt này, nên không có trong hình.',
-                                    'en': 'In this view the femoral triangle is the room of loose connective tissue round the femoral artery, the femoral vein and the saphenous nerve, under the fascia lata, between sartorius, rectus femoris, pectineus and adductor longus; its shape is approximate. '
-                                          'Iliopsoas ends on the lesser trochanter, above this slice, and is not in the picture.'},
-            'bc_gluteal_fascia': {'vi': 'Trong hình, mạc này bọc cơ mông lớn bằng hai lá: lá nông nằm ngay dưới mô dưới da, lá sâu lót mặt sâu của cơ; vị trí và độ dày của nó chỉ là gần đúng.',
-                                  'en': 'In this view the fascia holds gluteus maximus between its two layers: the superficial layer lies right under the subcutaneous tissue and the deep layer lines the deep face of the muscle; its position and thickness are approximate.'},
+                                    'en': 'In this view the femoral triangle is the space of loose connective tissue around the femoral artery, the femoral vein and the saphenous nerve, deep to the fascia lata, between sartorius, rectus femoris, pectineus and adductor longus; its shape is approximate. '
+                                          'Iliopsoas is inserted into the lesser trochanter, above the level of this section, and is not shown.'},
+            'bc_gluteal_fascia': {'vi': 'Trong hình, mạc này bọc cơ mông lớn bằng hai lá: lá nông nằm ngay dưới mô dưới da, lá sâu lót mặt sâu của cơ; vị trí và độ dày của mạc chỉ là gần đúng.',
+                                  'en': 'In this view the fascia encloses gluteus maximus between its two layers: the superficial layer lies immediately beneath the subcutaneous tissue and the deep layer lines the deep surface of the muscle; its position and thickness are approximate.'},
             'bc_fascia_lata': {'vi': 'Trong hình, độ dày của mạc chỉ là gần đúng. Ở chỗ cơ mông lớn, lớp mạc bọc ngoài là mạc nông vùng mông.',
-                               'en': 'In this view, the thickness of the fascia is approximate. Over gluteus maximus the wrapping fascia is the gluteal fascia.'}},
+                               'en': 'In this view, the thickness of the fascia is approximate. Over gluteus maximus the investing fascia is the gluteal fascia.'}},
         'more': {
             'muscle.adductor_magnus': {'vi': 'Mặt cắt của cơ gồm hai phần nằm sát nhau, vì mô hình của cơ có hai phần tách nhau ở mức này; đường nhạt giữa hai phần được vẽ như màng ngoài cơ.',
-                                       'en': "The muscle's cut face is in two pieces that lie against each other, because the model of the muscle is in two parts at this level; the pale line between them is drawn like the muscle's epimysium."}},
+                                       'en': "The cut surface of the muscle is in two pieces that lie against each other, because the model of the muscle is in two parts at this level; the pale line between them is drawn like the epimysium of the muscle."}},
         'close': ['bc_femoral_triangle'],
     },
 }
@@ -538,31 +538,31 @@ SKIP_FACTS = {
     'f.bc_dura_mater.sinuses': 'dural venous sinuses are not drawn',
 }
 KIND = {'origin': 'structure'}
-# parts drawn bigger than real so they can be seen: the card says so (coordinator/owner rule 2026-12-17: every inside
+# parts drawn bigger than in life so they can be seen: the card says so (coordinator/owner rule 2026-12-17: every inside
 # view accurate; enlargements stated)
 WIDE = {'vi': 'Trên xương đùi, phần này được vẽ dày hơn thực tế để dễ nhìn.',
-        'en': 'On the femur this is drawn thicker than real so that it can be seen.'}
-WIDE_HERE = {'vi': 'Phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'This is drawn thicker than real so that it can be seen.'}
-PIECE_NOTE = {'vi': 'Mẩu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn hơn thực tế khoảng 10 lần.',
-              'en': 'The piece beside the halves is part of this same cut, drawn about 10 times larger than real.'}
+        'en': 'On the femur this is drawn thicker than in life so that it can be seen.'}
+WIDE_HERE = {'vi': 'Phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'This is drawn thicker than in life so that it can be seen.'}
+PIECE_NOTE = {'vi': 'Mẩu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn gấp khoảng 10 lần kích thước thật.',
+              'en': 'The piece beside the halves is part of this same cut, drawn at about 10 times life size.'}
 SPONGY_HERE = {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế khoảng 3 lần để dễ nhìn.',
-               'en': 'The trabeculae are drawn about 3 times thicker and further apart than real so that they can be seen.'}
+               'en': 'The trabeculae are drawn about 3 times thicker and more widely spaced than in life so that they can be seen.'}
 # the finger and toe bones are themselves drawn 3 times larger, so their trabeculae come out about as thick as real ones
 # (0.16 mm; measured 0.11-0.19 mm) but about 3 times further apart (1.3 mm; measured about 2.4 per mm): facts_research_4.json
 SPONGY_RAY = {'vi': 'Các bè xương được vẽ thưa hơn thực tế khoảng 3 lần để dễ nhìn.',
-              'en': 'The trabeculae are drawn about 3 times further apart than real so that they can be seen.'}
-RAY_NOTE = {'vi': 'Các xương trong hình được vẽ lớn hơn thực tế khoảng 3 lần và tách rời nhau.',
-            'en': 'The bones in this view are drawn about 3 times larger than real and set apart from one another.'}
-END_NOTE = {'vi': 'Đầu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn hơn thực tế khoảng 3 lần.',
-            'en': 'The bone end beside the halves is part of this same cut, drawn about 3 times larger than real.'}
+              'en': 'The trabeculae are drawn about 3 times more widely spaced than in life so that they can be seen.'}
+RAY_NOTE = {'vi': 'Các xương trong hình được vẽ lớn gấp khoảng 3 lần kích thước thật và tách rời nhau.',
+            'en': 'The bones in this view are drawn at about 3 times life size and set apart from one another.'}
+END_NOTE = {'vi': 'Đầu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn gấp khoảng 3 lần kích thước thật.',
+            'en': 'The end of the bone beside the halves is part of this same cut, drawn at about 3 times life size.'}
 # the clavicle is cut in the plane of its S-curve, unlike the other long bones: every card says which half is which
-HALVES_NOTE = {'vi': 'Xương đòn được cắt dọc theo chiều cong chữ S của nó: nửa trên của xương nằm ở phía trên hình, nửa dưới nằm ở phía dưới.',
-               'en': 'The clavicle is cut lengthwise along its S-curve: the upper half of the bone is at the top of the picture, the lower half at the bottom.'}
-BLOCK = {'vi': 'Khối xương đặc được vẽ phóng to khoảng 90 lần.',
-         'en': 'The compact bone block is drawn about 90 times larger than real.'}
+HALVES_NOTE = {'vi': 'Xương đòn được cắt dọc theo chiều cong hình chữ S của xương: nửa trên của xương nằm ở phía trên hình, nửa dưới nằm ở phía dưới.',
+               'en': 'The clavicle is cut longitudinally along its S-shaped curve: the upper half of the bone is at the top of the picture, the lower half at the bottom.'}
+BLOCK = {'vi': 'Khối xương đặc được vẽ lớn gấp khoảng 90 lần kích thước thật.',
+         'en': 'The block of compact bone is drawn at about 90 times life size.'}
 SCALE_NOTE = {
     'bc_spongy_bone': {'vi': 'Trên xương đùi, các bè xương được vẽ to và thưa hơn thực tế khoảng 3 lần để dễ nhìn.',
-                       'en': 'On the femur the trabeculae are drawn about 3 times thicker and further apart than real so that they can be seen.'},
+                       'en': 'On the femur the trabeculae are drawn about 3 times thicker and more widely spaced than in life so that they can be seen.'},
     'bc_periosteum': WIDE, 'bc_endosteum': WIDE, 'bc_epiphyseal_line': WIDE,
     'bc_compact_bone_model': BLOCK,
 }
@@ -571,10 +571,10 @@ SCALE_NOTE = {
 APPROX = {
     'bc_epiphyseal_line': {'vi': 'Trong hình, vị trí của đường này chỉ là gần đúng.', 'en': 'In this view, the position of this line is approximate.'},
     'bc_epiphysis': {'vi': 'Trong hình, ranh giới giữa đầu xương và hành xương chỉ là gần đúng.',
-                     'en': 'In this view, the border between the epiphysis and the metaphysis is approximate.'},
-    'bc_metaphysis': {'vi': 'Trong hình, ranh giới của hành xương chỉ là gần đúng.', 'en': 'In this view, the borders of the metaphysis are approximate.'},
+                     'en': 'In this view, the boundary between the epiphysis and the metaphysis is approximate.'},
+    'bc_metaphysis': {'vi': 'Trong hình, ranh giới của hành xương chỉ là gần đúng.', 'en': 'In this view, the boundaries of the metaphysis are approximate.'},
     'bc_diaphysis': {'vi': 'Trong hình, ranh giới giữa thân xương và hành xương chỉ là gần đúng.',
-                     'en': 'In this view, the border between the diaphysis and the metaphysis is approximate.'},
+                     'en': 'In this view, the boundary between the diaphysis and the metaphysis is approximate.'},
     'bc_marrow_cavity': {'vi': 'Trong hình, chiều dài của ổ tủy chỉ là gần đúng.', 'en': 'In this view, the length of the marrow cavity is approximate.'},
 }
 CART_APPROX = {'vi': 'Trong hình, độ dày của sụn chỉ là gần đúng.', 'en': 'In this view, the thickness of the cartilage is approximate.'}
@@ -590,7 +590,7 @@ def approx(cid, cfg):
         if cid == 'bc_marrow_cavity':
             if cfg['sec'] == 'cut_foot_5':        # (the little toe's middle bone has no cavity)
                 bones = ('đốt xa', 'distal phalanx')
-            return {'vi': f'Trong hình, chiều dài của ổ tủy và độ rộng của nó ở {bones[0]} chỉ là gần đúng.',
+            return {'vi': f'Trong hình, chiều dài của ổ tủy và độ rộng của ổ tủy ở {bones[0]} chỉ là gần đúng.',
                     'en': f'In this view, the length of the marrow cavity, and its width in the {bones[1]}, are approximate.'}
     if cid == 'bc_articular_cartilage' and (cfg.get('ray') or cfg['sec'] in ('cut_fibula', 'cut_ulna', 'cut_clavicle')):
         return CART_APPROX
@@ -609,12 +609,12 @@ def spine_note(cid, cfg, times):
     capsule = {'vi': 'Trong hình, độ dày của bao khớp chỉ là gần đúng.', 'en': 'In this view, the thickness of the capsule is approximate.'}
     own = {
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
-        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
+        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and more widely spaced than in life so that they can be seen.'},
         'bc_basivertebral_vein': {'vi': 'Trong hình, đường đi của các nhánh tĩnh mạch chỉ là gần đúng.', 'en': 'In this view, the course of the branches of the veins is approximate.'},
         'bc_vertebral_canal': marked('ống sống', 'the canal is'), 'bc_sacral_canal': marked('ống cùng', 'the canal is'), 'bc_sacral_hiatus': marked('lỗ cùng', 'the hiatus is'),
         'bc_anterior_sacral_foramina': marked('mỗi lỗ', 'each opening is'), 'bc_posterior_sacral_foramina': marked('mỗi lỗ', 'each opening is'),
-        'bc_sacral_disc_remains': {'vi': 'Phần còn lại nhiều hay ít tùy từng người; trong hình, kích thước của nó chỉ là gần đúng.', 'en': 'How much is left differs from person to person; in this view the size is approximate.'},
-        'bc_anulus_fibrosus': {'vi': 'Các lá sợi được vẽ dày hơn và ít hơn thực tế để dễ nhìn.', 'en': 'The layers are drawn thicker and fewer than real so that they can be seen.'},
+        'bc_sacral_disc_remains': {'vi': 'Phần còn lại nhiều hay ít tùy từng người; trong hình, kích thước của phần này chỉ là gần đúng.', 'en': 'The extent of the remnant varies between individuals; in this view its size is approximate.'},
+        'bc_anulus_fibrosus': {'vi': 'Các lá sợi được vẽ dày hơn và ít hơn thực tế để dễ nhìn.', 'en': 'The lamellae are drawn thicker and fewer than in life so that they can be seen.'},
         'bc_articular_cartilage': CART_APPROX,
         'lig.anterior_longitudinal': rough, 'lig.posterior_longitudinal': rough, 'lig.interspinous': rough, 'lig.nuchal': rough,
         **{'lig.' + k: rough for k in ('transverse_atlas', 'cruciform_longitudinal', 'alar', 'apical_dens', 'lateral_atlanto_occipital',
@@ -623,20 +623,20 @@ def spine_note(cid, cfg, times):
         **{'lig.' + k: capsule for k in ('atlanto_occipital_capsule', 'lateral_atlantoaxial_capsule', 'zygapophysial_capsules')},
     }
     if upper < SPINE.index('l1'):               # (measured in the lumbar spine only)
-        own['bc_nucleus_pulposus'] = {'vi': 'Trong hình, kích thước của nhân tủy chỉ là gần đúng.', 'en': 'In this view, the size of the nucleus is approximate.'}
+        own['bc_nucleus_pulposus'] = {'vi': 'Trong hình, kích thước của nhân tủy chỉ là gần đúng.', 'en': 'In this view, the size of the nucleus pulposus is approximate.'}
     k = f'{times:g}' if times else ''
     if cfg['sec'] == 'cut_sacrum':
         where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải: cắt ngang qua đôi lỗ đầu tiên của xương cùng, nhìn từ trên xuống.',
-                 'en': 'Left: cut lengthwise in the midline. Right: cut across through the first pair of sacral foramina, seen from above.'}
+                 'en': 'Left: a median section. Right: a transverse section through the first pair of sacral foramina, seen from above.'}
     elif cfg['sec'] == ATLAS:
-        where = {'vi': 'Phía trên: cắt dọc ở đường giữa (trái) và cắt ngang qua răng đốt trục, nhìn từ trên xuống (phải). Phía dưới: cắt đứng ngang qua răng đốt trục, nhìn từ phía trước (trái), và phần giữa của mặt cắt ngang, vẽ lớn hơn thực tế khoảng ' + k.replace('.', ',') + ' lần (phải).',
-                 'en': f'Top: cut lengthwise in the midline (left) and across through the dens, seen from above (right). Bottom: cut from side to side through the dens, seen from the front (left), and the middle of the cut across, drawn about {k} times larger than real (right).'}
+        where = {'vi': 'Phía trên: cắt dọc ở đường giữa (trái) và cắt ngang qua răng đốt trục, nhìn từ trên xuống (phải). Phía dưới: cắt đứng ngang qua răng đốt trục, nhìn từ phía trước (trái), và phần giữa của mặt cắt ngang, được vẽ lớn gấp khoảng ' + k.replace('.', ',') + ' lần kích thước thật (phải).',
+                 'en': f'Top: a median section (left) and a transverse section through the dens, seen from above (right). Bottom: a frontal section through the dens, seen from the front (left), and the middle of the transverse section, drawn at about {k} times life size (right).'}
     elif cfg['spine'][1] == 's1':               # (the sacrum is long: the enlarged piece stands under the cut across)
-        where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải, ở trên: cắt ngang qua đĩa, nhìn từ trên xuống; ở dưới: vòng sợi ở phần trước của đĩa, vẽ lớn hơn thực tế khoảng ' + k.replace('.', ',') + ' lần.',
-                 'en': f"Left: cut lengthwise in the midline. Right, at the top: cut across through the disc, seen from above; below it, the front part of the disc's rings, drawn about {k} times larger than real."}
+        where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải, ở trên: cắt ngang qua đĩa, nhìn từ trên xuống; ở dưới: vòng sợi ở phần trước của đĩa, được vẽ lớn gấp khoảng ' + k.replace('.', ',') + ' lần kích thước thật.',
+                 'en': f"Left: a median section. Right, at the top: a transverse section through the disc, seen from above; below it, the anulus fibrosus in the anterior part of the disc, drawn at about {k} times life size."}
     else:
-        where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải: cắt ngang qua đĩa, nhìn từ trên xuống. Phía dưới: vòng sợi ở phần trước của đĩa, vẽ lớn hơn thực tế khoảng ' + k.replace('.', ',') + ' lần.',
-                 'en': f"Left: cut lengthwise in the midline. Right: cut across through the disc, seen from above. Below: the front part of the disc's rings, drawn about {k} times larger than real."}
+        where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải: cắt ngang qua đĩa, nhìn từ trên xuống. Phía dưới: vòng sợi ở phần trước của đĩa, được vẽ lớn gấp khoảng ' + k.replace('.', ',') + ' lần kích thước thật.',
+                 'en': f"Left: a median section. Right: a transverse section through the disc, seen from above. Below: the anulus fibrosus in the anterior part of the disc, drawn at about {k} times life size."}
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
@@ -644,13 +644,13 @@ def patella_note(cid):
     own = {
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc ở nền, ở đỉnh và ở hai bờ xương chỉ là gần đúng.',
                             'en': 'In this view, the thickness of the compact bone at the base, at the apex and at the two borders is approximate.'},
-        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
+        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and more widely spaced than in life so that they can be seen.'},
         'muscle.quadriceps_tendon': {'vi': 'Hình chỉ có phần cuối của gân; độ dày của lớp sợi ở mặt trước xương chỉ là gần đúng.',
-                                     'en': 'Only the end of the tendon is shown; the thickness of its fibres on the front of the bone is approximate.'},
+                                     'en': 'Only the terminal part of the tendon is shown; the thickness of the layer of fibres on the anterior surface of the bone is approximate.'},
         'lig.patellar': {'vi': 'Hình chỉ có phần trên của dây chằng.', 'en': 'Only the upper part of the ligament is shown.'},
     }
     where = {'vi': 'Bên trái: cắt dọc, mặt trước của xương ở bên trái. Bên phải: cắt ngang ở khoảng giữa chiều cao, nhìn từ trên xuống, mặt trước của xương ở phía trên.',
-             'en': 'Left: cut lengthwise, the front of the bone on the left. Right: cut across at about half its height, seen from above, the front of the bone at the top.'}
+             'en': 'Left: a longitudinal section, with the anterior surface of the bone on the left. Right: a transverse section at about the middle of its height, seen from above, with the anterior surface of the bone at the top.'}
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
@@ -660,17 +660,17 @@ def sternum_note(cid, times):
     own = {
         'manubrium': marked('cán ức', 'the manubrium'), 'sternum_body': marked('thân ức', 'the body'), 'xiphoid_process': marked('mỏm mũi kiếm', 'the xiphoid process'),
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
-        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
+        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and more widely spaced than in life so that they can be seen.'},
         'bc_manubriosternal_fibrocartilage': CART_APPROX, 'bc_articular_cartilage': CART_APPROX, 'bc_xiphisternal_cartilage': CART_APPROX, 'cart.costal_notches': CART_APPROX,
         'cart.clavicular_notch': {'vi': CART_APPROX['vi'] + ' Xương đòn không có trong hình. Khi chọn phần này, hình xoay ra mặt sau; nhìn từ phía trước, các hình là:',
-                                  'en': CART_APPROX['en'] + ' The clavicle is not shown. Picking this part turns the view to the back; from the front, the pictures are:'},
-        'bc_sternocostal_cavity': {'vi': 'Trong hình, ổ khớp được vẽ rộng hơn thực tế để dễ nhìn.', 'en': 'In this view the cavity is drawn wider than real so that it can be seen.'},
-        'bc_sternocostal_capsule': {'vi': 'Trong hình, độ dày và chỗ bám của bao khớp chỉ là gần đúng.', 'en': 'In this view, the thickness of the capsule and the lines where it is attached are approximate.'},
+                                  'en': CART_APPROX['en'] + ' The clavicle is not shown. When this part is selected, the view turns to the posterior surface; seen from the front, the pictures are:'},
+        'bc_sternocostal_cavity': {'vi': 'Trong hình, ổ khớp được vẽ rộng hơn thực tế để dễ nhìn.', 'en': 'In this view the cavity is drawn wider than in life so that it can be seen.'},
+        'bc_sternocostal_capsule': {'vi': 'Trong hình, độ dày và chỗ bám của bao khớp chỉ là gần đúng.', 'en': 'In this view, the thickness of the capsule and its lines of attachment are approximate.'},
         'lig.intra_articular_sternocostal': {'vi': 'Trong hình, độ dày của dây chằng chỉ là gần đúng.', 'en': 'In this view, the thickness of the ligament is approximate.'},
         **{f'cartilage.costal_{i}': end for i in range(1, 8)},
     }
-    where = {'vi': f'Bên trái: cắt đứng ngang qua giữa bề dày của xương ức, nửa sau nhìn từ phía trước. Ở giữa: cắt dọc ở đường giữa, mặt trước của xương ở bên trái. Bên phải, vẽ lớn hơn thực tế khoảng {times:g} lần: ở trên là khớp của sụn sườn II bên trái; ở dưới là thân ức cắt ngang ở khoang gian sườn II, nhìn từ trên xuống, mặt trước ở phía trên.',
-             'en': f"Left: cut from side to side through the middle of the bone's thickness, the back half seen from the front. Middle: cut lengthwise in the midline, the front of the bone on the left. Right, drawn about {times:g} times larger than real: at the top the joint of the left second costal cartilage; at the bottom the body cut across in the second intercostal space, seen from above, its front at the top."}
+    where = {'vi': f'Bên trái: cắt đứng ngang qua giữa bề dày của xương ức, nửa sau nhìn từ phía trước. Ở giữa: cắt dọc ở đường giữa, mặt trước của xương ở bên trái. Bên phải, được vẽ lớn gấp khoảng {times:g} lần kích thước thật: ở trên là khớp của sụn sườn II bên trái; ở dưới là thân ức cắt ngang ở khoang gian sườn II, nhìn từ trên xuống, mặt trước ở phía trên.',
+             'en': f"Left: a frontal section through the middle of the thickness of the sternum, the posterior half seen from the front. Middle: a median section, with the anterior surface of the bone on the left. Right, drawn at about {times:g} times life size: at the top, the joint of the left second costal cartilage; at the bottom, the body of the sternum cut transversely at the level of the second intercostal space, seen from above, with its anterior surface at the top."}
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
@@ -700,12 +700,12 @@ RIB_SEATS = ('cart.heads_of_ribs', 'cart.tubercles_of_ribs')        # (both lie 
 def rib_note(cid, n, times):
     own = {
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
-        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
-        'bc_periosteum': {'vi': 'Màng xương chỉ được vẽ ở hình phóng to; độ dày của nó chỉ là gần đúng.', 'en': 'The periosteum is drawn only where the view is enlarged; its thickness is approximate.'},
-        'bc_perichondrium': {'vi': 'Màng sụn chỉ được vẽ ở hình phóng to; độ dày của nó chỉ là gần đúng.', 'en': 'The perichondrium is drawn only where the view is enlarged; its thickness is approximate.'},
-        'bc_costochondral_joint': {'vi': 'Trong hình, độ lõm của đầu trước xương sườn chỉ là gần đúng.', 'en': 'In this view, how deep the front end of the rib is hollowed is approximate.'},
+        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and more widely spaced than in life so that they can be seen.'},
+        'bc_periosteum': {'vi': 'Màng xương chỉ được vẽ ở hình phóng to; độ dày của màng xương chỉ là gần đúng.', 'en': 'The periosteum is drawn only where the view is enlarged; its thickness is approximate.'},
+        'bc_perichondrium': {'vi': 'Màng sụn chỉ được vẽ ở hình phóng to; độ dày của màng sụn chỉ là gần đúng.', 'en': 'The perichondrium is drawn only where the view is enlarged; its thickness is approximate.'},
+        'bc_costochondral_joint': {'vi': 'Trong hình, độ lõm của đầu trước xương sườn chỉ là gần đúng.', 'en': 'In this view, the depth of the depression at the anterior end of the rib is approximate.'},
         **{k: {'vi': CART_APPROX['vi'] + ' Các đốt sống không có trong hình. Khi chọn phần này, hình lật sang mặt dưới của xương sườn. Ở phía mặt cắt, các hình như sau.',
-               'en': CART_APPROX['en'] + ' The vertebrae are not shown. Picking this part turns the view over to the underside of the rib. On the side of the cut, the pictures are as follows.'} for k in RIB_SEATS},
+               'en': CART_APPROX['en'] + ' The vertebrae are not shown. When this part is selected, the view turns to the inferior surface of the rib. On the side of the cut, the pictures are as follows.'} for k in RIB_SEATS},
         **{k: {'vi': 'Các đốt sống không có trong hình.', 'en': 'The vertebrae are not shown.'} for k in ('lgg.costovertebral', 'lgg.costotransverse')},
         'bc_costal_groove': {'vi': 'Trong hình, rãnh sườn được đánh dấu bằng một đường kẻ dọc theo lòng rãnh.', 'en': 'In this view the groove is marked by a line along its floor.'},
         'bc_intercostal_bundle': {'vi': 'Các cơ phủ lên bó mạch – thần kinh không có trong hình.', 'en': 'The muscles that cover the vessels and the nerve are not shown.'},
@@ -713,10 +713,10 @@ def rib_note(cid, n, times):
         'artery.intercostal': {'vi': 'Trong hình, bề rộng của động mạch chỉ là gần đúng.', 'en': 'In this view, the width of the artery is approximate.'},
         f'nerve.intercostal_{n}': {'vi': 'Trong hình, bề rộng của thần kinh chỉ là gần đúng.', 'en': 'In this view, the width of the nerve is approximate.'},
     }
-    where = {'vi': 'Hình lớn nhất: xương sườn bên phải được cắt dọc theo chiều cong của nó, nửa dưới nhìn từ trên xuống, phía trước của ngực ở phía trên. '
-                   f'Bên cạnh, vẽ lớn hơn thực tế khoảng {times:g} lần: ' + ('khớp giữa xương sườn và sụn sườn, lấy từ chính mặt cắt này; và ' if n <= 10 else '') + 'thân xương sườn cắt ngang, nhìn từ phía đầu trước, mặt ngoài ở bên trái.',
-             'en': 'Largest picture: the right rib cut lengthwise along its curve, the lower half seen from above, the front of the chest at the top. '
-                   f'Beside it, drawn about {times:g} times larger than real: ' + ('the joint between the rib and its costal cartilage, from this same cut; and ' if n <= 10 else '') + 'the shaft cut across, seen from its front end, its outer side on the left.'}
+    where = {'vi': 'Hình lớn nhất: xương sườn bên phải được cắt dọc theo chiều cong của xương, nửa dưới nhìn từ trên xuống, phía trước của ngực ở phía trên. '
+                   f'Bên cạnh, được vẽ lớn gấp khoảng {times:g} lần kích thước thật: ' + ('khớp giữa xương sườn và sụn sườn, lấy từ chính mặt cắt này; và ' if n <= 10 else '') + 'thân xương sườn cắt ngang, nhìn từ phía đầu trước, mặt ngoài ở bên trái.',
+             'en': 'Largest picture: the right rib cut longitudinally along its curve, the lower half seen from above, with the anterior side of the thorax at the top. '
+                   f'Beside it, drawn at about {times:g} times life size: ' + ('the joint between the rib and its costal cartilage, in this same cut; and ' if n <= 10 else '') + 'the shaft cut transversely, seen from its anterior end, with its external surface on the left.'}
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
@@ -740,24 +740,24 @@ TOOTH_BOTH = {'bc_enamel', 'bc_dentine', 'bc_cementum', 'lig.periodontal', 'bc_g
 
 
 def tooth_note(cid, n, ids):
-    upper, side = n[0] == '1', ('môi', 'lip') if n[1] in '123' else ('má', 'cheek')
-    far = ('khẩu cái', 'palate') if upper else ('lưỡi', 'tongue')
-    thick = {'vi': 'Trong hình, phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'In this view it is drawn thicker than real so that it can be seen.'}
+    upper, side = n[0] == '1', ('môi', 'labial') if n[1] in '123' else ('má', 'buccal')
+    far = ('khẩu cái', 'palatal') if upper else ('lưỡi', 'lingual')
+    thick = {'vi': 'Trong hình, phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'In this view it is drawn thicker than in life so that it can be seen.'}
     line = lambda nvi, nen: {'vi': f'Trong hình, {nvi} được đánh dấu bằng một đường viền.', 'en': f'In this view {nen} marked by an outline.'}
     own = {
         'bc_enamel': {'vi': 'Trong hình, độ dày của men răng chỉ là gần đúng. Ở mẩu phóng to, các đường mảnh cho thấy hướng của các trụ men; trụ men thật nhỏ hơn và nhiều hơn rất nhiều.',
-                      'en': 'In this view, the thickness of the enamel is approximate. In the enlarged piece the fine lines show the direction of the enamel rods; the real ones are far finer and far more numerous.'},
+                      'en': 'In this view, the thickness of the enamel is approximate. In the enlarged piece the fine lines show the direction of the enamel rods; in life the rods are far finer and far more numerous.'},
         'bc_dentine': {'vi': 'Ở mẩu phóng to, các đường mảnh cho thấy hướng của các ống ngà; ống ngà thật nhỏ hơn và nhiều hơn rất nhiều.',
-                       'en': 'In the enlarged piece the fine lines show the direction of the dentinal tubules; the real ones are far finer and far more numerous.'},
+                       'en': 'In the enlarged piece the fine lines show the direction of the dentinal tubules; in life the tubules are far finer and far more numerous.'},
         'lig.periodontal': {'vi': 'Ở mẩu phóng to, các đường mảnh cho thấy hướng của các bó sợi.', 'en': 'In the enlarged piece the fine lines show the direction of the fibre bundles.'},
         'bc_gingiva': {'vi': 'Ở mẩu phóng to, dải nhạt ở mặt ngoài của lợi là lớp biểu mô; các đường mảnh cho thấy hướng của các bó sợi, các chấm là những bó sợi bị cắt ngang.',
-                       'en': 'In the enlarged piece the pale band on the outside of the gingiva is its epithelium; the fine lines show the direction of its fibre bundles, and the dots are bundles cut across.'},
-        'bc_cementum': {'vi': 'Ở hình bên trái, lớp này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'In the picture on the left this layer is drawn thicker than real so that it can be seen.'},
+                       'en': 'In the enlarged piece the pale band on the external surface of the gingiva is its epithelium; the fine lines show the direction of its fibre bundles, and the dots are bundles cut transversely.'},
+        'bc_cementum': {'vi': 'Ở hình bên trái, lớp này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'In the picture on the left this layer is drawn thicker than in life so that it can be seen.'},
         'bc_dental_pulp': {'vi': 'Trong hình, hình dạng của tủy răng chỉ là gần đúng.', 'en': 'In this view, the shape of the pulp is approximate.'},
         'bc_pulp_chamber': line('buồng tủy', 'the chamber is'), 'bc_root_canal': line('mỗi ống tủy', 'each canal is'),
         'bc_apical_foramen': {'vi': 'Trong hình, mỗi lỗ được đánh dấu bằng một vòng nhỏ.', 'en': 'In this view each opening is marked by a small ring.'},
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
-        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
+        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and more widely spaced than in life so that they can be seen.'},
         'space.mandibular_canal': {'vi': 'Trong hình, thành ống được đánh dấu bằng đường kẻ; vị trí của ống chỉ là gần đúng.', 'en': 'In this view the walls of the canal are marked by lines; its position is approximate.'},
         'space.maxillary_sinus': {'vi': 'Trong hình, sàn xoang được đánh dấu bằng một đường kẻ.', 'en': 'In this view the floor of the sinus is marked by a line.'},
         'bc_gingival_sulcus': line('rãnh lợi', 'the sulcus is'),
@@ -773,11 +773,11 @@ def tooth_note(cid, n, ids):
     if upper:
         own['bc_yellow_marrow'] = {'vi': 'Trong hình, loại tủy xương được vẽ ở đây chỉ là gần đúng.', 'en': 'In this view, the kind of marrow drawn here is approximate.'}
     if n in ('46', '47'):
-        where = {'vi': 'Bên trái: răng bổ dọc từ trước ra sau, nhìn từ phía má, phía trước ở bên phải, vẽ lớn hơn thực tế khoảng 4 lần. Bên phải: bờ lợi ở phía má, bổ từ phía má sang phía lưỡi qua chân răng gần, vẽ lớn hơn thực tế khoảng 16 lần.',
-                 'en': 'Left: the tooth cut lengthwise from front to back, seen from the cheek, the front on the right, drawn about 4 times larger than real. Right: the edge of the gum on the cheek side, cut from the cheek to the tongue through the mesial root, drawn about 16 times larger than real.'}
+        where = {'vi': 'Bên trái: răng được cắt dọc theo chiều gần – xa, nhìn từ phía má, phía gần ở bên phải, được vẽ lớn gấp khoảng 4 lần kích thước thật. Bên phải: bờ lợi ở phía má, cắt từ phía má sang phía lưỡi qua chân răng gần, được vẽ lớn gấp khoảng 16 lần kích thước thật.',
+                 'en': 'Left: the tooth cut longitudinally in the mesiodistal plane, seen from the buccal side, with the mesial side on the right, drawn at about 4 times life size. Right: the gingival margin on the buccal side, cut from the buccal to the lingual side through the mesial root, drawn at about 16 times life size.'}
     else:
-        where = {'vi': f'Bên trái: răng bổ dọc từ phía {side[0]} (bên trái) sang phía {far[0]} (bên phải), vẽ lớn hơn thực tế khoảng 4 lần. Bên phải: bờ lợi ở phía {side[0]} của chính mặt cắt này, vẽ lớn hơn thực tế khoảng 16 lần.',
-                 'en': f'Left: the tooth cut lengthwise from the {side[1]} (left) to the {far[1]} (right), drawn about 4 times larger than real. Right: the edge of the gum on the {side[1]} side of this same cut, drawn about 16 times larger than real.'}
+        where = {'vi': f'Bên trái: răng được cắt dọc từ phía {side[0]} (bên trái) sang phía {far[0]} (bên phải), được vẽ lớn gấp khoảng 4 lần kích thước thật. Bên phải: bờ lợi ở phía {side[0]} của chính mặt cắt này, được vẽ lớn gấp khoảng 16 lần kích thước thật.',
+                 'en': f'Left: the tooth cut longitudinally from the {side[1]} side (left) to the {far[1]} side (right), drawn at about 4 times life size. Right: the gingival margin on the {side[1]} side of this same cut, drawn at about 16 times life size.'}
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
@@ -789,57 +789,57 @@ def limb_note(cid, cfg, times, cuts, pale, marks, heads):
     v = cfg['limb']
     thick = lambda nvi, nen: {'vi': f'Trong hình, độ dày của {nvi} chỉ là gần đúng.', 'en': f'In this view, the thickness of {nen} is approximate.'}
     septum = {'vi': 'Trong hình, vị trí và độ dày của vách chỉ là gần đúng.', 'en': 'In this view, the position and the thickness of the septum are approximate.'}
-    vessel = {'vi': 'Trong hình, mặt cắt của mạch máu được vẽ thành hình bầu dục; viền sẫm quanh nó là thành mạch, độ dày chỉ là gần đúng.',
-              'en': "In this view the vessel's cut face is drawn as an oval; the darker rim round it is its wall, whose thickness is approximate."}
-    nerve = {'vi': 'Trong hình, mặt cắt của thần kinh được vẽ thành hình bầu dục; viền sẫm quanh nó là lớp vỏ bọc thần kinh, độ dày chỉ là gần đúng.',
-             'en': "In this view the nerve's cut face is drawn as an oval; the darker rim round it is its sheath, whose thickness is approximate."}
+    vessel = {'vi': 'Trong hình, mặt cắt của mạch máu được vẽ thành hình bầu dục; viền sẫm bao quanh là thành mạch, độ dày chỉ là gần đúng.',
+              'en': "In this view the cut surface of the vessel is drawn as an oval; the darker rim around it is the vessel wall, whose thickness is approximate."}
+    nerve = {'vi': 'Trong hình, mặt cắt của thần kinh được vẽ thành hình bầu dục; viền sẫm bao quanh là lớp vỏ bọc thần kinh, độ dày chỉ là gần đúng.',
+             'en': "In this view the cut surface of the nerve is drawn as an oval; the darker rim around it is the nerve sheath, whose thickness is approximate."}
     muscle = {'vi': 'Trong hình, các ô trên mặt cắt là các bó cơ, viền nhạt quanh cơ là màng ngoài cơ; kích thước và hình dạng của các bó cơ chỉ là gần đúng.',
-              'en': 'In this view the cells on the cut face are the bundles of the muscle and the pale rim round it is its epimysium; the size and shape of the bundles are approximate.'}
-    tendon = {'vi': 'Ở mức này lát cắt chỉ gặp gân của cơ, nên mặt cắt có màu nhạt.', 'en': 'At this level the slice meets only the tendon of the muscle, so its cut face is pale.'}
+              'en': 'In this view the areas outlined on the cut surface are the fascicles of the muscle, and the pale rim around the muscle is its epimysium; the size and shape of the fascicles are approximate.'}
+    tendon = {'vi': 'Ở mức này lát cắt chỉ đi qua gân của cơ, nên mặt cắt có màu nhạt.', 'en': 'At this level the section passes only through the tendon of the muscle, so the cut surface is pale.'}
     # (near an end of the muscle, where the model goes over from tendon to belly along a few centimetres: no source measures where)
     ramp = {'vi': 'Trong hình, mặt cắt của cơ có màu nhạt như gân, vì lát cắt đi qua gần đầu cơ, nơi cơ chuyển thành gân; vị trí của chỗ chuyển tiếp này chỉ là gần đúng.',
-            'en': "In this view the muscle's cut face is pale like a tendon, because the slice passes close to the end of the muscle, where it becomes tendon; where that change lies is approximate."}
-    bone = {'vi': 'Trong hình, vòng xương là lớp xương đặc của thân xương, cắt ngang.', 'en': 'In this view the ring of bone is the compact bone of the shaft, cut across.'}
+            'en': "In this view the cut surface of the muscle is pale like a tendon, because the section passes close to the end of the muscle, where it becomes tendinous; the position of this transition is approximate."}
+    bone = {'vi': 'Trong hình, vòng xương là lớp xương đặc của thân xương, cắt ngang.', 'en': 'In this view the ring of bone is the compact bone of the shaft, cut transversely.'}
     own = {
         'bc_crural_fascia': thick('mạc', 'the fascia'),
         'bc_anterior_intermuscular_septum_leg': septum, 'bc_posterior_intermuscular_septum_leg': septum,
-        'bc_transverse_intermuscular_septum_leg': {'vi': 'Trong hình, vị trí và độ dày của mạc này chỉ là gần đúng; ở phía xương mác, nó được vẽ nối vào vách gian cơ sau cẳng chân.',
-                                                   'en': 'In this view, the position and the thickness of this fascia are approximate; on the side of the fibula it is drawn joining the posterior intermuscular septum.'},
-        'bc_loose_connective_tissue': {'vi': 'Trong hình, mô này lấp chỗ trống giữa các cơ và quanh các mạch máu, thần kinh nằm sâu; hình dạng của nó chỉ là gần đúng.',
-                                       'en': 'In this view it fills the room between the muscles and round the deep vessels and nerves; its shape is approximate.'},
-        'bc_subcutaneous_tissue': {'vi': 'Trong hình, độ dày của lớp này chỉ là gần đúng; các ô trên mặt cắt là các tiểu thùy mỡ, kích thước và hình dạng của chúng cũng chỉ là gần đúng.',
-                                   'en': 'In this view, the thickness of this layer is approximate; the cells on the cut face are lobules of fat, whose size and shape are approximate too.'},
+        'bc_transverse_intermuscular_septum_leg': {'vi': 'Trong hình, vị trí và độ dày của mạc này chỉ là gần đúng; ở phía xương mác, mạc được vẽ nối vào vách gian cơ sau cẳng chân.',
+                                                   'en': 'In this view, the position and the thickness of this fascia are approximate; on the fibular side it is drawn joining the posterior intermuscular septum.'},
+        'bc_loose_connective_tissue': {'vi': 'Trong hình, mô này lấp chỗ trống giữa các cơ và quanh các mạch máu, thần kinh nằm sâu; hình dạng của mô này chỉ là gần đúng.',
+                                       'en': 'In this view it fills the space between the muscles and around the deep vessels and nerves; its shape is approximate.'},
+        'bc_subcutaneous_tissue': {'vi': 'Trong hình, độ dày của lớp này chỉ là gần đúng; các ô trên mặt cắt là các tiểu thùy mỡ, kích thước và hình dạng của các tiểu thùy này cũng chỉ là gần đúng.',
+                                   'en': 'In this view, the thickness of this layer is approximate; the areas outlined on the cut surface are fat lobules, whose size and shape are also approximate.'},
         'bc_skin': thick('da', 'the skin'),
         'bc_epimysium': thick('màng', 'the sheath'),
         'bc_perimysium': {'vi': 'Trong hình, độ dày của màng chỉ là gần đúng. Quanh bó cơ được vẽ kéo ra khỏi mặt cắt, màng này làm thành một ống bọc.',
-                          'en': 'In this view, the thickness of the sheath is approximate. Round the bundle that is drawn pulled out of the cut it forms a sleeve.'},
-        'bc_muscle_fascicle': {'vi': 'Trong hình, kích thước và hình dạng của các bó cơ chỉ là gần đúng. Một bó cơ được vẽ kéo ra khỏi mặt cắt để thấy các sợi cơ của nó.',
-                               'en': 'In this view, the size and shape of the bundles are approximate. One bundle is drawn pulled out of the cut so that its fibres can be seen.'},
+                          'en': 'In this view, the thickness of the sheath is approximate. Around the fascicle that is drawn pulled out of the cut surface it forms a sleeve.'},
+        'bc_muscle_fascicle': {'vi': 'Trong hình, kích thước và hình dạng của các bó cơ chỉ là gần đúng. Một bó cơ được vẽ kéo ra khỏi mặt cắt để thấy các sợi cơ của bó này.',
+                               'en': 'In this view, the size and shape of the fascicles are approximate. One fascicle is drawn pulled out of the cut surface so that its fibres can be seen.'},
         'bc_muscle_fibre': {'vi': 'Hình cho thấy các sợi cơ của bó cơ được kéo ra; một sợi được vẽ kéo ra thêm. Hình dạng của các sợi cơ chỉ là gần đúng.',
-                            'en': 'The view shows the fibres of the bundle that is pulled out; one fibre is drawn pulled out further. The shape of the fibres is approximate.'},
+                            'en': 'The view shows the fibres of the fascicle that is pulled out; one fibre is drawn pulled out further. The shape of the fibres is approximate.'},
         'bc_endomysium': {'vi': 'Trong hình, màng này được tô ở bó cơ được kéo ra và quanh sợi cơ được kéo ra thêm; độ dày của màng chỉ là gần đúng.',
-                          'en': 'In this view it is shown in the bundle that is pulled out and round the fibre that is pulled out further; its thickness is approximate.'},
+                          'en': 'In this view it is shown in the fascicle that is pulled out and around the fibre that is pulled out further; its thickness is approximate.'},
         'lig.interosseous_membrane_leg': thick('màng', 'the membrane'), 'tibia': bone, 'fibula': bone, 'femur': bone,
         'bc_fascia_lata': thick('mạc', 'the fascia'),
         'bc_lateral_intermuscular_septum_thigh': septum, 'bc_medial_intermuscular_septum_thigh': septum, 'bc_posterior_intermuscular_septum_thigh': septum,
-        'bc_anteromedial_intermuscular_septum': {'vi': 'Trong hình, vách này được vẽ lót mặt sâu của cơ may, che ống cơ khép; vị trí và độ dày của nó chỉ là gần đúng.',
-                                                 'en': 'In this view it is drawn lining the deep face of sartorius, over the adductor canal; its position and thickness are approximate.'},
-        'bc_adductor_canal': {'vi': 'Trong hình, ống cơ khép là khoảng mô liên kết thưa quanh động mạch đùi, tĩnh mạch đùi và thần kinh hiển, nằm giữa cơ rộng trong, cơ may và các cơ khép; hình dạng của nó chỉ là gần đúng.',
-                              'en': 'In this view the adductor canal is the room of loose connective tissue round the femoral artery, the femoral vein and the saphenous nerve, between vastus medialis, sartorius and the adductors; its shape is approximate.'},
-        'muscle.iliotibial_tract': {'vi': 'Trong hình, dải chậu chày là phần dày lên ở mặt ngoài của mạc đùi, liền với mạc; mặt cắt của nó có màu nhạt như gân.',
-                                    'en': 'In this view the iliotibial tract is the thickened outer part of the fascia lata, in one sheet with it; its cut face is pale like a tendon.'},
+        'bc_anteromedial_intermuscular_septum': {'vi': 'Trong hình, vách này được vẽ lót mặt sâu của cơ may, che ống cơ khép; vị trí và độ dày của vách chỉ là gần đúng.',
+                                                 'en': 'In this view it is drawn lining the deep surface of sartorius, over the adductor canal; its position and thickness are approximate.'},
+        'bc_adductor_canal': {'vi': 'Trong hình, ống cơ khép là khoảng mô liên kết thưa quanh động mạch đùi, tĩnh mạch đùi và thần kinh hiển, nằm giữa cơ rộng trong, cơ may và các cơ khép; hình dạng của ống chỉ là gần đúng.',
+                              'en': 'In this view the adductor canal is the space of loose connective tissue around the femoral artery, the femoral vein and the saphenous nerve, between vastus medialis, sartorius and the adductors; its shape is approximate.'},
+        'muscle.iliotibial_tract': {'vi': 'Trong hình, dải chậu chày là phần dày lên ở mặt ngoài của mạc đùi, liền với mạc; mặt cắt của dải có màu nhạt như gân.',
+                                    'en': 'In this view the iliotibial tract is the thickened lateral part of the fascia lata, continuous with it; its cut surface is pale like a tendon.'},
         **v.get('missed', {}), **v.get('notes', {}),
     }
     kind = cid.split('.')[0]
     note = own.get(cid) or ((tendon if marks[cid] < 0.25 else ramp) if cid in pale else {'muscle': muscle, 'artery': vessel, 'vein': vessel, 'nerve': nerve}.get(kind))
     if cid in cuts and kind == 'vein':        # (a vein of the skin with a tributary that the model has as part of it: the larger of the two faces is the vein itself)
         assert cuts[cid] == 2, (cid, cuts[cid])
-        note = {'vi': 'Ở mức này lát cắt gặp tĩnh mạch ở hai chỗ: chỗ lớn hơn là thân tĩnh mạch, chỗ nhỏ hơn là một nhánh đổ vào nó. ' + note['vi'],
-                'en': 'At this level the slice meets the vein in two places: the larger is the vein itself and the smaller a tributary that joins it. ' + note['en']}
+        note = {'vi': 'Ở mức này lát cắt đi qua tĩnh mạch ở hai chỗ: chỗ lớn hơn là thân tĩnh mạch, chỗ nhỏ hơn là một nhánh đổ vào tĩnh mạch này. ' + note['vi'],
+                'en': 'At this level the section passes through the vein in two places: the larger is the vein itself and the smaller is a tributary that joins it. ' + note['en']}
     elif cid in cuts:             # (a nerve has given off its branches: the slice meets each of them)
         assert kind == 'nerve', (cid, kind)
         n = {2: ('hai', 'two'), 3: ('ba', 'three'), 4: ('bốn', 'four'), 5: ('năm', 'five')}[cuts[cid]]
-        note = {'vi': f'Ở mức này lát cắt gặp thần kinh ở {n[0]} chỗ, mỗi chỗ là một nhánh của nó. ' + note['vi'], 'en': f'At this level the slice meets the nerve in {n[1]} places, each of them one of its branches. ' + note['en']}
+        note = {'vi': f'Ở mức này lát cắt đi qua thần kinh ở {n[0]} chỗ, mỗi chỗ là một nhánh của thần kinh này. ' + note['vi'], 'en': f'At this level the section passes through the nerve in {n[1]} places, each being one of its branches. ' + note['en']}
     # (a muscle that the cut shows in two pieces, its two heads or two parts of it: the level says which they are)
     assert cid not in heads or cid in v.get('more', {}), (cid, 'is drawn in', heads.get(cid), 'pieces at this level: its card must say what they are')
     if cid in v.get('more', {}):
@@ -1099,7 +1099,7 @@ def region(cfg, rep, facts, by_about):
         assert text['core'], cid
         out = {'id': cid, 'type': ctype, 'names': names, 'home': home(cid), 'also': [], 'text': text, 'facts': told + [f['id'] for f in fs]}
         note = SCALE_NOTE.get(cid) or (BLOCK if PARTS.get(cid, [None] * 7)[6] == 'compact' else None)
-        if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than real, its bone layers as the model has them
+        if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than in life, its bone layers as the model has them
             # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
             note = {k: (WIDE_HERE[k] + ' ' if cid in ('bc_periosteum', 'bc_dura_mater') else '') + PIECE_NOTE[k] for k in ('vi', 'en')}
         if layers or limb or chest or bone:
@@ -1205,18 +1205,18 @@ def region(cfg, rep, facts, by_about):
                          'cut lengthwise beside its ridge, and the kneecap cut across at about half its height.')
     if limb:
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/limb_cut.py): a slice across the limb, cut from the models of all its layers at one level and seen from below, '
-                         f'and a piece of the edge of one muscle with its bundles and fibres, drawn {rep["full"]["times"]:g} times larger than real.')
+                         f'and a piece of the edge of one muscle with its bundles and fibres, drawn {rep["full"]["times"]:g} times larger than in life.')
     if SEC == 'cut_sternum':
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/thorax_cut.py): the breastbone with the ends of the rib cartilages, cut from side to side along the middle '
-                         f'of its thickness and lengthwise in the median plane; the joint of the left second rib cartilage and the body cut across, both drawn {rep["full"]["times"]:g} times larger than real.')
+                         f'of its thickness and lengthwise in the median plane; the joint of the left second rib cartilage and the body cut across, both drawn {rep["full"]["times"]:g} times larger than in life.')
     if rib:
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/rib_cut.py): the right rib' + (' with its costal cartilage' if rib <= 10 else '') + ', cut lengthwise along its curve, the lower half seen from above; '
-                         + ('the joint between the two and the shaft cut across, both' if rib <= 10 else 'the shaft cut across,') + f' drawn {rep["full"]["times"]:g} times larger than real.')
+                         + ('the joint between the two and the shaft cut across, both' if rib <= 10 else 'the shaft cut across,') + f' drawn {rep["full"]["times"]:g} times larger than in life.')
     if bone:
         m['notes_v2'] = 'A cut view (opened from a part card with "See inside"; tools/bone_tissue/bone_cut.py): ' + bone['about'].format(times=f'{rep["full"]["times"]:g}')
     if tooth:
-        m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/tooth_cut.py): a tooth in its socket with the jaw around it, cut lengthwise and drawn 4 times larger than real, '
-                         'and the edge of the gum on the side of the cheek or the lip, drawn 16 times larger than real.')
+        m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/tooth_cut.py): a tooth in its socket with the jaw around it, cut lengthwise and drawn 4 times larger than in life, '
+                         'and the edge of the gum on the side of the cheek or the lip, drawn 16 times larger than in life.')
     write(m, 'models', SEC, 'manifest.json')
 
     pack = {'version': 1, 'id': SEC, 'section': SEC, 'label': LABEL,

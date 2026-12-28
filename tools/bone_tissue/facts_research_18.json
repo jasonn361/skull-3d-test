@@ -163,7 +163,7 @@
    "kind": "structure",
    "text": {
     "vi": "Ở các xương cổ chân, xương đặc chỉ là một lớp mỏng bọc quanh xương xốp.",
-    "en": "In the tarsal bones the compact bone is only a thin layer around the spongy bone."
+    "en": "In the tarsal bones the compact bone is only a thin layer surrounding the spongy bone."
    },
    "depth": "core",
    "where": [
@@ -180,8 +180,8 @@
    "about": "talus",
    "kind": "structure",
    "text": {
-    "vi": "Trong thân sên, các bè xương chạy gần như thẳng đứng từ ròng rọc sên xuống khớp dưới sên; ở cổ sên, chúng chạy ra trước vào chỏm sên.",
-    "en": "In the body of the talus the trabeculae run nearly straight down from the trochlea to the subtalar joint; in the neck they run forward into the head."
+    "vi": "Trong thân sên, các bè xương chạy gần như thẳng đứng từ ròng rọc sên xuống khớp dưới sên; ở cổ sên, các bè xương chạy ra trước vào chỏm sên.",
+    "en": "In the body of the talus the trabeculae run almost vertically from the trochlea to the subtalar joint; in the neck they run forwards into the head."
    },
    "depth": "extra",
    "where": [
@@ -198,8 +198,8 @@
    "about": "calcaneus",
    "kind": "structure",
    "text": {
-    "vi": "Trong xương gót, các bè xương xếp thành nhiều nhóm; nhóm chính đi từ khớp dưới sên ra sau, tới ụ gót.",
-    "en": "In the calcaneus the trabeculae are arranged in groups; the main one runs from the subtalar joint back to the calcaneal tuberosity."
+    "vi": "Trong xương gót, các bè xương xếp thành nhiều nhóm; nhóm chính đi từ khớp dưới sên ra sau, tới củ gót.",
+    "en": "In the calcaneus the trabeculae are arranged in groups; the main group runs backwards from the subtalar joint to the calcaneal tuberosity."
    },
    "depth": "extra",
    "where": [
@@ -216,7 +216,7 @@
    "kind": "structure",
    "text": {
     "vi": "Giữa các nhóm này, ở phần trước xương gót, có một vùng hình tam giác gần như không có bè xương.",
-    "en": "Between these groups, in the front part of the calcaneus, lies a triangle with hardly any trabeculae."
+    "en": "Between these groups, in the anterior part of the calcaneus, lies a triangular area almost devoid of trabeculae."
    },
    "depth": "extra",
    "where": [
@@ -234,7 +234,7 @@
    "kind": "structure",
    "text": {
     "vi": "Sụn khớp cổ chân mỏng, trung bình khoảng 1 mm.",
-    "en": "The cartilage of the ankle joint is thin, about 1 mm on average."
+    "en": "The articular cartilage of the ankle joint is thin, about 1 mm on average."
    },
    "depth": "core",
    "where": [
@@ -250,8 +250,8 @@
    "about": "bc_talocrural_cavity",
    "kind": "structure",
    "text": {
-    "vi": "Ổ khớp này còn lên một đoạn ngắn giữa đầu dưới xương chày và xương mác.",
-    "en": "This cavity also reaches up a short way between the lower ends of the tibia and the fibula."
+    "vi": "Ổ khớp này còn lan lên trên một đoạn ngắn giữa đầu dưới xương chày và đầu dưới xương mác.",
+    "en": "This cavity also extends upwards for a short distance between the lower ends of the tibia and the fibula."
    },
    "depth": "core",
    "where": [
@@ -267,8 +267,8 @@
    "about": "bc_talocalcaneal_cavity",
    "kind": "structure",
    "text": {
-    "vi": "Dây chằng sên gót gian cốt ngăn ổ khớp này với ổ khớp sên – gót – ghe ở phía trước.",
-    "en": "The interosseous talocalcaneal ligament separates this cavity from that of the talocalcaneonavicular joint in front."
+    "vi": "Dây chằng sên gót gian cốt ngăn cách ổ khớp này với ổ khớp sên – gót – ghe ở phía trước.",
+    "en": "The interosseous talocalcaneal ligament separates this cavity from that of the talocalcaneonavicular joint in front of it."
    },
    "depth": "core",
    "where": [
@@ -286,7 +286,7 @@
    "kind": "structure",
    "text": {
     "vi": "Chỏm sên nằm trong một ổ do xương ghe, phần trước mặt trên xương gót và dây chằng gót ghe gan chân tạo thành.",
-    "en": "The head of the talus lies in a socket formed by the navicular, the front of the upper surface of the calcaneus and the plantar calcaneonavicular ligament."
+    "en": "The head of the talus lies in a socket formed by the navicular, the anterior part of the superior surface of the calcaneus and the plantar calcaneonavicular ligament."
    },
    "depth": "core",
    "where": [
@@ -304,7 +304,7 @@
    "kind": "structure",
    "text": {
     "vi": "Khớp sên – ghe và phần trước của khớp giữa xương sên với xương gót có chung ổ khớp này.",
-    "en": "The talonavicular joint and the front part of the joint between the talus and the calcaneus share this cavity."
+    "en": "The talonavicular joint and the anterior part of the joint between the talus and the calcaneus share this cavity."
    },
    "depth": "core",
    "where": [
@@ -391,8 +391,8 @@
    "about": "bc_cuneonavicular_cavity",
    "kind": "structure",
    "text": {
-    "vi": "Ổ khớp này chung cho nhiều khớp: từ khớp chêm – ghe, nó len vào giữa các xương chêm, ra tới nền xương đốt bàn chân II và III.",
-    "en": "Several joints share this cavity: from the cuneonavicular joint it reaches forward between the cuneiforms to the bases of metatarsals II and III."
+    "vi": "Ổ khớp này chung cho nhiều khớp: từ khớp chêm – ghe, ổ khớp len vào giữa các xương chêm, ra tới nền xương đốt bàn chân II và III.",
+    "en": "Several joints share this cavity: from the cuneonavicular joint it extends forwards between the cuneiforms to the bases of the second and third metatarsals."
    },
    "depth": "core",
    "where": [
@@ -409,7 +409,7 @@
    "kind": "structure",
    "text": {
     "vi": "Khớp giữa xương chêm trong và xương đốt bàn chân I có ổ khớp riêng.",
-    "en": "The joint between the medial cuneiform and metatarsal I has a cavity of its own."
+    "en": "The joint between the medial cuneiform and the first metatarsal has a cavity of its own."
    },
    "depth": "core",
    "where": [
@@ -426,7 +426,7 @@
    "kind": "structure",
    "text": {
     "vi": "Khớp giữa xương hộp với xương đốt bàn chân IV và V có ổ khớp riêng.",
-    "en": "The joint of the cuboid with metatarsals IV and V has a cavity of its own."
+    "en": "The joint of the cuboid with the fourth and fifth metatarsals has a cavity of its own."
    },
    "depth": "core",
    "where": [
@@ -442,8 +442,8 @@
    "about": "bc_synovial_joints",
    "kind": "structure",
    "text": {
-    "vi": "Khớp cổ chân và các khớp giữa các xương của bàn chân là khớp hoạt dịch: sụn khớp phủ các mặt khớp, giữa chúng là ổ khớp, và bao khớp đóng kín ổ khớp này.",
-    "en": "The ankle joint and the joints between the bones of the foot are synovial joints: cartilage covers the joint surfaces, a cavity lies between them, and a capsule closes that cavity."
+    "vi": "Khớp cổ chân và các khớp giữa các xương của bàn chân là khớp hoạt dịch: sụn khớp phủ các mặt khớp, giữa các mặt khớp là ổ khớp, và bao khớp đóng kín ổ khớp này.",
+    "en": "The ankle joint and the joints between the bones of the foot are synovial joints: cartilage covers the articular surfaces, a cavity lies between them, and a capsule encloses that cavity."
    },
    "depth": "core",
    "where": [

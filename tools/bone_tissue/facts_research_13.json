@@ -99,8 +99,8 @@
     "cut_sternum"
    ],
    "text": {
-    "vi": "Khi lấy tủy ở xương ức, người ta chọc kim ngang mức khoang gian sườn II.",
-    "en": "When marrow is drawn from the sternum, the needle is put in at the level of the second intercostal space."
+    "vi": "Khi lấy tủy ở xương ức, kim được chọc ngang mức khoang gian sườn II.",
+    "en": "When marrow is aspirated from the sternum, the needle is inserted at the level of the second intercostal space."
    },
    "sources": [
     "rmm-sternal-marrow",
@@ -118,7 +118,7 @@
    ],
    "text": {
     "vi": "Ba phần của xương ức nối với nhau bằng hai khớp: khớp cán – thân ức ở trên và khớp ức – mũi kiếm ở dưới.",
-    "en": "Two joints hold the three parts of the sternum together: the manubriosternal joint above and the xiphisternal joint below."
+    "en": "The three parts of the sternum are united by two joints: the manubriosternal joint above and the xiphisternal joint below."
    },
    "sources": [
     "=tma-sternum",
@@ -135,7 +135,7 @@
    ],
    "text": {
     "vi": "Lớp sụn sợi này nối cán ức với thân ức.",
-    "en": "This fibrocartilage joins the manubrium to the body of the sternum."
+    "en": "This fibrocartilage unites the manubrium with the body of the sternum."
    },
    "sources": [
     "=kh-manubriosternal-joint",
@@ -153,7 +153,7 @@
    ],
    "text": {
     "vi": "Khớp cán – thân ức chỉ cử động rất ít.",
-    "en": "The manubriosternal joint moves only very little."
+    "en": "The manubriosternal joint allows only very slight movement."
    },
    "sources": [
     "rp-manubriosternal",
@@ -170,7 +170,7 @@
    ],
    "text": {
     "vi": "Khi lớn tuổi, khớp này có thể hóa xương.",
-    "en": "In later life this joint may turn to bone."
+    "en": "In later life this joint may ossify."
    },
    "sources": [
     "rp-manubriosternal",
@@ -188,7 +188,7 @@
    ],
    "text": {
     "vi": "Ở khớp cán – thân ức, sụn trong phủ mặt khớp của cả hai xương; nằm giữa hai lớp sụn này là sụn sợi.",
-    "en": "At the manubriosternal joint hyaline cartilage covers the joint surfaces of both bones; between its two layers lies fibrocartilage."
+    "en": "At the manubriosternal joint hyaline cartilage covers the articular surfaces of both bones; between the two layers of hyaline cartilage lies fibrocartilage."
    },
    "sources": [
     "=kh-manubriosternal-joint",
@@ -206,7 +206,7 @@
    ],
    "text": {
     "vi": "Lớp sụn này nối bờ dưới thân ức với mỏm mũi kiếm.",
-    "en": "This cartilage joins the lower end of the body of the sternum to the xiphoid process."
+    "en": "This cartilage unites the lower end of the body of the sternum with the xiphoid process."
    },
    "sources": [
     "rp-xiphisternal",
@@ -224,7 +224,7 @@
    ],
    "text": {
     "vi": "Khi lớn tuổi, khớp ức – mũi kiếm thường hóa xương.",
-    "en": "With age the xiphisternal joint usually turns to bone."
+    "en": "With age the xiphisternal joint usually ossifies."
    },
    "sources": [
     "rp-xiphisternal",
@@ -242,7 +242,7 @@
    ],
    "text": {
     "vi": "Sụn sườn I nối liền với cán ức, không có ổ khớp ở giữa.",
-    "en": "The first costal cartilage is joined directly to the manubrium, with no joint cavity between them."
+    "en": "The first costal cartilage is united directly with the manubrium, with no joint cavity between them."
    },
    "sources": [
     "=kh-sternocostal-joints",
@@ -259,8 +259,8 @@
     "cut_sternum"
    ],
    "text": {
-    "vi": "Sụn sườn II khớp với cả cán ức và thân ức, ngang góc ức.",
-    "en": "The second costal cartilage meets both the manubrium and the body of the sternum, at the sternal angle."
+    "vi": "Sụn sườn II tiếp khớp với cả cán ức và thân ức, ngang góc ức.",
+    "en": "The second costal cartilage articulates with both the manubrium and the body of the sternum, at the sternal angle."
    },
    "sources": [
     "=kh-sternum",
@@ -277,8 +277,8 @@
     "cut_sternum"
    ],
    "text": {
-    "vi": "Sụn sườn III khớp với bờ bên của thân ức.",
-    "en": "The third costal cartilage meets the side border of the body of the sternum."
+    "vi": "Sụn sườn III tiếp khớp với bờ bên của thân ức.",
+    "en": "The third costal cartilage articulates with the lateral border of the body of the sternum."
    },
    "sources": [
     "=kh-sternum",
@@ -294,8 +294,8 @@
     "cut_sternum"
    ],
    "text": {
-    "vi": "Sụn sườn IV khớp với bờ bên của thân ức.",
-    "en": "The fourth costal cartilage meets the side border of the body of the sternum."
+    "vi": "Sụn sườn IV tiếp khớp với bờ bên của thân ức.",
+    "en": "The fourth costal cartilage articulates with the lateral border of the body of the sternum."
    },
    "sources": [
     "=kh-sternum",
@@ -311,8 +311,8 @@
     "cut_sternum"
    ],
    "text": {
-    "vi": "Sụn sườn V khớp với bờ bên của thân ức.",
-    "en": "The fifth costal cartilage meets the side border of the body of the sternum."
+    "vi": "Sụn sườn V tiếp khớp với bờ bên của thân ức.",
+    "en": "The fifth costal cartilage articulates with the lateral border of the body of the sternum."
    },
    "sources": [
     "=kh-sternum",
@@ -328,8 +328,8 @@
     "cut_sternum"
    ],
    "text": {
-    "vi": "Sụn sườn VI khớp với bờ bên của thân ức.",
-    "en": "The sixth costal cartilage meets the side border of the body of the sternum."
+    "vi": "Sụn sườn VI tiếp khớp với bờ bên của thân ức.",
+    "en": "The sixth costal cartilage articulates with the lateral border of the body of the sternum."
    },
    "sources": [
     "=kh-sternum",
@@ -345,8 +345,8 @@
     "cut_sternum"
    ],
    "text": {
-    "vi": "Sụn sườn VII khớp với xương ức ở chỗ thân ức nối với mỏm mũi kiếm.",
-    "en": "The seventh costal cartilage meets the sternum where the body joins the xiphoid process."
+    "vi": "Sụn sườn VII tiếp khớp với xương ức ở chỗ thân ức nối với mỏm mũi kiếm.",
+    "en": "The seventh costal cartilage articulates with the sternum at the junction of the body and the xiphoid process."
    },
    "sources": [
     "=kh-sternum",
@@ -382,7 +382,7 @@
    ],
    "text": {
     "vi": "Ở khớp của sụn sườn II, một dây chằng chia ổ khớp làm hai.",
-    "en": "At the second costal cartilage a ligament divides the cavity in two."
+    "en": "At the joint of the second costal cartilage a ligament divides the cavity into two."
    },
    "sources": [
     "=kh-sternocostal-joints",
@@ -432,8 +432,8 @@
     "cut_sternum"
    ],
    "text": {
-    "vi": "Khớp ức – đòn là khớp giữa đầu trong của xương đòn với cán ức và sụn sườn I.",
-    "en": "The sternoclavicular joint lies between the inner end of the clavicle, the manubrium and the first costal cartilage."
+    "vi": "Khớp ức – đòn là khớp giữa đầu ức của xương đòn với cán ức và sụn sườn I.",
+    "en": "The sternoclavicular joint is the joint between the sternal end of the clavicle, the manubrium and the first costal cartilage."
    },
    "sources": [
     "rp-sternoclavicular",

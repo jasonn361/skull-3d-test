@@ -147,7 +147,7 @@
    "depth": "core",
    "text": {
     "vi": "Hệ thống cơ bản trong là những lá xương ở lớp trong cùng của xương đặc, chạy vòng quanh ổ tủy.",
-    "en": "The inner circumferential lamellae are the innermost layers of compact bone, running all the way round the marrow cavity."
+    "en": "The inner circumferential lamellae are the innermost lamellae of compact bone and encircle the marrow cavity."
    },
    "sources": [
     "mcgill-inner",
@@ -172,7 +172,7 @@
    "depth": "core",
    "text": {
     "vi": "Hệ thống cơ bản trong nằm ngay dưới nội cốt mạc.",
-    "en": "The inner circumferential lamellae lie just under the endosteum."
+    "en": "The inner circumferential lamellae lie immediately beneath the endosteum."
    },
    "sources": [
     "unsw-bone",
@@ -194,7 +194,7 @@
    "depth": "extra",
    "text": {
     "vi": "Các lá xương này do tạo cốt bào ở phía tủy xương tạo ra và đắp vào mặt trong của thân xương.",
-    "en": "These lamellae are laid down on the inner surface of the shaft by bone-forming cells on the marrow side."
+    "en": "These lamellae are deposited on the internal surface of the shaft by osteoblasts on the side of the marrow."
    },
    "sources": [
     "hue-mohoc",
@@ -265,8 +265,8 @@
    "kind": "origin",
    "depth": "core",
    "text": {
-    "vi": "Đường xi măng cho biết nơi quá trình tiêu xương dừng lại và xương mới bắt đầu được đắp vào.",
-    "en": "The cement line shows where bone resorption stopped and new bone began to be laid down."
+    "vi": "Đường xi măng đánh dấu nơi quá trình tiêu xương dừng lại và xương mới bắt đầu được đắp vào.",
+    "en": "The cement line marks the site at which bone resorption ceased and the deposition of new bone began."
    },
    "sources": [
     "siu-skeleton",
@@ -293,7 +293,7 @@
    "depth": "core",
    "text": {
     "vi": "Ống Havers ở giữa mỗi hệ thống Havers chứa mạch máu.",
-    "en": "The central canal in the middle of each osteon carries blood vessels."
+    "en": "The central canal of each osteon contains blood vessels."
    },
    "sources": [
     "siu-skeleton",
@@ -321,7 +321,7 @@
    "depth": "core",
    "text": {
     "vi": "Mạch máu trong ống Volkmann đưa máu từ bề mặt xương vào nối với mạch máu trong ống Havers.",
-    "en": "Vessels in the perforating canals bring blood in from the bone surface to join the vessels of the central canals."
+    "en": "The vessels in the perforating canals convey blood from the surface of the bone to the vessels of the central canals."
    },
    "sources": [
     "luc-bone",
@@ -399,7 +399,7 @@
    "depth": "core",
    "text": {
     "vi": "Trong vi quản xương có các nhánh bào tương mảnh của tế bào xương.",
-    "en": "Canaliculi contain the thin cell processes of osteocytes."
+    "en": "Canaliculi contain the slender cytoplasmic processes of osteocytes."
    },
    "sources": [
     "unsw-bone",
@@ -451,8 +451,8 @@
    "kind": "identity",
    "depth": "core",
    "text": {
-    "vi": "Lớp ngoài của màng xương là lớp sợi, cấu tạo chủ yếu bởi các bó sợi collagen và tế bào sợi.",
-    "en": "The outer layer of the periosteum is fibrous, made mainly of collagen fibres and fibroblasts."
+    "vi": "Lớp ngoài của màng xương là lớp sợi, được cấu tạo chủ yếu bởi các bó sợi collagen và tế bào sợi.",
+    "en": "The outer layer of the periosteum is fibrous and consists mainly of collagen fibres and fibroblasts."
    },
    "sources": [
     "umich-bone",
@@ -529,8 +529,8 @@
    "kind": "function",
    "depth": "core",
    "text": {
-    "vi": "Lớp trong của màng xương giúp xương to ra theo chiều ngang và liền lại sau khi gãy.",
-    "en": "The inner layer of the periosteum makes bone grow in width and helps it heal after a fracture."
+    "vi": "Lớp trong của màng xương giúp xương phát triển theo chiều ngang và liền lại sau khi gãy.",
+    "en": "The inner layer of the periosteum enables bone to grow in width and contributes to its healing after a fracture."
    },
    "sources": [
     "usp-bone",
@@ -601,8 +601,8 @@
    "kind": "function",
    "depth": "core",
    "text": {
-    "vi": "Chúng dẫn máu của xương sọ về các xoang tĩnh mạch màng cứng và thông nối với các tĩnh mạch liên lạc.",
-    "en": "They drain blood from the skull bones into the dural venous sinuses and connect with the emissary veins."
+    "vi": "Các tĩnh mạch lõi xốp dẫn máu của xương sọ về các xoang tĩnh mạch màng cứng và thông nối với các tĩnh mạch liên lạc.",
+    "en": "The diploic veins drain blood from the bones of the skull into the dural venous sinuses and communicate with the emissary veins."
    },
    "sources": [
     "kh-diploic",
@@ -624,7 +624,7 @@
    "depth": "core",
    "text": {
     "vi": "Màng não cứng là một màng xơ dày, dai, nằm ngay dưới các xương sọ.",
-    "en": "The dura mater is a thick, tough fibrous membrane lying directly beneath the skull bones."
+    "en": "The dura mater is a thick, tough fibrous membrane lying immediately beneath the bones of the skull."
    },
    "sources": [
     "tma-meninges",
@@ -649,7 +649,7 @@
    "depth": "core",
    "text": {
     "vi": "Ở sọ, lớp ngoài của màng não cứng dính vào mặt trong xương sọ và đóng vai trò màng xương (cốt mạc nội sọ) của các xương này.",
-    "en": "In the skull, the outer layer of the dura adheres to the inner surface of the skull bones and serves as their periosteum."
+    "en": "In the skull, the outer layer of the dura mater adheres to the internal surface of the bones and serves as their periosteum."
    },
    "sources": [
     "tma-meninges",
@@ -677,7 +677,7 @@
    "depth": "core",
    "text": {
     "vi": "Các xoang tĩnh mạch màng cứng nằm giữa hai lớp của màng não cứng.",
-    "en": "The dural venous sinuses lie between the two layers of the dura."
+    "en": "The dural venous sinuses lie between the two layers of the dura mater."
    },
    "sources": [
     "tma-venous",

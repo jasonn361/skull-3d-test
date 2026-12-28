@@ -72,7 +72,7 @@
    "kind": "structure",
    "text": {
     "vi": "Các xoang cạnh mũi là những khoang chứa không khí nằm trong các xương quanh ổ mũi và thông với ổ mũi.",
-    "en": "The paranasal sinuses are air-filled spaces in the bones around the nasal cavity, and they open into it."
+    "en": "The paranasal sinuses are air-filled cavities in the bones around the nasal cavity, into which they open."
    },
    "depth": "core",
    "where": [
@@ -89,7 +89,7 @@
    "about": "bc_paranasal_sinuses",
    "kind": "structure",
    "text": {
-    "vi": "Mặt trong các xoang được lót bởi niêm mạc, liên tục với niêm mạc mũi.",
+    "vi": "Mặt trong các xoang có niêm mạc lót, liên tiếp với niêm mạc mũi.",
     "en": "The sinuses are lined with mucous membrane that is continuous with that of the nose."
    },
    "depth": "core",
@@ -125,7 +125,7 @@
    "kind": "structure",
    "text": {
     "vi": "Thành trước của xoang trán dày; thành sau, về phía trong hộp sọ, mỏng.",
-    "en": "The bone in front of the frontal sinus is thick; the bone behind it, toward the cranial cavity, is thin."
+    "en": "The anterior wall of the frontal sinus is thick; the posterior wall, towards the cranial cavity, is thin."
    },
    "depth": "core",
    "where": [
@@ -141,8 +141,8 @@
    "about": "frontal_bone.frontal_sinus",
    "kind": "structure",
    "text": {
-    "vi": "Hai xoang trán thường không bằng nhau; vách xương ngăn giữa chúng thường lệch về một bên.",
-    "en": "The two frontal sinuses are often of different sizes, and the bony septum between them usually lies to one side."
+    "vi": "Hai xoang trán thường không bằng nhau; vách xương ngăn giữa hai xoang thường lệch về một bên.",
+    "en": "The two frontal sinuses are often unequal in size, and the bony septum between them usually deviates to one side."
    },
    "depth": "extra",
    "where": [
@@ -177,7 +177,7 @@
    "kind": "structure",
    "text": {
     "vi": "Xương trán đóng kín các xoang sàng ở phía trên.",
-    "en": "The frontal bone closes the ethmoidal cells from above."
+    "en": "The frontal bone closes the ethmoidal cells superiorly."
    },
    "depth": "core",
    "where": [
@@ -212,7 +212,7 @@
    "kind": "structure",
    "text": {
     "vi": "Sọ mặt nâng đỡ các phần mềm của mặt và chứa hai ổ mắt cùng ổ mũi.",
-    "en": "The facial skeleton supports the soft tissues of the face and houses the orbits and the nasal cavity."
+    "en": "The facial skeleton supports the soft tissues of the face and contains the orbits and the nasal cavity."
    },
    "depth": "core",
    "where": [

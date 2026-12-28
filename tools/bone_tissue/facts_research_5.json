@@ -10,8 +10,8 @@
     "cut_spine_*"
    ],
    "text": {
-    "vi": "Thân đốt sống chủ yếu là xương xốp, bên ngoài được bọc bởi một lớp xương đặc mỏng.",
-    "en": "The body of a vertebra is mainly spongy bone, covered by a thin layer of compact bone."
+    "vi": "Thân đốt sống chủ yếu gồm xương xốp, bên ngoài có một lớp xương đặc mỏng bao bọc.",
+    "en": "The body of a vertebra consists mainly of spongy bone, covered by a thin layer of compact bone."
    },
    "sources": [
     "gray-vertebra",
@@ -64,7 +64,7 @@
    ],
    "text": {
     "vi": "Trong thân đốt sống, các bè xương xếp thành những cột đứng, nối với nhau bằng các bè xương ngang.",
-    "en": "In a vertebral body the trabeculae form upright columns joined to one another by cross struts."
+    "en": "In a vertebral body the trabeculae form vertical columns connected to one another by horizontal trabeculae."
    },
    "sources": [
     "bogduk-lumbar",
@@ -82,7 +82,7 @@
    ],
    "text": {
     "vi": "Các tĩnh mạch nền đốt sống là những tĩnh mạch lớn, ngoằn ngoèo, chạy trong phần xương xốp của thân đốt sống.",
-    "en": "The basivertebral veins are large, winding veins that run in the spongy bone of the vertebral body."
+    "en": "The basivertebral veins are large, tortuous veins that run in the spongy bone of the vertebral body."
    },
    "sources": [
     "w-basivertebral",
@@ -99,7 +99,7 @@
    ],
    "text": {
     "vi": "Phần lớn các tĩnh mạch này ra khỏi xương ở mặt sau thân đốt sống, thường qua một lỗ lớn.",
-    "en": "Most of them leave the bone at the back of the vertebral body, usually through one large opening."
+    "en": "Most of these veins leave the bone on the posterior surface of the vertebral body, usually through one large opening."
    },
    "sources": [
     "gray-vertebra",
@@ -155,8 +155,8 @@
     "cut_spine_*"
    ],
    "text": {
-    "vi": "Vòng sợi là phần sợi sụn chắc ở phía ngoài đĩa gian đốt sống, bao quanh nhân tủy.",
-    "en": "The anulus fibrosus is the tough outer ring of fibrocartilage of an intervertebral disc, around the nucleus pulposus."
+    "vi": "Vòng sợi là phần sụn sợi chắc ở phía ngoài của đĩa gian đốt sống, bao quanh nhân tủy.",
+    "en": "The anulus fibrosus is the tough outer ring of fibrocartilage of an intervertebral disc, surrounding the nucleus pulposus."
    },
    "sources": [
     "kh-discs",
@@ -173,8 +173,8 @@
     "cut_spine_*"
    ],
    "text": {
-    "vi": "Vòng sợi gồm nhiều lá sợi xếp đồng tâm. Trong mỗi lá, các sợi collagen chạy chếch và song song với nhau; ở hai lá kề nhau, chúng chếch ngược chiều nên bắt chéo nhau.",
-    "en": "It is made of many concentric layers (lamellae). Within a layer the collagen fibres run parallel and slanting; in neighbouring layers they slant opposite ways, so they cross."
+    "vi": "Vòng sợi gồm nhiều lá sợi xếp đồng tâm. Trong mỗi lá, các sợi collagen chạy chếch và song song với nhau; ở hai lá kề nhau, các sợi chếch ngược chiều nên bắt chéo nhau.",
+    "en": "It consists of many concentric layers (lamellae). Within each lamella the collagen fibres run obliquely, parallel to one another; in adjacent lamellae they slope in opposite directions and therefore cross one another."
    },
    "sources": [
     "kh-discs",
@@ -210,7 +210,7 @@
    ],
    "text": {
     "vi": "Nhân tủy chứa nhiều nước, nhờ vậy chịu được lực nén khi cột sống mang trọng lượng cơ thể.",
-    "en": "It holds a lot of water, which lets it resist compression when the spine carries the weight of the body."
+    "en": "It has a high water content, which enables it to resist compression when the vertebral column bears the weight of the body."
    },
    "sources": [
     "=openstax-ap2e-vertebral-column",
@@ -228,7 +228,7 @@
    ],
    "text": {
     "vi": "Càng lớn tuổi, lượng nước trong nhân tủy càng giảm, làm đĩa gian đốt sống mỏng đi.",
-    "en": "With increasing age the nucleus loses water, which makes the disc thinner."
+    "en": "With advancing age the nucleus pulposus loses water, and the disc becomes thinner."
    },
    "sources": [
     "=openstax-ap2e-vertebral-column",
@@ -245,7 +245,7 @@
    ],
    "text": {
     "vi": "Khi vòng sợi bị rách, nhân tủy có thể bị đẩy ra ngoài, thường về phía sau bên: đó là thoát vị đĩa đệm. Ở vùng thắt lưng, hay gặp nhất là đĩa L4–L5 và L5–S1.",
-    "en": "If the anulus tears, the nucleus can be pushed out, usually backwards and to one side: a herniated disc. In the lumbar region the L4–L5 and L5–S1 discs are affected most often."
+    "en": "If the anulus fibrosus tears, the nucleus pulposus may be forced out, usually posterolaterally: this is a herniated disc. In the lumbar region the L4–L5 and L5–S1 discs are affected most often."
    },
    "sources": [
     "w-herniation",
@@ -263,7 +263,7 @@
    ],
    "text": {
     "vi": "Mâm sụn là lớp sụn mỏng, thường dày chưa tới 1 mm, nằm giữa đĩa gian đốt sống và thân đốt sống ở cả phía trên và phía dưới đĩa.",
-    "en": "The cartilage end plate is a thin layer of cartilage, usually less than 1 mm thick, between the disc and the vertebral body both above and below it."
+    "en": "The cartilage end plate is a thin layer of cartilage, usually less than 1 mm thick, between the disc and the vertebral body, both above and below the disc."
    },
    "sources": [
     "kh-discs",
@@ -281,7 +281,7 @@
    ],
    "text": {
     "vi": "Đĩa gian đốt sống ở người trưởng thành hầu như không có mạch máu; chất dinh dưỡng khuếch tán vào đĩa chủ yếu qua mâm sụn.",
-    "en": "An adult disc has almost no blood vessels; its nutrients diffuse into it mainly through the cartilage end plates."
+    "en": "The adult intervertebral disc is almost avascular; nutrients reach it mainly by diffusion through the cartilage end plates."
    },
    "sources": [
     "wheeless-discs",
@@ -300,7 +300,7 @@
    ],
    "text": {
     "vi": "Ở cột sống, sụn khớp phủ mặt khớp của các mỏm khớp, nơi hai đốt sống kề nhau khớp với nhau ở phía sau.",
-    "en": "In the spine it covers the joint surfaces of the articular processes, where neighbouring vertebrae meet at the back."
+    "en": "In the vertebral column it covers the articular surfaces of the articular processes, where adjacent vertebrae articulate posteriorly."
    },
    "sources": [
     "kh-facet-joints",
@@ -317,8 +317,8 @@
     "cut_spine_t*"
    ],
    "text": {
-    "vi": "Ở các đốt sống ngực, sụn khớp còn phủ các hố sườn ở hai bên thân đốt sống, nơi khớp với các đầu sườn.",
-    "en": "In the thoracic vertebrae it also covers the costal facets on the sides of the bodies, where the heads of the ribs join."
+    "vi": "Ở các đốt sống ngực, sụn khớp còn phủ các hố sườn ở hai bên thân đốt sống, nơi tiếp khớp với các đầu sườn.",
+    "en": "In the thoracic vertebrae it also covers the costal facets on the sides of the bodies, which articulate with the heads of the ribs."
    },
    "sources": [
     "gray-thoracic",
@@ -334,7 +334,7 @@
     "cut_spine_*"
    ],
    "text": {
-    "vi": "Dây chằng có màu vàng vì chứa rất nhiều sợi đàn hồi.",
+    "vi": "Dây chằng này có màu vàng vì chứa rất nhiều sợi đàn hồi.",
     "en": "It is yellow because it is rich in elastic fibres."
    },
    "sources": [
@@ -352,7 +352,7 @@
    ],
    "text": {
     "vi": "Xương cùng gồm năm đốt sống dính lại thành một xương, thường vào khoảng 25 đến 30 tuổi.",
-    "en": "The sacrum consists of five vertebrae that have grown together into one bone, usually by the age of 25 to 30."
+    "en": "The sacrum consists of five vertebrae fused into a single bone, usually by the age of 25 to 30."
    },
    "sources": [
     "gray-sacrum",
@@ -370,7 +370,7 @@
    ],
    "text": {
     "vi": "Giữa các thân đốt sống đã dính nhau của xương cùng, ở người trưởng thành thường vẫn còn vết tích của đĩa gian đốt sống, ví dụ giữa S1 và S2.",
-    "en": "Between the fused bodies of the sacrum something of the intervertebral discs is often left in adults, for example between S1 and S2."
+    "en": "Between the fused bodies of the sacral vertebrae, remnants of the intervertebral discs often persist in the adult, for example between S1 and S2."
    },
    "sources": [
     "jcca-sacral-discs",
@@ -389,7 +389,7 @@
    ],
    "text": {
     "vi": "Phần còn lại thường chỉ nằm ở giữa; xung quanh, các thân đốt sống dính liền nhau bằng xương.",
-    "en": "What is left usually lies only in the middle; round it the bodies are joined by bone."
+    "en": "The remnant usually lies only in the centre; around it the bodies are united by bone."
    },
    "sources": [
     "gray-sacrum",
@@ -407,7 +407,7 @@
    ],
    "text": {
     "vi": "Ống cùng là đoạn cuối của ống sống, chạy trong xương cùng.",
-    "en": "The sacral canal is the last part of the vertebral canal, running down inside the sacrum."
+    "en": "The sacral canal is the terminal part of the vertebral canal, running downwards within the sacrum."
    },
    "sources": [
     "=kh-sacrum",
@@ -426,7 +426,7 @@
    ],
    "text": {
     "vi": "Ống cùng không chứa tủy sống mà chứa đuôi ngựa và dây tận cùng.",
-    "en": "It holds no spinal cord; it carries the cauda equina and the filum terminale."
+    "en": "It does not contain the spinal cord; it contains the cauda equina and the filum terminale."
    },
    "sources": [
     "=kh-sacrum",
@@ -443,7 +443,7 @@
    ],
    "text": {
     "vi": "Xương cùng gồm năm đốt sống dính lại thành một xương, thường vào khoảng 25 đến 30 tuổi.",
-    "en": "The sacrum consists of five vertebrae that have grown together into one bone, usually by the age of 25 to 30."
+    "en": "The sacrum consists of five vertebrae fused into a single bone, usually by the age of 25 to 30."
    },
    "sources": [
     "gray-sacrum",
@@ -459,8 +459,8 @@
     "cut_sacrum"
    ],
    "text": {
-    "vi": "Xương cụt nằm dưới xương cùng, thường do bốn đốt sống cụt dính lại.",
-    "en": "The coccyx lies below the sacrum and is usually made of four fused coccygeal vertebrae."
+    "vi": "Xương cụt nằm dưới xương cùng, thường do bốn đốt sống cụt dính lại tạo thành.",
+    "en": "The coccyx lies below the sacrum and usually consists of four fused coccygeal vertebrae."
    },
    "sources": [
     "=tma-coccyx",
@@ -478,7 +478,7 @@
    ],
    "text": {
     "vi": "Ở hai bên, ống cùng thông với các lỗ cùng chậu hông và lỗ cùng lưng; các dây thần kinh cùng ra khỏi ống qua những lỗ này.",
-    "en": "On each side it opens into the anterior and the posterior sacral foramina, through which the sacral nerves leave the canal."
+    "en": "On each side it communicates with the anterior and the posterior sacral foramina, through which the sacral nerves leave the canal."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -496,8 +496,8 @@
     "cut_sacrum"
    ],
    "text": {
-    "vi": "Lỗ cùng chậu hông là bốn đôi lỗ ở mặt trước của xương cùng.",
-    "en": "The anterior sacral foramina are four pairs of openings on the front of the sacrum."
+    "vi": "Lỗ cùng chậu hông là bốn đôi lỗ ở mặt chậu hông của xương cùng.",
+    "en": "The anterior sacral foramina are four pairs of openings on the pelvic surface of the sacrum."
    },
    "sources": [
     "=kh-sacrum",
@@ -515,7 +515,7 @@
    ],
    "text": {
     "vi": "Nhánh trước của bốn dây thần kinh cùng đầu tiên đi qua các lỗ này.",
-    "en": "The front branches of the first four sacral nerves pass through them."
+    "en": "The anterior rami of the first four sacral nerves pass through them."
    },
    "sources": [
     "=kh-sacrum",
@@ -532,8 +532,8 @@
     "cut_sacrum"
    ],
    "text": {
-    "vi": "Lỗ cùng lưng là bốn đôi lỗ ở mặt sau của xương cùng.",
-    "en": "The posterior sacral foramina are four pairs of openings on the back of the sacrum."
+    "vi": "Lỗ cùng lưng là bốn đôi lỗ ở mặt lưng của xương cùng.",
+    "en": "The posterior sacral foramina are four pairs of openings on the dorsal surface of the sacrum."
    },
    "sources": [
     "=wp-sacrum",
@@ -551,7 +551,7 @@
    ],
    "text": {
     "vi": "Nhánh sau của bốn dây thần kinh cùng đầu tiên đi qua các lỗ này.",
-    "en": "The back branches of the first four sacral nerves pass through them."
+    "en": "The posterior rami of the first four sacral nerves pass through them."
    },
    "sources": [
     "=wp-sacrum",
@@ -567,8 +567,8 @@
     "cut_sacrum"
    ],
    "text": {
-    "vi": "Lỗ cùng là chỗ hở ở đầu dưới của ống cùng, vì mảnh cung của S5 không gặp nhau ở phía sau.",
-    "en": "The sacral hiatus is the opening at the lower end of the sacral canal, where the laminae of S5 do not meet at the back."
+    "vi": "Lỗ cùng là chỗ hở ở đầu dưới của ống cùng, vì mảnh cung của S5 không liền nhau ở phía sau.",
+    "en": "The sacral hiatus is the opening at the lower end of the sacral canal, where the laminae of S5 fail to meet posteriorly."
    },
    "sources": [
     "=kh-sacrum",
@@ -584,7 +584,7 @@
     "cut_sacrum"
    ],
    "text": {
-    "vi": "Dây thần kinh cùng thứ năm (S5) ra khỏi ống cùng qua khe này.",
+    "vi": "Dây thần kinh cùng thứ năm (S5) ra khỏi ống cùng qua lỗ này.",
     "en": "The fifth sacral nerve (S5) leaves the canal through it."
    },
    "sources": [
@@ -619,7 +619,7 @@
    ],
    "text": {
     "vi": "Khớp cùng – cụt nối đỉnh xương cùng với nền xương cụt bằng một đĩa sụn sợi.",
-    "en": "The sacrococcygeal joint links the lower tip of the sacrum with the top of the coccyx by a disc of fibrocartilage."
+    "en": "The sacrococcygeal joint unites the apex of the sacrum with the base of the coccyx by a disc of fibrocartilage."
    },
    "sources": [
     "=kh-sacrum",
@@ -637,8 +637,8 @@
     "cut_sacrum"
    ],
    "text": {
-    "vi": "Ở hai bên xương cùng, sụn khớp còn phủ diện tai, nơi xương cùng khớp với xương chậu.",
-    "en": "On each side of the sacrum it also covers the auricular surface, where the sacrum joins the hip bone."
+    "vi": "Ở hai bên xương cùng, sụn khớp còn phủ diện tai, nơi xương cùng tiếp khớp với xương chậu.",
+    "en": "On each side of the sacrum it also covers the auricular surface, where the sacrum articulates with the hip bone."
    },
    "sources": [
     "=kh-sacroiliac-joint",
@@ -654,8 +654,8 @@
     "cut_spine_c1_c2"
    ],
    "text": {
-    "vi": "Đốt đội không có thân và không có mỏm gai; nó là một vòng xương gồm cung trước, cung sau và hai khối bên.",
-    "en": "The atlas has neither a body nor a spinous process; it is a ring made of an anterior arch, a posterior arch and two lateral masses."
+    "vi": "Đốt đội không có thân và không có mỏm gai; đốt này là một vòng xương gồm cung trước, cung sau và hai khối bên.",
+    "en": "The atlas has neither a body nor a spinous process; it is a ring consisting of an anterior arch, a posterior arch and two lateral masses."
    },
    "sources": [
     "=tma-cervical-spine",
@@ -673,7 +673,7 @@
    ],
    "text": {
     "vi": "Đốt đội và đầu quay quanh răng đốt trục.",
-    "en": "The atlas and the head turn around the dens of the axis."
+    "en": "The atlas and the head rotate around the dens of the axis."
    },
    "sources": [
     "=wp-cervical-vertebrae",
@@ -724,7 +724,7 @@
    ],
    "text": {
     "vi": "Trong đốt trục, xương xốp thưa nhất ở chỗ răng đốt trục nối với thân.",
-    "en": "In the axis the spongy bone is loosest where the dens joins the body."
+    "en": "In the axis the spongy bone is least dense at the junction of the dens with the body."
    },
    "sources": [
     "heggeness-1993",
@@ -740,8 +740,8 @@
     "cut_spine_c1_c2"
    ],
    "text": {
-    "vi": "Khi gãy, răng đốt trục hay gãy nhất ở nền, chỗ nối với thân (gãy loại II).",
-    "en": "When the dens breaks, it is most often at its base, where it joins the body (type II fracture)."
+    "vi": "Răng đốt trục hay gãy nhất ở nền, chỗ nối với thân đốt trục (gãy loại II).",
+    "en": "The dens fractures most often at its base, at its junction with the body (type II fracture)."
    },
    "sources": [
     "obrien-2015",
@@ -758,7 +758,7 @@
    ],
    "text": {
     "vi": "Dây chằng ngang chia lỗ đốt sống của đốt đội: phần trước chứa răng đốt trục, phần sau chứa tủy sống.",
-    "en": "The transverse ligament divides the opening of the atlas: the front part holds the dens, the back part the spinal cord."
+    "en": "The transverse ligament of the atlas divides the vertebral foramen of the atlas: the anterior part contains the dens, the posterior part the spinal cord."
    },
    "sources": [
     "=wp-atlas",
@@ -774,8 +774,8 @@
     "cut_spine_c1_c2"
    ],
    "text": {
-    "vi": "Ở đây, sụn khớp phủ các mặt khớp giữa xương chẩm và đốt đội, và giữa đốt đội và đốt trục, kể cả khớp của răng đốt trục.",
-    "en": "Here it covers the joint surfaces between the occipital bone and the atlas, and between the atlas and the axis, those of the dens included."
+    "vi": "Ở đây, sụn khớp phủ các mặt khớp giữa xương chẩm và đốt đội, và giữa đốt đội và đốt trục, kể cả các mặt khớp của răng đốt trục.",
+    "en": "Here it covers the articular surfaces between the occipital bone and the atlas, and between the atlas and the axis, including those of the dens."
    },
    "sources": [
     "kh-atlanto-occipital",
@@ -794,7 +794,7 @@
    ],
    "text": {
     "vi": "Đây là khớp trục: đầu xoay sang hai bên quanh răng đốt trục.",
-    "en": "This is a pivot joint: the head turns from side to side around the dens."
+    "en": "This is a pivot joint: the head rotates from side to side around the dens."
    },
    "sources": [
     "=kh-atlas",
@@ -811,8 +811,8 @@
     "cut_spine_c1_c2"
    ],
    "text": {
-    "vi": "Răng đốt trục tạo khớp ở hai chỗ: phía trước với cung trước đốt đội, phía sau với dây chằng ngang.",
-    "en": "The dens forms a joint at two places: in front with the anterior arch of the atlas, behind with the transverse ligament."
+    "vi": "Răng đốt trục tiếp khớp ở hai chỗ: phía trước với cung trước đốt đội, phía sau với dây chằng ngang đốt đội.",
+    "en": "The dens articulates at two places: anteriorly with the anterior arch of the atlas and posteriorly with the transverse ligament of the atlas."
    },
    "sources": [
     "kh-atlantoaxial",
@@ -829,8 +829,8 @@
     "cut_spine_c1_c2"
    ],
    "text": {
-    "vi": "Hai lồi cầu của xương chẩm khớp với hai mặt khớp trên của đốt đội; khớp này cho phép gật đầu.",
-    "en": "The two condyles of the occipital bone rest on the upper joint surfaces of the atlas; this joint allows nodding."
+    "vi": "Hai lồi cầu của xương chẩm tiếp khớp với hai hố khớp trên đốt đội; khớp này cho phép động tác gật đầu.",
+    "en": "The two condyles of the occipital bone articulate with the superior articular surfaces of the atlas; this joint allows nodding of the head."
    },
    "sources": [
     "=tma-cervical-spine",

@@ -104,7 +104,7 @@
    ],
    "text": {
     "vi": "Ở các xương cổ tay, xương đặc chỉ là một lớp mỏng bọc quanh xương xốp.",
-    "en": "In the carpal bones the compact bone is only a thin layer around the spongy bone."
+    "en": "In the carpal bones the compact bone is only a thin layer surrounding the spongy bone."
    },
    "sources": [
     "gray-carpus",
@@ -121,7 +121,7 @@
    ],
    "text": {
     "vi": "Xương xốp của xương thuyền đặc nhất ở đầu gần, phía xương quay, và thưa nhất ở phần eo giữa xương.",
-    "en": "The spongy bone of the scaphoid is densest at its proximal end, toward the radius, and sparsest at its waist, the narrow middle part."
+    "en": "The spongy bone of the scaphoid is densest at its proximal end, towards the radius, and least dense at its waist, the narrow middle part."
    },
    "sources": [
     "msk-key-scaphoid-microarchitecture",
@@ -138,7 +138,7 @@
    ],
    "text": {
     "vi": "Sụn khớp ở cổ tay mỏng, trung bình chưa tới 1 mm.",
-    "en": "The joint cartilage in the wrist is thin, less than 1 mm on average."
+    "en": "The articular cartilage of the wrist is thin, less than 1 mm on average."
    },
    "sources": [
     "miyamura-2020-distal-radius",
@@ -154,7 +154,7 @@
     "cut_wrist"
    ],
    "text": {
-    "vi": "Các dây chằng gian cốt giữa xương thuyền, xương nguyệt và xương tháp ngăn ổ khớp này với ổ khớp giữa cổ tay.",
+    "vi": "Các dây chằng gian cốt giữa xương thuyền, xương nguyệt và xương tháp ngăn cách ổ khớp này với ổ khớp giữa cổ tay.",
     "en": "The interosseous ligaments between the scaphoid, the lunate and the triquetrum separate this cavity from that of the midcarpal joint."
    },
    "sources": [
@@ -172,8 +172,8 @@
     "cut_wrist"
    ],
    "text": {
-    "vi": "Dây chằng tam giác ngăn ổ khớp này với ổ khớp quay – cổ tay.",
-    "en": "The articular disc separates this cavity from that of the wrist joint."
+    "vi": "Dây chằng tam giác ngăn cách ổ khớp này với ổ khớp quay – cổ tay.",
+    "en": "The articular disc of the distal radio-ulnar joint separates this cavity from that of the radiocarpal joint."
    },
    "sources": [
     "=tma-radioulnar-joints",
@@ -190,7 +190,7 @@
    ],
    "text": {
     "vi": "Ổ khớp này rộng, hình dạng không đều, và len vào giữa các xương cạnh nhau của mỗi hàng.",
-    "en": "This cavity is large and irregular in shape, and it reaches in between the neighbouring bones of each row."
+    "en": "This cavity is large and irregular in shape and extends between the adjacent bones of each row."
    },
    "sources": [
     "gray-intercarpal",
@@ -207,7 +207,7 @@
    ],
    "text": {
     "vi": "Ổ khớp này còn len vào giữa nền các xương bàn tay II đến V.",
-    "en": "This cavity also reaches in between the bases of the second to fifth metacarpals."
+    "en": "This cavity also extends between the bases of the second to fifth metacarpals."
    },
    "sources": [
     "=kh-cmc-joints",
@@ -261,8 +261,8 @@
     "cut_midfoot"
    ],
    "text": {
-    "vi": "Bao khớp là lớp mô sợi bao quanh khớp và đóng kín ổ khớp; mặt trong của nó được lót bởi màng hoạt dịch.",
-    "en": "A joint capsule is the layer of fibrous tissue that surrounds a joint and closes its cavity; synovial membrane lines its inner side."
+    "vi": "Bao khớp là lớp mô sợi bao quanh khớp và đóng kín ổ khớp; mặt trong của bao khớp có màng hoạt dịch lót.",
+    "en": "A joint capsule is the layer of fibrous tissue that surrounds a joint and encloses its cavity; its internal surface is lined by synovial membrane."
    },
    "sources": [
     "=bt-tma-synovial-joint",
@@ -278,8 +278,8 @@
     "cut_wrist"
    ],
    "text": {
-    "vi": "Các khớp ở cổ tay là khớp hoạt dịch: sụn khớp phủ các mặt khớp, giữa chúng là ổ khớp, và bao khớp đóng kín ổ khớp này.",
-    "en": "The joints of the wrist are synovial joints: cartilage covers the joint surfaces, a cavity lies between them, and a capsule closes that cavity."
+    "vi": "Các khớp ở cổ tay là khớp hoạt dịch: sụn khớp phủ các mặt khớp, giữa các mặt khớp là ổ khớp, và bao khớp đóng kín ổ khớp này.",
+    "en": "The joints of the wrist are synovial joints: cartilage covers the articular surfaces, a cavity lies between them, and a capsule encloses that cavity."
    },
    "sources": [
     "=bt-tma-synovial-joint",

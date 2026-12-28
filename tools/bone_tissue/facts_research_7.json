@@ -11,7 +11,7 @@
    ],
    "text": {
     "vi": "Men răng phủ thân răng, chất xương răng phủ chân răng; bên dưới là ngà răng bao quanh tủy răng.",
-    "en": "Enamel covers the crown and cementum the root; beneath both lies dentine, around the pulp."
+    "en": "Enamel covers the crown and cementum the root; beneath both lies the dentine, which surrounds the pulp."
    },
    "sources": [
     "=kh-anatomy-of-the-tooth",
@@ -29,7 +29,7 @@
    ],
    "text": {
     "vi": "Mô nha chu gồm các mô bao quanh và nâng đỡ răng: lợi, dây chằng quanh răng, chất xương răng và xương quanh huyệt răng.",
-    "en": "The periodontium is the tissues that surround and support the tooth: the gingiva, the periodontal ligament, the cementum and the bone around the socket."
+    "en": "The periodontium comprises the tissues that surround and support the tooth: the gingiva, the periodontal ligament, the cementum and the bone around the socket."
    },
    "sources": [
     "rvc-periodontium",
@@ -46,7 +46,7 @@
    ],
    "text": {
     "vi": "Mỗi răng cắm trong một huyệt răng của xương hàm.",
-    "en": "Each tooth sits in a socket of the jaw bone."
+    "en": "Each tooth is implanted in a socket of the jaw."
    },
    "sources": [
     "=kh-anatomy-of-the-tooth",
@@ -100,7 +100,7 @@
    ],
    "text": {
     "vi": "Men răng dày nhất ở các múi răng và rìa cắn, mỏng dần về phía cổ răng.",
-    "en": "Enamel is thickest over the cusps and the biting edge and thins toward the neck of the tooth."
+    "en": "Enamel is thickest over the cusps and the incisal edge and becomes thinner towards the neck of the tooth."
    },
    "sources": [
     "statpearls-histology-tooth",
@@ -136,7 +136,7 @@
    ],
    "text": {
     "vi": "Men răng đã hình thành không còn tế bào và không thể tự tái tạo.",
-    "en": "Finished enamel has no cells and cannot renew itself."
+    "en": "Mature enamel contains no cells and cannot be renewed."
    },
    "sources": [
     "statpearls-histology-tooth",
@@ -156,7 +156,7 @@
    ],
    "text": {
     "vi": "Men răng gồm các trụ men chạy từ ngà răng ra phía bề mặt răng.",
-    "en": "Enamel is made of rods that run outward from the dentine toward the surface of the tooth."
+    "en": "Enamel consists of rods that run outwards from the dentine towards the surface of the tooth."
    },
    "sources": [
     "orban-enamel",
@@ -174,8 +174,8 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Ngà răng tạo nên phần lớn của răng; nó nằm dưới men răng và chất xương răng, bao quanh tủy răng.",
-    "en": "Dentine makes up most of the tooth; it lies beneath the enamel and the cementum, around the pulp."
+    "vi": "Ngà răng tạo nên phần lớn của răng, nằm dưới men răng và chất xương răng, bao quanh tủy răng.",
+    "en": "Dentine forms the bulk of the tooth; it lies beneath the enamel and the cementum and surrounds the pulp."
    },
    "sources": [
     "orban-dentin",
@@ -211,7 +211,7 @@
    ],
    "text": {
     "vi": "Ngà răng có vô số ống ngà rất nhỏ, tỏa từ tủy răng ra phía ngoài.",
-    "en": "Dentine is pierced by countless tiny tubules that radiate outward from the pulp."
+    "en": "Dentine is traversed by countless minute tubules that radiate outwards from the pulp."
    },
    "sources": [
     "wp-dentin",
@@ -284,8 +284,8 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Chất xương răng mỏng nhất ở cổ răng và dày nhất ở gần đỉnh chân răng, nơi nó dày khoảng 0,15–0,2 mm.",
-    "en": "Cementum is thinnest at the neck of the tooth and thickest near the tip of the root, where it is about 0.15–0.2 mm thick."
+    "vi": "Chất xương răng mỏng nhất ở cổ răng và dày nhất ở gần đỉnh chân răng, khoảng 0,15–0,2 mm.",
+    "en": "Cementum is thinnest at the neck of the tooth and thickest near the apex of the root, where it is about 0.15–0.2 mm thick."
    },
    "sources": [
     "orban-cementum",
@@ -302,7 +302,7 @@
    ],
    "text": {
     "vi": "Chất xương răng không có mạch máu.",
-    "en": "Cementum has no blood vessels."
+    "en": "Cementum contains no blood vessels."
    },
    "sources": [
     "libretexts-sheldahl-teeth",
@@ -320,7 +320,7 @@
    ],
    "text": {
     "vi": "Tủy răng là mô liên kết mềm nằm giữa răng, có nhiều mạch máu và thần kinh.",
-    "en": "The pulp is the soft connective tissue in the middle of the tooth, rich in blood vessels and nerves."
+    "en": "The pulp is the soft connective tissue in the centre of the tooth, rich in blood vessels and nerves."
    },
    "sources": [
     "statpearls-histology-tooth",
@@ -348,7 +348,7 @@
    ],
    "text": {
     "vi": "Dưới mỗi múi răng, tủy răng nhô lên thành một sừng tủy.",
-    "en": "Under each cusp the pulp rises into a pulp horn."
+    "en": "Beneath each cusp the pulp projects as a pulp horn."
    },
    "sources": [
     "orban-pulp",
@@ -365,7 +365,7 @@
    ],
    "text": {
     "vi": "Buồng tủy là phần rộng của ổ tủy, nằm trong thân răng.",
-    "en": "The pulp chamber is the wide part of the pulp cavity, inside the crown."
+    "en": "The pulp chamber is the wide part of the pulp cavity, within the crown."
    },
    "sources": [
     "=tyh-mieng-thuc-quan",
@@ -383,7 +383,7 @@
    ],
    "text": {
     "vi": "Buồng tủy hẹp dần theo tuổi.",
-    "en": "The chamber gets smaller with age."
+    "en": "The pulp chamber becomes smaller with age."
    },
    "sources": [
     "orban-pulp",
@@ -400,7 +400,7 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Ống tủy chân răng là phần hẹp của ổ tủy; nó chạy trong chân răng, từ buồng tủy tới lỗ đỉnh chân răng.",
+    "vi": "Ống tủy chân răng là phần hẹp của ổ tủy, chạy trong chân răng, từ buồng tủy tới lỗ đỉnh chân răng.",
     "en": "The root canal is the narrow part of the pulp cavity; it runs through the root from the pulp chamber to the apical foramen."
    },
    "sources": [
@@ -419,7 +419,7 @@
    ],
    "text": {
     "vi": "Chân răng này hầu như luôn chỉ có một ống tủy.",
-    "en": "This root nearly always holds a single canal."
+    "en": "This root nearly always contains a single canal."
    },
    "sources": [
     "razumova-2018",
@@ -437,7 +437,7 @@
    ],
    "text": {
     "vi": "Chân răng này hầu như luôn chỉ có một ống tủy.",
-    "en": "This root nearly always holds a single canal."
+    "en": "This root nearly always contains a single canal."
    },
    "sources": [
     "razumova-2018",
@@ -455,7 +455,7 @@
    ],
    "text": {
     "vi": "Chân răng này hầu như luôn chỉ có một ống tủy.",
-    "en": "This root nearly always holds a single canal."
+    "en": "This root nearly always contains a single canal."
    },
    "sources": [
     "razumova-2018",
@@ -473,7 +473,7 @@
    ],
    "text": {
     "vi": "Răng này thường có hai ống tủy: một ở phía má và một ở phía khẩu cái.",
-    "en": "This tooth usually has two canals, one on the cheek side and one on the palate side."
+    "en": "This tooth usually has two canals, one on the buccal side and one on the palatal side."
    },
    "sources": [
     "razumova-2018",
@@ -507,7 +507,7 @@
    ],
    "text": {
     "vi": "Răng này có ba hoặc bốn ống tủy; chân ngoài gần thường có hai ống.",
-    "en": "This tooth has three or four canals; the mesiobuccal root usually holds two."
+    "en": "This tooth has three or four canals; the mesiobuccal root usually contains two."
    },
    "sources": [
     "razumova-2018",
@@ -544,7 +544,7 @@
    ],
    "text": {
     "vi": "Chân răng này thường có một ống tủy, nhưng một số răng có hai.",
-    "en": "This root usually holds one canal, but some teeth have two."
+    "en": "This root usually contains one canal, but some teeth have two."
    },
    "sources": [
     "iqbal-2022",
@@ -563,7 +563,7 @@
    ],
    "text": {
     "vi": "Chân răng này thường có một ống tủy, nhưng một số răng có hai.",
-    "en": "This root usually holds one canal, but some teeth have two."
+    "en": "This root usually contains one canal, but some teeth have two."
    },
    "sources": [
     "iqbal-2022",
@@ -582,7 +582,7 @@
    ],
    "text": {
     "vi": "Chân răng này thường chỉ có một ống tủy.",
-    "en": "This root usually holds a single canal."
+    "en": "This root usually contains a single canal."
    },
    "sources": [
     "razumova-2018",
@@ -600,7 +600,7 @@
    ],
    "text": {
     "vi": "Chân răng này thường có một ống tủy, nhưng một số răng có hai.",
-    "en": "This root usually holds one canal, but some teeth have two."
+    "en": "This root usually contains one canal, but some teeth have two."
    },
    "sources": [
     "razumova-2018",
@@ -618,7 +618,7 @@
    ],
    "text": {
     "vi": "Chân răng này thường có một ống tủy, nhưng một số răng có hai.",
-    "en": "This root usually holds one canal, but some teeth have two."
+    "en": "This root usually contains one canal, but some teeth have two."
    },
    "sources": [
     "razumova-2018",
@@ -673,7 +673,7 @@
    ],
    "text": {
     "vi": "Lỗ đỉnh chân răng là lỗ mở của ống tủy ở đỉnh chân răng; mạch máu và thần kinh của tủy răng đi qua lỗ này.",
-    "en": "The apical foramen is the opening of the root canal at the tip of the root; the vessels and nerves of the pulp pass through it."
+    "en": "The apical foramen is the opening of the root canal at the apex of the root; the vessels and nerves of the pulp pass through it."
    },
    "sources": [
     "=tyh-mieng-thuc-quan",
@@ -692,7 +692,7 @@
    ],
    "text": {
     "vi": "Lỗ này thường không nằm đúng ở đỉnh chân răng mà hơi lệch sang một bên.",
-    "en": "The opening often lies not at the very tip of the root but a little to one side."
+    "en": "The foramen often lies not at the very apex of the root but slightly to one side."
    },
    "sources": [
     "manva-2020",
@@ -710,7 +710,7 @@
    ],
    "text": {
     "vi": "Lợi là phần niêm mạc miệng bao quanh cổ răng và phủ lên xương quanh các huyệt răng.",
-    "en": "The gingiva is the part of the lining of the mouth that surrounds the necks of the teeth and covers the bone around the sockets."
+    "en": "The gingiva is the part of the oral mucosa that surrounds the necks of the teeth and covers the bone around the sockets."
    },
    "sources": [
     "orban-gingiva",
@@ -730,7 +730,7 @@
    ],
    "text": {
     "vi": "Phần lớn lợi dính chặt vào xương bên dưới; chỉ có bờ lợi sát răng là tự do.",
-    "en": "Most of the gingiva is bound firmly to the bone beneath; only its edge next to the tooth is free."
+    "en": "Most of the gingiva is firmly bound to the underlying bone; only its margin next to the tooth is free."
    },
    "sources": [
     "orban-gingiva",
@@ -746,8 +746,8 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Mặt ngoài của lợi được phủ bởi biểu mô sừng hóa; trong rãnh lợi, biểu mô không sừng hóa.",
-    "en": "The outer surface of the gingiva is covered by keratinized epithelium; inside the sulcus the epithelium is not keratinized."
+    "vi": "Mặt ngoài của lợi có biểu mô sừng hóa bao phủ; trong rãnh lợi, biểu mô không sừng hóa.",
+    "en": "The external surface of the gingiva is covered by keratinised epithelium; within the sulcus the epithelium is not keratinised."
    },
    "sources": [
     "orban-gingiva",
@@ -765,7 +765,7 @@
    ],
    "text": {
     "vi": "Rãnh lợi là khe hẹp giữa mặt răng và bờ lợi tự do.",
-    "en": "The gingival sulcus is the narrow groove between the surface of the tooth and the free edge of the gingiva."
+    "en": "The gingival sulcus is the narrow groove between the surface of the tooth and the free margin of the gingiva."
    },
    "sources": [
     "orban-gingiva",
@@ -782,7 +782,7 @@
    ],
    "text": {
     "vi": "Ở lợi khỏe mạnh, rãnh lợi sâu không quá khoảng 3 mm.",
-    "en": "In healthy gums the sulcus is no more than about 3 mm deep."
+    "en": "In healthy gingiva the sulcus is no more than about 3 mm deep."
    },
    "sources": [
     "wp-gingival-sulcus",
@@ -800,7 +800,7 @@
    ],
    "text": {
     "vi": "Dây chằng quanh răng gồm các bó sợi nối chất xương răng với thành huyệt răng và giữ răng trong huyệt.",
-    "en": "The periodontal ligament is made of bundles of fibres that join the cementum to the wall of the socket and hold the tooth in it."
+    "en": "The periodontal ligament consists of bundles of fibres that attach the cementum to the wall of the socket and hold the tooth in it."
    },
    "sources": [
     "libretexts-sheldahl-teeth",
@@ -818,8 +818,8 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Phần lớn các bó sợi chạy chếch từ thành huyệt răng tới chất xương răng, hướng về phía đỉnh chân răng; chúng chịu phần lớn lực nhai.",
-    "en": "Most of its bundles run obliquely from the wall of the socket to the cementum, slanting toward the tip of the root; they bear most of the force of chewing."
+    "vi": "Phần lớn các bó sợi chạy chếch từ thành huyệt răng tới chất xương răng, hướng về phía đỉnh chân răng; các bó này chịu phần lớn lực nhai.",
+    "en": "Most of its bundles run obliquely from the wall of the socket to the cementum, inclined towards the apex of the root; they bear most of the force of mastication."
    },
    "sources": [
     "dh-tooth",
@@ -837,7 +837,7 @@
    ],
    "text": {
     "vi": "Dây chằng dày khoảng 0,15–0,38 mm, mỏng nhất ở khoảng giữa chân răng.",
-    "en": "The ligament is about 0.15–0.38 mm thick, thinnest around the middle of the root."
+    "en": "The ligament is about 0.15–0.38 mm thick and is thinnest near the middle of the root."
    },
    "sources": [
     "orban-periodontal-membrane",
@@ -854,7 +854,7 @@
    ],
    "text": {
     "vi": "Thành huyệt răng là một lá xương đặc mỏng; mặt ngoài và mặt trong của xương hàm cũng là các bản xương đặc.",
-    "en": "The wall of the socket is a thin layer of compact bone; the outer and inner faces of the jaw are plates of compact bone too."
+    "en": "The wall of the socket is a thin layer of compact bone; the external and internal surfaces of the jaw are also formed by plates of compact bone."
    },
    "sources": [
     "orban-jaws",
@@ -873,7 +873,7 @@
    ],
    "text": {
     "vi": "Xương xốp nằm giữa thành huyệt răng và các bản xương đặc ở mặt ngoài và mặt trong của xương hàm.",
-    "en": "Spongy bone lies between the wall of the socket and the compact plates on the outer and inner faces of the jaw."
+    "en": "Spongy bone lies between the wall of the socket and the plates of compact bone on the external and internal surfaces of the jaw."
    },
    "sources": [
     "orban-jaws",
@@ -892,7 +892,7 @@
    ],
    "text": {
     "vi": "Ở người trưởng thành, tủy trong xương hàm dưới quanh răng thường là tủy vàng.",
-    "en": "In adults the marrow of the lower jaw around the teeth is usually yellow marrow."
+    "en": "In the adult the marrow of the mandible around the teeth is usually yellow marrow."
    },
    "sources": [
     "orban-jaws",
@@ -1059,7 +1059,7 @@
    ],
    "text": {
     "vi": "Tĩnh mạch huyệt răng dưới nhận máu từ các răng hàm dưới và xương hàm dưới.",
-    "en": "The inferior alveolar vein drains the lower teeth and the lower jaw."
+    "en": "The inferior alveolar vein drains the lower teeth and the mandible."
    },
    "sources": [
     "=kh-teeth-innervation",

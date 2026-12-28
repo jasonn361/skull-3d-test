@@ -13,8 +13,8 @@
     "cut_hand_5"
    ],
    "text": {
-    "vi": "Xương đốt bàn tay II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón tay cũng chỉ có một, ở phía nền.",
-    "en": "The second to fifth metacarpals have only one epiphysis that forms separately, at the head; the finger bones also have only one, at the base."
+    "vi": "Các xương bàn tay II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón tay cũng chỉ có một, ở phía nền.",
+    "en": "Each of the second to fifth metacarpals has a single epiphysis, at its head; each phalanx of the fingers also has a single epiphysis, at its base."
    },
    "sources": [
     "radiopaedia-metacarpal",
@@ -34,8 +34,8 @@
     "cut_hand_5"
    ],
    "text": {
-    "vi": "Đường đầu xương nằm gần chỏm của xương đốt bàn tay II đến V và gần nền của các đốt ngón tay.",
-    "en": "The epiphyseal line lies near the head of the second to fifth metacarpals and near the base of the finger bones."
+    "vi": "Đường đầu xương nằm gần chỏm của các xương bàn tay II đến V và gần nền của các đốt ngón tay.",
+    "en": "The epiphyseal line lies near the head of each of the second to fifth metacarpals and near the base of each phalanx of the fingers."
    },
    "sources": [
     "radiopaedia-metacarpal",
@@ -52,8 +52,8 @@
     "cut_hand_1"
    ],
    "text": {
-    "vi": "Xương đốt bàn tay I và các đốt ngón tay cái chỉ có một đầu xương phát triển riêng, ở phía nền.",
-    "en": "The first metacarpal and the bones of the thumb have only one epiphysis that forms separately, at the base."
+    "vi": "Xương bàn tay I và các đốt ngón tay cái chỉ có một đầu xương phát triển riêng, ở phía nền.",
+    "en": "The first metacarpal and the phalanges of the thumb each have a single epiphysis, at the base."
    },
    "sources": [
     "radiopaedia-metacarpal",
@@ -70,8 +70,8 @@
     "cut_hand_1"
    ],
    "text": {
-    "vi": "Đường đầu xương nằm gần nền của xương đốt bàn tay I và gần nền của các đốt ngón tay cái.",
-    "en": "The epiphyseal line lies near the base of the first metacarpal and near the base of the bones of the thumb."
+    "vi": "Đường đầu xương nằm gần nền của xương bàn tay I và gần nền của các đốt ngón tay cái.",
+    "en": "The epiphyseal line lies near the base of the first metacarpal and near the base of each phalanx of the thumb."
    },
    "sources": [
     "radiopaedia-metacarpal",
@@ -90,8 +90,8 @@
     "cut_foot_4"
    ],
    "text": {
-    "vi": "Xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón chân cũng chỉ có một, ở phía nền.",
-    "en": "The second to fifth metatarsals have only one epiphysis that forms separately, at the head; the toe bones also have only one, at the base."
+    "vi": "Các xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón chân cũng chỉ có một, ở phía nền.",
+    "en": "Each of the second to fifth metatarsals has a single epiphysis, at its head; each phalanx of the toes also has a single epiphysis, at its base."
    },
    "sources": [
     "radiopaedia-metatarsal",
@@ -110,8 +110,8 @@
     "cut_foot_4"
    ],
    "text": {
-    "vi": "Đường đầu xương nằm gần chỏm của xương đốt bàn chân II đến V và gần nền của các đốt ngón chân.",
-    "en": "The epiphyseal line lies near the head of the second to fifth metatarsals and near the base of the toe bones."
+    "vi": "Đường đầu xương nằm gần chỏm của các xương đốt bàn chân II đến V và gần nền của các đốt ngón chân.",
+    "en": "The epiphyseal line lies near the head of each of the second to fifth metatarsals and near the base of each phalanx of the toes."
    },
    "sources": [
     "radiopaedia-metatarsal",
@@ -129,7 +129,7 @@
    ],
    "text": {
     "vi": "Xương đốt bàn chân I và các đốt ngón chân cái chỉ có một đầu xương phát triển riêng, ở phía nền.",
-    "en": "The first metatarsal and the bones of the big toe have only one epiphysis that forms separately, at the base."
+    "en": "The first metatarsal and the phalanges of the great toe each have a single epiphysis, at the base."
    },
    "sources": [
     "radiopaedia-metatarsal",
@@ -147,7 +147,7 @@
    ],
    "text": {
     "vi": "Đường đầu xương nằm gần nền của xương đốt bàn chân I và gần nền của các đốt ngón chân cái.",
-    "en": "The epiphyseal line lies near the base of the first metatarsal and near the base of the bones of the big toe."
+    "en": "The epiphyseal line lies near the base of the first metatarsal and near the base of each phalanx of the great toe."
    },
    "sources": [
     "radiopaedia-metatarsal",
@@ -164,8 +164,8 @@
     "cut_foot_5"
    ],
    "text": {
-    "vi": "Xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm.",
-    "en": "The second to fifth metatarsals have only one epiphysis that forms separately, at the head."
+    "vi": "Các xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm.",
+    "en": "Each of the second to fifth metatarsals has a single epiphysis, at its head."
    },
    "sources": [
     "radiopaedia-metatarsal",
@@ -181,7 +181,7 @@
     "cut_foot_5"
    ],
    "text": {
-    "vi": "Ở xương đốt bàn chân II đến V, đường đầu xương nằm gần chỏm.",
+    "vi": "Ở các xương đốt bàn chân II đến V, đường đầu xương nằm gần chỏm.",
     "en": "In the second to fifth metatarsals the epiphyseal line lies near the head."
    },
    "sources": [
@@ -198,8 +198,8 @@
     "cut_clavicle"
    ],
    "text": {
-    "vi": "Sụn khớp phủ hai mặt khớp của xương đòn: diện khớp ức ở đầu trong và diện khớp cùng vai ở đầu ngoài.",
-    "en": "Articular cartilage covers the clavicle's two joint surfaces: the sternal articular surface at its inner end and the acromial facet at its outer end."
+    "vi": "Sụn khớp phủ hai mặt khớp của xương đòn: diện khớp ức ở đầu ức và diện khớp mỏm cùng ở đầu cùng vai.",
+    "en": "Articular cartilage covers the two articular surfaces of the clavicle: the sternal articular surface at the sternal end and the acromial facet at the acromial end."
    },
    "sources": [
     "wp-sternoclavicular",
@@ -217,8 +217,8 @@
     "cut_clavicle"
    ],
    "text": {
-    "vi": "Sụn khớp làm mặt khớp trơn nhẵn, giảm ma sát khi xương đòn cử động.",
-    "en": "Articular cartilage makes the joint surfaces smooth and cuts friction when the clavicle moves."
+    "vi": "Sụn khớp làm cho mặt khớp trơn nhẵn và giảm ma sát khi xương đòn cử động.",
+    "en": "Articular cartilage provides smooth articular surfaces and reduces friction when the clavicle moves."
    },
    "sources": [
     "tma-synovial-joint",
@@ -235,7 +235,7 @@
    ],
    "text": {
     "vi": "Lớp xương đặc của xương đòn dày ở phần giữa và mỏng dần về hai đầu.",
-    "en": "The clavicle's compact bone is thick in the middle of the bone and gets thinner toward both ends."
+    "en": "The compact bone of the clavicle is thick in the middle of the bone and becomes thinner towards both ends."
    },
    "sources": [
     "gray-clavicle",
@@ -253,7 +253,7 @@
    ],
    "text": {
     "vi": "Xương đòn là một trong những xương vẫn còn tủy đỏ ở người trưởng thành.",
-    "en": "The clavicle is one of the bones that still contain red marrow in adults."
+    "en": "The clavicle is one of the bones that still contain red marrow in the adult."
    },
    "sources": [
     "kh-redmarrow",
@@ -286,8 +286,8 @@
     "cut_clavicle"
    ],
    "text": {
-    "vi": "Sụn đầu xương ở đầu ức của xương đòn thuộc loại đóng muộn nhất cơ thể, vào khoảng 25 tuổi.",
-    "en": "The growth plate at the sternal end of the clavicle is among the last in the body to close, at about 25 years of age."
+    "vi": "Sụn đầu xương ở đầu ức của xương đòn thuộc nhóm đóng muộn nhất trong cơ thể, vào khoảng 25 tuổi.",
+    "en": "The epiphyseal plate at the sternal end of the clavicle is among the last in the body to close, at about 25 years of age."
    },
    "sources": [
     "gray-clavicle",
@@ -306,7 +306,7 @@
    ],
    "text": {
     "vi": "Trên xương đòn, lỗ nuôi xương hay gặp nhất ở mặt sau, đoạn giữa xương; ống nuôi xương chạy chếch về phía đầu cùng vai.",
-    "en": "On the clavicle the nutrient foramen is most often on the posterior surface, in the middle third of the bone; its canal slants toward the acromial end."
+    "en": "On the clavicle the nutrient foramen is most often on the posterior surface, in the middle third of the bone; the nutrient canal is directed obliquely towards the acromial end."
    },
    "sources": [
     "gray-clavicle",

@@ -10,8 +10,8 @@
     "cut_patella"
    ],
    "text": {
-    "vi": "Xương bánh chè chủ yếu là xương xốp, bên ngoài được bọc bởi một lớp xương đặc.",
-    "en": "The patella is mainly spongy bone, covered by a layer of compact bone."
+    "vi": "Xương bánh chè chủ yếu gồm xương xốp, bên ngoài có một lớp xương đặc bao bọc.",
+    "en": "The patella consists mainly of spongy bone, covered by a layer of compact bone."
    },
    "sources": [
     "gray-patella",
@@ -28,7 +28,7 @@
    ],
    "text": {
     "vi": "Xương bánh chè nằm trong gân cơ tứ đầu đùi: gân bám vào nền xương, còn từ đỉnh xương có dây chằng bánh chè đi xuống.",
-    "en": "The patella lies in the tendon of quadriceps femoris: the tendon attaches to its base, and from its apex the patellar ligament runs down."
+    "en": "The patella lies within the tendon of quadriceps femoris: the tendon is attached to its base, and the patellar ligament descends from its apex."
    },
    "sources": [
     "=kh-patella",
@@ -46,7 +46,7 @@
    ],
    "text": {
     "vi": "Ở xương bánh chè, lớp xương đặc ở mặt trước dày hơn lớp nằm dưới sụn khớp ở mặt sau.",
-    "en": "In the patella the compact bone in front is thicker than the layer under the joint cartilage at the back."
+    "en": "In the patella the compact bone of the anterior surface is thicker than the layer beneath the articular cartilage of the posterior surface."
    },
    "sources": [
     "cazenave-patella",
@@ -63,8 +63,8 @@
     "cut_patella"
    ],
    "text": {
-    "vi": "Trong xương bánh chè, các bè xương đi từ mặt khớp về phía trước, vuông góc với mặt khớp; sát mặt trước, chúng chạy dọc theo mặt trước.",
-    "en": "In the patella the trabeculae run forward from the joint surface, at right angles to it; close to the front they run along the front surface."
+    "vi": "Trong xương bánh chè, các bè xương đi từ mặt khớp về phía trước, vuông góc với mặt khớp; sát mặt trước, các bè xương chạy dọc theo mặt này.",
+    "en": "In the patella the trabeculae run forwards from the articular surface, at right angles to it; close to the anterior surface they run parallel to that surface."
    },
    "sources": [
     "gray-patella",
@@ -83,7 +83,7 @@
    ],
    "text": {
     "vi": "Ở người trưởng thành, phần lớn tủy trong các xương ở chi là tủy vàng.",
-    "en": "In adults most of the marrow in the bones of the limbs is yellow marrow."
+    "en": "In the adult most of the marrow in the bones of the limbs is yellow marrow."
    },
    "sources": [
     "rp-marrow",
@@ -101,7 +101,7 @@
    ],
    "text": {
     "vi": "Ở xương bánh chè, sụn khớp dày nhất ở khoảng giữa mặt khớp.",
-    "en": "On the patella it is thickest around the middle of the joint surface."
+    "en": "On the patella it is thickest near the middle of the articular surface."
    },
    "sources": [
     "eckstein-patella",
@@ -118,7 +118,7 @@
    ],
    "text": {
     "vi": "Một phần sợi của gân đi qua mặt trước xương bánh chè rồi nối tiếp với dây chằng bánh chè.",
-    "en": "Some of its fibres pass over the front of the patella and carry on into the patellar ligament."
+    "en": "Some of its fibres pass over the anterior surface of the patella and continue into the patellar ligament."
    },
    "sources": [
     "els-quadriceps-tendon",

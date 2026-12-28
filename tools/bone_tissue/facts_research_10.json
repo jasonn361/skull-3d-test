@@ -41,7 +41,7 @@
    ],
    "text": {
     "vi": "Tam giác đùi là một vùng hình tam giác ở phần trên của đùi, phía trước trong, ngay dưới dây chằng bẹn.",
-    "en": "The femoral triangle is a triangular region in the upper part of the thigh, on its front and inner side, just below the inguinal ligament."
+    "en": "The femoral triangle is a triangular region in the upper part of the thigh, on its anteromedial aspect, just below the inguinal ligament."
    },
    "sources": [
     "wp-femoral-triangle",
@@ -58,8 +58,8 @@
     "cut_thigh_upper"
    ],
    "text": {
-    "vi": "Nó được giới hạn ở trên bởi dây chằng bẹn, ở ngoài bởi cơ may và ở trong bởi bờ trong cơ khép dài.",
-    "en": "It is bounded above by the inguinal ligament, on its outer side by sartorius and on its inner side by the inner border of adductor longus."
+    "vi": "Tam giác đùi được giới hạn ở trên bởi dây chằng bẹn, ở ngoài bởi cơ may và ở trong bởi bờ trong cơ khép dài.",
+    "en": "It is bounded superiorly by the inguinal ligament, laterally by sartorius and medially by the medial border of adductor longus."
    },
    "sources": [
     "wp-femoral-triangle",
@@ -77,7 +77,7 @@
    ],
    "text": {
     "vi": "Sàn của tam giác đùi do cơ thắt lưng chậu, cơ lược và cơ khép dài tạo nên, kể từ ngoài vào trong.",
-    "en": "Its floor is formed, from the outer to the inner side, by iliopsoas, pectineus and adductor longus."
+    "en": "Its floor is formed, from lateral to medial, by iliopsoas, pectineus and adductor longus."
    },
    "sources": [
     "wp-femoral-triangle",
@@ -94,7 +94,7 @@
     "cut_thigh_upper"
    ],
    "text": {
-    "vi": "Trần của nó do da và mạc đùi tạo nên.",
+    "vi": "Trần của tam giác đùi do da và mạc đùi tạo nên.",
     "en": "Its roof is formed by the skin and the fascia lata."
    },
    "sources": [
@@ -112,7 +112,7 @@
    ],
    "text": {
     "vi": "Tam giác đùi chứa thần kinh đùi, động mạch đùi và tĩnh mạch đùi, xếp theo thứ tự đó từ ngoài vào trong.",
-    "en": "It holds the femoral nerve, the femoral artery and the femoral vein, in that order from the outer to the inner side."
+    "en": "It contains the femoral nerve, the femoral artery and the femoral vein, in that order from lateral to medial."
    },
    "sources": [
     "wp-femoral-triangle",
@@ -146,8 +146,8 @@
     "cut_thigh_upper"
    ],
    "text": {
-    "vi": "Mạc nông vùng mông là lớp mạc bọc các cơ vùng mông; ở dưới, nó liên tiếp với mạc đùi.",
-    "en": "The gluteal fascia is the fascia that wraps the muscles of the gluteal region; below, it is continuous with the fascia lata."
+    "vi": "Mạc nông vùng mông là lớp mạc bọc các cơ vùng mông; ở dưới, mạc này liên tiếp với mạc đùi.",
+    "en": "The gluteal fascia is the fascia that invests the muscles of the gluteal region; inferiorly it is continuous with the fascia lata."
    },
    "sources": [
     "=tyh-co-mong-dui",
@@ -182,8 +182,8 @@
     "cut_thigh_upper"
    ],
    "text": {
-    "vi": "Ở phía ngoài, nó liên tiếp với dải chậu chày.",
-    "en": "On the outer side it is continuous with the iliotibial tract."
+    "vi": "Ở phía ngoài, mạc này liên tiếp với dải chậu chày.",
+    "en": "Laterally it is continuous with the iliotibial tract."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -219,7 +219,7 @@
    ],
    "text": {
     "vi": "Cơ mông lớn bám tận vào dải chậu chày và vào lồi củ cơ mông của xương đùi.",
-    "en": "Gluteus maximus ends on the iliotibial tract and on the gluteal tuberosity of the femur."
+    "en": "Gluteus maximus is inserted into the iliotibial tract and the gluteal tuberosity of the femur."
    },
    "sources": [
     "=tma-gluteal-region",
@@ -286,7 +286,7 @@
     "cut_thigh_upper"
    ],
    "text": {
-    "vi": "Đầu dài cơ nhị đầu đùi và cơ bán gân bám vào ụ ngồi bởi một gân chung.",
+    "vi": "Đầu dài cơ nhị đầu đùi và cơ bán gân có nguyên ủy ở ụ ngồi bằng một gân chung.",
     "en": "The long head of biceps femoris and semitendinosus arise from the ischial tuberosity by a common tendon."
    },
    "sources": [

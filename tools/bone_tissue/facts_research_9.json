@@ -69,7 +69,7 @@
    ],
    "text": {
     "vi": "Mạc đùi là lớp mạc sâu của đùi, bọc quanh các cơ đùi.",
-    "en": "The fascia lata is the deep fascia of the thigh; it wraps round the thigh's muscles."
+    "en": "The fascia lata is the deep fascia of the thigh; it invests the muscles of the thigh."
    },
    "sources": [
     "wp-fascia-lata",
@@ -87,7 +87,7 @@
    ],
    "text": {
     "vi": "Ở mặt ngoài đùi, mạc đùi dày lên thành dải chậu chày.",
-    "en": "On the outer side of the thigh it is thickened to form the iliotibial tract."
+    "en": "On the lateral side of the thigh it is thickened to form the iliotibial tract."
    },
    "sources": [
     "wp-fascia-lata",
@@ -105,7 +105,7 @@
    ],
    "text": {
     "vi": "Từ mặt sâu của mạc đùi, các vách gian cơ đi vào trong và bám vào đường ráp của xương đùi.",
-    "en": "From its deep surface intermuscular septa pass inward and are attached to the linea aspera of the femur."
+    "en": "From its deep surface intermuscular septa pass inwards and are attached to the linea aspera of the femur."
    },
    "sources": [
     "wp-fascia-lata",
@@ -122,8 +122,8 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Mạc đùi mỏng ở phía trong đùi, nơi nó phủ các cơ khép.",
-    "en": "It is thin on the inner side of the thigh, where it covers the adductor muscles."
+    "vi": "Mạc đùi mỏng ở phía trong đùi, nơi mạc phủ các cơ khép.",
+    "en": "It is thin on the medial side of the thigh, where it covers the adductor muscles."
    },
    "sources": [
     "wp-fascia-lata",
@@ -157,7 +157,7 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Vách này ngăn khu đùi trước với vùng đùi sau và nằm sau cơ rộng ngoài.",
+    "vi": "Vách này ngăn cách khu đùi trước với vùng đùi sau và nằm sau cơ rộng ngoài.",
     "en": "It separates the anterior compartment of the thigh from the posterior compartment and lies behind vastus lateralis."
    },
    "sources": [
@@ -176,7 +176,7 @@
    ],
    "text": {
     "vi": "Đây là vách chắc nhất trong các vách gian cơ của đùi.",
-    "en": "It is the strongest of the thigh's intermuscular septa."
+    "en": "It is the strongest of the intermuscular septa of the thigh."
    },
    "sources": [
     "wp-fascia-lata",
@@ -210,7 +210,7 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Vách này ngăn khu đùi trước với khu đùi trong và nằm sau cơ rộng trong.",
+    "vi": "Vách này ngăn cách khu đùi trước với khu đùi trong và nằm sau cơ rộng trong.",
     "en": "It separates the anterior compartment of the thigh from the medial compartment and lies behind vastus medialis."
    },
    "sources": [
@@ -228,7 +228,7 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Vách gian cơ đùi sau ngăn khu đùi trong với vùng đùi sau.",
+    "vi": "Vách gian cơ đùi sau ngăn cách khu đùi trong với vùng đùi sau.",
     "en": "The posterior intermuscular septum of the thigh separates the medial compartment of the thigh from the posterior compartment."
    },
    "sources": [
@@ -245,8 +245,8 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Vách gian cơ trước trong là lá mạc phủ mặt sâu của cơ may; nó làm thành trước trong của ống cơ khép.",
-    "en": "The anteromedial intermuscular septum is the sheet of fascia on the deep face of sartorius; it forms the anteromedial wall of the adductor canal."
+    "vi": "Vách gian cơ trước trong là lá mạc phủ mặt sâu của cơ may; vách này tạo nên thành trước trong của ống cơ khép.",
+    "en": "The anteromedial intermuscular septum is the sheet of fascia on the deep surface of sartorius; it forms the anteromedial wall of the adductor canal."
    },
    "sources": [
     "wp-adductor-canal",
@@ -263,7 +263,7 @@
    ],
    "text": {
     "vi": "Ống cơ khép là một khe giữa các cơ ở mặt trong của 1/3 giữa đùi.",
-    "en": "The adductor canal is a passage between the muscles on the inner side of the middle third of the thigh."
+    "en": "The adductor canal is a passage between the muscles on the medial side of the middle third of the thigh."
    },
    "sources": [
     "wp-adductor-canal",
@@ -280,7 +280,7 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Ống nằm giữa cơ rộng trong, cơ may và các cơ khép; cơ khép dài và cơ khép lớn làm thành sau của ống.",
+    "vi": "Ống nằm giữa cơ rộng trong, cơ may và các cơ khép; cơ khép dài và cơ khép lớn tạo nên thành sau của ống.",
     "en": "It lies between vastus medialis, sartorius and the adductors; adductor longus and adductor magnus form its posterior wall."
    },
    "sources": [
@@ -299,7 +299,7 @@
    ],
    "text": {
     "vi": "Trong ống có động mạch đùi, tĩnh mạch đùi, thần kinh hiển và nhánh của thần kinh đùi tới cơ rộng trong.",
-    "en": "It holds the femoral artery, the femoral vein, the saphenous nerve and the branch of the femoral nerve to vastus medialis."
+    "en": "It contains the femoral artery, the femoral vein, the saphenous nerve and the branch of the femoral nerve to vastus medialis."
    },
    "sources": [
     "wp-adductor-canal",
@@ -352,8 +352,8 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Thần kinh đùi chi phối các cơ này.",
-    "en": "The femoral nerve supplies these muscles."
+    "vi": "Các cơ này do thần kinh đùi chi phối.",
+    "en": "These muscles are supplied by the femoral nerve."
    },
    "sources": [
     "=tma-thigh-anterior",
@@ -425,8 +425,8 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Thần kinh ngồi chi phối các cơ này.",
-    "en": "The sciatic nerve supplies these muscles."
+    "vi": "Các cơ này do thần kinh ngồi chi phối.",
+    "en": "These muscles are supplied by the sciatic nerve."
    },
    "sources": [
     "=tma-hamstrings",
@@ -444,7 +444,7 @@
    ],
    "text": {
     "vi": "Mạc đùi và các vách gian cơ chia các cơ đùi thành ba khu: trước, trong và sau.",
-    "en": "The fascia lata and the intermuscular septa divide the thigh's muscles into three compartments: anterior, medial and posterior."
+    "en": "The fascia lata and the intermuscular septa divide the muscles of the thigh into three compartments: anterior, medial and posterior."
    },
    "sources": [
     "wp-fascial-compartments-of-thigh",
