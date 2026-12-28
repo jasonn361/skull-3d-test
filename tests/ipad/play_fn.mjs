@@ -42,11 +42,19 @@ export async function everyPlay( tendonsOf = {} ) {
     const seen = look( v, own, new Vec( ...v._eyeDir() ), ( k, p ) => p.mesh?.visible && ! p.away ), share = seen.n ? seen.free / seen.n : 1;
     out.plays ++;
     if ( through.length ) out.through.push( id + ' (' + Math.round( 100 * share ) + ' % shows): ' + through.map( ( k ) => k + ' ' + Math.round( 100 * ( seen.hides.get( k )?.length || 0 ) / seen.n ) ).join( ', ' ) );
-    for ( const k of through ) {
+    // (2026-12-28) the muscles of the ear bones lie inside the temporal bone: all that lies before them goes, that bone and the
+    // tendons too (js/play_view.js, inBone). There, none of the small parts goes, and nothing else hides them
+    const small = ( k ) => !! v.parts.get( k )?.def.close, inBone = own.length > 0 && own.every( small );
+    if ( inBone ) {
+      const ear = [ ...new Set( [ ...own, ...takes, ...holds ] ) ].filter( small ), l = look( v, ear, new Vec( ...v._eyeDir() ), ( k, p ) => p.mesh?.visible && ! p.away && ! through.includes( k ) );
+      for ( const k of through ) if ( small( k ) ) out.bad.push( id + ': ' + k + ' (it takes part)' );
+      if ( ! through.length || l.free < 0.9 * l.n ) out.bad.push( id + ': ' + Math.round( 100 * l.free / l.n ) + ' % of it and of its bones can be seen' );
+    }
+    for ( const k of inBone ? [] : through ) {
       const why = own.includes( k ) ? 'it plays' : takes.has( k ) ? 'it takes part' : allTendon( k ) ? 'a tendon' : holds.has( k ) ? 'its bone' : ( seen.red.get( k )?.length || 0 ) < 0.2 * seen.n ? 'it hides little' : share > 0.35 ? 'the muscle can be seen' : '';
       if ( why ) out.bad.push( id + ': ' + k + ' (' + why + ')' );
     }
-    if ( through.length ) {
+    if ( through.length && ! inBone ) {
       if ( v.tween ) v.flyTo( v.tween.b, 0 );
       v.setSeeThrough( null ); const rest = tendons();
       v.setSeeThrough( new Set( through ) ); const now = tendons();

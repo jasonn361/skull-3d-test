@@ -39,10 +39,11 @@ const look = async (id) => {
     for (let c = 0; c < 8; c++) { const x = [0, 1, 2].map((r) => q[(c >> r) & 1 ? 'max' : 'min'][r]), a = to(A, ...x), e = to(B, ...x); far = Math.max(far, Math.hypot(a[0] - e[0], a[1] - e[1], a[2] - e[2])); } return far * 1000; };
   let moved = 0;
   for (const m of mm.motions) {
-    const l = mm.moving(m), here = l.filter((k) => bones.has(k)), far = Math.max(0, ...here.map(went)); moved = Math.max(moved, far);
+    // (the ear bones, "close" in the manifest, are a few millimetres long and go by tenths of one: 2026-12-28)
+    const l = mm.moving(m), here = l.filter((k) => bones.has(k)), far = Math.max(0, ...here.map(went)), least = here.every((k) => mm.parts.get(k).def.close) ? 0.03 : 0.3; moved = Math.max(moved, far);
     // (two movements of one joint may cancel out: the dorsal interossei pull the second toe to both sides)
     const both = mm.motions.some((o) => o !== m && o.joint === m.joint);
-    if (!l.length) bad.push(m.id + ' names no bones'); else if (here.length && !both && !(far > 0.3)) bad.push(m.id + ' moves none of its ' + here.length + ' bones');
+    if (!l.length) bad.push(m.id + ' names no bones'); else if (here.length && !both && !(far > least)) bad.push(m.id + ' moves none of its ' + here.length + ' bones');
   }
   await go(0);
   return { id, bad, moved, movements: mm.motions.length + mm.contracts.length };
