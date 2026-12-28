@@ -572,6 +572,56 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-28) The person: "starting and playing animations is also slow". The tap on Play held the page for 50 to 600 ms: where the
+    // Play is looked at from, and what goes see-through for it, was worked out in it. Now that is found out while the card is open, or
+    // after the first picture, a little at a time (js/motion_ui.js viewSteps); what comes out is the same.
+    id: 'playtap', title: 'A tap on Play: where it is looked at from is known by then, or found a little at a time', orientations: [ 'portrait' ],
+    query: '?section=mix-upper_limb--bone-muscle',
+    async run( t ) {
+      const p = t.page, id = 'muscle.pectoralis_minor_r', does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      const still = ( playing = false ) => does( async ( playing ) => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ( playing || ! v.moving ) && ! v.tween && ! v._focusWait && ! v._ap?.anim && ! v.apartPending ? n + 1 : 0; } }, playing );
+      // its card open, looked at from so many degrees round the body (180: from behind, where the shoulder blade hides it; 0: the pectoralis major does)
+      const open = async ( from ) => {
+        await does( () => window.skullApp.viewer.select( null ) ); await still();
+        await does( ( id ) => window.skullApp.pickFromList( id ), id ); await still();
+        await does( ( [ id, from ] ) => { const v = window.skullApp.viewer; if ( v.apart?.on ) v.setApart( false, 0 ); v.flyTo( { theta: from * Math.PI / 180, phi: 85 * Math.PI / 180, radius: 1.4, target: v.partCenter( id ) }, 0 ); }, [ id, from ] ); await still();
+        await does( () => { const v = window.skullApp.viewer; v.motionView = null; window.__tap = null; window.addEventListener( 'click', ( e ) => { window.__tap = { hers: e.isTrusted, known: !! v.motionView, looking: !! v._focusWait?.steps }; if ( window.__off ) for ( const type of [ 'start', 'end' ] ) v.controls.dispatchEvent( { type } ); }, { once: true } ); } );
+      };
+      const ready = () => does( async () => { const a = window.skullApp.viewer.motionAhead, t0 = performance.now(); while ( ! ( a.done && ! a.more ) && performance.now() - t0 < 30000 ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); return a.done && ! a.more; } );
+      const tap = async () => { const b = await L.visible( p, '#motion-play' ); await b.tap(); };
+      const now = async () => { await still( true ); return does( () => { const v = window.skullApp.viewer, d = v._direction(), r = ( x ) => Math.round( x * 1000 ) / 1000; return { ...window.__tap, did: v.motionView?.did || null, through: [ ...v.seeThrough || [] ].sort().join( ' ' ), eye: [ r( d.theta ), r( d.phi ), r( v.camera.position.distanceTo( v.controls.target ) ) ].join( ' ' ) }; } ); };
+      const same = ( a, b ) => a.did === b.did && a.through === b.through && a.eye === b.eye, says = ( a ) => a.did + ', from ' + a.eye + ', through ' + ( a.through || 'nothing' );
+      await still(); await open( 180 );
+      await does( () => document.getElementById( 'motion-play' ).click() );
+      const want = await now();
+      t.ok( want.did === 'turned' && want.known, 'from behind, where it is hidden, the view turns to the muscle (' + says( want ) + ')', JSON.stringify( want ) );
+      await open( 180 );
+      const made = await ready(); await tap();
+      const known = await now();
+      t.ok( made && known.hers && known.known, 'with the card open for a moment, the side to look from is known when Play is tapped', JSON.stringify( known ) );
+      t.ok( same( known, want ), 'and it is the same one (' + says( known ) + ')', JSON.stringify( [ known, want ] ) );
+      // (nothing of it made ready from here on; and a small muscle far away is hidden, so that nothing is known from before)
+      await does( () => { const v = window.skullApp.viewer; v.motionAhead.also = () => {}; v.hide( 'muscle.pronator_quadratus_r' ); } );
+      await open( 180 ); await tap();
+      const found = await now();
+      t.ok( found.hers && ! found.known && found.looking, 'tapped at once, it is looked for after the tap, not in it', JSON.stringify( found ) );
+      t.ok( same( found, want ), 'and the same is found (' + says( found ) + ')', JSON.stringify( [ found, want ] ) );
+      // from in front, where the pectoralis major covers it, and a hand on the model right after the tap
+      await open( 0 ); await does( () => document.getElementById( 'motion-play' ).click() );
+      const front = await now();
+      await does( () => window.skullApp.viewer.hide( 'muscle.palmaris_longus_r' ) );
+      await open( 0 ); const before = await does( () => window.skullApp.viewer.camera.position.toArray().map( ( x ) => x.toFixed( 4 ) ).join( ' ' ) );
+      await does( () => { window.__off = true; } ); await tap(); await p.waitForTimeout( 1500 );
+      const off = await now(), after = await does( () => window.skullApp.viewer.camera.position.toArray().map( ( x ) => x.toFixed( 4 ) ).join( ' ' ) );
+      t.ok( off.looking && off.did === null && before === after, 'a hand on the model calls the look off: the view stays where she has it', JSON.stringify( { off, before, after } ) );
+      t.ok( front.through !== '' && off.through === front.through, 'and what covers the muscle goes see-through all the same (' + ( off.through || 'nothing' ) + ')', JSON.stringify( [ off, front ] ) );
+      await does( () => { window.__off = false; const v = window.skullApp.viewer; v.select( null ); v.setHidden( [] ); } ); await still();
+      const left = await does( () => { const v = window.skullApp.viewer; return { through: v.seeThrough?.size || 0, wait: !! v._focusWait, bent: !! v._motionParts }; } );
+      t.ok( ! left.through && ! left.wait && ! left.bent, 'with the card closed nothing of it is left', JSON.stringify( left ) );
+    },
+  },
+  {
     // (2026-12-23) With every region and layer on, a frame set up 904 parts one by one, twice. Now the parts that look
     // alike are drawn together (js/together.js), each still in its own place: the same picture to the pixel, in a few draws.
     id: 'together', title: 'The parts are drawn together: the same picture, in a few draws', orientations: [ 'portrait' ],
