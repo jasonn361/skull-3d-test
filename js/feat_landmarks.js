@@ -2,7 +2,7 @@
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { $, cardScroll, notice, scrollCard, softName } from './ui.js';
 import { LandmarkPins } from './pins.js';
-import { allNow, FRESH } from './turns.js';
+import { allNow, FRESH, inTurns } from './turns.js';
 import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
 import { installTwins } from './twins.js';
@@ -66,54 +66,45 @@ async function readRegions( url ) {
 // loads that one first, and the others only when the page changes level)
 export async function prepareFeature( section, options = {} ) {
   const joined = Array.isArray( section.landmarksUrl );
-  const own = await Promise.all( ( joined ? section.landmarksUrl : [ section.landmarksUrl ] ).map( ( u ) => readJson( u ) ) ).catch( ( e ) => { throw new Error( 'Landmarks: ' + e.message ); } );
+  const own = await Promise.all( [ section.landmarksUrl ].flat().map( ( u ) => readJson( u ) ) ).catch( ( e ) => { throw new Error( 'Landmarks: ' + e.message ); } );
+  // beside every landmark file lie its shaded regions, one file for the three levels (the lower limb) or one per level
+  // (regions_files, the skull: only the level in use is downloaded), and the patches of its typical areas (brief 56, a landmark
+  // whose place varies). The file itself says which of them there are, so what a member of a joined view has not is never asked
+  // for. All of it is asked for now, while the landmark files are joined: one after the other each waited for a page that
+  // is busy with its model (the names came back seconds after it)
+  const files = joinJson( own.map( ( d ) => d?.regions_files ) ), perLevel = own.map( ( d ) => !! d?.regions_files );
+  const typical = own.map( ( d ) => !! d?.landmarks?.some( ( model ) => model.typical_area === true ) );
+  const beside = ( name ) => besideAll( section.landmarksUrl, name );
+  const one = async ( u, name ) => { const r = await fetch( u.replace( /[^/]+$/, name ), { cache: 'no-cache' } ); return r.ok ? r.json() : null; };
+  const read = ! files ? () => readRegions( beside( 'landmark_regions.json' ) )
+    : ! joined ? ( level ) => readRegions( beside( files[ level ] ) )
+      : async ( level ) => joinSoon( await Promise.all( section.landmarksUrl.map( async ( u, i ) => ( perLevel[ i ] && await one( u, files[ level ] ) ) || one( u, 'landmark_regions.json' ) ) ) );
+  const readPatches = async () => {
+    const name = 'typical_area_patches.json';
+    const found = joined ? joinJson( await Promise.all( beside( name ).map( ( u, i ) => ( typical[ i ] ? readJson( u ).catch( () => null ) : null ) ) ) )
+      : typical[ 0 ] ? await one( section.landmarksUrl, name ) : null;
+    return found?.version === 1 && found.marks ? found : null;
+  };
+  const level = ! files ? null : files[ options.level ] ? options.level : files.medium ? 'medium' : Object.keys( files )[ 0 ];
+  const regions = read( level ), patches = readPatches().catch( () => null ); // (without them a typical area keeps its plain region)
+  regions.catch( () => {} ); // (told below)
   const data = joined ? await joinSoon( own ) : own[ 0 ];
   // a joined view: how many pieces of each card every member's own file has (regionOf): [ { id, cards: Map } ]
   if ( joined ) data.homes = own.map( ( d, i ) => ( { id: section.members[ i ].id, cards: ( d?.landmarks || [] ).reduce( ( m, r ) => m.set( r.card || r.id, ( m.get( r.card || r.id ) || 0 ) + 1 ), new Map() ) } ) );
   if ( data.version !== 1 || ! Array.isArray( data.landmarks ) ) throw new Error( 'Invalid landmark data' );
-  // the shaded regions, beside the landmark file: one file for the three levels (the lower limb),
-  // or one file per level (regions_files, the skull: only the level in use is downloaded)
-  const beside = ( name ) => besideAll( section.landmarksUrl, name );
-  // a joined view: each member's own landmark file (undefined: could not be read), read once
-  let members = null;
-  const memberFiles = () => members ||= Promise.all( ( Array.isArray( section.landmarksUrl ) ? section.landmarksUrl : [] ).map( ( u ) => fetch( u ).then( ( r ) => r.ok ? r.json() : undefined ).catch( () => undefined ) ) );
-  const files = data.regions_files;
-  if ( files && typeof files === 'object' && Array.isArray( section.landmarksUrl ) ) {
-    // (2026-12-18) a joined view where one member keeps one file per level (the skull) and the others one file
-    // for all levels (its muscles): each member's own file
-    const level = files[ options.level ] ? options.level : files.medium ? 'medium' : Object.keys( files )[ 0 ];
-    const own = async ( u, name ) => { const r = await fetch( u.replace( /[^/]+$/, name ), { cache: 'no-cache' } ); return r.ok ? r.json() : null; };
-    // (2026-12-18) which members keep one file per level: asked of each member's own landmark file, so the others'
-    // missing per-level files are never requested (four failed downloads in the whole-body view)
-    const perLevel = ( await memberFiles() ).map( ( d ) => d === undefined || !! d?.regions_files );
-    const each = async ( lv ) => joinSoon( await Promise.all( section.landmarksUrl.map( async ( u, i ) => ( perLevel[ i ] && await own( u, files[ lv ] ) ) || own( u, 'landmark_regions.json' ) ) ) );
-    data.regions = await each( level );
-    if ( ! data.regions ) throw new Error( 'Landmark regions: none' );
+  data.regions = await regions;
+  if ( ! data.regions ) throw new Error( 'Landmark regions: none' );
+  if ( files ) {
     data.regions.loaded = [ level ];
-    data.regions.load = async ( other ) => files[ other ] ? ( await each( other ) )?.marks || null : null;
-  } else if ( files && typeof files === 'object' ) {
-    const level = files[ options.level ] ? options.level : files.medium ? 'medium' : Object.keys( files )[ 0 ];
-    data.regions = await readRegions( beside( files[ level ] ) );
-    data.regions.loaded = [ level ];
-    data.regions.load = async ( other ) => files[ other ] ? ( await readRegions( beside( files[ other ] ) ) ).marks : null;
-  } else data.regions = await readRegions( beside( 'landmark_regions.json' ) );
-  // brief 56: the patches of the typical areas (a landmark whose place varies), beside the landmark file
-  data.regions.patches = null;
-  if ( data.landmarks.some( ( model ) => model.typical_area === true ) ) {
-    try {
-      const url = beside( 'typical_area_patches.json' );
-      const response = Array.isArray( url ) ? null : await fetch( url, { cache: 'no-cache' } );
-      // (a region with members: each member's file that exists; the pelvis has no typical areas, the leg has)
-      const patches = Array.isArray( url )
-        ? await ( async () => { const own = await memberFiles(); return joinJson( await Promise.all( url.map( ( u, i ) => ( own[ i ] === undefined || own[ i ]?.landmarks?.some( ( m ) => m.typical_area === true ) ) ? readJson( u ).catch( () => null ) : null ) ) ); } )()
-        : response.ok ? await response.json() : null;
-      if ( patches?.version === 1 && patches.marks ) data.regions.patches = patches;
-    } catch { data.regions.patches = null; }   // without them a typical area keeps its plain region
+    data.regions.load = async ( other ) => files[ other ] ? ( await read( other ) )?.marks || null : null;
   }
+  data.regions.patches = await patches;
   return async ( app, host ) => {
     const content = await app.contentReady;
     if ( ! content ) return null;
-    const feature = new LandmarkFeature( app, host, data, content );
+    const feature = new LandmarkFeature( app, host, content );
+    // (the model is in her hands already: the 5,000 landmarks of the whole body and their rows in the parts list took 100 ms)
+    await inTurns( feature.steps( data ), () => true, 6 );
     if ( ! feature.byId.size ) return null;
     app.landmarks = feature;
     feature.mount();
@@ -125,7 +116,7 @@ export async function prepareFeature( section, options = {} ) {
 const CLEAR = 0.75;
 
 class LandmarkFeature {
-  constructor( app, host, data, content ) {
+  constructor( app, host, content ) {
     this.app = app;
     this.host = host;
     this.viewer = app.viewer;
@@ -137,8 +128,21 @@ class LandmarkFeature {
     // the left and the right bone): each part has its own entry (its own id), model.card names
     // the card; without it the entry's id is the card's id (the lower limb)
     this.byCard = new Map();
+    this.alone = null;          // what was hidden when a covered landmark's bone was shown alone (setAlone)
+    this.active = null;
+    this.family = null;   // the family of a tooth's landmarks that is shown while no landmark is open (null: the main parts)
+    this.addressed = null;
+    this.relationPaint = null;
+    this.solo = false;          // "Show on model" pressed on a landmark: only it is coloured on the bone
+    this.noticed = false;
+    this.flash = false;
+    this.provider = ( row ) => this.treeRows( row );
+  }
+
+  // what is made of the files, in steps (js/turns.js); mount() then puts it into the page
+  * steps( data ) {
     for ( const model of data.landmarks ) {
-      const card = content.cards.get( model.card || model.id );
+      const card = this.content.cards.get( model.card || model.id );
       if ( card?.type !== 'landmark' || ! this.viewer.parts.has( model.part ) || this.byId.has( model.id ) ) continue;
       const entry = { ...model, card };
       this.byId.set( model.id, entry );
@@ -148,20 +152,16 @@ class LandmarkFeature {
       this.byCard.get( card.id ).push( entry );
     }
     this.homes = data.homes || [];
-    this.alone = null;          // what was hidden when a covered landmark's bone was shown alone (setAlone)
-    this.active = null;
-    this.family = null;   // the family of a tooth's landmarks that is shown while no landmark is open (null: the main parts)
-    this.addressed = null;
-    this.relationPaint = null;
-    this.solo = false;          // "Show on model" pressed on a landmark: only it is coloured on the bone
-    this.noticed = false;
-    this.provider = ( row ) => this.treeRows( row );
+    if ( ! this.byId.size ) return;
+    yield FRESH;
     this.pins = new LandmarkPins( this.viewer, [ ...this.byId.values() ] );
+    yield FRESH;
     this.regions = new LandmarkRegions( this.viewer, data.regions,
       [ ...this.byId.values() ].map( ( entry ) => ( { id: entry.id, part: entry.part, kind: entry.kind, depth: entry.card.depth, typical: entry.typical_area === true, line: !! entry.curve } ) ),
       { nameOf: ( id ) => { const names = this.byId.get( id ).card.names; return names[ getLang() ] || names.en; },
         noteOf: ( id ) => this.noteOf( this.byId.get( id ) ) } );
     this.pins.regions = this.regions;   // (the way a landmark is looked at depends on what shows of its paint)
+    yield FRESH;
     // drawn lines (a smooth tube through the way points of the record, js/curves.js): painted beside the regions
     this.curves = new LandmarkCurves( this.viewer, [ ...this.byId.values() ], ( id ) => this.regions.colourOf( id ) );
     if ( this.curves.size ) {
@@ -170,7 +170,9 @@ class LandmarkFeature {
     }
     // one item across several bones (card.whole: the pelvis's brim, inlet, joints): its pieces on the other bones too
     this.twins = installTwins( this );
-    this.flash = false;
+    // its rows in the parts list, under those of the parts
+    yield FRESH;
+    yield * this.app.tree.ui.childrenSteps( this.provider );
   }
 
   mount() {
@@ -200,7 +202,6 @@ class LandmarkFeature {
     this.card.onAttachmentSite = ( id ) => this.select( id );
     this.card.addTab( 'landmarks', 'tab_landmarks', ( panel, context ) => this.render( panel, context ) );
     this.panel = this.card.tabs.get( 'landmarks' ).panel;
-    this.app.tree.ui.setChildrenProvider( this.provider );
     this.viewer.on( 'select', ( part ) => {
       if ( this.byId.get( this.active )?.part !== part ) this.clearSelection();
       this.family = null;
@@ -348,7 +349,7 @@ class LandmarkFeature {
   // it and from where it shows is worked out after that picture, a little at a time (lookSoon)
   select( id, { source = 'list', ms = 350, soon = false } = {} ) {
     const entry = this.byId.get( id );
-    if ( ! entry || ( source !== 'url' && ! this.entitled( entry ) ) ) return false;
+    if ( ! this.panel || ! entry || ( source !== 'url' && ! this.entitled( entry ) ) ) return false; // (no panel: not in the page yet)
     const bone = this.viewer.parts.get( entry.part );
     if ( ! bone?.mesh || bone.missing ) return false;
     soon = soon && this.viewer.selected === entry.part;

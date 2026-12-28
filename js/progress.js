@@ -1,6 +1,7 @@
 // The daily review's model (lean 1b plan, pass 3): the section's questions filtered, the study
 // engine (questions.js) and the runner on her progress store (store.js). No DOM here.
-import { makeEngine, Runner } from './questions.js';
+import { engineSteps, Runner } from './questions.js';
+import { allNow } from './turns.js';
 import { studyDay } from './review.js';
 import { getLang } from './i18n.js';
 
@@ -31,12 +32,15 @@ export function factsShown( q, facts, lang = getLang() ) {
 // Returns { data, dropped: { kind, id, kinds, facts } }.
 // landmarks 'core': a question about a landmark outside the Core set is left out (cards: the
 // section's cards by id; a landmark card has depth 'core' or another depth).
-export function filterQuestions( data, { skipKinds = [], skipIds = [], askKinds = ASK_KINDS, facts = new Map(), landmarks = 'all', cards = new Map(), lang = getLang() } = {} ) {
+export function filterQuestions( data, what ) { return allNow( filterSteps( data, what ) ); }
+function * filterSteps( data, { skipKinds = [], skipIds = [], askKinds = ASK_KINDS, facts = new Map(), landmarks = 'all', cards = new Map(), lang = getLang() } = {} ) {
   const kinds = new Set( skipKinds ), ids = new Set( skipIds ), ask = new Set( askKinds );
   const dropped = { kind: 0, id: 0, kinds: 0, facts: 0, depth: 0 };
   const outsideCore = ( q ) => { const c = cards.get( q.item ); return landmarks === 'core' && !! c && c.type === 'landmark' && c.depth !== 'core'; };
   const list = [];
+  let n = 0;
   for ( const q of isPlain( data ) && Array.isArray( data.questions ) ? data.questions : [] ) {
+    if ( ++ n % 100 === 0 ) yield;
     if ( ! isPlain( q ) ) continue;
     if ( kinds.has( q.kind + '.' + q.template ) ) dropped.kind ++;
     else if ( ids.has( q.id ) ) dropped.id ++;
@@ -83,14 +87,16 @@ export function partKindsOf( manifest ) {
   return out;
 }
 
-// The engine and its runner. content: the section's SectionContent (cards, facts, muscles).
-export function makeReview( { tree, content, questions, manifest, section, store, now, zone = null, mode, typeName, askKinds = ASK_KINDS, landmarks = 'all' } ) {
-  const review = section.review || {};
-  const f = filterQuestions( questions, { skipKinds: review.skip_kinds, skipIds: review.skip_ids, askKinds, facts: content.facts, landmarks, cards: content.cards, lang: getLang() } );
-  const engine = makeEngine( {
+// The engine and its runner. content: the section's SectionContent (cards, facts, muscles). In steps (js/turns.js), or in one go.
+export function makeReview( from ) { return allNow( reviewSteps( from ) ); }
+export function * reviewSteps( { tree, content, questions, manifest, section, store, now, zone = null, mode, typeName, askKinds = ASK_KINDS, landmarks = 'all' } ) {
+  const review = section.review || {}, lang = getLang(); // (one language for all of it, also when she changes it between two steps)
+  const f = yield * filterSteps( questions, { skipKinds: review.skip_kinds, skipIds: review.skip_ids, askKinds, facts: content.facts, landmarks, cards: content.cards, lang } );
+  yield;
+  const engine = yield * engineSteps( {
     tree,
     cards: { cards: [ ...content.cards.values() ] },
-    facts: { facts: [ ...content.facts.values() ].filter( ( fact ) => langOk( fact, getLang() ) ), muscles: [ ...content.muscles.values() ] },
+    facts: { facts: [ ...content.facts.values() ].filter( ( fact ) => langOk( fact, lang ) ), muscles: [ ...content.muscles.values() ] },
     questions: f.data,
     partNames: partNamesOf( manifest ),
     partKinds: partKindsOf( manifest ),

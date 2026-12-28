@@ -12,6 +12,7 @@
 // days with a fake clock and the store's memory backend.
 
 import { schedule, answeredOn, kindList, pickKind, planDay, studyDay, MODES } from './review.js';
+import { allNow } from './turns.js';
 
 export const TAP_MM = 8; // a tap this close to a landmark (or to its line anchor) can name it (Q6)
 export const STATION_SIZE = 8;
@@ -123,16 +124,19 @@ export function treeForEngine( tree ) {
 // partKinds: what each part of the model is, by its id without the side ('bone', 'tooth',
 // 'cartilage', 'muscle', 'ligament', 'nerve', or null for a part with no kind); progress.js
 // partKindsOf makes it from the manifest. Without it a bone card is a bone, as before.
-export function makeEngine( { tree, cards, facts, questions, partNames, partKinds, derive } ) {
-  const e = new Engine( tree, cards, facts, questions, partNames, partKinds );
-  if ( derive ) e.derive();
+export function makeEngine( from ) { return allNow( engineSteps( from ) ); }
+// the same in steps (js/turns.js): the questions of the whole body take the page 70 ms
+export function * engineSteps( { tree, cards, facts, questions, partNames, partKinds, derive } ) {
+  const e = new Engine();
+  yield * e._build( treeForEngine( tree ), cards, facts, questions, partNames, partKinds );
+  if ( derive ) yield * e._derive();
   return e;
 }
+const SOME = 40;   // so many of a long list make a step
 
 export class Engine {
 
-  constructor( tree, cards, facts, questions, partNames, partKinds ) {
-    tree = treeForEngine( tree );
+  * _build( tree, cards, facts, questions, partNames, partKinds ) {
     this.partKinds = isPlain( partKinds ) ? partKinds : null;
     this.problems = [];
     this.cards = new Map();
@@ -156,15 +160,17 @@ export class Engine {
     this.itemNames = isPlain( questions ) && isPlain( questions.item_names ) ? questions.item_names : {};
     this.groups = isPlain( tree ) && isPlain( tree.groups_of_parts ) ? tree.groups_of_parts : {};
     this.regions = [];
-    this._questions( isPlain( questions ) && Array.isArray( questions.questions ) ? questions.questions : [] );
-    this._layout( tree );
+    yield;
+    yield * this._questions( isPlain( questions ) && Array.isArray( questions.questions ) ? questions.questions : [] );
+    yield * this._layout( tree );
   }
 
   // ---- questions made from the file's multiple choice questions (no new facts, no new prose):
   // - true_false: the mcq's own question with one of its options as the proposed answer; true
   //   when it is the mcq's answer. Two from each mcq: its answer and one of its other options.
   // - choose_all: "choose every landmark on this bone" (below).
-  derive() {
+  * _derive() {
+    let n = 0;
     const add = ( q ) => {
       if ( this.q.has( q.id ) ) return;
       this.q.set( q.id, q );
@@ -175,6 +181,7 @@ export class Engine {
     };
     const mcqs = [ ...this.q.values() ].filter( ( q ) => q.kind === 'mcq' );
     for ( const q of mcqs ) {
+      if ( ++ n % SOME === 0 ) yield;
       const answer = this.answerOf( q );
       const others = q.options.filter( ( k ) => k !== answer );
       if ( ! others.length ) continue;
@@ -195,7 +202,10 @@ export class Engine {
     const lms = [ ...this.items.entries() ].filter( ( [ id, it ] ) => it.type === 'landmark' && onBone( it.part ) && this.byItem.has( id ) );
     const nameCount = new Map();
     // counted over every landmark card, asked or not (Core leaves some out)
-    for ( const [ id, c ] of this.cards ) if ( c.type === 'landmark' && onBone( c.part ) ) for ( const x of this._forms( id ) ) nameCount.set( fold( x ), ( nameCount.get( fold( x ) ) || 0 ) + 1 );
+    for ( const [ id, c ] of this.cards ) {
+      if ( ++ n % SOME === 0 ) yield;
+      if ( c.type === 'landmark' && onBone( c.part ) ) for ( const x of this._forms( id ) ) nameCount.set( fold( x ), ( nameCount.get( fold( x ) ) || 0 ) + 1 );
+    }
     const boneWords = new Set();
     for ( const [ id, it ] of this.items ) if ( it.type !== 'landmark' && it.type !== 'part' ) for ( const x of this._forms( id ) ) {
       const w = fold( x ).replace( /^(xuong|cac xuong|nhom xuong) /, '' ).replace( /^the /, '' );
@@ -213,11 +223,14 @@ export class Engine {
       return ! forms.some( ( f ) => words.some( ( w ) => ( ' ' + f + ' ' ).includes( ' ' + w + ' ' ) ) );
     };
     const byBone = new Map();
-    for ( const [ id, it ] of lms ) if ( it.part && plain( id ) ) {
+    for ( const [ id, it ] of lms ) {
+      if ( ++ n % SOME === 0 ) yield;
+      if ( ! it.part || ! plain( id ) ) continue;
       if ( ! byBone.has( it.part ) ) byBone.set( it.part, [] );
       byBone.get( it.part ).push( id );
     }
     for ( const [ bone, own ] of byBone ) {
+      yield;
       const it = this.items.get( bone );
       if ( ! it || it.type !== 'bone' || ! this.byItem.has( bone ) || own.length < 2 ) continue;
       const r = seeded( 'all:' + bone );
@@ -233,10 +246,12 @@ export class Engine {
     }
   }
 
-  _questions( list ) {
+  * _questions( list ) {
     this.q = new Map();
     this.byItem = new Map(); // item -> Map slot -> [ q ]
+    let n = 0;
     for ( const q of list ) {
+      if ( ++ n % SOME === 0 ) yield;
       const why = this._refuse( q );
       if ( why ) { this.problems.push( 'question ' + ( isPlain( q ) ? str( q.id ) : '?' ) + ': ' + why ); continue; }
       this.q.set( q.id, q );
@@ -292,7 +307,7 @@ export class Engine {
   // A type for what the review does with an item, not a list of what it may be: 'landmark',
   // 'bone', 'group', 'metatarsal' (a single one, without a card) and 'part', which is every other
   // card (a muscle, a ligament, a nerve, a part of a cut view, whatever layer comes next).
-  _layout( tree ) {
+  * _layout( tree ) {
     // the id a part of the model is asked by: its own, or the one without its side (the tree lists
     // "rib_1_r" and "rib_1_l", the card and the questions are of rib_1)
     const own = ( part ) => ( this.cards.has( part ) || this.byItem.has( part ) ? part : part.replace( /_[rl]$/, '' ) );
@@ -310,7 +325,10 @@ export class Engine {
     }
     const typeOf = ( c ) => ( [ 'landmark', 'bone', 'group' ].includes( c.type ) ? c.type : c.type === 'region' ? null : 'part' );
     this.items = new Map();
+    yield;
+    let n = 0;
     for ( const id of this.byItem.keys() ) {
+      if ( ++ n % SOME === 0 ) yield;
       const c = this.cards.get( id );
       const type = c ? typeOf( c ) : metatarsals.includes( id ) ? 'metatarsal' : null;
       if ( ! type ) { this.problems.push( 'item ' + id + ': no card' ); continue; }
@@ -319,6 +337,7 @@ export class Engine {
       const isPart = type === 'part' || ( type === 'landmark' && this.cards.has( part ) && typeOf( this.cards.get( part ) ) === 'part' );
       this.items.set( id, { id, type, part, group: type === 'metatarsal' ? 'metatarsals' : null, regions: this._regionsOf( c, at.region, isPart ), core: type !== 'landmark' || c.depth === 'core', layer: at.layer } );
     }
+    yield;
     const order = [], done = new Set();
     const landmarks = new Map(), groups = new Map(); // of each part, in the files' order
     for ( const c of this.cards.values() ) if ( c.type === 'landmark' ) { if ( ! landmarks.has( c.part ) ) landmarks.set( c.part, [] ); landmarks.get( c.part ).push( c.id ); }
@@ -336,6 +355,7 @@ export class Engine {
     }
     for ( const id of this.byItem.keys() ) push( id );
     for ( const it of this.items.values() ) if ( it.type === 'metatarsal' ) { const g = this.items.get( it.group ); it.regions = g ? g.regions.slice() : it.regions; if ( ! g ) it.group = null; }
+    yield;
     this.order = order;
     this.info = {};
     this.under = new Map(); // part -> the part itself and its landmarks, by their place in the order
