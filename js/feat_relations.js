@@ -810,6 +810,9 @@ class RelationsFeature {
     return true;
   }
 
+  // Reset: "Show on model" as at first
+  reset() { if ( ! this.onModel ) this.host.setSetting( 'relOnModel', true ); this.open = this.row = null; this.sync(); }
+
   // the state a "back" returns to
   snapshot() { return { open: this.open, row: this.row, shown: this.shown(), scroll: cardScroll() }; }
 

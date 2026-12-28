@@ -271,7 +271,7 @@ export function fitAudit( opt ) {
   }
 
   // the names on the model (they take no taps, so the test above skips them): one partly under a panel
-  const PANELS = [ '#parts-drawer', '#card', '#rail', '#my-notes', '#review-panel', '#views .views-six', '#views .reset', '#spread-amount', '#topbar .layer-bar-chip', '#topbar #stage-search', '#topbar #parts-tab', '#hint', '#notice', '#btn-putback' ];
+  const PANELS = [ '#parts-drawer', '#card', '#rail', '#my-notes', '#review-panel', '#views .views-six', '#views .reset', '#spread-amount', '#rest-pale', '#topbar .layer-bar-chip', '#topbar #stage-search', '#topbar #parts-tab', '#hint', '#notice', '#btn-putback' ];
   const panels = PANELS.flatMap( ( q ) => [ ...document.querySelectorAll( q ) ] ).filter( shown );
   for ( const n of document.querySelectorAll( '#landmark-labels .lm-label.on' ) ) {
     if ( ! shown( n ) ) continue;
@@ -326,7 +326,7 @@ export function fitAudit( opt ) {
     }
   }
   // what stands on the stage side by side
-  const stage = [ '#card', '#spread-amount', '#views .views-six', '#views .reset', '#update-banner', '#btn-putback', '#parts-tab', '#stage-search' ].map( ( q ) => document.querySelector( q ) ).filter( ( e ) => e && shown( e ) );
+  const stage = [ '#card', '#rest-pale', '#spread-amount', '#views .views-six', '#views .reset', '#update-banner', '#btn-putback', '#parts-tab', '#stage-search' ].map( ( q ) => document.querySelector( q ) ).filter( ( e ) => e && shown( e ) );
   for ( let i = 0; i < stage.length; i ++ ) for ( let j = i + 1; j < stage.length; j ++ ) {
     const a = R( stage[ i ] ), b = R( stage[ j ] ), l = Math.max( a.left, b.left ), r = Math.min( a.right, b.right ), t = Math.max( a.top, b.top ), u = Math.min( a.bottom, b.bottom );
     if ( r - l > 1 && u - t > 1 && meets( stage[ i ], stage[ j ], l, t, r, u ) ) add( 'stage-over', stage[ i ], label( stage[ i ] ), a, { with: keyOf( stage[ j ] ), px: rnd( Math.min( r - l, u - t ) ), box2: boxOf( b ) } );

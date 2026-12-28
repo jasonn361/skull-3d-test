@@ -11,7 +11,7 @@
 //    three.js would have given the part, worked out here in the same way, so every point lands on the same spot;
 //  - a look is one set of the settings a part's material has (cel-material.js); parts with the same set share a draw,
 //    and where nearly every part has tones of its own (Colour by bone) the tones come from a table as well;
-//  - the pale see-through parts ("Only this" leaves the other layers so) are drawn from the back to the front, in the
+//  - the pale see-through parts (a whole lit by a card's row leaves the other layers so) are drawn from the back to the front, in the
 //    very order three.js would have put them in;
 //  - what is drawn in a way of its own is drawn on its own, as before: the picked part and the parts a question asks
 //    about (their stencil), what lies in front of a muscle that plays, a part that something hangs on (its painted
@@ -549,7 +549,7 @@ export class Together {
     if ( this.off ) return;
     try {
       ahead.add( celTogether( mat, this._tablePlaces(), this._tableTones() ), null, true, { runs: true } ); // (Colour by bone)
-      if ( pale && this._paleOf( pale ) >= 0 ) ahead.add( this._paleMat, null, true, { runs: true } );      // ("Only this")
+      if ( pale && this._paleOf( pale ) >= 0 ) ahead.add( this._paleMat, null, true, { runs: true } );      // (a whole that a card's row lights: Viewer.setLit)
       if ( this.v.section.motionsUrl ) {   // (a Play)
         const three = [ Float32Array, 3, false ], short = [ Int16Array, 4, true ], part = { position: three, normal: short, snormal: three, aux: [ Float32Array, 4, false ], color: [ Uint16Array, 4, true ], position1: three, position2: three, position3: three, normal1: short, normal2: short, normal3: short };
         ahead.add( celTogether( mat, this._tablePlaces(), null, true ), part, true, { runs: true } );
