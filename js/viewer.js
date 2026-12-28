@@ -165,7 +165,7 @@ const GHOST_OPACITY = 0.25;
 // What moves and where to is worked out in js/spread.js from the parts' shapes and from the
 // region's own description (setSpreadData); nothing in this file knows which region it shows.
 const APART_MS = 280;
-const SPREAD_OPEN = 0.07; // several layers on: how far the parts around the selected one open up at most (SpreadWorld rule frontOpen; 0: only what is in the way moves)
+const SPREAD_OPEN = 0.07; // how far the parts around the selected one open up at most (SpreadWorld rule frontOpen; 0: only what is in the way moves)
 const TAP_MOST = 280; // ms: how long the spread of the part under a resting finger is worked out ahead (tapAhead), and the longest turn of that work
 const TAP_SLICE_MS = 8;
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
@@ -653,7 +653,8 @@ export class Viewer {
     this._spreadWorld = null; this._spreadWorlds = null;
     // selecting a part spreads around it (the page's default; false: only "Spread apart" does)
     this.spreadOnSelect = true;
-    this.spreadTogether = true; // (several layers spread as one world, see _layered)
+    this.spreadTogether = true; // (all that is on spreads as one world, see _layered)
+    this.spreadThen = false; // (a stored view of one layer: as it was spread before 2026-12-28, until another part is picked or all is put back)
     // the selected part is the camera's pivot: the view glides to centre on it and turning goes
     // round it (also as it moves out when spread) until it is deselected; then the pivot glides
     // back to the middle of the model (the page's default; false: the camera stays where it is)
@@ -2021,6 +2022,7 @@ export class Viewer {
   }
 
   pickables() {
+    this._motionFresh?.();   // (a Play whose bent parts lie on the graphics chip: their points as they are now, js/muscle_motion.js _light)
     const out = [];
     for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.faded ) out.push( p.mesh );
     return out;
@@ -2180,10 +2182,30 @@ export class Viewer {
   // The spread as it stands with no part selected (a tap beside the model after a pick, see _apartDrop), put back in
   // another view (main.js takeView): spread around the part id at once, without selecting it.
   apartAround( id ) {
-    const p = this.parts.get( id );
-    if ( this.selected || this._ap.on || ! p || ! p.mesh || this.stressCount !== 1 || this.shownCount() < 2 ) return false;
+    if ( ! this._canAround( id ) ) return false;
     this._apFree = id;
     this._apartAim( id, 0 );
+    return true;
+  }
+
+  _canAround( id ) { return ! this.selected && ! this._ap.on && !! this.parts.get( id )?.mesh && this.stressCount === 1 && this.shownCount() >= 2; }
+
+  // A page that goes on from another one (js/main.js carryView): the parts stand where they stood there, spread around the
+  // part id (the selected one, or with none selected as in apartAround), until this page's own plan is made; then they go on
+  // from there to its places. places: [ [ id, x, y, z ], ... ] as they were drawn. Only where several layers are one world,
+  // whose plan comes a moment later (false else: nothing done).
+  apartFrom( id, places ) {
+    const a = this._ap;
+    if ( a.on || ! this._layered || ! ( this.selected ? this.selected === id && this.canApart() : this._canAround( id ) ) ) return false;
+    const to = new Map();
+    for ( const [ k, ...at ] of places || [] ) if ( this.parts.get( k )?.mesh ) to.set( k, new THREE.Vector3( ...at ).divideScalar( this._spreadK( k ) ) );
+    if ( ! to.size ) return false;
+    if ( ! this.selected ) this._apFree = id;
+    a.on = true; a.id = id; a.to = to;
+    this._apartShow( 1, a.cur, 1 );
+    this._apartAim( id, 0 );
+    if ( this._planJob ) this._planJob.ms = this._apartMs( APART_MS ); // (nothing moves until the plan is there)
+    this.emit( 'apart', { on: true, id } );
     return true;
   }
 
@@ -2191,7 +2213,9 @@ export class Viewer {
   // screen, or at once. 'apart' ( { on, id } ) when either changed. planned: with the plan just made
   // (_planLater), for the view it was made for: a turn meanwhile has its own time (_turnSoon).
   _apartAim( id, ms, keep = false, planned = false ) {
-    const a = this._ap, on = !! id, W = on ? this._world( this._byKind ? this._spreadKind( id ) : null, id ) : null;
+    const a = this._ap, on = !! id;
+    if ( ! on || ( a.on && a.id !== id ) ) this.spreadThen = false;
+    const W = on ? this._world( this._byKind ? this._spreadKind( id ) : null, id ) : null;
     this._turnOff();
     if ( ! on && ! a.on ) {
       if ( ! a.anim && ! a.cur.size && a.u === 0 ) return; // nothing to put back
@@ -2249,10 +2273,11 @@ export class Viewer {
   // are made there and the calmest is taken, and a broad muscle's held the page for seconds.)
   // (2026-12-23: the plans of several layers as one world, and the solids they need, are made by a worker beside the page
   // (_planBeside); in turns on the page only where that cannot be used.)
-  // True while it is on its way (the aim waits for it); false when it can be made at once.
+  // True while it is on its way (the aim waits for it); false when it can be made at once, or has to be (planNow: a
+  // stored view that is drawn and put away again in one task, js/still.js showView).
   _planLater( id, ms, keep ) {
     const W = this._world( this._byKind ? this._spreadKind( id ) : null, id ), front = !! W && W.R.front > 0; // (front: several layers as one world; its plans ask for the solids they need themselves)
-    if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many && ! front ) || ( ( front || ! W.missing().length ) && this._planReady( W, id, keep ) ) ) return false;
+    if ( ! W || this.planNow || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many && ! front ) || ( ( front || ! W.missing().length ) && this._planReady( W, id, keep ) ) ) return false;
     const j = this._planJob;
     if ( j && j.id === id && j.W === W ) {
       j.ms = ms; j.keep = keep;
@@ -2653,7 +2678,7 @@ export class Viewer {
   _apartMore( id ) {
     const a = this._ap, W = this._world( null, id );
     if ( ! ( W.R.front > 0 ) ) for ( const k of W.missing() ) W.solid( k );
-    const again = a.applied.has( id ), r = W.more( id, this._moreAsk( W, id, a ) ); // (her hand moves stay put)
+    const again = a.applied.has( id ), ask = this._moreAsk( W, id, a ), r = W.more( id, ask ); // (her hand moves stay put)
     // A part that was slid out before is still on its rails (SpreadWorld.more), where the place it slid from is free.
     let was = a.slid.get( id );
     if ( was && ! r.back ) { was = null; a.slid.delete( id ); }
@@ -2677,7 +2702,7 @@ export class Viewer {
       s.forEach( ( x, k ) => at.addScaledVector( a.rails[ k ].dir, x ) );
       const i = s.findIndex( ( x ) => x > 0 );
       if ( i >= 0 && a.rails[ i ].home && s[ i ] >= a.rails[ i ].len - 1e-9 && s.every( ( x, k ) => k === i || x === 0 ) ) at.set( 0, 0, 0 );
-      if ( at.lengthSq() < 1e-18 ) out.delete( id ); else out.set( id, at );
+      for ( const k of [ id, ...ask.own ] ) if ( at.lengthSq() < 1e-18 ) out.delete( k ); else out.set( k, at.clone() );
       if ( i >= 0 ) { a.back = s; a.backId = id; a.slid.set( id, { s: s.slice(), dirs: a.rails.map( ( x ) => x.dir.clone() ) } ); } else a.slid.delete( id );
     }
     return out;
@@ -2690,7 +2715,16 @@ export class Viewer {
     for ( const [ k, v ] of s.to ) if ( W.parts.has( k ) ) pos.set( k, v.toArray() );
     const p = was && ( s.to.get( id ) || new THREE.Vector3() ).clone();
     if ( was ) was.s.forEach( ( x, k ) => p.addScaledVector( was.dirs[ k ], - x ) );
-    return { pos, back: p ? p.toArray() : null, again: s.applied.has( id ), hold: [ ...s.handAt.keys() ] };
+    // (kin: id only went along with the part it belongs to; that and what else went along may open up around it now)
+    const g = W.R.front > 0 ? W.groupOf.get( id ) : null, kin = g && g.base !== id && s.handAt.has( id ) && s.handAt.get( id ) === s.handAt.get( g.base ) ? [ g.base, ...this._withIt( W, g.base, s ) ].filter( ( k ) => k !== id ) : [];
+    return { pos, back: p ? p.toArray() : null, again: s.applied.has( id ), hold: [ ...s.handAt.keys() ].filter( ( k ) => ! kin.includes( k ) ), own: this._withIt( W, id, s ), kin };
+  }
+  // What goes along when the part id is slid by hand: the members of the group it is the base of that stand with it, the
+  // teeth of a lower jaw or of a maxilla, the ear bones in a temporal bone. (A stored view from before, spreadThen: there
+  // they went off it with the others.)
+  _withIt( W, id, s ) {
+    const g = W.R.front > 0 ? W.groupOf.get( id ) : null, o = s.to.get( id ), zero = new THREE.Vector3();
+    return g && g.base === id ? g.members.filter( ( k ) => this.parts.has( k ) && ( s.to.get( k ) || zero ).distanceTo( o || zero ) < 1e-7 ) : [];
   }
   // the same as _apartNext will ask it (null: the spread around id is laid out from home)
   _moreFor( W, id, keep ) {
@@ -2803,7 +2837,10 @@ export class Viewer {
   // little way on its own line; what then still stands in front of it goes aside, bone, muscle or nerve, of any
   // region, as far as it has to; the other regions stay where they are, and nothing is drawn see-through for the
   // spread. _byKind: the way of 2026-12-17 (spreadTogether = false).
-  get _layered() { return this.spreadTogether && this._spreadKinds.size > 1; }
+  // (Person, 2026-12-23, asked whether a view with only one layer on should open up around the picked part as well:
+  // "Open up there too". So every view does. spreadThen: a view stored with a note before that, of one kind of parts,
+  // is drawn again the way it stood then (js/still.js), so what was written on its picture stays on its part.)
+  get _layered() { return this.spreadTogether && ( this._spreadKinds.size > 1 || ! this.spreadThen ); }
   get _byKind() { return ! this.spreadTogether && this._spreadKinds.size > 1; }
   // a part not drawn while the spread is on: another kind than the spread's centre part
   _apartAway( id ) {
@@ -2817,7 +2854,7 @@ export class Viewer {
   }
   _worldOf( kind ) {
     const many = this._byKind, layered = this._layered;
-    const key = ! many ? 'all' : kind || this._spreadKind( this._apartWait || this.selected || this._ap.id );
+    const key = ! many ? ( layered ? 'all' : 'then' ) : kind || this._spreadKind( this._apartWait || this.selected || this._ap.id );
     this._spreadWorlds ||= new Map();
     if ( this._spreadWorlds.has( key ) ) return ( this._spreadWorld = this._spreadWorlds.get( key ) );
     const all = [ ...this.parts ].filter( ( [ id, p ] ) => ! p.aux && ( ! many || this._spreadKind( id ) === key ) )
@@ -2895,7 +2932,8 @@ export class Viewer {
       // (several layers as one world: the worker makes them, and gets the shapes; a few milliseconds of copying)
       if ( this._beside( W ) ) {
         if ( this._sendShapes( W ) ) { setTimeout( step, 0 ); return; }
-        if ( this._beside( W ) ) { this._prepDone = this._plansDone = true; this._solidsBusy = false; return; }
+        // (a part picked before the bounds trees were there, by the address say: its spread has waited for this)
+        if ( this._beside( W ) ) { this._prepDone = this._plansDone = true; this._solidsBusy = false; this._apartGo(); return; }
       }
       let i = 0;
       while ( i < todo.length && performance.now() - s < ms ) W.solid( todo[ i ++ ] );
@@ -3032,17 +3070,18 @@ export class Viewer {
     }
     // (the part slides from where it stood when it was selected: _ap.rest, its home as a rule)
     const i = c[ lead ] > 0 ? lead : c.findIndex( ( x ) => x > 0 );
-    // her own move: kept across later selections (see _apartNext); leaving its place, every
-    // offset as it stands is noted for the return button (_railReturn)
+    // her own move, of the part and of what goes along with it: kept across later selections (see _apartNext); leaving
+    // its place, every offset as it stands is noted for the return button (_railReturn)
+    const all = [ a.id, ...this._withIt( this._world( null, a.id ), a.id, a ) ];
     if ( i >= 0 && a.rail.i < 0 ) a.slideBase.set( a.id, { to: this._apartSnap().to, seq: ++ a.seq } );
     if ( i < 0 ) a.slideBase.delete( a.id );
-    a.hand = true; a.handAt.set( a.id, ++ a.seq );
+    a.hand = true; a.seq ++; for ( const k of all ) a.handAt.set( k, a.seq );
     this.placed = null; // (she moves the part: keepInView follows it again)
     a.rail = { i, t: i < 0 ? 0 : c[ i ], s: c };
     if ( i < 0 ) a.slid.delete( a.id ); else a.slid.set( a.id, { s: c.slice(), dirs: R.map( ( r ) => r.dir.clone() ) } );
     const at = place();
     if ( i >= 0 && R[ i ].home && c[ i ] >= R[ i ].len - 1e-9 && c.every( ( x, k ) => k === i || x === 0 ) ) at.set( 0, 0, 0 ); // the rail back ends at home, exactly
-    if ( at.lengthSq() < 1e-18 ) a.to.delete( a.id ); else a.to.set( a.id, at );
+    for ( const k of all ) if ( at.lengthSq() < 1e-18 ) a.to.delete( k ); else a.to.set( k, at.clone() );
     ms = this._apartMs( ms );
     if ( ms > 0 ) {
       const from = new Map();
@@ -3071,18 +3110,18 @@ export class Viewer {
   _railReturn( ms ) {
     const a = this._ap, id = a.id, sb = id && a.slideBase.get( id );
     if ( ! sb ) return this.railMove( [], 0, ms );
-    const to = new Map();
+    const to = new Map(), all = [ id, ...this._withIt( this._world( null, id ), id, a ) ]; // (with what went along)
     for ( const k of new Set( [ ...sb.to.keys(), ...a.to.keys() ] ) ) {
       let v;
-      if ( k === id ) v = a.rest;
+      if ( all.includes( k ) ) v = a.rest;
       else if ( ( a.handAt.get( k ) || 0 ) > sb.seq ) v = a.to.get( k );
       else v = sb.to.get( k );
       if ( v && v.lengthSq() >= 1e-18 ) to.set( k, v.clone() );
     }
     a.to = to;
     a.rail = { i: - 1, t: 0, s: this.rails.map( () => 0 ) };
-    a.slid.delete( id ); a.slideBase.delete( id ); a.handAt.delete( id );
-    this._forgetHand( id, sb.to.get( id ) );
+    a.slid.delete( id ); a.slideBase.delete( id ); for ( const k of all ) a.handAt.delete( k );
+    this._forgetHand( all, sb.to );
     a.hand = [ ...a.handAt.values() ].some( ( s ) => s > a.selSeq );
     this.placed = null;
     ms = this._apartMs( ms );
@@ -3106,14 +3145,16 @@ export class Viewer {
   // it: home, the place it slid from), and a base that only her moves of this part had made is
   // dropped for the one before it (none: home). So the next selection undoes the spreads she did
   // not touch, as if this part had never been slid; parts she slid by hand keep their places.
-  _forgetHand( id, before ) {
+  // ids: the part and what went along with it; before: the offsets of that moment.
+  _forgetHand( ids, before ) {
     const a = this._ap;
     let b = a.base;
-    while ( b && ! [ ...b.handAt.keys() ].some( ( k ) => k !== id ) ) b = b.prev || null;
+    while ( b && ! [ ...b.handAt.keys() ].some( ( k ) => ! ids.includes( k ) ) ) b = b.prev || null;
     a.base = b;
-    for ( let s = b; s; s = s.prev || null ) {
-      s.handAt.delete( id ); s.slideBase.delete( id ); s.slid.delete( id );
-      if ( before && before.lengthSq() >= 1e-18 ) s.to.set( id, before.clone() ); else s.to.delete( id );
+    for ( let s = b; s; s = s.prev || null ) for ( const k of ids ) {
+      const v = before.get( k );
+      s.handAt.delete( k ); s.slideBase.delete( k ); s.slid.delete( k );
+      if ( v && v.lengthSq() >= 1e-18 ) s.to.set( k, v.clone() ); else s.to.delete( k );
     }
   }
 
@@ -4141,7 +4182,15 @@ export class Viewer {
   }
 
   // the outlines' map of the parts alone, as the next frame would draw it (js/selftime.js times it)
-  mapNow() { this.ink.prepass( this._surfaces(), this.together.begin( this.camera ) ? this.together : null ); }
+  mapNow() { this.ink.prepass( this._surfaces(), this._begin() ); }
+
+  // the parts that are drawn together, sorted for this frame (js/together.js); null: every part on its own (and then each
+  // with its own points, also those that a Play bends: js/muscle_motion.js _light)
+  _begin( hulls = false ) {
+    if ( this.together.begin( this.camera, hulls ) ) return this.together;
+    this._motionFresh?.();
+    return null;
+  }
 
   renderNow() {
     if ( this._viewName ) this._checkViewName();
@@ -4152,13 +4201,12 @@ export class Viewer {
     // the ink outlines: the parts' off-screen picture first; the hulls only when the ink is off
     const ink = this.ink;
     let inkOn = ink.active;
-    // the parts that are drawn together, sorted for this frame (js/together.js); null: every part on its own
-    let together = this.together.begin( this.camera, ! inkOn ) ? this.together : null;
+    let together = this._begin( ! inkOn );
     if ( inkOn ) {
       try { ink.prepass( this._surfaces(), together ); }
       catch ( e ) {
         ink.failed = true; inkOn = false; console.error( 'ink outlines failed, using the hull outlines: ' + ( e && e.message ) );
-        together = this.together.begin( this.camera, true ) ? this.together : null;
+        together = this._begin( true );
       }
     }
     const drawScene = () => { if ( together ) together.forPicture( () => renderer.render( this.scene, this.camera ) ); else renderer.render( this.scene, this.camera ); };

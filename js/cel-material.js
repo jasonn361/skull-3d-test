@@ -530,7 +530,23 @@ mat4 placeOf( ivec2 at ) {
   vec4 x = texelFetch( uPlaces, at, 0 ), y = texelFetch( uPlaces, at + ivec2( 1, 0 ), 0 ), z = texelFetch( uPlaces, at + ivec2( 2, 0 ), 0 );
   return mat4( x.x, y.x, z.x, 0.0, x.y, y.y, z.y, 0.0, x.z, y.z, z.z, 0.0, x.w, y.w, z.w, 1.0 );
 }`;
-export function celTogether( like, places, tones = null ) {
+// A Play whose poses are known (js/play_poses.js): each point brings its places and normals at the four poses round the
+// moment, and how much of each goes into this picture is one setting for all. So the graphics chip puts the picture together,
+// and no point is sent to it while the Play runs.
+export const POSE = { value: new THREE.Vector4( 1, 0, 0, 0 ) };
+export function posed( vertex ) {
+  const main = 'void main() {\n', at = vertex.indexOf( main );
+  if ( at < 0 || vertex.indexOf( main, at + 1 ) >= 0 ) throw new Error( 'a look for a Play\'s poses no longer fits the parts\' own' );
+  const body = vertex.slice( at + main.length ).replace( /\bposition\b/g, 'posedAt' ).replace( /\bnormal\b/g, 'posedN' ), turns = body.includes( 'posedN' );
+  return vertex.slice( 0, at ) + /* glsl */`// posed
+attribute vec3 position1, position2, position3${ turns ? ', normal1, normal2, normal3' : '' };
+uniform vec4 uPose;
+` + main + `  vec3 posedAt = position * uPose.x + position1 * uPose.y + position2 * uPose.z + position3 * uPose.w;
+${ turns ? '  vec3 posedN = normal * uPose.x + normal1 * uPose.y + normal2 * uPose.z + normal3 * uPose.w;\n' : '' }` + body;
+}
+
+// inPoses: for the points of a Play's poses
+export function celTogether( like, places, tones = null, inPoses = false ) {
   const swap = ( src, a, b ) => { if ( src.split( a ).length !== 2 ) throw new Error( 'the look for parts drawn together no longer fits the parts\' own: ' + a.trim().slice( 0, 60 ) ); return src.replace( a, () => b ); };
   const m = like.clone();
   m.name = 'cel-together';
@@ -545,10 +561,11 @@ export function celTogether( like, places, tones = null ) {
     fragment = swap( fragment, '// drawn-together\nvoid main() {\n', '// drawn-together\nvarying float vPart;\nuniform highp sampler2D uTones; // eight texels a part: its tones\nvoid main() {\n  int part = int( vPart + 0.5 );\n  ivec2 tone = ivec2( ( part & 31 ) << 3, part >> 5 );\n'
       + TONE_NAMES.map( ( k, i ) => `  ${ k } = texelFetch( uTones, tone + ivec2( ${ i }, 0 ), 0 ).rgb;\n` ).join( '' ) );
   }
-  m.vertexShader = vertex;
+  m.vertexShader = inPoses ? posed( vertex ) : vertex;
   m.fragmentShader = fragment;
   // (settings of its own, copied; those that all looks share stay shared)
   m.uniforms = { ...m.uniforms, ...shared, uPlaces: places };
+  if ( inPoses ) m.uniforms.uPose = POSE;
   if ( tones ) { for ( const k of TONE_NAMES ) delete m.uniforms[ k ]; m.uniforms.uTones = tones; }
   return m;
 }

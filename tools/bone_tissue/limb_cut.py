@@ -223,6 +223,17 @@ def oval(g, most=2.4):
     return _area(unary_union(out))
 
 
+def _spaced(q, least=0.01 * MM):
+    """The points of a line without those that follow the one kept before them at less than `least`. (Where two muscles lie
+    side by side their outlines have points a thousandth of a millimetre apart; the cells between such points have edges of no
+    length, and such cells cannot be joined into one shape.)"""
+    keep = [0]
+    for i in range(1, len(q)):
+        if np.hypot(*(q[i] - q[keep[-1]])) >= least:
+            keep.append(i)
+    return q[keep]
+
+
 def nearest(shapes, room, step=STEP, inset=0.12 * MM):
     """The plane divided among shapes ({name: shape}): for each name, what of the room lies nearer to it than to any other."""
     pts, lab = [], []
@@ -231,7 +242,7 @@ def nearest(shapes, room, step=STEP, inset=0.12 * MM):
         g = shapes[k].buffer(-inset)
         g = shapes[k] if g.is_empty or g.area < 0.3 * shapes[k].area else g
         for ring in rings_of(g):
-            q = shapely.get_coordinates(shapely.segmentize(ring, step))[:-1]
+            q = _spaced(shapely.get_coordinates(shapely.segmentize(ring, step))[:-1])
             pts.append(q)
             lab += [i] * len(q)
     P, at = np.unique(np.round(np.vstack(pts), 7), axis=0, return_index=True)

@@ -208,7 +208,7 @@ const upTo = ( d, m ) => { const b = Math.min( 0.003, m / 2 ), x = d - m + b; re
 // How far each station of a hose (its stations pos, their turns fr) is lifted, three numbers a station, or null: nothing is.
 // shape( id ): a muscle as it is now, { g: its mesh, rest: its points at rest, pos: now }, or null (not in the view, or it
 // keeps its shape)
-function rise( { t, pos, fr }, shape ) {
+function * rise( { t, pos, fr }, shape ) {
   const { n, afloat: { on } } = t;
   let w = kept.get( t ), D = null, U = null, now = null;
   for ( let k = 0; k < on.length; k ++ ) {
@@ -217,7 +217,8 @@ function rise( { t, pos, fr }, shape ) {
     if ( ! w ) kept.set( t, w = ways( t ) );
     let faces = w.faces.get( m.g );
     if ( ! faces ) w.faces.set( m.g, faces = [] );
-    const f = faces[ k ] ||= faceOf( t, k + 1, m.g, m.rest, w );
+    if ( ! faces[ k ] ) { faces[ k ] = faceOf( t, k + 1, m.g, m.rest, w ); yield; }
+    const f = faces[ k ];
     if ( ! f.tri.length ) continue;
     if ( ! D ) { D = new Float64Array( w.look.length ); U = turned( w.out, fr, n ); now = rings( w, t, pos, U ); }
     stand( w, f, m.pos, now, D );
@@ -250,9 +251,11 @@ function rise( { t, pos, fr }, shape ) {
 
 // All hoses of a picture that run under the skin (hoses: part id -> { t: its tube, pos: its stations as the bones have moved them,
 // fr: their turns }; pos changes) lifted clear of the muscles they run on. Returned: how far, by the ids of those that are lifted
-export function float( hoses, shape ) {
+// (in steps: the faces beneath the lines take some 3 ms each when they are first looked for)
+export function * float( hoses, shape ) {
   const off = new Map(), ties = [];
-  for ( const [ id, h ] of hoses ) { const d = h.t.afloat.on.length && rise( h, shape ); if ( d ) off.set( id, d ); }
+  for ( const [ id, h ] of hoses ) { const d = h.t.afloat.on.length && ( yield* rise( h, shape ) ); if ( d ) off.set( id, d ); }
+  yield;
   if ( ! off.size ) return off;
   // the end of a line that lies on another line goes as that one does there, and what it goes more or less than it would by
   // itself runs out along it: before its other end, where that lies on a line too, and before the next place that stays

@@ -10,11 +10,11 @@
 // The other motion checks look at how the muscles sit on bones that move; this one asks if anything moves at all. Run it on
 // views that join several regions too: what one region's file says can be lost there.
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
-import { noDraw, share } from './motion_opts.mjs';
+import { noDraw, share, byEngine } from './motion_opts.mjs';
 const [url, ...only] = process.argv.slice(2);
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 810, height: 1080 } }), errs = [];
 p.on('pageerror', (e) => errs.push(e.message));
-await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')) && window.skullApp.viewer.level, null, { timeout: 240000 });
+await p.goto(byEngine(url)); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')) && window.skullApp.viewer.level, null, { timeout: 240000 });
 await p.waitForTimeout(2500); await noDraw(p);
 await p.evaluate(async () => { const src = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('muscle_motion.js')), C = (await import(src)).MuscleMotion, o = C.prototype.set; C.prototype.set = function () { window.__mm = this; return o.apply(this, arguments); }; });
 const look = async (id) => {

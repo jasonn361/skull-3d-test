@@ -917,6 +917,10 @@ def main():
     global SOURCES
     SOURCES = R['sources']
     rep_all = json.load(open(os.path.join(HERE, 'models_report.json')))
+    # (a build that was stopped before a view's files were packed leaves them unpacked beside the report of the build before)
+    stale = [f'{cfg["sec"]}_{level}' for cfg in REGIONS for level, rep in rep_all[cfg['sec']].items()
+             if os.path.getsize(os.path.join(ROOT, 'models', cfg['sec'], f'{cfg["sec"]}_{level}.glb')) != rep['bytes']]
+    assert not stale, f'models_report.json describes other files than the stored ones; build these views again: {stale}'
     for cfg in REGIONS:
         here = [f for f in facts if listed(cfg['sec'], only_in.get(f['id'], [cfg['sec']])) and not listed(cfg['sec'], not_in.get(f['id'], []))]
         region(cfg, rep_all[cfg['sec']], here, {k: [f for f in v if f in here] for k, v in by_about.items()})

@@ -13,7 +13,7 @@
 // A section without joins passes with 0 muscles. Last line: "MOTION PULL: PASS|FAIL".
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import fs from 'node:fs';
-import { noDraw, share } from './motion_opts.mjs';
+import { noDraw, share, byEngine } from './motion_opts.mjs';
 const url = new URL(process.argv[2]), only = process.argv.slice(3), tryOut = process.env.JOINS ? JSON.parse(fs.readFileSync(process.env.JOINS)) : null;
 url.searchParams.set('level', process.env.LEVEL || 'full');   // (as tests/motion_clip.mjs: with fewer points a gap measures wider)
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
@@ -22,7 +22,7 @@ let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); })
 if (tryOut) await p.route(/_muscles\/motions\.json/, async (r) => { const x = await r.fetch(), d = await x.json();
   d.joins = { ...d.joins, ...tryOut.joins }; for (const [k, m] of Object.entries(tryOut.motions || {})) if (d.motions[k]) d.motions[k] = { ...d.motions[k], ...m };
   await r.fulfill({ response: x, json: d }); });
-await p.goto(url.href); await p.waitForFunction(() => window.skullApp?.viewer?.level && [...window.skullApp.viewer.parts.keys()].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
+await p.goto(byEngine(url.href)); await p.waitForFunction(() => window.skullApp?.viewer?.level && [...window.skullApp.viewer.parts.keys()].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
 await p.waitForTimeout(1500); await noDraw(p);
 // the engine as the page runs it, and the muscles whose Play pulls on a join
 const have = await p.evaluate(async () => {

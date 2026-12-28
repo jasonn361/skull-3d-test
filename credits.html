@@ -6,7 +6,6 @@
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="manifest" href="manifest.webmanifest">
 <title>Nguồn và giấy phép</title>
 <!-- the typeface, colours and shapes of the app -->
 <link rel="stylesheet" href="css/fonts.css">
@@ -18,6 +17,7 @@ html.en-only section[lang="vi"], html.en-only .vi-only { display: none; }
    quoted in English inside the Vietnamese section stay, as the licences ask */
 html:not(.en-only) section[lang="en"], html:not(.en-only) .en-only-word { display: none; }
 </style>
+<script src="js/page_lang.js"></script>
 <script>
 // Optional: use the look chosen in the app (or ?bg=light / ?bg=dark). Without script the
 // page follows the device's light or dark setting.
@@ -27,8 +27,9 @@ html:not(.en-only) section[lang="en"], html:not(.en-only) .en-only-word { displa
     try { s = JSON.parse(localStorage.getItem('skull.settings') || '{}') || {}; } catch (e) {}
     var th = q.get('bg') || s.themeMode || (s.theme === 'light' ? 'light' : ''); // the choice made in the app (index.html); else as the device
     if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
-    // the English page (the language the model page saved, or ?lang=en): English only
-    if ((q.get('lang') || s.lang) === 'en') { document.documentElement.lang = 'en'; document.documentElement.className += ' en-only'; document.title = 'Credits and licences'; }
+    // the English page (the app's language or ?lang=en: js/page_lang.js): English only
+    if (window.PageLang) PageLang.icon(PageLang.now);
+    if (window.PageLang && PageLang.now === 'en') { document.documentElement.lang = 'en'; document.documentElement.className += ' en-only'; document.title = 'Credits and licences'; }
     // back to where the app was left in this tab: its region and page (js/main.js keepPage), else its start
     document.addEventListener('DOMContentLoaded', function () {
       try {
@@ -39,6 +40,8 @@ html:not(.en-only) section[lang="en"], html:not(.en-only) .en-only-word { displa
   } catch (e) {}
 })();
 </script>
+<!-- below the script above, which puts the manifest of a page in Vietnamese before it (js/page_lang.js, icon) -->
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <main>

@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/upper_limb_muscles/muscles_medium.glb",
-   "triangles": 44482,
-   "vertices": 22360,
-   "bytes": 1673584,
+   "triangles": 46874,
+   "vertices": 23562,
+   "bytes": 1760076,
    "bbox": {
     "min": [
      -0.335184,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/upper_limb_muscles/muscles_full.glb",
-   "triangles": 188846,
-   "vertices": 94589,
-   "bytes": 6873924,
+   "triangles": 192260,
+   "vertices": 96342,
+   "bytes": 6999592,
    "bbox": {
     "min": [
      -0.335325,
@@ -98,13 +98,13 @@
    "source_object": "Clavicular head of pectoralis major muscle.r, Sternocostal head of pectoralis major muscle.r, (Abdominal part of pectoralis major muscle).r",
    "triangles": {
     "low": 1206,
-    "medium": 3306,
-    "full": 6740
+    "medium": 3688,
+    "full": 7472
    },
    "bbox": {
     "min": [
      -0.200146,
-     1.173299,
+     1.173298,
      -0.016769
     ],
     "max": [
@@ -131,25 +131,25 @@
    "source_object": "Pectoralis minor muscle.r",
    "triangles": {
     "low": 284,
-    "medium": 756,
-    "full": 4142
+    "medium": 946,
+    "full": 4310
    },
    "bbox": {
     "min": [
-     -0.13536,
-     1.261274,
-     -0.018739
+     -0.135254,
+     1.261386,
+     -0.018766
     ],
     "max": [
-     -0.07668,
-     1.400179,
-     0.076305
+     -0.076404,
+     1.40036,
+     0.07598
     ]
    },
    "center": [
-    -0.10602,
-    1.330726,
-    0.028783
+    -0.105829,
+    1.330873,
+    0.028607
    ]
   },
   {
@@ -164,25 +164,25 @@
    "source_object": "Subclavius muscle.r",
    "triangles": {
     "low": 150,
-    "medium": 272,
-    "full": 794
+    "medium": 288,
+    "full": 734
    },
    "bbox": {
     "min": [
-     -0.101476,
+     -0.101633,
      1.384926,
-     -0.012901
+     -0.01279
     ],
     "max": [
      -0.026977,
-     1.412486,
-     0.048799
+     1.41267,
+     0.048728
     ]
    },
    "center": [
-    -0.064226,
-    1.398706,
-    0.017949
+    -0.064305,
+    1.398798,
+    0.017969
    ]
   },
   {
@@ -230,25 +230,25 @@
    "source_object": "Clavicular part of deltoid muscle.r, Acromial part of deltoid muscle.r, Scapular spinal part of deltoid muscle.r",
    "triangles": {
     "low": 780,
-    "medium": 2078,
-    "full": 10244
+    "medium": 2550,
+    "full": 10876
    },
    "bbox": {
     "min": [
-     -0.234934,
-     1.250701,
-     -0.103063
+     -0.234914,
+     1.250762,
+     -0.103079
     ],
     "max": [
-     -0.084474,
-     1.423515,
-     0.020379
+     -0.084463,
+     1.423707,
+     0.020371
     ]
    },
    "center": [
-    -0.159704,
-    1.337108,
-    -0.041342
+    -0.159689,
+    1.337235,
+    -0.041354
    ]
   },
   {
@@ -263,12 +263,12 @@
    "source_object": "Supraspinatus muscle.r",
    "triangles": {
     "low": 242,
-    "medium": 644,
-    "full": 1320
+    "medium": 696,
+    "full": 1384
    },
    "bbox": {
     "min": [
-     -0.194788,
+     -0.194686,
      1.378521,
      -0.095882
     ],
@@ -279,7 +279,7 @@
     ]
    },
    "center": [
-    -0.132261,
+    -0.13221,
     1.394905,
     -0.053492
    ]
@@ -296,25 +296,25 @@
    "source_object": "Infraspinatus muscle.r",
    "triangles": {
     "low": 384,
-    "medium": 1022,
-    "full": 3166
+    "medium": 1270,
+    "full": 3512
    },
    "bbox": {
     "min": [
-     -0.195489,
-     1.285832,
+     -0.195549,
+     1.285933,
      -0.117049
     ],
     "max": [
-     -0.063002,
+     -0.062987,
      1.399491,
-     -0.025261
+     -0.025253
     ]
    },
    "center": [
-    -0.129246,
-    1.342662,
-    -0.071155
+    -0.129268,
+    1.342712,
+    -0.071151
    ]
   },
   {
@@ -362,8 +362,8 @@
    "source_object": "Teres major muscle.r",
    "triangles": {
     "low": 202,
-    "medium": 540,
-    "full": 1104
+    "medium": 576,
+    "full": 1154
    },
    "bbox": {
     "min": [
@@ -428,25 +428,25 @@
    "source_object": "Long head of biceps brachii.r, Short head of biceps brachii.r",
    "triangles": {
     "low": 582,
-    "medium": 1546,
+    "medium": 1574,
     "full": 5914
    },
    "bbox": {
     "min": [
      -0.237479,
      1.050812,
-     -0.04027
+     -0.041292
     ],
     "max": [
-     -0.138163,
-     1.407792,
-     0.008555
+     -0.13819,
+     1.407931,
+     0.008412
     ]
    },
    "center": [
-    -0.187821,
-    1.229302,
-    -0.015857
+    -0.187834,
+    1.229372,
+    -0.01644
    ]
   },
   {
@@ -461,8 +461,8 @@
    "source_object": "Coracobrachialis muscle.r",
    "triangles": {
     "low": 210,
-    "medium": 562,
-    "full": 1152
+    "medium": 652,
+    "full": 1316
    },
    "bbox": {
     "min": [
@@ -494,25 +494,25 @@
    "source_object": "Brachialis muscle.r",
    "triangles": {
     "low": 420,
-    "medium": 1120,
-    "full": 3478
+    "medium": 1182,
+    "full": 3624
    },
    "bbox": {
     "min": [
-     -0.242863,
+     -0.242889,
      1.05219,
-     -0.042328
+     -0.042252
     ],
     "max": [
-     -0.181964,
-     1.284325,
-     -0.015085
+     -0.181993,
+     1.284492,
+     -0.015104
     ]
    },
    "center": [
-    -0.212413,
-    1.168258,
-    -0.028706
+    -0.212441,
+    1.168341,
+    -0.028678
    ]
   },
   {
@@ -527,25 +527,25 @@
    "source_object": "Long head of triceps brachii.r, Lateral head of triceps brachii.r, Medial head of triceps brachii.r",
    "triangles": {
     "low": 798,
-    "medium": 2124,
-    "full": 10264
+    "medium": 2466,
+    "full": 10782
    },
    "bbox": {
     "min": [
-     -0.236286,
-     1.087256,
-     -0.085718
+     -0.236285,
+     1.0872,
+     -0.085743
     ],
     "max": [
-     -0.131827,
-     1.365245,
-     -0.030619
+     -0.131851,
+     1.365357,
+     -0.030656
     ]
    },
    "center": [
-    -0.184057,
-    1.22625,
-    -0.058169
+    -0.184068,
+    1.226278,
+    -0.058199
    ]
   },
   {
@@ -560,24 +560,24 @@
    "source_object": "Anconeus muscle.r",
    "triangles": {
     "low": 106,
-    "medium": 342,
-    "full": 1174
+    "medium": 358,
+    "full": 1144
    },
    "bbox": {
     "min": [
-     -0.236931,
+     -0.23681,
      1.015321,
      -0.062151
     ],
     "max": [
      -0.214976,
-     1.119828,
+     1.118364,
      -0.037865
     ]
    },
    "center": [
-    -0.225953,
-    1.067574,
+    -0.225893,
+    1.066842,
     -0.050008
    ]
   },
@@ -593,25 +593,25 @@
    "source_object": "Superficial head of pronator teres.r, Deep head of pronator teres.r",
    "triangles": {
     "low": 260,
-    "medium": 694,
-    "full": 3660
+    "medium": 770,
+    "full": 3716
    },
    "bbox": {
     "min": [
-     -0.265863,
-     0.974095,
-     -0.034987
+     -0.265811,
+     0.973932,
+     -0.035018
     ],
     "max": [
-     -0.19359,
-     1.124415,
-     0.001093
+     -0.193637,
+     1.12455,
+     0.001055
     ]
    },
    "center": [
-    -0.229727,
-    1.049255,
-    -0.016947
+    -0.229724,
+    1.049241,
+    -0.016981
    ]
   },
   {
@@ -758,8 +758,8 @@
    "source_object": "Flexor digitorum profundus.r",
    "triangles": {
     "low": 400,
-    "medium": 1058,
-    "full": 7120
+    "medium": 1088,
+    "full": 7186
    },
    "bbox": {
     "min": [
@@ -791,8 +791,8 @@
    "source_object": "Flexor pollicis longus.r",
    "triangles": {
     "low": 198,
-    "medium": 478,
-    "full": 1670
+    "medium": 492,
+    "full": 1654
    },
    "bbox": {
     "min": [
@@ -857,8 +857,8 @@
    "source_object": "Brachioradialis muscle.r",
    "triangles": {
     "low": 400,
-    "medium": 1066,
-    "full": 7312
+    "medium": 1086,
+    "full": 7336
    },
    "bbox": {
     "min": [
@@ -867,14 +867,14 @@
      -0.047273
     ],
     "max": [
-     -0.214983,
-     1.209477,
+     -0.215509,
+     1.207794,
      0.021637
     ]
    },
    "center": [
-    -0.252226,
-    1.037596,
+    -0.252489,
+    1.036754,
     -0.012818
    ]
   },
@@ -989,8 +989,8 @@
    "source_object": "Extensor digitorum.r",
    "triangles": {
     "low": 404,
-    "medium": 1036,
-    "full": 6470
+    "medium": 1148,
+    "full": 6582
    },
    "bbox": {
     "min": [
@@ -1055,14 +1055,14 @@
    "source_object": "Humeral head of extensor carpi ulnaris.r, Ulnar head of extensor carpi ulnaris.r",
    "triangles": {
     "low": 346,
-    "medium": 986,
-    "full": 2024
+    "medium": 1124,
+    "full": 2328
    },
    "bbox": {
     "min": [
      -0.246851,
      0.831084,
-     -0.059584
+     -0.059363
     ],
     "max": [
      -0.226963,
@@ -1073,7 +1073,7 @@
    "center": [
     -0.236907,
     0.980764,
-    -0.017036
+    -0.016926
    ]
   },
   {
@@ -1088,8 +1088,8 @@
    "source_object": "Abductor pollicis longus.r",
    "triangles": {
     "low": 202,
-    "medium": 530,
-    "full": 2470
+    "medium": 598,
+    "full": 2608
    },
    "bbox": {
     "min": [

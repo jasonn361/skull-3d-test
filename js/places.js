@@ -5,6 +5,7 @@
 // stay on their part. What is stored says after which step it was (places: 1, 2, ...; without it: before the first).
 //   1  2026-12-23  the wrist and the hand set right on the forearm (tools/wrist)
 //   2  2026-12-28  nerves of the arm brought out of its ligaments, joint capsules raised off the bone (tools/places)
+//   3  2026-12-28  muscles of the leg and the arm that stood in one another laid side by side (tools/muscles/apart.py)
 import * as THREE from 'three';
 const { smoothstep } = THREE.MathUtils;
 
@@ -121,13 +122,22 @@ const ARM_ANEW = ["lig.anterior_longitudinal", "lig.arcuate_popliteal_r", "lig.c
 // </step 2>
 const ARM = laid( ARM_LAID, ARM_ANEW );
 
+// ---- step 3, the muscles of the leg and the arm: the faces with which they touch. From outside they look as they did
+// <step 3> written by tools/places/step.py
+const MUSCLES_LAID = {
+};
+const MUSCLES_ANEW = ["muscle.abductor_pollicis_longus_r", "muscle.adductor_brevis_r", "muscle.adductor_longus_r", "muscle.adductor_magnus_r", "muscle.anconeus_r", "muscle.biceps_brachii_r", "muscle.biceps_femoris_r", "muscle.brachialis_r", "muscle.brachioradialis_r", "muscle.coracobrachialis_r", "muscle.deltoid_r", "muscle.extensor_carpi_ulnaris_r", "muscle.extensor_digitorum_longus_r", "muscle.extensor_digitorum_r", "muscle.fibularis_brevis_r", "muscle.fibularis_longus_r", "muscle.flexor_digitorum_profundus_r", "muscle.flexor_pollicis_longus_r", "muscle.gastrocnemius_r", "muscle.gluteus_maximus_r", "muscle.gluteus_minimus_r", "muscle.gracilis_r", "muscle.infraspinatus_r", "muscle.pectineus_r", "muscle.pectoralis_major_r", "muscle.pectoralis_minor_r", "muscle.piriformis_r", "muscle.plantaris_r", "muscle.popliteus_r", "muscle.pronator_teres_r", "muscle.rectus_femoris_r", "muscle.sartorius_r", "muscle.semimembranosus_r", "muscle.short_head_of_biceps_femoris_r", "muscle.soleus_r", "muscle.subclavius_r", "muscle.supraspinatus_r", "muscle.triceps_brachii_r", "muscle.vastus_lateralis_r", "muscle.vastus_medialis_r"];
+// </step 3>
+const MUSCLES = { ...laid( MUSCLES_LAID, MUSCLES_ANEW ), alike: true };
+
 // The steps. Each says of a part (id: a right one or one of the middle) and a spot p of it as it was before:
 //   spot( id, p, app )   how it went (Matrix4; HOME: not at all); back( id, p, app ): the same for a spot after the step
 //   whole( id, app )     how the part went as a whole, or null: it did not, or it bent. (Left out: no part did)
 //   anew( id )           it was drawn anew: a spot of it goes on to the nearest place of the part as it is now
 //   tries( id )          ways a spot of it may have gone, to begin with when a tap on an older picture is looked up
 //   view                 how a picture of several parts goes along (left out: as its first part)
-const STEPS = [ WRIST, ARM ];
+//   alike                what was drawn anew looks from outside as it did: a page's picture of it can be drawn again
+const STEPS = [ WRIST, ARM, MUSCLES ];
 export const PLACES = STEPS.length;
 
 const since = ( x ) => x.places || 0, after = ( step ) => STEPS.slice( step );
@@ -232,10 +242,10 @@ export function castThen( id, meta, app, cast ) {
   return null;
 }
 // a page's model (its manifest's data_version) is the one that is loaded, but for these places: the picture of the
-// parts ids can be drawn again as it was (asThen). Not with a part that bends or was drawn anew, and not where the
-// page names a landmark that was painted anew
+// parts ids can be drawn again as it was (asThen). Not with a part that bends or was drawn anew (but for a step after
+// which it looks as it did), and not where the page names a landmark that was painted anew
 export function sameModel( bg, now, ids, app ) {
-  if ( after( Math.max( since( bg.view || bg ), 1 ) ).some( ( s ) => ids.some( ( id ) => s.anew( right( id ) ) ) ) ) return false;   // (a view of several regions goes by its bones' model; the first step has its list below)
+  if ( after( Math.max( since( bg.view || bg ), 1 ) ).some( ( s ) => ! s.alike && ids.some( ( id ) => s.anew( right( id ) ) ) ) ) return false;   // (a view of several regions goes by its bones' model; the first step has its list below)
   if ( bg.model === now ) return true;
   const list = MODELS[ app.manifest?.members?.[ 0 ]?.id || app.section.id ];
   return !! list && list[ 0 ] === now && list.includes( bg.model ) && ! ids.concat( bg.label?.pins?.map( ( x ) => x.id ) || [] ).some( ( id ) => OTHER.has( id ) );
