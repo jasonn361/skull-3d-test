@@ -8,7 +8,7 @@ landscape 1080x810), with touch only, and go through:
 |---|---|
 | `boot` | the app opens, the model is drawn, no errors or missing files |
 | `view3d` | a finger drag turns the model, a flick keeps it gliding and it comes to rest, a view button turns it |
-| `card` | a tap on a bone opens its card, every tab shows something, X closes it |
+| `card` | a tap on a bone opens its card, every tab shows something, X closes it; the data first: every source, card and fact is listed once, and every source that a card cites is listed (`tools/sources/check.mjs`, 1 s, also runs by itself) |
 | `notes` | a new lined page is saved the moment it opens; finger drawing is saved; a sticky note is added and saved; the scroll handle and one-finger scrolling move the page; after a reload every page, stroke and sticky note is still there; a note pinned to a bone of the wrist or the hand before these were set right (2026-12-23) stays on its bone (`tests/places.mjs`, less than a second, also runs by itself) |
 | `notesbar` | the note page's bar in each 3D mode (3D off, the small window dragged under the menus, split, full screen): every menu, strip and panel is opened by a real tap (the 3D menu by a hold) and must lie on top at every point, also with the text row showing; in full screen the tools, finger drawing, the menus and the 3D button answer, Add and the eraser's "Clear page" are dimmed, Undo and Redo show on the 3D at once, Escape closes a menu, then the full screen, never the page; after leaving and a reload every stroke and page is still there |
 | `picroom` | a new picture on a note page lies on free paper: with writing in the middle of the page a stroke on the split 3D, the small window's camera and a photo each bring a picture that covers nothing (a new sticky note and a new checklist cover nothing either), and an empty page still gets it in the middle; a picture dragged over writing, then moved, made smaller, turned and deleted takes only what was drawn on it, the writing that was there first stays exactly as it was, and Undo puts everything back; a page written full takes no picture: the stroke stays on the 3D, a Vietnamese message says why and its button brings a new page that takes the stroke; after a reload every page, stroke and picture is still there (the search for the free place itself: `node tests/page_room.mjs`) |
@@ -46,7 +46,7 @@ landscape 1080x810), with touch only, and go through:
 | `nosheath` | (portrait, both languages) the sheath of the rectus abdominis is not drawn: nothing but the pyramidalis stands in front of the rectus abdominis with nothing picked, with each flat belly muscle picked and playing, in its own Play and in the group's; the model, the list of parts and the bar hold nothing of the sheath; no question asks for it; its names stay for the notes made on it (it runs `rectus_fn.mjs` on the page) |
 | `seenasked` | every question that highlights a part or a group ("which part is highlighted?"), in every region with all its layers and in every cut view: at least 250 CSS px2 of it is marked where no bar or panel lies over it, and at least a quarter of its shape, whatever covers it; the same for the leg's ligaments and nerves with their layer switched off, and once through the review itself; a part that a question names ("which bone does the sartorius insert on?") stands in view, whatever the question before left, and so does every part looked at after a test or from the dashboard's lists; a test marks "the highlighted tooth" whose number it asks (portrait, about 5 minutes; it runs `seen_fn.mjs` on the page) |
 | `seenplace` | the same for every question that highlights a landmark: at least 200 CSS px2 of its paint in sight (portrait, about 6 minutes) |
-| `perf` | leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest (what stands there is the finished picture, the fine lines laid on the bones), one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms; the outlines' pass drawn only on the squares a line can reach gives the same picture to the pixel as on the whole screen, at two poses of a Play and after it |
+| `perf` | the style files hold no rule that is dear in Safari (`tests/style_rules.mjs`, also runs by itself); leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest (what stands there is the finished picture, the fine lines laid on the bones), one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms; the outlines' pass drawn only on the squares a line can reach gives the same picture to the pixel as on the whole screen, at two poses of a Play and after it |
 | `home` | a plain start opens the Study page ("Học"); the regions and layers chosen there open the model; "continue" goes back to the part last studied |
 | `looks` | light and dark: the look follows the device until one is chosen, and the choice is kept |
 | `menus` | the menus grow out of their button and fade away, on the note page too, and cost the 3D view nothing |
@@ -92,12 +92,29 @@ node tests/ipad/run.mjs --url https://…/      # an already-served site (e.g. t
 node tests/ipad/run.mjs --only notes,exam --orient portrait
 node tests/ipad/run.mjs --only review,exam --section skull   # the card/review/exam checks on another region (default lower_limb)
 node tests/ipad/run.mjs --skip momentum       # leave out the flick-glide check (a site without momentum yet)
+node tests/ipad/run.mjs --browser webkit      # in Safari's engine, see below
 ```
 
 Exit code `0` = all passed, `1` = something failed, `2` = the tests could not run. The last line
 is `IPAD TESTS: PASS` or `IPAD TESTS: FAIL (n/m checks passed)`. The report goes to
 `tests/ipad/results/<time>/` (or `--out DIR`): `report.md`, `report.json`, and `index.html` with
 the pictures taken along the way.
+
+## In Safari's engine
+
+Chrome's engine is what the tests run in unless told otherwise. An iPad has only one engine, Safari's (WebKit), in whatever
+browser the app is opened, and some things go wrong or are slow in it alone: thirteen style rules cost 6 to 30 ms at every
+small change of the page there until 11.9.1, a search in the parts list held it for 9 seconds and more, and no check saw it
+(`tests/style_rules.mjs` keeps their kind out since).
+
+```
+tests/ipad/webkit.sh                                          # once per machine, some seconds: fetches the engine
+node tests/ipad/run.mjs --browser webkit --only card,menus    # the same checks, with a real finger
+```
+
+It is Playwright's own build of WebKit for Linux. It shows errors, looks, layout and how long the page's own work takes as
+on an iPad; it does not show the iPad's graphics chip (the 3D is drawn by the processor, as in Chrome's engine here), its
+memory limit, or the app opened from the Home Screen icon.
 
 ## As the publish gate
 

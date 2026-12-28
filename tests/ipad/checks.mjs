@@ -214,9 +214,12 @@ export const CHECKS = [
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p );
-      const cdp = await p.context().newCDPSession( p );
-      await cdp.send( 'Performance.enable' );
-      const busy = async () => ( await cdp.send( 'Performance.getMetrics' ) ).metrics.find( ( m ) => m.name === 'TaskDuration' ).value;
+      // (these tests run in Chrome's engine: what only Safari's is slow at is looked for in the style files themselves)
+      const rules = spawnSync( process.execPath, [ fileURLToPath( new URL( '../style_rules.mjs', import.meta.url ) ) ], { encoding: 'utf8' } );
+      t.ok( rules.status === 0, 'data: no style rule asks with :has( ... ) and goes on to another element, which sends Safari through the whole page at every change (tests/style_rules.mjs)', ( rules.stdout || rules.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
+      const cdp = L.inSafari( p ) ? null : await p.context().newCDPSession( p );
+      await cdp?.send( 'Performance.enable' );
+      const busy = async () => cdp ? ( await cdp.send( 'Performance.getMetrics' ) ).metrics.find( ( m ) => m.name === 'TaskDuration' ).value : 0;
       // 1. at rest: once the start work is over (the bounds trees, the spread's solids of every layer, the graphics chip's
       // programs: one with a frame at rest until all are made, js/ahead.js), nothing is drawn and the page does next to nothing
       await p.waitForFunction( () => { const v = window.skullApp.viewer; return v.treesReady && ! v._solidsBusy && ! v.moving && ! v.ahead.left.length; }, null, { timeout: 90000, polling: 500 } ).catch( () => {} );
@@ -417,7 +420,7 @@ export const CHECKS = [
       t.ok( steps.only === steps.from, 'nor for "Only this" and "Show all"', JSON.stringify( steps ) );
       // 5. the spread of a tap is worked out from the moment the finger rests on the part (viewer.tapAhead), dropped when it turns
       // the model instead, and the same as the one worked out after the pick
-      const cdp = await p.context().newCDPSession( p ), touch = ( type, x, y ) => cdp.send( 'Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [ { x, y, id: 1 } ] } );
+      const send = await L.finger( p ), touch = ( type, x, y ) => send( type, type === 'touchEnd' ? [] : [ { x, y, id: 1 } ] );
       const fresh = () => p.evaluate( () => { const v = window.skullApp.viewer; v.select( null ); v.reset(); } ).then( calm ).then( () => p.evaluate( () => {
         const v = window.skullApp.viewer, W = v._world( null ), c = document.getElementById( 'view' ); W._plans.clear(); W._shelf.clear();
         for ( let y = 260; y < innerHeight - 200; y += 12 ) for ( let x = 120; x < innerWidth - 40; x += 12 ) { if ( document.elementFromPoint( x, y ) !== c ) continue; const id = v.pick( x, y ); if ( id && id === v.pick( x + 8, y + 8 ) && ! W.ready( id ) ) return { x: x + 4, y: y + 4, id }; }
@@ -1175,6 +1178,13 @@ export const CHECKS = [
   {
     id: 'card', title: 'Tap a part: its card opens, every tab opens, card closes',
     async run( t ) {
+      // The data first (tools/sources/check.mjs): the lists that the cards are read from name every id once, and every
+      // source that a card cites is listed. (Of two sources with one id the app shows the later one and says nothing:
+      // since 11.8.0 18 sources stood in the list twice, two of them under two titles.)
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const listed = spawnSync( process.execPath, [ path.join( repo, 'tools', 'sources', 'check.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( listed.status === 0, 'data: every source, card and fact is listed once, and every source that a card cites is listed (tools/sources/check.mjs)',
+        ( listed.stdout || listed.stderr || '' ).trim().split( '\n' ).slice( 0, 8 ).join( ' | ' ) );
       const p = t.page;
       if ( ! await tapBone( t ) ) return;
       await L.dismissHints( p );

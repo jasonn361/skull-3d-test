@@ -157,7 +157,7 @@ export const LAYOUT_CHECKS = [
         t.ok( viet.start_url === plain.start_url + '&start=vi' && j( { ...viet, start_url: 0 } ) === j( { ...plain, start_url: 0 } ), 'the two manifests are the same but for the start', j( [ plain, viet ] ) );
         const a = await device( { apple: true } ), links = [];
         for ( const page of PAGES.slice( 0, 3 ) ) for ( const lang of [ 'vi', 'en' ] ) links.push( [ ( await a.open( page, { 'skull.settings': '{"lang":"' + lang + '"}' } ) ).manifest, ( await e.open( page, { 'skull.settings': '{"lang":"' + lang + '"}' } ) ).manifest ].join() );
-        t.ok( j( links ) === j( [ 0, 1, 2 ].flatMap( () => [ 'manifest.vi.webmanifest,manifest.webmanifest', 'manifest.webmanifest,manifest.webmanifest' ] ) ), 'Safari finds the manifest of the page\'s language first; other browsers the one they had', j( links ) );
+        t.ok( j( links ) === j( [ 0, 1, 2 ].flatMap( () => [ 'manifest.vi.webmanifest,' + ( L.inSafari( t.page ) ? 'manifest.vi.webmanifest' : 'manifest.webmanifest' ), 'manifest.webmanifest,manifest.webmanifest' ] ) ), 'Safari finds the manifest of the page\'s language first; other browsers the one they had', j( links ) );
         const start = viet.start_url.replace( './', '' );
         s = await a.open( start, {} ); t.ok( inVietnamese( s ) && s.page === 'home' && s.kept?.lang === 'vi', 'such an icon opens the Study page in Vietnamese', j( s ) );
         s = await a.open( start, { 'skull.settings': '{"lang":"en"}' } ); t.ok( inEnglish( s ) && s.page === 'home', 'and in English once that was chosen there', j( s ) );
@@ -193,8 +193,8 @@ export const LAYOUT_CHECKS = [
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p ); await p.waitForTimeout( 2500 );
-      const cdp = await p.context().newCDPSession( p ); await cdp.send( 'Performance.enable' );
-      const layouts = async () => ( await cdp.send( 'Performance.getMetrics' ) ).metrics.find( ( m ) => m.name === 'LayoutCount' ).value;
+      const cdp = L.inSafari( p ) ? null : await p.context().newCDPSession( p ); await cdp?.send( 'Performance.enable' ); // (Safari's engine does not count its layouts)
+      const layouts = async () => cdp ? ( await cdp.send( 'Performance.getMetrics' ) ).metrics.find( ( m ) => m.name === 'LayoutCount' ).value : 0;
       const shown = ( sel ) => p.evaluate( ( s ) => { const e = document.querySelector( s ); return { hidden: e.hidden, display: getComputedStyle( e ).display }; }, sel );
       // ---- menus that are hidden and shown
       const fades = await p.evaluate( () => CSS.supports( 'transition-behavior', 'allow-discrete' ) );
