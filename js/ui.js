@@ -213,17 +213,17 @@ function noticeDraw( n, text, action ) {
   }
   return text;
 }
+// it comes or goes (.notice-on: the hint stands above it, the install card waits for it)
+export function noticeUp( on ) { const n = $( 'notice' ); n.hidden = ! on; n.parentElement.classList.toggle( 'notice-on', on ); }
 export function notice( text, ms = 3500, action = null ) {
   const n = $( 'notice' );
-  // (.notice-on: the hint stands above it, the install card waits for it)
-  const up = ( on ) => { n.hidden = ! on; n.parentElement.classList.toggle( 'notice-on', on ); };
   noticeNow = typeof text === 'function' || typeof action?.label === 'function' ? { text, action } : null;
   text = noticeDraw( n, text, action );
   n.classList.toggle( 'has-action', !! action );
-  up( !! text );
+  noticeUp( !! text );
   n.classList.remove( 'fade' );
   clearTimeout( toastTimer );
-  if ( ms && text ) toastTimer = setTimeout( () => { n.classList.add( 'fade' ); setTimeout( () => up( false ), 320 ); }, ms );
+  if ( ms && text ) toastTimer = setTimeout( () => { n.classList.add( 'fade' ); setTimeout( () => noticeUp( false ), 320 ); }, ms );
 }
 // The language changed: a notice that is up is written again (its time on screen is not changed)
 export function refreshNotice() {

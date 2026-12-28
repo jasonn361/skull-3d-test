@@ -101,6 +101,10 @@ is `IPAD TESTS: PASS` or `IPAD TESTS: FAIL (n/m checks passed)`. The report goes
 `tests/ipad/results/<time>/` (or `--out DIR`): `report.md`, `report.json`, and `index.html` with
 the pictures taken along the way.
 
+Every check ends with two questions to each page it opened: no errors, and every class that stands for something shown or
+hidden (`.card-head.no-step`, `.notice-on` ...) says what is so (`classesRight` in `lib.mjs`; why there are such classes:
+`tests/style_rules.mjs`).
+
 ## In Safari's engine
 
 Chrome's engine is what the tests run in unless told otherwise. An iPad has only one engine, Safari's (WebKit), in whatever

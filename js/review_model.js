@@ -11,7 +11,7 @@
 //     When the panel closes: hidden parts, the spread, the camera and the selection come back.
 import * as THREE from 'three';
 import { fill, nameOf, t } from './i18n.js';
-import { notice } from './ui.js';
+import { notice, noticeUp } from './ui.js';
 import { LANDMARK_ENOUGH } from './pins.js';
 import { paintValue } from './regions.js';
 import { partLayer } from './viewer.js';
@@ -123,8 +123,7 @@ export class ReviewModel {
   endQuestion() {
     const v = this.viewer;
     // the "shown alone" notice belongs to its question
-    const n = document.getElementById( 'notice' );
-    if ( this.alone && n ) n.hidden = true;
+    if ( this.alone ) noticeUp( false );
     if ( this.alone ) { v.setPartsHidden( this.alone, false ); this.alone = null; }
     this.way = null;
     if ( v.closeLook === CLOSE_LOOK ) v.setCloseLook( 0 );
