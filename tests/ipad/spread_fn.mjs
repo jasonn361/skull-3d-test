@@ -46,6 +46,9 @@ export const spreadMeasured = ( page, nth = 13 ) => page.evaluate( async ( nth )
       // A bone that would be left standing in another gives way by itself (kind 'gave'): from where its region stands, at
       // home or on its way, 24 mm at most, and only where it would be in a bone there
       const gave = ( k ) => P.kind.get( k ) === 'gave', from = ( k ) => goes.get( W.homeOf( k ) ) || zero;
+      // A region of which a bone in the way could only be drawn out through its others goes as one: the skull lifts off the
+      // atlas, with the ears and the larynx
+      const whole = new Map(), asOne = ( H ) => { if ( ! whole.has( H ) ) { const l = hard.filter( ( k ) => W.homeOf( k ) === H ); whole.set( H, l.some( ( k ) => P.kind.get( k ) === 'front' && ahead( k ) ) && l.every( ( k ) => ! apart( at( k ), at( l[ 0 ] ) ) ) ); } return whole.get( H ); };
       let others = 0;
       for ( const k of P.to.keys() ) {
         if ( W.homeOf( k ) === home ) continue;
@@ -57,7 +60,7 @@ export const spreadMeasured = ( page, nth = 13 ) => page.evaluate( async ( nth )
           continue;
         }
         const kind = P.kind.get( k ), unit = ( unitOf.get( k ) || [ k ] ).filter( ( x ) => x !== sel );
-        const why = kind === 'with' ? unit.some( ( x ) => W.near( x ).some( ( y ) => P.to.has( y ) && ! unit.includes( y ) ) ) : kind === 'front' ? unit.some( ( x ) => ahead( x ) || ahead( x, goes.get( W.homeOf( x ) ) ) ) : unit.some( ( x ) => W.homeOf( x ) === home );
+        const why = kind === 'with' ? asOne( W.homeOf( k ) ) || unit.some( ( x ) => W.near( x ).some( ( y ) => P.to.has( y ) && ! unit.includes( y ) ) ) : kind === 'front' ? unit.some( ( x ) => ahead( x ) || ahead( x, goes.get( W.homeOf( x ) ) ) ) : unit.some( ( x ) => W.homeOf( x ) === home );
         if ( ! why ) out.moved.push( sel + ': ' + k + ' (' + kind + ')' );
       }
       if ( ! others ) out.calm ++;
