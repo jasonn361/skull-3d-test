@@ -1,14 +1,17 @@
-"""The piriformis lies in front of the sacrospinous ligament and leaves the pelvis over its upper border (2026-12-28).
+"""The piriformis lies in front of the sacrospinous ligament, leaves the pelvis over its upper border, and leaves an opening above it (2026-12-28).
 
 The source's muscle hung with its lower hind edge through the ligament, up to 5.8 mm deep, and closed the gap below it. VTT (p. 101) lets it
 arise from the pelvic face of the sacrum and from that ligament; it leaves through the greater sciatic foramen, whose lower border the
 ligament is, and the sciatic, pudendal and inferior gluteal nerves and vessels leave between the two (Gray; en.wikipedia.org Greater
 sciatic foramen).
 
+Its upper border lay against the hip bone all along the top of the greater sciatic notch. The superior gluteal vessels and nerve leave there,
+between the notch and the muscle (the same sources), so that border goes down a little.
+
     python tools/muscles/piriformis.py            lays it so, all three levels (what lies well stays untouched: it can run at any time)
     python tools/muscles/piriformis.py --check    -> PIRIFORMIS: PASS|FAIL
 
-How: at the exit its lower border goes up by LIFT, which fades out over the lower part of the muscle and along its way. Where its hind face
+How: under the notch its upper border goes down by DROP, which fades out along its way and downwards. At the exit its lower border goes up by LIFT, which fades out over the lower part of the muscle and along its way. Where its hind face
 still stands behind the front of the ligament it comes forwards, and the front face only as far as the muscle would get too thin (LEAST);
 that fades out over the surface around. The long triangles that bend are cut first (LONG); the painted ends keep their borders. Its origin on
 the sacrum, all of it beside x -75 mm and its tendon stay where they are; landmark pins and spots go along. After any rebuild of this muscle
@@ -39,19 +42,23 @@ FAIL = {'full': .1 * MM, 'medium': .4 * MM, 'low': .7 * MM}         # deeper in 
 FLAT, SLOPE = 1.5 * MM, .35                                         # the change begins to fade so far off, and so fast
 LONG = {'full': 7 * MM, 'medium': 12 * MM, 'low': 18 * MM}          # no longer edges where it bends
 LEAST = .55                                                         # it keeps this share of its thickness
+DROP, DEEP = 4.0 * MM, 26 * MM                                      # so far its upper border goes down; so deep below it nothing moves any more
+UNDER = np.array([5, 18, 29, 46]) * MM                              # from the sacrum: no drop, all of it, all of it, no drop
+OPEN = {'full': 2.8 * MM, 'medium': 2.3 * MM, 'low': 1.6 * MM}      # the least room between it and the notch (the vessels are 2 mm thick)
+BONE = 'hip_bone_r'
 
 
 def smooth(t):
     return (1 - np.cos(np.pi * np.clip(t, 0, 1))) / 2
 
 
-def border(q, f):
-    """the height of its lower border at each station, as a function"""
+def border(q, f, upper=False):
+    """the height of its lower or its upper border at each station, as a function"""
     s = BS.Sheet(q, f, np.stack([AXES[0], AXES[2], AXES[1]]))
     a, u = (np.arange(s.q[:, k].min(), s.q[:, k].max(), STEP) for k in (0, 1))
-    low = s.faces(np.stack(np.meshgrid(a, u, indexing='ij'), -1).reshape(-1, 2))[0].reshape(len(a), len(u))
-    k = np.isfinite(low).any(1)
-    return lambda x: np.interp(x, a[k], np.nanmin(low[k], axis=1))
+    h = s.faces(np.stack(np.meshgrid(a, u, indexing='ij'), -1).reshape(-1, 2))[int(upper)].reshape(len(a), len(u))
+    k = np.isfinite(h).any(1)
+    return lambda x: np.interp(x, a[k], (np.nanmax if upper else np.nanmin)(h[k], axis=1))
 
 
 def lift(p, low):
@@ -59,6 +66,32 @@ def lift(p, low):
     a, h, _ = ((p - START) @ AXES.T).T
     go = smooth((a - ALONG[0]) / (ALONG[1] - ALONG[0])) * smooth((ALONG[3] - a) / (ALONG[3] - ALONG[2]))
     return LIFT * go * smooth(1 - (h - low(a)) / HIGH)
+
+
+def drop(p, top):
+    """how far its upper border goes down under the notch, and what lies below it with it"""
+    a, h, _ = ((p - START) @ AXES.T).T
+    go = smooth((a - UNDER[0]) / (UNDER[1] - UNDER[0])) * smooth((UNDER[3] - a) / (UNDER[3] - UNDER[2]))
+    return DROP * go * smooth(1 - (top(a) - h) / DEEP)
+
+
+class Notch:
+    """the under side of the hip bone above it"""
+    ACROSS = np.stack([AXES[0], AXES[2], AXES[1]])
+
+    def __init__(self, bone):
+        q, f = (bone['POSITION'].astype(float) - START) @ self.ACROSS.T, bone['indices']
+        t = q[f]
+        m = t.mean(1)
+        down = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 2] * np.linalg.det(self.ACROSS) < 0
+        near = (m[:, 0] > -10 * MM) & (m[:, 0] < 70 * MM) & (np.abs(m[:, 1]) < 40 * MM) & (m[:, 2] > 15 * MM)
+        self.roof = BS.Sheet(bone['POSITION'].astype(float) - START, f[down & near], self.ACROSS)
+
+    def room(self, d):
+        """the least height between it and the notch where the vessels pass"""
+        s = BS.Sheet(d['POSITION'].astype(float) - START, d['indices'], self.ACROSS)
+        at = np.stack(np.meshgrid(np.arange(UNDER[1], UNDER[2], STEP), np.arange(s.q[:, 1].min(), s.q[:, 1].max(), STEP), indexing='ij'), -1)
+        return np.nanmin(self.roof.faces(at.reshape(-1, 2))[0] - s.faces(at.reshape(-1, 2))[1])
 
 
 class Wall:
@@ -86,16 +119,15 @@ class Wall:
         return (1 - h) * map_coordinates(self.hind, k, order=1) + h * map_coordinates(self.front, k, order=1)
 
 
-def finer(d, low, lig, level):
-    """the long triangles that bend are cut: those of the lower border, and those that reach behind the ligament's front"""
-    front = Wall.of(lig)
+def finer(d, move, front, level):
+    """the long triangles that bend are cut: those of its borders, and those that reach behind the ligament's front"""
     for _ in range(5):
         b = AP.body_of(d)
         T, x, _ = b.spots(np.arange(len(b.f)), 1 * MM)
-        up = lift(x, low)
+        up = move(x)
         x = (x - START) @ AXES.T
         x[:, 1] += up
-        e = AP.edges(b.f[np.unique(T[(up > LIFT / 4) | (np.nan_to_num(front.faces(x[:, :2])[1] - x[:, 2]) > 0)])])[0]
+        e = AP.edges(b.f[np.unique(T[(np.abs(up) > DROP / 3) | (front is not None and np.nan_to_num(front.faces(x[:, :2])[1] - x[:, 2]) > 0)])])[0]
         e = e[np.linalg.norm(b.q[e[:, 0]] - b.q[e[:, 1]], axis=1) > LONG[level]]
         if not len(e):
             break
@@ -139,11 +171,12 @@ def weights(x, t):
 
 
 def models(level):
-    """the muscles' file and its parts, and the ligament"""
+    """the muscles' file and its parts, the ligament, the hip bone"""
     path = os.path.join(BS.ROOT, 'models', REGION, f'muscles_{level}.glb')
     j, b = BS.turn.read_glb(path)
     lig = BS.turn.parts_of(*BS.turn.read_glb(os.path.join(BS.ROOT, 'models', 'pelvis_ligaments', f'ligaments_{level}.glb')))[LIG]
-    return path, j, b, BS.turn.parts_of(j, b), lig
+    bone = BS.turn.parts_of(*BS.turn.read_glb(os.path.join(BS.ROOT, 'models', 'pelvis', f'pelvis_{level}.glb')))[BONE]
+    return path, j, b, BS.turn.parts_of(j, b), lig, Notch(bone)
 
 
 def deep(d, lig, level):
@@ -171,22 +204,25 @@ def main():
     M = {x: models(x) for x in BS.turn.LEVELS}
     folder = os.path.join(BS.ROOT, 'models', REGION)
     marks, full, wall = BS.S.Marks(folder), M['full'][3][ME], None
-    low = border(full['POSITION'].astype(float) - START, full['indices'])
-    for level, (path, j, b, P, lig) in M.items():
+    low, top = (border(full['POSITION'].astype(float) - START, full['indices'], x) for x in (False, True))
+    for level, (path, j, b, P, lig, notch) in M.items():
         d = P[ME]
-        far = deep(d, lig, level)
-        bad += far > FAIL[level]
+        far, room = deep(d, lig, level), notch.room(d)
+        behind, shut = far > FAIL[level], room < OPEN[level]
+        bad += behind + shut
         files[level] = dict(parts=P, new=set(), path=path)
-        if check or far <= FAIL[level]:
-            print(f'{level:6s} {far / MM:.2f} mm in the ligament')
+        if check or not (behind or shut):
+            print(f'{level:6s} {far / MM:.2f} mm in the ligament, {room / MM:.2f} mm of room under the notch')
             continue
         d = dict(d, _was=d['POSITION'].astype(float), parent=np.arange(len(d['indices'])))
         painted = AP.carried(marks, ME, level, d)
         first[level] = dict(d)
-        d = finer(d, low, lig, level)
-        p = d['_was'] + lift(d['_was'], low)[:, None] * UP
-        wall = wall or Wall(lig, p, d['indices'])
-        p = pushed(p, d['indices'], wall, lig, level)
+        move = lambda p: (lift(p, low) if behind else 0) - (drop(p, top) if shut else 0)      # noqa: E731
+        d = finer(d, move, Wall.of(lig) if behind else None, level)
+        p = d['_was'] + move(d['_was'])[:, None] * UP
+        if behind:
+            wall = wall or Wall(lig, p, d['indices'])
+            p = pushed(p, d['indices'], wall, lig, level)
         d['POSITION'] = np.where((np.linalg.norm(p - d['_was'], axis=1) < .01 * MM)[:, None], d['_was'], p).astype(np.float32)
         AP.looks(d, level)
         if len(d['indices']) > len(first[level]['indices']):
@@ -195,7 +231,7 @@ def main():
         AP.shaded(P, [ME], REGION, level)
         go = np.linalg.norm(p - d['_was'], axis=1)
         x = p[go > .05 * MM, 0] / MM
-        print(f"{level:6s} {far / MM:.2f} -> {deep(d, lig, level) / MM:.2f} mm in the ligament; moves by up to {go.max() / MM:.1f} mm, x {x.min():.0f} to {x.max():.0f}; triangles {len(first[level]['indices'])} -> {len(d['indices'])}")
+        print(f"{level:6s} {far / MM:.2f} -> {deep(d, lig, level) / MM:.2f} mm in the ligament, {room / MM:.2f} -> {notch.room(d) / MM:.2f} mm of room under the notch; moves by up to {go.max() / MM:.1f} mm, x {x.min():.0f} to {x.max():.0f}; triangles {len(first[level]['indices'])} -> {len(d['indices'])}")
         BS.turn.write_glb(path, j, b, {ME: d})
         files[level]['new'].add(ME)
     if check:
