@@ -449,7 +449,7 @@ html.np-open #notice {
   max-width: min(440px, calc(100% - 24px)); text-align: left; border-radius: 14px; background: var(--panel-solid);
 }
 /* (its "New page" while the 3D's own buttons are up there: at the bottom, where the app's other messages are) */
-html.np-open:has(#note-page.np-full-on, #note-page.np-split3-v) #notice:has(.np-to-new) {
+html.np-open.np-3d-up #notice:has(.np-to-new) {
   top: auto; bottom: calc(var(--safe-b) + 20px); left: 50%; right: auto; transform: translateX(-50%);
 }
 html.np-open #hint { display: none; }
@@ -832,8 +832,9 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
 #np-full.split .np-full-pin { grid-column: 2; grid-row: 1; min-height: 0; padding: 0; justify-content: center; }
 #np-full.split .np-full-close { grid-column: 3; grid-row: 1; margin: 0; width: auto; height: auto; }
 #np-full.split .np-full-snap { grid-column: 2 / 4; grid-row: 2; min-height: 0; padding: 0 8px; justify-content: center; }
+/* (no landmark switch beside it: the whole row) */
+#np-full.split .np-full-head > .np-full-snap { grid-column: 1 / -1; }
 #np-full.split .np-full-head > .np-lm ~ .np-full-snap { grid-column: 2 / 4; }
-#np-full.split .np-full-head:not(:has(.np-lm)) .np-full-snap { grid-column: 1 / -1; }
 #np-full.split .np-full-snap { gap: 6px; font-size: 15px; white-space: nowrap; overflow: hidden; }
 #np-full.split .np-full-snap-word { overflow: hidden; text-overflow: ellipsis; }
 #np-full .np-full-head svg { width: 22px; height: 22px; }

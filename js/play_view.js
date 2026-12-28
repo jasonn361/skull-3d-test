@@ -13,6 +13,7 @@
 // bone that moves. Where those hide the muscle, the view turns to the side where most of it shows, and where none does, the
 // blue layer over the selected part tells where it is.
 import * as THREE from 'three';
+import { allNow } from './turns.js';
 
 const CELLS = 64;     // the muscles' longest way is this many cells of the picture they are drawn into
 const OVER = 0.002;   // (metres) another part hides them where it lies this much nearer to the eye
@@ -57,7 +58,7 @@ const bellyOf = ( g ) => {
 // metres; n of them show the muscles (their bellies), free of those have nothing in front; hides: each part that lies in front
 // of some of them, with the list of those; red: of which not its tendon does; over: in how many parts' lists (hides) each cell
 // stands. drawn( id, part ): the parts that are, or will be, drawn.
-export function look( ...a ) { const job = lookSteps( ...a ); for ( ;; ) { const r = job.next(); if ( r.done ) return r.value; } }
+export const look = ( ...a ) => allNow( lookSteps( ...a ) );
 // (the same a little at a time: it stops after each part it has drawn)
 export function* lookSteps( viewer, ids, dir, drawn, cells = CELLS ) {
   const own = new Set( ids ), e = dir.clone().normalize(), box = new THREE.Box3(), c = new THREE.Vector3();
@@ -133,10 +134,10 @@ export function* lookSteps( viewer, ids, dir, drawn, cells = CELLS ) {
 // muscles that can be seen; solid: the parts that never do): their red does, their tendon stays (js/viewer.js setSeeThrough);
 // clear: how clearly they are seen so: through one part that goes see-through half as well as with nothing in front, through two
 // a third ..., and through what stays as it is, where only the blue layer over the selected part tells where they are, a fifth
-// of that.
-export function sight( viewer, ids, dir, drawn, solid, cells = CELLS ) {
-  const l = look( viewer, ids, dir, drawn, cells ), a = l.cell ** 2, hidden = l.free < HIDDEN * l.n, left = l.over.slice();
-  const through = new Set( hidden ? [ ...l.red.keys() ].filter( ( id ) => ! solid.has( id ) && l.red.get( id ).length >= HIDES * l.n ) : [] );
+// of that. In steps, as all that follows here (js/turns.js): a look at the muscles takes as long as one to three pictures.
+export function* sight( viewer, ids, dir, drawn, solid, cells = CELLS ) {
+  const l = yield* lookSteps( viewer, ids, dir, drawn, cells ), a = l.cell ** 2, hidden = l.free < HIDDEN * l.n, left = l.over.slice();
+  const through = new Set( hidden ? [ ...l.red.keys() ].filter( ( id ) => l.red.get( id ).length >= HIDES * l.n && ! solid.has( id ) ) : [] );
   let seen = l.free;   // (left: in how many parts that stay as they are each cell stands; seen: the cells that stand in none)
   const goes = ( id ) => { for ( const k of l.red.get( id ) ) if ( -- left[ k ] === 0 ) seen ++; };
   const stays = ( id ) => { through.delete( id ); for ( const k of l.red.get( id ) ) if ( left[ k ] ++ === 0 ) seen --; };
@@ -155,9 +156,10 @@ export function sight( viewer, ids, dir, drawn, solid, cells = CELLS ) {
 }
 
 const here = ( viewer ) => new THREE.Vector3( ...viewer._eyeDir() );
-// what is drawn, or will be once the Play runs (aux: the hidden regions whose bones it brings along); away: a layer one looks
+// what is drawn now, or will be once the Play runs (aux: the hidden regions whose bones it brings along); away: a layer one looks
 // through already. What this Play has made see-through counts as drawn, or it would come back at the next look
-const drawnWith = ( aux ) => ( id, part ) => ( part.aux ? aux.has( part.aux ) : part.mesh?.visible && ! part.away );
+export const drawnNow = ( viewer ) => new Set( [ ...viewer.parts ].filter( ( [ , p ] ) => ! p.aux && p.mesh?.visible && ! p.away ).map( ( [ id ] ) => id ) );
+export const drawnWith = ( aux, now ) => ( id, part ) => ( part.aux ? aux.has( part.aux ) : now.has( id ) );
 const lengthOf = ( viewer, ids ) => {
   const box = new THREE.Box3(), size = new THREE.Vector3();
   for ( const id of ids ) { const b = viewer.parts.get( id )?.def.bbox; if ( b ) { box.expandByPoint( size.fromArray( b.min ) ); box.expandByPoint( size.fromArray( b.max ) ); } }
@@ -170,8 +172,21 @@ const littleOnes = ( viewer, ids, keep ) => {
   return moved.length && lengthOf( viewer, moved ) <= SMALL ? moved : [];
 };
 
-// how much of the small things they move an eye in the direction dir sees, past what goes see-through for the muscles
-const seesOf = ( viewer, moved, dir, drawn, through, cells = CELLS ) => { const l = look( viewer, moved, dir, ( id, part ) => drawn( id, part ) && ! through.has( id ), cells ); return l.n ? { area: l.free * l.cell ** 2, share: l.free / l.n } : { area: 0, share: 1 }; };
+// What eyes in several directions see of the muscles ids (drawn, solid: see sight). From each side they are looked at only once: so
+// a look that was got ready while the card was open (js/motion_ui.js) is there at once when Play is tapped.
+export class Sights {
+  constructor( viewer, ids, drawn, solid ) { Object.assign( this, { viewer, ids, drawn, solid } ); this.known = new Map(); }
+  * _once( key, steps ) { if ( ! this.known.has( key ) ) this.known.set( key, yield* steps() ); return this.known.get( key ); }
+  from( dir, cells = CELLS ) { return this._once( [ cells, ...dir.toArray() ].join(), () => sight( this.viewer, this.ids, dir, this.drawn, this.solid, cells ) ); }
+  // how much of the small things they move an eye in the direction dir sees, past what goes see-through for the muscles
+  ofMoved( moved, dir, through, cells = CELLS ) {
+    const { viewer, drawn } = this;
+    return this._once( [ 'moved', cells, ...dir.toArray(), ...through ].join(), function* () {
+      const l = yield* lookSteps( viewer, moved, dir, ( id, part ) => drawn( id, part ) && ! through.has( id ), cells );
+      return l.n ? { area: l.free * l.cell ** 2, share: l.free / l.n } : { area: 0, share: 1 };
+    } );
+  }
+}
 
 // how much of a movement's way an eye in the direction dir sees (0: it goes straight towards the eye or away from it, the
 // fingers closing seen from their side)
@@ -182,19 +197,22 @@ const flat = ( way, dir ) => ( way ? Math.sqrt( Math.max( 0, 1 - ( way.dot( dir 
 // flat on, so that side gains; way: the movement's (js/muscle_motion.js extent). From below only for what lies there (the sole,
 // the pelvic floor). from: the side its data names (tools/motions/known.py), which stands unless they are hidden there and seen
 // far better from another.
-export function ownSide( viewer, ids, { aux = new Set(), axis = null, way = null, keep = new Set(), solid = keep, from = null } = {} ) {
-  const now = here( viewer ), drawn = drawnWith( aux ), sides = [ now ], moved = littleOnes( viewer, ids, keep ), at = ( d ) => sight( viewer, ids, d, drawn, solid, 24 );
-  const named = from && at( from );
+export function* ownSide( S, { axis = null, way = null, keep = new Set(), from = null } = {} ) {
+  const now = here( S.viewer ), sides = [ now ], moved = littleOnes( S.viewer, S.ids, keep ), at = ( d ) => S.from( d, 24 );
+  const named = from && ( yield* at( from ) );
   if ( named && ( ! named.hidden || named.clear * NAMED > named.own ) ) return from;
   for ( const x of [ - 1, 0, 1 ] ) for ( const y of [ - 1.5, - 0.5, 0, 0.5 ] ) for ( const z of [ - 1, 0, 1 ] ) if ( x || z ) sides.push( new THREE.Vector3( x, y, z ).normalize() );
-  const worth = ( d, s = at( d ), less = LESS ) => s.clear * ( s.shown < ENOUGH * s.own ? less : 1 ) * ( moved.length ? 0.4 + 0.6 * seesOf( viewer, moved, d, drawn, s.through, 24 ).share : 1 ) *
-    ( 1 + 0.15 * d.dot( now ) ) * ( axis ? 0.65 + 0.35 * Math.abs( d.dot( axis ) ) : 1 ) * Math.min( 1, 0.4 + flat( way, d ) ) * ( 1 + 0.3 * Math.min( 0, d.y ) );
-  const best = sides.map( ( d ) => ( { d, worth: worth( d ) } ) ).reduce( ( a, b ) => ( b.worth > a.worth ? b : a ) );
-  return named && worth( from, named, 1 ) * NAMED > best.worth ? from : best.d;
+  const worth = function* ( d, s, less = LESS ) {
+    return s.clear * ( s.shown < ENOUGH * s.own ? less : 1 ) * ( moved.length ? 0.4 + 0.6 * ( yield* S.ofMoved( moved, d, s.through, 24 ) ).share : 1 ) *
+      ( 1 + 0.15 * d.dot( now ) ) * ( axis ? 0.65 + 0.35 * Math.abs( d.dot( axis ) ) : 1 ) * Math.min( 1, 0.4 + flat( way, d ) ) * ( 1 + 0.3 * Math.min( 0, d.y ) );
+  };
+  let best = null, most = 0;
+  for ( const d of sides ) { const w = yield* worth( d, yield* at( d ) ); if ( ! best || w > most ) { best = d; most = w; } }
+  return named && ( yield* worth( from, named, 1 ) ) * NAMED > most ? from : best;
 }
 
 // What goes see-through for the eye where it stands now (the model is turned while a deep muscle plays)
-export const throughNow = ( viewer, ids, aux, solid ) => sight( viewer, ids, here( viewer ), drawnWith( aux ), solid ).through;
+export function* throughNow( viewer, ids, aux, solid ) { return ( yield* sight( viewer, ids, here( viewer ), drawnWith( aux, drawnNow( viewer ) ), solid ) ).through; }
 
 // From how far away a length of so many metres takes up this share of the free screen's shorter side.
 function distanceFor( viewer, metres, share ) {
@@ -202,16 +220,16 @@ function distanceFor( viewer, metres, share ) {
   return metres / ( share * 2 * tan * Math.min( viewer.width - i.left - i.right, viewer.height - i.top - i.bottom ) / viewer.height );
 }
 
-// The view on Play. ids: the muscles that act; aux: the hidden regions whose bones the Play brings along; keep: the parts that
-// act or move; solid: those and all that never go see-through besides (what works with the muscles or against them, what they
-// pull along); to: { dir: from the model towards the eye, the muscles' own side; points: what the picture has to hold (both in
+// The view on Play. S: the sights of the muscles that act (their solid: the parts that act or move, keep, and all that never go
+// see-through besides, what works with the muscles or against them, what they pull along); to: { dir: from the model towards the eye, the muscles' own side; points: what the picture has to hold (both in
 // the model's frame); way: the longest way the movement takes anything (js/muscle_motion.js extent); closer: it turns no joint
 // (the face's, the throat's), so the view need not hold a limb's way; must: the least cosine between dir and where one looks
 // from, else the view turns, whatever shows from there (the muscles behind the voice box) }.
 // Returns { did: 'turned', 'moved' or 'kept', deep: hidden from their own side too, through: what goes see-through where they
 // are then looked at (sight), share: how much of the muscles showed from where one looked, of what shows from their own side }.
-export function playView( viewer, ids, to, aux = new Set(), keep = new Set(), solid = keep ) {
-  const now = here( viewer ), drawn = drawnWith( aux ), best = sight( viewer, ids, to.dir, drawn, solid ), seen = sight( viewer, ids, now, drawn, solid ), deep = best.hidden;
+// ready: only what all this takes to know is looked for; the view stays.
+export function* playView( S, to, keep = new Set(), ready = false ) {
+  const { viewer, ids } = S, now = here( viewer ), best = yield* S.from( to.dir ), seen = yield* S.from( now ), deep = best.hidden;
   const closer = deep || to.closer, { points, way } = to;
   // the points in the free part of the screen, clear of the bars as the home view is. An arm overhead reaches past its
   // region, so the farthest one may go gives way to it
@@ -238,8 +256,9 @@ export function playView( viewer, ids, to, aux = new Set(), keep = new Set(), so
   // there too (the hip's short rotators), only if they show clearly more through what goes see-through there; and when the
   // movement cannot be seen from here but can from there: the small thing they move is hidden (the big toe from behind), or it
   // goes straight towards the eye here and a good deal less so there (the fingers closing, seen from their side)
-  const moved = littleOnes( viewer, ids, keep ), sees = ( d, s ) => seesOf( viewer, moved, d, drawn, s.through ).area;
-  const turn = ( deep ? seen.clear < ( now.dot( to.dir ) < 0 ? ACROSS : CLEAR ) * best.clear : share < ( seen.hidden ? MORE : ENOUGH ) ) || ( moved.length > 0 && sees( now, seen ) < CLEAR * sees( to.dir, best ) ) || ( flat( way, now ) < FLAT && flat( way, to.dir ) > Math.max( FLAT, 1.5 * flat( way, now ) ) ) || now.dot( to.dir ) < ( to.must ?? - 2 );
+  const moved = littleOnes( viewer, ids, keep ), sees = function* ( d, s ) { return ( yield* S.ofMoved( moved, d, s.through ) ).area; };
+  const turn = ( deep ? seen.clear < ( now.dot( to.dir ) < 0 ? ACROSS : CLEAR ) * best.clear : share < ( seen.hidden ? MORE : ENOUGH ) ) || ( moved.length > 0 && ( yield* sees( now, seen ) ) < CLEAR * ( yield* sees( to.dir, best ) ) ) || ( flat( way, now ) < FLAT && flat( way, to.dir ) > Math.max( FLAT, 1.5 * flat( way, now ) ) ) || now.dot( to.dir ) < ( to.must ?? - 2 );
+  if ( ready ) return null;
   const { through } = turn ? best : seen;
   const end = viewer.tween?.b, target = end ? end.target : viewer.controls.target;
   const radius = end ? end.radius : viewer.camera.position.distanceTo( target );

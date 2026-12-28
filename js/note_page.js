@@ -2746,7 +2746,10 @@ class NotePage {
       }
       try { this.ink.resize(); } catch ( e ) { /* sized at its next frame */ }
     } else this.root.classList.remove( 'np-split3-v' );
+    this.sync3dUp();
   }
+  // the page's own buttons are under the 3D's (css/notes.css: where the app's messages stand meanwhile)
+  sync3dUp() { const c = this.root?.classList; document.documentElement.classList.toggle( 'np-3d-up', !! c && ( c.contains( 'np-full-on' ) || c.contains( 'np-split3-v' ) ) ); }
   // the head (mode switch, name, landmarks, Pin, Snapshot, Close) and the leases, for this page
   holdFull( f, headOnly ) {
     const layer = f.el;
@@ -2998,6 +3001,7 @@ class NotePage {
     if ( f.el ) f.el.remove();
     this.unpaintLm();
     if ( this.root ) this.root.classList.remove( 'np-full-on', 'np-split3', 'np-split3-v' );
+    this.sync3dUp();
     if ( this.wrap ) { this.wrap.style.marginLeft = ''; this.wrap.style.marginTop = ''; }
     // (the bar is left as it is: the 3D no longer switches it off, and a picture being turned in place, which
     // takes the 3D from here, has switched it off for itself. On 9.26.2 this line switched it on again under it)
@@ -5127,7 +5131,7 @@ class NotePage {
   // a turn of the book found no page to open: the shell as a close leaves it
   endHandoff() {
     freeViewer( this.app ); // (a 3D window that waited for the next page)
-    document.documentElement.classList.remove( 'np-open' );
+    document.documentElement.classList.remove( 'np-open', 'np-3d-up' );
     $( 'view' ).hidden = false;
     this.host.setNotePage?.( false );
     this.app.viewer.resize();
@@ -5374,7 +5378,7 @@ class NotePage {
     // brief 48: a turn of the book: the next page opens over this one (js/notes_book.js removes it)
     if ( this.handoff ) return;
     if ( this.root ) this.root.remove();
-    document.documentElement.classList.remove( 'np-open' );
+    document.documentElement.classList.remove( 'np-open', 'np-3d-up' );
     $( 'view' ).hidden = false;
     this.host.setNotePage?.( false );
     this.app.viewer.resize();
@@ -5468,7 +5472,7 @@ export function picMeta( app, kind, partId, shot ) {
   if ( ! shot || ! shot.from || ! app.viewer ) return null;
   const cv = currentView( app ), v = app.viewer;
   const out = { v: 1, kind, section: app.section.id, part: partId, selected: cv.selected || null, hidden: cv.hidden || [],
-    apart: { on: !! cv.apart.on, id: cv.apart.id || null }, look: { mode: cv.look.mode, theme: cv.look.theme, outlines: !! cv.look.outlines }, places: PLACES,
+    apart: cv.apart, look: { mode: cv.look.mode, theme: cv.look.theme, outlines: !! cv.look.outlines }, places: PLACES,
     cam: shot.cam ? cropCamera( shot.cam, shot.dist, shot.from, shot.crop ) : cropCamera( v.camera, v.camera.position.distanceTo( v.controls.target ), shot.from, shot.crop ) };
   if ( kind === 'part' && shot.cam ) {
     out.solo = partId;

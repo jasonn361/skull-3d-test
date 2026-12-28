@@ -10,6 +10,7 @@ import { t, nameOf, fill, getLang } from './i18n.js';
 import { orderedGroups, writeName } from './ui.js';
 import { modelPartId, contentPartId, loaded as contentLoaded } from './content.js';
 import { fold, record, plan, fitOf, score, wordsOf, leadPlan, FIT } from './search_match.js';
+import { allNow } from './turns.js';
 
 const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
@@ -223,9 +224,11 @@ export class PartsTree {
     this.root.textContent = '';
     const add = ( node, parentEl, parent, lv, region, extraHay ) => {
       if ( node.kind === 'part' ) {
-        const row = this._partRow( node, parent, lv, extraHay );
-        parentEl.append( row );
-        if ( this.provider ) this._providerRows( node, region, lv, row, parentEl );
+        parentEl.append( this._partRow( node, parent, lv, extraHay ) );
+        const r = this.rows.get( node.id );
+        r.region = region;
+        r.lv = lv;
+        if ( this.provider ) this._providerRows( r );
         return [ node.id ];
       }
       const at = node.kind === 'region' ? node.id : region;
@@ -246,9 +249,18 @@ export class PartsTree {
       return ids;
     };
     for ( const n of tree.nodes ) add( n, this.root, null, 0, null );
-    // What every box holds, in the order it was built in: a search may list what leads first (_order). A unit
-    // is the box of a region, group or layer, or a part's row with its landmark rows under it; what stands
-    // before the first unit (a group's own cards) stays on top.
+    this._units();
+    this.userOpen = new Set( keepOpen.filter( ( id ) => this.groups.has( id ) || this.branches.has( id )
+      || ( id[ 0 ] === '-' && this.groups.get( id.slice( 1 ) )?.node.kind === 'layer' ) ) );
+    this.autoOpen = new Set( [ ...this.autoOpen ].filter( ( id ) => this.groups.has( id ) ) );
+    this.refresh();
+    this._applyFilter();
+  }
+
+  // What every box holds, in the order it was built in: a search may list what leads first (_order). A unit
+  // is the box of a region, group or layer, or a part's row with its landmark rows under it; what stands
+  // before the first unit (a group's own cards) stays on top.
+  _units() {
     this.built = new Map();
     this.moved = false;
     for ( const box of [ this.root, ...[ ...this.groups.values() ].map( ( g ) => g.kids ) ] ) {
@@ -259,11 +271,6 @@ export class PartsTree {
       }
       if ( units.length > 1 ) this.built.set( box, { head, units } );
     }
-    this.userOpen = new Set( keepOpen.filter( ( id ) => this.groups.has( id ) || this.branches.has( id )
-      || ( id[ 0 ] === '-' && this.groups.get( id.slice( 1 ) )?.node.kind === 'layer' ) ) );
-    this.autoOpen = new Set( [ ...this.autoOpen ].filter( ( id ) => this.groups.has( id ) ) );
-    this.refresh();
-    this._applyFilter();
   }
 
   // a region, layer or group row, with the box its rows go in
@@ -418,12 +425,27 @@ export class PartsTree {
 
   // A feature may supply child rows of a part (its landmarks). The provider receives
   // { part, region } and returns child records { id, kind, names, visible(), aliases(), pick( event ), render( button ) }.
-  setChildrenProvider( provider ) {
+  setChildrenProvider( provider ) { allNow( this.childrenSteps( provider ) ); }
+  // (in steps, js/turns.js. They are put under the rows that stand there: the whole body's list built anew took 46 ms)
+  * childrenSteps( provider ) {
     this.provider = provider;
-    if ( this.data ) this.build( this.data );
+    if ( ! this.data ) return;
+    const of = this.data;
+    let n = 0;
+    for ( const r of [ ...this.rows.values() ] ) {
+      if ( ++ n % 20 === 0 ) yield;
+      if ( this.data !== of || this.rows.get( r.part.id ) !== r ) return; // (built anew meanwhile, with them)
+      if ( ! this.branches.has( r.part.id ) ) this._providerRows( r );
+    }
+    // (a search has put the rows into another order, or is on)
+    if ( this.moved || this.filter ) { this.build( this.data ); return; }
+    this._units();
+    yield;
+    for ( const branch of this.branches.values() ) { if ( ++ n % 20 === 0 ) yield; this._refreshBranch( branch ); }
+    this._settleSoon();
   }
 
-  _providerRows( node, region, lv, row, parentEl ) {
+  _providerRows( { node, region, lv, el: row } ) {
     const rows = this.provider( { part: node.id, region } );
     if ( ! rows?.length ) return;
     const id = node.id;
@@ -443,7 +465,7 @@ export class PartsTree {
     } );
     // the chevron takes the row's empty slot, so the names stay in one column
     row.querySelector( '.slot' ).replaceWith( toggle );
-    parentEl.append( children );
+    row.after( children );
     this.branches.set( id, branch );
   }
 

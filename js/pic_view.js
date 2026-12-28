@@ -6,7 +6,7 @@
 // home and the viewer gets back its camera, size, scene (hidden parts, selection, spread) and look.
 //
 // meta (stored with the picture's JPEG, note_page.js picMeta): { v: 1, kind: 'part' | 'view', section,
-// part, selected, hidden, apart: { on, id }, look: { mode, theme, outlines },
+// part, selected, hidden, apart: { on, id, way } (way: js/still.js), look: { mode, theme, outlines },
 // cam: { p, t, up (3 numbers each), fov (degrees), aspect } }: a camera with no view offset whose whole
 // picture at that aspect is the stored still.
 import * as THREE from 'three';
@@ -78,7 +78,7 @@ export function partMeta( app, ids ) {
   const cv = currentView( app );
   const r5 = ( a ) => a.toArray().map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
   return { v: 1, kind: 'part', section: app.section.id, part: list[ 0 ], selected: cv.selected || null, hidden: cv.hidden || [],
-    apart: { on: !! ( cv.apart && cv.apart.on ), id: ( cv.apart && cv.apart.id ) || null }, look: cv.look || null, solo: list[ 0 ], ...( list.length > 1 ? { soloParts: list } : {} ), keep: true, places: PLACES,
+    apart: cv.apart, look: cv.look || null, solo: list[ 0 ], ...( list.length > 1 ? { soloParts: list } : {} ), keep: true, places: PLACES,
     cam: { p: r5( p ), t: r5( sphere.center ), up: r5( cam.up ), fov, aspect: 1 } };
 }
 // opts (2026-12-16, notes pinned in 3D): onFrame( cam ) after each frame (the page moves its pins);

@@ -2140,7 +2140,8 @@ export async function asideWhole( app, { check, out, wait } ) {
   // way from home no part passes through the selected part: a jaw does not slide through its
   // selected tooth, a selected jaw's teeth leave their sockets without cutting through it.
   // (Passing through: more cubes in each other than at home, by the tolerance of hits, or
-  // more cubes inside than seeSweep beyond those at home.) Examples: a cranial bone, a
+  // more cubes inside than seeSweep beyond those at home. In the first 4 mm two bones that lie on each
+  // other at home, the bases of the metatarsals, brush by a little more.) Examples: a cranial bone, a
   // maxilla, the frontal bone, the jaw, lower and upper teeth; in the leg a mid-foot bone.
   {
     const R = W.R || RULES, sw = R.seeSweep || 6, tol = ( n ) => n + R.tolAbs + Math.min( n * R.tolRel, R.tolCap ) + sw;
@@ -2161,7 +2162,7 @@ export async function asideWhole( app, { check, out, wait } ) {
         for ( const [ k, x ] of p.to ) {
           if ( k === id ) continue;
           const d = x.map( ( y, i ) => y - vs[ i ] ), n = Math.ceil( Math.hypot( ...d ) / 0.002 );
-          for ( let i = 1; i < n; i ++ ) if ( sweeps( k, d.map( ( y ) => y * i / n ), id ) ) { g.through.push( id + '>' + k + '@' + ( i / n ).toFixed( 2 ) + ' ' + e.join() ); break; }
+          for ( let i = R.front > 0 ? 3 : 1; i < n; i ++ ) if ( sweeps( k, d.map( ( y ) => y * i / n ), id ) ) { g.through.push( id + '>' + k + '@' + ( i / n ).toFixed( 2 ) + ' ' + e.join() ); break; }
         }
         // a selected base: its members (the teeth) leave it within about 20 degrees of their
         // way out in the data (the mean of theirs; on the midline without its sideways share)

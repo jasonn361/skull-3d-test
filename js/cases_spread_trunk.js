@@ -43,8 +43,8 @@ export async function runCases( app, { check, stage, out } ) {
   check( SP + 'the region gives its own lengths', R.railMax >= 0.06 && R.gapMin >= 0.006, JSON.stringify( { railMax: R.railMax, gapMin: R.gapMin } ) );
   const short = ids.filter( ( id ) => {
     const p = plans.get( id ), L = Math.min( R.railMax, Math.max( R.railMin, R.railK * W.parts.get( id ).R ) );
-    // (where a neighbour stays, the last vertebra of the neck on the ribcage, there is less room)
-    const room = W.near( id ).some( ( k ) => W.homeOf( k ) === W.homeOf( id ) && ! p.to.has( k ) ) ? 0.3 : 0.6;
+    // (where a neighbour stays, or gives way by a few millimetres, there is less room: a vertebra between the ribs)
+    const room = W.near( id ).some( ( k ) => Math.hypot( ...off( p, k ) ) < R.gapMin ) ? 0.3 : 0.6;
     return ! p.rails.some( ( r ) => r.len >= room * L - 1e-9 );
   } ).map( ( id ) => id + ' ' + plans.get( id ).rails.map( ( r ) => mm( r.len ) ).join( '/' ) );
   check( SP + 'every part has a rail at least 60 % of its full length', ! short.length, JSON.stringify( short ) );

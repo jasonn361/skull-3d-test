@@ -256,6 +256,7 @@ export function questionView( view, ctx ) {
     next.hidden = false;
     box.classList.add( 'answered' );
     for ( const b of [ skip, judge ] ) if ( b ) b.hidden = true;
+    foot.classList.add( 'has-acts' );
     next.focus( { preventScroll: true } );
     next.scrollIntoView( { block: 'nearest' } );
     const page = box.parentElement, options = box.querySelector( '.rv-options' );
@@ -522,7 +523,8 @@ export function questionView( view, ctx ) {
     if ( ! exam ) box.append( show );
   }
   // the foot of the question: what the model still does, then Skip (a test), and Next once it is answered
-  const foot = el( 'div', 'rv-foot' );
+  // (has-acts: a button stands in it. Said here, not asked for with :has() in the styles: see tests/style_rules.mjs)
+  const foot = el( 'div', 'rv-foot' + ( skip || judge ? ' has-acts' : '' ) );
   if ( ctx.lock ) {
     const p = el( 'p', 'rv-lock' );
     p.insertAdjacentHTML( 'afterbegin', '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></svg>' );
