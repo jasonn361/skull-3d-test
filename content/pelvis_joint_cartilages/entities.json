@@ -7,7 +7,7 @@
    "id": "cart.auricular_surface_of_sacrum",
    "layer": "bone",
    "names": {
-    "vi": "sụn khớp diện nhĩ xương cùng",
+    "vi": "sụn khớp diện tai xương cùng",
     "vi_alt": [],
     "en": "articular cartilage of the auricular surface of the sacrum"
    },
@@ -17,7 +17,7 @@
    "id": "cart.auricular_surface_of_hip_bone",
    "layer": "bone",
    "names": {
-    "vi": "sụn khớp diện nhĩ xương chậu",
+    "vi": "sụn khớp diện tai xương chậu",
     "vi_alt": [],
     "en": "articular cartilage of the auricular surface of the hip bone"
    },
@@ -27,7 +27,7 @@
    "id": "cart.symphysial_surface",
    "layer": "bone",
    "names": {
-    "vi": "sụn mặt khớp mu",
+    "vi": "sụn diện mu",
     "vi_alt": [],
     "en": "cartilage of the symphysial surface"
    },

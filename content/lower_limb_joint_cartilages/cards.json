@@ -133,7 +133,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: mặt khớp của lồi cầu trong và lồi cầu ngoài xương đùi, cùng mặt bánh chè ở phía trước.",
+      "vi": "Che phủ: mặt khớp của lồi cầu trong và lồi cầu ngoài xương đùi, cùng diện bánh chè ở phía trước.",
       "en": "Covers: the articular surfaces of the medial and lateral condyles of the femur, and the patellar surface in front.",
       "facts_in_text": [
        "f.cart.femoral_condyles.o"
@@ -163,7 +163,7 @@
       ]
      },
      {
-      "vi": "Mặt bánh chè lõm thành một rãnh, và xương bánh chè trượt trên mặt này.",
+      "vi": "Diện bánh chè lõm thành một rãnh, và xương bánh chè trượt trên mặt này.",
       "en": "The patellar surface is hollowed into a groove, and the patella slides over it.",
       "facts_in_text": [
        "f.femur.patellar_surface.groove"
@@ -182,7 +182,7 @@
    "id": "cart.tibial_plateau",
    "type": "ligament",
    "names": {
-    "vi": "sụn khớp của mặt khớp trên xương chày",
+    "vi": "sụn khớp của diện khớp trên xương chày",
     "vi_alt": [],
     "en": "articular cartilage of the superior articular surfaces of the tibia",
     "vi_draft": true
@@ -192,14 +192,14 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: hai mặt khớp trên của xương chày, mỗi mặt nằm trên một lồi cầu.",
+      "vi": "Che phủ: hai diện khớp trên của xương chày, mỗi mặt nằm trên một lồi cầu.",
       "en": "Covers: the two superior articular surfaces of the tibia, one on each condyle.",
       "facts_in_text": [
        "f.cart.tibial_plateau.o"
       ]
      },
      {
-      "vi": "Chức năng: làm mặt khớp trên của xương chày trơn nhẵn, giảm ma sát khi lồi cầu xương đùi chuyển động trên đó.",
+      "vi": "Chức năng: làm diện khớp trên của xương chày trơn nhẵn, giảm ma sát khi lồi cầu xương đùi chuyển động trên đó.",
       "en": "Function: makes the top of the tibia smooth and cuts friction as the condyles of the femur move on it.",
       "facts_in_text": [
        "f.cart.tibial_plateau.a"
@@ -265,7 +265,7 @@
       ]
      },
      {
-      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi xương bánh chè trượt trên mặt bánh chè của xương đùi.",
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi xương bánh chè trượt trên diện bánh chè của xương đùi.",
       "en": "Function: makes the surface smooth and cuts friction as the patella glides on the patellar surface of the femur.",
       "facts_in_text": [
        "f.cart.patella.a"
@@ -315,7 +315,7 @@
    "id": "cart.fibular_facet_of_tibia",
    "type": "ligament",
    "names": {
-    "vi": "sụn khớp của mặt khớp mác xương chày",
+    "vi": "sụn khớp của diện khớp mác xương chày",
     "vi_alt": [],
     "en": "articular cartilage of the fibular articular facet of the tibia",
     "vi_draft": true
@@ -325,7 +325,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: mặt khớp mác của xương chày, ở phía sau dưới lồi cầu ngoài.",
+      "vi": "Che phủ: diện khớp mác của xương chày, ở phía sau dưới lồi cầu ngoài.",
       "en": "Covers: the fibular articular facet of the tibia, below and behind the lateral condyle.",
       "facts_in_text": [
        "f.cart.fibular_facet_of_tibia.o"
@@ -369,7 +369,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: mặt khớp chỏm mác, ở phía trong chỏm xương mác.",
+      "vi": "Che phủ: diện khớp chỏm mác, ở phía trong chỏm xương mác.",
       "en": "Covers: the articular facet of the head of the fibula, on its medial side.",
       "facts_in_text": [
        "f.cart.head_of_fibula.o"
@@ -413,7 +413,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: mặt khớp dưới của xương chày và mặt khớp của mắt cá trong.",
+      "vi": "Che phủ: diện khớp dưới và diện khớp mắt cá của xương chày.",
       "en": "Covers: the inferior articular surface of the tibia and the articular facet of the medial malleolus.",
       "facts_in_text": [
        "f.cart.distal_tibia.o"
@@ -472,7 +472,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: mặt khớp mắt cá ngoài, ở mặt trong mắt cá ngoài của xương mác.",
+      "vi": "Che phủ: diện khớp mắt cá xương mác, ở mặt trong mắt cá ngoài.",
       "en": "Covers: the malleolar articular facet, on the medial side of the lateral malleolus of the fibula.",
       "facts_in_text": [
        "f.cart.lateral_malleolus.o"
@@ -524,7 +524,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: ròng rọc xương sên: mặt trên, mặt mắt cá trong và mặt mắt cá ngoài.",
+      "vi": "Che phủ: ròng rọc xương sên: mặt trên, diện mắt cá trong và diện mắt cá ngoài.",
       "en": "Covers: the trochlea of the talus: its upper surface and its medial and lateral malleolar surfaces.",
       "facts_in_text": [
        "f.cart.trochlea_of_talus.o"

@@ -72,7 +72,7 @@
    "external": true,
    "part": "temporal_bone",
    "names": {
-    "vi": "hố hàm dưới",
+    "vi": "hố hàm",
     "en": "mandibular fossa"
    },
    "vi_status": "checked"
@@ -179,7 +179,7 @@
    "external": true,
    "part": "mandible",
    "names": {
-    "vi": "góc hàm dưới",
+    "vi": "góc hàm",
     "en": "angle of mandible"
    },
    "vi_status": "checked"

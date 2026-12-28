@@ -9,8 +9,13 @@ a little less, which leaves the bone's own facet on top where both are the same 
 several parts bound half as much. The left side has the order of the right one.
 
 A spot that then lies under another landmark moves to the middle of what still shows of its own (js/regions.js: "a point well
-inside what shows of it"). A landmark that shows nowhere keeps its spots, and its area is marked as "under": it comes to the
-top when it is picked, and until then the names of those that show go first. The teeth are let be.
+inside what shows of it"). A landmark that shows nowhere, on neither side, keeps its spots, and its area is marked as "under":
+it comes to the top when it is picked, and until then the names of those that show go first. The teeth are let be.
+
+The app writes a name at the spot that looks at the viewer most, and only while nothing lies in front of that one (_placeLabels
+there). So a spot deep between two walls, or one side of a plate alone, leaves a landmark that is in full view without its
+name. From many sides all round it is looked how much of a landmark shows and whether its name would; where other spots bring
+the name to so much more of them, they are taken in place of those it had (labels.py readable()).
 
 Run after shapes.py and levels.py, before tools/relations/painted.py; a second run changes nothing:
     /tmp/bvenv/bin/python tools/landmark_levels/order.py [--check] ["skull sphenoid"]"""
@@ -21,8 +26,8 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from solid import B, P, Solid  # noqa: E402
+from labels import BONES as PAGES, readable  # noqa: E402
 
-PAGES = ['skull', 'vertebral_column', 'thorax', 'upper_limb', 'lower_limb', 'pelvis']
 JOINT, SPACE = 0.98, 0.5     # what a joint counts, and what anything else that is not named after the bone, beside the bone's own landmarks
 GAIN = 1e-3         # a move that brings less than this is not made
 SAME = 0.95         # two landmarks that share this much of each are the same ground
@@ -81,11 +86,15 @@ def ranked(on, a, striped, counts):
     return order
 
 
-def spots(s, mark, on, shows):
+def named(sides):
+    """Whether so much of a landmark shows that there is a place for its name: the same on both sides, one of which may fall just
+    short of it. sides: how much shows, and how large the landmark is."""
+    return min(x for x, _ in sides) >= LEAST and any(x >= LITTLE * size for x, size in sides)
+
+
+def spots(s, mark, shows):
     """Its spots, each one that is covered moved to the middle of what shows of the landmark (its nearest piece, a mere sliver
-    only if there is nothing else); nothing, if it shows nowhere."""
-    if s.a[shows].sum() < max(LITTLE * s.a[on].sum(), LEAST):
-        return None
+    only if there is nothing else)."""
     deep = np.zeros(len(s.p)); far = s.p[~shows]; i = np.where(shows)[0]; deep[i] = cKDTree(far).query(s.p[i])[0] if len(far) else 1; piece = s.pieces(shows); out = []
     line = 't' not in mark['full']; least = mark['full']['w'] / 2000 if line else P.SPOT           # (a line: half its own half width)
     wide = i[np.isin(piece[i], piece[i[deep[i] > least]])]; i = wide if len(wide) else i; tree = cKDTree(s.p[i])
@@ -99,13 +108,13 @@ def spots(s, mark, on, shows):
                 a = [*B.r5(s.p[k]), *[round(float(x), 3) for x in s.n[k]]]
         if a not in out:
             out.append(a)
-    return out
+    return out if line else readable(s, shows, deep, least, out)
 
 
 def job(arg):
     """A bone, and its twin on the other side in the same order. Of each: its part, and by the landmark's name without the side
     its id and its marks."""
-    model, parts, striped, counts = arg[1:]; out, order = [], None
+    model, parts, striped, counts = arg[1:]; found, order = {}, None
     for part, marks in sorted(parts, key=lambda x: -len(x[1])):
         s = Solid.of(model, part); on = {n: ground(s, m) for n, (_, m) in marks.items()}
         if order is None:
@@ -116,8 +125,10 @@ def job(arg):
             shows = free[0] if much > max(LITTLE * s.a[on[i]].sum(), LEAST) or striped[i] else free[1]
             part_of = lambda x: float(s.a[x].sum() / max(s.a[on[i]].sum(), 1e-12))
             over_it = sorted(((part_of(on[i] & on[n]), n) for n in order[order.index(i) + 1:] if n in marks), reverse=True)[:3] if part_of(shows) < NONE else []
-            at = spots(s, mark, on[i], shows); new = {**{x: y for x, y in mark.items() if x != 'under'}, 'z': z, 'a': at or mark['a'], **({} if at else {'under': 1})}
-            out.append((k, new, part_of(shows), over_it))
+            found.setdefault(i, []).append((s, k, {**{x: y for x, y in mark.items() if x != 'under'}, 'z': z}, shows, (s.a[shows].sum(), s.a[on[i]].sum()), part_of(shows), over_it))
+    out = []
+    for sides in found.values():
+        name = named([x[4] for x in sides]); out += [(k, {**mark, 'a': spots(s, mark, shows)} if name else {**mark, 'under': 1}, share, over_it) for s, k, mark, shows, _, share, over_it in sides]
     return out
 
 
