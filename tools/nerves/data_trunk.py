@@ -37,11 +37,11 @@ GROUPS = [
      [f'intercostal_{n}' for n in range(1, 12)]),
 ]
 GROUP_FACTS = {
-    'n_thoracic_nerves': ({'vi': 'Nhánh trước của mười một thần kinh ngực trên là các thần kinh gian sườn; nhánh trước của thần kinh ngực XII là thần kinh dưới sườn. Chúng không tạo đám rối.',
+    'n_thoracic_nerves': ({'vi': 'Nhánh trước của mười một thần kinh ngực trên là các thần kinh gian sườn; nhánh trước của thần kinh ngực XII là thần kinh dưới sườn. Các nhánh trước này không tạo thành đám rối.',
                            'en': 'The anterior rami of the upper eleven thoracic nerves are the intercostal nerves; the anterior ramus of the twelfth thoracic nerve is the subcostal nerve. They form no plexus.'},
                           [WI, KI]),
-    'n_intercostal_nerves': ({'vi': 'Mỗi thần kinh gian sườn chạy ra trước trong khoang gian sườn, trong rãnh sườn dưới xương sườn phía trên, dưới tĩnh mạch và động mạch gian sườn.',
-                              'en': 'Each intercostal nerve runs forward in its intercostal space, in the costal groove under the rib above, below the intercostal vein and artery.'},
+    'n_intercostal_nerves': ({'vi': 'Mỗi thần kinh gian sườn chạy ra trước trong khoang gian sườn, nằm trong rãnh sườn của xương sườn phía trên, dưới tĩnh mạch và động mạch gian sườn.',
+                              'en': 'Each intercostal nerve runs forwards in its intercostal space, in the costal groove under the rib above, below the intercostal vein and artery.'},
                              [YH, KI, TR]),
 }
 
@@ -57,24 +57,24 @@ ORIGIN = {'intercostal_1': ('Thần kinh gian sườn I là nhánh nhỏ của n
 for n in range(2, 12):
     ORIGIN[f'intercostal_{n}'] = (f'Thần kinh gian sườn {ROM[n]} là nhánh trước của thần kinh ngực {ROM[n]}.',
                                   f'The {ORD[n]} intercostal nerve is the anterior ramus of the {ORD[n]} thoracic nerve.', [WI, KI])
-ORIGIN['subcostal'] = ('Thần kinh dưới sườn là nhánh trước của thần kinh ngực XII; nó chạy dọc bờ dưới xương sườn XII.',
+ORIGIN['subcostal'] = ('Thần kinh dưới sườn là nhánh trước của thần kinh ngực XII; thần kinh này chạy dọc bờ dưới xương sườn XII.',
                        'The subcostal nerve is the anterior ramus of the twelfth thoracic nerve; it runs along the lower border of the twelfth rib.',
                        [WS, KS, RS])
 
 FUNCTION = {'intercostal_1': ('Thần kinh gian sườn I chi phối các cơ gian sườn của khoang gian sườn I.',
                               'The first intercostal nerve supplies the intercostal muscles of the first intercostal space.', [TC, KI]),
-            'intercostal_2': ('Thần kinh gian sườn II chi phối các cơ gian sườn của khoang gian sườn II; nhánh bì ngoài của nó là thần kinh gian sườn – cánh tay.',
+            'intercostal_2': ('Thần kinh gian sườn II chi phối các cơ gian sườn của khoang gian sườn II; nhánh bì ngoài của thần kinh này là thần kinh gian sườn – cánh tay.',
                               'The second intercostal nerve supplies the intercostal muscles of the second space; its lateral cutaneous branch is the intercostobrachial nerve.',
                               [WI, KI])}
 for n in range(3, 7):
-    FUNCTION[f'intercostal_{n}'] = (f'Thần kinh gian sườn {ROM[n]} chi phối các cơ gian sườn của khoang gian sườn {ROM[n]} và da thành ngực ở đó.',
+    FUNCTION[f'intercostal_{n}'] = (f'Thần kinh gian sườn {ROM[n]} chi phối các cơ gian sườn của khoang gian sườn {ROM[n]} và da thành ngực tương ứng.',
                                     f'The {ORD[n]} intercostal nerve supplies the intercostal muscles of the {ORD[n]} space and the skin of the chest wall over it.',
                                     [WI, KI])
 for n in range(7, 12):
     FUNCTION[f'intercostal_{n}'] = (f'Thần kinh gian sườn {ROM[n]} chi phối các cơ gian sườn của khoang gian sườn {ROM[n]}, rồi đi vào thành bụng để chi phối cơ và da thành bụng.',
                                     f'The {ORD[n]} intercostal nerve supplies the intercostal muscles of the {ORD[n]} space, then enters the abdominal wall to supply its muscles and skin.',
                                     [WI, KI, YH])
-FUNCTION['subcostal'] = ('Thần kinh dưới sườn chi phối cơ ngang bụng và cơ tháp; nhánh bì ngoài của nó cảm giác cho da vùng hông.',
+FUNCTION['subcostal'] = ('Thần kinh dưới sườn chi phối cơ ngang bụng và cơ tháp; nhánh bì ngoài của thần kinh này chi phối cảm giác cho da vùng hông.',
                          'The subcostal nerve supplies transversus abdominis and pyramidalis; its lateral cutaneous branch supplies the skin over the hip.',
                          [WS, KS])
 
@@ -91,7 +91,7 @@ COURSE_FACTS = {'twelfth_rib': ('Thần kinh dưới sườn chạy dọc bờ d
                                 'The subcostal nerve runs along the lower border of the twelfth rib.', [WS, KS, RS])}
 # the stretch of a nerve beyond the ribs (where it leaves the ribcage for the abdominal wall): (nerve, id, vi, en, fact)
 WALL_FACT = ('Các thần kinh gian sườn dưới và thần kinh dưới sườn đi ra trước giữa cơ chéo bụng trong và cơ ngang bụng.',
-             'The lower intercostal nerves and the subcostal nerve run forward between internal oblique and transversus abdominis.',
+             'The lower intercostal nerves and the subcostal nerve run forwards between internal oblique and transversus abdominis.',
              [YH, KS, WS])
 TAILS = [(f'intercostal_{n}', 'abdominal_wall', f'đoạn thần kinh gian sườn {ROM[n]} ở thành bụng',
           f'{ORD[n]} intercostal nerve in the abdominal wall') for n in range(7, 12)] + \

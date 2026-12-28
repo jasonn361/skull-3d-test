@@ -245,7 +245,7 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
         if m['action']:
             fact('action', 'function', 'action', f'Động tác: {m["action"][0]}.', f'Action: {m["action"][1]}.')
         if m['nerve']:
-            fact('nerve', 'innervation', 'nerve', f'Thần kinh: {m["nerve"][0]}.', f'Nerve supply: {m["nerve"][1]}.')
+            fact('nerve', 'innervation', 'nerve', f'Thần kinh: {m["nerve"][0]}.', f'Nerve: {m["nerve"][1]}.')
         if m['name'] in BLOOD:
             bv, be, bs, st = BLOOD[m['name']]
             fact('blood', 'blood_supply', 'blood_supply', f'Mạch máu: {bv}.', f'Blood supply: {be}.', sources=[{'ref': r} for r in bs], status=st)

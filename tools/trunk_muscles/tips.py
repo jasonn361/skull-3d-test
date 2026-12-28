@@ -33,22 +33,22 @@ def _pair(tid, subject, srcs, vi, en, why_vi, why_en, refers):
 
 
 _ils = ('“I Like Standing” (giữ nguyên tiếng Anh): ba cột của cơ dựng sống, từ ngoài vào trong. Iliocostalis (cơ chậu sườn), Longissimus (cơ dài), Spinalis (cơ gai).',
-        'I Like Standing: the three columns of the erector spinae, from lateral to medial. Iliocostalis, Longissimus, Spinalis.',
+        'I Like Standing: the three columns of erector spinae, from lateral to medial. Iliocostalis, Longissimus, Spinalis.',
         'Cơ chậu sườn nằm ngoài cùng, bám vào các góc sườn; cơ gai nằm sát các mỏm gai. Cơ dựng sống giữ cho ta đứng thẳng.',
-        'Iliocostalis is the most lateral, on the rib angles; spinalis lies next to the spinous processes. The erector spinae keeps us standing upright.')
+        'Iliocostalis is the most lateral, on the rib angles; spinalis lies next to the spinous processes. Erector spinae keeps us standing upright.')
 TIPS = {
     m: _pair(m.split('.')[1] + '.r1', m, ['kh-erector-spinae', 'radiopaedia-erector-spinae-mnemonic', 'wp-erector-spinae'], *_ils, _ILS) for m in _ILS
 }
 TIPS['muscle.diaphragm'] = _pair('diaphragm.r1', 'muscle.diaphragm', ['kh-phrenic-nerve', 'tma-phrenic-nerve'],
-    '“C3, 4, 5 keep the diaphragm alive” (giữ nguyên tiếng Anh): thần kinh hoành đi ra từ các rễ cổ C3, C4 và C5.',
-    'C3, 4, 5 keep the diaphragm alive: the phrenic nerve comes from the C3, C4 and C5 roots.',
+    '“C3, 4, 5 keep the diaphragm alive” (giữ nguyên tiếng Anh): thần kinh hoành xuất phát từ các rễ thần kinh cổ C3, C4 và C5.',
+    'C3, 4, 5 keep the diaphragm alive: the phrenic nerve arises from the C3, C4 and C5 roots.',
     'Thần kinh hoành là thần kinh vận động duy nhất của cơ hoành; tổn thương tủy cổ trên C3 làm ngừng thở.',
     'The phrenic nerve is the only motor nerve of the diaphragm; a spinal cord injury above C3 stops breathing.',
     ['muscle.diaphragm'])
 TIPS['muscle.latissimus_dorsi'] = _pair('latissimus_dorsi.r1', 'muscle.latissimus_dorsi', ['kh-latissimus-dorsi', 'anatomyzone-p-5163'],
     '“The lady between two majors” (giữ nguyên tiếng Anh): cơ lưng rộng (Lady, latissimus) bám vào đáy rãnh gian củ, giữa cơ ngực lớn (pectoralis major) và cơ tròn lớn (teres major).',
-    'The lady between two majors: the latissimus dorsi (the lady) inserts in the floor of the intertubercular sulcus, between pectoralis major and teres major.',
-    'Cơ ngực lớn bám mép ngoài rãnh, cơ tròn lớn bám mép trong, cơ lưng rộng bám đáy rãnh ở giữa.',
+    'The lady between two majors: latissimus dorsi (the lady) inserts on the floor of the intertubercular sulcus, between pectoralis major and teres major.',
+    'Cơ ngực lớn bám vào mép ngoài của rãnh, cơ tròn lớn bám vào mép trong, còn cơ lưng rộng bám vào đáy rãnh ở giữa.',
     'Pectoralis major attaches to the lateral lip, teres major to the medial lip, and latissimus dorsi to the floor between them.',
     ['muscle.latissimus_dorsi', 'humerus.intertubercular_sulcus'])
 # searched, no real mnemonic found for the muscle itself (2026-12-18)

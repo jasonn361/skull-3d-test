@@ -56,7 +56,7 @@ export function installTwins( feature ) {
     buffers.lay( cut, new THREE.Color( given || record.colour ), index, record.zone ? 2 : 0 );   // region 0 with uSel 0: drawn as the selected one
     const geometry = buffers.geometry();
     const material = regions.material.clone();
-    material.uniforms.uViewport = regions.material.uniforms.uViewport;
+    for ( const k of [ 'uViewport', 'uNearer', 'uLines' ] ) material.uniforms[ k ] = regions.material.uniforms[ k ];
     material.uniforms.uSel.value = sel;
     const paint = new THREE.Mesh( geometry, material );
     paint.renderOrder = record.zone ? 5 : 6;
@@ -120,6 +120,9 @@ export function installTwins( feature ) {
     }
     stepBack();
     viewer.requestRender?.();
+    // (a finer level's paint may still be on its way: once it is read they are painted, as the picked side's are)
+    const late = [ ...new Set( display.ids.flatMap( painted ) ) ].filter( ( part ) => part && ! regions.isRead( part ) );
+    if ( late.length ) regions.readFor( late ).then( () => { if ( current === key ) { current = null; update( last ); } }, () => {} );
   };
   // (they step back with the picked side's colours while the muscle plays in red: js/feat_landmarks.js)
   const stepBack = () => { for ( const item of shown ) item.mesh.visible = ! regions.quiet; };
@@ -127,7 +130,7 @@ export function installTwins( feature ) {
   const at = new THREE.Vector3();
   const fade = ( camera ) => {
     for ( const { mesh, line } of shown ) if ( line ) {
-      const near = line.picked ? 1 : nearness( camera, at.copy( line.middle ).applyMatrix4( mesh.matrixWorld ), shared.uViewport.value.y );
+      const near = line.picked || last?.lines ? 1 : nearness( camera, at.copy( line.middle ).applyMatrix4( mesh.matrixWorld ), shared.uViewport.value.y );
       mesh.visible = ! regions.quiet && near > 0;
       for ( const m of line.mats ) m.opacity = near;
     }

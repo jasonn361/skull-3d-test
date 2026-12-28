@@ -40,7 +40,7 @@
    },
    "text": {
     "vi": "Chức năng: màng góp phần giữ vững các khớp đội – chẩm và hạn chế cử động quá mức ở đó.",
-    "en": "Function: it helps keep the atlanto-occipital joints stable and limits too much movement there."
+    "en": "Function: it helps to stabilise the atlanto-occipital joints and limits excessive movement there."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -93,7 +93,7 @@
    },
    "text": {
     "vi": "Chức năng: màng hạn chế cử động quá mức ở các khớp đội – chẩm.",
-    "en": "Function: it limits too much movement at the atlanto-occipital joints."
+    "en": "Function: it limits excessive movement at the atlanto-occipital joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -117,8 +117,8 @@
     "en": "articular capsule of the atlanto-occipital joint"
    },
    "text": {
-    "vi": "Chỗ bám: bao khớp bọc quanh lồi cầu chẩm và mặt khớp trên của đốt đội, bám quanh bờ của chúng, mỗi bên có một bao; bao mỏng và lỏng.",
-    "en": "Attachments: the capsule surrounds the occipital condyle and the superior articular surface of the atlas and is fixed around their edges, one on each side; it is thin and loose."
+    "vi": "Chỗ bám: bao khớp bọc quanh lồi cầu chẩm và hố khớp trên của đốt đội, bám quanh bờ của hai mặt khớp này, mỗi bên có một bao; bao mỏng và lỏng.",
+    "en": "Attachments: on each side a capsule surrounds the occipital condyle and the superior articular surface of the atlas and is attached around their margins; it is thin and loose."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -146,7 +146,7 @@
    },
    "text": {
     "vi": "Chức năng: bao khớp đủ lỏng để đầu gật được, đồng thời góp phần giữ vững khớp.",
-    "en": "Function: it is loose enough for the head to nod, and it helps to hold the joint steady."
+    "en": "Function: it is lax enough to allow nodding of the head, and it helps to stabilise the joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -171,7 +171,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng đội – chẩm bên đi chếch lên trên và vào trong, từ mỏm ngang đốt đội tới mỏm cảnh của xương chẩm, mỗi bên có một dây chằng.",
-    "en": "Attachments: the lateral atlanto-occipital ligament runs obliquely up and inwards from the transverse process of the atlas to the jugular process of the occipital bone, one on each side."
+    "en": "Attachments: the lateral atlanto-occipital ligament runs obliquely upwards and medially from the transverse process of the atlas to the jugular process of the occipital bone, one on each side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -199,7 +199,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng hạn chế đầu nghiêng sang bên và giữ vững khớp đội – chẩm.",
-    "en": "Function: it limits bending of the head to the side and steadies the atlanto-occipital joint."
+    "en": "Function: it limits lateral flexion of the head and stabilises the atlanto-occipital joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -223,8 +223,8 @@
     "en": "transverse ligament of the atlas"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng ngang đốt đội căng giữa hai củ ở mặt trong hai khối bên đốt đội, vắt ngang phía sau mỏm răng.",
-    "en": "Attachments: the transverse ligament of the atlas runs between the tubercles on the inner sides of the two lateral masses of the atlas, arching behind the dens."
+    "vi": "Chỗ bám: dây chằng ngang đốt đội căng giữa hai củ ở mặt trong hai khối bên đốt đội, bắc ngang phía sau răng đốt trục.",
+    "en": "Attachments: the transverse ligament of the atlas runs between the tubercles on the medial surfaces of the two lateral masses of the atlas, arching behind the dens."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -251,7 +251,7 @@
     "en": "transverse ligament of the atlas"
    },
    "text": {
-    "vi": "Chức năng: dây chằng giữ mỏm răng đốt trục áp vào cung trước đốt đội.",
+    "vi": "Chức năng: dây chằng giữ răng đốt trục áp vào cung trước đốt đội.",
     "en": "Function: it holds the dens of the axis against the anterior arch of the atlas."
    },
    "depth": "core",
@@ -279,8 +279,8 @@
     "en": "longitudinal bands of the cruciate ligament of the atlas"
    },
    "text": {
-    "vi": "Chỗ bám: hai bó đi lên và đi xuống từ phần giữa dây chằng ngang đốt đội: bó trên tới phần nền xương chẩm, bó dưới tới mặt sau thân đốt trục.",
-    "en": "Attachments: two bands run up and down from the middle of the transverse ligament of the atlas: the upper one to the basilar part of the occipital bone, the lower one to the back of the body of the axis."
+    "vi": "Chỗ bám: hai bó đi lên và đi xuống từ phần giữa dây chằng ngang đốt đội; bó trên tới phần nền xương chẩm, bó dưới tới mặt sau thân đốt trục.",
+    "en": "Attachments: two bands pass upwards and downwards from the middle of the transverse ligament of the atlas: the upper one to the basilar part of the occipital bone, the lower one to the posterior surface of the body of the axis."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -307,8 +307,8 @@
     "en": "longitudinal bands of the cruciate ligament of the atlas"
    },
    "text": {
-    "vi": "Chức năng: cùng với dây chằng ngang đốt đội, các bó dọc tạo thành dây chằng hình chữ thập, giữ mỏm răng áp vào cung trước đốt đội.",
-    "en": "Function: with the transverse ligament they form the cross-shaped cruciate ligament, which keeps the dens against the anterior arch of the atlas."
+    "vi": "Chức năng: cùng với dây chằng ngang đốt đội, các bó dọc tạo thành dây chằng hình chữ thập, giữ răng đốt trục áp vào cung trước đốt đội.",
+    "en": "Function: with the transverse ligament they form the cross-shaped cruciate ligament, which holds the dens against the anterior arch of the atlas."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -332,8 +332,8 @@
     "en": "alar ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mỗi dây chằng cánh chạy gần nằm ngang từ bờ bên phần trên mỏm răng tới mặt trong lồi cầu chẩm, ở bờ lỗ lớn.",
-    "en": "Attachments: each alar ligament runs almost horizontally from the side of the upper dens to the inner side of the occipital condyle at the edge of the foramen magnum."
+    "vi": "Chỗ bám: mỗi dây chằng cánh chạy gần như nằm ngang từ bờ bên phần trên răng đốt trục tới mặt trong lồi cầu chẩm, ở bờ lỗ lớn.",
+    "en": "Attachments: each alar ligament runs almost horizontally from the side of the upper part of the dens to the medial side of the occipital condyle at the margin of the foramen magnum."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -358,7 +358,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng hạn chế đầu xoay quá mức sang bên.",
-    "en": "Function: they limit turning of the head too far to the side."
+    "en": "Function: they limit excessive rotation of the head to the side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -382,7 +382,7 @@
     "en": "apical ligament of the dens"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng đỉnh răng đi từ đỉnh mỏm răng tới bờ trước lỗ lớn xương chẩm.",
+    "vi": "Chỗ bám: dây chằng đỉnh răng đi từ đỉnh răng đốt trục tới bờ trước lỗ lớn xương chẩm.",
     "en": "Attachments: the apical ligament runs from the tip of the dens to the anterior margin of the foramen magnum."
    },
    "depth": "core",
@@ -407,8 +407,8 @@
     "en": "apical ligament of the dens"
    },
    "text": {
-    "vi": "Chức năng: đây là một dải xơ nhỏ, di tích của dây sống.",
-    "en": "Function: it is a small fibrous cord, a remnant of the notochord."
+    "vi": "Đây là một dải xơ nhỏ, di tích của dây sống.",
+    "en": "It is a small fibrous cord, a remnant of the notochord."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -432,8 +432,8 @@
     "en": "tectorial membrane"
    },
    "text": {
-    "vi": "Chỗ bám: màng mái đi từ mặt sau thân đốt trục, phía sau mỏm răng và các dây chằng của nó, qua lỗ lớn tới nền sọ phía trên lỗ.",
-    "en": "Attachments: the tectorial membrane runs from the back of the body of the axis, behind the dens and its ligaments, through the foramen magnum to the floor of the skull above it."
+    "vi": "Chỗ bám: màng mái đi từ mặt sau thân đốt trục, phía sau răng đốt trục và các dây chằng của răng này, qua lỗ lớn tới nền sọ phía trên lỗ.",
+    "en": "Attachments: the tectorial membrane runs from the posterior surface of the body of the axis, behind the dens and its ligaments, through the foramen magnum to the base of the skull above it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -483,7 +483,7 @@
    },
    "text": {
     "vi": "Chỗ bám: màng đội – trục trước đi từ bờ dưới cung trước đốt đội tới mặt trước thân đốt trục.",
-    "en": "Attachments: the anterior atlanto-axial membrane runs from the lower border of the anterior arch of the atlas to the front of the body of the axis."
+    "en": "Attachments: the anterior atlanto-axial membrane runs from the lower border of the anterior arch of the atlas to the anterior surface of the body of the axis."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -511,7 +511,7 @@
    },
    "text": {
     "vi": "Chức năng: màng nối đốt đội với đốt trục ở phía trước; phần giữa được đầu trên của dây chằng dọc trước tăng cường.",
-    "en": "Function: it joins the atlas to the axis in front; in the middle the upper end of the anterior longitudinal ligament strengthens it."
+    "en": "Function: it connects the atlas to the axis anteriorly; in the middle it is reinforced by the upper end of the anterior longitudinal ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -564,7 +564,7 @@
    },
    "text": {
     "vi": "Chức năng: màng nối đốt đội với đốt trục ở phía sau, thay cho dây chằng vàng, vốn chỉ bắt đầu từ đốt trục trở xuống.",
-    "en": "Function: it joins the atlas to the axis behind, in the place of the ligamenta flava, which begin below the axis."
+    "en": "Function: it connects the atlas to the axis posteriorly, in place of the ligamenta flava, which begin below the axis."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -592,7 +592,7 @@
    },
    "text": {
     "vi": "Chỗ bám: bao khớp bám quanh bờ mặt khớp dưới của đốt đội và bờ diện khớp trên của đốt trục, mỗi bên có một bao; bao mỏng và lỏng.",
-    "en": "Attachments: the capsule is fixed around the edges of the inferior articular surface of the atlas and of the superior articular facet of the axis, one on each side; it is thin and loose."
+    "en": "Attachments: the capsule is attached around the margins of the inferior articular surface of the atlas and of the superior articular facet of the axis, one on each side; it is thin and loose."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -620,7 +620,7 @@
    },
    "text": {
     "vi": "Chức năng: bao khớp đủ lỏng để đốt đội cùng với đầu xoay trên đốt trục, đồng thời góp phần ngăn xoay quá mức.",
-    "en": "Function: it is loose enough for the atlas to turn on the axis with the head, and it helps to stop the turn from going too far."
+    "en": "Function: it is lax enough to allow the atlas to rotate on the axis with the head, and it helps to limit excessive rotation."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -672,8 +672,8 @@
     "en": "intervertebral disc C2–C3"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -728,8 +728,8 @@
     "en": "intervertebral disc C3–C4"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -784,8 +784,8 @@
     "en": "intervertebral disc C4–C5"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -840,8 +840,8 @@
     "en": "intervertebral disc C5–C6"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -896,8 +896,8 @@
     "en": "intervertebral disc C6–C7"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -952,8 +952,8 @@
     "en": "intervertebral disc C7–T1"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1008,8 +1008,8 @@
     "en": "intervertebral disc T1–T2"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1064,8 +1064,8 @@
     "en": "intervertebral disc T2–T3"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1120,8 +1120,8 @@
     "en": "intervertebral disc T3–T4"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1176,8 +1176,8 @@
     "en": "intervertebral disc T4–T5"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1232,8 +1232,8 @@
     "en": "intervertebral disc T5–T6"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1288,8 +1288,8 @@
     "en": "intervertebral disc T6–T7"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1344,8 +1344,8 @@
     "en": "intervertebral disc T7–T8"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1400,8 +1400,8 @@
     "en": "intervertebral disc T8–T9"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1456,8 +1456,8 @@
     "en": "intervertebral disc T9–T10"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1512,8 +1512,8 @@
     "en": "intervertebral disc T10–T11"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1568,8 +1568,8 @@
     "en": "intervertebral disc T11–T12"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1624,8 +1624,8 @@
     "en": "intervertebral disc T12–L1"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1680,8 +1680,8 @@
     "en": "intervertebral disc L1–L2"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1736,8 +1736,8 @@
     "en": "intervertebral disc L2–L3"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1792,8 +1792,8 @@
     "en": "intervertebral disc L3–L4"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1848,8 +1848,8 @@
     "en": "intervertebral disc L4–L5"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1904,8 +1904,8 @@
     "en": "intervertebral disc L5–S1"
    },
    "text": {
-    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
-    "en": "Function: the disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+    "vi": "Chức năng: đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: the disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1933,7 +1933,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng dọc trước chạy dọc mặt trước các thân đốt sống và đĩa gian đốt sống, từ củ trước đốt đội (và xương chẩm) tới mặt trước phần trên xương cùng.",
-    "en": "Attachments: the anterior longitudinal ligament runs down the front of the vertebral bodies and discs, from the anterior tubercle of the atlas (and the occipital bone) to the front of the upper sacrum."
+    "en": "Attachments: the anterior longitudinal ligament runs along the anterior surfaces of the vertebral bodies and intervertebral discs, from the anterior tubercle of the atlas (and the occipital bone) to the anterior surface of the upper part of the sacrum."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1958,7 +1958,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng dày, chắc, ngăn cột sống duỗi quá mức (ngửa ra sau).",
-    "en": "Function: it is thick and strong and prevents overextension (bending backwards) of the spine."
+    "en": "Function: it is thick and strong and prevents hyperextension (bending backwards) of the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1986,7 +1986,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng dọc sau chạy dọc mặt sau các thân đốt sống ở trong ống sống, từ đốt trục tới xương cùng; ở trên, dây chằng liên tiếp với màng mái.",
-    "en": "Attachments: the posterior longitudinal ligament runs down the back of the vertebral bodies inside the vertebral canal, from the axis to the sacrum; above, it continues as the tectorial membrane."
+    "en": "Attachments: the posterior longitudinal ligament runs along the posterior surfaces of the vertebral bodies within the vertebral canal, from the axis to the sacrum; above, it is continuous with the tectorial membrane."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2010,8 +2010,8 @@
     "en": "posterior longitudinal ligament"
    },
    "text": {
-    "vi": "Chức năng: dây chằng yếu hơn dây chằng dọc trước; dây chằng chống gấp cột sống quá mức và góp phần ngăn đĩa gian đốt sống lồi ra sau.",
-    "en": "Function: it is weaker than the anterior ligament; it resists overflexion of the spine and helps stop the disc bulging backwards."
+    "vi": "Chức năng: chống gấp cột sống quá mức và góp phần ngăn đĩa gian đốt sống lồi ra sau; dây chằng này yếu hơn dây chằng dọc trước.",
+    "en": "Function: it is weaker than the anterior ligament; it resists excessive flexion of the vertebral column and helps to prevent posterior protrusion of the intervertebral discs."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2039,7 +2039,7 @@
    },
    "text": {
     "vi": "Chỗ bám: các dây chằng vàng nối mảnh cung đốt sống của các đốt sống kề nhau, từ mặt trước mảnh cung trên tới mặt sau mảnh cung dưới, từ đốt trục xuống xương cùng.",
-    "en": "Attachments: the ligamenta flava join the laminae of neighbouring vertebrae, from the front of the lamina above to the back of the lamina below, from the axis down to the sacrum."
+    "en": "Attachments: the ligamenta flava connect the laminae of adjacent vertebrae, from the anterior surface of the lamina above to the posterior surface of the lamina below, from the axis down to the sacrum."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2066,8 +2066,8 @@
     "en": "ligamenta flava"
    },
    "text": {
-    "vi": "Chức năng: dây chằng có tính đàn hồi; chúng chống lại sự tách rời các mảnh cung khi cột sống gấp và giúp cột sống duỗi thẳng trở lại.",
-    "en": "Function: they are elastic; they resist separation of the laminae when the spine bends forward and help it straighten again."
+    "vi": "Chức năng: các dây chằng vàng có tính đàn hồi, hạn chế các mảnh cung tách xa nhau khi cột sống gấp và giúp cột sống duỗi thẳng trở lại.",
+    "en": "Function: they are elastic; they resist separation of the laminae when the vertebral column is flexed and help it to straighten again."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2095,7 +2095,7 @@
    },
    "text": {
     "vi": "Chỗ bám: các dây chằng gian gai nối các mỏm gai kề nhau, từ nền tới đỉnh mỗi mỏm gai.",
-    "en": "Attachments: the interspinous ligaments join neighbouring spinous processes, from the root to the tip of each process."
+    "en": "Attachments: the interspinous ligaments connect adjacent spinous processes, from the root to the tip of each process."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2123,7 +2123,7 @@
    },
    "text": {
     "vi": "Chức năng: đây là những màng mỏng, hạn chế cột sống gấp ra trước.",
-    "en": "Function: they are thin sheets that limit forward bending of the spine."
+    "en": "Function: they are thin sheets that limit flexion of the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2148,7 +2148,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng trên gai nối đỉnh các mỏm gai từ đốt sống cổ VII tới xương cùng; trên C7, dây chằng liên tiếp với dây chằng gáy.",
-    "en": "Attachments: the supraspinous ligament joins the tips of the spinous processes from the seventh cervical vertebra to the sacrum; above C7 it continues as the nuchal ligament."
+    "en": "Attachments: the supraspinous ligament connects the tips of the spinous processes from the seventh cervical vertebra to the sacrum; above C7 it is continuous with the nuchal ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2175,8 +2175,8 @@
     "en": "supraspinous ligament"
    },
    "text": {
-    "vi": "Chức năng: dây chằng chống lại sự tách rời các mỏm gai và chống gấp cột sống quá mức.",
-    "en": "Function: it resists separation of the spinous processes and overflexion of the spine."
+    "vi": "Chức năng: dây chằng hạn chế các mỏm gai tách xa nhau và chống gấp cột sống quá mức.",
+    "en": "Function: it resists separation of the spinous processes and excessive flexion of the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2201,7 +2201,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng gáy chạy ở đường giữa sau cổ, từ ụ chẩm ngoài tới mỏm gai đốt sống cổ VII, có một mảnh xơ bám vào các mỏm gai đốt sống cổ.",
-    "en": "Attachments: the nuchal ligament runs in the midline of the back of the neck from the external occipital protuberance to the spinous process of C7, with a sheet to the cervical spinous processes."
+    "en": "Attachments: the nuchal ligament runs in the midline of the back of the neck from the external occipital protuberance to the spinous process of C7, with a fibrous sheet attached to the cervical spinous processes."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2226,7 +2226,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng là phần liên tiếp lên trên của dây chằng trên gai và là chỗ bám của cơ thang và các cơ khác ở cổ.",
-    "en": "Function: it is the upward continuation of the supraspinous ligament and gives attachment to the trapezius and other neck muscles."
+    "en": "Function: it is the upward continuation of the supraspinous ligament and gives attachment to trapezius and other muscles of the neck."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2251,7 +2251,7 @@
    },
    "text": {
     "vi": "Chỗ bám: các dây chằng gian ngang nối các mỏm ngang của các đốt sống kề nhau.",
-    "en": "Attachments: the intertransverse ligaments join the transverse processes of neighbouring vertebrae."
+    "en": "Attachments: the intertransverse ligaments connect the transverse processes of adjacent vertebrae."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2279,7 +2279,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng hạn chế cột sống nghiêng sang bên.",
-    "en": "Function: they limit bending of the spine to the side."
+    "en": "Function: they limit lateral flexion of the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2303,8 +2303,8 @@
     "en": "articular capsules of the facet (zygapophysial) joints"
    },
    "text": {
-    "vi": "Chỗ bám: mỗi bao khớp bọc quanh một khớp giữa các mỏm khớp: bao bám quanh bờ các diện khớp trên mỏm khớp của hai đốt sống kề nhau, từ đốt trục xuống tới xương cùng.",
-    "en": "Attachments: each capsule surrounds one facet joint: it is fixed around the edges of the joint facets on the articular processes of two neighbouring vertebrae, from the axis down to the sacrum."
+    "vi": "Chỗ bám: mỗi bao khớp bọc quanh một khớp giữa các mỏm khớp và bám quanh bờ các diện khớp ở mỏm khớp của hai đốt sống kề nhau, từ đốt trục xuống tới xương cùng.",
+    "en": "Attachments: each capsule surrounds one facet joint and is attached around the margins of the articular facets on the articular processes of two adjacent vertebrae, from the axis down to the sacrum."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2331,8 +2331,8 @@
     "en": "articular capsules of the facet (zygapophysial) joints"
    },
    "text": {
-    "vi": "Chức năng: bao khớp mỏng và lỏng, vừa giữ các mỏm khớp với nhau vừa cho chúng trượt lên nhau; ở cổ, bao khớp lỏng nhất.",
-    "en": "Function: thin and loose, the capsules hold the articular processes together and still let them glide on each other; they are loosest in the neck."
+    "vi": "Chức năng: bao khớp mỏng và lỏng, vừa liên kết các mỏm khớp với nhau vừa cho phép các mỏm này trượt lên nhau; ở cổ, bao khớp lỏng nhất.",
+    "en": "Function: the capsules are thin and lax; they hold the articular processes together while allowing them to glide on each other, and are most lax in the cervical region."
    },
    "depth": "core",
    "status": "cross_checked",

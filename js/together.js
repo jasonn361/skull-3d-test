@@ -238,7 +238,7 @@ export class Together {
   }
 
   _free( T ) {
-    this.lighter.forget( T );
+    this.lighter.forget( T ); this.seen.lacks( T );
     this._freeRow( T, 'live' ); this._freeRow( T, 'posed' );
     T.group.removeFromParent();
     if ( T.context !== this.v.contextRestored || this.v.contextLost > this.v.contextRestored ) return; // (deleting what a lost context had only draws warnings)
@@ -253,6 +253,7 @@ export class Together {
     T[ what ] = null;
     this.news = true;
     if ( ! L ) return;
+    this.seen.lacks( L );
     for ( const d of [ ...L.draws.values(), L.mapDraw ] ) d?.removeFromParent();
     this.open = this.open.filter( ( d ) => d.row !== L );
     if ( T.context !== this.v.contextRestored || this.v.contextLost > this.v.contextRestored ) return;

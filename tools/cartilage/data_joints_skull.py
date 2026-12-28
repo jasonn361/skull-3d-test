@@ -55,19 +55,19 @@ FLY = 'flygare-1993-tmj-cartilage'        # condyle 0.34 to 0.55 mm above, 0.23 
 
 FIBRO = ('fibrocartilage', 'composition', 'core',
          'Khác với phần lớn các khớp hoạt dịch, các mặt khớp ở đây được phủ bằng sụn sợi, không phải sụn trong.',
-         'Unlike in most synovial joints, the surfaces here are covered with fibrocartilage, not hyaline cartilage.',
+         'Unlike those of most synovial joints, the articular surfaces here are covered with fibrocartilage, not hyaline cartilage.',
          [TMA, KH, PP])
 
 CARDS = {
     'cart.mandibular_fossa': {
         'facts': [
             covers('hố hàm và củ khớp ở phía trước hố, là mặt khớp của xương thái dương.',
-                   'the mandibular fossa and the articular tubercle in front of it, the joint surface of the temporal bone.', [VTT, TMA, KH]),
+                   'the mandibular fossa and the articular tubercle in front of it, which together form the articular surface of the temporal bone.', [VTT, TMA, KH]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi đĩa khớp trượt trên đó lúc hàm dưới đưa ra trước.',
-                 'makes the surface smooth and cuts friction as the disc glides on it when the jaw moves forward.', [TYH_G, TMA_SYN, KH, VTT]),
+                 'keeps the surface smooth and reduces friction as the articular disc glides on it when the mandible is protruded.', [TYH_G, TMA_SYN, KH, VTT]),
             FIBRO,
             ('thin_roof', 'shape', 'extra',
-             'Lớp sụn mỏng nhất ở vòm hố hàm và dày hơn ở sườn củ khớp.',
+             'Lớp sụn mỏng nhất ở vòm hố hàm và dày hơn ở sườn dốc của củ khớp.',
              'The layer is thinnest in the roof of the fossa and thicker on the slope of the articular tubercle.', [HAN, FLY])],
     },
     'cart.head_of_mandible': {
@@ -75,19 +75,19 @@ CARDS = {
             covers('chỏm xương hàm dưới, phần lồi nằm dưới đĩa khớp.',
                    'the head of the mandible, the rounded end that lies under the articular disc.', [VTT, TMA, KH]),
             does('làm chỏm xương hàm dưới trơn nhẵn, giảm ma sát khi chỏm xoay dưới đĩa khớp lúc há và ngậm miệng.',
-                 'makes the head of the mandible smooth and cuts friction as it turns under the disc when the mouth opens and closes.',
+                 'keeps the head of the mandible smooth and reduces friction as it rotates under the disc when the mouth opens and closes.',
                  [TYH_G, TMA_SYN, KH]),
             FIBRO,
             ('thin_back', 'shape', 'extra',
              'Trên chỏm xương hàm dưới, lớp sụn ở phía trên dày hơn ở phía sau.',
-             'On the head of the mandible the layer is thicker above than behind.', [HAN, FLY])],
+             'On the head of the mandible the layer is thicker superiorly than posteriorly.', [HAN, FLY])],
     },
     'cart.occipital_condyle': {
         'facts': [
             covers('lồi cầu chẩm, nơi xương chẩm tiếp khớp với hố khớp trên của đốt đội.',
-                   'the occipital condyle, where the occipital bone meets the superior articular surface of the atlas.', [KH_AO, ELS_AO, 'wp-atlas']),
+                   'the occipital condyle, where the occipital bone articulates with the superior articular surface of the atlas.', [KH_AO, ELS_AO, 'wp-atlas']),
             does('làm lồi cầu chẩm trơn nhẵn, giảm ma sát khi đầu gật ra trước và ngửa ra sau.',
-                 'makes the condyle smooth and cuts friction as the head nods forward and back.', [TYH_G, TMA_SYN, KH_AO, WP_AO]),
+                 'keeps the condyle smooth and reduces friction as the head nods forwards and backwards.', [TYH_G, TMA_SYN, KH_AO, WP_AO]),
             (*HYALINE, [KH_AO, AP_AO])],
     },
 }

@@ -33,14 +33,17 @@ export class Once {
   }
 
   // may a movement be drawn so at all, whatever is shown?
-  get can() { const v = this.v; return ! this.off && !! v.picture.gl && v.ink.active && !! v.level && !! v.together.table && ! v.together.off; }
+  get can() { const v = this.v; return ! this.off && this._there && v.ink.active && !! v.level && !! v.together.table && ! v.together.off; }
+
+  // (a chip that has lost everything draws nothing until it is given back)
+  get _there() { const gl = this.v.picture.gl; return !! gl && ! gl.isContextLost(); }
 
   // the chip has lost all it had
   again() { this.has.clear(); this._other = false; }   // (js/ahead.js makes the programs again)
 
   // Is this picture drawn so? G: the parts, sorted for it (js/together.js)
   begins( G ) {
-    if ( this.off || ! G || ! this.v.picture.gl ) return false;
+    if ( this.off || ! G || ! this._there ) return false;
     if ( ! G.onTheMove ) { this._other = false; return false; }
     const why = this._cannot( G );
     if ( G.sparing ) return why === '';   // (js/awake.js: no movement, only what the next one needs)
@@ -154,7 +157,7 @@ export class Once {
 
   // it does not work here: from now on as before
   fail( e ) {
-    if ( this.off ) return;
+    if ( this.off || ! this._there ) return;
     this.off = true; this.why = String( e && e.message || e );
     console.error( 'the parts could not be drawn once, drawing them twice: ' + this.why );
   }

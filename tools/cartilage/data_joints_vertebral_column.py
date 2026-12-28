@@ -84,27 +84,27 @@ CARDS = {
     'cart.dens': {
         'facts': [
             covers('diện khớp trước của răng đốt trục, nơi răng tiếp khớp với cung trước đốt đội, và diện khớp sau, nơi dây chằng ngang đốt đội áp vào.',
-                   'the front facet of the dens, where it meets the anterior arch of the atlas, and the back facet, where the transverse ligament of the atlas lies against it.',
+                   'the anterior articular facet of the dens, where it articulates with the anterior arch of the atlas, and the posterior articular facet, against which the transverse ligament of the atlas lies.',
                    [KH_AA, WP_AA, ELS_M]),
             does('làm răng đốt trục trơn nhẵn, giảm ma sát khi đốt đội và đầu xoay quanh răng.',
-                 'makes the dens smooth and cuts friction as the atlas and the head turn around it.', [TYH_G, TMA_SYN, KH_AA, WP_AA]),
+                 'keeps the dens smooth and reduces friction as the atlas and the head rotate around it.', [TYH_G, TMA_SYN, KH_AA, WP_AA]),
             (*HYALINE, [KH_AA, AP_AA])],
     },
     'cart.facet_for_dens': {
         'facts': [
             covers('hố răng ở mặt sau cung trước đốt đội, nơi răng đốt trục tiếp khớp.',
-                   'the facet on the back of the anterior arch of the atlas, where the dens of the axis meets it.', [KH_AA, WP_AA, ELS_M]),
+                   'the facet on the posterior surface of the anterior arch of the atlas, with which the dens of the axis articulates.', [KH_AA, WP_AA, ELS_M]),
             does('làm hố răng trơn nhẵn, giảm ma sát khi đốt đội và đầu xoay quanh răng đốt trục.',
-                 'makes the facet smooth and cuts friction as the atlas and the head turn around the dens.', [TYH_G, TMA_SYN, KH_AA, WP_AA]),
+                 'keeps the facet smooth and reduces friction as the atlas and the head rotate around the dens.', [TYH_G, TMA_SYN, KH_AA, WP_AA]),
             (*HYALINE, [KH_AA, AP_AA])],
         'also': ['f.atlas.facet_for_dens.pivot'],
     },
     'cart.superior_articular_surface_of_atlas': {
         'facts': [
             covers('hố khớp trên của khối bên đốt đội, nơi lồi cầu chẩm tiếp khớp.',
-                   'the superior articular surface on the lateral mass of the atlas, where the occipital condyle meets it.', [KH_AO, ELS_AO, 'wp-atlas']),
+                   'the superior articular surface on the lateral mass of the atlas, with which the occipital condyle articulates.', [KH_AO, ELS_AO, 'wp-atlas']),
             does('làm hố khớp trên trơn nhẵn, giảm ma sát khi đầu gật ra trước và ngửa ra sau.',
-                 'makes the socket smooth and cuts friction as the head nods forward and back.', [TYH_G, TMA_SYN, KH_AO, WP_AO]),
+                 'keeps the socket smooth and reduces friction as the head nods forwards and backwards.', [TYH_G, TMA_SYN, KH_AO, WP_AO]),
             (*HYALINE, [KH_AO, AP_AO])],
     },
     'cart.lateral_atlanto_axial': {
@@ -112,7 +112,7 @@ CARDS = {
             covers('mặt khớp dưới của đốt đội và diện khớp trên của đốt trục.',
                    'the inferior articular surface of the atlas and the superior articular facet of the axis.', [KH_AA, ELS_L]),
             does('làm các mặt khớp trơn nhẵn, giảm ma sát khi hai khối bên đốt đội trượt trên đốt trục lúc đầu xoay.',
-                 'makes the surfaces smooth and cuts friction as the lateral masses of the atlas glide on the axis when the head turns.',
+                 'keeps the surfaces smooth and reduces friction as the lateral masses of the atlas glide on the axis when the head rotates.',
                  [TYH_G, TMA_SYN, KH_AA, ELS_L]),
             (*HYALINE, [KH_AA, AP_AA])],
     },
@@ -122,7 +122,7 @@ CARDS = {
             covers('diện khớp của các mỏm khớp trên và dưới, từ đốt trục xuống đến xương cùng.',
                    'the facets of the superior and inferior articular processes, from the axis down to the sacrum.', [KH_Z, AP_Z]),
             does('làm các diện khớp trơn nhẵn, giảm ma sát khi các đốt sống trượt lên nhau.',
-                 'makes the facets smooth and cuts friction as the vertebrae glide on each other.', [TYH_G, TMA_SYN, TMA_VC]),
+                 'keeps the facets smooth and reduces friction as the vertebrae glide on each other.', [TYH_G, TMA_SYN, TMA_VC]),
             (*HYALINE, [KH_Z, AP_Z])],
         'also': ['f.vertebra_l3.inferior_articular_facet.facet_joint'],
         'rel': ['axis.inferior_articular_process', 'vertebra_c4.superior_articular_process', 'vertebra_c4.inferior_articular_process',
@@ -133,18 +133,18 @@ CARDS = {
     'cart.costal_facets': {
         'facts': [
             covers('các hố sườn ở hai bên thân đốt sống ngực, nơi đầu các xương sườn tiếp khớp.',
-                   'the costal facets on the sides of the thoracic vertebral bodies, where the heads of the ribs meet them.', [KH_CV, GRAY, TMA_T]),
+                   'the costal facets on the sides of the thoracic vertebral bodies, with which the heads of the ribs articulate.', [KH_CV, GRAY, TMA_T]),
             does('làm các hố sườn trơn nhẵn, giảm ma sát khi đầu xương sườn trượt nhẹ lúc thở.',
-                 'makes the facets smooth and cuts friction as the heads of the ribs glide a little in breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV])],
+                 'keeps the facets smooth and reduces friction as the heads of the ribs glide slightly during breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV])],
         'also': ['f.vertebra_t8.superior_costal_facet.identity', 'f.vertebra_t8.inferior_costal_facet.identity'],
         'rel': ['vertebra_t8.superior_costal_facet', 'vertebra_t8.inferior_costal_facet'],
     },
     'cart.transverse_costal_facets': {
         'facts': [
             covers('hố sườn ngang ở mỏm ngang các đốt sống ngực, nơi củ sườn tiếp khớp.',
-                   'the transverse costal facets on the transverse processes of the thoracic vertebrae, where the tubercles of the ribs meet them.', [KH_CV, GRAY, TMA_T]),
+                   'the transverse costal facets on the transverse processes of the thoracic vertebrae, with which the tubercles of the ribs articulate.', [KH_CV, GRAY, TMA_T]),
             does('làm hố sườn ngang trơn nhẵn, giảm ma sát khi củ sườn trượt nhẹ lúc thở.',
-                 'makes the facets smooth and cuts friction as the tubercles of the ribs glide a little in breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV])],
+                 'keeps the facets smooth and reduces friction as the tubercles of the ribs glide slightly during breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV])],
         'also': ['f.vertebra_t8.transverse_costal_facet.t1_t10'],
         'rel': ['vertebra_t8.transverse_costal_facet'],
     },

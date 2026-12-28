@@ -210,7 +210,7 @@ export class Seen {
       if ( ! m ) this._of.set( row, m = tog.asOwn( row, row.poses ? this._mats.posed : this._mats.row ) );
       m.starts.set( d._multiDrawStarts.subarray( 0, n ) ); m.counts.set( d._multiDrawCounts.subarray( 0, n ) );
       for ( let i = 0; i < n; i ++ ) all += m.counts[ i ];
-      runs.push( { m, n, from: 0 } );
+      runs.push( { row, m, n, from: 0 } );
     }
     if ( ! runs.length ) return;
     const t = this._places.value, a = t.image.data;
@@ -221,12 +221,15 @@ export class Seen {
     this._at = now(); this.looks ++;
   }
 
+  // The chip's memory of these shapes is given back (a Play is over, other shapes come on): a look that still had pieces to draw from it ends
+  lacks( row ) { if ( this._now?.runs.some( ( q ) => q.row === row ) ) this._now = null; }
+
   // the memory a look is drawn into, and the one it is fetched from (two of each: a look at rest, one of a movement)
   _room( { rest, w, h } ) {
     let R = this._to[ rest ];
     const v = this.v, gl = v.renderer.getContext(), lost = v.contextRestored;
     if ( ! R || R.t.width !== w || R.t.height !== h || R.lost !== lost ) {
-      R?.t.dispose(); if ( R && R.lost === lost ) gl.deleteBuffer( R.copy );
+      if ( R && R.lost === lost ) { R.t.dispose(); gl.deleteBuffer( R.copy ); }   // (deleting what a lost context had only draws warnings)
       R = this._to[ rest ] = { lost, copy: gl.createBuffer(), t: new THREE.WebGLRenderTarget( w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, stencilBuffer: false, generateMipmaps: false, colorSpace: THREE.NoColorSpace } ) };
       gl.bindBuffer( gl.PIXEL_PACK_BUFFER, R.copy ); gl.bufferData( gl.PIXEL_PACK_BUFFER, w * h * 4, gl.STREAM_READ ); gl.bindBuffer( gl.PIXEL_PACK_BUFFER, null );
     }

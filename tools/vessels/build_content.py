@@ -91,7 +91,7 @@ CODED = {'artery': ['#C8463C', '#B5382F', '#D65A4E', '#A83228', '#DD6E60', '#BE4
          'vein': ['#4A78B8', '#3D69A6', '#5C89C6', '#345C96', '#6E98D0', '#4370AE']}
 # vessel -> vessel relation types the vessel layer adds (content/relation_types.json)
 NEW_TYPES = {
-    'continuation_of': {'a': ['vessel'], 'b': ['vessel'], 'phrase_a': {'vi': 'chạy tiếp theo {b}', 'en': 'continuation of {b}'},
+    'continuation_of': {'a': ['vessel'], 'b': ['vessel'], 'phrase_a': {'vi': 'tiếp theo {b}', 'en': 'continuation of {b}'},
                         'phrase_b': {'vi': 'tiếp tục thành {a}', 'en': 'continues as {a}'}},
     'tributary_of': {'a': ['vessel'], 'b': ['vessel'], 'phrase_a': {'vi': 'đổ vào {b}', 'en': 'drains into {b}'},
                      'phrase_b': {'vi': 'nhận {a}', 'en': 'receives {a}'}},

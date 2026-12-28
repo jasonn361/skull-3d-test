@@ -430,6 +430,7 @@ export const shared = {
   // "Spread apart": the animation value k of the parts' offsets (one value for every part)
   uApart: { value: 0 },
   uViewport: { value: new THREE.Vector2( 1, 1 ) },
+  uNearer: { value: 1 },     // a picture is drawn at another size than the view it shows: its lines go as if it were so much larger (js/far.js)
   uDepthPush: { value: 0.00012 },
   uHullSn: { value: 0.75 },
 };

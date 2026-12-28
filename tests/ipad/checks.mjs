@@ -14,6 +14,7 @@ import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
 import { hiddenTurn } from './hidden_fn.mjs';
+import { onceSame, keptWatch } from './moving_fn.mjs';
 import { goClose, goesBy } from './close_fn.mjs';
 import { firstUse } from './first_fn.mjs';
 import { oneLayerAsked, spreadMeasured } from './spread_fn.mjs';
@@ -637,6 +638,128 @@ export const CHECKS = [
         return { off: S.off, why: S.why, hides: S.hidden( v.camera ) };
       } );
       t.ok( off.off && off.hides === null, 'a device that cannot say what is seen draws every part as before', JSON.stringify( off ) );
+    },
+  },
+  {
+    // (2026-12-28, timed on an Apple chip) While the model moved, every part was drawn twice: for the map that the outlines are read from, and
+    // for the picture, with four samples a point. Now once, both in one go (js/once.js): about half the triangles, and nobody may see it
+    id: 'drawnonce', title: 'While the model moves every part is drawn once, and the picture is the same', orientations: [ 'portrait' ],
+    async run( t ) {
+      const { page: p } = await t.open( '?section=mix-lower_limb--bone-muscle-ligament-nerve-vessel&selftime=0', null, 'phone' ), does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      const still = () => does( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 900 && n < 4; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ( ! v.moving || v._motionPoses ) && ! v._planJob && ! v._ap.anim && ! v.ahead.left.length ? n + 1 : 0; } } );
+      const facts = () => does( () => { const O = window.skullApp.viewer.once; return { next: O.next(), ...O.facts() }; } );
+      await still();
+      const ready = await facts();
+      t.ok( ready.on && ready.next, 'while the page rests after the opening the chip gets all that it needs for it (' + ready.has.length + ' kinds of parts)', JSON.stringify( ready ) );
+      const turn = async () => {
+        const c = await does( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), i = v.insets; return { x: r.left + ( i.left + v.width - i.right ) / 2, y: r.top + ( i.top + v.height - i.bottom ) / 2 }; } );
+        const n = ( await facts() ).times;
+        await L.fingerPath( p, L.line( c.x - 90, c.y, c.x + 90, c.y + 20, 14 ), 40, 0 ); await still();
+        const f = await facts(); return { ...f, times: f.times - n };
+      };
+      const first = await turn();
+      t.ok( first.times >= 3 && ! first.why, 'the first turn with a finger is drawn so (' + first.times + ' pictures)', JSON.stringify( first ) );
+      // the same moment drawn both ways
+      const same = async ( what ) => {
+        const s = await does( onceSame );
+        t.ok( s.once && ! s.error && s.model > 5000 && s.off <= s.model * 0.002 && s.plain <= s.model * 0.0003, what + ': of ' + s.model + ' points ' + s.off + ' differ, ' + s.plain + ' of them plainly', JSON.stringify( s ) );
+        return s;
+      };
+      const s = await same( 'nothing picked' );
+      t.ok( s.k[ 1 ] <= s.k[ 0 ] * 0.6, 'and ' + s.k[ 1 ] + ' thousand triangles instead of ' + s.k[ 0 ] );
+      await does( () => window.skullApp.pickFromList( 'muscle.biceps_femoris_r' ) ); await p.waitForTimeout( 1500 ); await still();
+      await same( 'a muscle picked, what covers it see-through' );
+      await does( () => document.getElementById( 'motion-play' ).click() );
+      await p.waitForFunction( () => window.skullApp.viewer._motionPoses, null, { timeout: 30000 } ).catch( () => {} ); await p.waitForTimeout( 700 );
+      const plays = await does( () => !! window.skullApp.viewer._motionPoses ), n0 = ( await facts() ).times; await p.waitForTimeout( 1500 );
+      const n1 = ( await facts() ).times;
+      t.ok( plays && n1 > n0, 'a Play is drawn so too (' + ( n1 - n0 ) + ' pictures in 1.5 s)' );
+      await same( 'in the middle of the Play' );
+      // (a look at what lies hidden is drawn in pieces, one with each picture; the shapes of the Play may be thrown away in between)
+      const cut = await does( async () => {
+        const v = window.skullApp.viewer, G = v.together, S = G.seen, gl = v.renderer.getContext(); while ( gl.getError() ) { /* old ones */ }
+        for ( let i = 0; i < 200 && ! G.table.posed?.mapDraw?.visible; i ++ ) await new Promise( ( ok ) => setTimeout( ok, 20 ) );
+        S._now = null; S._take( G, v.camera, { rest: false, key: '', reach: 0.1 }, 8 );
+        const had = !! S._now?.runs.some( ( q ) => q.row === G.table.posed ); G.unpose(); for ( let i = 0; i < 8; i ++ ) S.goesOn();
+        return { had, over: ! S._now, error: gl.getError() };
+      } );
+      t.ok( cut.had && cut.over && ! cut.error, 'the shapes of a Play thrown away in the middle of a look at what lies hidden: the look is over, and the chip refuses nothing', JSON.stringify( cut ) );
+      await does( () => document.getElementById( 'motion-play' ).click() ); await p.waitForTimeout( 600 );
+      await does( () => { const v = window.skullApp.viewer; v.keepOnly( [ 'muscle.biceps_femoris_r' ] ); v.setRestPale( true ); } ); await p.waitForTimeout( 1500 ); await still();
+      await same( 'Only this, the other parts faded' );
+      await does( () => { const v = window.skullApp.viewer; v.setRestPale( false ); v.showAll(); v.select( null ); } ); await still();
+      // the chip loses everything (an iPad does that to a page left in the background): made again, and then as before
+      const back = await does( async () => { const v = window.skullApp.viewer, x = v.renderer.getContext().getExtension( 'WEBGL_lose_context' ), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ); if ( ! x ) return false; x.loseContext(); await wait( 300 ); x.restoreContext(); await wait( 1500 ); return true; } );
+      if ( back ) { await still(); const again = await turn(); t.ok( again.on && again.times >= 3 && ! again.why, 'after the drawing was lost and given back it goes on so (' + again.times + ' pictures of a turn)', JSON.stringify( again ) ); await same( 'and then' ); }
+    },
+  },
+  {
+    // (2026-12-28) A turn asked every part anew, picture after picture, how it is to be drawn, though nothing but the view had changed. Now the
+    // answer is kept (js/together.js _holds) until somebody says that something else has: whoever forgets to say so leaves an old picture.
+    id: 'keptorder', title: 'What is kept from one picture to the next is what the app would find anew, whatever is done', orientations: [ 'portrait' ],
+    query: '?section=mix-lower_limb--bone-muscle-nerve&level=low&selftime=0',
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      await does( async () => { const v = window.skullApp.viewer; for ( let i = 0; i < 600 && ! ( v.treesReady && v.together.table && ! v.moving && ! v.ahead.left.length ); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 100 ) ); } );
+      await L.noDrawing( p ); await does( keptWatch );
+      const app = ( f ) => () => does( f ), press = ( id ) => () => does( ( id ) => document.getElementById( id ).click(), id );
+      const play = app( () => document.getElementById( 'motion-play' ).click() );
+      const steps = [
+        [ 'a turn', app( () => {} ) ],
+        [ 'a bone picked', app( () => window.skullApp.pickFromList( 'femur_r' ) ) ],
+        [ 'its landmarks', app( () => document.querySelector( '#landmark-depth button:nth-child(2)' )?.click() ) ],
+        [ 'a muscle picked', app( () => window.skullApp.pickFromList( 'muscle.gluteus_medius_r' ) ), 1500 ],
+        [ 'put back', press( 'btn-apart' ), 1200 ],
+        [ 'its Play', play, 1500 ],
+        [ 'the Play paused', play ],
+        [ 'the slider of the Play', app( () => { const s = document.getElementById( 'motion-range' ) || document.querySelector( '#card input[type=range]' ); if ( s ) { s.value = ( + s.min + + s.max ) / 2; s.dispatchEvent( new Event( 'input', { bubbles: true } ) ); } } ) ],
+        [ 'a nerve picked', app( () => window.skullApp.pickFromList( [ ...window.skullApp.viewer.parts.keys() ].find( ( id ) => id.startsWith( 'nerve.' ) ) ) ), 1500 ],
+        [ 'a part hidden', app( () => window.skullApp.viewer.setHidden( [ 'femur_r' ], true ) ) ],
+        [ 'Only this', app( () => window.skullApp.viewer.keepOnly( [ 'tibia_r' ] ) ) ],
+        [ 'the others faded', app( () => window.skullApp.viewer.setRestPale( true ) ) ],
+        [ 'all shown again', app( () => window.skullApp.viewer.showAll() ) ],
+        [ 'nothing picked', app( () => window.skullApp.viewer.select( null ) ) ],
+        [ 'the outlines off', press( 'btn-outlines' ) ], [ 'the outlines on', press( 'btn-outlines' ) ],
+        [ 'other colours', app( () => document.querySelector( '#look-seg button:nth-child(2)' ).click() ) ], [ 'the natural colours', app( () => document.querySelector( '#look-seg button:nth-child(1)' ).click() ) ],
+        [ 'a finer model', app( () => window.skullApp.setLevel( 'medium' ) ), 2500 ],
+        [ 'a bone picked again', app( () => window.skullApp.pickFromList( 'tibia_r' ) ), 1200 ],
+        [ 'Reset', app( () => window.skullApp.viewer.reset() ), 1200 ],
+      ];
+      for ( const [ name, act, ms = 500 ] of steps ) {
+        await does( ( name ) => { window.__step = name; }, name );
+        await act(); await p.waitForTimeout( ms );
+        // (the view turned for some pictures: what is kept is used while nothing but the view changes)
+        await does( async () => { const v = window.skullApp.viewer, c = v.controls; for ( let i = 0; i < 6; i ++ ) { const n = v.frameCount; c._rotateLeft( 0.05 ); v.requestRender( true, true ); for ( let k = 0; k < 40 && v.frameCount === n; k ++ ) await new Promise( ( ok ) => setTimeout( ok, 10 ) ); } } );
+      }
+      const kept = await does( () => window.__kept );
+      t.ok( kept.kept > 3 * steps.length, 'while only the view changes the answer is kept (' + kept.kept + ' pictures of ' + ( kept.kept + kept.asked ) + ')' );
+      t.ok( ! kept.bad.length, steps.length + ' things done, and each time it was what the app found anew', kept.bad.join( ' | ' ) );
+    },
+  },
+  {
+    // (2026-12-28, timed on a Mac) About a second after the last picture the chip puts aside what the model is made of: the next turn, tap or Play began
+    // with a stop of 60 to 380 ms. For a minute it is kept at hand now, by pictures of a few triangles that never come onto the screen (js/awake.js)
+    id: 'athand', title: 'For a minute after a touch the model is kept at hand on the graphics chip: nobody sees it, and it ends', orientations: [ 'portrait' ],
+    async run( t ) {
+      const { page: p } = await t.open( '?section=mix-lower_limb--bone-muscle-nerve-vessel&level=low&selftime=0', null, 'phone' ), does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      await does( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 600 && n < 5; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v.ahead.left.length ? n + 1 : 0; } } );
+      const now = () => does( () => { const v = window.skullApp.viewer, A = v.awake; return { ...A.facts(), frames: v.frameCount, error: v.renderer.getContext().getError() }; } );
+      const a = await now(), seen = await p.screenshot(); await p.waitForTimeout( 4000 ); const b = await now(), then = await p.screenshot();
+      t.ok( b.on && b.times - a.times >= 4 && b.times - a.times <= 10, 'at rest it is used again and again (' + ( b.times - a.times ) + ' times in 4 s, ' + b.ms + ' ms of the page at the most)', JSON.stringify( [ a, b ] ) );
+      t.ok( b.frames === a.frames && ! b.error && then.equals( seen ), 'nothing comes onto the screen (' + ( b.frames - a.frames ) + ' pictures), which stays as it is' );
+      const spent = await does( () => { const A = window.skullApp.viewer.awake; A._until = 0; return A.times; } ); await p.waitForTimeout( 700 );
+      const c = await now(); await p.waitForTimeout( 3000 ); const d = await now();
+      t.ok( c.times <= spent + 1 && d.times === c.times, 'the minute over: nothing at all is done any more (' + ( d.times - c.times ) + ' times in 3 s)' );
+      const spot = await does( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), i = v.insets; return { x: r.left + ( i.left + v.width - i.right ) / 2, y: r.top + ( i.top + v.height - i.bottom ) / 2 }; } );
+      const touch = await L.finger( p ); await touch( 'touchStart', [ { ...spot, id: 1, radiusX: 6, radiusY: 6, force: 1 } ] ); await p.waitForTimeout( 60 );
+      const e = await now(); await touch( 'touchEnd', [] );
+      t.ok( e.times > d.times, 'a finger that lands on the model brings it back at once' );
+      await does( () => { Object.defineProperty( document, 'hidden', { configurable: true, get: () => true } ); } ); await p.waitForTimeout( 300 );
+      const f = await now(); await p.waitForTimeout( 1500 ); const g = await now(); await does( () => { delete document.hidden; } );
+      t.ok( g.times === f.times, 'a page in the background does nothing' );
     },
   },
   {
@@ -1310,8 +1433,13 @@ export const CHECKS = [
           const b = shape.boundingBox;
           for ( const e of ends ) if ( e.getX( i ) < b.min.x - near || e.getX( i ) > b.max.x + near || e.getY( i ) < b.min.y - near || e.getY( i ) > b.max.y + near || e.getZ( i ) < b.min.z - near || e.getZ( i ) > b.max.z + near ) off.add( id );
         }
-        return { shown: I.mesh.visible, parts: I.ids.length, seen: seen.size, late: [ ...seen ].filter( ( id ) => I.slot.get( id ) > 255 ).length, off: [ ...off ].slice( 0, 6 ) };
+        // (2026-12-28) from as far off as the whole body stands the fine lines go (js/far.js, check farlines): none is drawn
+        // here, and all are when they are asked for as in a figure
+        const nearer = I.material.uniforms.uNearer, drawn = ( x ) => { const was = nearer.value; nearer.value = x; v.renderNow(); nearer.value = was; return I.mesh.visible; };
+        const shown = drawn( 1e6 ), far = drawn( 1 );
+        return { shown, far, parts: I.ids.length, seen: seen.size, late: [ ...seen ].filter( ( id ) => I.slot.get( id ) > 255 ).length, off: [ ...off ].slice( 0, 6 ) };
       } );
+      t.ok( ! own.far, 'with the whole body in view no fine line is drawn: from far off they go' );
       t.ok( own.shown && own.late > 20 && own.off.length === 0, 'the fine lines of ' + own.seen + ' of the ' + own.parts + ' parts lie on their own part (' + own.late + ' of them after the 256th)', JSON.stringify( own ) );
       // (person, 2026-12-19: "when selecting a part with a lot of layer on, the spread ... lags and freezes for 10s+";
       // it was 30 to 67 s here.) Picking a bone and a muscle: the pick itself is quick, the page never stops for
@@ -2897,6 +3025,7 @@ export const CHECKS = [
           await app.featuresReady;
           const f = app.landmarks, v = app.viewer;
           if ( ! f ) return { none: true };
+          await f.regions.readFor( [ ...v.parts.keys() ] );   // (what is looked at from close by stands there in full detail, with that level's paint)
           const other = ( part ) => { const m = /_(r|l)$/.exec( part || '' ); return m ? part.slice( 0, -1 ) + ( m[ 1 ] === 'r' ? 'l' : 'r' ) : null; };
           const xsOf = ( e ) => {
             const rec = f.regions.byId.get( e.id ), mesh = v.parts.get( e.part )?.mesh, xs = [];
@@ -2911,7 +3040,7 @@ export const CHECKS = [
               } );
               else if ( cut?.ribbon ) for ( let i = 0; i < cut.ribbon.count; i ++ ) if ( cut.ribbon.G[ i ] < 0 ) xs.push( cut.ribbon.P[ i * 3 ] );
             }
-            if ( ! xs.length && e.curve ) for ( const line of e.curve[ v.level ] || e.curve.full || [] ) for ( const q of line ) xs.push( q[ 0 ] );
+            if ( ! xs.length && e.curve ) for ( const line of e.curve[ v.levelOf( e.part ) ] || e.curve.full || [] ) for ( const q of line ) xs.push( q[ 0 ] );
             if ( ! xs.length && e.p ) xs.push( e.p[ 0 ] );
             return xs;
           };
@@ -3377,6 +3506,21 @@ export const CHECKS = [
         const r = spawnSync( process.execPath, [ tool ], { encoding: 'utf8' } );
         const lines = ( r.stdout || '' ).trim().split( '\n' );
         t.ok( r.status === 0, 'content: every name, label and sentence in sentence case (tools/caps/check.mjs)', lines.slice( 0, 12 ).join( ' | ' ) );
+      }
+      // the person (2026-12-28): "do a grammar fix for the vietnamese language. My friend used it and the grammar
+      // and language sucks", "Same for the English". The wording rules of both languages: tools/wording/README.md
+      const wording = path.join( repo, 'tools', 'wording', 'check.mjs' );
+      if ( fs.existsSync( wording ) ) {
+        const r = spawnSync( process.execPath, [ wording ], { encoding: 'utf8' } );
+        const lines = ( r.stdout || '' ).trim().split( '\n' );
+        t.ok( r.status === 0, 'content: every sentence follows the wording rules of its language, and no old wording is back (tools/wording/check.mjs)', lines.slice( 0, 8 ).join( ' | ' ) );
+      }
+      // "Any new material should go through the english and Vietnamese wording and grammar pass" (the person, 2026-12-28)
+      const pass = path.join( repo, 'tools', 'wording', 'pass.mjs' );
+      if ( fs.existsSync( pass ) ) {
+        const r = spawnSync( process.execPath, [ pass ], { encoding: 'utf8' } );
+        const lines = ( r.stdout || '' ).trim().split( '\n' );
+        t.ok( r.status === 0, 'content: every sentence, question, name and button has been read in both languages (tools/wording/pass.mjs; the steps for a new text: tools/wording/README.md)', lines.slice( - 1 ).concat( lines.slice( 0, 9 ) ).join( ' | ' ) );
       }
       const pf = [ path.join( repo, 'tools', 'caps', 'proper_words.json' ) ].find( ( f ) => fs.existsSync( f ) );
       const proper = pf ? JSON.parse( fs.readFileSync( pf, 'utf8' ) ).words : [];
@@ -5210,6 +5354,71 @@ export const CHECKS = [
     },
   },
   {
+    // (readers of 11.10.0, 2026-12-28) "Only this" beside what else draws or changes the model: its region taken out in the picker (the stage was
+    // empty), a "tap it" question (the bone stood nearly alone, a line that was asked for was not drawn), a picture for a page (an empty
+    // picture of any other part), and Reset in the middle of a question
+    id: 'onlythiselse', title: '"Only this" beside the picker, the review and the notes', orientations: [ 'portrait' ],
+    query: '?section=mix-lower_limb--bone-muscle',
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a ), M = 'muscle.rectus_femoris_r';
+      const now = ( q = p ) => q.evaluate( () => { const v = window.skullApp.viewer, on = [ ...v.parts.values() ].filter( ( x ) => x.mesh?.visible );
+        return { drawn: on.length, bones: on.filter( ( x ) => x.def.layer !== 'muscle' && ! x.away ).length, hidden: [ ...v.parts.values() ].filter( ( x ) => x.hidden && ! x.aux ).length, keeping: v.keeping, pale: v.restPale, shown: v.shownCount(), selected: v.selected }; } );
+      const only = async ( id ) => { await does( ( id ) => { window.skullApp.viewer.showAll(); window.skullApp.pickFromList( id ); }, id ); await zoomCalm( p ); await p.tap( '#btn-isolate' ); await zoomCalm( p ); };
+      await L.dismissHints( p ); await zoomCalm( p );
+      // a picture of another part for a page, with the muscle alone on the stage: as with everything shown, and nothing changes on the stage
+      const picture = () => does( async () => { const { partPicture } = await import( './js/note_page.js' ), r = partPicture( window.skullApp, 'femur_r' ); if ( ! r ) return null;
+        const im = await createImageBitmap( new Blob( [ r.jpeg ], { type: 'image/jpeg' } ) ), x = new OffscreenCanvas( im.width, im.height ).getContext( '2d' ); x.drawImage( im, 0, 0 );
+        const d = x.getImageData( 0, 0, im.width, im.height ).data; let n = 0; for ( let i = 0; i < d.length; i += 4 ) if ( Math.abs( d[ i ] - d[ 0 ] ) + Math.abs( d[ i + 1 ] - d[ 1 ] ) + Math.abs( d[ i + 2 ] - d[ 2 ] ) > 60 ) n ++;
+        return n / ( im.width * im.height ); } );
+      await only( 'femur_r' ); const full = await picture(); await only( M ); const a = await now(), alone = await picture(), b = await now();
+      // (the window that shows a landmark of a page: the bone is not on the stage, painting it sets every part's visibility again)
+      const win = () => does( async () => { const { openViewEdit, partMeta } = await import( './js/pic_view.js' ), app = window.skullApp, v = app.viewer, lm = [ ...app.landmarks.regions.byId.values() ].find( ( r ) => r.part === 'femur_r' ).id;
+        const c = document.body.appendChild( document.createElement( 'canvas' ) ), m = { ...partMeta( app, [ 'femur_r' ] ), lm: { id: lm, colour: '#d1343a' } }, s = openViewEdit( app, m, c, 1, { w: 300, h: 300 }, 300 );
+        await new Promise( ( ok ) => setTimeout( ok, 1000 ) ); app.landmarks.regions.setDisplay( { part: null, ids: [], selected: null, lang: 'vi' } ); const pic = s.still( 300, 1 );
+        const out = { seen: [ ...v.parts ].filter( ( [ , x ] ) => x.mesh?.visible ).map( ( [ id ] ) => id ).join(), pale: v.parts.get( 'femur_r' ).away, w: pic?.width }; s.close(); c.remove(); return out; } );
+      const w1 = await win(), c1 = await now(); await does( () => window.skullApp.viewer.setRestPale( true ) ); const d = await now(), solid = await picture(), w2 = await win(), e = await now(); await does( () => window.skullApp.viewer.setRestPale( false ) );
+      t.ok( full > 0.2 && Math.abs( alone / full - 1 ) < 0.03 && Math.abs( solid / full - 1 ) < 0.03, 'a picture of the thigh bone for a page is the same with only the muscle on the stage, the other layers faded or not', JSON.stringify( [ full, alone, solid ] ) );
+      t.ok( [ w1, w2 ].every( ( w ) => w.seen === 'femur_r' && ! w.pale && w.w === 300 ), 'the 3D window beside a page shows that bone and nothing else', JSON.stringify( [ w1, w2 ] ) );
+      t.ok( d.pale && d.drawn > 10 && JSON.stringify( [ a, a, d ] ) === JSON.stringify( [ b, c1, e ] ), 'and the stage stays as it was', JSON.stringify( [ a, b, c1, d, e ] ) );
+      // a page's picture of its own view, looked at and closed: "Only this" does not stay on behind it
+      const back = await does( async () => { const { currentView, showView } = await import( './js/still.js' ), app = window.skullApp, v = app.viewer; v.setRestPale( true ); const view = JSON.parse( JSON.stringify( currentView( app ) ) ); v.showAll(); v.setRestPale( app.state.restPale );
+        const home = JSON.parse( JSON.stringify( currentView( app ) ) ); showView( app, view ); const inside = [ v.keeping, v.restPale ]; showView( app, home ); return [ inside, v.keeping, v.restPale, app.state.restPale, v.hasRest ]; } );
+      t.ok( back[ 0 ].every( Boolean ) && ! back[ 1 ] && back[ 2 ] === back[ 3 ] && ! back[ 4 ], 'a page\'s view with "Only this" and the faded layers, opened and closed: neither stays on', JSON.stringify( back ) );
+      // a "tap it" question
+      const ask = async ( type ) => { const r = await does( async ( type ) => { const f = window.skullApp.review, kinds = f.saved.kinds; if ( ! f.open ) f.openPanel( true ); f.saved.kinds = [ 'point_it' ]; f.saved.scope = 'all'; const e = f.engine, item = [ ...e.q.values() ].find( ( q ) => q.kind === 'point_it' && ( e.items.get( q.item )?.type === 'landmark' ? type === 'landmark' : type === 'part' ) && String( e.view( q, {} )?.mark?.part || q.item ).startsWith( 'tibia' ) )?.item; f.beginQuiz( 'quick', [ item ] ); const v = f.seq?.current(); f.saved.kinds = kinds;
+          await new Promise( ( ok ) => setTimeout( ok, 1500 ) ); const d = window.skullApp.landmarks.regions.display; return { item, kind: v?.kind, lines: d.lines, uniform: window.skullApp.landmarks.regions.material.uniforms.uLines.value, ids: d.ids.length }; }, type ); return { ...r, ...await now() }; };
+      await p.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size, null, { timeout: 90000 } );
+      await does( () => window.skullApp.viewer.showAll() ); const free = await ask( 'part' ); await L.closeReview( p ); await p.waitForTimeout( 800 ); await does( () => window.skullApp.review.close?.() ); await zoomCalm( p );
+      await only( M ); const before = await now(), q = await ask( 'part' );
+      t.ok( free.kind === 'point_it' && q.kind === 'point_it' && q.bones > 10 && q.bones === free.bones, '"Tap the tibia" shows the same bones as without "Only this" (' + q.bones + ')', JSON.stringify( [ free, q ] ) );
+      await t.shot( 'onlythis-tap-it', p );
+      await does( () => window.skullApp.review.close() ); await p.waitForTimeout( 800 ); await zoomCalm( p ); const after = await now();
+      t.ok( after.drawn === 1 && after.keeping && after.selected === before.selected, 'the review closed: "Only this" as before', JSON.stringify( [ before, after ] ) );
+      const place = await ask( 'landmark' ); t.ok( place.ids > 1 && place.lines && place.uniform === 1, 'a place to tap: those that are lines are drawn at any distance', JSON.stringify( place ) );
+      const says = await does( () => { const n = document.getElementById( 'notice' ), was = n.textContent; document.querySelector( '#views button.reset' ).click(); return [ document.querySelector( '#review-panel .rv-prompt' )?.textContent, n.textContent !== was ]; } ); await zoomCalm( p );
+      const mid = await does( () => [ document.querySelector( '#review-panel .rv-prompt' )?.textContent, document.body.classList.contains( 'rv-focus' ), !! window.skullApp.landmarks.relationPaint ] );
+      t.ok( mid[ 0 ] === says[ 0 ] && mid[ 1 ] && mid[ 2 ] && ! says[ 1 ], 'Reset in the middle of a question leaves the question and its places, and says nothing', JSON.stringify( [ says, mid ] ) );
+      await does( () => window.skullApp.review.close() ); await p.waitForTimeout( 800 ); await zoomCalm( p ); const rest = await now();
+      t.ok( ! rest.hidden && ! rest.keeping, 'and what it brought back stays when the review closes', JSON.stringify( rest ) );
+      // an eye shut by hand while the other layers stand faded: that part goes, it does not turn pale
+      await does( ( id ) => { const v = window.skullApp.viewer; v.isolate( id ); v.setRestPale( true ); window.skullApp.pickFromList( 'femur_r' ); }, M ); await zoomCalm( p ); await p.tap( '#btn-hide' ); await p.waitForTimeout( 500 );
+      const gone = await does( () => { const x = window.skullApp.viewer.parts.get( 'femur_r' ); return [ x.hidden, x.mesh.visible, [ ...window.skullApp.viewer.parts.values() ].filter( ( y ) => y.away ).length ]; } );
+      t.ok( gone[ 0 ] && ! gone[ 1 ] && gone[ 2 ] > 10, 'a bone hidden with "Hide" while the other layers stand faded is gone, not pale', JSON.stringify( gone ) );
+      // Reset on the review's first page: the home view, also in the room the closed panel leaves, and no part picked again
+      await does( () => document.querySelector( '#views button.reset' ).click() ); await zoomCalm( p ); const cam = () => does( () => { const v = window.skullApp.viewer; return [ ...v.camera.position.toArray(), ...v.controls.target.toArray() ]; } ), home = await cam();
+      await does( () => { window.skullApp.pickFromList( 'femur_r' ); window.skullApp.viewer.view( 'back', 0 ); } ); await zoomCalm( p ); await p.tap( '#btn-review' ); await p.waitForTimeout( 1200 ); await does( () => { window.skullApp.review.tappedPart = 'tibia_r'; document.querySelector( '#views button.reset' ).click(); } ); await zoomCalm( p );
+      await does( () => window.skullApp.review.close() ); await p.waitForTimeout( 800 ); await zoomCalm( p ); const then = await cam(), at = await now();
+      t.ok( ! at.selected && then.every( ( x, i ) => Math.abs( x - home[ i ] ) < 0.02 ), 'Reset beside the review\'s first page: all as at the opening once it closes', JSON.stringify( [ at.selected, home, then ] ) );
+      // the region of the only part taken out in the picker
+      const { ctx, page: r } = await t.open( '?section=mix-lower_limb-upper_limb--bone' ); await L.dismissHints( r ); await zoomCalm( r );
+      await r.evaluate( () => { window.skullApp.pickFromList( 'femur_r' ); } ); await zoomCalm( r ); await r.tap( '#btn-isolate' ); await zoomCalm( r );
+      const one = await now( r ); await L.pickRegions( r, [ 'lower_limb' ] );
+      await r.waitForFunction( () => window.skullApp?.section?.id && ! window.skullApp.section.id.includes( 'lower_limb' ) && window.skullApp.viewer?.parts?.size > 0, null, { timeout: 90000 } ); await r.waitForTimeout( 3000 ); await zoomCalm( r );
+      const left = await now( r ); t.ok( one.drawn === 1 && left.drawn > 10 && ! left.hidden && ! left.keeping, 'the region of the only part taken out: the other one stands there, not an empty stage', JSON.stringify( [ one, left ] ) );
+      await t.shot( 'onlythis-region-out', r ); await ctx.close();
+    },
+  },
+  {
     // (person, 2026-12-28: "The landmark lines should disappear when far away or zoomed out")
     id: 'farlines', title: 'The lines on the model go when it is far away and come back close by', orientations: [ 'portrait' ],
     async run( t ) {
@@ -5241,6 +5450,15 @@ export const CHECKS = [
         await stand( WHOLE + 700 ); const edges = await differs( 'borders' );
         await stand( 0 ); const none = await differs( 'borders' );
         t.ok( edges.n > 60 && ! none.n, part + ': the borders of its coloured landmarks are there close by (' + edges.n + ' dots) and gone zoomed out', JSON.stringify( { edges, none } ) );
+        // a figure for a page of the notes is no view from far off: it has them however small it is; a picture of the view as it stands has what the view has
+        const figure = ( size ) => does( async ( size ) => {
+          const { takeStill } = await import( './js/still.js' ), app = window.skullApp, m = app.landmarks.regions.material, own = m.uniforms.uNearer;
+          const take = () => takeStill( app, size, ( c ) => { const x = document.createElement( 'canvas' ).getContext( '2d', { willReadFrequently: true } ); x.canvas.width = c.width; x.canvas.height = c.height; x.drawImage( c, 0, 0 ); return x.getImageData( 0, 0, c.width, c.height ).data; }, null );
+          const a = take(); m.uniforms.uNearer = { value: 1e-6 }; const b = take(); m.uniforms.uNearer = own;
+          let n = 0; for ( let i = 0; i < a.length; i += 4 ) if ( Math.abs( a[ i ] - b[ i ] ) + Math.abs( a[ i + 1 ] - b[ i + 1 ] ) + Math.abs( a[ i + 2 ] - b[ i + 2 ] ) > 24 ) n ++;
+          return { n, after: own.value };
+        }, size ), fig = await figure( { w: 500, h: 500 } ), seen = await figure( null );
+        t.ok( fig.n > 20 && ! seen.n && fig.after === 1 && seen.after === 1, part + ': a figure for the notes keeps its lines (' + fig.n + ' dots), a picture of the view as it stands has none', JSON.stringify( { fig, seen } ) );
         const names = await does( () => document.querySelectorAll( '#landmark-labels > *' ).length ); t.ok( names > 0, part + ': the names stay in both', String( names ) );
         const area = await does( () => { const l = window.skullApp.landmarks, id = l.regions.overlay.shown[ 0 ].id; l.select( id, { source: 'tree' } ); return id; } ); await zoomCalm( p ); await stand( 0 );
         const kept = await does( () => { const r = window.skullApp.landmarks.regions; return { sel: r.material.uniforms.uSel.value, shown: !! r.overlay }; } );
@@ -5832,6 +6050,56 @@ export const CHECKS = [
         await ctx.close();
       };
       for ( let i = 0; i < VIEWS.length; i += 2 ) await Promise.all( VIEWS.slice( i, i + 2 ).map( one ) );
+    },
+  },
+  {
+    // (2026-12-28, found by a hand that does anything at any moment) A page of notes takes the model's canvas its size. A finger
+    // that still turned the model then moved the camera endlessly far: the model was gone, also after the page was closed, until the
+    // app was loaded again, and the app went on drawing nothing. Two fingers on one spot did the same to a pinch.
+    id: 'stillheld', title: 'A finger still on the model as a note page opens: the model is there afterwards', orientations: [ 'portrait' ],
+    async run( t ) {
+      const { page: p } = await t.open( '?section=skull&level=low' );
+      await L.dismissHints( p );
+      await p.evaluate( () => { const a = window.skullApp; a.pickFromList( [ ...a.viewer.parts.keys() ][ 0 ] ); } );
+      await p.waitForTimeout( 1200 ); await L.openCardTab( p, 'notes' ); await L.atRest( p );
+      const look = () => p.evaluate( () => { const v = window.skullApp.viewer, e = v.camera.position, a = v.controls.target; return { eye: e.toArray(), whole: [ ...e.toArray(), ...a.toArray(), ...v.camera.quaternion.toArray() ].every( Number.isFinite ), away: e.distanceTo( a ), high: v.canvas.clientHeight }; } );
+      const spot = await p.evaluate( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), i = v.insets; return { x: r.left + ( i.left + v.width - i.right ) / 2, y: r.top + ( i.top + v.height - i.bottom ) / 2 }; } );
+      const touch = await L.finger( p ), at = ( ...l ) => l.map( ( [ x, y ], i ) => ( { x: spot.x + x, y: spot.y + y, id: i + 1, radiusX: 6, radiusY: 6, force: 1 } ) );
+      const before = await look();
+      await touch( 'touchStart', at( [ 0, 0 ] ) );
+      for ( let i = 1; i <= 6; i ++ ) { await touch( 'touchMove', at( [ 9 * i, 0 ] ) ); await p.waitForTimeout( 20 ); }
+      const turned = await look();
+      // (the other hand's tap on "a new page" and on its kind; the finger stays where it is and goes on)
+      await p.evaluate( () => document.querySelector( '#note-page-add' ).click() ); await p.waitForTimeout( 400 );
+      await p.evaluate( () => document.querySelector( '.note-bg-row' ).click() );
+      await p.waitForFunction( () => ! window.skullApp.viewer.canvas.clientHeight, null, { timeout: 15000 } ).catch( () => {} );
+      const covered = await look();
+      for ( let i = 1; i <= 6; i ++ ) { await touch( 'touchMove', at( [ 54 + 9 * i, 5 * i ] ) ); await p.waitForTimeout( 20 ); }
+      await touch( 'touchEnd', [] ); await p.waitForTimeout( 300 );
+      const moved = await look();
+      t.ok( before.whole && turned.eye[ 0 ] !== before.eye[ 0 ] && covered.high === 0, 'a finger turns the model, and a note page opens over it while the finger is still down', JSON.stringify( [ before, turned, covered ] ) );
+      t.ok( moved.whole && Math.abs( moved.away / before.away - 1 ) < 0.01, 'what the finger does over the open page leaves the camera whole', JSON.stringify( moved ) );
+      await p.evaluate( async () => ( await import( './js/note_page.js' ) ).openPage()?.close() );
+      await p.waitForFunction( () => window.skullApp.viewer.canvas.clientHeight > 0, null, { timeout: 15000 } ).catch( () => {} );
+      await L.atRest( p );
+      const seen = () => p.evaluate( async () => {
+        const v = window.skullApp.viewer; v.renderNow();
+        const im = new Image(); im.src = v.canvas.toDataURL(); await im.decode();
+        const c = document.createElement( 'canvas' ); c.width = 200; c.height = 260; const x = c.getContext( '2d' ); x.drawImage( im, 0, 0, 200, 260 );
+        const d = x.getImageData( 0, 0, 200, 260 ).data; let n = 0; for ( let i = 3; i < d.length; i += 4 ) if ( d[ i ] > 200 ) n ++; return n;
+      } );
+      const there = await look(), dots = await seen();
+      t.ok( there.whole && dots > 1000, 'the page closed: the model is there', JSON.stringify( [ there, dots ] ) );
+      // two fingers that end on one spot, and part again
+      await touch( 'touchStart', at( [ - 60, 0 ], [ 60, 0 ] ) );
+      for ( const d of [ 40, 20, 0, 0, 20, 40, 60 ] ) { await touch( 'touchMove', at( [ - d, 0 ], [ d, 0 ] ) ); await p.waitForTimeout( 25 ); }
+      await touch( 'touchEnd', [] ); await p.waitForTimeout( 300 ); await L.atRest( p );
+      const pinched = await look();
+      t.ok( pinched.whole, 'two fingers that meet on one spot: the camera is whole', JSON.stringify( pinched ) );
+      const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2000 );
+      const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
+      t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 2 s)' );
+      await t.shot( 'still-held', p );
     },
   },
   {

@@ -12,7 +12,7 @@ import { fold } from './tree.js';
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { notice, leave } from './ui.js';
 import { shared } from './cel-material.js';
-import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
+import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer, showAlone, noPale } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book, forgetLeaf } from './notes_book.js';
 import { contentPartId, latinOf, nowId } from './content.js';
@@ -953,16 +953,15 @@ function planFigures( app, part, sheet, index = 0 ) {
 // the part alone, drawn from a figure's camera; everything is put back after
 function withFigure( app, partId, fig, fn ) {
   freeViewer( app ); // the corner model gives the 3D view back first
-  const v = app.viewer, cam = v.camera;
+  const v = app.viewer, cam = v.camera, pale = noPale( v );
   const was = { p: cam.position.clone(), q: cam.quaternion.clone(), up: cam.up.clone(), fov: cam.fov, near: cam.near, far: cam.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, vis: [] };
   try {
     for ( const [ id, p ] of v.parts ) {
       if ( ! p.mesh ) continue;
       was.vis.push( [ p, p.mesh.visible, p.hullMesh ? p.hullMesh.visible : null ] );
-      // the others hidden; the part's own selection outline off (the ink outline draws its edge)
-      if ( id !== partId ) p.mesh.visible = false;
-      if ( p.hullMesh && ( id !== partId || ! v.outlines ) ) p.hullMesh.visible = false;
     }
+    // the others hidden; the part's own selection outline off (the ink outline draws its edge)
+    showAlone( v, new Set( [ partId ] ) );
     // the selected part's blue outline and x-ray overlay: not in a figure
     for ( const m of v.marks ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
     v._viewName = null; v.ghostOn = false; shared.uIso.value = 1;
@@ -976,6 +975,7 @@ function withFigure( app, partId, fig, fn ) {
     cam.position.copy( was.p ); cam.quaternion.copy( was.q ); cam.up.copy( was.up );
     cam.fov = was.fov; cam.near = was.near; cam.far = was.far;
     cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
+    pale();
     v.requestRender();
   }
 }
@@ -5575,7 +5575,7 @@ export function viewPicture( app, size = null ) {
   let u0 = Infinity, v0 = Infinity, u1 = - Infinity, v1 = - Infinity;
   for ( const P of ( v.parts ? v.parts.values() : [] ) ) {
     const mesh = P && P.mesh;
-    if ( ! mesh || P.hidden || ! mesh.visible ) continue;
+    if ( ! mesh || ! mesh.visible ) continue; // (the pale ones round "Only this" are on screen too)
     let o = mesh, shown = true;
     while ( o ) { if ( o.visible === false ) { shown = false; break; } o = o.parent; }
     if ( ! shown ) continue;
@@ -5613,7 +5613,7 @@ export function viewPicture( app, size = null ) {
       out = canvasJpeg( c );
       return 'data:image/jpeg;base64,';
     } finally { c.width = 1; c.height = 1; }
-  }, crop );
+  }, crop, true );
   if ( out ) { out.crop = crop ? crop.crop : [ 0, 0, 1, 1 ]; out.from = { w, h }; }
   return out;
 }
