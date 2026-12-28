@@ -43,10 +43,7 @@ const point = ( M, a ) => r5( vec( a ).applyMatrix4( M ) );
 const way = ( M, a ) => r5( vec( a ).transformDirection( M ) );
 const shift = ( w ) => new THREE.Matrix4().makeTranslation( HAND[ 0 ] * w, HAND[ 1 ] * w, HAND[ 2 ] * w );
 const HOME = new THREE.Matrix4(), WHOLE = shift( 1 ), MIRROR = new THREE.Matrix4().makeScale( - 1, 1, 1 );
-// the arm that is drawn can be the left one (the "Faint side" switch): the right one mirrored. All this is worked out
-// on the right arm (x below 0)
 const sided = ( M, left ) => ( left ? MIRROR.clone().multiply( M ).multiply( MIRROR ) : M );
-const onRight = ( a ) => vec( [ - Math.abs( a[ 0 ] ), a[ 1 ], a[ 2 ] ] );
 // how high a spot of the forearm or the hand lies: up along the radius, from the middle of the capitate as it stood
 // (elsewhere in the body, where nothing else is as far out: Infinity); from TOP on nothing moved
 const UP = new THREE.Vector3( 0.1463, 0.9658, - 0.214 ), MIDDLE = new THREE.Vector3( - 0.26529, 0.84323, 0.01847 );
@@ -94,11 +91,11 @@ const WRIST = { whole: moveOf, spot: moveAt, back: cameBy, anew: soft, tries: ()
 const NEAR_LINE = 0.005;
 function laid( rows, more ) {
   const tables = new Map( Object.entries( rows ).map( ( [ id, lines ] ) => [ id, lines.map( ( l ) => l.map( ( r ) => [ 0, 3 ].map( ( k ) => new THREE.Vector3( r[ k ], r[ k + 1 ], r[ k + 2 ] ).multiplyScalar( 1e-4 ) ) ) ) ] ) );
-  const right = ( id ) => id.replace( /_l$/, '_r' ), anew = new Set( [ ...tables.keys(), ...more ] ), q = new THREE.Vector3(), gone = new THREE.Vector3();
+  const anew = new Set( [ ...tables.keys(), ...more ] ), q = new THREE.Vector3(), gone = new THREE.Vector3();
   // (after: p is a spot as it was after the step)
   const at = ( id, p, after ) => {
     let least = NEAR_LINE;
-    for ( const line of tables.get( right( id ) ) || [] ) for ( let i = 1; i < line.length; i ++ ) {
+    for ( const line of tables.get( id ) || [] ) for ( let i = 1; i < line.length; i ++ ) {
       const [ a, u ] = line[ i - 1 ], [ b, w ] = line[ i ], from = after ? a.clone().add( u ) : a, along = ( after ? b.clone().add( w ) : b.clone() ).sub( from );
       const t = THREE.MathUtils.clamp( q.subVectors( p, from ).dot( along ) / ( along.lengthSq() || 1 ), 0, 1 ), d = q.addScaledVector( along, - t ).length();
       if ( d < least ) { least = d; gone.lerpVectors( u, w, t ); }
@@ -106,8 +103,8 @@ function laid( rows, more ) {
     return least < NEAR_LINE ? new THREE.Matrix4().makeTranslation( gone ) : HOME;
   };
   return {
-    spot: ( id, p ) => at( id, p, false ), back: ( id, p ) => at( id, p, true ), anew: ( id ) => anew.has( right( id ) ),
-    tries: ( id ) => ( tables.get( right( id ) ) || [] ).flat().map( ( [ , u ] ) => new THREE.Matrix4().makeTranslation( u ) ),
+    spot: ( id, p ) => at( id, p, false ), back: ( id, p ) => at( id, p, true ), anew: ( id ) => anew.has( id ),
+    tries: ( id ) => ( tables.get( id ) || [] ).flat().map( ( [ , u ] ) => new THREE.Matrix4().makeTranslation( u ) ),
   };
 }
 
@@ -118,7 +115,7 @@ const ARM_ANEW = [];
 // </step 2>
 const ARM = laid( ARM_LAID, ARM_ANEW );
 
-// The steps. Each says of a part (id, right side) and a spot p of it as it was before:
+// The steps. Each says of a part (id: a right one or one of the middle) and a spot p of it as it was before:
 //   spot( id, p, app )   how it went (Matrix4; HOME: not at all); back( id, p, app ): the same for a spot after the step
 //   whole( id, app )     how the part went as a whole, or null: it did not, or it bent. (Left out: no part did)
 //   anew( id )           it was drawn anew: a spot of it goes on to the nearest place of the part as it is now
@@ -129,34 +126,42 @@ export const PLACES = STEPS.length;
 
 const since = ( x ) => x.places || 0, after = ( step ) => STEPS.slice( step );
 export const isOld = ( x ) => !! x && since( x ) < PLACES;
-// how a part went as a whole after this step, or null: it stands where it stood
-function wentWhole( id, step, app ) {
+// The steps answer for the right side (x below 0). A left part of its own (…_l, in the head) is the mirror of the right
+// one. And the arm or leg that is drawn can be the left one (the "Faint side" switch), which is the right one mirrored:
+// a place that was stored then lies on the other side of its part (mirrored), and own is where the part itself has it
+const left = ( id ) => id.endsWith( '_l' ), right = ( id ) => ( left( id ) ? id.slice( 0, - 1 ) + 'r' : id );
+const mirrored = ( a, id ) => a[ 0 ] > 0.02 && id.endsWith( '_r' );
+const own = ( a, id ) => vec( mirrored( a, id ) ? [ - a[ 0 ], a[ 1 ], a[ 2 ] ] : a );
+// how a part went as a whole after this step, or null: it stands where it stood. several: a picture of several parts
+function wentWhole( id, step, app, several = false ) {
   let M = null;
   for ( const s of after( step ) ) {
-    const m = s.whole?.( id, app );
+    let m = s.whole?.( right( id ), app );
+    if ( m && several ) m = s.view || m;
     if ( m ) M = M ? m.clone().multiply( M ) : m;
   }
-  return M;
+  return M && sided( M, left( id ) );
 }
 // how a spot of a part went after this step (p: where it was); back: p is where it is now
 function went( id, p, step, app, back = false ) {
   const q = p.clone(), list = back ? after( step ).reverse() : after( step );
   let M = HOME;
+  if ( left( id ) ) q.applyMatrix4( MIRROR );
   for ( const s of list ) {
-    const m = back ? s.back( id, q, app ) : s.spot( id, q, app );
+    const m = back ? s.back( right( id ), q, app ) : s.spot( right( id ), q, app );
     if ( m === HOME ) continue;
     q.applyMatrix4( back ? m.clone().invert() : m );
     M = M === HOME ? m : back ? M.clone().multiply( m ) : m.clone().multiply( M );
   }
-  return M;
+  return M === HOME ? M : sided( M, left( id ) );
 }
-// of the parts a spot can lie on (a group's picture shows several) the one whose surface it is on. The spot is as it
-// was after this step
+// of the parts a stored spot can lie on (a group's picture shows several) the one whose surface it is on. The spot is
+// as it was after this step
 const near = new THREE.Vector3();
-function partAt( spot, ids, app, step ) {
+function partAt( at, ids, app, step ) {
   let best = ids[ 0 ], least = Infinity;
   if ( ids.length > 1 ) for ( const id of ids ) {
-    const g = app.viewer.parts.get( id )?.mesh?.geometry, p = spot.clone(), box = STOOD[ id ];
+    const g = app.viewer.parts.get( id )?.mesh?.geometry, p = own( at.p, id ), box = STOOD[ id ];
     let d = Infinity;
     if ( g ) {
       p.applyMatrix4( went( id, p, step, app ) );
@@ -171,23 +176,23 @@ function partAt( spot, ids, app, step ) {
 // the nearest place of it
 const known = new WeakMap();   // (asked for again at every frame of a picture being turned)
 export function spotNow( at, ids, app ) {
-  if ( ! isOld( at ) ) return at;
+  if ( ! isOld( at ) || ! ids[ 0 ] ) return at;
   if ( known.has( at ) ) return known.get( at );
-  const step = since( at ), p = onRight( at.p ), id = partAt( p, ids, app, step ), anew = at.on !== false && after( step ).some( ( s ) => s.anew( id ) );
+  const step = since( at ), id = partAt( at, ids, app, step ), p = own( at.p, id ), anew = at.on !== false && after( step ).some( ( s ) => s.anew( right( id ) ) );
   const tree = anew && app.viewer.parts.get( id )?.mesh?.geometry.boundsTree;
   let M = went( id, p, step, app );
   const on = tree && tree.closestPointToPoint( p.applyMatrix4( M ) );
   if ( on && on.distance > 0.0005 && on.distance < 0.015 ) M = M.clone().premultiply( new THREE.Matrix4().makeTranslation( on.point.sub( p ) ) );
-  const by = sided( M, at.p[ 0 ] > 0 ), now = M === HOME ? at : { ...at, p: point( by, at.p ), n: way( by, at.n ), places: PLACES };
+  const by = sided( M, mirrored( at.p, id ) ), now = M === HOME ? at : { ...at, p: point( by, at.p ), n: way( by, at.n ), places: PLACES };
   if ( tree || ! anew && app.viewer.parts.has( id ) ) known.set( at, now );   // (else the part is still being loaded)
   return now;
 }
 // a stored spot where an older picture shows it (meta: what is stored with the picture)
 export function spotThen( at, meta, ids, app ) {
-  if ( since( at ) === since( meta ) ) return at;
-  const a = spotNow( at, ids, app ), p = onRight( a.p ), M = went( partAt( p, ids, app, PLACES ), p, since( meta ), app, true );
+  if ( since( at ) === since( meta ) || ! ids[ 0 ] ) return at;
+  const a = spotNow( at, ids, app ), id = partAt( a, ids, app, PLACES ), M = went( id, own( a.p, id ), since( meta ), app, true );
   if ( M === HOME ) return a;
-  const by = sided( M.clone().invert(), a.p[ 0 ] > 0 );
+  const by = sided( M.clone().invert(), mirrored( a.p, id ) );
   return { ...a, p: point( by, a.p ), n: way( by, a.n ), places: since( meta ) };
 }
 // a stored view from where it sees the same of its part now: one bone alone exactly as before, several parts or a
@@ -196,28 +201,25 @@ export function viewNow( view, app ) {
   if ( ! isOld( view ) ) return view;
   const page = Array.isArray( view.cam ), alone = ! page && view.kind === 'part';
   const ids = ( view.soloParts || [ alone ? view.part : view.selected || view.part ] ).filter( Boolean );
-  let M = null;
-  for ( const s of ids.length ? after( since( view ) ) : [] ) {
-    let m = s.whole?.( ids[ 0 ], app );
-    if ( m && ! ( alone && ids.length === 1 ) ) m = s.view || m;
-    if ( m ) M = M ? m.clone().multiply( M ) : m;
-  }
+  const M = ids.length ? wentWhole( ids[ 0 ], since( view ), app, ! alone || ids.length > 1 ) : null;
   if ( ! M ) return { ...view, places: PLACES };
-  const by = sided( M, ( page ? view.target : view.cam.t )[ 0 ] > 0 );
+  const by = sided( M, mirrored( page ? view.target : view.cam.t, ids[ 0 ] ) );
   if ( page ) return { ...view, cam: point( by, view.cam ), target: point( by, view.target ), places: PLACES };
   return { ...view, cam: { ...view.cam, p: point( by, view.cam.p ), t: point( by, view.cam.t ), up: way( by, view.cam.up ) }, places: PLACES };
 }
 // what a ray through an older picture (meta: what is stored with it) met on this part. cast( M ): the hit on the part with
 // the ray moved by M
 export function castThen( id, meta, app, cast ) {
-  const left = app.viewer.studySide === 'left', step = since( meta );
-  if ( ! soft( id ) ) return cast( sided( wentWhole( id, step, app ) || HOME, left ) );
+  const step = since( meta ), flip = app.viewer.parts.get( id ).mesh.matrixWorld.determinant() < 0;   // (drawn mirrored)
+  if ( ! soft( id ) ) return cast( sided( wentWhole( id, step, app ) || HOME, flip ) );
   let tries = [ HOME ];
-  for ( const s of after( step ) ) tries = [ HOME, ...( s.tries?.( id ) || [] ) ].flatMap( ( m ) => tries.map( ( M ) => ( m === HOME ? M : m.clone().multiply( M ) ) ) );
-  for ( let M of tries ) for ( let i = 0; i < 6; i ++ ) {
-    const hit = cast( sided( M, left ) );
+  for ( const s of after( step ) ) tries = [ HOME, ...( s.tries?.( right( id ) ) || [] ) ].flatMap( ( m ) => tries.map( ( M ) => ( m === HOME ? M : m.clone().multiply( M ) ) ) );
+  for ( let M of tries.map( ( m ) => sided( m, left( id ) ) ) ) for ( let i = 0; i < 6; i ++ ) {
+    const hit = cast( sided( M, flip ) );
     if ( ! hit ) break;
-    const to = went( id, onRight( hit.point.toArray() ).applyMatrix4( M.clone().invert() ), step, app );
+    const at = hit.point.clone();
+    if ( flip ) at.x *= - 1;
+    const to = went( id, at.applyMatrix4( M.clone().invert() ), step, app );
     if ( near.setFromMatrixPosition( to ).distanceTo( new THREE.Vector3().setFromMatrixPosition( M ) ) < 0.0001 ) return hit;
     M = to;
   }
