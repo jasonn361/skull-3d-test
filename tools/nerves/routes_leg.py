@@ -16,9 +16,12 @@ ROUTES = {
     # thắt lưng lớn" (Y Hà Nội)
     # T12's branch comes down to L1 in front of the first transverse process; the nerve leaves psoas at its lateral border and
     # runs "trước cơ vuông thắt lưng, sau đó xuyên qua cơ ngang bụng rồi đi giữa cơ này và cơ chéo bụng trong"
+    # (from the front of quadratus lumborum it leaves the belly between that muscle and the free edge of the diaphragm over it, under
+    # the subcostal nerve, and then goes through transversus abdominis)
     'Iliohypogastric nerve.r#0': {'way': [
         'start', (-.0140, 1.1320, -.0380), (-.0230, 1.1230, -.0320), (-.0290, 1.1130, -.0295), (-.0325, 1.1030, -.0295), (-.0375, 1.0990, -.0300),
-        (-.0460, 1.0945, -.0350), (-.0600, 1.0860, -.0430), (-.0745, 1.0700, -.0425), (-.0795, 1.0550, -.0430)]},
+        (-.0460, 1.0945, -.0350), (-.0570, 1.0875, -.0418), (-.0626, 1.0806, -.0450), (-.0660, 1.0740, -.0467), (-.0702, 1.0680, -.0463),
+        (-.0755, 1.0628, -.0442), (-.0795, 1.0550, -.0430)]},
     'Iliohypogastric nerve.r#1': {'on': {'end': (-.0325, 1.1030, -.0295)}, 'way': ['start', (-.0120, 1.1010, -.0290), (-.0210, 1.1020, -.0285), (-.0325, 1.1030, -.0295), 'end']},
     # just below it; "lúc đầu ở trước cơ vuông thắt lưng và cơ chậu rồi xuyên qua cơ ngang bụng ở gần đầu trước mào chậu. Tiếp đó
     # nó xuyên qua cơ chéo bụng trong ..., rồi đi qua ống bẹn tới lỗ bẹn nông": between internal and external oblique, above the
