@@ -264,6 +264,8 @@ export const RELATION_GROUPS = [ 'attachments', 'joints', 'ligaments', 'muscles'
 // (a place on the body surface, "Sờ trên cơ thể", is listed with the clinical rows: it is applied anatomy)
 const GROUP_OF_LAYER = { bone: 'joints', joint: 'joints', ligament: 'ligaments', muscle: 'muscles', nerve: 'nerves',
   vessel: 'vessels', space: 'spaces', organ: 'spaces', surface: 'clinical', clinical: 'clinical' };
+// the groups whose rows come with a layer of their own; joints, spaces and clinical rows are written with the bones
+const LAYER_OF_GROUP = { ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel' };
 const shownStatus = ( status ) => status === 'cross_checked';
 
 // The group a row stands in on a card: that of the far end's layer; where the card's muscle or ligament is attached
@@ -566,7 +568,18 @@ export class RelationIndex {
     }
     out.delete( 'beneath' ); // (most muscles run beneath no strap: nothing "comes later" there)
     const has = this.counts( id, 'all' );
-    return RELATION_GROUPS.filter( ( group ) => ! out.size || out.has( group ) || has[ group ] );
+    // A heading without rows "comes later" only while the part's region has no such layer yet (coordinator, 2026-12-28):
+    // the talus said that of its nerves with the nerves of the leg in the app, and every bone of its attachments.
+    const live = this.layersAt( id );
+    return RELATION_GROUPS.filter( ( group ) => has[ group ] || ( ( ! out.size || out.has( group ) ) && ( ! live || ( LAYER_OF_GROUP[ group ] && ! live.has( LAYER_OF_GROUP[ group ] ) ) ) ) );
+  }
+  // the layers that the region of a card's part has in the app (a group of parts: those of its first part); null: not known
+  layersAt( id ) {
+    if ( ! this.live ) return null;
+    const own = this.live.get( id ) || this.live.get( this.entities.get( id )?.part );
+    if ( own ) return own;
+    for ( const [ part, layers ] of this.live ) if ( ( this.parents.get( part ) || [] ).includes( id ) ) return layers;
+    return new Set( [ ...this.live.values() ].flatMap( ( layers ) => [ ...layers ] ) ); // (a group of groups, the teeth of a jaw)
   }
 
   // { joints: n, ... } and total, for the current depth
@@ -641,7 +654,8 @@ export function joinPacks( packs ) {
 // to opens with its layer or its region (js/feat_relations.js reach).
 // Brief 64: a region made of other regions has its members' relations together.
 // near: the ids of the packs of the view's regions, every layer of them (js/mix.js membersOf)
-export async function loadRelations( section, { content = null, parts = [], near = [] } = {} ) {
+// layersOf( part id ): the layers that the part's region has in the app (js/mix.js layersOf)
+export async function loadRelations( section, { content = null, parts = [], near = [], layersOf = null } = {} ) {
   const list = await read( section.packsUrl || 'content/packs.json' );
   const own = section.members ? section.members.map( ( member ) => member.id ) : [ section.id ];
   const wanted = ( list?.packs || [] ).filter( ( entry ) => entry.url && ( own.includes( entry.id ) || near.includes( entry.id ) ) );
@@ -671,6 +685,7 @@ export async function loadRelations( section, { content = null, parts = [], near
   for ( const card of loaded.flatMap( ( row ) => row.cards ) ) if ( ! cards.has( card.id ) ) cards.set( card.id, card );
   for ( const fact of loaded.flatMap( ( row ) => row.facts ) ) if ( ! facts.has( fact.id ) ) facts.set( fact.id, fact );
   const index = new RelationIndex( { types, cards, facts, parts, packId: section.id, ...joinPacks( loaded ), tips: [ content?.tips, ...loaded.map( ( row ) => row.tips ) ] } );
+  if ( layersOf ) index.live = new Map( parts.map( ( def ) => [ contentPartId( def.id ), new Set( layersOf( def.id ) ) ] ) );
   index.sources = content?.sources || indexById( sources?.sources );
   index.pack = section.members ? { ...first.pack, id: section.id, section: section.id, label: section.label } : first.pack;
   return index;

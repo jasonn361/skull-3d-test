@@ -10,7 +10,9 @@
 // In the model file: the attribute _FOLLOW_AT (for each point: the station before it on its line, plus how far on to the
 // next) and, in the primitive's extras, `follow` (the bones) and `tube`: { n: stations, lines: how many each line has,
 // x: their places (float32), i and w: their bones and shares as _FOLLOW_I and _FOLLOW_W hold a point's, mean (bytes) },
-// the four as base64.
+// the four as base64, and `afloat` for the stretches that run under the skin on a muscle (js/follow_afloat.js).
+
+import { mirrorAfloat, WIDE } from './follow_afloat.js';
 
 const bytes = ( s ) => { const b = atob( s ), u = new Uint8Array( b.length ); for ( let k = 0; k < b.length; k ++ ) u[ k ] = b.charCodeAt( k ); return u; };
 
@@ -32,14 +34,16 @@ export function takeTube( d, at ) {
   let x, i, w, mean;
   try { x = new Float32Array( bytes( d.x ).buffer ); i = bytes( d.i ); w = new Uint16Array( bytes( d.w ).buffer ); mean = bytes( d.mean ); } catch ( e ) { return null; }
   if ( x.length !== d.n * 3 || i.length !== d.n * 4 || w.length !== d.n * 2 || mean.length !== d.n || d.lines.reduce( ( a, c ) => a + c, 0 ) !== d.n ) return null;
-  const t = lay( { n: d.n, lines: Uint32Array.from( d.lines ), x, i, w, mean, at } );
+  let afloat = null;
+  try { if ( d.afloat ) { afloat = { ...d.afloat, at: bytes( d.afloat.at ) }; if ( ! Array.isArray( afloat.on ) || ! Array.isArray( afloat.ties ) || afloat.at.length !== d.n * WIDE ) afloat = null; } } catch ( e ) { afloat = null; }
+  const t = lay( { n: d.n, lines: Uint32Array.from( d.lines ), x, i, w, mean, at, afloat } );
   // (every point stands between a station and the next one of the same line)
   for ( let k = 0; k < at.length; k ++ ) { const s = Math.floor( at[ k ] ); if ( ! ( s >= 0 && s < d.n && t.next[ s ] === s + 1 ) ) return null; }
   return t;
 }
 
 // the same for the mirror image of a part
-export const mirrorTube = ( t ) => { const x = t.x.slice(); for ( let k = 0; k < x.length; k += 3 ) x[ k ] = - x[ k ]; return lay( { ...t, x } ); };
+export const mirrorTube = ( t, twin ) => { const x = t.x.slice(); for ( let k = 0; k < x.length; k += 3 ) x[ k ] = - x[ k ]; return lay( { ...t, x, afloat: t.afloat && mirrorAfloat( t.afloat, twin ) } ); };
 
 const near = new WeakMap();
 
@@ -47,7 +51,7 @@ const near = new WeakMap();
 // quaternion into q from o on (js/follow_shares.js).
 export class Hose {
   constructor( f, turns, dual ) {
-    const t = this.t = f.tube, n = t.n, { x, i: I, w: W, mean, prev, next, tan } = t;
+    const t = this.t = f.tube, n = t.n, { x, i: I, w: W, mean } = t;
     const q = new Float64Array( turns.length * 8 ), m = turns.map( ( M ) => ( M ? M.elements : null ) );
     turns.forEach( ( M, k ) => dual( M, q, k * 8 ) );
     const pos = this.pos = new Float64Array( n * 3 ), fr = this.fr = new Float64Array( n * 4 );
@@ -80,8 +84,14 @@ export class Hose {
       pos[ s * 3 ] = X; pos[ s * 3 + 1 ] = Y; pos[ s * 3 + 2 ] = Z;
       fr[ s * 4 ] = w; fr[ s * 4 + 1 ] = qx; fr[ s * 4 + 2 ] = qy; fr[ s * 4 + 3 ] = qz;
     }
-    // each ring set square on the moved line: after its station's turn, the least turn that takes the line's direction
-    // as that turn left it to the direction the line now has there
+  }
+
+  // (its stations may be moved once more until the first point is asked for: js/follow_afloat.js)
+  // each ring set square on the moved line: after its station's turn, the least turn that takes the line's direction
+  // as that turn left it to the direction the line now has there
+  _square() {
+    this.square = true;
+    const { t: { n, prev, next, tan }, pos, fr } = this;
     for ( let s = 0; s < n; s ++ ) {
       const a = prev[ s ] * 3, b = next[ s ] * 3;
       let tx = pos[ b ] - pos[ a ], ty = pos[ b + 1 ] - pos[ a + 1 ], tz = pos[ b + 2 ] - pos[ a + 2 ];
@@ -104,6 +114,7 @@ export class Hose {
 
   // the resting points src (and normals) moved into dst from `to` on; at: the mesh point whose place each of them takes (none: its own)
   move( src, srcN, dst, dstN, at = null, to = 0 ) {
+    if ( ! this.square ) this._square();
     const { x, at: place } = this.t, { pos, fr } = this, n = src.length / 3;
     for ( let k = 0, o = 0; k < n; k ++, o += 3 ) {
       const p = place[ at ? at[ k ] : k ], s = Math.floor( p ), u = p - s, S = s * 3, F = s * 4;

@@ -40,7 +40,7 @@ SETS = {
         'apart': [(r'vein\.great_saphenous_r', r'muscle\.cremaster_r')],
     },
     'upper_limb': {
-        'layers': [('upper_limb_nerves', 'nerves')],
+        'layers': [('upper_limb_vessels', 'vessels'), ('upper_limb_nerves', 'nerves')],
         'view': 'mix-vertebral_column-thorax-upper_limb--bone-muscle',
         'bones': ['upper_limb', 'vertebral_column', 'thorax'],
         'plays': ['upper_limb_muscles', 'back_muscles', 'thorax_muscles'],
@@ -136,6 +136,15 @@ def parts_of(path, normals=False):
             d['tube'] = {**tube_as_read(ex['tube']), 'bones': ex['follow'], 'past': ex.get('past', []), 'at': accessor(j, binc, at[FOLLOW_AT])}
         out[pid] = d
     return out
+
+
+def note_sizes(folder):
+    """The model files' sizes into the layer's manifest, where the app's device test and its loading times take them from."""
+    path = os.path.join(ROOT, 'models', folder, 'manifest.json')
+    text = open(path, encoding='utf-8').read()
+    for level in json.loads(text)['levels'].values():
+        text = text.replace(f'"bytes": {level["bytes"]},', f'"bytes": {os.path.getsize(os.path.join(ROOT, level["file"]))},', 1)
+    open(path, 'w', encoding='utf-8').write(text)
 
 
 def write_follow(path, tubes):

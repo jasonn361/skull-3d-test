@@ -10,6 +10,13 @@
    "tma-ribs",
    "kh-sternocostal-joints"
   ],
+  "lig.intra_articular_sternocostal": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs",
+   "kh-sternocostal-joints"
+  ],
   "lig.sternal_membrane": [
    "tma-thoracic-spine",
    "kh-costovertebral-joints",

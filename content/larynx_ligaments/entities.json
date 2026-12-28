@@ -1,7 +1,7 @@
 {
  "version": 1,
  "pack": "larynx_ligaments",
- "about": "Ligaments vertebral_column does not name (tools/ligaments/build_region.py).",
+ "about": "Ligaments larynx_cartilages does not name (tools/ligaments/build_region.py).",
  "entities": [
   {
    "id": "lig.cricothyroid_capsule",
@@ -14,6 +14,15 @@
    "vi_sources": [
     "vn-ykhoa-thanh-quan"
    ]
+  },
+  {
+   "id": "lig.ceratocricoid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sừng nhẫn",
+    "en": "ceratocricoid ligament"
+   },
+   "vi_status": "draft"
   },
   {
    "id": "lig.cricoarytenoid_capsule",

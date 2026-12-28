@@ -265,7 +265,7 @@ class Rectus:
     SLIPS = ((80.4, 1233), (79.8, 1239), (77.6, 1243.8), (73, 1247), (66, 1248.6), (60, 1250), (55, 1252), (51, 1253.2), (48, 1251.6), (46.3, 1247), (45.4, 1240), (44.7, 1231), (43.8, 1225.6), (41.5, 1222.6),
              (39.2, 1225.4), (37.4, 1230.6), (35.5, 1235), (31.5, 1238.8), (27.5, 1241.8), (24.5, 1242.6), (22, 1240.6), (20.4, 1236.4), (19.2, 1232.3), (17.9, 1230.8), (16.2, 1232.4), (13.6, 1234.2), (10.9, 1234.2), (8.9, 1232.3))
     APART = {'full': 3.4, 'medium': 7.0, 'low': 13.0}                            # mm between two points of a face
-    ROWS = {'full': (0.35, 1.2, 3.0), 'medium': (0.8, 3.0), 'low': (2.0,)}       # mm from the rim
+    ROWS = {'full': (0.35, 1.2, 3.0), 'medium': (0.8, 3.0, 6.0), 'low': (2.0,)}  # mm from the rim (medium: with two rows the shading beside the midline had a row of dents)
     MISS = {'full': 0.04, 'medium': 0.12, 'low': 0.4}                            # mm that the rim may leave its curve between two points
 
     def __init__(self, B, W):

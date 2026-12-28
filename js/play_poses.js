@@ -137,31 +137,41 @@ export class PlayPoses {
   // The pose at a place, a little at a time. part( id, g, s, P, N, M ): a part that something may bend, and where its points are (P none:
   // nothing bends it here; M: it turns whole besides); whole( id, M ): one that only turns. The plan it is made from comes back
   * _pose( place, partIs, wholeIs ) {
-    const m = this.m, v = m.v, at = new Map();   // (at: where the points are in this pose, of the parts done so far; a strap is kept clear of the muscles under it)
+    const m = this.m, at = new Map();   // (at: where the points are in this pose, of the parts done so far; a strap is kept clear of the muscles under it)
     const plan = yield* this._steps( m.plan, m._planned( place.t ), place, at );
     this._with( m.plan, () => m._readyFor( plan ), place, at );
     yield;
-    for ( const [ id, e ] of plan ) {
-      const part = v.parts.get( id );
-      if ( ! part?.mesh ) continue;
-      if ( ! m._bends( e ) ) { if ( e.M ) wholeIs( id, e.M ); continue; }
-      const g = part.mesh.geometry, s = m._rest( id, g ), n = s.pos.length / 3;
-      const some = new Some();
-      for ( let known = false; ! known; ) { known = this._with( plan, () => m._goBy( part, e, g, s, some.begin() ), place, at ); some.end(); if ( ! known ) yield; }
-      yield* this._steps( plan, m._ahead( part, e ), place, at );
-      const P = new Float32Array( n * 3 ), N = s.nrm && new Float32Array( n * 3 ), once = !! e.own || !! e.drape || m._follows( e );
-      let bends = true;
-      for ( let i = 0; bends && i < n; ) {
-        const to = Math.min( n, i + some.begin() );
-        bends = this._with( plan, () => m._bent( id, part, e, g, s, P, N, i, to ), place, at );
-        i = to; some.end();
-        yield;
-        if ( once ) break;   // (these are done in one go)
-      }
-      if ( bends ) at.set( id, P );
-      partIs( id, g, s, bends ? P : null, bends ? N : null, e.M );
+    // (the veins and nerves that run under the skin come after the muscles, on which they stay)
+    const late = m._afloat( plan );
+    for ( const [ id, e ] of plan ) if ( ! late.has( id ) ) yield* this._part( id, e, plan, place, at, partIs, wholeIs );
+    if ( late.size ) {
+      // (a muscle as this pose has it, one of the movement that stands as at rest here too: js/muscle_motion.js _shapeNow)
+      const shape = ( id ) => { const e = plan.get( id ), g = e && ! e.M && m.v.parts.get( id )?.mesh?.geometry, s = g && m._rest( id, g ); return s?.nrm ? { g, rest: s.pos, pos: at.get( id ) || s.pos } : null; };
+      yield* m._onTop( plan, late, shape );
     }
+    for ( const id of late.keys() ) yield* this._part( id, plan.get( id ), plan, place, at, partIs, wholeIs );
     return plan;
+  }
+
+  // one part of it
+  * _part( id, e, plan, place, at, partIs, wholeIs ) {
+    const m = this.m, part = m.v.parts.get( id );
+    if ( ! part?.mesh ) return;
+    if ( ! m._bends( e ) ) { if ( e.M ) wholeIs( id, e.M ); return; }
+    const g = part.mesh.geometry, s = m._rest( id, g ), n = s.pos.length / 3, some = new Some();
+    for ( let known = false; ! known; ) { known = this._with( plan, () => m._goBy( part, e, g, s, some.begin() ), place, at ); some.end(); if ( ! known ) yield; }
+    yield* this._steps( plan, m._ahead( part, e ), place, at );
+    const P = new Float32Array( n * 3 ), N = s.nrm && new Float32Array( n * 3 ), once = !! e.own || !! e.drape || m._follows( e );
+    let bends = true;
+    for ( let i = 0; bends && i < n; ) {
+      const to = Math.min( n, i + some.begin() );
+      bends = this._with( plan, () => m._bent( id, part, e, g, s, P, N, i, to ), place, at );
+      i = to; some.end();
+      yield;
+      if ( once ) break;   // (these are done in one go)
+    }
+    if ( bends ) at.set( id, P );
+    partIs( id, g, s, bends ? P : null, bends ? N : null, e.M );
   }
 
   // the lines drawn on the parts that bend in this plan: line( ends, j, out, { named, slot, run } ), j 0 where each line begins, 1 where it ends

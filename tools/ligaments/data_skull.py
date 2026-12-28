@@ -9,6 +9,7 @@ with the TMJ; the skull's data already says so (part_of joint.temporomandibular)
 from common import S, wp
 
 MID, BONES_REGION = 'skull_ligaments', 'skull'
+DATA_VERSION = '2026-12-23.1'   # points that stood out of the bone moved in
 TITLE = ('Dây chằng đầu mặt', 'Ligaments of the skull')
 TIPS_SEARCHED = ['tma-temporomandibular-joint', 'kh-the-temporomandibular-joint', 'wp-stylohyoid-ligament', 'wp-pterygospinous-ligament']
 TMA, KH = 'tma-temporomandibular-joint', 'kh-the-temporomandibular-joint'

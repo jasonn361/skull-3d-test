@@ -1,5 +1,6 @@
 """follow_collect.py <region> [...] : the shares worked out by follow_region.py, all groups and levels of a region, in the short form the app reads
-(three bones a point) > shapes/follow_<region>.npz. Bones that make every movement of the app together count as one."""
+(three bones a point) > shapes/follow_<region>.npz. Bones that make every movement of the app together count as one.
+ONLY=part,part : these parts alone, all others stay as they are in the file (for one part worked out again later, where the working folder is older than the file)."""
 
 import sys, json, glob, pickle, os
 from paths import WORK, REPO, CARTILAGES
@@ -131,6 +132,7 @@ if __name__ == "__main__":
     mv = movers()
     M = F.Moves(ROOT + "/content/joints.json")
     print("groups of bones that move together", len(mv))
+    only = [x for x in os.environ.get("ONLY", "").split(",") if x]
     for region in sys.argv[1:]:
         out = {}
         names = {}
@@ -145,7 +147,7 @@ if __name__ == "__main__":
                 Q.append(np.array([F.dq(o.get(b, np.eye(4))) for b in bones]))
             group = os.path.basename(p)[len(f"fw_{region}_") : -4].rsplit("_", 1)[0].split("-")[0]
             for k, (v, X) in d["parts"].items():
-                if HOME.get(F.cid(k), group) != group:
+                if HOME.get(F.cid(k), group) != group or only and k not in only and k[4:] not in only:
                     continue
                 I, W, lost = heaviest(X, bones, mv)
                 nearest(v, X, Q, I, W, lost)
@@ -167,5 +169,10 @@ if __name__ == "__main__":
             )
         os.makedirs(OUT, exist_ok=True)
         along(region, out)
+        if only:
+            old = dict(np.load(f"{OUT}/follow_{region}.npz"))
+            was = json.loads(str(old.pop("bones")))
+            assert all(k in was for k in names), "a new part has to be collected with its whole region"
+            names, out = {**was, **names}, {**old, **out}
         np.savez_compressed(f"{OUT}/follow_{region}.npz", bones=np.array(json.dumps(names)), **out)
         print(region, "parts and levels", len(names), "kB", os.path.getsize(f"{OUT}/follow_{region}.npz") // 1000)

@@ -28,7 +28,7 @@
    "file": "models/lower_limb_nerves/nerves_low.glb",
    "triangles": 14192,
    "vertices": 7296,
-   "bytes": 556364,
+   "bytes": 684940,
    "bbox": {
     "min": [
      -0.158674,
@@ -46,7 +46,7 @@
    "file": "models/lower_limb_nerves/nerves_medium.glb",
    "triangles": 40088,
    "vertices": 20244,
-   "bytes": 1488812,
+   "bytes": 1747420,
    "bbox": {
     "min": [
      -0.158737,
@@ -64,7 +64,7 @@
    "file": "models/lower_limb_nerves/nerves_full.glb",
    "triangles": 89994,
    "vertices": 45197,
-   "bytes": 3285600,
+   "bytes": 3800516,
    "bbox": {
     "min": [
      -0.158767,

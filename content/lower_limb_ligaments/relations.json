@@ -780,14 +780,6 @@
    "fact": "f.l.interosseous_cuneometatarsal.o"
   },
   {
-   "id": "r.l.interosseous_cuneometatarsal.metatarsal_4",
-   "type": "attaches_to",
-   "a": "lig.interosseous_cuneometatarsal",
-   "b": "metatarsal_4",
-   "depth": "core",
-   "fact": "f.l.interosseous_cuneometatarsal.o"
-  },
-  {
    "id": "r.l.dorsal_metatarsal.metatarsal_2",
    "type": "attaches_to",
    "a": "lig.dorsal_metatarsal",

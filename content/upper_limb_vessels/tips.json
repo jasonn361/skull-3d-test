@@ -1,0 +1,541 @@
+{
+ "version": 1,
+ "about": "Memory tips for the vessels of the upper limb. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {
+  "artery.axillary": {
+   "names": {
+    "vi": "động mạch nách",
+    "vi_alt": [],
+    "en": "axillary artery"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "artery.axillary.r1",
+     "subject": "artery.axillary",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "wp-axillary-artery"
+       },
+       {
+        "ref": "brainscape-axillary-artery"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“She Tastes Like Sweet Apple Pie” (giữ nguyên tiếng Anh): sáu nhánh của động mạch nách, từ trên xuống. Superior thoracic (động mạch ngực trên), Thoracoacromial (động mạch cùng vai ngực), Lateral thoracic (động mạch ngực ngoài), Subscapular (động mạch dưới vai), Anterior circumflex humeral (động mạch mũ cánh tay trước), Posterior circumflex humeral (động mạch mũ cánh tay sau).",
+      "en": "She Tastes Like Sweet Apple Pie: the six branches of the axillary artery from above down. Superior thoracic, Thoracoacromial, Lateral thoracic, Subscapular, Anterior circumflex humeral, Posterior circumflex humeral."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự: một nhánh ở đoạn thứ nhất, hai nhánh ở đoạn thứ hai, ba nhánh ở đoạn thứ ba.",
+      "en": "The first letters keep the order: one branch from the first part, two from the second and three from the third."
+     },
+     "refers_to": [
+      "f.upper_limb_vessels.artery_axillary.above_pectoralis_minor",
+      "f.upper_limb_vessels.artery_axillary.behind_pectoralis_minor",
+      "f.upper_limb_vessels.artery_axillary.below_pectoralis_minor"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "artery.axillary.r1.vi",
+     "subject": "artery.axillary",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "artery.axillary.r1",
+      "sources": [
+       {
+        "ref": "wp-axillary-artery"
+       },
+       {
+        "ref": "brainscape-axillary-artery"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“She Tastes Like Sweet Apple Pie” (giữ nguyên tiếng Anh): sáu nhánh của động mạch nách, từ trên xuống. Superior thoracic (động mạch ngực trên), Thoracoacromial (động mạch cùng vai ngực), Lateral thoracic (động mạch ngực ngoài), Subscapular (động mạch dưới vai), Anterior circumflex humeral (động mạch mũ cánh tay trước), Posterior circumflex humeral (động mạch mũ cánh tay sau)."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự: một nhánh ở đoạn thứ nhất, hai nhánh ở đoạn thứ hai, ba nhánh ở đoạn thứ ba."
+     },
+     "refers_to": [
+      "f.upper_limb_vessels.artery_axillary.above_pectoralis_minor",
+      "f.upper_limb_vessels.artery_axillary.behind_pectoralis_minor",
+      "f.upper_limb_vessels.artery_axillary.below_pectoralis_minor"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "artery.thoracoacromial": {
+   "names": {
+    "vi": "động mạch cùng vai ngực",
+    "vi_alt": [],
+    "en": "thoracoacromial artery"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "artery.thoracoacromial.r1",
+     "subject": "artery.thoracoacromial",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-axillary-artery"
+       },
+       {
+        "ref": "sdn-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Cadavers Are Dead People” (giữ nguyên tiếng Anh): bốn nhánh của động mạch cùng vai ngực. Clavicular (nhánh đòn), Acromial (nhánh cùng vai), Deltoid (nhánh delta), Pectoral (nhánh ngực).",
+      "en": "Cadavers Are Dead People: the four branches of the thoracoacromial artery. Clavicular, Acromial, Deltoid, Pectoral."
+     },
+     "why": {
+      "vi": "Mỗi chữ cái đầu là một nhánh.",
+      "en": "Each first letter is one branch."
+     },
+     "refers_to": [
+      "f.upper_limb_vessels.artery_thoracoacromial.function"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "artery.thoracoacromial.r1.vi",
+     "subject": "artery.thoracoacromial",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "artery.thoracoacromial.r1",
+      "sources": [
+       {
+        "ref": "kh-axillary-artery"
+       },
+       {
+        "ref": "sdn-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Cadavers Are Dead People” (giữ nguyên tiếng Anh): bốn nhánh của động mạch cùng vai ngực. Clavicular (nhánh đòn), Acromial (nhánh cùng vai), Deltoid (nhánh delta), Pectoral (nhánh ngực)."
+     },
+     "why": {
+      "vi": "Mỗi chữ cái đầu là một nhánh."
+     },
+     "refers_to": [
+      "f.upper_limb_vessels.artery_thoracoacromial.function"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "artery.brachial": {
+   "names": {
+    "vi": "động mạch cánh tay",
+    "vi_alt": [],
+    "en": "brachial artery"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "artery.brachial.r1",
+     "subject": "artery.brachial",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "tma-cubital-fossa"
+       },
+       {
+        "ref": "osmosis-cubital-fossa"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Really Need Beer To Be At My Nicest” (giữ nguyên tiếng Anh): các thành phần trong hố khuỷu ở mặt trước khuỷu, từ ngoài vào trong. Radial Nerve (thần kinh quay), Biceps Tendon (gân cơ nhị đầu cánh tay), Brachial Artery (động mạch cánh tay), Median Nerve (thần kinh giữa).",
+      "en": "Really Need Beer To Be At My Nicest: the contents of the cubital fossa from lateral to medial. Radial Nerve, Biceps Tendon, Brachial Artery, Median Nerve."
+     },
+     "why": {
+      "vi": "Từng cặp chữ cái đầu giữ đúng thứ tự từ ngoài vào trong: động mạch cánh tay nằm giữa gân cơ nhị đầu và thần kinh giữa.",
+      "en": "Each pair of first letters keeps the order from lateral to medial: the brachial artery lies between the biceps tendon and the median nerve."
+     },
+     "refers_to": [
+      "f.upper_limb_vessels.artery_brachial.pulse"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "artery.brachial.r1.vi",
+     "subject": "artery.brachial",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "artery.brachial.r1",
+      "sources": [
+       {
+        "ref": "tma-cubital-fossa"
+       },
+       {
+        "ref": "osmosis-cubital-fossa"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Really Need Beer To Be At My Nicest” (giữ nguyên tiếng Anh): các thành phần trong hố khuỷu ở mặt trước khuỷu, từ ngoài vào trong. Radial Nerve (thần kinh quay), Biceps Tendon (gân cơ nhị đầu cánh tay), Brachial Artery (động mạch cánh tay), Median Nerve (thần kinh giữa)."
+     },
+     "why": {
+      "vi": "Từng cặp chữ cái đầu giữ đúng thứ tự từ ngoài vào trong: động mạch cánh tay nằm giữa gân cơ nhị đầu và thần kinh giữa."
+     },
+     "refers_to": [
+      "f.upper_limb_vessels.artery_brachial.pulse"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "artery.superior_thoracic": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.lateral_thoracic": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.subscapular": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.circumflex_scapular": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.thoracodorsal": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.anterior_circumflex_humeral": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.posterior_circumflex_humeral": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.deep_brachial": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.middle_collateral": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.radial_collateral": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.superior_ulnar_collateral": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.inferior_ulnar_collateral": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.ulnar": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.ulnar_recurrent": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.common_interosseous": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.anterior_interosseous": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.posterior_interosseous": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.recurrent_interosseous": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.superficial_palmar_arch": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.common_palmar_digital": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.proper_palmar_digital": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.radial": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.radial_recurrent": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.first_dorsal_metacarpal": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.princeps_pollicis": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.radialis_indicis": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.deep_palmar_arch": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.palmar_metacarpal": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.dorsal_metacarpal": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "artery.dorsal_digital_hand": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.axillary": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.thoracoacromial": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.lateral_thoracic": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.subscapular": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.circumflex_scapular": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.thoracodorsal": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.anterior_circumflex_humeral": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.posterior_circumflex_humeral": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.brachial": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.deep_brachial": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.radial": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.ulnar": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.anterior_interosseous": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.posterior_interosseous": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.deep_palmar_arch": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.palmar_metacarpal": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.superficial_palmar_arch": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.palmar_digital": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.dorsal_venous_network_hand": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.dorsal_metacarpal": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.dorsal_digital_hand": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.intercapitular_hand": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.cephalic": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.basilic": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.median_cubital": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ],
+  "vein.median_antebrachial": [
+   "wp-anatomy-mnemonics",
+   "tma-upper-limb-arteries",
+   "tma-upper-limb-veins"
+  ]
+ }
+}

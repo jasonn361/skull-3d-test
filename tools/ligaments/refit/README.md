@@ -77,7 +77,9 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
    but the attachment marks need triangles there that are not longer than the mark.
 
 10. **Crumbs** (`crumbs.py`). A ligament ends inside the bone it holds. Where the bone's face is uneven, a crumb of it, up to 2 mm2, came out again beyond its border, ringed in ink.
-   The points round it go a little further in, at most 1.2 mm. `EVEN` there gives a band that was cut narrower its straight sides back on every level (the upper end of the anterior longitudinal ligament).
+   The points round it go a little further in, at most 1.2 mm.
+11. **The front long ligament's upper end** (`cord.py`, after `collect.py` of the spine). Above the axis it is a narrow cord in the midline (Gray, Kenhub), the source's is 15 mm wide up there. The points of its last
+   20 mm go inwards and lie in front of the membrane between atlas and axis; everything below the axis keeps the source's width (32 mm in the lower back). Shape and shares go along together.
    Its moves belong to the shapes they were worked out for: after any change of the shapes work them out again before `apply`, which puts them in once.
 
 ## Ligaments the source atlas lacks
@@ -93,7 +95,7 @@ The textbooks name ligaments that Z-Anatomy has not drawn (the list with its sou
 
 | module | laid into | makes |
 | --- | --- | --- |
-| `fit_neck.py` | spine | capsules of the facet joints (C2 to S1), of the lateral atlantoaxial and of the atlanto-occipital joints; lateral atlanto-occipital ligament, membranes between atlas and axis in front and behind, upright bands of the cruciform ligament. Again: the upper end of the anterior longitudinal ligament; the yellow and interspinous ligaments without a piece between atlas and axis |
+| `fit_neck.py` | spine | capsules of the facet joints (C2 to S1), of the lateral atlantoaxial and of the atlanto-occipital joints; lateral atlanto-occipital ligament, membranes between atlas and axis in front and behind, upright bands of the cruciform ligament. (The upper end of the anterior longitudinal ligament: `cord.py`.) Again: the yellow and interspinous ligaments without a piece between atlas and axis |
 | `fit_hand.py` | wrist | saddle joint of the thumb: capsule, anterior oblique, posterior oblique, dorsoradial and first intermetacarpal ligament; interosseous carpometacarpal, radiate carpal and dorsal ulnocarpal ligament. Again: the radiocarpal and palmar ulnocarpal bands and the ulnar collateral ligament of the wrist; the tiles of the thumb leave the ligaments of the fingers II to V |
 | `fit_plates.py` | fingers | palmar ligaments of the metacarpophalangeal joints, the deep transverse metacarpal ligament again on their edges |
 | `fit_forearm.py` | (none) | the oblique cord again, on both bones |
@@ -166,9 +168,38 @@ What holds a ligament (`holders` in `follow.py`):
   radius came through it when the hand was bent up or down (1,137 mm3 over all poses, 659 in the capsule before); with the firm hold the fold lies beyond that edge (221 mm3). Tried at the shoulder and
   the elbow too: no better there. The dorsal radioulnar ligament's end bridges a hollow of the radius: its middle, 2 mm off the bone, went with the ulna when the forearm turned.
   The palmar radiocarpal one stays with the radius for its first 3.6 mm, so it turns where the hand turns and not at the bone's edge.
+- `FOLD` in `follow.py`: a wall that a hinge folds together. The front of the elbow's capsule is pressed into a strip a few millimetres high when the arm is bent; worked out place by place its pieces overtook
+  each other and stood in spikes in the crook. Between its line on the humerus and its line on the forearm the share of the forearm now grows in step with the angle round the hinge (`fold()`), so it lies in
+  even folds: at 84 degrees the sharp folds that show went from 938 to 464 mm of edge on the full level, from 725 to 303 on the medium one. No more bone comes through it than before on the full level (319 mm3
+  over all poses, 455 before), more at the very end on the light ones, inside the crook. Looked at: the knee and the fingers have no such spikes.
 - `HOME` in `follow_region.py`: a ligament that is in no joint's fit is worked out with the movements that bend it (the interosseous membrane of the forearm with the elbow).
 
+- `fit/lift.py <region> <part>[,<part> ..] [level ..]` comes last, after `follow_collect.py`: at the end of a movement bone or cartilage can stand out of its capsule although no shares would do better. Between
+  the first two neck vertebrae it did with the head turned (11 mm2, 0.6 mm), behind the outer condyle of the thigh bone with the lower leg turned inwards (478 mm2 in one view, 1.9 mm). The tool looks at the
+  capsule from 26 sides in every pose that bends it and raises its points at rest by what is missing there, 2 mm at most; shapes and shares get the moved points, then the models are built again. Its rules:
+  - Its border stays where it is, all round and round every window in it. It never comes out of a muscle or tendon that lies on it (`headroom()`).
+  - A raise has no steps: from point to point it changes by `STEEP` at most, and neighbours rise side by side (`even()`). Otherwise the light models get dents (the back of the shoulder did).
+  - What lies on the capsule goes up with it (`along()`), except where it is attached to a bone: there the capsule under it stays. What lies inside the joint (`INNER` in `follow.py`: discs, menisci, cruciates) stays.
+  - Then every ligament that went along is looked at in all poses (`over()`): where the capsule stands over it by more than it did in the same pose before the raise, it goes a little further, 0.8 mm at most.
+    Where that is not enough at rest, or the capsule comes out of a muscle, the capsule goes back there (`lower()`), and all starts again from the shapes before the raise.
+  - Bone seen beside the capsule's border, through its open end (the toes) or between the capsule and a ligament on it is no finding; cartilage always is.
+  - `OPEN`: a bone that lies in an opening of the capsule (the kneecap). `EDGE`: beside what shows in a gap of the capsule (the menisci) it stays, or the gap loses its even border.
+  - Used on the facet joints and the neck, the toes, the knee, the fingers, the shoulder, the elbow (light models) and the outer end of the collarbone (lightest model). Not at the wrist and the thumb's saddle
+    joint: short ligaments lie side by side there, and what a raise closes on the capsule it opens on them. Nothing to do at the hip, the jaw and between shin bone and fibula.
+  - `DRY=1` only says what it would do. `RAISED=<file.npz>` keeps what the slow first step found, to try the rest again. Put the shapes back from git before a second run on the same part: each run raises what
+    the last one left.
+  - Look at the result with the muscles on as well: beside a tendon the capsule must end at the tendon, not in front of it.
+- `fit/relight.py <region> <part> <medium|low> <triangles a body>` draws a light version of a part of many plates again, body by body, with its shares. One simplification over the whole part shares the triangles
+  out badly: on the lightest level one interspinous plate kept four of them and stood 10 mm short of its edge. Its painted ends have to be laid again afterwards (`tools/landmark_levels/levels.py`).
+- `fit/turn.py` has two last touches to the shares, both used at the elbow. `turn.py level <bone> <ligament> <part> ..` gives the light models of a part the full model's share in the turning of one bone and
+  leaves how far they bend: every level works out its shares by itself, and with few points a wall can go along with a turning bone far more than on the full model (on the medium and low level the front of
+  the elbow's capsule sank into the joint when the forearm turned). `turn.py firm <bone> <part> <place> <share> <width>` lets a wall go along more with a bone round one place, on every level (the tip of the
+  coronoid process came through the same wall when the elbow bent and the forearm turned at once). So look at EVERY level, and at movements put together, not at single ones on the full model alone. Start
+  from the shares before them (git), then in this order: `level radius_r annular_radius_r elbow_capsule_r radial_collateral_elbow_r`, `firm ulna_r elbow_capsule_r -219.3,1096,-19 0.3 8`.
+
 **After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.
+For a single part: `follow_region.py ... tag=_x redo=<part with its side>`, then `TAG=_x ONLY=<part> follow_collect.py <region>`: it takes the place of the part's old rows and leaves all others alone,
+which matters where the working folder is older than the released file.
 A new movement in `content/joints.json` needs none of this unless it bends a joint further, or another way, than the poses in `follow_region.py`.
 What is left after that is real: where a joint closes fully, a capsule would fold outwards in life, which fixed shares cannot do (the back of the knee, the palm side of the wrist bent all the way).
 The two lighter levels have few points at an end, so there `fit/check_hold.py` lists some ends that give way by 2 to 4 mm at the end of one movement. As of 10.2.x: none of 1,067 on the full
@@ -192,6 +223,11 @@ the anterior longitudinal and the nuchal ligament on the atlas (neck turned), th
 
 ## Good to know
 
+- Two parts of the source have a piece too many, the lowest on each side: an intra-articular ligament at rib 10 and a costotransverse one at rib 11. Gray (1918) says the first is wanting in the joints of
+  the first, tenth, eleventh and twelfth ribs, and the cards of both parts say the same; `TOO_LOW` in `apply.py` takes them out.
+- The plantar calcaneonavicular (spring) ligament was a narrow strap below the head of the talus in the source, with a gap up to the deltoid ligament through which the cartilage showed. It is one sheet now
+  (`to_deltoid()` in `fit/fit_foot.py`): below as the source has it, its inner border along the lower edge of the deltoid ligament's front part, with which it blends (the superomedial band). 282 mm2;
+  measured in people 199 to 417, on average 280 (PMC11348484).
 - Z-Anatomy's object "Lateral temporomandibular ligament.r" lies on the left; `tools/muscles/regions/skull_ligament.py` swaps the two.
 - The source's interpubic disc lies about 10 mm too far forward, partly on the front of the pubic bones, and the two pubic ligaments sit on it. The joint surface is the
   long oval on the inner face of each bone, 30 to 35 by 10 to 12 mm, that runs down and back (Becker et al. 2010, J Anat 217:475). Its outline comes from the cartilage sheets

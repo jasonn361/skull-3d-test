@@ -153,7 +153,7 @@ def turned(d, new):
 
 def main():
     p = os.path.join(FOLDER, 'manifest.json')
-    if json.load(open(p, encoding='utf-8'))['data_version'] == VERSION:
+    if json.load(open(p, encoding='utf-8'))['data_version'] >= VERSION:   # (a later release may have raised it)
         sys.exit('the arm\'s muscles were moved before: nothing done')
     if not M.is_set_right():
         sys.exit('bones.py first')

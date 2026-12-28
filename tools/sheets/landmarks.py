@@ -1,5 +1,7 @@
 """The landmarks of the retinacula and aponeuroses ("Mốc" tab), painted on the parts; nothing stands on a card only.
     python3 -I tools/sheets/landmarks.py [arm] [leg]      (numpy, scipy, trimesh; after build.py and content.py)
+    python3 -I tools/sheets/landmarks.py arm --only bicipital_aponeurosis      after build.py --only: these sheets' alone, each
+                       in the place it had; what others have painted since stays as it is
 
 Names, sentences and depth are in sheet_parts.py (MARKS); where each place lies is found here on the models:
   attachment_<bone>    the last 5 mm of a strap (or of the sole's sheet) at that end of its course (laid.json, written by
@@ -248,12 +250,19 @@ def pin(m, field, outer):
     return SL.r5(m['v'][k]), [round(float(x), 3) for x in unit(m['n'][k])]
 
 
-def build(rid):
+def swap(rows, new, only):
+    """the new rows with only=…: each where the old one of its name stood"""
+    fresh = {x['id']: x for x in new}
+    return [fresh.pop(x['id'], x) for x in rows if x['id'] in fresh or not any(x['id'].startswith(f'muscle.{p}.') for p in only)] + list(fresh.values())
+
+
+def build(rid, only=()):
     limb = Limb(rid); _, folder = SL.model_paths(rid); cards, put_cards = shared(f'content/{rid}/cards.json'); areas, put_areas = shared(f'{folder}/landmark_regions.json'); man = SL.read(f'{folder}/manifest.json'); pins = SL.read(f'{folder}/landmarks.json')
-    old = {l['id'] for l in pins['landmarks'] if l.get('source_label') == TAG}; pins['landmarks'] = [l for l in pins['landmarks'] if l['id'] not in old]; cards['cards'] = [c for c in cards['cards'] if c.get('source') != TAG]
+    old = {l['id'] for l in pins['landmarks'] if l.get('source_label') == TAG and (not only or l['id'].split('.')[1] in only)}; were = pins['landmarks'], cards['cards']
+    pins['landmarks'], cards['cards'] = ([], []) if only else ([l for l in were[0] if l['id'] not in old], [c for c in were[1] if c.get('source') != TAG])
     for k in old:
         areas['marks'].pop(k, None)
-    for pid in (p for p in PARTS if PACK[p] == rid):
+    for pid in (p for p in PARTS if PACK[p] == rid and (not only or p in only)):
         part = f'muscle.{pid}_r'; m = limb.soft[part]
         for i, ((key, f), x) in enumerate(zip(fields(limb, pid).items(), MARKS[pid])):
             mark, _ = SL.store(rid, part, f, COLOURS[i]); one = card(pid, key, x)
@@ -262,7 +271,9 @@ def build(rid):
             p, n = pin(m, f['full'], limb.outer(pid, key)); mark['a'] = [[*p, *n]]; areas['marks'][one['id']] = mark; cards['cards'].append(one)
             pins['landmarks'].append({'id': one['id'], 'card': one['id'], 'part': part, 'kind': 'area', 'pos': 'G', 'source_label': TAG, 'p': p, 'n': n, 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
             print(f'{pid:32} {key:42} {mark["mm2"]:7.1f} mm2   {one["names"]["vi"]} | {one["names"]["en"]}')
-    again = [(part, 'insertion', [(sheet, None)]) for part, sheet in CUT_ON[rid].items()] + [(part, end, forearm.fixed(part, SL.attachments(part[:-2], part, [])[0][end])) for part, end in MOVED.get(rid, {}).items()]
+    if only:
+        pins['landmarks'], cards['cards'] = swap(were[0], pins['landmarks'], only), swap(were[1], cards['cards'], only)
+    again = [] if only else [(part, 'insertion', [(sheet, None)]) for part, sheet in CUT_ON[rid].items()] + [(part, end, forearm.fixed(part, SL.attachments(part[:-2], part, [])[0][end])) for part, end in MOVED.get(rid, {}).items()]
     for part, end, on in again:
         k = f'{part[:-2]}.{end}'; f, gap = SL.paint(rid, part, on, [rid]); mark, _ = SL.store(rid, part, f, areas['marks'][k]['c']); areas['marks'][k] = mark
         # (its pin too on the face that is seen: the end lies against the sheet, so the middle of what is painted looks at the sheet, and the name would show from no side)
@@ -272,5 +283,7 @@ def build(rid):
 
 
 if __name__ == '__main__':
+    one = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else []
+    assert all(p in PARTS for p in one), f'no such sheet: {one}'
     for limb_name in [a for a in sys.argv[1:] if a in ('arm', 'leg')] or ['arm', 'leg']:
-        build({'arm': 'upper_limb_muscles', 'leg': 'lower_limb_muscles'}[limb_name])
+        build({'arm': 'upper_limb_muscles', 'leg': 'lower_limb_muscles'}[limb_name], one)

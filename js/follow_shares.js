@@ -31,7 +31,8 @@ export function takeShares( g ) {
 
 // the same for the mirror image of a part: its bones are those of the other side
 export function mirrorShares( f ) {
-  return { ...f, bones: f.bones.map( ( b ) => b.replace( /_([rl])$/, ( m, s ) => ( s === 'r' ? '_l' : '_r' ) ) ), ...( f.tube ? { tube: mirrorTube( f.tube ) } : null ) };
+  const twin = ( b ) => b.replace( /_([rl])$/, ( m, s ) => ( s === 'r' ? '_l' : '_r' ) );
+  return { ...f, bones: f.bones.map( twin ), ...( f.tube ? { tube: mirrorTube( f.tube, twin ) } : null ) };
 }
 
 const alike = ( A, B ) => {
@@ -60,11 +61,13 @@ function dual( M, q, o ) {
 }
 
 // What a part does with its bones' turns (turnOf( bone id ): a Matrix4, or null when it stands still or is not in the view):
-// { M } its whole turn, when all of them go alike, or { own } the blend its points go by
-export function ownTurns( f, turnOf ) {
+// { M } its whole turn, when all of them go alike, or { own } the blend its points go by (hose: that in any case, with the
+// whole turn, if it has one, as `whole`)
+export function ownTurns( f, turnOf, hose = false ) {
   const turns = f.bones.map( ( b ) => turnOf( b ) || null );
-  if ( turns.every( ( M ) => alike( M, turns[ 0 ] ) ) ) return { M: alike( turns[ 0 ], null ) ? null : turns[ 0 ], own: null };
-  return { M: null, own: f.tube ? new Hose( f, turns, dual ) : new Blend( f, turns ) };
+  const whole = turns.every( ( M ) => alike( M, turns[ 0 ] ) ) ? alike( turns[ 0 ], null ) ? null : turns[ 0 ] : undefined;
+  if ( ! hose && whole !== undefined ) return { M: whole, own: null };
+  return { M: null, own: f.tube ? new Hose( f, turns, dual ) : new Blend( f, turns ), whole };
 }
 
 class Blend {

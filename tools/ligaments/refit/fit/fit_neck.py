@@ -1,7 +1,8 @@
 """The small joints of the spine and the ligaments between skull, atlas and axis that the source atlas lacks. They are laid into the finished world of fit_spine.py (spine.world):
 capsules of the facet joints (C2 to the sacrum), of the two lateral joints between atlas and axis and of the two between atlas and skull.
 A capsule is the skin at an even distance round the joint cartilage of both bones (REFIT_CARTILAGES), from the edge of the one joint surface to the edge of the other
-(radiopaedia facet-joint-capsule, kenhub zygapophyseal-joints: attached to the edges of the joint facets of both neighbouring processes)."""
+(radiopaedia facet-joint-capsule, kenhub zygapophyseal-joints: attached to the edges of the joint facets of both neighbouring processes).
+The upper end of the anterior longitudinal ligament, in front of the membrane between atlas and axis: cord.py, once the shapes are collected."""
 
 import os, sys
 from world import *
@@ -11,7 +12,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 import geo
 from paths import CARTILAGES
-from fit_spine import V_, low_edge, on_disc
+from fit_spine import V_
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 import shapes
@@ -154,30 +155,6 @@ def fit(W, only=None):
         low = np.stack([x, [1530.2, 1530.2, 1531.2, 1533.4, 1534.7, 1535.1], [-1.3, -2.7, -3.2, -3.0, -3.0, -3.3]], 1)
         both = lambda q: np.vstack([q[:0:-1] * (-1, 1, 1), q])
         membrane(W, "anterior_atlantoaxial", [both(q) for q in (top, mid, low)])
-        # the front long ligament narrows to a cord above the axis (Gray: a rounded cord in the midline from the body of the axis to the tubercle of the atlas; kenhub: narrow at its upper end); the source's is 15 mm wide there
-        DB = "bone:" + "+".join(k for k in W.mesh_ids("vertebral_column_ligaments") if "disc" in k)
-        BD = "bone:" + "+".join(V_ + DB[5:].split("+") + ["occipital_bone"])
-        a = refine(*W.outer("anterior_longitudinal", BD), 1.2)
-        half = np.interp(a[0][:, 1], [1519, 1528, 1536], [9.5, 6.0, 3.2])
-        a = isocut(*a, half - np.abs(a[0][:, 0]))
-        W.band(
-            "anterior_longitudinal",
-            BD,
-            on=[(BD, 0.45, low_edge(*a)), (DB, 0.45, on_disc(W.solid(DB), *a, 0.9))],
-            under=["anterior_atlantoaxial"],
-            src=a,
-            faces=lambda v, f: [(v, f)],
-            m=0.45,
-            thick=0.9,
-            L=1.5,
-            rho=3.0,
-            lay=2.0,
-            soft=1.0,
-            relax=8,
-            n=60,
-        )
-        for q in W.parts["anterior_longitudinal"]["skins"]:
-            q["con"] = q["con"][:2]  # (as in fit_spine.py)
         # back: from the lower border of the posterior arch to the upper edges of the laminae of the axis
         xs = np.linspace(-14.5, 14.5, 21)
         top = far_out(W, "atlas", xs, (-1.0, 0.25), ((1528, 1546), (-46, -28)))
@@ -193,7 +170,6 @@ NEW = [f"{k}_{s}" for k in ("zygapophysial_capsules", "lateral_atlantoaxial_caps
     "anterior_atlantoaxial",
     "posterior_atlantoaxial",
     "cruciform_longitudinal",
-    "anterior_longitudinal",
 ]
 BASE = "spine"  # (lv.py: whose finished levels the new parts lie on)
 CUT = ("ligamenta_flava", "interspinous")  # no such ligament between atlas and axis: the membrane behind takes their place (Gray, kenhub), the source draws a piece of both there
@@ -220,14 +196,14 @@ def given(k, r):
 
 n = lambda **k: k
 P2 = lambda k, q: {f"{k}_{s}": q for s in "rl"}
-SIZE = lambda a, b, c, d, e, f, g, h: (
+SIZE = lambda a, b, c, d, e, f, g: (
     P2("zygapophysial_capsules", a) | P2("lateral_atlantoaxial_capsule", b) | P2("atlanto_occipital_capsule", c) | P2("lateral_atlanto_occipital", d)
-    | n(anterior_atlantoaxial=e, posterior_atlantoaxial=f, cruciform_longitudinal=g, anterior_longitudinal=h)
+    | n(anterior_atlantoaxial=e, posterior_atlantoaxial=f, cruciform_longitudinal=g)
 )
 TARGETS = {
-    "full": SIZE(2400, 200, 230, 130, 170, 300, 260, 4600),
-    "medium": SIZE(1400, 130, 150, 72, 96, 170, 140, 2150),
-    "low": SIZE(560, 56, 60, 40, 48, 84, 72, 1150),
+    "full": SIZE(2400, 200, 230, 130, 170, 300, 260),
+    "medium": SIZE(1400, 130, 150, 72, 96, 170, 140),
+    "low": SIZE(560, 56, 60, 40, 48, 84, 72),
 }
 if __name__ == "__main__":
     W = load_world(f"{WORK}/spine.world")

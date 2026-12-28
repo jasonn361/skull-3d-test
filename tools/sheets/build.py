@@ -1,6 +1,7 @@
 """Builds the retinacula and aponeuroses into the muscle layer of the arm and the leg (three levels of detail).
 
     python3 -I tools/sheets/build.py [arm] [leg]      (numpy, scipy, trimesh, embreex, shapely, manifold3d, mapbox_earcut)
+    python3 -I tools/sheets/build.py arm --only bicipital_aponeurosis[,...]      these sheets alone; every other part stays as it is
 
 1. The shapes (arm.py, leg.py) are laid once, over the detailed bones, tendons, ligaments, nerves and vessels.
 2. For each level finish.py clears them of that level's own parts and gives them thickness.
@@ -10,7 +11,8 @@
 4. The parts are added to models/<region>_muscles (new nodes at the end), baked as tools/muscles/bake.py does, with the
    tendon mark (alpha 0 of COLOR_0), and entered in the manifest.
 The palmaris longus is cut where the palmar aponeurosis begins (arm.PALM_CUT); its lower piece, kept in palm_piece.npz, is
-the middle of the aponeurosis. Safe to run again: the parts are then laid afresh over the models as they are.
+the middle of the aponeurosis. Safe to run again: the parts are then laid afresh over the models as they are (the straps of the
+wrist come out a little fuller each time, by up to 1.5 mm, since what lies on them has made room: to change one sheet use --only).
 Run it after any rebuild of the muscles, ligaments, nerves or vessels of these regions, then landmarks.py and content.py."""
 import json
 import os
@@ -50,10 +52,12 @@ DEEP = dict(gap=.15 * MM, below=9 * MM)         # the source model has this nerv
 SKIN = dict(gap=.15 * MM, below=.8 * MM, deep=2 * MM)
 m = lambda how, *names: {'muscle.%s_r' % n: how for n in names}   # noqa: E731
 BACK_VEINS = ('vein.small_saphenous_r', 'vein.great_saphenous_r', 'vein.dorsal_venous_arch_foot_r', 'vein.dorsal_metatarsal_r')      # one net: they move together
+HAND_VEINS = ('vein.dorsal_venous_network_hand_r', 'vein.cephalic_r', 'vein.basilic_r')      # one net too
 BESIDE = (*BACK_VEINS, 'nerve.saphenous_r')     # the nerve runs beside the great saphenous vein, in touch with it
 FOLLOWS = dict.fromkeys((BACK_VEINS, BESIDE), ('vein.intercapitular_foot_r', 'vein.dorsal_digital_foot_r'))      # what only goes along: they come up from the sole and from the toes
 LIES_ON = {
-    'muscle.extensor_retinaculum_hand_r': {'nerve.radial_r': CLEAR, 'nerve.ulnar_r': CLEAR},
+    'muscle.bicipital_aponeurosis_r': {'vein.median_cubital_r': CLEAR, 'nerve.medial_cutaneous_forearm_r': CLEAR},
+    'muscle.extensor_retinaculum_hand_r': {'nerve.radial_r': CLEAR, 'nerve.ulnar_r': CLEAR, HAND_VEINS: CLEAR},
     'muscle.flexor_retinaculum_hand_r': {'nerve.ulnar_r': RISES, 'nerve.median_r': CLEAR, **m(dict(CLEAR, tube=4 * MM), 'palmaris_longus'), **m(ARISES, 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'opponens_pollicis', 'flexor_digiti_minimi_brevis_hand', 'opponens_digiti_minimi')},
     'muscle.superior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': CLEAR, BESIDE: CLEAR},
     'muscle.inferior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': DEEP, 'nerve.sural_r': CLEAR, BESIDE: CLEAR},
@@ -288,24 +292,29 @@ def blank(V, F, cut=None):
     n = len(V); return dict(POSITION=V.astype(np.float32), NORMAL=np.zeros((n, 3), np.float32), COLOR_0=np.zeros((n, 4), np.uint16), _SNORMAL=np.zeros((n, 3), np.float32), _AUX=np.ones((n, 4), np.float32), indices=F)
 
 
-def build(limb):
+def build(limb, only=()):
+    """only: the sheets to lay (else all of the limb): nothing is corrected, cut or moved for the others"""
     region, mod = LIMBS[limb]; folder = os.path.join(ROOT, 'models', f'{region}_muscles'); marks = {k: Marks(os.path.join(ROOT, 'models', f'{region}_{k}')) for k in LAYERS}; L = {lv: Level(region, lv, marks) for lv in LEVELS}
-    kept = dict(np.load(PIECE)) if os.path.exists(PIECE) else {}; P = {}; mine = set(mod.SHAPES)
-    if limb == 'leg':
+    kept = dict(np.load(PIECE)) if os.path.exists(PIECE) else {}; P = {}; shapes = {k: f for k, f in mod.SHAPES.items() if not only or k in only}; mine = set(shapes)
+    if only and quadriceps.TENDON in mine:
+        raise SystemExit('the quadriceps tendon is laid with its four muscles: run the whole leg')
+    if limb == 'leg' and not only:
         thigh.correct(L, marks['muscles'], shift)
-    if limb == 'arm':
+    if limb == 'arm' and not only:
         forearm.correct(L, marks['muscles']); full = L['full'].shapes(); moves = {pid: f for pid in arm.COURSE if (f := arm.course(full, pid))}
         for lv in LEVELS:
             X = L[lv].files['muscles']
             for pid, f in moves.items():
                 d = X['parts'][pid]; v = d['POSITION'].astype(float); shift(d, v + f(v)); X['new'].add(pid); print(f'{lv:6} {pid[7:-2]:34} moved by up to {np.linalg.norm(f(v), axis=1).max() * 1e3:.1f} mm')
+    if limb == 'arm':
         low = {lv: cut_palmaris(L[lv].files['muscles'], lv, kept, marks['muscles'].areas) for lv in LEVELS}
+    if limb == 'arm' and not only:
         np.savez_compressed(PIECE, **kept)
     for lv in LEVELS:
         P[lv] = L[lv].shapes(without=mine)
         if limb == 'arm':
             P[lv][arm.PIECE] = low[lv]
-    sheets = {pid: f(P['full']) for pid, f in mod.SHAPES.items()}; made = {}; note(sheets)
+    sheets = {pid: f(P['full']) for pid, f in shapes.items()}; made = {}; note(sheets)
     for lv in LEVELS:
         X = L[lv].files['muscles']
         for pid, q in sheets.items():
@@ -316,6 +325,8 @@ def build(limb):
             for on, how in LIES_ON.get(pid, {}).items():
                 L[lv].ride(on, [s['out'] for s in q if 'out' in s and s.get('top', True)], way=WAY.get(pid), **how)
         for names, seen, how, ons in THEN[limb]:
+            if only and not mine & {*names, *ons}:
+                continue
             now = L[lv].shapes(); face = seen(now, [x for x in names if x in now], **how)
             for on, h in ons.items():
                 L[lv].ride(on, [face], **h)
@@ -330,7 +341,7 @@ def build(limb):
     for lv in LEVELS:
         for k, F in L[lv].files.items():
             names = {(n.get('extras') or {}).get('part_id', n.get('name')) for n in F['j']['nodes']}
-            for pid in [x for x in mod.SHAPES if k == 'muscles' and x not in names]:
+            for pid in [x for x in shapes if k == 'muscles' and x not in names]:
                 add_node(F['j'], pid, next(iter(F['parts'])))
             if F['new']:
                 write_glb(F['path'], F['j'], F['b'], {x: F['parts'][x] for x in sorted(F['new'])}); print(lv, k, 'written:', len(F['new']), 'parts')
@@ -342,9 +353,9 @@ def build(limb):
         if any(L[lv].files[k]['new'] for lv in LEVELS):
             marks[k].write()
     for k in {k for lv in LEVELS for k, F in L[lv].files.items() if F['new']}:
-        enter(os.path.join(ROOT, 'models', f'{region}_{k}'), {lv: L[lv].files[k] for lv in LEVELS}, mod.SHAPES if k == 'muscles' else {})
+        enter(os.path.join(ROOT, 'models', f'{region}_{k}'), {lv: L[lv].files[k] for lv in LEVELS}, shapes if k == 'muscles' else {})
     if limb == 'arm':
-        lines(folder, L['full'].files['muscles']['parts'], [PALMARIS, *mod.SHAPES, *arm.COURSE])
+        lines(folder, L['full'].files['muscles']['parts'], [PALMARIS, *shapes, *arm.COURSE] if not only else shapes)
 
 
 def note(sheets):
@@ -383,5 +394,10 @@ def lines(folder, parts, ids):
 
 
 if __name__ == '__main__':
+    one = ['muscle.%s_r' % x for x in sys.argv[sys.argv.index('--only') + 1].split(',')] if '--only' in sys.argv else []
+    for x in one:
+        if not any(x in mod.SHAPES for _, mod in LIMBS.values()):
+            raise SystemExit(f'no such sheet: {x}')
     for limb in [a for a in sys.argv[1:] if a in LIMBS] or LIMBS:
-        build(limb)
+        if not one or any(x in LIMBS[limb][1].SHAPES for x in one):
+            build(limb, one)

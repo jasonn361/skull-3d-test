@@ -178,7 +178,7 @@ assert not extra_parts, extra_parts
 
 lv = report['levels']
 manifest = {
-    'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-18.1',
+    'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-23.1',
     'orientation': leg_man['orientation'], 'bbox': lv['full']['bbox'],
     'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
     'classes': classes(parts),
@@ -206,7 +206,7 @@ tree = {'version': 2, 'section': {'id': MID}, 'label': {'vi': 'Dây chằng chi 
                   for r in labels if r in TREE]}
 C = f'content/{MID}/'
 write(C + 'tree.json', tree)
-write(C + 'cards.json', {'version': 1, 'cards': cards})
+write(C + 'cards.json', {'version': 1, 'cards': cards}, compact=True)
 write(C + 'facts.json', {'version': 1, 'facts': facts})
 write(C + 'tips.json', {'version': 1, 'about': 'memory tips two sources share (tools/ligaments/lig_info.py); "checked": the sources looked at where none was found',
                         'parts': tips_parts, 'checked': tips_checked})
