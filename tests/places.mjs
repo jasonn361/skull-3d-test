@@ -33,7 +33,8 @@ const SOFT = { // (clear of the straps, which push the tendons under them by a m
   'muscle.brachioradialis_r': [ [ - 0.287047, 0.875925, 0.011417 ] ],
 };
 // parts that were drawn anew since: places of their surface as it was before the release that did it, where it moved most.
-// [ how many steps js/places.js had then, the model's file, { part: places } ]. A note there must lie on the part, close by
+// [ how many steps js/places.js had then, the model's file, { part: places }, does it look from outside as it did ]. A note
+// there must lie on the part, close by
 const ANEW = [
   // 2026-12-28: the arm's nerves brought out of its ligaments
   [ 1, 'models/upper_limb_nerves/nerves_full.glb', {
@@ -49,6 +50,17 @@ const ANEW = [
   [ 1, 'models/upper_limb_muscles/muscles_full.glb', {
     'muscle.bicipital_aponeurosis_r': [ [ - 0.213889, 1.111788, - 0.014333 ], [ - 0.207597, 1.139692, - 0.012297 ] ],
   } ],
+  // the faces of muscles that stood in one another
+  [ 2, 'models/lower_limb_muscles/muscles_full.glb', {
+    'muscle.soleus_r': [ [ - 0.124355, 0.31295, - 0.053131 ], [ - 0.121029, 0.345757, - 0.049223 ] ],
+    'muscle.fibularis_longus_r': [ [ - 0.120314, 0.317364, - 0.060492 ], [ - 0.118291, 0.333488, - 0.057465 ] ],
+    'muscle.vastus_lateralis_r': [ [ - 0.117479, 0.766469, - 0.022581 ], [ - 0.110396, 0.732218, - 0.026356 ] ],
+  }, true ],
+  [ 2, 'models/upper_limb_muscles/muscles_full.glb', {
+    'muscle.deltoid_r': [ [ - 0.095711, 1.374383, - 0.089184 ], [ - 0.201228, 1.299504, - 0.061696 ] ],
+    'muscle.triceps_brachii_r': [ [ - 0.206874, 1.305381, - 0.06419 ], [ - 0.214026, 1.296894, - 0.049255 ] ],
+    'muscle.infraspinatus_r': [ [ - 0.120302, 1.377797, - 0.091689 ], [ - 0.128698, 1.365615, - 0.095631 ] ],
+  }, true ],
 ];
 
 // the places of every part of a model's file, [ x, y, z, ... ]; faces: its triangles
@@ -111,9 +123,10 @@ for ( const [ places, file, set ] of ANEW ) {
   } );
 }
 // a stored page's picture is drawn again only when it would come out as it was: not with a part that was drawn anew since
+// and looks another way
 for ( const [ what, places, ids, same ] of [
   [ 'a page of the leg from before', undefined, [ 'femur_r', 'muscle.sartorius_r' ], true ],
-  ...ANEW.flatMap( ( [ step, , set ] ) => Object.keys( set ).flatMap( ( id ) => [ [ `a page with ${ id } from before it was drawn anew`, step, [ 'humerus_r', id ], false ], [ `a page with ${ id } made since`, PLACES, [ 'humerus_r', id ], true ] ] ) ),
+  ...ANEW.flatMap( ( [ step, , set, alike = false ] ) => Object.keys( set ).flatMap( ( id ) => [ [ `a page with ${ id } from before it was drawn anew`, step, [ 'humerus_r', id ], alike ], [ `a page with ${ id } made since`, PLACES, [ 'humerus_r', id ], true ] ] ) ),
 ] ) {
   done ++;
   if ( sameModel( { model: 'x', view: { places } }, 'x', ids, app ) !== same ) bad.push( `${ what }: ${ same ? 'not ' : '' }drawn again` );
