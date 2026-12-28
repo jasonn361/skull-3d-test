@@ -122,6 +122,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   if ( meta.solo && v.parts.has( meta.solo ) ) {
     soloWas = { ghost: v.ghostOn, iso: shared.uIso.value, viewName: v._viewName };
     const keepIds = new Set( Array.isArray( meta.soloParts ) ? meta.soloParts : [ meta.solo ] );
+    v.cover( keepIds );
     for ( const [ id, p ] of v.parts ) {
       if ( ! p.mesh ) continue;
       solo.push( [ p.mesh, p.mesh.visible ] );

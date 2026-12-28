@@ -261,6 +261,14 @@ class LandmarkFeature {
     return this.depth === 'all' || entry.card.depth === 'core' || this.addressed === entry.id;
   }
 
+  // A part picked by her finger: its colours and names (10 to 15 ms) come a turn after its card. Whoever asks for them until
+  // then (the page's layout, the Relations tab) is answered by that one.
+  soon() {
+    const go = this.later = () => { if ( this.later === go ) { this.later = false; this.sync(); } };
+    this.viewer._afterDrawn( go );
+    setTimeout( go, 250 ); // (no frame comes: the page was left right after the tap)
+  }
+
   sync( soon = false ) {
     if ( ! this.panel || this.later ) return;
     if ( this.lastDepth !== this.depth ) {

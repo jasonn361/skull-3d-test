@@ -172,7 +172,7 @@ const CSS = `
    look's own colours for its text, line, button, focus ring and shadow instead of the page's. */
 #install-hint { --text: #E9EDF3; --muted: #A3AEBC; --line: rgba(255, 255, 255, 0.09); --on-bg: #E9EDF3; --on-text: #151A22;
   --focus: #7CC4FF; --shadow: 0 6px 24px rgba(0, 0, 0, 0.35); color: var(--text); color-scheme: dark;
-  background: rgba(24, 29, 39, 0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  background: rgba(24, 29, 39, 0.97); }
 @media (max-width: 520px) {
   #install-hint .ih-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; }
   #install-hint .ih-steps li { width: auto; }
@@ -201,9 +201,9 @@ html.np-open #install-hint { display: none; }
 /* a phone has no room for it beside the card, the list, My notes or the review (its first line stood past the edge of the
    screen): it waits while one of them is open and is there on the model and on the Study page */
 @media (max-width: 599px), (max-height: 480px) {
-  html:not([data-page="home"]) body:is(.list-open, .reviewing, .my-notes-open) #install-hint, html:not([data-page="home"]) #card:not([hidden]) ~ #install-hint { display: none; }
+  html:not([data-page="home"]) body:is(.list-open, .reviewing, .my-notes-open) #install-hint, html:not([data-page="home"]) #install-hint.card-open { display: none; }
 }
-#install-hint:has(~ #notice:not([hidden])), #notice:not([hidden]) ~ #install-hint { display: none; }
+.notice-on > #install-hint { display: none; }
 @media (forced-colors: active) { #install-hint .ih-ok, #install-hint .ih-pic { border: 1px solid ButtonText; } }
 `;
 
@@ -254,6 +254,7 @@ export function showHint( { win = window, storage = win.localStorage, found, pro
   const notice = doc.getElementById( 'notice' );
   // (it stands where the notices do: main.js placeToasts)
   for ( const name of [ '--toast-x', '--toast-w', '--toast-b' ] ) if ( notice?.style.getPropertyValue( name ) ) card.style.setProperty( name, notice.style.getPropertyValue( name ) );
+  card.classList.toggle( 'card-open', doc.getElementById( 'card' )?.hidden === false ); // (main.js updateInsets from here on)
   ( notice?.parentNode || doc.body ).insertBefore( card, notice || null );
   return card;
 }

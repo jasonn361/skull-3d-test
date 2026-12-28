@@ -248,6 +248,8 @@ export function sectionFromRegion( region, regions = REGISTRY.regions, alone = f
   section.status = region.status;
   if ( Array.isArray( region.was ) ) section.was = [ ...region.was ];
   if ( Array.isArray( region.layer_of ) ) section.layerOf = [ ...region.layer_of ];
+  // (the regions whose bones its muscles' Plays move or move on: joinedSection)
+  if ( region.bones_with ) section.playsWith = [ ...new Set( [ ...region.bones_with, ...( region.bones_mirror || [] ) ] ) ];
   section.label = region.label;
   // a cut view ("See inside") is named by its registry label, so that a new cut needs no line in js/i18n.js
   if ( region.cut_of && region.label && typeof region.label === 'object' ) addSectionText( section.labelKey, region.label );
@@ -333,8 +335,7 @@ function joinedSection( region, regions ) {
   section.label = region.label;
   section.titleKey = section.labelKey + '_short'; // the title button's short name (js/i18n.js)
   // a choice of the region and layer picker (js/mix.js): its name is made from its regions and layers. The button
-  // over the parts list names its regions only: the layers stand right under it, each with its own tick (with them
-  // in the name too, three regions and three layers took five lines of the 260 px list)
+  // over the parts list says its regions only: the layers stand right under it, each with its own tick
   if ( region.mix ) { section.mix = true; addSectionText( section.labelKey, region.label ); addSectionText( section.titleKey, region.title || region.label ); }
   return section;
 }

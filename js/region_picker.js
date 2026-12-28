@@ -298,8 +298,9 @@ export class RegionPicker {
     this.layerNote.textContent = notes.join( ' ' );
     this.layerNote.hidden = ! notes.length;
     const id = this.choice(), n = this.ticked.size;
-    const layersShown = [ ...this.layersOn ].filter( ( l ) => have.has( l ) ).length || 1;
-    this.sum.textContent = n ? fill( t( 'picker_sum' ), { r: n, l: layersShown } ) : t( 'picker_none' );
+    // (the name the choice will have: js/mix.js nameOf, here with the bones named too)
+    const layers = [ ...this.layersOn ].filter( ( l ) => have.has( l ) );
+    this.sum.textContent = n ? nameOf( MIX()?.nameOf( this.registry, [ ...this.ticked ], layers.length ? layers : [ 'bone' ], true ) ) : t( 'picker_none' );
     this.go.disabled = ! id;
     this.go.dataset.target = id || '';
   }

@@ -27,6 +27,11 @@ leg p. 112 to 133), read against Wikipedia's articles on the single muscles, mos
                     its upper end, as high as Z-Anatomy's own patch of it.
     flexor digitorum profundus      its top lies above the shaft, in the hollow on the inner side of the coronoid process (Gray 1918,
                     in Wikipedia's articles on the ulna and on that process).
+Two that arise along one line past several places:
+    masseter        the whole lower border of the cheekbone and the zygomatic arch, in front up to the zygomatic process of the
+                    maxilla (VTT and the other sources of its card; Gray, in Wikipedia's article on it).
+    vastus lateralis    from the greater trochanter down the outer lip of the gluteal tuberosity to that of the linea aspera (Gray, in
+                    Wikipedia's article on it; Elsevier Complete Anatomy, origin of vastus lateralis muscle, 21632).
 The ends of a ligament are those its own card names (the line "Attachments"), and:
     anterior, posterior longitudinal ligament   the front, the back of each vertebra's body from its upper to its lower border;
                     between two of them lies the disc, which the ligament is attached to as well (VTT p. 57, Kenhub).
@@ -72,6 +77,7 @@ BY, SCRAP = 0.0035, 0.05            # one of several bands lies between two bone
 TINY = 6e-5                         # the most any has of it only passes. A band smaller than this (m2, all round) has an end on either side, however
 MEET, SMALL, WIDE = 0.25, 0.1, 0.5  # near both bones run to all of it; so has a larger one of several where its ends share this much of the smaller
                                     # one, or have less or more of it than this
+PASSING = ('lig.superior_costotransverse',)     # each of its bands goes from a rib to the vertebra above; the twelfth rib's runs past the eleventh rib on its way
 RIBS = {'radiate_head_of_rib': 0, 'intra_articular_costal': 0.005}      # from a rib to the two vertebrae beside its head: those that have a part of it
                                     # or lie this near (m; the one inside the joint is fastened to the disc between the two)
 NO_BAND = re.compile('_disc|labrum|menisc|annular|membrane|sacroiliac|pubic|intercornual')      # from its end (or, if more)
@@ -92,6 +98,9 @@ WHERE = {
     'sternothyroid.insertion': ('larynx.thyroid_cartilage.oblique_line',),
     'rectus_capitis_posterior_major.insertion': ('occipital_bone',),
     'anconeus.insertion': ('ulna',),
+    # (along one line from the first place to the last: what lies between them belongs to it as well)
+    'masseter.origin': ('maxilla.zygomatic_process', 'zygomatic_bone', 'temporal_bone.zygomatic_process'),
+    'vastus_lateralis.origin': ('femur.greater_trochanter', 'femur.gluteal_tuberosity', 'femur.linea_aspera'),
 }
 # How far along a bone (along the place on it that is named) a muscle arises or ends, as shares of its length from above.
 SPAN = {
@@ -127,6 +136,7 @@ RULES = {
     'inferior_oblique.origin': lambda V, m: furthest(V, -outward(V), 0.006),
     'occipitalis.origin': lambda V, m: edge(V, DOWN, 0.005),
     'flexor_digitorum_profundus.origin': lambda V, m: m | V.near(place('ulna_r', None, (0, 0.21)), 0.003),
+    'vastus_lateralis.origin': lambda V, m: m | gap(V, 'femur_r', 'femur.gluteal_tuberosity', 'femur.greater_trochanter'),
     'subclavius.origin': lambda V, m: m & furthest(V, -outward(V), 0.022),                          # (where the first rib joins its cartilage: it lies on the rib for 3 cm more)
     'subclavius.insertion': lambda V, m: m & nearer(V, 'clavicle_r', 'rib_1_r'),                    # (squeezed in between the two there: only the side to the collarbone)
     'palmaris_longus.insertion': lambda V, m: furthest(V, DOWN, 0.07) & (breadth(V) > 0.011),       # (the palm's sinew sheet itself)
@@ -230,6 +240,11 @@ def edge(V, way, deep, wide=0.003):
     """The same all along the edge of a sheet: at each place across it counted from the edge there."""
     across = np.array([abs(way[1]), 0, 0]) if way[1] else UP; x, t = V.p @ way, cKDTree((V.p @ across)[:, None])
     return x > np.array([x[j].max() for j in t.query_ball_point(t.data, wide)]) - deep
+
+
+def gap(V, bone, one, other, deep=0.003):
+    """The strip of a muscle along the shortest way from one place on a bone to another."""
+    a, b = place(bone, one), place(bone, other); r, i = cKDTree(b).query(a); return V.near(V.onto(along(np.array([a[r.argmin()], b[i[r.argmin()]]]), 0.001)), deep)
 
 
 def to_the_tibia():
@@ -448,7 +463,7 @@ def its_bones(V, here, cut, off, names, part):
         spine = [i for i in order if names[i].startswith('vertebra_') and (i in there or near[i] < RIBS[of])][:2]; return [i for i in order if names[i].startswith('rib_') and near[i] < BY][:1] + spine, []
     by = [i for i in order if near[i] < BY]
     if len(by) > 1:
-        two = list(min(itertools.combinations(by, 2), key=lambda p: rests(here, off[p[0]], off[p[1]]))); return two, [] if V.a[here].sum() < TINY else [i for i in there if i not in two]
+        two = list(min(itertools.combinations(by, 2), key=lambda p: rests(here, off[p[0]], off[p[1]]))); return two, [] if V.a[here].sum() < TINY or part.startswith(PASSING) else [i for i in there if i not in two]
     return there[:2], there[2:]
 
 

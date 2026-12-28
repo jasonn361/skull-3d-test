@@ -342,6 +342,7 @@ function toPages( tier, figs, perPage ) {
 }
 const planCache = new Map(); // group key + depth + level -> its pages (the next page is planned once)
 async function groupSheets( app, group ) {
+  app.viewer.cover( group.parts );
   const key = group.key + '|' + group.depth + '|' + app.viewer.level + '|' + group.parts.join();
   if ( planCache.has( key ) ) return planCache.get( key );
   const v = app.viewer, lm = app.landmarks, data = await treeData( app );
@@ -441,6 +442,7 @@ export function withRest( app, ids, fn ) {
 // these parts alone, from a figure's camera, with tints (part id -> colour) while fn runs
 function withParts( app, ids, cam, tints, fn ) {
   const v = app.viewer, c = v.camera, keep = new Set( ids );
+  v.cover( ids );
   const was = { p: c.position.clone(), q: c.quaternion.clone(), up: c.up.clone(), fov: c.fov, near: c.near, far: c.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, tints: v._tints, through: v._through, tinted: v.tinted, vis: [] };
   try {
     for ( const [ id, p ] of v.parts ) {

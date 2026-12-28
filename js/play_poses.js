@@ -45,7 +45,7 @@ export class PlayPoses {
     this.groups = null;       // what turns whole (js/muscle_motion.js _groupsOf)
     this.ready = false;
     this.held = null;         // the place the movement stands at { t, lead, parts, runs }, exactly
-    this.now = null;          // what the frame is made from: { k: its first pose, w: the four shares } or held
+    this.now = null;          // what the frame is made from: { k: its first pose, w: the four shares } or a place it stood at (one with parts: held, or the one before it)
     this.ms = 0;              // what all this took
     this.job = this._all();
   }
@@ -265,14 +265,14 @@ export class PlayPoses {
   }
 
   // the shares for the graphics chip (js/cel-material.js posed)
-  toChip() { if ( this.now === this.held ) POSE.value.set( 1, 0, 0, 0 ); else POSE.value.fromArray( this.now.w ); }
+  toChip() { if ( this.now.parts ) POSE.value.set( 1, 0, 0, 0 ); else POSE.value.fromArray( this.now.w ); }
 
   // The box round a part's points in that frame, or a little more: [ min x, y, z, max x, y, z ]. undefined: it is not known here.
   // (No point is outside the same sum of the four boxes, a share below nothing taken from their other side)
   box( id ) {
     const K = this.parts.get( id ), now = this.now;
     if ( ! K || K.still ) return undefined;
-    if ( now === this.held ) return now.parts.get( id )?.B || ( K.rest ||= boxOf( K.s.pos ) );
+    if ( now.parts ) return now.parts.get( id )?.B || ( K.rest ||= boxOf( K.s.pos ) );
     const { k, w } = now, b = K.box;
     for ( let i = 0; i < 3; i ++ ) {
       let lo = 0, hi = 0;
@@ -286,7 +286,7 @@ export class PlayPoses {
   put( id, g, pos, nrm ) {
     const K = this.parts.get( id );
     if ( K?.g !== g ) return undefined;
-    if ( this.now === this.held ) { const H = this.held.parts.get( id ); if ( ! H?.P ) return false; pos.set( H.P ); if ( nrm && H.N ) nrm.set( H.N ); return true; }
+    if ( this.now.parts ) { const H = this.now.parts.get( id ); if ( ! H?.P ) return false; pos.set( H.P ); if ( nrm && H.N ) nrm.set( H.N ); return true; }
     if ( K.still ) return false;
     if ( K.inPlace && K.turned ) return undefined;
     mix( K.P, this.now, pos, 0 );
@@ -299,7 +299,7 @@ export class PlayPoses {
 
   // the ends of a run of lines (j 0: where each line begins, 1: where it ends) into out from `to` on; false: not known here
   line( ends, j, out, to ) {
-    if ( this.now === this.held ) { const H = this.held.runs.get( ends ); if ( H ) out.set( H[ j ], to ); return !! H; }
+    if ( this.now.parts ) { const H = this.now.runs.get( ends ); if ( H ) out.set( H[ j ], to ); return !! H; }
     const R = this.runs.get( ends );
     if ( R ) mix( R.P[ j ], this.now, out, to );
     return !! R;

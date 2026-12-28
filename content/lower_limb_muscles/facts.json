@@ -1778,7 +1778,7 @@
     "en": "psoas minor"
    },
    "text": {
-    "vi": "Bám tận: đường lược xương mu và gò chậu mu của xương chậu.",
+    "vi": "Bám tận: mào lược xương mu và gò chậu mu của xương chậu.",
     "en": "Insertion: the pecten pubis and the iliopubic eminence of the hip bone."
    },
    "depth": "core",
@@ -2804,7 +2804,7 @@
     "en": "pectineus"
    },
    "text": {
-    "vi": "Nguyên ủy: đường lược xương mu.",
+    "vi": "Nguyên ủy: mào lược xương mu.",
     "en": "Origin: the pectineal line (pecten) of the pubis."
    },
    "depth": "core",
@@ -4941,7 +4941,7 @@
     "en": "gastrocnemius"
    },
    "text": {
-    "vi": "Bám tận: ụ gót qua gân gót.",
+    "vi": "Bám tận: củ gót qua gân gót.",
     "en": "Insertion: the calcaneal tuberosity through the calcaneal tendon."
    },
    "depth": "core",
@@ -5099,7 +5099,7 @@
     "en": "soleus"
    },
    "text": {
-    "vi": "Bám tận: ụ gót qua gân gót.",
+    "vi": "Bám tận: củ gót qua gân gót.",
     "en": "Insertion: the calcaneal tuberosity through the calcaneal tendon."
    },
    "depth": "core",
@@ -5236,7 +5236,7 @@
     "en": "calcaneal tendon"
    },
    "text": {
-    "vi": "Bám tận: ụ gót.",
+    "vi": "Bám tận: củ gót.",
     "en": "Insertion: the calcaneal tuberosity."
    },
    "depth": "core",
@@ -6254,7 +6254,7 @@
     "en": "abductor hallucis"
    },
    "text": {
-    "vi": "Nguyên ủy: mỏm trong ụ gót, mạc giữ gân gấp và cân gan chân.",
+    "vi": "Nguyên ủy: mỏm trong củ gót, mạc giữ gân gấp và cân gan chân.",
     "en": "Origin: the medial process of the calcaneal tuberosity, the flexor retinaculum and the plantar aponeurosis."
    },
    "depth": "core",
@@ -6388,7 +6388,7 @@
     "en": "flexor digitorum brevis"
    },
    "text": {
-    "vi": "Nguyên ủy: mỏm trong ụ gót và cân gan chân.",
+    "vi": "Nguyên ủy: mỏm trong củ gót và cân gan chân.",
     "en": "Origin: the medial process of the calcaneal tuberosity and the plantar aponeurosis."
    },
    "depth": "core",
@@ -6522,7 +6522,7 @@
     "en": "abductor digiti minimi"
    },
    "text": {
-    "vi": "Nguyên ủy: ụ gót và cân gan chân.",
+    "vi": "Nguyên ủy: củ gót và cân gan chân.",
     "en": "Origin: the calcaneal tuberosity and the plantar aponeurosis."
    },
    "depth": "core",
@@ -7171,7 +7171,7 @@
     "en": "flexor digiti minimi brevis"
    },
    "text": {
-    "vi": "Nguyên ủy: lồi củ xương hộp và nền xương đốt bàn chân V.",
+    "vi": "Nguyên ủy: lồi xương hộp và nền xương đốt bàn chân V.",
     "en": "Origin: the tuberosity of the cuboid and the base of the fifth metatarsal."
    },
    "depth": "core",
@@ -8257,7 +8257,7 @@
     "en": "plantar aponeurosis"
    },
    "text": {
-    "vi": "Chỗ bám: phía sau vào mỏm trong ụ gót; phía trước chia thành năm dải tới năm ngón chân, tận hết ở bao xơ của các gân gấp.",
+    "vi": "Chỗ bám: phía sau vào mỏm trong củ gót; phía trước chia thành năm dải tới năm ngón chân, tận hết ở bao xơ của các gân gấp.",
     "en": "Attachments: behind, the medial process of the calcaneal tuberosity; in front it divides into five bands, one to each toe, which end in the fibrous sheaths of the flexor tendons."
    },
    "depth": "core",

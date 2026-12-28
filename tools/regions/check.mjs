@@ -6,9 +6,11 @@
 //   - a member's model (manifest) or its parts tree holds a part the list does not, or misses one
 //   - one part is in two members of the same region and layer (it would load twice)
 //   - a member is missing from the list, or the list names one the registry does not have
+//   - a ready view made of other regions does not have the short name js/mix.js gives such a choice
 //     node tools/regions/check.mjs        exit 0 pass / 1 fail; last line "TEXTBOOK REGIONS: PASS|FAIL"
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
@@ -75,6 +77,24 @@ for ( const r of reg.regions ) {
     const was = classNames.get( k );
     if ( ! was ) classNames.set( k, { names: v, from: r.id } );
     else if ( was.names.vi !== v.vi || was.names.en !== v.en ) bad( `class "${ k }": ${ was.from } names it ${ was.names.vi } / ${ was.names.en }, ${ r.id } names it ${ v.vi } / ${ v.en } (a view with both shows one name for all of them)` );
+  }
+}
+
+// (person, 2026-12-28) A view of several regions or layers is never named by all of them joined with "+": the ready views
+// made of other regions carry the name js/mix.js gives such a choice (nameOf), here and in js/i18n.js (which the page's
+// own check compares with the registry's); every other choice gets it there when it is made.
+{
+  const box = {};
+  vm.runInNewContext( fs.readFileSync( path.join( ROOT, 'js', 'mix.js' ), 'utf8' ), box );
+  const M = box.SkullMix, words = fs.readFileSync( path.join( ROOT, 'js', 'i18n.js' ), 'utf8' );
+  const same = ( a, b ) => !! a && a.vi === b.vi && a.en === b.en;
+  const text = ( key ) => { const m = words.match( new RegExp( '^  ' + key + ': (\\{.*?\\}),', 'm' ) ); return m ? JSON.parse( m[ 1 ] ) : null; };
+  for ( const r of reg.regions ) {
+    if ( ! ( r.members || [] ).length ) continue;
+    const { regions, layers } = M.selectionOf( reg, r.id ), name = M.nameOf( reg, regions, layers ), title = M.nameOf( reg, regions, [ 'bone' ] );
+    if ( ! same( r.label, name ) ) bad( `${ r.id }: the registry names it ${ r.label?.vi } / ${ r.label?.en }, the rule ${ name.vi } / ${ name.en }` );
+    if ( ! same( text( `section_${ r.id }` ), name ) ) bad( `${ r.id }: js/i18n.js section_${ r.id } is not ${ name.vi } / ${ name.en }` );
+    if ( ! same( text( `section_${ r.id }_short` ), title ) ) bad( `${ r.id }: js/i18n.js section_${ r.id }_short is not ${ title.vi } / ${ title.en }` );
   }
 }
 

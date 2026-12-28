@@ -37,7 +37,7 @@
    "id": "cart.tibial_plateau",
    "layer": "bone",
    "names": {
-    "vi": "sụn khớp của mặt khớp trên xương chày",
+    "vi": "sụn khớp của diện khớp trên xương chày",
     "vi_alt": [],
     "en": "articular cartilage of the superior articular surfaces of the tibia"
    },
@@ -57,7 +57,7 @@
    "id": "cart.fibular_facet_of_tibia",
    "layer": "bone",
    "names": {
-    "vi": "sụn khớp của mặt khớp mác xương chày",
+    "vi": "sụn khớp của diện khớp mác xương chày",
     "vi_alt": [],
     "en": "articular cartilage of the fibular articular facet of the tibia"
    },

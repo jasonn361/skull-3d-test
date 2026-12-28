@@ -723,7 +723,7 @@
    "external": true,
    "part": "clavicle",
    "names": {
-    "vi": "diện khớp cùng vai",
+    "vi": "diện khớp mỏm cùng",
     "en": "acromial facet"
    },
    "vi_status": "checked"
@@ -1082,7 +1082,7 @@
    "external": true,
    "part": "radius",
    "names": {
-    "vi": "mặt khớp cổ tay",
+    "vi": "diện khớp cổ tay",
     "en": "carpal articular surface"
    },
    "vi_status": "checked"
