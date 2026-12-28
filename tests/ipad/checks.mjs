@@ -575,14 +575,18 @@ export const CHECKS = [
         v.moveSize.turn.step = 3;
         return { x: r.left + ( i.left + v.width - i.right ) / 2, y: r.top + ( i.top + v.height - i.bottom ) / 2 };
       } );
-      for ( const way of [ 1, -1 ] ) {
+      // (on a slow computer one picture takes over half a second, and two turns may hold only three smaller ones: it turns until there are four)
+      const smaller = () => a.evaluate( () => window.__one.frames.filter( ( f ) => f[ 0 ] < f[ 2 ] ).length );
+      let turns = 0;
+      for ( let way = 1; turns < 2 || ( turns < 8 && await smaller() < 4 ); way = - way ) {
         await L.fingerPath( a, L.line( box.x - 110 * way, box.y, box.x + 110 * way, box.y, 14 ), 30, 0 );
         await a.waitForFunction( () => ! window.skullApp.viewer.moving, null, { timeout: 60000 } );
         await a.waitForTimeout( 900 );
+        turns ++;
       }
       const one = await a.evaluate( () => { const v = window.skullApp.viewer, W = window.__one; W.seen.disconnect(); delete v.renderNow; return { set: W.set, frames: W.frames }; } );
       const small = one.frames.filter( ( f ) => f[ 0 ] < f[ 2 ] ), end = one.frames[ one.frames.length - 1 ], sizes = new Set( one.frames.map( ( f ) => f[ 2 ] + 'x' + f[ 3 ] ) );
-      t.ok( small.length > 3 && end[ 0 ] === end[ 2 ] && end[ 1 ] === end[ 3 ], 'two turns with the finger: ' + small.length + ' smaller pictures (' + ( small[ 0 ] || [] ).slice( 0, 2 ).join( 'x' ) + '), and at rest the sharp one (' + end.slice( 0, 2 ).join( 'x' ) + ')', JSON.stringify( one.frames.slice( 0, 6 ) ) );
+      t.ok( small.length > 3 && end[ 0 ] === end[ 2 ] && end[ 1 ] === end[ 3 ], turns + ' turns with the finger: ' + small.length + ' smaller pictures (' + ( small[ 0 ] || [] ).slice( 0, 2 ).join( 'x' ) + '), and at rest the sharp one (' + end.slice( 0, 2 ).join( 'x' ) + ')', JSON.stringify( one.frames.slice( 0, 6 ) ) );
       t.ok( one.set === 0 && sizes.size === 1, 'the size of the canvas is never set meanwhile (' + one.set + ' times; ' + [ ...sizes ].join( ', ' ) + ')' );
       t.ok( one.frames.every( ( f ) => f[ 4 ] <= 2 ), 'memory for two pictures at most' );
       // the same view in both pages: the sharp picture, and the small one of a movement as it is stretched over the canvas
