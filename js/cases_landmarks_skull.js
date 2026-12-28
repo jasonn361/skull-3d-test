@@ -1,7 +1,7 @@
 // Self-test cases for the skull landmarks (step 1: the sutures and the points). One card may lie
 // on several bones (model.card); these check the data, the colours, the regions at each level,
 // a tap on a suture, the names in both languages and the level change that reads a regions file.
-import { decodeBytes, decodeRuns } from './regions.js';
+import { decodeBytes, decodeRuns, valueAt } from './regions.js';
 import { t } from './i18n.js';
 import { checkTypicalAreas } from './cases_landmarks.js';
 
@@ -267,7 +267,7 @@ function tapInside( regions, id ) {
   const cut = id && o?.cuts.get( id );
   if ( ! cut ) return null;
   const others = [ ...o.cuts.entries() ].filter( ( [ key ] ) => key !== id ).map( ( [ , value ] ) => value );
-  const order = [ ...cut.tris.keys() ].map( ( n ) => ( { n, g: cut.g[ n * 3 ] + cut.g[ n * 3 + 1 ] + cut.g[ n * 3 + 2 ] } ) ).sort( ( a, b ) => a.g - b.g );
+  const order = [ ...cut.tris.keys() ].map( ( n ) => ( { n, g: valueAt( cut, n, 1 / 3, 1 / 3, 1 / 3 ) } ) ).sort( ( a, b ) => a.g - b.g );
   const position = o.mesh.parent.geometry.getAttribute( 'position' );
   for ( const { n } of order ) {
     const face = cut.tris[ n ];

@@ -50,7 +50,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: diện khớp cùng vai của xương đòn và diện khớp đòn ở mỏm cùng vai.",
+      "vi": "Che phủ: diện khớp mỏm cùng của xương đòn và diện khớp đòn ở mỏm cùng vai.",
       "en": "Covers: the acromial facet of the clavicle and the clavicular facet of the acromion.",
       "facts_in_text": [
        "f.cart.acromioclavicular.o"
@@ -300,7 +300,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: đài quay ở đỉnh chỏm xương quay và vành khăn quay ở quanh chỏm.",
+      "vi": "Che phủ: đài quay ở đỉnh chỏm xương quay và diện khớp vòng xương quay ở quanh chỏm.",
       "en": "Covers: the articular facet on top of the head of the radius and the articular circumference around it.",
       "facts_in_text": [
        "f.cart.head_of_radius.o"
@@ -323,7 +323,7 @@
       ]
      },
      {
-      "vi": "Sụn phủ kín đài quay nhưng chỉ phủ khoảng 240° của vành khăn quay; một phần ba còn lại, ở phía ngoài, không có sụn.",
+      "vi": "Sụn phủ kín đài quay nhưng chỉ phủ khoảng 240° của diện khớp vòng xương quay; một phần ba còn lại, ở phía ngoài, không có sụn.",
       "en": "It covers the whole articular facet but only about 240° of the articular circumference; the other third, on the outer side, is bare.",
       "facts_in_text": [
        "f.cart.head_of_radius.bare_third"
@@ -430,7 +430,7 @@
    "id": "cart.carpal_surface_of_radius",
    "type": "ligament",
    "names": {
-    "vi": "sụn khớp của mặt khớp cổ tay xương quay",
+    "vi": "sụn khớp của diện khớp cổ tay xương quay",
     "vi_alt": [],
     "en": "articular cartilage of the carpal articular surface of the radius",
     "vi_draft": true
@@ -440,7 +440,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: mặt khớp cổ tay ở đầu dưới xương quay, nơi tiếp khớp với xương thuyền và xương nguyệt.",
+      "vi": "Che phủ: diện khớp cổ tay ở đầu dưới xương quay, nơi tiếp khớp với xương thuyền và xương nguyệt.",
       "en": "Covers: the carpal articular surface at the lower end of the radius, which meets the scaphoid and the lunate.",
       "facts_in_text": [
        "f.cart.carpal_surface_of_radius.o"

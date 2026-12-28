@@ -160,7 +160,7 @@ PARTS = [
      'vi': 'sụn khớp khuyết trụ xương quay', 'en': 'articular cartilage of the ulnar notch of the radius'},
     # --- radiocarpal joint (VTT 4.2.1.10.1: mặt dưới của đầu dưới xương quay, hai diện cho xương thuyền và xương nguyệt; đĩa khớp)
     {'id': 'cart.carpal_surface_of_radius_r', 'group': 'lgg_radiocarpal', 't': 1.0, 'pieces': [face('radius_r', 'ulna_r', within=CARPALS, invert=True)],
-     'vi': 'sụn khớp của mặt khớp cổ tay xương quay', 'en': 'articular cartilage of the carpal articular surface of the radius'},
+     'vi': 'sụn khớp của diện khớp cổ tay xương quay', 'en': 'articular cartilage of the carpal articular surface of the radius'},
     {'id': 'cart.proximal_carpal_row_r', 'group': 'lgg_radiocarpal', 't': 1.0,
      'pieces': [face(b, FOREARM) for b in ('scaphoid_r', 'lunate_r', 'triquetrum_r')],
      'vi': 'sụn khớp hàng trên xương cổ tay', 'en': 'articular cartilage of the proximal row of carpal bones'},

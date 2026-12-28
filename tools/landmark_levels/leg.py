@@ -62,7 +62,7 @@ PAGE = 'lower_limb'
 TOUCH = 0.0015      # m: a muscle or a ligament is fixed to the bone that lies this near to it
 LIES = 0.003        # m: a tendon lies in the groove that is this near to it
 APART = 0.0055      # m: from one lip of the linea aspera to the other
-FORK = 0.008        # m: where the two muscles beside it part by more than this, the linea aspera ends
+FORK = 0.008        # m: where the two muscles beside it part by more than this further down, the linea aspera ends
 WIDTHS = {'femur.linea_aspera_medial_lip': 1.1, 'femur.linea_aspera_lateral_lip': 1.1, 'femur.medial_supracondylar_line': 1.5, 'femur.lateral_supracondylar_line': 1.5, 'femur.spiral_line': 1.5, 'tibia.soleal_line': 1.7}      # mm: half the width of a line
 
 # what lies between the surfaces of the femur behind, and the places of its two ends
@@ -84,16 +84,18 @@ def within(V, one, two, turn=-0.1):
 # ---------------------------------------------------------------- femur
 class Shaft:
     """The back of the femur as cuts across it: the crest of the linea aspera and its two lips, the two lines that go on from
-    them, each from above down."""
+    them, each from above down. (At the top the gluteus maximus may keep the vastus lateralis off the crest: straight up there.)"""
 
     def __init__(self, V, have):
-        self.V = V; outer, inner = (V.near(cloud('muscle.' + m), TOUCH) for m in ('vastus_lateralis', 'adductor_magnus')); crest = []
+        self.V = V; outer, inner = (V.near(cloud('muscle.' + m), TOUCH) for m in ('vastus_lateralis', 'adductor_magnus')); crest, above = [], []
         for y in np.arange(V.p[have('gluteal_tuberosity'), 1].min() + 0.002, V.p[:, 1].min(), -0.002):
             on = np.where(np.abs(V.p[:, 1] - y) < 0.0012)[0]; c = V.p[on].mean(0); w = np.arctan2(V.p[on, 0] - c[0], c[2] - V.p[on, 2]); back = np.abs(w) < 1.3        # (the angle from straight back, inward)
             a, b = on[k := back & outer[on]][w[k].argmax()], on[k := back & inner[on]][w[k].argmin()]
             if np.linalg.norm(V.p[a] - V.p[b]) > FORK:
-                break
-            crest.append(V.p[on[np.abs(w - (w[on == a] + w[on == b]) / 2).argmin()]])
+                if crest:
+                    break
+                above.append((on, w)); continue
+            middle = (w[on == a] + w[on == b]) / 2; crest += [V.p[i[np.abs(x - middle).argmin()]] for i, x in ([*above, (on, w)] if not crest else [(on, w)])]
         self.crest = V.onto(calmed(np.array(crest), 5)); down = unit(np.gradient(self.crest, axis=0)); side = unit(np.cross(down, calmed(V.n[V.tree_of_places.query(self.crest)[1]], 3)))
         self.lips = {k: V.onto(calmed(self.crest + side * s * APART / 2, 2)) for k, s in (('medial', 1), ('lateral', -1))}
         tubercle, knob = V.p[have('adductor_tubercle')].mean(0), V.p[have('lateral_epicondyle')]; self.low = tubercle[1]; a, b = self.lips['medial'][-1], self.lips['lateral'][-1]; self.top = a[1]

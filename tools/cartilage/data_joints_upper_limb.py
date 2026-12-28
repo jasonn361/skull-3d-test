@@ -124,7 +124,7 @@ CARDS = {
     },
     'cart.acromioclavicular': {
         'facts': [
-            covers('diện khớp cùng vai của xương đòn và diện khớp đòn ở mỏm cùng vai.',
+            covers('diện khớp mỏm cùng của xương đòn và diện khớp đòn ở mỏm cùng vai.',
                    'the acromial facet of the clavicle and the clavicular facet of the acromion.', [TMA_AC, WP_AC]),
             does('làm hai mặt khớp trơn nhẵn, giảm ma sát khi xương vai trượt nhẹ ở đầu ngoài xương đòn.',
                  'makes the two facets smooth and cuts friction as the scapula glides a little on the outer end of the clavicle.',
@@ -179,14 +179,14 @@ CARDS = {
     },
     'cart.head_of_radius': {
         'facts': [
-            covers('đài quay ở đỉnh chỏm xương quay và vành khăn quay ở quanh chỏm.',
+            covers('đài quay ở đỉnh chỏm xương quay và diện khớp vòng xương quay ở quanh chỏm.',
                    'the articular facet on top of the head of the radius and the articular circumference around it.', [VTT, TYH, WP_HR]),
             does('làm chỏm xương quay trơn nhẵn, giảm ma sát khi khuỷu tay gấp, duỗi và khi cẳng tay sấp, ngửa.',
                  'makes the head of the radius smooth and cuts friction as the elbow bends and straightens and the forearm turns.',
                  [TYH_G, TMA_SYN, WP_HR]),
             NATURE,
             ('bare_third', 'shape', 'extra',
-             'Sụn phủ kín đài quay nhưng chỉ phủ khoảng 240° của vành khăn quay; một phần ba còn lại, ở phía ngoài, không có sụn.',
+             'Sụn phủ kín đài quay nhưng chỉ phủ khoảng 240° của diện khớp vòng xương quay; một phần ba còn lại, ở phía ngoài, không có sụn.',
              'It covers the whole articular facet but only about 240° of the articular circumference; the other third, on the outer side, is bare.',
              [FOR, MOR, ISL])],
     },
@@ -213,7 +213,7 @@ CARDS = {
     # ---------------------------------------------------------------- radiocarpal joint
     'cart.carpal_surface_of_radius': {
         'facts': [
-            covers('mặt khớp cổ tay ở đầu dưới xương quay, nơi tiếp khớp với xương thuyền và xương nguyệt.',
+            covers('diện khớp cổ tay ở đầu dưới xương quay, nơi tiếp khớp với xương thuyền và xương nguyệt.',
                    'the carpal articular surface at the lower end of the radius, which meets the scaphoid and the lunate.',
                    [VTT, TYH, TMA_W]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi bàn tay gấp, duỗi và nghiêng sang hai bên ở cổ tay.',

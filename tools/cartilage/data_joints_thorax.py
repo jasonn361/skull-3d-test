@@ -49,7 +49,7 @@ CARDS = {
         'facts': [
             covers('mặt khớp của các đầu sườn, nơi xương sườn tiếp khớp với thân đốt sống ngực.',
                    'the facets on the heads of the ribs, where the ribs meet the thoracic vertebral bodies.', [KH_CV, GRAY, TMA_R]),
-            does('làm mặt khớp đầu sườn trơn nhẵn, giảm ma sát khi đầu sườn trượt nhẹ lúc thở.',
+            does('làm diện khớp đầu sườn trơn nhẵn, giảm ma sát khi đầu sườn trượt nhẹ lúc thở.',
                  'makes the facets smooth and cuts friction as the heads of the ribs glide a little in breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV])],
         'also': ['f.rib_6.head.two_vertebrae'],
         'rel': [f'rib_{i}' for i in range(1, 13)],

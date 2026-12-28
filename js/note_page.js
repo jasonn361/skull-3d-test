@@ -18,6 +18,7 @@ import { Book, forgetLeaf } from './notes_book.js';
 import { contentPartId, latinOf, nowId } from './content.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 import { PLACES, isOld, spotNow, spotThen, viewNow, sameModel, asThen } from './places.js';
+import { valueAt } from './regions.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
 export const ONE_ROW_MIN = 760; // from this window width the header and the tools share one row (the iPad upright: 810)
@@ -401,7 +402,7 @@ function labelSamples( app, id, c ) {
   if ( cut && cut.tris.length ) {
     const pos = mesh.geometry.getAttribute( 'position' ), nor = mesh.geometry.getAttribute( 'normal' );
     const n = cut.tris.length, step = Math.max( 1, Math.ceil( n / ( c.maxSamples || LABEL_SAMPLES ) ) );
-    const gOf = ( i ) => ( cut.g[ i * 3 ] + cut.g[ i * 3 + 1 ] + cut.g[ i * 3 + 2 ] ) / 3;
+    const gOf = ( i ) => valueAt( cut, i, 1 / 3, 1 / 3, 1 / 3 );
     let idx = [];
     for ( let i = 0; i < n; i += step ) if ( gOf( i ) < 0 ) idx.push( i );
     // a small patch (a point) may have no piece wholly inside it: its most inside piece stands for it
@@ -456,7 +457,7 @@ function labelPick( app, entries, c ) {
   const insideOf = ( s ) => {
     if ( s.inside ) return s.inside;
     const set = new Set(), cut = s.cut;
-    if ( cut ) for ( let i = 0; i < cut.tris.length; i ++ ) if ( cut.g[ i * 3 ] + cut.g[ i * 3 + 1 ] + cut.g[ i * 3 + 2 ] < 0 ) set.add( cut.tris[ i ] );
+    if ( cut ) for ( let i = 0; i < cut.tris.length; i ++ ) if ( valueAt( cut, i, 1 / 3, 1 / 3, 1 / 3 ) < 0 ) set.add( cut.tris[ i ] );
     return ( s.inside = set );
   };
   const over = ( a, b ) => b.zone && ! a.zone && a.order > b.order;   // a is drawn clearly over b
@@ -2045,7 +2046,8 @@ class NotePage {
     let hit = null, most = near ? Math.max( TAG_HIT, 22 / this.ink.getView().scale ) : TAG_HIT;
     for ( const h of this.tagHits ) { const d = Math.hypot( x - h.x, y - h.y ); if ( d <= most ) { most = d; hit = h; } }
     // (a tap beside a tag that has just closed a menu or a strip has done its work)
-    return hit && ( () => { if ( ! ( near && this.shut ) ) this.offerTag( hit.i, hit.b ); } );
+    // (Safari hands the click after a tap beside a button to that button: it must not close what the tap opened, tagTapT)
+    return hit && ( () => { this.tagTapT = performance.now(); if ( ! ( near && this.shut ) ) this.offerTag( hit.i, hit.b ); } );
   }
   offerTag( i, anchor ) {
     if ( this.closed ) return;
