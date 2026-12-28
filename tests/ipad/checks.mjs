@@ -480,7 +480,8 @@ export const CHECKS = [
       const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2000 );
       t.ok( await does( () => window.skullApp.viewer.frameCount ) === f0, 'left alone, nothing is drawn' );
       const muscle = await alone( [ 'muscle.masseter_r' ] );
-      t.ok( muscle.full === 1 && muscle.asked.length <= 2 && muscle.asked.includes( 'head_muscles' ), 'then a muscle: its own file and that of the bones it lies on (' + muscle.asked.join( ', ' ) + ')', JSON.stringify( muscle ) );
+      // (its Play reckons with the muscles and bones round it, hidden or not: those in the same detail, and nothing from further off)
+      t.ok( muscle.full === 1 && [ 'head_muscles', 'neck_muscles' ].every( ( f ) => muscle.asked.includes( f ) ) && ! muscle.asked.some( ( f ) => /limb|pelvi|nerve|vessel/.test( f ) ), 'then a muscle: its own file and those of the muscles and bones round it (' + muscle.asked.join( ', ' ) + ')', JSON.stringify( muscle ) );
       const back = await alone( [ 'femur_r' ] ), two = await alone( [ 'femur_r', 'muscle.masseter_r' ] );
       t.ok( back.full === 1 && two.full === 2 && ! back.asked.length && ! two.asked.length, 'the thigh bone again, then both: nothing is loaded twice', JSON.stringify( [ back, two ] ) );
       // what draws hidden parts (a label page, a picture of a group) finds each in one level of detail

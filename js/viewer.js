@@ -1084,19 +1084,31 @@ export class Viewer {
     read( M.playMembers, ( this.section.members || [] ).length ); // (js/joined.js withPlayParts)
     for ( const p of [ ...this.parts.values(), ...( this.playParts?.values() || [] ) ] ) if ( p.def.mirror_of && ! of.has( p.def.id ) ) of.set( p.def.id, of.get( p.def.mirror_of ) );
     const at = new Map( members.map( ( m, i ) => [ m.id, i ] ) );
-    return this._fileTable = { of, go: members.map( ( m, i ) => [ i, ...( m.layerOf || [] ).map( ( id ) => at.get( id ) ).filter( ( k ) => k !== undefined ) ] ) };
+    return this._fileTable = { of, need: new Map(), go: members.map( ( m, i ) => [ i, ...( m.layerOf || [] ).map( ( id ) => at.get( id ) ).filter( ( k ) => k !== undefined ) ] ) };
   }
   _shows( p ) { return ! p.hidden && ! ( p.aux && ! this.auxOn?.has( p.aux ) ); }
+  // The files that a shown part needs: its own and those that go with it. A muscle, which may play, is bent by the muscles and bones round it, hidden or
+  // not (js/muscle_motion.js reckons with those within 4 cm): beside a coarser latissimus dorsi the biceps had a notch
+  _filesFor( id, p ) {
+    const F = this._files, had = F.need.get( id );
+    if ( had ) return had;
+    const own = F.of.get( id ), out = new Set( [ own, ...F.go[ own ] ] ), b = p.def.layer === 'muscle' && p.def.bbox;
+    if ( b ) for ( const [ other, q ] of [ ...this.parts, ...( this.playParts || [] ) ] ) {
+      const i = F.of.get( other ), c = q.def.bbox;
+      if ( i === undefined || out.has( i ) || ! c || ! [ 'muscle', 'bone', 'cartilage' ].includes( q.def.layer || 'bone' ) ) continue;
+      if ( c.min.every( ( x, k ) => x <= b.max[ k ] + 0.04 && c.max[ k ] >= b.min[ k ] - 0.04 ) ) out.add( i );
+    }
+    F.need.set( id, [ ...out ] );
+    return F.need.get( id );
+  }
   _filesShown() {
-    const F = this._files, out = new Set();
-    for ( const [ id, p ] of this.parts ) if ( this._shows( p ) && F.of.has( id ) ) out.add( F.of.get( id ) );
-    for ( const i of [ ...out ] ) for ( const k of F.go[ i ] ) out.add( k );
+    const out = new Set();
+    for ( const [ id, p ] of this.parts ) if ( this._shows( p ) && this._files.of.has( id ) ) for ( const i of this._filesFor( id, p ) ) out.add( i );
     return out;
   }
   _covers( set ) {
     if ( ! set.files ) return true;
-    const F = this._files;
-    for ( const [ id, p ] of this.parts ) if ( this._shows( p ) && F.of.has( id ) && ! set.files.has( F.of.get( id ) ) ) return false;
+    for ( const [ id, p ] of this.parts ) if ( this._shows( p ) && this._files.of.has( id ) && ! this._filesFor( id, p ).every( ( i ) => set.files.has( i ) ) ) return false;
     return true;
   }
   // does the part have this level's own shape now, or that of the level under it?
