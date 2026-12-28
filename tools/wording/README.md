@@ -18,11 +18,15 @@ left out. Names are not this folder's business: they follow the VTT book and Ter
 ### Both languages
 
 - A card describes the part: third person, present tense, one fact in a sentence. It does not speak to the
-  reader and gives no orders. Memory tips are the one place that may speak to the student.
+  reader and gives no orders. Memory tips are the one place that may speak to the student, and may draw a
+  picture ("Chêm là cái nêm"). A mnemonic keeps its own words.
 - Where anatomy has a term, the sentence uses it. An everyday word may explain it once, in brackets.
 - A name stands in a sentence exactly as the app names the part (`content/index.json`).
 - The short labels stay as they are: `Nguyên ủy:`, `Bám tận:`, `Động tác:`, `Thần kinh:`, `Mạch máu:` and
   `Origin:`, `Insertion:`, `Action:`, `Nerve:`, `Blood supply:`. The text after a label goes on in lower case.
+- A list of names inside a sentence has `and` / `và` before its last name: "a, b and c", "a, b và c". The page's
+  code makes such a list with `listOf()` of `js/i18n.js`, never with `.join( ', ' )`. A list after a label
+  ("Kinds: a, b, c") stays a comma list.
 
 ### Vietnamese
 
@@ -74,6 +78,7 @@ left out. Names are not this folder's business: they follow the VTT book and Ter
 | `python3 tools/wording/fix.py` | Puts the new wording into the data files. Run it after any build tool that writes content. It can run any number of times. `--check` changes nothing. `--sources` also corrects the sentences kept inside the build tools. |
 | `python3 tools/wording/review.py list <pack>` | Lists the sentences of a pack that nobody has read yet, Vietnamese over English, each with an id. |
 | `python3 tools/wording/review.py add edits.tsv <name>` | Takes a list of `id<TAB>new sentence` into `tables/`, after checking that numbers, sides, names, labels and blanks are untouched. |
+| `python3 tools/wording/same_data.py OLD NEW` | Before a release: compares two copies of the site (main and the branch) and passes only when nothing but sentences differs: no name, number, id, key, model or picture. |
 
 How a text gets its new wording (`texts.py`):
 
