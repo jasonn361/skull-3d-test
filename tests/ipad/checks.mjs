@@ -5101,6 +5101,23 @@ export const CHECKS = [
         }
         await ctx.close();
       }
+      // a line on both hip bones: the one on the other side goes and comes with it, and stays while its landmark is picked
+      const { ctx, page: p } = await t.open( '?section=pelvis' ), does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p ); await zoomCalm( p );
+      const stand = ( px ) => does( ( px ) => { const v = window.skullApp.viewer, g = v.controls.target; v._updateMaxDistance(); const w = v.camera.position.clone().sub( g ), far = v.height / 2 / Math.tan( v.camera.fov * Math.PI / 360 ) / ( px || 1e-3 );
+        v.camera.position.copy( g ).add( w.setLength( px ? far : v.controls.maxDistance ) ); v.controls.update(); v.renderNow(); }, px );
+      const both = () => does( () => { const v = window.skullApp.viewer, out = { own: [], other: [] }; v.renderNow();
+        v.scene.traverse( ( o ) => { const kind = o.userData?.landmarkCurve ? 'own' : o.isGroup && o.userData?.landmarkTwin ? 'other' : null; if ( kind ) out[ kind ].push( [ String( o.userData.landmarkCurve || o.userData.landmarkTwin ).split( '@' )[ 0 ], o.visible ] ); } ); return out; } );
+      const pair = await does( () => { const m = window.skullApp.landmarks, r = [ ...m.curves.byId.values() ].find( ( r ) => /^hip_bone_r$/.test( r.part ) ); return r ? [ r.id, r.part ] : null; } );
+      t.ok( !! pair, 'the hip bone has a landmark that is a line' );
+      if ( pair ) {
+        await does( ( id ) => window.skullApp.pickFromList( id ), pair[ 1 ] ); await zoomCalm( p ); await does( () => window.skullApp.viewer.setApart( false, 0 ) ); await L.openCardTab( p, 'landmarks' ); await zoomCalm( p );
+        await stand( 3000 ); const close = await both(); await stand( 0 ); const away = await both(), on = ( l ) => l.map( ( x ) => x[ 1 ] );
+        t.ok( close.own.length && close.other.length && on( close.own ).every( Boolean ) && on( close.other ).every( Boolean ) && ! on( away.own ).some( Boolean ) && ! on( away.other ).some( Boolean ), 'the lines of the hip bone and of the one on the other side: there close by, gone zoomed out', JSON.stringify( { close, away } ) );
+        await does( ( id ) => window.skullApp.landmarks.select( id, { source: 'tree' } ), pair[ 0 ] ); await zoomCalm( p ); await stand( 0 ); const kept = await both(), card = pair[ 0 ].split( '@' )[ 0 ], right = ( l ) => l.some( ( x ) => x[ 0 ] === card ) && l.every( ( x ) => x[ 1 ] === ( x[ 0 ] === card ) );
+        t.ok( right( kept.own ) && right( kept.other ), pair[ 0 ] + ' picked: its line stays on both sides, the others are gone', JSON.stringify( kept ) );
+      }
+      await ctx.close();
     },
   },
   {
