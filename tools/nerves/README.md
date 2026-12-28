@@ -11,7 +11,8 @@ Courses (leg): routes_leg.py brings every stretch that Z-Anatomy has in another 
 course (ROUTES) and draws the nerves it lacks (DRAWN: inferior gluteal, to obturator internus and superior gemellus,
 lateral sural cutaneous, the intermediate cutaneous nerve of the thigh, the sciatic nerve's L4 and S3 roots). The tool is
 tools/vessels/planes.py with LAYER=nerve; its check must end NERVE LAYERS: PASS. The vessels are built round the nerves,
-so after any change here the vessels' whole list runs too (tools/vessels/README.md). The arm has its own routes_arm.py. Way
+so after any change here the vessels' whole list runs too (tools/vessels/README.md). When only a
+ligament or a joint capsule changes after the layer was built, tools/vessels/off_ligaments.py brings the finished lines out of it. The arm has its own routes_arm.py. Way
 points read off cross sections are good to a millimetre or two: STIFF there draws the smoothest line that passes near them.
 Traps in the source: it takes the femoral, obturator and lateral femoral cutaneous nerves from L1 to L3 (the books: L2 to
 L4); "Medial crural cutaneous branches of saphenous nerve" is in truth a branch of the femoral nerve to the upper inner
