@@ -182,6 +182,15 @@ export class Picture {
     this._bind( gl.FRAMEBUFFER, null );
     if ( ! this._later && this.sets.length > 1 ) this._later = setTimeout( this._tidy, KEEP_MS );
   }
+  // (or nothing of it does: what was drawn was not for the eye, js/awake.js)
+  leave() {
+    const s = this.now, gl = this.gl;
+    if ( ! s ) return;
+    this.now = this._to = null;
+    this._bind( gl.FRAMEBUFFER, s.all );
+    gl.invalidateFramebuffer( gl.FRAMEBUFFER, [ gl.COLOR_ATTACHMENT0, ...this._deep ] );
+    this._bind( gl.FRAMEBUFFER, null );
+  }
   // From one to the other (null: the canvas). Cleared first: a browser shows a canvas anew only when something was drawn or
   // cleared on it, a picture put there is neither; and a chip that draws in tiles need not fetch what was there before.
   _put( from, to, w, h, W, H, how ) {

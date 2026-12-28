@@ -21,6 +21,7 @@ import { DrawnAhead } from './ahead.js'; // the chip's programs, made before the
 import { Together } from './together.js'; // the parts that look alike, drawn in one go
 import { MoveSize, moveText, SLOW } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
 import { Picture } from './picture.js'; // the memory the picture is drawn into
+import { Awake } from './awake.js'; // what the next picture is made of, kept at hand on the chip
 import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
 // brief 07: models packed with EXT_meshopt_compression (tools/meshopt_pack.py: lossless codecs, positions and
@@ -762,6 +763,7 @@ export class Viewer {
     this._slots = new Map( [ ...this.parts.keys() ].map( ( id, i ) => [ id, i ] ) );
     // the parts that look alike are drawn in one go (together=0 in the address: each on its own, as before)
     this.together = new Together( this, { off: opts.together === false, lighter: opts.lighter !== false, seen: opts.seen !== false } );
+    this.awake = new Awake( this, { off: opts.awake === false } );
     if ( some ) this.together.readyAhead( this.ahead, some.mat, new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ? fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ) : null );
     // (a part that a Play bends is drawn on its own into the outlines' map as well)
     for ( const strand of new Set( [ ...this.parts.values() ].map( ( p ) => p.def.layer === 'nerve' || p.def.layer === 'vessel' ) ) ) this.ahead.add( this.ink.idMaterial( 0, false, strand ), null, true, { layer: ID_LAYER } );
@@ -4362,6 +4364,7 @@ export class Viewer {
     const wasMoving = this._wasMoving;
     this._wasMoving = false;
     if ( this.suspended || this.testing || ! this.level || this._still ) { this.fpsMeter.settle(); return; }
+    this.together.seen.comes();   // (what waits for the chip comes before anything is asked of it)
     const now = performance.now();
     // The glide after a drag lasts a fixed time, not a fixed number of frames: the damping of a
     // frame is what 0.14 per frame at 60 frames a second takes in the time since the frame before
@@ -4538,9 +4541,9 @@ export class Viewer {
         together = this._begin( true );
       }
     }
-    if ( together?.onTheMove ) together.seen.moving( together, this.camera );   // (now and then: which parts are seen)
+    if ( together?.onTheMove && ! together.sparing ) together.seen.moving( together, this.camera );   // (now and then: which parts are seen)
     const drawScene = () => { if ( together ) together.forPicture( () => renderer.render( this.scene, this.camera ) ); else renderer.render( this.scene, this.camera ); };
-    ink.mesh.visible = inkOn && ! this._noInkPass; // (_noInkPass: js/selftime.js times a frame without the pass)
+    ink.mesh.visible = inkOn && ! this._noInkPass && ! together?.sparing; // (_noInkPass: js/selftime.js times a frame without the pass)
     this.camera.layers.set( 0 );
     if ( ! inkOn ) this.camera.layers.enable( HULL_LAYER );
     if ( this.ghostOn && this.ghostScene && ! this._motionGhostOff && this._shownCount > 1 && ! this.keeping && this.stressCount === 1 ) {

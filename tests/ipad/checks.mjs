@@ -630,10 +630,10 @@ export const CHECKS = [
       t.ok( gone.after === false && gone.again && gone.n < back.hidden, 'the part that covers most (' + gone.id + ') is hidden: at once every part counts as seen, and a moment later fewer are known to lie hidden', JSON.stringify( [ gone, back ] ) );
       // a device that cannot tell: as before, and no error
       const off = await does( async () => {
-        const v = window.skullApp.viewer, S = v.together.seen, R = v.renderer, reads = R.readRenderTargetPixelsAsync, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
-        R.readRenderTargetPixelsAsync = () => Promise.reject( new Error( 'not on this device' ) );
-        for ( let i = 0; i < 4; i ++ ) { S.forget(); S.atRest(); await wait( 60 ); }
-        R.readRenderTargetPixelsAsync = reads; v.renderNow();
+        const v = window.skullApp.viewer, S = v.together.seen, gl = v.renderer.getContext(), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        gl.getBufferSubData = () => { throw new Error( 'not on this device' ); };
+        for ( let i = 0; i < 4 && ! S.off; i ++ ) { S.forget(); S.atRest(); for ( let k = 0; k < 200 && S._asked; k ++ ) await wait( 50 ); }
+        delete gl.getBufferSubData; v.renderNow();
         return { off: S.off, why: S.why, hides: S.hidden( v.camera ) };
       } );
       t.ok( off.off && off.hides === null, 'a device that cannot say what is seen draws every part as before', JSON.stringify( off ) );

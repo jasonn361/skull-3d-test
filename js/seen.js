@@ -2,7 +2,7 @@
 //
 // With the whole body on, two thirds of the parts in the view lie hidden behind others, and the chip works through all
 // their triangles, twice a frame. Which parts are seen the chip can tell: a small picture of the view in which every part
-// has its number for a colour, drawn into a memory of its own and read when the chip is through with it, so that nobody
+// has its number for a colour, drawn into a memory of its own and fetched when the chip is through with it, so that nobody
 // waits for it. Here that is called a look.
 //
 // Two things go by it (js/together.js):
@@ -32,7 +32,9 @@ const PAYS = 1 / 7;      // that is less than so much of what is drawn: twice wh
 const AHEAD = 14;        // pictures: a look of a movement is of the view so much later (it takes that long until the next one is there)
 const AHEAD_TURN = 1;    // radians: but no more of a turn than that
 const MISSES = 3;
-const LATE_MS = 500;     // an answer that takes longer says nothing about a view that moves
+const LAG = 3, LAG_MS = 40, REST_LAG_MS = 100; // a finished look is fetched so many pictures later, and not sooner than that: then the chip has long been through with it
+const SLICE = 1 << 18;   // dots: so many are fetched at a time
+const LATE = 24;         // pictures: an answer that takes longer says nothing about a view that moves
 const HOLDS = 0.12;      // a look holds for views from an eye that is so little away from its own, as a share of the distance to the model (for one of a movement: from the way it went, too)
 const SOON_MS = 60, AGAIN_MS = 400, TRIES = 40; // after the model has come to rest: a look, or a wait for what it takes
 const WORTH = 300000;    // triangles in both pictures of a frame: fewer, and the looks would cost more than they save
@@ -63,6 +65,21 @@ void main() {
 const now = () => performance.now();
 const _m = new THREE.Matrix4(), _p = new THREE.Vector3();
 
+// Whether the chip is through with something one can ask it (a fence). In Safari the page then stands still until everything has been worked
+// off that was asked of the chip before: 5 to 13 ms in the middle of a turn, on a Mac (28 December 2026). There nobody asks, it goes by LAG.
+const NO_FENCE = /apple/i.test( globalThis.navigator?.vendor || '' );
+
+// How many dots of a look, from a to b, are of which part. (A function of its own, called once for each row: Safari's engine makes a loop fast only
+// when what it stands in has been called often. And most dots are of the same part as the one before)
+function countDots( px, a, b, dots ) {
+  let part = px[ a ] & 0xffff, n = 0;   // (red and green: the number; nothing there: 0)
+  for ( let i = a; i < b; i ++ ) {
+    const x = px[ i ] & 0xffff;
+    if ( x === part ) n ++; else { dots[ part ] += n; part = x; n = 1; }
+  }
+  dots[ part ] += n;
+}
+
 export class Seen {
 
   constructor( viewer, { off = false } = {} ) {
@@ -85,7 +102,7 @@ export class Seen {
     this._mats = null;
     this._drawn = new Uint8Array( this.none.length );  // the parts in the lists of this frame, and how far their shape there is off
     this._off = new Float32Array( this.none.length );
-    this._count = new Uint32Array( this.none.length + 1 );
+    this._px = null;                                   // a slice of a look, as the chip gave it
     // the looks' own little scene: the rows of js/together.js, with a list of runs and a table of places of their own, for a look
     // goes on while the pictures after it are sorted
     this._stage = new THREE.Scene(); this._cam = new THREE.Camera(); this._of = new WeakMap();
@@ -200,16 +217,18 @@ export class Seen {
     a.set( tog.places.value.image.data ); t.needsUpdate = true;
     for ( let i = 0; i < this._off.length; i ++ ) a[ i * 16 + 12 ] = this._off[ i ];
     this._cam.projectionMatrix.copy( cam.projectionMatrix ); this._cam.projectionMatrixInverse.copy( cam.projectionMatrixInverse );
-    this._now = Object.assign( look, { gone: false, begun: false, at: now(), drawn: this._drawn.slice(), eye: cam.position.clone(), runs, each: Math.ceil( all / pieces ), w: Math.max( 1, Math.round( v.width / cell ) ), h: Math.max( 1, Math.round( v.height / cell ) ) } );
-    this._at = this._now.at; this.looks ++;
+    this._now = Object.assign( look, { gone: false, begun: false, first: v.frameCount, drawn: this._drawn.slice(), eye: cam.position.clone(), runs, each: Math.ceil( all / pieces ), w: Math.max( 1, Math.round( v.width / cell ) ), h: Math.max( 1, Math.round( v.height / cell ) ) } );
+    this._at = now(); this.looks ++;
   }
 
-  // the memory a look is drawn into and read out to (one at rest, one of a movement)
+  // the memory a look is drawn into, and the one it is fetched from (two of each: a look at rest, one of a movement)
   _room( { rest, w, h } ) {
     let R = this._to[ rest ];
-    if ( ! R || R.t.width !== w || R.t.height !== h ) {
-      R?.t.dispose();
-      R = this._to[ rest ] = { t: new THREE.WebGLRenderTarget( w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, stencilBuffer: false, generateMipmaps: false, colorSpace: THREE.NoColorSpace } ), px: new Uint8Array( w * h * 4 ) };
+    const v = this.v, gl = v.renderer.getContext(), lost = v.contextRestored;
+    if ( ! R || R.t.width !== w || R.t.height !== h || R.lost !== lost ) {
+      R?.t.dispose(); if ( R && R.lost === lost ) gl.deleteBuffer( R.copy );
+      R = this._to[ rest ] = { lost, copy: gl.createBuffer(), t: new THREE.WebGLRenderTarget( w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, stencilBuffer: false, generateMipmaps: false, colorSpace: THREE.NoColorSpace } ) };
+      gl.bindBuffer( gl.PIXEL_PACK_BUFFER, R.copy ); gl.bufferData( gl.PIXEL_PACK_BUFFER, w * h * 4, gl.STREAM_READ ); gl.bindBuffer( gl.PIXEL_PACK_BUFFER, null );
     }
     return R;
   }
@@ -227,14 +246,13 @@ export class Seen {
       if ( q.from === q.n ) L.runs.shift();
     }
     const prev = r.getRenderTarget(), alpha = r.getClearAlpha(), colour = r.getClearColor( this._clear ||= new THREE.Color() ), auto = r.autoClear;
-    let reads = null;
     try {
       const R = this._room( L );
       r.setRenderTarget( R.t );
       r.setClearColor( 0, 0 );
       r.autoClear = ! L.begun; L.begun = true;
       r.render( stage, this._cam );
-      if ( ! L.runs.length ) { this._now = null; reads = r.readRenderTargetPixelsAsync( R.t, 0, 0, L.w, L.h, L.px = R.px ); }
+      if ( ! L.runs.length ) { this._now = null; this._ask( L, R ); }
     } catch ( e ) { this._now = null; this._fail( e ); } finally {
       r.setRenderTarget( prev );
       r.setClearColor( colour, alpha );
@@ -242,25 +260,72 @@ export class Seen {
       Object.assign( info, { calls, triangles, points, lines } );   // (what counts is the picture)
     }
     this.ms = Math.max( this.ms, now() - t0 );
-    if ( ! reads ) return;
-    this._asked = L;
-    reads.then( () => this._told( L ), ( e ) => { if ( this._asked === L ) this._asked = null; if ( v.contextLost === v.contextRestored ) this._fail( e || 'no answer' ); } );
+  }
+
+  // A look is drawn. The chip copies it, when it gets there, to where the page can fetch it: at the begin of a picture (nothing of that
+  // picture has been asked of the chip yet, and nothing holds the page), or when no picture comes.
+  _ask( L, R ) {
+    const gl = this.v.renderer.getContext();
+    gl.bindBuffer( gl.PIXEL_PACK_BUFFER, R.copy );
+    gl.readPixels( 0, 0, L.w, L.h, gl.RGBA, gl.UNSIGNED_BYTE, 0 );   // (from what has just been drawn into)
+    gl.bindBuffer( gl.PIXEL_PACK_BUFFER, null );
+    if ( ! NO_FENCE ) { L.fence = gl.fenceSync( gl.SYNC_GPU_COMMANDS_COMPLETE, 0 ); gl.flush(); }
+    this._asked = Object.assign( L, { copy: R.copy, lost: R.lost, left: LAG, asked: now(), count: this.v.frameCount, read: 0, dots: new Uint32Array( this.none.length + 1 ) } );
+    this._later( L, L.rest ? REST_LAG_MS : LAG_MS );
+  }
+  // a picture begins
+  comes() {
+    const L = this._asked;
+    if ( L && ! L.told && ( L.read || -- L.left <= 0 && now() - L.asked >= LAG_MS && this._through( L ) ) ) this._fetch( L );
+  }
+  // (or no picture comes)
+  _later( L, ms ) {
+    setTimeout( () => {
+      if ( this._asked !== L || L.told ) return;
+      const n = this.v.frameCount, quiet = L.count === n;
+      L.count = n;
+      if ( quiet && ( L.read || this._through( L ) ) ) this._fetch( L ); else this._later( L, LAG_MS );
+    }, ms );
+  }
+  _through( L ) {
+    const gl = this.v.renderer.getContext();
+    return ! L.fence || L.lost !== this.v.contextRestored || gl.getSyncParameter( L.fence, gl.SYNC_STATUS ) === gl.SIGNALED;
+  }
+
+  // The dots, fetched and counted: those of a movement in one go, those of a look at rest slice by slice, for a finger may land in between
+  _fetch( L ) {
+    const v = this.v, gl = v.renderer.getContext(), all = L.w * L.h, there = L.lost === v.contextRestored && v.contextLost <= v.contextRestored;
+    if ( there && L.fence ) { gl.deleteSync( L.fence ); L.fence = null; }
+    if ( ! there ) L.gone = true;
+    if ( ! L.gone && ! this.off ) {
+      const px = this._px ||= new Uint32Array( SLICE ), a = L.read, to = L.rest ? Math.min( all, a + SLICE ) : all;
+      try {
+        for ( let i = a; i < to; i += SLICE ) {
+          const n = Math.min( SLICE, to - i );
+          gl.bindBuffer( gl.PIXEL_PACK_BUFFER, L.copy ); gl.getBufferSubData( gl.PIXEL_PACK_BUFFER, i * 4, px, 0, n ); gl.bindBuffer( gl.PIXEL_PACK_BUFFER, null );
+          for ( let k = 0; k < n; k += 1024 ) countDots( px, k, Math.min( n, k + 1024 ), L.dots );
+        }
+      } catch ( e ) { this._asked = null; this._fail( e ); return; }
+      L.read = to;
+      if ( to < all ) { this._later( L, 0 ); return; }
+    }
+    L.told = true;
+    this._told( L );
   }
 
   _told( L ) {
     if ( this._asked === L ) this._asked = null;
     const v = this.v;
     if ( L.gone || this.off ) { if ( ! v.moving ) this.restSoon(); return; }
-    if ( ! L.rest && now() - L.at > LATE_MS ) { this.late ++; return; }
-    const { none } = this, dots = this._count.fill( 0 ), px = new Uint32Array( L.px.buffer ), drawn = L.drawn;
-    for ( let i = 0; i < px.length; i ++ ) dots[ px[ i ] & 0xffff ] ++;   // (red and green: the number; nothing there: 0)
-    if ( dots[ 0 ] === px.length ) { this.forget(); return; }   // (nothing of the model in the view, or a picture that says nothing)
+    if ( ! L.rest && v.frameCount - L.first > LATE ) { this.late ++; return; }
+    const { none } = this, { dots, drawn } = L;
+    if ( dots[ 0 ] === L.w * L.h ) { this.forget(); return; }   // (nothing of the model in the view, or a picture that says nothing)
     for ( let n = 0; n < none.length; n ++ ) none[ n ] = dots[ n + 1 ] || ! drawn[ n ] ? 0 : L.rest ? 255 : Math.min( 255, none[ n ] + 1 );   // (one that is not in the view is not known)
     this.known = true;
     this._eye.copy( L.eye ); this._reach = L.reach;
     if ( ! L.rest ) return;
     this._key = L.key;
-    this.dots = { w: L.w, h: L.h, of: dots.slice( 1, none.length + 1 ) };
+    this.dots = { w: L.w, h: L.h, of: dots.slice( 1 ) };
     v.emit( 'looked' );
   }
 

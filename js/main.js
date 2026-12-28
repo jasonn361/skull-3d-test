@@ -371,6 +371,7 @@ async function start() {
       // (together=0: every part drawn on its own, to compare: js/together.js. So does a device that turned out to be faster that way)
       lighter: params.get( 'lighter' ) !== '0', // (js/lighter.js: 0 = every moving picture from the full lists)
       seen: params.get( 'seen' ) !== '0', // (js/seen.js: 0 = nothing is asked about which parts are hidden)
+      awake: params.get( 'awake' ) !== '0', // (js/awake.js: 0 = the chip may put the model aside at any time)
       together: params.has( 'together' ) ? params.get( 'together' ) !== '0' : ! fasterApart( storageOf( 'localStorage' ), VERSION ),
       poses: params.get( 'poses' ) !== '0', // (poses=0: the engine does every frame of a Play itself: js/play_ahead.js)
       moveStart: savedMove,

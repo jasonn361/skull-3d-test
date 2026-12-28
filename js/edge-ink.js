@@ -316,8 +316,79 @@ void main() {
   gl_FragColor = vec4( col * a, a );
 }`;
 
+// What a point of the map says of a strand (ID_FRAG_STRAND)
+const STRAND_READ = /* glsl */`
+bool strand( vec4 s ) { return abs( s.r - 127.0 / 255.0 ) < 0.002; }
+// which part it is: its number, and for a strand (they all share one number) 2 + its own number among them, so a strand is known by 2 and more
+float partOf( vec4 s ) { return strand( s ) ? 2.0 + mod( floor( s.g * 255.0 + 0.5 ), 128.0 ) : s.r; }
+uniform vec4 uStrandW;    // xy: a read at radius r draws the line of a strand from x * r wide (none) to y * r wide (in full); zw: the same for the ink on the strand itself, times the inner radius
+float capOf( float rOut, float rIn ) { return max( uStrandW.y * rOut, uStrandW.w * rIn ); }   // (a width over this one is as good as any)
+`;
+
+// How wide each strand is on screen, at every point of it: a picture of its own beside the map, one number a point (a share of capOf; no
+// strand: 0), drawn on the ink pass's squares before that pass reads it (2026-12-28, speed). The ink pass measured this itself, for every
+// read that met a strand anew: up to a hundred reads and more at a point beside one. On an Apple M1 with the whole body and every layer on
+// that was 4 of the 14.5 ms a picture took, and zoomed in 22 of 34; the pass without it costs next to nothing.
+const WIDE_FRAG = /* glsl */`
+// edge-ink widths
+uniform sampler2D tId;
+uniform vec2 uTexel;
+uniform float uPx;
+uniform float uReach;
+${ STRAND_READ }
+const vec2 D[ 8 ] = vec2[ 8 ]( vec2( 1.0, 0.0 ), vec2( 0.7071, 0.7071 ), vec2( 0.0, 1.0 ), vec2( - 0.7071, 0.7071 ),
+  vec2( - 1.0, 0.0 ), vec2( - 0.7071, - 0.7071 ), vec2( 0.0, - 1.0 ), vec2( 0.7071, - 0.7071 ) );
+float tap( vec2 uv ) { return partOf( textureLod( tId, uv, 0.0 ) ); }
+// Read along the eight directions from a point of it, as far as gCap, in steps of half the inner radius and then a whole one.
+float gUnit, gCap, gThin;
+// straight across through uv in direction k and the opposite one (most: no need to read further)
+float across( vec2 uv, float p, int k, float most ) {
+  float len = 1.0;
+  for ( int side = 0; side < 2; side ++ ) {
+    vec2 d = D[ k + 4 * side ], was = vec2( 0.0 );
+    float run = 0.0;
+    for ( int m = 1; m <= 10; m ++ ) {
+      vec2 st = floor( d * gUnit * ( m <= 6 ? 0.5 * float( m ) : float( m ) - 3.0 ) + 0.5 );
+      if ( st == was ) continue;
+      if ( abs( tap( uv + st * uTexel ) - p ) > 0.002 ) break;
+      was = st; run = length( st );
+      if ( len + run >= most ) break;
+    }
+    len += run;
+    if ( len >= most ) break;
+  }
+  return len;
+}
+// The shortest of the four ways across, evened out with the same one a point further along the strand on either side (a strand two points
+// wide is one, two or three wide point by point). Under gThin it takes no line whatever the rest says: no more reads.
+void main() {
+  vec2 uv = gl_FragCoord.xy * uTexel;
+  gl_FragColor = vec4( 0.0 );
+  float p = tap( uv );
+  if ( p < 2.0 ) return;
+  float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
+  gUnit = rIn; gCap = capOf( rOut, rIn ); gThin = min( uStrandW.x, uStrandW.z ) * rIn;
+  float w = gCap; int kMin = 0;
+  for ( int k = 0; k < 4; k ++ ) {
+    float len = across( uv, p, k, w );
+    if ( len < w ) { w = len; kMin = k; }
+    if ( w <= gThin ) break;
+  }
+  if ( w > gThin && w < gCap ) {
+    vec2 along = floor( D[ kMin + 2 ] + 0.5 ) * uTexel;
+    float sum = w, n = 1.0;
+    for ( int side = 0; side < 2; side ++ ) {
+      vec2 q = side == 0 ? uv + along : uv - along;
+      if ( abs( tap( q ) - p ) > 0.002 ) continue;
+      sum += across( q, p, kMin, gCap ); n += 1.0;
+    }
+    w = sum / n;
+  }
+  gl_FragColor = vec4( w / gCap, 0.0, 0.0, 1.0 );
+}`;
+
 // The ink pass while a nerve or a vessel (a strand) is on screen: the pass above, with the strands
-// read by their own number and distance (ID_FRAG_STRAND), and their line weighed by their width.
+// read by their own number and distance (ID_FRAG_STRAND), and their line weighed by their width (WIDE_FRAG).
 //
 // A strand takes part with a weight that follows its width on screen: the line it draws on what
 // lies behind or beside it by the width of the strand where the read met it; the ink it takes on
@@ -328,74 +399,21 @@ const INK_FRAG_STRAND = fit( 'ink', INK_FRAG, [
   [ `uniform float uFine;      // how narrow they are (share of the groove's width)
 `, `uniform float uFine;      // how narrow they are (share of the groove's width)
 uniform float uStrand;    // 1: the line of a strand follows its width on screen, 0: as any other part's
-uniform vec4 uStrandW;    // xy: a read at radius r draws the line of a strand from x * r wide (none) to y * r wide (in full); zw: the same for the ink on the strand itself, times the inner radius
+uniform sampler2D tWide;  // how wide each strand is, at every point of it
 ` ],
   [ `float dist( vec4 s ) { return dot( s.gba, vec3( 1.0, 1.0 / 255.0, 1.0 / 65025.0 ) ) * uFar; }
 `, `// a read of any part but a strand: how far it is
 float dist( vec4 s ) { return dot( s.gba, vec3( 1.0, 1.0 / 255.0, 1.0 / 65025.0 ) ) * uFar; }
-bool strand( vec4 s ) { return abs( s.r - 127.0 / 255.0 ) < 0.002; }
-// What a read shows. part: which part it is: its number, and for a strand (they all share one
-// number) 2 + its own number among them, so a strand is known by part >= 2; z: how far it is.
-void read( vec4 s, out float part, out float z ) {
-  if ( strand( s ) ) {
-    vec3 b = floor( s.gba * 255.0 + 0.5 );
-    float hi = floor( b.x / 128.0 );
-    part = 2.0 + b.x - hi * 128.0;
-    z = ${ STRAND_Z0.toFixed( 4 ) } * exp2( ( hi * 65536.0 + b.y * 256.0 + b.z ) * ${ ( STRAND_OCT / 131071 ).toExponential( 9 ) } );
-  } else {
-    part = s.r;
-    z = dist( s );
-  }
+${ STRAND_READ }
+// and of a strand
+float distStrand( vec4 s ) {
+  vec3 b = floor( s.gba * 255.0 + 0.5 );
+  return ${ STRAND_Z0.toFixed( 4 ) } * exp2( ( floor( b.x / 128.0 ) * 65536.0 + b.y * 256.0 + b.z ) * ${ ( STRAND_OCT / 131071 ).toExponential( 9 ) } );
 }
-float partOf( vec4 s ) { float part, z; read( s, part, z ); return part; }
-// How wide a strand is on screen (device pixels): read along the eight directions from a pixel
-// of it, as far as gCap, in steps of half the inner radius and then a whole one.
-float gUnit, gCap, gThin;
+float gCap;
 vec2 gInW;                // the widths between which a strand takes ink on itself
-float gPC;                // which part the pixel is
-float gWC = - 1.0;        // the width of the strand at the pixel (- 1: not measured)
-float gWT = - 1.0, gPT = - 1.0; vec2 gAtT;   // of the strand a read last met: its width, which it is, where it was measured
-// straight across through uv in direction k and the opposite one (most: no need to read further)
-float across( vec2 uv, float p, int k, float most ) {
-  float len = 1.0;
-  for ( int side = 0; side < 2; side ++ ) {
-    vec2 d = D[ k + 4 * side ], was = vec2( 0.0 );
-    float run = 0.0;
-    for ( int m = 1; m <= 10; m ++ ) {
-      vec2 st = floor( d * gUnit * ( m <= 6 ? 0.5 * float( m ) : float( m ) - 3.0 ) + 0.5 );
-      if ( st == was ) continue;
-      if ( abs( partOf( tap( uv + st * uTexel ) ) - p ) > 0.002 ) break;
-      was = st; run = length( st );
-      if ( len + run >= most ) break;
-    }
-    len += run;
-    if ( len >= most ) break;
-  }
-  return len;
-}
-// the shortest of the four ways across at uv (k0: the one to try first), evened out with the same
-// one pixel further along the strand on either side (a strand two pixels wide is one, two or
-// three wide pixel by pixel). Under gThin it takes no line whatever the rest says: no more reads.
-float widthAt( vec2 uv, float p, int k0 ) {
-  float w = gCap, sum = 0.0, n = 1.0; int kMin = 0;
-  vec2 along = vec2( 0.0 );
-  for ( int m = 0; m < 6; m ++ ) {
-    bool beside = m >= 4;
-    if ( m == 4 ) {
-      if ( w >= gCap ) return w;
-      along = floor( D[ kMin + 2 ] + 0.5 ) * uTexel;
-      sum = w;
-    }
-    vec2 q = m == 4 ? uv + along : m == 5 ? uv - along : uv;
-    if ( beside && abs( partOf( tap( q ) ) - p ) > 0.002 ) continue;
-    int k = beside ? kMin : ( k0 + m ) & 3;
-    float len = across( q, p, k, beside ? gCap : w );
-    if ( beside ) { sum += len; n += 1.0; continue; }
-    if ( len < w ) { w = len; kMin = k; }
-    if ( w <= gThin ) return w;
-  }
-  return sum / n;
-}
+float gWC = 0.0;          // the width of the strand at the pixel
+float wide( vec2 uv ) { return textureLod( tWide, uv, 0.0 ).r * gCap; }
 ` ],
   [ `  for ( int i = 0; i < 8; i ++ ) { s[ i ] = tap( uv + stepOf( i, r ) * uTexel ); z[ i ] = dist( s[ i ] ); }
   float ink = 0.0, nearSide = 0.0, same = 1.0;
@@ -403,41 +421,9 @@ float widthAt( vec2 uv, float p, int k0 ) {
   float p[ 8 ];
   bool met = false;
   for ( int i = 0; i < 8; i ++ ) { s[ i ] = tap( uv + stepOf( i, r ) * uTexel ); z[ i ] = dist( s[ i ] ); p[ i ] = s[ i ].r; met = met || strand( s[ i ] ); }
-  if ( met ) for ( int i = 0; i < 8; i ++ ) if ( strand( s[ i ] ) ) read( s[ i ], p[ i ], z[ i ] );
+  if ( met ) for ( int i = 0; i < 8; i ++ ) if ( strand( s[ i ] ) ) { p[ i ] = partOf( s[ i ] ); z[ i ] = distStrand( s[ i ] ); }
   float ink = 0.0, nearSide = 0.0, same = 1.0;
   bool sc = uStrand > 0.0 && idc >= 2.0;
-  // The widths the reads below ask for: of the strand each one met (wT), and of the pixel's own
-  // (gWC). They are measured here, in one place: a graphics card puts a function's code in again
-  // wherever it is called, and called from each read's own branch this one alone made the shader
-  // take seconds to build. (i = 8: the pixel's own. Of a strand that several reads meet close
-  // together the width is measured once; i, the direction of the read, is most often the way
-  // across a strand beside the pixel)
-  float wT[ 8 ];
-  bool own = false;
-  if ( met || sc ) for ( int i = 0; i < 9; i ++ ) {
-    bool me = i == 8;
-    vec2 at = uv;
-    float q = gPC;
-    bool ask = own && gWC < 0.0;
-    if ( ! me ) {
-      ask = uStrand > 0.0 && p[ i ] >= 2.0;
-      if ( abs( p[ i ] - idc ) > 0.002 ) own = own || sc;
-      else if ( ask ) {
-        // (a strand's own surface: only where it passes in front of itself, see the last branch below)
-        int j = i < 4 ? i + 4 : i - 4;
-        float dz = zc - z[ i ], foot = min( zc, z[ i ] ) * uTanPx * length( stepOf( i, r ) );
-        ask = dz > 1.6 * foot && abs( p[ j ] - idc ) <= 0.002 && abs( z[ j ] - zc ) < 0.6 * dz;
-      }
-      at = uv + stepOf( i, r ) * uTexel;
-      q = p[ i ];
-      ask = ask && ( gPT != q || length( ( at - gAtT ) / uTexel ) > 1.5 * r );
-    }
-    if ( ask ) {
-      float w = widthAt( at, q, me ? 0 : i );
-      if ( me ) gWC = w; else { gPT = q; gAtT = at; gWT = w; }
-    }
-    if ( ! me ) wT[ i ] = gWT;
-  }
 ` ],
   [ `    if ( abs( s[ i ].r - idc ) > 0.002 ) {
 `, `    bool st = uStrand > 0.0 && p[ i ] >= 2.0;
@@ -447,7 +433,7 @@ float widthAt( vec2 uv, float p, int k0 ) {
   [ `      h = max( farSide, 0.62 * level );
 `, `      if ( st || sc ) {
         float kT = 1.0, kC = 1.0;
-        if ( st ) kT = smoothstep( uStrandW.x * r, uStrandW.y * r, wT[ i ] );
+        if ( st ) kT = smoothstep( uStrandW.x * r, uStrandW.y * r, wide( uv + stepOf( i, r ) * uTexel ) );
         if ( sc && dz < 1.4 * foot ) kC = smoothstep( gInW.x, gInW.y, gWC );   // (level with it or in front of it)
         if ( sc && farSide > 0.0 ) {
           // the edge of something in front of the strand, or only what the strand lies on, rising
@@ -455,10 +441,9 @@ float widthAt( vec2 uv, float p, int k0 ) {
           // the strand is in front of the line between the two
           vec2 e = stepOf( i, r );
           vec2 b = floor( - e / length( e ) * ( 1.5 * gWC + 2.0 ) + 0.5 );
-          float pb, zb;
-          read( tap( uv + b * uTexel ), pb, zb );
-          if ( abs( pb - p[ i ] ) <= 0.002 ) {
-            float le = length( e ), lb = length( b );
+          vec4 sb = tap( uv + b * uTexel );
+          if ( abs( partOf( sb ) - p[ i ] ) <= 0.002 ) {
+            float le = length( e ), lb = length( b ), zb = strand( sb ) ? distStrand( sb ) : dist( sb );
             farSide *= 1.0 - smoothstep( - 0.6 * foot, - 0.2 * foot, ( z[ i ] * lb + zb * le ) / ( le + lb ) - zc );
           }
         }
@@ -475,32 +460,25 @@ float widthAt( vec2 uv, float p, int k0 ) {
   [ `      h = step_ * goesOn;
 `, `      h = step_ * goesOn;
       // (a strand that passes in front of itself: by the width of the nearer stretch)
-      if ( st && h > 0.0 ) h *= smoothstep( uStrandW.x * r, uStrandW.y * r, wT[ i ] );
+      if ( st && h > 0.0 ) h *= smoothstep( uStrandW.x * r, uStrandW.y * r, wide( uv + stepOf( i, r ) * uTexel ) );
 ` ],
   [ `  float idc = c.r, zc = dist( c );
   float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
-`, `  float idc = c.r, zc, pc;                             // (pc: the part's number again, but a strand's own)
-  read( c, pc, zc );
+`, `  float idc = c.r, zc = dist( c ), pc = idc;            // (pc: the part's number again, but a strand's own)
   float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
-  gPC = pc; gUnit = rIn; gInW = uStrandW.zw * rIn; gCap = max( uStrandW.y * rOut, uStrandW.w * rIn ); gThin = min( uStrandW.x, uStrandW.z ) * rIn;
+  gInW = uStrandW.zw * rIn; gCap = capOf( rOut, rIn );
+  if ( strand( c ) ) { pc = partOf( c ); zc = distStrand( c ); gWC = wide( uv ); }
 ` ],
-  // (both rings from one place too: the outer one, the creases, then the inner one)
-  [ `  float zo[ 8 ], zi[ 8 ];
-  vec3 o = ring( uv, idc, zc, rOut, 1.0, near, zo );
-`, `  float zi[ 8 ];
-  vec3 o, n;
+  [ `  vec3 o = ring( uv, idc, zc, rOut, 1.0, near, zo );
+`, `  vec3 o = ring( uv, pc, zc, rOut, 1.0, near, zo );
 ` ],
   // (a strand is a smooth tube: no crease lines on it, so the reads of that step are all of the
   // pixel's own part, which is no strand, and the step stands as it is)
   [ `  bool part = idc < 0.999 && uCrease > 0.0;
-`, `  for ( int turn = 0; turn < 2; turn ++ ) {
-  n = ring( uv, pc, zc, turn == 0 ? rOut : rIn, turn == 0 ? 1.0 : 0.0, near, zi );
-  if ( turn == 1 ) break;
-  o = n;
-  bool part = idc < 0.999 && uCrease > 0.0 && pc < 2.0;
+`, `  bool part = idc < 0.999 && uCrease > 0.0 && pc < 2.0;
 ` ],
   [ `  vec3 n = ring( uv, idc, zc, rIn, 0.0, near, zi );
-`, `  }
+`, `  vec3 n = ring( uv, pc, zc, rIn, 0.0, near, zi );
 ` ],
 ] );
 // the strands have their own number and line only where all three of their shaders could be made
@@ -557,10 +535,20 @@ export class EdgeInk {
       uCamWorld: { value: new THREE.Matrix4() },
       uWobble: { value: 0.45 },
     } );
-    // the same pass while a nerve or a vessel is on screen (the same settings: one set of uniforms)
-    this.strandMaterial = STRANDS ? inkMaterial( INK_FRAG_STRAND, { ...this.material.uniforms, uStrand: { value: 1 }, uStrandW: { value: new THREE.Vector4( 1.5, 3.5, 4, 7 ) } } ) : null;
     const g = new THREE.BufferGeometry();
     g.setAttribute( 'position', new THREE.Float32BufferAttribute( [ - 1, - 1, 0, 3, - 1, 0, - 1, 3, 0 ], 3 ) );
+    // the same pass while a nerve or a vessel is on screen (the same settings: one set of uniforms)
+    this.strandMaterial = this._wide = null;
+    if ( STRANDS ) {
+      const u = this.material.uniforms, uStrandW = { value: new THREE.Vector4( 1.5, 3.5, 4, 7 ) };
+      this.strandMaterial = inkMaterial( INK_FRAG_STRAND, { ...u, uStrand: { value: 1 }, uStrandW, tWide: { value: null } } );
+      // (how wide the strands are, drawn before that)
+      const m = this._wide = new THREE.Mesh( g, new THREE.ShaderMaterial( { name: 'edgeink-widths', vertexShader: INK_VERT, fragmentShader: WIDE_FRAG, depthTest: false, depthWrite: false, blending: THREE.NoBlending,
+        uniforms: { tId: u.tId, uTexel: u.uTexel, uPx: u.uPx, uReach: u.uReach, uStrandW } } ) );
+      m.frustumCulled = m.matrixAutoUpdate = false;
+      m.raycast = noRaycast;
+      this._wideScene = new THREE.Scene(); this._wideScene.matrixWorldAutoUpdate = false; this._wideScene.add( m );
+    }
     this.mesh = new THREE.Mesh( g, this.material );
     // drawn only where a line can be (inkmask=0 in the address: on the whole screen, as before)
     this.masked = viewer.opts.inkMask !== false;
@@ -602,21 +590,30 @@ export class EdgeInk {
   _sized( w, h ) {
     const K = this._kept, i = K.findIndex( ( t ) => t.width === w && t.height === h );
     const t = i >= 0 ? K.splice( i, 1 )[ 0 ] : K.length > 1 ? K.shift() : this._newTarget();
-    if ( i < 0 ) t.setSize( w, h );
+    if ( i < 0 ) { t.setSize( w, h ); t.wide?.setSize( w, h ); }
     K.push( t );
     return t;
+  }
+  // beside one of them: how wide each nerve and vessel is, a byte a point (made when there are some on screen)
+  _wideOf( t ) {
+    return t.wide ||= new THREE.WebGLRenderTarget( t.width, t.height, {
+      minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false,
+      generateMipmaps: false, type: THREE.UnsignedByteType, format: THREE.RedFormat, colorSpace: THREE.NoColorSpace,
+    } );
   }
   sized( w, h ) {
     if ( ! this.active || this._kept.some( ( t ) => t.width === w && t.height === h ) ) return;
     if ( this._restored !== this.viewer.contextRestored ) return;   // (made again by the next picture first)
-    this.viewer.renderer.initRenderTarget( this._sized( w, h ) );
+    const t = this._sized( w, h );
+    this.viewer.renderer.initRenderTarget( t );
+    if ( this.lastStrands ) this.viewer.renderer.initRenderTarget( this._wideOf( t ) );
     if ( this._kept.includes( this.target ) ) this._sized( this.target.width, this.target.height );   // (still the one used last)
   }
   unsized( w, h ) {
     const i = this._kept.findIndex( ( t ) => t.width === w && t.height === h );
     if ( i < 0 ) return;
     const t = this._kept.splice( i, 1 )[ 0 ];
-    t.dispose();
+    t.dispose(); t.wide?.dispose();
     if ( t === this.target ) this.target = this._newTarget();   // (nothing is drawn from it before the next picture asks for its size)
   }
 
@@ -969,11 +966,12 @@ export class EdgeInk {
     const live = same ? this._liveNow : this._liveNow = this._live( meshes );
     // a nerve or a vessel on screen: the ink pass that knows one (the same pass as ever otherwise)
     const strands = same ? this.lastStrands : this.strandMaterial !== null && live.some( ( m ) => m.userData.idMat.uniforms.uNum );
-    if ( strands ) this.strandMaterial.uniforms.uStrand.value = this.strandLines ? 1 : 0;
+    if ( strands ) this.strandMaterial.uniforms.uStrand.value = this.strandLines && this._wide ? 1 : 0;
     this.mesh.material = strands ? this.strandMaterial : this.material;
     if ( strands && ! this._plainAhead ) { this._plainAhead = true; this.viewer.ahead?.add( this.material, {}, true ); } // (needed once she switches the nerves and vessels off: js/ahead.js)
     this.lastStrands = strands;
-    this._setMask( live, cam, w, h, together, order );
+    const sparing = !! together?.sparing;   // (nobody will see it: js/awake.js)
+    if ( ! sparing ) this._setMask( live, cam, w, h, together, order );
     if ( ! same ) alone.length = 0;
     if ( same ) { /* (alone: those of the picture before) */ }
     else if ( together ) { this._dropBatch(); for ( const m of live ) if ( ! together.inMap.has( m ) ) alone.push( m ); }
@@ -1010,6 +1008,8 @@ export class EdgeInk {
       this.lastCalls = calls;
       this.lastTriangles = tris;
       this.lastBatched = together ? live.length - alone.length : drawn ? live.length : 0;
+      if ( strands && this.strandLines && sparing ) { r.setRenderTarget( this._wideOf( this.target ) ); r.clear(); }
+      else if ( strands && this.strandLines ) this._drawWidths( r, cam );
     } finally {
       r.setRenderTarget( prev );
       r.setClearColor( this._clear, alpha );
@@ -1017,6 +1017,19 @@ export class EdgeInk {
       for ( let i = 0; i < swapped.length; i += 2 ) swapped[ i ].material = swapped[ i + 1 ];
       swapped.length = 0;
     }
+  }
+
+  // How wide the strands of the map are, on the same squares as the ink pass (every point of every part lies in one of them)
+  _drawWidths( r, cam ) {
+    const m = this._wide, t = this._wideOf( this.target );
+    this.strandMaterial.uniforms.tWide.value = t.texture;
+    if ( this.lastMask && ! this.lastMask.on ) return;   // (no square, no ink)
+    m.geometry = this.mesh.geometry;
+    cam.layers.set( 0 );
+    r.setRenderTarget( t );
+    r.setClearColor( 0, 0 );
+    r.render( this._wideScene, cam );
+    this.lastCalls += r.info.render.calls; this.lastTriangles += r.info.render.triangles;
   }
 
   facts() {
