@@ -27,7 +27,7 @@ const CSS = `
 /* the Study page has no model: a strip of its own at the top, and the page begins under it */
 html[data-page="home"] #update-banner { z-index: 14; top: calc(var(--safe-t, 0px) + 8px); left: calc(50% + (var(--safe-l, 0px) + var(--rail-w, 0px)) / 2);
   max-width: min(520px, calc(100% - var(--safe-l, 0px) - var(--rail-w, 0px) - 24px)); }
-#home:has(~ #update-banner:not([hidden])) { padding-top: calc(var(--safe-t, 0px) + 48px); }
+#home.under-news { padding-top: calc(var(--safe-t, 0px) + 48px); }
 #update-banner .ub-text { line-height: 1.3; }
 #update-banner button { flex: none; white-space: nowrap; min-height: 40px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-weight: 600;
   cursor: pointer; background: #E9EDF3; color: #151A22; }
@@ -113,6 +113,7 @@ export function startUpdateCheck( { win = window, current, url, every = EVERY_MS
     if ( show && ! st.shown ) write();
     st.shown = show;
     banner.hidden = ! show;
+    doc.getElementById( 'home' )?.classList.toggle( 'under-news', show );
   };
   // her notes are saved first: holdsUnsaved tries the kept writes once more and runs go() only when
   // nothing is left; it shows its own line (and the page stays) when something could not be written

@@ -75,6 +75,7 @@
     "./js/edge-ink.js": "./js/edge-ink.js?v=11.10.1",
     "./js/ink-mask.js": "./js/ink-mask.js?v=11.10.1",
     "./js/movesize.js": "./js/movesize.js?v=11.10.1",
+    "./js/picture.js": "./js/picture.js?v=11.10.1",
     "./js/selftime.js": "./js/selftime.js?v=11.10.1",
     "./js/main.js": "./js/main.js?v=11.10.1",
     "./js/menu.js": "./js/menu.js?v=11.10.1",
@@ -554,7 +555,7 @@
       </header>
       <div class="home-cols">
         <div class="home-side">
-          <section id="home-today" class="home-card" aria-labelledby="home-today-h">
+          <section id="home-today" class="home-card alone" aria-labelledby="home-today-h">
             <p class="home-eyebrow"><span data-t="dash_today_word">Hôm nay</span><span id="home-where"></span></p>
             <h2 id="home-today-h" class="home-h" data-t="dash_daily">Ôn tập hằng ngày</h2>
             <p id="home-today-line" class="home-line"></p>
@@ -734,7 +735,7 @@
   <!-- the card: the right side (wide), a sheet at the bottom (upright) -->
   <section id="card" class="panel" hidden aria-live="polite">
     <button type="button" id="sheet-handle" data-t-aria="sheet_handle"><span class="grab" aria-hidden="true"></span></button>
-    <div class="card-head">
+    <div class="card-head no-step">
       <div class="card-title">
         <h2 id="card-name"></h2>
       </div>
@@ -758,7 +759,7 @@
       <button type="button" id="btn-showall"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 12s3.6-6 8.8-6 8.8 6 8.8 6-3.6 6-8.8 6-8.8-6-8.8-6z"/><circle cx="12" cy="12" r="2.8"/></g></svg><span data-t="show_all">Hiện tất cả</span></button>
       <button type="button" id="btn-inside" hidden><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.3"/><path d="M12 3.7v16.6M12 8h6.9M12 12h8.3M12 16h6.9"/></g></svg><span data-t="see_inside">Xem bên trong</span></button>
       <!-- the part's questions (js/feat_review.js); they come some seconds after the page: a tap before that is kept (data-wait: js/main.js wireSoon) -->
-      <button type="button" id="card-review-part" class="act-review" data-wait><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="M8 13.5l2.2 2.2L14.5 11"/></g></svg><span data-t="dash_card_review">Ôn phần này</span></button>
+      <button type="button" id="card-review-part" class="act-review alone" data-wait><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="M8 13.5l2.2 2.2L14.5 11"/></g></svg><span data-t="dash_card_review">Ôn phần này</span></button>
     </div>
     <div id="card-body">
       <div id="card-tip" class="tip" hidden>

@@ -434,7 +434,7 @@ export class Together {
 
   // which of a posed row's layouts this picture is drawn from: the four poses round the moment, or where the movement stands
   _frameOf( L, at ) {
-    if ( at !== L.poses.held ) { L.geometry = L.frames[ at.k ]; return; }
+    if ( ! at.parts ) { L.geometry = L.frames[ at.k ]; return; }
     if ( L.shown !== at ) {
       if ( ! L.held ) {   // (one more layout, for the place where the movement stands still)
         this._buffer( L, [ 'heldP', 'FLOAT', 3, 4, false, true ] ); this._buffer( L, [ 'heldN', 'FLOAT', 3, 4, false, true ] );
@@ -632,7 +632,7 @@ export class Together {
     if ( play ) this._frameOf( play, keys.now ); else v._motionFresh?.();
     let changed = false, bent = false, parts = 0, posed = 0;
     // (a picture of a movement: each part from the lightest list that shows no difference; 0: the full lists)
-    const may = this.onTheMove && T.light ? this.lighter.offPerMetre( cam, this._ps, v.renderer.domElement.height ) : 0;
+    const may = this.onTheMove && T.light ? this.lighter.offPerMetre( cam, this._ps, v.picture.tall ) : 0;
     if ( ! may ) this.lighter.rested();
     if ( ! this._named ) {
       this._named = changed = true;

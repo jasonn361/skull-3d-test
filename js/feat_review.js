@@ -4,7 +4,7 @@
 // in the background, never awaited inside mount (notesReady waits for the features: a deadlock).
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { REGISTRY, SECTIONS } from './sections.js';
-import { $, granted } from './ui.js';
+import { $, granted, showAction } from './ui.js';
 import { openStore } from './store.js';
 import { loadRenames, nowId } from './content.js';
 import { ASK_KINDS, reviewSteps } from './progress.js';
@@ -273,7 +273,7 @@ class ReviewFeature {
     const want = !! this.cardFocus() && ! this.open, tapped = granted( b );
     if ( want && b.lastChild.textContent !== t( 'dash_card_review' ) ) b.lastChild.textContent = t( 'dash_card_review' );
     if ( b.hidden !== ! want ) {
-      b.hidden = ! want;
+      showAction( b, want );
       // (the card's buttons take one row or two on the sheet: measured again with one more or one fewer)
       if ( layout ) this.host.layout?.( false, false );
     }

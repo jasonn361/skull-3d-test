@@ -69,6 +69,16 @@ body {
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 #app { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
+/* The stage's edges stand at the root (main.js: rootLength; --spot-at and --bg-spot are made of them), and the engine hands them down to every element: at
+   each change it worked out the style of everything that has one, 6 ms with the whole body on, 13 to 22 ms with the parts list open. Here they end at the
+   few that stand by them. An element that reads one is named in both lists (tests/style_rules.mjs looks after it). */
+#app > :not(#topbar, #stage-foot, #loading, #update-banner, #card, #my-notes, #review-panel, #parts-drawer, #note-page),
+#topbar > *, #stage-foot > *, #loading > *, #update-banner > *, #card > *, #my-notes > *, #review-panel > *, #parts-drawer > *, #note-page > :not(.np-full) {
+  --stage-l: initial; --stage-r: initial; --stage-b: initial; --foot-l: initial; --foot-r: initial; --top-r: initial; --bar-b: initial; --drawer-bottom: initial;
+  --spot-at: initial; --bg-spot: initial;
+}
+/* (so do the card's own lengths, js/main.js wireCard: the card, its head and its tabs read them, at each pick they are others) */
+#card > :not(.card-head, #card-tabs), .card-head > *, #card-tabs > * { --sh-handle: initial; --sh-head: initial; --sh-tabs: initial; }
 #view {
   position: absolute; inset: 0; width: 100%; height: 100%; display: block;
   touch-action: none; outline: none; cursor: grab;
@@ -234,7 +244,7 @@ html.no3d #fps { display: none; }
 }
 #parts-search::placeholder { color: var(--muted); opacity: 1; }
 /* (no clear button yet: the words keep off the pill's round end) */
-.search > #parts-search:has(~ #search-clear[hidden]) { padding-right: 12px; }
+.search > #parts-search:placeholder-shown { padding-right: 12px; }
 #search-clear { border-radius: 50%; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* the layers, while the list is open beside the rail (main.js moves the layer bar here) */
@@ -389,11 +399,11 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
   display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "step close" "title fold";
   align-items: center; column-gap: 6px; row-gap: 8px;
 }
-/* no stepper (a group's card, or the parts list not read yet): the name beside the X */
-.card-head:has(#card-step[hidden]) { grid-template-areas: "title close" "title fold"; row-gap: 0; }
-.card-head > #card-step[hidden] ~ #card-fold { display: none; }
-#card.folded .card-head:has(#card-step[hidden]) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title fold close"; }
-#card.folded .card-head > #card-step[hidden] ~ #card-fold { display: inline-grid; }
+/* no stepper (a group's card, or the parts list not read yet): the name beside the X (.no-step: js/main.js syncStep) */
+.card-head.no-step { grid-template-areas: "title close" "title fold"; row-gap: 0; }
+.card-head.no-step > #card-fold { display: none; }
+#card.folded .card-head.no-step { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title fold close"; }
+#card.folded .card-head.no-step > #card-fold { display: inline-grid; }
 .card-title { grid-area: title; min-width: 0; cursor: pointer; }
 #card-step { grid-area: step; display: flex; align-items: center; gap: 4px; min-width: 0; }
 #card-step[hidden] { display: none; }
@@ -426,7 +436,7 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #card-alt:empty { display: none; }
 .latin-line i { font-style: italic; color: var(--text); }
 #card-path .sep { margin: 0 5px; opacity: 0.75; }
-#card-path:not(:empty):has(+ #card-facts > :not([hidden]))::after { content: "·"; margin-left: 6px; opacity: 0.75; }
+#card-path.and-facts:not(:empty)::after { content: "·"; margin-left: 6px; opacity: 0.75; }
 #card-path:not([hidden]), #card-facts { display: inline; margin: 0 6px 0 0; }
 #card-facts dt { color: var(--muted); }
 #card-facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -441,7 +451,7 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 /* the buttons: two in a row, the last one alone takes the row */
 .card-actions { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px; margin-top: 12px; }
 .card-actions[hidden] { display: none; }
-.card-actions button:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])) { grid-column: 1 / -1; }
+.card-actions button.alone { grid-column: 1 / -1; } /* (set where one of them comes or goes: js/ui.js showAction) */
 .card-actions button {
   min-width: 0; display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px;
   padding: 4px 8px; border-radius: 12px; background: var(--hover);
@@ -681,7 +691,7 @@ h3.sec-head { margin: 0; }
 .tr-part.is-hidden .nm, .tr-group.is-hidden .nm { color: var(--muted); text-decoration: line-through; }
 /* every layer off: the line that says so stands where the first row would */
 #parts-off { flex: none; margin: 14px 16px 16px; font-size: 15px; }
-#parts-tree:has(~ #parts-off:not([hidden])) { flex: none; padding: 0; }
+#parts-tree.all-off { flex: none; padding: 0; }
 .tr-part.on { background: var(--on-bg); color: var(--on-text); }
 .tr-part.on .eye, .tr-part.on .chev { color: inherit; }
 .tr-part.on .sub { color: inherit; opacity: 0.85; }
@@ -792,7 +802,7 @@ html.t-wait [data-t]:not(.t-in) { visibility: hidden; }
 /* a notice in both languages: one line each */
 #notice .line { display: block; }
 /* the hint goes above a notice shown at the same time */
-#hint:has(~ #notice:not([hidden])) { bottom: calc(var(--toast-b, 60px) + 76px); }
+.notice-on > #hint { bottom: calc(var(--toast-b, 60px) + 76px); }
 /* 2026-12-16 (his ask): the first hint stands by the view buttons, larger (they are at the stage's foot now: above them) */
 #hint.under-views { top: auto; bottom: var(--hint-b, 84px); left: var(--hint-x); display: flex; align-items: center; gap: 12px;
   font-size: 20px; font-weight: 600; line-height: 1.3; padding: 16px 26px 16px 20px; border-radius: 20px; border-width: 2px; }
@@ -800,7 +810,7 @@ html.t-wait [data-t]:not(.t-in) { visibility: hidden; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 12.5V5.6a1.6 1.6 0 0 1 3.2 0v5'/%3E%3Cpath d='M12.7 10.3a1.5 1.5 0 0 1 3 0v1.2'/%3E%3Cpath d='M15.7 11.2a1.5 1.5 0 0 1 3 0v3.6a6.2 6.2 0 0 1-6.2 6.2h-.6a5.4 5.4 0 0 1-4.4-2.3l-2.6-3.6a1.5 1.5 0 0 1 2.4-1.8l2.2 2.4'/%3E%3Cpath d='M6.5 6.5a5 5 0 0 1 9-1'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 12.5V5.6a1.6 1.6 0 0 1 3.2 0v5'/%3E%3Cpath d='M12.7 10.3a1.5 1.5 0 0 1 3 0v1.2'/%3E%3Cpath d='M15.7 11.2a1.5 1.5 0 0 1 3 0v3.6a6.2 6.2 0 0 1-6.2 6.2h-.6a5.4 5.4 0 0 1-4.4-2.3l-2.6-3.6a1.5 1.5 0 0 1 2.4-1.8l2.2 2.4'/%3E%3Cpath d='M6.5 6.5a5 5 0 0 1 9-1'/%3E%3C/svg%3E") center / contain no-repeat; }
 @media (max-width: 600px) { #hint.under-views { font-size: 17px; padding: 12px 18px 12px 14px; } #hint.under-views::before { width: 28px; height: 28px; } }
-#hint.under-views:has(~ #notice:not([hidden])) { bottom: calc(var(--toast-b, 60px) + 76px); }
+.notice-on > #hint.under-views { bottom: calc(var(--toast-b, 60px) + 76px); }
 #notice.has-action { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 16px; }
 #notice.has-action button { flex: none; white-space: nowrap; background: var(--on-bg); color: var(--on-text); border-radius: 999px; min-height: 40px; }
 .loading {
@@ -894,11 +904,11 @@ html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.loo
   #card .card-head { padding-top: 6px; }
   @media (hover: hover) { #sheet-handle:hover { background: transparent; } }
   /* the head in one row: the name, the stepper, the chevron, the X */
-  .card-head, .card-head:has(#card-step[hidden]) {
+  .card-head, .card-head.no-step {
     grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "title step fold close";
     row-gap: 0; padding-bottom: 4px; touch-action: none;
   }
-  .card-head > #card-step[hidden] ~ #card-fold { display: inline-grid; }
+  .card-head.no-step > #card-fold { display: inline-grid; }
   #card-fold { align-self: center; }
   #card .card-head .card-title { cursor: grab; }
   #step-next { max-width: 200px; }
@@ -1331,7 +1341,7 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   #home-stats .home-stat { padding: 0 12px; }
   #home-stats .home-stat + .home-stat { border-left: 1px solid var(--line); }
   /* only one of the two cards there: it takes the row */
-  .home-side > .home-card:only-child, #home-today:has(+ #home-last[hidden]), #home-today[hidden] + #home-last { grid-column: 1 / -1; }
+  .home-side > .home-card:only-child, .home-side > .home-card.alone { grid-column: 1 / -1; }
   #home-pick { margin-top: 6px; }
 }
 @media (max-width: 640px) {
@@ -1413,7 +1423,7 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   /* the card: the steps through the parts and its two buttons in one row, the name under them over the whole width */
   #card { left: 0; bottom: calc(var(--tabs-h) + var(--safe-b)); padding: 0 calc(var(--safe-r) + 16px) 10px calc(var(--safe-l) + 16px); }
   .card-head { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "step fold close" "title title title"; row-gap: 6px; }
-  .card-head:has(#card-step[hidden]) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title fold close"; }
+  .card-head.no-step { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title fold close"; }
   /* the quiet lines: the names first, then where the part belongs and its side on a line of their own */
   #card-alt, #card-latin { margin-right: 8px; }
   .card-meta::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }

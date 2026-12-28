@@ -360,8 +360,8 @@ async function stepEnv( R, tok ) {
   try { attrs = gl.getContextAttributes(); } catch ( e ) { /* none */ }
   env.gl = {
     version: g( 'VERSION' ), shadingLanguage: g( 'SHADING_LANGUAGE_VERSION' ), maxTextureSize: g( 'MAX_TEXTURE_SIZE' ),
-    maxRenderbufferSize: g( 'MAX_RENDERBUFFER_SIZE' ), maxSamples: g( 'MAX_SAMPLES' ), stencilBits: g( 'STENCIL_BITS' ), antialias: viewer.antialias,
-    stencil: attrs ? !! attrs.stencil : null,
+    maxRenderbufferSize: g( 'MAX_RENDERBUFFER_SIZE' ), maxSamples: g( 'MAX_SAMPLES' ), stencilBits: viewer.picture.gl ? 8 : g( 'STENCIL_BITS' ), antialias: viewer.antialias, // (js/picture.js: the picture has a memory of its own)
+    stencil: !! viewer.picture.gl || ( attrs ? !! attrs.stencil : null ),
   };
   env.gpu = String( viewer.gpuString() );
   env.software = /swiftshader|llvmpipe|softpipe|basic render|software/i.test( env.gpu );
@@ -1089,7 +1089,7 @@ function freeViewer() {
   try { v.resizeObserver.disconnect(); } catch ( e ) { /* gone */ }
   try { v.controls.dispose(); } catch ( e ) { /* gone */ }
   // A 1 x 1 drawing buffer first: a browser may keep the buffer of a context that was lost on purpose.
-  try { v.renderer.setPixelRatio( 1 ); v.renderer.setSize( 1, 1, false ); } catch ( e ) { /* gone */ }
+  try { v.picture.drop(); v.renderer.setPixelRatio( 1 ); v.renderer.setSize( 1, 1, false ); } catch ( e ) { /* gone */ }
   try { v.renderer.dispose(); } catch ( e ) { /* gone */ }
   try { v.renderer.forceContextLoss(); } catch ( e ) { /* gone */ }
   // A fresh canvas element: the listeners on the old one hold the whole viewer (scene, geometry, pick trees).

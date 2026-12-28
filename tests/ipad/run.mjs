@@ -47,7 +47,7 @@ async function main() {
     for ( const orient of check.orientations ? check.orientations.filter( ( o ) => orients.includes( o ) ) : orients ) {
       const r = { id: check.id, title: check.title, orient, items: [], shots: [], ms: 0 };
       const t0 = Date.now();
-      const contexts = [];
+      const contexts = [], pages = [];
       const t = {
         orient,
         ok( pass, label, detail, tag ) {
@@ -59,13 +59,15 @@ async function main() {
           await ( page || t.page ).screenshot( { path: path.join( out, file ) } ).catch( () => {} );
           r.shots.push( file );
         },
-        async open( query, setup, size = orient, wait = L.waitReady ) { const o = await L.openApp( browser, base, query, size, setup, wait ); contexts.push( o.ctx ); return o; },
+        async open( query, setup, size = orient, wait = L.waitReady ) { const o = await L.openApp( browser, base, query, size, setup, wait ); contexts.push( o.ctx ); pages.push( o.page ); return o; },
       };
       try {
         const { page } = await t.open( check.query || '?section=' + opt( 'section', 'lower_limb' ) );
         t.page = page;
         await check.run( t );
         t.ok( ! page.problems.length, 'no errors on the page', page.problems.slice( 0, 8 ).join( ' | ' ) );
+        const wrong = ( await Promise.all( pages.map( ( p ) => p.isClosed() ? [] : L.classesRight( p ).catch( () => [] ) ) ) ).flat();
+        t.ok( ! wrong.length, 'every class that stands for something shown or hidden says what is so', wrong.join( ', ' ) );
       } catch ( e ) {
         r.items.push( { pass: false, label: 'the check ran to its end', detail: String( e && e.message || e ).split( '\n' )[ 0 ].slice( 0, 400 ) } );
         if ( t.page ) await t.shot( 'stopped-here' );
