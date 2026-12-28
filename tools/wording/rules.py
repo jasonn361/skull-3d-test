@@ -1,0 +1,34 @@
+"""Wordings that come from a template: one rule rewords every text of that shape, also the ones a later build adds.
+
+RULES: (pattern, replacement) per language. A pattern must match the WHOLE text (re.fullmatch); what it keeps goes
+into named groups, so that no name, number or id can change. Free sentences are not written here: they stand,
+old beside new, in tables/.
+
+SWAPS: (pattern, replacement) per language for a word that has one right form wherever it stands. They run on
+every sentence after the tables and the rules. Keep this list very short: a swap cannot read the sentence.
+"""
+
+RULES = {
+    'vi': [
+        # blood supply, built from the vessel's name: the textbook's order is "do … cấp máu" (as "do … chi phối")
+        (r'^(?P<a>[^,;:.]+?) được cấp máu bởi (?P<b>[^;:.]+)\.$', r'\g<a> do \g<b> cấp máu.'),
+        # tooth numbering: "được" stood twice; now the same shape as the FDI and Universal questions
+        (r'^Răng được tô sáng được ghi thế nào theo hệ thống Palmer\?$', 'Răng được tô sáng mang ký hiệu nào theo hệ thống Palmer?'),
+    ],
+    'en': [
+        (r'^(?P<a>[^,;:.]+?) is supplied with blood by (?P<b>[^;:.]+)\.$', r'\g<a> receives its blood supply from \g<b>.'),
+        (r'^(?P<a>[^,;:.]+?) are supplied with blood by (?P<b>[^;:.]+)\.$', r'\g<a> receive their blood supply from \g<b>.'),
+        # the question before a part's features are shown ("Femur: clinical significance?" is its neighbour)
+        (r'^(?P<a>.+): what is notable\?(?P<n> \(\d+/\d+\))?$', r'\g<a>: notable features?\g<n>'),
+        # orientation of a bone (the page's own wording of this question is q_orientation in js/i18n.js)
+        (r'^How do you hold this bone the right way up, and which side is it\?$', 'How is this bone oriented, and which side does it belong to?'),
+    ],
+}
+
+SWAPS = {
+    'vi': [],
+    'en': [
+        (r'\b([Bb])ig toe(s?)\b', lambda m: ('G' if m.group(1) == 'B' else 'g') + 'reat toe' + m.group(2)),  # Terminologia Anatomica: great toe (hallux)
+        (r'\b([Tt])oward\b', r'\1owards'),  # British spelling, as in the rest of the app
+    ],
+}

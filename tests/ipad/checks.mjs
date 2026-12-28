@@ -2745,6 +2745,14 @@ export const CHECKS = [
         const lines = ( r.stdout || '' ).trim().split( '\n' );
         t.ok( r.status === 0, 'content: every name, label and sentence in sentence case (tools/caps/check.mjs)', lines.slice( 0, 12 ).join( ' | ' ) );
       }
+      // the person (2026-12-28): "do a grammar fix for the vietnamese language. My friend used it and the grammar
+      // and language sucks", "Same for the English". The wording rules of both languages: tools/wording/README.md
+      const wording = path.join( repo, 'tools', 'wording', 'check.mjs' );
+      if ( fs.existsSync( wording ) ) {
+        const r = spawnSync( process.execPath, [ wording ], { encoding: 'utf8' } );
+        const lines = ( r.stdout || '' ).trim().split( '\n' );
+        t.ok( r.status === 0, 'content: every sentence follows the wording rules of its language, and no old wording is back (tools/wording/check.mjs)', lines.slice( 0, 8 ).join( ' | ' ) );
+      }
       const pf = [ path.join( repo, 'tools', 'caps', 'proper_words.json' ) ].find( ( f ) => fs.existsSync( f ) );
       const proper = pf ? JSON.parse( fs.readFileSync( pf, 'utf8' ) ).words : [];
       for ( const [ sec, lang ] of [ [ 'mix-upper_limb--bone-muscle-ligament-nerve', 'vi' ], [ 'mix-upper_limb--bone-muscle-ligament-nerve', 'en' ], [ 'mix-skull--bone-muscle-ligament-nerve', 'vi' ], [ 'mix-skull--bone-muscle-ligament-nerve', 'en' ] ] ) {

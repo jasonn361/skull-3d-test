@@ -45,8 +45,8 @@
       ]
      },
      {
-      "vi": "Hố ổ cối không tham gia mặt khớp; nó chứa một đệm mỡ.",
-      "en": "The acetabular fossa is not part of the joint surface; it holds a pad of fat.",
+      "vi": "Hố ổ cối không tham gia vào mặt khớp và chứa một đệm mỡ.",
+      "en": "The acetabular fossa is not part of the articular surface; it contains a pad of fat.",
       "facts_in_text": [
        "f.hip_bone.acetabular_fossa.fat"
       ]
@@ -163,8 +163,8 @@
       ]
      },
      {
-      "vi": "Mặt bánh chè lõm thành một rãnh, và xương bánh chè trượt trên mặt này.",
-      "en": "The patellar surface is hollowed into a groove, and the patella slides over it.",
+      "vi": "Mặt bánh chè lõm thành một rãnh và xương bánh chè trượt trên mặt này.",
+      "en": "The patellar surface is grooved, and the patella glides over it.",
       "facts_in_text": [
        "f.femur.patellar_surface.groove"
       ]
@@ -223,14 +223,14 @@
      },
      {
       "vi": "Sụn chêm trong hình chữ C nằm trên phần mặt khớp của lồi cầu trong.",
-      "en": "The C-shaped medial meniscus lies on the part over the medial condyle.",
+      "en": "The C-shaped medial meniscus lies on the articular surface of the medial condyle.",
       "facts_in_text": [
        "f.tibia.superior_articular_surface.medial_meniscus"
       ]
      },
      {
       "vi": "Sụn chêm ngoài gần tròn như chữ O, nằm trên phần mặt khớp của lồi cầu ngoài.",
-      "en": "The lateral meniscus, almost round like an O, lies on the part over the lateral condyle.",
+      "en": "The lateral meniscus, almost circular like an O, lies on the articular surface of the lateral condyle.",
       "facts_in_text": [
        "f.tibia.superior_articular_surface.lateral_meniscus"
       ]
@@ -296,7 +296,7 @@
      },
      {
       "vi": "Một gờ dọc chia mặt khớp thành phần ngoài và phần trong.",
-      "en": "A vertical ridge divides the articular surface into an outer and an inner part.",
+      "en": "A vertical ridge divides the articular surface into lateral and medial parts.",
       "facts_in_text": [
        "f.patella.articular_surface.ridge"
       ]
@@ -444,7 +444,7 @@
      },
      {
       "vi": "Khớp chày mác dưới chủ yếu là khớp sợi: dây chằng, không phải sụn, giữ đầu dưới xương mác trong khuyết mác.",
-      "en": "The lower tibiofibular joint is mostly a fibrous joint (a syndesmosis): ligaments, not cartilage, hold the lower end of the fibula in the fibular notch.",
+      "en": "The inferior tibiofibular joint is essentially a fibrous joint (a syndesmosis): ligaments, not cartilage, hold the lower end of the fibula in the fibular notch.",
       "facts_in_text": [
        "f.tibia.fibular_notch.syndesmosis"
       ]
@@ -555,7 +555,7 @@
      },
      {
       "vi": "Ròng rọc sên ở phía trước rộng hơn ở phía sau, nhờ vậy khớp cổ chân vững hơn.",
-      "en": "The trochlea is wider in front than behind, which makes the ankle more stable.",
+      "en": "The trochlea is wider in front than behind, which makes the ankle joint more stable.",
       "facts_in_text": [
        "f.talus.trochlea.wider_front"
       ]
@@ -936,7 +936,7 @@
     "core": [
      {
       "vi": "Che phủ: chỏm các xương đốt bàn chân và nền các đốt gần ngón chân; ở ngón cái còn có mặt khớp của hai xương vừng.",
-      "en": "Covers: the heads of the metatarsals and the bases of the proximal phalanges; at the big toe also the facets of the two sesamoid bones.",
+      "en": "Covers: the heads of the metatarsals and the bases of the proximal phalanges; at the great toe also the facets of the two sesamoid bones.",
       "facts_in_text": [
        "f.cart.metatarsophalangeal.o"
       ]
@@ -959,7 +959,7 @@
      },
      {
       "vi": "Mặt dưới chỏm xương đốt bàn chân I có hai rãnh, mỗi rãnh cho một xương vừng trượt.",
-      "en": "The underside of the head of the first metatarsal has two grooves, one for each sesamoid to glide in.",
+      "en": "The inferior surface of the head of the first metatarsal has two grooves, in each of which a sesamoid bone glides.",
       "facts_in_text": [
        "f.sesamoids_foot.grooves"
       ]
