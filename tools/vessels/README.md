@@ -58,6 +58,8 @@ Files:
   anyhow (the vessels). relay.py keeps the rings where they are and the painted areas with them (the nerves).
 - relay.py: lays single parts of the finished layer on a new course, when a muscle near them was corrected afterwards and
   the rest of the layer still passes planes.py. Cross-sections, triangles and painted areas stay; its head has the commands.
+- retube.py: builds the tubes of single parts of the finished layer again, for a line that became much longer or shorter, or
+  that bends where its tube has no rings (the radial vessels in front of pronator teres). Its head has the steps after it.
 - off_ligaments.py: brings the finished nerves or vessels out of ligaments and joint capsules that were laid anew or added
   after the layer was built: nerves first, then the vessels, each with relay.py and planes.py after it (its head has the
   commands). A line moves by no more than its tube stands in the ligament, runs out along itself, and comes no nearer to

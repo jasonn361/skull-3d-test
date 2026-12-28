@@ -81,9 +81,11 @@ def finished(region, built, routes, drawn, led=()):
                 P = even(a[:, :3], STEP) if len(a) > 1 else a[:, :3]
                 R = np.interp(arc(P), arc(a), a[:, 3]) if len(a) > 1 else a[:, 3]
                 source = made[part, piece][k]
-                anew, free = len(source) == 1 and source[0] in led, None
-                if anew:                                   # (its finished line led through its way, as planes.py leads the source's)
-                    spec = routes.ROUTES[source[0]]
+                by, free = [n for n in source if n in led], None
+                if by:                                     # (its finished line led through its way, as planes.py leads the source's)
+                    spec = routes.ROUTES[by[0]]
+                    if len(by) > 1 or any(e in spec['way'] and source[at] != by[0] for e, at in (('start', 0), ('end', -1))):
+                        raise SystemExit(f"--led: {part} {piece} is joined from {source}; one of them can be led, and not at the end where the next begins")
                     Q, R = led_through(P, R, spec['way'], getattr(routes, 'STIFF', 0))
                     for e, at in spec.get('on', {}).items():                   # (an end that joins its parent at another place)
                         s = arc(Q)
@@ -94,10 +96,10 @@ def finished(region, built, routes, drawn, led=()):
                     s = arc(P)                             # (where the way has moved it: only there do the rules lay it)
                     moved = np.where(cKDTree(even(a[:, :3], STEP / 4)).query(P)[0] > LED)[0]
                     free = step01(1 - np.abs(s[:, None] - s[moved][None]).min(1) / BLEND) if len(moved) else np.zeros(len(P))
-                L.append({'part': part, 'piece': piece, 'k': k, 'old': a, 'P0': P, 'P': P.copy(), 'R': R, 'source': source, 'led': anew, 'free': free})
-    missing = set(led) - {l['source'][0] for l in L if l['led']}
+                L.append({'part': part, 'piece': piece, 'k': k, 'old': a, 'P0': P, 'P': P.copy(), 'R': R, 'source': source, 'led': by[0] if by else None, 'free': free})
+    missing = set(led) - {l['led'] for l in L}
     if missing:
-        raise SystemExit(f'--led names lines that no piece is made of alone: {sorted(missing)}')
+        raise SystemExit(f'--led names lines that no piece is made of: {sorted(missing)}')
     return kept, L
 
 
@@ -253,7 +255,7 @@ def anew(world, routes, L, i):
                 own |= np.linalg.norm(S - o['P'][e], axis=1) < 0.008
         tubes.append((cKDTree(o['P']), o['R'], own))
     soft = lambda near, P: ((k, s) for k, sel in near for s in [sel[~through(routes, l['source'], short(k), P[sel])]] if len(s))   # noqa: E731
-    name = l['source'][0]
+    name = l['led']
     rule = routes.ORDER.get(name, routes.ORDER.get(name.partition('#')[0]))
     if rule:
         S = laid(world, S, R, w, rule)
