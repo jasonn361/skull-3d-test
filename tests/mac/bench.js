@@ -1,7 +1,7 @@
 // Put into the app's page by serve.mjs (?bench=...): the app is used as a finger would use it, times itself, and tells the server.
 // It knows only what every version since 11.0 has, so that an old version and a new one can be measured the same way.
 ( async () => {
-  const q = new URLSearchParams( location.search ), tag = q.get( 'tag' ) || '?', steps = ( q.get( 'bench' ) || 'facts' ).split( ',' );
+  const q = new URLSearchParams( location.search ), tag = q.get( 'tag' ) || '?', steps = ( q.get( 'bench' ) || 'facts' ).split( ',' ), quick = q.has( 'quick' );   // (quick: only to see that it works)
   const now = () => performance.now(), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
   const r1 = ( x ) => Number.isFinite( x ) ? Math.round( x * 10 ) / 10 : null, r2 = ( x ) => Number.isFinite( x ) ? Math.round( x * 100 ) / 100 : null;
   const say = ( what, data ) => fetch( '/__say', { method: 'POST', body: JSON.stringify( { tag, what, s: r1( now() / 1000 ), data } ) } ).catch( () => {} );
@@ -37,9 +37,11 @@
   const send = ( type, x, y ) => V().canvas.dispatchEvent( new PointerEvent( type, { pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, screenX: x, screenY: y, button: type === 'pointermove' ? - 1 : 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true, width: 20, height: 20, pressure: type === 'pointerup' ? 0 : 0.5 } ) );
   const box = () => V().canvas.getBoundingClientRect();
   // back and forth for so long, at most so many px a second
-  const drag = async ( ms, speed ) => {
+  const drag = async ( ms, speed, { down = null, still = 0 } = {} ) => {
     const b = box(), x0 = b.left + b.width / 2, y0 = b.top + b.height * 0.55, A = b.width * 0.3, w = speed / A;
     send( 'pointerdown', x0, y0 );
+    down?.();
+    if ( still ) await wait( still );
     const t0 = now();
     await new Promise( ( ok ) => { const go = () => { const t = ( now() - t0 ) / 1000; if ( t * 1000 > ms ) return ok(); send( 'pointermove', x0 + A * Math.sin( w * t ), y0 ); requestAnimationFrame( go ); }; requestAnimationFrame( go ); } );
     const t1 = now();
@@ -119,6 +121,46 @@
   };
   // (nothing else draws meanwhile)
   const alone = async ( f ) => { const v = V(), had = v.forcedRatio, ask = v.requestRender; v.requestRender = () => {}; try { return await f(); } finally { v.requestRender = ask; v.forcedRatio = had; v.controls.update(); v.requestRender(); await quiet( 20000 ); } };
+
+  // The calls to the chip of one picture, each with the step it belongs to: up (sent to the chip), map (the outlines' map), wipe, parts, ink (the outlines), lines, other,
+  // put (onto the canvas); the rest only sets things. how: full = a finished picture, move = one of a turn
+  const record = ( how ) => {
+    const v = V(), gl = v.renderer.getContext(), P = v.picture, G = v.together, log = [], undo = [], ext = gl.getExtension( 'WEBGL_multi_draw' );
+    const turn = () => { v.controls._rotateLeft( 0.004 ); v.controls.update(); G.onTheMove = how === 'move'; v.renderNow(); G.onTheMove = false; }, S = G.seen;
+    if ( S ) S.moving = S.goesOn = () => {};
+    turn(); turn();
+    const names = new Map( v.renderer.info.programs.map( ( q ) => [ q.program, q.name ] ) ), bind = P._bind, bound = gl.bindFramebuffer;
+    let to = null, prog = '';
+    const kindOf = ( k ) => {
+      if ( /^(texSub|texImage|bufferSub|bufferData)/.test( k ) ) return 'up';
+      if ( ! P.now ) return /^(clear$|blit|invalidate|draw)/.test( k ) ? 'put' : '';   // (the picture is finished: js/picture.js end)
+      const map = to !== P.now.all;
+      if ( /^(draw(Arrays|Elements)|multiDraw)/.test( k ) ) return map ? 'map' : /ink/.test( prog ) ? 'ink' : /^cel/.test( prog ) ? 'parts' : /line/.test( prog ) ? 'lines' : 'other';
+      return k === 'clear' ? map ? 'map' : 'wipe' : '';
+    };
+    const note = ( k, o, f, a ) => { log.push( { k, o, f, a: a.map( ( x ) => ArrayBuffer.isView( x ) ? x.slice() : x ), kind: kindOf( k ) } ); return f.apply( o, a ); };
+    const own = ( o, k ) => { const f = o[ k ], mine = Object.prototype.hasOwnProperty.call( o, k ); o[ k ] = ( ...a ) => { if ( k === 'useProgram' ) prog = names.get( a[ 0 ] ) || ''; return note( k, o, f, a ); }; undo.push( () => { if ( mine ) o[ k ] = f; else delete o[ k ]; } ); };
+    for ( const k in gl ) if ( typeof gl[ k ] === 'function' && k !== 'bindFramebuffer' && ! /^(get|is|read|finish|flush|create|delete|fence|client|check)/.test( k ) ) own( gl, k );
+    for ( const k in ext ) if ( typeof ext[ k ] === 'function' ) own( ext, k );
+    P._bind = ( target, x ) => { if ( target !== gl.READ_FRAMEBUFFER ) to = x; return note( 'bindFramebuffer', P, bind, [ target, x ] ); };
+    gl.bindFramebuffer = ( target, x ) => P._bind( target, x || P._to );
+    try { turn(); } finally { P._bind = bind; gl.bindFramebuffer = bound; undo.reverse().forEach( ( f ) => f() ); if ( S ) { delete S.moving; delete S.goesOn; } }
+    return log;
+  };
+  // given again n times; one: of every drawing one triangle only; wait: until the chip is through
+  const give = ( log, n, { one = false, wait: whole = true } = {} ) => {
+    const v = V(), gl = v.renderer.getContext(), P = v.picture;
+    if ( one && ! log.one ) log.one = log.map( ( e ) => {
+      if ( /^multiDrawElements/.test( e.k ) ) { const c = Int32Array.of( 3 ), s = Int32Array.of( e.a[ 4 ][ e.a[ 5 ] ] ); return { ...e, a: [ e.a[ 0 ], c, 0, e.a[ 3 ], s, 0, 1 ] }; }
+      if ( e.k === 'drawElements' ) return { ...e, a: [ e.a[ 0 ], Math.min( 3, e.a[ 1 ] ), ...e.a.slice( 2 ) ] };
+      if ( e.k === 'drawArrays' ) return { ...e, a: [ e.a[ 0 ], e.a[ 1 ], Math.min( 3, e.a[ 2 ] ) ] };
+      return e;
+    } );
+    const list = one ? log.one : log;
+    for ( let i = 0; i < n; i ++ ) for ( const e of list ) e.f.apply( e.o, e.a );
+    P._bind( gl.FRAMEBUFFER, null );
+    if ( whole ) gl.readPixels( 0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array( 4 ) ); else gl.flush();
+  };
 
   const DO = {
     async facts() {
@@ -231,6 +273,78 @@
         b.click(); await quiet( 20000 );
         const c = now(); V().select( null ); await wait( 1000 ); out.at( - 1 ).letGo = frames( c, c + 1000 ).most;
         await quiet( 20000 );
+      }
+      return out;
+    },
+    // What the chip needs for each step of a picture, without the page's own work: the calls of one picture are written down and given again many times,
+    // all of them or those of one step alone. rest: the finished picture, slow: one of a slow turn. The least of three rounds, ms a picture
+    async replay() {
+      const v = V(), I = v.ink, P = v.picture, out = {}, had = P.samples, put = ( n ) => { P.sets.splice( 0 ).forEach( ( q ) => P._free( q ) ); P.samples = n; };
+      const steps = {
+        all: () => true, 'no outlines': ( k ) => k !== 'ink', 'no map': ( k ) => k !== 'map', 'no map, no outlines': ( k ) => k !== 'map' && k !== 'ink', 'no lines': ( k ) => k !== 'lines',
+        map: ( k ) => k === 'map', parts: ( k ) => k === 'parts' || k === 'wipe', outlines: ( k ) => k === 'ink' || k === 'wipe', lines: ( k ) => k === 'lines' || k === 'wipe', put: ( k ) => k === 'put', nothing: () => false,
+      };
+      const few = [ 'all', 'map', 'parts', 'outlines', 'put' ];
+      const measure = async ( tag, how, names = Object.keys( steps ) ) => {
+        const log = record( how ), rows = {};
+        for ( let round = 0; round < ( quick ? 1 : 3 ); round ++ ) for ( const name of names ) {
+          const list = log.filter( ( e ) => ! e.kind || steps[ name ]( e.kind ) );
+          give( list, quick ? 1 : 3 );
+          let a = now(); give( list, quick ? 1 : 4 ); const n = quick ? 1 : Math.max( 4, Math.min( 60, Math.round( 160 / Math.max( 0.5, ( now() - a ) / 4 ) ) ) );
+          a = now(); give( list, n ); const ms = ( now() - a ) / n;
+          rows[ name ] = Math.min( rows[ name ] ?? Infinity, r2( ms ) );
+          await wait( 20 );
+        }
+        out[ tag ] = { ...rows, k: Math.round( v.lastInfo.triangles / 1000 ), size: [ P.w, P.h ], squares: I.lastMask?.on ?? null, of: I.lastMask?.all };
+        await say( 'replay ' + tag, out[ tag ] );
+      };
+      const at = ( ratio ) => { v.forcedRatio = ratio; v.setRatioNow( ratio ); };
+      await alone( async () => {
+        at( 2 );
+        await measure( 'rest', 'full' ); await measure( 'slow', 'move' );
+        for ( const n of [ 0, 2 ] ) { put( n ); await measure( 'rest, samples ' + n, 'full', few ); await measure( 'slow, samples ' + n, 'move', few ); }
+        put( had );
+        for ( const r of [ 1.5, 1 ] ) { at( r ); await measure( 'rest, size ' + r, 'full', few ); await measure( 'slow, size ' + r, 'move', few ); }
+        at( 2 );
+        // the outlines' own shader, cut down step by step
+        const mat = I.lastStrands ? I.strandMaterial : I.material, src = mat.fragmentShader, wear = ( text ) => { mat.fragmentShader = text; mat.needsUpdate = true; };
+        const less = {
+          'no creases': [ /idc < 0\.999 && uCrease > 0\.0/, 'false' ], 'no swell': [ 'uWobble > 0.0 && ', 'uWobble > 9.0 && ' ],
+          'one read': [ /void main\(\) \{[^]*$/, 'void main() { vec4 c = textureLod( tId, gl_FragCoord.xy * uTexel, 0.0 ); if ( c.r > - 1.0 ) discard; gl_FragColor = c; }' ],
+          'no read': [ /void main\(\) \{[^]*$/, 'void main() { gl_FragColor = vec4( 0.0 ); }' ],
+        };
+        try {
+          for ( const [ name, [ a, b ] ] of Object.entries( less ) ) { const text = src.replace( a, () => b ); if ( text === src ) { await say( 'replay', name + ': does not fit' ); continue; } wear( text ); await measure( 'slow, outlines ' + name, 'move', [ 'all', 'outlines' ] ); }
+          if ( I.lastStrands ) { I.strandLines = false; wear( src ); await measure( 'slow, outlines no widths', 'move', [ 'all', 'outlines' ] ); I.strandLines = true; wear( I.material.fragmentShader ); await measure( 'slow, outlines without strands', 'move', [ 'all', 'outlines' ] ); }
+        } finally { I.strandLines = true; wear( src ); }
+        I.masked = false; await measure( 'slow, outlines on every dot', 'move', [ 'all', 'outlines' ] ); I.masked = true;
+        // close by
+        const d = v.camera.position.clone().sub( v.controls.target ), was = v.camera.position.clone();
+        v.camera.position.copy( v.controls.target ).addScaledVector( d, 0.35 ); v.controls.update();
+        await measure( 'close, rest', 'full' ); await measure( 'close, slow', 'move' );
+        v.camera.position.copy( was ); v.controls.update();
+      } );
+      return 'through';
+    },
+    // How long the first moment of a turn holds up after the model has stood still for so long, and what helps: the longest pause between two frames, and the first frames
+    async wake() {
+      const v = V(), gl = v.renderer.getContext(), out = {};
+      let touch = null;
+      await alone( async () => { const log = record( 'move' ).filter( ( e ) => ! [ 'put', 'up' ].includes( e.kind ) ); touch = () => give( log, 1, { one: true, wait: false } ); } );
+      const small = gl.createFramebuffer(), t = gl.createTexture(), P = v.picture;
+      gl.bindTexture( gl.TEXTURE_2D, t ); gl.texStorage2D( gl.TEXTURE_2D, 1, gl.RGBA8, 8, 8 ); P._bind( gl.FRAMEBUFFER, small ); gl.framebufferTexture2D( gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0 ); P._bind( gl.FRAMEBUFFER, null ); v.renderer.resetState();
+      const tick = () => { P._bind( gl.FRAMEBUFFER, small ); gl.clear( gl.COLOR_BUFFER_BIT ); P._bind( gl.FRAMEBUFFER, null ); gl.flush(); };
+      const picture = () => { const G = v.together; G.onTheMove = true; v.renderNow(); G.onTheMove = false; };
+      const kinds = { 'after 0.1 s': [ 100 ], 'after 0.5 s': [ 500 ], 'after 1 s': [ 1000 ], 'after 2 s': [ 2000 ], 'after 4 s': [ 4000 ], 'finger lies 50 ms': [ 3000, { still: 50 } ],
+        'picture at the touch': [ 3000, { still: 50, down: picture } ], 'buffers at the touch': [ 3000, { still: 50, down: touch } ], 'kept awake': [ 3000, { still: 50 }, tick ], 'buffers kept': [ 3000, { still: 50 }, touch ] };
+      for ( let round = 0; round < ( quick ? 1 : 3 ); round ++ ) for ( const [ name, [ T, how, keep ] ] of Object.entries( kinds ) ) {
+        await quiet( 20000, 400 );
+        let on = true; const kept = keep && ( async () => { while ( on ) { keep(); await wait( 200 ); } } )();
+        await wait( T );
+        const [ a ] = await drag( 450, 270, how ); on = false; await kept;
+        const f = beat.filter( ( x ) => x >= a - 20 ), d = f.slice( 1 ).map( ( x, i ) => Math.round( x - f[ i ] ) );
+        const o = out[ name ] ||= { most: [], first: [] };
+        o.most.push( Math.max( ...d ) ); o.first.push( d.slice( 0, 8 ).join( ' ' ) );
       }
       return out;
     },
