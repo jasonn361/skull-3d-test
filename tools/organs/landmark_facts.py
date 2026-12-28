@@ -280,7 +280,7 @@ for _tr in ('organ.trachea_thoracic', 'organ.trachea_cervical'):
         'Các dây chằng vòng nối các sụn khí quản kề nhau.',
         'The annular ligaments connect adjacent tracheal cartilages.', VTT, YK, 'wp-trachea')]
     LINES[f'{_tr}.membranous_wall'] = [F(
-        'Thành màng đóng kín khoảng hở phía sau của các sụn khí quản; trong thành có cơ khí quản.',
+        'Thành màng đóng kín khoảng hở phía sau của các sụn khí quản; trong thành có cơ trơn khí quản.',
         'The membranous wall closes the posterior gap of the tracheal cartilages and contains the trachealis muscle.', VTT, YK, 'wp-trachea')]
 LINES['organ.trachea_thoracic.carina'] = [F(
     'Cựa khí quản là gờ nằm giữa lỗ của hai phế quản chính, ở nơi khí quản chia đôi.',
