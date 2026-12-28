@@ -2,13 +2,14 @@
 // (tools/wrist), and js/places.js brings along what was stored before: pinned notes, writing on 3D pictures, cameras.
 // Here are corners of bones and tendons as they stood in 11.2.0: each must lie on the same corner of the same part now,
 // on either arm, and a view of a bone must show the bone as it did. If a bone of the arm is ever moved or built anew,
-// this says FAIL: old notes need to be told where it went. No browser, a second or two:
+// this says FAIL: old notes need to be told where it went. The same for what a later release drew anew (ANEW).
+// No browser, a second or two:
 //   node tests/places.mjs        (last line PLACES: PASS|FAIL)
 import fs from 'node:fs'; import { register } from 'node:module';
 
 const root = new URL( '../', import.meta.url ), three = new URL( 'vendor/three/build/three.module.js', root ).href;
 register( 'data:text/javascript,' + encodeURIComponent( `export const resolve = ( name, from, next ) => next( name === 'three' ? '${ three }' : name, from );` ) );
-const { spotNow, spotThen, viewNow, PLACES } = await import( new URL( 'js/places.js', root ).href );
+const { spotNow, spotThen, viewNow, sameModel, PLACES } = await import( new URL( 'js/places.js', root ).href ), THREE = await import( three );
 
 const BONES = {
   scaphoid_r: [ [ - 0.257529, 0.856655, 0.014045 ], [ - 0.281956, 0.855695, 0.023949 ], [ - 0.272883, 0.857565, 0.011682 ], [ - 0.272961, 0.847128, 0.020175 ] ],
@@ -31,14 +32,69 @@ const SOFT = { // (clear of the straps, which push the tendons under them by a m
   'muscle.opponens_pollicis_r': [ [ - 0.285846, 0.830113, 0.040164 ] ],
   'muscle.brachioradialis_r': [ [ - 0.287047, 0.875925, 0.011417 ] ],
 };
+// parts that were drawn anew since: places of their surface as it was before the release that did it, where it moved most.
+// [ how many steps js/places.js had then, the model's file, { part: places } ]. A note there must lie on the part, close by
+const ANEW = [
+  // 2026-12-28: the arm's nerves brought out of its ligaments
+  [ 1, 'models/upper_limb_nerves/nerves_full.glb', {
+    'nerve.median_r': [ [ - 0.293389, 0.771108, 0.045195 ], [ - 0.311755, 0.727991, 0.066053 ], [ - 0.331608, 0.784027, 0.072754 ], [ - 0.316507, 0.809637, 0.056097 ] ],
+    'nerve.radial_r': [ [ - 0.238407, 1.103483, - 0.02413 ], [ - 0.242757, 1.071734, - 0.014261 ], [ - 0.236602, 1.122899, - 0.032138 ], [ - 0.249551, 1.085405, - 0.026522 ] ],
+    'nerve.ulnar_r': [ [ - 0.200027, 1.098232, - 0.040634 ], [ - 0.251577, 0.775993, 0.047375 ], [ - 0.197712, 1.070595, - 0.037182 ], [ - 0.188099, 1.12163, - 0.044251 ] ],
+  } ],
+  // its joint capsules raised off the bone
+  [ 1, 'models/upper_limb_ligaments/ligaments_full.glb', {
+    'lig.shoulder_capsule_r': [ [ - 0.163133, 1.368834, - 0.04535 ], [ - 0.148642, 1.365661, - 0.023325 ] ],
+  } ],
+  // and the biceps' tendon sheet laid over the vessels
+  [ 1, 'models/upper_limb_muscles/muscles_full.glb', {
+    'muscle.bicipital_aponeurosis_r': [ [ - 0.213889, 1.111788, - 0.014333 ], [ - 0.207597, 1.139692, - 0.012297 ] ],
+  } ],
+  // the same release, ligaments of the other regions: capsules that cover their joints, the foot's and the pelvis' bands, rib
+  // membranes (a left one and one of the middle among them: they are parts of their own there, not mirror images)
+  [ 1, 'models/lower_limb_ligaments/ligaments_full.glb', {
+    'lig.knee_capsule_r': [ [ - 0.094242, 0.440779, - 0.051436 ], [ - 0.106708, 0.45575, - 0.058141 ] ],
+    'lig.deltoid_r': [ [ - 0.059684, 0.071022, - 0.02208 ], [ - 0.05596, 0.085548, - 0.024261 ] ],
+    'lig.interosseous_cuneometatarsal_r': [ [ - 0.095561, 0.050723, 0.016105 ], [ - 0.07114, 0.046708, 0.025557 ] ],
+    'lig.plantar_metatarsal_r': [ [ - 0.082063, 0.040242, 0.027782 ], [ - 0.083418, 0.043058, 0.02057 ] ],
+  } ],
+  [ 1, 'models/vertebral_column_ligaments/ligaments_full.glb', {
+    'lig.anterior_longitudinal': [ [ - 0.007756, 1.53556, - 0.003055 ], [ 0.006775, 1.527401, - 0.005187 ] ],
+    'lig.ligamenta_flava': [ [ 0.01126, 1.526379, - 0.031066 ], [ - 0.01173, 1.52578, - 0.031515 ] ],
+  } ],
+  [ 1, 'models/thorax_ligaments/ligaments_full.glb', {
+    'lig.internal_intercostal_membrane_r': [ [ - 0.031357, 1.184771, - 0.055599 ], [ - 0.0379, 1.42402, - 0.040154 ] ],
+    'lig.lumbocostal_l': [ [ 0.029855, 1.1343, - 0.04033 ], [ 0.036671, 1.111032, - 0.038901 ] ],
+  } ],
+  [ 1, 'models/pelvis_ligaments/ligaments_full.glb', {
+    'lig.sacrospinous_r': [ [ - 0.008238, 0.867268, - 0.069589 ], [ - 0.042897, 0.908861, - 0.068802 ] ],
+    'lig.sacrotuberous_r': [ [ - 0.009431, 0.867261, - 0.071082 ], [ - 0.059059, 0.822093, - 0.056471 ] ],
+    'lig.sacrotuberous_l': [ [ 0.033423, 0.885548, - 0.068268 ], [ 0.034256, 0.886345, - 0.067475 ] ],
+  } ],
+  [ 1, 'models/larynx_ligaments/ligaments_full.glb', {
+    'lig.cricothyroid_capsule_r': [ [ - 0.012481, 1.468238, 0.011794 ], [ - 0.009587, 1.467734, 0.006972 ] ],
+    'lig.cricoarytenoid_capsule_l': [ [ 0.006587, 1.472417, 0.007927 ], [ 0.002002, 1.474998, 0.004719 ] ],
+  } ],
+];
 
-// the places of every part of a model's file, [ x, y, z, ... ]
-function read( file ) {
+// pieces of a part that are gone since (its own card ruled them out: the costotransverse ligament of rib 11, the ligament
+// inside the joint of rib 10; a band of the foot, of the spine): a note on one stays where it was put, on the bone there.
+// It is not drawn off to another rib
+const GONE = [
+  [ 1, 'models/thorax_ligaments/ligaments_full.glb', { 'lig.costotransverse_r': [ [ - 0.01839, 1.177638, - 0.05329 ] ], 'lig.intra_articular_costal_l': [ [ 0.01956, 1.222832, - 0.043548 ] ] } ],
+  [ 1, 'models/lower_limb_ligaments/ligaments_full.glb', { 'lig.dorsal_metatarsal_r': [ [ - 0.078052, 0.055188, 0.037295 ] ] } ],
+  [ 1, 'models/vertebral_column_ligaments/ligaments_full.glb', { 'lig.interspinous': [ [ 0.00037, 1.537878, - 0.046376 ] ] } ],
+];
+
+// the places of every part of a model's file, [ x, y, z, ... ]; faces: its triangles
+const faces = new Map();
+function read( file, named = false ) {   // (named: the parts are called by their own names; else as the right side's)
   const b = fs.readFileSync( new URL( file, root ) ), n = b.readUInt32LE( 12 ), j = JSON.parse( b.toString( 'utf8', 20, 20 + n ) ), out = new Map();
   for ( const node of j.nodes ) {
     if ( node.mesh === undefined ) continue;
     const a = j.accessors[ j.meshes[ node.mesh ].primitives[ 0 ].attributes.POSITION ], v = j.bufferViews[ a.bufferView ], at = 28 + n + ( v.byteOffset || 0 ) + ( a.byteOffset || 0 ), step = v.byteStride || 12;
-    out.set( node.name.replace( /_r$/, '' ) + '_r', Float32Array.from( { length: a.count * 3 }, ( _, i ) => b.readFloatLE( at + Math.floor( i / 3 ) * step + i % 3 * 4 ) ) );
+    const id = named ? node.name : node.name.replace( /_r$/, '' ) + '_r', f = j.accessors[ j.meshes[ node.mesh ].primitives[ 0 ].indices ], w = f.componentType === 5125 ? 4 : 2, from = 28 + n + ( j.bufferViews[ f.bufferView ].byteOffset || 0 ) + ( f.byteOffset || 0 );
+    out.set( id, Float32Array.from( { length: a.count * 3 }, ( _, i ) => b.readFloatLE( at + Math.floor( i / 3 ) * step + i % 3 * 4 ) ) );
+    faces.set( id, Uint32Array.from( { length: f.count }, ( _, i ) => ( w === 4 ? b.readUInt32LE( from + i * 4 ) : b.readUInt16LE( from + i * 2 ) ) ) );
   }
   return out;
 }
@@ -47,6 +103,17 @@ const middle = ( p ) => [ 0, 1, 2 ].map( ( k ) => { let lo = Infinity, hi = - In
 const attribute = ( p ) => ( { count: p.length / 3, getX: ( i ) => p[ i * 3 ], getY: ( i ) => p[ i * 3 + 1 ], getZ: ( i ) => p[ i * 3 + 2 ] } );
 for ( const id of [ ...Object.keys( BONES ), ...Object.keys( SOFT ) ] ) parts.set( id, { def: { center: middle( now.get( id ) ) }, mesh: { geometry: { attributes: { position: attribute( now.get( id ) ) } } } } );
 const app = { viewer: { parts, studySide: 'right' }, section: { id: 'upper_limb' } };
+// the nearest place of a part's surface, as the app asks for it
+const surface = ( id ) => ( { closestPointToPoint( at ) {
+  const p = now.get( id ), f = faces.get( id ), t = new THREE.Triangle(), q = new THREE.Vector3(), point = new THREE.Vector3();
+  let distance = Infinity;
+  for ( let i = 0; i < f.length; i += 3 ) {
+    t.a.fromArray( p, f[ i ] * 3 ); t.b.fromArray( p, f[ i + 1 ] * 3 ); t.c.fromArray( p, f[ i + 2 ] * 3 );
+    const d = t.closestPointToPoint( at, q ).distanceTo( at );
+    if ( d < distance ) { distance = d; point.copy( q ); }
+  }
+  return { distance, point };
+} } );
 
 const far = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ) * 1000, other = ( a ) => [ - a[ 0 ], a[ 1 ], a[ 2 ] ];
 const off = ( id, p ) => { const q = now.get( id ); let d = Infinity; for ( let i = 0; i < q.length; i += 3 ) d = Math.min( d, far( p, [ q[ i ], q[ i + 1 ], q[ i + 2 ] ] ) ); return d; };
@@ -57,7 +124,7 @@ for ( const [ set, most ] of [ [ BONES, 0.02 ], [ SOFT, 0.8 ] ] ) for ( const [ 
   const n = [ 0, 0, 1 ], spot = spotNow( { p, n }, [ id ], app ), name = `${ id } ${ i + 1 }`;
   ok( name, off( id, spot.p ), most );
   ok( name + ', the other arm', far( other( spotNow( { p: other( p ), n }, [ id ], app ).p ), spot.p ), 0.02 );
-  ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, [ id ], app ).p, p ), set === BONES ? 0.02 : 0.3 );
+  ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, {}, [ id ], app ).p, p ), set === BONES ? 0.02 : 0.3 );
   ok( name + ', stored since then', far( spotNow( { p, n, places: PLACES }, [ id ], app ).p, p ), 0 );
   if ( set !== BONES ) return;
   ok( name + ', in a picture of all these bones', far( spotNow( { p, n }, wrist, app ).p, spot.p ), 0.02 );
@@ -66,6 +133,36 @@ for ( const [ set, most ] of [ [ BONES, 0.02 ], [ SOFT, 0.8 ] ] ) for ( const [ 
   const cam = { p: [ p[ 0 ] + 0.03, p[ 1 ] + 0.004, p[ 2 ] + 0.09 ], t: [ p[ 0 ] + 0.004, p[ 1 ] + 0.004, p[ 2 ] ], up: [ 0, 1, 0 ] }, view = viewNow( { kind: 'part', part: id, cam }, app );
   ok( name + ', seen in its picture', far( seen( view.cam, spot.p ), seen( cam, p ) ), 0.03 );
 } );
+const load = ( file, set ) => { for ( const [ id, p ] of read( file, true ) ) if ( set[ id ] ) { now.set( id, p ); parts.set( id, { def: { center: middle( p ) }, mesh: { geometry: { attributes: { position: attribute( p ) }, boundsTree: surface( id ) } } } ); } };
+for ( const [ places, file, set ] of ANEW ) {
+  load( file, set );
+  const limb = /models\/(upper|lower)_limb/.test( file );   // (an arm or a leg can be drawn as the left one: the right one mirrored)
+  for ( const [ id, spots ] of Object.entries( set ) ) spots.forEach( ( p, i ) => {
+    const n = [ 0, 0, 1 ], spot = spotNow( { p, n, places }, [ id ], app ), name = `${ id } ${ i + 1 }, drawn anew`;
+    if ( ! now.has( id ) ) return ok( name + ': no such part in ' + file, Infinity, 0 );
+    ok( name, surface( id ).closestPointToPoint( new THREE.Vector3( ...spot.p ) ).distance * 1000, 0.5 );
+    ok( name + ', close by', far( spot.p, p ), 9 );
+    if ( limb ) ok( name + ', the other arm', far( other( spotNow( { p: other( p ), n, places }, [ id ], app ).p ), spot.p ), 0.02 );
+    ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, { places }, [ id ], app ).p, p ), id.startsWith( 'nerve.' ) ? 1 : 9 );   // (only a line knows its way back)
+    ok( name + ', stored since then', far( spotNow( { p, n, places: PLACES }, [ id ], app ).p, p ), 0 );
+  } );
+}
+for ( const [ places, file, set ] of GONE ) {
+  load( file, set );
+  for ( const [ id, spots ] of Object.entries( set ) ) spots.forEach( ( p, i ) => {
+    if ( ! now.has( id ) ) return ok( `${ id } ${ i + 1 }: no such part in ${ file }`, Infinity, 0 );
+    ok( `${ id } ${ i + 1 }, on a piece that is gone: it is gone indeed`, - surface( id ).closestPointToPoint( new THREE.Vector3( ...p ) ).distance * 1000, - 15 );
+    ok( `${ id } ${ i + 1 }, on a piece that is gone: stays`, far( spotNow( { p, n: [ 0, 0, 1 ], places }, [ id ], app ).p, p ), 0 );
+  } );
+}
+// a stored page's picture is drawn again only when it would come out as it was: not with a part that was drawn anew since
+for ( const [ what, places, ids, same ] of [
+  [ 'a page of the leg from before', undefined, [ 'femur_r', 'muscle.sartorius_r' ], true ],
+  ...ANEW.flatMap( ( [ step, , set ] ) => Object.keys( set ).flatMap( ( id ) => [ [ `a page with ${ id } from before it was drawn anew`, step, [ 'humerus_r', id ], false ], [ `a page with ${ id } made since`, PLACES, [ 'humerus_r', id ], true ] ] ) ),
+] ) {
+  done ++;
+  if ( sameModel( { model: 'x', view: { places } }, 'x', ids, app ) !== same ) bad.push( `${ what }: ${ same ? 'not ' : '' }drawn again` );
+}
 for ( const x of bad ) console.log( 'OFF', x );
 console.log( `${ done } looked at, ${ bad.length } wrong` );
 console.log( bad.length ? 'PLACES: FAIL' : 'PLACES: PASS' );

@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/larynx_ligaments/ligaments_low.glb",
-   "triangles": 1720,
-   "vertices": 896,
-   "bytes": 103176,
+   "triangles": 2528,
+   "vertices": 1304,
+   "bytes": 139120,
    "bbox": {
     "min": [
      -0.021822,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/larynx_ligaments/ligaments_medium.glb",
-   "triangles": 3428,
-   "vertices": 1750,
-   "bytes": 171608,
+   "triangles": 4836,
+   "vertices": 2458,
+   "bytes": 231576,
    "bbox": {
     "min": [
      -0.021822,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/larynx_ligaments/ligaments_full.glb",
-   "triangles": 6140,
-   "vertices": 3106,
-   "bytes": 280224,
+   "triangles": 8460,
+   "vertices": 4270,
+   "bytes": 376696,
    "bbox": {
     "min": [
      -0.021822,
@@ -575,31 +575,31 @@
     "Cricothyroid joint capsule (built).r"
    ],
    "triangles": {
-    "low": 60,
-    "medium": 100,
-    "full": 160
+    "low": 192,
+    "medium": 356,
+    "full": 588
    },
    "vertices": {
-    "low": 32,
-    "medium": 52,
-    "full": 82
+    "low": 96,
+    "medium": 178,
+    "full": 294
    },
    "bbox": {
     "min": [
-     -0.012501,
-     1.463942,
-     0.006679
+     -0.012264,
+     1.459901,
+     0.003253
     ],
     "max": [
-     -0.009574,
-     1.470243,
-     0.012743
+     -0.008697,
+     1.46486,
+     0.007027
     ]
    },
    "center": [
-    -0.011038,
-    1.467092,
-    0.009711
+    -0.01048,
+    1.462381,
+    0.00514
    ]
   },
   {
@@ -608,31 +608,31 @@
     "Cricothyroid joint capsule (built).l"
    ],
    "triangles": {
-    "low": 60,
-    "medium": 100,
-    "full": 160
+    "low": 192,
+    "medium": 356,
+    "full": 584
    },
    "vertices": {
-    "low": 32,
-    "medium": 52,
-    "full": 82
+    "low": 96,
+    "medium": 178,
+    "full": 292
    },
    "bbox": {
     "min": [
-     0.009574,
-     1.463942,
-     0.006679
+     0.008677,
+     1.459921,
+     0.003337
     ],
     "max": [
-     0.012501,
-     1.470243,
-     0.012743
+     0.012314,
+     1.464808,
+     0.007034
     ]
    },
    "center": [
-    0.011038,
-    1.467092,
-    0.009711
+    0.010496,
+    1.462365,
+    0.005186
    ]
   },
   {
@@ -641,30 +641,30 @@
     "Crico-arytenoid joint capsule (built).r"
    ],
    "triangles": {
-    "low": 60,
-    "medium": 100,
-    "full": 160
+    "low": 228,
+    "medium": 424,
+    "full": 696
    },
    "vertices": {
-    "low": 32,
-    "medium": 52,
-    "full": 82
+    "low": 114,
+    "medium": 212,
+    "full": 348
    },
    "bbox": {
     "min": [
-     -0.008257,
-     1.471986,
-     0.003225
+     -0.008311,
+     1.471751,
+     0.00327
     ],
     "max": [
-     -0.001775,
-     1.475735,
-     0.008383
+     -0.001939,
+     1.475526,
+     0.008339
     ]
    },
    "center": [
-    -0.005016,
-    1.473861,
+    -0.005125,
+    1.473638,
     0.005804
    ]
   },
@@ -674,31 +674,97 @@
     "Crico-arytenoid joint capsule (built).l"
    ],
    "triangles": {
-    "low": 60,
-    "medium": 100,
-    "full": 160
+    "low": 224,
+    "medium": 424,
+    "full": 684
    },
    "vertices": {
-    "low": 32,
-    "medium": 52,
-    "full": 82
+    "low": 112,
+    "medium": 212,
+    "full": 342
    },
    "bbox": {
     "min": [
-     0.001775,
-     1.471986,
-     0.003218
+     0.001877,
+     1.471754,
+     0.003268
     ],
     "max": [
-     0.008218,
-     1.475735,
-     0.008383
+     0.008402,
+     1.475503,
+     0.00827
     ]
    },
    "center": [
-    0.004997,
-    1.473861,
-    0.0058
+    0.005139,
+    1.473628,
+    0.005769
+   ]
+  },
+  {
+   "id": "lig.ceratocricoid_r",
+   "source_objects": [
+    "Ceratocricoid ligament (refit).r"
+   ],
+   "triangles": {
+    "low": 108,
+    "medium": 124,
+    "full": 208
+   },
+   "vertices": {
+    "low": 60,
+    "medium": 68,
+    "full": 110
+   },
+   "bbox": {
+    "min": [
+     -0.012989,
+     1.4598,
+     0.002675
+    ],
+    "max": [
+     -0.006872,
+     1.467511,
+     0.009109
+    ]
+   },
+   "center": [
+    -0.00993,
+    1.463655,
+    0.005892
+   ]
+  },
+  {
+   "id": "lig.ceratocricoid_l",
+   "source_objects": [
+    "Ceratocricoid ligament (refit).l"
+   ],
+   "triangles": {
+    "low": 104,
+    "medium": 124,
+    "full": 200
+   },
+   "vertices": {
+    "low": 58,
+    "medium": 68,
+    "full": 106
+   },
+   "bbox": {
+    "min": [
+     0.006887,
+     1.459705,
+     0.002652
+    ],
+    "max": [
+     0.012993,
+     1.467491,
+     0.009174
+    ]
+   },
+   "center": [
+    0.00994,
+    1.463598,
+    0.005913
    ]
   }
  ]

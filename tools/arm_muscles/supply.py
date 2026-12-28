@@ -5,7 +5,7 @@ arteries and another names one of them, the row lists every source and each arte
 Nerves: Wikipedia "List of skeletal muscles" + the UAMS upper-limb muscle tables. Arteries: the same two, with
 Kenhub's muscle pages where one of them names none or a different branch.
 
-Vietnamese nerve and artery names: the usual course forms (thần kinh cơ bì, động mạch cùng vai – ngực,
+Vietnamese nerve and artery names: the usual course forms (thần kinh cơ bì, động mạch cùng vai ngực,
 động mạch quặt ngược quay, cung động mạch gan tay nông ...).
 
 Tips: real mnemonics only, each found on two sources: SITS (rotator cuff), PAD-DAB (interossei), LOAF (median
@@ -94,8 +94,8 @@ NERVE_SRC = ['wp', 'uams']
 
 # artery phrases (en with article, vi) and the sources per muscle
 _A = {
-    'pecbr': ('the pectoral branch of the thoracoacromial artery', 'nhánh ngực của động mạch cùng vai – ngực'),
-    'clavbr': ('the clavicular branch of the thoracoacromial artery', 'nhánh đòn của động mạch cùng vai – ngực'),
+    'pecbr': ('the pectoral branch of the thoracoacromial artery', 'nhánh ngực của động mạch cùng vai ngực'),
+    'clavbr': ('the clavicular branch of the thoracoacromial artery', 'nhánh đòn của động mạch cùng vai ngực'),
     'latth': ('the lateral thoracic artery', 'động mạch ngực ngoài'),
     'pch': ('the posterior circumflex humeral artery', 'động mạch mũ cánh tay sau'),
     'ssa': ('the suprascapular artery', 'động mạch trên vai'),

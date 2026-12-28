@@ -9,6 +9,7 @@ import sys, json, os, time, collections
 import multiprocessing as mp, multiprocessing.connection
 from paths import WORK, REPO, CARTILAGES
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl, igl
+from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial.transform import Rotation as Ro
@@ -291,6 +292,9 @@ FIRM = {
     "lig.palmar_radiocarpal": {"radius": (3.0, 3.6)},  # it stays with the radius up to the fold of the capsule, or the fold tears it
 }  # near these bones it lies still and goes with them alone (strength 1/mm2, up to how far from the bone in mm)
 SEAT = {k: ("lig.annular_radius",) for k in ("lig.elbow_capsule", "lig.radial_collateral_elbow")}  # attached to another ligament
+FOLD = {
+    "lig.elbow_capsule": (("humerus", "ulna", "radius"), (0, 0, 1)),
+}  # a wall that a hinge folds together: the bone that stays and those that turn, and the side where it bends (fold())
 
 
 class Follow:
@@ -493,6 +497,53 @@ class Follow:
                 s.keep(k, X, rep)
                 if how is not None:
                     s.how[k] = how
+
+    def fold(s, k, X):
+        """the side of a wall where a hinge folds it together (FOLD): between its line on the one bone and its line on the other the share of what turns grows in step with the angle round the hinge. So no piece
+        overtakes another when the joint bends and the wall lies in even folds. Worked out place by place alone, so that no bone comes through, it stood in spikes in the crook of the elbow"""
+        v = s.L[k][0]
+        (still, *turned), side = FOLD[cid(k)]
+        a = next(i for i, b in enumerate(s.bones) if cid(b) == still)
+        bs = [next(i for i, b in enumerate(s.bones) if cid(b) == x) for x in turned]
+        # the hinge: the greatest turn of the one against the other in any pose
+        T = [np.linalg.inv(M[a]) @ M[bs[0]] for M in s.M]
+        turn = [np.degrees(np.arccos(np.clip((np.trace(t[:3, :3]) - 1) / 2, -1, 1))) for t in T]
+        t = T[int(np.argmax(turn))]
+        ax = np.array([t[2, 1] - t[1, 2], t[0, 2] - t[2, 0], t[1, 0] - t[0, 1]])
+        ax /= np.linalg.norm(ax)
+        c = np.linalg.lstsq(np.eye(3) - t[:3, :3], t[:3, 3], rcond=None)[0]
+        front = np.asarray(side, float) - ax * (ax @ side)
+        front /= np.linalg.norm(front)
+        up = np.cross(ax, front)  # (the way it turns)
+        p = v - c
+        x = p @ ax
+        far = np.hypot(p @ front, p @ up)
+        ang = np.degrees(np.arctan2(p @ up, p @ front))
+        w = X[:, bs].sum(1)
+        # the two lines at each place along the hinge: where the share leaves 0 and where it reaches 1
+        q = (ang > -75) & (ang < 108)
+        at = np.linspace(*np.percentile(x, (2, 98)), 25)
+        hi, lo = np.full((2, len(at)), np.nan)
+        for i, y in enumerate(at):
+            n = q & (np.abs(x - y) < 3)
+            if (n & (w < 0.06)).sum() > 1:
+                hi[i] = np.percentile(ang[n & (w < 0.06)], 35)
+            if (n & (w > 0.93)).sum() > 1:
+                lo[i] = np.percentile(ang[n & (w > 0.93)], 80)
+        hi, lo = [np.interp(x, at, gaussian_filter1d(np.interp(at, at[np.isfinite(y)], y[np.isfinite(y)]), 1.5, mode="nearest")) for y in (hi, lo)]
+        u = np.clip((hi - ang) / np.maximum(hi - lo, 1), 0, 1)
+        u = 0.75 * u + 0.25 * ss(u)  # (gently at both ends)
+        m = ss((ang + 75) / 20) * ss((118 - ang) / 12) * ss((far - 3) / 4)  # (what lies at the hinge itself or behind it stays as it was)
+        new = w * (1 - m) + u * m
+        # each bone's part of it: as it was, evened out over the neighbours
+        d, i = cKDTree(v).query(v, k=min(40, len(v)))
+        g = np.exp(-((d / 4) ** 2)) * np.maximum(w[i], 0.02)
+        Y = X.copy()
+        for b in bs:
+            part = np.where(w > 1e-3, X[:, b] / np.maximum(w, 1e-3), 0)
+            Y[:, b] = new * ((g * part[i]).sum(1) / g.sum(1) * m + part * (1 - m))
+        Y[:, a] = np.maximum(0, X[:, a] + w - Y[:, bs].sum(1))
+        return Y / Y.sum(1, keepdims=True)
 
     def keep(s, k, X, viol):
         s.X[k] = X
@@ -865,6 +916,10 @@ class Follow:
             pick = min(r, key=lambda x: x[0][0])
         best, first, trace, how = pick
         s.how[k] = how
+        if cid(k) in FOLD:
+            X = s.fold(k, best[2])
+            trace += ["fold", round(best[0])]
+            best = (*through(X)[:2], X, best[3])
         s.keep(k, best[2], best[:2])
         if s.say:
             print(

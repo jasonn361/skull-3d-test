@@ -166,7 +166,8 @@ for a, typ, b in D.LINKS:
 # muscle -> artery (the muscle's own cross-checked blood-supply fact names the artery)
 supply_rows = {}
 for m, a in D.SUPPLY:
-    mc, mf, eid = mus.get('muscle.' + m), mus_facts.get(f'f.m.{m}.b'), 'artery.' + a
+    fid = getattr(D, 'MUSCLE_FACT_OF', {}).get(m) or getattr(D, 'MUSCLE_FACT', 'f.m.{}.b').format(m)
+    mc, mf, eid = mus.get('muscle.' + m), mus_facts.get(fid), 'artery.' + a
     if not mc or not mf or mf.get('status') != 'cross_checked' or eid not in seen:
         problems.append(f'supply {m} <- {a}: no muscle card, no checked blood-supply fact, or no such artery')
         continue
@@ -194,6 +195,10 @@ for eid, (cid, vi, en, src) in getattr(D, 'CLINICAL', {}).items():
         problems.append(f'clinical {eid}: no such vessel')
         continue
     by_id[eid]['text']['extra'].append(line(fact(f'f.{MID}.{short(eid)}.{cid}', eid, 'clinical', vi, en, src)))
+# further facts of a vessel (a place it passes that has no landmark of its own on it)
+for eid, rows in getattr(D, 'MORE', {}).items():
+    for fid, kindname, vi, en, src in rows:
+        by_id[eid]['text']['extra'].append(line(fact(f'f.{MID}.{short(eid)}.{fid}', eid, kindname, vi, en, src)))
 
 # vessel -> bone landmark / space rows and the course places (tools/vessels/landmarks.py paints them)
 for a, typ, b, fid in getattr(D, 'RELATIONS', []):
@@ -315,7 +320,9 @@ for page in ('index.html', 'test.html'):
 
 # the vessel relation types
 RT, put = shared('content/relation_types.json')
-RT['types'].update(NEW_TYPES)
+for name, t in NEW_TYPES.items():     # (with the layers that other tools have added: the patellar ligament carries on the quadriceps tendon)
+    had = RT['types'].get(name, {})
+    RT['types'][name] = {**t, **{e: t[e] + [x for x in had.get(e, []) if x not in t[e]] for e in 'ab'}}
 put(RT)
 
 # the textbook gate: which region this layer belongs to and its exact parts

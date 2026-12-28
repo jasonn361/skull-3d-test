@@ -7,3 +7,4 @@ PARTS = _m.THORAX
 BONES = ['models/thorax/thorax_{level}.glb', 'models/vertebral_column/vertebral_column_{level}.glb']
 BUDGET = {"full": 40000, "medium": 20000, "low": 8000}   # (2026-12-19: +11 built parts)
 MIN = {"full": 160, "medium": 100, "low": 60}
+SHEETS = ('lig.external_intercostal_membrane', 'lig.internal_intercostal_membrane')

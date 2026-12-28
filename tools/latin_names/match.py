@@ -2,7 +2,7 @@
 usage: python3 -I match.py TA98_SQLITE REPO  -> writes tools/latin_names/auto.json + unmatched.txt
 Only an exact (normalised) English name or official English synonym counts; a landmark is
 looked up inside its bone's own TA block first. Anything ambiguous is left for manual.json."""
-import json, re, sqlite3, sys, collections
+import glob, json, re, sqlite3, sys, collections
 db, repo = sys.argv[1], sys.argv[2]
 c = sqlite3.connect(db)
 rows = c.execute('select id,name_en,name_la,parent_id from ta98').fetchall()
@@ -87,6 +87,20 @@ for k, v in sorted(E_.items()):
     lats = {la[x] for x in cs}
     if len(lats) == 1: auto[k] = {'la': lats.pop(), 'ta': sorted(cs)[0], 'ta_en': en[sorted(cs)[0]]}
     else: un.append((k, v['layer'], name, v.get('part', ''), [(x, la[x]) for x in sorted(cs)][:4]))
+
+# The named branches of nerves and vessels have no row of their own in the index: they are landmarks of their nerve or vessel.
+# "Buccal branches of the facial nerve": "buccal branches", looked up only among the terms under that nerve. What finds none
+# there (a place on the course: "ulnar artery lateral to the pisiform") gets no Latin line, or one by hand in manual.json
+for f in sorted(glob.glob(repo + '/content/*_nerves/cards.json') + glob.glob(repo + '/content/*_vessels/cards.json')):
+    for card in json.load(open(f))['cards']:
+        k, name = card['id'], norm(card['names']['en'])
+        if card['type'] != 'landmark': continue
+        short = {name, re.sub(r'\s*\(.*\)$', '', name)}
+        short |= {re.sub(r' (of|with) .*$', '', x) for x in short}
+        pt = part_ta(card['part'])
+        cs = {x for n in short for x in cands(n) if anc[x] & pt}
+        lats = {la[x] for x in cs}
+        if len(lats) == 1: auto[k] = {'la': lats.pop(), 'ta': sorted(cs)[0], 'ta_en': en[sorted(cs)[0]]}
 json.dump(auto, open(repo + '/tools/latin_names/auto.json', 'w'), ensure_ascii=False, indent=0, sort_keys=True)
 with open('/home/user/unmatched.txt', 'w') as f:
     for u in un: f.write(json.dumps(u, ensure_ascii=False) + '\n')

@@ -1345,6 +1345,16 @@
    "vi_status": "checked"
   },
   {
+   "id": "artery.brachial",
+   "layer": "vessel",
+   "external": true,
+   "names": {
+    "vi": "động mạch cánh tay",
+    "en": "brachial artery"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "muscle.external_oblique",
    "layer": "muscle",
    "external": true,

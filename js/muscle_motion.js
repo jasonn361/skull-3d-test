@@ -24,6 +24,7 @@
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { ownShares, ownTurns } from './follow_shares.js';
+import { float } from './follow_afloat.js';
 import { treeOf, PointTree } from './nearest.js';
 
 const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); };
@@ -335,7 +336,11 @@ export class MuscleMotion {
       }
       acts.push( list );
     }
-    return ( this._known = { shapes, drape, acts, costal } );
+    // (what runs under the skin on a muscle that acts is lifted as that swells, though its own bones may stand still, and its
+    // branches with it: js/follow_afloat.js)
+    const tubes = [ ...this.parts ].map( ( [ id, part ] ) => [ id, ownShares( part )?.tube?.afloat ] ).filter( ( [ , f ] ) => f ), afloat = new Set( tubes.filter( ( [ , f ] ) => f.on.some( ( m ) => this.shortening.has( m ) || this.stretched.has( m ) ) ).map( ( [ id ] ) => id ) );
+    for ( let n = - 1; n !== afloat.size; ) { n = afloat.size; if ( n ) for ( const [ id, f ] of tubes ) if ( f.ties.some( ( [ , to ] ) => afloat.has( to ) ) ) afloat.add( id ); }
+    return ( this._known = { shapes, drape, acts, costal, afloat } );
   }
 
   _plan( t ) {
@@ -346,7 +351,7 @@ export class MuscleMotion {
       if ( ! turns.has( bone ) ) { let T = null; for ( const m of this.motions ) if ( this.moving( m ).includes( bone ) ) { const M = this._turn( m, t ); T = T ? M.multiply( T ) : M; } turns.set( bone, T ); }
       return turns.get( bone );
     };
-    const { acts, costal } = this._steps();
+    const { acts, costal, afloat } = this._steps();
     this.motions.forEach( ( m, i ) => {
       const j = this.data.joints[ m.joint ], M = this._turn( m, t );
       for ( const [ id, whole, band ] of acts[ i ] ) {
@@ -359,13 +364,14 @@ export class MuscleMotion {
       e.contract = { c, t: this._share( c, t ) };
       if ( c.over ) e.glide = Math.abs( e.contract.t );   // (a sheet that slides over the muscles under it: the platysma)
     }
+    for ( const id of afloat ) get( id );
     // a muscle across two joints or more (the back's long muscles along the spine, a sheet between the ribs, the
     // trapezius over the clavicle's two joints): each point follows the bones nearest to it (blended), not the cut
     // of one joint plane after another (which tore a broad sheet such as the trapezius)
     for ( const [ id, e ] of plan ) {
-      if ( ! e.bends.length ) continue;
+      if ( ! e.bends.length && ! afloat.has( id ) ) continue;
       const own = ownShares( this.parts.get( id ) );
-      if ( own ) { Object.assign( e, ownTurns( own, turn ) ); if ( ! e.own ) e.bends = []; continue; }
+      if ( own ) { Object.assign( e, ownTurns( own, turn, afloat.has( id ) ) ); if ( ! e.own ) e.bends = []; continue; }
       const part = this.parts.get( id ), bones = part && this._carriers( part );
       if ( ! bones?.length ) continue;
       e.skin = { bones, M: new Map() };
@@ -1994,14 +2000,14 @@ export class MuscleMotion {
     for ( const id of this.plan.keys() ) if ( ! plan.has( id ) ) this._reset( id );
     this.plan = plan;
     this._readyFor( plan );
-    for ( const [ id, e ] of plan ) {
-      const part = v.parts.get( id );
-      if ( ! part?.mesh ) continue;
-      if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
-      part.hullMesh.matrix.copy( part.mesh.matrix );
-      part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
-      if ( e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape || e.sheet || e.rides || e.lifts ) this._bendMesh( id, part, e );
-      else this._restoreMesh( id );
+    // (the veins and nerves that run under the skin come after the muscles, on which they stay: js/follow_afloat.js)
+    const afloat = [ ...plan ].filter( ( [ , e ] ) => e.own?.t?.afloat ), late = new Map( afloat.map( ( [ id, e ] ) => [ id, e.own ] ) );
+    for ( const [ id, e ] of plan ) if ( ! late.has( id ) ) this._pose( id, e );
+    const lifted = late.size && float( late, ( id ) => this._shapeNow( id, plan.get( id ) ) );
+    for ( const [ id, e ] of afloat ) {
+      // (one that is not lifted and goes as a whole, or stands still, does that)
+      if ( ! lifted.has( id ) && e.whole !== undefined ) Object.assign( e, { M: e.whole, own: null, bends: [] } );
+      this._pose( id, e );
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
     v._motionParts = new Set( plan.keys() );
@@ -2019,6 +2025,17 @@ export class MuscleMotion {
     v._motionRelines = () => { if ( this.plan === plan ) { this._lines( plan ); v.requestRender?.( true ); } };
     this._lines( plan );
     this.look();
+  }
+
+  // one part as the plan has it: turned as a whole, and what bends of it bent
+  _pose( id, e ) {
+    const part = this.v.parts.get( id );
+    if ( ! part?.mesh ) return;
+    if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
+    part.hullMesh.matrix.copy( part.mesh.matrix );
+    part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
+    if ( e.own || e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape || e.sheet || e.rides || e.lifts ) this._bendMesh( id, part, e );
+    else this._restoreMesh( id );
   }
 
   // the options: highlight the affected muscles; show only them (and the bones)
@@ -2064,6 +2081,18 @@ export class MuscleMotion {
     const now = performance.now();
     if ( ! s.boundsAt || now - s.boundsAt > 250 ) { s.boundsAt = now; g.computeBoundingSphere(); }
     part.mesh.frustumCulled = false;
+  }
+
+  // a muscle as this pose has it, for what runs on it: null when it goes as a whole or is not in the view. (One of this
+  // movement that stands as at rest just now is given too, at the first moment of a Play as a rule: a line that has moved
+  // against it lies on it then as well, and would jump when the muscle begins to change)
+  _shapeNow( id, e ) {
+    const g = this.v.parts.get( id )?.mesh?.geometry;
+    if ( ! g || ! e || e.M ) return null;
+    const pos = g.getAttribute( 'position' ).array;
+    if ( ! g.userData.bent ) return { g, rest: pos, pos };
+    const s = this.saved.get( id );
+    return s?.nrm && s.g === g && s.bent ? { g, rest: s.pos, pos } : null;
   }
 
   // a copy of a part's shape at rest, kept from one Play of this motion to the next

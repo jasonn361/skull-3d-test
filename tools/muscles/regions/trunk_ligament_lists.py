@@ -27,6 +27,8 @@ for s in ('r', 'l'):
         (f'lig.lumbocostal_{s}', [f'Lumbocostal ligament (built).{s}']),
     ]
 THORAX += [('lig.sternal_membrane', ['Sternal membrane (built)'])]
+# shaped by tools/ligaments/refit/fit/fit_second_rib.py alone
+THORAX += [(f'lig.intra_articular_sternocostal_{s}', [f'Intra-articular sternocostal ligament (refit).{s}']) for s in ('r', 'l')]
 PELVIS = []
 for s in ('r', 'l'):
     PELVIS += [
@@ -45,4 +47,10 @@ PELVIS += [
     ('lig.sacrococcygeal', ['Sacrococcygeal symphysis']),
     ('lig.intercornual_r', ['Intercornual ligament.r']),
     ('lig.intercornual_l', ['Intercornual ligament.l']),
+    # shaped on the app's own sacrum and coccyx, the source atlas has none of them (tools/ligaments/sacrococcygeal.py)
+    ('lig.anterior_sacrococcygeal', ['Anterior sacrococcygeal ligament (built)']),
+    ('lig.deep_posterior_sacrococcygeal', ['Deep posterior sacrococcygeal ligament (built)']),
+    ('lig.superficial_posterior_sacrococcygeal', ['Superficial posterior sacrococcygeal ligament (built)']),
+    ('lig.lateral_sacrococcygeal_r', ['Lateral sacrococcygeal ligament (built).r']),
+    ('lig.lateral_sacrococcygeal_l', ['Lateral sacrococcygeal ligament (built).l']),
 ]

@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1829 entities have a Latin name; 225 have none (TA98 has no term, or held).
+2064 entities have a Latin name; 239 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -29,6 +29,12 @@
 - metatarsal_3: Os metatarsi III (TA: ossa metatarsi)
 - metatarsal_4: Os metatarsi IV (TA: ossa metatarsi)
 - metatarsal_5: Os metatarsi V (TA: ossa metatarsi)
+- nerve.inferior_trunk.anterior_division: Divisio anterior (TA: divisiones anteriores)
+- nerve.inferior_trunk.posterior_division: Divisio posterior (TA: divisiones posteriores)
+- nerve.middle_trunk.anterior_division: Divisio anterior (TA: divisiones anteriores)
+- nerve.middle_trunk.posterior_division: Divisio posterior (TA: divisiones posteriores)
+- nerve.superior_trunk.anterior_division: Divisio anterior (TA: divisiones anteriores)
+- nerve.superior_trunk.posterior_division: Divisio posterior (TA: divisiones posteriores)
 - rib_1: Costa prima (TA: costa)
 - rib_10: Costa X (TA: costa)
 - rib_11: Costa XI (TA: costa)
@@ -71,6 +77,7 @@
 ## No Latin line
 
 - artery.accessory_meningeal: accessory meningeal artery
+- artery.first_dorsal_metacarpal: first dorsal metacarpal artery
 - artery.mental: mental artery
 - atlas.tubercle_for_transverse_ligament: tubercle for the transverse ligament of the atlas
 - bc_articular_cartilage: articular cartilage
@@ -148,6 +155,11 @@
 - cuboid.metatarsal_4_facet: facet for the fourth metatarsal
 - cuboid.metatarsal_5_facet: facet for the fifth metatarsal
 - cuboid.navicular_facet: facet for the navicular
+- femur.anterior_surface: anterior surface
+- femur.lateral_border: lateral border
+- femur.lateral_surface: lateral surface
+- femur.medial_border: medial border
+- femur.medial_surface: medial surface
 - femur.spiral_line: spiral line
 - intermediate_cuneiform.metatarsal_2_facet: facet for the second metatarsal
 - intermediate_cuneiform.navicular_facet: facet for the navicular
@@ -156,6 +168,7 @@
 - lateral_cuneiform.cuboid_facet: facet for the cuboid
 - lateral_cuneiform.metatarsal_3_facet: facet for the third metatarsal
 - lateral_cuneiform.navicular_facet: facet for the navicular
+- lig.anterior_atlantoaxial: anterior atlanto-axial membrane
 - lig.anterior_oblique_thumb: anterior oblique ligament of the carpometacarpal joint of the thumb
 - lig.dorsal_radioulnar: dorsal radio-ulnar ligament
 - lig.dorsoradial_thumb: dorsoradial ligament of the carpometacarpal joint of the thumb
@@ -163,6 +176,7 @@
 - lig.intercornual: intercornual ligament
 - lig.interosseous_carpometacarpal: interosseous carpometacarpal ligaments
 - lig.palmar_radioulnar: palmar radio-ulnar ligament
+- lig.posterior_atlantoaxial: posterior atlanto-axial membrane
 - lig.posterior_oblique_thumb: posterior oblique ligament of the carpometacarpal joint of the thumb
 - lig.sacrococcygeal: sacrococcygeal disc
 - lig.sacroiliac: sacroiliac ligaments
@@ -178,7 +192,11 @@
 - medial_cuneiform.metatarsal_2_facet: facet for the second metatarsal
 - medial_cuneiform.navicular_facet: facet for the navicular
 - metatarsal_1.sesamoid_grooves: grooves for the sesamoids
+- muscle.diaphragm.left_dome: left dome of the diaphragm
+- muscle.diaphragm.right_dome: right dome of the diaphragm
+- muscle.digastric.intermediate_tendon: intermediate tendon of digastric
 - muscle.quadriceps_tendon: quadriceps tendon
+- muscle.thyro_arytenoid.external_part: external part of thyro-arytenoid
 - navicular.cuboid_facet: facet for the cuboid
 - navicular.intermediate_cuneiform_facet: facet for the intermediate cuneiform
 - navicular.lateral_cuneiform_facet: facet for the lateral cuneiform
@@ -290,6 +308,8 @@
 - tooth.root_cervical_third: cervical third of the root
 - tooth.root_middle_third: middle third of the root
 - ulna.sublime_tubercle: sublime tubercle of the ulna
+- vein.deep_brachial: deep veins of arm
+- vein.dorsal_digital_hand: dorsal digital veins of hand
 - vein.inferior_alveolar: inferior alveolar vein
 - vein.lateral_plantar: lateral plantar veins
 - vein.medial_plantar: medial plantar veins

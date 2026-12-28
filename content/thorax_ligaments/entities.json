@@ -13,6 +13,15 @@
    "vi_status": "draft"
   },
   {
+   "id": "lig.intra_articular_sternocostal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng trong khớp ức – sườn",
+    "en": "intra-articular sternocostal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
    "id": "lig.sternal_membrane",
    "layer": "ligament",
    "names": {
@@ -157,6 +166,16 @@
    "names": {
     "vi": "cán ức",
     "en": "manubrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn II",
+    "en": "costal cartilage 2"
    },
    "vi_status": "checked"
   },
