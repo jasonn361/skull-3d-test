@@ -6,6 +6,8 @@
 //   1  2026-12-23  the wrist and the hand set right on the forearm (tools/wrist)
 //   2  2026-12-28  nerves of the arm brought out of its ligaments, joint capsules raised off the bone (tools/places)
 //   3  2026-12-28  muscles of the leg and the arm that stood in one another laid side by side (tools/muscles/apart.py)
+//   4  2026-12-28  nerves and vessels of the leg brought out of its ligaments (tools/places)
+//   5  2026-12-28  muscles of the trunk set right between their neighbours, the nerves beside them (tools/trunk_muscles)
 import * as THREE from 'three';
 const { smoothstep } = THREE.MathUtils;
 
@@ -88,20 +90,22 @@ const WRIST = { whole: moveOf, spot: moveAt, back: cameBy, anew: soft, tries: ()
 
 // ---- a line that was laid anew (a nerve). rows, for the right side: { part: [ line, ... ] }, a line the middle of the
 // stretch that moved, [ x, y, z, how far it went in x, y, z ] every few millimetres, in tenths of a millimetre. Its ends
-// did not move, nor did what lies beyond them or further than NEAR_LINE from it (another branch)
+// did not move, nor did what lies beyond them or further than NEAR_LINE from it (another branch). middles: the same for a
+// muscle that was drawn in another place, a line along its middle; every spot of it goes along
 const NEAR_LINE = 0.005;
-function laid( rows, more ) {
-  const tables = new Map( Object.entries( rows ).map( ( [ id, lines ] ) => [ id, lines.map( ( l ) => l.map( ( r ) => [ 0, 3 ].map( ( k ) => new THREE.Vector3( r[ k ], r[ k + 1 ], r[ k + 2 ] ).multiplyScalar( 1e-4 ) ) ) ) ] ) );
+function laid( rows, more, middles = {} ) {
+  const tables = new Map( Object.entries( { ...rows, ...middles } ).map( ( [ id, lines ] ) => [ id, lines.map( ( l ) => l.map( ( r ) => [ 0, 3 ].map( ( k ) => new THREE.Vector3( r[ k ], r[ k + 1 ], r[ k + 2 ] ).multiplyScalar( 1e-4 ) ) ) ) ] ) );
   const anew = new Set( [ ...tables.keys(), ...more ] ), q = new THREE.Vector3(), gone = new THREE.Vector3();
   // (after: p is a spot as it was after the step)
   const at = ( id, p, after ) => {
-    let least = NEAR_LINE;
+    const most = id in middles ? Infinity : NEAR_LINE;
+    let least = most;
     for ( const line of tables.get( id ) || [] ) for ( let i = 1; i < line.length; i ++ ) {
       const [ a, u ] = line[ i - 1 ], [ b, w ] = line[ i ], from = after ? a.clone().add( u ) : a, along = ( after ? b.clone().add( w ) : b.clone() ).sub( from );
       const t = THREE.MathUtils.clamp( q.subVectors( p, from ).dot( along ) / ( along.lengthSq() || 1 ), 0, 1 ), d = q.addScaledVector( along, - t ).length();
       if ( d < least ) { least = d; gone.lerpVectors( u, w, t ); }
     }
-    return least < NEAR_LINE ? new THREE.Matrix4().makeTranslation( gone ) : HOME;
+    return least < most ? new THREE.Matrix4().makeTranslation( gone ) : HOME;
   };
   return {
     spot: ( id, p ) => at( id, p, false ), back: ( id, p ) => at( id, p, true ), anew: ( id ) => anew.has( id ),
@@ -168,6 +172,27 @@ const LEG_ANEW = ["artery.anterior_lateral_malleolar_r", "artery.arcuate_r", "ar
 // </step 4>
 const LEG = laid( LEG_LAID, LEG_ANEW );
 
+// ---- step 5, muscles of the trunk that lay behind, in or in front of what they lie beside: quadratus lumborum, the
+// diaphragm's back, coccygeus, piriformis, the slips at the eleventh rib; the nerves that run on them went along
+// <step 5> written by tools/places/step.py
+const TRUNK_LAID = {
+  "nerve.iliohypogastric_r": [[[-489,10929,-369,0,-1,1],[-558,10890,-412,2,-4,2],[-604,10857,-431,8,-9,-2],[-648,10817,-435,19,-16,-16],[-689,10774,-431,34,-25,-34],[-725,10726,-426,37,-27,-40],[-737,10699,-425,31,-23,-37],[-774,10617,-430,10,-4,-9],[-789,10560,-427,-1,0,-6],[-810,10506,-410,-7,4,-1],[-846,10461,-382,0,0,0]]],
+  "nerve.subcostal_r": [[[-250,11298,-425,0,-1,1],[-302,11273,-439,2,-5,4],[-325,11259,-452,2,-7,10],[-356,11223,-488,-9,-10,27],[-393,11189,-520,-15,-12,43],[-449,11132,-561,-14,-17,51],[-487,11087,-573,-10,-18,46],[-524,11040,-574,-5,-20,37],[-590,10942,-559,-9,-17,19],[-657,10846,-530,-8,-19,8],[-730,10718,-506,-7,-19,6],[-756,10666,-492,-8,-17,7],[-785,10617,-471,-9,-15,9],[-817,10575,-443,-9,-12,11],[-850,10540,-407,-9,-10,13],[-943,10452,-282,-7,-8,13],[-994,10393,-190,-6,-8,13],[-1037,10335,-94,-4,-8,12],[-1062,10289,-21,-3,-7,12],[-1092,10209,102,-2,-7,11],[-1106,10146,203,-1,-6,10],[-1108,10101,281,1,-6,10],[-1093,10039,383,2,-5,8],[-1069,9991,454,3,-5,7],[-1033,9940,520,4,-5,6],[-972,9869,594,4,-5,4],[-915,9816,639,5,-4,3],[-872,9781,662,5,-4,2],[-802,9731,689,4,-3,1],[-705,9665,714,3,-2,1],[-579,9586,733,2,-2,1],[-499,9545,738,2,-1,2],[-372,9499,736,1,0,0]],[[-222,9465,892,0,0,0],[-222,9465,902,0,0,-10]]],
+};
+const TRUNK_ANEW = ["muscle.coccygeus_r", "muscle.diaphragm", "muscle.external_intercostals_r", "muscle.innermost_intercostals_r", "muscle.internal_intercostals_r", "muscle.levatores_costarum_r", "muscle.piriformis_r", "muscle.quadratus_lumborum_r", "muscle.subcostales_r", "nerve.iliohypogastric_r", "nerve.subcostal_r"];
+// </step 5>
+// Quadratus lumborum lay 13 to 20 mm too near to the middle and reached down between the hip bone and the sacrum (what hung
+// there is its lower end now): its middle, from below to the twelfth rib. Coccygeus lay behind the sacrospinous ligament: its
+// middle, from the ischial spine to the sacrum
+const TRUNK_MIDDLES = {
+  'muscle.quadratus_lumborum_r': [ [ [ - 392, 9430, - 680, - 187, 570, 285 ], [ - 356, 9600, - 645, - 220, 430, 244 ], [ - 394, 9800, - 589, - 176, 270, 181 ],
+    [ - 432, 10000, - 538, - 140, 130, 120 ], [ - 422, 10300, - 523, - 124, 20, 110 ], [ - 441, 10600, - 540, - 99, 0, 109 ],
+    [ - 439, 10900, - 577, - 66, 0, 77 ], [ - 334, 11200, - 553, - 105, - 80, 25 ], [ - 230, 11440, - 502, - 179, - 220, - 53 ] ] ],
+  'muscle.coccygeus_r': [ [ [ - 440, 8686, - 529, 0, 30, 56 ], [ - 350, 8659, - 611, 0, 30, 81 ], [ - 250, 8634, - 682, 0, 28, 77 ],
+    [ - 200, 8617, - 707, 0, 26, 59 ], [ - 150, 8588, - 726, 0, 30, 26 ], [ - 100, 8548, - 737, 0, 30, 0 ] ] ],
+};
+const TRUNK = laid( TRUNK_LAID, TRUNK_ANEW, TRUNK_MIDDLES );
+
 // The steps. Each says of a part (id: a right one or one of the middle) and a spot p of it as it was before:
 //   spot( id, p, app )   how it went (Matrix4; HOME: not at all); back( id, p, app ): the same for a spot after the step
 //   whole( id, app )     how the part went as a whole, or null: it did not, or it bent. (Left out: no part did)
@@ -175,7 +200,7 @@ const LEG = laid( LEG_LAID, LEG_ANEW );
 //   tries( id )          ways a spot of it may have gone, to begin with when a tap on an older picture is looked up
 //   view                 how a picture of several parts goes along (left out: as its first part)
 //   alike                what was drawn anew looks from outside as it did: a page's picture of it can be drawn again
-const STEPS = [ WRIST, ARM, MUSCLES, LEG ];
+const STEPS = [ WRIST, ARM, MUSCLES, LEG, TRUNK ];
 export const PLACES = STEPS.length;
 
 const since = ( x ) => x.places || 0, after = ( step ) => STEPS.slice( step );
