@@ -22,7 +22,8 @@ class MotionAhead {
     this.m = null;         // its motion
     this.done = false;     // all there is to do for it is done
     this.asked = 0;        // when it was asked for (it plays, or waits to), 0: it is not
-    this._timer = this._stand = 0;
+    this.more = null;      // what else there is to find out for it (also)
+    this._timer = this._stand = this._later = 0;
     viewer.on( 'lines', () => this.soon( 60 ) );   // (other lines have come on screen: js/inner-lines.js)
   }
 
@@ -39,6 +40,7 @@ class MotionAhead {
   drop() {
     if ( ! this.m ) return;
     clearTimeout( this._timer ); clearTimeout( this._stand );
+    this.also( null );
     this.m.poses = null;
     this.key = this.m = null; this.done = false; this.asked = 0;
     this.v.together?.unpose(); this.v.innerLines?.dropPlay();
@@ -48,7 +50,7 @@ class MotionAhead {
   relevel() { if ( this.m ) { this.done = false; this.soon( 60 ); } }
 
   // it is to play, and goes on until stands() or drop()
-  play() { if ( ! this.m ) return; clearTimeout( this._stand ); this.asked = performance.now(); this.soon( 0 ); }
+  play() { if ( ! this.m ) return; clearTimeout( this._stand ); this.also( null ); this.asked = performance.now(); this.soon( 0 ); }
   // must it wait a little still?
   get waits() { return !! this.asked && ! this.done && performance.now() - this.asked < WAIT_MS; }
 
@@ -61,12 +63,24 @@ class MotionAhead {
 
   soon( ms ) { if ( this.m ) { clearTimeout( this._timer ); this._timer = setTimeout( this._work, ms ); } }
 
+  // Something else to find out for it while the page rests, once the movement itself is ready (steps: a generator, js/turns.js; where it
+  // is looked at from: js/motion_ui.js). In place of the one before; null: nothing
+  also( steps ) { this.more = steps; clearTimeout( this._later ); if ( steps ) this._later = setTimeout( this._also, 60 ); }
+  _also = () => {
+    const v = this.v, ms = v._raf ? v._spareMs() : REST_MS, t0 = performance.now();
+    if ( ! this.more ) return;
+    if ( ! this.done || this._busy() ) { this._later = setTimeout( this._also, v.suspended ? 400 : 80 ); return; }
+    while ( performance.now() - t0 < ms ) if ( this.more.next().done ) { this.more = null; return; }
+    this._later = setTimeout( this._also, v._raf ? 4 : 0 );
+  };
+  // is something going on that someone waits for: a finger, the spread's plan, another movement's end?
+  _busy() { const v = this.v; return v.suspended || ! v.level || ! v.treesReady || v._fingers.size && ! this.asked || v._planJob || v._turn || v.apartPending || v._motionParts && ! this.m.plan.size; }
+
   _work = () => {
     const v = this.v, m = this.m, asked = !! this.asked;
     if ( ! m ) return;
-    // (first what someone waits for: a finger, the spread's plan, another movement's end)
-    if ( v.together?._bend ) { this.soon( 10 ); return; }
-    if ( v.suspended || ! v.level || ! v.treesReady || v._fingers.size && ! asked || v._planJob || v._turn || v.apartPending || v._motionParts && ! m.plan.size ) { this.soon( v.suspended ? 400 : 80 ); return; }   // (a note or the review over the model: looked at now and then only)
+    if ( v.together?._bend || v._focusWait?.steps ) { this.soon( 10 ); return; }   // (its bent parts are on their way to the chip; or where the camera goes is being looked for: one after the other)
+    if ( this._busy() ) { this.soon( v.suspended ? 400 : 80 ); return; }   // (a note or the review over the model: looked at now and then only)
     const ms = v._raf ? v._spareMs() || ( asked ? BUSY_MS : 0 ) : asked ? ASKED_MS : REST_MS;
     try {
       const poses = m.poses ||= new PlayPoses( m );
