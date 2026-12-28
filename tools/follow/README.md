@@ -35,6 +35,9 @@ bones round it). The commands below are the leg's; for another set its name and 
       "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-muscle-ligament-nerve-vessel"   # LAYERS MOVE: PASS
     NODE_PATH=$(npm root -g) node tests/motion_afloat.mjs \
       "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-muscle-nerve-vessel"            # MOTION AFLOAT: PASS (2 minutes)
+    NODE_PATH=$(npm root -g) node tests/motion_even.mjs \
+      "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-muscle-nerve-vessel"            # MOTION EVEN: PASS (1 minute;
+                                                                # for all sets at once: the view with every region, PART=1/3 to 3/3)
 
 The middle lines come from the layers' own builds (`/tmp/<folder>_build/lines.json`, or `--lines <folder>=<its work
 folder>`); without them the kept ones are used, so shares.py runs on a fresh copy of the repository too.
@@ -145,6 +148,11 @@ What runs under the skin, on a muscle that swells:
   stood off it. A strip of five points side by side under every 5 mm of the line is enough, and takes a tenth of the time.
 - A nerve in the hollow of the knee or in the groin sees the sky between the muscles at rest and is hidden among them when
   the joint is bent. That is so in the body too, and nothing is lifted out of a closed fold.
+- Held at its end or half way a movement looked right, and on the way a vein twitched in about half of all movements, the
+  small saphenous vein by 10 mm in the bending knee. Whatever counted or did not count did it: a part of the face up to
+  5 mm along the line and no further, a strip that had slipped to the side, the far side of a fold from the moment it was
+  over the line, a muscle only once it had begun to change its shape. Each of these now counts by degrees, and
+  tests/motion_even.mjs goes through every movement in small steps.
 
 ## What it does not see
 

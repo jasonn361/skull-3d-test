@@ -2083,11 +2083,16 @@ export class MuscleMotion {
     part.mesh.frustumCulled = false;
   }
 
-  // a muscle as this pose has it, for what runs on it: null when it keeps its shape (or is not in the view)
+  // a muscle as this pose has it, for what runs on it: null when it goes as a whole or is not in the view. (One of this
+  // movement that stands as at rest just now is given too, at the first moment of a Play as a rule: a line that has moved
+  // against it lies on it then as well, and would jump when the muscle begins to change)
   _shapeNow( id, e ) {
-    const g = this.v.parts.get( id )?.mesh?.geometry, s = g?.userData.bent && this.saved.get( id );
-    if ( ! e || ! s?.nrm || s.g !== g || e.M ) return null;
-    return { g, rest: s.pos, pos: g.getAttribute( 'position' ).array };
+    const g = this.v.parts.get( id )?.mesh?.geometry;
+    if ( ! g || ! e || e.M ) return null;
+    const pos = g.getAttribute( 'position' ).array;
+    if ( ! g.userData.bent ) return { g, rest: pos, pos };
+    const s = this.saved.get( id );
+    return s?.nrm && s.g === g && s.bent ? { g, rest: s.pos, pos } : null;
   }
 
   // a copy of a part's shape at rest, kept from one Play of this motion to the next

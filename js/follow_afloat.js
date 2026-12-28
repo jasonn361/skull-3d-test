@@ -4,6 +4,8 @@
 // line is looked at every few millimetres: how far would the tube have to go along its way out, away from the muscles, until
 // it lies on their faces? Where that is further than at rest it is lifted by the difference. Along the line the lift runs
 // out evenly; nothing is lifted where the line lies on a bone or runs beneath something, and a branch goes with its trunk.
+// All of this grows and fades by degrees as the muscles move (2026-12-28): where something counted from one moment to the next
+// the line twitched on the way (tests/motion_even.mjs).
 // In the model file, beside the tube's stations (tools/follow/afloat.py): afloat: { on: the muscles, at: seven bytes a station
 // as base64: the three muscles that may swell against it (1 for the first of `on`, 0 for none; HELD in the first place: it
 // stays), the tube's radius there in UNITs, and the way out (x, y, z: signed bytes, 127 the whole of it), ties: for each end of
@@ -22,7 +24,16 @@ const MOST = 0.016;     // the furthest that a station is lifted
 const HOLD = 0.45;      // so much of the way from a station that stays the next ones may be lifted by
 const FALL = 0.25;      // so much of the way along the line the lift runs out by
 const ROUND = 0.012;    // and it is rounded over so much of the line to either side
-const ASIDE = 0.007;    // a face that looks back at a line is over it up to so far to the side
+const STIFF = 0.012;    // a point of a muscle's face lifts the line there, and beside it the less the further: as if the line bent no tighter than in a circle of this radius
+const EDGE = 0.003;     // what stands beside the tube lifts it as if the tube were as round as this ...
+const STEEP = 2;        // ... and had sides no steeper than so
+const LEAVES = 0.015;   // a part of the face that has slid to where the line does not run on this muscle counts the less the further it is from there: from here on not at all
+const SLIPS = 0.016;    // and neither does one that has slipped so far to the side of the line
+const ASIDE = 0.025;    // in the fold of a bent joint the other side is over a line up to so far to the side, ...
+const WIDE_ON = 0.03;   // ... the less the further: it is round as a circle of this radius
+const FACING = 0.7;     // ... and all of it once the line comes back by more than 45 degrees (its cosine), ...
+const TILT = 0.12;      // ... before that the less by so much for each 1 of the cosine
+const SOFT = 0.001;     // a fold holds back a line that is lifted by more than this
 
 // the same for the mirror image of a part
 export const mirrorAfloat = ( f, twin ) => { const at = f.at.slice(); for ( let k = 4; k < at.length; k += WIDE ) at[ k ] = - at[ k ]; return { on: f.on.map( twin ), at, ties: f.ties.map( ( [ s, part, ...rest ] ) => [ s, twin( part ), ...rest ] ) }; };
@@ -77,8 +88,10 @@ function rings( { look }, { prev, next }, pos, U ) {
 const aside = ( j, r ) => ( j === 2 ? 0 : ( j < 2 ? - 1 : 1 ) * ( Math.max( r, 0.001 ) + ( j % 4 ? 0 : SIDE ) ) );
 
 // The face of a muscle (its mesh g, its points P at rest) beneath the lines, a strip of its own points under each place where the
-// tube runs on it and some way on to either side, WIDTH of them side by side: { runs: these places, of: each point's number
-// (- 1: no muscle there), tri: the three points of the mesh between which it lies, w: their weights, Q: room for where the
+// tube runs on it and some way on to either side, WIDTH of them side by side: { on: 1 for a place where the tube runs on it,
+// beside: how far each place is from the nearest of these, of: each point's number (- 1: no muscle there), rows: two numbers
+// for each row of the strip that has a point: its place, and which of its points (the middle one, or else the next to it) says
+// where the row is, tri: the three points of the mesh between which each point lies, w: their weights, Q: room for where the
 // points are now, free: how deep the tube may lie in the face at each place before it is lifted: as deep as at rest }
 function faceOf( t, k, g, P, w ) {
   const { n, afloat: { at } } = t, { first, last, by, R, rest: { C, V, A, B } } = w, m = first.length, on = new Uint8Array( m ), near = new Uint8Array( m ), cells = new Map();
@@ -112,90 +125,92 @@ function faceOf( t, k, g, P, w ) {
       }
     }
   }
-  const runs = []; on.forEach( ( v, q ) => { if ( v ) runs.push( q ); } );
-  const f = { runs: Uint32Array.from( runs ), of, tri: Uint32Array.from( tri ), w: Float64Array.from( ws ), Q: new Float64Array( tri.length ), free: new Float64Array( m ).fill( - GAP ) }, need = new Float64Array( m );
-  stand( w, f, P, w.rest, need );
-  for ( let q = 0; q < m; q ++ ) if ( need[ q ] > - GAP ) f.free[ q ] = need[ q ];
+  const rows = [];
+  for ( let q = 0; q < m; q ++ ) { const j = [ 2, 1, 3, 0, 4 ].find( ( j ) => of[ q * WIDTH + j ] >= 0 ); if ( j !== undefined ) rows.push( q, j ); }
+  const f = { on, beside: beside( on, w ), rows: Uint32Array.from( rows ), of, tri: Uint32Array.from( tri ), w: Float64Array.from( ws ), Q: new Float64Array( tri.length ), free: new Float64Array( m ).fill( - GAP ) };
+  stand( w, f, P, w.rest, null );
   return f;
 }
 
-// How far the tube at each place where it runs on this muscle (its points P now) has to go along its way out until it lies on the
-// muscle's face there (into need; - Infinity: none under it)
-function stand( w, f, P, ring, need ) {
-  const { runs, tri, w: W, Q } = f, { R } = w;
+// how far each place is, along its line, from the nearest one that is `on` (LEAVES: so far or further)
+function beside( on, { arc, look, first, last } ) {
+  const far = Float64Array.from( on, ( v ) => ( v ? 0 : LEAVES ) ), way = ( a, b ) => Math.abs( arc[ look[ a ] ] - arc[ look[ b ] ] );
+  for ( let q = 1; q < far.length; q ++ ) if ( q > first[ q ] ) far[ q ] = Math.min( far[ q ], far[ q - 1 ] + way( q, q - 1 ) );
+  for ( let q = far.length - 2; q >= 0; q -- ) if ( q < last[ q ] ) far[ q ] = Math.min( far[ q ], far[ q + 1 ] + way( q, q + 1 ) );
+  return far;
+}
+
+// by how much less a point lifts what lies at the distance d from it: as over a circle of the radius r, and where that is as steep as `steep` straight on
+const fall = ( d, r, steep ) => ( ( d = Math.abs( d ) ) < r * steep ? d * d / ( 2 * r ) : steep * ( d - r * steep / 2 ) );
+
+// How far the tube has to go along its way out until it lies on a muscle's face (its points P now), further than at rest: into D
+// goes the greatest for each place where it runs on this muscle. Each row of the strip is looked at from where it is along the
+// line now, since a muscle that shortens slides along it. (D null: at rest, for f.free)
+function stand( w, f, P, { C, V, A, B }, D ) {
+  const { on, beside, rows, of, tri, w: W, Q, free } = f, { arc, look, first, last, R } = w;
   for ( let i = 0; i < Q.length; i += 3 ) {
     const a = tri[ i ], b = tri[ i + 1 ], c = tri[ i + 2 ], u = W[ i ], v = W[ i + 1 ], z = W[ i + 2 ];
     Q[ i ] = u * P[ a ] + v * P[ b ] + z * P[ c ]; Q[ i + 1 ] = u * P[ a + 1 ] + v * P[ b + 1 ] + z * P[ c + 1 ]; Q[ i + 2 ] = u * P[ a + 2 ] + v * P[ b + 2 ] + z * P[ c + 2 ];
   }
-  need.fill( - Infinity );
-  for ( let i = 0; i < runs.length; i ++ ) {
-    const q = runs[ i ], r = R[ q ];
-    let most = - Infinity, y = 0, h = 0, was = false;
-    for ( let j = 0; j < WIDTH; j ++ ) {
-      const is = under( w, f, ring, q, j );
-      if ( is && was && side > y ) { const l = laid( y, h, side, high, r ); if ( l > most ) most = l; }
-      y = side; h = high; was = is;
+  const by = ( X, q, k ) => ( Q[ k ] - C[ q * 3 ] ) * X[ q * 3 ] + ( Q[ k + 1 ] - C[ q * 3 + 1 ] ) * X[ q * 3 + 1 ] + ( Q[ k + 2 ] - C[ q * 3 + 2 ] ) * X[ q * 3 + 2 ];
+  for ( let i = 0; i < rows.length; i += 2 ) {
+    const p = rows[ i ], k = of[ p * WIDTH + rows[ i + 1 ] ] * 3, a = first[ p ], b = last[ p ], from = Math.max( arc[ look[ a ] ], arc[ look[ p ] ] - SLIDE * STEP ), to = Math.min( arc[ look[ b ] ], arc[ look[ p ] ] + SLIDE * STEP );
+    // (where the row is: s along the line, between the places q and n, r of the way; twice, as the line may bend; off: what is left)
+    let s = arc[ look[ p ] ], q = p, n = p, r = 0, off = by( A, p, k );
+    for ( let c = 0; c < 2 && off; c ++ ) {
+      s = Math.min( to, Math.max( from, s + off ) );
+      while ( q < b && arc[ look[ q + 1 ] ] <= s ) q ++;
+      while ( q > a && arc[ look[ q ] ] > s ) q --;
+      n = Math.min( q + 1, b ); r = n > q ? ( s - arc[ look[ q ] ] ) / ( arc[ look[ n ] ] - arc[ look[ q ] ] ) : 0;
+      off = ( 1 - r ) * by( A, q, k ) + r * by( A, n, k );
     }
-    need[ q ] = most;
+    let most = - Infinity;
+    for ( let j = 0, was = false, y0 = 0, h0 = 0; j < WIDTH; j ++ ) {
+      const k = of[ p * WIDTH + j ] * 3;
+      if ( k < 0 ) { was = false; continue; }
+      const y = ( 1 - r ) * by( B, q, k ) + r * by( B, n, k ), h = Math.min( MOST, ( 1 - r ) * by( V, q, k ) + r * by( V, n, k ) );
+      most = Math.max( most, h - fall( y, EDGE, STEEP ) );
+      // (or between this point of the row and the one before: where the tube's round side touches the slope from the one to the other)
+      const m = ( h - h0 ) / ( y - y0 ), c = m * EDGE, v = ( c - y0 ) / ( y - y0 );
+      if ( was && v > 0 && v < 1 && Math.abs( m ) < STEEP ) most = Math.max( most, h0 + v * ( h - h0 ) - fall( c, EDGE, STEEP ) );
+      was = true; y0 = y; h0 = h;
+    }
+    most += ( 1 - r ) * R[ q ] + r * R[ n ];
+    if ( ! D ) { free[ p ] = Math.max( - GAP, most ); continue; }
+    most = ( most - ( 1 - r ) * free[ q ] - r * free[ n ] - fall( off, STIFF, 1 ) ) * ( 1 - ( ( 1 - r ) * beside[ q ] + r * beside[ n ] ) / LEAVES ) * Math.min( 1, Math.max( 0, 2 - 2 * Math.abs( by( B, p, k ) ) / SLIPS ) );
+    for ( let c = q, d; c >= a && ( d = most - fall( s - arc[ look[ c ] ], STIFF, 1 ) ) > 0; c -- ) if ( on[ c ] && d > D[ c ] ) D[ c ] = d;
+    for ( let c = q + 1, d; c <= b && ( d = most - fall( s - arc[ look[ c ] ], STIFF, 1 ) ) > 0; c ++ ) if ( on[ c ] && d > D[ c ] ) D[ c ] = d;
   }
 }
 
-// Where the plane across the line at the place q cuts the row j of a strip: how far aside and how high. The muscle slides along
-// the line as it shortens, so it is looked for from the point on that lay there at rest. False: the strip does not go so far
-let side = 0, high = 0;
-function under( { first, last }, { of, Q }, { C, V, A, B }, q, j ) {
-  const o = q * 3, x = C[ o ], y = C[ o + 1 ], z = C[ o + 2 ], a = A[ o ], b = A[ o + 1 ], c = A[ o + 2 ], from = first[ q ], end = last[ q ];
-  let p = q, i = of[ p * WIDTH + j ];
-  for ( let k = 1; i < 0 && k < 4; k ++ ) { if ( q + k <= end && ( i = of[ ( q + k ) * WIDTH + j ] ) >= 0 ) p = q + k; else if ( q - k >= from && ( i = of[ ( q - k ) * WIDTH + j ] ) >= 0 ) p = q - k; }
-  if ( i < 0 ) return false;
-  i *= 3;
-  let e = ( Q[ i ] - x ) * a + ( Q[ i + 1 ] - y ) * b + ( Q[ i + 2 ] - z ) * c, X = Q[ i ], Y = Q[ i + 1 ], Z = Q[ i + 2 ];
-  for ( const to = e > 0 ? - 1 : 1; ; ) {
-    p += to;
-    const l = p >= from && p <= end ? of[ p * WIDTH + j ] * 3 : - 1;
-    if ( l < 0 ) { if ( Math.abs( e ) > STEP ) return false; break; }
-    const f = ( Q[ l ] - x ) * a + ( Q[ l + 1 ] - y ) * b + ( Q[ l + 2 ] - z ) * c;
-    if ( f > 0 !== e > 0 ) { const r = e / ( e - f ); X = Q[ i ] + r * ( Q[ l ] - Q[ i ] ); Y = Q[ i + 1 ] + r * ( Q[ l + 1 ] - Q[ i + 1 ] ); Z = Q[ i + 2 ] + r * ( Q[ l + 2 ] - Q[ i + 2 ] ); break; }
-    if ( Math.abs( f ) > Math.abs( e ) ) return false;
-    i = l; e = f; X = Q[ i ]; Y = Q[ i + 1 ]; Z = Q[ i + 2 ];
-  }
-  side = ( X - x ) * B[ o ] + ( Y - y ) * B[ o + 1 ] + ( Z - z ) * B[ o + 2 ]; high = ( X - x ) * V[ o ] + ( Y - y ) * V[ o + 1 ] + ( Z - z ) * V[ o + 2 ];
-  return true;
-}
-
-// How far the tube at the place q can go along its way out until it meets the strip where it comes back over it: the other side
-// of a bent joint's fold, where the line runs against its own direction at q. Infinity: it does not
-function room( { first, last, R }, { of, Q }, { C, V, A, B }, q ) {
-  const o = q * 3, x = C[ o ], y = C[ o + 1 ], z = C[ o + 2 ], a = A[ o ], b = A[ o + 1 ], c = A[ o + 2 ];
+// How far the tube at the place q can go along its way out in the fold of a bent joint: the line itself comes back over it there,
+// on the flesh of the other side, and that flesh stands out from it as far as it lifts the line (D). Infinity: it does not.
+// (beyond its ends the line is taken to go straight on for a bit, and to count the less there)
+function room( { first, last, R }, { C, V, A, B }, D, q ) {
+  const o = q * 3, a = first[ q ], b = last[ q ], from = ( i, X ) => ( C[ i ] - C[ o ] ) * X[ o ] + ( C[ i + 1 ] - C[ o + 1 ] ) * X[ o + 1 ] + ( C[ i + 2 ] - C[ o + 2 ] ) * X[ o + 2 ], along = ( i, X ) => A[ i ] * X[ o ] + A[ i + 1 ] * X[ o + 1 ] + A[ i + 2 ] * X[ o + 2 ];
   let low = Infinity;
-  for ( let p = first[ q ] + 1, i = p * 3; p <= last[ q ]; p ++, i += 3 ) {
-    if ( A[ i ] * a + A[ i + 1 ] * b + A[ i + 2 ] * c >= 0 ) continue;
-    for ( let j = 0; j < WIDTH; j ++ ) {
-      const k = of[ ( p - 1 ) * WIDTH + j ] * 3, l = of[ p * WIDTH + j ] * 3;
-      if ( k < 0 || l < 0 || ( Q[ k ] - x ) * a + ( Q[ k + 1 ] - y ) * b + ( Q[ k + 2 ] - z ) * c <= 0 ) continue;
-      const X = Q[ l ] - x, Y = Q[ l + 1 ] - y, Z = Q[ l + 2 ] - z;
-      if ( X * a + Y * b + Z * c > 0 || Math.abs( X * B[ o ] + Y * B[ o + 1 ] + Z * B[ o + 2 ] ) > ASIDE ) continue;
-      const h = X * V[ o ] + Y * V[ o + 1 ] + Z * V[ o + 2 ] - R[ q ];
-      if ( h > - MOST && h < low ) low = h;
-    }
+  // (there: it comes back through the plane across the place so far up and so far to the side, turned by the cosine `turn`, lifted by d, at x beyond its end)
+  const there = ( up, side, turn, d, x ) => { if ( side < ASIDE && side > - ASIDE ) low = Math.min( low, Math.abs( up ) - 2 * R[ q ] - d + side * side / ( 2 * WIDE_ON * ( 1 - side * side / ( ASIDE * ASIDE ) ) ) + Math.max( 0, TILT * ( FACING + turn ) ) + x ); };
+  let was = from( a * 3, A );
+  if ( was <= 0 ) { const i = a * 3, t = along( i, A ), x = t < 0 ? was / t : Infinity; if ( x < 2 * MOST ) there( from( i, V ) - x * along( i, V ), from( i, B ) - x * along( i, B ), t, D[ a ], x ); }
+  for ( let p = a + 1; p <= b; p ++ ) {
+    const e = from( p * 3, A );
+    if ( was > 0 && e <= 0 ) { const i = p * 3, h = i - 3, r = was / ( was - e ), at = ( f, X ) => ( 1 - r ) * f( h, X ) + r * f( i, X ); there( at( from, V ), at( from, B ), at( along, A ), D[ p - 1 ] + r * ( D[ p ] - D[ p - 1 ] ), 0 ); }
+    was = e;
   }
+  if ( was > 0 ) { const i = b * 3, t = along( i, A ), x = t < 0 ? - was / t : Infinity; if ( x < 2 * MOST ) there( from( i, V ) + x * along( i, V ), from( i, B ) + x * along( i, B ), t, D[ b ], x ); }
   return low;
 }
 
-// how high the middle of a circle (its radius r) is, right over the point 0, when it stands on the straight piece from (y1, h1) to
-// (y2, h2), y2 the greater; - Infinity: it passes the piece by
-function laid( y1, h1, y2, h2, r ) {
-  if ( y1 >= r || y2 <= - r ) return - Infinity;
-  const m = ( h2 - h1 ) / ( y2 - y1 ), y = Math.max( y1, - r, Math.min( y2, r, r * m / Math.sqrt( 1 + m * m ) ) );
-  return h1 + m * ( y - y1 ) + Math.sqrt( r * r - y * y );
-}
+// d, but no more than m: it is not stopped there all at once
+const upTo = ( d, m ) => { const b = Math.min( 0.003, m / 2 ), x = d - m + b; return x <= 0 ? d : x >= 2 * b ? m : d - x * x / ( 4 * b ); };
 
 // How far each station of a hose (its stations pos, their turns fr) is lifted, three numbers a station, or null: nothing is.
 // shape( id ): a muscle as it is now, { g: its mesh, rest: its points at rest, pos: now }, or null (not in the view, or it
 // keeps its shape)
 function rise( { t, pos, fr }, shape ) {
-  const { n, afloat: { on } } = t, beside = [];
-  let w = kept.get( t ), D = null, need = null, U = null, now = null;
+  const { n, afloat: { on } } = t;
+  let w = kept.get( t ), D = null, U = null, now = null;
   for ( let k = 0; k < on.length; k ++ ) {
     const m = shape( on[ k ] );
     if ( ! m ) continue;
@@ -204,19 +219,19 @@ function rise( { t, pos, fr }, shape ) {
     if ( ! faces ) w.faces.set( m.g, faces = [] );
     const f = faces[ k ] ||= faceOf( t, k + 1, m.g, m.rest, w );
     if ( ! f.tri.length ) continue;
-    if ( ! D ) { D = new Float64Array( w.look.length ); need = new Float64Array( w.look.length ); U = turned( w.out, fr, n ); now = rings( w, t, pos, U ); }
-    stand( w, f, m.pos, now, need );
-    for ( const q of f.runs ) if ( need[ q ] - f.free[ q ] > D[ q ] ) D[ q ] = need[ q ] - f.free[ q ];
-    beside.push( f );
+    if ( ! D ) { D = new Float64Array( w.look.length ); U = turned( w.out, fr, n ); now = rings( w, t, pos, U ); }
+    stand( w, f, m.pos, now, D );
   }
   if ( ! D || ! D.some( ( d ) => d > 0.0001 ) ) return null;
   const { arc, most, look, first, last, by } = w, m = look.length;
   // (in the fold of a bent joint the flesh of the one side comes to lie on that of the other: no further than to that, and
   // where the two press into one another to the middle between them)
+  const held = D.slice();
   for ( let q = 0; q < m; q ++ ) {
-    if ( D[ q ] > 0.001 ) for ( const f of beside ) { const l = room( w, f, now, q ); if ( l < D[ q ] ) D[ q ] = Math.max( 0, ( D[ q ] + l ) / 2 ); }
-    D[ q ] = Math.min( D[ q ], most[ look[ q ] ] );
+    const d = D[ q ], l = d > SOFT / 2 ? room( w, now, D, q ) : Infinity;
+    held[ q ] = upTo( l < d ? d - Math.min( 1, 2 * d / SOFT - 1 ) * Math.min( d, ( d - l ) / 2 ) : d, most[ look[ q ] ] );
   }
+  D = held;
   // it runs out along the line to either side ...
   for ( let q = 1; q < m; q ++ ) if ( q > first[ q ] ) D[ q ] = Math.max( D[ q ], D[ q - 1 ] - FALL * ( arc[ look[ q ] ] - arc[ look[ q - 1 ] ] ) );
   for ( let q = m - 2; q >= 0; q -- ) if ( q < last[ q ] ) D[ q ] = Math.max( D[ q ], D[ q + 1 ] - FALL * ( arc[ look[ q + 1 ] ] - arc[ look[ q ] ] ) );
@@ -249,7 +264,7 @@ export function float( hoses, shape ) {
     if ( ! was ) off.set( id, own );
     let long = 0, end = s;
     for ( let a = s, q = way[ s ]; q !== a && long < 1.5 * far / FALL; a = q, q = way[ q ] ) { long += Math.hypot( t.x[ q * 3 ] - t.x[ a * 3 ], t.x[ q * 3 + 1 ] - t.x[ a * 3 + 1 ], t.x[ q * 3 + 2 ] - t.x[ a * 3 + 2 ] ); end = q; if ( held[ q * WIDE ] === HELD && long > STEP ) break; }
-    if ( way[ end ] === end && held[ end * WIDE ] !== HELD && ! t.afloat.ties.some( ( [ e ] ) => e === end ) ) long = Math.max( long, 1.5 * far / FALL );
+    if ( long > 1.5 * far / FALL || ( way[ end ] === end && held[ end * WIDE ] !== HELD && ! t.afloat.ties.some( ( [ e ] ) => e === end ) ) ) long = 1.5 * far / FALL;
     for ( let a = - 1, q = s, l = 0; q !== a && l < long; ) {
       const v = l / long, w = 1 - v * v * ( 3 - 2 * v );
       own[ q * 3 ] += w * d[ 0 ]; own[ q * 3 + 1 ] += w * d[ 1 ]; own[ q * 3 + 2 ] += w * d[ 2 ];
