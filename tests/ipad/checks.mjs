@@ -448,6 +448,55 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-28) The full detail of the whole body is 36 files, 90 MB; one bone on its own needs one of them (js/viewer.js "a level of which
+    // only some files are there"). All of them made the page hold 440 MB: more than a tablet may let it.
+    id: 'alonefiles', title: 'A part shown alone in a large view: only the files that hold it are loaded for its full detail', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel',
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a ); let asked = [];
+      p.on( 'request', ( q ) => { const f = /models\/([^?]+)_full\.(mo\.)?glb/.exec( q.url() ); if ( f ) asked.push( f[ 1 ].split( '/' )[ 0 ] ); } );
+      await L.dismissHints( p );
+      const still = () => does( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 4; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v.tween && ! v._planJob ? n + 1 : 0; } } );
+      const facts = () => does( () => {
+        const v = window.skullApp.viewer, count = ( q ) => q.mesh.geometry.index.count / 3, all = [ ...v.parts.values() ], shown = all.filter( ( q ) => ! q.hidden );
+        return { level: v.level, shown: shown.length, full: shown.filter( ( q ) => count( q ) === q.def.triangles.full ).length, none: all.filter( ( q ) => ! q.mesh?.geometry && ! q.missing ).length, files: v._set.files ? v._set.files.size : 0 };
+      } );
+      // these parts alone, until they stand there in full detail
+      const alone = async ( ids ) => {
+        asked = [];
+        await does( async ( ids ) => {
+          const v = window.skullApp.viewer; v.select( null ); v.setHidden( [ ...v.parts.keys() ].filter( ( id ) => ! ids.includes( id ) ) );
+          for ( let i = 0; i < 600 && ! ( v.level === 'full' && ids.every( ( id ) => v.ownShape( id ) ) ); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 50 ) );
+        }, ids );
+        await still();
+        return { ...await facts(), asked: [ ...new Set( asked ) ].sort() };
+      };
+      await still();
+      const before = await facts(), many = await does( () => window.skullApp.viewer.manifest.levels.full.files.length );
+      const femur = await alone( [ 'femur_r' ] );
+      t.ok( femur.level === 'full' && femur.full === 1 && femur.asked.join() === 'lower_limb', 'the thigh bone alone: in full detail, from one file of ' + many, JSON.stringify( femur ) );
+      const same = await does( togetherSame );
+      t.ok( togetherFine( same ) && same.drawn > 500, 'drawn as if it stood there on its own (' + togetherSaid( same ) + ')', JSON.stringify( same ) );
+      const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2000 );
+      t.ok( await does( () => window.skullApp.viewer.frameCount ) === f0, 'left alone, nothing is drawn' );
+      const muscle = await alone( [ 'muscle.masseter_r' ] );
+      t.ok( muscle.full === 1 && muscle.asked.length <= 2 && muscle.asked.includes( 'head_muscles' ), 'then a muscle: its own file and that of the bones it lies on (' + muscle.asked.join( ', ' ) + ')', JSON.stringify( muscle ) );
+      const back = await alone( [ 'femur_r' ] ), two = await alone( [ 'femur_r', 'muscle.masseter_r' ] );
+      t.ok( back.full === 1 && two.full === 2 && ! back.asked.length && ! two.asked.length, 'the thigh bone again, then both: nothing is loaded twice', JSON.stringify( [ back, two ] ) );
+      // what draws hidden parts (a label page, a picture of a group) finds each in one level of detail
+      const page = await does( () => { const v = window.skullApp.viewer; v.cover( [ 'humerus_r' ] ); return v.level; } );
+      t.ok( page === before.level, 'a picture with another part in it is made of the level before (' + page + ')' );
+      asked = [];
+      await does( () => window.skullApp.viewer.showAll() ); await still();
+      const all = await facts();
+      t.ok( all.level === before.level && all.shown === before.shown && ! all.none && ! asked.length, 'everything shown again: as before, and nothing loaded for it (' + all.level + ', ' + all.shown + ' parts)', JSON.stringify( [ before, all, asked ] ) );
+      // chosen by hand, the full detail is all of it
+      await does( () => window.skullApp.setLevel( 'full' ) ); await still();
+      const pinned = await facts();
+      t.ok( pinned.level === 'full' && ! pinned.files && pinned.full > pinned.shown * 0.99 && ! pinned.none, '"Full" chosen by hand: every part of it (' + pinned.full + ' of ' + pinned.shown + ' have the triangles that the list of parts says)', JSON.stringify( pinned ) );
+    },
+  },
+  {
     // (2026-12-23) Seen whole, most of the body's triangles are smaller than a pixel. While the model moves each part is
     // drawn from a lighter list of corners that is off by less than half a pixel (js/lighter.js); at rest from its full one.
     id: 'lighter', title: 'A model that moves is drawn with fewer triangles, the finished picture with all of them', orientations: [ 'portrait' ],
