@@ -454,7 +454,7 @@ async function start() {
   for ( const type of [ 'pointerdown', 'keydown' ] ) window.addEventListener( type, () => viewer.tellNow(), true );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout
-  viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(); syncRest(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
+  viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(), switched = syncRest(); onShownChanged(); if ( formChanged || switched ) updateInsets(); syncGuard(); } );
   // the marked view button (aria-pressed) follows the viewer
   viewer.on( 'viewname', syncViewMark );
   wireDetail();
@@ -2459,17 +2459,18 @@ function syncApart( place = true ) {
 function footChanged() { placeFootBoxes(); placeToasts(); if ( ! $( 'hint' ).hidden ) placeHint( $( 'hint' ) ); }
 
 // ---- the switch of "Only this", at the stage's foot as long as it has something to show: whether the other layers that
-// are on stand pale round the part ----
+// are on stand pale round the part. True: it came or went ----
 function syncRest() {
   const b = $( 'rest-pale' );
-  if ( ! b || ! viewer ) return;
+  if ( ! b || ! viewer ) return false;
   const on = String( viewer.restPale ), show = viewer.hasRest, turns = b.hidden === show;
   if ( b.getAttribute( 'aria-checked' ) !== on ) b.setAttribute( 'aria-checked', on );
-  if ( ! turns ) return;
+  if ( ! turns ) return false;
   const had = document.activeElement === b;
   b.hidden = ! show;
   if ( had ) $( 'view' ).focus( { preventScroll: true } );
   footChanged();
+  return true;
 }
 
 // The floating "Put back" (owner, 2026-12-07): shown while any part is off its home and the card
@@ -2480,7 +2481,8 @@ function syncRest() {
 // when it goes moves to the model.
 const PUTBACK_GAP = 12;
 // The spread's slider and the switch of "Only this" (and Reset, where it stands over the row of views) lie on the model's free
-// area: they come and go, so the area does not count them. The names on the model keep clear of them.
+// area: they come and go, so the area does not count them (but for the switch on a low stage, see updateInsets). The names on
+// the model keep clear of them.
 let footBoxes = [];
 function placeFootBoxes( app = $( 'app' ).getBoundingClientRect() ) {
   const shown = ( el ) => !! el && ! el.hidden && el.getClientRects().length > 0;
@@ -3148,10 +3150,13 @@ function updateInsets( animate = true, framing = true, app = $( 'app' ).getBound
   const views = rect( $( 'views' ) );
   let left = stageL;
   const topB = frame ? barB : wide ? Math.min( barB, oneRow ) : oneRow;
-  const right = stageR, top = topB + ( topB ? 6 : 8 ), bottom = views ? Math.round( H - ( views.top - app.top ) ) + 6 : stageB + 6;
+  const right = stageR, top = topB + ( topB ? 6 : 8 );
+  let bottom = views ? Math.round( H - ( views.top - app.top ) ) + 6 : stageB + 6;
   // a stage too short for them (a tall sheet; a phone's sheet at half): the spread's slider and the switch are put away
   document.body.classList.toggle( 'stage-short', H - bottom - top < ( phone ? 230 : 150 ) );
   document.body.classList.toggle( 'stage-least', H - bottom - top < 150 ); // (the switch of "Only this" needs less)
+  // (on a low stage, a phone's, the switch would lie over a good part of what is shown on its own: it counts there)
+  if ( H - bottom - top < 420 && $( 'rest-pale' ).getClientRects().length ) bottom += 56;
   // upright: the list lies over the model; a framing that starts while it is open keeps clear of it (see framingStarts)
   if ( ! frame && ! wide && ! phone && drawerOpen() && uprightInset ) left = railR + dw + 6;
   // (the names on the model keep clear of it at once: one stood half under the list, its first letters covered)
