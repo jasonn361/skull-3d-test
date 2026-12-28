@@ -162,7 +162,7 @@ const GHOST_OPACITY = 0.25;
 // What moves and where to is worked out in js/spread.js from the parts' shapes and from the
 // region's own description (setSpreadData); nothing in this file knows which region it shows.
 const APART_MS = 280;
-const SPREAD_OPEN = 0.07; // several layers on: how far the parts around the selected one open up at most (SpreadWorld rule frontOpen; 0: only what is in the way moves)
+const SPREAD_OPEN = 0.07; // how far the parts around the selected one open up at most (SpreadWorld rule frontOpen; 0: only what is in the way moves)
 const TAP_MOST = 280; // ms: how long the spread of the part under a resting finger is worked out ahead (tapAhead), and the longest turn of that work
 const TAP_SLICE_MS = 8;
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
