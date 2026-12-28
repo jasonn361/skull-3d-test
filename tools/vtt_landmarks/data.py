@@ -3,7 +3,9 @@
 
 VTT = the lecture of the Võ Trường Toản university, by the pages of the printed book: ribs and breastbone p. 53 to 55, hip bone
 p. 99, sacrum p. 50 and 51, femur p. 101, tibia p. 104, foot p. 106 and 107. Every fact has a second source that agrees with
-it. The sentences are the app's own. (What the book alone says is left out: the navicular in the transverse arch.)"""
+it. The sentences are the app's own. Where the books of the two languages differ the English sentence follows the English books and the
+Vietnamese one VTT (the person's rule, 2026-12-28): the heads of the metatarsals on which the arches of the foot rest, the navicular in the
+transverse arch, the groove of the second rib."""
 
 VTT = 'vtt-bai-giang-giai-phau-2026'
 AXIAL, LIMBS = (f'https://www.elsevier.com/resources/anatomy/skeletal-system/{x}-skeleton/' for x in ('axial', 'appendicular'))
@@ -25,9 +27,10 @@ SOURCES = [
       for i, t, p in (('ribs', 'The Ribs', 'the_ribs'), ('sternum', 'The Sternum', 'the_sternum'), ('arches', 'Arches of the Foot', 'arches_of_the_foot'))),
     {'id': 'gpnotebook-second-rib', 'title': 'Second rib', 'publisher': 'gpnotebook', 'url': 'https://gpnotebook.com/pages/uncategorised/second-rib', **READ},
     *({'id': 'radiopaedia-' + p, 'title': t, 'publisher': 'radiopaedia', 'url': 'https://radiopaedia.org/articles/' + p, 'licence': 'CC BY-NC-SA 3.0; read and cite only', 'use': 'cite', 'lang': 'en'}
-      for t, p in (('Knee', 'knee'), ('Transverse arch of the foot', 'transverse-arch-of-the-foot'), ('Femoral anteversion', 'femoral-anteversion'))),
+      for t, p in (('Knee', 'knee'), ('Transverse arch of the foot', 'transverse-arch-of-the-foot'), ('Longitudinal arch of the foot', 'longitudinal-arch-of-the-foot'), ('Femoral anteversion', 'femoral-anteversion'), ('Sternal body', 'sternal-body'))),
     {'id': 'imaios-intercondylar-line', 'title': 'Intercondylar line (IMAIOS e-Anatomy)', 'publisher': 'imaios', 'url': 'https://www.imaios.com/en/e-anatomy/anatomical-structures/intercondylar-line-1155012', **READ},
     {'id': 'wp-arches-of-the-foot', 'title': 'Arches of the foot', 'publisher': 'wikipedia', 'url': 'https://en.wikipedia.org/wiki/Arches_of_the_foot', 'licence': 'CC BY-SA 4.0', 'use': 'cite', 'lang': 'en'},
+    {'id': 'wp-lower-extremity-of-femur', 'title': 'Lower extremity of femur', 'publisher': 'wikipedia', 'url': 'https://en.wikipedia.org/wiki/Lower_extremity_of_femur', 'licence': 'CC BY-SA 4.0', 'use': 'cite', 'lang': 'en'},
     {'id': 'ao-modified-stoppa', 'title': 'Modified Stoppa approach to the acetabulum (AO Surgery Reference)', 'publisher': 'ao', 'url': 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/acetabulum/approach/modified-stoppa-approach', **READ},
     {'id': 'msk-acetabulum', 'title': 'Anatomy of the acetabulum (Musculoskeletal Key)', 'publisher': 'musculoskeletalkey', 'url': 'https://musculoskeletalkey.com/2-1-anatomy-of-the-acetabulum', **READ},
     {'id': 'springer-quadrilateral-plate-2024', 'title': 'The quadrilateral plate of the acetabulum (Archives of Orthopaedic and Trauma Surgery, 2024)', 'publisher': 'springer', 'url': 'https://link.springer.com/article/10.1007/s00402-024-05698-4', **READ},
@@ -94,7 +97,7 @@ def ribs():
                    ['kh-ribs', 'dartmouth-bha-thorax-skeleton', 'wp-rib-cage']), MORE.pop(0)[1]], 'more': []}
     LANDMARKS['rib_2.costal_groove'] = {
         'names': ('rãnh sườn II', 'costal groove of the second rib', 'sulcus costae secundae', ['rãnh sườn']), 'kind': 'line', 'depth': 'core', 'after': 'body',
-        'facts': [('identity', 'identity', 'Rãnh sườn II là rãnh nông ở phần sau của mặt trong xương sườn.', 'The costal groove of the second rib is a shallow groove on the posterior part of the internal surface.',
+        'facts': [('identity', 'identity', 'Rãnh sườn II là rãnh nông ở phần sau của mặt trong xương sườn.', 'The costal groove of the second rib is short and faint and lies on the posterior part of the internal surface.',
                    [VTT, 'gpnotebook-second-rib', 'grays-ribs-1918'])], 'more': []}
     LANDMARKS['rib_10.costal_groove'] = {
         'names': ('rãnh sườn X', 'costal groove of the tenth rib', 'sulcus costae decimae', ['rãnh sườn']), 'kind': 'line', 'depth': 'core', 'after': 'body',
@@ -110,11 +113,11 @@ LANDMARKS.update({
         'facts': [('identity', 'identity', 'Các mào ngang là ba gờ xương mờ chạy ngang mặt trước thân ức, ngang mức các khuyết sườn III, IV và V.',
                    'The transverse ridges are three faint ridges that cross the anterior surface of the body of the sternum, level with the third, fourth and fifth costal notches.', ['grays-sternum-1918', 'elsevier-transverse-ridges-of-sternum']),
                   ('fusion', 'development', 'Các mào ngang là vết tích của chỗ các đốt của thân ức dính liền với nhau.', 'The transverse ridges mark the lines along which the segments of the body of the sternum fused.',
-                   [VTT, 'elsevier-transverse-ridges-of-sternum'])], 'more': []},
+                   [VTT, 'elsevier-transverse-ridges-of-sternum', 'radiopaedia-sternal-body'])], 'more': []},
     'hip_bone.gluteal_surface': {
         'names': ('diện mông', 'gluteal surface', 'facies glutea', ['mặt mông']), 'kind': 'area', 'depth': 'core', 'after': 'iliac_fossa',
-        'facts': [('identity', 'identity', 'Diện mông là mặt ngoài của cánh chậu, nằm phía trên ổ cối.', 'The gluteal surface is the lateral surface of the wing of the ilium, above the acetabulum.', [VTT, 'elsevier-gluteal-surface-of-ilium']),
-                  ('lines', 'shape', 'Ba đường mông sau, trước và dưới chia diện mông thành bốn khu.', 'The posterior, anterior and inferior gluteal lines divide the gluteal surface into four areas.', [VTT, 'elsevier-gluteal-surface-of-ilium'])],
+        'facts': [('identity', 'identity', 'Diện mông là mặt ngoài của cánh chậu, nằm phía trên ổ cối.', 'The gluteal surface is the lateral surface of the wing of the ilium, above the acetabulum.', [VTT, 'elsevier-gluteal-surface-of-ilium', 'grays-hip-bone']),
+                  ('lines', 'shape', 'Ba đường mông sau, trước và dưới chia diện mông thành bốn khu.', 'The posterior, anterior and inferior gluteal lines divide the gluteal surface into four areas.', [VTT, 'elsevier-gluteal-surface-of-ilium', 'grays-hip-bone'])],
         'first': 2,
         'more': [('Cơ mông lớn có nguyên ủy ở khu sau đường mông sau, cơ mông nhỡ ở khu giữa đường mông sau và đường mông trước, còn cơ mông bé ở khu giữa đường mông trước và đường mông dưới.',
                   'Gluteus maximus arises behind the posterior gluteal line, gluteus medius between the posterior and anterior gluteal lines, and gluteus minimus between the anterior and inferior gluteal lines.',
@@ -138,7 +141,7 @@ LANDMARKS.update({
         'names': ('đường gian lồi cầu', 'intercondylar line', 'linea intercondylaris', []), 'kind': 'line', 'depth': 'all', 'after': 'intercondylar_fossa',
         'facts': [('identity', 'identity', 'Đường gian lồi cầu là gờ xương chạy ngang giữa hai lồi cầu, ở mặt sau đầu dưới xương đùi.',
                    'The intercondylar line is a transverse ridge between the two condyles on the posterior surface of the distal end of the femur.', ['elsevier-intercondylar-line', 'imaios-intercondylar-line', VTT]),
-                  ('between', 'relation', 'Đường gian lồi cầu ngăn cách hố gian lồi cầu ở dưới với diện khoeo ở trên.', 'The intercondylar line separates the intercondylar fossa below from the popliteal surface above.', [VTT, 'imaios-intercondylar-line']),
+                  ('between', 'relation', 'Đường gian lồi cầu ngăn cách hố gian lồi cầu ở dưới với diện khoeo ở trên.', 'The intercondylar line separates the intercondylar fossa below from the popliteal surface above.', [VTT, 'imaios-intercondylar-line', 'wp-lower-extremity-of-femur']),
                   ('capsule', 'relation', 'Phần sau của bao khớp gối bám vào đường gian lồi cầu.', 'The posterior part of the capsule of the knee joint is attached to the intercondylar line.', ['imaios-intercondylar-line', 'radiopaedia-knee'])], 'more': []},
     'tibia.malleolar_articular_facet': {
         'names': ('diện khớp mắt cá xương chày', 'articular facet of the medial malleolus', 'facies articularis malleoli medialis', ['diện khớp mắt cá trong', 'diện khớp mắt cá']), 'kind': 'area', 'depth': 'core',
@@ -146,7 +149,7 @@ LANDMARKS.update({
         'facts': [('identity', 'identity', 'Diện khớp mắt cá xương chày là mặt khớp ở mặt ngoài mắt cá trong.', 'The articular facet of the medial malleolus is the articular surface on the lateral aspect of the malleolus.',
                    [VTT, 'elsevier-medial-malleolar-facet', 'wp-tibia']),
                   ('talus', 'articulation', 'Diện khớp mắt cá xương chày tiếp khớp với diện mắt cá trong của xương sên tại khớp cổ chân.', 'The articular facet of the medial malleolus articulates with the medial malleolar facet of the talus at the ankle joint.',
-                   [VTT, 'elsevier-medial-malleolar-facet'])], 'first': 2, 'more': []},
+                   [VTT, 'elsevier-medial-malleolar-facet', 'wp-malleolus'])], 'first': 2, 'more': []},
     'metatarsal_1.tuberosity': {
         'names': ('lồi củ xương đốt bàn chân I', 'tuberosity of the first metatarsal', 'tuberositas ossis metatarsi I', ['lồi củ xương bàn chân I']), 'kind': 'point', 'depth': 'core', 'after': 'base', 'others': ['metatarsal_5.tuberosity', 'navicular.tuberosity', 'calcaneus.tuberosity'],
         'facts': [('identity', 'identity', 'Lồi củ xương đốt bàn chân I là chỗ nhô ở mặt gan chân của nền xương đốt bàn chân I.', 'The tuberosity of the first metatarsal is the projection on the plantar surface of the base of the first metatarsal.',
@@ -159,19 +162,19 @@ LANDMARKS.update({
         'facts': [('identity', 'identity', 'Phần trong của vòm dọc bàn chân gồm xương gót, xương sên, xương ghe, ba xương chêm và các xương đốt bàn chân I, II và III.',
                    'The medial longitudinal arch of the foot is formed by the calcaneus, the talus, the navicular, the three cuneiforms and the first, second and third metatarsals.', [VTT, 'tma-foot-arches', 'kh-arches-of-the-foot', 'wp-arches-of-the-foot']),
                   ('higher', 'shape', 'Phần trong của vòm dọc bàn chân cao hơn phần ngoài; đỉnh của phần này là xương sên.', 'The medial longitudinal arch is higher than the lateral arch, and the talus lies at its summit.', [VTT, 'grays-arches-1918', 'tma-foot-arches']),
-                  ('ends', 'relation', 'Phần trong của vòm dọc bàn chân tựa lên mặt đất ở củ gót phía sau và chỏm xương đốt bàn chân I phía trước.', 'The medial arch rests on the calcaneal tuberosity behind and on the head of the first metatarsal in front.', [VTT, 'grays-arches-1918', 'kh-arches-of-the-foot'])],
+                  ('ends', 'relation', 'Phần trong của vòm dọc bàn chân tựa lên mặt đất ở củ gót phía sau và chỏm xương đốt bàn chân I phía trước.', 'The medial arch rests on the calcaneal tuberosity behind and on the heads of the first, second and third metatarsals in front.', [VTT, 'grays-arches-1918', 'kh-arches-of-the-foot', 'radiopaedia-longitudinal-arch-of-the-foot'])],
         'more': [('Cơ chày sau nâng đỡ phần trong của vòm dọc; khi gân cơ này suy yếu, bàn chân có thể bị bẹt.', 'Tibialis posterior supports this arch; failure of its tendon may cause flat foot.', ['f.navicular.tuberosity.arch'], False)]},
     'foot.lateral_longitudinal_arch': {
         'names': ('vòm dọc bàn chân, phần ngoài', 'lateral longitudinal arch of the foot', 'arcus pedis longitudinalis, pars lateralis', ['vòm dọc ngoài']), 'kind': 'area', 'depth': 'core', 'whole': 'calcaneus', 'view': [-1.5708, 1.45], 'others': ['foot.medial_longitudinal_arch', 'foot.transverse_arch', 'talus.trochlea'],
         'facts': [('identity', 'identity', 'Phần ngoài của vòm dọc bàn chân gồm xương gót, xương hộp và các xương đốt bàn chân IV và V.',
                    'The lateral longitudinal arch of the foot is formed by the calcaneus, the cuboid and the fourth and fifth metatarsals.', [VTT, 'tma-foot-arches', 'kh-arches-of-the-foot', 'wp-arches-of-the-foot']),
                   ('flat', 'shape', 'Phần ngoài của vòm dọc bàn chân thấp hơn phần trong và nằm sát mặt đất khi đứng.', 'The lateral longitudinal arch is lower than the medial arch and lies close to the ground in standing.', ['tma-foot-arches', 'kh-arches-of-the-foot']),
-                  ('ends', 'relation', 'Phần ngoài của vòm dọc bàn chân tựa lên mặt đất ở củ gót phía sau và chỏm xương đốt bàn chân V phía trước.', 'The lateral arch rests on the calcaneal tuberosity behind and on the head of the fifth metatarsal in front.', [VTT, 'kh-arches-of-the-foot']),
+                  ('ends', 'relation', 'Phần ngoài của vòm dọc bàn chân tựa lên mặt đất ở củ gót phía sau và chỏm xương đốt bàn chân V phía trước.', 'The lateral arch rests on the calcaneal tuberosity behind and on the heads of the fourth and fifth metatarsals in front.', [VTT, 'kh-arches-of-the-foot', 'radiopaedia-longitudinal-arch-of-the-foot']),
                   ('fibularis_longus', 'relation', 'Gân cơ mác dài nâng đỡ phần ngoài của vòm dọc bàn chân.', 'The tendon of fibularis longus supports the lateral longitudinal arch.', ['kh-arches-of-the-foot', 'tma-foot-arches'])], 'more': []},
     'foot.transverse_arch': {
         'names': ('vòm ngang bàn chân', 'transverse arch of the foot', 'arcus pedis transversus proximalis', ['vòm ngang']), 'kind': 'area', 'depth': 'core', 'whole': 'medial_cuneiform', 'view': [0.2, 2.7], 'others': ['foot.medial_longitudinal_arch', 'foot.lateral_longitudinal_arch', 'talus.trochlea'],
-        'facts': [('identity', 'identity', 'Vòm ngang bàn chân được tạo nên bởi ba xương chêm, xương hộp và nền của năm xương đốt bàn chân.',
-                   'The transverse arch of the foot is formed by the three cuneiforms, the cuboid and the bases of the five metatarsals.', ['tma-foot-arches', 'kh-arches-of-the-foot', 'wp-arches-of-the-foot', 'radiopaedia-transverse-arch-of-the-foot']),
+        'facts': [('identity', 'identity', 'Vòm ngang bàn chân được tạo nên bởi ba xương chêm, xương ghe, xương hộp và năm xương đốt bàn chân.',
+                   'The transverse arch of the foot is formed by the three cuneiforms, the cuboid and the bases of the five metatarsals.', [VTT, 'tma-foot-arches', 'kh-arches-of-the-foot', 'wp-arches-of-the-foot', 'radiopaedia-transverse-arch-of-the-foot']),
                   ('fibularis_longus', 'relation', 'Gân cơ mác dài chạy chéo qua gan chân và giữ độ cong của vòm ngang.', 'The tendon of fibularis longus crosses the sole obliquely and maintains the curve of the transverse arch.',
                    ['kh-arches-of-the-foot', 'wp-arches-of-the-foot', 'tma-foot-arches'])],
         'more': [('Nhờ có hình nêm, ba xương chêm góp phần tạo nên vòm ngang.', 'The wedge shape of the cuneiforms helps to form the transverse arch.', ['f.tarsals.transverse_arch'], False)]},
