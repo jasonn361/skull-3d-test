@@ -2,7 +2,7 @@
 // graphics chip puts its pictures together from those (js/together.js pose). Both functions run in the page.
 
 // The Play as it stands at this very moment: the graphics chip's picture against the one whose every point the page puts in its place
-// from the same poses, and how far from the engine's own places (js/muscle_motion.js) those are, in mm at most (off).
+// from the same poses, and how far from the engine's own places (js/muscle_motion.js) those are, in mm at most (off; worst: which part's).
 // chip: it did make the first; exact: from the very place it stands at, not from the poses round it. differ: pixels that are not the
 // same; far: those a step of 24 of 255 or more away (an edge that falls on the next pixel; a part that stands elsewhere shows as
 // hundreds); calls: draws in each of the two.
@@ -22,15 +22,16 @@ export const playSame = () => {
     T.shows = () => false; m.set( m.t );
     const B = read(), page = points();
     m.poses = null; m.set( m.t );
-    let off = 0, differ = 0, far = 0, drawn = 0;
-    points().forEach( ( x, k ) => { const y = page[ k ]; for ( let i = 0; i < x.length; i += 3 ) off = Math.max( off, Math.hypot( x[ i ] - y[ i ], x[ i + 1 ] - y[ i + 1 ], x[ i + 2 ] - y[ i + 2 ] ) * 1000 ); } );
+    let off = 0, worst = '', differ = 0, far = 0, drawn = 0;
+    const ids = poses.bending();
+    points().forEach( ( x, k ) => { const y = page[ k ]; for ( let i = 0; i < x.length; i += 3 ) { const d = Math.hypot( x[ i ] - y[ i ], x[ i + 1 ] - y[ i + 1 ], x[ i + 2 ] - y[ i + 2 ] ) * 1000; if ( d > off ) { off = d; worst = ids[ k ]; } } } );
     for ( let i = 0; i < A.a.length; i += 4 ) {
       if ( B.a[ i + 3 ] ) drawn ++;
       const by = Math.max( Math.abs( A.a[ i ] - B.a[ i ] ), Math.abs( A.a[ i + 1 ] - B.a[ i + 1 ] ), Math.abs( A.a[ i + 2 ] - B.a[ i + 2 ] ), Math.abs( A.a[ i + 3 ] - B.a[ i + 3 ] ) );
       if ( by ) differ ++;
       if ( by >= 24 ) far ++;
     }
-    return { ...out, off, drawn, differ, far, calls: [ A.calls, B.calls ], error: gl.getError() };
+    return { ...out, off, worst, drawn, differ, far, calls: [ A.calls, B.calls ], error: gl.getError() };
   } finally { delete T.shows; m.poses = poses; m.set( m.t ); v.requestRender = ask; v.requestRender(); }
 };
 
