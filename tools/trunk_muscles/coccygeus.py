@@ -11,8 +11,8 @@ they were:
 It is a thin fan between the two. Everything is measured on the models (Floor), in the ligament's own directions: along it
 towards the coccyx, across it upwards, out of it into the pelvis; `height` is the last of the three. The sheet lies on the
 ligament (CLEAR), its upper border faces piriformis, across the gap through which the nerves and vessels leave the pelvis. Its
-lower border follows the hind edge of levator ani: there it curves round the ligament's lower edge to the level of that muscle's
-pelvic face, and towards the coccyx, where the hindmost slip of levator ani covers it, it passes behind the slip, as the
+lower border laps over the hind edge of levator ani, on its pelvic side, so that the floor of the pelvis has no slit there: it curves
+round the ligament's lower edge down to that muscle, and towards the coccyx, where the hindmost slip of levator ani covers it, it passes behind the slip, as the
 source had it. Wherever the room is smaller than its thickness, the muscle gets thinner. The lighter models hold the same fan at
 fewer places, each fitted between the neighbours of its own level. The left side is the right one mirrored.
 
@@ -37,6 +37,8 @@ SPINE = (-11.5, -21.5)              # mm, the ischial spine in the ligament's di
 APEX = ((-16.2, -21.8), (-11.0, -21.9))     # ... and the two ends of the line on its pelvic face from which the muscle comes
 ANGLES = (68.0, 16.2)               # degrees: the directions of the fan's upper and lower border (0: along the ligament)
 SAG = 1.2                           # mm, how far the upper border stands back from a straight line
+LAP = 1.3                           # mm, how far the lower border goes beyond a straight line, over the hind edge of levator ani
+LAPS = (0.06, 0.45, 0.72)           # shares of that border's length: it does so in full from the first to the second, and not at all from the third on, where it passes behind the slip
 THICK = 4.0                         # mm, the muscle in the middle of its length
 RIM = 1.2                           # mm, its borders
 ALONG = ((0.0, 0.36), (0.1, 0.62), (0.25, 0.95), (0.4, 1.0), (0.65, 0.92), (0.85, 0.62), (1.0, 0.42))      # its thickness from the spine to the base, share of THICK
@@ -101,8 +103,10 @@ def base(L, angle):
 def fan(n, k, angle, end):
     """(n + 1) rows of places from the spine to the base, (k + 1) in each from the upper border to the lower one"""
     t = np.linspace(0, 1, k + 1)[None, :, None]; s = np.linspace(0, 1, n + 1)[:, None, None]; a, b = np.array(APEX); start = a + (b - a) * t; stop = np.array(SPINE) + (end[:, None] * way(angle))[None]
-    side = unit(stop[0, :1] - start[0, :1]); back = np.stack([side[:, 1], -side[:, 0]], -1)
-    return start + (stop - start) * s + back[None] * SAG * np.sin(np.pi * s) * (1 - smooth_step(t / 0.35))
+    def clockwise(j):                        # across the j-th line of the fan: into it from the upper border, out of it from the lower one
+        x, y = unit(stop[0, j] - start[0, j]); return np.array([y, -x])
+    over = LAP * smooth_step(s / LAPS[0]) * (1 - smooth_step((s - LAPS[1]) / (LAPS[2] - LAPS[1]))) * smooth_step((t - 0.7) / 0.3)
+    return start + (stop - start) * s + clockwise(0) * SAG * np.sin(np.pi * s) * (1 - smooth_step(t / 0.35)) + clockwise(-1) * over
 
 
 def thickness(n, k):
@@ -121,9 +125,9 @@ def room(L, q, thick):
 
 
 def lower_border(L, edge):
-    """how high the hind face stands along the lower border: on the level of the pelvic face of levator ani, whose hind edge it follows,
-    then behind the slip"""
-    along = unit(edge[-1] - edge[0]); up = np.array([-along[1], along[0]]); s = CW.way_along(edge); ground, roof, _ = room(L, edge, RIM); beside = L.heights([FLOOR], edge[:, None] - np.arange(0.5, 3, 0.5)[:, None] * up)[0]
+    """how high the hind face stands along the lower border: close over the hind edge of levator ani (measured under the border and a
+    millimetre beyond it), then behind the slip"""
+    along = unit(edge[-1] - edge[0]); up = np.array([-along[1], along[0]]); s = CW.way_along(edge); ground, roof, _ = room(L, edge, RIM); beside = L.heights([FLOOR], edge[:, None] - np.arange(0, 1.1, 0.25)[:, None] * up)[0]
     level = np.nan_to_num(beside, nan=-np.inf).max(1) + CLEAR; level[(edge[:, 0] > L.slip - 5) | ~np.isfinite(level)] = np.nan; level = np.where(edge[:, 0] > L.slip, roof, level)
     return CW.soft(np.maximum(np.minimum(filled(level), roof), ground), 1.5 * len(s) / s[-1])
 
