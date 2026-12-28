@@ -1030,6 +1030,11 @@ export const CHECKS = [
       t.ok( end.state === 'done' && end.tries === 2 && end.ratio === end.high && end.masked === true && end.run === null, 'and it comes to its end at the next rest', JSON.stringify( end ) );
       // 6. a device that is slower at drawing the parts together (js/together.js) goes back to one by one, by itself, the
       // picture the same, and stays so until the app's next version
+      // (the page's own timing above may have found that already, when this machine was held up in the middle of it: begun anew then)
+      if ( ! await b.page.evaluate( () => window.skullApp.viewer.together.facts().on ) ) {
+        await b.page.evaluate( () => localStorage.removeItem( 'skull.selftime.apart' ) );
+        await b.page.reload(); await L.waitReady( b.page ); await settle( b.page );
+      }
       await tools( b.page );
       const apart = await b.page.evaluate( async () => {
         const M = await import( './js/selftime.js' ), v = window.skullApp.viewer, md = v.renderer.extensions.get( 'WEBGL_multi_draw' ), own = md.multiDrawElementsWEBGL;
