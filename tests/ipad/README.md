@@ -136,6 +136,13 @@ It is Playwright's own build of WebKit for Linux. It shows errors, looks, layout
 on an iPad; it does not show the iPad's graphics chip (the 3D is drawn by the processor, as in Chrome's engine here), its
 memory limit, or the app opened from the Home Screen icon.
 
+**A loop in the page that waits.** What a check runs in the page is often one long loop that measures something in each round
+and waits in between. When memory runs short, Safari throws the code it has compiled away in such a pause, and the loop goes
+on with new code. Small functions made in a later round can then keep the values of an earlier one: `spreadall` failed there
+in most runs (December 2026), because it measured the picks from the front with the eye of the side before. So the inside of
+a loop that waits goes into a function of its own, called once in each round (`measure` in `spread_fn.mjs`). The app itself
+has only short loops of that kind; plans of the spread whose code was thrown away in the middle came out right.
+
 ## As the publish gate
 
 Before a release, run it on the exact folder that will be published and stop if it fails:

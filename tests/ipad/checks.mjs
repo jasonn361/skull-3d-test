@@ -3627,7 +3627,8 @@ export const CHECKS = [
           const out = [], mm = ( x ) => Math.round( x * 10000 ) / 10;
           const scale = ( k ) => v.setSpreadScale?.( k );
           scale( 1 );
-          for ( const sel of want ) {
+          // (a function of its own for each round, here and wherever a round waits: see measure in spread_fn.mjs)
+          const each = async ( sel ) => {
             v.setApart( false, 0 );
             app.pickFromList( sel );
             await wait( 300 );
@@ -3670,7 +3671,8 @@ export const CHECKS = [
             // so the few-pieces rule is for bones only; its parts go 3x the plan's distance, times the slider)
             const soft = [ 'muscle', 'ligament', 'nerve', 'vessel' ].includes( v.parts.get( sel )?.def.layer ) && v._spreadKinds?.size > 1;
             out.push( { sel, soft, layered: !! v._layered, moved: to.size, selOff: mm( selOff ), covered: Math.round( covered * 100 ), row: own.size ? [ Math.round( rowCover * 100 ), Math.round( rowMax * 100 ) ] : null, left: ( plan?.left || [] ).map( ( p ) => p.join( '+' ) ), pieces, torn, socket, slider } );
-          }
+          };
+          for ( const sel of want ) await each( sel );
           v.setApart( false, 0 );
           // every part, from the region's usual view and from the front: nothing left inside
           // anything else (the plans only, no drawing; 2026-12-17: the vomer was left in the
@@ -3979,7 +3981,7 @@ export const CHECKS = [
         const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), render = v.renderer.render, out = [];
         v.renderer.render = () => {};
         try {
-          for ( const sel of [ 'tooth_11', 'rib_5_r', 'muscle.biceps_brachii_r', 'nerve.median_r' ].filter( ( k ) => v.parts.has( k ) ) ) {
+          const each = async ( sel ) => {
             v.setApart( false, 0 ); await wait( 300 );
             const t0 = performance.now(); app.pickFromList( sel );
             for ( let i = 0; i < 2400 && ! ( v._ap.on && v._ap.id === sel && v._ap.plan && ! v._planJob && ! v._turn && ! v._ap.anim ); i ++ ) await wait( 25 );
@@ -3990,7 +3992,8 @@ export const CHECKS = [
             out.push( { sel, ms, on: v.apart.on, moved: to.size, put: ! to.has( sel ), own: [ ...to.keys() ].filter( ( k ) => W.homeOf( k ) === home ).length, others: [ ...to.keys() ].filter( ( k ) => W.homeOf( k ) !== home ).length,
               covered: Math.round( 100 * W.covered( sel, v._ap.plan.eye, to, ( k ) => ! v.parts.get( k )?.mesh?.visible ) ), faded: [ ...v.parts.values() ].filter( ( q ) => q.mesh?.visible && q.faded && ! q.def.on ).length, // (not the cartilage over a picked bone's painted joint surfaces: check cartfade)
               off: Math.round( 1e4 * Math.max( 0, ...[ ...to.keys() ].filter( ( k ) => v.parts.get( k )?.mesh ).map( drawn ) ) ) / 10, jaw: sel === 'tooth_11' && way ? Math.round( 1000 * dot( at( 'mandible' ), way ) ) : null } );
-          }
+          };
+          for ( const sel of [ 'tooth_11', 'rib_5_r', 'muscle.biceps_brachii_r', 'nerve.median_r' ].filter( ( k ) => v.parts.has( k ) ) ) await each( sel );
         } finally { v.renderer.render = render; v.setApart( false, 0 ); }
         return out;
       } );
@@ -4120,15 +4123,15 @@ export const CHECKS = [
         const same = ( a, b ) => [ ...a ].filter( ( [ k, x ] ) => apart( x, b.get( k ) ) > 0.01 ).map( ( [ k ] ) => k );
         const pick = async ( id ) => { v.select( id ); await calm(); };
         const out = [];
-        for ( const [ A, ...next ] of [ [ 'humerus_r', 'muscle.biceps_brachii_r', 'scapula_r', 'rib_5_r' ], [ 'rib_5_r', 'humerus_r', 'scapula_r' ] ] ) {
+        const each = async ( [ A, ...next ] ) => {
           v.setApart( false, 0 ); v.select( null ); await calm();
           await pick( A );
           const o = { A, rail: v.rails.length ? Math.round( 1000 * v.rails[ 0 ].len ) : 0, picks: [] }; out.push( o );
-          if ( ! o.rail ) continue;
+          if ( ! o.rail ) return;
           const plain = all(); // (as its pick laid it out)
           v.railTo( 0, Math.min( 0.02, v.rails[ 0 ].len ) ); await calm();
           const slid = at( A ), left = all();
-          for ( const B of next ) {
+          const after = async ( B ) => {
             held = 0; await pick( B );
             const W = v._world(), P = W.planned( B ), b = at( B ), ms = Math.round( held );
             // (the others stand as the plan around B has them, seen from B; but for the few that made room)
@@ -4136,14 +4139,16 @@ export const CHECKS = [
             // (it stops short of its place only where it would stand in the part that was slid: 5 mm nearer it does)
             const off = apart( b, [ 0, 0, 0 ] ), idle = off > 0.01 && ! W.hits( B, b.map( ( x ) => x * Math.max( 0, 1 - 5 / off ) ), A, at( A ) );
             o.picks.push( { B, ms, moved: + apart( at( A ), slid ).toFixed( 3 ), in: W.hits( B, b, A, at( A ) ), off: Math.round( off ), idle, other: other.filter( ( k ) => ! /^(artery|vein)\./.test( k ) ).length, vessels: other.filter( ( k ) => /^(artery|vein)\./.test( k ) ).length } );
-          }
+          };
+          for ( const B of next ) await after( B );
           await pick( A );
           o.back = same( all(), left ).slice( 0, 5 ); o.out = v.railState.i >= 0 && v.railState.t > 0;
           v.railHome( 0 ); await calm();
           o.home = same( all(), plain ).slice( 0, 5 );
           v.setApart( false, 0 ); await calm();
           o.put = [ ...v._ap.to.keys() ].length;
-        }
+        };
+        for ( const x of [ [ 'humerus_r', 'muscle.biceps_brachii_r', 'scapula_r', 'rib_5_r' ], [ 'rib_5_r', 'humerus_r', 'scapula_r' ] ] ) await each( x );
         return out;
       } );
       const J = ( x ) => JSON.stringify( x ), picks = r.flatMap( ( o ) => o.picks.map( ( x ) => ( { A: o.A, ...x } ) ) );
@@ -4169,12 +4174,12 @@ export const CHECKS = [
           const calm = async () => { for ( let i = 0, n = 0; i < 400 && n < 3; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; } };
           const at = ( k ) => ( v._ap.to.get( k ) || { toArray: () => [ 0, 0, 0 ] } ).toArray(), off = ( a, b ) => 1000 * Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ), all = () => [ ...v.parts.keys() ].map( ( k ) => [ k, at( k ) ] );
           const drawn = ( k ) => { const e = v.parts.get( k ).mesh.matrix.elements; return [ e[ 12 ], e[ 13 ], e[ 14 ] ]; }, pick = async ( id ) => { v.select( id ); await calm(); }, out = [];
-          for ( const [ A, B ] of [ [ 'mandible', 'maxilla_r' ], [ 'temporal_bone_r', 'mandible' ] ] ) {
+          const each = async ( [ A, B ] ) => {
             v.setApart( false, 0 ); v.select( null ); await calm();
             const own = v._world().groupOf.get( A ).members.filter( ( k ) => v.parts.has( k ) ), together = () => own.every( ( k ) => off( at( k ), at( A ) ) < 0.001 );
             await pick( A );
             const o = { A, own: own.length, rail: v.rails.length ? Math.round( 1000 * v.rails[ 0 ].len ) : 0 }; out.push( o );
-            if ( ! o.rail ) continue;
+            if ( ! o.rail ) return;
             const plain = all();
             v.railTo( 0, Math.min( 0.02, v.rails[ 0 ].len ) ); await calm();
             const slid = at( A ); o.slid = Math.round( off( slid, [ 0, 0, 0 ] ) ); o.along = together();
@@ -4184,7 +4189,8 @@ export const CHECKS = [
             await pick( A ); o.again = together() && off( at( A ), slid ) < 0.001 && v.railState.i === 0;
             v.railHome( 0 ); await calm(); o.home = all().filter( ( [ , x ], i ) => off( x, plain[ i ][ 1 ] ) > 0.01 ).length;
             v.setApart( false, 0 ); await calm();
-          }
+          };
+          for ( const x of [ [ 'mandible', 'maxilla_r' ], [ 'temporal_bone_r', 'mandible' ] ] ) await each( x );
           return out;
         } );
         t.ok( g.every( ( o ) => o.own >= 3 && o.rail >= 6 && o.slid >= 6 && o.along && o.slider ), what + ': what belongs to a part goes along when it is slid by hand (' + g.map( ( o ) => o.A + ' ' + o.slid + ' mm with ' + o.own ).join( ', ' ) + ')', J( g ) );
@@ -4222,12 +4228,13 @@ export const CHECKS = [
           const before = state(); v.setLayerOff( layer, false ); await calm();
           out.layer.push( { id, layer, before, after: state() } );
         }
-        for ( const id of bones ? [] : [ 'larynx.arytenoid_cartilage_r', 'vertebra_t6' ] ) {
+        const shown = async ( id ) => {
           await start(); v.setPartsHidden( [ ...v.parts.keys() ].filter( ( k ) => k !== id && v.parts.get( k ).def.layer === 'muscle' ), true ); await calm();
           app.pickFromList( id ); await calm();
           const before = state(); v.showAll(); await calm();
           out.all.push( { id, before, after: state() } );
-        }
+        };
+        for ( const id of bones ? [] : [ 'larynx.arytenoid_cartilage_r', 'vertebra_t6' ] ) await shown( id );
         await start(); app.pickFromList( 'humerus_r' ); await calm();
         if ( v.rails.length ) v.railTo( 0, Math.min( 0.03, v.rails[ 0 ].len ) );
         await calm();
@@ -5925,8 +5932,10 @@ export const CHECKS = [
         await T.calm();
         // (the page makes the shapes that the plans are worked out from at rest, in the first seconds after it opened. Turned
         // before that, the plan makes the ones it needs itself, and the parts set off later than after a second, by as much as
-        // the computer is slow: 2026-12-23, 1.9 s here, when vastus medialis reached behind the femur, which goes aside too)
-        for ( let i = 0; i < 600 && ! v._prepDone; i ++ ) await wait( 50 );
+        // the computer is slow: 2026-12-23, 1.9 s here, when vastus medialis reached behind the femur, which goes aside too.
+        // And it draws a frame now and then for a program of the graphics chip that nothing needs yet, js/ahead.js: in Safari's
+        // engine that went on until after the first turn, and the page was not at rest there)
+        for ( let i = 0; i < 600 && ( ! v._prepDone || v.ahead.left.length ); i ++ ) await wait( 50 );
       }, id );
       const box = await p.evaluate( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), n = v.insets; return { x: ( r.left + n.left + r.right - n.right ) / 2, y: r.top + n.top + ( r.height - n.top - n.bottom ) * 0.35 }; } );
       const swipe = ( dx, hold = 0 ) => L.fingerPath( p, L.line( box.x - dx / 2, box.y, box.x + dx / 2, box.y, 14 ), 16, hold );
