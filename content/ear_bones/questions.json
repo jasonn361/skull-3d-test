@@ -658,7 +658,7 @@
    ],
    "prompt": {
     "vi": "Xương con nào dính vào màng nhĩ?",
-    "en": "Which ossicle is attached to the eardrum?"
+    "en": "Which ossicle is attached to the tympanic membrane?"
    },
    "options": [
     "malleus",
@@ -772,7 +772,7 @@
    ],
    "prompt": {
     "vi": "Cơ bàn đạp do thần kinh nào chi phối?",
-    "en": "Which nerve supplies the stapedius?"
+    "en": "Which nerve supplies stapedius?"
    },
    "options": [
     "nerve.facial",
@@ -815,7 +815,7 @@
    ],
    "prompt": {
     "vi": "Cơ căng màng nhĩ do nhánh của thần kinh nào chi phối?",
-    "en": "A branch of which nerve supplies the tensor tympani?"
+    "en": "A branch of which nerve supplies tensor tympani?"
    },
    "options": [
     "nerve.mandibular",

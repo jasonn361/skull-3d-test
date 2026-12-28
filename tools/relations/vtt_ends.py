@@ -54,7 +54,7 @@ FACTS = {
         vi='Bám tận: xương mu, ở mào mu và khớp mu.', en='Insertion: pubis, at the pubic crest and pubic symphysis.',
         bones=['hip_bone.pubic_crest', 'joint.pubic_symphysis'], sources=[VTT, 'duke-abdominal-wall', 'wp-rectus-abdominis']),
     ('thorax', 'f.xiphoid_process.rectus_abdominis'): dict(
-        vi='Cơ thẳng bụng bám vào mặt trước mỏm mũi kiếm.', en='Rectus abdominis attaches to the front of the xiphoid process.',
+        vi='Cơ thẳng bụng bám vào mặt trước mỏm mũi kiếm.', en='Rectus abdominis attaches to the anterior surface of the xiphoid process.',
         relation='origin', sources=[VTT, 'kh-sternum', 'wp-xiphoid-process']),
     ('lower_limb', 'f.hip_bone.pubic_crest.rectus_abdominis'): dict(relation='insertion', sources=[VTT, 'wp-pubis', 'grays-hip-bone']),
     ('pelvis', 'f.hip_bone.pubic_crest.rectus_abdominis'): dict(relation='insertion', sources=[VTT, 'wp-pubis', 'grays-hip-bone']),
