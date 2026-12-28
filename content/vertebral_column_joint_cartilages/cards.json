@@ -118,7 +118,7 @@
      },
      {
       "vi": "Chức năng: làm hố khớp trên trơn nhẵn, giảm ma sát khi đầu gật ra trước và ngửa ra sau.",
-      "en": "Function: makes the socket smooth and cuts friction as the head nods forward and back.",
+      "en": "Function: makes the socket smooth and cuts friction as the head nods forwards and back.",
       "facts_in_text": [
        "f.cart.superior_articular_surface_of_atlas.a"
       ]

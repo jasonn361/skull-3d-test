@@ -60,7 +60,7 @@ left out. Names are not this folder's business: they follow the VTT book and Ter
 | `the X tendon`, `receives X` | `the tendon of X`, `gives insertion to X`, `gives attachment to X` |
 | `is supplied with blood by …` | `receives its blood supply from …` (a nerve: `is supplied by the … nerve`) |
 | `big toe`, `knuckle joint`, `tip joint`, `middle joint` | `great toe`, `metacarpophalangeal joint`, `distal / proximal interphalangeal joint` |
-| `center`, `fiber`, `toward`, `stabilize` | `centre`, `fibre`, `towards`, `stabilise` |
+| `center`, `fiber`, `toward`, `stabilize`, `runs forward and upward` | `centre`, `fibre`, `towards`, `stabilise`, `runs forwards and upwards` (the adverb; `a forward projection` stays) |
 | `it's`, `doesn't` | the words written out |
 
 - Plain words stay where a textbook has them too: `in front of`, `behind`, `above`, `below`, `the back of the
@@ -82,7 +82,8 @@ How a text gets its new wording (`texts.py`):
    covers the texts a later build adds.
 3. Texts built from a sentence follow it by themselves: `Xương chậu: ` in front of the sentence (joint cards,
    the reason after a wrong answer), the sentence with a blank (fill-in questions), several sentences joined.
-4. `rules.py` `SWAPS`: a word with one right form everywhere (`big toe` to `great toe`, `toward` to `towards`).
+4. `rules.py` `SWAPS`: a word with one right form everywhere (`big toe` to `great toe`, `toward` to `towards`,
+   `forward` to `forwards` where it is an adverb).
 
 The data files keep their layout: a changed string is put back in its own place, nothing else is rewritten.
 
@@ -92,8 +93,8 @@ Write it by the rules, then run `node tools/wording/check.mjs`. When it names yo
 sentence again; the message says how. When the rule is wrong for this one sentence, add it to `known.json`
 under `fine` with the reason (`"<id>": "why"`; the id stands in the message).
 
-`known.json` `old` lists the texts that broke a rule on the day the check was written and still wait for their
-turn. The rewording goes pack by pack, and `node tools/wording/check.mjs --known` drops what is done. The list
+`known.json` `old` lists the cards, facts and questions (`file#id#language`) whose texts broke a rule on the day
+the check was written and still wait for their turn. The rewording goes pack by pack, and `node tools/wording/check.mjs --known` drops what is done. The list
 only gets shorter. A new text never goes into it.
 
 When a build tool writes a sentence that was reworded, the check says "an old sentence is back". Run

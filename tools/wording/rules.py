@@ -30,5 +30,9 @@ SWAPS = {
     'en': [
         (r'\b([Bb])ig toe(s?)\b', lambda m: ('G' if m.group(1) == 'B' else 'g') + 'reat toe' + m.group(2)),  # Terminologia Anatomica: great toe (hallux)
         (r'\b([Tt])oward\b', r'\1owards'),  # British spelling, as in the rest of the app
+        # the adverb of direction ends in -wards; "a forward projection" (before a noun) is left as it is
+        (r'\b([Uu]p|[Dd]own|[Ff]or|[Bb]ack|[Ii]n|[Oo]ut)ward(?=[,.;:)]|$| \(| (?:and|or|to|from|on|into|onto|over|across|along'
+         r'|through|towards|at|by|in|as|behind|between|beyond|than|with|until|when|while|past|round|around|under'
+         r'|beneath|above|below|against|so|but)\b)', r'\1wards'),
     ],
 }

@@ -40,7 +40,7 @@
     "extra": [
      {
       "vi": "Cơ căng màng nhĩ bám vào phần trên của cán búa; nó kéo cán vào trong và làm căng màng nhĩ. Cơ này do một nhánh của thần kinh hàm dưới chi phối.",
-      "en": "The tensor tympani inserts on the upper part of the handle; it pulls the handle inward and tenses the eardrum. A branch of the mandibular nerve supplies it.",
+      "en": "The tensor tympani inserts on the upper part of the handle; it pulls the handle inwards and tenses the eardrum. A branch of the mandibular nerve supplies it.",
       "facts_in_text": [
        "f.malleus.tensor"
       ]
@@ -262,7 +262,7 @@
     "core": [
      {
       "vi": "Cán xương búa đi xuống dưới và dính vào mặt trong màng nhĩ.",
-      "en": "The handle runs downward and is attached to the inner surface of the eardrum.",
+      "en": "The handle runs downwards and is attached to the inner surface of the eardrum.",
       "facts_in_text": [
        "f.malleus.handle.where"
       ]
@@ -348,7 +348,7 @@
     "core": [
      {
       "vi": "Mỏm trước ở ngay dưới cổ, hướng ra trước; một dây chằng nối nó với khe đá – nhĩ.",
-      "en": "The anterior process lies just below the neck and points forward; a ligament ties it to the petrotympanic fissure.",
+      "en": "The anterior process lies just below the neck and points forwards; a ligament ties it to the petrotympanic fissure.",
       "facts_in_text": [
        "f.malleus.anterior_process.where"
       ]
@@ -436,7 +436,7 @@
     "core": [
      {
       "vi": "Trụ ngắn hướng ra sau; một dây chằng giữ đầu của nó vào thành sau hòm nhĩ.",
-      "en": "The short limb points backward; a ligament holds its tip to the back wall of the tympanic cavity.",
+      "en": "The short limb points backwards; a ligament holds its tip to the back wall of the tympanic cavity.",
       "facts_in_text": [
        "f.incus.short_limb.where"
       ]
@@ -571,7 +571,7 @@
     "core": [
      {
       "vi": "Chỏm xương bàn đạp hướng ra ngoài và khớp với mỏm đậu của xương đe.",
-      "en": "The head of the stapes faces outward and articulates with the lenticular process of the incus.",
+      "en": "The head of the stapes faces outwards and articulates with the lenticular process of the incus.",
       "facts_in_text": [
        "f.stapes.head.where"
       ]

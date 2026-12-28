@@ -14,9 +14,10 @@
 //  2. an old sentence that tools/wording/tables has a new wording for: a build tool brought it back. Run
 //     `python3 tools/wording/fix.py` after the build, and `python3 tools/wording/fix.py --sources` once to
 //     correct the sentence where the builder keeps it.
-// known.json lists the texts that broke a rule on the day the check was written and have not been reworded
-// yet (the rewording goes pack by pack). It only ever gets shorter: a NEW text never goes into it. A new text
-// that breaks a rule is written again; when a rule is wrong for it, the text goes under "fine" with the reason.
+// known.json lists the cards, facts and questions whose texts broke a rule on the day the check was written
+// and have not been reworded yet (the rewording goes pack by pack). It only ever gets shorter: a NEW text never
+// goes into it. A new text that breaks a rule is written again; when a rule is wrong for it, its id goes under
+// "fine" with the reason.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -42,19 +43,21 @@ function dataFiles() {
   return out.map( ( f ) => path.relative( ROOT, f ).split( path.sep ).join( '/' ) ).filter( ( f ) => ! SKIP.test( f ) ).sort();
 }
 
-// every sentence: { file, at, lang, kind, text }; kind: 'content', 'tip' (memory tips speak to the student), 'ui'
+// every sentence: { file, at, where, lang, kind, text }; kind: 'content', 'tip' (memory tips speak to the student),
+// 'ui'. where: the card, fact, question … the text belongs to (its nearest id), which stays the same when the
+// text itself is corrected: known.json lists the old texts by it.
 function* texts() {
   for ( const rel of dataFiles() ) {
     const kind = path.basename( rel ) === 'tips.json' ? 'tip' : 'content';
-    const stack = [ [ JSON.parse( fs.readFileSync( path.join( ROOT, rel ), 'utf8' ) ), [] ] ];
+    const stack = [ [ JSON.parse( fs.readFileSync( path.join( ROOT, rel ), 'utf8' ) ), [], null ] ];
     while ( stack.length ) {
-      const [ o, p ] = stack.pop();
+      const [ o, p, near ] = stack.pop();
       if ( typeof o === 'string' ) {
         const keys = p.filter( ( k ) => typeof k === 'string' );
         const lang = keys[ keys.length - 1 ];
-        if ( ( lang === 'vi' || lang === 'en' ) && o.trim() && ! keys.slice( 0, -1 ).some( ( k ) => NAME_KEYS.has( k ) ) ) yield { file: rel, at: p.join( '/' ), lang, kind, text: o };
-      } else if ( Array.isArray( o ) ) o.forEach( ( v, i ) => stack.push( [ v, p.concat( i ) ] ) );
-      else if ( o && typeof o === 'object' ) for ( const [ k, v ] of Object.entries( o ) ) stack.push( [ v, p.concat( k ) ] );
+        if ( ( lang === 'vi' || lang === 'en' ) && o.trim() && ! keys.slice( 0, -1 ).some( ( k ) => NAME_KEYS.has( k ) ) ) yield { file: rel, at: p.join( '/' ), where: rel + '#' + ( near || p.slice( 0, -1 ).join( '/' ) ) + '#' + lang, lang, kind, text: o };
+      } else if ( Array.isArray( o ) ) o.forEach( ( v, i ) => stack.push( [ v, p.concat( i ), near ] ) );
+      else if ( o && typeof o === 'object' ) { const here = typeof o.id === 'string' ? o.id : near; for ( const [ k, v ] of Object.entries( o ) ) stack.push( [ v, p.concat( k ), here ] ); }
     }
   }
   // the page's own words: every { vi: '…', en: '…' } pair in js/*.js
@@ -65,7 +68,7 @@ function* texts() {
     for ( const m of src.matchAll( PAIR ) ) {
       let text = m[ 3 ];
       try { text = JSON.parse( '"' + m[ 3 ].replace( /\\'/g, "'" ).replace( /(?<!\\)"/g, '\\"' ) + '"' ); } catch { /* as written */ }
-      if ( /\s/.test( text.trim() ) ) yield { file: 'js/' + f, at: 'line ' + src.slice( 0, m.index ).split( '\n' ).length, lang: m[ 1 ], kind: 'ui', text };
+      if ( /\s/.test( text.trim() ) ) yield { file: 'js/' + f, at: 'line ' + src.slice( 0, m.index ).split( '\n' ).length, where: 'js/' + f + '#' + id( m[ 1 ], text ), lang: m[ 1 ], kind: 'ui', text };
     }
   }
 }
@@ -134,13 +137,13 @@ for ( const t of texts() ) {
   if ( t.kind !== 'ui' && tables[ t.lang ].has( t.text ) ) { findings.push( { ...t, id: key, why: 'an old sentence is back (a build tool wrote it): run python3 tools/wording/fix.py, and fix.py --sources once. New wording: ' + tables[ t.lang ].get( t.text ) } ); continue; }
   const whys = FAULTS.filter( ( [ lang, kinds, re ] ) => ( lang === '*' || lang === t.lang ) && kinds.includes( t.kind ) && re.test( t.text ) ).map( ( f ) => f[ 3 ] );
   if ( ! whys.length || fine.has( key ) ) continue;
-  today.add( key );
-  for ( const why of whys ) ( waiting.has( key ) ? old : findings ).push( { ...t, id: key, why } );
+  today.add( t.where );
+  for ( const why of whys ) ( waiting.has( t.where ) ? old : findings ).push( { ...t, id: key, why } );
 }
 
 if ( args.includes( '--known' ) ) {
   const keep = fs.existsSync( knownFile ) ? [ ...waiting ].filter( ( k ) => today.has( k ) ) : [ ...today ];
-  fs.writeFileSync( knownFile, JSON.stringify( { note: 'Texts that broke a wording rule when the check was written and still wait for their rewording. This list only gets shorter (node tools/wording/check.mjs --known drops what has been reworded). A new text is never added: write it again, or put it under "fine" with the reason.', fine: known.fine || {}, old: keep.sort() }, null, 1 ) + '\n' );
+  fs.writeFileSync( knownFile, JSON.stringify( { note: 'old: the cards, facts and questions (file#id#language) whose texts broke a wording rule when the check was written and still wait for their rewording. This list only gets shorter (node tools/wording/check.mjs --known drops what has been reworded). A new text is never added: write it again, or put its id under "fine" with the reason.', fine: known.fine || {}, old: keep.sort() }, null, 1 ) + '\n' );
   console.log( `known.json: ${ keep.length } old texts still wait` );
 } else {
   const stale = [ ...waiting ].filter( ( k ) => ! today.has( k ) ).length;

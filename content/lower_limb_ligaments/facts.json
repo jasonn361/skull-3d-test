@@ -614,7 +614,7 @@
    },
    "text": {
     "vi": "Chức năng: ngăn xương chày trượt ra trước so với xương đùi.",
-    "en": "Function: stops the tibia sliding forward on the femur."
+    "en": "Function: stops the tibia sliding forwards on the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -670,7 +670,7 @@
    },
    "text": {
     "vi": "Chức năng: ngăn xương chày trượt ra sau so với xương đùi.",
-    "en": "Function: stops the tibia sliding backward on the femur."
+    "en": "Function: stops the tibia sliding backwards on the femur."
    },
    "depth": "core",
    "status": "cross_checked",

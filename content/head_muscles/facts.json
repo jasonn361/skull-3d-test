@@ -475,7 +475,7 @@
    },
    "text": {
     "vi": "Động tác: đưa nhãn cầu vào trong.",
-    "en": "Action: turns the eye inward (adduction)."
+    "en": "Action: turns the eye inwards (adduction)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -609,7 +609,7 @@
    },
    "text": {
     "vi": "Động tác: đưa nhãn cầu ra ngoài.",
-    "en": "Action: turns the eye outward (abduction)."
+    "en": "Action: turns the eye outwards (abduction)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4256,7 +4256,7 @@
    },
    "text": {
     "vi": "Động tác: kéo lồi cầu và đĩa khớp ra trước: đưa hàm ra trước, há miệng, đưa hàm sang bên.",
-    "en": "Action: pulls the condyle and disc forward: pushes the jaw forward, opens the mouth, moves the jaw sideways."
+    "en": "Action: pulls the condyle and disc forwards: pushes the jaw forwards, opens the mouth, moves the jaw sideways."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4409,7 +4409,7 @@
    },
    "text": {
     "vi": "Động tác: nâng hàm dưới; cùng cơ chân bướm ngoài đưa hàm ra trước và sang bên.",
-    "en": "Action: raises the mandible; with the lateral pterygoid pushes the jaw forward and sideways."
+    "en": "Action: raises the mandible; with the lateral pterygoid pushes the jaw forwards and sideways."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5290,7 +5290,7 @@
    },
    "text": {
     "vi": "Động tác: kéo xương móng ra trước và lên trên.",
-    "en": "Action: pulls the hyoid forward and up."
+    "en": "Action: pulls the hyoid forwards and up."
    },
    "depth": "core",
    "status": "cross_checked",

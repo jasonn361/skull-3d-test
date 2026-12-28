@@ -35,7 +35,7 @@
    "kind": "function",
    "text": {
     "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi đĩa khớp trượt trên đó lúc hàm dưới đưa ra trước.",
-    "en": "Function: makes the surface smooth and cuts friction as the disc glides on it when the jaw moves forward."
+    "en": "Function: makes the surface smooth and cuts friction as the disc glides on it when the jaw moves forwards."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -236,7 +236,7 @@
    "kind": "function",
    "text": {
     "vi": "Chức năng: làm lồi cầu chẩm trơn nhẵn, giảm ma sát khi đầu gật ra trước và ngửa ra sau.",
-    "en": "Function: makes the condyle smooth and cuts friction as the head nods forward and back."
+    "en": "Function: makes the condyle smooth and cuts friction as the head nods forwards and back."
    },
    "depth": "core",
    "status": "cross_checked",
