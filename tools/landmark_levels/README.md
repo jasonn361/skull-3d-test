@@ -10,8 +10,8 @@ They need Python with numpy, scipy, trimesh, embreex, shapely and networkx.
 2. `python3 tools/cartilage/repaint.py` the joint surfaces, from the cartilage that lies on them
 3. `python3 tools/landmark_levels/one_card.py` one place, one card: a landmark whose card went (`content/renames.json`) is taken out of every file
 4. `python3 tools/landmark_levels/shapes.py [--check] [--afresh] ["page landmark"]` the rules (list below); `--afresh` with one landmark's name after its rule was changed a little
-5. `python3 tools/landmark_levels/levels.py [--check] [page ...]` the medium and the light model after the detailed one
-6. `python3 tools/landmark_levels/order.py [--check]` which of two landmarks on the same ground lies on top, and where the names point
+5. `python3 tools/landmark_levels/levels.py [--check] [page ...]` the medium and the light model after the detailed one, then `python3 tools/landmark_levels/pins.py [--check] [page ...]`: a pin or a name that lies beside its own area (where a part was moved and its landmarks were carried along) goes back on it
+6. `python3 tools/landmark_levels/order.py [--check]` which of two landmarks on the same ground lies on top, and where the names point; then `python3 tools/landmark_levels/colours.py [--check] [page ...]`: two landmarks that touch get different colours
 7. `python3 tools/landmark_levels/choices.py [--check]` practice questions: no wrong choice may lie where the right one lies, or belong to a card that went; then `one_card.py --check`
 8. `python3 tools/relations/painted.py`, `python3 tools/relations/names.py`, `node tools/relations/across.mjs`, then `node tools/relations/check.mjs` and `node tools/right_answers/check.mjs`
 

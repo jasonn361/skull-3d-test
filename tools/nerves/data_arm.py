@@ -20,8 +20,8 @@ REGION_NODE = ('n_upper_limb', {'vi': 'Chi trên', 'en': 'Upper limb'})
 AFTER = ('upper_limb_muscles', 'upper_limb_ligaments')
 GROUP_HOME = 'shoulder'
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'tma-brachial-plexus', 'yhn-than-kinh-chi-tren']
-LICENCE_NOTE = ('Nerve thickness from two ultrasound studies; the cords, the roots of the median nerve and the starts of the '
-                'musculocutaneous, axillary and medial pectoral nerves rebuilt from sources (tools/nerves/arm_build.py).')
+LICENCE_NOTE = ('Nerve thickness from two ultrasound studies; courses brought onto their textbook way, the cords and the roots of '
+                'the median nerve drawn from sources (tools/nerves/routes_arm.py).')
 EXTRA_BRANCH = [('median', 'lateral_cord'), ('median', 'medial_cord')]
 
 WB, TB, YH = 'wp-brachial-plexus', 'tma-brachial-plexus', 'yhn-than-kinh-chi-tren'
@@ -104,7 +104,7 @@ BRANCHES.update({
     'Dorsal digital branches of ulnar nerve.r': ('dorsal_digital', 'các thần kinh mu ngón tay (của thần kinh trụ)', 'dorsal digital nerves (of the ulnar nerve)'),
     'Superficial branch of ulnar nerve.r': ('superficial_branch', 'nhánh nông của thần kinh trụ', 'superficial branch of the ulnar nerve'),
     'Deep branch of ulnar nerve.r': ('deep_branch', 'nhánh sâu của thần kinh trụ', 'deep branch of the ulnar nerve'),
-    'Common palmar digital branches of ulnar nerve.r': ('common_palmar_digital', 'thần kinh gan ngón tay chung (của thần kinh trụ)', 'common palmar digital nerve (of the ulnar nerve)'),
+    'Common palmar digital branches of ulnar nerve.r#0,1': ('common_palmar_digital', 'thần kinh gan ngón tay chung (của thần kinh trụ)', 'common palmar digital nerve (of the ulnar nerve)'),
     'Proper palmar digital branches of ulnar nerve.r': ('proper_palmar_digital', 'các thần kinh gan ngón tay riêng (của thần kinh trụ)', 'proper palmar digital nerves (of the ulnar nerve)'),
     'Muscular branches of radial nerve.r': ('muscular_branches', 'các nhánh cơ của thần kinh quay', 'muscular branches of the radial nerve'),
     'Inferior lateral brachial cutaneous nerve.r': ('inferior_lateral_cutaneous_arm', 'thần kinh bì cánh tay dưới – ngoài', 'inferior lateral cutaneous nerve of arm'),

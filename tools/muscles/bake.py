@@ -18,7 +18,7 @@ from embreex import rtcore_scene as rtcs
 from embreex.mesh_construction import TriangleMesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import PARTS
-from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN
+from config import WORK as WORK_DEFAULT, BONES, SHEETS, BUDGET as _BUDGET, MIN as _MIN
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 WORK = args[0] if len(args) > 0 else WORK_DEFAULT
@@ -28,13 +28,15 @@ NRAYS, REACH_FINE, REACH_COLOR, EPS = 64, 0.010, 0.040, 0.0003
 SIGMA, CUT = 0.005, 0.010
 
 
-def vertex_normals(v, f):
+def vertex_normals(v, f, by_area=False):
+    """by_area: a wide thin sheet (config.py, SHEETS): its narrow rim must not turn the normals at the edge, that showed as teeth of light and shade along the bones"""
     e0 = v[f[:, 1]] - v[f[:, 0]]; e1 = v[f[:, 2]] - v[f[:, 1]]; e2 = v[f[:, 0]] - v[f[:, 2]]
     fn = np.cross(e0, -e2); fa = np.linalg.norm(fn, axis=1); fnu = fn / np.maximum(fa, 1e-20)[:, None]
     def ang(a, b):
         c = np.einsum('ij,ij->i', a, b) / np.maximum(np.linalg.norm(a, axis=1) * np.linalg.norm(b, axis=1), 1e-20)
         return np.arccos(np.clip(c, -1, 1))
     w = np.stack([ang(e0, -e2), ang(e1, -e0), ang(e2, -e1)], axis=1)
+    if by_area: w = np.repeat(fa[:, None], 3, axis=1)
     n = np.zeros_like(v); va = np.zeros(len(v))
     for k in range(3):
         np.add.at(n, f[:, k], fnu * w[:, k:k + 1]); np.add.at(va, f[:, k], fa / 6.0)
@@ -88,6 +90,10 @@ def smooth_on_mesh(x, f, n_v, passes=1):
     return x
 
 
+def sheet(pid):
+    return pid.removesuffix('_r').removesuffix('_l') in SHEETS
+
+
 def load_bones(level):
     return _load_bones_all(level)
 
@@ -116,7 +122,7 @@ for level in LEVELS:
     parts = []
     for pid, names in PARTS:
         v = geom[pid + '__v'].astype(np.float64); f = geom[pid + '__f'].astype(np.int64)
-        n, va = vertex_normals(v, f)
+        n, va = vertex_normals(v, f, sheet(pid))
         parts.append({'id': pid, 'names': names, 'v': v, 'f': f, 'n': n, 'va': va})
     allv = np.concatenate([p['v'] for p in parts] + [bv]); off = np.cumsum([0] + [len(p['v']) for p in parts])
     allf = np.concatenate([p['f'] + o for p, o in zip(parts, off)] + [bf + off[-1]])
