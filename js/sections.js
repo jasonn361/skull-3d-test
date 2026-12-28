@@ -94,7 +94,7 @@ const PALETTE = {
   vomer: '#F1E6C9', mandible: '#E1A9D4', hyoid_bone: '#E7B186',
   malleus: '#BEB4F1', incus: '#E6CD8A', stapes: '#E6A8CA', // (inside the temporal bone, beside no other)
 };
-const TOOTH_PALETTE = { incisor: '#F0EAD4', canine: '#FFCEAC', premolar: '#BDE8C4', molar: '#DDDFAA' };
+const TOOTH_PALETTE = { incisor: '#F0EAD4', canine: '#FFCEAC', premolar: '#F5D77E', molar: '#DDDFAA' };
 const VAULT_IDS = [ 'frontal_bone', 'parietal_bone_l', 'parietal_bone_r', 'occipital_bone' ];
 
 // The skull's own code (brief 06 B1: profile "skull" in content/registry.json): its frame, views,

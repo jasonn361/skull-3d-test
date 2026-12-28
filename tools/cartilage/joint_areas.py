@@ -121,6 +121,7 @@ CARDS = {
     'joint.sternocostal': touching('costal_notches', 'cartilage.costal_1', 0.6),
     'joint.temporomandibular': ('mandibular_fossa', 'head_of_mandible'),
 }
+ELSEWHERE = {'joint.sternocostal@manubrium'}     # painted by tools/landmark_levels/cage.py
 
 # the roof of the jaw's socket and the crest of the tubercle in front of it (joints_skull.py): the socket is hollow up to
 # half way between them, the tubercle bulges from there on
@@ -181,10 +182,9 @@ LANDMARKS = {
     # --- ribs and breastbone. The head is the thick end that carries the two facets with the ridge between them, the
     # tubercle the bump that carries the facet for the vertebra's transverse process and a rough part beside it (Gray 1918;
     # TeachMeAnatomy, "The ribs"); the ridge, the neck and the two facets of the second rib's head (one ground here) are painted
-    # by tools/landmark_levels/cage.py. The first, eleventh and twelfth rib have fewer landmarks.
+    # by tools/landmark_levels/cage.py, as are the notches of the manubrium. The first, eleventh and twelfth rib have fewer landmarks.
     **{f'rib_{i}_{s}.head': grown('heads_of_ribs', 3.5) for i in range(1, 13) for s in SIDES},
     **{f'rib_{i}_{s}.tubercle': grown('tubercles_of_ribs', 3.0) for i in range(1, 11) for s in SIDES},
     **{f'rib_{i}_{s}.articular_facets_of_head': ('heads_of_ribs',) for i in range(3, 10) for s in SIDES},
-    'manubrium.costal_notches': touching('costal_notches', 'cartilage.costal_1', 0.6),
     'sternum_body.costal_notches': ('costal_notches',),
 }

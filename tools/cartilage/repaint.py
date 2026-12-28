@@ -448,7 +448,7 @@ def main(check=False, only=''):
             continue
         for k in page.marks:
             base = k.split('@')[0]
-            if (base in J.CARDS or base in J.LANDMARKS) and only in rid + ' ' + k:
+            if (base in J.CARDS or base in J.LANDMARKS) and k not in J.ELSEWHERE and only in rid + ' ' + k:
                 bones.setdefault(page.by[k]['part'], []).append(k); done.add(base)
         pages[rid] = page
         for b, ids in bones.items():
