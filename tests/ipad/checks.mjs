@@ -14,6 +14,7 @@ import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
 import { oneLayerAsked, spreadMeasured } from './spread_fn.mjs';
+import { playSame, playRuns, playTapped } from './playchip_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -507,6 +508,121 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-23) The person: "starting and playing animations is also slow". A frame of a Play worked out up to 156,000 points, their
+    // normals and lines, and sent them all to the graphics chip. Now that is done ahead for a few places (js/play_ahead.js), sent once,
+    // and the chip puts every picture together itself (js/together.js pose): the same picture as the engine's own.
+    id: 'playchip', title: 'A Play is put together by the graphics chip: the same picture, little to do in a frame', orientations: [ 'landscape' ],
+    query: '?section=mix-upper_limb--bone-muscle-ligament-nerve-vessel',
+    async run( t ) {
+      const p = t.page, id = 'muscle.biceps_brachii_r', does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      const still = () => does( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v.tween && ! v._ap?.anim && ! v._planJob && ! v._turn && ! v._pulse && ! v.ahead.left.length && ! v._raf ? n + 1 : 0; } } );
+      const shapes = () => does( () => { let h = 0; for ( const [ , q ] of window.skullApp.viewer.parts ) { if ( ! q.mesh ) continue; for ( const a of [ q.mesh.geometry.attributes.position.array, q.mesh.matrix.elements ] ) { const b = new Uint32Array( new Float32Array( a ).buffer ); for ( let i = 0; i < b.length; i ++ ) h = ( Math.imul( h, 31 ) + b[ i ] ) | 0; } } return h; } );
+      const slide = ( x ) => does( ( x ) => { const r = document.getElementById( 'motion-range' ); r.value = String( x ); r.dispatchEvent( new Event( 'input' ) ); }, x );
+      const same = ( r, mm = 0.6 ) => !! r && r.chip && r.drawn > 2000 && r.far <= 60 && r.off <= mm && ! r.error, says = ( r ) => r ? r.differ + ' of ' + r.drawn + ' pixels differ, ' + r.far + ' of them by a step one could see; no point is ' + ( r.off ? 'more than ' + r.off.toFixed( 2 ) + ' mm ' : '' ) + 'off; ' + r.calls[ 0 ] + ' draws' : 'no Play';
+      await still();
+      const was = await shapes();
+      await does( ( id ) => { window.skullApp.viewer.motionAhead.off = true; window.skullApp.pickFromList( id ); }, id );
+      await still();
+      const rest = await shapes();   // (the arm spread round the muscle picked, nothing made ready)
+      await does( ( id ) => { const v = window.skullApp.viewer; v.select( null ); v.motionAhead.off = false; }, id ); await still();
+      await does( ( id ) => window.skullApp.pickFromList( id ), id );
+      await still();
+      const ready = await does( async () => { const a = window.skullApp.viewer.motionAhead, t0 = performance.now(); while ( ! a.done && performance.now() - t0 < 30000 ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); return { done: a.done, lines: !! a.m?.poses?.lined, row: !! window.skullApp.viewer.together.table.posed }; } );
+      t.ok( ready.done && ready.lines && ready.row, 'with the card open the movement is made ready while the page rests', JSON.stringify( ready ) );
+      await still();
+      t.ok( await shapes() === rest, 'and nothing has moved for that' );
+      // the Play itself
+      const runs = does( playRuns, 2500 ); await p.waitForTimeout( 50 );
+      await does( () => document.getElementById( 'motion-play' ).click() );
+      const r = await runs;
+      t.ok( r.chip > 3 && r.chip === r.pictures, 'every picture of the Play comes from the graphics chip (' + r.chip + ' of ' + r.pictures + ')', JSON.stringify( r ) );
+      t.ok( r.sent < 60e3 && r.most < 600e3 && r.calls <= 40, 'a picture takes ' + Math.round( r.sent / 1024 ) + ' kB sent to it (the largest ' + Math.round( r.most / 1024 ) + ') and ' + r.calls + ' draws at most', JSON.stringify( r ) );
+      t.ok( r.programs === 0, 'and none of its programs had to be made meanwhile (' + r.programs + ')' );
+      await does( () => document.getElementById( 'motion-play' ).click() );
+      await still(); await p.waitForTimeout( 600 ); await still();
+      const stood = await does( playSame );
+      t.ok( same( stood, 0 ) && stood.exact, 'paused: every point where the engine puts it (' + says( stood ) + ')', JSON.stringify( stood ) );
+      for ( const x of [ 0.06, 0.44, 0.81 ] ) {
+        await slide( x );
+        const at = await does( playSame );
+        t.ok( same( at ), 'the slider pulled to ' + x + ', between two places: the same picture (' + says( at ) + ')', JSON.stringify( at ) );
+      }
+      await does( () => window.skullApp.viewer.setTheme( window.skullApp.viewer.theme === 'light' ? 'dark' : 'light' ) ); await still();
+      const other = await does( playSame );
+      t.ok( same( other ), 'in the other theme too (' + says( other ) + ')', JSON.stringify( other ) );
+      await does( () => window.skullApp.viewer.setTheme( window.skullApp.viewer.theme === 'light' ? 'dark' : 'light' ) );
+      // left: every shape as it was, and all drawn together again
+      await does( () => window.skullApp.viewer.select( null ) ); await still(); await p.waitForTimeout( 1200 ); await still();
+      const after = await does( () => { const v = window.skullApp.viewer; v.renderNow(); return { ...v.together.facts(), chip: !! v._motionPoses, row: !! v.together.table.posed }; } );
+      t.ok( ! after.chip && ! after.row && after.alone === 0, 'with the card closed nothing of it is left, and every part is drawn with the others (' + after.parts + ')', JSON.stringify( after ) );
+      t.ok( await shapes() === was, 'every part lies exactly as before' );
+      const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2000 );
+      t.ok( await does( () => window.skullApp.viewer.frameCount ) === f0, 'left alone, nothing is drawn' );
+      // a muscle of the fingers: while its movement is worked out its bones stand apart, and the sheets of cartilage of their joints with them
+      await does( () => window.skullApp.pickFromList( 'muscle.flexor_digitorum_profundus_r' ) ); await still();
+      const sheets = await does( async () => { const v = window.skullApp.viewer, a = v.motionAhead, t0 = performance.now(); while ( ! a.done && performance.now() - t0 < 30000 ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); return { done: a.done, apart: [ ...v.riders.bent.keys() ].length }; } );
+      await slide( 0.5 ); await still();
+      await does( () => window.skullApp.viewer.select( null ) ); await still(); await p.waitForTimeout( 1200 ); await still();
+      t.ok( sheets.done && sheets.apart > 0 && await shapes() === was, 'and so after a muscle of the fingers, whose joints\' cartilage stood apart with the bones while its movement was made ready (' + sheets.apart + ' sheets)', JSON.stringify( sheets ) );
+      // the slider pulled while the movement is still being worked out
+      await does( ( id ) => window.skullApp.pickFromList( id ), id ); await still();
+      await does( async () => { const a = window.skullApp.viewer.motionAhead, t0 = performance.now(); while ( ! a.done && performance.now() - t0 < 30000 ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); } );
+      const tapped = await does( playTapped, [ id, 15 ] );
+      t.ok( tapped.off < 0.001, 'pulled at 15 moments while it is still being worked out, the slider changes nothing in it (' + ( tapped.off ? tapped.off.toFixed( 3 ) + ' mm' : 'the same' ) + ')', JSON.stringify( tapped ) );
+    },
+  },
+  {
+    // (2026-12-28) The person: "starting and playing animations is also slow". The tap on Play held the page for 50 to 600 ms: where the
+    // Play is looked at from, and what goes see-through for it, was worked out in it. Now that is found out while the card is open, or
+    // after the first picture, a little at a time (js/motion_ui.js viewSteps); what comes out is the same.
+    id: 'playtap', title: 'A tap on Play: where it is looked at from is known by then, or found a little at a time', orientations: [ 'portrait' ],
+    query: '?section=mix-upper_limb--bone-muscle',
+    async run( t ) {
+      const p = t.page, id = 'muscle.pectoralis_minor_r', does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      const still = ( playing = false ) => does( async ( playing ) => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ( playing || ! v.moving ) && ! v.tween && ! v._focusWait && ! v._ap?.anim && ! v.apartPending ? n + 1 : 0; } }, playing );
+      // its card open, looked at from so many degrees round the body (180: from behind, where the shoulder blade hides it; 0: the pectoralis major does)
+      const open = async ( from ) => {
+        await does( () => window.skullApp.viewer.select( null ) ); await still();
+        await does( ( id ) => window.skullApp.pickFromList( id ), id ); await still();
+        await does( ( [ id, from ] ) => { const v = window.skullApp.viewer; if ( v.apart?.on ) v.setApart( false, 0 ); v.flyTo( { theta: from * Math.PI / 180, phi: 85 * Math.PI / 180, radius: 1.4, target: v.partCenter( id ) }, 0 ); }, [ id, from ] ); await still();
+        await does( () => { const v = window.skullApp.viewer; v.motionView = null; window.__tap = null; window.addEventListener( 'click', ( e ) => { window.__tap = { hers: e.isTrusted, known: !! v.motionView, looking: !! v._focusWait?.steps }; if ( window.__off ) for ( const type of [ 'start', 'end' ] ) v.controls.dispatchEvent( { type } ); }, { once: true } ); } );
+      };
+      const ready = () => does( async () => { const a = window.skullApp.viewer.motionAhead, t0 = performance.now(); while ( ! ( a.done && ! a.more ) && performance.now() - t0 < 30000 ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); return a.done && ! a.more; } );
+      const tap = async () => { const b = await L.visible( p, '#motion-play' ); await b.tap(); };
+      const now = async () => { await still( true ); return does( () => { const v = window.skullApp.viewer, d = v._direction(), r = ( x ) => Math.round( x * 1000 ) / 1000; return { ...window.__tap, did: v.motionView?.did || null, through: [ ...v.seeThrough || [] ].sort().join( ' ' ), eye: [ r( d.theta ), r( d.phi ), r( v.camera.position.distanceTo( v.controls.target ) ) ].join( ' ' ) }; } ); };
+      const same = ( a, b ) => a.did === b.did && a.through === b.through && a.eye === b.eye, says = ( a ) => a.did + ', from ' + a.eye + ', through ' + ( a.through || 'nothing' );
+      await still(); await open( 180 );
+      await does( () => document.getElementById( 'motion-play' ).click() );
+      const want = await now();
+      t.ok( want.did === 'turned' && want.known, 'from behind, where it is hidden, the view turns to the muscle (' + says( want ) + ')', JSON.stringify( want ) );
+      await open( 180 );
+      const made = await ready(); await tap();
+      const known = await now();
+      t.ok( made && known.hers && known.known, 'with the card open for a moment, the side to look from is known when Play is tapped', JSON.stringify( known ) );
+      t.ok( same( known, want ), 'and it is the same one (' + says( known ) + ')', JSON.stringify( [ known, want ] ) );
+      // (nothing of it made ready from here on; and a small muscle far away is hidden, so that nothing is known from before)
+      await does( () => { const v = window.skullApp.viewer; v.motionAhead.also = () => {}; v.hide( 'muscle.pronator_quadratus_r' ); } );
+      await open( 180 ); await tap();
+      const found = await now();
+      t.ok( found.hers && ! found.known && found.looking, 'tapped at once, it is looked for after the tap, not in it', JSON.stringify( found ) );
+      t.ok( same( found, want ), 'and the same is found (' + says( found ) + ')', JSON.stringify( [ found, want ] ) );
+      // from in front, where the pectoralis major covers it, and a hand on the model right after the tap
+      await open( 0 ); await does( () => document.getElementById( 'motion-play' ).click() );
+      const front = await now();
+      await does( () => window.skullApp.viewer.hide( 'muscle.palmaris_longus_r' ) );
+      await open( 0 ); const before = await does( () => window.skullApp.viewer.camera.position.toArray().map( ( x ) => x.toFixed( 4 ) ).join( ' ' ) );
+      await does( () => { window.__off = true; } ); await tap(); await p.waitForTimeout( 1500 );
+      const off = await now(), after = await does( () => window.skullApp.viewer.camera.position.toArray().map( ( x ) => x.toFixed( 4 ) ).join( ' ' ) );
+      t.ok( off.looking && off.did === null && before === after, 'a hand on the model calls the look off: the view stays where she has it', JSON.stringify( { off, before, after } ) );
+      t.ok( front.through !== '' && off.through === front.through, 'and what covers the muscle goes see-through all the same (' + ( off.through || 'nothing' ) + ')', JSON.stringify( [ off, front ] ) );
+      await does( () => { window.__off = false; const v = window.skullApp.viewer; v.select( null ); v.setHidden( [] ); } ); await still();
+      const left = await does( () => { const v = window.skullApp.viewer; return { through: v.seeThrough?.size || 0, wait: !! v._focusWait, bent: !! v._motionParts }; } );
+      t.ok( ! left.through && ! left.wait && ! left.bent, 'with the card closed nothing of it is left', JSON.stringify( left ) );
+    },
+  },
+  {
     // (2026-12-23) With every region and layer on, a frame set up 904 parts one by one, twice. Now the parts that look
     // alike are drawn together (js/together.js), each still in its own place: the same picture to the pixel, in a few draws.
     id: 'together', title: 'The parts are drawn together: the same picture, in a few draws', orientations: [ 'portrait' ],
@@ -565,7 +681,7 @@ export const CHECKS = [
       t.ok( plays, 'the muscle\'s Play starts' );
       await p.waitForTimeout( 1500 );
       const bent = await see( 'a Play under way', 0 );
-      t.ok( bent.alone > 0, 'the parts it bends are drawn on their own meanwhile (' + bent.alone + ')' );
+      t.ok( bent.bent > 0, 'the parts it bends are drawn from points of their own meanwhile (' + bent.bent + ', ' + bent.posed + ' of them put together by the graphics chip)' );
       await does( () => window.__motion?.stop?.() ); await still(); await p.waitForTimeout( 1500 ); await still();
       const after = await see( 'after the Play' );
       t.ok( after.alone <= 2, 'afterwards they are drawn together again (' + after.alone + ' alone: the picked one)' );
@@ -965,6 +1081,11 @@ export const CHECKS = [
       t.ok( end.state === 'done' && end.tries === 2 && end.ratio === end.high && end.masked === true && end.run === null, 'and it comes to its end at the next rest', JSON.stringify( end ) );
       // 6. a device that is slower at drawing the parts together (js/together.js) goes back to one by one, by itself, the
       // picture the same, and stays so until the app's next version
+      // (the page's own timing above may have found that already, when this machine was held up in the middle of it: begun anew then)
+      if ( ! await b.page.evaluate( () => window.skullApp.viewer.together.facts().on ) ) {
+        await b.page.evaluate( () => localStorage.removeItem( 'skull.selftime.apart' ) );
+        await b.page.reload(); await L.waitReady( b.page ); await settle( b.page );
+      }
       await tools( b.page );
       const apart = await b.page.evaluate( async () => {
         const M = await import( './js/selftime.js' ), v = window.skullApp.viewer, md = v.renderer.extensions.get( 'WEBGL_multi_draw' ), own = md.multiDrawElementsWEBGL;

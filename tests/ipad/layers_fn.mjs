@@ -20,6 +20,7 @@ export const carriedCheck = async (what) => {
     rng.value = String(at); rng.dispatchEvent(new Event('input')); await wait(500);
     for (let w = 0; w < 200 && (window.__mm?._job || window.__mm?._late); w++) await wait(50);
     const lostAt1 = lost(), went = [...from].filter(([k, m]) => v.parts.get(k).mesh.matrix.elements.some((x, i) => Math.abs(x - m[i]) > 1e-6)).length;
+    v._motionFresh?.();   // (a Play the graphics chip puts together: its points as this picture has them)
     // the bones that moved as a whole (their mesh's matrix is not the identity)
     const moved = [...v.parts].filter(([k, q]) => q.mesh && isB(q) && q.mesh.matrix.elements.some((x, i) => Math.abs(x - (i % 5 === 0 ? 1 : 0)) > 1e-6));
     const bones = [...v.parts].filter(([k, q]) => q.mesh && isB(q)), isMoved = new Set(moved.map(([k]) => k));
@@ -99,7 +100,7 @@ export const movedCheck = async (id) => {
     for (let w = 0, lv = null, still = 0; w < 100 && still < 5; w++) { await wait(200); if (!v.tween && v.level === lv) still++; else still = 0; lv = v.level; }
     const rng = document.getElementById('motion-range'); if (!rng) return null;
     if (v.apart?.on) { v.setApart(false, 0); await wait(100); }
-    rng.value = '1'; rng.dispatchEvent(new Event('input')); await wait(800);
+    rng.value = '1'; rng.dispatchEvent(new Event('input')); await wait(800); v._motionFresh?.();
     const out = {};
     for (const [k, q] of v.parts) {
       if (!q.mesh || ['bone', 'cartilage', 'tooth'].includes(q.def.layer || 'bone') || /^(teeth|tooth)/.test(q.def.class || '')) continue;

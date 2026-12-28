@@ -10,12 +10,12 @@
 //   mix-upper_limb--bone-muscle  mix-pelvis-lower_limb--bone-muscle  mix-vertebral_column-thorax-pelvis--bone-muscle
 //   mix-skull-vertebral_column--bone-muscle
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
-import { noDraw, part, at } from './motion_opts.mjs';
+import { noDraw, part, at, byEngine } from './motion_opts.mjs';
 import { jointButtons, LIMITS, KNOWN } from './ipad/joints_fn.mjs';
 const [url, ...only] = process.argv.slice(2);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 810, height: 1080 } });
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')) && window.skullApp.viewer.level, null, { timeout: 240000 });
+await p.goto(byEngine(url)); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')) && window.skullApp.viewer.level, null, { timeout: 240000 });
 await p.waitForTimeout(2500); await noDraw(p);
 const r = await p.evaluate(jointButtons, { at, part, only: only.length ? only : null, limits: LIMITS });
 await b.close();

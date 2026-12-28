@@ -16,11 +16,11 @@
 //        (a view with the bones and the nerves or vessels; without the muscles it takes about a minute; AT=0.5: every
 //        movement held halfway instead of at its end)
 import { createRequire } from 'node:module'; const { chromium } = createRequire( import.meta.url )( 'playwright' );
-import { noDraw, at } from './motion_opts.mjs';
+import { noDraw, at, byEngine } from './motion_opts.mjs';
 const [ url, ...only ] = process.argv.slice( 2 );
 const b = await chromium.launch(); const p = await b.newPage( { viewport: { width: 810, height: 1080 } } );
 const errs = []; p.on( 'pageerror', ( e ) => errs.push( e.message ) );
-await p.goto( url + ( url.includes( 'level=' ) ? '' : '&level=full' ) );
+await p.goto( byEngine( url + ( url.includes( 'level=' ) ? '' : '&level=full' ) ) );
 await p.waitForFunction( () => { const v = window.skullApp?.viewer; return v?.level && window.skullApp.joints && [ ...v.parts.values() ].every( ( x ) => x.mesh || x.missing || x.aux ); }, null, { timeout: 240000 } );
 await p.waitForTimeout( 1500 ); await noDraw( p );
 const out = await p.evaluate( async ( [ only, at ] ) => {

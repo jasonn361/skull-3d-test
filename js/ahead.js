@@ -25,7 +25,8 @@ export class DrawnAhead {
   }
 
   // material: the one something will be drawn with, or one just like it; points: what each point of that thing has
-  // besides its place ( name: how many numbers ), or none given: the points of a part; later: nothing a first tap needs;
+  // besides its place ( name: how many numbers, or [ kind of array, how many, normalized, 'each': one for the whole
+  // triangle, as each line has ] ), or none given: the points of a part; later: nothing a first tap needs;
   // layer: the picture it is for (0: what one sees; the outlines' map: edge-ink.js ID_LAYER); runs: it draws parts
   // together (js/together.js), which three.js makes a program of its own for
   add( material, points = null, later = false, { layer = 0, runs = false } = {} ) {
@@ -75,14 +76,15 @@ export class DrawnAhead {
   // One triangle whose points are laid out as those it stands for (a chip's program is made for one layout)
   _triangle( points ) {
     const like = [];
-    if ( points ) for ( const [ name, n ] of Object.entries( { position: 3, ...points } ) ) like.push( [ name, Float32Array, n, false ] );
+    if ( points ) for ( const [ name, n ] of Object.entries( { position: 3, ...points } ) ) like.push( Array.isArray( n ) ? [ name, ...n ] : [ name, Float32Array, n, false ] );
     else {
       const part = [ ...this.viewer.parts.values() ].find( ( p ) => p.mesh )?.mesh.geometry;
       if ( ! part ) return null;
       for ( const [ name, a ] of Object.entries( part.attributes ) ) like.push( [ name, a.array.constructor, a.itemSize, a.normalized ] );
     }
-    const geometry = new THREE.BufferGeometry();
-    for ( const [ name, Kind, n, normalized ] of like ) geometry.setAttribute( name, new THREE.BufferAttribute( new Kind( 3 * n ).fill( 1 ), n, normalized ) );
+    const each = like.some( ( l ) => l[ 4 ] ), geometry = each ? new THREE.InstancedBufferGeometry() : new THREE.BufferGeometry();
+    for ( const [ name, Kind, n, normalized, one ] of like ) geometry.setAttribute( name, one ? new THREE.InstancedBufferAttribute( new Kind( n ).fill( 1 ), n, normalized ) : new THREE.BufferAttribute( new Kind( 3 * n ).fill( 1 ), n, normalized ) );
+    if ( each ) geometry.instanceCount = 1;
     geometry.boundingSphere = new THREE.Sphere();
     return geometry;
   }
