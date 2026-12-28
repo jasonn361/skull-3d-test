@@ -732,9 +732,14 @@
 "nose.major_alar_cartilage.medial_crus": "crus mediale",
 "nose.septal_cartilage": "cartilago septi nasi",
 "nose.septal_cartilage.posterior_process": "processus posterior",
+"occipital_bone.lateral_part": "pars lateralis",
 "palatine_bone.horizontal_plate": "lamina horizontalis",
 "palatine_bone.orbital_process": "processus orbitalis",
 "palatine_bone.perpendicular_plate": "lamina perpendicularis",
+"parietal_bone.frontal_angle": "angulus frontalis",
+"parietal_bone.granular_foveolae": "foveolae granulares",
+"parietal_bone.groove_superior_sagittal_sinus": "sulcus sinus sagittalis superioris",
+"parietal_bone.occipital_angle": "angulus occipitalis",
 "patella.vertical_ridge": null,
 "phalanges": "phalanges",
 "phalanges_hand": "phalanges",
@@ -805,7 +810,9 @@
 "teeth.upper": "arcus dentalis maxillaris",
 "teeth_lower": "arcus dentalis mandibularis",
 "teeth_upper": "arcus dentalis maxillaris",
+"temporal_bone.anterior_surface_of_petrous_part": "facies anterior partis petrosae",
 "temporal_bone.petrous_ridge": "margo superior partis petrosae",
+"temporal_bone.posterior_surface_of_petrous_part": "facies posterior partis petrosae",
 "tibia.iliotibial_tubercle": null,
 "tibia.malleolar_articular_facet": "facies articularis malleoli medialis",
 "tooth.distal_contact_area": "area contingens",
@@ -897,5 +904,7 @@
 "vertebra_l3.body": "corpus vertebrae",
 "vertebra_l3.pars_interarticularis": null,
 "vertebra_t8.body": "corpus vertebrae",
-"zygomatic_bone.maxillary_process": null
+"zygomatic_bone.maxillary_process": null,
+"zygomatic_bone.zygomatico_orbital_foramen": "foramen zygomaticoorbitale",
+"zygomatic_bone.zygomaticotemporal_foramen": "foramen zygomaticotemporale"
 }

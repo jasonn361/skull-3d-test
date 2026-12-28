@@ -122,6 +122,16 @@ def fossa(which):
     under = V.n[:, 1] < -0.3; i = np.where(under)[0]; under[i] = np.isinf(V.cast(V.p[i] + V.n[i] * 1e-5, np.array([0, -1.0, 0]))[0]); return V.tidy(on & ~under, largest=True), 0.0015
 
 
+def petrous_face(which):
+    """The two faces of the petrous part that look into the cranial cavity, on both sides of its upper border: the anterior one
+    as far as the fissure to the squamous part, the posterior one as far as the groove for the sigmoid sinus, where the inner
+    face of the mastoid part begins (GA, KH, RP; VTT p. 22, figure 2.8)."""
+    V = bone(T); on = fossa('middle' if which == 'anterior' else 'posterior')[0] & temporal()['petrous']
+    if which == 'posterior':
+        x, y, z = V.p.T; line = groove_line(T, SIGMOID, 0.007, 0.006); k = np.argsort(line[:, 1]); on &= z > np.interp(y, line[k, 1], line[k, 2]) + 0.0045
+    return V.tidy(on, largest=True, hole=3e-5), 0.0015
+
+
 NOTCH_LINE = np.array([(-57.8, 1569.7, -31.5), (-57, 1569, -29), (-53.8, 1567, -22.5), (-50.8, 1566, -17.5), (-48.6, 1565, -13.5)]) / 1000
 
 
@@ -212,6 +222,7 @@ O = 'occipital_bone'
 TRANSVERSE = [(-4, 1586.5, -79.5), (-20, 1587.5, -79.5), (-34, 1590, -74.5), (-43.5, 1591.1, -66.9), (-52.8, 1592.8, -59)]
 CREST = np.array([(0, 1578, -74.2), (0, 1576.8, -73.3), (0, 1571.8, -69.9), (0, 1567.2, -65.8), (0, 1563.7, -60.9), (0, 1560.9, -55), (0, 1560.4, -51.6)]) / 1000
 CROSS = np.array([0, 1.582, -0.077])
+BASE_ENDS = [(-16, -2), (-12.6, -5), (-10.4, -9), (-9, -13)]       # mm (x, z): the line between the basilar and the right lateral part
 
 
 def both(V, mask):
@@ -241,9 +252,12 @@ def cerebellar_fossa():
     return both(V, V.tidy(under() & floor & ~sulcus()[1] & ~V.near(CREST, 0.004), largest=True)), 0.002
 
 
-def occipital_squama():
-    """All behind the line where it grew together with the two lateral parts, at the sides of the foramen magnum."""
-    V = bone(O); return V.p[:, 2] < -0.037, 0.001
+def occipital_part(which):
+    """The parts that the bone grows together from: the squamous part, all behind the line at the sides of the foramen magnum;
+    the basilar part in front of the foramen, as far as in front of the condyles; the two lateral parts between them, with the
+    condyles, the hypoglossal canals and the jugular tubercles (GA, WP, KH, VTT p. 17)."""
+    V = bone(O); squama = V.p[:, 2] < -0.037; q = np.array(BASE_ENDS); base = V.framed('above', [*q, *(q[::-1] * (-1, 1)), (16, 40), (-16, 40)], None, seen=False)
+    return {'squamous': squama, 'basilar': base & ~squama, 'lateral': ~base & ~squama}[which], 0.001
 
 
 def clivus_o():
@@ -274,6 +288,9 @@ def occipital_seam(which):
 
 
 # ---------------------------------------------------------------- parietal bones
+CORNERS = {'frontal': (-2, 1697, 22), 'occipital': (-2.9, 1654.5, -94)}     # mm: the upper angles
+VAULT = np.array([0, 1.625, -0.01])         # the middle of the vault, for places along the midline: their direction from here (0 forward, 90 up)
+MIDLINE = [(24, 2.0), (60, 2.5), (110, 3.5), (155, 5.0), (200, 5.0)]        # degrees, mm: where the groove along the midline begins, and half its width
 def parietal(name):
     """A parietal bone and its fellow, both as seen from the first one's side."""
     return (bone(name), bone('parietal_bone_l')) if name.endswith('_r') else (turned(name), turned('parietal_bone_r'))
@@ -303,6 +320,34 @@ def tuber(name):
     it above both temporal lines; Elsevier 18739 and Kenhub (parietal bone) say the middle of the outer face, where the bone
     bulges most. (It lay under both lines, near the squamous border.)"""
     V, _ = parietal(name); return V.near(V.traced('outside', [(-31.7, 1668.5), (-31.3, 1668.5)]), 0.009) & outer(V), 0.0015
+
+
+def corner(which, name):
+    """The upper angles of the bone, on both of its faces, as far as the two lower ones reach: where the borders meet, at the
+    bregma and at the lambda (KH, EL, WP)."""
+    V, _ = parietal(name); at = np.array(CORNERS[which]) / 1000; d = V.p - at; return V.tidy((np.linalg.norm(np.cross(d, unit(at - VAULT)), axis=1) < 0.008) & (np.linalg.norm(d, axis=1) < 0.014), largest=True), 0.001
+
+
+def across(V):
+    """The direction of a bone's points from the middle of the vault, along the midline (0 forward, 90 up), and which of them face it."""
+    d = V.p - VAULT; return np.degrees(np.arctan2(d[:, 1], d[:, 2])) % 360, (V.n[:, 1:] * d[:, 1:]).sum(1) < -0.6 * np.linalg.norm(d[:, 1:], axis=1)
+
+
+@lru_cache(None)
+def midline():
+    """Where the sagittal suture runs on the inner face, without its teeth: how far beside the middle (m) at each direction; in
+    front of it and behind it back to the middle."""
+    R, L = (bone(n) for n in SIDES); way, into = across(R); on = into & (np.abs(R.p[:, 0]) < 0.012) & (cKDTree(L.p).query(R.p, distance_upper_bound=0.0012)[0] < 0.0012); t, x = way[on], R.p[on, 0]
+    at = np.arange(t.min(), t.max(), 1.0); w = np.exp(-((at[:, None] - t) / 5) ** 2 / 2); return np.array([at[0] - 25, *at, at[-1] + 15]), np.array([0, *(w @ x / w.sum(1)), 0])
+
+
+def midline_groove(name):
+    """The groove for the superior sagittal sinus, a band along the midline on the inner face of the vault: from where its two
+    margins part above the frontal crest, along the sagittal borders of both parietal bones, half on each, to the internal
+    occipital protuberance (KH, EL, VTT p. 20). On the model it is plain on the frontal bone and on the hind half of the
+    parietal bones, flat near the vertex; it widens backward as the sinus does (WP), from 4 to 10 mm."""
+    V = parietal(name)[0] if name in SIDES else bone(name); way, into = across(V); middle = np.interp(way, *midline()) * (-1 if name == SIDES[1] else 1); wide = np.interp(way, *np.transpose(MIDLINE)) / 1000
+    on = into & (way > MIDLINE[0][0]) & (way < 270) & (np.abs(V.p[:, 0] - middle) < wide) & (V.p[:, 1] > CROSS[1] + 0.004); return V.tidy(on, piece=4e-6, hole=1e-5), 0.001
 
 
 def corner_groove(which, name):
@@ -765,6 +810,7 @@ def hyoid(which):
 RULES = {
     r'temporal_bone\.(squamous|petrous|tympanic)_part@temporal_bone_r': temporal_part,
     r'space\.(middle|posterior)_cranial_fossa@temporal_bone_r': fossa, r'cranial_base@temporal_bone_r': lambda: (bone(T).tidy(fossa('middle')[0] | fossa('posterior')[0], hole=3e-5), 0.0015),
+    r'temporal_bone\.(anterior|posterior)_surface_of_petrous_part(?:@temporal_bone_r|)': petrous_face,
     r'temporal_bone\.mastoid_process@temporal_bone_r': mastoid_process, r'temporal_bone\.mastoid_notch@temporal_bone_r': mastoid_notch, r'temporal_bone\.styloid_process@temporal_bone_r': styloid,
     r'temporal_bone\.zygomatic_process@temporal_bone_r': zygomatic_process, r'zygomatic_arch@temporal_bone_r': lambda: zygomatic_process('arch'), r'temporal_fossa@temporal_bone_r': temporal_fossa_t,
     r'temporal_bone\.stylomastoid_foramen@temporal_bone_r': lambda: pit(T, 'below', (-47, -10.2), 2.2),
@@ -775,7 +821,7 @@ RULES = {
     r'temporal_bone\.groove_sigmoid_sinus@temporal_bone_r': lambda: groove(T, SIGMOID, 0.0045, 0.007, 0.006),
     r'joint\.(lambdoid|occipitomastoid)_suture@occipital_bone': occipital_seam, r'joint\.(spheno_occipital|petro_occipital)(?:_fissure|)@occipital_bone': occipital_seam,
     r'occipital_bone\.groove_transverse_sinus@occipital_bone': transverse_groove, r'occipital_bone\.cerebellar_fossa': cerebellar_fossa, r'(?:space\.posterior_cranial_fossa|cranial_base)@occipital_bone': lambda: (under(), 0.0015),
-    r'occipital_bone\.squamous_part': occipital_squama, r'clivus@occipital_bone': clivus_o, r'occipital_bone\.jugular_tubercle': jugular_tubercle, r'calvaria@occipital_bone': vault_o,
+    r'occipital_bone\.(squamous|basilar|lateral)_part': occipital_part, r'clivus@occipital_bone': clivus_o, r'occipital_bone\.jugular_tubercle': jugular_tubercle, r'calvaria@occipital_bone': vault_o,
     # (single places on smooth bone, where the lighter models' triangles are too large for a round patch)
     r'point\.glabella': lambda: ((bone(F).onto([(0, 1.6214, 0.0871)]), 3.5), 'dots'), r'point\.inion': lambda: ((bone(O).onto([(0, 1.5868, -0.0961)]), 2.5), 'dots'),
     r'mandible\.superior_mental_spine': lambda: ((bone(M).onto([(0.002, 1.5087, 0.0709), (-0.002, 1.5087, 0.0709)]), 1.5), 'dots'),
@@ -813,8 +859,12 @@ RULES = {
     r'maxilla\.infraorbital_margin@maxilla_r': lambda: rim(X, RIM[:5]), r'orbital_margin@maxilla_r': lambda: eye_ring(X, RIM),
     r'point\.orbitale@maxilla_r': lambda: (bone(X).near(min(rim(X, RIM)[0], key=lambda q: q[1])[None], 0.003), 0.0007),
     r'temporal_bone\.mastoid_foramen@temporal_bone_r': lambda: ((np.array([-0.0551, 1.5701, -0.0411]), np.array([0.13, -0.88, 0.46]), 0.006, 0.0035), 'usual'),
+    r'parietal_bone\.(frontal|occipital)_angle(?:@(parietal_bone_l))?': lambda which, name: corner(which, name or SIDES[0]), r'parietal_bone\.groove_superior_sagittal_sinus@(frontal_bone|occipital_bone|parietal_bone_[rl])': midline_groove,
+    r'parietal_bone\.granular_foveolae(?:@(parietal_bone_l))?': lambda name: ((np.array([-0.0110, 1.6985, -0.0072]), np.array([0, 0.03, -1]), 0.013, 0.0045), 'usual'),
     r'parietal_bone\.parietal_foramen(?:@(parietal_bone_l))?': lambda name: ((np.array([-0.0067, 1.6878, -0.0708]), np.array([0, 1, 0.7]), 0.006, 0.003), 'usual'),
     r'zygomatic_bone\.zygomaticofacial_foramen@zygomatic_bone_r': lambda: ((np.array([-0.0502, 1.5747, 0.0598]), np.array([0, 1, 0]), 0.0035, 0.0025), 'usual'),
+    r'zygomatic_bone\.zygomaticotemporal_foramen(?:@zygomatic_bone_r|)': lambda: ((np.array([-0.0465, 1.5782, 0.0544]), np.array([0, 1, 0]), 0.004, 0.003), 'usual'),
+    r'zygomatic_bone\.zygomatico_orbital_foramen(?:@zygomatic_bone_r|)': lambda: ((np.array([-0.0430, 1.5788, 0.0592]), np.array([-0.3, 0.88, -0.37]), 0.0035, 0.0025), 'usual'),
     r'zygomatic_bone\.(temporal|frontal|maxillary)_process@zygomatic_bone_r': zygomatic_part, r'zygomatic_bone\.(orbital)_surface@zygomatic_bone_r': zygomatic_part, r'zygomatic_arch@zygomatic_bone_r': lambda: zygomatic_part('temporal'),
     r'joint\.(zygomaticomaxillary|frontozygomatic|temporozygomatic|sphenozygomatic)_suture@zygomatic_bone_r': zygomatic_seam, r'orbital_margin@zygomatic_bone_r': lambda: eye_ring(Z, CHEEK),
     r'inferior_orbital_fissure@zygomatic_bone_r': lambda: (bone(Z).onto(along(np.array([(-33.4, 1582.4, 46.8), (-34.4, 1580.8, 48), (-36.6, 1580, 51), (-38.6, 1577.4, 53.6)]) / 1000, 0.0003)), None),

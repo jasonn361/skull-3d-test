@@ -2,7 +2,8 @@
 (2026-12-28), with their names, facts, sources and the rows of the Relations tab.
 
 VTT = the lecture of the Võ Trường Toản university, by the pages of the printed book: ribs and breastbone p. 53 to 55, hip bone
-p. 99, sacrum p. 50 and 51, femur p. 101, tibia p. 104, foot p. 106 and 107. Every fact has a second source that agrees with
+p. 99, sacrum p. 50 and 51, femur p. 101, tibia p. 104, foot p. 106 and 107; the skull (SKULL below): occipital bone p. 17,
+parietal bone p. 20, temporal bone p. 22, cheekbone p. 24. Every fact has a second source that agrees with
 it. The sentences are the app's own. (What the book alone says is left out: the navicular in the transverse arch.)"""
 
 VTT = 'vtt-bai-giang-giai-phau-2026'
@@ -30,6 +31,16 @@ SOURCES = [
     {'id': 'wp-arches-of-the-foot', 'title': 'Arches of the foot', 'publisher': 'wikipedia', 'url': 'https://en.wikipedia.org/wiki/Arches_of_the_foot', 'licence': 'CC BY-SA 4.0', 'use': 'cite', 'lang': 'en'},
     {'id': 'ao-modified-stoppa', 'title': 'Modified Stoppa approach to the acetabulum (AO Surgery Reference)', 'publisher': 'ao', 'url': 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/acetabulum/approach/modified-stoppa-approach', **READ},
     {'id': 'msk-acetabulum', 'title': 'Anatomy of the acetabulum (Musculoskeletal Key)', 'publisher': 'musculoskeletalkey', 'url': 'https://musculoskeletalkey.com/2-1-anatomy-of-the-acetabulum', **READ},
+    # --- the skull
+    elsevier(AXIAL, 'Frontal angle of parietal bone', 'frontal-angle-of-parietal-bone/18735'), elsevier(AXIAL, 'Occipital angle of parietal bone', 'occipital-angle-of-parietal-bone/23933'),
+    elsevier(AXIAL, 'Groove for superior sagittal sinus (frontal part)', 'groove-for-superior-sagittal-sinus-frontal-part/20941'),
+    {'id': 'elsevier-zygomaticotemporal-nerve', 'title': 'Zygomaticotemporal nerve (Elsevier Complete Anatomy)', 'publisher': 'elsevier', 'url': 'https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/zygomaticotemporal-nerve/24943', **READ},
+    {'id': 'kh-superior-sagittal-sinus', 'title': 'Superior sagittal sinus (Kenhub)', 'publisher': 'kenhub', 'url': 'https://www.kenhub.com/en/library/anatomy/superior-sagittal-sinus', **READ},
+    *({'id': 'wp-' + p.lower().replace('_', '-'), 'title': p.replace('_', ' '), 'publisher': 'wikipedia', 'url': 'https://en.wikipedia.org/wiki/' + p, 'licence': 'CC BY-SA 4.0', 'use': 'cite', 'lang': 'en'}
+      for p in ('Superior_sagittal_sinus', 'Arachnoid_granulation', 'Lateral_parts_of_occipital_bone', 'Zygomaticotemporal_nerve', 'Zygomatic_nerve')),
+    *({'id': 'radiopaedia-' + i, 'title': t, 'publisher': 'radiopaedia', 'url': 'https://radiopaedia.org/articles/' + p, 'licence': 'CC BY-NC-SA 3.0; read and cite only', 'use': 'cite', 'lang': 'en'}
+      for i, t, p in (('petrous-part', 'Petrous part of temporal bone', 'petrous-part-of-temporal-bone'), ('zygoma', 'Zygoma', 'zygoma-1'), ('arachnoid-granulation', 'Arachnoid granulation', '1818'))),
+    {'id': 'pmc-granular-foveolae-2023', 'title': 'Granular foveolae in the groove of the sigmoid sinus: an anatomical study (2023)', 'publisher': 'pmc', 'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10125250', **READ},
     {'id': 'springer-quadrilateral-plate-2024', 'title': 'The quadrilateral plate of the acetabulum (Archives of Orthopaedic and Trauma Surgery, 2024)', 'publisher': 'springer', 'url': 'https://link.springer.com/article/10.1007/s00402-024-05698-4', **READ},
 ]
 
@@ -176,6 +187,67 @@ LANDMARKS.update({
                    ['kh-arches-of-the-foot', 'wp-arches-of-the-foot', 'tma-foot-arches'])],
         'more': [('Nhờ có hình nêm, ba xương chêm góp phần tạo nên vòm ngang.', 'The wedge shape of the cuneiforms helps to form the transverse arch.', ['f.tarsals.transverse_arch'], False)]},
 })
+# --- the skull. wash: a large area, painted thinly under the others; bones: one landmark on several bones, a record on each; drawn: the
+# model has no opening there, and the card says so
+LANDMARKS.update({
+    'parietal_bone.frontal_angle': {
+        'names': ('góc trán xương đỉnh', 'frontal angle of parietal bone', 'angulus frontalis', []), 'kind': 'point', 'pin': ((-5.0, 1700.6, 16.7), (-0.015, 0.965, 0.261)), 'depth': 'all', 'after': 'mastoid_angle',
+        'facts': [('identity', 'identity', 'Góc trán là góc trước trên của xương đỉnh, nơi bờ dọc giữa và bờ trán gặp nhau.', 'The frontal angle is the anterosuperior angle of the parietal bone, where its sagittal and frontal borders meet.',
+                   ['kh-parietal-bone', 'elsevier-frontal-angle-of-parietal-bone']),
+                  ('bregma', 'relation', 'Góc trán nằm ở điểm bregma, nơi đường khớp dọc và đường khớp vành gặp nhau; ở trẻ nhỏ, thóp trước nằm tại đây.',
+                   'The frontal angle lies at bregma, where the sagittal and coronal sutures meet; in an infant the anterior fontanelle lies here.', ['kh-parietal-bone', 'wp-parietal-bone', 'wp-fontanelle'])], 'first': 2, 'more': []},
+    'parietal_bone.occipital_angle': {
+        'names': ('góc chẩm xương đỉnh', 'occipital angle of parietal bone', 'angulus occipitalis', []), 'kind': 'point', 'pin': ((-6.0, 1656.4, -94.1), (-0.13, 0.353, -0.927)), 'depth': 'all', 'after': 'frontal_angle',
+        'facts': [('identity', 'identity', 'Góc chẩm là góc tròn ở phía sau trên của xương đỉnh, nơi bờ dọc giữa và bờ chẩm gặp nhau.',
+                   'The occipital angle is the rounded posterosuperior angle of the parietal bone, where its sagittal and occipital borders meet.', ['kh-parietal-bone', 'elsevier-occipital-angle-of-parietal-bone', 'wp-parietal-bone']),
+                  ('lambda', 'relation', 'Góc chẩm nằm ở điểm lambda, nơi đường khớp dọc và đường khớp lambda gặp nhau; ở trẻ nhỏ, thóp sau nằm tại đây.',
+                   'The occipital angle lies at lambda, where the sagittal and lambdoid sutures meet; in an infant the posterior fontanelle lies here.', ['kh-parietal-bone', 'wp-parietal-bone', 'wp-fontanelle'])], 'first': 2, 'more': []},
+    'parietal_bone.groove_superior_sagittal_sinus': {
+        'names': ('rãnh xoang tĩnh mạch dọc trên', 'groove for superior sagittal sinus', 'sulcus sinus sagittalis superioris', []), 'kind': 'line', 'depth': 'core', 'after': 'parietal_foramen',
+        'bones': ('parietal_bone_r', 'parietal_bone_l', 'frontal_bone', 'occipital_bone'), 'others': ['temporal_bone.groove_sigmoid_sinus', 'occipital_bone.groove_transverse_sinus', 'grooves_middle_meningeal_artery'],
+        'facts': [('identity', 'identity', 'Rãnh xoang tĩnh mạch dọc trên là rãnh nông ở mặt trong vòm sọ, chạy theo đường giữa từ xương trán, qua bờ dọc giữa của hai xương đỉnh, đến xương chẩm.',
+                   'The groove for the superior sagittal sinus is a shallow groove on the internal surface of the calvaria that runs along the midline from the frontal bone, over the sagittal borders of the two parietal bones, to the occipital bone.',
+                   ['elsevier-groove-for-superior-sagittal-sinus-frontal-part', 'kh-calvaria', 'wp-superior-sagittal-sinus', VTT]),
+                  ('contents', 'relation', 'Rãnh này chứa xoang tĩnh mạch dọc trên; hai mép rãnh là chỗ bám của liềm đại não.', 'The groove lodges the superior sagittal sinus; its margins give attachment to the falx cerebri.',
+                   ['elsevier-groove-for-superior-sagittal-sinus-frontal-part', 'kh-superior-sagittal-sinus', 'wp-superior-sagittal-sinus']),
+                  ('wider', 'shape', 'Xoang tĩnh mạch dọc trên hẹp ở phía trước và rộng dần ra phía sau.', 'The superior sagittal sinus is narrow in front and widens as it runs backwards.', ['wp-superior-sagittal-sinus', 'kh-superior-sagittal-sinus'])], 'first': 2, 'more': []},
+    'parietal_bone.granular_foveolae': {
+        'names': ('hố nhỏ của hạt màng não', 'granular foveolae', 'foveolae granulares', ['lõm hạt']), 'kind': 'point', 'pin': ((-11.8, 1701.4, -7.1), (0.5, -0.85, -0.17)), 'depth': 'core', 'after': 'groove_superior_sagittal_sinus',
+        'facts': [('identity', 'identity', 'Hố nhỏ của hạt màng não nằm ở mặt trong xương đỉnh, gần bờ dọc giữa, dọc hai bên rãnh xoang tĩnh mạch dọc trên.',
+                   'The granular foveolae are small pits on the internal surface of the parietal bone, near its sagittal border, on each side of the groove for the superior sagittal sinus.', [VTT, 'kh-parietal-bone', 'kh-calvaria', 'wp-parietal-bone']),
+                  ('contents', 'relation', 'Các hố nhỏ này chứa hạt màng não (còn gọi là hạt màng nhện), những nhú của màng nhện nhô vào xoang tĩnh mạch màng cứng.',
+                   'The granular foveolae lodge the arachnoid granulations, outgrowths of the arachnoid mater that project into the dural venous sinuses.', ['kh-parietal-bone', 'wp-arachnoid-granulation', 'pmc-granular-foveolae-2023']),
+                  ('age', 'development', 'Các hố nhỏ này rõ hơn ở người lớn tuổi.', 'The granular foveolae are more marked in older people.', ['wp-parietal-bone', 'radiopaedia-arachnoid-granulation'])], 'first': 2, 'more': []},
+    'zygomatic_bone.zygomaticotemporal_foramen': {
+        'names': ('lỗ gò má – thái dương', 'zygomaticotemporal foramen', 'foramen zygomaticotemporale', []), 'kind': 'point', 'depth': 'all', 'after': 'zygomaticofacial_foramen', 'drawn': True,
+        'facts': [('identity', 'identity', 'Lỗ gò má – thái dương là một lỗ nhỏ ở mặt thái dương của xương gò má, gần nền mỏm trán.', 'The zygomaticotemporal foramen is a small opening on the temporal surface of the zygomatic bone, near the base of its frontal process.',
+                   ['kh-zygomatic-bone', 'wp-zygomatic-bone', VTT]),
+                  ('contents', 'relation', 'Thần kinh gò má – thái dương đi qua lỗ này từ ổ mắt vào hố thái dương.', 'The foramen transmits the zygomaticotemporal nerve from the orbit to the temporal fossa.',
+                   ['kh-zygomatic-bone', 'wp-zygomaticotemporal-nerve', 'elsevier-zygomaticotemporal-nerve'])], 'first': 2, 'more': []},
+    'zygomatic_bone.zygomatico_orbital_foramen': {
+        'names': ('lỗ gò má – ổ mắt', 'zygomatico-orbital foramen', 'foramen zygomaticoorbitale', []), 'kind': 'point', 'depth': 'all', 'after': 'zygomaticotemporal_foramen', 'drawn': True,
+        'facts': [('identity', 'identity', 'Lỗ gò má – ổ mắt là một lỗ nhỏ ở mặt ổ mắt của xương gò má, dẫn vào các ống xương đi tới lỗ gò má – mặt và lỗ gò má – thái dương.',
+                   'The zygomatico-orbital foramen is a small opening on the orbital surface of the zygomatic bone that leads into the canals to the zygomaticofacial and zygomaticotemporal foramina.', ['kh-zygomatic-bone', 'radiopaedia-zygoma', VTT]),
+                  ('contents', 'relation', 'Thần kinh gò má, hoặc hai nhánh gò má – mặt và gò má – thái dương của thần kinh này, đi từ ổ mắt vào xương qua lỗ này.',
+                   'The zygomatic nerve, or its zygomaticofacial and zygomaticotemporal branches, pass from the orbit into the bone through this foramen.', ['wp-zygomatic-bone', 'wp-zygomatic-nerve'])], 'first': 2, 'more': []},
+    'occipital_bone.lateral_part': {
+        'names': ('phần bên xương chẩm', 'lateral part of occipital bone', 'pars lateralis', []), 'kind': 'area', 'pin': ((-28.1, 1556.1, -24.0), (-0.12, -0.95, -0.29)), 'depth': 'core', 'after': 'squamous_part', 'wash': True,
+        'facts': [('identity', 'identity', 'Phần bên là phần của xương chẩm ở mỗi bên lỗ lớn xương chẩm, nằm giữa phần nền ở phía trước và phần trai ở phía sau.',
+                   'The lateral part is the part of the occipital bone on each side of the foramen magnum, between the basilar part in front and the squamous part behind.', [VTT, 'kh-occipital-bone', 'wp-lateral-parts-of-occipital-bone', 'tma-occipital-bone']),
+                  ('condyle', 'relation', 'Mặt dưới của phần bên có lồi cầu chẩm khớp với đốt đội; ống thần kinh hạ thiệt xuyên qua xương ở nền lồi cầu này.',
+                   'The inferior surface of the lateral part bears the occipital condyle, which articulates with the atlas; the hypoglossal canal pierces the bone at the base of the condyle.', ['kh-occipital-bone', 'wp-lateral-parts-of-occipital-bone', 'tma-occipital-bone'])],
+        'first': 2, 'more': []},
+    'temporal_bone.anterior_surface_of_petrous_part': {
+        'names': ('mặt trước xương đá', 'anterior surface of petrous part', 'facies anterior partis petrosae', ['mặt trước phần đá']), 'kind': 'area', 'depth': 'core', 'after': 'petrous_part', 'wash': True,
+        'facts': [('identity', 'identity', 'Mặt trước xương đá hướng về hố sọ giữa và tạo nên phần sau của hố này.', 'The anterior surface of the petrous part faces the middle cranial fossa and forms its posterior part.', ['kh-temporal-bone', 'radiopaedia-petrous-part', 'wp-petrous-part']),
+                  ('bears', 'relation', 'Ở mặt trước xương đá có lồi cung, trần hòm nhĩ và ấn thần kinh sinh ba.', 'The anterior surface of the petrous part bears the arcuate eminence, the tegmen tympani and the trigeminal impression.',
+                   ['kh-temporal-bone', 'radiopaedia-petrous-part', 'wp-petrous-part'])], 'first': 2, 'more': []},
+    'temporal_bone.posterior_surface_of_petrous_part': {
+        'names': ('mặt sau xương đá', 'posterior surface of petrous part', 'facies posterior partis petrosae', ['mặt sau phần đá']), 'kind': 'area', 'depth': 'core', 'after': 'anterior_surface_of_petrous_part', 'wash': True,
+        'facts': [('identity', 'identity', 'Mặt sau xương đá hướng về hố sọ sau và tạo nên phần trước của hố này.', 'The posterior surface of the petrous part faces the posterior cranial fossa and forms its anterior part.', ['kh-temporal-bone', 'radiopaedia-petrous-part', 'wp-petrous-part']),
+                  ('meatus', 'relation', 'Gần giữa mặt sau xương đá có lỗ ống tai trong, nơi thần kinh mặt và thần kinh tiền đình – ốc tai đi qua.',
+                   'Near the centre of the posterior surface is the opening of the internal acoustic meatus, which transmits the facial and vestibulocochlear nerves.', [VTT, 'kh-temporal-bone', 'radiopaedia-petrous-part'])], 'first': 2, 'more': []},
+})
 # Their names in Terminologia Anatomica (1998), each read on its page there (ifaa.unifr.ch, 2026-12-28; the code stands behind it); None:
 # it has no term. tools/latin_names/manual.json gets them; its build.py holds them against the whole of TA98 when it runs again.
 LATIN = {
@@ -184,6 +256,9 @@ LATIN = {
     'hip_bone.gluteal_surface': 'facies glutea', 'hip_bone.quadrilateral_surface': None, 'sacrum.lateral_part': 'pars lateralis', 'femur.intercondylar_line': 'linea intercondylaris',     # A02.5.01.116, A02.2.05.006, A02.5.04.029
     'tibia.malleolar_articular_facet': 'facies articularis malleoli medialis', 'metatarsal_1.tuberosity': 'tuberositas ossis metatarsi primi [I]',                     # A02.5.06.022, A02.5.17.005
     'foot.transverse_arch': 'arcus pedis transversus proximalis',                                                                                                       # A01.2.08.031
+    'parietal_bone.frontal_angle': 'angulus frontalis', 'parietal_bone.occipital_angle': 'angulus occipitalis', 'parietal_bone.groove_superior_sagittal_sinus': 'sulcus sinus sagittalis superioris', 'parietal_bone.granular_foveolae': 'foveolae granulares',
+    'zygomatic_bone.zygomaticotemporal_foramen': 'foramen zygomaticotemporale', 'zygomatic_bone.zygomatico_orbital_foramen': 'foramen zygomaticoorbitale', 'occipital_bone.lateral_part': 'pars lateralis',
+    'temporal_bone.anterior_surface_of_petrous_part': 'facies anterior partis petrosae', 'temporal_bone.posterior_surface_of_petrous_part': 'facies posterior partis petrosae',
 }
 PARTS_OF_ARCH = {'foot.medial_longitudinal_arch': 'arcus pedis longitudinalis, pars medialis', 'foot.lateral_longitudinal_arch': 'arcus pedis longitudinalis, pars lateralis'}      # A01.2.08.028 to .030: a rule in tools/latin_names/build.py
 # the pages a bone's landmarks stand on (its own page first), the region of the picker they belong to there, the sides that are painted
@@ -192,6 +267,7 @@ PAGES = {
     **{f'rib_{i}': {'thorax': (['thoracic_cage'], 'rl')} for i in range(3, 10)}, 'hip_bone': {'lower_limb': (['hip'], 'r'), 'pelvis': (['pelvis'], 'rl')},
     'sacrum': {'vertebral_column': (['sacrum_coccyx'], ''), 'pelvis': (['pelvis'], '')}, 'femur': {'lower_limb': (['knee', 'thigh'], 'r')}, 'tibia': {'lower_limb': (['ankle', 'leg'], 'r')},
     'metatarsal_1': {'lower_limb': (['foot'], 'r')}, 'foot': {'lower_limb': (['foot'], 'r')},
+    'parietal_bone': {'skull': (['neurocranium'], 'rl')}, 'temporal_bone': {'skull': (['neurocranium'], 'rl')}, 'occipital_bone': {'skull': (['neurocranium'], '')}, 'zygomatic_bone': {'skull': (['facial_skeleton'], 'rl')},
 }
 
 # The rows of the Relations tab that named the whole bone or a place beside it until now: pack, row, the end that changes, its
@@ -238,4 +314,11 @@ BLANK = {
     'foot.medial_longitudinal_arch': ('phần trong của vòm dọc bàn chân', 'medial longitudinal arch of the foot', ['phần trong của vòm dọc bàn chân', 'phần trong của vòm dọc', 'medial longitudinal arch', 'medial arch of the foot', 'medial arch']),
     'foot.lateral_longitudinal_arch': ('phần ngoài của vòm dọc bàn chân', 'lateral longitudinal arch of the foot', ['phần ngoài của vòm dọc bàn chân', 'phần ngoài của vòm dọc', 'lateral longitudinal arch', 'lateral arch of the foot', 'lateral arch']),
     'foot.transverse_arch': ('vòm ngang bàn chân', 'transverse arch of the foot', ['transverse arch']),
+    'parietal_bone.frontal_angle': ('góc trán', 'frontal angle', ['góc trán', 'frontal angle']), 'parietal_bone.occipital_angle': ('góc chẩm', 'occipital angle', ['góc chẩm', 'occipital angle']),
+    'parietal_bone.groove_superior_sagittal_sinus': ('rãnh xoang tĩnh mạch dọc trên', 'groove for the superior sagittal sinus', ['rãnh xoang dọc trên', 'groove for the superior sagittal sinus', 'groove of the superior sagittal sinus', 'sagittal sulcus']),
+    'parietal_bone.granular_foveolae': ('hố nhỏ của hạt màng não', 'granular foveolae', ['hố nhỏ của hạt màng nhện', 'lõm hạt màng nhện', 'granular pits']),
+    'zygomatic_bone.zygomaticotemporal_foramen': ('lỗ gò má – thái dương', 'zygomaticotemporal foramen', []), 'zygomatic_bone.zygomatico_orbital_foramen': ('lỗ gò má – ổ mắt', 'zygomatico-orbital foramen', []),
+    'occipital_bone.lateral_part': ('phần bên', 'lateral part', ['phần bên', 'lateral part', 'condylar part', 'condylar part of the occipital bone']),
+    'temporal_bone.anterior_surface_of_petrous_part': ('mặt trước xương đá', 'anterior surface of the petrous part', ['anterior surface of the petrous part', 'anterior surface of the petrous part of the temporal bone']),
+    'temporal_bone.posterior_surface_of_petrous_part': ('mặt sau xương đá', 'posterior surface of the petrous part', ['posterior surface of the petrous part', 'posterior surface of the petrous part of the temporal bone']),
 }
