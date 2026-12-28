@@ -194,7 +194,7 @@ F = {
     ],
     'rhomboid_major': [
         ('origin', ['vertebra_t2.spinous_process', 'vertebra_t3.spinous_process', 'vertebra_t4.spinous_process', 'vertebra_t5.spinous_process'],
-         'Nguyên ủy: mỏm gai đốt sống ngực II đến V.', 'Origin: spinous processes of T2 to T5.', [S_TMA1, 'wp-rhomboid-major-muscle']),
+         'Nguyên ủy: mỏm gai các đốt sống ngực II đến V.', 'Origin: spinous processes of T2 to T5.', [S_TMA1, 'wp-rhomboid-major-muscle']),
         ('insertion', ['scapula.medial_border'], 'Bám tận: bờ trong xương vai, từ ngang gai vai xuống góc dưới.', 'Insertion: medial border of the scapula, from the level of the spine down to the inferior angle.', [S_TMA1, 'wp-rhomboid-major-muscle']),
         ('action', [], 'Kéo xương vai vào trong (về phía cột sống) và xoay xương vai.', 'Retracts the scapula and rotates it.', [S_TMA1, 'wp-rhomboid-major-muscle']),
         ('nerve', [], 'Thần kinh lưng vai.', 'Dorsal scapular nerve.', [S_TMA1, 'wp-rhomboid-major-muscle']),
@@ -207,7 +207,7 @@ F = {
     ],
     'levator_scapulae': [
         ('origin', ['atlas.transverse_process', 'axis.transverse_process', 'vertebra_c3.transverse_process', 'vertebra_c4.transverse_process'],
-         'Nguyên ủy: mỏm ngang đốt sống cổ I đến IV.', 'Origin: transverse processes of C1 to C4.', [S_TMA1, 'wp-levator-scapulae-muscle']),
+         'Nguyên ủy: mỏm ngang các đốt sống cổ I đến IV.', 'Origin: transverse processes of C1 to C4.', [S_TMA1, 'wp-levator-scapulae-muscle']),
         ('insertion', ['scapula.medial_border', 'scapula.superior_angle'], 'Bám tận: phần trên bờ trong xương vai.', 'Insertion: upper part of the medial border of the scapula.', [S_TMA1, 'wp-levator-scapulae-muscle']),
         ('action', [], 'Nâng xương vai.', 'Elevates the scapula.', [S_TMA1, 'wp-levator-scapulae-muscle']),
         ('nerve', [], 'Thần kinh lưng vai.', 'Dorsal scapular nerve.', [S_TMA1, 'wp-levator-scapulae-muscle']),
@@ -215,29 +215,29 @@ F = {
     'serratus_posterior_superior': [
         # (the book, p. 69, and Y Hà Nội: from C6 to T2 to the first four ribs; other texts: C7 to T3, ribs 2 to 5)
         ('origin', ['vertebra_c6.spinous_process', 'vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process'],
-         'Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.', 'Origin: the nuchal ligament and the spinous processes of C6 to T2.', [S_VTT, S_YHN]),
-        ('insertion', ['rib_1_r', 'rib_2_r', 'rib_3_r', 'rib_4_r'], 'Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.', 'Insertion: the superior borders and external surfaces of ribs 1 to 4.', [S_VTT, S_YHN]),
+         'Nguyên ủy: dây chằng gáy và mỏm gai các đốt sống từ cổ VI đến ngực II.', 'Origin: the nuchal ligament and the spinous processes of C6 to T2.', [S_VTT, S_YHN]),
+        ('insertion', ['rib_1_r', 'rib_2_r', 'rib_3_r', 'rib_4_r'], 'Bám tận: bờ trên và mặt ngoài các xương sườn I đến IV.', 'Insertion: the superior borders and external surfaces of ribs 1 to 4.', [S_VTT, S_YHN]),
         ('action', [], 'Nâng các xương sườn trên.', 'Elevates the upper ribs.', [S_VTT, S_TMA2, 'wp-serratus-posterior-superior']),
         ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMA2, 'wp-serratus-posterior-superior']),
     ],
     'serratus_posterior_inferior': [
         ('origin', ['vertebra_t11.spinous_process', 'vertebra_t12.spinous_process', 'vertebra_l1.spinous_process', 'vertebra_l2.spinous_process'],
          'Nguyên ủy: mỏm gai các đốt sống ngực dưới cùng và thắt lưng trên, từ đốt sống ngực XI.', 'Origin: spinous processes of the lowest thoracic and upper lumbar vertebrae, from T11.', [S_TMA2, 'wp-serratus-posterior-inferior']),
-        ('insertion', ['rib_9_r', 'rib_10_r', 'rib_11_r', 'rib_12_r'], 'Bám tận: xương sườn IX đến XII.', 'Insertion: ribs 9 to 12.', [S_TMA2, 'wp-serratus-posterior-inferior']),
+        ('insertion', ['rib_9_r', 'rib_10_r', 'rib_11_r', 'rib_12_r'], 'Bám tận: các xương sườn IX đến XII.', 'Insertion: ribs 9 to 12.', [S_TMA2, 'wp-serratus-posterior-inferior']),
         ('action', [], 'Hạ các xương sườn IX đến XII.', 'Depresses ribs 9 to 12.', [S_TMA2, 'wp-serratus-posterior-inferior']),
         ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMA2, 'wp-serratus-posterior-inferior']),
     ],
     'splenius_capitis': [
         ('origin', ['vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process', 'vertebra_t3.spinous_process'],
-         'Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.', 'Origin: the nuchal ligament and the spinous processes of C7 to T3.', [S_TMA3, 'wp-splenius-capitis']),
+         'Nguyên ủy: dây chằng gáy và mỏm gai các đốt sống từ cổ VII đến ngực III.', 'Origin: the nuchal ligament and the spinous processes of C7 to T3.', [S_TMA3, 'wp-splenius-capitis']),
         ('insertion', ['temporal_bone.mastoid_process', 'occipital_bone.superior_nuchal_line'], 'Bám tận: mỏm chũm xương thái dương và xương chẩm.', 'Insertion: mastoid process of the temporal bone and the occipital bone.', [S_TMA3, 'wp-splenius-capitis']),
         ('action', [], 'Một bên co: xoay đầu về cùng bên; hai bên co: ngửa đầu.', 'Acting alone, rotates the head to the same side; acting together, the two muscles extend the head.', [S_TMA3, 'wp-splenius-capitis']),
         ('nerve', [], 'Nhánh sau các thần kinh gai sống cổ III và IV.', 'Posterior rami of C3 and C4.', [S_TMA3, 'wp-splenius-capitis']),
     ],
     'splenius_cervicis': [
         ('origin', ['vertebra_t3.spinous_process', 'vertebra_t4.spinous_process', 'vertebra_t5.spinous_process', 'vertebra_t6.spinous_process'],
-         'Nguyên ủy: mỏm gai đốt sống ngực III đến VI.', 'Origin: spinous processes of T3 to T6.', [S_TMA3, 'wp-splenius-cervicis']),
-        ('insertion', ['atlas.transverse_process', 'axis.transverse_process', 'vertebra_c3.transverse_process'], 'Bám tận: mỏm ngang đốt sống cổ I đến III.', 'Insertion: transverse processes of C1 to C3.', [S_TMA3, 'wp-splenius-cervicis']),
+         'Nguyên ủy: mỏm gai các đốt sống ngực III đến VI.', 'Origin: spinous processes of T3 to T6.', [S_TMA3, 'wp-splenius-cervicis']),
+        ('insertion', ['atlas.transverse_process', 'axis.transverse_process', 'vertebra_c3.transverse_process'], 'Bám tận: mỏm ngang các đốt sống cổ I đến III.', 'Insertion: transverse processes of C1 to C3.', [S_TMA3, 'wp-splenius-cervicis']),
         ('action', [], 'Một bên co: xoay cổ về cùng bên; hai bên co: ngửa cổ.', 'Acting alone, rotates the neck to the same side; acting together, the two muscles extend the neck.', [S_TMA3, 'wp-splenius-cervicis']),
         ('nerve', [], 'Nhánh sau các thần kinh gai sống cổ dưới.', 'Posterior rami of the lower cervical nerves.', [S_TMA3, 'wp-splenius-cervicis']),
     ],
@@ -266,7 +266,7 @@ F = {
         ('nerve', [], 'Nhánh sau các thần kinh gai sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-semispinalis', 'physiopedia-semispinalis']),
     ],
     'multifidus': [
-        ('origin', ['sacrum', 'hip_bone.posterior_superior_iliac_spine', 'vertebra_l3.mammillary_process'], 'Nguyên ủy: xương cùng, gai chậu sau trên, cân cơ dựng sống và mỏm (ngang, núm vú, khớp) các đốt sống.', 'Origin: sacrum, posterior superior iliac spine, erector spinae aponeurosis and the processes (transverse, mammillary, articular) of the vertebrae.', [S_TMA3, 'wp-multifidus']),
+        ('origin', ['sacrum', 'hip_bone.posterior_superior_iliac_spine', 'vertebra_l3.mammillary_process'], 'Nguyên ủy: xương cùng, gai chậu sau trên, cân cơ dựng sống và các mỏm ngang, mỏm núm vú, mỏm khớp của đốt sống.', 'Origin: sacrum, posterior superior iliac spine, erector spinae aponeurosis and the processes (transverse, mammillary, articular) of the vertebrae.', [S_TMA3, 'wp-multifidus']),
         ('insertion', ['vertebra_l1.spinous_process', 'vertebra_t6.spinous_process', 'axis.spinous_process'], 'Bám tận: mỏm gai các đốt sống phía trên.', 'Insertion: spinous processes of the vertebrae above.', [S_TMA3, 'wp-multifidus']),
         ('action', [], 'Duỗi và nghiêng cột sống sang bên.', 'Extends the vertebral column and flexes it laterally.', [S_OS, 'wp-multifidus']),
         ('nerve', [], 'Nhánh sau các thần kinh gai sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-multifidus']),
@@ -290,7 +290,7 @@ F = {
         ('action', [], 'Giữ vững cột sống.', 'Stabilise the vertebral column.', [S_TMA3, S_OS, 'wp-intertransversarii']),
     ],
     'levatores_costarum': [
-        ('origin', ['vertebra_c7.transverse_process', 'vertebra_t6.transverse_process', 'vertebra_t11.transverse_process'], 'Nguyên ủy: mỏm ngang đốt sống cổ VII đến đốt sống ngực XI.', 'Origin: transverse processes of C7 to T11.', [S_TMA3, 'wp-levatores-costarum']),
+        ('origin', ['vertebra_c7.transverse_process', 'vertebra_t6.transverse_process', 'vertebra_t11.transverse_process'], 'Nguyên ủy: mỏm ngang các đốt sống từ cổ VII đến ngực XI.', 'Origin: transverse processes of C7 to T11.', [S_TMA3, 'wp-levatores-costarum']),
         ('insertion', ['rib_7_r', 'rib_12_r'], 'Bám tận: xương sườn ngay bên dưới.', 'Insertion: the rib just below.', [S_TMA3, 'wp-levatores-costarum']),
         ('action', [], 'Nâng các xương sườn.', 'Elevate the ribs.', [S_TMA3, 'wp-levatores-costarum']),
         ('nerve', [], 'Nhánh sau các thần kinh gai sống cùng đoạn.', 'Posterior rami of the spinal nerves at the same levels.', ['wp-levatores-costarum', 'uams-thorax-muscles', 'kh-levatores-costarum']),
@@ -317,7 +317,7 @@ F = {
     ],
     'transversus_thoracis': [
         ('origin', ['sternum_body', 'xiphoid_process'], 'Nguyên ủy: mặt sau phần dưới xương ức và mỏm mũi kiếm.', 'Origin: the posterior surface of the lower part of the sternum and the xiphoid process.', [S_TMAT, 'wp-transversus-thoracis']),
-        ('insertion', ['cartilage.costal_2_r', 'cartilage.costal_6_r'], 'Bám tận: sụn sườn II đến VI.', 'Insertion: costal cartilages 2 to 6.', [S_TMAT, 'wp-transversus-thoracis']),
+        ('insertion', ['cartilage.costal_2_r', 'cartilage.costal_6_r'], 'Bám tận: các sụn sườn II đến VI.', 'Insertion: costal cartilages 2 to 6.', [S_TMAT, 'wp-transversus-thoracis']),
         ('action', [], 'Hạ các xương sườn.', 'Depresses the ribs.', [S_TMAT, 'wp-transversus-thoracis']),
         ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMAT, 'wp-transversus-thoracis']),
     ],
@@ -338,9 +338,9 @@ F = {
     ],
     'rectus_abdominis': [
         # (the book, p. 63: it arises above and ends on the pubis; the other texts name the same places the other way round)
-        ('origin', ['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'], 'Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.', 'Origin: the anterior surface of the xiphoid process and costal cartilages 5 to 7.', [S_VTT, S_DUKE, 'wp-rectus-abdominis']),
+        ('origin', ['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'], 'Nguyên ủy: mặt trước mỏm mũi kiếm và các sụn sườn V đến VII.', 'Origin: the anterior surface of the xiphoid process and costal cartilages 5 to 7.', [S_VTT, S_DUKE, 'wp-rectus-abdominis']),
         ('insertion', ['hip_bone.pubic_crest', 'joint.pubic_symphysis'], 'Bám tận: xương mu, ở mào mu và khớp mu.', 'Insertion: pubis, at the pubic crest and pubic symphysis.', [S_VTT, S_DUKE, 'wp-rectus-abdominis']),
-        ('action', [], 'Gập thân (gập cột sống thắt lưng).', 'Flexes the trunk (lumbar spine).', [S_DUKE, 'wp-rectus-abdominis', S_OS]),
+        ('action', [], 'Gấp thân (gấp cột sống thắt lưng).', 'Flexes the trunk (lumbar spine).', [S_DUKE, 'wp-rectus-abdominis', S_OS]),
         ('nerve', [], 'Các thần kinh gian sườn VII đến XI và thần kinh dưới sườn.', 'Intercostal nerves 7 to 11 and the subcostal nerve.', [S_DUKE, 'wp-rectus-abdominis']),
     ],
     'rectus_sheath': [
@@ -357,7 +357,7 @@ F = {
         ('origin', ['rib_5_r', 'rib_12_r'], 'Nguyên ủy: mặt ngoài 8 xương sườn dưới.', 'Origin: the external surfaces of the lower eight ribs.', [S_DUKE, 'wp-external-oblique']),
         ('insertion', ['hip_bone.iliac_crest', 'hip_bone.anterior_superior_iliac_spine', 'hip_bone.pubic_tubercle', 'hip_bone.pubic_crest'],
          'Bám tận: đường trắng, mào mu và củ mu, gai chậu trước trên và mào chậu.', 'Insertion: linea alba, pubic crest and tubercle, anterior superior iliac spine and iliac crest.', [S_DUKE, 'wp-external-oblique']),
-        ('action', [], 'Gập thân.', 'Flexes the trunk.', [S_DUKE, 'wp-external-oblique']),
+        ('action', [], 'Gấp thân.', 'Flexes the trunk.', [S_DUKE, 'wp-external-oblique']),
         ('nerve', [], 'Các thần kinh gian sườn VII đến XI và thần kinh dưới sườn.', 'Intercostal nerves 7 to 11 and the subcostal nerve.', [S_DUKE, 'wp-external-oblique']),
     ],
     'inguinal_ligament': [
@@ -504,9 +504,9 @@ BLOOD = {
     'internal_oblique': _WALL + (['uams-abdomen-muscles', 'sp-abdominal-wall'],),
     'transversus_abdominis': _WALL + (['uams-abdomen-muscles', 'sp-abdominal-wall', 'physiopedia-transversus-abdominis'],),
     'cremaster': ('Động mạch cơ bìu (nhánh của động mạch thượng vị dưới).', 'The cremasteric artery (a branch of the inferior epigastric artery).', ['wp-cremaster', 'uams-abdomen-muscles', 'luc-pelvis-muscles']),
-    'quadratus_lumborum': ('Các động mạch thắt lưng, cùng các nhánh lân cận.', 'The lumbar arteries, among others.', ['wp-quadratus-lumborum', 'uams-abdomen-muscles']),
+    'quadratus_lumborum': ('Các động mạch thắt lưng và các nhánh lân cận.', 'The lumbar arteries, among others.', ['wp-quadratus-lumborum', 'uams-abdomen-muscles']),
     'levator_ani': ('Các nhánh của động mạch mông dưới và động mạch thẹn trong.', 'Branches of the inferior gluteal and internal pudendal arteries.', ['luc-pelvis-muscles', 'sp-levator-ani']),
-    'coccygeus': ('Các nhánh của động mạch mông dưới, cùng các nhánh lân cận.', 'Branches of the inferior gluteal artery, among others.', ['luc-pelvis-muscles', 'kh-coccygeus']),
+    'coccygeus': ('Các nhánh của động mạch mông dưới và các nhánh lân cận.', 'Branches of the inferior gluteal artery, among others.', ['luc-pelvis-muscles', 'kh-coccygeus']),
     'bulbospongiosus': _PER + (['luc-pelvis-muscles', 'wp-bulbospongiosus', 'wp-perineal-artery'],),
     'ischiocavernosus': _PER + (['luc-pelvis-muscles', 'wp-ischiocavernosus', 'wp-perineal-artery'],),
     'superficial_transverse_perineal': _PER + (['luc-pelvis-muscles', 'wp-perineal-artery', 'elsevier-superficial-transverse-perineal'],),

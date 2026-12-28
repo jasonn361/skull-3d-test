@@ -264,7 +264,7 @@ CARDS = {
         'facts': [
             covers('các mặt khớp giữa xương ghe và ba xương chêm.',
                    'the facets between the navicular and the three cuneiforms.', [WP_CN, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ trên nhau.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ lên nhau.',
                  'keeps the facets smooth and reduces friction as these bones glide slightly on each other.', [TYH_G, TMA_SYN, WP_CN]),
             NATURE],
     },
@@ -272,7 +272,7 @@ CARDS = {
         'facts': [
             covers('các mặt khớp giữa ba xương chêm với nhau.',
                    'the facets between the three cuneiforms.', [WP_IC, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương chêm trượt nhẹ trên nhau.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương chêm trượt nhẹ lên nhau.',
                  'keeps the facets smooth and reduces friction as the cuneiforms glide slightly on each other.', [TYH_G, TMA_SYN, WP_IC]),
             NATURE],
     },
@@ -280,7 +280,7 @@ CARDS = {
         'facts': [
             covers('các mặt khớp giữa xương chêm ngoài và xương hộp.',
                    'the facets between the lateral cuneiform and the cuboid.', [WP_IC, 'wp-cuboid']),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi hai xương trượt nhẹ trên nhau.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi hai xương trượt nhẹ lên nhau.',
                  'keeps the facets smooth and reduces friction as the two bones glide slightly on each other.', [TYH_G, TMA_SYN, WP_IC]),
             NATURE],
     },
@@ -288,7 +288,7 @@ CARDS = {
         'facts': [
             covers('các mặt khớp giữa ba xương chêm và xương hộp với nền năm xương đốt bàn chân.',
                    'the facets by which the three cuneiforms and the cuboid articulate with the bases of the five metatarsals.', [WP_TMT, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ trên nhau.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ lên nhau.',
                  'keeps the facets smooth and reduces friction as these bones glide slightly on each other.', [TYH_G, TMA_SYN, WP_TMT]),
             NATURE],
     },
@@ -296,7 +296,7 @@ CARDS = {
         'facts': [
             covers('các mặt khớp ở mặt bên của nền các xương đốt bàn chân kề nhau.',
                    'the facets on the sides of the bases of adjacent metatarsals.', [WP_IMT, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn chân trượt nhẹ trên nhau.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn chân trượt nhẹ lên nhau.',
                  'keeps the facets smooth and reduces friction as the bases of the metatarsals glide slightly on each other.',
                  [TYH_G, TMA_SYN, WP_IMT]),
             NATURE],

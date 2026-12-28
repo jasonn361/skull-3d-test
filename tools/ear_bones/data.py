@@ -106,7 +106,7 @@ LANDMARKS = {
         ('where', 'identity', 'core', 'Trụ sau nối cổ với nền xương bàn đạp ở phía sau.',
          'The posterior limb joins the neck to the base of the stapes behind.', [YHN, KH, GRAY])]},
     'stapes.base': {'vi': 'nền xương bàn đạp', 'alt_vi': ['đế xương bàn đạp'], 'en': 'base of stapes', 'alt_en': ['footplate of stapes'], 'la': 'basis stapedis', 'facts': [
-        ('where', 'attachment', 'core', 'Nền là tấm xương hình bầu dục nằm trong cửa sổ bầu dục; dây chằng vòng giữ bờ của nền.',
+        ('where', 'attachment', 'core', 'Nền là tấm xương hình bầu dục nằm trong cửa sổ bầu dục; bờ của nền được dây chằng vòng giữ chặt.',
          'The base is the oval plate that occupies the oval window; the annular ligament holds its margin.', [YHN, KH, GRAY])]},
 }
 

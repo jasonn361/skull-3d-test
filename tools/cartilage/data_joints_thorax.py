@@ -60,13 +60,13 @@ CARDS = {
                    'the facets on the tubercles of the ribs, where the ribs articulate with the transverse processes of the thoracic vertebrae.', [KH_CV, GRAY, TMA_R]),
             does('làm mặt khớp củ sườn trơn nhẵn, giảm ma sát khi củ sườn trượt nhẹ lúc thở.',
                  'keeps the facets smooth and reduces friction as the tubercles of the ribs glide slightly during breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV]),
-            ('ribs_1_10', 'shape', 'extra', 'Xương sườn XI và XII không có khớp với mỏm ngang nên không có lớp sụn này.',
+            ('ribs_1_10', 'shape', 'extra', 'Xương sườn XI và XII không khớp với mỏm ngang nên không có lớp sụn này.',
              'The eleventh and twelfth ribs do not articulate with a transverse process, so they have no such cartilage.', [KH_CV, GRAY])],
         'rel': [f'rib_{i}' for i in range(1, 11)],
     },
     'cart.costal_notches': {
         'facts': [
-            covers('các khuyết sườn ở hai bờ bên xương ức, nơi sụn sườn II đến VII tiếp khớp với xương ức.',
+            covers('các khuyết sườn ở hai bờ bên xương ức, nơi các sụn sườn II đến VII tiếp khớp với xương ức.',
                    'the costal notches on the lateral borders of the sternum, where costal cartilages 2 to 7 articulate with it.', [KH_SC, GR_SC, UAMS]),
             does('làm các khuyết sườn trơn nhẵn, giảm ma sát khi các sụn sườn trượt nhẹ lúc thở.',
                  'keeps the notches smooth and reduces friction as the costal cartilages glide slightly during breathing.', [TYH_G, TMA_SYN, KH_SC, GR_SC])],

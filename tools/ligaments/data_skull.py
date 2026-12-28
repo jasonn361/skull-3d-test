@@ -59,7 +59,7 @@ L = {
     'stylohyoid': dict(
         known=True, la='lig. stylohyoideum', bones=['temporal_bone', 'hyoid_bone'],
         A=('The stylohyoid ligament runs from the tip of the styloid process of the temporal bone to the lesser horn of the hyoid bone.',
-           'Dây chằng trâm – móng đi từ đỉnh mỏm trâm xương thái dương tới sừng bé xương móng.', ['wp-stylohyoid-ligament', 'els-stylohyoid'],
+           'Dây chằng trâm – móng đi từ đỉnh mỏm trâm xương thái dương tới sừng nhỏ xương móng.', ['wp-stylohyoid-ligament', 'els-stylohyoid'],
            ['temporal_bone.styloid_process', 'hyoid_bone.lesser_horn']),
         F=('It helps to suspend the hyoid bone and gives origin to the uppermost fibres of the middle pharyngeal constrictor.',
            'Dây chằng góp phần treo xương móng và là nguyên ủy của những thớ cao nhất của cơ khít hầu giữa.', ['els-stylohyoid', 'wp-stylohyoid-ligament'])),

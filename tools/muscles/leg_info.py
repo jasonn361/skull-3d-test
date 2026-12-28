@@ -116,7 +116,7 @@ INFO = {
         'i': ('the lesser trochanter of the femur, with iliacus', 'mấu chuyển bé xương đùi, cùng cơ chậu', [AT, W]),
         'a': ('flexes the thigh at the hip', 'gấp đùi tại khớp hông', [AT, X]),
         'n': ('anterior rami of the lumbar nerves (L1–L3)', 'nhánh trước các thần kinh thắt lưng (L1–L3)', [AT, W]),
-        'b': ('mainly the iliolumbar artery', 'chủ yếu động mạch chậu thắt lưng', ['kh-iliopsoas-muscle', W])},
+        'b': ('mainly the iliolumbar artery', 'chủ yếu là động mạch chậu thắt lưng', ['kh-iliopsoas-muscle', W])},
     # anterior thigh
     'sartorius': {
         'o': ('the anterior superior iliac spine', 'gai chậu trước trên', [AT, X]),
@@ -153,7 +153,7 @@ INFO = {
         'o': ('the pectineal line (pecten) of the pubis', 'đường lược xương mu', [AT, X]),
         'i': ('the pectineal line of the femur, just below the lesser trochanter', 'đường lược xương đùi, ngay dưới mấu chuyển bé', [AT]),
         'a': ('adducts and flexes the thigh at the hip', 'khép và gấp đùi tại khớp hông', [AT, X]),
-        'n': ('femoral nerve, sometimes also the obturator nerve', 'thần kinh đùi, đôi khi thêm thần kinh bịt', [AT, W]),
+        'n': ('femoral nerve, sometimes also the obturator nerve', 'thần kinh đùi, đôi khi có thêm thần kinh bịt', [AT, W]),
         'b': ('obturator artery (with the medial circumflex femoral artery)', 'động mạch bịt (cùng động mạch mũ đùi trong)', ['kh-pectineus-muscle', W])},
     'adductor_longus': {
         'o': ('the body of the pubis', 'thân xương mu', [MT, X]),
@@ -244,7 +244,7 @@ INFO = {
         'b': ('fibular artery', 'động mạch mác', [W, 'ttuhsc-leg-foot', 'kh-peroneal-muscles'])},
     # posterior leg
     'gastrocnemius': {
-        'o': ('the medial head from the medial condyle, the lateral head from the lateral condyle of the femur', 'đầu trong từ lồi cầu trong, đầu ngoài từ lồi cầu ngoài xương đùi', [PL, X, W]),
+        'o': ('the medial head from the medial condyle, the lateral head from the lateral condyle of the femur', 'đầu trong ở lồi cầu trong, đầu ngoài ở lồi cầu ngoài xương đùi', [PL, X, W]),
         'i': ('the calcaneal tuberosity through the calcaneal tendon', 'ụ gót qua gân gót', [PL, W]),
         'a': ('plantarflexes the foot and flexes the knee', 'gấp gan chân và gấp cẳng chân tại khớp gối', [PL, X]),
         'n': ('tibial nerve', 'thần kinh chày', [PL, W]),
@@ -327,7 +327,7 @@ INFO = {
     'lumbricals': {
         'o': ('the tendons of flexor digitorum longus', 'các gân cơ gấp các ngón chân dài', [FT, X, W]),
         'i': ('the extensor expansions of the lateral four toes', 'các trẽ gân duỗi của bốn ngón chân ngoài', [FT, W]),
-        'a': ('flex the toes at the metatarsophalangeal joints and extend them at the interphalangeal joints', 'gấp các ngón chân ở khớp bàn ngón và duỗi ở các khớp gian đốt', [FT, X]),
+        'a': ('flex the toes at the metatarsophalangeal joints and extend them at the interphalangeal joints', 'gấp các ngón chân ở khớp bàn – đốt và duỗi ở các khớp gian đốt', [FT, X]),
         'n': ('the medial plantar nerve to the first; the lateral plantar nerve to the lateral three', 'thần kinh gan chân trong cho cơ thứ nhất; thần kinh gan chân ngoài cho ba cơ ngoài', [FT, W]),
         'b': ('branches of the plantar arteries', 'các nhánh của động mạch gan chân', ['sp-foot-muscles', W])},
     # layer 3
@@ -358,13 +358,13 @@ INFO = {
     'plantar_interossei': {
         'o': ('the medial sides of metatarsals 3–5', 'mặt trong xương đốt bàn chân III–V', [FT, X]),
         'i': ('the medial sides of the proximal phalanges of toes 3–5', 'mặt trong đốt gần ngón chân III–V', [FT, W]),
-        'a': ('adduct toes 3–5 and flex them at the metatarsophalangeal joints', 'khép các ngón chân III–V và gấp ở khớp bàn ngón', [FT, W, X]),
+        'a': ('adduct toes 3–5 and flex them at the metatarsophalangeal joints', 'khép các ngón chân III–V và gấp ở khớp bàn – đốt', [FT, W, X]),
         'n': ('lateral plantar nerve', 'thần kinh gan chân ngoài', [FT, W]),
         'b': ('plantar metatarsal arteries', 'các động mạch gan đốt bàn chân', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'dorsal_interossei': {
-        'o': ('the facing sides of adjacent metatarsals (each from two)', 'mặt đối diện của hai xương đốt bàn chân kề nhau (mỗi cơ từ hai xương)', [FT, X, W]),
+        'o': ('the facing sides of adjacent metatarsals (each from two)', 'hai mặt đối diện nhau của hai xương đốt bàn chân kề nhau (mỗi cơ có nguyên ủy ở hai xương)', [FT, X, W]),
         'i': ('the proximal phalanges of toes 2–4', 'đốt gần các ngón chân II–IV', [FT, W]),
-        'a': ('abduct toes 2–4 and flex them at the metatarsophalangeal joints', 'dạng các ngón chân II–IV và gấp ở khớp bàn ngón', [FT, X]),
+        'a': ('abduct toes 2–4 and flex them at the metatarsophalangeal joints', 'dạng các ngón chân II–IV và gấp ở khớp bàn – đốt', [FT, X]),
         'n': ('lateral plantar nerve', 'thần kinh gan chân ngoài', [FT, W]),
         'b': ('dorsal metatarsal arteries', 'các động mạch mu đốt bàn chân', ['ttuhsc-leg-foot', 'kh-dorsal-interossei-foot'])},
     # tendon and fascia: attachments and function only (no nerve or vessels of their own)
@@ -482,9 +482,9 @@ INFO['psoas_minor'] = {
           ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'wp-psoas-minor', 'folia-2024-psoas-minor']),
     'i': ('the pecten pubis and the iliopubic eminence of the hip bone', 'đường lược xương mu và gò chậu mu của xương chậu',
           ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'wp-psoas-minor', 'folia-2024-psoas-minor']),
-    'a': ('helps bend the trunk forward, weakly', 'góp phần gấp thân ra trước, lực yếu', ['kh-psoas-minor-muscle', 'wp-psoas-minor', W]),
+    'a': ('helps bend the trunk forward, weakly', 'góp phần gấp thân ra trước nhưng lực yếu', ['kh-psoas-minor-muscle', 'wp-psoas-minor', W]),
     'n': ('anterior ramus of the first lumbar nerve (L1)', 'nhánh trước thần kinh thắt lưng I (L1)', ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'tma-posterior-abdominal-wall']),
-    'b': ('mainly the lumbar arteries', 'chủ yếu các động mạch thắt lưng', ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'rp-psoas-minor'])}
+    'b': ('mainly the lumbar arteries', 'chủ yếu là các động mạch thắt lưng', ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'rp-psoas-minor'])}
 INFO['articularis_genus'] = {
     'o': ('the anterior surface of the lower part of the femoral shaft, deep to vastus intermedius', 'mặt trước phần dưới thân xương đùi, nằm dưới cơ rộng giữa',
           ['elsevier-articularis-genus', 'wp-articularis-genus', 'rp-articularis-genu', 'pmc-6133144']),

@@ -202,7 +202,7 @@ LEG = {
              'Beneath it, from medial to lateral: the tendons of tibialis anterior and extensor hallucis longus, the anterior tibial vessels, the deep fibular nerve, and the tendons of extensor digitorum longus and fibularis tertius.',
              ['els-superior-extensor-retinaculum', 'wp-superior-extensor-retinaculum', 'wp-anatomy-mnemonics', 'knowmedge-anterior-leg']),
             ('function', 'function',
-             'Chức năng: giữ các gân duỗi sát cổ chân, không bật ra trước khi gấp mu chân.',
+             'Chức năng: khi gấp mu chân, giữ các gân duỗi sát cổ chân, không để các gân này bật ra phía trước.',
              'Function: holds the extensor tendons against the ankle and keeps them from bowstringing forwards in dorsiflexion.',
              ['kh-fascias-leg-foot', 'els-superior-extensor-retinaculum'])],
         more=[
@@ -265,7 +265,7 @@ LEG = {
         la='retinaculum musculorum fibularium inferius', home='leg', place=('m_leg_lat', 'muscle.superior_fibular_retinaculum'),
         lines=[
             ('attachments', 'attachment',
-             'Chỗ bám: phía trước nối tiếp mạc giữ gân duỗi dưới; phía sau bám vào mặt ngoài xương gót.',
+             'Chỗ bám: phía trước nối tiếp với mạc giữ gân duỗi dưới; phía sau bám vào mặt ngoài xương gót.',
              'Attachments: in front it is continuous with the inferior extensor retinaculum; behind it is attached to the lateral surface of the calcaneus.',
              ['wp-fibular-retinacula', 'els-inferior-fibular-retinaculum']),
             ('beneath', 'course', *BOTH_FIBULAR, [VTT, 'wp-fibular-retinacula', 'els-inferior-fibular-retinaculum']),
@@ -328,7 +328,7 @@ LEG = {
              'With the medial and lateral intermuscular septa it divides the sole into three compartments.',
              [VTT, 'els-plantar-aponeurosis']),
             ('plantar_fasciitis', 'clinical',
-             'Viêm cân gan chân: gây đau ở gót chân.',
+             'Viêm cân gan chân gây đau ở gót chân.',
              'Plantar fasciitis: inflammation of the plantar aponeurosis, with pain at the heel.',
              ['kh-fascias-leg-foot', 'wp-plantar-fascia'])],
         joins=[('attaches_to', 'calcaneus.medial_process', 'attachments')],
@@ -400,7 +400,7 @@ MARKS = {
     'inferior_fibular_retinaculum': [
         dict(key='attachment_inferior_extensor_retinaculum', vi='chỗ bám mạc giữ các cơ mác dưới vào mạc giữ gân duỗi dưới',
              en='attachment of the inferior fibular retinaculum to the inferior extensor retinaculum', line='attachments',
-             text=('Phía trước, mạc này nối tiếp mạc giữ gân duỗi dưới.', 'In front it is continuous with the inferior extensor retinaculum.')),
+             text=('Phía trước, mạc này nối tiếp với mạc giữ gân duỗi dưới.', 'In front it is continuous with the inferior extensor retinaculum.')),
         'calcaneus'],
     'flexor_retinaculum_foot': ['tibia', 'calcaneus'],
     'quadriceps_tendon': [

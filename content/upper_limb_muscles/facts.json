@@ -11,7 +11,7 @@
     "en": "pectoralis major"
    },
    "text": {
-    "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+    "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, các sụn sườn I đến VI và xương sườn V, VI.",
     "en": "The sternocostal head of pectoralis major arises from the anterior surface of the sternum, costal cartilages 1 to 6 and ribs 5 and 6."
    },
    "depth": "core",
@@ -71,7 +71,7 @@
     "en": "pectoralis minor"
    },
    "text": {
-    "vi": "Cơ ngực bé có nguyên ủy ở xương sườn III đến V.",
+    "vi": "Cơ ngực bé có nguyên ủy ở các xương sườn III đến V.",
     "en": "Pectoralis minor arises from the third to fifth ribs."
    },
    "depth": "core",
@@ -1432,7 +1432,7 @@
     "en": "dorsal interossei of the hand"
    },
    "text": {
-    "vi": "Các cơ gian cốt mu tay có nguyên ủy ở mặt đối diện của hai xương bàn tay kề nhau.",
+    "vi": "Các cơ gian cốt mu tay có nguyên ủy ở hai mặt đối diện nhau của hai xương bàn tay kề nhau.",
     "en": "The dorsal interossei arise from the adjacent sides of neighbouring metacarpals."
    },
    "depth": "core",
@@ -1761,7 +1761,7 @@
     "en": "biceps brachii"
    },
    "text": {
-    "vi": "Cơ nhị đầu cánh tay gấp cẳng tay và ngửa cẳng tay.",
+    "vi": "Cơ nhị đầu cánh tay gấp và ngửa cẳng tay.",
     "en": "Biceps brachii flexes the elbow and supinates the forearm."
    },
    "depth": "core",
@@ -1898,7 +1898,7 @@
     "en": "pronator teres"
    },
    "text": {
-    "vi": "Cơ sấp tròn sấp cẳng tay.",
+    "vi": "Cơ sấp tròn làm sấp cẳng tay.",
     "en": "Pronator teres pronates the forearm."
    },
    "depth": "core",
@@ -1925,7 +1925,7 @@
     "en": "flexor carpi radialis"
    },
    "text": {
-    "vi": "Cơ gấp cổ tay quay gấp và dạng bàn tay.",
+    "vi": "Cơ gấp cổ tay quay làm gấp và dạng bàn tay.",
     "en": "Flexor carpi radialis flexes and abducts the hand at the wrist."
    },
    "depth": "core",
@@ -1980,7 +1980,7 @@
     "en": "flexor carpi ulnaris"
    },
    "text": {
-    "vi": "Cơ gấp cổ tay trụ gấp và khép bàn tay.",
+    "vi": "Cơ gấp cổ tay trụ làm gấp và khép bàn tay.",
     "en": "Flexor carpi ulnaris flexes and adducts the hand at the wrist."
    },
    "depth": "core",
@@ -2008,7 +2008,7 @@
     "en": "flexor digitorum superficialis"
    },
    "text": {
-    "vi": "Cơ gấp các ngón nông gấp các ngón tay II đến V ở khớp bàn ngón và khớp gian đốt gần.",
+    "vi": "Cơ gấp các ngón nông làm gấp các ngón tay II đến V ở khớp bàn – đốt và khớp gian đốt gần.",
     "en": "Flexor digitorum superficialis flexes fingers II to V at the metacarpophalangeal and proximal interphalangeal joints."
    },
    "depth": "core",
@@ -2042,7 +2042,7 @@
     "en": "flexor digitorum profundus"
    },
    "text": {
-    "vi": "Cơ gấp các ngón sâu gấp các ngón tay II đến V; đây là cơ duy nhất gấp khớp gian đốt xa.",
+    "vi": "Cơ gấp các ngón sâu làm gấp các ngón tay II đến V; đây là cơ duy nhất gấp khớp gian đốt xa.",
     "en": "Flexor digitorum profundus flexes fingers II to V, and is the only muscle that flexes their distal interphalangeal joints."
    },
    "depth": "core",
@@ -2069,7 +2069,7 @@
     "en": "flexor pollicis longus"
    },
    "text": {
-    "vi": "Cơ gấp ngón cái dài gấp ngón cái.",
+    "vi": "Cơ gấp ngón cái dài làm gấp ngón cái.",
     "en": "Flexor pollicis longus flexes the thumb."
    },
    "depth": "core",
@@ -2096,7 +2096,7 @@
     "en": "pronator quadratus"
    },
    "text": {
-    "vi": "Cơ sấp vuông sấp cẳng tay.",
+    "vi": "Cơ sấp vuông làm sấp cẳng tay.",
     "en": "Pronator quadratus pronates the forearm."
    },
    "depth": "core",
@@ -2150,7 +2150,7 @@
     "en": "extensor carpi radialis longus"
    },
    "text": {
-    "vi": "Cơ duỗi cổ tay quay dài duỗi và dạng bàn tay.",
+    "vi": "Cơ duỗi cổ tay quay dài làm duỗi và dạng bàn tay.",
     "en": "Extensor carpi radialis longus extends and abducts the hand at the wrist."
    },
    "depth": "core",
@@ -2178,7 +2178,7 @@
     "en": "extensor carpi radialis brevis"
    },
    "text": {
-    "vi": "Cơ duỗi cổ tay quay ngắn duỗi và dạng bàn tay.",
+    "vi": "Cơ duỗi cổ tay quay ngắn làm duỗi và dạng bàn tay.",
     "en": "Extensor carpi radialis brevis extends and abducts the hand at the wrist."
    },
    "depth": "core",
@@ -2206,7 +2206,7 @@
     "en": "supinator"
    },
    "text": {
-    "vi": "Cơ ngửa ngửa cẳng tay.",
+    "vi": "Cơ ngửa làm ngửa cẳng tay.",
     "en": "Supinator supinates the forearm."
    },
    "depth": "core",
@@ -2233,7 +2233,7 @@
     "en": "extensor digitorum"
    },
    "text": {
-    "vi": "Cơ duỗi các ngón duỗi các ngón tay II đến V.",
+    "vi": "Cơ duỗi các ngón làm duỗi các ngón tay II đến V.",
     "en": "Extensor digitorum extends fingers II to V."
    },
    "depth": "core",
@@ -2260,7 +2260,7 @@
     "en": "extensor digiti minimi"
    },
    "text": {
-    "vi": "Cơ duỗi ngón út duỗi ngón út.",
+    "vi": "Cơ duỗi ngón út làm duỗi ngón út.",
     "en": "Extensor digiti minimi extends the little finger."
    },
    "depth": "core",
@@ -2289,7 +2289,7 @@
     "en": "extensor carpi ulnaris"
    },
    "text": {
-    "vi": "Cơ duỗi cổ tay trụ duỗi và khép bàn tay.",
+    "vi": "Cơ duỗi cổ tay trụ làm duỗi và khép bàn tay.",
     "en": "Extensor carpi ulnaris extends and adducts the hand at the wrist."
    },
    "depth": "core",
@@ -2317,7 +2317,7 @@
     "en": "abductor pollicis longus"
    },
    "text": {
-    "vi": "Cơ dạng ngón cái dài dạng ngón cái.",
+    "vi": "Cơ dạng ngón cái dài làm dạng ngón cái.",
     "en": "Abductor pollicis longus abducts the thumb."
    },
    "depth": "core",
@@ -2344,7 +2344,7 @@
     "en": "extensor pollicis brevis"
    },
    "text": {
-    "vi": "Cơ duỗi ngón cái ngắn duỗi ngón cái ở khớp bàn ngón.",
+    "vi": "Cơ duỗi ngón cái ngắn làm duỗi ngón cái ở khớp bàn – đốt.",
     "en": "Extensor pollicis brevis extends the thumb at the metacarpophalangeal joint."
    },
    "depth": "core",
@@ -2371,7 +2371,7 @@
     "en": "extensor pollicis longus"
    },
    "text": {
-    "vi": "Cơ duỗi ngón cái dài duỗi ngón cái.",
+    "vi": "Cơ duỗi ngón cái dài làm duỗi ngón cái.",
     "en": "Extensor pollicis longus extends the thumb."
    },
    "depth": "core",
@@ -2398,7 +2398,7 @@
     "en": "extensor indicis"
    },
    "text": {
-    "vi": "Cơ duỗi ngón trỏ duỗi riêng ngón trỏ.",
+    "vi": "Cơ duỗi ngón trỏ làm duỗi riêng ngón trỏ.",
     "en": "Extensor indicis extends the index finger independently."
    },
    "depth": "core",
@@ -2427,7 +2427,7 @@
     "en": "abductor pollicis brevis"
    },
    "text": {
-    "vi": "Cơ dạng ngón cái ngắn dạng ngón cái.",
+    "vi": "Cơ dạng ngón cái ngắn làm dạng ngón cái.",
     "en": "Abductor pollicis brevis abducts the thumb."
    },
    "depth": "core",
@@ -2454,7 +2454,7 @@
     "en": "flexor pollicis brevis"
    },
    "text": {
-    "vi": "Cơ gấp ngón cái ngắn gấp ngón cái ở khớp bàn ngón.",
+    "vi": "Cơ gấp ngón cái ngắn làm gấp ngón cái ở khớp bàn – đốt.",
     "en": "Flexor pollicis brevis flexes the thumb at the metacarpophalangeal joint."
    },
    "depth": "core",
@@ -2481,7 +2481,7 @@
     "en": "opponens pollicis"
    },
    "text": {
-    "vi": "Cơ đối ngón cái đưa ngón cái qua gan tay để đối chiếu với các ngón khác.",
+    "vi": "Cơ đối ngón cái đưa ngón cái qua gan tay để chạm vào các ngón khác (đối ngón).",
     "en": "Opponens pollicis draws the thumb across the palm to meet the other fingers (opposition)."
    },
    "depth": "core",
@@ -2508,7 +2508,7 @@
     "en": "adductor pollicis"
    },
    "text": {
-    "vi": "Cơ khép ngón cái khép ngón cái.",
+    "vi": "Cơ khép ngón cái làm khép ngón cái.",
     "en": "Adductor pollicis adducts the thumb."
    },
    "depth": "core",
@@ -2535,7 +2535,7 @@
     "en": "abductor digiti minimi of the hand"
    },
    "text": {
-    "vi": "Cơ dạng ngón út dạng ngón út.",
+    "vi": "Cơ dạng ngón út làm dạng ngón út.",
     "en": "Abductor digiti minimi abducts the little finger."
    },
    "depth": "core",
@@ -2562,7 +2562,7 @@
     "en": "flexor digiti minimi brevis of the hand"
    },
    "text": {
-    "vi": "Cơ gấp ngón út ngắn gấp ngón út ở khớp bàn ngón.",
+    "vi": "Cơ gấp ngón út ngắn làm gấp ngón út ở khớp bàn – đốt.",
     "en": "Flexor digiti minimi brevis flexes the little finger at the metacarpophalangeal joint."
    },
    "depth": "core",
@@ -2589,7 +2589,7 @@
     "en": "opponens digiti minimi"
    },
    "text": {
-    "vi": "Cơ đối ngón út xoay xương bàn tay V về phía ngón cái (đối chiếu).",
+    "vi": "Cơ đối ngón út xoay xương bàn tay V về phía ngón cái (đối ngón).",
     "en": "Opponens digiti minimi rotates the fifth metacarpal towards the thumb (opposition)."
    },
    "depth": "core",
@@ -2616,7 +2616,7 @@
     "en": "lumbricals of the hand"
    },
    "text": {
-    "vi": "Các cơ giun gấp các ngón tay II đến V ở khớp bàn ngón và duỗi ở các khớp gian đốt.",
+    "vi": "Các cơ giun gấp các ngón tay II đến V ở khớp bàn – đốt và duỗi ở các khớp gian đốt.",
     "en": "The lumbricals flex fingers II to V at the metacarpophalangeal joints and extend them at the interphalangeal joints."
    },
    "depth": "core",
@@ -6478,7 +6478,7 @@
     "en": "extensor carpi radialis brevis"
    },
    "text": {
-    "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương bàn tay III.",
+    "vi": "Cơ duỗi cổ tay quay ngắn bám tận vào mặt mu nền xương bàn tay III.",
     "en": "Extensor carpi radialis brevis inserts on the dorsal surface of the base of the third metacarpal."
    },
    "depth": "core",

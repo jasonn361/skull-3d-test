@@ -47,7 +47,7 @@ RIBS = ['rib_%d_r' % n for n in (1, 2, 3, 4)]
 FACTS = {
     # rectus abdominis, p. 63: from the xiphoid process and the cartilages down to the pubis
     ('thorax_muscles', 'f.rectus_abdominis.origin'): dict(
-        vi='Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.', en='Origin: the anterior surface of the xiphoid process and costal cartilages 5 to 7.',
+        vi='Nguyên ủy: mặt trước mỏm mũi kiếm và các sụn sườn V đến VII.', en='Origin: the anterior surface of the xiphoid process and costal cartilages 5 to 7.',
         bones=['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'],
         sources=[VTT, 'duke-abdominal-wall', 'wp-rectus-abdominis']),
     ('thorax_muscles', 'f.rectus_abdominis.insertion'): dict(
@@ -104,7 +104,7 @@ FACTS = {
         en='The clavicular head of pectoralis major arises from the anterior surface of the medial two-thirds of the clavicle.',
         sources=[VTT, 'tma-pectoral-muscles', 'wp-clavicle']),
     ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.origin.1'): dict(
-        vi='Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.',
+        vi='Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, các sụn sườn I đến VI và xương sườn V, VI.',
         en='The sternocostal head of pectoralis major arises from the anterior surface of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.',
         sources=[VTT, 'tma-pectoral-muscles', 'wp-list-skeletal-muscles']),
     ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.origin.2'): dict(
@@ -114,11 +114,11 @@ FACTS = {
         bones=[], sources=[VTT, 'tma-pectoral-muscles', 'wp-pectoralis-major']),
     # serratus posterior superior, p. 69
     ('back_muscles', 'f.serratus_posterior_superior.origin'): dict(
-        vi='Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.', en='Origin: the nuchal ligament and the spinous processes of C6 to T2.',
+        vi='Nguyên ủy: dây chằng gáy và mỏm gai các đốt sống từ cổ VI đến ngực II.', en='Origin: the nuchal ligament and the spinous processes of C6 to T2.',
         bones=['vertebra_c6.spinous_process', 'vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process'],
         sources=[VTT, YHN_TRUNK]),
     ('back_muscles', 'f.serratus_posterior_superior.insertion'): dict(
-        vi='Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.', en='Insertion: the superior borders and external surfaces of ribs 1 to 4.',
+        vi='Bám tận: bờ trên và mặt ngoài các xương sườn I đến IV.', en='Insertion: the superior borders and external surfaces of ribs 1 to 4.',
         bones=RIBS, sources=[VTT, YHN_TRUNK]),
     ('back_muscles', 'f.serratus_posterior_superior.action'): dict(
         vi='Nâng các xương sườn trên.', en='Elevates the upper ribs.', sources=[VTT, 'tma-back-intermediate', 'wp-serratus-posterior-superior']),

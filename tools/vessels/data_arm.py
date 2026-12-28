@@ -94,7 +94,7 @@ GROUPS = [
 
 # the group cards: what the textbook says under the heading (two sources)
 GROUP_FACTS = {
-    'v_ul_arteries': ({'vi': 'Chi trên được cấp máu bởi động mạch nách, động mạch cánh tay, động mạch quay, động mạch trụ và các nhánh của những động mạch này.',
+    'v_ul_arteries': ({'vi': 'Động mạch nách, động mạch cánh tay, động mạch quay, động mạch trụ và các nhánh của những động mạch này cấp máu cho chi trên.',
                        'en': 'The upper limb is supplied by the axillary, brachial, radial and ulnar arteries and their branches.'}, [V, TA]),
     'v_ul_axillary': ({'vi': 'Động mạch nách có sáu nhánh: động mạch ngực trên, động mạch cùng vai ngực, động mạch ngực ngoài, động mạch dưới vai, động mạch mũ cánh tay trước và động mạch mũ cánh tay sau.',
                        'en': 'The axillary artery has six branches: the superior thoracic, thoracoacromial, lateral thoracic, subscapular, anterior circumflex humeral and posterior circumflex humeral arteries.'}, [V, Y, UA]),
@@ -448,7 +448,7 @@ FUNCTION = {
                                 'The radialis indicis artery runs along the lateral side of the index finger, like a proper palmar digital artery.', [Y, UA, 'wp-radial-artery-of-index-finger']),
     'artery.deep_palmar_arch': ('Cung động mạch gan tay sâu chạy ngang qua gan tay ở sau các gân gấp, trên nền các xương bàn tay và các cơ gian cốt, cùng nhánh sâu của thần kinh trụ.',
                                 'The deep palmar arch runs across the palm deep to the flexor tendons, on the bases of the metacarpals and the interossei, beside the deep branch of the ulnar nerve.', [Y, 'wp-deep-palmar-arch']),
-    'artery.palmar_metacarpal': ('Các động mạch gan đốt bàn tay chạy trên các cơ gian cốt tới gần khớp bàn ngón tay và nối với các động mạch gan ngón tay chung.',
+    'artery.palmar_metacarpal': ('Các động mạch gan đốt bàn tay chạy trên các cơ gian cốt tới gần khớp đốt bàn – đốt ngón tay và nối với các động mạch gan ngón tay chung.',
                                  'The palmar metacarpal arteries run on the interossei to near the metacarpophalangeal joints and join the common palmar digital arteries.', [V, Y, UA, 'wp-palmar-metacarpal-arteries']),
     'artery.dorsal_metacarpal': ('Các động mạch mu đốt bàn tay chạy trên các cơ gian cốt mu tay, nhận các nhánh xuyên từ cung động mạch gan tay sâu, rồi mỗi động mạch chia thành hai động mạch mu ngón tay.',
                                  'The dorsal metacarpal arteries run on the dorsal interossei, receive perforating branches from the deep palmar arch and each divide into two dorsal digital arteries.', [Y, UA, 'wp-dorsal-metacarpal-arteries']),

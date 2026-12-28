@@ -130,7 +130,7 @@ INFO = {
         'a': ('strengthens the capsule of the calcaneocuboid joint', 'tăng cường bao khớp gót – hộp', ['wp-calcaneocuboid-joint', 'els-dorsal-calcaneocuboid'])},
     'plantar_calcaneocuboid': {
         'o': ('from the anterior tubercle on the plantar surface of the calcaneus to the plantar surface of the cuboid', 'từ củ trước ở mặt gan chân xương gót tới mặt gan chân xương hộp', ['wp-short-plantar', KF]),
-        'a': ('lies deep to the long plantar ligament and connects the calcaneus to the cuboid on the plantar aspect', 'nằm sâu dưới dây chằng gan chân dài, nối xương gót với xương hộp ở gan chân', ['wp-short-plantar', 'els-short-plantar'])},
+        'a': ('lies deep to the long plantar ligament and connects the calcaneus to the cuboid on the plantar aspect', 'nối xương gót với xương hộp ở gan chân; dây chằng này nằm sâu dưới dây chằng gan chân dài', ['wp-short-plantar', 'els-short-plantar'])},
     'long_plantar': {
         'o': ('from the plantar surface of the calcaneus to the tuberosity of the cuboid, its superficial fibres continuing to the bases of the metatarsals', 'từ mặt gan chân xương gót tới lồi củ xương hộp; các thớ nông đi tiếp tới nền các xương đốt bàn chân', ['wp-long-plantar', KF, 'els-long-plantar']),
         'a': ('it is the longest ligament of the foot and converts the groove on the inferior surface of the cuboid into a tunnel for the tendon of fibularis longus', 'đây là dây chằng dài nhất của bàn chân; dây chằng biến rãnh dưới xương hộp thành đường hầm cho gân cơ mác dài', ['wp-long-plantar', 'els-long-plantar'])},
@@ -162,7 +162,7 @@ INFO = {
         'o': ('from the lateral cuneiform to the cuboid, on the plantar side', 'từ xương chêm ngoài tới xương hộp, ở mặt gan chân', ['wp-intercuneiform-joints', KF]),
         'a': ('stabilises the cuneocuboid joint', 'giữ vững khớp chêm – hộp', ['wp-intercuneiform-joints', KF])},
     'interosseous_cuneocuboid': {
-        'o': ('between the facing, non-articular surfaces of the lateral cuneiform and the cuboid', 'giữa các mặt không tiếp khớp đối diện của xương chêm ngoài và xương hộp', ['wp-intercuneiform-joints', KF]),
+        'o': ('between the facing, non-articular surfaces of the lateral cuneiform and the cuboid', 'giữa các mặt không tiếp khớp, đối diện nhau, của xương chêm ngoài và xương hộp', ['wp-intercuneiform-joints', KF]),
         'a': ('stabilises the cuneocuboid joint', 'giữ vững khớp chêm – hộp', ['wp-intercuneiform-joints', KF])},
     'dorsal_tarsometatarsal': {
         'o': ('strong flat bands from the cuneiforms and the cuboid to the bases of the five metatarsals, on the dorsal side', 'các dải dẹt chắc từ các xương chêm và xương hộp tới nền năm xương đốt bàn chân, ở mặt mu', ['wp-tarsometatarsal-joints', KF]),
@@ -177,19 +177,19 @@ INFO = {
         'o': ('between the dorsal surfaces of the bases of metatarsals II–V', 'giữa mặt mu nền các xương đốt bàn chân II–V', ['wp-intermetatarsal-joints', KF]),
         'a': ('stabilise the intermetatarsal joints', 'giữ vững các khớp gian đốt bàn chân', ['wp-intermetatarsal-joints', KF])},
     'plantar_metatarsal': {
-        'o': ('across the plantar surfaces of the bases of metatarsals II–V (not the first)', 'nối ngang mặt gan chân nền các xương đốt bàn chân II–V (không có ở xương thứ nhất)', ['wp-plantar-metatarsal', 'wp-intermetatarsal-joints']),
+        'o': ('across the plantar surfaces of the bases of metatarsals II–V (not the first)', 'nối ngang mặt gan chân nền các xương đốt bàn chân II–V (không có ở xương đốt bàn chân I)', ['wp-plantar-metatarsal', 'wp-intermetatarsal-joints']),
         'a': ('stabilise the intermetatarsal joints', 'giữ vững các khớp gian đốt bàn chân', ['wp-plantar-metatarsal', 'els-plantar-metatarsal'])},
     'interosseous_metatarsal': {
         'o': ('between the bases of the lateral four metatarsals', 'giữa nền bốn xương đốt bàn chân phía ngoài', ['wp-intermetatarsal-joints', KF]),
         'a': ('stabilise the intermetatarsal joints', 'giữ vững các khớp gian đốt bàn chân', ['wp-intermetatarsal-joints', KF])},
     'mtp_capsules': {
-        'o': ('around each joint between the head of a metatarsal and the base of the proximal phalanx', 'bao quanh mỗi khớp giữa chỏm xương đốt bàn chân và nền đốt ngón gần', ['wp-mtp-joints', KF]),
+        'o': ('around each joint between the head of a metatarsal and the base of the proximal phalanx', 'bao quanh mỗi khớp giữa chỏm xương đốt bàn chân và nền đốt gần ngón chân', ['wp-mtp-joints', KF]),
         'a': ('enclose the metatarsophalangeal joints; the plantar and two collateral ligaments strengthen them', 'bao khớp bọc quanh các khớp đốt bàn chân – đốt ngón chân và được dây chằng gan chân cùng hai dây chằng bên tăng cường', ['wp-mtp-joints', 'els-mtp-capsules'])},
     'mtp_collateral': {
-        'o': ('one on each side of each joint, from the tubercle on the side of the metatarsal head to the base of the proximal phalanx', 'mỗi bên một dây ở mỗi khớp, từ củ ở mặt bên chỏm xương đốt bàn chân tới nền đốt ngón gần', ['wp-mtp-collateral', KF]),
+        'o': ('one on each side of each joint, from the tubercle on the side of the metatarsal head to the base of the proximal phalanx', 'mỗi bên một dây ở mỗi khớp, từ củ ở mặt bên chỏm xương đốt bàn chân tới nền đốt gần ngón chân', ['wp-mtp-collateral', KF]),
         'a': ('they stabilise the metatarsophalangeal joints against side-to-side movement', 'giữ vững hai bên các khớp đốt bàn chân – đốt ngón chân', ['wp-plantar-plate', 'els-mtp-collateral'])},
     'mtp_plantar': {
-        'o': ('the plantar aspect of each metatarsophalangeal joint, attached loosely to the metatarsal and firmly to the base of the phalanx', 'ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn chân và bám chắc vào nền đốt ngón', ['wp-plantar-plate', 'els-plantar-mtp']),
+        'o': ('the plantar aspect of each metatarsophalangeal joint, attached loosely to the metatarsal and firmly to the base of the phalanx', 'ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn chân và bám chắc vào nền đốt gần ngón chân', ['wp-plantar-plate', 'els-plantar-mtp']),
         'a': ('reinforce the plantar part of the capsule of the metatarsophalangeal joints', 'tăng cường mặt gan chân của bao khớp đốt bàn chân – đốt ngón chân', ['wp-mtp-joints', 'els-plantar-mtp'])},
     'deep_transverse_metatarsal': {
         'o': ('a narrow band across the heads of the metatarsals, continuous with the plantar ligaments of the metatarsophalangeal joints', 'dải hẹp nối ngang chỏm các xương đốt bàn chân, liền với các dây chằng gan chân của khớp đốt bàn chân – đốt ngón chân', ['wp-deep-transverse-metatarsal', KF]),

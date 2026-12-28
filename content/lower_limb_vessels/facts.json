@@ -1157,7 +1157,7 @@
    "about": "artery.deep_plantar",
    "kind": "function",
    "text": {
-    "vi": "Nhánh gan chân sâu chạy xuống gan chân giữa hai đầu cơ gian cốt mu chân thứ nhất và nối với động mạch gan chân ngoài để hoàn thiện cung mạch gan chân sâu.",
+    "vi": "Nhánh gan chân sâu chạy xuống gan chân giữa hai đầu cơ gian cốt mu chân thứ nhất và nối với động mạch gan chân ngoài, khép kín cung mạch gan chân sâu.",
     "en": "The deep plantar artery descends into the sole between the two heads of the first dorsal interosseous muscle and joins the lateral plantar artery to complete the deep plantar arch."
    },
    "depth": "core",
@@ -1983,7 +1983,7 @@
    "about": "vein.medial_plantar",
    "kind": "origin",
    "text": {
-    "vi": "Các tĩnh mạch gan chân trong chạy tiếp từ cung tĩnh mạch gan chân và hợp với các tĩnh mạch gan chân ngoài tạo nên các tĩnh mạch chày sau.",
+    "vi": "Các tĩnh mạch gan chân trong tiếp theo cung tĩnh mạch gan chân, rồi hợp với các tĩnh mạch gan chân ngoài tạo nên các tĩnh mạch chày sau.",
     "en": "The medial plantar veins continue from the plantar venous arch and unite with the lateral plantar veins to form the posterior tibial veins."
    },
    "depth": "core",
@@ -2021,7 +2021,7 @@
    "about": "vein.lateral_plantar",
    "kind": "origin",
    "text": {
-    "vi": "Các tĩnh mạch gan chân ngoài chạy tiếp từ cung tĩnh mạch gan chân và hợp với các tĩnh mạch gan chân trong tạo nên các tĩnh mạch chày sau.",
+    "vi": "Các tĩnh mạch gan chân ngoài tiếp theo cung tĩnh mạch gan chân, rồi hợp với các tĩnh mạch gan chân trong tạo nên các tĩnh mạch chày sau.",
     "en": "The lateral plantar veins continue from the plantar venous arch and unite with the medial plantar veins to form the posterior tibial veins."
    },
    "depth": "core",

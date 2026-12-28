@@ -178,7 +178,7 @@
     "en": "superior rectus"
    },
    "text": {
-    "vi": "Bám tận: củng mạc, nửa trên nhãn cầu phía trước.",
+    "vi": "Bám tận: củng mạc ở mặt trên nhãn cầu, về phía trước.",
     "en": "Insertion: the sclera on the superior surface of the eyeball, anteriorly."
    },
    "depth": "core",
@@ -312,7 +312,7 @@
     "en": "inferior rectus"
    },
    "text": {
-    "vi": "Bám tận: củng mạc, nửa dưới nhãn cầu phía trước.",
+    "vi": "Bám tận: củng mạc ở mặt dưới nhãn cầu, về phía trước.",
     "en": "Insertion: the sclera on the inferior surface of the eyeball, anteriorly."
    },
    "depth": "core",
@@ -995,8 +995,8 @@
     "en": "common tendinous ring"
    },
    "text": {
-    "vi": "Động tác: là nguyên ủy chung của bốn cơ thẳng.",
-    "en": "Action: the common origin of the four rectus muscles."
+    "vi": "Chức năng: là nguyên ủy chung của bốn cơ thẳng.",
+    "en": "Function: the common origin of the four rectus muscles."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1466,8 +1466,8 @@
     "en": "epicranial aponeurosis"
    },
    "text": {
-    "vi": "Động tác: nối bụng trán với bụng chẩm của cơ chẩm trán.",
-    "en": "Action: the tendinous sheet connecting the frontal and occipital bellies of occipitofrontalis."
+    "vi": "Chức năng: nối bụng trán với bụng chẩm của cơ chẩm trán.",
+    "en": "Function: connects the frontal and occipital bellies of occipitofrontalis."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1562,7 +1562,7 @@
     "en": "orbicularis oculi"
    },
    "text": {
-    "vi": "Động tác: nhắm mắt, phần mi nhắm nhẹ (như khi chớp mắt) và phần ổ mắt nhắm chặt.",
+    "vi": "Động tác: nhắm mắt; phần mi làm mắt nhắm nhẹ (như khi chớp mắt), phần ổ mắt làm mắt nhắm chặt.",
     "en": "Action: closes the eyelids, the palpebral part gently (as in blinking) and the orbital part tightly."
    },
    "depth": "core",
@@ -3732,7 +3732,7 @@
     "en": "buccinator"
    },
    "text": {
-    "vi": "Nguyên ủy: mặt ngoài mỏm huyệt răng xương hàm trên và xương hàm dưới (vùng răng hàm) và đường đan chân bướm – hàm dưới.",
+    "vi": "Nguyên ủy: mặt ngoài mỏm huyệt răng của xương hàm trên và xương hàm dưới (vùng răng hàm), đường đan chân bướm – hàm dưới.",
     "en": "Origin: the external surfaces of the alveolar processes of the maxilla and mandible (molar region) and the pterygomandibular raphe."
    },
    "depth": "core",
@@ -5368,7 +5368,7 @@
    "about": "hn_extraocular",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ ngoài nhãn cầu gồm: cơ nâng mi trên, cơ thẳng trên, cơ thẳng dưới, cơ thẳng trong, cơ thẳng ngoài, cơ chéo trên, cơ chéo dưới, vòng gân chung.",
+    "vi": "Các cơ ngoài nhãn cầu gồm cơ nâng mi trên, cơ thẳng trên, cơ thẳng dưới, cơ thẳng trong, cơ thẳng ngoài, cơ chéo trên, cơ chéo dưới và vòng gân chung.",
     "en": "Extra-ocular muscles: levator palpebrae superioris, superior rectus, inferior rectus, medial rectus, lateral rectus, superior oblique, inferior oblique, common tendinous ring."
    },
    "depth": "core",
@@ -5390,7 +5390,7 @@
    "about": "hn_epicranius",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ trên sọ gồm: bụng trán cơ chẩm trán, bụng chẩm cơ chẩm trán, cơ thái dương đỉnh, cân trên sọ.",
+    "vi": "Các cơ trên sọ gồm bụng trán cơ chẩm trán, bụng chẩm cơ chẩm trán, cơ thái dương đỉnh và cân trên sọ.",
     "en": "Epicranius: frontal belly of occipitofrontalis, occipital belly of occipitofrontalis, temporoparietalis, epicranial aponeurosis."
    },
    "depth": "core",
@@ -5415,7 +5415,7 @@
    "about": "hn_eyelid",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ quanh ổ mắt gồm: cơ vòng mắt, cơ cau mày.",
+    "vi": "Các cơ quanh ổ mắt gồm cơ vòng mắt và cơ cau mày.",
     "en": "Muscles around the orbit: orbicularis oculi, corrugator supercilii."
    },
    "depth": "core",
@@ -5440,7 +5440,7 @@
    "about": "hn_nose",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ mũi gồm: cơ mảnh khảnh, cơ mũi, cơ hạ vách mũi.",
+    "vi": "Các cơ mũi gồm cơ mảnh khảnh, cơ mũi và cơ hạ vách mũi.",
     "en": "Muscles of the nose: procerus, nasalis, depressor septi nasi."
    },
    "depth": "core",
@@ -5465,7 +5465,7 @@
    "about": "hn_mouth",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ quanh miệng gồm: cơ nâng môi trên cánh mũi, cơ nâng môi trên, cơ gò má bé, cơ gò má lớn, cơ nâng góc miệng, cơ cười, cơ hạ góc miệng, cơ hạ môi dưới, cơ cằm, cơ vòng miệng, cơ mút.",
+    "vi": "Các cơ quanh miệng gồm cơ nâng môi trên cánh mũi, cơ nâng môi trên, cơ gò má bé, cơ gò má lớn, cơ nâng góc miệng, cơ cười, cơ hạ góc miệng, cơ hạ môi dưới, cơ cằm, cơ vòng miệng và cơ mút.",
     "en": "Muscles around the mouth: levator labii superioris alaeque nasi, levator labii superioris, zygomaticus minor, zygomaticus major, levator anguli oris, risorius, depressor anguli oris, depressor labii inferioris, mentalis, orbicularis oris, buccinator."
    },
    "depth": "core",
@@ -5490,7 +5490,7 @@
    "about": "hn_mastication",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ nhai gồm: cơ thái dương, cơ cắn, cơ chân bướm ngoài, cơ chân bướm trong.",
+    "vi": "Các cơ nhai gồm cơ thái dương, cơ cắn, cơ chân bướm ngoài và cơ chân bướm trong.",
     "en": "Muscles of mastication: temporalis, masseter, lateral pterygoid, medial pterygoid."
    },
    "depth": "core",
@@ -5515,7 +5515,7 @@
    "about": "hn_tongue",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ lưỡi gồm: cơ cằm lưỡi, cơ móng lưỡi.",
+    "vi": "Các cơ lưỡi gồm cơ cằm lưỡi và cơ móng lưỡi.",
     "en": "Muscles of the tongue: genioglossus, hyoglossus."
    },
    "depth": "core",
@@ -5537,7 +5537,7 @@
    "about": "hn_suprahyoid",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ trên móng gồm: cơ nhị thân, cơ trâm móng, cơ hàm móng, cơ cằm móng.",
+    "vi": "Các cơ trên móng gồm cơ nhị thân, cơ trâm móng, cơ hàm móng và cơ cằm móng.",
     "en": "Suprahyoid muscles: digastric, stylohyoid, mylohyoid, geniohyoid."
    },
    "depth": "core",
@@ -5593,7 +5593,7 @@
     "en": "orbicularis oculi"
    },
    "text": {
-    "vi": "Phần này nhắm chặt mắt.",
+    "vi": "Phần này làm mắt nhắm chặt.",
     "en": "It closes the eyelids tightly."
    },
    "depth": "core",
@@ -5641,7 +5641,7 @@
     "en": "orbicularis oculi"
    },
    "text": {
-    "vi": "Phần này nhắm mắt nhẹ nhàng, như khi chớp mắt.",
+    "vi": "Phần này làm mắt nhắm nhẹ, như khi chớp mắt.",
     "en": "It closes the eyelids gently, as in blinking."
    },
    "depth": "core",

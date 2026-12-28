@@ -31,7 +31,7 @@
       ]
      },
      {
-      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, các sụn sườn I đến VI và xương sườn V, VI.",
       "en": "The sternocostal head of pectoralis major arises from the anterior surface of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.origin.1"
@@ -91,7 +91,7 @@
       ]
      },
      {
-      "vi": "Cơ ngực bé có nguyên ủy ở xương sườn III đến V.",
+      "vi": "Cơ ngực bé có nguyên ủy ở các xương sườn III đến V.",
       "en": "Pectoralis minor arises from the third to fifth ribs.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_minor.origin.1"
@@ -595,7 +595,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ nhị đầu cánh tay gấp cẳng tay và ngửa cẳng tay.",
+      "vi": "Cơ nhị đầu cánh tay gấp và ngửa cẳng tay.",
       "en": "Biceps brachii flexes the elbow and supinates the forearm.",
       "facts_in_text": [
        "f.upper_limb_muscles.biceps_brachii.action"
@@ -881,7 +881,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ sấp tròn sấp cẳng tay.",
+      "vi": "Cơ sấp tròn làm sấp cẳng tay.",
       "en": "Pronator teres pronates the forearm.",
       "facts_in_text": [
        "f.upper_limb_muscles.pronator_teres.action"
@@ -936,7 +936,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp cổ tay quay gấp và dạng bàn tay.",
+      "vi": "Cơ gấp cổ tay quay làm gấp và dạng bàn tay.",
       "en": "Flexor carpi radialis flexes and abducts the hand at the wrist.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_carpi_radialis.action"
@@ -1046,7 +1046,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp cổ tay trụ gấp và khép bàn tay.",
+      "vi": "Cơ gấp cổ tay trụ làm gấp và khép bàn tay.",
       "en": "Flexor carpi ulnaris flexes and adducts the hand at the wrist.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_carpi_ulnaris.action"
@@ -1109,7 +1109,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp các ngón nông gấp các ngón tay II đến V ở khớp bàn ngón và khớp gian đốt gần.",
+      "vi": "Cơ gấp các ngón nông làm gấp các ngón tay II đến V ở khớp bàn – đốt và khớp gian đốt gần.",
       "en": "Flexor digitorum superficialis flexes fingers II to V at the metacarpophalangeal and proximal interphalangeal joints.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_digitorum_superficialis.action"
@@ -1165,7 +1165,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp các ngón sâu gấp các ngón tay II đến V; đây là cơ duy nhất gấp khớp gian đốt xa.",
+      "vi": "Cơ gấp các ngón sâu làm gấp các ngón tay II đến V; đây là cơ duy nhất gấp khớp gian đốt xa.",
       "en": "Flexor digitorum profundus flexes fingers II to V, and is the only muscle that flexes their distal interphalangeal joints.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_digitorum_profundus.action"
@@ -1220,7 +1220,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp ngón cái dài gấp ngón cái.",
+      "vi": "Cơ gấp ngón cái dài làm gấp ngón cái.",
       "en": "Flexor pollicis longus flexes the thumb.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_pollicis_longus.action"
@@ -1273,7 +1273,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ sấp vuông sấp cẳng tay.",
+      "vi": "Cơ sấp vuông làm sấp cẳng tay.",
       "en": "Pronator quadratus pronates the forearm.",
       "facts_in_text": [
        "f.upper_limb_muscles.pronator_quadratus.action"
@@ -1383,7 +1383,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi cổ tay quay dài duỗi và dạng bàn tay.",
+      "vi": "Cơ duỗi cổ tay quay dài làm duỗi và dạng bàn tay.",
       "en": "Extensor carpi radialis longus extends and abducts the hand at the wrist.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_carpi_radialis_longus.action"
@@ -1438,7 +1438,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi cổ tay quay ngắn duỗi và dạng bàn tay.",
+      "vi": "Cơ duỗi cổ tay quay ngắn làm duỗi và dạng bàn tay.",
       "en": "Extensor carpi radialis brevis extends and abducts the hand at the wrist.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_carpi_radialis_brevis.action"
@@ -1452,7 +1452,7 @@
       ]
      },
      {
-      "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương bàn tay III.",
+      "vi": "Cơ duỗi cổ tay quay ngắn bám tận vào mặt mu nền xương bàn tay III.",
       "en": "Extensor carpi radialis brevis inserts on the dorsal surface of the base of the third metacarpal.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_carpi_radialis_brevis.from.metacarpal_3.styloid_process.ecrb"
@@ -1493,7 +1493,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ ngửa ngửa cẳng tay.",
+      "vi": "Cơ ngửa làm ngửa cẳng tay.",
       "en": "Supinator supinates the forearm.",
       "facts_in_text": [
        "f.upper_limb_muscles.supinator.action"
@@ -1549,7 +1549,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi các ngón duỗi các ngón tay II đến V.",
+      "vi": "Cơ duỗi các ngón làm duỗi các ngón tay II đến V.",
       "en": "Extensor digitorum extends fingers II to V.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_digitorum.action"
@@ -1602,7 +1602,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi ngón út duỗi ngón út.",
+      "vi": "Cơ duỗi ngón út làm duỗi ngón út.",
       "en": "Extensor digiti minimi extends the little finger.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_digiti_minimi.action"
@@ -1657,7 +1657,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi cổ tay trụ duỗi và khép bàn tay.",
+      "vi": "Cơ duỗi cổ tay trụ làm duỗi và khép bàn tay.",
       "en": "Extensor carpi ulnaris extends and adducts the hand at the wrist.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_carpi_ulnaris.action"
@@ -1712,7 +1712,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ dạng ngón cái dài dạng ngón cái.",
+      "vi": "Cơ dạng ngón cái dài làm dạng ngón cái.",
       "en": "Abductor pollicis longus abducts the thumb.",
       "facts_in_text": [
        "f.upper_limb_muscles.abductor_pollicis_longus.action"
@@ -1767,7 +1767,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi ngón cái ngắn duỗi ngón cái ở khớp bàn ngón.",
+      "vi": "Cơ duỗi ngón cái ngắn làm duỗi ngón cái ở khớp bàn – đốt.",
       "en": "Extensor pollicis brevis extends the thumb at the metacarpophalangeal joint.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_pollicis_brevis.action"
@@ -1822,7 +1822,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi ngón cái dài duỗi ngón cái.",
+      "vi": "Cơ duỗi ngón cái dài làm duỗi ngón cái.",
       "en": "Extensor pollicis longus extends the thumb.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_pollicis_longus.action"
@@ -1877,7 +1877,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi ngón trỏ duỗi riêng ngón trỏ.",
+      "vi": "Cơ duỗi ngón trỏ làm duỗi riêng ngón trỏ.",
       "en": "Extensor indicis extends the index finger independently.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_indicis.action"
@@ -1932,7 +1932,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ dạng ngón cái ngắn dạng ngón cái.",
+      "vi": "Cơ dạng ngón cái ngắn làm dạng ngón cái.",
       "en": "Abductor pollicis brevis abducts the thumb.",
       "facts_in_text": [
        "f.upper_limb_muscles.abductor_pollicis_brevis.action"
@@ -1987,7 +1987,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp ngón cái ngắn gấp ngón cái ở khớp bàn ngón.",
+      "vi": "Cơ gấp ngón cái ngắn làm gấp ngón cái ở khớp bàn – đốt.",
       "en": "Flexor pollicis brevis flexes the thumb at the metacarpophalangeal joint.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_pollicis_brevis.action"
@@ -2042,7 +2042,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ đối ngón cái đưa ngón cái qua gan tay để đối chiếu với các ngón khác.",
+      "vi": "Cơ đối ngón cái đưa ngón cái qua gan tay để chạm vào các ngón khác (đối ngón).",
       "en": "Opponens pollicis draws the thumb across the palm to meet the other fingers (opposition).",
       "facts_in_text": [
        "f.upper_limb_muscles.opponens_pollicis.action"
@@ -2095,7 +2095,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ khép ngón cái khép ngón cái.",
+      "vi": "Cơ khép ngón cái làm khép ngón cái.",
       "en": "Adductor pollicis adducts the thumb.",
       "facts_in_text": [
        "f.upper_limb_muscles.adductor_pollicis.action"
@@ -2148,7 +2148,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ dạng ngón út dạng ngón út.",
+      "vi": "Cơ dạng ngón út làm dạng ngón út.",
       "en": "Abductor digiti minimi abducts the little finger.",
       "facts_in_text": [
        "f.upper_limb_muscles.abductor_digiti_minimi_hand.action"
@@ -2256,8 +2256,8 @@
     ]
    },
    "scale_note": {
-    "vi": "Mô hình của cơ này được dựng trên chính bộ xương của trang theo các số đo đã công bố, vì chưa có mô hình nào dùng được tự do.",
-    "en": "The model of this muscle is drawn on this site’s own bones from published measurements, because no freely usable model of it exists yet."
+    "vi": "Mô hình của cơ này được dựng trên chính bộ xương của ứng dụng theo các số đo đã công bố, vì chưa có mô hình miễn phí nào dùng được.",
+    "en": "The model of this muscle is drawn on this site's own bones from published measurements, because no freely usable model of it exists yet."
    }
   },
   {
@@ -2276,7 +2276,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp ngón út ngắn gấp ngón út ở khớp bàn ngón.",
+      "vi": "Cơ gấp ngón út ngắn làm gấp ngón út ở khớp bàn – đốt.",
       "en": "Flexor digiti minimi brevis flexes the little finger at the metacarpophalangeal joint.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.action"
@@ -2331,7 +2331,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ đối ngón út xoay xương bàn tay V về phía ngón cái (đối chiếu).",
+      "vi": "Cơ đối ngón út xoay xương bàn tay V về phía ngón cái (đối ngón).",
       "en": "Opponens digiti minimi rotates the fifth metacarpal towards the thumb (opposition).",
       "facts_in_text": [
        "f.upper_limb_muscles.opponens_digiti_minimi.action"
@@ -2384,7 +2384,7 @@
    "text": {
     "core": [
      {
-      "vi": "Các cơ giun gấp các ngón tay II đến V ở khớp bàn ngón và duỗi ở các khớp gian đốt.",
+      "vi": "Các cơ giun gấp các ngón tay II đến V ở khớp bàn – đốt và duỗi ở các khớp gian đốt.",
       "en": "The lumbricals flex fingers II to V at the metacarpophalangeal joints and extend them at the interphalangeal joints.",
       "facts_in_text": [
        "f.upper_limb_muscles.lumbricals_hand.action"
@@ -2501,7 +2501,7 @@
       ]
      },
      {
-      "vi": "Các cơ gian cốt mu tay có nguyên ủy ở mặt đối diện của hai xương bàn tay kề nhau.",
+      "vi": "Các cơ gian cốt mu tay có nguyên ủy ở hai mặt đối diện nhau của hai xương bàn tay kề nhau.",
       "en": "The dorsal interossei arise from the adjacent sides of neighbouring metacarpals.",
       "facts_in_text": [
        "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
@@ -2960,7 +2960,7 @@
       ]
      },
      {
-      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, các sụn sườn I đến VI và xương sườn V, VI.",
       "en": "The sternocostal head of pectoralis major arises from the anterior surface of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.origin.1"
@@ -3072,7 +3072,7 @@
    "text": {
     "core": [
      {
-      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, các sụn sườn I đến VI và xương sườn V, VI.",
       "en": "The sternocostal head of pectoralis major arises from the anterior surface of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.origin.1"
@@ -3138,7 +3138,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ ngực bé có nguyên ủy ở xương sườn III đến V.",
+      "vi": "Cơ ngực bé có nguyên ủy ở các xương sườn III đến V.",
       "en": "Pectoralis minor arises from the third to fifth ribs.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_minor.origin.1"
@@ -5305,7 +5305,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương bàn tay III.",
+      "vi": "Cơ duỗi cổ tay quay ngắn bám tận vào mặt mu nền xương bàn tay III.",
       "en": "Extensor carpi radialis brevis inserts on the dorsal surface of the base of the third metacarpal.",
       "facts_in_text": [
        "f.metacarpal_3.styloid_process.ecrb"
@@ -6658,7 +6658,7 @@
    "text": {
     "core": [
      {
-      "vi": "Các cơ gian cốt mu tay có nguyên ủy ở mặt đối diện của hai xương bàn tay kề nhau.",
+      "vi": "Các cơ gian cốt mu tay có nguyên ủy ở hai mặt đối diện nhau của hai xương bàn tay kề nhau.",
       "en": "The dorsal interossei arise from the adjacent sides of neighbouring metacarpals.",
       "facts_in_text": [
        "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"

@@ -1722,7 +1722,7 @@
     "en": "psoas major"
    },
    "text": {
-    "vi": "Mạch máu: chủ yếu động mạch chậu thắt lưng.",
+    "vi": "Mạch máu: chủ yếu là động mạch chậu thắt lưng.",
     "en": "Blood supply: mainly the iliolumbar artery."
    },
    "depth": "core",
@@ -1809,7 +1809,7 @@
     "en": "psoas minor"
    },
    "text": {
-    "vi": "Động tác: góp phần gấp thân ra trước, lực yếu.",
+    "vi": "Động tác: góp phần gấp thân ra trước nhưng lực yếu.",
     "en": "Action: assists weakly in flexing the trunk."
    },
    "depth": "core",
@@ -1865,7 +1865,7 @@
     "en": "psoas minor"
    },
    "text": {
-    "vi": "Mạch máu: chủ yếu các động mạch thắt lưng.",
+    "vi": "Mạch máu: chủ yếu là các động mạch thắt lưng.",
     "en": "Blood supply: mainly the lumbar arteries."
    },
    "depth": "core",
@@ -2891,7 +2891,7 @@
     "en": "pectineus"
    },
    "text": {
-    "vi": "Thần kinh: thần kinh đùi, đôi khi thêm thần kinh bịt.",
+    "vi": "Thần kinh: thần kinh đùi, đôi khi có thêm thần kinh bịt.",
     "en": "Nerve: femoral nerve, sometimes also the obturator nerve."
    },
    "depth": "core",
@@ -4913,7 +4913,7 @@
     "en": "gastrocnemius"
    },
    "text": {
-    "vi": "Nguyên ủy: đầu trong từ lồi cầu trong, đầu ngoài từ lồi cầu ngoài xương đùi.",
+    "vi": "Nguyên ủy: đầu trong ở lồi cầu trong, đầu ngoài ở lồi cầu ngoài xương đùi.",
     "en": "Origin: the medial head from the medial condyle, the lateral head from the lateral condyle of the femur."
    },
    "depth": "core",
@@ -6846,7 +6846,7 @@
     "en": "lumbricals"
    },
    "text": {
-    "vi": "Động tác: gấp các ngón chân ở khớp bàn ngón và duỗi ở các khớp gian đốt.",
+    "vi": "Động tác: gấp các ngón chân ở khớp bàn – đốt và duỗi ở các khớp gian đốt.",
     "en": "Action: flex the toes at the metatarsophalangeal joints and extend them at the interphalangeal joints."
    },
    "depth": "core",
@@ -7299,7 +7299,7 @@
     "en": "dorsal interossei"
    },
    "text": {
-    "vi": "Nguyên ủy: mặt đối diện của hai xương đốt bàn chân kề nhau (mỗi cơ từ hai xương).",
+    "vi": "Nguyên ủy: hai mặt đối diện nhau của hai xương đốt bàn chân kề nhau (mỗi cơ có nguyên ủy ở hai xương).",
     "en": "Origin: the facing sides of adjacent metatarsals (each from two)."
    },
    "depth": "core",
@@ -7352,7 +7352,7 @@
     "en": "dorsal interossei"
    },
    "text": {
-    "vi": "Động tác: dạng các ngón chân II–IV và gấp ở khớp bàn ngón.",
+    "vi": "Động tác: dạng các ngón chân II–IV và gấp ở khớp bàn – đốt.",
     "en": "Action: abduct toes 2–4 and flex them at the metatarsophalangeal joints."
    },
    "depth": "core",
@@ -7477,7 +7477,7 @@
     "en": "plantar interossei"
    },
    "text": {
-    "vi": "Động tác: khép các ngón chân III–V và gấp ở khớp bàn ngón.",
+    "vi": "Động tác: khép các ngón chân III–V và gấp ở khớp bàn – đốt.",
     "en": "Action: adduct toes 3–5 and flex them at the metatarsophalangeal joints."
    },
    "depth": "core",
@@ -7815,7 +7815,7 @@
     "en": "superior extensor retinaculum"
    },
    "text": {
-    "vi": "Chức năng: giữ các gân duỗi sát cổ chân, không bật ra trước khi gấp mu chân.",
+    "vi": "Chức năng: khi gấp mu chân, giữ các gân duỗi sát cổ chân, không để các gân này bật ra phía trước.",
     "en": "Function: holds the extensor tendons against the ankle and keeps them from bowstringing forwards in dorsiflexion."
    },
    "depth": "core",
@@ -8035,7 +8035,7 @@
     "en": "inferior fibular retinaculum"
    },
    "text": {
-    "vi": "Chỗ bám: phía trước nối tiếp mạc giữ gân duỗi dưới; phía sau bám vào mặt ngoài xương gót.",
+    "vi": "Chỗ bám: phía trước nối tiếp với mạc giữ gân duỗi dưới; phía sau bám vào mặt ngoài xương gót.",
     "en": "Attachments: in front it is continuous with the inferior extensor retinaculum; behind it is attached to the lateral surface of the calcaneus."
    },
    "depth": "core",
@@ -8341,7 +8341,7 @@
     "en": "plantar aponeurosis"
    },
    "text": {
-    "vi": "Viêm cân gan chân: gây đau ở gót chân.",
+    "vi": "Viêm cân gan chân gây đau ở gót chân.",
     "en": "Plantar fasciitis: inflammation of the plantar aponeurosis, with pain at the heel."
    },
    "depth": "extra",

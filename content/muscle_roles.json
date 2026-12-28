@@ -22,7 +22,7 @@
   },
   "gluteus_medius": {
    "en": "Keeps the pelvis level when standing on one leg, so that the pelvis does not drop on the other side with each step.",
-   "vi": "Giữ khung chậu thăng bằng khi đứng một chân, nên mỗi bước đi khung chậu không bị lệch sang bên kia.",
+   "vi": "Giữ khung chậu thăng bằng khi đứng một chân, nhờ đó khung chậu không nghiêng sang bên đối diện ở mỗi bước đi.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/gluteal-region/",
     "https://en.wikipedia.org/wiki/Gluteus_medius_muscle"
@@ -184,7 +184,7 @@
   },
   "psoas_major": {
    "en": "The main flexor of the hip: it swings the leg forwards in each step and helps hold the lumbar spine upright.",
-   "vi": "Cơ gấp hông chính: đưa chân ra trước mỗi bước đi và góp phần giữ cột sống thắt lưng thẳng.",
+   "vi": "Cơ gấp hông chính: đưa chân ra trước ở mỗi bước đi và góp phần giữ thẳng cột sống thắt lưng.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Psoas_major_muscle"
@@ -232,7 +232,7 @@
   },
   "vastus_lateralis": {
    "en": "Part of the quadriceps, the only group that straightens the knee: needed to stand up, climb stairs and keep the knee from buckling.",
-   "vi": "Một phần cơ tứ đầu đùi, nhóm duy nhất duỗi gối: cần để đứng dậy, leo cầu thang và giữ gối không khuỵu.",
+   "vi": "Một phần của cơ tứ đầu đùi, nhóm cơ duy nhất duỗi gối: cần để đứng dậy, leo cầu thang và giữ gối không khuỵu.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Vastus_lateralis_muscle"
@@ -264,7 +264,7 @@
   },
   "vastus_intermedius": {
    "en": "Part of the quadriceps, the only group that straightens the knee when standing up and climbing stairs.",
-   "vi": "Một phần cơ tứ đầu đùi, nhóm duy nhất duỗi gối khi đứng dậy và leo cầu thang.",
+   "vi": "Một phần của cơ tứ đầu đùi, nhóm cơ duy nhất duỗi gối khi đứng dậy và leo cầu thang.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Vastus_intermedius_muscle"
@@ -328,7 +328,7 @@
   },
   "adductor_magnus": {
    "en": "The largest adductor: brings the thigh in, and its hamstring part helps straighten the hip.",
-   "vi": "Cơ khép lớn nhất: khép đùi, phần ụ ngồi góp phần duỗi hông.",
+   "vi": "Cơ lớn nhất trong nhóm cơ khép: khép đùi; phần ụ ngồi góp phần duỗi hông.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/medial-compartment/",
     "https://en.wikipedia.org/wiki/Adductor_magnus_muscle"
@@ -424,7 +424,7 @@
   },
   "tibialis_anterior": {
    "en": "Lifts the front of the foot, so that the toes clear the ground with each step.",
-   "vi": "Nâng mũi bàn chân để ngón chân không vấp đất mỗi bước đi.",
+   "vi": "Nâng mũi bàn chân để các ngón chân không quệt xuống đất ở mỗi bước đi.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Tibialis_anterior_muscle"
@@ -474,7 +474,7 @@
   },
   "fibularis_tertius": {
    "en": "Lifts and turns out the foot; it helps the foot clear the ground in walking.",
-   "vi": "Nâng và xoay ngoài bàn chân; giúp bàn chân không vấp đất khi đi.",
+   "vi": "Nâng bàn chân và nghiêng bàn chân ra ngoài; giúp bàn chân không quệt xuống đất khi đi.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Fibularis_tertius_muscle"
@@ -543,7 +543,7 @@
   },
   "soleus": {
    "en": "Lifts the heel and keeps the body from falling forwards while standing; it also pumps blood back from the leg veins.",
-   "vi": "Nâng gót chân và giữ thân không ngã ra trước khi đứng; cơ này còn bơm máu tĩnh mạch ở cẳng chân trở về.",
+   "vi": "Nâng gót chân và giữ thân không ngã ra trước khi đứng; cơ này còn bơm máu tĩnh mạch từ cẳng chân về tim.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/posterior-compartment/",
     "https://en.wikipedia.org/wiki/Soleus_muscle"
@@ -942,7 +942,7 @@
   },
   "infraspinatus": {
    "en": "Turns the arm outwards and, as part of the rotator cuff, holds the shoulder joint together.",
-   "vi": "Xoay cánh tay ra ngoài; là một cơ của chóp xoay, cơ này giữ cho khớp vai khít.",
+   "vi": "Xoay cánh tay ra ngoài; cơ này thuộc chóp xoay, giữ cho khớp vai khít.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
     "https://en.wikipedia.org/wiki/Infraspinatus_muscle"
@@ -958,7 +958,7 @@
   },
   "teres_minor": {
    "en": "Turns the arm outwards and, as part of the rotator cuff, holds the shoulder joint together.",
-   "vi": "Xoay cánh tay ra ngoài; là một cơ của chóp xoay, cơ này giữ cho khớp vai khít.",
+   "vi": "Xoay cánh tay ra ngoài; cơ này thuộc chóp xoay, giữ cho khớp vai khít.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
     "https://en.wikipedia.org/wiki/Teres_minor_muscle"
@@ -1104,7 +1104,7 @@
   },
   "pronator_quadratus": {
    "en": "The main muscle that starts turning the palm down; it also holds the radius and ulna together at the wrist.",
-   "vi": "Cơ chính khởi động động tác sấp cẳng tay; cơ này còn giữ xương quay và xương trụ khít nhau ở cổ tay.",
+   "vi": "Cơ chính khởi đầu động tác sấp cẳng tay; cơ này còn giữ xương quay và xương trụ khít nhau ở cổ tay.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/anterior-forearm/",
     "https://en.wikipedia.org/wiki/Pronator_quadratus_muscle"
@@ -1633,7 +1633,7 @@
   },
   "lateral_rectus": {
    "en": "Turns the eye outwards; when its nerve (the abducens nerve) is damaged, the eye turns inwards and the person sees double.",
-   "vi": "Đưa nhãn cầu ra ngoài; khi thần kinh vận nhãn ngoài tổn thương, mắt lác vào trong và nhìn đôi.",
+   "vi": "Đưa nhãn cầu ra ngoài; khi thần kinh vận nhãn ngoài bị tổn thương, mắt lác vào trong và người bệnh nhìn đôi.",
    "sources": [
     "https://teachmeanatomy.info/head/organs/eye/extraocular-muscles/",
     "https://en.wikipedia.org/wiki/Lateral_rectus_muscle"
@@ -1730,7 +1730,7 @@
   },
   "nasalis": {
    "en": "Narrows or widens the nostrils.",
-   "vi": "Làm hẹp hoặc nở lỗ mũi.",
+   "vi": "Làm hẹp hoặc làm nở lỗ mũi.",
    "sources": [
     "https://teachmeanatomy.info/head/muscles/facial-expression/",
     "https://en.wikipedia.org/wiki/Nasalis_muscle"
@@ -2408,7 +2408,7 @@
    ]
   },
   "obliquus_capitis_inferior": {
-   "en": "Turns the head (at the joint between the atlas and the axis), to say \"no\".",
+   "en": "Turns the head (at the joint between the atlas and the axis), as in saying “no”.",
    "vi": "Xoay đầu (ở khớp đội – trục), như khi lắc đầu.",
    "sources": [
     "https://teachmeanatomy.info/neck/muscles/suboccipital/",
@@ -2828,7 +2828,7 @@
   },
   "multifidus": {
    "en": "Steadies each vertebra on the next, keeping the spine stable during movement.",
-   "vi": "Giữ vững từng đốt sống trên đốt dưới, giúp cột sống ổn định khi vận động.",
+   "vi": "Giữ cho từng đốt sống vững trên đốt sống bên dưới, giúp cột sống ổn định khi vận động.",
    "sources": [
     "https://teachmeanatomy.info/back/muscles/intrinsic/",
     "https://en.wikipedia.org/wiki/Multifidus_muscle"
@@ -2991,7 +2991,7 @@
   },
   "diaphragm": {
    "en": "The main muscle of breathing: as it contracts it flattens, the chest expands and air flows into the lungs.",
-   "vi": "Cơ hô hấp chính: khi co, cơ này phẳng ra, lồng ngực rộng ra và không khí đi vào phổi.",
+   "vi": "Cơ hô hấp chính: khi co, cơ này hạ xuống, lồng ngực rộng ra và không khí đi vào phổi.",
    "sources": [
     "https://teachmeanatomy.info/thorax/muscles/diaphragm/",
     "https://en.wikipedia.org/wiki/Diaphragm_muscle"
@@ -3122,7 +3122,7 @@
   },
   "linea_alba": {
    "en": "The midline seam where the abdominal muscles meet.",
-   "vi": "Đường nối ở giữa, nơi các cơ bụng gặp nhau.",
+   "vi": "Đường nối ở giữa bụng, nơi các cơ bụng hai bên gặp nhau.",
    "sources": [
     "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
     "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"

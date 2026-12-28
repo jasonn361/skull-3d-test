@@ -33,7 +33,7 @@ L.update({
            'Màng giáp móng đi từ bờ trên sụn giáp tới xương móng (bờ trên mặt sau thân và sừng lớn).',
            ['wp-thyrohyoid-membrane', TMA_LX, YK], [THY, HYO + '.body', HYO + '.greater_horn']),
         F=('Its thinner lateral parts transmit the superior laryngeal vessels and the internal branch of the superior laryngeal nerve.',
-           'Phần bên mỏng của màng có bó mạch thanh quản trên và nhánh trong thần kinh thanh quản trên xuyên qua.',
+           'Phần bên mỏng của màng cho bó mạch thanh quản trên và nhánh trong thần kinh thanh quản trên đi qua.',
            ['wp-thyrohyoid-membrane', TMA_LX, WSU])),
     'median_thyrohyoid': dict(
         vi='dây chằng giáp móng giữa', en='median thyrohyoid ligament', la='lig. thyrohyoideum medianum', draft=True, src=[YK], bones=[THY, HYO],

@@ -298,7 +298,7 @@
     "en": "acetabular labrum"
    },
    "text": {
-    "vi": "Chức năng: làm sâu ổ cối và tăng diện khớp.",
+    "vi": "Chức năng: làm ổ cối sâu thêm và tăng diện tích tiếp khớp.",
     "en": "Function: deepens the socket and enlarges its articular surface."
    },
    "depth": "core",
@@ -351,7 +351,7 @@
     "en": "transverse acetabular ligament"
    },
    "text": {
-    "vi": "Chức năng: biến khuyết ổ cối thành một lỗ cho mạch và thần kinh vào khớp.",
+    "vi": "Chức năng: biến khuyết ổ cối thành một lỗ cho mạch máu và thần kinh đi vào khớp.",
     "en": "Function: converts the notch into a foramen through which vessels and nerves enter the joint."
    },
    "depth": "core",
@@ -376,7 +376,7 @@
     "en": "ligament of the head of the femur"
    },
    "text": {
-    "vi": "Chỗ bám: từ hố chỏm xương đùi tới khuyết ổ cối và dây chằng ngang ổ cối.",
+    "vi": "Chỗ bám: từ hõm chỏm đùi tới khuyết ổ cối và dây chằng ngang ổ cối.",
     "en": "Attachments: from the fovea of the femoral head to the acetabular notch and the transverse acetabular ligament."
    },
    "depth": "core",
@@ -725,7 +725,7 @@
     "en": "medial meniscus"
    },
    "text": {
-    "vi": "Chức năng: làm sâu mặt khớp xương chày cho xương đùi và giảm chấn động.",
+    "vi": "Chức năng: làm mặt khớp của xương chày sâu thêm để tiếp khớp với xương đùi và giảm chấn động.",
     "en": "Function: deepens the tibial surface for the femur and absorbs shock."
    },
    "depth": "core",
@@ -781,7 +781,7 @@
     "en": "lateral meniscus"
    },
    "text": {
-    "vi": "Chức năng: làm sâu mặt khớp xương chày cho xương đùi và giảm chấn động.",
+    "vi": "Chức năng: làm mặt khớp của xương chày sâu thêm để tiếp khớp với xương đùi và giảm chấn động.",
     "en": "Function: deepens the tibial surface for the femur and absorbs shock."
    },
    "depth": "core",
@@ -984,7 +984,7 @@
     "en": "patellar ligament"
    },
    "text": {
-    "vi": "Chức năng: phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày.",
+    "vi": "Chức năng: tiếp nối gân cơ tứ đầu đùi từ xương bánh chè tới xương chày.",
     "en": "Function: it continues the tendon of quadriceps femoris from the patella to the tibia."
    },
    "depth": "core",
@@ -1152,7 +1152,7 @@
     "en": "medial patellar retinaculum"
    },
    "text": {
-    "vi": "Chức năng: giữ xương bánh chè tại chỗ, chống trượt xương bánh chè ra ngoài.",
+    "vi": "Chức năng: giữ xương bánh chè tại chỗ, không để xương này trượt ra ngoài.",
     "en": "Function: holds the patella in place and resists its lateral displacement."
    },
    "depth": "core",
@@ -1202,7 +1202,7 @@
     "en": "lateral patellar retinaculum"
    },
    "text": {
-    "vi": "Chức năng: giữ xương bánh chè tại chỗ, chống xương bánh chè lệch hoặc nghiêng vào trong.",
+    "vi": "Chức năng: giữ xương bánh chè tại chỗ, không để xương này lệch hoặc nghiêng vào trong.",
     "en": "Function: holds the patella in place and resists its medial displacement or tilting."
    },
    "depth": "core",
@@ -1452,7 +1452,7 @@
     "en": "anterior tibiofibular ligament"
    },
    "text": {
-    "vi": "Chức năng: nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân.",
+    "vi": "Chức năng: nối đầu dưới xương chày với xương mác, giữ vững gọng chày mác.",
     "en": "Function: binds the lower ends of the tibia and fibula together, maintaining the ankle mortise."
    },
    "depth": "core",
@@ -1502,7 +1502,7 @@
     "en": "posterior tibiofibular ligament"
    },
    "text": {
-    "vi": "Chức năng: nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân.",
+    "vi": "Chức năng: nối đầu dưới xương chày với xương mác, giữ vững gọng chày mác.",
     "en": "Function: binds the lower ends of the tibia and fibula together, maintaining the ankle mortise."
    },
    "depth": "core",
@@ -1611,7 +1611,7 @@
     "en": "anterior talofibular ligament"
    },
    "text": {
-    "vi": "Chức năng: chống nghiêng bàn chân vào trong, nhất là khi gấp gan chân; dây chằng hay bị rách nhất khi bong gân cổ chân.",
+    "vi": "Chức năng: chống nghiêng bàn chân vào trong, nhất là khi gấp gan chân; đây là dây chằng hay bị rách nhất khi bong gân cổ chân.",
     "en": "Function: resists inversion, especially when the foot is plantarflexed; it is the ligament most often torn in an ankle sprain."
    },
    "depth": "core",
@@ -2176,7 +2176,7 @@
     "en": "plantar calcaneocuboid ligament"
    },
    "text": {
-    "vi": "Chức năng: nằm sâu dưới dây chằng gan chân dài, nối xương gót với xương hộp ở gan chân.",
+    "vi": "Chức năng: nối xương gót với xương hộp ở gan chân; dây chằng này nằm sâu dưới dây chằng gan chân dài.",
     "en": "Function: lies deep to the long plantar ligament and connects the calcaneus to the cuboid on the plantar aspect."
    },
    "depth": "core",
@@ -2704,7 +2704,7 @@
     "en": "cuneocuboid interosseous ligament"
    },
    "text": {
-    "vi": "Chỗ bám: giữa các mặt không tiếp khớp đối diện của xương chêm ngoài và xương hộp.",
+    "vi": "Chỗ bám: giữa các mặt không tiếp khớp, đối diện nhau, của xương chêm ngoài và xương hộp.",
     "en": "Attachments: between the facing, non-articular surfaces of the lateral cuneiform and the cuboid."
    },
    "depth": "core",
@@ -2954,7 +2954,7 @@
     "en": "plantar metatarsal ligaments"
    },
    "text": {
-    "vi": "Chỗ bám: nối ngang mặt gan chân nền các xương đốt bàn chân II–V (không có ở xương thứ nhất).",
+    "vi": "Chỗ bám: nối ngang mặt gan chân nền các xương đốt bàn chân II–V (không có ở xương đốt bàn chân I).",
     "en": "Attachments: across the plantar surfaces of the bases of metatarsals II–V (not the first)."
    },
    "depth": "core",
@@ -3054,7 +3054,7 @@
     "en": "articular capsules of the metatarsophalangeal joints"
    },
    "text": {
-    "vi": "Chỗ bám: bao quanh mỗi khớp giữa chỏm xương đốt bàn chân và nền đốt ngón gần.",
+    "vi": "Chỗ bám: bao quanh mỗi khớp giữa chỏm xương đốt bàn chân và nền đốt gần ngón chân.",
     "en": "Attachments: around each joint between the head of a metatarsal and the base of the proximal phalanx."
    },
    "depth": "core",
@@ -3104,7 +3104,7 @@
     "en": "collateral ligaments of the metatarsophalangeal joints"
    },
    "text": {
-    "vi": "Chỗ bám: mỗi bên một dây ở mỗi khớp, từ củ ở mặt bên chỏm xương đốt bàn chân tới nền đốt ngón gần.",
+    "vi": "Chỗ bám: mỗi bên một dây ở mỗi khớp, từ củ ở mặt bên chỏm xương đốt bàn chân tới nền đốt gần ngón chân.",
     "en": "Attachments: one on each side of each joint, from the tubercle on the side of the metatarsal head to the base of the proximal phalanx."
    },
    "depth": "core",
@@ -3154,7 +3154,7 @@
     "en": "plantar ligaments of the metatarsophalangeal joints"
    },
    "text": {
-    "vi": "Chỗ bám: ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn chân và bám chắc vào nền đốt ngón.",
+    "vi": "Chỗ bám: ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn chân và bám chắc vào nền đốt gần ngón chân.",
     "en": "Attachments: the plantar aspect of each metatarsophalangeal joint, attached loosely to the metatarsal and firmly to the base of the phalanx."
    },
    "depth": "core",

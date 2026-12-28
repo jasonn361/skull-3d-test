@@ -156,10 +156,10 @@ HEADS = {
         'orbicularis_oculi': {
             'orbital_part': (None, 'pars orbitalis', [
                 (IS, 'Phần ổ mắt đi từ bờ trong ổ mắt và chạy vòng quanh cả ổ mắt.', 'The orbital part arises from the medial margin of the orbit and encircles the whole orbit.', (VTT, W_ORB, YC)),
-                ('action', 'Phần này nhắm chặt mắt.', 'It closes the eyelids tightly.', (T_FACE, W_ORB))]),
+                ('action', 'Phần này làm mắt nhắm chặt.', 'It closes the eyelids tightly.', (T_FACE, W_ORB))]),
             'palpebral_part': (None, 'pars palpebralis', [
                 (IS, 'Phần mi đi từ dây chằng mi trong và chạy trong hai mi đến góc mắt ngoài.', 'The palpebral part arises from the medial palpebral ligament and passes through both eyelids to the lateral angle of the eye.', (VTT, W_ORB)),
-                ('action', 'Phần này nhắm mắt nhẹ nhàng, như khi chớp mắt.', 'It closes the eyelids gently, as in blinking.', (T_FACE, W_ORB))])},
+                ('action', 'Phần này làm mắt nhắm nhẹ, như khi chớp mắt.', 'It closes the eyelids gently, as in blinking.', (T_FACE, W_ORB))])},
         'masseter': {
             'superficial_part': (None, 'pars superficialis', [
                 (IS, 'Phần nông đi từ 2/3 trước bờ dưới cung gò má chếch xuống dưới và ra sau, đến ngành và góc xương hàm dưới.',

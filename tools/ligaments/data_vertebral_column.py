@@ -60,7 +60,7 @@ L.update({
            'Dây chằng dọc sau chạy dọc mặt sau các thân đốt sống ở trong ống sống, từ đốt trục tới xương cùng; ở trên, dây chằng liên tiếp với màng mái.',
            ['kh-joints-ligaments-vertebral-column', 'wp-posterior-longitudinal-ligament'], ['axis.body', 'sacrum.sacral_canal']),
         F=('It is weaker than the anterior ligament; it resists excessive flexion of the vertebral column and helps to prevent posterior protrusion of the intervertebral discs.',
-           'Dây chằng yếu hơn dây chằng dọc trước; dây chằng chống gấp cột sống quá mức và góp phần ngăn đĩa gian đốt sống lồi ra sau.',
+           'Chống gấp cột sống quá mức và góp phần ngăn đĩa gian đốt sống lồi ra sau; dây chằng này yếu hơn dây chằng dọc trước.',
            SPINE + ['wp-posterior-longitudinal-ligament'])),
     'ligamenta_flava': dict(
         vi='dây chằng vàng', en='ligamenta flava', la='ligg. flava', src=[VTT, 'vn-kham-cot-song'], bones=V[1:],
@@ -123,7 +123,7 @@ L.update({
     'tectorial': dict(
         vi='màng mái', en='tectorial membrane', la='membrana tectoria', draft=True, bones=['axis', 'occipital_bone'],
         A=('The tectorial membrane runs from the posterior surface of the body of the axis, behind the dens and its ligaments, through the foramen magnum to the base of the skull above it.',
-           'Màng mái đi từ mặt sau thân đốt trục, phía sau răng đốt trục và các dây chằng của mỏm này, qua lỗ lớn tới nền sọ phía trên lỗ.',
+           'Màng mái đi từ mặt sau thân đốt trục, phía sau răng đốt trục và các dây chằng của răng này, qua lỗ lớn tới nền sọ phía trên lỗ.',
            [KHV, 'wp-tectorial-membrane-of-atlanto-axial-joint'], ['axis.body', 'occipital_bone.foramen_magnum']),
         F=('It is the upward continuation of the posterior longitudinal ligament and covers the median atlanto-axial joint from behind.',
            'Màng là phần liên tiếp lên trên của dây chằng dọc sau, che phủ khớp đội – trục giữa từ phía sau.', [KHV, 'wp-tectorial-membrane-of-atlanto-axial-joint'])),

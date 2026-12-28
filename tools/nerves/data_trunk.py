@@ -40,7 +40,7 @@ GROUP_FACTS = {
     'n_thoracic_nerves': ({'vi': 'Nhánh trước của mười một thần kinh ngực trên là các thần kinh gian sườn; nhánh trước của thần kinh ngực XII là thần kinh dưới sườn. Các nhánh trước này không tạo thành đám rối.',
                            'en': 'The anterior rami of the upper eleven thoracic nerves are the intercostal nerves; the anterior ramus of the twelfth thoracic nerve is the subcostal nerve. They form no plexus.'},
                           [WI, KI]),
-    'n_intercostal_nerves': ({'vi': 'Mỗi thần kinh gian sườn chạy ra trước trong khoang gian sườn, trong rãnh sườn dưới xương sườn phía trên, dưới tĩnh mạch và động mạch gian sườn.',
+    'n_intercostal_nerves': ({'vi': 'Mỗi thần kinh gian sườn chạy ra trước trong khoang gian sườn, nằm trong rãnh sườn của xương sườn phía trên, dưới tĩnh mạch và động mạch gian sườn.',
                               'en': 'Each intercostal nerve runs forward in its intercostal space, in the costal groove under the rib above, below the intercostal vein and artery.'},
                              [YH, KI, TR]),
 }

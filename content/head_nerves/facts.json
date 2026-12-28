@@ -375,7 +375,7 @@
    "about": "nerve.facial",
    "kind": "origin",
    "text": {
-    "vi": "Thần kinh mặt (thần kinh sọ VII) ra khỏi sọ qua lỗ trâm chũm.",
+    "vi": "Thần kinh mặt (thần kinh sọ VII) ra khỏi sọ qua lỗ trâm – chũm.",
     "en": "The facial nerve (cranial nerve VII) leaves the skull through the stylomastoid foramen."
    },
    "depth": "core",
@@ -397,7 +397,7 @@
    "about": "nerve.facial",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh mặt vận động các cơ bám da mặt, chi phối vị giác cho hai phần ba trước lưỡi và chi phối tiết dịch cho tuyến lệ, tuyến dưới hàm và tuyến dưới lưỡi.",
+    "vi": "Thần kinh mặt vận động các cơ bám da mặt, chi phối vị giác cho hai phần ba trước lưỡi và chi phối sự tiết dịch của tuyến lệ, tuyến dưới hàm và tuyến dưới lưỡi.",
     "en": "The facial nerve supplies the muscles of facial expression, carries taste from the anterior two thirds of the tongue and supplies secretomotor fibres to the lacrimal, submandibular and sublingual glands."
    },
    "depth": "core",
@@ -713,7 +713,7 @@
    "about": "nerve.facial.chorda_tympani",
    "kind": "branch",
    "text": {
-    "vi": "Thừng nhĩ tách từ thần kinh mặt trong xương thái dương, đi theo thần kinh lưỡi và mang vị giác hai phần ba trước lưỡi cùng các sợi tới tuyến dưới hàm và dưới lưỡi.",
+    "vi": "Thừng nhĩ tách từ thần kinh mặt trong xương thái dương, đi theo thần kinh lưỡi, mang cảm giác vị giác của hai phần ba trước lưỡi và các sợi tới tuyến dưới hàm và tuyến dưới lưỡi.",
     "en": "The chorda tympani leaves the facial nerve inside the temporal bone, joins the lingual nerve and carries taste from the anterior two thirds of the tongue and fibres to the submandibular and sublingual glands."
    },
    "depth": "core",

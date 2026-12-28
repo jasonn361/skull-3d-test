@@ -124,7 +124,7 @@
    "about": "cart.tubercles_of_ribs",
    "kind": "shape",
    "text": {
-    "vi": "Xương sườn XI và XII không có khớp với mỏm ngang nên không có lớp sụn này.",
+    "vi": "Xương sườn XI và XII không khớp với mỏm ngang nên không có lớp sụn này.",
     "en": "The eleventh and twelfth ribs do not articulate with a transverse process, so they have no such cartilage."
    },
    "depth": "extra",
@@ -144,7 +144,7 @@
    "about": "cart.costal_notches",
    "kind": "attachment",
    "text": {
-    "vi": "Che phủ: các khuyết sườn ở hai bờ bên xương ức, nơi sụn sườn II đến VII tiếp khớp với xương ức.",
+    "vi": "Che phủ: các khuyết sườn ở hai bờ bên xương ức, nơi các sụn sườn II đến VII tiếp khớp với xương ức.",
     "en": "Covers: the costal notches on the lateral borders of the sternum, where costal cartilages 2 to 7 articulate with it."
    },
    "depth": "core",

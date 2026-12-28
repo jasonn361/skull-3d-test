@@ -16,7 +16,7 @@
     "vertebra_t11.transverse_process"
    ],
    "text": {
-    "vi": "Nguyên ủy: mỏm ngang đốt sống cổ VII đến đốt sống ngực XI.",
+    "vi": "Nguyên ủy: mỏm ngang các đốt sống từ cổ VII đến ngực XI.",
     "en": "Origin: transverse processes of C7 to T11."
    },
    "depth": "core",
@@ -671,7 +671,7 @@
     "cartilage.costal_6_r"
    ],
    "text": {
-    "vi": "Bám tận: sụn sườn II đến VI.",
+    "vi": "Bám tận: các sụn sườn II đến VI.",
     "en": "Insertion: costal cartilages 2 to 6."
    },
    "depth": "core",
@@ -920,7 +920,7 @@
     "cartilage.costal_7_r"
    ],
    "text": {
-    "vi": "Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.",
+    "vi": "Nguyên ủy: mặt trước mỏm mũi kiếm và các sụn sườn V đến VII.",
     "en": "Origin: the anterior surface of the xiphoid process and costal cartilages 5 to 7."
    },
    "depth": "core",
@@ -981,7 +981,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Gập thân (gập cột sống thắt lưng).",
+    "vi": "Gấp thân (gấp cột sống thắt lưng).",
     "en": "Flexes the trunk (lumbar spine)."
    },
    "depth": "core",
@@ -1257,7 +1257,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Gập thân.",
+    "vi": "Gấp thân.",
     "en": "Flexes the trunk."
    },
    "depth": "core",
@@ -1786,7 +1786,7 @@
    },
    "bones": [],
    "text": {
-    "vi": "Mạch máu: các động mạch thắt lưng, cùng các nhánh lân cận.",
+    "vi": "Mạch máu: các động mạch thắt lưng và các nhánh lân cận.",
     "en": "Blood supply: the lumbar arteries, among others."
    },
    "depth": "extra",

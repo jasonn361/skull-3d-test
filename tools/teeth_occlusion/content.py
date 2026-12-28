@@ -98,7 +98,7 @@ FACTS = [
       ["wp-malocclusion", "wp-occlusion-dentistry", ONT]),
     # overjet / overbite
     F("f.occlusion.overjet.identity", "occlusion.overjet", "identity",
-      "Độ cắn chìa là độ chồng theo chiều ngang, tức khoảng cách răng cửa hàm trên nằm phía trước răng cửa hàm dưới.",
+      "Độ cắn chìa là độ chồng theo chiều ngang, tức khoảng cách mà răng cửa hàm trên nhô ra trước răng cửa hàm dưới.",
       "Overjet is the horizontal overlap: the distance by which the upper incisors lie in front of the lower incisors.",
       ["wp-overjet", "usnavy-dt1-32", "clevelandclinic-overjet"]),
     F("f.occlusion.overbite.identity", "occlusion.overbite", "identity",

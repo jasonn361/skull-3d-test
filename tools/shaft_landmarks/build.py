@@ -63,7 +63,7 @@ LANDMARKS = {
     'fibula.posterior_border': (('bờ sau', 'posterior border', 'margo posterior', ['bờ ngoài']), [
         ('identity', 'identity', 'Bờ sau chạy từ phía sau chỏm mác xuống bờ sau mắt cá ngoài, giữa mặt ngoài và mặt sau của thân xương mác.',
          'The posterior border runs from the posterior aspect of the head of the fibula down to the posterior aspect of the lateral malleolus, between the lateral and posterior surfaces of the shaft.', ['elsevier-posterior-border-of-fibula', 'grays-fibula-1918', VTT]),
-        ('turn', 'shape', 'Ở phần trên thân xương, bờ sau nằm ở phía ngoài hơn là phía sau; xuống dưới, bờ này mới quay ra sau.', 'In the upper part of the shaft the posterior border faces laterally rather than backwards; lower down it turns to face backwards.', [VTT, 'grays-fibula-1918']),
+        ('turn', 'shape', 'Ở phần trên thân xương, bờ sau hướng ra ngoài nhiều hơn là ra sau; xuống dưới, bờ này mới quay ra sau.', 'In the upper part of the shaft the posterior border faces laterally rather than backwards; lower down it turns to face backwards.', [VTT, 'grays-fibula-1918']),
         ('septum', 'relation', 'Vách gian cơ sau cẳng chân bám vào bờ sau, ngăn cách các cơ mác với các cơ ở phía sau cẳng chân.',
          'The posterior intermuscular septum of the leg attaches to the posterior border and separates the fibular muscles from the posterior muscles of the leg.', [VTT, 'grays-fibula-1918', 'elsevier-posterior-border-of-fibula'])], []),
     'fibula.lateral_surface': (('mặt ngoài', 'lateral surface', 'facies lateralis', []), [

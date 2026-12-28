@@ -32,7 +32,7 @@ L = {
         vi='dây chằng tia đầu sườn', en='radiate ligament of the head of the rib', la='lig. radiatum capitis costae', draft=True,
         bones=RIBS + TV + ['vertebra_c7'],
         A=('The radiate ligament radiates from the anterior surface of the head of the rib to the bodies of the two vertebrae with which the head articulates and the intervertebral disc between them.',
-           'Dây chằng tia tỏa ra từ mặt trước đầu xương sườn tới thân hai đốt sống tiếp khớp với đầu sườn và tới đĩa gian đốt sống ở giữa hai đốt này.',
+           'Dây chằng tia đi từ mặt trước đầu xương sườn, tỏa ra tới thân hai đốt sống tiếp khớp với đầu sườn và tới đĩa gian đốt sống ở giữa hai đốt này.',
            ['tma-thoracic-spine', 'kh-costovertebral-joints', 'wp-radiate-ligament-of-head-of-rib'], ['rib_6.head', 'vertebra_t6.body', 'vertebra_t5.body']),
         F=('It holds the head of the rib close against the vertebral bodies and reinforces the joint anteriorly, so that only slight gliding is possible.',
            'Dây chằng giữ đầu sườn áp sát vào thân đốt sống và tăng cường phía trước khớp, nên khớp chỉ trượt nhẹ.',
@@ -40,7 +40,7 @@ L = {
     'intra_articular_costal': dict(
         known=True, la='lig. intraarticulare capitis costae', bones=RIBS[1:9] + TV,
         A=('The intra-articular ligament runs from the crest on the head of the rib to the intervertebral disc (ribs 2 to 9).',
-           'Dây chằng trong khớp đi từ mào đầu sườn tới đĩa gian đốt sống (ở xương sườn II đến IX).',
+           'Dây chằng trong khớp đi từ mào đầu sườn tới đĩa gian đốt sống (ở các xương sườn II đến IX).',
            ['tma-thoracic-spine', 'kh-costovertebral-joints', 'els-intra-articular-head-of-rib'], ['rib_6.crest_of_head']),
         F=('It divides the costovertebral joint into an upper and a lower cavity and stabilises the joint.',
            'Dây chằng chia khớp sườn – đốt sống thành ổ khớp trên và ổ khớp dưới, và giữ vững khớp.', ['kh-costovertebral-joints', 'els-intra-articular-head-of-rib'])),
@@ -74,7 +74,7 @@ L = {
         vi='dây chằng tia ức – sườn', en='radiate sternocostal ligaments', la='ligg. sternocostalia radiata', draft=True,
         bones=[f'cartilage.costal_{i}' for i in range(2, 8)] + ['manubrium', 'sternum_body'],
         A=('Thin fan-shaped bands radiate from the anterior and posterior surfaces of the sternal ends of the costal cartilages of ribs 2 to 7 to the anterior and posterior surfaces of the sternum.',
-           'Các dải mỏng hình quạt đi từ mặt trước và mặt sau đầu ức của sụn sườn II đến VII tỏa lên mặt trước và mặt sau xương ức.',
+           'Các dải mỏng hình quạt đi từ mặt trước và mặt sau đầu ức của các sụn sườn II đến VII tỏa lên mặt trước và mặt sau xương ức.',
            ['kh-sternocostal-joints', 'wp-radiate-sternocostal-ligaments', 'els-radiate-sternochondral'],
            ['cartilage.costal_4', 'sternum_body.costal_notches', 'manubrium.costal_notches']),
         F=('They bind the costal cartilages to the sternum, reinforcing the sternocostal joints in front and behind.',
@@ -127,7 +127,7 @@ L = {
         A=('It connects the twelfth rib, near its neck, to the transverse process of the first lumbar vertebra.',
            'Dây chằng nối xương sườn XII, gần cổ sườn, với mỏm ngang đốt sống thắt lưng I.',
            ['wp-lumbocostal-ligament', 'els-lumbocostal', 'gray-costovertebral'], ['rib_12.body', 'vertebra_l1']),
-        F=('this strong fibrous band anchors the twelfth rib to the lumbar part of the vertebral column.', 'Một dải sợi chắc buộc xương sườn XII vào cột sống thắt lưng.',
+        F=('this strong fibrous band anchors the twelfth rib to the lumbar part of the vertebral column.', 'Dải sợi chắc này buộc xương sườn XII vào cột sống thắt lưng.',
            ['els-lumbocostal', 'gray-costovertebral'])),
 }
 

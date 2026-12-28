@@ -164,7 +164,7 @@ def main():
                    'wording_copied': False},
         'text': {'vi': '“Sáu múi” bụng là hai cơ thẳng bụng, mỗi cơ được ba trẽ gân ngang chia thành ba múi ở phía trên rốn.',
                  'en': 'The “six-pack” is the two recti, each divided by three tendinous intersections into three bellies above the umbilicus.'},
-        'why': {'vi': 'Các trẽ gân dính vào lá trước bao cơ, nên kéo bề mặt thành rãnh ngang: ngang mỏm mũi kiếm, ngang rốn và ở giữa.',
+        'why': {'vi': 'Các trẽ gân dính vào lá trước của bao cơ nên kéo bề mặt lõm xuống thành các rãnh ngang: ở ngang mỏm mũi kiếm, ngang rốn và ở khoảng giữa hai mức này.',
                 'en': 'The intersections are fused to the anterior layer of the sheath, so they pull the surface into transverse grooves: at the xiphoid, at the umbilicus and midway.'},
         'id': ENT + '.t1', 'subject': ENT, 'refers_to': [ENT, CID], 'checked': {'vi_reader': None, 'status': 'checked'}}]}
     wr(T, 'content/thorax_muscles/tips.json')

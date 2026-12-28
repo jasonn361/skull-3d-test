@@ -114,7 +114,7 @@ GROUP = {
          'The auricle consists of skin, cartilage, ligaments and muscles.',
          [VTT, YHN, 'longchau-cau-truc-tai', ELS]),
         ('meatus', 'parts', 'core',
-         'Ống tai ngoài có một phần ba ngoài bằng sụn và hai phần ba trong bằng xương thái dương.',
+         'Một phần ba ngoài của ống tai ngoài là phần sụn, hai phần ba trong là phần xương thuộc xương thái dương.',
          'The lateral third of the external acoustic meatus is cartilaginous; the medial two thirds are formed by the temporal bone.',
          [VTT, YHN, TMA]),
     ],

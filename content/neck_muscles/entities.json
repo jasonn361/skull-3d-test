@@ -807,7 +807,7 @@
    "id": "set.anterior_tubercle.c3_c6",
    "layer": "bone",
    "names": {
-    "vi": "củ trước mỏm ngang đốt sống cổ III đến VI",
+    "vi": "củ trước mỏm ngang các đốt sống cổ III đến VI",
     "en": "anterior tubercles of the transverse processes of C3 to C6"
    },
    "members": [
@@ -822,7 +822,7 @@
    "id": "set.posterior_tubercle.c2_c7",
    "layer": "bone",
    "names": {
-    "vi": "củ sau mỏm ngang đốt sống cổ II đến VII",
+    "vi": "củ sau mỏm ngang các đốt sống cổ II đến VII",
     "en": "posterior tubercles of the transverse processes of C2 to C7"
    },
    "members": [
@@ -839,7 +839,7 @@
    "id": "set.posterior_tubercle.c4_c6",
    "layer": "bone",
    "names": {
-    "vi": "củ sau mỏm ngang đốt sống cổ IV đến VI",
+    "vi": "củ sau mỏm ngang các đốt sống cổ IV đến VI",
     "en": "posterior tubercles of the transverse processes of C4 to C6"
    },
    "members": [
@@ -853,7 +853,7 @@
    "id": "set.anterior_tubercle.c3_c5",
    "layer": "bone",
    "names": {
-    "vi": "củ trước mỏm ngang đốt sống cổ III đến V",
+    "vi": "củ trước mỏm ngang các đốt sống cổ III đến V",
     "en": "anterior tubercles of the transverse processes of C3 to C5"
    },
    "members": [
@@ -867,7 +867,7 @@
    "id": "set.body.t1_t3",
    "layer": "bone",
    "names": {
-    "vi": "thân đốt sống ngực I đến III",
+    "vi": "thân các đốt sống ngực I đến III",
     "en": "bodies of T1 to T3"
    },
    "members": [
@@ -881,7 +881,7 @@
    "id": "set.body.c2_c4",
    "layer": "bone",
    "names": {
-    "vi": "thân đốt sống cổ II đến IV",
+    "vi": "thân các đốt sống cổ II đến IV",
     "en": "bodies of C2 to C4"
    },
    "members": [

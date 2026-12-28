@@ -41,12 +41,12 @@ INFO = {
         'a': ('encircles the neck of the femur like a collar', 'ôm cổ xương đùi như một vòng đai', [KH_H, 'wp-zona-orbicularis'])},
     'acetabular_labrum': {
         'o': ('the bony rim of the acetabulum, continuing across the notch as the transverse acetabular ligament', 'bờ xương ổ cối, nối tiếp qua khuyết ổ cối bằng dây chằng ngang ổ cối', [KH_H, 'wp-acetabular-labrum']),
-        'a': ('deepens the socket and enlarges its articular surface', 'làm sâu ổ cối và tăng diện khớp', [H, KH_H, 'wp-acetabular-labrum'])},
+        'a': ('deepens the socket and enlarges its articular surface', 'làm ổ cối sâu thêm và tăng diện tích tiếp khớp', [H, KH_H, 'wp-acetabular-labrum'])},
     'transverse_acetabular': {
         'o': ('the ligament bridges the acetabular notch', 'bắc ngang khuyết ổ cối', [KH_H, 'wp-transverse-acetabular-ligament']),
-        'a': ('converts the notch into a foramen through which vessels and nerves enter the joint', 'biến khuyết ổ cối thành một lỗ cho mạch và thần kinh vào khớp', [KH_H, 'wp-transverse-acetabular-ligament'])},
+        'a': ('converts the notch into a foramen through which vessels and nerves enter the joint', 'biến khuyết ổ cối thành một lỗ cho mạch máu và thần kinh đi vào khớp', [KH_H, 'wp-transverse-acetabular-ligament'])},
     'head_of_femur': {
-        'o': ('from the fovea of the femoral head to the acetabular notch and the transverse acetabular ligament', 'từ hố chỏm xương đùi tới khuyết ổ cối và dây chằng ngang ổ cối', [H, KH_H, 'wp-ligament-of-head-of-femur']),
+        'o': ('from the fovea of the femoral head to the acetabular notch and the transverse acetabular ligament', 'từ hõm chỏm đùi tới khuyết ổ cối và dây chằng ngang ổ cối', [H, KH_H, 'wp-ligament-of-head-of-femur']),
         'a': ('conveys a small branch of the obturator artery to the head of the femur; contributes little to stability', 'mang một nhánh nhỏ của động mạch bịt tới chỏm xương đùi; ít góp phần giữ vững khớp', [H, KH_H])},
     # knee joint
     'knee_capsule': {
@@ -66,10 +66,10 @@ INFO = {
         'a': ('stops the tibia sliding backward on the femur', 'ngăn xương chày trượt ra sau so với xương đùi', [K, KH_K, 'wp-cruciate-ligament'])},
     'medial_meniscus': {
         'o': ('both horns to the intercondylar area of the tibia; attached to the tibial collateral ligament', 'hai sừng bám vào diện gian lồi cầu xương chày; dính với dây chằng bên chày', [K, KH_K, 'wp-medial-meniscus']),
-        'a': ('deepens the tibial surface for the femur and absorbs shock', 'làm sâu mặt khớp xương chày cho xương đùi và giảm chấn động', [K, KH_K, 'wp-medial-meniscus'])},
+        'a': ('deepens the tibial surface for the femur and absorbs shock', 'làm mặt khớp của xương chày sâu thêm để tiếp khớp với xương đùi và giảm chấn động', [K, KH_K, 'wp-medial-meniscus'])},
     'lateral_meniscus': {
         'o': ('both horns are attached to the intercondylar area of the tibia', 'hai sừng bám vào diện gian lồi cầu xương chày', [K, KH_K, 'wp-lateral-meniscus']),
-        'a': ('deepens the tibial surface for the femur and absorbs shock', 'làm sâu mặt khớp xương chày cho xương đùi và giảm chấn động', [K, KH_K])},
+        'a': ('deepens the tibial surface for the femur and absorbs shock', 'làm mặt khớp của xương chày sâu thêm để tiếp khớp với xương đùi và giảm chấn động', [K, KH_K])},
     'transverse_knee': {
         'o': ('connects the anterior margins of the lateral and medial menisci', 'nối bờ trước sụn chêm ngoài với sụn chêm trong', [KH_K, 'wp-transverse-ligament-knee']),
         'a': ('stabilises the anterior horns of the menisci as the knee moves', 'giữ vững sừng trước hai sụn chêm khi gối cử động', [KH_K, 'wp-transverse-ligament-knee'])},
@@ -94,17 +94,17 @@ INFO = {
         'a': ('connects the shafts of the tibia and fibula', 'nối thân xương chày với thân xương mác', [KH_TF, 'wp-interosseous-membrane-leg'])},
     'anterior_tibiofibular': {
         'o': ('from the anterior surface of the lower end of the tibia to the anterior surface of the lateral malleolus', 'từ mặt trước đầu dưới xương chày tới mặt trước mắt cá ngoài', [KH_TF, TF]),
-        'a': ('binds the lower ends of the tibia and fibula together, maintaining the ankle mortise', 'nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân', [A, OB])},
+        'a': ('binds the lower ends of the tibia and fibula together, maintaining the ankle mortise', 'nối đầu dưới xương chày với xương mác, giữ vững gọng chày mác', [A, OB])},
     'posterior_tibiofibular': {
         'o': ('from the posterior surface of the lower end of the tibia to the posterior surface of the lateral malleolus', 'từ mặt sau đầu dưới xương chày tới mặt sau mắt cá ngoài', [KH_TF, TF]),
-        'a': ('binds the lower ends of the tibia and fibula together, maintaining the ankle mortise', 'nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân', [A, OB])},
+        'a': ('binds the lower ends of the tibia and fibula together, maintaining the ankle mortise', 'nối đầu dưới xương chày với xương mác, giữ vững gọng chày mác', [A, OB])},
     # ankle
     'deltoid': {
         'o': ('from the medial malleolus, fanning out to the navicular, the talus and the sustentaculum tali of the calcaneus', 'từ mắt cá trong, tỏa xuống xương ghe, xương sên và mỏm đỡ xương sên của xương gót', [A, KH_A, 'wp-deltoid-ligament']),
         'a': ('resists excessive eversion of the foot', 'chống nghiêng bàn chân ra ngoài quá mức', [A, KH_A, 'wp-deltoid-ligament'])},
     'anterior_talofibular': {
         'o': ('from the lateral malleolus to the neck of the talus', 'từ mắt cá ngoài tới cổ xương sên', [A, KH_A, 'wp-anterior-talofibular-ligament']),
-        'a': ('resists inversion, especially when the foot is plantarflexed; it is the ligament most often torn in an ankle sprain', 'chống nghiêng bàn chân vào trong, nhất là khi gấp gan chân; dây chằng hay bị rách nhất khi bong gân cổ chân', [A, OB, 'wp-anterior-talofibular-ligament'])},
+        'a': ('resists inversion, especially when the foot is plantarflexed; it is the ligament most often torn in an ankle sprain', 'chống nghiêng bàn chân vào trong, nhất là khi gấp gan chân; đây là dây chằng hay bị rách nhất khi bong gân cổ chân', [A, OB, 'wp-anterior-talofibular-ligament'])},
     'calcaneofibular': {
         'o': ('from the tip of the lateral malleolus to the lateral surface of the calcaneus', 'từ đỉnh mắt cá ngoài tới mặt ngoài xương gót', [A, KH_A, 'wp-calcaneofibular-ligament']),
         'a': ('resists inversion', 'chống nghiêng bàn chân vào trong', [A, OB, 'wp-calcaneofibular-ligament'])},

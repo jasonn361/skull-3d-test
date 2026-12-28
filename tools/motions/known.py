@@ -164,7 +164,7 @@ AWAY = ('xoay cột sống sang bên đối diện', 'turns the spine to the oth
 PLAYS = {
     'deltoid': (ARM, ['raise_gh', 'raise_ac', 'raise_sc'], 'dạng cánh tay lên ngang vai', 'raises the arm to the side, up to shoulder height'),
     'teres_major': (ARM, ['lower_gh', 'lower_ac', 'lower_sc'], 'khép cánh tay, từ ngang vai xuống sát thân', 'adducts the arm, from shoulder height down to the side'),
-    'supraspinatus': (ARM, ['start_gh'], 'khởi động động tác dạng cánh tay', 'starts abduction of the arm'),
+    'supraspinatus': (ARM, ['start_gh'], 'khởi đầu động tác dạng cánh tay', 'starts abduction of the arm'),
     'infraspinatus': (ARM, ['turn_out_hold', 'turn_out_gh'], 'xoay ngoài cánh tay', 'rotates the arm laterally'),
     'teres_minor': (ARM, ['turn_out_hold', 'turn_out_gh'], 'xoay ngoài cánh tay', 'rotates the arm laterally'),
     'subscapularis': (ARM, ['turn_in_hold', 'turn_in_gh'], 'xoay trong cánh tay', 'rotates the arm medially'),
@@ -200,7 +200,7 @@ PLAYS = {
     # (between the neck's vertebrae, C1 to C7, and between the lumbar ones)
     'intertransversarii': (BACK, lambda s: to_same(HEAD[1:] + iv(LOWER_BACK[3:]), s), 'nghiêng cột sống cổ và cột sống thắt lưng sang cùng bên', 'bends the cervical and lumbar spine to the same side'),
     # (p. 69: the first four ribs; the atlas had ribs 2 to 5, tools/trunk_muscles/sps_ribs.py)
-    'serratus_posterior_superior': (BACK, lambda s: upper_ribs(s, 4), 'nâng các xương sườn 1–4', 'elevates ribs 1–4'),
+    'serratus_posterior_superior': (BACK, lambda s: upper_ribs(s, 4), 'nâng các xương sườn I–IV', 'elevates ribs 1–4'),
     # the lumbar spine alone turns by 4 degrees: the trunk turns in the thoracic spine
     'external_oblique': (TRUNK, lambda s: to_other(iv(SPINE), s), 'xoay thân sang bên đối diện', 'rotates the trunk to the other side'),
     'inguinal_ligament': (TRUNK, lambda s: to_other(iv(SPINE), s), None, None),   # (the lower edge of its tendon: it goes with it)

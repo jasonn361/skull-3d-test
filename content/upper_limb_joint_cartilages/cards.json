@@ -15,7 +15,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: diện khớp ức ở đầu trong xương đòn, nơi tiếp khớp với cán xương ức và sụn sườn I.",
+      "vi": "Che phủ: diện khớp ức ở đầu trong xương đòn, nơi tiếp khớp với cán ức và sụn sườn I.",
       "en": "Covers: the sternal articular surface at the medial end of the clavicle, which articulates with the manubrium and the first costal cartilage.",
       "facts_in_text": [
        "f.cart.sternal_end_of_clavicle.o"
@@ -535,7 +535,7 @@
       ]
      },
      {
-      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương cổ tay trượt nhẹ trên nhau.",
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương cổ tay trượt nhẹ lên nhau.",
       "en": "Function: keeps the facets smooth and reduces friction as the carpal bones glide slightly on each other.",
       "facts_in_text": [
        "f.cart.intercarpal.a"
@@ -614,7 +614,7 @@
       ]
      },
      {
-      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương bàn tay trượt nhẹ trên nhau.",
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương bàn tay trượt nhẹ lên nhau.",
       "en": "Function: keeps the facets smooth and reduces friction as the bases of the metacarpals glide slightly on each other.",
       "facts_in_text": [
        "f.cart.intermetacarpal.a"

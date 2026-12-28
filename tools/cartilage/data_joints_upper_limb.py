@@ -116,7 +116,7 @@ CARDS = {
     # ---------------------------------------------------------------- the two joints of the clavicle
     'cart.sternal_end_of_clavicle': {
         'facts': [
-            covers('diện khớp ức ở đầu trong xương đòn, nơi tiếp khớp với cán xương ức và sụn sườn I.',
+            covers('diện khớp ức ở đầu trong xương đòn, nơi tiếp khớp với cán ức và sụn sườn I.',
                    'the sternal articular surface at the medial end of the clavicle, which articulates with the manubrium and the first costal cartilage.',
                    [TMA_SC, WP_SC]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi xương đòn chuyển động theo vai.',
@@ -236,7 +236,7 @@ CARDS = {
         'facts': [
             covers('các mặt khớp giữa các xương cổ tay với nhau.',
                    'the facets between the carpal bones.', [WP_ICJ, KH_ICJ, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương cổ tay trượt nhẹ trên nhau.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương cổ tay trượt nhẹ lên nhau.',
                  'keeps the facets smooth and reduces friction as the carpal bones glide slightly on each other.',
                  [TYH_G, TMA_SYN, WP_MC, KH_ICJ])],
     },
@@ -254,7 +254,7 @@ CARDS = {
         'facts': [
             covers('các mặt khớp ở mặt bên của nền các xương bàn tay II đến V kề nhau.',
                    'the facets on the adjacent sides of the bases of the second to fifth metacarpals.', [WP_IMC, KH_MCB, VTT_MC]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương bàn tay trượt nhẹ trên nhau.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương bàn tay trượt nhẹ lên nhau.',
                  'keeps the facets smooth and reduces friction as the bases of the metacarpals glide slightly on each other.',
                  [TYH_G, TMA_SYN, ELS_IMC]),
             NATURE],

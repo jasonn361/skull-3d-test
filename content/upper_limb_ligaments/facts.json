@@ -729,7 +729,7 @@
     "en": "glenohumeral ligaments"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng ổ chảo cánh tay (gồm ba dây trên, giữa, dưới) chạy từ bờ ổ chảo tới xương cánh tay, ở mặt trước bao khớp.",
+    "vi": "Chỗ bám: dây chằng ổ chảo cánh tay (gồm ba dây: trên, giữa và dưới) chạy từ bờ ổ chảo tới xương cánh tay, ở mặt trước bao khớp.",
     "en": "Attachments: the glenohumeral ligaments (superior, middle and inferior) run from the margin of the glenoid cavity to the humerus, in the anterior part of the capsule."
    },
    "depth": "core",
@@ -1987,7 +1987,7 @@
     "en": "palmar intercarpal ligaments"
    },
    "text": {
-    "vi": "Chức năng: các dây chằng này liên kết các xương cổ tay với nhau và giữ vững chúng tại khớp giữa cổ tay.",
+    "vi": "Chức năng: các dây chằng này liên kết các xương cổ tay với nhau và giữ vững các xương này tại khớp giữa cổ tay.",
     "en": "Function: they bind the carpal bones together and stabilise them at the midcarpal joint."
    },
    "depth": "core",
@@ -2736,7 +2736,7 @@
     "en": "articular capsules of the metacarpophalangeal joints"
    },
    "text": {
-    "vi": "Chỗ bám: mỗi khớp đốt bàn – đốt ngón tay có một bao xơ lỏng, bám sát bờ chỏm xương bàn tay và nền đốt ngón gần.",
+    "vi": "Chỗ bám: mỗi khớp đốt bàn – đốt ngón tay có một bao xơ lỏng, bám sát bờ chỏm xương bàn tay và nền đốt gần ngón tay.",
     "en": "Attachments: each metacarpophalangeal joint has a loose fibrous capsule attached close to the margins of the head of the metacarpal and the base of the proximal phalanx."
    },
    "depth": "core",
@@ -2786,7 +2786,7 @@
     "en": "collateral ligaments of the metacarpophalangeal joints"
    },
    "text": {
-    "vi": "Chỗ bám: mỗi bên khớp đốt bàn – đốt ngón tay có một dây chằng bên, đi từ chỏm xương bàn tay tới nền đốt ngón gần.",
+    "vi": "Chỗ bám: mỗi bên khớp đốt bàn – đốt ngón tay có một dây chằng bên, đi từ chỏm xương bàn tay tới nền đốt gần ngón tay.",
     "en": "Attachments: a collateral ligament lies on each side of every metacarpophalangeal joint, from the head of the metacarpal to the base of the proximal phalanx."
    },
    "depth": "core",
@@ -2836,7 +2836,7 @@
     "en": "palmar ligaments of the metacarpophalangeal joints"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng gan tay (tấm gan tay) là một tấm dày ở mặt gan tay của mỗi khớp đốt bàn – đốt ngón tay, bám chắc vào nền đốt ngón gần và chỉ bám lỏng vào xương bàn tay.",
+    "vi": "Chỗ bám: dây chằng gan tay (tấm gan tay) là một tấm dày ở mặt gan tay của mỗi khớp đốt bàn – đốt ngón tay, bám chắc vào nền đốt gần ngón tay và chỉ bám lỏng vào xương bàn tay.",
     "en": "Attachments: the palmar ligament (palmar plate) is a thick plate on the palmar aspect of each metacarpophalangeal joint, firmly attached to the base of the proximal phalanx and only loosely to the metacarpal."
    },
    "depth": "core",
@@ -2939,7 +2939,7 @@
     "en": "articular capsules of the proximal interphalangeal joints of the hand"
    },
    "text": {
-    "vi": "Chỗ bám: mỗi khớp gian đốt ngón tay gần có một bao xơ nhỏ bọc quanh, căng giữa chỏm đốt ngón gần và nền đốt ngón giữa.",
+    "vi": "Chỗ bám: mỗi khớp gian đốt ngón tay gần có một bao xơ nhỏ bọc quanh, căng giữa chỏm đốt gần và nền đốt giữa.",
     "en": "Attachments: each proximal interphalangeal joint is surrounded by a small fibrous capsule between the head of the proximal phalanx and the base of the middle phalanx."
    },
    "depth": "core",
@@ -2989,7 +2989,7 @@
     "en": "articular capsules of the distal interphalangeal joints of the hand"
    },
    "text": {
-    "vi": "Chỗ bám: mỗi khớp gian đốt ngón tay xa có một bao khớp bọc quanh, căng giữa chỏm đốt ngón giữa (ở ngón cái là đốt ngón gần) và nền đốt ngón xa.",
+    "vi": "Chỗ bám: mỗi khớp gian đốt ngón tay xa có một bao khớp bọc quanh, căng giữa chỏm đốt giữa (ở ngón cái là đốt gần) và nền đốt xa.",
     "en": "Attachments: each distal interphalangeal joint is enclosed by a capsule between the head of the middle phalanx (in the thumb, the proximal phalanx) and the base of the distal phalanx."
    },
    "depth": "core",
@@ -3089,7 +3089,7 @@
     "en": "palmar ligaments of the interphalangeal joints of the hand"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng gan tay (tấm gan tay) nằm ở mặt trước mỗi khớp gian đốt và bám vào nền đốt ngón ở dưới.",
+    "vi": "Chỗ bám: dây chằng gan tay (tấm gan tay) nằm ở mặt trước mỗi khớp gian đốt và bám vào nền đốt ngón tay ở dưới.",
     "en": "Attachments: the palmar ligament (palmar plate) lies on the palmar aspect of each interphalangeal joint and is attached to the base of the more distal phalanx."
    },
    "depth": "core",

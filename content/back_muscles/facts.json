@@ -302,7 +302,7 @@
     "vertebra_t5.spinous_process"
    ],
    "text": {
-    "vi": "Nguyên ủy: mỏm gai đốt sống ngực II đến V.",
+    "vi": "Nguyên ủy: mỏm gai các đốt sống ngực II đến V.",
     "en": "Origin: spinous processes of T2 to T5."
    },
    "depth": "core",
@@ -574,7 +574,7 @@
     "vertebra_c4.transverse_process"
    ],
    "text": {
-    "vi": "Nguyên ủy: mỏm ngang đốt sống cổ I đến IV.",
+    "vi": "Nguyên ủy: mỏm ngang các đốt sống cổ I đến IV.",
     "en": "Origin: transverse processes of C1 to C4."
    },
    "depth": "core",
@@ -715,7 +715,7 @@
     "vertebra_t2.spinous_process"
    ],
    "text": {
-    "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.",
+    "vi": "Nguyên ủy: dây chằng gáy và mỏm gai các đốt sống từ cổ VI đến ngực II.",
     "en": "Origin: the nuchal ligament and the spinous processes of C6 to T2."
    },
    "depth": "core",
@@ -746,7 +746,7 @@
     "rib_4_r"
    ],
    "text": {
-    "vi": "Bám tận: bờ trên và mặt ngoài xương sườn I đến IV.",
+    "vi": "Bám tận: bờ trên và mặt ngoài các xương sườn I đến IV.",
     "en": "Insertion: the superior borders and external surfaces of ribs 1 to 4."
    },
    "depth": "core",
@@ -889,7 +889,7 @@
     "rib_12_r"
    ],
    "text": {
-    "vi": "Bám tận: xương sườn IX đến XII.",
+    "vi": "Bám tận: các xương sườn IX đến XII.",
     "en": "Insertion: ribs 9 to 12."
    },
    "depth": "core",
@@ -998,7 +998,7 @@
     "vertebra_t3.spinous_process"
    ],
    "text": {
-    "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.",
+    "vi": "Nguyên ủy: dây chằng gáy và mỏm gai các đốt sống từ cổ VII đến ngực III.",
     "en": "Origin: the nuchal ligament and the spinous processes of C7 to T3."
    },
    "depth": "core",
@@ -1136,7 +1136,7 @@
     "vertebra_t6.spinous_process"
    ],
    "text": {
-    "vi": "Nguyên ủy: mỏm gai đốt sống ngực III đến VI.",
+    "vi": "Nguyên ủy: mỏm gai các đốt sống ngực III đến VI.",
     "en": "Origin: spinous processes of T3 to T6."
    },
    "depth": "core",
@@ -1166,7 +1166,7 @@
     "vertebra_c3.transverse_process"
    ],
    "text": {
-    "vi": "Bám tận: mỏm ngang đốt sống cổ I đến III.",
+    "vi": "Bám tận: mỏm ngang các đốt sống cổ I đến III.",
     "en": "Insertion: transverse processes of C1 to C3."
    },
    "depth": "core",
@@ -1845,7 +1845,7 @@
     "vertebra_l3.mammillary_process"
    ],
    "text": {
-    "vi": "Nguyên ủy: xương cùng, gai chậu sau trên, cân cơ dựng sống và mỏm (ngang, núm vú, khớp) các đốt sống.",
+    "vi": "Nguyên ủy: xương cùng, gai chậu sau trên, cân cơ dựng sống và các mỏm ngang, mỏm núm vú, mỏm khớp của đốt sống.",
     "en": "Origin: sacrum, posterior superior iliac spine, erector spinae aponeurosis and the processes (transverse, mammillary, articular) of the vertebrae."
    },
    "depth": "core",

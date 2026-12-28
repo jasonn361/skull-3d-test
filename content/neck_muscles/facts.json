@@ -460,7 +460,7 @@
     "en": "omohyoid"
    },
    "text": {
-    "vi": "Nguyên ủy: bụng dưới có nguyên ủy ở bờ trên xương vai, gần khuyết vai.",
+    "vi": "Nguyên ủy: bờ trên xương vai, gần khuyết vai (bụng dưới).",
     "en": "Origin: the inferior belly arises from the superior border of the scapula, near the suprascapular notch."
    },
    "depth": "core",
@@ -493,7 +493,7 @@
     "en": "omohyoid"
    },
    "text": {
-    "vi": "Bám tận: bụng trên bám tận vào bờ dưới thân xương móng (hai bụng nối với nhau bằng một gân trung gian).",
+    "vi": "Bám tận: bờ dưới thân xương móng (bụng trên); hai bụng nối với nhau bằng một gân trung gian.",
     "en": "Insertion: the superior belly inserts on the lower border of the body of the hyoid (the two bellies are united by an intermediate tendon)."
    },
    "depth": "core",
@@ -2450,7 +2450,7 @@
     "en": "superior pharyngeal constrictor"
    },
    "text": {
-    "vi": "Nguyên ủy: móc chân bướm, đường đan chân bướm – hàm dưới, đầu sau đường hàm móng và bên lưỡi.",
+    "vi": "Nguyên ủy: móc chân bướm, đường đan chân bướm – hàm dưới, đầu sau đường hàm móng và phần bên của lưỡi.",
     "en": "Origin: the pterygoid hamulus, the pterygomandibular raphe, the posterior end of the mylohyoid line and the side of the tongue."
    },
    "depth": "core",
@@ -2601,7 +2601,7 @@
     "en": "middle pharyngeal constrictor"
    },
    "text": {
-    "vi": "Nguyên ủy: sừng lớn, sừng bé xương móng và dây chằng trâm – móng.",
+    "vi": "Nguyên ủy: sừng lớn, sừng nhỏ xương móng và dây chằng trâm – móng.",
     "en": "Origin: the greater and lesser horns of the hyoid and the stylohyoid ligament."
    },
    "depth": "core",
@@ -4043,7 +4043,7 @@
    "about": "hn_superficial_neck",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ nông vùng cổ gồm: cơ bám da cổ, cơ ức đòn chũm.",
+    "vi": "Các cơ nông vùng cổ gồm cơ bám da cổ và cơ ức đòn chũm.",
     "en": "Superficial muscles of the neck: platysma, sternocleidomastoid."
    },
    "depth": "core",
@@ -4068,7 +4068,7 @@
    "about": "hn_infrahyoid",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ dưới móng gồm: cơ ức móng, cơ vai móng, cơ ức giáp, cơ giáp móng.",
+    "vi": "Các cơ dưới móng gồm cơ ức móng, cơ vai móng, cơ ức giáp và cơ giáp móng.",
     "en": "Infrahyoid muscles: sternohyoid, omohyoid, sternothyroid, thyrohyoid."
    },
    "depth": "core",
@@ -4093,7 +4093,7 @@
    "about": "hn_prevertebral",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ trước cột sống gồm: cơ dài cổ, cơ dài đầu, cơ thẳng đầu trước.",
+    "vi": "Các cơ trước cột sống gồm cơ dài cổ, cơ dài đầu và cơ thẳng đầu trước.",
     "en": "Prevertebral muscles: longus colli, longus capitis, rectus capitis anterior."
    },
    "depth": "core",
@@ -4115,7 +4115,7 @@
    "about": "hn_lateral_vertebral",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ bên cột sống gồm: cơ thẳng đầu bên, cơ bậc thang trước, cơ bậc thang giữa, cơ bậc thang sau.",
+    "vi": "Các cơ bên cột sống gồm cơ thẳng đầu bên, cơ bậc thang trước, cơ bậc thang giữa và cơ bậc thang sau.",
     "en": "Lateral vertebral muscles: rectus capitis lateralis, scalenus anterior, scalenus medius, scalenus posterior."
    },
    "depth": "core",
@@ -4137,7 +4137,7 @@
    "about": "hn_suboccipital",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ dưới chẩm gồm: cơ thẳng đầu sau lớn, cơ thẳng đầu sau bé, cơ chéo đầu trên, cơ chéo đầu dưới.",
+    "vi": "Các cơ dưới chẩm gồm cơ thẳng đầu sau lớn, cơ thẳng đầu sau bé, cơ chéo đầu trên và cơ chéo đầu dưới.",
     "en": "Suboccipital muscles: rectus capitis posterior major, rectus capitis posterior minor, obliquus capitis superior, obliquus capitis inferior."
    },
    "depth": "core",
@@ -4159,7 +4159,7 @@
    "about": "hn_pharynx",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ hầu gồm: cơ khít hầu trên, cơ khít hầu giữa, cơ khít hầu dưới, cơ trâm hầu, cơ khẩu cái hầu.",
+    "vi": "Các cơ hầu gồm cơ khít hầu trên, cơ khít hầu giữa, cơ khít hầu dưới, cơ trâm hầu và cơ khẩu cái hầu.",
     "en": "Muscles of the pharynx: superior pharyngeal constrictor, middle pharyngeal constrictor, inferior pharyngeal constrictor, stylopharyngeus, palatopharyngeus."
    },
    "depth": "core",
@@ -4184,7 +4184,7 @@
    "about": "hn_larynx",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ thanh quản gồm: cơ nhẫn giáp, cơ nhẫn phễu sau, cơ nhẫn phễu bên, cơ giáp phễu, cơ phễu chéo, cơ phễu ngang.",
+    "vi": "Các cơ thanh quản gồm cơ nhẫn giáp, cơ nhẫn phễu sau, cơ nhẫn phễu bên, cơ giáp phễu, cơ phễu chéo và cơ phễu ngang.",
     "en": "Muscles of the larynx: cricothyroid, posterior crico-arytenoid, lateral crico-arytenoid, thyro-arytenoid, oblique arytenoid, transverse arytenoid."
    },
    "depth": "core",

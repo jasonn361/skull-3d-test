@@ -40,7 +40,7 @@ TIPS = {
     m: _pair(m.split('.')[1] + '.r1', m, ['kh-erector-spinae', 'radiopaedia-erector-spinae-mnemonic', 'wp-erector-spinae'], *_ils, _ILS) for m in _ILS
 }
 TIPS['muscle.diaphragm'] = _pair('diaphragm.r1', 'muscle.diaphragm', ['kh-phrenic-nerve', 'tma-phrenic-nerve'],
-    '“C3, 4, 5 keep the diaphragm alive” (giữ nguyên tiếng Anh): thần kinh hoành đi ra từ các rễ cổ C3, C4 và C5.',
+    '“C3, 4, 5 keep the diaphragm alive” (giữ nguyên tiếng Anh): thần kinh hoành xuất phát từ các rễ thần kinh cổ C3, C4 và C5.',
     'C3, 4, 5 keep the diaphragm alive: the phrenic nerve arises from the C3, C4 and C5 roots.',
     'Thần kinh hoành là thần kinh vận động duy nhất của cơ hoành; tổn thương tủy cổ trên C3 làm ngừng thở.',
     'The phrenic nerve is the only motor nerve of the diaphragm; a spinal cord injury above C3 stops breathing.',

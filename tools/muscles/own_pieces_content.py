@@ -20,8 +20,8 @@ LEG, ARM = 'lower_limb_muscles', 'upper_limb_muscles'
 VIEW = {LEG: 'leg_muscles_view', ARM: 'arm_muscles_view'}
 FIELDS = [('o', 'attachment', 'origin', 'Nguyên ủy', 'Origin'), ('i', 'attachment', 'insertion', 'Bám tận', 'Insertion'), ('a', 'function', None, 'Động tác', 'Action'),
           ('n', 'innervation', None, 'Thần kinh', 'Nerve'), ('b', 'blood_supply', None, 'Mạch máu', 'Blood supply')]
-NOTE = ('Mô hình của cơ này được dựng trên chính bộ xương của trang theo các số đo đã công bố, vì chưa có mô hình nào dùng được tự do.',
-        'The model of this muscle is drawn on this site’s own bones from published measurements, because no freely usable model of it exists yet.')
+NOTE = ('Mô hình của cơ này được dựng trên chính bộ xương của ứng dụng theo các số đo đã công bố, vì chưa có mô hình miễn phí nào dùng được.',
+        'The model of this muscle is drawn on this site\'s own bones from published measurements, because no freely usable model of it exists yet.')
 # vi and en name (the VTT book's: p. 66, p. 116, p. 94; Terminologia Anatomica), region and group of the tree, the muscle it
 # stands next to, after or before it (the book's order), a line more, why it matters (sources read for it)
 OWN = {
