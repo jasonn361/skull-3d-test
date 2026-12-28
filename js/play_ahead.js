@@ -89,7 +89,8 @@ class MotionAhead {
         if ( v.together?.pose( poses ) ) { this.soon( 0 ); return; }   // (its bent parts are on their way)
         v.innerLines?.forPlay( poses );
         this.done = true;
-        if ( ! asked && m.keys && m.plan.size ) { if ( poses.holds( m.t, m.lead ) ) m.set( m.t ); else this.stands(); }   // (it stands still: shown from its very own pose, once that is there)
+        // (it stands still: shown from its very own pose, once that is there; until then not from one it had for other lines)
+        if ( ! asked && m.keys && m.plan.size ) { const own = poses.holds( m.t, m.lead ); if ( own || poses.now?.parts ) m.set( m.t ); if ( ! own ) this.stands(); }
         return;
       }
     } catch ( e ) { console.error( 'a movement could not be worked out ahead: ' + ( e && e.message ) ); m.poses = null; this.done = true; return; }

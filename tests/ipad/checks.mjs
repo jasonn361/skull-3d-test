@@ -216,7 +216,7 @@ export const CHECKS = [
       await L.dismissHints( p );
       // (these tests run in Chrome's engine: what only Safari's is slow at is looked for in the style files themselves)
       const rules = spawnSync( process.execPath, [ fileURLToPath( new URL( '../style_rules.mjs', import.meta.url ) ) ], { encoding: 'utf8' } );
-      t.ok( rules.status === 0, 'data: no style rule asks with :has( ... ) and goes on to another element, which sends Safari through the whole page at every change (tests/style_rules.mjs)', ( rules.stdout || rules.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
+      t.ok( rules.status === 0, 'data: no style rule asks with :has( ... ) and goes on to another element, or asks whether another element is hidden: Safari goes through the whole page for it at every change (tests/style_rules.mjs)', ( rules.stdout || rules.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
       const cdp = L.inSafari( p ) ? null : await p.context().newCDPSession( p );
       await cdp?.send( 'Performance.enable' );
       const busy = async () => cdp ? ( await cdp.send( 'Performance.getMetrics' ) ).metrics.find( ( m ) => m.name === 'TaskDuration' ).value : 0;
@@ -340,6 +340,49 @@ export const CHECKS = [
         } );
         t.ok( lines.trees && lines.rough && lines.raw === false, q + ': the fine lines are laid on the bones once the search trees are built, with nothing touched', JSON.stringify( lines ) );
       }
+    },
+  },
+  {
+    // (2026-12-28) Every iPad runs Safari's engine, and some things hold the page there that Chrome's does at once: up to 11.7.1 a word typed in the
+    // search held it for 9 to 30 s, the first tap on Play for 1 s, and every test passed. For both engines (--browser webkit), alone on the machine. The
+    // drawing is left out: what counts is the longest time for which the page's own work lets nothing else in (L.longestHold)
+    id: 'holds', title: 'No tap holds the page for long, in Safari\'s engine neither', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel',
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a ), MOST = 300, all = [];
+      const calm = () => does( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 4; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v.tween && ! v._planJob ? n + 1 : 0; } } );
+      const holds = async ( what, act, ms ) => {
+        const h = await L.longestHold( p, act, ms ); all.push( h );
+        t.ok( h.tasks > 0 && h.own <= MOST, what + ': the page is held for ' + h.own + ' ms at most', h.tasks ? 'more than ' + MOST : 'nothing was measured' );
+        await calm();
+      };
+      const tap = async ( sel ) => { const e = await L.visible( p, sel ); if ( ! e ) throw new Error( 'not there: ' + sel ); await e.tap(); };
+      const type = ( word ) => does( ( word ) => { const s = document.getElementById( 'parts-search' ); s.focus(); s.value = word; s.dispatchEvent( new Event( 'input', { bubbles: true } ) ); }, word );
+      await L.noDrawing( p );
+      // (first with the tip about the Home Screen still there, as at a first visit: with it on the page the search was slowest)
+      await p.waitForFunction( () => document.querySelector( '.ih-ok' ), null, { timeout: 12000 } ).catch( () => {} );
+      await calm();
+      await holds( 'the parts list opened', () => tap( '#parts-tab' ) );
+      await holds( '"biceps" typed in its search, letter by letter', async () => { for ( let i = 1; i <= 6; i ++ ) { await type( 'biceps'.slice( 0, i ) ); await p.waitForTimeout( 200 ); } } );
+      await holds( 'cleared again', () => type( '' ) );
+      await holds( 'the list closed', () => tap( '#drawer-close' ) );
+      await L.dismissHints( p );
+      const box = await does( () => { const v = window.skullApp.viewer, i = v.insets, b = v.canvas.getBoundingClientRect(); return [ b.left + ( i.left + v.width - i.right ) / 2, b.top + ( i.top + v.height - i.bottom ) / 2 ]; } );
+      await holds( 'the first tap on a part', () => p.touchscreen.tap( box[ 0 ], box[ 1 ] - 60 ), 2000 );
+      t.ok( await does( () => !! window.skullApp.viewer.selected ), 'the tap picked a part' );
+      await holds( 'the next part', () => tap( '#step-next' ), 2000 );
+      await holds( 'only this', () => tap( '#btn-isolate' ) );
+      await holds( 'all shown again', () => does( () => document.getElementById( 'btn-showall' ).click() ) );
+      await holds( 'a turn with a finger', () => L.fingerPath( p, L.line( box[ 0 ] - 60, box[ 1 ], box[ 0 ] + 60, box[ 1 ], 12 ), 30, 0 ) );
+      for ( const [ id, name ] of [ [ 'muscle.masseter_r', 'masseter' ], [ 'muscle.biceps_brachii_r', 'biceps' ] ] ) {
+        await does( ( id ) => window.skullApp.pickFromList( id ), id ); await calm();
+        await does( async () => { const a = window.skullApp.viewer.motionAhead, t0 = performance.now(); while ( ! a.done && performance.now() - t0 < 30000 ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); } );
+        await p.waitForTimeout( 1500 );
+        await holds( 'the first tap on Play: ' + name, () => tap( '#motion-play' ), 2500 );
+        await does( () => document.getElementById( 'motion-play' ).click() ); await calm();
+      }
+      const list = ( k ) => all.map( ( h ) => h[ k ] ).join( ', ' );
+      console.log( '   ' + all.length + ' things done, the page held for ' + Math.max( ...all.map( ( h ) => h.own ) ) + ' ms at most (' + list( 'own' ) + ')' + ( L.inSafari( p ) ? '; drawing, which an iPad\'s chip does: ' + list( 'drawn' ) : '' ) );
     },
   },
   {
@@ -511,6 +554,69 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-28) The picture of a movement is smaller than the one at rest. That was the size of the canvas itself until then: at the start and the
+    // end of every turn the browser threw away the memory behind it and made it anew (50 to 110 ms in Safari's engine, measured in the cloud). Now the
+    // canvas keeps the size of the sharp picture and the model is drawn into memory of the app's own (js/picture.js; own=0: the browser's, as before).
+    id: 'onesize', title: 'The canvas keeps its size through a turn and shows the picture that the browser\'s own memory gives', orientations: [ 'portrait' ],
+    query: '?section=skull&level=low',
+    async run( t ) {
+      const sharp = ( page ) => page.addInitScript( () => Object.defineProperty( window, 'devicePixelRatio', { configurable: true, get: () => 2 } ) );
+      // (a phone's window: without a graphics card a picture as large as an iPad's takes over a second)
+      const [ a, b ] = ( await Promise.all( [ '', '&own=0' ].map( ( own ) => t.open( '?section=skull&level=low' + own, sharp, 'phone' ) ) ) ).map( ( x ) => x.page );
+      const calm = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0; i < 200 && ! ( v.treesReady && ! v.moving && ! v.ahead.left.length ); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 100 ) ); } );
+      await Promise.all( [ a, b ].map( async ( p ) => { await L.dismissHints( p ); await calm( p ); } ) );
+      const kinds = await Promise.all( [ a, b ].map( ( p ) => p.evaluate( () => !! window.skullApp.viewer.picture.gl ) ) );
+      t.ok( kinds[ 0 ] && ! kinds[ 1 ], 'the model is drawn into the app\'s own memory, with own=0 in the address into the browser\'s' );
+      // a turn with the finger, with the smallest picture of a movement
+      const box = await a.evaluate( () => {
+        const v = window.skullApp.viewer, c = v.canvas, P = v.picture, i = v.insets, r = c.getBoundingClientRect(), draw = v.renderNow.bind( v ), W = window.__one = { set: 0, frames: [] };
+        W.seen = new MutationObserver( ( l ) => { W.set += l.length; } ); W.seen.observe( c, { attributes: true, attributeFilter: [ 'width', 'height' ] } );
+        v.renderNow = () => { draw(); W.frames.push( [ P.w, P.h, c.width, c.height, P.sets.length ] ); };
+        v.moveSize.turn.step = 3;
+        return { x: r.left + ( i.left + v.width - i.right ) / 2, y: r.top + ( i.top + v.height - i.bottom ) / 2 };
+      } );
+      for ( const way of [ 1, -1 ] ) {
+        await L.fingerPath( a, L.line( box.x - 110 * way, box.y, box.x + 110 * way, box.y, 14 ), 30, 0 );
+        await a.waitForFunction( () => ! window.skullApp.viewer.moving, null, { timeout: 60000 } );
+        await a.waitForTimeout( 900 );
+      }
+      const one = await a.evaluate( () => { const v = window.skullApp.viewer, W = window.__one; W.seen.disconnect(); delete v.renderNow; return { set: W.set, frames: W.frames }; } );
+      const small = one.frames.filter( ( f ) => f[ 0 ] < f[ 2 ] ), end = one.frames[ one.frames.length - 1 ], sizes = new Set( one.frames.map( ( f ) => f[ 2 ] + 'x' + f[ 3 ] ) );
+      t.ok( small.length > 3 && end[ 0 ] === end[ 2 ] && end[ 1 ] === end[ 3 ], 'two turns with the finger: ' + small.length + ' smaller pictures (' + ( small[ 0 ] || [] ).slice( 0, 2 ).join( 'x' ) + '), and at rest the sharp one (' + end.slice( 0, 2 ).join( 'x' ) + ')', JSON.stringify( one.frames.slice( 0, 6 ) ) );
+      t.ok( one.set === 0 && sizes.size === 1, 'the size of the canvas is never set meanwhile (' + one.set + ' times; ' + [ ...sizes ].join( ', ' ) + ')' );
+      t.ok( one.frames.every( ( f ) => f[ 4 ] <= 2 ), 'memory for two pictures at most' );
+      // the same view in both pages: the sharp picture, and the small one of a movement as it is stretched over the canvas
+      const still = ( p, ratio ) => p.evaluate( ( ratio ) => { const v = window.skullApp.viewer; v.forcedRatio = ratio; v.setRatioNow( ratio || v.highRatio ); v.renderNow(); const out = v.canvas.toDataURL(); v.forcedRatio = 0; v.requestRender(); return out; }, ratio );
+      const front = ( p ) => p.evaluate( () => { window.skullApp.viewer.view( 'front', 0 ); } );
+      const apart = ( x, y ) => a.evaluate( async ( [ x, y ] ) => {
+        const load = ( s ) => new Promise( ( ok, bad ) => { const i = new Image(); i.onload = () => ok( i ); i.onerror = bad; i.src = s; } ), [ A, B ] = await Promise.all( [ load( x ), load( y ) ] );
+        const px = ( im ) => { const c = document.createElement( 'canvas' ); c.width = A.width; c.height = A.height; const g = c.getContext( '2d' ); g.drawImage( im, 0, 0, A.width, A.height ); return g.getImageData( 0, 0, A.width, A.height ).data; };
+        const p = px( A ), q = px( B ); let model = 0, off = 0, most = 0;
+        for ( let i = 0; i < p.length; i += 4 ) { if ( p[ i + 3 ] || q[ i + 3 ] ) model ++; const u = p[ i + 3 ] / 255, w = q[ i + 3 ] / 255, d = Math.round( Math.max( Math.abs( p[ i ] * u - q[ i ] * w ), Math.abs( p[ i + 1 ] * u - q[ i + 1 ] * w ), Math.abs( p[ i + 2 ] * u - q[ i + 2 ] * w ), 255 * Math.abs( u - w ) ) ); if ( d > 6 ) off ++; most = Math.max( most, d ); }
+        return { size: [ A.width, A.height, B.width, B.height ], model, off, most };
+      }, [ x, y ] );
+      const said = ( d ) => d.off + ' of the model\'s ' + d.model + ' points are off, the most by ' + d.most + ' of 255';
+      await Promise.all( [ front( a ), front( b ) ] ); await Promise.all( [ calm( a ), calm( b ) ] ); await a.waitForTimeout( 900 );
+      const [ A, B ] = await Promise.all( [ still( a, 0 ), still( b, 0 ) ] ), sharpest = await apart( A, B );
+      t.ok( sharpest.model > 20000 && sharpest.off <= sharpest.model * 0.0002, 'the sharp picture is the one that the browser\'s own memory gives: ' + said( sharpest ), JSON.stringify( sharpest ) );
+      const [ C, D ] = await Promise.all( [ still( a, 1 ), still( b, 1 ) ] ), moving = await apart( C, D );
+      t.ok( moving.size[ 0 ] === 2 * moving.size[ 2 ] && moving.off <= moving.model * 0.005, 'the smaller picture is stretched over the canvas as the browser stretched it: ' + said( moving ), JSON.stringify( moving ) );
+      // the chip loses everything (an iPad does that to a page left in the background), and gives it back
+      const back = await a.evaluate( async () => {
+        const v = window.skullApp.viewer, x = v.renderer.getContext().getExtension( 'WEBGL_lose_context' ), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        if ( ! x ) return null;
+        x.loseContext(); await wait( 300 ); x.restoreContext(); await wait( 1500 );
+        return v.picture.sets.map( ( s ) => s.w + 'x' + s.h );
+      } );
+      if ( back ) { const same = await apart( A, await still( a, 0 ) ); t.ok( same.off <= same.model * 0.0002, 'after the drawing was lost and given back the picture is the same: ' + said( same ), JSON.stringify( [ same, back ] ) ); }
+      await t.shot( 'own-memory', a );
+      await a.waitForTimeout( 1500 ); await calm( a );
+      const f0 = await a.evaluate( () => window.skullApp.viewer.frameCount ); await a.waitForTimeout( 2500 );
+      const f1 = await a.evaluate( () => window.skullApp.viewer.frameCount );
+      t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 2.5 s)' );
+    },
+  },
+  {
     // (2026-12-23) The person: "starting and playing animations is also slow". A frame of a Play worked out up to 156,000 points, their
     // normals and lines, and sent them all to the graphics chip. Now that is done ahead for a few places (js/play_ahead.js), sent once,
     // and the chip puts every picture together itself (js/together.js pose): the same picture as the engine's own.
@@ -552,6 +658,18 @@ export const CHECKS = [
         const at = await does( playSame );
         t.ok( same( at ), 'the slider pulled to ' + x + ', between two places: the same picture (' + says( at ) + ')', JSON.stringify( at ) );
       }
+      // away from a place where it stood, and back there while that other place is still being worked out (11.9.0 to 11.9.3: a page error, and a picture or two left out)
+      const back = await does( async () => {
+        const v = window.skullApp.viewer, r = document.getElementById( 'motion-range' ), poses = v.motionAhead.m.poses;
+        const until = async ( f ) => { for ( let i = 0; i < 1000 && ! f(); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 5 ) ); return f(); };
+        const to = ( x ) => { r.value = String( x ); r.dispatchEvent( new Event( 'input' ) ); };
+        to( 1 ); if ( ! await until( () => poses.holds( 1, 1 ) ) ) return 'it never stood at the end';
+        to( 0.3 ); if ( ! await until( () => poses.job ) ) return 'the other place was not worked out';
+        to( 1 ); await until( () => ! poses.job );
+        try { v.renderNow(); return 'drawn'; } catch ( e ) { return e.message; }
+      } );
+      const again = back === 'drawn' ? await does( playSame ) : null;
+      t.ok( same( again ), 'the slider pulled from the end and back at once: every picture is drawn, and the same one (' + back + '; ' + says( again ) + ')', JSON.stringify( again ) );
       await does( () => window.skullApp.viewer.setTheme( window.skullApp.viewer.theme === 'light' ? 'dark' : 'light' ) ); await still();
       const other = await does( playSame );
       t.ok( same( other ), 'in the other theme too (' + says( other ) + ')', JSON.stringify( other ) );

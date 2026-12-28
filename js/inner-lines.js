@@ -577,7 +577,7 @@ export class InnerLines {
       this.viewer.root.add( m );
       return m;
     } );
-    return ( this._posed = { runs: keys.runs, meshes, frameOf: ( i, at ) => ( at === keys.held ? made[ i ].heldAt( at ) : made[ i ].frames[ at.k ] ), drop: () => { for ( const q of made ) q.drop(); } } );
+    return ( this._posed = { runs: keys.runs, meshes, frameOf: ( i, at ) => ( at.parts ? made[ i ].heldAt( at ) : made[ i ].frames[ at.k ] ), drop: () => { for ( const q of made ) q.drop(); } } );
   }
   dropPlay() {
     for ( const m of this._posed?.meshes || [] ) m.removeFromParent();

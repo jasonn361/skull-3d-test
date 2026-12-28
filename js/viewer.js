@@ -20,6 +20,7 @@ import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlin
 import { DrawnAhead } from './ahead.js'; // the chip's programs, made before the first tap
 import { Together } from './together.js'; // the parts that look alike, drawn in one go
 import { MoveSize, moveText } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
+import { Picture } from './picture.js'; // the memory the picture is drawn into
 import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
 // brief 07: models packed with EXT_meshopt_compression (tools/meshopt_pack.py: lossless codecs, positions and
@@ -336,11 +337,14 @@ export class Viewer {
     this.listeners = {};
 
     // stencil: the x-ray of a selected part shows only where another part is in front of it
-    const renderer = new THREE.WebGLRenderer( { canvas, antialias: opts.antialias !== false, alpha: true, stencil: true, powerPreference: 'high-performance' } );
+    const smooth = opts.antialias !== false;
+    this.picture = new Picture( canvas, { smooth, own: opts.ownPicture !== false } );
+    const renderer = new THREE.WebGLRenderer( this.picture.options( smooth ) );
     renderer.setClearColor( 0x000000, 0 );
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer = renderer;
-    this.antialias = renderer.getContext().getContextAttributes()?.antialias ?? false;
+    this.picture.of( this );
+    this.antialias = this.picture.samples > 0;
     this.shaderPath = 'cel shader';
     renderer.debug.onShaderError = ( gl, program, vs, fs ) => {
       const log = ( gl.getShaderInfoLog( vs ) || '' ) + ( gl.getShaderInfoLog( fs ) || '' ) + ( gl.getProgramInfoLog( program ) || '' );
@@ -761,6 +765,7 @@ export class Viewer {
     } );
     canvas.addEventListener( 'webglcontextrestored', () => {
       this.contextRestored ++;
+      this.picture.again();
       this.ahead.again();
       this.emit( 'context', { lost: false } );
       this.requestRender();
@@ -802,10 +807,12 @@ export class Viewer {
   // same and bought nothing. Now it is tried once, measured against the sharp picture, and stays sharp. The frames
   // of a Play have a ladder of their own for that (this._dynKind, see _frame): what holds a Play back says nothing
   // about plain turning.
-  get lowRatio() {
+  // (2026-12-28) A step no longer re-makes the canvas, nor does the start or the end of a movement: js/picture.js.
+  get lowRatio() { return this._lowAt( this._dyn || 0 ); }
+  _lowAt( step ) {
     const base = Math.min( window.devicePixelRatio || 1, 1 ), hi = this.highRatio, s = this.moveScale;
     if ( hi <= base ) return base * s;
-    if ( s >= 1 ) return Math.round( ( hi - ( hi - base ) * ( this._dyn || 0 ) / DYN_STEPS ) * 100 ) / 100;
+    if ( s >= 1 ) return Math.round( ( hi - ( hi - base ) * step / DYN_STEPS ) * 100 ) / 100;
     return s >= 0.75 ? base : base * 0.75;
   }
   // one moving frame drawn dt ms after the one before it: the moving picture's step (see lowRatio)
@@ -3937,8 +3944,7 @@ export class Viewer {
     this.camera.aspect = w / h;
     this._updateMaxDistance();
     shared.uViewport.value.set( w, h );
-    this.renderer.setPixelRatio( this._ratioNow() );
-    this.renderer.setSize( w, h, false );
+    this.setRatioNow( this._ratioNow(), true );
     this._applyOffset();
     this.camera.updateProjectionMatrix();
     // draw at once so the cleared canvas never shows (not while a level is being swapped)
@@ -4103,7 +4109,7 @@ export class Viewer {
     if ( moving && wasMoving && follows ) this._dynFrame( sinceFrame );
     this._dyn = this.moveSize[ this._dynKind ].step;
     const ratio = this.forcedRatio || ( ( moving || this._restTimer ) ? this.lowRatio : this.highRatio );
-    if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
+    this.setRatioNow( ratio );
     this.together.onTheMove = moving || !! this._restTimer; // (the finished picture is made of the full lists)
     if ( moving || this._restTimer || pulsing || this._fingers.size ) this.renderNow();
     else this.ahead.drawWith( () => this.renderNow() );
@@ -4126,6 +4132,7 @@ export class Viewer {
     if ( ! moving && ! this._restTimer && ! ( pulsing && this._pulse.rested ) ) {
       if ( pulsing ) this._pulse.rested = true;
       if ( this._keptTreesLater ) { this._keptTreesLater = false; this._keptTreesSoon(); }
+      this.picture.ahead();
       this.emit( 'rest' );
       this._turnSoon();
       this._learnAtRest();
@@ -4188,7 +4195,35 @@ export class Viewer {
     if ( this._viewName ) this._checkViewName();
     this.camera.updateProjectionMatrix();
     shared.uPx.value = this.renderer.getPixelRatio(); // suture lines keep their CSS width
-    const t0 = performance.now();
+    const t0 = performance.now(), ink = this.ink;
+    let inkOn = false;
+    this.picture.begin();
+    try { inkOn = this._draw(); } finally { this.picture.end(); }
+    this.lastRenderMs = performance.now() - t0;
+    const info = this.renderer.info.render;
+    // (the off-screen picture of the ink outlines counts: it is drawn for every frame)
+    this.lastInfo = { calls: info.calls + ( inkOn ? ink.lastCalls : 0 ), triangles: info.triangles + ( inkOn ? ink.lastTriangles : 0 ) };
+    this.frameCount ++;
+    this.emit( 'frame' );
+    if ( ! this.firstFrameAt ) {
+      this.firstFrameAt = performance.now();
+      this.emit( 'firstframe', this.firstFrameAt );
+      // the refresh is learned once the start work is over (see _learnOnce); this timer is only
+      // for a page whose bounds trees are never built (it waits while they are being built)
+      let waits = 0;
+      const later = () => {
+        if ( this._treesBuilding && ++ waits < 4 ) this._learnTimer = setTimeout( later, 5000 );
+        else this._learnOnce( 'timer' );
+      };
+      this._learnTimer = setTimeout( later, 5000 );
+    }
+    if ( this._needTrees ) this.buildTreesSoon();
+    if ( this.afterRender ) { const f = this.afterRender; this.afterRender = null; f(); }
+    if ( this._drawnQ?.length ) { const q = this._drawnQ; this._drawnQ = []; this._inTurn( q ); }
+  }
+
+  // the picture itself; returns whether the ink outlines are in it
+  _draw() {
     const renderer = this.renderer;
     // the ink outlines: the parts' off-screen picture first; the hulls only when the ink is off
     const ink = this.ink;
@@ -4217,27 +4252,7 @@ export class Viewer {
     } else {
       drawScene();
     }
-    this.lastRenderMs = performance.now() - t0;
-    const info = this.renderer.info.render;
-    // (the off-screen picture of the ink outlines counts: it is drawn for every frame)
-    this.lastInfo = { calls: info.calls + ( inkOn ? ink.lastCalls : 0 ), triangles: info.triangles + ( inkOn ? ink.lastTriangles : 0 ) };
-    this.frameCount ++;
-    this.emit( 'frame' );
-    if ( ! this.firstFrameAt ) {
-      this.firstFrameAt = performance.now();
-      this.emit( 'firstframe', this.firstFrameAt );
-      // the refresh is learned once the start work is over (see _learnOnce); this timer is only
-      // for a page whose bounds trees are never built (it waits while they are being built)
-      let waits = 0;
-      const later = () => {
-        if ( this._treesBuilding && ++ waits < 4 ) this._learnTimer = setTimeout( later, 5000 );
-        else this._learnOnce( 'timer' );
-      };
-      this._learnTimer = setTimeout( later, 5000 );
-    }
-    if ( this._needTrees ) this.buildTreesSoon();
-    if ( this.afterRender ) { const f = this.afterRender; this.afterRender = null; f(); }
-    if ( this._drawnQ?.length ) { const q = this._drawnQ; this._drawnQ = []; this._inTurn( q ); }
+    return inkOn;
   }
 
   // Learning the screen's refresh. At the first frame the page is at its busiest (the bounds
@@ -4355,7 +4370,15 @@ export class Viewer {
     this.camera.lookAt( c.target );
   }
 
-  setRatioNow( r ) { if ( this.renderer.getPixelRatio() !== r ) this.renderer.setPixelRatio( r ); }
+  // The viewer's own picture is drawn with r pixels to a point of the page. The canvas keeps the size of the sharp picture
+  // meanwhile (js/picture.js). anew: the view has another size.
+  setRatioNow( r, anew = false ) {
+    const R = this.renderer, most = Math.max( this.highRatio, r );
+    this.picture.alone( () => {
+      if ( R.getPixelRatio() !== r ) R.setPixelRatio( r );
+      if ( anew ) R.setSize( this.width, this.height, false );
+    }, Math.floor( this.width * most ), Math.floor( this.height * most ) );
+  }
 
   gpuString() {
     const gl = this.renderer.getContext();

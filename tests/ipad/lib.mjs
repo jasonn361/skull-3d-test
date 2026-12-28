@@ -243,6 +243,52 @@ export async function turnDuring( page, ms ) {
   return Math.acos( Math.min( 1, ( a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) / d ) ) * 180 / Math.PI;
 }
 
+// Where the look of one thing hangs on whether another is shown, the code says so with a class (a style rule that asks for it
+// itself is dear in Safari: tests/style_rules.mjs). Each of them must say what is so: returns those that do not. Asked at the
+// end of every check (run.mjs).
+export function classesRight( page ) {
+  return page.evaluate( () => {
+    const out = [], $ = ( s ) => document.querySelector( s ), up = ( s ) => !! $( s ) && ! $( s ).hidden;
+    const same = ( e, name, want ) => { if ( e && e.classList.contains( name ) !== want ) out.push( ( e.id ? '#' + e.id : '.' + e.classList[ 0 ] ) + '.' + name + ( want ? ' is missing' : ' stands there for nothing' ) ); };
+    if ( ! window.skullApp?.viewer?.picture ) return out;   // (a build from before these classes)
+    same( $( '#notice' )?.parentElement, 'notice-on', up( '#notice' ) );
+    same( $( '.card-head' ), 'no-step', ! up( '#card-step' ) );
+    same( $( '.card-head' ), 'has-back', up( '#card-back' ) );
+    same( $( '#card-path' ), 'and-facts', [ ...$( '#card-facts' )?.children || [] ].some( ( x ) => ! x.hidden ) );
+    same( $( '#parts-tree' ), 'all-off', up( '#parts-off' ) );
+    if ( document.documentElement.dataset.page === 'home' ) { same( $( '#home-today' ), 'alone', ! up( '#home-last' ) ); same( $( '#home-last' ), 'alone', ! up( '#home-today' ) ); }
+    same( $( '#home' ), 'under-news', up( '#update-banner' ) );
+    if ( up( '#install-hint' ) ) same( $( '#install-hint' ), 'card-open', up( '#card' ) );
+    const all = [ ...document.querySelectorAll( '#card .card-actions > *' ) ], shown = all.filter( ( x ) => ! x.hidden );
+    for ( const x of all ) same( x, 'alone', shown.length % 2 === 1 && x === shown[ shown.length - 1 ] );
+    return out;
+  } );
+}
+
+// The 3D view goes on as ever, but nothing is drawn any more: on this machine the processor would draw it, on an iPad the graphics chip does. For checks of
+// the page's own work. (Most parts are drawn many in one call, through an extension with calls of its own.)
+export const noDrawing = ( page ) => page.evaluate( () => {
+  const gl = window.skullApp.viewer.renderer.getContext(), many = gl.getExtension( 'WEBGL_multi_draw' );
+  for ( const f of [ 'drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'clear', 'blitFramebuffer' ] ) gl[ f ] = () => {};
+  if ( many ) for ( const f of [ 'multiDrawElementsWEBGL', 'multiDrawArraysWEBGL', 'multiDrawElementsInstancedWEBGL', 'multiDrawArraysInstancedWEBGL' ] ) many[ f ] = () => {};
+} );
+// The longest time (ms) for which the page could do nothing else while `act` and the `ms` after it ran: { own, drawn }. In Safari's engine from its own
+// time line, `own` = script, style and layout: this test browser paints the page and puts it together on the processor (up to 0.7 s for one picture of
+// an iPad's size), which on an iPad the graphics chip does, so that stands apart, in `drawn`. In Chrome's from a clock that ticks as often as it can
+export async function longestHold( page, act, ms = 1200 ) {
+  const S = inSafari( page ) ? page._connection?.toImpl?.( page )?.delegate?._session : null;
+  if ( S ) {
+    const seen = [], on = ( e ) => seen.push( e.record ), long = ( x ) => ( x.endTime - x.startTime ) * 1000, draws = ( x ) => x.type === 'Paint' || x.type === 'Composite';
+    S.on( 'Timeline.eventRecorded', on ); await S.send( 'Timeline.enable' ).catch( () => {} ); await S.send( 'Timeline.start', { maxCallStackDepth: 1 } );
+    try { await act(); await page.waitForTimeout( ms ); } finally { await S.send( 'Timeline.stop' ).catch( () => {} ); S.off( 'Timeline.eventRecorded', on ); }
+    const tasks = seen.filter( ( x ) => x.endTime ).map( ( x ) => ( x.type === 'RenderingFrame' ? ( x.children || [] ).filter( ( c ) => c.endTime ) : [ x ] ) ), most = ( want ) => Math.round( Math.max( 0, ...tasks.map( ( t ) => t.filter( want ).reduce( ( a, x ) => a + long( x ), 0 ) ) ) );
+    return { own: most( ( x ) => ! draws( x ) ), drawn: most( draws ), tasks: tasks.length };
+  }
+  await page.evaluate( () => { const H = window.__held = { at: performance.now(), most: 0, on: true, n: 0 }, beat = () => { const now = performance.now(); H.most = Math.max( H.most, now - H.at ); H.at = now; H.n ++; if ( H.on ) setTimeout( beat, 0 ); }; setTimeout( beat, 0 ); } );
+  await act(); await page.waitForTimeout( ms );
+  return page.evaluate( () => { const H = window.__held; H.on = false; return { own: Math.round( Math.max( H.most, performance.now() - H.at ) ), drawn: 0, tasks: H.n }; } );
+}
+
 // ---- pictures, analysed inside the page (decoded by the browser itself)
 export async function shot( page, clip ) { return ( await page.screenshot( clip ? { clip } : {} ) ).toString( 'base64' ); }
 // share of pixels that differ clearly between two screenshots of the same size
