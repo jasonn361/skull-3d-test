@@ -336,15 +336,6 @@
    "lang": "vi"
   },
   {
-   "id": "bt-hmu-gp-xuong",
-   "title": "Đại cương về hệ xương - Giải phẫu Y Hà Nội (testyhoc.vn)",
-   "publisher": "hmu-giai-phau",
-   "url": "https://testyhoc.vn/dai-cuong-ve-he-xuong-giai-phau-y-ha-noi",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
-  },
-  {
    "id": "bt-hmu-mohoc",
    "title": "[Mô Phôi 2] Mô liên kết - chép lại từ sách Mô - Phôi, phần Mô học (Trịnh Bình chủ biên, NXB Y học 2007; sách của Đại học Y Hà Nội)",
    "publisher": "hmu-mo-hoc",
@@ -480,15 +471,6 @@
    "lang": "vi"
   },
   {
-   "id": "bt-ntp-ct",
-   "title": "Chẩn đoán cắt lớp vi tính trong chấn thương sọ não - Bệnh viện Nguyễn Tri Phương",
-   "publisher": "bv-nguyen-tri-phuong",
-   "url": "https://bvnguyentriphuong.com.vn/ngoai-than-kinh/chan-doan-cat-lop-vi-tinh-trong-chan-thuong-so-nao",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
-  },
-  {
    "id": "bt-ntt-mohoc",
    "title": "Tóm tắt lý thuyết Mô học cơ bản - Đại học Nguyễn Tất Thành (studocu)",
    "publisher": "nguyen-tat-thanh",
@@ -505,15 +487,6 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
-  },
-  {
-   "id": "bt-rh-ct",
-   "title": "CLVT sọ não: chấn thương sọ não - radiologyhanoi.com (slideshare)",
-   "publisher": "radiologyhanoi",
-   "url": "https://www.slideshare.net/NguyenThaiBinh4/radiologyhanoicom-clvt-so-nao-chn-thng-so-nao",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
   },
   {
    "id": "bt-seer-class",
@@ -579,15 +552,6 @@
    "lang": "en"
   },
   {
-   "id": "bt-tltv-moxuong",
-   "title": "Đề tài Mô xương và quá trình tạo xương (tailieu.tv; tiểu luận, dẫn Trịnh Bình 2004)",
-   "publisher": "tailieu-tv",
-   "url": "https://tailieu.tv/tai-lieu/de-tai-mo-xuong-va-qua-trinh-tao-xuong-26318/",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
-  },
-  {
    "id": "bt-tma-bone",
    "title": "Ultrastructure of Bone - TeachMeAnatomy",
    "publisher": "teachmeanatomy",
@@ -604,24 +568,6 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
-  },
-  {
-   "id": "bt-tma-venous",
-   "title": "The Venous Drainage of the Central Nervous System - TeachMeAnatomy",
-   "publisher": "teachmeanatomy",
-   "url": "https://teachmeanatomy.info/neuro/vessels/venous-drainage/",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "bt-tn-giaiphau",
-   "title": "Bài giảng Giải phẫu học tập 1 - Đại học Y khoa Thái Nguyên (slideshare)",
-   "publisher": "thai-nguyen",
-   "url": "https://www.slideshare.net/slideshow/ebook-bi-ging-gii-phu-hc-tp-1-h-y-khoa-thi-nguyn/55492414",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
   },
   {
    "id": "bt-tn-mophoi",
@@ -901,15 +847,6 @@
    "licence": "CC BY-SA 4.0; read and cite",
    "use": "cite",
    "lang": "en"
-  },
-  {
-   "id": "bt-yct-mangnao",
-   "title": "Màng não tuỷ - Y Cần Thơ",
-   "publisher": "y-can-tho",
-   "url": "https://ycantho.com/content/2/2/1815/7/mang-nao-tuy.html",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
   },
   {
    "id": "cc-ischial-bursitis",
@@ -17206,28 +17143,10 @@
    "lang": "en"
   },
   {
-   "id": "bt-anatomyapp-posterior-membrane",
-   "title": "Posterior atlantoaxial membrane",
-   "publisher": "anatomy.app",
-   "url": "https://anatomy.app/article/joints-of-the-spine/posterior-atlantoaxial-membrane",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
    "id": "bt-radiopaedia-atlas",
    "title": "Atlas (C1)",
    "publisher": "radiopaedia",
    "url": "https://radiopaedia.org/articles/atlas-c1",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "bt-radiopaedia-craniocervical",
-   "title": "Craniocervical junction",
-   "publisher": "radiopaedia",
-   "url": "https://radiopaedia.org/articles/craniocervical-junction",
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"

@@ -785,41 +785,6 @@
    ]
   },
   {
-   "id": "f.bc_posterior_atlantoaxial_membrane.identity",
-   "about": "bc_posterior_atlantoaxial_membrane",
-   "kind": "identity",
-   "depth": "core",
-   "where": [
-    "cut_spine_c1_c2"
-   ],
-   "text": {
-    "vi": "Chỗ bám: màng đội – trục sau căng giữa cung sau đốt đội và hai mảnh cung đốt trục.",
-    "en": "Attachments: the posterior atlanto-axial membrane stretches between the posterior arch of the atlas and the laminae of the axis."
-   },
-   "sources": [
-    "kh-atlantoaxial",
-    "anatomyapp-posterior-membrane",
-    "gray-atlas-axis"
-   ]
-  },
-  {
-   "id": "f.bc_posterior_atlantoaxial_membrane.flava",
-   "about": "bc_posterior_atlantoaxial_membrane",
-   "kind": "relation",
-   "depth": "core",
-   "where": [
-    "cut_spine_c1_c2"
-   ],
-   "text": {
-    "vi": "Màng là phần tiếp tục lên trên của các dây chằng vàng.",
-    "en": "It is the upward continuation of the yellow ligaments (ligamenta flava)."
-   },
-   "sources": [
-    "kh-atlantoaxial",
-    "radiopaedia-craniocervical"
-   ]
-  },
-  {
    "id": "f.lgg.atlanto_axial_median.pivot",
    "about": "lgg.atlanto_axial_median",
    "kind": "articulation",
@@ -1094,24 +1059,10 @@
    "lang": "en"
   },
   {
-   "id": "anatomyapp-posterior-membrane",
-   "title": "Posterior atlantoaxial membrane",
-   "publisher": "anatomy.app",
-   "url": "https://anatomy.app/article/joints-of-the-spine/posterior-atlantoaxial-membrane",
-   "lang": "en"
-  },
-  {
    "id": "radiopaedia-atlas",
    "title": "Atlas (C1)",
    "publisher": "radiopaedia",
    "url": "https://radiopaedia.org/articles/atlas-c1",
-   "lang": "en"
-  },
-  {
-   "id": "radiopaedia-craniocervical",
-   "title": "Craniocervical junction",
-   "publisher": "radiopaedia",
-   "url": "https://radiopaedia.org/articles/craniocervical-junction",
    "lang": "en"
   },
   {
@@ -1215,6 +1166,9 @@
    "spongy_bone": "share of bone 0.60 at the tip of the dens to 0.45 at its base (Wang 2018, https://pmc.ncbi.nlm.nih.gov/articles/PMC7054950); least of all just below the dens (Heggeness 1993, Gebauer 2006): there two or three meshes are drawn as one (atlas_cut.LOOSE)",
    "room": "the models' joints between skull, atlas and axis stand too close or run into each other (at most 1.5 mm a bone): both give way by half (spine_cut.joint_room)",
    "posterior_membrane": "the model has it as the uppermost piece of the yellow ligaments; the app's card of these says \"from the axis down\", and textbooks give it its own name"
+  },
+  "joint_capsule": {
+   "mean": "cervical 0.42 with sd 0.07, lumbar 2.65 with sd 0.30 (Claeson and Barocas 2017, table 1 of https://pmc.ncbi.nlm.nih.gov/articles/PMC5473938/); other papers give the lumbar one about 1 to 2. Drawn: these two, eased from one into the other through the thoracic spine (spine_cut.CAPSULE), where no source measures it; the cards call the thickness approximate"
   }
  }
 }

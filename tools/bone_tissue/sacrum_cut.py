@@ -1,7 +1,7 @@
-# Cut view of the sacrum and the coccyx, from the app's own models (models/vertebral_column; the disc between the two:
-# models/pelvis_ligaments). Two cuts in one view:
+# Cut view of the sacrum and the coccyx, from the app's own models (models/vertebral_column; the disc between the two and the
+# ligaments over it: models/pelvis_ligaments). Two cuts in one view:
 #   lengthwise in the median plane: the right half of both bones with their disc, as in the spine's views (spine_cut.py:
-#   class Sacrum), with the sacral canal down to the sacral hiatus;
+#   class Sacrum), with the sacral canal down to the sacral hiatus, and the ligaments in front of the disc and behind it;
 #   across, square to the bone, through the first pair of sacral foramina: the part below the cut, seen from above. There the
 #   sacral canal is open on each side to an anterior and to a posterior foramen.
 # What the models do not hold (the layers inside) is drawn from published measurements: facts_research_5.json, block
@@ -13,14 +13,18 @@ import shapely
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
+from atlas_cut import room_before
 from cut_face import _area, fitted, marrow
 from femur_cut import section, smooth_outline
 from geom import polys_of, prism, translate
-from joint_surface import along_cut, cut_ring
+from joint_surface import along_cut, cut_ring, dots, normals
 from spine_cut import (BONES, GAP, MEDIAN, ROOT, TO_BODY, Bone, Frame, Parts, Sacrum, at_body, cut_solid, largest, median, median_shapes,
-                       pillow, small_face, span, square_to, surface)
+                       pillow, small_face, span, square_to, surface, thicker)
 
-DISC = os.path.join(ROOT, 'models', 'pelvis_ligaments', 'ligaments_full.glb'), 'lig.sacrococcygeal'
+LIGAMENTS = os.path.join(ROOT, 'models', 'pelvis_ligaments', 'ligaments_full.glb')
+DISC = 'lig.sacrococcygeal'
+SHEETS = 'lig.anterior_sacrococcygeal', 'lig.deep_posterior_sacrococcygeal', 'lig.superficial_posterior_sacrococcygeal'
+THICK = 0.0010                                                        # these three are drawn this thick (approximate)
 FORAMINA = 0.355                                                      # where the cut across goes, as a share of the length of the sacrum's front in the midline: there the model's first foramina are open to the front and to the back and, on both sides, to the canal
 WALL = dict(front=0.0016, back=0.0009, wing=(0.0014, 0.0010), arch=0.0010)     # compact bone on that cut: of the body, of the lateral parts (in front and elsewhere), of the back wall
 COCCYX_WALL = 0.0007                                                  # and that of the coccyx (approximate)
@@ -37,6 +41,23 @@ def across_plane(S):
     return f, b, Frame([[-1.0, 0, 0], -TO_BODY([*e, 0]), TO_BODY([-e[1], e[0], 0])], at_body((f + b) / 2)[0])
 
 
+def laid(k, h):
+    """One of the ligaments that run over the joint of the two bones, as thick as it is drawn. The model's thin sheets stand a
+    little off what they lie on: the one in front and the deep one behind are brought to the bones and the disc. The outer one
+    behind bridges the lower end of the canal, and stays."""
+    P, I = thicker(*surface(LIGAMENTS, k, h), THICK)
+    if k == SHEETS[2]:
+        return P, I
+    S, N = [], []
+    for X, J in (surface(BONES, 'sacrum'), surface(BONES, 'coccyx'), surface(LIGAMENTS, DISC)):
+        n, c = normals(X, J), X[J].mean(1)
+        on = (n[:, 2] * (1 if k == SHEETS[0] else -1) > 0.3) & (np.abs(c[:, 0]) < 0.012) & (c[:, 1] < 0.900)
+        q, t = dots(X, J[on], 0.0008)
+        S.append(q)
+        N.append(n[on][t])
+    return room_before(P, I, np.vstack(S), np.vstack(N), 0.0, 0.012, reach=0.002), I
+
+
 def line(p, q, lv, free=FREE):
     """A line with a bar at each end between two places of a cut face, a little short of both."""
     p, q = np.asarray(p, float), np.asarray(q, float)
@@ -45,7 +66,7 @@ def line(p, q, lv, free=FREE):
 
 
 def half(lv, rng):
-    """The right half of the sacrum and the coccyx with the disc between them, cut in the median plane."""
+    """The right half of the sacrum and the coccyx with the disc between them and their ligaments, cut in the median plane."""
     frame, out = Frame(MEDIAN), Parts()
     body, arch = median_shapes('s1')
     S = Sacrum(body)
@@ -64,19 +85,22 @@ def half(lv, rng):
         rooms.append(room)
         spaces.append(cells)
     bones, rooms, spaces, left = (unary_union(g) for g in ([body, arch, tail], rooms, spaces, S.remains))
-    # the disc: the model's, brought to the bones it is fastened to
-    P, I = surface(*DISC, 2 * lv['h'])
-    solid, disc = cut_solid(P, I, frame, 0.8 * DEEP)
-    disc = _area(unary_union([disc, unary_union([disc, bones]).buffer(0.0003).buffer(-0.0003).intersection(disc.buffer(0.0009))]).difference(bones))
-    drawn = fitted({'left': left, 'wall': bones.difference(unary_union([rooms, left])), 'spaces': spaces, 'struts': rooms.difference(spaces), 'disc': disc},
-                   min(lv['tol'], 0.3 * lv['st']))
+    # the disc and the ligaments: the model's, brought to the bones they are fastened to
+    soft, behind = {}, {}
+    for k in (DISC, *SHEETS):
+        behind[k], g = cut_solid(*(surface(LIGAMENTS, k, 2 * lv['h']) if k == DISC else laid(k, 2 * lv['h'])), frame, 0.8 * DEEP)
+        soft[k] = _area(unary_union([g, unary_union([g, bones]).buffer(0.0003).buffer(-0.0003).intersection(g.buffer(0.0009))]).difference(bones))
+    drawn = fitted({'left': left, 'wall': bones.difference(unary_union([rooms, left])), 'spaces': spaces, 'struts': rooms.difference(spaces), **soft},
+                   min(lv['tol'], 0.3 * lv['st']), 0.0001)
     out.bone(drawn, rooms, [B.cut, cut], DEEP, lv['tol'] * 1.2, ('left',))
     out.put('bc_sacral_disc_remains', pillow(drawn['left'], -DEEP, 0.0001, 0.0003))
-    out.put(DISC[1], solid, prism(drawn['disc'], -DEEP, 0.0))
+    for k in soft:
+        out.put(k, behind[k], prism(drawn[k], -DEEP, 0.0))
     # the sacral canal, and the hiatus where it is open at the back: from the lower end of its back wall to the end of the sacrum
     out.put('bc_sacral_canal', line(*S.canal(arch), lv, free=0.0))
     rim = np.array(arch.exterior.coords)
-    out.put('bc_sacral_hiatus', line(rim[np.argmin(rim[:, 1])], S.edges[1].coords[-1], lv))
+    gap = LineString([rim[np.argmin(rim[:, 1])], S.edges[1].coords[-1]]).difference(unary_union([drawn[k] for k in SHEETS]))
+    out.put('bc_sacral_hiatus', line(*max(getattr(gap, 'geoms', [gap]), key=lambda g: g.length).coords, lv))
     return out
 
 

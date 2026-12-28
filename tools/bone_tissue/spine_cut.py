@@ -877,6 +877,14 @@ def at_body(p, w=0.0):
 
 
 SHEET = 0.00053                                                       # how thick the model's own sheets are
+CAPSULES = 'lig.zygapophysial_capsules'                               # of the joints between the arches
+CAPSULE_SHEET = 0.0003                                                # as thick as the model has them,
+CAPSULE = {'c2': 0.00042, 'c7': 0.00042, 'l1': 0.00265, 'l5': 0.00265}      # and as measured in the neck and in the lumbar spine (between them: approximate)
+
+
+def thicker(P, I, to):
+    """One of the model's thin sheets, grown on both sides to this thickness."""
+    return P + vertex_normals(P, I) * (to - SHEET) / 2, I
 
 
 def until(P, D, T, far):
@@ -931,6 +939,22 @@ def ligament_solids(M, lv):
             P, I = np.vstack([P, P * [-1.0, 1, 1]]), np.vstack([I, I[:, ::-1] + len(P)])
         out[name] = P, I
     return out
+
+
+def capsules(M, lv):
+    """The capsules of the two joints between the arches of the pair: the model's thin sheets round them, grown inward to their
+    thickness."""
+    out = []
+    for side in 'rl':
+        P, I = surface(LIGS, 'lig.zygapophysial_capsules_' + side, 2 * lv['h'])
+        own = pieces(I, len(P))
+        rows = sorted((I[own == k] for k in np.unique(own)), key=lambda J: -P[np.unique(J)][:, 1].mean())     # (from the axis down)
+        P, I = used(P, rows[COLUMN.index(M.a) - 1])
+        N = vertex_normals(P, I)
+        inner = (N * (P.mean(0) - P)).sum(1) > 0
+        out.append((P + N * inner[:, None] * (by_level(CAPSULE, M.a) - CAPSULE_SHEET), I))
+    (P, I), (Q, J) = out
+    return np.vstack([P, Q]), np.vstack([I, J + len(P)])
 
 
 def on_the_column(P, N, M):
@@ -1282,7 +1306,7 @@ def across(lv, rng, a, b):
     faces = {'wall': bones.difference(rooms), 'spaces': spaces, 'struts': rooms.difference(spaces), 'cartilage': unary_union(cart),
              'nucleus': plan.core}
     faces.update({'ring%d' % i: g for i, g in enumerate(plan.rings())})
-    solids = ligament_solids(M, lv)
+    solids = {**ligament_solids(M, lv), CAPSULES: capsules(M, lv)}
     for k, w in SIDE.items():
         if k in M.lig and not M.lig[k].is_empty:                      # those in the median plane: as broad as they are drawn
             m = pillow(M.lig[k].simplify(0.0002), 0.0, w, min(0.45 * w, 0.0012), steps=2, bottom=False)

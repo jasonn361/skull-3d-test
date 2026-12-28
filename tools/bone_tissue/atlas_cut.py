@@ -18,9 +18,9 @@ from cut_face import _area, fitted, marrow
 from femur_cut import smooth_outline, vertex_normals
 from geom import merge, polys_of, prism, scale, translate
 from joint_surface import along_cut, cut_ring, dots, nearest, normals
-from spine_cut import (ATLAS, DENS_WALL, FLAVUM_BESIDE, GAP, LIGS, MEDIAN, RIM, SHEET, SIDE, SLIT, TO_BODY, Bone, Frame, Parts, between, body_room,
-                       body_struts, bone, by_size, cut_solid, eased, ended, faces_at, flava, joint_room, largest, median, pillow, plane, small_face, span,
-                       surface, vein, welded, within)
+from spine_cut import (ATLAS, DENS_WALL, GAP, LIGS, MEDIAN, RIM, SIDE, SLIT, TO_BODY, Bone, Frame, Parts, between, body_room,
+                       body_struts, bone, by_size, cut_solid, eased, ended, faces_at, joint_room, largest, median, pillow, plane, small_face, span,
+                       surface, thicker, vein, welded, within)
 
 PAIRS = {'c0': [('c0', 'c1')], 'c1': [('c0', 'c1'), ('c1', 'c2')], 'c2': [('c1', 'c2')]}       # the joints of each bone in this view
 LEVEL = 1.5415                                                        # height of the cut across: there it meets both arches of the atlas, its transverse processes, the dens and the transverse ligament
@@ -37,24 +37,21 @@ TECTORIAL = 0.0010                                                    # and this
 LINE = 0.00036                                                        # half as thick as the line that shows how wide the canal is
 DEEP = 0.0008                                                         # how far the layers of a cut face reach into the bone
 LOOSE = 1.5345, 0.0036                                                # where the dens joins the body the spongy bone is loosest: the middle of that place, half its height
-MEMBRANE_ID = 'bc_posterior_atlantoaxial_membrane'                    # between the arch of the atlas and the laminae of the axis: the model has it with the yellow ligaments
+BANDS = 'lig.cruciform_longitudinal'                                  # the bands that run up and down from the transverse ligament
+CAPSULES = 'lig.atlanto_occipital_capsule', 'lig.lateral_atlantoaxial_capsule'     # of the joints on either side: they are cut in the frontal piece
 
 
 # ------------------------------------------------------------------ the ligaments
-def thicker(P, I, to):
-    """One of the model's thin sheets, grown on both sides to this thickness."""
-    return P + vertex_normals(P, I) * (to - SHEET) / 2, I
-
-
-def room_before(P, I, S, N, need, wide, both=True):
+def room_before(P, I, S, N, need, wide, both=True, reach=0.005):
     """A ligament brought to a surface behind which or before which it lies (its points S with the normals N): until its side
-    toward that surface stands `need` off it (both: it may also come nearer), within `wide` of the midline."""
+    toward that surface stands `need` off it (both: it may also come nearer), within `wide` of the midline and `reach` of the
+    surface."""
     for _ in range(4):
         n = vertex_normals(P, I)
         i, d = nearest(P, S)
         v = P - S[i]
         gap = (v * N[i]).sum(1)
-        on = ((n * N[i]).sum(1) < -0.3) & (np.abs(P[:, 0]) < wide) & (np.abs(gap) < 0.005) & (np.linalg.norm(v - gap[:, None] * N[i], axis=1) < 0.0012)
+        on = ((n * N[i]).sum(1) < -0.3) & (np.abs(P[:, 0]) < wide) & (np.abs(gap) < reach) & (np.linalg.norm(v - gap[:, None] * N[i], axis=1) < 0.0012)
         way = need - gap[on]
         P = P + eased(P, P[on], (way if both else np.maximum(way, 0))[:, None] * N[i][on], 0.0035, 0.0085, 0.002)
     return P
@@ -75,20 +72,23 @@ def ligaments(h):
     """The ligaments of this view: {part: (points, triangles)}, in the body's coordinates."""
     if h in _LIGAMENTS:
         return _LIGAMENTS[h]
-    out = {'lig.' + k: surface(LIGS, 'lig.' + k, h) for k in ('apical_dens', 'transverse_atlas')}
-    (P, I), (Q, J) = (surface(LIGS, 'lig.alar_' + k, h) for k in 'rl')
-    out['lig.alar'] = np.vstack([P, Q]), np.vstack([I, J + len(P)])
+    out = {'lig.' + k: surface(LIGS, 'lig.' + k, h) for k in ('apical_dens', 'transverse_atlas', 'cruciform_longitudinal')}
+    for k in ('lig.alar', 'lig.lateral_atlanto_occipital', *CAPSULES):                      # (one on each side)
+        (P, I), (Q, J) = (surface(LIGS, k + side, h) for side in ('_r', '_l'))
+        out[k] = np.vstack([P, Q]), np.vstack([I, J + len(P)])
+    for k in CAPSULES:
+        out[k] = thicker(*out[k], MEMBRANE)
     # the transverse ligament lies on the back of the dens, with cartilage and a slit between them
     P, I = bone('c2', 0.002)
     S, N = facing(P + eased(P, *joint_room('c1', 'c2')['c2'], 0.002, 0.004, 0.001), I, 1.5385, 1.5480, 0.006)
     P, I = out['lig.transverse_atlas']
     out['lig.transverse_atlas'] = room_before(P, I, S, N, ATLAS + SLIT, 0.0055), I
-    # the tectorial membrane passes behind it
+    # the tectorial membrane passes behind it and behind its bands
     P, I = thicker(*surface(LIGS, 'lig.tectorial', h), TECTORIAL)
-    out['lig.tectorial'] = room_before(P, I, *facing(*out['lig.transverse_atlas'], 1.536, 1.550, 0.009), SLIT, 0.010, both=False), I
-    for k in ('anterior_atlanto_occipital', 'posterior_atlanto_occipital'):
+    P = room_before(P, I, *facing(*out['lig.transverse_atlas'], 1.536, 1.550, 0.009), SLIT, 0.010, both=False)
+    out['lig.tectorial'] = room_before(P, I, *facing(*out[BANDS], 1.528, 1.560, 0.004), SLIT, 0.010, both=False), I
+    for k in ('anterior_atlanto_occipital', 'posterior_atlanto_occipital', 'anterior_atlantoaxial', 'posterior_atlantoaxial'):
         out['lig.' + k] = thicker(*surface(LIGS, 'lig.' + k, h), MEMBRANE)
-    out[MEMBRANE_ID] = thicker(*flava(1.531, h), MEMBRANE)
     for k in ('anterior_longitudinal', 'posterior_longitudinal'):
         P, I = surface(LIGS, 'lig.' + k, h)
         P, I = between(P, I[(P[I][:, :, 1] > BODY[0] - 0.02).any(1)], ([0, BODY[0] + 0.0012, 0], [0, -1, 0]))
@@ -226,15 +226,11 @@ def cut(lv, rng, frame, bones, ligs, ends=(), body=None, deep=DEEP):
     faces = {'vein': veins, 'wall': whole.difference(unary_union([rooms, veins])), 'spaces': spaces, 'struts': rooms.difference(spaces),
              'cartilage': within(unary_union(cart).difference(whole), frame, ends)}
     hard = unary_union([whole, faces['cartilage']])
-    behind, far = {}, {}
+    behind = {}
     for k, (P, I) in ligaments(2 * lv['h']).items():
         if k in ligs:
             own = (*ends, *(ligs[k] if isinstance(ligs, dict) else ()))
-            beside = k == MEMBRANE_ID and frame.R[2, 0] != 0          # (the two halves of this membrane begin beside the midline)
-            far[k] = FLAVUM_BESIDE if beside else 0.8 * deep
-            m, g = cut_solid(P, I, frame, far[k])
-            if beside:
-                g = cut_solid(P, I, Frame(frame.R, frame.o - FLAVUM_BESIDE * frame.R[2]))[1]
+            m, g = cut_solid(P, I, frame, 0.8 * deep)
             behind[k] = merge([ended(m, frame, own)] + [prism(q, 0.0, 0.0, bottom=False, walls=False).transformed(p.to(frame)) for p, q in faces_at(P, I, frame, own)])
             g = within(g, frame, own)
             if not g.is_empty:                                        # (it lies on what it is fastened to)
@@ -252,7 +248,7 @@ def cut(lv, rng, frame, bones, ligs, ends=(), body=None, deep=DEEP):
         if len(m.tri):
             out.put(k, m)
         if not drawn[k].is_empty:
-            out.put(k, prism(drawn[k], -max(deep, far[k] + 0.0003 * (far[k] > deep)), 0.0))
+            out.put(k, prism(drawn[k], -deep, 0.0))
     return out, drawn
 
 
@@ -271,8 +267,8 @@ def half(lv, rng):
         room = largest(body_room(g, 'c2').intersection(deep))
         ways = vein(g, 'c2', rng)[1].intersection(g)
         return room, body_struts(room, 'c2', rng, lv['sp'] * by_size('c2'), lv['st'] * by_size('c2')), ways
-    out, drawn = cut(lv, rng, Frame(MEDIAN), PAIRS, {'lig.apical_dens', 'lig.transverse_atlas', 'lig.tectorial', 'lig.anterior_atlanto_occipital', 'lig.posterior_atlanto_occipital',
-                                                     MEMBRANE_ID, 'lig.anterior_longitudinal', 'lig.posterior_longitudinal', 'lig.nuchal'}, SKULL_ENDS, body)
+    out, drawn = cut(lv, rng, Frame(MEDIAN), PAIRS, {'lig.apical_dens', 'lig.transverse_atlas', BANDS, 'lig.tectorial', 'lig.anterior_atlanto_occipital', 'lig.posterior_atlanto_occipital',
+                                                     'lig.anterior_atlantoaxial', 'lig.posterior_atlantoaxial', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal', 'lig.nuchal'}, SKULL_ENDS, body)
     out.put('bc_vertebral_canal', canal(drawn, (0.0, 1.5392), (0.05, 1.5392), lv))       # (at the height of the atlas)
     return out
 
@@ -283,7 +279,7 @@ LEVELLED = Frame([[-1.0, 0, 0], [0, 0, 1.0], [0, 1.0, 0]], [0, LEVEL, 0])
 def across(lv, rng):
     """The atlas and the dens cut across, level, through the transverse ligament: the part below, seen from above. Of the nuchal
     ligament only a slice, because the sheet would hide half of the axis' spinous process."""
-    ligs = dict.fromkeys(('lig.transverse_atlas', 'lig.tectorial', MEMBRANE_ID, 'lig.anterior_longitudinal', 'lig.posterior_longitudinal'), ())
+    ligs = dict.fromkeys(('lig.transverse_atlas', BANDS, 'lig.tectorial', 'lig.posterior_atlantoaxial', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal'), ())
     out, drawn = cut(lv, rng, LEVELLED, ('c1', 'c2'), {**ligs, 'lig.nuchal': (plane([0, LEVEL - SLICE, 0], [0, -1, 0]),)})
     out.put('bc_vertebral_canal', canal(drawn, (0.0, 0.0), (0.0, -0.05), lv))
     return out
@@ -292,7 +288,7 @@ def across(lv, rng):
 def frontal(lv, rng):
     """The three bones cut from side to side through the middle of the dens: the part behind, seen from the front."""
     frame = Frame([[1.0, 0, 0], [0, 1.0, 0], [0, 0, 1.0]], [0, 0, DEPTH])
-    return cut(lv, rng, frame, PAIRS, {'lig.apical_dens', 'lig.alar', 'lig.transverse_atlas', 'lig.tectorial'}, FRONTAL_ENDS)[0]
+    return cut(lv, rng, frame, PAIRS, {'lig.apical_dens', 'lig.alar', 'lig.transverse_atlas', BANDS, 'lig.tectorial', *CAPSULES, 'lig.lateral_atlanto_occipital'}, FRONTAL_ENDS)[0]
 
 
 def joint(lv, rng):
@@ -300,7 +296,7 @@ def joint(lv, rng):
     x, z, h = BLOCK
     ends = plane([x, 0, 0], [1, 0, 0]), plane([-x, 0, 0], [-1, 0, 0]), plane([0, 0, z], [0, 0, -1]), plane([0, LEVEL - h, 0], [0, -1, 0])
     fine = {**lv, **{k: lv[k] / TIMES for k in ('h', 'seam', 'tol', 'sp', 'st')}}                              # (drawn as fine as the rest when enlarged)
-    out = cut(fine, rng, LEVELLED, ('c1', 'c2'), {'lig.transverse_atlas', 'lig.tectorial'}, ends, deep=DEEP / TIMES)[0]
+    out = cut(fine, rng, LEVELLED, ('c1', 'c2'), {'lig.transverse_atlas', BANDS, 'lig.tectorial'}, ends, deep=DEEP / TIMES)[0]
     return {k: m.transformed(scale(TIMES)) for k, m in out.items()}
 
 

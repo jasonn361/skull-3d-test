@@ -607,7 +607,7 @@
   {"id":"lig.anterior_sacrococcygeal","layer":"ligament","names":{"vi":"dây chằng cùng – cụt trước","en":"anterior sacrococcygeal ligament"},"external":true},
   {"id":"lig.deep_posterior_sacrococcygeal","layer":"ligament","names":{"vi":"dây chằng cùng – cụt sau sâu","en":"deep posterior sacrococcygeal ligament"},"external":true},
   {"id":"lig.superficial_posterior_sacrococcygeal","layer":"ligament","names":{"vi":"dây chằng cùng – cụt sau nông","en":"superficial posterior sacrococcygeal ligament"},"external":true},
-  {"id":"sacrum.sacral_hiatus","layer":"bone","names":{"vi":"khe cùng","en":"sacral hiatus","vi_draft":true},"part":"sacrum","external":true},
+  {"id":"sacrum.sacral_hiatus","layer":"bone","names":{"vi":"lỗ cùng","en":"sacral hiatus","vi_draft":false},"part":"sacrum","external":true},
   {"id":"lig.lateral_sacrococcygeal","layer":"ligament","names":{"vi":"dây chằng cùng – cụt bên","en":"lateral sacrococcygeal ligament"},"external":true},
   {"id":"temporal_bone.mastoid_process","layer":"bone","names":{"vi":"mỏm chũm","en":"mastoid process"},"part":"temporal_bone","external":true},
   {"id":"temporal_bone","layer":"bone","names":{"vi":"xương thái dương","en":"temporal bone","vi_draft":false},"external":true},

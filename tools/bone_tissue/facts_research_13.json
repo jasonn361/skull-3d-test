@@ -424,40 +424,6 @@
    ]
   },
   {
-   "id": "f.lig.intra_articular_sternocostal.course",
-   "about": "lig.intra_articular_sternocostal",
-   "kind": "structure",
-   "depth": "core",
-   "where": [
-    "cut_sternum"
-   ],
-   "text": {
-    "vi": "Dây chằng này đi từ đầu trong của sụn sườn II đến lớp sụn sợi giữa cán ức và thân ức.",
-    "en": "It runs from the inner end of the second costal cartilage to the fibrocartilage between the manubrium and the body of the sternum."
-   },
-   "sources": [
-    "=kh-sternocostal-joints",
-    "=gray-sternocostal"
-   ]
-  },
-  {
-   "id": "f.lig.intra_articular_sternocostal.divides",
-   "about": "lig.intra_articular_sternocostal",
-   "kind": "function",
-   "depth": "core",
-   "where": [
-    "cut_sternum"
-   ],
-   "text": {
-    "vi": "Dây chằng chia khớp của sụn sườn II làm hai ngăn.",
-    "en": "It divides the joint of the second costal cartilage into two compartments."
-   },
-   "sources": [
-    "=kh-sternocostal-joints",
-    "=gray-sternocostal"
-   ]
-  },
-  {
    "id": "f.lgg.sternoclavicular.identity",
    "about": "lgg.sternoclavicular",
    "kind": "structure",

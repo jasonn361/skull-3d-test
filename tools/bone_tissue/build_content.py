@@ -114,7 +114,6 @@ PARTS = {
     'bc_dura_mater': ('màng não cứng', 'dura mater', ['màng cứng'], [], '#D9D3C7', '#A8B8C8', 'flat', False),
     'bc_basivertebral_vein': ('tĩnh mạch nền đốt sống', 'basivertebral veins', [], ['basivertebral vein'], '#4A5E9A', '#4A5E9A', 'spine', False),
     'bc_vertebral_canal': ('ống sống', 'vertebral canal', [], ['spinal canal'], '#7FC6A0', '#E58FB8', 'spine', False),
-    'bc_posterior_atlantoaxial_membrane': ('màng đội – trục sau', 'posterior atlanto-axial membrane', [], ['posterior atlantoaxial ligament'], '#D6CBA4', '#C79BE8', 'spine', True),
     'bc_sacral_disc_remains': ('vết tích đĩa gian đốt sống', 'remains of the intervertebral discs', [], [], FIBROCARTILAGE, FIBROCARTILAGE, 'spine', True),
     'bc_sacral_canal': ('ống cùng', 'sacral canal', ['ống xương cùng'], [], '#7FC6A0', '#F0A6C0', 'spine', False),
     'bc_anterior_sacral_foramina': ('lỗ cùng chậu hông', 'anterior sacral foramina', ['lỗ cùng trước'], [], '#E8A86E', '#E8A86E', 'spine', False),
@@ -138,7 +137,6 @@ PARTS = {
     'bc_xiphisternal_cartilage': ('sụn khớp ức – mũi kiếm', 'cartilage of the xiphisternal joint', [], [], CARTILAGE, CARTILAGE, 'chest', False),
     'bc_sternocostal_cavity': ('ổ khớp ức – sườn', 'cavity of the sternocostal joints', [], [], '#3A3F47', '#3F5E8C', 'chest', False),
     'bc_sternocostal_capsule': ('bao khớp ức – sườn', 'capsule of the sternocostal joints', [], [], CAPSULE, '#C79BE8', 'chest', False),
-    'lig.intra_articular_sternocostal': ('dây chằng trong khớp ức – sườn', 'intra-articular sternocostal ligament', [], [], LIGAMENT, '#E0A86A', 'chest', True),
     # the ribs (names: facts_research_14.json, notes)
     'bc_perichondrium': ('màng sụn', 'perichondrium', [], [], '#D9C9D6', '#C79BE8', 'rib', False),
     'bc_costal_groove': ('rãnh sườn', 'costal groove', [], [], '#3E9C74', '#3E9C74', 'rib', False),
@@ -235,24 +233,25 @@ for _limb, _meta, _ph, _home, _vd, _em, _ed in (
 SPINE = ['c%d' % i for i in range(1, 8)] + ['t%d' % i for i in range(1, 13)] + ['l%d' % i for i in range(1, 6)] + ['s1']
 SPINE_HOME = 'cut_spine_l3_l4'          # the home of the cards that only the spine's views have
 ATLAS = 'cut_spine_c1_c2'               # the atlas and the axis under the skull's rim (tools/bone_tissue/atlas_cut.py): no disc, own groups, own four cuts
-ATLAS_ONLY = {'bc_posterior_atlantoaxial_membrane', 'bc_atlas_axis_model'}
+ATLAS_ONLY = {'bc_atlas_axis_model'}
 SACRUM_ONLY = {'bc_sacral_disc_remains', 'bc_sacral_canal', 'bc_anterior_sacral_foramina', 'bc_posterior_sacral_foramina', 'bc_sacral_hiatus', 'bc_sacrum_model'}      # (and of those that only the sacrum has: its own view)
 SPINE_GROUPS = [                        # as the ligament layer groups the joints of the spine, and before them the bone itself
     ('bc_vertebra_model', ('Đốt sống', 'Vertebra'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_basivertebral_vein', 'bc_sacral_disc_remains', 'bc_vertebral_canal', 'bc_sacral_canal']),
     ('lg_vertebral_bodies', None, ['bc_anulus_fibrosus', 'bc_nucleus_pulposus', 'bc_cartilage_end_plate', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal']),
-    ('lg_vertebral_arches', None, ['bc_articular_cartilage', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal']),
+    ('lg_vertebral_arches', None, ['bc_articular_cartilage', 'lig.zygapophysial_capsules', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal']),
 ]
 ATLAS_GROUPS = [
     ('bc_atlas_axis_model', ('Đốt đội và đốt trục', 'Atlas and axis'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_articular_cartilage', 'bc_basivertebral_vein', 'bc_vertebral_canal']),
-    ('lgg.atlanto_occipital', None, ['lig.anterior_atlanto_occipital', 'lig.posterior_atlanto_occipital']),
-    ('lgg.atlanto_axial_median', None, ['lig.transverse_atlas', 'lig.alar', 'lig.apical_dens', 'lig.tectorial']),
+    ('lgg.atlanto_occipital', None, ['lig.anterior_atlanto_occipital', 'lig.posterior_atlanto_occipital', 'lig.atlanto_occipital_capsule', 'lig.lateral_atlanto_occipital']),
+    ('lgg.atlanto_axial_median', None, ['lig.transverse_atlas', 'lig.cruciform_longitudinal', 'lig.alar', 'lig.apical_dens', 'lig.tectorial', 'lig.anterior_atlantoaxial', 'lig.posterior_atlantoaxial']),
+    ('lgg.atlanto_axial_lateral', None, ['lig.lateral_atlantoaxial_capsule']),
     ('lg_vertebral_bodies', None, ['lig.anterior_longitudinal', 'lig.posterior_longitudinal']),
-    ('lg_vertebral_arches', None, ['bc_posterior_atlantoaxial_membrane', 'lig.nuchal']),
+    ('lg_vertebral_arches', None, ['lig.nuchal']),
 ]
 SACRUM_GROUPS = [
     ('bc_sacrum_model', ('Xương cùng và xương cụt', 'Sacrum and coccyx'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_articular_cartilage', 'bc_sacral_disc_remains', 'bc_sacral_canal',
                                                                           'bc_anterior_sacral_foramina', 'bc_posterior_sacral_foramina', 'bc_sacral_hiatus']),
-    ('lgg.sacrococcygeal', None, ['lig.sacrococcygeal']),
+    ('lgg.sacrococcygeal', None, ['lig.sacrococcygeal', 'lig.anterior_sacrococcygeal', 'lig.deep_posterior_sacrococcygeal', 'lig.superficial_posterior_sacrococcygeal']),
 ]
 for _a, _b in zip(SPINE, SPINE[1:]):
     if os.path.exists(J('models', f'cut_spine_{_a}_{_b}')):
@@ -607,6 +606,7 @@ def spine_note(cid, cfg, times):
     marked = lambda nvi, nen: {'vi': f'Trong hình, {nvi} được đánh dấu bằng đường kẻ có vạch ở hai đầu.', 'en': f'In this view {nen} marked by a line with a bar at each end.'}
     rough = {'vi': 'Trong hình, độ dày của dây chằng chỉ là gần đúng.', 'en': 'In this view, the thickness of the ligament is approximate.'}
     membrane = {'vi': 'Trong hình, độ dày của màng chỉ là gần đúng.', 'en': 'In this view, the thickness of the membrane is approximate.'}
+    capsule = {'vi': 'Trong hình, độ dày của bao khớp chỉ là gần đúng.', 'en': 'In this view, the thickness of the capsule is approximate.'}
     own = {
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
         'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
@@ -617,8 +617,10 @@ def spine_note(cid, cfg, times):
         'bc_anulus_fibrosus': {'vi': 'Các lá sợi được vẽ dày hơn và ít hơn thực tế để dễ nhìn.', 'en': 'The layers are drawn thicker and fewer than real so that they can be seen.'},
         'bc_articular_cartilage': CART_APPROX,
         'lig.anterior_longitudinal': rough, 'lig.posterior_longitudinal': rough, 'lig.interspinous': rough, 'lig.nuchal': rough,
-        'lig.transverse_atlas': rough, 'lig.alar': rough, 'lig.apical_dens': rough,
-        'lig.anterior_atlanto_occipital': membrane, 'lig.posterior_atlanto_occipital': membrane, 'bc_posterior_atlantoaxial_membrane': membrane,
+        **{'lig.' + k: rough for k in ('transverse_atlas', 'cruciform_longitudinal', 'alar', 'apical_dens', 'lateral_atlanto_occipital',
+                                       'anterior_sacrococcygeal', 'deep_posterior_sacrococcygeal', 'superficial_posterior_sacrococcygeal')},
+        **{'lig.' + k: membrane for k in ('anterior_atlanto_occipital', 'posterior_atlanto_occipital', 'anterior_atlantoaxial', 'posterior_atlantoaxial')},
+        **{'lig.' + k: capsule for k in ('atlanto_occipital_capsule', 'lateral_atlantoaxial_capsule', 'zygapophysial_capsules')},
     }
     if upper < SPINE.index('l1'):               # (measured in the lumbar spine only)
         own['bc_nucleus_pulposus'] = {'vi': 'Trong hình, kích thước của nhân tủy chỉ là gần đúng.', 'en': 'In this view, the size of the nucleus is approximate.'}
@@ -1015,18 +1017,18 @@ def region(cfg, rep, facts, by_about):
             there = {**{c['id']: c for c in read('content', pack, 'cards.json')['cards']}, **there}
             lent_facts += read('content', pack, 'facts.json')['facts']
         lent = {cid: there[cid] for cid, _label, _gids in groups_here if cid in there}
-        for q in [q for pack in ('thorax', 'thorax_nerves', 'thorax_joint_cartilages') for q in read('models', pack, 'manifest.json')['parts']]:
+        for q in [q for pack in ('thorax', 'thorax_ligaments', 'thorax_nerves', 'thorax_joint_cartilages') for q in read('models', pack, 'manifest.json')['parts']]:
             pid = re.sub(r'_[rl]$', '', q['id'])
             if pid not in ids or pid in lent:
                 continue
-            soft, nerve = tissue(pid), q['class'] == 'nerve'
+            soft, own = tissue(pid), q['class'] in ('nerve', 'ligament')             # (own: they keep the colours of their layers)
             if pid not in there:                 # (a costal cartilage)
                 lent[pid] = {'id': pid, 'type': 'part', 'names': {'vi': _index[pid]['vi'], 'vi_alt': _alt.get(pid, {}).get('vi', []), 'en': _index[pid]['en'], 'vi_draft': False},
                              'home': there['costal_cartilages']['home'], 'also': [], 'text': {}, 'facts': []}
             else:
-                lent[pid] = there[pid] if soft or nerve else as_part(there[pid])
+                lent[pid] = there[pid] if soft or own else as_part(there[pid])
             n = lent[pid]['names']
-            row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], CARTILAGE if soft else q['natural'] if nerve else PARTS['bc_compact_bone'][4], CARTILAGE if soft else q['color'], 'chest', n['vi_draft'])
+            row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], CARTILAGE if soft else q['natural'] if own else PARTS['bc_compact_bone'][4], CARTILAGE if soft else q['color'], 'chest', n['vi_draft'])
         if rib in ONE_VERTEBRA:                  # (what the card says of the typical ribs)
             lent['cart.heads_of_ribs'] = less(lent['cart.heads_of_ribs'], lambda f: f != 'f.rib_6.head.two_vertebrae')
         for cid in [*ids, *(g[0] for g in groups_here)]:
@@ -1301,16 +1303,17 @@ def region(cfg, rep, facts, by_about):
         if SEC == 'cut_sacrum':      # what only the one of its two cuts shows, on that one; the disc and the hiatus on its lower end
             end = bx['half'].copy()
             end[1, 1] = end[0, 1] + 0.45 * (end[1, 1] - end[0, 1])
-            frame.update({'bc_sacral_disc_remains': bx['half'], 'bc_sacral_hiatus': end, 'lig.sacrococcygeal': end, 'bc_anterior_sacral_foramina': bx['across'], 'bc_posterior_sacral_foramina': bx['across']})
+            frame.update({'bc_sacral_disc_remains': bx['half'], 'bc_sacral_hiatus': end, **{p: end for p in ids if p.startswith('lig.')}, 'bc_anterior_sacral_foramina': bx['across'], 'bc_posterior_sacral_foramina': bx['across']})
         elif SEC == ATLAS:           # on all four; what a few of them show, on these
             frame = {p: both(*bx.values()) for p in ids}
-            frame.update({'bc_basivertebral_vein': bx['half'], 'lig.alar': bx['frontal']})
-            frame.update({p: bx['half'] for p in ('lig.anterior_atlanto_occipital', 'lig.posterior_atlanto_occipital', 'bc_posterior_atlantoaxial_membrane')})
+            frame.update({'bc_basivertebral_vein': bx['half']})
+            frame.update({'lig.' + p: bx['frontal'] for p in ('alar', 'atlanto_occipital_capsule', 'lateral_atlanto_occipital', 'lateral_atlantoaxial_capsule')})
+            frame.update({'lig.' + p: bx['half'] for p in ('anterior_atlanto_occipital', 'posterior_atlanto_occipital', 'anterior_atlantoaxial')})
             frame.update({p: both(bx['half'], bx['frontal']) for p in ('lig.apical_dens',)})
-            frame.update({p: both(bx['half'], bx['across']) for p in ('bc_vertebral_canal', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal', 'lig.nuchal')})
+            frame.update({p: both(bx['half'], bx['across']) for p in ('bc_vertebral_canal', 'lig.posterior_atlantoaxial', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal', 'lig.nuchal')})
         else:
             disc = np.reshape(rep['full']['disc_box'], (2, 3))
-            frame.update(bc_basivertebral_vein=bx['half'], bc_cartilage_end_plate=disc + (disc[1] - disc[0]) * [[-0.15], [0.15]])
+            frame.update({'bc_basivertebral_vein': bx['half'], 'lig.zygapophysial_capsules': bx['across']}, bc_cartilage_end_plate=disc + (disc[1] - disc[0]) * [[-0.15], [0.15]])
             frame.update({p: both(*bx.values()) for p in ('bc_anulus_fibrosus', 'bc_nucleus_pulposus')})
         entry['view']['partBox'] = {p: np.round(b, 4).ravel().tolist() for p, b in frame.items()}
         entry['view']['focusSphereFill'] = 0.85

@@ -557,8 +557,10 @@ SPINE = [(_a, _b) for _a, _b in zip(COLUMN, COLUMN[1:]) if _a != 'c1']
 SPINE_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_basivertebral_vein', 'bc_sacral_disc_remains', 'bc_vertebral_canal', 'bc_sacral_canal',
                'bc_anterior_sacral_foramina', 'bc_posterior_sacral_foramina', 'bc_sacral_hiatus',
                'bc_anulus_fibrosus', 'bc_nucleus_pulposus', 'bc_cartilage_end_plate', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal',
-               'lig.tectorial', 'lig.apical_dens', 'lig.alar', 'lig.transverse_atlas', 'lig.anterior_atlanto_occipital', 'lig.posterior_atlanto_occipital', 'bc_posterior_atlantoaxial_membrane',
-               'bc_articular_cartilage', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal', 'lig.sacrococcygeal']
+               'lig.tectorial', 'lig.apical_dens', 'lig.alar', 'lig.transverse_atlas', 'lig.cruciform_longitudinal', 'lig.anterior_atlanto_occipital', 'lig.posterior_atlanto_occipital',
+               'lig.lateral_atlanto_occipital', 'lig.atlanto_occipital_capsule', 'lig.anterior_atlantoaxial', 'lig.posterior_atlantoaxial', 'lig.lateral_atlantoaxial_capsule',
+               'bc_articular_cartilage', 'lig.zygapophysial_capsules', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal',
+               'lig.sacrococcygeal', 'lig.anterior_sacrococcygeal', 'lig.deep_posterior_sacrococcygeal', 'lig.superficial_posterior_sacrococcygeal']
 for _a, _b in SPINE:
     REGIONS[f'cut_spine_{_a}_{_b}'] = [(_p, lambda lv, rng, a=_a, b=_b, p=_p: spine_view(lv['spine'], rng, a, b, p), 31 + _i)
                                        for _i, _p in enumerate(('half', 'across', 'rings'))]

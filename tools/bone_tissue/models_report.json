@@ -13444,11 +13444,11 @@
  },
  "cut_spine_l3_l4": {
   "low": {
-   "bytes": 435448,
+   "bytes": 442532,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12062,
-     "vertices": 12205,
+     "triangles": 11609,
+     "vertices": 11685,
      "bbox": {
       "min": [
        -0.090747,
@@ -13648,8 +13648,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2749,
-     "vertices": 10698,
+     "triangles": 1859,
+     "vertices": 9336,
      "bbox": {
       "min": [
        -0.043627,
@@ -13665,6 +13665,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1685,
+     "vertices": 2159,
+     "bbox": {
+      "min": [
+       0.024324,
+       0.002801,
+       -0.013747
+      ],
+      "max": [
+       0.069901,
+       0.021636,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -13763,14 +13782,14 @@
     0.0329,
     0.001
    ],
-   "triangles": 65499
+   "triangles": 65841
   },
   "medium": {
-   "bytes": 556744,
+   "bytes": 563132,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19529,
-     "vertices": 19518,
+     "triangles": 19030,
+     "vertices": 18919,
      "bbox": {
       "min": [
        -0.090747,
@@ -13970,8 +13989,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3284,
-     "vertices": 17137,
+     "triangles": 2384,
+     "vertices": 15775,
      "bbox": {
       "min": [
        -0.043626,
@@ -13987,6 +14006,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1681,
+     "vertices": 2135,
+     "bbox": {
+      "min": [
+       0.024324,
+       0.002801,
+       -0.013747
+      ],
+      "max": [
+       0.069901,
+       0.021636,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -14085,14 +14123,14 @@
     0.0329,
     0.001
    ],
-   "triangles": 84831
+   "triangles": 85113
   },
   "full": {
-   "bytes": 734596,
+   "bytes": 743220,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 34351,
-     "vertices": 33943,
+     "triangles": 33812,
+     "vertices": 33282,
      "bbox": {
       "min": [
        -0.090747,
@@ -14292,8 +14330,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4466,
-     "vertices": 31045,
+     "triangles": 3642,
+     "vertices": 29773,
      "bbox": {
       "min": [
        -0.043625,
@@ -14309,6 +14347,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1956,
+     "vertices": 2548,
+     "bbox": {
+      "min": [
+       0.024251,
+       0.002801,
+       -0.013747
+      ],
+      "max": [
+       0.069901,
+       0.021636,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -14407,24 +14464,24 @@
     0.0329,
     0.001
    ],
-   "triangles": 113962
+   "triangles": 114555
   }
  },
  "cut_spine_c2_c3": {
   "low": {
-   "bytes": 360328,
+   "bytes": 372120,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11935,
-     "vertices": 11825,
+     "triangles": 11503,
+     "vertices": 11322,
      "bbox": {
       "min": [
-       -0.062624,
+       -0.062705,
        -0.013075,
        -0.032088
       ],
       "max": [
-       0.063292,
+       0.063212,
        0.046866,
        0.0
       ]
@@ -14439,12 +14496,12 @@
      "vertices": 16512,
      "bbox": {
       "min": [
-       -0.06205,
+       -0.062131,
        -0.012354,
        -0.000581
       ],
       "max": [
-       0.061073,
+       0.060992,
        0.042691,
        0.0
       ]
@@ -14459,12 +14516,12 @@
      "vertices": 1747,
      "bbox": {
       "min": [
-       -0.062373,
+       -0.062454,
        -0.012439,
        -0.000436
       ],
       "max": [
-       0.061332,
+       0.061251,
        0.042992,
        -0.000436
       ]
@@ -14479,12 +14536,12 @@
      "vertices": 3476,
      "bbox": {
       "min": [
-       -0.058982,
+       -0.059063,
        0.000586,
        -0.000581
       ],
       "max": [
-       -0.047402,
+       -0.047482,
        0.03054,
        0.0001
       ]
@@ -14498,12 +14555,12 @@
      "vertices": 172,
      "bbox": {
       "min": [
-       -0.044337,
+       -0.044418,
        0.010305,
        -0.000305
       ],
       "max": [
-       0.036637,
+       0.036557,
        0.026806,
        0.000305
       ]
@@ -14514,16 +14571,16 @@
      ]
     },
     "bc_anulus_fibrosus": {
-     "triangles": 8734,
-     "vertices": 10723,
+     "triangles": 8730,
+     "vertices": 10717,
      "bbox": {
       "min": [
-       -0.062467,
+       -0.062547,
        -0.047929,
        -0.020628
       ],
       "max": [
-       0.047097,
+       0.047016,
        0.045277,
        0.0
       ]
@@ -14539,12 +14596,12 @@
      "vertices": 5684,
      "bbox": {
       "min": [
-       -0.057167,
+       -0.057247,
        -0.041547,
        -0.020782
       ],
       "max": [
-       0.042536,
+       0.042455,
        0.039508,
        0.0004
       ]
@@ -14560,12 +14617,12 @@
      "vertices": 4232,
      "bbox": {
       "min": [
-       -0.061236,
+       -0.061317,
        0.008847,
        -0.010261
       ],
       "max": [
-       0.045373,
+       0.045292,
        0.043343,
        0.0
       ]
@@ -14576,16 +14633,16 @@
      ]
     },
     "lig.anterior_longitudinal": {
-     "triangles": 1162,
-     "vertices": 1596,
+     "triangles": 1215,
+     "vertices": 1681,
      "bbox": {
       "min": [
-       -0.063306,
+       -0.063393,
        -0.003733,
        -0.014378
       ],
       "max": [
-       0.043256,
+       0.043175,
        0.047764,
        0.0
       ]
@@ -14600,12 +14657,12 @@
      "vertices": 1328,
      "bbox": {
       "min": [
-       -0.048251,
+       -0.048332,
        -0.002779,
        -0.015729
       ],
       "max": [
-       0.042443,
+       0.042362,
        0.032673,
        0.0
       ]
@@ -14616,16 +14673,16 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2021,
-     "vertices": 8440,
+     "triangles": 1701,
+     "vertices": 7960,
      "bbox": {
       "min": [
-       -0.060812,
+       -0.060893,
        -0.004824,
        -0.027735
       ],
       "max": [
-       0.062846,
+       0.062766,
        0.040233,
        0.0
       ]
@@ -14635,17 +14692,36 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1893,
+     "vertices": 2449,
+     "bbox": {
+      "min": [
+       0.007331,
+       0.015804,
+       -0.013906
+      ],
+      "max": [
+       0.062886,
+       0.027407,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
      "triangles": 740,
      "vertices": 960,
      "bbox": {
       "min": [
-       -0.035058,
+       -0.035139,
        0.002997,
        -0.012873
       ],
       "max": [
-       0.046913,
+       0.046832,
        0.018076,
        0.0
       ]
@@ -14660,12 +14736,12 @@
      "vertices": 1165,
      "bbox": {
       "min": [
-       -0.026171,
+       -0.026252,
        -0.010187,
        -0.029294
       ],
       "max": [
-       0.035911,
+       0.035831,
        0.010225,
        0.0
       ]
@@ -14680,12 +14756,12 @@
      "vertices": 1102,
      "bbox": {
       "min": [
-       -0.014169,
+       -0.014249,
        -0.015596,
        -0.03354
       ],
       "max": [
-       0.035811,
+       0.035731,
        0.019293,
        0.0
       ]
@@ -14698,18 +14774,18 @@
    },
    "boxes": {
     "half": [
-     -0.0633,
+     -0.0634,
      -0.0131,
      -0.0282,
-     -0.0001,
+     -0.0002,
      0.0453,
      0.0004
     ],
     "across": [
-     0.0069,
+     0.0068,
      -0.0156,
      -0.0335,
-     0.0633,
+     0.0632,
      0.0478,
      0.0004
     ],
@@ -14724,29 +14800,29 @@
    },
    "times": 3.5,
    "disc_box": [
-    -0.0645,
+    -0.0646,
     0.0059,
     -0.002,
-    -0.0434,
+    -0.0435,
     0.018,
     0.001
    ],
-   "triangles": 54271
+   "triangles": 55461
   },
   "medium": {
-   "bytes": 418996,
+   "bytes": 431180,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 14717,
-     "vertices": 14583,
+     "triangles": 14296,
+     "vertices": 14108,
      "bbox": {
       "min": [
-       -0.062624,
+       -0.062705,
        -0.013075,
        -0.032088
       ],
       "max": [
-       0.063292,
+       0.063212,
        0.046866,
        0.0
       ]
@@ -14761,12 +14837,12 @@
      "vertices": 22410,
      "bbox": {
       "min": [
-       -0.06206,
+       -0.062141,
        -0.012354,
        -0.000581
       ],
       "max": [
-       0.061073,
+       0.060992,
        0.042703,
        0.0
       ]
@@ -14781,12 +14857,12 @@
      "vertices": 1955,
      "bbox": {
       "min": [
-       -0.062265,
+       -0.062346,
        -0.012364,
        -0.000436
       ],
       "max": [
-       0.061088,
+       0.061007,
        0.042895,
        -0.000436
       ]
@@ -14801,12 +14877,12 @@
      "vertices": 3810,
      "bbox": {
       "min": [
-       -0.058907,
+       -0.058987,
        0.000873,
        -0.000581
       ],
       "max": [
-       -0.047402,
+       -0.047482,
        0.03054,
        0.0001
       ]
@@ -14820,12 +14896,12 @@
      "vertices": 212,
      "bbox": {
       "min": [
-       -0.044279,
+       -0.044359,
        0.010387,
        -0.00029
       ],
       "max": [
-       0.036637,
+       0.036557,
        0.026748,
        0.00029
       ]
@@ -14836,16 +14912,16 @@
      ]
     },
     "bc_anulus_fibrosus": {
-     "triangles": 9122,
-     "vertices": 11305,
+     "triangles": 9118,
+     "vertices": 11299,
      "bbox": {
       "min": [
-       -0.062473,
+       -0.062554,
        -0.047929,
        -0.020628
       ],
       "max": [
-       0.047097,
+       0.047016,
        0.045277,
        0.0
       ]
@@ -14861,12 +14937,12 @@
      "vertices": 5816,
      "bbox": {
       "min": [
-       -0.057167,
+       -0.057247,
        -0.041547,
        -0.020782
       ],
       "max": [
-       0.042536,
+       0.042455,
        0.039508,
        0.0004
       ]
@@ -14882,12 +14958,12 @@
      "vertices": 4262,
      "bbox": {
       "min": [
-       -0.061236,
+       -0.061317,
        0.008847,
        -0.010261
       ],
       "max": [
-       0.045373,
+       0.045292,
        0.043343,
        0.0
       ]
@@ -14898,16 +14974,16 @@
      ]
     },
     "lig.anterior_longitudinal": {
-     "triangles": 1243,
-     "vertices": 1673,
+     "triangles": 1272,
+     "vertices": 1722,
      "bbox": {
       "min": [
-       -0.063306,
+       -0.063393,
        -0.003733,
        -0.014378
       ],
       "max": [
-       0.043256,
+       0.043175,
        0.047764,
        0.0
       ]
@@ -14922,12 +14998,12 @@
      "vertices": 1370,
      "bbox": {
       "min": [
-       -0.048251,
+       -0.048332,
        -0.002779,
        -0.015729
       ],
       "max": [
-       0.042443,
+       0.042362,
        0.032673,
        0.0
       ]
@@ -14938,16 +15014,16 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2451,
-     "vertices": 10881,
+     "triangles": 2123,
+     "vertices": 10389,
      "bbox": {
       "min": [
-       -0.060812,
+       -0.060893,
        -0.004824,
        -0.027737
       ],
       "max": [
-       0.062849,
+       0.062768,
        0.040248,
        0.0
       ]
@@ -14957,17 +15033,36 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1905,
+     "vertices": 2467,
+     "bbox": {
+      "min": [
+       0.007331,
+       0.015804,
+       -0.013906
+      ],
+      "max": [
+       0.062886,
+       0.027407,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
      "triangles": 740,
      "vertices": 960,
      "bbox": {
       "min": [
-       -0.035058,
+       -0.035139,
        0.002997,
        -0.012873
       ],
       "max": [
-       0.046913,
+       0.046832,
        0.018076,
        0.0
       ]
@@ -14982,12 +15077,12 @@
      "vertices": 1257,
      "bbox": {
       "min": [
-       -0.026171,
+       -0.026252,
        -0.010187,
        -0.029294
       ],
       "max": [
-       0.035911,
+       0.035831,
        0.010225,
        0.0
       ]
@@ -15002,12 +15097,12 @@
      "vertices": 1102,
      "bbox": {
       "min": [
-       -0.014169,
+       -0.014249,
        -0.015596,
        -0.03354
       ],
       "max": [
-       0.035811,
+       0.035731,
        0.019293,
        0.0
       ]
@@ -15020,18 +15115,18 @@
    },
    "boxes": {
     "half": [
-     -0.0633,
+     -0.0634,
      -0.0131,
      -0.0282,
-     -0.0001,
+     -0.0002,
      0.0453,
      0.0004
     ],
     "across": [
-     0.0069,
+     0.0068,
      -0.0156,
      -0.0335,
-     0.0633,
+     0.0632,
      0.0478,
      0.0004
     ],
@@ -15046,29 +15141,29 @@
    },
    "times": 3.5,
    "disc_box": [
-    -0.0645,
+    -0.0646,
     0.0059,
     -0.002,
-    -0.0434,
+    -0.0435,
     0.018,
     0.001
    ],
-   "triangles": 63257
+   "triangles": 64438
   },
   "full": {
-   "bytes": 541340,
+   "bytes": 553872,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 22184,
-     "vertices": 21524,
+     "triangles": 21704,
+     "vertices": 20971,
      "bbox": {
       "min": [
-       -0.062693,
+       -0.062774,
        -0.013075,
        -0.032088
       ],
       "max": [
-       0.063292,
+       0.063212,
        0.046866,
        0.0
       ]
@@ -15083,12 +15178,12 @@
      "vertices": 31650,
      "bbox": {
       "min": [
-       -0.062065,
+       -0.062145,
        -0.012354,
        -0.000581
       ],
       "max": [
-       0.061073,
+       0.060992,
        0.042699,
        0.0
       ]
@@ -15103,12 +15198,12 @@
      "vertices": 5677,
      "bbox": {
       "min": [
-       -0.062185,
+       -0.062265,
        -0.012379,
        -0.000436
       ],
       "max": [
-       0.061039,
+       0.060958,
        0.042823,
        -0.000436
       ]
@@ -15123,12 +15218,12 @@
      "vertices": 4160,
      "bbox": {
       "min": [
-       -0.058956,
+       -0.059037,
        0.000345,
        -0.000581
       ],
       "max": [
-       -0.047402,
+       -0.047482,
        0.03054,
        0.0001
       ]
@@ -15142,12 +15237,12 @@
      "vertices": 252,
      "bbox": {
       "min": [
-       -0.044337,
+       -0.044418,
        0.010387,
        -0.000264
       ],
       "max": [
-       0.036637,
+       0.036557,
        0.026806,
        0.000264
       ]
@@ -15158,16 +15253,16 @@
      ]
     },
     "bc_anulus_fibrosus": {
-     "triangles": 9536,
-     "vertices": 11923,
+     "triangles": 9532,
+     "vertices": 11917,
      "bbox": {
       "min": [
-       -0.062473,
+       -0.062554,
        -0.047929,
        -0.020628
       ],
       "max": [
-       0.047097,
+       0.047016,
        0.045277,
        0.0
       ]
@@ -15183,12 +15278,12 @@
      "vertices": 5930,
      "bbox": {
       "min": [
-       -0.057192,
+       -0.057273,
        -0.041547,
        -0.020782
       ],
       "max": [
-       0.042536,
+       0.042455,
        0.039508,
        0.0004
       ]
@@ -15204,12 +15299,12 @@
      "vertices": 4280,
      "bbox": {
       "min": [
-       -0.061236,
+       -0.061317,
        0.008847,
        -0.010261
       ],
       "max": [
-       0.045373,
+       0.045292,
        0.043343,
        0.0
       ]
@@ -15220,16 +15315,16 @@
      ]
     },
     "lig.anterior_longitudinal": {
-     "triangles": 1473,
-     "vertices": 1959,
+     "triangles": 1505,
+     "vertices": 2019,
      "bbox": {
       "min": [
-       -0.063321,
+       -0.063397,
        -0.003744,
        -0.014317
       ],
       "max": [
-       0.043256,
+       0.043175,
        0.047929,
        0.0
       ]
@@ -15244,12 +15339,12 @@
      "vertices": 1456,
      "bbox": {
       "min": [
-       -0.048251,
+       -0.048332,
        -0.002732,
        -0.015672
       ],
       "max": [
-       0.042443,
+       0.042362,
        0.032729,
        0.0
       ]
@@ -15260,16 +15355,16 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3717,
-     "vertices": 17060,
+     "triangles": 3413,
+     "vertices": 16604,
      "bbox": {
       "min": [
-       -0.060823,
+       -0.060904,
        -0.004824,
        -0.027745
       ],
       "max": [
-       0.062857,
+       0.062776,
        0.04026,
        0.0
       ]
@@ -15279,17 +15374,36 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 2044,
+     "vertices": 2578,
+     "bbox": {
+      "min": [
+       0.006977,
+       0.015804,
+       -0.013906
+      ],
+      "max": [
+       0.062886,
+       0.027407,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
      "triangles": 799,
      "vertices": 1003,
      "bbox": {
       "min": [
-       -0.035058,
+       -0.035139,
        0.002997,
        -0.012886
       ],
       "max": [
-       0.046913,
+       0.046832,
        0.018076,
        0.0
       ]
@@ -15304,12 +15418,12 @@
      "vertices": 1361,
      "bbox": {
       "min": [
-       -0.026171,
+       -0.026252,
        -0.010187,
        -0.029294
       ],
       "max": [
-       0.035911,
+       0.035831,
        0.010225,
        0.0
       ]
@@ -15324,12 +15438,12 @@
      "vertices": 1146,
      "bbox": {
       "min": [
-       -0.014169,
+       -0.014249,
        -0.015596,
        -0.03354
       ],
       "max": [
-       0.035811,
+       0.035731,
        0.019293,
        0.0
       ]
@@ -15342,18 +15456,18 @@
    },
    "boxes": {
     "half": [
-     -0.0633,
+     -0.0634,
      -0.0131,
      -0.0282,
-     -0.0001,
+     -0.0002,
      0.0453,
      0.0004
     ],
     "across": [
-     0.0069,
+     0.0068,
      -0.0156,
      -0.0335,
-     0.0633,
+     0.0632,
      0.0479,
      0.0004
     ],
@@ -15368,23 +15482,23 @@
    },
    "times": 3.5,
    "disc_box": [
-    -0.0645,
+    -0.0646,
     0.0059,
     -0.002,
-    -0.0434,
+    -0.0435,
     0.018,
     0.001
    ],
-   "triangles": 83151
+   "triangles": 84439
   }
  },
  "cut_spine_c3_c4": {
   "low": {
-   "bytes": 333372,
+   "bytes": 339580,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 10074,
-     "vertices": 11115,
+     "triangles": 9683,
+     "vertices": 10623,
      "bbox": {
       "min": [
        -0.065851,
@@ -15544,8 +15658,8 @@
      ]
     },
     "lig.anterior_longitudinal": {
-     "triangles": 1028,
-     "vertices": 1430,
+     "triangles": 1032,
+     "vertices": 1436,
      "bbox": {
       "min": [
        -0.066557,
@@ -15584,8 +15698,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2620,
-     "vertices": 9074,
+     "triangles": 1680,
+     "vertices": 7664,
      "bbox": {
       "min": [
        -0.049982,
@@ -15601,6 +15715,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1774,
+     "vertices": 2564,
+     "bbox": {
+      "min": [
+       0.007883,
+       0.02414,
+       -0.006741
+      ],
+      "max": [
+       0.067217,
+       0.035766,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -15674,10 +15807,10 @@
      0.0004
     ],
     "across": [
-     0.0086,
+     0.0079,
      -0.0132,
      -0.0269,
-     0.0665,
+     0.0672,
      0.0526,
      0.0004
     ],
@@ -15699,14 +15832,14 @@
     0.0253,
     0.001
    ],
-   "triangles": 49486
+   "triangles": 49933
   },
   "medium": {
-   "bytes": 390820,
+   "bytes": 396800,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12768,
-     "vertices": 13876,
+     "triangles": 12380,
+     "vertices": 13397,
      "bbox": {
       "min": [
        -0.065851,
@@ -15866,8 +15999,8 @@
      ]
     },
     "lig.anterior_longitudinal": {
-     "triangles": 1061,
-     "vertices": 1449,
+     "triangles": 1069,
+     "vertices": 1461,
      "bbox": {
       "min": [
        -0.066557,
@@ -15906,8 +16039,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3190,
-     "vertices": 11536,
+     "triangles": 2112,
+     "vertices": 9916,
      "bbox": {
       "min": [
        -0.049982,
@@ -15923,6 +16056,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1814,
+     "vertices": 2624,
+     "bbox": {
+      "min": [
+       0.007883,
+       0.02414,
+       -0.006741
+      ],
+      "max": [
+       0.067217,
+       0.035766,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -15996,10 +16148,10 @@
      0.0004
     ],
     "across": [
-     0.0086,
+     0.0079,
      -0.0132,
      -0.0269,
-     0.0665,
+     0.0672,
      0.0528,
      0.0004
     ],
@@ -16021,14 +16173,14 @@
     0.0253,
     0.001
    ],
-   "triangles": 58178
+   "triangles": 58534
   },
   "full": {
-   "bytes": 508756,
+   "bytes": 514648,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19184,
-     "vertices": 20238,
+     "triangles": 18777,
+     "vertices": 19731,
      "bbox": {
       "min": [
        -0.065851,
@@ -16228,8 +16380,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4246,
-     "vertices": 17414,
+     "triangles": 3074,
+     "vertices": 15656,
      "bbox": {
       "min": [
        -0.049975,
@@ -16245,6 +16397,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1879,
+     "vertices": 2724,
+     "bbox": {
+      "min": [
+       0.007877,
+       0.02414,
+       -0.006741
+      ],
+      "max": [
+       0.067217,
+       0.036146,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -16318,10 +16489,10 @@
      0.0004
     ],
     "across": [
-     0.0086,
+     0.0079,
      -0.0132,
      -0.0269,
-     0.0665,
+     0.0672,
      0.0528,
      0.0004
     ],
@@ -16343,16 +16514,16 @@
     0.0253,
     0.001
    ],
-   "triangles": 76956
+   "triangles": 77256
   }
  },
  "cut_spine_c4_c5": {
   "low": {
-   "bytes": 333452,
+   "bytes": 338228,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 10590,
-     "vertices": 11181,
+     "triangles": 10248,
+     "vertices": 10776,
      "bbox": {
       "min": [
        -0.069511,
@@ -16552,8 +16723,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2559,
-     "vertices": 8902,
+     "triangles": 1515,
+     "vertices": 7336,
      "bbox": {
       "min": [
        -0.053939,
@@ -16571,14 +16742,33 @@
       "half"
      ]
     },
-    "lig.ligamenta_flava": {
-     "triangles": 862,
-     "vertices": 1238,
+    "lig.zygapophysial_capsules": {
+     "triangles": 1582,
+     "vertices": 2356,
      "bbox": {
       "min": [
-       -0.044713,
+       0.010859,
+       0.024586,
+       -0.007241
+      ],
+      "max": [
+       0.068081,
+       0.038375,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "lig.ligamenta_flava": {
+     "triangles": 846,
+     "vertices": 1210,
+     "bbox": {
+      "min": [
+       -0.044575,
        0.016442,
-       -0.009926
+       -0.010191
       ],
       "max": [
        0.049253,
@@ -16667,14 +16857,14 @@
     0.0252,
     0.001
    ],
-   "triangles": 49721
+   "triangles": 49901
   },
   "medium": {
-   "bytes": 389924,
+   "bytes": 395228,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 13408,
-     "vertices": 14007,
+     "triangles": 13056,
+     "vertices": 13588,
      "bbox": {
       "min": [
        -0.069644,
@@ -16874,8 +17064,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2895,
-     "vertices": 11363,
+     "triangles": 1881,
+     "vertices": 9839,
      "bbox": {
       "min": [
        -0.053939,
@@ -16893,14 +17083,33 @@
       "half"
      ]
     },
-    "lig.ligamenta_flava": {
-     "triangles": 891,
-     "vertices": 1249,
+    "lig.zygapophysial_capsules": {
+     "triangles": 1682,
+     "vertices": 2507,
      "bbox": {
       "min": [
-       -0.044733,
+       0.010859,
+       0.024586,
+       -0.007241
+      ],
+      "max": [
+       0.068081,
+       0.038375,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "lig.ligamenta_flava": {
+     "triangles": 894,
+     "vertices": 1252,
+     "bbox": {
+      "min": [
+       -0.044575,
        0.016442,
-       -0.009945
+       -0.010191
       ],
       "max": [
        0.049253,
@@ -16989,14 +17198,14 @@
     0.0252,
     0.001
    ],
-   "triangles": 58280
+   "triangles": 58599
   },
   "full": {
-   "bytes": 493872,
+   "bytes": 500884,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 20330,
-     "vertices": 20757,
+     "triangles": 19891,
+     "vertices": 20224,
      "bbox": {
       "min": [
        -0.069717,
@@ -17196,8 +17405,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3840,
-     "vertices": 17486,
+     "triangles": 2788,
+     "vertices": 15908,
      "bbox": {
       "min": [
        -0.053932,
@@ -17215,17 +17424,36 @@
       "half"
      ]
     },
-    "lig.ligamenta_flava": {
-     "triangles": 1101,
-     "vertices": 1517,
+    "lig.zygapophysial_capsules": {
+     "triangles": 1963,
+     "vertices": 2919,
      "bbox": {
       "min": [
-       -0.044783,
-       0.016442,
-       -0.009904
+       0.010527,
+       0.024586,
+       -0.007241
       ],
       "max": [
-       0.049253,
+       0.068081,
+       0.038375,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "lig.ligamenta_flava": {
+     "triangles": 1162,
+     "vertices": 1588,
+     "bbox": {
+      "min": [
+       -0.044575,
+       0.016442,
+       -0.010191
+      ],
+      "max": [
+       0.049327,
        0.028637,
        0.0
       ]
@@ -17311,16 +17539,16 @@
     0.0252,
     0.001
    ],
-   "triangles": 75203
+   "triangles": 75736
   }
  },
  "cut_spine_c5_c6": {
   "low": {
-   "bytes": 337460,
+   "bytes": 346884,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 10707,
-     "vertices": 11214,
+     "triangles": 10443,
+     "vertices": 10911,
      "bbox": {
       "min": [
        -0.070034,
@@ -17359,8 +17587,8 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1493,
-     "vertices": 1532,
+     "triangles": 1492,
+     "vertices": 1531,
      "bbox": {
       "min": [
        -0.069942,
@@ -17520,8 +17748,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2245,
-     "vertices": 8851,
+     "triangles": 1411,
+     "vertices": 7591,
      "bbox": {
       "min": [
        -0.055233,
@@ -17529,7 +17757,7 @@
        -0.028049
       ],
       "max": [
-       0.067942,
+       0.069369,
        0.038037,
        0.0
       ]
@@ -17537,6 +17765,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 2061,
+     "vertices": 3027,
+     "bbox": {
+      "min": [
+       0.00998,
+       0.021172,
+       -0.00724
+      ],
+      "max": [
+       0.069818,
+       0.031826,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -17635,14 +17882,14 @@
     0.0218,
     0.001
    ],
-   "triangles": 50210
+   "triangles": 51172
   },
   "medium": {
-   "bytes": 394252,
+   "bytes": 403980,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 14009,
-     "vertices": 14499,
+     "triangles": 13722,
+     "vertices": 14116,
      "bbox": {
       "min": [
        -0.070034,
@@ -17842,8 +18089,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2623,
-     "vertices": 11778,
+     "triangles": 1813,
+     "vertices": 10548,
      "bbox": {
       "min": [
        -0.055221,
@@ -17851,7 +18098,7 @@
        -0.028049
       ],
       "max": [
-       0.067938,
+       0.069369,
        0.03805,
        5.1e-05
       ]
@@ -17859,6 +18106,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 2085,
+     "vertices": 3069,
+     "bbox": {
+      "min": [
+       0.00998,
+       0.021172,
+       -0.00724
+      ],
+      "max": [
+       0.069818,
+       0.031757,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -17957,14 +18223,14 @@
     0.0218,
     0.001
    ],
-   "triangles": 59103
+   "triangles": 60091
   },
   "full": {
-   "bytes": 502768,
+   "bytes": 513548,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 21316,
-     "vertices": 21713,
+     "triangles": 20851,
+     "vertices": 21137,
      "bbox": {
       "min": [
        -0.070034,
@@ -18164,8 +18430,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3559,
-     "vertices": 18365,
+     "triangles": 2673,
+     "vertices": 17027,
      "bbox": {
       "min": [
        -0.055216,
@@ -18173,7 +18439,7 @@
        -0.028063
       ],
       "max": [
-       0.067916,
+       0.067896,
        0.038045,
        0.000113
       ]
@@ -18181,6 +18447,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 2507,
+     "vertices": 3716,
+     "bbox": {
+      "min": [
+       0.009772,
+       0.021172,
+       -0.00724
+      ],
+      "max": [
+       0.069818,
+       0.032087,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -18279,16 +18564,16 @@
     0.0218,
     0.001
    ],
-   "triangles": 76751
+   "triangles": 77907
   }
  },
  "cut_spine_c6_c7": {
   "low": {
-   "bytes": 354636,
+   "bytes": 358608,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 10945,
-     "vertices": 11483,
+     "triangles": 10643,
+     "vertices": 11102,
      "bbox": {
       "min": [
        -0.07626,
@@ -18488,8 +18773,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2903,
-     "vertices": 9694,
+     "triangles": 1797,
+     "vertices": 8026,
      "bbox": {
       "min": [
        -0.058472,
@@ -18497,7 +18782,7 @@
        -0.030485
       ],
       "max": [
-       0.071675,
+       0.071686,
        0.035959,
        0.0
       ]
@@ -18505,6 +18790,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1350,
+     "vertices": 2040,
+     "bbox": {
+      "min": [
+       0.010713,
+       0.018433,
+       -0.004562
+      ],
+      "max": [
+       0.071019,
+       0.029168,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -18623,14 +18927,14 @@
     0.0184,
     0.001
    ],
-   "triangles": 52405
+   "triangles": 52347
   },
   "medium": {
-   "bytes": 422740,
+   "bytes": 427616,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 14692,
-     "vertices": 15335,
+     "triangles": 14303,
+     "vertices": 14878,
      "bbox": {
       "min": [
        -0.07626,
@@ -18830,8 +19134,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3382,
-     "vertices": 12972,
+     "triangles": 2270,
+     "vertices": 11292,
      "bbox": {
       "min": [
        -0.058472,
@@ -18839,7 +19143,7 @@
        -0.030485
       ],
       "max": [
-       0.071686,
+       0.071689,
        0.035959,
        4.3e-05
       ]
@@ -18847,6 +19151,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1500,
+     "vertices": 2278,
+     "bbox": {
+      "min": [
+       0.010713,
+       0.018433,
+       -0.004562
+      ],
+      "max": [
+       0.071619,
+       0.029168,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -18965,14 +19288,14 @@
     0.0184,
     0.001
    ],
-   "triangles": 62827
+   "triangles": 62826
   },
   "full": {
-   "bytes": 552876,
+   "bytes": 556764,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 22996,
-     "vertices": 23374,
+     "triangles": 22591,
+     "vertices": 22857,
      "bbox": {
       "min": [
        -0.07626,
@@ -19172,8 +19495,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4693,
-     "vertices": 20531,
+     "triangles": 3375,
+     "vertices": 18539,
      "bbox": {
       "min": [
        -0.058473,
@@ -19189,6 +19512,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1528,
+     "vertices": 2307,
+     "bbox": {
+      "min": [
+       0.010595,
+       0.018433,
+       -0.004562
+      ],
+      "max": [
+       0.071615,
+       0.02923,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -19307,16 +19649,16 @@
     0.0184,
     0.001
    ],
-   "triangles": 84031
+   "triangles": 83836
   }
  },
  "cut_spine_c7_t1": {
   "low": {
-   "bytes": 398132,
+   "bytes": 403152,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11031,
-     "vertices": 12390,
+     "triangles": 10894,
+     "vertices": 12208,
      "bbox": {
       "min": [
        -0.080699,
@@ -19516,8 +19858,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3015,
-     "vertices": 10067,
+     "triangles": 2391,
+     "vertices": 9125,
      "bbox": {
       "min": [
        -0.068243,
@@ -19533,6 +19875,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1048,
+     "vertices": 1668,
+     "bbox": {
+      "min": [
+       0.015364,
+       0.011688,
+       -0.003608
+      ],
+      "max": [
+       0.069644,
+       0.018472,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -19651,14 +20012,14 @@
     0.0169,
     0.001
    ],
-   "triangles": 58570
+   "triangles": 58857
   },
   "medium": {
-   "bytes": 477756,
+   "bytes": 482812,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 15186,
-     "vertices": 16521,
+     "triangles": 15054,
+     "vertices": 16337,
      "bbox": {
       "min": [
        -0.080699,
@@ -19858,8 +20219,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3590,
-     "vertices": 13886,
+     "triangles": 2984,
+     "vertices": 12968,
      "bbox": {
       "min": [
        -0.068248,
@@ -19875,6 +20236,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 992,
+     "vertices": 1590,
+     "bbox": {
+      "min": [
+       0.015364,
+       0.011688,
+       -0.003608
+      ],
+      "max": [
+       0.069644,
+       0.018472,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -19993,14 +20373,14 @@
     0.0169,
     0.001
    ],
-   "triangles": 70979
+   "triangles": 71233
   },
   "full": {
-   "bytes": 631180,
+   "bytes": 635804,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 24263,
-     "vertices": 25510,
+     "triangles": 24103,
+     "vertices": 25296,
      "bbox": {
       "min": [
        -0.080699,
@@ -20019,8 +20399,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 30736,
-     "vertices": 40200,
+     "triangles": 30732,
+     "vertices": 40194,
      "bbox": {
       "min": [
        -0.079814,
@@ -20039,8 +20419,8 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5351,
-     "vertices": 6905,
+     "triangles": 5353,
+     "vertices": 6906,
      "bbox": {
       "min": [
        -0.080168,
@@ -20200,8 +20580,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4739,
-     "vertices": 22340,
+     "triangles": 4091,
+     "vertices": 21350,
      "bbox": {
       "min": [
        -0.068263,
@@ -20217,6 +20597,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1004,
+     "vertices": 1614,
+     "bbox": {
+      "min": [
+       0.015363,
+       0.011688,
+       -0.003608
+      ],
+      "max": [
+       0.069644,
+       0.018472,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -20335,16 +20734,16 @@
     0.0169,
     0.001
    ],
-   "triangles": 95237
+   "triangles": 95431
   }
  },
  "cut_spine_t1_t2": {
   "low": {
-   "bytes": 406692,
+   "bytes": 408812,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11772,
-     "vertices": 13334,
+     "triangles": 11311,
+     "vertices": 12810,
      "bbox": {
       "min": [
        -0.080354,
@@ -20427,7 +20826,7 @@
      "bbox": {
       "min": [
        -0.061074,
-       0.010548,
+       -0.032577,
        -0.000336
       ],
       "max": [
@@ -20524,8 +20923,8 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 1187,
-     "vertices": 1637,
+     "triangles": 901,
+     "vertices": 1205,
      "bbox": {
       "min": [
        -0.063578,
@@ -20563,18 +20962,37 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 755,
+     "vertices": 1303,
+     "bbox": {
+      "min": [
+       0.019333,
+       0.014142,
+       -0.001874
+      ],
+      "max": [
+       0.067789,
+       0.020991,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1028,
-     "vertices": 1430,
+     "triangles": 744,
+     "vertices": 1004,
      "bbox": {
       "min": [
        -0.04564,
        0.003213,
-       -0.011057
+       -0.011056
       ],
       "max": [
        0.054511,
-       0.021974,
+       0.021977,
        0.0
       ]
      },
@@ -20635,7 +21053,7 @@
     ],
     "across": [
      0.0059,
-     -0.0197,
+     -0.0326,
      -0.0417,
      0.081,
      0.0484,
@@ -20659,14 +21077,14 @@
     0.0183,
     0.001
    ],
-   "triangles": 59944
+   "triangles": 59668
   },
   "medium": {
-   "bytes": 496796,
+   "bytes": 498932,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 16358,
-     "vertices": 17965,
+     "triangles": 15882,
+     "vertices": 17404,
      "bbox": {
       "min": [
        -0.080354,
@@ -20749,7 +21167,7 @@
      "bbox": {
       "min": [
        -0.061009,
-       0.010553,
+       -0.032577,
        -0.00032
       ],
       "max": [
@@ -20846,8 +21264,8 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 1260,
-     "vertices": 1712,
+     "triangles": 982,
+     "vertices": 1292,
      "bbox": {
       "min": [
        -0.063578,
@@ -20885,18 +21303,37 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 787,
+     "vertices": 1351,
+     "bbox": {
+      "min": [
+       0.019333,
+       0.01412,
+       -0.001874
+      ],
+      "max": [
+       0.067789,
+       0.020991,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1040,
-     "vertices": 1448,
+     "triangles": 764,
+     "vertices": 1034,
      "bbox": {
       "min": [
        -0.04564,
        0.003221,
-       -0.011057
+       -0.011056
       ],
       "max": [
        0.054511,
-       0.022052,
+       0.022058,
        0.0
       ]
      },
@@ -20957,7 +21394,7 @@
     ],
     "across": [
      0.0059,
-     -0.0197,
+     -0.0326,
      -0.0417,
      0.081,
      0.0484,
@@ -20981,14 +21418,14 @@
     0.0183,
     0.001
    ],
-   "triangles": 73561
+   "triangles": 73318
   },
   "full": {
-   "bytes": 658320,
+   "bytes": 659380,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 26615,
-     "vertices": 27960,
+     "triangles": 26042,
+     "vertices": 27249,
      "bbox": {
       "min": [
        -0.080354,
@@ -21071,7 +21508,7 @@
      "bbox": {
       "min": [
        -0.061074,
-       0.010637,
+       -0.032577,
        -0.000291
       ],
       "max": [
@@ -21168,8 +21605,8 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 1532,
-     "vertices": 2042,
+     "triangles": 1198,
+     "vertices": 1538,
      "bbox": {
       "min": [
        -0.063578,
@@ -21207,18 +21644,37 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 811,
+     "vertices": 1422,
+     "bbox": {
+      "min": [
+       0.019333,
+       0.014073,
+       -0.001874
+      ],
+      "max": [
+       0.067789,
+       0.020991,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1227,
-     "vertices": 1667,
+     "triangles": 867,
+     "vertices": 1127,
      "bbox": {
       "min": [
        -0.04564,
        0.003214,
-       -0.011057
+       -0.011056
       ],
       "max": [
        0.054511,
-       0.022106,
+       0.022114,
        0.0
       ]
      },
@@ -21279,7 +21735,7 @@
     ],
     "across": [
      0.0059,
-     -0.0197,
+     -0.0326,
      -0.0417,
      0.081,
      0.0484,
@@ -21303,16 +21759,16 @@
     0.0183,
     0.001
    ],
-   "triangles": 99235
+   "triangles": 98779
   }
  },
  "cut_spine_t2_t3": {
   "low": {
-   "bytes": 395952,
+   "bytes": 401136,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11640,
-     "vertices": 12756,
+     "triangles": 11329,
+     "vertices": 12391,
      "bbox": {
       "min": [
        -0.080159,
@@ -21512,8 +21968,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 1857,
-     "vertices": 9655,
+     "triangles": 1551,
+     "vertices": 9193,
      "bbox": {
       "min": [
        -0.070442,
@@ -21531,18 +21987,37 @@
       "half"
      ]
     },
-    "lig.ligamenta_flava": {
-     "triangles": 744,
-     "vertices": 1018,
+    "lig.zygapophysial_capsules": {
+     "triangles": 956,
+     "vertices": 1486,
      "bbox": {
       "min": [
-       -0.042486,
+       0.026991,
+       0.01094,
+       -0.00321
+      ],
+      "max": [
+       0.06533,
+       0.021627,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "lig.ligamenta_flava": {
+     "triangles": 604,
+     "vertices": 808,
+     "bbox": {
+      "min": [
+       -0.042326,
        0.005483,
        -0.010221
       ],
       "max": [
-       0.055931,
-       0.025964,
+       0.05566,
+       0.02621,
        0.0
       ]
      },
@@ -21627,14 +22102,14 @@
     0.0219,
     0.001
    ],
-   "triangles": 59035
+   "triangles": 59234
   },
   "medium": {
-   "bytes": 475976,
+   "bytes": 481364,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 16402,
-     "vertices": 17598,
+     "triangles": 16046,
+     "vertices": 17181,
      "bbox": {
       "min": [
        -0.080159,
@@ -21834,8 +22309,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2151,
-     "vertices": 13808,
+     "triangles": 1903,
+     "vertices": 13436,
      "bbox": {
       "min": [
        -0.070431,
@@ -21853,18 +22328,37 @@
       "half"
      ]
     },
-    "lig.ligamenta_flava": {
-     "triangles": 780,
-     "vertices": 1078,
+    "lig.zygapophysial_capsules": {
+     "triangles": 988,
+     "vertices": 1534,
      "bbox": {
       "min": [
-       -0.042486,
+       0.026991,
+       0.01094,
+       -0.00321
+      ],
+      "max": [
+       0.06533,
+       0.021627,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "lig.ligamenta_flava": {
+     "triangles": 616,
+     "vertices": 832,
+     "bbox": {
+      "min": [
+       -0.042326,
        0.005483,
        -0.010221
       ],
       "max": [
-       0.055931,
-       0.025964,
+       0.05566,
+       0.02621,
        0.0
       ]
      },
@@ -21949,14 +22443,14 @@
     0.0219,
     0.001
    ],
-   "triangles": 71583
+   "triangles": 71803
   },
   "full": {
-   "bytes": 630456,
+   "bytes": 636300,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 26657,
-     "vertices": 27868,
+     "triangles": 26266,
+     "vertices": 27425,
      "bbox": {
       "min": [
        -0.080159,
@@ -22156,8 +22650,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3073,
-     "vertices": 23672,
+     "triangles": 2733,
+     "vertices": 23162,
      "bbox": {
       "min": [
        -0.07044,
@@ -22175,18 +22669,37 @@
       "half"
      ]
     },
-    "lig.ligamenta_flava": {
-     "triangles": 867,
-     "vertices": 1169,
+    "lig.zygapophysial_capsules": {
+     "triangles": 1136,
+     "vertices": 1781,
      "bbox": {
       "min": [
-       -0.042486,
+       0.026991,
+       0.01094,
+       -0.00321
+      ],
+      "max": [
+       0.06533,
+       0.021627,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "lig.ligamenta_flava": {
+     "triangles": 687,
+     "vertices": 905,
+     "bbox": {
+      "min": [
+       -0.042326,
        0.005483,
        -0.010221
       ],
       "max": [
-       0.055931,
-       0.025964,
+       0.05566,
+       0.02621,
        0.0
       ]
      },
@@ -22271,16 +22784,16 @@
     0.0219,
     0.001
    ],
-   "triangles": 96920
+   "triangles": 97145
   }
  },
  "cut_spine_t3_t4": {
   "low": {
-   "bytes": 399420,
+   "bytes": 403652,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12616,
-     "vertices": 13108,
+     "triangles": 12052,
+     "vertices": 12433,
      "bbox": {
       "min": [
        -0.078196,
@@ -22363,7 +22876,7 @@
      "bbox": {
       "min": [
        -0.055921,
-       0.009467,
+       -0.031083,
        -0.000348
       ],
       "max": [
@@ -22460,8 +22973,8 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 1264,
-     "vertices": 1686,
+     "triangles": 1228,
+     "vertices": 1632,
      "bbox": {
       "min": [
        -0.058369,
@@ -22469,7 +22982,7 @@
        -0.020874
       ],
       "max": [
-       0.051831,
+       0.056438,
        0.03724,
        0.0
       ]
@@ -22480,8 +22993,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2379,
-     "vertices": 7780,
+     "triangles": 1927,
+     "vertices": 7102,
      "bbox": {
       "min": [
        -0.059996,
@@ -22499,9 +23012,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1236,
+     "vertices": 1820,
+     "bbox": {
+      "min": [
+       0.023172,
+       0.009775,
+       -0.006498
+      ],
+      "max": [
+       0.063646,
+       0.020244,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 946,
-     "vertices": 1378,
+     "triangles": 642,
+     "vertices": 922,
      "bbox": {
       "min": [
        -0.036057,
@@ -22571,7 +23103,7 @@
     ],
     "across": [
      0.008,
-     -0.0189,
+     -0.0311,
      -0.0462,
      0.0789,
      0.0537,
@@ -22595,14 +23127,14 @@
     0.0219,
     0.001
    ],
-   "triangles": 60294
+   "triangles": 60174
   },
   "medium": {
-   "bytes": 479032,
+   "bytes": 483024,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 17179,
-     "vertices": 17674,
+     "triangles": 16598,
+     "vertices": 16965,
      "bbox": {
       "min": [
        -0.078196,
@@ -22685,7 +23217,7 @@
      "bbox": {
       "min": [
        -0.055855,
-       0.009467,
+       -0.031083,
        -0.000331
       ],
       "max": [
@@ -22700,8 +23232,8 @@
      ]
     },
     "bc_anulus_fibrosus": {
-     "triangles": 11278,
-     "vertices": 14637,
+     "triangles": 11276,
+     "vertices": 14631,
      "bbox": {
       "min": [
        -0.072783,
@@ -22782,8 +23314,8 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 1333,
-     "vertices": 1753,
+     "triangles": 1293,
+     "vertices": 1693,
      "bbox": {
       "min": [
        -0.058369,
@@ -22791,7 +23323,7 @@
        -0.020879
       ],
       "max": [
-       0.051831,
+       0.056438,
        0.03724,
        0.0
       ]
@@ -22802,8 +23334,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2822,
-     "vertices": 10866,
+     "triangles": 2398,
+     "vertices": 10230,
      "bbox": {
       "min": [
        -0.059995,
@@ -22821,9 +23353,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1220,
+     "vertices": 1790,
+     "bbox": {
+      "min": [
+       0.023172,
+       0.009775,
+       -0.006498
+      ],
+      "max": [
+       0.063646,
+       0.020244,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1014,
-     "vertices": 1480,
+     "triangles": 698,
+     "vertices": 1006,
      "bbox": {
       "min": [
        -0.036057,
@@ -22893,7 +23444,7 @@
     ],
     "across": [
      0.008,
-     -0.0189,
+     -0.0311,
      -0.0462,
      0.0789,
      0.0537,
@@ -22917,14 +23468,14 @@
     0.0219,
     0.001
    ],
-   "triangles": 72710
+   "triangles": 72567
   },
   "full": {
-   "bytes": 637204,
+   "bytes": 641372,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 28253,
-     "vertices": 28574,
+     "triangles": 27559,
+     "vertices": 27721,
      "bbox": {
       "min": [
        -0.078275,
@@ -23007,7 +23558,7 @@
      "bbox": {
       "min": [
        -0.055921,
-       0.009501,
+       -0.031083,
        -0.000301
       ],
       "max": [
@@ -23022,8 +23573,8 @@
      ]
     },
     "bc_anulus_fibrosus": {
-     "triangles": 11758,
-     "vertices": 15357,
+     "triangles": 11752,
+     "vertices": 15345,
      "bbox": {
       "min": [
        -0.072783,
@@ -23104,8 +23655,8 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 1639,
-     "vertices": 2079,
+     "triangles": 1599,
+     "vertices": 2019,
      "bbox": {
       "min": [
        -0.058369,
@@ -23113,7 +23664,7 @@
        -0.020898
       ],
       "max": [
-       0.051722,
+       0.056438,
        0.03724,
        0.0
       ]
@@ -23124,8 +23675,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3968,
-     "vertices": 18463,
+     "triangles": 3548,
+     "vertices": 17833,
      "bbox": {
       "min": [
        -0.059996,
@@ -23143,9 +23694,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1422,
+     "vertices": 2132,
+     "bbox": {
+      "min": [
+       0.023068,
+       0.009775,
+       -0.006498
+      ],
+      "max": [
+       0.063646,
+       0.020281,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1197,
-     "vertices": 1705,
+     "triangles": 789,
+     "vertices": 1093,
      "bbox": {
       "min": [
        -0.036108,
@@ -23215,7 +23785,7 @@
     ],
     "across": [
      0.008,
-     -0.0189,
+     -0.0311,
      -0.0462,
      0.0789,
      0.0537,
@@ -23239,16 +23809,16 @@
     0.0219,
     0.001
    ],
-   "triangles": 98704
+   "triangles": 98558
   }
  },
  "cut_spine_t4_t5": {
   "low": {
-   "bytes": 409620,
+   "bytes": 418472,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11417,
-     "vertices": 12227,
+     "triangles": 11299,
+     "vertices": 12089,
      "bbox": {
       "min": [
        -0.076714,
@@ -23467,9 +24037,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1186,
+     "vertices": 1992,
+     "bbox": {
+      "min": [
+       0.020634,
+       0.008179,
+       -0.001748
+      ],
+      "max": [
+       0.059607,
+       0.019353,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1530,
-     "vertices": 2214,
+     "triangles": 1522,
+     "vertices": 2202,
      "bbox": {
       "min": [
        -0.03479,
@@ -23477,7 +24066,7 @@
        -0.011037
       ],
       "max": [
-       0.049008,
+       0.049011,
        0.036015,
        0.0
       ]
@@ -23563,14 +24152,14 @@
     0.0304,
     0.001
    ],
-   "triangles": 61152
+   "triangles": 62212
   },
   "medium": {
-   "bytes": 497748,
+   "bytes": 506420,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 16849,
-     "vertices": 17413,
+     "triangles": 16735,
+     "vertices": 17287,
      "bbox": {
       "min": [
        -0.076714,
@@ -23789,9 +24378,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1198,
+     "vertices": 2012,
+     "bbox": {
+      "min": [
+       0.020634,
+       0.008179,
+       -0.001748
+      ],
+      "max": [
+       0.059607,
+       0.019353,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1542,
-     "vertices": 2232,
+     "triangles": 1522,
+     "vertices": 2202,
      "bbox": {
       "min": [
        -0.03479,
@@ -23799,7 +24407,7 @@
        -0.011037
       ],
       "max": [
-       0.049008,
+       0.049011,
        0.036015,
        0.0
       ]
@@ -23885,14 +24493,14 @@
     0.0304,
     0.001
    ],
-   "triangles": 75220
+   "triangles": 76284
   },
   "full": {
-   "bytes": 653040,
+   "bytes": 658656,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 27809,
-     "vertices": 28560,
+     "triangles": 27305,
+     "vertices": 27905,
      "bbox": {
       "min": [
        -0.076866,
@@ -23975,7 +24583,7 @@
      "bbox": {
       "min": [
        -0.053359,
-       0.008106,
+       -0.029807,
        -0.000307
       ],
       "max": [
@@ -23990,8 +24598,8 @@
      ]
     },
     "bc_anulus_fibrosus": {
-     "triangles": 14111,
-     "vertices": 18888,
+     "triangles": 14097,
+     "vertices": 18864,
      "bbox": {
       "min": [
        -0.073721,
@@ -24072,8 +24680,8 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 1893,
-     "vertices": 2513,
+     "triangles": 1833,
+     "vertices": 2423,
      "bbox": {
       "min": [
        -0.056265,
@@ -24081,7 +24689,7 @@
        -0.023318
       ],
       "max": [
-       0.049138,
+       0.052752,
        0.046422,
        0.0
       ]
@@ -24111,9 +24719,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1060,
+     "vertices": 1861,
+     "bbox": {
+      "min": [
+       0.020634,
+       0.008179,
+       -0.001748
+      ],
+      "max": [
+       0.059607,
+       0.0193,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1600,
-     "vertices": 2280,
+     "triangles": 1380,
+     "vertices": 1950,
      "bbox": {
       "min": [
        -0.03479,
@@ -24121,7 +24748,7 @@
        -0.011037
       ],
       "max": [
-       0.049004,
+       0.049006,
        0.036015,
        0.0
       ]
@@ -24183,7 +24810,7 @@
     ],
     "across": [
      0.0024,
-     -0.015,
+     -0.0298,
      -0.05,
      0.0778,
      0.0571,
@@ -24207,16 +24834,16 @@
     0.0304,
     0.001
    ],
-   "triangles": 101098
+   "triangles": 101360
   }
  },
  "cut_spine_t5_t6": {
   "low": {
-   "bytes": 406780,
+   "bytes": 413284,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11405,
-     "vertices": 12342,
+     "triangles": 11033,
+     "vertices": 11912,
      "bbox": {
       "min": [
        -0.075224,
@@ -24416,8 +25043,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2043,
-     "vertices": 9334,
+     "triangles": 1819,
+     "vertices": 8998,
      "bbox": {
       "min": [
        -0.054825,
@@ -24435,13 +25062,32 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1120,
+     "vertices": 1838,
+     "bbox": {
+      "min": [
+       0.019906,
+       0.00709,
+       -0.002598
+      ],
+      "max": [
+       0.055658,
+       0.01628,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1180,
-     "vertices": 1690,
+     "triangles": 1068,
+     "vertices": 1522,
      "bbox": {
       "min": [
        -0.031577,
-       0.000426,
+       0.000433,
        -0.009713
       ],
       "max": [
@@ -24531,14 +25177,14 @@
     0.0357,
     0.001
    ],
-   "triangles": 61426
+   "triangles": 61838
   },
   "medium": {
-   "bytes": 494284,
+   "bytes": 501380,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 17037,
-     "vertices": 18131,
+     "triangles": 16666,
+     "vertices": 17708,
      "bbox": {
       "min": [
        -0.075224,
@@ -24738,8 +25384,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2625,
-     "vertices": 14767,
+     "triangles": 2409,
+     "vertices": 14449,
      "bbox": {
       "min": [
        -0.054824,
@@ -24757,13 +25403,32 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1168,
+     "vertices": 1912,
+     "bbox": {
+      "min": [
+       0.019906,
+       0.00709,
+       -0.002598
+      ],
+      "max": [
+       0.055658,
+       0.01628,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1228,
-     "vertices": 1762,
+     "triangles": 1128,
+     "vertices": 1612,
      "bbox": {
       "min": [
        -0.031577,
-       0.000386,
+       0.000394,
        -0.009713
       ],
       "max": [
@@ -24853,14 +25518,14 @@
     0.0357,
     0.001
    ],
-   "triangles": 75603
+   "triangles": 76084
   },
   "full": {
-   "bytes": 657816,
+   "bytes": 665264,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 29481,
-     "vertices": 30249,
+     "triangles": 28969,
+     "vertices": 29637,
      "bbox": {
       "min": [
        -0.075224,
@@ -25060,8 +25725,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4023,
-     "vertices": 26303,
+     "triangles": 3807,
+     "vertices": 25985,
      "bbox": {
       "min": [
        -0.0549,
@@ -25079,17 +25744,36 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1343,
+     "vertices": 2192,
+     "bbox": {
+      "min": [
+       0.019828,
+       0.006863,
+       -0.002598
+      ],
+      "max": [
+       0.055658,
+       0.01628,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1477,
-     "vertices": 2109,
+     "triangles": 1341,
+     "vertices": 1913,
      "bbox": {
       "min": [
        -0.031577,
-       0.000375,
+       0.000372,
        -0.009713
       ],
       "max": [
-       0.046718,
+       0.046768,
        0.037972,
        0.0
       ]
@@ -25175,16 +25859,16 @@
     0.0357,
     0.001
    ],
-   "triangles": 103360
+   "triangles": 103839
   }
  },
  "cut_spine_t6_t7": {
   "low": {
-   "bytes": 417804,
+   "bytes": 424824,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12890,
-     "vertices": 13521,
+     "triangles": 12534,
+     "vertices": 13109,
      "bbox": {
       "min": [
        -0.075622,
@@ -25384,8 +26068,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 1931,
-     "vertices": 10120,
+     "triangles": 1667,
+     "vertices": 9736,
      "bbox": {
       "min": [
        -0.052159,
@@ -25401,6 +26085,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1070,
+     "vertices": 1752,
+     "bbox": {
+      "min": [
+       0.019168,
+       0.006702,
+       -0.002639
+      ],
+      "max": [
+       0.058217,
+       0.015115,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -25499,14 +26202,14 @@
     0.0379,
     0.001
    ],
-   "triangles": 63876
+   "triangles": 64326
   },
   "medium": {
-   "bytes": 509152,
+   "bytes": 516720,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 18530,
-     "vertices": 19195,
+     "triangles": 18182,
+     "vertices": 18788,
      "bbox": {
       "min": [
        -0.075622,
@@ -25706,8 +26409,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2393,
-     "vertices": 15391,
+     "triangles": 2133,
+     "vertices": 15019,
      "bbox": {
       "min": [
        -0.052161,
@@ -25723,6 +26426,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1160,
+     "vertices": 1884,
+     "bbox": {
+      "min": [
+       0.019168,
+       0.006772,
+       -0.002639
+      ],
+      "max": [
+       0.058217,
+       0.015115,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -25821,14 +26543,14 @@
     0.0379,
     0.001
    ],
-   "triangles": 78570
+   "triangles": 79122
   },
   "full": {
-   "bytes": 669676,
+   "bytes": 677928,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 31546,
-     "vertices": 32138,
+     "triangles": 31170,
+     "vertices": 31711,
      "bbox": {
       "min": [
        -0.075622,
@@ -26028,8 +26750,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3524,
-     "vertices": 27804,
+     "triangles": 3292,
+     "vertices": 27492,
      "bbox": {
       "min": [
        -0.052199,
@@ -26045,6 +26767,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1234,
+     "vertices": 2032,
+     "bbox": {
+      "min": [
+       0.019168,
+       0.006652,
+       -0.002639
+      ],
+      "max": [
+       0.058217,
+       0.015115,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -26143,16 +26884,16 @@
     0.0379,
     0.001
    ],
-   "triangles": 105806
+   "triangles": 106432
   }
  },
  "cut_spine_t7_t8": {
   "low": {
-   "bytes": 439628,
+   "bytes": 444148,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 13100,
-     "vertices": 13680,
+     "triangles": 12698,
+     "vertices": 13224,
      "bbox": {
       "min": [
        -0.075399,
@@ -26352,8 +27093,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3079,
-     "vertices": 11619,
+     "triangles": 2287,
+     "vertices": 10413,
      "bbox": {
       "min": [
        -0.049123,
@@ -26371,9 +27112,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1292,
+     "vertices": 2036,
+     "bbox": {
+      "min": [
+       0.018891,
+       0.005896,
+       -0.003192
+      ],
+      "max": [
+       0.063041,
+       0.016088,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1594,
-     "vertices": 2304,
+     "triangles": 1490,
+     "vertices": 2148,
      "bbox": {
       "min": [
        -0.023951,
@@ -26467,14 +27227,14 @@
     0.038,
     0.001
    ],
-   "triangles": 67355
+   "triangles": 67349
   },
   "medium": {
-   "bytes": 535824,
+   "bytes": 540140,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19483,
-     "vertices": 19950,
+     "triangles": 19074,
+     "vertices": 19473,
      "bbox": {
       "min": [
        -0.075399,
@@ -26674,8 +27434,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3510,
-     "vertices": 17479,
+     "triangles": 2714,
+     "vertices": 16273,
      "bbox": {
       "min": [
        -0.049123,
@@ -26693,9 +27453,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1196,
+     "vertices": 1896,
+     "bbox": {
+      "min": [
+       0.018891,
+       0.005896,
+       -0.003192
+      ],
+      "max": [
+       0.063041,
+       0.016088,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1633,
-     "vertices": 2325,
+     "triangles": 1565,
+     "vertices": 2223,
      "bbox": {
       "min": [
        -0.023951,
@@ -26703,7 +27482,7 @@
        -0.011595
       ],
       "max": [
-       0.05162,
+       0.051537,
        0.033929,
        0.0
       ]
@@ -26789,14 +27568,14 @@
     0.038,
     0.001
    ],
-   "triangles": 83209
+   "triangles": 83132
   },
   "full": {
-   "bytes": 698200,
+   "bytes": 703004,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 32823,
-     "vertices": 33428,
+     "triangles": 32350,
+     "vertices": 32853,
      "bbox": {
       "min": [
        -0.075399,
@@ -26996,8 +27775,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4799,
-     "vertices": 30161,
+     "triangles": 3999,
+     "vertices": 28949,
      "bbox": {
       "min": [
        -0.049177,
@@ -27015,9 +27794,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1384,
+     "vertices": 2220,
+     "bbox": {
+      "min": [
+       0.018891,
+       0.005896,
+       -0.003505
+      ],
+      "max": [
+       0.06312,
+       0.016088,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1942,
-     "vertices": 2716,
+     "triangles": 1826,
+     "vertices": 2542,
      "bbox": {
       "min": [
        -0.023951,
@@ -27111,16 +27909,16 @@
     0.038,
     0.001
    ],
-   "triangles": 110611
+   "triangles": 110606
   }
  },
  "cut_spine_t8_t9": {
   "low": {
-   "bytes": 441532,
+   "bytes": 448808,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 13556,
-     "vertices": 14109,
+     "triangles": 13240,
+     "vertices": 13751,
      "bbox": {
       "min": [
        -0.079325,
@@ -27320,8 +28118,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2777,
-     "vertices": 11659,
+     "triangles": 2185,
+     "vertices": 10759,
      "bbox": {
       "min": [
        -0.056132,
@@ -27339,18 +28137,37 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1423,
+     "vertices": 2191,
+     "bbox": {
+      "min": [
+       0.02433,
+       0.008682,
+       -0.005014
+      ],
+      "max": [
+       0.063473,
+       0.017668,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1104,
-     "vertices": 1570,
+     "triangles": 1100,
+     "vertices": 1564,
      "bbox": {
       "min": [
        -0.026939,
-       0.000206,
+       0.000209,
        -0.010219
       ],
       "max": [
        0.05158,
-       0.032362,
+       0.032338,
        0.0
       ]
      },
@@ -27435,14 +28252,14 @@
     0.0416,
     0.001
    ],
-   "triangles": 66850
+   "triangles": 67361
   },
   "medium": {
-   "bytes": 549732,
+   "bytes": 557352,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19468,
-     "vertices": 20400,
+     "triangles": 19162,
+     "vertices": 20046,
      "bbox": {
       "min": [
        -0.079325,
@@ -27642,8 +28459,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3306,
-     "vertices": 17689,
+     "triangles": 2708,
+     "vertices": 16801,
      "bbox": {
       "min": [
        -0.056139,
@@ -27661,9 +28478,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1494,
+     "vertices": 2316,
+     "bbox": {
+      "min": [
+       0.02433,
+       0.008682,
+       -0.005014
+      ],
+      "max": [
+       0.063473,
+       0.017668,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1135,
-     "vertices": 1611,
+     "triangles": 1139,
+     "vertices": 1617,
      "bbox": {
       "min": [
        -0.026939,
@@ -27672,7 +28508,7 @@
       ],
       "max": [
        0.05158,
-       0.032361,
+       0.032337,
        0.0
       ]
      },
@@ -27757,14 +28593,14 @@
     0.0416,
     0.001
    ],
-   "triangles": 84799
+   "triangles": 85393
   },
   "full": {
-   "bytes": 709772,
+   "bytes": 718092,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 32062,
-     "vertices": 33404,
+     "triangles": 31704,
+     "vertices": 32984,
      "bbox": {
       "min": [
        -0.079325,
@@ -27964,8 +28800,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4691,
-     "vertices": 30156,
+     "triangles": 4099,
+     "vertices": 29250,
      "bbox": {
       "min": [
        -0.056203,
@@ -27983,18 +28819,37 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1593,
+     "vertices": 2560,
+     "bbox": {
+      "min": [
+       0.02433,
+       0.008682,
+       -0.005014
+      ],
+      "max": [
+       0.063473,
+       0.017672,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1207,
-     "vertices": 1677,
+     "triangles": 1187,
+     "vertices": 1647,
      "bbox": {
       "min": [
        -0.026939,
-       0.000284,
+       0.000285,
        -0.010219
       ],
       "max": [
        0.05158,
-       0.032364,
+       0.03234,
        0.0
       ]
      },
@@ -28079,16 +28934,16 @@
     0.0416,
     0.001
    ],
-   "triangles": 111308
+   "triangles": 111931
   }
  },
  "cut_spine_t9_t10": {
   "low": {
-   "bytes": 438660,
+   "bytes": 443632,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 13213,
-     "vertices": 14804,
+     "triangles": 12743,
+     "vertices": 14279,
      "bbox": {
       "min": [
        -0.082397,
@@ -28288,8 +29143,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 1743,
-     "vertices": 11312,
+     "triangles": 1375,
+     "vertices": 10766,
      "bbox": {
       "min": [
        -0.056168,
@@ -28297,7 +29152,7 @@
        -0.03516
       ],
       "max": [
-       0.065302,
+       0.06529,
        0.069342,
        0.0
       ]
@@ -28305,6 +29160,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1001,
+     "vertices": 1629,
+     "bbox": {
+      "min": [
+       0.023846,
+       0.01303,
+       -0.002987
+      ],
+      "max": [
+       0.067252,
+       0.022692,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -28403,14 +29277,14 @@
     0.0471,
     0.001
    ],
-   "triangles": 67075
+   "triangles": 67238
   },
   "medium": {
-   "bytes": 543340,
+   "bytes": 548424,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19290,
-     "vertices": 20874,
+     "triangles": 18858,
+     "vertices": 20399,
      "bbox": {
       "min": [
        -0.082397,
@@ -28610,8 +29484,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2247,
-     "vertices": 17180,
+     "triangles": 1827,
+     "vertices": 16550,
      "bbox": {
       "min": [
        -0.056163,
@@ -28619,7 +29493,7 @@
        -0.035161
       ],
       "max": [
-       0.065302,
+       0.065297,
        0.069343,
        0.0
       ]
@@ -28627,6 +29501,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1029,
+     "vertices": 1671,
+     "bbox": {
+      "min": [
+       0.023846,
+       0.01303,
+       -0.002987
+      ],
+      "max": [
+       0.067252,
+       0.022692,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -28725,14 +29618,14 @@
     0.0471,
     0.001
    ],
-   "triangles": 84878
+   "triangles": 85055
   },
   "full": {
-   "bytes": 691020,
+   "bytes": 695888,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 30980,
-     "vertices": 33061,
+     "triangles": 30509,
+     "vertices": 32523,
      "bbox": {
       "min": [
        -0.082397,
@@ -28932,8 +29825,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3072,
-     "vertices": 28996,
+     "triangles": 2592,
+     "vertices": 28276,
      "bbox": {
       "min": [
        -0.056135,
@@ -28949,6 +29842,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1080,
+     "vertices": 1765,
+     "bbox": {
+      "min": [
+       0.023846,
+       0.012825,
+       -0.002987
+      ],
+      "max": [
+       0.067329,
+       0.022692,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -29047,16 +29959,16 @@
     0.0471,
     0.001
    ],
-   "triangles": 108675
+   "triangles": 108804
   }
  },
  "cut_spine_t10_t11": {
   "low": {
-   "bytes": 446728,
+   "bytes": 452904,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12689,
-     "vertices": 13443,
+     "triangles": 12444,
+     "vertices": 13172,
      "bbox": {
       "min": [
        -0.075711,
@@ -29256,8 +30168,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2764,
-     "vertices": 11104,
+     "triangles": 2004,
+     "vertices": 9934,
      "bbox": {
       "min": [
        -0.046673,
@@ -29273,6 +30185,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1220,
+     "vertices": 1800,
+     "bbox": {
+      "min": [
+       0.026441,
+       0.009243,
+       -0.007413
+      ],
+      "max": [
+       0.069661,
+       0.019484,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -29371,14 +30302,14 @@
     0.0438,
     0.001
    ],
-   "triangles": 68173
+   "triangles": 68388
   },
   "medium": {
-   "bytes": 563504,
+   "bytes": 568068,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19351,
-     "vertices": 20123,
+     "triangles": 19109,
+     "vertices": 19848,
      "bbox": {
       "min": [
        -0.075711,
@@ -29578,8 +30509,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3333,
-     "vertices": 17508,
+     "triangles": 2397,
+     "vertices": 16086,
      "bbox": {
       "min": [
        -0.046675,
@@ -29595,6 +30526,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1200,
+     "vertices": 1760,
+     "bbox": {
+      "min": [
+       0.026441,
+       0.009243,
+       -0.007413
+      ],
+      "max": [
+       0.069661,
+       0.019484,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -29693,14 +30643,14 @@
     0.0438,
     0.001
    ],
-   "triangles": 87348
+   "triangles": 87370
   },
   "full": {
-   "bytes": 726988,
+   "bytes": 732004,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 32883,
-     "vertices": 33269,
+     "triangles": 32617,
+     "vertices": 32972,
      "bbox": {
       "min": [
        -0.075824,
@@ -29900,8 +30850,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4425,
-     "vertices": 30269,
+     "triangles": 3427,
+     "vertices": 28739,
      "bbox": {
       "min": [
        -0.046695,
@@ -29917,6 +30867,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1284,
+     "vertices": 1916,
+     "bbox": {
+      "min": [
+       0.026441,
+       0.009243,
+       -0.007413
+      ],
+      "max": [
+       0.069661,
+       0.019484,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -30015,16 +30984,16 @@
     0.0438,
     0.001
    ],
-   "triangles": 113846
+   "triangles": 113866
   }
  },
  "cut_spine_t11_t12": {
   "low": {
-   "bytes": 450460,
+   "bytes": 454352,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12181,
-     "vertices": 12818,
+     "triangles": 11882,
+     "vertices": 12455,
      "bbox": {
       "min": [
        -0.071958,
@@ -30224,8 +31193,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2105,
-     "vertices": 10054,
+     "triangles": 1669,
+     "vertices": 9412,
      "bbox": {
       "min": [
        -0.043602,
@@ -30243,9 +31212,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 901,
+     "vertices": 1429,
+     "bbox": {
+      "min": [
+       0.030834,
+       0.004057,
+       -0.003209
+      ],
+      "max": [
+       0.06874,
+       0.011118,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1726,
-     "vertices": 2368,
+     "triangles": 1566,
+     "vertices": 2128,
      "bbox": {
       "min": [
        -0.018826,
@@ -30339,14 +31327,14 @@
     0.0406,
     0.001
    ],
-   "triangles": 68145
+   "triangles": 68151
   },
   "medium": {
-   "bytes": 568916,
+   "bytes": 571960,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 18660,
-     "vertices": 19479,
+     "triangles": 18370,
+     "vertices": 19129,
      "bbox": {
       "min": [
        -0.071958,
@@ -30546,8 +31534,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2598,
-     "vertices": 16388,
+     "triangles": 2026,
+     "vertices": 15524,
      "bbox": {
       "min": [
        -0.043542,
@@ -30565,9 +31553,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 917,
+     "vertices": 1453,
+     "bbox": {
+      "min": [
+       0.030834,
+       0.004057,
+       -0.003209
+      ],
+      "max": [
+       0.06874,
+       0.011211,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1866,
-     "vertices": 2550,
+     "triangles": 1706,
+     "vertices": 2310,
      "bbox": {
       "min": [
        -0.018826,
@@ -30575,7 +31582,7 @@
        -0.017548
       ],
       "max": [
-       0.060728,
+       0.060807,
        0.027265,
        0.0
       ]
@@ -30661,14 +31668,14 @@
     0.0406,
     0.001
    ],
-   "triangles": 86959
+   "triangles": 86854
   },
   "full": {
-   "bytes": 734712,
+   "bytes": 737912,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 32710,
-     "vertices": 33592,
+     "triangles": 32330,
+     "vertices": 33115,
      "bbox": {
       "min": [
        -0.071958,
@@ -30868,8 +31875,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3649,
-     "vertices": 30072,
+     "triangles": 3045,
+     "vertices": 29142,
      "bbox": {
       "min": [
        -0.043514,
@@ -30887,9 +31894,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 989,
+     "vertices": 1568,
+     "bbox": {
+      "min": [
+       0.030834,
+       0.004057,
+       -0.003209
+      ],
+      "max": [
+       0.06874,
+       0.011198,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 2091,
-     "vertices": 2751,
+     "triangles": 1923,
+     "vertices": 2505,
      "bbox": {
       "min": [
        -0.018826,
@@ -30897,7 +31923,7 @@
        -0.017548
       ],
       "max": [
-       0.06076,
+       0.060784,
        0.027265,
        0.0
       ]
@@ -30983,16 +32009,16 @@
     0.0406,
     0.001
    ],
-   "triangles": 114487
+   "triangles": 114324
   }
  },
  "cut_spine_t12_l1": {
   "low": {
-   "bytes": 434504,
+   "bytes": 440008,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11824,
-     "vertices": 12421,
+     "triangles": 11403,
+     "vertices": 11935,
      "bbox": {
       "min": [
        -0.085902,
@@ -31192,8 +32218,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2335,
-     "vertices": 10462,
+     "triangles": 1599,
+     "vertices": 9364,
      "bbox": {
       "min": [
        -0.048854,
@@ -31211,17 +32237,36 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1472,
+     "vertices": 1864,
+     "bbox": {
+      "min": [
+       0.031711,
+       0.003604,
+       -0.012991
+      ],
+      "max": [
+       0.067282,
+       0.020991,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1788,
-     "vertices": 2486,
+     "triangles": 1604,
+     "vertices": 2210,
      "bbox": {
       "min": [
        -0.034304,
-       0.007538,
+       0.007573,
        -0.016908
       ],
       "max": [
-       0.0605,
+       0.060656,
        0.035979,
        0.0
       ]
@@ -31307,14 +32352,14 @@
     0.0477,
     0.001
    ],
-   "triangles": 66155
+   "triangles": 66286
   },
   "medium": {
-   "bytes": 548692,
+   "bytes": 554596,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 18091,
-     "vertices": 18628,
+     "triangles": 17650,
+     "vertices": 18098,
      "bbox": {
       "min": [
        -0.085902,
@@ -31514,8 +32559,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2769,
-     "vertices": 16394,
+     "triangles": 2033,
+     "vertices": 15284,
      "bbox": {
       "min": [
        -0.048794,
@@ -31533,17 +32578,36 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1520,
+     "vertices": 1938,
+     "bbox": {
+      "min": [
+       0.031711,
+       0.003604,
+       -0.012991
+      ],
+      "max": [
+       0.067282,
+       0.020991,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1839,
-     "vertices": 2523,
+     "triangles": 1685,
+     "vertices": 2297,
      "bbox": {
       "min": [
        -0.034304,
-       0.006586,
+       0.006623,
        -0.016908
       ],
       "max": [
-       0.0605,
+       0.060656,
        0.035979,
        0.0
       ]
@@ -31629,14 +32693,14 @@
     0.0477,
     0.001
    ],
-   "triangles": 84510
+   "triangles": 84699
   },
   "full": {
-   "bytes": 716488,
+   "bytes": 722756,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 31718,
-     "vertices": 32196,
+     "triangles": 31225,
+     "vertices": 31590,
      "bbox": {
       "min": [
        -0.085904,
@@ -31684,7 +32748,7 @@
        -0.000588
       ],
       "max": [
-       0.062369,
+       0.062349,
        0.069564,
        -0.000588
       ]
@@ -31836,8 +32900,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4162,
-     "vertices": 29601,
+     "triangles": 3362,
+     "vertices": 28389,
      "bbox": {
       "min": [
        -0.048766,
@@ -31855,17 +32919,36 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1701,
+     "vertices": 2154,
+     "bbox": {
+      "min": [
+       0.031711,
+       0.003604,
+       -0.012991
+      ],
+      "max": [
+       0.067313,
+       0.020991,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 2222,
-     "vertices": 2996,
+     "triangles": 2036,
+     "vertices": 2706,
      "bbox": {
       "min": [
        -0.034304,
-       0.006399,
+       0.006424,
        -0.016908
       ],
       "max": [
-       0.060405,
+       0.060656,
        0.035979,
        0.0
       ]
@@ -31951,16 +33034,16 @@
     0.0477,
     0.001
    ],
-   "triangles": 112210
+   "triangles": 112432
   }
  },
  "cut_spine_l1_l2": {
   "low": {
-   "bytes": 447756,
+   "bytes": 453908,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12586,
-     "vertices": 12701,
+     "triangles": 12222,
+     "vertices": 12285,
      "bbox": {
       "min": [
        -0.090162,
@@ -32160,8 +33243,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2646,
-     "vertices": 10773,
+     "triangles": 1718,
+     "vertices": 9369,
      "bbox": {
       "min": [
        -0.042519,
@@ -32179,9 +33262,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1578,
+     "vertices": 2056,
+     "bbox": {
+      "min": [
+       0.029984,
+       0.003806,
+       -0.015384
+      ],
+      "max": [
+       0.06802,
+       0.020248,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1602,
-     "vertices": 2236,
+     "triangles": 1606,
+     "vertices": 2242,
      "bbox": {
       "min": [
        -0.039817,
@@ -32189,7 +33291,7 @@
        -0.015585
       ],
       "max": [
-       0.057532,
+       0.057531,
        0.030847,
        0.0
       ]
@@ -32275,14 +33377,14 @@
     0.041,
     0.001
    ],
-   "triangles": 67841
+   "triangles": 68131
   },
   "medium": {
-   "bytes": 570456,
+   "bytes": 577488,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19754,
-     "vertices": 19472,
+     "triangles": 19400,
+     "vertices": 19062,
      "bbox": {
       "min": [
        -0.090162,
@@ -32482,8 +33584,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3253,
-     "vertices": 17163,
+     "triangles": 2325,
+     "vertices": 15759,
      "bbox": {
       "min": [
        -0.042685,
@@ -32501,9 +33603,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1678,
+     "vertices": 2216,
+     "bbox": {
+      "min": [
+       0.029984,
+       0.003806,
+       -0.015384
+      ],
+      "max": [
+       0.06802,
+       0.020248,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 1722,
-     "vertices": 2382,
+     "triangles": 1726,
+     "vertices": 2388,
      "bbox": {
       "min": [
        -0.039817,
@@ -32511,7 +33632,7 @@
        -0.015585
       ],
       "max": [
-       0.057573,
+       0.057747,
        0.030847,
        0.0
       ]
@@ -32597,14 +33718,14 @@
     0.041,
     0.001
    ],
-   "triangles": 87765
+   "triangles": 88165
   },
   "full": {
-   "bytes": 759252,
+   "bytes": 767328,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 35146,
-     "vertices": 33801,
+     "triangles": 34732,
+     "vertices": 33303,
      "bbox": {
       "min": [
        -0.090162,
@@ -32804,8 +33925,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 5072,
-     "vertices": 31092,
+     "triangles": 4048,
+     "vertices": 29532,
      "bbox": {
       "min": [
        -0.042635,
@@ -32823,9 +33944,28 @@
       "half"
      ]
     },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1975,
+     "vertices": 2618,
+     "bbox": {
+      "min": [
+       0.029984,
+       0.003806,
+       -0.015384
+      ],
+      "max": [
+       0.06823,
+       0.020248,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
     "lig.ligamenta_flava": {
-     "triangles": 2032,
-     "vertices": 2774,
+     "triangles": 2028,
+     "vertices": 2768,
      "bbox": {
       "min": [
        -0.039817,
@@ -32833,7 +33973,7 @@
        -0.015585
       ],
       "max": [
-       0.057717,
+       0.057603,
        0.030847,
        0.0
       ]
@@ -32919,16 +34059,16 @@
     0.041,
     0.001
    ],
-   "triangles": 118739
+   "triangles": 119272
   }
  },
  "cut_spine_l2_l3": {
   "low": {
-   "bytes": 437952,
+   "bytes": 443592,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12857,
-     "vertices": 12758,
+     "triangles": 12293,
+     "vertices": 12094,
      "bbox": {
       "min": [
        -0.088472,
@@ -33128,8 +34268,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2517,
-     "vertices": 10529,
+     "triangles": 1809,
+     "vertices": 9467,
      "bbox": {
       "min": [
        -0.041065,
@@ -33145,6 +34285,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1499,
+     "vertices": 1699,
+     "bbox": {
+      "min": [
+       0.025193,
+       0.000659,
+       -0.016648
+      ],
+      "max": [
+       0.069726,
+       0.020515,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -33243,14 +34402,14 @@
     0.0346,
     0.001
    ],
-   "triangles": 66220
+   "triangles": 66447
   },
   "medium": {
-   "bytes": 561620,
+   "bytes": 568008,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 20104,
-     "vertices": 19782,
+     "triangles": 19504,
+     "vertices": 19088,
      "bbox": {
       "min": [
        -0.088472,
@@ -33289,8 +34448,8 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5144,
-     "vertices": 6073,
+     "triangles": 5142,
+     "vertices": 6072,
      "bbox": {
       "min": [
        -0.088116,
@@ -33450,8 +34609,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3142,
-     "vertices": 17005,
+     "triangles": 2482,
+     "vertices": 16015,
      "bbox": {
       "min": [
        -0.041064,
@@ -33467,6 +34626,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1593,
+     "vertices": 1845,
+     "bbox": {
+      "min": [
+       0.025193,
+       0.000659,
+       -0.016648
+      ],
+      "max": [
+       0.069726,
+       0.020515,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -33565,14 +34743,14 @@
     0.0346,
     0.001
    ],
-   "triangles": 86135
+   "triangles": 86466
   },
   "full": {
-   "bytes": 751016,
+   "bytes": 759136,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 35490,
-     "vertices": 34586,
+     "triangles": 34827,
+     "vertices": 33780,
      "bbox": {
       "min": [
        -0.088472,
@@ -33772,8 +34950,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4767,
-     "vertices": 31324,
+     "triangles": 4095,
+     "vertices": 30334,
      "bbox": {
       "min": [
        -0.041063,
@@ -33789,6 +34967,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1895,
+     "vertices": 2220,
+     "bbox": {
+      "min": [
+       0.025193,
+       0.000659,
+       -0.016648
+      ],
+      "max": [
+       0.069726,
+       0.020544,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -33887,16 +35084,16 @@
     0.0346,
     0.001
    ],
-   "triangles": 117101
+   "triangles": 117661
   }
  },
  "cut_spine_l4_l5": {
   "low": {
-   "bytes": 439640,
+   "bytes": 447048,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12249,
-     "vertices": 12005,
+     "triangles": 11815,
+     "vertices": 11499,
      "bbox": {
       "min": [
        -0.100793,
@@ -34096,8 +35293,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 2462,
-     "vertices": 9882,
+     "triangles": 1858,
+     "vertices": 8976,
      "bbox": {
       "min": [
        -0.05419,
@@ -34113,6 +35310,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1592,
+     "vertices": 1734,
+     "bbox": {
+      "min": [
+       0.016233,
+       0.004403,
+       -0.017066
+      ],
+      "max": [
+       0.080521,
+       0.020898,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -34211,14 +35427,14 @@
     0.036,
     0.001
    ],
-   "triangles": 66096
+   "triangles": 66650
   },
   "medium": {
-   "bytes": 557004,
+   "bytes": 564680,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 20246,
-     "vertices": 19364,
+     "triangles": 19787,
+     "vertices": 18826,
      "bbox": {
       "min": [
        -0.100793,
@@ -34418,8 +35634,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 3046,
-     "vertices": 16753,
+     "triangles": 2478,
+     "vertices": 15907,
      "bbox": {
       "min": [
        -0.054196,
@@ -34435,6 +35651,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1620,
+     "vertices": 1776,
+     "bbox": {
+      "min": [
+       0.016233,
+       0.004403,
+       -0.017066
+      ],
+      "max": [
+       0.080521,
+       0.020898,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -34533,14 +35768,14 @@
     0.036,
     0.001
    ],
-   "triangles": 85174
+   "triangles": 85767
   },
   "full": {
-   "bytes": 736332,
+   "bytes": 745544,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 36537,
-     "vertices": 34487,
+     "triangles": 35945,
+     "vertices": 33781,
      "bbox": {
       "min": [
        -0.100793,
@@ -34740,8 +35975,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 4513,
-     "vertices": 31267,
+     "triangles": 3941,
+     "vertices": 30415,
      "bbox": {
       "min": [
        -0.054281,
@@ -34757,6 +35992,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1969,
+     "vertices": 2163,
+     "bbox": {
+      "min": [
+       0.016233,
+       0.004403,
+       -0.017066
+      ],
+      "max": [
+       0.080521,
+       0.020898,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -34855,16 +36109,16 @@
     0.036,
     0.001
    ],
-   "triangles": 115233
+   "triangles": 116038
   }
  },
  "cut_spine_l5_s1": {
   "low": {
-   "bytes": 542124,
+   "bytes": 550116,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 27110,
-     "vertices": 23919,
+     "triangles": 26662,
+     "vertices": 23419,
      "bbox": {
       "min": [
        -0.118462,
@@ -34903,8 +36157,8 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4001,
-     "vertices": 3994,
+     "triangles": 4002,
+     "vertices": 3995,
      "bbox": {
       "min": [
        -0.118123,
@@ -35102,8 +36356,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 5060,
-     "vertices": 18341,
+     "triangles": 4164,
+     "vertices": 16979,
      "bbox": {
       "min": [
        -0.088788,
@@ -35119,6 +36373,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1856,
+     "vertices": 2228,
+     "bbox": {
+      "min": [
+       0.027484,
+       0.014105,
+       -0.021693
+      ],
+      "max": [
+       0.087603,
+       0.031968,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -35217,14 +36490,14 @@
     0.0425,
     0.001
    ],
-   "triangles": 84572
+   "triangles": 85085
   },
   "medium": {
-   "bytes": 717264,
+   "bytes": 725672,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 43960,
-     "vertices": 37435,
+     "triangles": 43511,
+     "vertices": 36934,
      "bbox": {
       "min": [
        -0.118552,
@@ -35462,8 +36735,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 6843,
-     "vertices": 31919,
+     "triangles": 5909,
+     "vertices": 30497,
      "bbox": {
       "min": [
        -0.088787,
@@ -35479,6 +36752,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 1950,
+     "vertices": 2337,
+     "bbox": {
+      "min": [
+       0.027484,
+       0.014105,
+       -0.021693
+      ],
+      "max": [
+       0.087603,
+       0.031968,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -35577,14 +36869,14 @@
     0.0425,
     0.001
    ],
-   "triangles": 114716
+   "triangles": 115283
   },
   "full": {
-   "bytes": 1009764,
+   "bytes": 1018964,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 80225,
-     "vertices": 66673,
+     "triangles": 79726,
+     "vertices": 66121,
      "bbox": {
       "min": [
        -0.118552,
@@ -35822,8 +37114,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 10831,
-     "vertices": 60117,
+     "triangles": 9889,
+     "vertices": 58683,
      "bbox": {
       "min": [
        -0.088802,
@@ -35839,6 +37131,25 @@
      "pieces": [
       "across",
       "half"
+     ]
+    },
+    "lig.zygapophysial_capsules": {
+     "triangles": 2144,
+     "vertices": 2420,
+     "bbox": {
+      "min": [
+       0.02744,
+       0.014105,
+       -0.021693
+      ],
+      "max": [
+       0.08762,
+       0.031968,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
      ]
     },
     "lig.ligamenta_flava": {
@@ -35937,16 +37248,16 @@
     0.0425,
     0.001
    ],
-   "triangles": 166647
+   "triangles": 167350
   }
  },
  "cut_sacrum": {
   "low": {
-   "bytes": 319668,
+   "bytes": 342144,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 20981,
-     "vertices": 22680,
+     "triangles": 20741,
+     "vertices": 22453,
      "bbox": {
       "min": [
        -0.098591,
@@ -36086,8 +37397,8 @@
      "vertices": 86,
      "bbox": {
       "min": [
-       -0.01935,
-       -0.040094,
+       -0.018062,
+       -0.035914,
        -0.00042
       ],
       "max": [
@@ -36121,8 +37432,8 @@
      ]
     },
     "lig.sacrococcygeal": {
-     "triangles": 465,
-     "vertices": 667,
+     "triangles": 293,
+     "vertices": 409,
      "bbox": {
       "min": [
        -0.027498,
@@ -36132,6 +37443,63 @@
       "max": [
        -0.016834,
        -0.038996,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.anterior_sacrococcygeal": {
+     "triangles": 1041,
+     "vertices": 1509,
+     "bbox": {
+      "min": [
+       -0.031512,
+       -0.063064,
+       -0.006052
+      ],
+      "max": [
+       -0.026014,
+       -0.025227,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.deep_posterior_sacrococcygeal": {
+     "triangles": 605,
+     "vertices": 882,
+     "bbox": {
+      "min": [
+       -0.021329,
+       -0.055118,
+       -0.003801
+      ],
+      "max": [
+       -0.015952,
+       -0.021279,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.superficial_posterior_sacrococcygeal": {
+     "triangles": 1820,
+     "vertices": 2669,
+     "bbox": {
+      "min": [
+       -0.020258,
+       -0.060402,
+       -0.009488
+      ],
+      "max": [
+       -0.009935,
+       -0.017871,
        0.0
       ]
      },
@@ -36158,14 +37526,14 @@
      0.0004
     ]
    },
-   "triangles": 47160
+   "triangles": 50214
   },
   "medium": {
-   "bytes": 465972,
+   "bytes": 488992,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 31870,
-     "vertices": 33338,
+     "triangles": 31639,
+     "vertices": 33081,
      "bbox": {
       "min": [
        -0.098591,
@@ -36305,8 +37673,8 @@
      "vertices": 106,
      "bbox": {
       "min": [
-       -0.01935,
-       -0.040094,
+       -0.018061,
+       -0.035911,
        -0.000399
       ],
       "max": [
@@ -36340,8 +37708,8 @@
      ]
     },
     "lig.sacrococcygeal": {
-     "triangles": 496,
-     "vertices": 703,
+     "triangles": 308,
+     "vertices": 421,
      "bbox": {
       "min": [
        -0.027498,
@@ -36351,6 +37719,63 @@
       "max": [
        -0.016834,
        -0.038315,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.anterior_sacrococcygeal": {
+     "triangles": 774,
+     "vertices": 1070,
+     "bbox": {
+      "min": [
+       -0.031511,
+       -0.063066,
+       -0.006035
+      ],
+      "max": [
+       -0.025987,
+       -0.025227,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.deep_posterior_sacrococcygeal": {
+     "triangles": 752,
+     "vertices": 1091,
+     "bbox": {
+      "min": [
+       -0.02165,
+       -0.055116,
+       -0.003785
+      ],
+      "max": [
+       -0.015949,
+       -0.021279,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.superficial_posterior_sacrococcygeal": {
+     "triangles": 2020,
+     "vertices": 2932,
+     "bbox": {
+      "min": [
+       -0.020258,
+       -0.060402,
+       -0.009488
+      ],
+      "max": [
+       -0.009904,
+       -0.017868,
        0.0
       ]
      },
@@ -36377,14 +37802,14 @@
      0.0004
     ]
    },
-   "triangles": 70855
+   "triangles": 73982
   },
   "full": {
-   "bytes": 689472,
+   "bytes": 716900,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 55509,
-     "vertices": 56453,
+     "triangles": 55274,
+     "vertices": 56187,
      "bbox": {
       "min": [
        -0.098612,
@@ -36524,8 +37949,8 @@
      "vertices": 126,
      "bbox": {
       "min": [
-       -0.01935,
-       -0.040094,
+       -0.018077,
+       -0.035963,
        -0.000364
       ],
       "max": [
@@ -36559,8 +37984,8 @@
      ]
     },
     "lig.sacrococcygeal": {
-     "triangles": 532,
-     "vertices": 752,
+     "triangles": 360,
+     "vertices": 494,
      "bbox": {
       "min": [
        -0.027498,
@@ -36570,6 +37995,63 @@
       "max": [
        -0.016834,
        -0.038315,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.anterior_sacrococcygeal": {
+     "triangles": 946,
+     "vertices": 1285,
+     "bbox": {
+      "min": [
+       -0.031514,
+       -0.063074,
+       -0.006071
+      ],
+      "max": [
+       -0.025987,
+       -0.025228,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.deep_posterior_sacrococcygeal": {
+     "triangles": 996,
+     "vertices": 1423,
+     "bbox": {
+      "min": [
+       -0.021657,
+       -0.055066,
+       -0.003859
+      ],
+      "max": [
+       -0.015962,
+       -0.021281,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.superficial_posterior_sacrococcygeal": {
+     "triangles": 2368,
+     "vertices": 3370,
+     "bbox": {
+      "min": [
+       -0.020258,
+       -0.060402,
+       -0.009488
+      ],
+      "max": [
+       -0.009893,
+       -0.017831,
        0.0
       ]
      },
@@ -36596,25 +38078,25 @@
      0.0004
     ]
    },
-   "triangles": 108210
+   "triangles": 112113
   }
  },
  "cut_spine_c1_c2": {
   "low": {
-   "bytes": 806752,
+   "bytes": 862868,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 38826,
-     "vertices": 51282,
+     "triangles": 38583,
+     "vertices": 51036,
      "bbox": {
       "min": [
        -0.100703,
-       -0.069994,
+       -0.070159,
        -0.054171
       ],
       "max": [
        0.100703,
-       0.069994,
+       0.06983,
        0.0
       ]
      },
@@ -36631,7 +38113,7 @@
      "bbox": {
       "min": [
        -0.099584,
-       -0.058964,
+       -0.059128,
        -0.053052
       ],
       "max": [
@@ -36653,7 +38135,7 @@
      "bbox": {
       "min": [
        -0.09968,
-       -0.059018,
+       -0.059182,
        -0.053134
       ],
       "max": [
@@ -36670,8 +38152,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 1516,
-     "vertices": 1752,
+     "triangles": 1462,
+     "vertices": 1684,
      "bbox": {
       "min": [
        -0.070966,
@@ -36679,7 +38161,7 @@
        -0.0008
       ],
       "max": [
-       -0.059688,
+       -0.05969,
        0.03101,
        0.0001
       ]
@@ -36694,12 +38176,12 @@
      "bbox": {
       "min": [
        -0.055691,
-       0.028378,
+       0.028214,
        -0.00036
       ],
       "max": [
        0.059475,
-       0.046268,
+       0.046104,
        0.00036
       ]
      },
@@ -36709,17 +38191,17 @@
      ]
     },
     "lig.anterior_longitudinal": {
-     "triangles": 973,
-     "vertices": 1165,
+     "triangles": 971,
+     "vertices": 1159,
      "bbox": {
       "min": [
-       -0.078019,
-       0.0134,
+       -0.078568,
+       0.013403,
        -0.023035
       ],
       "max": [
-       0.065584,
-       0.069808,
+       0.06489,
+       0.070159,
        0.0
       ]
      },
@@ -36729,17 +38211,17 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 564,
-     "vertices": 694,
+     "triangles": 512,
+     "vertices": 616,
      "bbox": {
       "min": [
-       -0.059637,
+       -0.059429,
        0.01352,
        -0.022955
       ],
       "max": [
        0.065948,
-       0.051298,
+       0.051134,
        0.0
       ]
      },
@@ -36749,12 +38231,12 @@
      ]
     },
     "lig.tectorial": {
-     "triangles": 4204,
-     "vertices": 6531,
+     "triangles": 4190,
+     "vertices": 6507,
      "bbox": {
       "min": [
        -0.068994,
-       -0.066813,
+       -0.066977,
        -0.019463
       ],
       "max": [
@@ -36771,12 +38253,12 @@
      ]
     },
     "lig.apical_dens": {
-     "triangles": 670,
-     "vertices": 1052,
+     "triangles": 638,
+     "vertices": 1004,
      "bbox": {
       "min": [
        -0.067816,
-       -0.028837,
+       -0.029001,
        -0.001385
       ],
       "max": [
@@ -36791,17 +38273,17 @@
      ]
     },
     "lig.alar": {
-     "triangles": 1487,
-     "vertices": 2073,
+     "triangles": 1347,
+     "vertices": 1863,
      "bbox": {
       "min": [
        -0.060532,
-       -0.032828,
+       -0.032992,
        -0.004486
       ],
       "max": [
        -0.032532,
-       -0.021675,
+       -0.021839,
        0.0
       ]
      },
@@ -36810,17 +38292,39 @@
      ]
     },
     "lig.transverse_atlas": {
-     "triangles": 4196,
-     "vertices": 6016,
+     "triangles": 4028,
+     "vertices": 5764,
      "bbox": {
       "min": [
        -0.067433,
-       -0.060231,
+       -0.060395,
        -0.011496
       ],
       "max": [
        0.087065,
-       0.059017,
+       0.058853,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.cruciform_longitudinal": {
+     "triangles": 2217,
+     "vertices": 3074,
+     "bbox": {
+      "min": [
+       -0.065656,
+       -0.059462,
+       -0.015228
+      ],
+      "max": [
+       0.064271,
+       0.058098,
        0.0
       ]
      },
@@ -36851,8 +38355,8 @@
      ]
     },
     "lig.posterior_atlanto_occipital": {
-     "triangles": 702,
-     "vertices": 946,
+     "triangles": 694,
+     "vertices": 934,
      "bbox": {
       "min": [
        -0.046545,
@@ -36869,18 +38373,75 @@
       "half"
      ]
     },
-    "bc_posterior_atlantoaxial_membrane": {
-     "triangles": 742,
-     "vertices": 878,
+    "lig.lateral_atlanto_occipital": {
+     "triangles": 260,
+     "vertices": 134,
      "bbox": {
       "min": [
-       -0.044211,
-       0.018886,
-       -0.017808
+       -0.089552,
+       -0.037268,
+       -0.014865
       ],
       "max": [
-       0.071187,
-       0.035959,
+       -0.003512,
+       -0.019385,
+       -0.00684
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
+    "lig.atlanto_occipital_capsule": {
+     "triangles": 2900,
+     "vertices": 3742,
+     "bbox": {
+      "min": [
+       -0.079621,
+       -0.03457,
+       -0.020786
+      ],
+      "max": [
+       -0.013801,
+       -0.018277,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
+    "lig.anterior_atlantoaxial": {
+     "triangles": 414,
+     "vertices": 592,
+     "bbox": {
+      "min": [
+       -0.074156,
+       0.023644,
+       -0.010288
+      ],
+      "max": [
+       -0.068688,
+       0.036744,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.posterior_atlantoaxial": {
+     "triangles": 762,
+     "vertices": 766,
+     "bbox": {
+      "min": [
+       -0.051419,
+       0.018011,
+       -0.018482
+      ],
+      "max": [
+       0.073351,
+       0.043009,
        0.0
       ]
      },
@@ -36889,18 +38450,37 @@
       "half"
      ]
     },
+    "lig.lateral_atlantoaxial_capsule": {
+     "triangles": 2674,
+     "vertices": 3636,
+     "bbox": {
+      "min": [
+       -0.07343,
+       -0.049541,
+       -0.014649
+      ],
+      "max": [
+       -0.020089,
+       -0.036215,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
     "bc_articular_cartilage": {
-     "triangles": 9457,
-     "vertices": 36897,
+     "triangles": 9405,
+     "vertices": 36819,
      "bbox": {
       "min": [
        -0.076957,
-       -0.065396,
+       -0.06556,
        -0.030425
       ],
       "max": [
        0.090171,
-       0.064641,
+       0.064477,
        1.4e-05
       ]
      },
@@ -36917,7 +38497,7 @@
      "bbox": {
       "min": [
        -0.029419,
-       0.00198,
+       0.001816,
        -0.005
       ],
       "max": [
@@ -36943,47 +38523,47 @@
     ],
     "across": [
      0.0146,
-     0.002,
+     0.0018,
      -0.033,
      0.1007,
-     0.07,
+     0.0702,
      0.0004
     ],
     "frontal": [
      -0.1007,
-     -0.07,
+     -0.0702,
      -0.0506,
      0.0076,
-     -0.0049,
+     -0.005,
      0.0
     ],
     "joint": [
      0.0249,
-     -0.0668,
+     -0.067,
      -0.0086,
      0.0905,
-     -0.0082,
+     -0.0084,
      0.0
     ]
    },
    "times": 2.5,
-   "triangles": 123189
+   "triangles": 130909
   },
   "medium": {
-   "bytes": 1064028,
+   "bytes": 1121352,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 51915,
-     "vertices": 77765,
+     "triangles": 51687,
+     "vertices": 77544,
      "bbox": {
       "min": [
        -0.10065,
-       -0.069994,
+       -0.070159,
        -0.054118
       ],
       "max": [
        0.100703,
-       0.069994,
+       0.06983,
        0.0
       ]
      },
@@ -37000,7 +38580,7 @@
      "bbox": {
       "min": [
        -0.099546,
-       -0.05896,
+       -0.059124,
        -0.053014
       ],
       "max": [
@@ -37022,7 +38602,7 @@
      "bbox": {
       "min": [
        -0.099551,
-       -0.05899,
+       -0.059154,
        -0.053023
       ],
       "max": [
@@ -37039,8 +38619,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 1630,
-     "vertices": 1884,
+     "triangles": 1576,
+     "vertices": 1816,
      "bbox": {
       "min": [
        -0.070876,
@@ -37048,7 +38628,7 @@
        -0.0008
       ],
       "max": [
-       -0.059688,
+       -0.05969,
        0.031287,
        0.0001
       ]
@@ -37062,13 +38642,13 @@
      "vertices": 212,
      "bbox": {
       "min": [
-       -0.055622,
-       0.028462,
+       -0.055611,
+       0.028298,
        -0.000342
       ],
       "max": [
        0.059475,
-       0.046196,
+       0.046032,
        0.000342
       ]
      },
@@ -37078,17 +38658,17 @@
      ]
     },
     "lig.anterior_longitudinal": {
-     "triangles": 977,
-     "vertices": 1171,
+     "triangles": 967,
+     "vertices": 1153,
      "bbox": {
       "min": [
-       -0.078019,
-       0.0134,
+       -0.078568,
+       0.013403,
        -0.023035
       ],
       "max": [
-       0.065584,
-       0.069808,
+       0.06489,
+       0.070159,
        0.0
       ]
      },
@@ -37098,17 +38678,17 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 604,
-     "vertices": 760,
+     "triangles": 548,
+     "vertices": 676,
      "bbox": {
       "min": [
-       -0.059637,
+       -0.059429,
        0.01352,
        -0.022955
       ],
       "max": [
        0.065948,
-       0.051298,
+       0.051134,
        0.0
       ]
      },
@@ -37118,12 +38698,12 @@
      ]
     },
     "lig.tectorial": {
-     "triangles": 5190,
-     "vertices": 8201,
+     "triangles": 5092,
+     "vertices": 8051,
      "bbox": {
       "min": [
        -0.068994,
-       -0.066803,
+       -0.066967,
        -0.019463
       ],
       "max": [
@@ -37140,12 +38720,12 @@
      ]
     },
     "lig.apical_dens": {
-     "triangles": 670,
-     "vertices": 1052,
+     "triangles": 638,
+     "vertices": 1004,
      "bbox": {
       "min": [
        -0.067816,
-       -0.028837,
+       -0.029001,
        -0.001385
       ],
       "max": [
@@ -37160,17 +38740,17 @@
      ]
     },
     "lig.alar": {
-     "triangles": 1559,
-     "vertices": 2193,
+     "triangles": 1419,
+     "vertices": 1983,
      "bbox": {
       "min": [
        -0.060532,
-       -0.032843,
+       -0.033007,
        -0.004486
       ],
       "max": [
        -0.032532,
-       -0.021675,
+       -0.021839,
        0.0
       ]
      },
@@ -37179,17 +38759,39 @@
      ]
     },
     "lig.transverse_atlas": {
-     "triangles": 4390,
-     "vertices": 6319,
+     "triangles": 4246,
+     "vertices": 6103,
      "bbox": {
       "min": [
        -0.067433,
-       -0.060325,
+       -0.060489,
        -0.011496
       ],
       "max": [
        0.087047,
-       0.059017,
+       0.058853,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.cruciform_longitudinal": {
+     "triangles": 2246,
+     "vertices": 3183,
+     "bbox": {
+      "min": [
+       -0.065656,
+       -0.059462,
+       -0.015228
+      ],
+      "max": [
+       0.064271,
+       0.058098,
        0.0
       ]
      },
@@ -37220,8 +38822,8 @@
      ]
     },
     "lig.posterior_atlanto_occipital": {
-     "triangles": 710,
-     "vertices": 952,
+     "triangles": 702,
+     "vertices": 940,
      "bbox": {
       "min": [
        -0.046545,
@@ -37238,18 +38840,75 @@
       "half"
      ]
     },
-    "bc_posterior_atlantoaxial_membrane": {
-     "triangles": 796,
-     "vertices": 950,
+    "lig.lateral_atlanto_occipital": {
+     "triangles": 276,
+     "vertices": 142,
      "bbox": {
       "min": [
-       -0.044211,
-       0.018875,
-       -0.017808
+       -0.089552,
+       -0.037268,
+       -0.014865
       ],
       "max": [
-       0.071187,
-       0.035959,
+       -0.003512,
+       -0.019385,
+       -0.00684
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
+    "lig.atlanto_occipital_capsule": {
+     "triangles": 2912,
+     "vertices": 3748,
+     "bbox": {
+      "min": [
+       -0.079621,
+       -0.03457,
+       -0.020786
+      ],
+      "max": [
+       -0.013801,
+       -0.018277,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
+    "lig.anterior_atlantoaxial": {
+     "triangles": 432,
+     "vertices": 620,
+     "bbox": {
+      "min": [
+       -0.074265,
+       0.023644,
+       -0.010288
+      ],
+      "max": [
+       -0.068688,
+       0.036744,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.posterior_atlantoaxial": {
+     "triangles": 860,
+     "vertices": 890,
+     "bbox": {
+      "min": [
+       -0.051419,
+       0.018011,
+       -0.018482
+      ],
+      "max": [
+       0.073351,
+       0.043009,
        0.0
       ]
      },
@@ -37258,18 +38917,37 @@
       "half"
      ]
     },
+    "lig.lateral_atlantoaxial_capsule": {
+     "triangles": 2722,
+     "vertices": 3700,
+     "bbox": {
+      "min": [
+       -0.07343,
+       -0.049862,
+       -0.014649
+      ],
+      "max": [
+       -0.020089,
+       -0.036215,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
     "bc_articular_cartilage": {
-     "triangles": 11290,
-     "vertices": 59299,
+     "triangles": 11250,
+     "vertices": 59245,
      "bbox": {
       "min": [
        -0.076957,
-       -0.065402,
+       -0.065566,
        -0.030425
       ],
       "max": [
        0.090171,
-       0.064641,
+       0.064477,
        0.000501
       ]
      },
@@ -37286,7 +38964,7 @@
      "bbox": {
       "min": [
        -0.029419,
-       0.00198,
+       0.001816,
        -0.005
       ],
       "max": [
@@ -37312,47 +38990,47 @@
     ],
     "across": [
      0.0146,
-     0.002,
+     0.0018,
      -0.033,
      0.1007,
-     0.07,
+     0.0702,
      0.0003
     ],
     "frontal": [
      -0.1006,
-     -0.07,
+     -0.0702,
      -0.0505,
      0.0076,
-     -0.0049,
+     -0.0051,
      0.0005
     ],
     "joint": [
      0.0252,
-     -0.0668,
+     -0.067,
      -0.0086,
      0.0903,
-     -0.0082,
+     -0.0084,
      0.0
     ]
    },
    "times": 2.5,
-   "triangles": 163534
+   "triangles": 171376
   },
   "full": {
-   "bytes": 1537852,
+   "bytes": 1598544,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 79693,
-     "vertices": 129803,
+     "triangles": 79465,
+     "vertices": 129585,
      "bbox": {
       "min": [
        -0.10074,
-       -0.069994,
+       -0.070159,
        -0.054208
       ],
       "max": [
        0.100703,
-       0.069994,
+       0.06983,
        0.0
       ]
      },
@@ -37369,12 +39047,12 @@
      "bbox": {
       "min": [
        -0.099597,
-       -0.058991,
+       -0.059156,
        -0.053065
       ],
       "max": [
        0.099552,
-       0.068487,
+       0.068475,
        0.0
       ]
      },
@@ -37391,7 +39069,7 @@
      "bbox": {
       "min": [
        -0.099572,
-       -0.058957,
+       -0.059121,
        -0.053059
       ],
       "max": [
@@ -37408,8 +39086,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 1760,
-     "vertices": 2030,
+     "triangles": 1710,
+     "vertices": 1968,
      "bbox": {
       "min": [
        -0.071067,
@@ -37417,7 +39095,7 @@
        -0.0008
       ],
       "max": [
-       -0.059689,
+       -0.059691,
        0.031293,
        0.0001
       ]
@@ -37431,13 +39109,13 @@
      "vertices": 252,
      "bbox": {
       "min": [
-       -0.055663,
-       0.028467,
+       -0.055655,
+       0.028303,
        -0.000312
       ],
       "max": [
        0.059475,
-       0.046312,
+       0.046148,
        0.000312
       ]
      },
@@ -37447,17 +39125,17 @@
      ]
     },
     "lig.anterior_longitudinal": {
-     "triangles": 1286,
-     "vertices": 1506,
+     "triangles": 1162,
+     "vertices": 1342,
      "bbox": {
       "min": [
-       -0.078019,
-       0.013357,
+       -0.078568,
+       0.013358,
        -0.023035
       ],
       "max": [
-       0.065584,
-       0.069808,
+       0.06489,
+       0.070159,
        0.0
       ]
      },
@@ -37467,17 +39145,17 @@
      ]
     },
     "lig.posterior_longitudinal": {
-     "triangles": 619,
-     "vertices": 777,
+     "triangles": 563,
+     "vertices": 693,
      "bbox": {
       "min": [
-       -0.059639,
+       -0.059429,
        0.013485,
        -0.023028
       ],
       "max": [
        0.065948,
-       0.051298,
+       0.051134,
        0.0
       ]
      },
@@ -37487,12 +39165,12 @@
      ]
     },
     "lig.tectorial": {
-     "triangles": 6594,
-     "vertices": 10687,
+     "triangles": 6462,
+     "vertices": 10489,
      "bbox": {
       "min": [
        -0.069097,
-       -0.066768,
+       -0.066932,
        -0.019463
       ],
       "max": [
@@ -37509,12 +39187,12 @@
      ]
     },
     "lig.apical_dens": {
-     "triangles": 707,
-     "vertices": 1113,
+     "triangles": 675,
+     "vertices": 1065,
      "bbox": {
       "min": [
        -0.067816,
-       -0.028837,
+       -0.029001,
        -0.001385
       ],
       "max": [
@@ -37529,17 +39207,17 @@
      ]
     },
     "lig.alar": {
-     "triangles": 1502,
-     "vertices": 2095,
+     "triangles": 1366,
+     "vertices": 1891,
      "bbox": {
       "min": [
        -0.061259,
-       -0.032841,
+       -0.033006,
        -0.004486
       ],
       "max": [
        -0.032532,
-       -0.021675,
+       -0.021839,
        0.0
       ]
      },
@@ -37548,17 +39226,39 @@
      ]
     },
     "lig.transverse_atlas": {
-     "triangles": 5108,
-     "vertices": 7432,
+     "triangles": 4980,
+     "vertices": 7240,
      "bbox": {
       "min": [
        -0.067433,
-       -0.06009,
+       -0.060254,
        -0.012004
       ],
       "max": [
        0.087803,
-       0.059017,
+       0.058853,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.cruciform_longitudinal": {
+     "triangles": 2287,
+     "vertices": 3365,
+     "bbox": {
+      "min": [
+       -0.065656,
+       -0.059462,
+       -0.015228
+      ],
+      "max": [
+       0.064271,
+       0.058098,
        0.0
       ]
      },
@@ -37589,8 +39289,8 @@
      ]
     },
     "lig.posterior_atlanto_occipital": {
-     "triangles": 840,
-     "vertices": 1113,
+     "triangles": 832,
+     "vertices": 1101,
      "bbox": {
       "min": [
        -0.046545,
@@ -37607,18 +39307,75 @@
       "half"
      ]
     },
-    "bc_posterior_atlantoaxial_membrane": {
-     "triangles": 907,
-     "vertices": 1029,
+    "lig.lateral_atlanto_occipital": {
+     "triangles": 376,
+     "vertices": 192,
      "bbox": {
       "min": [
-       -0.044211,
-       0.018867,
-       -0.017808
+       -0.089552,
+       -0.037268,
+       -0.014865
       ],
       "max": [
-       0.071302,
-       0.035959,
+       -0.003512,
+       -0.019385,
+       -0.00684
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
+    "lig.atlanto_occipital_capsule": {
+     "triangles": 3111,
+     "vertices": 3905,
+     "bbox": {
+      "min": [
+       -0.079621,
+       -0.034558,
+       -0.020786
+      ],
+      "max": [
+       -0.013794,
+       -0.018278,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
+    "lig.anterior_atlantoaxial": {
+     "triangles": 470,
+     "vertices": 668,
+     "bbox": {
+      "min": [
+       -0.074266,
+       0.023644,
+       -0.010288
+      ],
+      "max": [
+       -0.068688,
+       0.036744,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.posterior_atlantoaxial": {
+     "triangles": 970,
+     "vertices": 962,
+     "bbox": {
+      "min": [
+       -0.051419,
+       0.018011,
+       -0.018482
+      ],
+      "max": [
+       0.073351,
+       0.043009,
        0.0
       ]
      },
@@ -37627,18 +39384,37 @@
       "half"
      ]
     },
+    "lig.lateral_atlantoaxial_capsule": {
+     "triangles": 3078,
+     "vertices": 4185,
+     "bbox": {
+      "min": [
+       -0.073429,
+       -0.049862,
+       -0.014649
+      ],
+      "max": [
+       -0.02009,
+       -0.036213,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
     "bc_articular_cartilage": {
-     "triangles": 15761,
-     "vertices": 106631,
+     "triangles": 15721,
+     "vertices": 106577,
      "bbox": {
       "min": [
        -0.076959,
-       -0.065405,
+       -0.065569,
        -0.030427
       ],
       "max": [
        0.090171,
-       0.064641,
+       0.064477,
        0.000596
       ]
      },
@@ -37655,7 +39431,7 @@
      "bbox": {
       "min": [
        -0.029419,
-       0.00198,
+       0.001816,
        -0.005
       ],
       "max": [
@@ -37681,31 +39457,31 @@
     ],
     "across": [
      0.0146,
-     0.002,
+     0.0018,
      -0.033,
      0.1007,
-     0.07,
+     0.0702,
      0.0003
     ],
     "frontal": [
      -0.1007,
-     -0.07,
+     -0.0702,
      -0.0505,
      0.0077,
-     -0.005,
+     -0.0052,
      0.0005
     ],
     "joint": [
      0.0252,
-     -0.0668,
+     -0.0669,
      -0.0085,
      0.0902,
-     -0.0082,
+     -0.0084,
      0.0006
     ]
    },
    "times": 2.5,
-   "triangles": 241299
+   "triangles": 249750
   }
  },
  "cut_patella": {
