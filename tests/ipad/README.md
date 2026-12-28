@@ -59,6 +59,7 @@ landscape 1080x810), with touch only, and go through:
 | `soon` | the notes' and the review's code held back: Notes and Review stand on the rail, the sections and "Review this part" on the card from the first moment; a tap that comes too early shows and is carried out when they are ready, a tap somewhere else lets go of it, an opened section waits and is filled in, and nothing has moved when the real buttons are there; the Home Screen hint stands clear of the spread's slider, which comes and goes |
 | `musclecard` | a muscle's card: Play can be tapped without scrolling, the button keeps its width while it plays; each fact stands under its label in a table and no label is said twice (muscles and ligaments, both languages) |
 | `phone` | a phone, upright (390x844) and on its side (844x390), by real taps: list, card, layers, look, language, turning it; the model is drawn up to the top edge |
+| `firstlang` | (portrait, about 1 minute) the language at the start, on all four pages: a new device has English from the first paint on, with the words on the buttons before any code has come, and on its second visit too; a device that holds one thing of the app's and no language stays in Vietnamese and keeps that beside what it had; a kept language, the language menu, a link with `lang=`; the self-test keeps nothing; the manifest an iPad's Home Screen icon is made from |
 | `fit` | every label fits its box in Vietnamese and in English, nothing lies over anything else, each highlight is as large as its box (measured by `fit_audit.mjs`), on an iPad and a phone |
 | `tapfirst` | (portrait) a tap on the model draws its highlight first: the frame with it comes before the page is told of the pick, the card has its turn then and the parts list the one after the next frame; the tap's own late mouse events reach the model, not a button that came under the finger; a finger set down or a key right after tells the page first, and a pick by the list or the app is told at once. The graphics chip's programs (`js/ahead.js`): every one a first tap needs is made while the app is left alone after it opened, none at the tap, at picks of bones with drawn lines, at a layer switched off and on, or at "Only this"; then nothing is drawn any more. While a finger rests on a part its spread is worked out ahead (`viewer.tapAhead`), dropped when the finger turns the model instead, and a tap then spreads the parts exactly as a pick by the page does |
 | `together` | (portrait, about 2 minutes) the parts that look alike are drawn together (`js/together.js`): the leg with every layer at rest, with a muscle picked and spread, turned, with "Only this", Colour by bone, the other theme, without outlines, during a Play and after it: the same picture to the pixel as with every part drawn on its own (`together_fn.mjs`; pixels where two parts share a surface are counted apart: there the order of drawing decides), in a few draws; no program made at any of these; nothing "flat" in a shader and no corner written twice (iPads are slow at both and this browser does not show it); nothing drawn at rest; the drawing lost and given back; and every part on its own again should it fail |
@@ -111,7 +112,8 @@ the new one at the same address (a folder with `old/` and `new/`, links are enou
 
 ```
 node tests/ipad/notes_gate.mjs ROOT              # the stored notes are the same, byte for byte
-node tests/ipad/carry_gate.mjs ROOT [portrait]   # settings, note pages, review answers and the progress numbers are too
+node tests/ipad/carry_gate.mjs ROOT [portrait]   # settings, note pages, review answers and the progress numbers are too,
+                                                  # and the language of a device on which none was ever chosen
 ```
 
 Where two landmark cards became one since the live build, `node tests/ipad/joined_gate.mjs ROOT` does what `onecard` does,
@@ -152,6 +154,7 @@ rail, the menus, the list and its search, the card's column and its sheet; 2 to 
 
 Checks are in `checks.mjs` (those of the layout in `checks_layout.mjs`): an `id`, a `title` and `run( t )`, where `t.page` is the app,
 `t.ok( pass, label, detail )` records a result, `t.shot( name )` saves a picture and
-`t.open( query )` opens another fresh tab. Helpers for touch gestures, picture comparison and the
+`t.open( query )` opens another fresh tab. Both are an iPad set to Vietnamese (`openApp`); `L.newIpad` is one that has never
+seen the app and opens it in English. Helpers for touch gestures, picture comparison and the
 notes store are in `lib.mjs`, and so are `setList`, `openRegions`, `pickRegions` and `setLanguage`: where the page keeps
 its parts list, its region picker and its languages. A bare address opens the Study page; `?section=skull` the model.

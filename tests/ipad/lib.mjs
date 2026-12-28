@@ -67,9 +67,19 @@ function shadersAsOnIpad( most ) {
   };
 }
 
-export async function openApp( browser, base, query, orient, setup, wait = waitReady ) {
+// An iPad that has never seen the app: nothing of it is in its storage (the app opens in English there: js/page_lang.js,
+// the check `firstlang`).
+export async function newIpad( browser, orient ) {
   const ctx = await browser.newContext( { viewport: ORIENTATIONS[ orient ], hasTouch: true, isMobile: true, deviceScaleFactor: 1, userAgent: IPAD_UA, locale: 'vi-VN' } );
   await ctx.addInitScript( shadersAsOnIpad, IPAD_UNIFORM_VECTORS );
+  return ctx;
+}
+
+// The app on an iPad set to Vietnamese, the language the checks read the screen in (lang=en in a query: that visit in
+// English).
+export async function openApp( browser, base, query, orient, setup, wait = waitReady ) {
+  const ctx = await newIpad( browser, orient );
+  await ctx.addInitScript( () => { try { if ( ! localStorage.getItem( 'skull.settings' ) ) localStorage.setItem( 'skull.settings', '{"lang":"vi"}' ); } catch ( e ) { /* no storage */ } } );
   const page = await ctx.newPage();
   if ( setup ) await setup( page );
   page.problems = [];

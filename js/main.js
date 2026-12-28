@@ -1,4 +1,5 @@
 // Start-up and wiring between the 3D view and the page controls.
+import './page_lang.js'; // (window.PageLang; as a rule the page's head has loaded it already)
 import { Viewer, THREE, partLayer } from './viewer.js';
 import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
 import * as ui from './ui.js';
@@ -77,7 +78,7 @@ function applyPalette( manifest ) {
 const prefs = ( () => {
   const s = readSettings();
   return {
-    lang: s.lang === 'en' ? 'en' : 'vi',
+    lang: window.PageLang.kept, // the one kept on this device, or the start: English on a new device (js/page_lang.js)
     look: s.look === 'coded' ? 'coded' : 'natural',
     outlines: s.outlines !== false,
     // the look: `themeMode` is the choice made (light, dark, auto), kept only once one was made; without it the
@@ -1525,6 +1526,7 @@ function wireControls() {
       history.replaceState( history.state, '', url.href );
     }
     setLang( state.lang ); applyText(); save( 'lang' ); syncControls();
+    window.PageLang.icon( state.lang ); // (an iPad's Home Screen icon added from here starts in this language)
     langMenu?.close(); // (the choice is made: the menu goes, the button says the language in use)
     // a notice that is up is written again (the slow-model note keeps its mark: it goes when the model arrives)
     { const was = slowNote?.isConnected; ui.refreshNotice(); if ( was ) slowNote = $( 'notice' ).firstChild; }

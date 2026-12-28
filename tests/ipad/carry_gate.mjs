@@ -1,6 +1,7 @@
 // Carry-over gate: what a student has on this device from the old build (settings, note pages with ink, a starred
 // page, review answers) is the same after the new build was opened and walked through, and the new build shows the
 // same settings, the same pages and the same progress numbers. For a release that changes the page's frame.
+// And a device on which nothing was ever chosen: it stays in the language it had (js/page_lang.js).
 // node tests/ipad/carry_gate.mjs ROOT [landscape|portrait|phone]   (ROOT holds old/ and new/ as for notes_gate.mjs;
 // last line CARRY GATE: PASS|FAIL)
 import * as L from './lib.mjs';
@@ -122,5 +123,15 @@ await page.goto( base + '?section=upper_limb&home=0' ); await L.waitReady( page 
 const back = await settings( page );
 check( 'the old build still reads the settings after a visit to the new one', JSON.stringify( back ) === JSON.stringify( was.set ), { was: was.set, back } );
 check( 'no error on the way', ! page.problems.length, page.problems.slice( 0, 4 ) );
+
+// ---- a student who never touched the language menu: no language is among what the old build left on the device, only that it
+// was there (person, 2026-12-28: new readers start in English, "current user's preferences stay the same")
+const quiet = await ( await L.newIpad( browser, orient ) ).newPage(), seen = [];
+for ( const build of [ 'old', 'new', 'new' ] ) {
+  await quiet.goto( srv.url + build + '/' ); await L.waitReady( quiet );
+  await quiet.waitForFunction( () => Object.keys( localStorage ).some( ( k ) => k !== 'skull.settings' ), null, { timeout: 15000 } ).catch( () => {} );
+  seen.push( await quiet.evaluate( () => document.documentElement.lang + ' ' + document.getElementById( 'rail-home' )?.textContent.trim() ) );
+}
+check( 'a device on which no language was ever chosen stays in the one it had (' + seen[ 0 ] + ')', /^(vi|en) ./.test( seen[ 0 ] ) && seen.every( ( x ) => x === seen[ 0 ] ), seen );
 console.log( 'CARRY GATE:', bad.length ? 'FAIL ' + bad.join( ', ' ) : 'PASS (' + good.length + ' checks)' );
 await browser.close(); await srv.close();

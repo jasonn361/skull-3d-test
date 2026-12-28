@@ -80,6 +80,97 @@ export const LAYOUT_CHECKS = [
     },
   },
   {
+    // person, 2026-12-28: "English for new users, current user's preferences stay the same" (js/page_lang.js)
+    id: 'firstlang', title: 'The language at the start: English on a new device, on every other the one it had', orientations: [ 'portrait' ], query: '?src=home',
+    async run( t ) {
+      const browser = t.page.context().browser(), base = new URL( '.', t.page.url() ).href, ctxs = [];
+      const APP = 'index.html', PAGES = [ APP, 'cai-dat.html', 'credits.html', 'test.html' ];
+      // a device of its own: { p, open, go }. open( address, storage ): a page as it stands before the app's code has come
+      // (held back until go()), on a device that holds just that storage (none given: what is there already)
+      const device = async ( { apple = false, storage = true } = {} ) => {
+        const ctx = await L.newIpad( browser, t.orient ), p = await ctx.newPage(); ctxs.push( ctx );
+        if ( apple ) await p.addInitScript( () => Object.defineProperty( Navigator.prototype, 'vendor', { get: () => 'Apple Computer, Inc.' } ) );
+        if ( ! storage ) await p.addInitScript( () => Object.defineProperty( window, 'localStorage', { get() { throw new DOMException( 'no storage', 'SecurityError' ); } } ) );
+        let held = [], hold = true;
+        await p.route( /\/js\/(main|devicetest)\.js/, ( r ) => ( hold ? held.push( r ) : r.continue() ) );
+        const open = async ( address, kept ) => {
+          held = []; hold = true;
+          if ( kept ) { await p.goto( base + 'icons/favicon-32.png' ); await p.evaluate( ( kept ) => { localStorage.clear(); for ( const k in kept ) localStorage.setItem( k, kept[ k ] ); }, kept ); }
+          await p.goto( base + address, { waitUntil: 'commit' } );
+          await p.waitForFunction( () => document.readyState !== 'loading', null, { timeout: 20000 } );
+          return read( p );
+        };
+        const go = async () => { hold = false; for ( const r of held.splice( 0 ) ) await r.continue().catch( () => {} ); await L.waitReady( p ); return read( p ); };
+        return { ctx, p, open, go };
+      };
+      const read = async ( p ) => ( { ...await p.evaluate( () => {
+        const shown = ( e ) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle( e ).visibility === 'visible'; };
+        let kept = null, keys = [];
+        try { keys = Object.keys( localStorage ); kept = JSON.parse( localStorage.getItem( 'skull.settings' ) ); } catch ( e ) { /* no storage, or no settings */ }
+        return { lang: document.documentElement.lang, kept, keys, page: document.documentElement.dataset.page, code: document.getElementById( 'lang-now' )?.textContent, manifest: document.querySelector( 'link[rel=manifest]' )?.getAttribute( 'href' ),
+          words: Object.fromEntries( [ ...document.querySelectorAll( '[data-t]' ) ].filter( shown ).map( ( e ) => [ e.dataset.t, e.textContent ] ) ) };
+      } ), vi: await L.vietnameseOnScreen( p ) } );
+      // (the app's own name is Vietnamese in both languages: "How to install Giải phẫu 3D", the name under the icon)
+      const inEnglish = ( s ) => s.lang === 'en' && ! s.vi.filter( ( x ) => ! /Giải phẫu 3D/.test( x ) ).length;
+      const inVietnamese = ( s ) => s.lang === 'vi' && s.vi.length > 0;
+      try {
+        // ---- nothing of the app on the device: English, from the first paint on, words and all
+        const d = await device();
+        for ( const page of PAGES ) { const s = await d.open( page, {} ); t.ok( inEnglish( s ) && s.kept?.lang === 'en', page + ': a new device has it in English before any code has come, and keeps that', j( s ) ); }
+        for ( const address of [ '', '?section=lower_limb' ] ) {
+          const first = await d.open( address, {} ), n = Object.keys( first.words ).length;
+          if ( ! address ) await t.shot( 'new-device-first', d.p );
+          t.ok( inEnglish( first ) && first.code === 'EN' && n >= 10, 'the app ("' + address + '"): its buttons have their words at once, ' + n + ' of them', j( first ) );
+          const s = await d.go(), other = await d.p.evaluate( async ( words ) => { const { t } = await import( './js/i18n.js' ); return Object.keys( words ).filter( ( k ) => t( k ) !== words[ k ] ).map( ( k ) => k + ': ' + words[ k ] + ' -> ' + t( k ) ); }, first.words );
+          t.ok( inEnglish( s ) && ! other.length, 'the app ("' + address + '"): and the same words once its code is there', j( [ other, s.lang, s.vi ] ) );
+        }
+        // ---- the second visit: by now the device holds things of the app's
+        let s = await d.open( '' );
+        t.ok( s.keys.some( ( k ) => k !== 'skull.settings' ) && inEnglish( s ), 'the second visit is in English too, with ' + s.keys.length + ' things of the app on the device', j( s ) );
+        await d.go(); await L.dismissHints( d.p ); await t.shot( 'new-device', d.p );
+        await L.setLanguage( d.p, 'vi' ); s = await d.open( '' );
+        t.ok( inVietnamese( s ) && s.kept?.lang === 'vi', 'Vietnamese chosen in the language menu: the next visit is in Vietnamese', j( s ) );
+
+        // ---- used before, no language kept (the app was in Vietnamese then): one thing of the app's is enough
+        const e = await device();
+        for ( const [ key, value ] of [ [ 'skull.guard', '{"v":1}' ], [ 'anatomy-app.notes-lease.v1|study|abc', '1766000000000' ], [ 'skull.keepHintVisits', '1' ], [ 'lower_limb.review', '{}' ], [ 'mix-skull--bone.tests', '[]' ], [ 'devtest.result', '{}' ], [ 'install_hint', '{"ok":true}' ], [ 'skull.settings', '{"theme":"light","listFolded":true}' ], [ 'skull.settings', 'no settings' ] ] ) {
+          s = await e.open( APP, { [ key ]: value } );
+          t.ok( inVietnamese( s ) && s.code === 'VI' && s.kept?.lang === 'vi' && ( ! value.includes( 'listFolded' ) || ( s.kept.theme === 'light' && s.kept.listFolded === true ) ), 'a device that holds only ' + key + ' (' + value + ') stays in Vietnamese, and keeps that beside what it had', j( s ) );
+        }
+        s = await e.open( APP, { 'chem.settings': '{}', theme: 'dark' } );
+        t.ok( inEnglish( s ), 'things of another site at this address do not count', j( s ) );
+        for ( const page of PAGES ) {
+          s = await e.open( page, { 'skull.guard': '{"v":1}' } ); const a = inVietnamese( s ) && s.kept?.lang === 'vi';
+          s = await e.open( page, { 'skull.settings': '{"lang":"en"}' } ); const b = inEnglish( s );
+          s = await e.open( page, { 'skull.settings': '{"lang":"vi"}' } ); const c = inVietnamese( s );
+          s = await e.open( page + '?lang=en' ); const f = inEnglish( s ) && s.kept?.lang === 'vi';
+          s = await e.open( page + '?lang=vi', {} ); const g = inVietnamese( s ) && s.kept?.lang === 'en';
+          s = await e.open( page + '?lang=fr' ); const h = inEnglish( s );
+          t.ok( a && b && c && f && g && h, page + ': used before = Vietnamese, the kept language, a link with lang= for that visit alone, one that means nothing', j( { used: a, en: b, vi: c, 'lang=en': f, 'lang=vi': g, 'lang=fr': h } ) );
+        }
+        s = await e.open( APP + '?selftest=1', {} ); t.ok( ! s.keys.length, 'the self-test keeps nothing', j( s.keys ) );
+        const none = await device( { storage: false } ), blocked = await none.open( APP );
+        t.ok( inEnglish( blocked ), 'a browser that lets the page keep nothing: English', j( blocked ) );
+
+        // ---- the icon on an iPad's Home Screen starts with an empty storage: added from a page in Vietnamese, in Vietnamese
+        const [ plain, viet ] = await e.p.evaluate( ( base ) => Promise.all( [ 'manifest.webmanifest', 'manifest.vi.webmanifest' ].map( ( f ) => fetch( base + f ).then( ( r ) => r.json() ) ) ), base );
+        t.ok( viet.start_url === plain.start_url + '&start=vi' && j( { ...viet, start_url: 0 } ) === j( { ...plain, start_url: 0 } ), 'the two manifests are the same but for the start', j( [ plain, viet ] ) );
+        const a = await device( { apple: true } ), links = [];
+        for ( const page of PAGES.slice( 0, 3 ) ) for ( const lang of [ 'vi', 'en' ] ) links.push( [ ( await a.open( page, { 'skull.settings': '{"lang":"' + lang + '"}' } ) ).manifest, ( await e.open( page, { 'skull.settings': '{"lang":"' + lang + '"}' } ) ).manifest ].join() );
+        t.ok( j( links ) === j( [ 0, 1, 2 ].flatMap( () => [ 'manifest.vi.webmanifest,manifest.webmanifest', 'manifest.webmanifest,manifest.webmanifest' ] ) ), 'Safari finds the manifest of the page\'s language first; other browsers the one they had', j( links ) );
+        const start = viet.start_url.replace( './', '' );
+        s = await a.open( start, {} ); t.ok( inVietnamese( s ) && s.page === 'home' && s.kept?.lang === 'vi', 'such an icon opens the Study page in Vietnamese', j( s ) );
+        s = await a.open( start, { 'skull.settings': '{"lang":"en"}' } ); t.ok( inEnglish( s ) && s.page === 'home', 'and in English once that was chosen there', j( s ) );
+        s = await a.open( plain.start_url.replace( './', '' ), {} ); t.ok( inEnglish( s ) && s.page === 'home', 'the icon of a new reader opens it in English', j( s ) );
+
+        // ---- a reader who has Vietnamese and changes to English
+        s = await read( t.page ); t.ok( inVietnamese( s ), 'a device set to Vietnamese: the app is in Vietnamese', j( s ) ); await L.dismissHints( t.page ); await t.shot( 'vietnamese' );
+        await L.setLanguage( t.page, 'en' ); await t.page.reload(); await L.waitReady( t.page );
+        s = await read( t.page ); t.ok( inEnglish( s ) && s.kept?.lang === 'en', 'English chosen in the menu stays after a reload', j( s ) );
+      } finally { for ( const c of ctxs ) await c.close().catch( () => {} ); }
+    },
+  },
+  {
     id: 'looks', title: 'Light and dark: the look follows the device, a choice is kept', orientations: [ 'landscape' ], query: '?section=upper_limb',
     async run( t ) {
       const p = t.page;
