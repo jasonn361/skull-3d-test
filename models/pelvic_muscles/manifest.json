@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/pelvic_muscles/muscles_low.glb",
-   "triangles": 1882,
-   "vertices": 953,
-   "bytes": 87328,
+   "triangles": 1818,
+   "vertices": 917,
+   "bytes": 85576,
    "bbox": {
     "min": [
      -0.046597,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/pelvic_muscles/muscles_medium.glb",
-   "triangles": 4038,
-   "vertices": 2031,
-   "bytes": 165076,
+   "triangles": 3970,
+   "vertices": 1993,
+   "bytes": 163188,
    "bbox": {
     "min": [
      -0.046597,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/pelvic_muscles/muscles_full.glb",
-   "triangles": 18672,
-   "vertices": 9348,
-   "bytes": 692776,
+   "triangles": 18876,
+   "vertices": 9446,
+   "bytes": 699876,
    "bbox": {
     "min": [
      -0.046597,
@@ -128,29 +128,30 @@
    "vi": "Cơ ngồi cụt (phải)",
    "color": "#CB5F59",
    "material": "muscle",
-   "source_object": "Coccygeus muscle.r",
+   "source_object": "drawn on the app's bones (tools/trunk_muscles/coccygeus.py)",
    "triangles": {
-    "low": 148,
-    "medium": 350,
-    "full": 1034
+    "low": 116,
+    "medium": 316,
+    "full": 1136
    },
    "bbox": {
     "min": [
-     -0.046597,
-     0.836674,
-     -0.077406
+     -0.044991,
+     0.83885,
+     -0.078282
     ],
     "max": [
-     -0.002592,
-     0.87761,
-     -0.048442
+     -0.003847,
+     0.879277,
+     -0.046333
     ]
    },
    "center": [
-    -0.024595,
-    0.857142,
-    -0.062924
-   ]
+    -0.024419,
+    0.859063,
+    -0.062307
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.superficial_transverse_perineal_r",
@@ -326,29 +327,30 @@
    "vi": "Cơ ngồi cụt (trái)",
    "color": "#CB5F59",
    "material": "muscle",
-   "source_object": "Coccygeus muscle.l",
+   "source_object": "drawn on the app's bones (tools/trunk_muscles/coccygeus.py)",
    "triangles": {
-    "low": 148,
-    "medium": 350,
-    "full": 1034
+    "low": 116,
+    "medium": 316,
+    "full": 1136
    },
    "bbox": {
     "min": [
-     0.002592,
-     0.836674,
-     -0.077406
+     0.003847,
+     0.83885,
+     -0.078282
     ],
     "max": [
-     0.046597,
-     0.87761,
-     -0.048442
+     0.044991,
+     0.879277,
+     -0.046333
     ]
    },
    "center": [
-    0.024595,
-    0.857142,
-    -0.062924
-   ]
+    0.024419,
+    0.859063,
+    -0.062307
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.superficial_transverse_perineal_l",

@@ -39,7 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, HERE)
 import intersections as IX  # noqa: E402
 
-DIR = os.path.join(ROOT, 'models', 'thorax_muscles')
+PACK = 'thorax_muscles'; folder = lambda pack: os.path.join(ROOT, 'models', pack)   # noqa: E731
 LEVELS = ('full', 'medium', 'low')
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)   # noqa: E731
 
@@ -434,7 +434,7 @@ def wall_behind(W, level, lo, hi, step):
     g = np.stack(np.meshgrid(*(np.arange(a, b + step, step) for a, b in zip(lo, hi)), indexing='ij'), -1); P = np.concatenate([g, np.full(g.shape[:2] + (1,), 80.0)], 2)
     H = seen_from(things, P, np.array([0, 0, -1.0]), 60.0); skin = rolled(H, 0.15, 15.0, step)
     # the diaphragm starts on the back of the xiphoid process too, under this muscle: how much room it leaves behind the skin
-    d = IX.parts_of(*IX.read_glb(os.path.join(DIR, f'muscles_{level}.glb')))['muscle.diaphragm']; v, f = np.asarray(d['POSITION'], float) * 1000, np.asarray(d['indices']).reshape(-1, 3)
+    d = IX.parts_of(*IX.read_glb(os.path.join(folder(PACK), f'muscles_{level}.glb')))['muscle.diaphragm']; v, f = np.asarray(d['POSITION'], float) * 1000, np.asarray(d['indices']).reshape(-1, 3)
     P[..., 2] = 20.0; far = seen_from([trimesh.Trimesh(v * [side, 1, 1], f, process=False) for side in (1, -1)], P, np.array([0, 0, 1.0]), 90.0)
     return 80.0 - np.where(np.isfinite(H), H + 0.15, skin), 80.0 - skin, np.clip((80.0 - skin) - (20.0 + far) - 0.6, -5, 50)
 
@@ -496,12 +496,12 @@ MUSCLES = {'external_intercostals': intercostals('external'), 'internal_intercos
            'levatores_costarum': levatores_costarum, 'subcostales': subcostales, 'transversus_thoracis': transversus_thoracis}
 
 
-def bake(B, P, put, level, seed=11):
+def bake(B, P, put, level, seed=11, pack=PACK):
     """NORMAL, _SNORMAL, _AUX and COLOR_0 of the parts in put, as tools/muscles/bake.py bakes them"""
     vs, fs, off = [], [], 0
     for d in P.values():
         vs.append(d['POSITION'].astype(np.float64)); fs.append(np.asarray(d['indices']).reshape(-1, 3) + off); off += len(vs[-1])
-    for f in IX.OCCLUDERS:
+    for f in [o for o in [f'models/{PACK}/muscles_{{level}}.glb'] + IX.OCCLUDERS if f'/{pack}/' not in o]:          # (what else throws a shade: the other two packs of the trunk and the bones)
         v, fc = IX.load_scene_parts(os.path.join(ROOT, f.format(level=level))); vs.append(v); fs.append(fc + off); off += len(v)
     whole = B['make_scene'](np.concatenate(vs), np.concatenate(fs)); rng = np.random.default_rng(seed)
     for pid, d in put.items():
@@ -539,27 +539,27 @@ def stays(was, put):
         d['NORMAL'][shade] = o['NORMAL'][t[shade]]; d['_AUX'][shade] = o['_AUX'][t[shade]]; d['COLOR_0'][grey, :3] = o['COLOR_0'][t[grey], :3]; d['COLOR_0'][same, 3] = o['COLOR_0'][t[same], 3]
 
 
-def write(make, names, made_by):
-    """put new shapes for both sides into the three model files and the manifest; make(name, level): the bodies of the right side, or
-    of a part that has no sides; made_by(name): where they come from (None: still the source's own shape)"""
+def write(make, names, made_by, pack=PACK):
+    """put new shapes for both sides into a pack's three model files and its manifest; make(name, level): the bodies of the right side,
+    or of a part that has no sides; made_by(name): where they come from (None: still the source's own shape)"""
     B = IX.bake_module(); count, box, sizes = {}, {}, {}
     for level in LEVELS:
-        path = os.path.join(DIR, f'muscles_{level}.glb'); j, b = IX.read_glb(path); P = IX.parts_of(j, b); put, was = {}, {}
+        path = os.path.join(folder(pack), f'muscles_{level}.glb'); j, b = IX.read_glb(path); P = IX.parts_of(j, b); put, was = {}, {}
         for name in names:
             bodies = make(name, level); V, F, N = bodies[0]
             for side, (V, F, N) in (joined(bodies) if f'muscle.{name}_r' in P else {'': (V / 1000, F, N)}).items():
                 pid = f'muscle.{name}_{side}' if side else f'muscle.{name}'; was[pid] = P[pid]; P[pid] = put[pid] = {**P[pid], 'POSITION': V, 'indices': F, '_SNORMAL': N}; count.setdefault(pid, {})[level] = len(F)
                 if level == 'full':
                     box[pid] = V.min(0), V.max(0)
-        bake(B, P, put, level); stays(was, put); IX.write_glb(path, j, b, put); P = IX.parts_of(*IX.read_glb(path))
+        bake(B, P, put, level, pack=pack); stays(was, put); IX.write_glb(path, j, b, put); P = IX.parts_of(*IX.read_glb(path))
         sizes[level] = {'triangles': int(sum(len(d['indices']) for d in P.values())), 'vertices': int(sum(len(d['POSITION']) for d in P.values())), 'bytes': os.path.getsize(path)}
         print(level, {k: count[f'muscle.{k}_r' if f'muscle.{k}_r' in count else f'muscle.{k}'][level] for k in names}, 'whole file', sizes[level]['triangles'], 'triangles', sizes[level]['bytes'] // 1000, 'kB')
-    noted(count, box, sizes, made_by)
+    noted(count, box, sizes, made_by, pack)
 
 
-def noted(count, box, sizes, made_by):
+def noted(count, box, sizes, made_by, pack=PACK):
     """the new shapes in the manifest: triangles per part and level, the box of the close-up shape, the sizes of the files"""
-    mp = os.path.join(DIR, 'manifest.json'); raw = open(mp, encoding='utf-8').read(); man = json.loads(raw); r6 = lambda v: [round(float(x), 6) for x in v]   # noqa: E731
+    mp = os.path.join(folder(pack), 'manifest.json'); raw = open(mp, encoding='utf-8').read(); man = json.loads(raw); r6 = lambda v: [round(float(x), 6) for x in v]   # noqa: E731
     for p in man['parts']:
         if p['id'] in count:
             lo, hi = box[p['id']]; p['triangles'].update(count[p['id']]); p['bbox'] = {'min': r6(lo), 'max': r6(hi)}; p['center'] = r6((lo + hi) / 2); p['no_lines'] = True; by = made_by(p['id'][7:].removesuffix('_r').removesuffix('_l')); p.update({'source_object': by} if by else {})
