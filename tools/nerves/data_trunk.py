@@ -112,6 +112,6 @@ SOURCES = [
 ]
 REG_GROUP = 'trunk'
 # nerve -> bone rows ("Liên quan"): (nerve, type, bone content id, fact)
-RELATIONS = [(f'intercostal_{n}', 'runs_on', f'rib_{n}.costal_groove', 'f.rib_6.costal_groove.contents') for n in range(3, 10)] + \
-            [(f'intercostal_{n}', 'runs_on', f'rib_{n}', f'f.{MID}.n_intercostal_nerves') for n in (1, 2, 10, 11)] + \
+RELATIONS = [(f'intercostal_{n}', 'runs_on', f'rib_{n}.costal_groove', 'f.rib_6.costal_groove.contents') for n in range(3, 11)] + \
+            [(f'intercostal_{n}', 'runs_on', f'rib_{n}', f'f.{MID}.n_intercostal_nerves') for n in (1, 2, 11)] + \
             [('subcostal', 'runs_on', 'rib_12', f'f.{MID}.subcostal.twelfth_rib')]

@@ -819,7 +819,7 @@
    },
    "members": [
     "rib_1",
-    "rib_2",
+    "rib_2.angle",
     "rib_3.angle",
     "rib_4.angle",
     "rib_5.angle",
@@ -827,7 +827,7 @@
     "rib_7.angle",
     "rib_8.angle",
     "rib_9.angle",
-    "rib_10",
+    "rib_10.angle",
     "rib_11",
     "rib_12"
    ],
@@ -2185,6 +2185,28 @@
     "rib_3",
     "rib_4"
    ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_2",
+   "names": {
+    "vi": "góc sườn II",
+    "en": "angle of the second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_10.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_10",
+   "names": {
+    "vi": "góc sườn X",
+    "en": "angle of the tenth rib"
+   },
    "vi_status": "checked"
   }
  ]

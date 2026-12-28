@@ -132,10 +132,10 @@
    "fact": "f.l.costotransverse.o"
   },
   {
-   "id": "r.l.superior_costotransverse.rib_6.neck",
+   "id": "r.l.superior_costotransverse.rib_6.crest_of_neck",
    "type": "attaches_to",
    "a": "lig.superior_costotransverse",
-   "b": "rib_6.neck",
+   "b": "rib_6.crest_of_neck",
    "depth": "core",
    "fact": "f.l.superior_costotransverse.o"
   },

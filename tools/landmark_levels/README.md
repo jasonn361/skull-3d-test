@@ -42,7 +42,7 @@ A rule is a function of the part (`solid.py`: points spread over the detailed mo
 
 Both sides of a pair are painted by the same rule.
 
-Left to others: the joint surfaces (`tools/cartilage/joint_areas.py`), the holes in the sacrum and the transverse processes (`tools/bone_tissue`; `THEIRS` in `levels.py`), and the ends of the muscles of back and chest wall and of the pectoralis major (`tools/soft_landmarks/build.py --only`).
+Left to others: the joint surfaces (`tools/cartilage/joint_areas.py`), the holes in the transverse processes (`tools/bone_tissue`; `THEIRS` in `levels.py`), and the ends of the muscles of back and chest wall and of the pectoralis major (`tools/soft_landmarks/build.py --only`).
 
 ## Two cards for one place
 

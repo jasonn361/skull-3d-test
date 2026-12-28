@@ -234,7 +234,7 @@ ENDS = {
         'origin': ['muscle.rectus_femoris', 'muscle.vastus_lateralis', 'muscle.vastus_medialis', 'muscle.vastus_intermedius'],
         'insertion': ['patella.base'],
     },
-    'obturator_internus': {'origin': ['hip_bone.obturator_foramen', 'lig.obturator_membrane']},
+    'obturator_internus': {'origin': ['hip_bone.obturator_foramen', 'hip_bone.quadrilateral_surface', 'lig.obturator_membrane']},
     'obturator_externus': {'origin': ['hip_bone.obturator_foramen', 'lig.obturator_membrane']},
     'psoas_major': {'origin': [run('body', 'T12', 'L4', by=PSOAS), run('transverse_process', 'L1', 'L5', by=PSOAS)]},
     'psoas_minor': {'origin': ['vertebra_t12.body', 'vertebra_l1.body', 'lig.intervertebral_disc_t12_l1'], 'insertion': ['hip_bone.pecten_pubis', 'hip_bone.iliopubic_eminence']},

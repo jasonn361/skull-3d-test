@@ -110,7 +110,7 @@ L = {
         bones=RIBS[1:] + TV[:11],
         A=('It runs from the crest on the upper border of the neck of the rib up to the lower border of the transverse process of the vertebra above; the first rib has none.',
            'Dây chằng đi từ mào ở bờ trên cổ xương sườn lên bờ dưới mỏm ngang của đốt sống ở trên; xương sườn I không có.',
-           ['wp-superior-costotransverse-ligament', 'kh-costovertebral-joints', 'els-superior-costotransverse'], ['rib_6.neck', 'vertebra_t8.transverse_process']),
+           ['wp-superior-costotransverse-ligament', 'kh-costovertebral-joints', 'els-superior-costotransverse'], ['rib_6.crest_of_neck', 'vertebra_t8.transverse_process']),
         F=('It strengthens the costotransverse joint.', 'Dây chằng tăng cường khớp sườn – mỏm ngang.',
            ['els-superior-costotransverse', 'kh-costovertebral-joints'])),
     'lateral_costotransverse': dict(
