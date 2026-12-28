@@ -185,11 +185,11 @@
      },
      "text": {
       "vi": "Hai nhánh, hai rãnh: nhánh gian thất trước đi xuống trong rãnh gian thất trước, nhánh mũ đi vòng trong rãnh vành.",
-      "en": "Two branches, two grooves: the anterior interventricular branch goes down the anterior interventricular sulcus, the circumflex branch goes round in the coronary sulcus."
+      "en": "Two branches, two grooves: the anterior interventricular branch descends in the anterior interventricular sulcus, and the circumflex branch curves round in the coronary sulcus."
      },
      "why": {
-      "vi": "Tên của mỗi nhánh nói lên đường đi của nó: “gian thất” là giữa hai tâm thất; “mũ”, tiếng Latinh “circumflexus”, là uốn vòng quanh.",
-      "en": "Each name tells the course: “interventricular” means between the ventricles, “circumflex” means bent around."
+      "vi": "Tên của mỗi nhánh cho biết đường đi của nhánh đó: “gian thất” nghĩa là giữa hai tâm thất; “mũ”, tiếng Latin “circumflexus”, nghĩa là uốn vòng quanh.",
+      "en": "The name of each branch tells its course: “interventricular” means between the ventricles, “circumflex” means bent around."
      },
      "refers_to": [
       "artery.left_coronary"
@@ -244,11 +244,11 @@
      },
      "text": {
       "vi": "Mỗi tĩnh mạch đi cùng một nhánh động mạch: tĩnh mạch vành lớn trong rãnh gian thất trước, tĩnh mạch tim giữa trong rãnh gian thất sau, tĩnh mạch tim nhỏ dọc bờ phải.",
-      "en": "Each vein runs with a branch of an artery: the great cardiac vein in the front groove, the middle cardiac vein in the back groove, the small cardiac vein along the right border."
+      "en": "Each vein runs with a branch of an artery: the great cardiac vein in the anterior interventricular sulcus, the middle cardiac vein in the posterior interventricular sulcus, and the small cardiac vein along the right border."
      },
      "why": {
-      "vi": "Biết đường đi của các nhánh gian thất trước, gian thất sau và bờ phải là biết luôn ba tĩnh mạch này.",
-      "en": "Once you know the anterior interventricular, posterior interventricular and right marginal branches, you know these three veins too."
+      "vi": "Nhớ đường đi của các nhánh gian thất trước, gian thất sau và bờ phải là nhớ luôn được ba tĩnh mạch này.",
+      "en": "The courses of the anterior interventricular, posterior interventricular and right marginal branches are also the courses of these three veins."
      },
      "refers_to": [
       "vein.great_cardiac",
@@ -296,12 +296,12 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Các tĩnh mạch tim trước “đi tắt”: chúng không vòng ra sau tới xoang tĩnh mạch vành mà đổ thẳng vào tâm nhĩ phải ngay ở phía trước.",
-      "en": "The anterior cardiac veins take the short cut: instead of going round the back to the coronary sinus they open straight into the right atrium in front."
+      "vi": "Các tĩnh mạch tim trước “đi tắt”: không vòng ra sau tới xoang tĩnh mạch vành mà đổ thẳng vào tâm nhĩ phải ngay ở phía trước.",
+      "en": "The anterior cardiac veins take a short cut: instead of passing backwards to the coronary sinus, they open directly into the right atrium anteriorly."
      },
      "why": {
       "vi": "Tâm nhĩ phải nằm ngay cạnh mặt trước của tâm thất phải, nơi các tĩnh mạch này nhận máu.",
-      "en": "The right atrium lies right beside the front of the right ventricle, which these veins drain."
+      "en": "The right atrium lies immediately beside the anterior surface of the right ventricle, which these veins drain."
      },
      "refers_to": [
       "vein.anterior_cardiac",
@@ -357,11 +357,11 @@
      },
      "text": {
       "vi": "Mỗi tĩnh mạch đi cùng một nhánh động mạch: tĩnh mạch vành lớn trong rãnh gian thất trước, tĩnh mạch tim giữa trong rãnh gian thất sau, tĩnh mạch tim nhỏ dọc bờ phải.",
-      "en": "Each vein runs with a branch of an artery: the great cardiac vein in the front groove, the middle cardiac vein in the back groove, the small cardiac vein along the right border."
+      "en": "Each vein runs with a branch of an artery: the great cardiac vein in the anterior interventricular sulcus, the middle cardiac vein in the posterior interventricular sulcus, and the small cardiac vein along the right border."
      },
      "why": {
-      "vi": "Biết đường đi của các nhánh gian thất trước, gian thất sau và bờ phải là biết luôn ba tĩnh mạch này.",
-      "en": "Once you know the anterior interventricular, posterior interventricular and right marginal branches, you know these three veins too."
+      "vi": "Nhớ đường đi của các nhánh gian thất trước, gian thất sau và bờ phải là nhớ luôn được ba tĩnh mạch này.",
+      "en": "The courses of the anterior interventricular, posterior interventricular and right marginal branches are also the courses of these three veins."
      },
      "refers_to": [
       "vein.great_cardiac",
@@ -418,11 +418,11 @@
      },
      "text": {
       "vi": "Mỗi tĩnh mạch đi cùng một nhánh động mạch: tĩnh mạch vành lớn trong rãnh gian thất trước, tĩnh mạch tim giữa trong rãnh gian thất sau, tĩnh mạch tim nhỏ dọc bờ phải.",
-      "en": "Each vein runs with a branch of an artery: the great cardiac vein in the front groove, the middle cardiac vein in the back groove, the small cardiac vein along the right border."
+      "en": "Each vein runs with a branch of an artery: the great cardiac vein in the anterior interventricular sulcus, the middle cardiac vein in the posterior interventricular sulcus, and the small cardiac vein along the right border."
      },
      "why": {
-      "vi": "Biết đường đi của các nhánh gian thất trước, gian thất sau và bờ phải là biết luôn ba tĩnh mạch này.",
-      "en": "Once you know the anterior interventricular, posterior interventricular and right marginal branches, you know these three veins too."
+      "vi": "Nhớ đường đi của các nhánh gian thất trước, gian thất sau và bờ phải là nhớ luôn được ba tĩnh mạch này.",
+      "en": "The courses of the anterior interventricular, posterior interventricular and right marginal branches are also the courses of these three veins."
      },
      "refers_to": [
       "vein.great_cardiac",

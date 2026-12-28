@@ -181,64 +181,64 @@ FUNCTION = {
         'The left atrium receives oxygen-rich blood from the four pulmonary veins and passes it through the left atrioventricular orifice (guarded by the mitral valve) into the left ventricle.',
         CH, 'wp-atrium-heart', VTT),
     'organ.right_ventricle': F(
-        'Tâm thất phải nhận máu từ tâm nhĩ phải rồi bơm máu qua lỗ động mạch phổi (có van thân động mạch phổi) vào thân động mạch phổi để lên phổi.',
-        'The right ventricle receives blood from the right atrium and pumps it through the pulmonary orifice (guarded by the pulmonary valve) into the pulmonary trunk, on its way to the lungs.',
+        'Tâm thất phải nhận máu từ tâm nhĩ phải rồi bơm máu qua lỗ động mạch phổi (có van thân động mạch phổi) vào thân động mạch phổi để đưa máu lên phổi.',
+        'The right ventricle receives blood from the right atrium and pumps it through the pulmonary orifice (guarded by the pulmonary valve) into the pulmonary trunk, which carries it to the lungs.',
         CH, 'wp-ventricle-heart'),
     'organ.left_ventricle': F(
-        'Tâm thất trái nhận máu giàu oxy từ tâm nhĩ trái rồi bơm máu qua lỗ động mạch chủ (có van động mạch chủ) vào động mạch chủ để đi nuôi cơ thể.',
-        'The left ventricle receives oxygen-rich blood from the left atrium and pumps it through the aortic orifice (guarded by the aortic valve) into the aorta, which carries it to the body.',
+        'Tâm thất trái nhận máu giàu oxy từ tâm nhĩ trái rồi bơm máu qua lỗ động mạch chủ (có van động mạch chủ) vào động mạch chủ để đưa máu đi nuôi cơ thể.',
+        'The left ventricle receives oxygen-rich blood from the left atrium and pumps it through the aortic orifice (guarded by the aortic valve) into the aorta, which distributes it to the body.',
         CH, 'wp-ventricle-heart'),
     'organ.tricuspid_valve': F(
-        'Van ba lá đậy lỗ nhĩ thất phải: van mở cho máu từ tâm nhĩ phải xuống tâm thất phải và đóng lại khi tâm thất co, không cho máu trào ngược lên tâm nhĩ phải.',
-        'The tricuspid valve guards the right atrioventricular orifice: it opens to let blood pass from the right atrium into the right ventricle and closes when the ventricle contracts, so that blood cannot flow back into the right atrium.',
+        'Van ba lá đậy lỗ nhĩ thất phải: van mở cho máu từ tâm nhĩ phải xuống tâm thất phải và đóng lại khi tâm thất co, ngăn máu trào ngược lên tâm nhĩ phải.',
+        'The tricuspid valve guards the right atrioventricular orifice: it opens to allow blood to pass from the right atrium into the right ventricle and closes when the ventricle contracts, preventing blood from flowing back into the right atrium.',
         'wp-tricuspid-valve', VA, 'wp-heart-valve'),
     'organ.mitral_valve': F(
-        'Van hai lá đậy lỗ nhĩ thất trái: van mở cho máu từ tâm nhĩ trái xuống tâm thất trái và đóng lại khi tâm thất co, không cho máu trào ngược lên tâm nhĩ trái.',
-        'The mitral valve guards the left atrioventricular orifice: it opens to let blood pass from the left atrium into the left ventricle and closes when the ventricle contracts, so that blood cannot flow back into the left atrium.',
+        'Van hai lá đậy lỗ nhĩ thất trái: van mở cho máu từ tâm nhĩ trái xuống tâm thất trái và đóng lại khi tâm thất co, ngăn máu trào ngược lên tâm nhĩ trái.',
+        'The mitral valve guards the left atrioventricular orifice: it opens to allow blood to pass from the left atrium into the left ventricle and closes when the ventricle contracts, preventing blood from flowing back into the left atrium.',
         'wp-mitral-valve', VA, 'wp-heart-valve'),
     'organ.pulmonary_valve': F(
-        'Van thân động mạch phổi nằm ở lỗ động mạch phổi, giữa tâm thất phải và thân động mạch phổi: van mở khi tâm thất phải co và đóng lại khi tâm thất giãn, không cho máu chảy ngược về tâm thất.',
-        'The pulmonary valve lies at the pulmonary orifice, between the right ventricle and the pulmonary trunk: it opens when the right ventricle contracts and closes when the ventricle relaxes, so that blood cannot flow back into the ventricle.',
+        'Van thân động mạch phổi nằm ở lỗ động mạch phổi, giữa tâm thất phải và thân động mạch phổi: van mở khi tâm thất phải co và đóng lại khi tâm thất giãn, ngăn máu chảy ngược về tâm thất.',
+        'The pulmonary valve lies at the pulmonary orifice, between the right ventricle and the pulmonary trunk: it opens when the right ventricle contracts and closes when the ventricle relaxes, preventing blood from flowing back into the ventricle.',
         'wp-pulmonary-valve', VA, 'wp-heart-valve'),
     'organ.aortic_valve': F(
-        'Van động mạch chủ nằm ở lỗ động mạch chủ, giữa tâm thất trái và động mạch chủ lên: van mở khi tâm thất trái co và đóng lại khi tâm thất giãn, không cho máu chảy ngược về tâm thất.',
-        'The aortic valve lies at the aortic orifice, between the left ventricle and the ascending aorta: it opens when the left ventricle contracts and closes when the ventricle relaxes, so that blood cannot flow back into the ventricle.',
+        'Van động mạch chủ nằm ở lỗ động mạch chủ, giữa tâm thất trái và động mạch chủ lên: van mở khi tâm thất trái co và đóng lại khi tâm thất giãn, ngăn máu chảy ngược về tâm thất.',
+        'The aortic valve lies at the aortic orifice, between the left ventricle and the ascending aorta: it opens when the left ventricle contracts and closes when the ventricle relaxes, preventing blood from flowing back into the ventricle.',
         'wp-aortic-valve', VA, 'wp-heart-valve'),
     'organ.pericardium': F(
-        'Ngoại tâm mạc là túi sợi và thanh mạc bọc quanh tim và gốc các mạch máu lớn; nó giữ tim tại chỗ trong trung thất, không cho tim giãn quá mức, và lớp dịch mỏng trong túi giúp tim co bóp trơn tru.',
-        'The pericardium is a fibrous and serous sac around the heart and the roots of the great vessels; it holds the heart in place in the mediastinum, keeps it from overfilling, and the thin film of fluid inside lets the heart beat with little friction.',
+        'Ngoại tâm mạc là túi sợi và thanh mạc bao quanh tim và gốc các mạch máu lớn; túi này giữ tim tại chỗ trong trung thất và ngăn tim giãn quá mức, còn lớp dịch mỏng bên trong làm giảm ma sát khi tim co bóp.',
+        'The pericardium is a fibroserous sac that encloses the heart and the roots of the great vessels; it holds the heart in place in the mediastinum and prevents it from overfilling, and the thin film of fluid inside it reduces friction as the heart beats.',
         PE, 'wp-pericardium'),
     'organ.trachea_thoracic': F(
         'Khí quản là ống dẫn khí nối thanh quản với hai phế quản chính; phần ngực của khí quản đi trong trung thất trên và tận cùng bằng cách chia đôi thành phế quản chính phải và phế quản chính trái.',
-        'The trachea is the airway that joins the larynx to the two main bronchi; its thoracic part runs through the superior mediastinum and ends by dividing into the right and left main bronchi.',
+        'The trachea is the airway that connects the larynx with the two main bronchi; its thoracic part runs through the superior mediastinum and ends by dividing into the right and left main bronchi.',
         TB, 'wp-trachea'),
     'organ.trachea_cervical': F(
         'Khí quản là ống dẫn khí nối thanh quản với hai phế quản chính; phần cổ của khí quản bắt đầu ở bờ dưới sụn nhẫn, ngang mức đốt sống cổ VI.',
-        'The trachea is the airway that joins the larynx to the two main bronchi; its cervical part begins at the lower border of the cricoid cartilage, at the level of the sixth cervical vertebra.',
+        'The trachea is the airway that connects the larynx with the two main bronchi; its cervical part begins at the inferior border of the cricoid cartilage, at the level of the sixth cervical vertebra.',
         'wp-trachea', TB, VTT),
     'organ.right_main_bronchus': F(
-        'Phế quản chính phải dẫn khí từ khí quản vào phổi phải; nó ngắn hơn, rộng hơn và đi dốc hơn phế quản chính trái.',
+        'Phế quản chính phải dẫn khí từ khí quản vào phổi phải; phế quản này ngắn hơn, rộng hơn và dốc hơn phế quản chính trái.',
         'The right main bronchus carries air from the trachea to the right lung; it is shorter, wider and more vertical than the left main bronchus.',
         TB, 'wp-bronchus'),
     'organ.left_main_bronchus': F(
-        'Phế quản chính trái dẫn khí từ khí quản vào phổi trái; nó dài hơn, hẹp hơn và nằm ngang hơn phế quản chính phải.',
+        'Phế quản chính trái dẫn khí từ khí quản vào phổi trái; phế quản này dài hơn, hẹp hơn và nằm ngang hơn phế quản chính phải.',
         'The left main bronchus carries air from the trachea to the left lung; it is longer, narrower and less vertical than the right main bronchus.',
         TB, 'wp-bronchus'),
     'organ.pleura': F(
-        'Màng phổi là thanh mạc gồm hai lá: màng phổi tạng bọc sát mặt phổi và lách vào các khe gian thùy, màng phổi thành lót mặt trong lồng ngực, cơ hoành và trung thất. Giữa hai lá là ổ màng phổi, có một lớp dịch mỏng giúp hai lá trượt lên nhau khi thở.',
-        'The pleura is a serous membrane with two layers: the visceral pleura covers the lung and dips into its fissures, and the parietal pleura lines the inside of the chest wall, the diaphragm and the mediastinum. Between them is the pleural cavity, whose thin film of fluid lets the two layers slide over each other during breathing.',
+        'Màng phổi là thanh mạc gồm hai lá: màng phổi tạng phủ sát mặt ngoài của phổi và lách vào các khe gian thùy, màng phổi thành lót mặt trong thành ngực, phủ cơ hoành và trung thất. Giữa hai lá là ổ màng phổi, chứa một lớp dịch mỏng giúp hai lá trượt lên nhau khi thở.',
+        'The pleura is a serous membrane with two layers: the visceral pleura covers the lung and extends into its fissures, and the parietal pleura lines the internal surface of the thoracic wall and covers the diaphragm and the mediastinum. Between them is the pleural cavity, whose thin film of fluid allows the two layers to glide over each other during breathing.',
         PL, 'wp-pleura'),
     'organ.oesophagus_thoracic': F(
         'Thực quản là ống cơ đưa thức ăn từ hầu xuống dạ dày nhờ các sóng nhu động; phần ngực của thực quản đi xuống trong trung thất, sau khí quản và tim, rồi chui qua cơ hoành ngang mức đốt sống ngực X.',
-        'The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its thoracic part runs down through the mediastinum behind the trachea and the heart, and passes through the diaphragm at the level of the tenth thoracic vertebra.',
+        'The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its thoracic part descends through the mediastinum behind the trachea and the heart and passes through the diaphragm at the level of the tenth thoracic vertebra.',
         OE, 'wp-esophagus'),
     'organ.oesophagus_cervical': F(
         'Thực quản là ống cơ đưa thức ăn từ hầu xuống dạ dày nhờ các sóng nhu động; phần cổ của thực quản tiếp theo hầu ở ngang mức sụn nhẫn (đốt sống cổ VI) và nằm sau khí quản.',
-        'The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its cervical part continues the pharynx at the level of the cricoid cartilage (sixth cervical vertebra) and lies behind the trachea.',
+        'The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its cervical part continues the pharynx from the level of the cricoid cartilage (sixth cervical vertebra) and lies behind the trachea.',
         OE, 'wp-esophagus', VTT),
     'organ.thymus': F(
         'Tuyến ức là cơ quan bạch huyết, nơi các tế bào lympho T trưởng thành; tuyến lớn dần cho đến tuổi dậy thì, sau đó teo dần và được thay bằng mô mỡ.',
-        'The thymus is a lymphoid organ in which T lymphocytes mature; it grows until puberty, then shrinks and is replaced by fat.',
+        'The thymus is a lymphoid organ in which T lymphocytes mature; it grows until puberty, then gradually involutes and is replaced by adipose tissue.',
         'wp-thymus', TH, YN, YM),
 }
 # a lobar bronchus and a lobe say the same thing of each lobe: (bronchus, lobe, its main bronchus, side, lobes on that side)
@@ -261,7 +261,7 @@ for _b, _l, _m, _svi, _sen, (_nvi, _nen) in LOBES:
     _mvi, _men = NAMES[_m][0], NAMES[_m][2]
     FUNCTION[_b] = F(f'{cap(_bvi)} là nhánh của {_mvi}, dẫn khí cho {_lvi}.',
                      f'The {_ben} is a branch of the {_men} and carries air to the {_len}.', 'wp-bronchus', TB)
-    FUNCTION[_l] = F(f'{cap(_lvi)} là một trong {_nvi} thùy của phổi {_svi}; sự trao đổi khí diễn ra trong các phế nang của nó: oxy vào máu, carbon dioxide ra khỏi máu.',
+    FUNCTION[_l] = F(f'{cap(_lvi)} là một trong {_nvi} thùy của phổi {_svi}; sự trao đổi khí diễn ra trong các phế nang của thùy này: oxy đi vào máu, carbon dioxide đi ra khỏi máu.',
                      f'The {_len} is one of the {_nen} lobes of the {_sen} lung; gas exchange takes place in its alveoli: oxygen passes into the blood and carbon dioxide out of it.',
                      'wp-lung', LU)
 
@@ -278,17 +278,17 @@ MORE = {
         'Van hai lá có hai lá van: lá trước và lá sau.',
         'The mitral valve has two cusps: anterior and posterior.', VTT, VA))],
     'organ.pulmonary_valve': [('cusps', *F(
-        'Van gồm ba van bán nguyệt: trước, phải và trái.',
-        'It is made of three semilunar cusps: anterior, right and left.', VTT, VA))],
+        'Van thân động mạch phổi gồm ba van bán nguyệt: trước, phải và trái.',
+        'The pulmonary valve consists of three semilunar cusps: anterior, right and left.', VTT, VA))],
     'organ.aortic_valve': [('cusps', *F(
-        'Van gồm ba van bán nguyệt: sau, phải và trái.',
-        'It is made of three semilunar cusps: posterior, right and left.', VTT, VA))],
+        'Van động mạch chủ gồm ba van bán nguyệt: sau, phải và trái.',
+        'The aortic valve consists of three semilunar cusps: posterior, right and left.', VTT, VA))],
     'organ.right_lung_superior_lobe': [('fissures', *F(
         'Khe ngang ngăn cách thùy trên với thùy giữa; khe chếch ngăn cách thùy trên với thùy dưới.',
-        'The horizontal fissure separates the superior lobe from the middle lobe; the oblique fissure separates it from the inferior lobe.', 'wp-lung', LU))],
+        'The horizontal fissure separates the superior lobe from the middle lobe; the oblique fissure separates the superior lobe from the inferior lobe.', 'wp-lung', LU))],
     'organ.right_lung_middle_lobe': [('fissures', *F(
         'Khe ngang ngăn cách thùy giữa với thùy trên; khe chếch ngăn cách thùy giữa với thùy dưới.',
-        'The horizontal fissure separates the middle lobe from the superior lobe; the oblique fissure separates it from the inferior lobe.', 'wp-lung', LU))],
+        'The horizontal fissure separates the middle lobe from the superior lobe; the oblique fissure separates the middle lobe from the inferior lobe.', 'wp-lung', LU))],
     'organ.right_lung_inferior_lobe': [('fissures', *F(
         'Khe chếch ngăn cách thùy dưới với thùy giữa và thùy trên.',
         'The oblique fissure separates the inferior lobe from the middle and superior lobes.', 'wp-lung', LU))],
@@ -310,8 +310,8 @@ GROUP_FACTS = {
                       CH, 'wp-ventricle-heart'),
     'o_atria': F('Các tâm nhĩ nhận máu trở về tim rồi đẩy máu xuống các tâm thất.',
                  'The atria receive the blood returning to the heart and pass it on to the ventricles.', CH, 'wp-atrium-heart'),
-    'o_valve_orifices': F('Tim có bốn van giữ cho máu chỉ chảy theo một chiều: hai van nhĩ thất (van ba lá, van hai lá) và hai van ở gốc động mạch (van thân động mạch phổi, van động mạch chủ).',
-                          'The heart has four valves that keep the blood flowing in one direction only: two atrioventricular valves (tricuspid and mitral) and two valves at the roots of the arteries (pulmonary and aortic).',
+    'o_valve_orifices': F('Tim có bốn van bảo đảm cho máu chỉ chảy theo một chiều: hai van nhĩ thất (van ba lá, van hai lá) và hai van ở gốc động mạch (van thân động mạch phổi, van động mạch chủ).',
+                          'The heart has four valves that keep blood flowing in one direction only: two atrioventricular valves (tricuspid and mitral) and two valves at the roots of the arteries (pulmonary and aortic).',
                           VA, 'wp-heart-valve'),
     'o_lungs': F('Phổi phải có ba thùy và phổi trái có hai thùy.', 'The right lung has three lobes and the left lung has two.', LU, 'wp-lung', VTT),
     'o_right_lung': F('Phổi phải có ba thùy: thùy trên, thùy giữa và thùy dưới, ngăn cách nhau bởi khe ngang và khe chếch.',
@@ -431,22 +431,22 @@ _LAB_RAT = (['kh-heart-valves'],
             'Chữ cái đầu cho biết van nào nằm dưới tâm nhĩ nào.', 'The initials tell which valve lies below which atrium.')
 _TRY_PULLING = (['kh-heart-valves'],
                 '“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ).',
-                'Try Pulling My Aorta: the order in which blood passes the valves. Tricuspid, Pulmonary, Mitral, Aortic.',
+                'Try Pulling My Aorta: the order in which blood passes through the valves. Tricuspid, Pulmonary, Mitral, Aortic.',
                 'Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).',
-                'Blood passes the right side of the heart first (tricuspid, pulmonary), goes to the lungs, then passes the left side (mitral, aortic).')
+                'Blood first passes through the right side of the heart (tricuspid and pulmonary valves), goes to the lungs and then passes through the left side (mitral and aortic valves).')
 _PALM = (['epomedicine-bronchopulmonary-segments'],
          '“A PALM Seed Makes Another Little Palm” (giữ nguyên tiếng Anh): mười phân thùy của phổi phải từ trên xuống, đúng thứ tự số 1 đến 10. Thùy trên: Apical (đỉnh), Posterior (sau), Anterior (trước). Thùy giữa: Lateral (bên), Medial (giữa). Thùy dưới: Superior (đỉnh của thùy dưới), Medial basal (đáy giữa), Anterior basal (đáy trước), Lateral basal (đáy bên), Posterior basal (đáy sau).',
          'A PALM Seed Makes Another Little Palm: the ten segments of the right lung from top to bottom, in the order of their numbers 1 to 10. Superior lobe: Apical, Posterior, Anterior. Middle lobe: Lateral, Medial. Inferior lobe: Superior, Medial basal, Anterior basal, Lateral basal, Posterior basal.',
-         'Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.',
+         'Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.',
          'The initials are those of the segments; the segmental bronchi B1 to B10 follow the same order.')
 _ABCD = (['tma-oesophagus'],
          '“ABCD” (giữ nguyên tiếng Anh): những chỗ thực quản bị hẹp. Arch of aorta (cung động mạch chủ), Bronchus (phế quản chính trái), Cricoid cartilage (sụn nhẫn), Diaphragmatic hiatus (lỗ thực quản của cơ hoành).',
          'ABCD: where the oesophagus is narrowed. Arch of the aorta, Bronchus (left main), Cricoid cartilage, Diaphragmatic hiatus.',
-         'Dị vật và thức ăn hay mắc lại ở những chỗ này.', 'Swallowed objects and food tend to lodge at these places.')
+         'Dị vật và thức ăn hay mắc lại ở những chỗ này.', 'Swallowed foreign bodies and food tend to lodge at these places.')
 _LETTERS = (['wp-anatomy-mnemonics'],
             '“Oesophagus” (thực quản) có 10 chữ cái, nên thực quản qua cơ hoành ở đốt sống ngực X (T10).',
-            'Oesophagus has 10 letters: it passes through the diaphragm at T10.',
-            'Số chữ cái bằng số của đốt sống.', 'The number of letters is the number of the vertebra.')
+            'The word “oesophagus” has 10 letters: the oesophagus passes through the diaphragm at T10.',
+            'Số chữ cái bằng số của đốt sống.', 'The number of letters equals the number of the vertebra.')
 
 
 def tips(member, have):
@@ -464,26 +464,26 @@ def tips(member, have):
         'organ.oesophagus_cervical': _pair('organ.oesophagus_cervical.r1', 'organ.oesophagus_cervical', *_ABCD, ['organ.oesophagus_cervical']),
         'organ.thymus': _from_facts(
             'organ.thymus.r1', 'organ.thymus', [f('organ.thymus')], ['wp-thymus', 'wp-t-cell'],
-            'Chữ T trong “lympho T” là chữ đầu của thymus, tên La-tinh của tuyến ức: tế bào T trưởng thành ở tuyến ức.',
+            'Chữ T trong “lympho T” là chữ đầu của thymus, tên Latin của tuyến ức: tế bào T trưởng thành ở tuyến ức.',
             'The T in “T cell” is the first letter of thymus: T cells mature in the thymus.',
-            'Các tế bào này được đặt tên theo cơ quan sinh ra chúng.', 'The cells were named after the organ they come from.', ['organ.thymus']),
+            'Các tế bào này được đặt tên theo cơ quan nơi chúng trưởng thành.', 'These cells are named after the organ in which they mature.', ['organ.thymus']),
         'organ.left_ventricle': _from_facts(
             'organ.left_ventricle.r1', 'organ.left_ventricle', [f('organ.left_ventricle'), f('organ.left_ventricle', 'wall')], [CH, 'wp-ventricle-heart'],
             'Đường càng dài, thành càng dày: tâm thất trái bơm máu đi khắp cơ thể nên thành dày, tâm thất phải chỉ bơm máu lên phổi nên thành mỏng hơn.',
-            'The longer the way, the thicker the wall: the left ventricle pumps blood to the whole body, the right one only to the lungs.',
-            'Bơm máu đi khắp cơ thể cần áp lực cao hơn nhiều so với bơm lên phổi.', 'Pumping blood through the whole body takes far more pressure than pumping it to the lungs.',
+            'The longer the route, the thicker the wall: the left ventricle pumps blood to the whole body, the right ventricle only to the lungs.',
+            'Bơm máu đi khắp cơ thể cần áp lực cao hơn nhiều so với bơm lên phổi.', 'Pumping blood to the whole body requires a much higher pressure than pumping it to the lungs.',
             ['organ.left_ventricle', 'organ.right_ventricle']),
         'organ.right_main_bronchus': _from_facts(
             'organ.right_main_bronchus.r1', 'organ.right_main_bronchus', [f('organ.right_main_bronchus')], [TB, 'wp-bronchus', VTT],
             'Bên phải: ngắn, rộng, dốc. Dị vật lọt vào đường thở thường rơi vào phế quản chính phải.',
-            'The right one is short, wide and steep: an inhaled object usually falls into the right main bronchus.',
-            'Ống rộng hơn và gần thẳng với khí quản nên vật rơi thẳng xuống đó.', 'It is wider and nearly in line with the trachea, so an object drops straight into it.',
+            'Right side: short, wide and steep. An inhaled foreign body usually enters the right main bronchus.',
+            'Phế quản chính phải rộng hơn và gần như thẳng hàng với khí quản nên dị vật rơi thẳng xuống đó.', 'The right main bronchus is wider and nearly in line with the trachea, so a foreign body falls straight into it.',
             ['organ.right_main_bronchus', 'organ.left_main_bronchus']),
         'organ.left_lung_superior_lobe': _from_facts(
             'organ.left_lung_superior_lobe.r1', 'organ.left_lung_superior_lobe', [f('organ.left_lung_superior_lobe', 'fissures')], [VTT, 'wp-lung'],
             'Phổi trái không có thùy giữa: phần tương ứng là lưỡi của phổi trái, với hai phân thùy lưỡi mang cùng số 4 và 5 như hai phân thùy của thùy giữa phổi phải.',
             'The left lung has no middle lobe: the lingula takes its place, and its two segments carry the same numbers, 4 and 5, as the two segments of the right middle lobe.',
-            'Hai phổi được đánh số giống nhau, nên số 4 và 5 luôn chỉ vùng phía trước, sát tim.', 'Both lungs are numbered alike, so 4 and 5 always mean the front part beside the heart.',
+            'Hai phổi được đánh số giống nhau, nên số 4 và 5 luôn chỉ vùng phía trước, sát tim.', 'The two lungs are numbered in the same way, so 4 and 5 always denote the anterior part beside the heart.',
             ['organ.left_lung_superior_lobe', 'organ.right_lung_middle_lobe']),
     }
     for lobe, bronchus in lung.items():

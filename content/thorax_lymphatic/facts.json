@@ -7,7 +7,7 @@
    "kind": "function",
    "text": {
     "vi": "Tuyến ức là cơ quan bạch huyết, nơi các tế bào lympho T trưởng thành; tuyến lớn dần cho đến tuổi dậy thì, sau đó teo dần và được thay bằng mô mỡ.",
-    "en": "The thymus is a lymphoid organ in which T lymphocytes mature; it grows until puberty, then shrinks and is replaced by fat."
+    "en": "The thymus is a lymphoid organ in which T lymphocytes mature; it grows until puberty, then gradually involutes and is replaced by adipose tissue."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -70,7 +70,7 @@
    "kind": "identity",
    "text": {
     "vi": "Tuyến ức có hai thùy nối với nhau ở đường giữa; đây là thùy phải.",
-    "en": "The thymus has two lobes joined in the midline; this is the right one."
+    "en": "The thymus has two lobes, united in the midline; this is the right lobe."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -89,7 +89,7 @@
    "kind": "identity",
    "text": {
     "vi": "Tuyến ức có hai thùy nối với nhau ở đường giữa; đây là thùy trái.",
-    "en": "The thymus has two lobes joined in the midline; this is the left one."
+    "en": "The thymus has two lobes, united in the midline; this is the left lobe."
    },
    "depth": "core",
    "status": "cross_checked",

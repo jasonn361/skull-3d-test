@@ -36,12 +36,12 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Chữ T trong “lympho T” là chữ đầu của thymus, tên La-tinh của tuyến ức: tế bào T trưởng thành ở tuyến ức.",
+      "vi": "Chữ T trong “lympho T” là chữ đầu của thymus, tên Latin của tuyến ức: tế bào T trưởng thành ở tuyến ức.",
       "en": "The T in “T cell” is the first letter of thymus: T cells mature in the thymus."
      },
      "why": {
-      "vi": "Các tế bào này được đặt tên theo cơ quan sinh ra chúng.",
-      "en": "The cells were named after the organ they come from."
+      "vi": "Các tế bào này được đặt tên theo cơ quan nơi chúng trưởng thành.",
+      "en": "These cells are named after the organ in which they mature."
      },
      "refers_to": [
       "organ.thymus"

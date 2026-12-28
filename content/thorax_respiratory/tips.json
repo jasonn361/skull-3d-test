@@ -40,11 +40,11 @@
      },
      "text": {
       "vi": "Bên phải: ngắn, rộng, dốc. Dị vật lọt vào đường thở thường rơi vào phế quản chính phải.",
-      "en": "The right one is short, wide and steep: an inhaled object usually falls into the right main bronchus."
+      "en": "Right side: short, wide and steep. An inhaled foreign body usually enters the right main bronchus."
      },
      "why": {
-      "vi": "Ống rộng hơn và gần thẳng với khí quản nên vật rơi thẳng xuống đó.",
-      "en": "It is wider and nearly in line with the trachea, so an object drops straight into it."
+      "vi": "Phế quản chính phải rộng hơn và gần như thẳng hàng với khí quản nên dị vật rơi thẳng xuống đó.",
+      "en": "The right main bronchus is wider and nearly in line with the trachea, so a foreign body falls straight into it."
      },
      "refers_to": [
       "organ.right_main_bronchus",
@@ -88,7 +88,7 @@
       "en": "A PALM Seed Makes Another Little Palm: the ten segments of the right lung from top to bottom, in the order of their numbers 1 to 10. Superior lobe: Apical, Posterior, Anterior. Middle lobe: Lateral, Medial. Inferior lobe: Superior, Medial basal, Anterior basal, Lateral basal, Posterior basal."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
       "en": "The initials are those of the segments; the segmental bronchi B1 to B10 follow the same order."
      },
      "refers_to": [
@@ -122,7 +122,7 @@
       "vi": "“A PALM Seed Makes Another Little Palm” (giữ nguyên tiếng Anh): mười phân thùy của phổi phải từ trên xuống, đúng thứ tự số 1 đến 10. Thùy trên: Apical (đỉnh), Posterior (sau), Anterior (trước). Thùy giữa: Lateral (bên), Medial (giữa). Thùy dưới: Superior (đỉnh của thùy dưới), Medial basal (đáy giữa), Anterior basal (đáy trước), Lateral basal (đáy bên), Posterior basal (đáy sau)."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
      },
      "refers_to": [
       "organ.right_superior_lobar_bronchus"
@@ -165,7 +165,7 @@
       "en": "A PALM Seed Makes Another Little Palm: the ten segments of the right lung from top to bottom, in the order of their numbers 1 to 10. Superior lobe: Apical, Posterior, Anterior. Middle lobe: Lateral, Medial. Inferior lobe: Superior, Medial basal, Anterior basal, Lateral basal, Posterior basal."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
       "en": "The initials are those of the segments; the segmental bronchi B1 to B10 follow the same order."
      },
      "refers_to": [
@@ -199,7 +199,7 @@
       "vi": "“A PALM Seed Makes Another Little Palm” (giữ nguyên tiếng Anh): mười phân thùy của phổi phải từ trên xuống, đúng thứ tự số 1 đến 10. Thùy trên: Apical (đỉnh), Posterior (sau), Anterior (trước). Thùy giữa: Lateral (bên), Medial (giữa). Thùy dưới: Superior (đỉnh của thùy dưới), Medial basal (đáy giữa), Anterior basal (đáy trước), Lateral basal (đáy bên), Posterior basal (đáy sau)."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
      },
      "refers_to": [
       "organ.right_middle_lobar_bronchus"
@@ -242,7 +242,7 @@
       "en": "A PALM Seed Makes Another Little Palm: the ten segments of the right lung from top to bottom, in the order of their numbers 1 to 10. Superior lobe: Apical, Posterior, Anterior. Middle lobe: Lateral, Medial. Inferior lobe: Superior, Medial basal, Anterior basal, Lateral basal, Posterior basal."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
       "en": "The initials are those of the segments; the segmental bronchi B1 to B10 follow the same order."
      },
      "refers_to": [
@@ -276,7 +276,7 @@
       "vi": "“A PALM Seed Makes Another Little Palm” (giữ nguyên tiếng Anh): mười phân thùy của phổi phải từ trên xuống, đúng thứ tự số 1 đến 10. Thùy trên: Apical (đỉnh), Posterior (sau), Anterior (trước). Thùy giữa: Lateral (bên), Medial (giữa). Thùy dưới: Superior (đỉnh của thùy dưới), Medial basal (đáy giữa), Anterior basal (đáy trước), Lateral basal (đáy bên), Posterior basal (đáy sau)."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
      },
      "refers_to": [
       "organ.right_inferior_lobar_bronchus"
@@ -319,7 +319,7 @@
       "en": "A PALM Seed Makes Another Little Palm: the ten segments of the right lung from top to bottom, in the order of their numbers 1 to 10. Superior lobe: Apical, Posterior, Anterior. Middle lobe: Lateral, Medial. Inferior lobe: Superior, Medial basal, Anterior basal, Lateral basal, Posterior basal."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
       "en": "The initials are those of the segments; the segmental bronchi B1 to B10 follow the same order."
      },
      "refers_to": [
@@ -353,7 +353,7 @@
       "vi": "“A PALM Seed Makes Another Little Palm” (giữ nguyên tiếng Anh): mười phân thùy của phổi phải từ trên xuống, đúng thứ tự số 1 đến 10. Thùy trên: Apical (đỉnh), Posterior (sau), Anterior (trước). Thùy giữa: Lateral (bên), Medial (giữa). Thùy dưới: Superior (đỉnh của thùy dưới), Medial basal (đáy giữa), Anterior basal (đáy trước), Lateral basal (đáy bên), Posterior basal (đáy sau)."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
      },
      "refers_to": [
       "organ.right_lung_superior_lobe"
@@ -396,7 +396,7 @@
       "en": "A PALM Seed Makes Another Little Palm: the ten segments of the right lung from top to bottom, in the order of their numbers 1 to 10. Superior lobe: Apical, Posterior, Anterior. Middle lobe: Lateral, Medial. Inferior lobe: Superior, Medial basal, Anterior basal, Lateral basal, Posterior basal."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
       "en": "The initials are those of the segments; the segmental bronchi B1 to B10 follow the same order."
      },
      "refers_to": [
@@ -430,7 +430,7 @@
       "vi": "“A PALM Seed Makes Another Little Palm” (giữ nguyên tiếng Anh): mười phân thùy của phổi phải từ trên xuống, đúng thứ tự số 1 đến 10. Thùy trên: Apical (đỉnh), Posterior (sau), Anterior (trước). Thùy giữa: Lateral (bên), Medial (giữa). Thùy dưới: Superior (đỉnh của thùy dưới), Medial basal (đáy giữa), Anterior basal (đáy trước), Lateral basal (đáy bên), Posterior basal (đáy sau)."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
      },
      "refers_to": [
       "organ.right_lung_middle_lobe"
@@ -473,7 +473,7 @@
       "en": "A PALM Seed Makes Another Little Palm: the ten segments of the right lung from top to bottom, in the order of their numbers 1 to 10. Superior lobe: Apical, Posterior, Anterior. Middle lobe: Lateral, Medial. Inferior lobe: Superior, Medial basal, Anterior basal, Lateral basal, Posterior basal."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.",
       "en": "The initials are those of the segments; the segmental bronchi B1 to B10 follow the same order."
      },
      "refers_to": [
@@ -507,7 +507,7 @@
       "vi": "“A PALM Seed Makes Another Little Palm” (giữ nguyên tiếng Anh): mười phân thùy của phổi phải từ trên xuống, đúng thứ tự số 1 đến 10. Thùy trên: Apical (đỉnh), Posterior (sau), Anterior (trước). Thùy giữa: Lateral (bên), Medial (giữa). Thùy dưới: Superior (đỉnh của thùy dưới), Medial basal (đáy giữa), Anterior basal (đáy trước), Lateral basal (đáy bên), Posterior basal (đáy sau)."
      },
      "why": {
-      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
+      "vi": "Chữ cái đầu của mỗi từ là chữ cái đầu của tên mỗi phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự."
      },
      "refers_to": [
       "organ.right_lung_inferior_lobe"
@@ -558,7 +558,7 @@
      },
      "why": {
       "vi": "Hai phổi được đánh số giống nhau, nên số 4 và 5 luôn chỉ vùng phía trước, sát tim.",
-      "en": "Both lungs are numbered alike, so 4 and 5 always mean the front part beside the heart."
+      "en": "The two lungs are numbered in the same way, so 4 and 5 always denote the anterior part beside the heart."
      },
      "refers_to": [
       "organ.left_lung_superior_lobe",

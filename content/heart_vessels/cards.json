@@ -16,7 +16,7 @@
     "core": [
      {
       "vi": "Động mạch vành phải tách từ động mạch chủ lên, ngay trên van bán nguyệt phải của van động mạch chủ, đi ra trước giữa tiểu nhĩ phải và thân động mạch phổi, rồi theo rãnh vành vòng sang phải ra mặt hoành của tim.",
-      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forward between the right auricle and the pulmonary trunk, then follows the coronary sulcus around to the right and onto the diaphragmatic surface of the heart.",
+      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forwards between the right auricle and the pulmonary trunk, then follows the coronary sulcus to the right and onto the diaphragmatic surface of the heart.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.origin"
       ]
@@ -31,8 +31,8 @@
     ],
     "extra": [
      {
-      "vi": "Khi động mạch vành phải bị hẹp hoặc tắc, phần cơ tim mà nó nuôi bị thiếu máu.",
-      "en": "When the right coronary artery is narrowed or blocked, the heart muscle it feeds is starved of blood.",
+      "vi": "Khi động mạch vành phải bị hẹp hoặc tắc, phần cơ tim do động mạch này cấp máu bị thiếu máu.",
+      "en": "When the right coronary artery is narrowed or occluded, the part of the myocardium that it supplies becomes ischaemic.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.blockage"
       ]
@@ -70,8 +70,8 @@
     ],
     "extra": [
      {
-      "vi": "Khi động mạch vành trái bị hẹp hoặc tắc, phần cơ tim mà nó nuôi bị thiếu máu.",
-      "en": "When the left coronary artery is narrowed or blocked, the heart muscle it feeds is starved of blood.",
+      "vi": "Khi động mạch vành trái bị hẹp hoặc tắc, phần cơ tim do động mạch này cấp máu bị thiếu máu.",
+      "en": "When the left coronary artery is narrowed or occluded, the part of the myocardium that it supplies becomes ischaemic.",
       "facts_in_text": [
        "f.heart_vessels.artery_left_coronary.blockage"
       ]
@@ -95,8 +95,8 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, nơi nó giãn rộng thành xoang tĩnh mạch vành.",
-      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus around the left border to the diaphragmatic surface, where it widens into the coronary sinus.",
+      "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, tại đây tĩnh mạch giãn rộng thành xoang tĩnh mạch vành.",
+      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the diaphragmatic surface, where it widens to form the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_great_cardiac.origin"
       ]
@@ -129,7 +129,7 @@
     "core": [
      {
       "vi": "Xoang tĩnh mạch vành là đoạn cuối giãn rộng của tĩnh mạch vành lớn; xoang nằm trong rãnh vành, ở mặt hoành của tim, và đổ vào tâm nhĩ phải.",
-      "en": "The coronary sinus is the widened end of the great cardiac vein; it lies in the coronary sulcus on the diaphragmatic surface of the heart and opens into the right atrium.",
+      "en": "The coronary sinus is the dilated terminal part of the great cardiac vein; it lies in the coronary sulcus on the diaphragmatic surface of the heart and opens into the right atrium.",
       "facts_in_text": [
        "f.heart_vessels.vein_coronary_sinus.origin"
       ]
@@ -159,15 +159,15 @@
    "text": {
     "core": [
      {
-      "vi": "Các tĩnh mạch tim trước là vài tĩnh mạch nhỏ trên mặt trước tâm thất phải; chúng đổ thẳng vào tâm nhĩ phải, không qua xoang tĩnh mạch vành.",
-      "en": "The anterior cardiac veins are a few small veins on the front of the right ventricle; they open straight into the right atrium, not through the coronary sinus.",
+      "vi": "Các tĩnh mạch tim trước là vài tĩnh mạch nhỏ ở mặt trước tâm thất phải; các tĩnh mạch này đổ thẳng vào tâm nhĩ phải, không qua xoang tĩnh mạch vành.",
+      "en": "The anterior cardiac veins are a few small veins on the anterior surface of the right ventricle; they open directly into the right atrium, not through the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_anterior_cardiac.origin"
       ]
      },
      {
-      "vi": "Các tĩnh mạch tim trước nhận máu từ mặt trước tâm thất phải.",
-      "en": "The anterior cardiac veins drain the front of the right ventricle.",
+      "vi": "Các tĩnh mạch tim trước nhận máu từ mặt trước của tâm thất phải.",
+      "en": "The anterior cardiac veins drain the anterior surface of the right ventricle.",
       "facts_in_text": [
        "f.heart_vessels.vein_anterior_cardiac.function"
       ]
@@ -200,7 +200,7 @@
      },
      {
       "vi": "Tĩnh mạch tim giữa nhận máu từ thành sau của cả hai tâm thất.",
-      "en": "The middle cardiac vein drains the back walls of both ventricles.",
+      "en": "The middle cardiac vein drains the posterior walls of both ventricles.",
       "facts_in_text": [
        "f.heart_vessels.vein_middle_cardiac.function"
       ]
@@ -224,14 +224,14 @@
     "core": [
      {
       "vi": "Tĩnh mạch tim nhỏ đi cùng nhánh bờ phải của động mạch vành phải, vòng ra sau trong rãnh vành, rồi đổ vào đoạn cuối của xoang tĩnh mạch vành.",
-      "en": "The small cardiac vein runs with the right marginal branch of the right coronary artery, turns backward in the coronary sulcus, and drains into the end of the coronary sinus.",
+      "en": "The small cardiac vein runs with the right marginal branch of the right coronary artery, passes backwards in the coronary sulcus and drains into the terminal part of the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_small_cardiac.origin"
       ]
      },
      {
       "vi": "Tĩnh mạch tim nhỏ nhận máu từ phần sau của tâm nhĩ phải và tâm thất phải.",
-      "en": "The small cardiac vein drains the back of the right atrium and right ventricle.",
+      "en": "The small cardiac vein drains the posterior parts of the right atrium and the right ventricle.",
       "facts_in_text": [
        "f.heart_vessels.vein_small_cardiac.function"
       ]
@@ -262,7 +262,7 @@
      },
      {
       "vi": "Tĩnh mạch sau của tâm thất trái nhận máu từ thành dưới và thành bên của tâm thất trái.",
-      "en": "The posterior vein of the left ventricle drains the lower and side walls of the left ventricle.",
+      "en": "The posterior vein of the left ventricle drains the inferior and lateral walls of the left ventricle.",
       "facts_in_text": [
        "f.heart_vessels.vein_posterior_of_left_ventricle.function"
       ]
@@ -285,8 +285,8 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch chếch của tâm nhĩ trái chạy chếch xuống mặt sau tâm nhĩ trái rồi đổ vào đầu trái của xoang tĩnh mạch vành.",
-      "en": "The oblique vein of the left atrium runs obliquely down the back of the left atrium and drains into the left end of the coronary sinus.",
+      "vi": "Tĩnh mạch chếch của tâm nhĩ trái chạy chếch xuống dưới ở mặt sau của tâm nhĩ trái rồi đổ vào đầu trái của xoang tĩnh mạch vành.",
+      "en": "The oblique vein of the left atrium descends obliquely on the posterior surface of the left atrium and drains into the left end of the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_oblique_of_left_atrium.origin"
       ]
@@ -316,8 +316,8 @@
    "text": {
     "core": [
      {
-      "vi": "Tim được nuôi bởi hai động mạch vành, phải và trái, đều tách ra từ đoạn đầu của động mạch chủ lên.",
-      "en": "The heart is supplied by two coronary arteries, right and left, which both arise from the first part of the ascending aorta.",
+      "vi": "Tim do hai động mạch vành, phải và trái, cấp máu; cả hai đều tách từ đoạn đầu của động mạch chủ lên.",
+      "en": "The heart is supplied by two coronary arteries, right and left, both of which arise from the first part of the ascending aorta.",
       "facts_in_text": [
        "f.heart_vessels.v_heart_arteries"
       ]
@@ -341,7 +341,7 @@
     "core": [
      {
       "vi": "Phần lớn máu tĩnh mạch của tim đổ về xoang tĩnh mạch vành rồi vào tâm nhĩ phải; các tĩnh mạch nhỏ hơn đổ thẳng vào các buồng tim.",
-      "en": "Most of the heart’s venous blood drains through the coronary sinus into the right atrium; smaller veins open straight into the chambers.",
+      "en": "Most of the heart’s venous blood drains through the coronary sinus into the right atrium; smaller veins open directly into the chambers.",
       "facts_in_text": [
        "f.heart_vessels.v_heart_veins"
       ]
@@ -369,7 +369,7 @@
     "core": [
      {
       "vi": "Động mạch vành phải tách từ động mạch chủ lên, ngay trên van bán nguyệt phải của van động mạch chủ, đi ra trước giữa tiểu nhĩ phải và thân động mạch phổi, rồi theo rãnh vành vòng sang phải ra mặt hoành của tim.",
-      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forward between the right auricle and the pulmonary trunk, then follows the coronary sulcus around to the right and onto the diaphragmatic surface of the heart.",
+      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forwards between the right auricle and the pulmonary trunk, then follows the coronary sulcus to the right and onto the diaphragmatic surface of the heart.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.origin"
       ]
@@ -403,7 +403,7 @@
     "core": [
      {
       "vi": "Nhánh gian thất sau đi trong rãnh gian thất sau về phía đỉnh tim; ở phần lớn số người, nhánh này tách từ động mạch vành phải.",
-      "en": "The posterior interventricular branch runs in the posterior interventricular sulcus toward the apex; in most people it arises from the right coronary artery.",
+      "en": "The posterior interventricular branch runs in the posterior interventricular sulcus towards the apex; in most people it arises from the right coronary artery.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.posterior_interventricular_branch"
       ]
@@ -436,8 +436,8 @@
    "text": {
     "core": [
      {
-      "vi": "Nhánh nút xoang nhĩ cấp máu cho nút xoang nhĩ; ở khoảng 60% số người, nhánh này tách từ động mạch vành phải, ở những người còn lại nó tách từ nhánh mũ.",
-      "en": "The sinuatrial nodal branch supplies the sinuatrial node; in about 60% of people it arises from the right coronary artery, in the others from the circumflex branch.",
+      "vi": "Nhánh nút xoang nhĩ cấp máu cho nút xoang nhĩ; ở khoảng 60% số người, nhánh này tách từ động mạch vành phải, ở những người còn lại, nhánh này tách từ nhánh mũ.",
+      "en": "The sinuatrial nodal branch supplies the sinuatrial node; in about 60% of people it arises from the right coronary artery, and in the others from the circumflex branch.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.sinuatrial_nodal_branch"
       ]
@@ -471,7 +471,7 @@
     "core": [
      {
       "vi": "Nhánh bờ phải chạy dọc bờ phải (bờ dưới) của tim về phía đỉnh tim và cấp máu cho tâm thất phải.",
-      "en": "The right marginal branch runs along the right (lower) border of the heart toward the apex and supplies the right ventricle.",
+      "en": "The right marginal branch runs along the right (inferior) border of the heart towards the apex and supplies the right ventricle.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.right_marginal_branch"
       ]
@@ -502,8 +502,8 @@
    "text": {
     "core": [
      {
-      "vi": "Các nhánh tâm thất trái là những nhánh cuối của động mạch vành phải; chúng đi sang trái, quá rãnh gian thất sau, và cấp máu cho thành sau dưới của tâm thất trái.",
-      "en": "The right posterolateral branches are the last branches of the right coronary artery; they pass to the left beyond the posterior interventricular sulcus and supply the back lower wall of the left ventricle.",
+      "vi": "Các nhánh tâm thất trái là những nhánh cuối của động mạch vành phải; các nhánh này đi sang trái, vượt quá rãnh gian thất sau, và cấp máu cho thành sau dưới của tâm thất trái.",
+      "en": "The right posterolateral branches are the last branches of the right coronary artery; they pass to the left beyond the posterior interventricular sulcus and supply the posteroinferior wall of the left ventricle.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.posterolateral_branches"
       ]
@@ -534,8 +534,8 @@
    "text": {
     "core": [
      {
-      "vi": "Các nhánh tâm thất phải chạy trên mặt trước tâm thất phải về phía đỉnh tim và cấp máu cho thành tâm thất phải.",
-      "en": "The right ventricular branches run over the front of the right ventricle toward the apex and supply its wall.",
+      "vi": "Các nhánh tâm thất phải chạy ở mặt trước của tâm thất phải về phía đỉnh tim và cấp máu cho thành tâm thất phải.",
+      "en": "The right ventricular branches run on the anterior surface of the right ventricle towards the apex and supply the wall of the ventricle.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.right_ventricular_branches"
       ]
@@ -567,7 +567,7 @@
     "core": [
      {
       "vi": "Các nhánh vách của nhánh gian thất sau đi vào vách gian thất và cấp máu cho một phần ba sau của vách.",
-      "en": "The septal branches of the posterior interventricular branch enter the interventricular septum and supply its back third.",
+      "en": "The septal branches of the posterior interventricular branch enter the interventricular septum and supply its posterior third.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.septal_branches"
       ]
@@ -599,7 +599,7 @@
     "core": [
      {
       "vi": "Động mạch vành phải tách từ động mạch chủ lên, ngay trên van bán nguyệt phải của van động mạch chủ, đi ra trước giữa tiểu nhĩ phải và thân động mạch phổi, rồi theo rãnh vành vòng sang phải ra mặt hoành của tim.",
-      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forward between the right auricle and the pulmonary trunk, then follows the coronary sulcus around to the right and onto the diaphragmatic surface of the heart.",
+      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forwards between the right auricle and the pulmonary trunk, then follows the coronary sulcus to the right and onto the diaphragmatic surface of the heart.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.origin"
       ]
@@ -664,8 +664,8 @@
    "text": {
     "core": [
      {
-      "vi": "Nhánh gian thất trước đi trong rãnh gian thất trước tới khuyết đỉnh tim rồi nối với nhánh gian thất sau.",
-      "en": "The anterior interventricular branch runs in the anterior interventricular sulcus to the notch of the cardiac apex and joins the posterior interventricular branch there.",
+      "vi": "Nhánh gian thất trước đi trong rãnh gian thất trước tới khuyết đỉnh tim rồi tiếp nối với nhánh gian thất sau.",
+      "en": "The anterior interventricular branch runs in the anterior interventricular sulcus to the notch of the cardiac apex, where it anastomoses with the posterior interventricular branch.",
       "facts_in_text": [
        "f.heart_vessels.artery_left_coronary.anterior_interventricular_branch"
       ]
@@ -699,7 +699,7 @@
     "core": [
      {
       "vi": "Nhánh mũ đi trong rãnh vành, vòng qua bờ trái ra mặt hoành của tim.",
-      "en": "The circumflex branch runs in the coronary sulcus around the left border to the diaphragmatic surface of the heart.",
+      "en": "The circumflex branch runs in the coronary sulcus round the left border to the diaphragmatic surface of the heart.",
       "facts_in_text": [
        "f.heart_vessels.artery_left_coronary.circumflex_branch"
       ]
@@ -765,7 +765,7 @@
     "core": [
      {
       "vi": "Các nhánh chéo tách từ nhánh gian thất trước, chạy chếch trên tâm thất trái và cấp máu cho thành bên của tâm thất trái.",
-      "en": "The diagonal branches leave the anterior interventricular branch, run obliquely over the left ventricle and supply its side wall.",
+      "en": "The diagonal branches arise from the anterior interventricular branch, run obliquely over the left ventricle and supply its lateral wall.",
       "facts_in_text": [
        "f.heart_vessels.artery_left_coronary.diagonal_branches"
       ]
@@ -797,7 +797,7 @@
     "core": [
      {
       "vi": "Các nhánh vách của nhánh gian thất trước đi vào vách gian thất và cấp máu cho hai phần ba trước của vách.",
-      "en": "The septal branches of the anterior interventricular branch enter the interventricular septum and supply its front two thirds.",
+      "en": "The septal branches of the anterior interventricular branch enter the interventricular septum and supply its anterior two thirds.",
       "facts_in_text": [
        "f.heart_vessels.artery_left_coronary.septal_branches"
       ]
@@ -828,8 +828,8 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, nơi nó giãn rộng thành xoang tĩnh mạch vành.",
-      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus around the left border to the diaphragmatic surface, where it widens into the coronary sinus.",
+      "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, tại đây tĩnh mạch giãn rộng thành xoang tĩnh mạch vành.",
+      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the diaphragmatic surface, where it widens to form the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_great_cardiac.origin"
       ]
@@ -860,8 +860,8 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, nơi nó giãn rộng thành xoang tĩnh mạch vành.",
-      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus around the left border to the diaphragmatic surface, where it widens into the coronary sinus.",
+      "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, tại đây tĩnh mạch giãn rộng thành xoang tĩnh mạch vành.",
+      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the diaphragmatic surface, where it widens to form the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_great_cardiac.origin"
       ]
@@ -892,8 +892,8 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch gian thất trước là đoạn đầu của tĩnh mạch vành lớn; nó đi lên trong rãnh gian thất trước cùng nhánh gian thất trước của động mạch vành trái.",
-      "en": "The anterior interventricular vein is the first stretch of the great cardiac vein; it ascends in the anterior interventricular sulcus with the anterior interventricular branch of the left coronary artery.",
+      "vi": "Tĩnh mạch gian thất trước là đoạn đầu của tĩnh mạch vành lớn; tĩnh mạch này đi lên trong rãnh gian thất trước cùng với nhánh gian thất trước của động mạch vành trái.",
+      "en": "The anterior interventricular vein is the first part of the great cardiac vein; it ascends in the anterior interventricular sulcus with the anterior interventricular branch of the left coronary artery.",
       "facts_in_text": [
        "f.heart_vessels.vein_great_cardiac.anterior_interventricular_vein"
       ]
@@ -956,8 +956,8 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, nơi nó giãn rộng thành xoang tĩnh mạch vành.",
-      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus around the left border to the diaphragmatic surface, where it widens into the coronary sinus.",
+      "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, tại đây tĩnh mạch giãn rộng thành xoang tĩnh mạch vành.",
+      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the diaphragmatic surface, where it widens to form the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_great_cardiac.origin"
       ]
@@ -989,7 +989,7 @@
     "core": [
      {
       "vi": "Xoang tĩnh mạch vành là đoạn cuối giãn rộng của tĩnh mạch vành lớn; xoang nằm trong rãnh vành, ở mặt hoành của tim, và đổ vào tâm nhĩ phải.",
-      "en": "The coronary sinus is the widened end of the great cardiac vein; it lies in the coronary sulcus on the diaphragmatic surface of the heart and opens into the right atrium.",
+      "en": "The coronary sinus is the dilated terminal part of the great cardiac vein; it lies in the coronary sulcus on the diaphragmatic surface of the heart and opens into the right atrium.",
       "facts_in_text": [
        "f.heart_vessels.vein_coronary_sinus.origin"
       ]
@@ -1021,7 +1021,7 @@
     "core": [
      {
       "vi": "Xoang tĩnh mạch vành là đoạn cuối giãn rộng của tĩnh mạch vành lớn; xoang nằm trong rãnh vành, ở mặt hoành của tim, và đổ vào tâm nhĩ phải.",
-      "en": "The coronary sinus is the widened end of the great cardiac vein; it lies in the coronary sulcus on the diaphragmatic surface of the heart and opens into the right atrium.",
+      "en": "The coronary sinus is the dilated terminal part of the great cardiac vein; it lies in the coronary sulcus on the diaphragmatic surface of the heart and opens into the right atrium.",
       "facts_in_text": [
        "f.heart_vessels.vein_coronary_sinus.origin"
       ]
@@ -1052,8 +1052,8 @@
    "text": {
     "core": [
      {
-      "vi": "Các tĩnh mạch tim trước là vài tĩnh mạch nhỏ trên mặt trước tâm thất phải; chúng đổ thẳng vào tâm nhĩ phải, không qua xoang tĩnh mạch vành.",
-      "en": "The anterior cardiac veins are a few small veins on the front of the right ventricle; they open straight into the right atrium, not through the coronary sinus.",
+      "vi": "Các tĩnh mạch tim trước là vài tĩnh mạch nhỏ ở mặt trước tâm thất phải; các tĩnh mạch này đổ thẳng vào tâm nhĩ phải, không qua xoang tĩnh mạch vành.",
+      "en": "The anterior cardiac veins are a few small veins on the anterior surface of the right ventricle; they open directly into the right atrium, not through the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_anterior_cardiac.origin"
       ]
@@ -1149,7 +1149,7 @@
     "core": [
      {
       "vi": "Tĩnh mạch tim nhỏ đi cùng nhánh bờ phải của động mạch vành phải, vòng ra sau trong rãnh vành, rồi đổ vào đoạn cuối của xoang tĩnh mạch vành.",
-      "en": "The small cardiac vein runs with the right marginal branch of the right coronary artery, turns backward in the coronary sulcus, and drains into the end of the coronary sinus.",
+      "en": "The small cardiac vein runs with the right marginal branch of the right coronary artery, passes backwards in the coronary sulcus and drains into the terminal part of the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_small_cardiac.origin"
       ]
@@ -1180,8 +1180,8 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch bờ phải chạy dọc bờ phải (bờ dưới) của tim và nối vào tĩnh mạch tim nhỏ.",
-      "en": "The right marginal vein runs along the right (lower) border of the heart and joins the small cardiac vein.",
+      "vi": "Tĩnh mạch bờ phải chạy dọc bờ phải (bờ dưới) của tim và đổ vào tĩnh mạch tim nhỏ.",
+      "en": "The right marginal vein runs along the right (inferior) border of the heart and joins the small cardiac vein.",
       "facts_in_text": [
        "f.heart_vessels.vein_small_cardiac.right_marginal_vein"
       ]
@@ -1213,7 +1213,7 @@
     "core": [
      {
       "vi": "Tĩnh mạch tim nhỏ đi cùng nhánh bờ phải của động mạch vành phải, vòng ra sau trong rãnh vành, rồi đổ vào đoạn cuối của xoang tĩnh mạch vành.",
-      "en": "The small cardiac vein runs with the right marginal branch of the right coronary artery, turns backward in the coronary sulcus, and drains into the end of the coronary sinus.",
+      "en": "The small cardiac vein runs with the right marginal branch of the right coronary artery, passes backwards in the coronary sulcus and drains into the terminal part of the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_small_cardiac.origin"
       ]
@@ -1276,8 +1276,8 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch chếch của tâm nhĩ trái chạy chếch xuống mặt sau tâm nhĩ trái rồi đổ vào đầu trái của xoang tĩnh mạch vành.",
-      "en": "The oblique vein of the left atrium runs obliquely down the back of the left atrium and drains into the left end of the coronary sinus.",
+      "vi": "Tĩnh mạch chếch của tâm nhĩ trái chạy chếch xuống dưới ở mặt sau của tâm nhĩ trái rồi đổ vào đầu trái của xoang tĩnh mạch vành.",
+      "en": "The oblique vein of the left atrium descends obliquely on the posterior surface of the left atrium and drains into the left end of the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_oblique_of_left_atrium.origin"
       ]

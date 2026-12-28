@@ -7,7 +7,7 @@
    "kind": "function",
    "text": {
     "vi": "Thực quản là ống cơ đưa thức ăn từ hầu xuống dạ dày nhờ các sóng nhu động; phần ngực của thực quản đi xuống trong trung thất, sau khí quản và tim, rồi chui qua cơ hoành ngang mức đốt sống ngực X.",
-    "en": "The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its thoracic part runs down through the mediastinum behind the trachea and the heart, and passes through the diaphragm at the level of the tenth thoracic vertebra."
+    "en": "The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its thoracic part descends through the mediastinum behind the trachea and the heart and passes through the diaphragm at the level of the tenth thoracic vertebra."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -47,8 +47,8 @@
    "about": "organ.oesophagus_thoracic.aortic_constriction",
    "kind": "relation",
    "text": {
-    "vi": "Vật nuốt vào dễ mắc lại ở các chỗ hẹp của thực quản.",
-    "en": "Swallowed objects tend to lodge at the narrowings of the oesophagus."
+    "vi": "Dị vật nuốt phải dễ mắc lại ở các chỗ hẹp của thực quản.",
+    "en": "Swallowed foreign bodies tend to lodge at the narrowings of the oesophagus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -88,8 +88,8 @@
    "about": "organ.oesophagus_thoracic.diaphragmatic_constriction",
    "kind": "relation",
    "text": {
-    "vi": "Vật nuốt vào dễ mắc lại ở các chỗ hẹp của thực quản.",
-    "en": "Swallowed objects tend to lodge at the narrowings of the oesophagus."
+    "vi": "Dị vật nuốt phải dễ mắc lại ở các chỗ hẹp của thực quản.",
+    "en": "Swallowed foreign bodies tend to lodge at the narrowings of the oesophagus."
    },
    "depth": "core",
    "status": "cross_checked",

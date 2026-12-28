@@ -34,7 +34,7 @@
      },
      "why": {
       "vi": "Dị vật và thức ăn hay mắc lại ở những chỗ này.",
-      "en": "Swallowed objects and food tend to lodge at these places."
+      "en": "Swallowed foreign bodies and food tend to lodge at these places."
      },
      "refers_to": [
       "organ.oesophagus_thoracic"
@@ -97,11 +97,11 @@
      },
      "text": {
       "vi": "“Oesophagus” (thực quản) có 10 chữ cái, nên thực quản qua cơ hoành ở đốt sống ngực X (T10).",
-      "en": "Oesophagus has 10 letters: it passes through the diaphragm at T10."
+      "en": "The word “oesophagus” has 10 letters: the oesophagus passes through the diaphragm at T10."
      },
      "why": {
       "vi": "Số chữ cái bằng số của đốt sống.",
-      "en": "The number of letters is the number of the vertebra."
+      "en": "The number of letters equals the number of the vertebra."
      },
      "refers_to": [
       "organ.oesophagus_thoracic",

@@ -7,7 +7,7 @@
    "kind": "function",
    "text": {
     "vi": "Khí quản là ống dẫn khí nối thanh quản với hai phế quản chính; phần cổ của khí quản bắt đầu ở bờ dưới sụn nhẫn, ngang mức đốt sống cổ VI.",
-    "en": "The trachea is the airway that joins the larynx to the two main bronchi; its cervical part begins at the lower border of the cricoid cartilage, at the level of the sixth cervical vertebra."
+    "en": "The trachea is the airway that connects the larynx with the two main bronchi; its cervical part begins at the inferior border of the cricoid cartilage, at the level of the sixth cervical vertebra."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -51,7 +51,7 @@
    "kind": "identity",
    "text": {
     "vi": "Khí quản có 16 đến 20 vòng sụn hình chữ C, hở ở phía sau.",
-    "en": "The trachea has 16 to 20 C-shaped cartilages, open at the back."
+    "en": "The trachea has 16 to 20 C-shaped cartilages, which are open posteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -92,7 +92,7 @@
    "kind": "identity",
    "text": {
     "vi": "Các dây chằng vòng nối các sụn khí quản kề nhau.",
-    "en": "The annular ligaments join neighbouring tracheal cartilages."
+    "en": "The annular ligaments connect adjacent tracheal cartilages."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -114,7 +114,7 @@
    "kind": "identity",
    "text": {
     "vi": "Thành màng đóng kín khoảng hở phía sau của các sụn khí quản; trong thành có cơ khí quản.",
-    "en": "The membranous wall closes the gap at the back of the tracheal cartilages; the trachealis muscle lies in it."
+    "en": "The membranous wall closes the posterior gap of the tracheal cartilages and contains the trachealis muscle."
    },
    "depth": "core",
    "status": "cross_checked",

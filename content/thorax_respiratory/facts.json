@@ -7,7 +7,7 @@
    "kind": "function",
    "text": {
     "vi": "Khí quản là ống dẫn khí nối thanh quản với hai phế quản chính; phần ngực của khí quản đi trong trung thất trên và tận cùng bằng cách chia đôi thành phế quản chính phải và phế quản chính trái.",
-    "en": "The trachea is the airway that joins the larynx to the two main bronchi; its thoracic part runs through the superior mediastinum and ends by dividing into the right and left main bronchi."
+    "en": "The trachea is the airway that connects the larynx with the two main bronchi; its thoracic part runs through the superior mediastinum and ends by dividing into the right and left main bronchi."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -25,7 +25,7 @@
    "about": "organ.right_main_bronchus",
    "kind": "function",
    "text": {
-    "vi": "Phế quản chính phải dẫn khí từ khí quản vào phổi phải; nó ngắn hơn, rộng hơn và đi dốc hơn phế quản chính trái.",
+    "vi": "Phế quản chính phải dẫn khí từ khí quản vào phổi phải; phế quản này ngắn hơn, rộng hơn và dốc hơn phế quản chính trái.",
     "en": "The right main bronchus carries air from the trachea to the right lung; it is shorter, wider and more vertical than the left main bronchus."
    },
    "depth": "core",
@@ -44,7 +44,7 @@
    "about": "organ.left_main_bronchus",
    "kind": "function",
    "text": {
-    "vi": "Phế quản chính trái dẫn khí từ khí quản vào phổi trái; nó dài hơn, hẹp hơn và nằm ngang hơn phế quản chính phải.",
+    "vi": "Phế quản chính trái dẫn khí từ khí quản vào phổi trái; phế quản này dài hơn, hẹp hơn và nằm ngang hơn phế quản chính phải.",
     "en": "The left main bronchus carries air from the trachea to the left lung; it is longer, narrower and less vertical than the right main bronchus."
    },
    "depth": "core",
@@ -158,7 +158,7 @@
    "about": "organ.right_lung_superior_lobe",
    "kind": "function",
    "text": {
-    "vi": "Thùy trên phổi phải là một trong ba thùy của phổi phải; sự trao đổi khí diễn ra trong các phế nang của nó: oxy vào máu, carbon dioxide ra khỏi máu.",
+    "vi": "Thùy trên phổi phải là một trong ba thùy của phổi phải; sự trao đổi khí diễn ra trong các phế nang của thùy này: oxy đi vào máu, carbon dioxide đi ra khỏi máu.",
     "en": "The superior lobe of the right lung is one of the three lobes of the right lung; gas exchange takes place in its alveoli: oxygen passes into the blood and carbon dioxide out of it."
    },
    "depth": "core",
@@ -178,7 +178,7 @@
    "kind": "identity",
    "text": {
     "vi": "Khe ngang ngăn cách thùy trên với thùy giữa; khe chếch ngăn cách thùy trên với thùy dưới.",
-    "en": "The horizontal fissure separates the superior lobe from the middle lobe; the oblique fissure separates it from the inferior lobe."
+    "en": "The horizontal fissure separates the superior lobe from the middle lobe; the oblique fissure separates the superior lobe from the inferior lobe."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -196,7 +196,7 @@
    "about": "organ.right_lung_middle_lobe",
    "kind": "function",
    "text": {
-    "vi": "Thùy giữa phổi phải là một trong ba thùy của phổi phải; sự trao đổi khí diễn ra trong các phế nang của nó: oxy vào máu, carbon dioxide ra khỏi máu.",
+    "vi": "Thùy giữa phổi phải là một trong ba thùy của phổi phải; sự trao đổi khí diễn ra trong các phế nang của thùy này: oxy đi vào máu, carbon dioxide đi ra khỏi máu.",
     "en": "The middle lobe of the right lung is one of the three lobes of the right lung; gas exchange takes place in its alveoli: oxygen passes into the blood and carbon dioxide out of it."
    },
    "depth": "core",
@@ -216,7 +216,7 @@
    "kind": "identity",
    "text": {
     "vi": "Khe ngang ngăn cách thùy giữa với thùy trên; khe chếch ngăn cách thùy giữa với thùy dưới.",
-    "en": "The horizontal fissure separates the middle lobe from the superior lobe; the oblique fissure separates it from the inferior lobe."
+    "en": "The horizontal fissure separates the middle lobe from the superior lobe; the oblique fissure separates the middle lobe from the inferior lobe."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -234,7 +234,7 @@
    "about": "organ.right_lung_inferior_lobe",
    "kind": "function",
    "text": {
-    "vi": "Thùy dưới phổi phải là một trong ba thùy của phổi phải; sự trao đổi khí diễn ra trong các phế nang của nó: oxy vào máu, carbon dioxide ra khỏi máu.",
+    "vi": "Thùy dưới phổi phải là một trong ba thùy của phổi phải; sự trao đổi khí diễn ra trong các phế nang của thùy này: oxy đi vào máu, carbon dioxide đi ra khỏi máu.",
     "en": "The inferior lobe of the right lung is one of the three lobes of the right lung; gas exchange takes place in its alveoli: oxygen passes into the blood and carbon dioxide out of it."
    },
    "depth": "core",
@@ -272,7 +272,7 @@
    "about": "organ.left_lung_superior_lobe",
    "kind": "function",
    "text": {
-    "vi": "Thùy trên phổi trái là một trong hai thùy của phổi trái; sự trao đổi khí diễn ra trong các phế nang của nó: oxy vào máu, carbon dioxide ra khỏi máu.",
+    "vi": "Thùy trên phổi trái là một trong hai thùy của phổi trái; sự trao đổi khí diễn ra trong các phế nang của thùy này: oxy đi vào máu, carbon dioxide đi ra khỏi máu.",
     "en": "The superior lobe of the left lung is one of the two lobes of the left lung; gas exchange takes place in its alveoli: oxygen passes into the blood and carbon dioxide out of it."
    },
    "depth": "core",
@@ -310,7 +310,7 @@
    "about": "organ.left_lung_inferior_lobe",
    "kind": "function",
    "text": {
-    "vi": "Thùy dưới phổi trái là một trong hai thùy của phổi trái; sự trao đổi khí diễn ra trong các phế nang của nó: oxy vào máu, carbon dioxide ra khỏi máu.",
+    "vi": "Thùy dưới phổi trái là một trong hai thùy của phổi trái; sự trao đổi khí diễn ra trong các phế nang của thùy này: oxy đi vào máu, carbon dioxide đi ra khỏi máu.",
     "en": "The inferior lobe of the left lung is one of the two lobes of the left lung; gas exchange takes place in its alveoli: oxygen passes into the blood and carbon dioxide out of it."
    },
    "depth": "core",
@@ -348,8 +348,8 @@
    "about": "organ.pleura",
    "kind": "function",
    "text": {
-    "vi": "Màng phổi là thanh mạc gồm hai lá: màng phổi tạng bọc sát mặt phổi và lách vào các khe gian thùy, màng phổi thành lót mặt trong lồng ngực, cơ hoành và trung thất. Giữa hai lá là ổ màng phổi, có một lớp dịch mỏng giúp hai lá trượt lên nhau khi thở.",
-    "en": "The pleura is a serous membrane with two layers: the visceral pleura covers the lung and dips into its fissures, and the parietal pleura lines the inside of the chest wall, the diaphragm and the mediastinum. Between them is the pleural cavity, whose thin film of fluid lets the two layers slide over each other during breathing."
+    "vi": "Màng phổi là thanh mạc gồm hai lá: màng phổi tạng phủ sát mặt ngoài của phổi và lách vào các khe gian thùy, màng phổi thành lót mặt trong thành ngực, phủ cơ hoành và trung thất. Giữa hai lá là ổ màng phổi, chứa một lớp dịch mỏng giúp hai lá trượt lên nhau khi thở.",
+    "en": "The pleura is a serous membrane with two layers: the visceral pleura covers the lung and extends into its fissures, and the parietal pleura lines the internal surface of the thoracic wall and covers the diaphragm and the mediastinum. Between them is the pleural cavity, whose thin film of fluid allows the two layers to glide over each other during breathing."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -513,7 +513,7 @@
    "kind": "identity",
    "text": {
     "vi": "Khí quản có 16 đến 20 vòng sụn hình chữ C, hở ở phía sau.",
-    "en": "The trachea has 16 to 20 C-shaped cartilages, open at the back."
+    "en": "The trachea has 16 to 20 C-shaped cartilages, which are open posteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -554,7 +554,7 @@
    "kind": "identity",
    "text": {
     "vi": "Các dây chằng vòng nối các sụn khí quản kề nhau.",
-    "en": "The annular ligaments join neighbouring tracheal cartilages."
+    "en": "The annular ligaments connect adjacent tracheal cartilages."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -576,7 +576,7 @@
    "kind": "identity",
    "text": {
     "vi": "Thành màng đóng kín khoảng hở phía sau của các sụn khí quản; trong thành có cơ khí quản.",
-    "en": "The membranous wall closes the gap at the back of the tracheal cartilages; the trachealis muscle lies in it."
+    "en": "The membranous wall closes the posterior gap of the tracheal cartilages and contains the trachealis muscle."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1045,7 +1045,7 @@
    "kind": "relation",
    "text": {
     "vi": "Ở phổi trái, phế quản này thường tách ra chung một thân với phế quản phân thùy đáy trước (B8).",
-    "en": "In the left lung this bronchus usually leaves by one stem with the anterior basal segmental bronchus (B8)."
+    "en": "In the left lung this bronchus usually arises by a common stem with the anterior basal segmental bronchus (B8)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1129,8 +1129,8 @@
    "about": "organ.lung.costal_surface",
    "kind": "identity",
    "text": {
-    "vi": "Mặt sườn của phổi lồi, áp vào mặt trong của lồng ngực.",
-    "en": "The costal surface of the lung is convex and lies against the inside of the chest wall."
+    "vi": "Mặt sườn của phổi lồi, áp vào mặt trong của thành ngực.",
+    "en": "The costal surface of the lung is convex and lies against the internal surface of the thoracic wall."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1152,7 +1152,7 @@
    "kind": "identity",
    "text": {
     "vi": "Mặt trung thất của phổi lõm, hướng về trung thất; rốn phổi nằm ở mặt này.",
-    "en": "The mediastinal surface of the lung is concave and faces the mediastinum; the hilum lies on it."
+    "en": "The mediastinal surface of the lung is concave and faces the mediastinum; the hilum of the lung lies on this surface."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1171,7 +1171,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phần cột sống là phần phổi áp vào mặt bên của cột sống ngực.",
-    "en": "The vertebral part is the part of the lung that lies against the side of the thoracic spine."
+    "en": "The vertebral part is the part of the lung that lies against the lateral aspect of the thoracic vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1190,7 +1190,7 @@
    "kind": "identity",
    "text": {
     "vi": "Mặt hoành của phổi lõm, úp lên vòm hoành.",
-    "en": "The diaphragmatic surface of the lung is concave and sits on the dome of the diaphragm."
+    "en": "The diaphragmatic surface of the lung is concave and rests on the dome of the diaphragm."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1211,8 +1211,8 @@
    "about": "organ.lung.diaphragmatic_surface",
    "kind": "relation",
    "text": {
-    "vi": "Qua cơ hoành, mặt này của phổi phải nằm trên gan, của phổi trái nằm trên đáy vị của dạ dày.",
-    "en": "Through the diaphragm, this surface of the right lung lies over the liver and that of the left lung over the fundus of the stomach."
+    "vi": "Qua cơ hoành, mặt này của phổi phải nằm trên gan, còn mặt này của phổi trái nằm trên đáy vị của dạ dày.",
+    "en": "Separated from them by the diaphragm, this surface of the right lung lies above the liver, and that of the left lung above the fundus of the stomach."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1230,8 +1230,8 @@
    "about": "organ.lung.interlobar_surface",
    "kind": "identity",
    "text": {
-    "vi": "Mặt gian thùy là mặt mà các thùy phổi áp vào nhau ở các khe.",
-    "en": "The interlobar surface is where the lobes of the lung face each other in the fissures."
+    "vi": "Mặt gian thùy là mặt mà qua đó các thùy phổi áp vào nhau ở các khe gian thùy.",
+    "en": "The interlobar surface is the surface by which the lobes of the lung face each other in the fissures."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1250,7 +1250,7 @@
    "kind": "identity",
    "text": {
     "vi": "Đỉnh phổi nhô lên nền cổ qua lỗ trên của lồng ngực, cao hơn xương đòn khoảng 3 cm.",
-    "en": "The apex of the lung rises into the root of the neck through the superior thoracic aperture, about 3 cm above the clavicle."
+    "en": "The apex of the lung extends into the root of the neck through the superior thoracic aperture, about 3 cm above the clavicle."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1269,7 +1269,7 @@
    "kind": "identity",
    "text": {
     "vi": "Bờ trước của phổi ngăn cách mặt sườn với mặt trung thất ở phía trước.",
-    "en": "The anterior border of the lung separates the costal surface from the mediastinal surface in front."
+    "en": "The anterior border of the lung separates the costal surface from the mediastinal surface anteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1291,7 +1291,7 @@
    "kind": "relation",
    "text": {
     "vi": "Ở phổi phải, bờ trước chạy xuống tới sụn sườn 6; ở phổi trái, bờ trước tới sụn sườn 4 thì vòng ra ngoài, tạo nên khuyết tim.",
-    "en": "In the right lung it runs down to the sixth costal cartilage; in the left lung it turns outward at the fourth costal cartilage, which makes the cardiac notch."
+    "en": "In the right lung the anterior border descends to the sixth costal cartilage; in the left lung it turns laterally at the fourth costal cartilage, forming the cardiac notch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1310,7 +1310,7 @@
    "kind": "identity",
    "text": {
     "vi": "Bờ dưới của phổi vây quanh mặt hoành, ngăn cách mặt hoành với mặt sườn và mặt trung thất.",
-    "en": "The inferior border of the lung runs around the diaphragmatic surface and separates it from the costal and the mediastinal surfaces."
+    "en": "The inferior border of the lung surrounds the diaphragmatic surface and separates it from the costal and the mediastinal surfaces."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1332,7 +1332,7 @@
    "kind": "identity",
    "text": {
     "vi": "Bờ sau của phổi là nơi mặt sườn gặp mặt trung thất ở phía sau.",
-    "en": "The posterior border of the lung is where the costal surface meets the mediastinal surface at the back."
+    "en": "The posterior border of the lung is where the costal surface meets the mediastinal surface posteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1373,7 +1373,7 @@
    "kind": "identity",
    "text": {
     "vi": "Khe ngang ngăn cách thùy trên với thùy giữa của phổi phải; phổi trái không có khe này.",
-    "en": "The horizontal fissure separates the superior lobe from the middle lobe of the right lung; the left lung does not have it."
+    "en": "The horizontal fissure separates the superior lobe from the middle lobe of the right lung; the left lung has no horizontal fissure."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1395,7 +1395,7 @@
    "kind": "identity",
    "text": {
     "vi": "Rốn phổi là nơi các thành phần của cuống phổi đi qua: phế quản chính, động mạch phổi, các tĩnh mạch phổi, các mạch phế quản, mạch bạch huyết và thần kinh.",
-    "en": "The hilum is where the parts of the root of the lung pass through: the main bronchus, the pulmonary artery, the pulmonary veins, the bronchial vessels, lymphatic vessels and nerves."
+    "en": "The hilum is the area through which the structures of the root of the lung pass: the main bronchus, the pulmonary artery, the pulmonary veins, the bronchial vessels, lymphatic vessels and nerves."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1417,7 +1417,7 @@
    "kind": "relation",
    "text": {
     "vi": "Ở rốn phổi phải, động mạch phổi nằm trước phế quản chính; ở rốn phổi trái, động mạch phổi nằm trên phế quản chính.",
-    "en": "At the hilum of the right lung the pulmonary artery lies in front of the main bronchus; at that of the left lung it lies above the main bronchus."
+    "en": "At the hilum of the right lung the pulmonary artery lies in front of the main bronchus; at the hilum of the left lung it lies above the main bronchus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1436,7 +1436,7 @@
    "kind": "identity",
    "text": {
     "vi": "Dây chằng phổi là nếp màng phổi chạy từ rốn phổi xuống dưới.",
-    "en": "The pulmonary ligament is the fold of pleura that runs down from the hilum of the lung."
+    "en": "The pulmonary ligament is the fold of pleura that extends downwards from the hilum of the lung."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1455,7 +1455,7 @@
    "kind": "identity",
    "text": {
     "vi": "Ấn tim là chỗ lõm do tim ấn vào mặt trung thất của phổi phải, nông hơn hố tim của phổi trái.",
-    "en": "The cardiac impression is the hollow the heart makes in the mediastinal surface of the right lung, shallower than that of the left lung."
+    "en": "The cardiac impression is the depression formed by the heart on the mediastinal surface of the right lung; it is shallower than that of the left lung."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1474,7 +1474,7 @@
    "kind": "identity",
    "text": {
     "vi": "Hố tim là chỗ lõm do tim ấn vào mặt trung thất của phổi trái, sâu hơn ấn tim của phổi phải vì tim lệch sang trái.",
-    "en": "The cardiac impression is the hollow the heart makes in the mediastinal surface of the left lung, deeper than that of the right lung because the heart lies to the left."
+    "en": "The cardiac impression is the depression formed by the heart on the mediastinal surface of the left lung; it is deeper than that of the right lung because the heart lies more to the left."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1493,7 +1493,7 @@
    "kind": "identity",
    "text": {
     "vi": "Khuyết tim là chỗ khuyết ở phần dưới bờ trước của phổi trái, nơi tim áp vào.",
-    "en": "The cardiac notch is the indentation in the lower part of the anterior border of the left lung, where the heart lies."
+    "en": "The cardiac notch is the indentation in the lower part of the anterior border of the left lung, against which the heart lies."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1512,7 +1512,7 @@
    "kind": "identity",
    "text": {
     "vi": "Lưỡi của phổi trái là phần lồi ra ở phía trước dưới của thùy trên, tương ứng với thùy giữa của phổi phải.",
-    "en": "The lingula of the left lung is the projection at the lower front of the superior lobe; it matches the middle lobe of the right lung."
+    "en": "The lingula of the left lung is the projection of the anteroinferior part of the superior lobe; it corresponds to the middle lobe of the right lung."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1626,7 +1626,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy trên phổi phải nhận khí từ phế quản phân thùy đỉnh (B1).",
-    "en": "This segment of the superior lobe of the right lung gets its air from the apical segmental bronchus (B1)."
+    "en": "This segment of the superior lobe of the right lung receives its air from the apical segmental bronchus (B1)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1648,7 +1648,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy trên phổi phải nhận khí từ phế quản phân thùy sau (B2).",
-    "en": "This segment of the superior lobe of the right lung gets its air from the posterior segmental bronchus (B2)."
+    "en": "This segment of the superior lobe of the right lung receives its air from the posterior segmental bronchus (B2)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1670,7 +1670,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy trên phổi phải nhận khí từ phế quản phân thùy trước (B3).",
-    "en": "This segment of the superior lobe of the right lung gets its air from the anterior segmental bronchus (B3)."
+    "en": "This segment of the superior lobe of the right lung receives its air from the anterior segmental bronchus (B3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1692,7 +1692,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy giữa phổi phải nhận khí từ phế quản phân thùy bên (B4).",
-    "en": "This segment of the middle lobe of the right lung gets its air from the lateral segmental bronchus (B4)."
+    "en": "This segment of the middle lobe of the right lung receives its air from the lateral segmental bronchus (B4)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1714,7 +1714,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy giữa phổi phải nhận khí từ phế quản phân thùy giữa (B5).",
-    "en": "This segment of the middle lobe of the right lung gets its air from the medial segmental bronchus (B5)."
+    "en": "This segment of the middle lobe of the right lung receives its air from the medial segmental bronchus (B5)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1736,7 +1736,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi phải nhận khí từ phế quản phân thùy đỉnh (B6).",
-    "en": "This segment of the inferior lobe of the right lung gets its air from the superior segmental bronchus (B6)."
+    "en": "This segment of the inferior lobe of the right lung receives its air from the superior segmental bronchus (B6)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1758,7 +1758,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi phải nhận khí từ phế quản phân thùy đáy giữa (B7).",
-    "en": "This segment of the inferior lobe of the right lung gets its air from the medial basal segmental bronchus (B7)."
+    "en": "This segment of the inferior lobe of the right lung receives its air from the medial basal segmental bronchus (B7)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1780,7 +1780,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi phải nhận khí từ phế quản phân thùy đáy trước (B8).",
-    "en": "This segment of the inferior lobe of the right lung gets its air from the anterior basal segmental bronchus (B8)."
+    "en": "This segment of the inferior lobe of the right lung receives its air from the anterior basal segmental bronchus (B8)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1802,7 +1802,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi phải nhận khí từ phế quản phân thùy đáy bên (B9).",
-    "en": "This segment of the inferior lobe of the right lung gets its air from the lateral basal segmental bronchus (B9)."
+    "en": "This segment of the inferior lobe of the right lung receives its air from the lateral basal segmental bronchus (B9)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1824,7 +1824,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi phải nhận khí từ phế quản phân thùy đáy sau (B10).",
-    "en": "This segment of the inferior lobe of the right lung gets its air from the posterior basal segmental bronchus (B10)."
+    "en": "This segment of the inferior lobe of the right lung receives its air from the posterior basal segmental bronchus (B10)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1846,7 +1846,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy trên phổi trái nhận khí từ phế quản phân thùy đỉnh sau (B1+2).",
-    "en": "This segment of the superior lobe of the left lung gets its air from the apicoposterior segmental bronchus (B1+2)."
+    "en": "This segment of the superior lobe of the left lung receives its air from the apicoposterior segmental bronchus (B1+2)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1868,7 +1868,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy trên phổi trái nhận khí từ phế quản phân thùy trước (B3).",
-    "en": "This segment of the superior lobe of the left lung gets its air from the anterior segmental bronchus (B3)."
+    "en": "This segment of the superior lobe of the left lung receives its air from the anterior segmental bronchus (B3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1890,7 +1890,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy trên phổi trái nhận khí từ phế quản phân thùy lưỡi trên (B4).",
-    "en": "This segment of the superior lobe of the left lung gets its air from the superior lingular segmental bronchus (B4)."
+    "en": "This segment of the superior lobe of the left lung receives its air from the superior lingular segmental bronchus (B4)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1912,7 +1912,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy trên phổi trái nhận khí từ phế quản phân thùy lưỡi dưới (B5).",
-    "en": "This segment of the superior lobe of the left lung gets its air from the inferior lingular segmental bronchus (B5)."
+    "en": "This segment of the superior lobe of the left lung receives its air from the inferior lingular segmental bronchus (B5)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1934,7 +1934,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi trái nhận khí từ phế quản phân thùy đỉnh (B6).",
-    "en": "This segment of the inferior lobe of the left lung gets its air from the superior segmental bronchus (B6)."
+    "en": "This segment of the inferior lobe of the left lung receives its air from the superior segmental bronchus (B6)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1956,7 +1956,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi trái nhận khí từ phế quản phân thùy đáy giữa (B7).",
-    "en": "This segment of the inferior lobe of the left lung gets its air from the medial basal segmental bronchus (B7)."
+    "en": "This segment of the inferior lobe of the left lung receives its air from the medial basal segmental bronchus (B7)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1978,7 +1978,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi trái nhận khí từ phế quản phân thùy đáy trước (B8).",
-    "en": "This segment of the inferior lobe of the left lung gets its air from the anterior basal segmental bronchus (B8)."
+    "en": "This segment of the inferior lobe of the left lung receives its air from the anterior basal segmental bronchus (B8)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2000,7 +2000,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi trái nhận khí từ phế quản phân thùy đáy bên (B9).",
-    "en": "This segment of the inferior lobe of the left lung gets its air from the lateral basal segmental bronchus (B9)."
+    "en": "This segment of the inferior lobe of the left lung receives its air from the lateral basal segmental bronchus (B9)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2022,7 +2022,7 @@
    "kind": "identity",
    "text": {
     "vi": "Phân thùy này của thùy dưới phổi trái nhận khí từ phế quản phân thùy đáy sau (B10).",
-    "en": "This segment of the inferior lobe of the left lung gets its air from the posterior basal segmental bronchus (B10)."
+    "en": "This segment of the inferior lobe of the left lung receives its air from the posterior basal segmental bronchus (B10)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2044,7 +2044,7 @@
    "kind": "identity",
    "text": {
     "vi": "Màng phổi sườn lót mặt trong của thành ngực.",
-    "en": "The costal pleura lines the inside of the chest wall."
+    "en": "The costal pleura lines the internal surface of the thoracic wall."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2066,7 +2066,7 @@
    "kind": "identity",
    "text": {
     "vi": "Màng phổi trung thất phủ mặt bên của trung thất.",
-    "en": "The mediastinal pleura covers the side of the mediastinum."
+    "en": "The mediastinal pleura covers the lateral surface of the mediastinum."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2088,7 +2088,7 @@
    "kind": "identity",
    "text": {
     "vi": "Màng phổi hoành phủ mặt trên của cơ hoành.",
-    "en": "The diaphragmatic pleura covers the upper surface of the diaphragm."
+    "en": "The diaphragmatic pleura covers the superior surface of the diaphragm."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2109,7 +2109,7 @@
    "about": "organ.pleura.cupula",
    "kind": "identity",
    "text": {
-    "vi": "Đỉnh màng phổi là phần màng phổi thành trùm lên đỉnh phổi.",
+    "vi": "Đỉnh màng phổi là phần màng phổi thành phủ lên đỉnh phổi.",
     "en": "The cervical pleura is the part of the parietal pleura that covers the apex of the lung."
    },
    "depth": "core",
@@ -2128,8 +2128,8 @@
    "about": "organ.pleura.costodiaphragmatic_recess",
    "kind": "identity",
    "text": {
-    "vi": "Ngách sườn hoành là khe nằm giữa màng phổi sườn và màng phổi hoành, là nơi thấp nhất của khoang màng phổi.",
-    "en": "The costodiaphragmatic recess is the gutter between the costal and the diaphragmatic pleura, the lowest place of the pleural cavity."
+    "vi": "Ngách sườn hoành là khe nằm giữa màng phổi sườn và màng phổi hoành, là nơi thấp nhất của ổ màng phổi.",
+    "en": "The costodiaphragmatic recess is the cleft between the costal and the diaphragmatic pleura; it is the lowest part of the pleural cavity."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2147,7 +2147,7 @@
    "about": "organ.pleura.costodiaphragmatic_recess",
    "kind": "relation",
    "text": {
-    "vi": "Dịch trong khoang màng phổi đọng lại ở ngách này.",
+    "vi": "Dịch trong ổ màng phổi đọng lại ở ngách này.",
     "en": "Fluid in the pleural cavity collects in this recess."
    },
    "depth": "core",
@@ -2167,7 +2167,7 @@
    "kind": "identity",
    "text": {
     "vi": "Ngách sườn trung thất là khe nằm giữa màng phổi sườn và màng phổi trung thất, chạy dọc bờ trước của phổi.",
-    "en": "The costomediastinal recess is the gutter between the costal and the mediastinal pleura, along the anterior border of the lung."
+    "en": "The costomediastinal recess is the cleft between the costal and the mediastinal pleura, along the anterior border of the lung."
    },
    "depth": "core",
    "status": "cross_checked",

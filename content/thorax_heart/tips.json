@@ -38,11 +38,11 @@
      },
      "text": {
       "vi": "Đường càng dài, thành càng dày: tâm thất trái bơm máu đi khắp cơ thể nên thành dày, tâm thất phải chỉ bơm máu lên phổi nên thành mỏng hơn.",
-      "en": "The longer the way, the thicker the wall: the left ventricle pumps blood to the whole body, the right one only to the lungs."
+      "en": "The longer the route, the thicker the wall: the left ventricle pumps blood to the whole body, the right ventricle only to the lungs."
      },
      "why": {
       "vi": "Bơm máu đi khắp cơ thể cần áp lực cao hơn nhiều so với bơm lên phổi.",
-      "en": "Pumping blood through the whole body takes far more pressure than pumping it to the lungs."
+      "en": "Pumping blood to the whole body requires a much higher pressure than pumping it to the lungs."
      },
      "refers_to": [
       "organ.left_ventricle",
@@ -247,11 +247,11 @@
      },
      "text": {
       "vi": "“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ).",
-      "en": "Try Pulling My Aorta: the order in which blood passes the valves. Tricuspid, Pulmonary, Mitral, Aortic."
+      "en": "Try Pulling My Aorta: the order in which blood passes through the valves. Tricuspid, Pulmonary, Mitral, Aortic."
      },
      "why": {
       "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).",
-      "en": "Blood passes the right side of the heart first (tricuspid, pulmonary), goes to the lungs, then passes the left side (mitral, aortic)."
+      "en": "Blood first passes through the right side of the heart (tricuspid and pulmonary valves), goes to the lungs and then passes through the left side (mitral and aortic valves)."
      },
      "refers_to": [
       "organ.pulmonary_valve"
@@ -324,11 +324,11 @@
      },
      "text": {
       "vi": "“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ).",
-      "en": "Try Pulling My Aorta: the order in which blood passes the valves. Tricuspid, Pulmonary, Mitral, Aortic."
+      "en": "Try Pulling My Aorta: the order in which blood passes through the valves. Tricuspid, Pulmonary, Mitral, Aortic."
      },
      "why": {
       "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).",
-      "en": "Blood passes the right side of the heart first (tricuspid, pulmonary), goes to the lungs, then passes the left side (mitral, aortic)."
+      "en": "Blood first passes through the right side of the heart (tricuspid and pulmonary valves), goes to the lungs and then passes through the left side (mitral and aortic valves)."
      },
      "refers_to": [
       "organ.aortic_valve"

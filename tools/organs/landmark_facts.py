@@ -27,85 +27,85 @@ SEG, KV, UM = 'wp-bronchopulmonary-segment', 'kh-heart-valves', 'umn-cardiac-val
 LINES = {
     # ---------------------------------------------------------------- the heart from outside
     'organ.heart.sternocostal_surface': [F(
-        'Mặt ức sườn của tim hướng ra trước, nằm sau xương ức và các sụn sườn; phần lớn mặt này là tâm thất phải.',
-        'The sternocostal surface of the heart faces forward, behind the sternum and the costal cartilages; most of it is the right ventricle.', VTT, YT, SU)],
+        'Mặt ức sườn của tim hướng ra trước, nằm sau xương ức và các sụn sườn; phần lớn mặt này do tâm thất phải tạo nên.',
+        'The sternocostal surface of the heart faces forwards and lies behind the sternum and the costal cartilages; most of it is formed by the right ventricle.', VTT, YT, SU)],
     'organ.heart.diaphragmatic_surface': [F(
         'Mặt hoành của tim hướng xuống dưới, nằm trên cơ hoành.',
-        'The diaphragmatic surface of the heart faces down and lies on the diaphragm.', VTT, YT), F(
+        'The diaphragmatic surface of the heart faces downwards and rests on the diaphragm.', VTT, YT), F(
         'Rãnh vành chia mặt này thành phần tâm nhĩ hẹp và phần tâm thất rộng hơn.',
-        'The coronary sulcus divides it into a narrow atrial part and a wider ventricular part.', VTT, YT)],
+        'The coronary sulcus divides this surface into a narrow atrial part and a wider ventricular part.', VTT, YT)],
     'organ.heart.left_pulmonary_surface': [F(
         'Mặt phổi của tim hướng sang trái, áp vào phổi trái; mặt này do tâm thất trái và tiểu nhĩ trái tạo nên.',
-        'The left pulmonary surface of the heart faces left, against the left lung; it is formed by the left ventricle and the left auricle.', VTT, YT)],
+        'The left pulmonary surface of the heart faces to the left and lies against the left lung; it is formed by the left ventricle and the left auricle.', VTT, YT)],
     'organ.heart.base': [F(
         'Đáy tim hướng ra sau và sang phải, do mặt sau của hai tâm nhĩ tạo nên.',
-        'The base of the heart faces backward and to the right, and is formed by the back of the two atria.', VTT, YT)],
+        'The base of the heart faces backwards and to the right and is formed by the posterior surfaces of the two atria.', VTT, YT)],
     'organ.heart.apex': [F(
-        'Đỉnh tim hướng ra trước và sang trái, nằm ngay sau thành ngực ở ngang khoang gian sườn 5 bên trái.',
-        'The apex of the heart points forward and to the left, and lies just behind the chest wall level with the fifth left intercostal space.', VTT, YT)],
+        'Đỉnh tim hướng ra trước và sang trái, nằm ngay sau thành ngực, ngang mức khoang gian sườn 5 bên trái.',
+        'The apex of the heart is directed forwards and to the left and lies just behind the thoracic wall, at the level of the left fifth intercostal space.', VTT, YT)],
     'organ.heart.apical_notch': [F(
         'Khuyết đỉnh tim nằm ở bên phải đỉnh tim, là nơi rãnh gian thất trước và rãnh gian thất sau gặp nhau.',
         'The notch of the cardiac apex lies to the right of the apex, where the anterior and the posterior interventricular sulci meet.',
         VTT, 'wp-anterior-interventricular-sulcus')],
     'organ.heart.coronary_sulcus': [F(
         'Rãnh vành chạy vòng quanh tim, ngăn cách các tâm nhĩ với các tâm thất.',
-        'The coronary sulcus runs around the heart and separates the atria from the ventricles.', VTT, SU, 'wp-coronary-sulcus'), F(
+        'The coronary sulcus encircles the heart and separates the atria from the ventricles.', VTT, SU, 'wp-coronary-sulcus'), F(
         'Trong rãnh vành có động mạch vành phải, nhánh mũ của động mạch vành trái và xoang tĩnh mạch vành.',
-        'It holds the right coronary artery, the circumflex branch of the left coronary artery and the coronary sinus.', VTT, SU)],
+        'It contains the right coronary artery, the circumflex branch of the left coronary artery and the coronary sinus.', VTT, SU)],
     'organ.heart.anterior_interventricular_sulcus': [F(
         'Rãnh gian thất trước chạy trên mặt ức sườn của tim, ngăn cách tâm thất phải với tâm thất trái.',
         'The anterior interventricular sulcus runs on the sternocostal surface of the heart and separates the right ventricle from the left ventricle.', VTT, YT, SU), F(
         'Trong rãnh có nhánh gian thất trước của động mạch vành trái và tĩnh mạch vành lớn.',
-        'It holds the anterior interventricular branch of the left coronary artery and the great cardiac vein.', VTT, SU)],
+        'It contains the anterior interventricular branch of the left coronary artery and the great cardiac vein.', VTT, SU)],
     'organ.heart.posterior_interventricular_sulcus': [F(
         'Rãnh gian thất sau chạy trên mặt hoành của tim, ngăn cách tâm thất phải với tâm thất trái.',
         'The posterior interventricular sulcus runs on the diaphragmatic surface of the heart and separates the right ventricle from the left ventricle.', VTT, YT), F(
         'Trong rãnh có nhánh gian thất sau của động mạch vành phải và tĩnh mạch tim giữa.',
-        'It holds the posterior interventricular branch of the right coronary artery and the middle cardiac vein.', VTT, SU)],
+        'It contains the posterior interventricular branch of the right coronary artery and the middle cardiac vein.', VTT, SU)],
     'organ.heart.interatrial_sulcus': [F(
         'Rãnh gian nhĩ chạy dọc trên đáy tim, ngăn cách tâm nhĩ phải với tâm nhĩ trái.',
-        'The interatrial groove runs down the base of the heart and separates the right atrium from the left atrium.', VTT, YT)],
+        'The interatrial groove runs vertically on the base of the heart and separates the right atrium from the left atrium.', VTT, YT)],
     # ---------------------------------------------------------------- the chambers
     'organ.right_atrium.auricle': [F(
         'Tiểu nhĩ phải là một túi cơ nhô ra trước từ tâm nhĩ phải.',
-        'The right auricle is a muscular pouch that projects forward from the right atrium.', VTT, CH)],
+        'The right auricle is a muscular pouch that projects forwards from the right atrium.', VTT, CH)],
     'organ.right_atrium.sulcus_terminalis': [F(
-        'Rãnh tận cùng nằm ở mặt ngoài của tâm nhĩ phải, ứng với mào tận cùng ở mặt trong.',
-        'The sulcus terminalis lies on the outside of the right atrium and matches the crista terminalis on the inside.', VTT, 'wp-crista-terminalis')],
+        'Rãnh tận cùng nằm ở mặt ngoài của tâm nhĩ phải, tương ứng với mào tận cùng ở mặt trong.',
+        'The sulcus terminalis lies on the external surface of the right atrium and corresponds to the crista terminalis on the internal surface.', VTT, 'wp-crista-terminalis')],
     'organ.right_atrium.opening_superior_vena_cava': [F(
-        'Tĩnh mạch chủ trên đổ vào tâm nhĩ phải qua lỗ này, ở phía trên của tâm nhĩ.',
-        'The superior vena cava opens into the right atrium here, at the top of the atrium.', VTT, YT, CH)],
+        'Qua lỗ này, tĩnh mạch chủ trên đổ vào phần trên của tâm nhĩ phải.',
+        'Through this opening the superior vena cava drains into the superior part of the right atrium.', VTT, YT, CH)],
     'organ.right_atrium.opening_inferior_vena_cava': [F(
-        'Tĩnh mạch chủ dưới đổ vào tâm nhĩ phải qua lỗ này, ở phía dưới của tâm nhĩ.',
-        'The inferior vena cava opens into the right atrium here, at the bottom of the atrium.', VTT, YT, CH)],
+        'Qua lỗ này, tĩnh mạch chủ dưới đổ vào phần dưới của tâm nhĩ phải.',
+        'Through this opening the inferior vena cava drains into the inferior part of the right atrium.', VTT, YT, CH)],
     'organ.left_atrium.auricle': [F(
-        'Tiểu nhĩ trái nhô ra trước từ tâm nhĩ trái và ôm lấy phần gốc của thân động mạch phổi.',
-        'The left auricle projects forward from the left atrium and overlaps the root of the pulmonary trunk.', VTT, CH)],
+        'Tiểu nhĩ trái nhô ra trước từ tâm nhĩ trái và ôm lấy gốc thân động mạch phổi.',
+        'The left auricle projects forwards from the left atrium and overlaps the root of the pulmonary trunk.', VTT, CH)],
     'organ.left_atrium.openings_pulmonary_veins': [F(
-        'Bốn tĩnh mạch phổi đổ vào tâm nhĩ trái qua các lỗ này, mỗi bên có hai lỗ.',
-        'The four pulmonary veins open into the left atrium here, two on each side.', VTT, YT, CH)],
+        'Qua các lỗ này, mỗi bên hai lỗ, bốn tĩnh mạch phổi đổ vào tâm nhĩ trái.',
+        'Through these openings, two on each side, the four pulmonary veins drain into the left atrium.', VTT, YT, CH)],
     'organ.right_ventricle.conus_arteriosus': [F(
         'Nón động mạch là phần tâm thất phải thu hẹp dần về phía lỗ thân động mạch phổi.',
-        'The conus arteriosus is the part of the right ventricle that narrows toward the opening of the pulmonary trunk.', VTT, YT)],
+        'The conus arteriosus is the part of the right ventricle that narrows towards the opening of the pulmonary trunk.', VTT, YT)],
     'organ.right_ventricle.opening_pulmonary_trunk': [F(
         'Lỗ thân động mạch phổi dẫn từ tâm thất phải vào thân động mạch phổi, có van thân động mạch phổi đậy.',
-        'The opening of the pulmonary trunk leads from the right ventricle into the pulmonary trunk and is closed by the pulmonary valve.', VTT, YT, VA)],
+        'The opening of the pulmonary trunk leads from the right ventricle into the pulmonary trunk and is guarded by the pulmonary valve.', VTT, YT, VA)],
     'organ.right_ventricle.right_atrioventricular_orifice': [F(
         'Lỗ nhĩ thất phải thông tâm nhĩ phải với tâm thất phải, có van ba lá đậy.',
-        'The right atrioventricular orifice joins the right atrium to the right ventricle and is closed by the tricuspid valve.', VTT, CH, VA)],
+        'The right atrioventricular orifice connects the right atrium with the right ventricle and is guarded by the tricuspid valve.', VTT, CH, VA)],
     'organ.left_ventricle.aortic_orifice': [F(
         'Lỗ động mạch chủ dẫn từ tâm thất trái vào động mạch chủ lên, có van động mạch chủ đậy.',
-        'The aortic orifice leads from the left ventricle into the ascending aorta and is closed by the aortic valve.', VTT, VA)],
+        'The aortic orifice leads from the left ventricle into the ascending aorta and is guarded by the aortic valve.', VTT, VA)],
     'organ.left_ventricle.left_atrioventricular_orifice': [F(
         'Lỗ nhĩ thất trái thông tâm nhĩ trái với tâm thất trái, có van hai lá đậy.',
-        'The left atrioventricular orifice joins the left atrium to the left ventricle and is closed by the mitral valve.', VTT, CH, VA)],
+        'The left atrioventricular orifice connects the left atrium with the left ventricle and is guarded by the mitral valve.', VTT, CH, VA)],
     # ---------------------------------------------------------------- the valves
     'organ.tricuspid_valve.anterior_leaflet': [F(
         'Lá trước là một trong ba lá của van ba lá và thường là lá lớn nhất.',
         'The anterior leaflet is one of the three leaflets of the tricuspid valve, and usually the largest.', KV, UM)],
     'organ.tricuspid_valve.posterior_leaflet': [F(
         'Lá sau là một trong ba lá của van ba lá; các thừng gân nối bờ tự do của lá với các cơ nhú của tâm thất phải.',
-        'The posterior leaflet is one of the three leaflets of the tricuspid valve; tendinous cords tie its free edge to the papillary muscles of the right ventricle.',
+        'The posterior leaflet is one of the three leaflets of the tricuspid valve; tendinous cords connect its free margin to the papillary muscles of the right ventricle.',
         VTT, VA, 'wp-tricuspid-valve')],
     'organ.tricuspid_valve.septal_leaflet': [F(
         'Lá vách là lá của van ba lá nằm về phía vách gian thất.',
@@ -115,21 +115,21 @@ LINES = {
         'The anterior leaflet is the leaflet of the mitral valve that lies on the side of the aortic orifice.', 'wp-mitral-valve', KV, UM)],
     'organ.mitral_valve.posterior_leaflet': [F(
         'Lá sau là lá của van hai lá nằm về phía thành ngoài của tâm thất trái.',
-        'The posterior leaflet is the leaflet of the mitral valve that lies on the side of the outer wall of the left ventricle.', VTT, UM)],
+        'The posterior leaflet is the leaflet of the mitral valve that lies on the side of the lateral wall of the left ventricle.', VTT, UM)],
     'organ.heart.tendinous_cords': [F(
         'Các thừng gân nối các lá van ba lá và van hai lá với các cơ nhú của tâm thất.',
-        'The tendinous cords tie the leaflets of the tricuspid and the mitral valve to the papillary muscles of the ventricles.', VTT, YT, VA, 'wp-chordae-tendineae'), F(
+        'The tendinous cords connect the leaflets of the tricuspid and mitral valves to the papillary muscles of the ventricles.', VTT, YT, VA, 'wp-chordae-tendineae'), F(
         'Các thừng gân giữ cho lá van không lật lên tâm nhĩ khi tâm thất co.',
-        'They keep the leaflets from turning up into the atrium when the ventricle contracts.', VA, 'wp-chordae-tendineae')],
+        'They prevent the leaflets from everting into the atrium when the ventricle contracts.', VA, 'wp-chordae-tendineae')],
     'organ.pulmonary_valve.anterior_cusp': [F(
-        'Đây là van bán nguyệt nằm phía trước trong ba van bán nguyệt của van thân động mạch phổi.',
-        'This is the front one of the three semilunar cusps of the pulmonary valve.', VTT, VA)],
+        'Trong ba van bán nguyệt của van thân động mạch phổi, van này nằm ở phía trước.',
+        'Of the three semilunar cusps of the pulmonary valve, this one lies anteriorly.', VTT, VA)],
     'organ.pulmonary_valve.right_cusp': [F(
-        'Đây là van bán nguyệt nằm bên phải trong ba van bán nguyệt của van thân động mạch phổi.',
-        'This is the right one of the three semilunar cusps of the pulmonary valve.', VTT, VA)],
+        'Trong ba van bán nguyệt của van thân động mạch phổi, van này nằm ở bên phải.',
+        'Of the three semilunar cusps of the pulmonary valve, this one lies on the right.', VTT, VA)],
     'organ.pulmonary_valve.left_cusp': [F(
-        'Đây là van bán nguyệt nằm bên trái trong ba van bán nguyệt của van thân động mạch phổi.',
-        'This is the left one of the three semilunar cusps of the pulmonary valve.', VTT, VA)],
+        'Trong ba van bán nguyệt của van thân động mạch phổi, van này nằm ở bên trái.',
+        'Of the three semilunar cusps of the pulmonary valve, this one lies on the left.', VTT, VA)],
     'organ.aortic_valve.right_cusp': [F(
         'Động mạch vành phải tách ra ngay phía trên van bán nguyệt này.',
         'The right coronary artery arises just above this cusp.', VTT, VA)],
@@ -141,77 +141,77 @@ LINES = {
         'This is the only cusp of the aortic valve with no coronary artery arising above it.', VA, 'wp-aortic-valve')],
     'organ.heart.semilunar_nodules': [F(
         'Cục van bán nguyệt là chỗ dày lên ở giữa bờ tự do của mỗi van bán nguyệt.',
-        'The nodule of a semilunar cusp is the thickening in the middle of its free edge.', VTT, VA)],
+        'The nodule of a semilunar cusp is the thickening at the middle of its free margin.', VTT, VA)],
     # ---------------------------------------------------------------- pericardium
     'organ.pericardium.fibrous_pericardium': [F(
         'Ngoại tâm mạc sợi là lớp ngoài, dày và chắc, của ngoại tâm mạc; lớp này dính vào cơ hoành và liên tiếp với lớp áo ngoài của các mạch máu lớn.',
-        'The fibrous pericardium is the thick, tough outer layer of the pericardium; it is joined to the diaphragm and runs on into the outer coat of the great vessels.', VTT, PE, YT)],
+        'The fibrous pericardium is the thick, tough outer layer of the pericardium; it is attached to the diaphragm and is continuous with the outer coat of the great vessels.', VTT, PE, YT)],
     'organ.pericardium.transverse_sinus': [F(
         'Xoang ngang ngoại tâm mạc là khe nằm sau động mạch chủ lên và thân động mạch phổi, trước tĩnh mạch chủ trên.',
         'The transverse pericardial sinus is the passage behind the ascending aorta and the pulmonary trunk and in front of the superior vena cava.', VTT, SU, 'wp-pericardial-sinus')],
     'organ.pericardium.oblique_sinus': [F(
         'Xoang chếch ngoại tâm mạc là túi cùng nằm sau tâm nhĩ trái, giữa các tĩnh mạch phổi phải và trái.',
-        'The oblique pericardial sinus is the blind pocket behind the left atrium, between the right and the left pulmonary veins.', VTT, 'wp-pericardial-sinus')],
+        'The oblique pericardial sinus is the blind recess behind the left atrium, between the right and the left pulmonary veins.', VTT, 'wp-pericardial-sinus')],
     # ---------------------------------------------------------------- the lungs
     'organ.lung.costal_surface': [F(
-        'Mặt sườn của phổi lồi, áp vào mặt trong của lồng ngực.',
-        'The costal surface of the lung is convex and lies against the inside of the chest wall.', VTT, YP, LU)],
+        'Mặt sườn của phổi lồi, áp vào mặt trong của thành ngực.',
+        'The costal surface of the lung is convex and lies against the internal surface of the thoracic wall.', VTT, YP, LU)],
     'organ.lung.mediastinal_surface': [F(
         'Mặt trung thất của phổi lõm, hướng về trung thất; rốn phổi nằm ở mặt này.',
-        'The mediastinal surface of the lung is concave and faces the mediastinum; the hilum lies on it.', VTT, YP)],
+        'The mediastinal surface of the lung is concave and faces the mediastinum; the hilum of the lung lies on this surface.', VTT, YP)],
     'organ.lung.vertebral_part': [F(
         'Phần cột sống là phần phổi áp vào mặt bên của cột sống ngực.',
-        'The vertebral part is the part of the lung that lies against the side of the thoracic spine.', VTT, YP)],
+        'The vertebral part is the part of the lung that lies against the lateral aspect of the thoracic vertebral column.', VTT, YP)],
     'organ.lung.diaphragmatic_surface': [F(
         'Mặt hoành của phổi lõm, úp lên vòm hoành.',
-        'The diaphragmatic surface of the lung is concave and sits on the dome of the diaphragm.', VTT, YP, LU), F(
-        'Qua cơ hoành, mặt này của phổi phải nằm trên gan, của phổi trái nằm trên đáy vị của dạ dày.',
-        'Through the diaphragm, this surface of the right lung lies over the liver and that of the left lung over the fundus of the stomach.', VTT, YP)],
+        'The diaphragmatic surface of the lung is concave and rests on the dome of the diaphragm.', VTT, YP, LU), F(
+        'Qua cơ hoành, mặt này của phổi phải nằm trên gan, còn mặt này của phổi trái nằm trên đáy vị của dạ dày.',
+        'Separated from them by the diaphragm, this surface of the right lung lies above the liver, and that of the left lung above the fundus of the stomach.', VTT, YP)],
     'organ.lung.interlobar_surface': [F(
-        'Mặt gian thùy là mặt mà các thùy phổi áp vào nhau ở các khe.',
-        'The interlobar surface is where the lobes of the lung face each other in the fissures.', VTT, YP)],
+        'Mặt gian thùy là mặt mà qua đó các thùy phổi áp vào nhau ở các khe gian thùy.',
+        'The interlobar surface is the surface by which the lobes of the lung face each other in the fissures.', VTT, YP)],
     'organ.lung.apex': [F(
         'Đỉnh phổi nhô lên nền cổ qua lỗ trên của lồng ngực, cao hơn xương đòn khoảng 3 cm.',
-        'The apex of the lung rises into the root of the neck through the superior thoracic aperture, about 3 cm above the clavicle.', VTT, YP)],
+        'The apex of the lung extends into the root of the neck through the superior thoracic aperture, about 3 cm above the clavicle.', VTT, YP)],
     'organ.lung.anterior_border': [F(
         'Bờ trước của phổi ngăn cách mặt sườn với mặt trung thất ở phía trước.',
-        'The anterior border of the lung separates the costal surface from the mediastinal surface in front.', VTT, YP, LU), F(
+        'The anterior border of the lung separates the costal surface from the mediastinal surface anteriorly.', VTT, YP, LU), F(
         'Ở phổi phải, bờ trước chạy xuống tới sụn sườn 6; ở phổi trái, bờ trước tới sụn sườn 4 thì vòng ra ngoài, tạo nên khuyết tim.',
-        'In the right lung it runs down to the sixth costal cartilage; in the left lung it turns outward at the fourth costal cartilage, which makes the cardiac notch.', VTT, YP)],
+        'In the right lung the anterior border descends to the sixth costal cartilage; in the left lung it turns laterally at the fourth costal cartilage, forming the cardiac notch.', VTT, YP)],
     'organ.lung.inferior_border': [F(
         'Bờ dưới của phổi vây quanh mặt hoành, ngăn cách mặt hoành với mặt sườn và mặt trung thất.',
-        'The inferior border of the lung runs around the diaphragmatic surface and separates it from the costal and the mediastinal surfaces.', VTT, YP, LU)],
+        'The inferior border of the lung surrounds the diaphragmatic surface and separates it from the costal and the mediastinal surfaces.', VTT, YP, LU)],
     'organ.lung.posterior_border': [F(
         'Bờ sau của phổi là nơi mặt sườn gặp mặt trung thất ở phía sau.',
-        'The posterior border of the lung is where the costal surface meets the mediastinal surface at the back.', VTT, LU)],
+        'The posterior border of the lung is where the costal surface meets the mediastinal surface posteriorly.', VTT, LU)],
     'organ.lung.oblique_fissure': [F(
         'Khe chếch ngăn cách thùy dưới với thùy trên và thùy giữa ở phổi phải, với thùy trên ở phổi trái.',
         'The oblique fissure separates the inferior lobe from the superior and middle lobes in the right lung, and from the superior lobe in the left lung.', VTT, YP, 'wp-lung')],
     'organ.right_lung.horizontal_fissure': [F(
         'Khe ngang ngăn cách thùy trên với thùy giữa của phổi phải; phổi trái không có khe này.',
-        'The horizontal fissure separates the superior lobe from the middle lobe of the right lung; the left lung does not have it.', VTT, YP, LU)],
+        'The horizontal fissure separates the superior lobe from the middle lobe of the right lung; the left lung has no horizontal fissure.', VTT, YP, LU)],
     'organ.lung.hilum': [F(
         'Rốn phổi là nơi các thành phần của cuống phổi đi qua: phế quản chính, động mạch phổi, các tĩnh mạch phổi, các mạch phế quản, mạch bạch huyết và thần kinh.',
-        'The hilum is where the parts of the root of the lung pass through: the main bronchus, the pulmonary artery, the pulmonary veins, the bronchial vessels, lymphatic vessels and nerves.',
+        'The hilum is the area through which the structures of the root of the lung pass: the main bronchus, the pulmonary artery, the pulmonary veins, the bronchial vessels, lymphatic vessels and nerves.',
         VTT, YP, 'wp-root-of-the-lung'), F(
         'Ở rốn phổi phải, động mạch phổi nằm trước phế quản chính; ở rốn phổi trái, động mạch phổi nằm trên phế quản chính.',
-        'At the hilum of the right lung the pulmonary artery lies in front of the main bronchus; at that of the left lung it lies above the main bronchus.', VTT, YP)],
+        'At the hilum of the right lung the pulmonary artery lies in front of the main bronchus; at the hilum of the left lung it lies above the main bronchus.', VTT, YP)],
     'organ.lung.pulmonary_ligament': [F(
         'Dây chằng phổi là nếp màng phổi chạy từ rốn phổi xuống dưới.',
-        'The pulmonary ligament is the fold of pleura that runs down from the hilum of the lung.', VTT, 'wp-root-of-the-lung')],
+        'The pulmonary ligament is the fold of pleura that extends downwards from the hilum of the lung.', VTT, 'wp-root-of-the-lung')],
     'organ.right_lung.cardiac_impression': [F(
         'Ấn tim là chỗ lõm do tim ấn vào mặt trung thất của phổi phải, nông hơn hố tim của phổi trái.',
-        'The cardiac impression is the hollow the heart makes in the mediastinal surface of the right lung, shallower than that of the left lung.', VTT, 'wp-lung')],
+        'The cardiac impression is the depression formed by the heart on the mediastinal surface of the right lung; it is shallower than that of the left lung.', VTT, 'wp-lung')],
     'organ.left_lung.cardiac_impression': [F(
         'Hố tim là chỗ lõm do tim ấn vào mặt trung thất của phổi trái, sâu hơn ấn tim của phổi phải vì tim lệch sang trái.',
-        'The cardiac impression is the hollow the heart makes in the mediastinal surface of the left lung, deeper than that of the right lung because the heart lies to the left.',
+        'The cardiac impression is the depression formed by the heart on the mediastinal surface of the left lung; it is deeper than that of the right lung because the heart lies more to the left.',
         VTT, 'wp-lung')],
     'organ.left_lung.cardiac_notch': [F(
         'Khuyết tim là chỗ khuyết ở phần dưới bờ trước của phổi trái, nơi tim áp vào.',
-        'The cardiac notch is the indentation in the lower part of the anterior border of the left lung, where the heart lies.', YP, LU)],
+        'The cardiac notch is the indentation in the lower part of the anterior border of the left lung, against which the heart lies.', YP, LU)],
     'organ.left_lung.lingula': [F(
         'Lưỡi của phổi trái là phần lồi ra ở phía trước dưới của thùy trên, tương ứng với thùy giữa của phổi phải.',
-        'The lingula of the left lung is the projection at the lower front of the superior lobe; it matches the middle lobe of the right lung.', VTT, 'wp-lung')],
+        'The lingula of the left lung is the projection of the anteroinferior part of the superior lobe; it corresponds to the middle lobe of the right lung.', VTT, 'wp-lung')],
     'organ.lung.groove_subclavian_artery': [F(
         'Đây là vết ấn của động mạch dưới đòn trên mặt trung thất của phổi, phía trên rốn phổi và gần đỉnh phổi.',
         'This is the impression of the subclavian artery on the mediastinal surface of the lung, above the hilum and near the apex.', VTT, 'wp-lung')],
@@ -230,24 +230,24 @@ LINES = {
     # ---------------------------------------------------------------- pleura
     'organ.pleura.costal': [F(
         'Màng phổi sườn lót mặt trong của thành ngực.',
-        'The costal pleura lines the inside of the chest wall.', VTT, YP, PL)],
+        'The costal pleura lines the internal surface of the thoracic wall.', VTT, YP, PL)],
     'organ.pleura.mediastinal': [F(
         'Màng phổi trung thất phủ mặt bên của trung thất.',
-        'The mediastinal pleura covers the side of the mediastinum.', VTT, YP, PL)],
+        'The mediastinal pleura covers the lateral surface of the mediastinum.', VTT, YP, PL)],
     'organ.pleura.diaphragmatic': [F(
         'Màng phổi hoành phủ mặt trên của cơ hoành.',
-        'The diaphragmatic pleura covers the upper surface of the diaphragm.', VTT, YP, PL)],
+        'The diaphragmatic pleura covers the superior surface of the diaphragm.', VTT, YP, PL)],
     'organ.pleura.cupula': [F(
-        'Đỉnh màng phổi là phần màng phổi thành trùm lên đỉnh phổi.',
+        'Đỉnh màng phổi là phần màng phổi thành phủ lên đỉnh phổi.',
         'The cervical pleura is the part of the parietal pleura that covers the apex of the lung.', VTT, YP)],
     'organ.pleura.costodiaphragmatic_recess': [F(
-        'Ngách sườn hoành là khe nằm giữa màng phổi sườn và màng phổi hoành, là nơi thấp nhất của khoang màng phổi.',
-        'The costodiaphragmatic recess is the gutter between the costal and the diaphragmatic pleura, the lowest place of the pleural cavity.', VTT, YP), F(
-        'Dịch trong khoang màng phổi đọng lại ở ngách này.',
+        'Ngách sườn hoành là khe nằm giữa màng phổi sườn và màng phổi hoành, là nơi thấp nhất của ổ màng phổi.',
+        'The costodiaphragmatic recess is the cleft between the costal and the diaphragmatic pleura; it is the lowest part of the pleural cavity.', VTT, YP), F(
+        'Dịch trong ổ màng phổi đọng lại ở ngách này.',
         'Fluid in the pleural cavity collects in this recess.', PL, 'wp-pleura')],
     'organ.pleura.costomediastinal_recess': [F(
         'Ngách sườn trung thất là khe nằm giữa màng phổi sườn và màng phổi trung thất, chạy dọc bờ trước của phổi.',
-        'The costomediastinal recess is the gutter between the costal and the mediastinal pleura, along the anterior border of the lung.', VTT, YP, PL)],
+        'The costomediastinal recess is the cleft between the costal and the mediastinal pleura, along the anterior border of the lung.', VTT, YP, PL)],
     # ---------------------------------------------------------------- oesophagus, thymus
     'organ.oesophagus_thoracic.aortic_constriction': [F(
         'Chỗ hẹp này nằm ở nơi cung động mạch chủ và phế quản chính trái bắt chéo thực quản.',
@@ -257,31 +257,31 @@ LINES = {
         'This narrowing lies where the oesophagus passes through the diaphragm.', YO, OE, 'wp-esophagus')],
     'organ.oesophagus_cervical.cricoid_constriction': [F(
         'Chỗ hẹp này nằm ở đầu trên của thực quản, ngang mức sụn nhẫn.',
-        'This narrowing lies at the upper end of the oesophagus, level with the cricoid cartilage.', VTT, YO, OE)],
+        'This narrowing lies at the upper end of the oesophagus, at the level of the cricoid cartilage.', VTT, YO, OE)],
     'organ.thymus.right_lobe': [F(
         'Tuyến ức có hai thùy nối với nhau ở đường giữa; đây là thùy phải.',
-        'The thymus has two lobes joined in the midline; this is the right one.', 'wp-thymus', 'kh-thymus')],
+        'The thymus has two lobes, united in the midline; this is the right lobe.', 'wp-thymus', 'kh-thymus')],
     'organ.thymus.left_lobe': [F(
         'Tuyến ức có hai thùy nối với nhau ở đường giữa; đây là thùy trái.',
-        'The thymus has two lobes joined in the midline; this is the left one.', 'wp-thymus', 'kh-thymus')],
+        'The thymus has two lobes, united in the midline; this is the left lobe.', 'wp-thymus', 'kh-thymus')],
 }
 for _eid in ('organ.oesophagus_thoracic.aortic_constriction', 'organ.oesophagus_thoracic.diaphragmatic_constriction', 'organ.oesophagus_cervical.cricoid_constriction'):
-    LINES[_eid].append(F('Vật nuốt vào dễ mắc lại ở các chỗ hẹp của thực quản.',
-                         'Swallowed objects tend to lodge at the narrowings of the oesophagus.', OE, 'wp-esophagus'))
+    LINES[_eid].append(F('Dị vật nuốt phải dễ mắc lại ở các chỗ hẹp của thực quản.',
+                         'Swallowed foreign bodies tend to lodge at the narrowings of the oesophagus.', OE, 'wp-esophagus'))
 
 # the trachea's wall, the same in both of its parts
 for _tr in ('organ.trachea_thoracic', 'organ.trachea_cervical'):
     LINES[f'{_tr}.cartilages'] = [F(
         'Khí quản có 16 đến 20 vòng sụn hình chữ C, hở ở phía sau.',
-        'The trachea has 16 to 20 C-shaped cartilages, open at the back.', VTT, YK, 'wp-trachea'), F(
+        'The trachea has 16 to 20 C-shaped cartilages, which are open posteriorly.', VTT, YK, 'wp-trachea'), F(
         'Các vòng sụn giữ cho khí quản luôn mở.',
         'The cartilages keep the trachea open.', TB, 'wp-trachea')]
     LINES[f'{_tr}.annular_ligaments'] = [F(
         'Các dây chằng vòng nối các sụn khí quản kề nhau.',
-        'The annular ligaments join neighbouring tracheal cartilages.', VTT, YK, 'wp-trachea')]
+        'The annular ligaments connect adjacent tracheal cartilages.', VTT, YK, 'wp-trachea')]
     LINES[f'{_tr}.membranous_wall'] = [F(
         'Thành màng đóng kín khoảng hở phía sau của các sụn khí quản; trong thành có cơ khí quản.',
-        'The membranous wall closes the gap at the back of the tracheal cartilages; the trachealis muscle lies in it.', VTT, YK, 'wp-trachea')]
+        'The membranous wall closes the posterior gap of the tracheal cartilages and contains the trachealis muscle.', VTT, YK, 'wp-trachea')]
 LINES['organ.trachea_thoracic.carina'] = [F(
     'Cựa khí quản là gờ nằm giữa lỗ của hai phế quản chính, ở nơi khí quản chia đôi.',
     'The carina is the ridge between the openings of the two main bronchi, where the trachea divides.', VTT, TB)]
@@ -317,7 +317,7 @@ for _b, _l, _bvi, _lvi, _ben, _len, _rows in TREE:
             f'This bronchus is a branch of the {_ben} and carries air to the {_en} segment of the {_len}.', VTT, YP, SEG)]
         LINES[f'organ.{_l}.{_k}_segment'] = [F(
             f'Phân thùy này của {_lvi} nhận khí từ phế quản phân thùy {_vi} (B{_n}).',
-            f'This segment of the {_len} gets its air from the {_en} segmental bronchus (B{_n}).', VTT, YP, SEG)]
+            f'This segment of the {_len} receives its air from the {_en} segmental bronchus (B{_n}).', VTT, YP, SEG)]
 LINES['organ.left_inferior_lobar_bronchus.medial_basal'].append(F(
     'Ở phổi trái, phế quản này thường tách ra chung một thân với phế quản phân thùy đáy trước (B8).',
-    'In the left lung this bronchus usually leaves by one stem with the anterior basal segmental bronchus (B8).', YP, SEG))
+    'In the left lung this bronchus usually arises by a common stem with the anterior basal segmental bronchus (B8).', YP, SEG))
