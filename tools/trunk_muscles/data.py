@@ -367,7 +367,7 @@ F = {
         ('origin', ['hip_bone.iliac_crest'], 'Nguyên ủy: mạc ngực thắt lưng, mào chậu và dây chằng bẹn.', 'Origin: thoracolumbar fascia, iliac crest and inguinal ligament.', [S_DUKE, 'wp-internal-oblique']),
         ('insertion', ['rib_10_r', 'rib_11_r', 'rib_12_r', 'hip_bone.pubic_crest', 'hip_bone.pecten_pubis'], 'Bám tận: các xương sườn dưới, đường trắng, mào mu và đường lược xương mu.', 'Insertion: the lowest ribs, linea alba, pubic crest and pecten pubis.', [S_DUKE, 'wp-internal-oblique']),
         ('action', [], 'Nghiêng thân sang bên.', 'Flexes the trunk laterally.', [S_DUKE, S_OS]),
-        ('nerve', [], 'Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.', 'Lower intercostal, subcostal, iliohypogastric and ilioinguinal nerves.', [S_DUKE, 'wp-internal-oblique']),
+        ('nerve', [], 'Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.', 'Lower intercostal, subcostal, iliohypogastric and ilio-inguinal nerves.', [S_DUKE, 'wp-internal-oblique']),
     ],
     'cremaster': [
         ('origin', [], 'Nguyên ủy: cơ chéo bụng trong.', 'Origin: internal oblique.', ['wp-cremaster', 'radiopaedia-cremaster']),
@@ -379,7 +379,7 @@ F = {
         ('origin', ['cartilage.costal_7_r', 'rib_12_r', 'hip_bone.iliac_crest'], 'Nguyên ủy: sụn 6 xương sườn dưới, mạc ngực thắt lưng, mào chậu và dây chằng bẹn.', 'Origin: cartilages of the lower six ribs, thoracolumbar fascia, iliac crest and inguinal ligament.', [S_DUKE, 'wp-transversus-abdominis']),
         ('insertion', ['hip_bone.pubic_crest', 'hip_bone.pecten_pubis'], 'Bám tận: đường trắng, mào mu và đường lược xương mu.', 'Insertion: linea alba, pubic crest and pecten pubis.', [S_DUKE, 'wp-transversus-abdominis']),
         ('action', [], 'Ép các tạng trong ổ bụng.', 'Compresses the abdominal contents.', [S_OS, 'wp-transversus-abdominis']),
-        ('nerve', [], 'Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.', 'Lower intercostal, subcostal, iliohypogastric and ilioinguinal nerves.', [S_DUKE, 'wp-transversus-abdominis']),
+        ('nerve', [], 'Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.', 'Lower intercostal, subcostal, iliohypogastric and ilio-inguinal nerves.', [S_DUKE, 'wp-transversus-abdominis']),
     ],
     'linea_alba': [
         ('course', ['xiphoid_process', 'joint.pubic_symphysis'], 'Dải xơ ở đường giữa thành bụng, từ mỏm mũi kiếm tới khớp mu; do cân của ba cơ bụng rộng ở hai bên đan vào nhau tạo nên.', 'A fibrous band in the midline of the abdominal wall, from the xiphoid process to the pubic symphysis, formed by the interlacing aponeuroses of the three flat abdominal muscles of the two sides.', [S_DUKE, 'wp-linea-alba']),
