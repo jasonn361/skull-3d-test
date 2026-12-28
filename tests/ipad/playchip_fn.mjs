@@ -44,7 +44,7 @@ export const playRuns = async ( ms ) => {
   const out = { pictures: 0, chip: 0, sent: 0, most: 0, calls: 0, programs: 0 }, each = [];
   let sent = 0;
   gl.bufferSubData = function ( to, at, d, from, n ) { sent += n ? n * d.BYTES_PER_ELEMENT : d.byteLength; return sub.apply( this, arguments ); };
-  gl.bufferData = function ( to, d ) { sent += d?.byteLength ?? d ?? 0; return dat.apply( this, arguments ); };
+  gl.bufferData = function ( to, d ) { if ( to !== gl.PIXEL_PACK_BUFFER ) sent += d?.byteLength ?? d ?? 0; return dat.apply( this, arguments ); };   // (room for what the chip hands back is nothing sent: js/seen.js)
   v.renderNow = function () {
     own.call( this );
     if ( ! v._motionParts ) { sent = 0; return; }

@@ -164,6 +164,7 @@ const GHOST_OPACITY = 0.25;
 // region's own description (setSpreadData); nothing in this file knows which region it shows.
 const APART_MS = 280;
 const SPREAD_OPEN = 0.07; // how far the parts around the selected one open up at most (SpreadWorld rule frontOpen; 0: only what is in the way moves)
+const within = ( a, b, d ) => !! a && !! b && b.min.every( ( x, k ) => x <= a.max[ k ] + d && b.max[ k ] >= a.min[ k ] - d );   // (two boxes, no more than d apart)
 const CLOSE_MM = 0.35; // (closeFiles) so little of the model in a dot of the picture is close by: three quarters of a metre of the body on the screen. Measured (28 December 2026): there an
 // eighth of a muscle's dots looks different on the medium level, of a ligament's a twelfth, of a bone's hardly any
 const CLOSE_STRAND_MM = 0.12; // and of nerves and vessels, whose tubes are as round on the medium level: a hand that fills the screen
@@ -1115,9 +1116,9 @@ export class Viewer {
     if ( had ) return had;
     const own = F.of.get( id ), out = new Set( F.go[ own ] ), b = p.def.layer === 'muscle' && p.def.bbox;
     if ( b ) for ( const [ other, q ] of [ ...this.parts, ...( this.playParts || [] ) ] ) {
-      const i = F.of.get( other ), c = q.def.bbox;
-      if ( i === undefined || out.has( i ) || ! c || ! [ 'muscle', 'bone', 'cartilage' ].includes( q.def.layer || 'bone' ) ) continue;
-      if ( c.min.every( ( x, k ) => x <= b.max[ k ] + 0.04 && c.max[ k ] >= b.min[ k ] - 0.04 ) ) out.add( i );
+      const i = F.of.get( other );
+      if ( i === undefined || out.has( i ) || ! [ 'muscle', 'bone', 'cartilage' ].includes( q.def.layer || 'bone' ) ) continue;
+      if ( within( b, q.def.bbox, 0.04 ) ) out.add( i );
     }
     F.need.set( id, [ ...out ] );
     return F.need.get( id );
@@ -1225,23 +1226,23 @@ export class Viewer {
   get someClose() { return ! this._closeBy().next().done; }
 
   // The files of that level with what is seen from close by, a dot of the picture being no more than closeMm of it: what fills most of the
-  // picture first, as many as so many triangles allow. With those that a picked muscle's Play reckons with. null: nothing is so close,
+  // picture first, as many as so many triangles allow. With those that the picked part's movement reckons with. null: nothing is so close,
   // or what the view shows is not known yet (js/seen.js)
   closeFiles( name, most = Infinity ) {
     const files = this.manifest.levels[ name ]?.files, F = this._files, seen = this.together.seen;
     if ( ! Array.isArray( files ) || files.length < 2 || ! seen.fresh ) return null;
-    const fills = new Map(), out = new Set();
+    const fills = new Map(), out = new Set(), m = this.motionAhead?.m;   // (the movement of the card that is open)
     let sum = 0, own = false;
     for ( const id of this._closeBy() ) {
       const i = F.of.get( id );
       if ( i === undefined ) continue;
-      own ||= id === this.selected;
+      own ||= id === this.selected || !! m?.acting.has( id );
       fills.set( i, ( fills.get( i ) || 0 ) + seen.share( id ) );
     }
     const take = ( i ) => { if ( ! out.has( i ) ) { out.add( i ); sum += this._sizeOf( i, name ); } };
-    if ( own ) for ( const i of this._filesFor( this.selected, this.parts.get( this.selected ) ) ) take( i );
+    if ( own ) for ( const i of m ? this._filesOf( m ) : this._filesFor( this.selected, this.parts.get( this.selected ) ) ) take( i );   // (whatever they hold, as when it is shown alone)
     for ( const [ i, share ] of [ ...fills ].sort( ( x, y ) => y[ 1 ] - x[ 1 ] ) ) if ( share > CLOSE_SHARE && ( out.has( i ) || sum + this._sizeOf( i, name ) <= most ) ) take( i );
-    return out.size && sum <= most ? out : null;
+    return out.size ? out : null;
   }
   // the triangles of a file at a level
   _sizeOf( i, name ) {
@@ -1250,6 +1251,36 @@ export class Viewer {
     if ( ! F.size.has( key ) ) { let n = 0; for ( const [ id, k ] of F.of ) if ( k === i ) n += this.parts.get( id )?.def.triangles?.[ name ] || 0; F.size.set( key, n ); }
     return F.size.get( key );
   }
+
+  // ---- movements while some parts have their full detail and others not
+  // A movement (js/muscle_motion.js) bends a muscle by the muscles and bones round it, and their shapes have to be of one kind: with the biceps in
+  // full beside medium neighbours, points of the triceps went 13 mm astray, those of the biceps 6 (measured, 28 December 2026). So one is made
+  // ready, and begins, only while all that it reckons with is of one level.
+
+  // the files with that: for a muscle's Play those it needs (_filesFor); for a joint's movement those of the bones that it turns, of the muscles
+  // at them, and of what lies round these there (not at their far ends: the trapezius would bring the skull along)
+  _filesOf( m ) {
+    const seq = this._shownSeq || 0;
+    if ( m.reckons?.seq === seq ) return m.reckons.files;
+    const all = new Map( [ ...this.parts, ...( this.playParts || [] ) ] ), F = this._files, out = new Set(), at = ( p, boxes, d ) => boxes.some( ( b ) => within( p.def.bbox, b, d ) );
+    const add = ( id ) => { const i = F.of.get( id ); if ( i !== undefined ) out.add( i ); };
+    for ( const id of m.acting ) for ( const i of this._filesFor( id, all.get( id ) ) ) out.add( i );
+    if ( ! m.acting.size ) {
+      const turned = new Set( m.motions.flatMap( ( q ) => m.moving( q ) ).filter( ( id ) => all.has( id ) ) ), bones = [ ...turned ].map( ( id ) => all.get( id ).def.bbox );
+      const bent = [ ...this.parts ].filter( ( [ , p ] ) => p.def.layer === 'muscle' && this._shows( p ) && ! this._isLayerOff( p ) && at( p, bones, 0.01 ) ), muscles = bent.map( ( [ , p ] ) => p.def.bbox );
+      for ( const id of turned ) add( id );
+      for ( const [ id ] of bent ) add( id );
+      for ( const [ id, p ] of all ) if ( [ 'muscle', 'bone', 'cartilage' ].includes( p.def.layer || 'bone' ) && at( p, bones, 0.05 ) && at( p, muscles, 0.04 ) ) add( id );
+    }
+    m.reckons = { seq, files: [ ...out ] };
+    return m.reckons.files;
+  }
+  even( m ) {
+    const laid = this._set?.near && this._set.laid, files = laid ? this._filesOf( m ) : [], n = files.filter( ( i ) => laid.has( i ) ).length;
+    return ! n || n === files.length;
+  }
+  // It is wanted now: if the rest of the full detail is not there yet, everything is medium for it, as before the view came close
+  begins( m ) { return ! this.even( m ) && this.unlay(); }
 
   // are these files of a level in memory?
   holds( name, files ) { const set = this.kept.get( name ); return !! set && ( ! set.files || [ ...files ].every( ( i ) => set.files.has( i ) ) ); }
