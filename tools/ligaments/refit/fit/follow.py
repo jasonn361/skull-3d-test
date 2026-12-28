@@ -6,6 +6,7 @@ a ligament bends like a strap and not in a step. Where a bone, or a ligament tha
 The turns are blended as dual quaternions: a point halfway along goes round the joint at the same distance, it does not cut the corner."""
 
 import sys, json, os, time, collections
+import multiprocessing as mp, multiprocessing.connection
 from paths import WORK, REPO, CARTILAGES
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl, igl
 from scipy.spatial import cKDTree
@@ -284,6 +285,11 @@ NOT = {"lig.radial_collateral_elbow": ("radius",)}  # it ends on the ring: never
 PAIR = {
     "lig.superior_costotransverse": [(f"rib_{n}", f"vertebra_t{n-1}") for n in range(2, 13)]
 }  # which two bones each of its straps joins (what else lies near does not lead it)
+FIRM = {
+    "lig.wrist_capsule": {"radius": (8.0, 1.4), "ulna": (3.0, 1.4)},  # where the joint folds it, the fold lies beyond the edge of these bones
+    "lig.dorsal_radioulnar": {"radius": (8.0, 2.4)},  # its end bridges a hollow of the radius: its middle, 2 mm off the bone, went with the ulna
+    "lig.palmar_radiocarpal": {"radius": (3.0, 3.6)},  # it stays with the radius up to the fold of the capsule, or the fold tears it
+}  # near these bones it lies still and goes with them alone (strength 1/mm2, up to how far from the bone in mm)
 SEAT = {k: ("lig.annular_radius",) for k in ("lig.elbow_capsule", "lig.radial_collateral_elbow")}  # attached to another ligament
 
 
@@ -322,6 +328,7 @@ class Follow:
         s.G = {k: weld(*bones[k]) for k in bones if k not in s.bi}
         s.old, s.redo = None, set()
         s.way, s.how, s.reglue = {}, {}, False
+        s.own = set()  # ligaments whose way (s.way) was set by hand: also one that is part of a wall goes that way
         s.L = {k: weld(*x) for k, x in lig.items()}
         s.table = table
         s.X = {}
@@ -439,18 +446,53 @@ class Follow:
         up = h(c + 0.4 * fn) > h(c - 0.4 * fn)
         return f[up] if 0.2 < fa[up].sum() / fa.sum() < 0.8 else None
 
-    def run(s):
+    def run(s, jobs=1):
         t0 = time.time()
         s.seq = s.order()
+        todo = []
         for k in s.seq:
             if s.old and k in s.old[0] and k not in s.redo and not s.redo & set(s.down[k]) and not (s.reglue and s.glued(k)):
                 s.keep(k, *[x[k] for x in s.old])
                 continue
             s.redo.add(k)
-            s.one_ligament(k)
+            todo.append(k)
+        if jobs > 1:
+            s.side_by_side(todo, jobs)
+        else:
+            [s.one_ligament(k) for k in todo]
         if s.say:
             print("order and shares", round(time.time() - t0, 1), "s")
         return s
+
+    def side_by_side(s, todo, jobs):
+        """every ligament in a process of its own as soon as all it lies on is finished: the same shares as one after the other, only sooner. What the most others wait for goes first"""
+        ctx = mp.get_context("fork")
+        wait = {}
+        for k in reversed(todo):
+            wait[k] = len(s.L[k][0]) + max([wait[q] for q in wait if k in s.down[q]], default=0)
+        left = sorted(todo, key=lambda k: -wait[k])
+        now = {}
+
+        def part(k, out):
+            s.one_ligament(k)
+            out.send((s.X[k], s.rep[k], s.how.get(k)))
+
+        while left or now:
+            for k in [k for k in left if not set(s.down[k]) & (set(left) | set(now))][: jobs - len(now)]:
+                a, b = ctx.Pipe(False)
+                p = ctx.Process(target=part, args=(k, b))
+                p.start()
+                b.close()
+                now[k] = (p, a)
+                left.remove(k)
+            ready = mp.connection.wait([a for _, a in now.values()])
+            for k in [k for k in now if now[k][1] in ready]:
+                p, a = now.pop(k)
+                X, rep, how = a.recv()
+                p.join()
+                s.keep(k, X, rep)
+                if how is not None:
+                    s.how[k] = how
 
     def keep(s, k, X, viol):
         s.X[k] = X
@@ -577,6 +619,10 @@ class Follow:
                 add(b, np.where(by[b] & ~h, ss((2 - np.maximum(sd[b], 0)) / 1.5) / o["lie"] ** 2, 0) * on_[b], E[s.bi[b]][None])
                 if not h.any():
                     continue
+                if cid(b) in FIRM.get(cid(k), ()):
+                    rest = np.min([sd[q] for q in sd if q != b], 0)
+                    much, far = FIRM[cid(k)][cid(b)]
+                    add(b, much * ss((far - sd[b]) / 0.4) * ss((rest - sd[b]) / 1.0), None)
                 add(
                     b,
                     (
@@ -664,8 +710,8 @@ class Follow:
                         W[h] = np.maximum(W.get(h, 0), d)
             return tot, worst, W
 
-        def solve(slide, on, rounds=None):
-            """the shares with everything held; what lies on a deeper ligament goes with it the more firmly the smaller "on" is"""
+        def solve(slide, on, rounds=None, tries=None):
+            """the shares with everything held; what lies on a deeper ligament goes with it the more firmly the smaller "on" is. tries: how often what comes through is held to more; rounds: of the corrections point by point (0, 0: calm, held at its ends alone)"""
             H, lies, free = holds(slide)
             H_ = {h: [x[0] + (lies[h] * (1 / on**2 - 1 / o["on"] ** 2) if h in lies else 0), x[1]] for h, x in H.items()}
             X = calm(H_)
@@ -703,14 +749,15 @@ class Follow:
             cover = np.maximum(np.asarray(S0.T @ A).ravel(), 1e-9)
             G_ = {h: [x[0].copy(), x[1]] for h, x in H_.items()}
             Z = X
-            for it in range(o["first"] + 1):
+            tries = o["first"] if tries is None else tries
+            for it in range(tries + 1):
                 tot, worst, W = now if it == 0 else through(Z)
                 trace.append(round(tot))
                 if best is None or tot < best[0]:
                     best = (tot, worst, Z, -it)
                 if it == 0:
                     first = (tot, worst)
-                if tot < 0.5 or it == o["first"] or tot > 1.5 * best[0] or it + best[3] >= 3:
+                if tot < 0.5 or it == tries or tot > 1.5 * best[0] or it + best[3] >= 3:
                     break
                 for h, d in W.items():
                     if h not in G_:
@@ -795,7 +842,7 @@ class Follow:
             return best, first, trace, (slide, on)
 
         # calm to begin with: held at the ends, even in between; where that leaves something, once more with the ligaments lying firmly on each other, and with a hold on the joint surfaces too
-        if s.glued(k):
+        if s.glued(k) and k not in s.own:
             # one with the wall it lies on: where that folds, it folds along, and no correction of its own tears it off. Only where the wall itself takes it into a bone (a band at the rim of a
             # capsule that another joint moves) and holding it by its own ends, with no point moved on its own, lets less than half of that through, it goes by its own ends
             r = [solve(1, 0.03)]

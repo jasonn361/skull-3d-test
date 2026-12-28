@@ -31,5 +31,7 @@ or step by step (WORKDIR defaults to `/tmp/muscles_build`, intermediates only):
 - `bake.py`: `NORMAL` smooth; `_SNORMAL` Gaussian average over 10 mm on the same part; `_AUX` = (fine AO against
   all muscles + the bones of the same level, 1, 1, fine AO of the part alone), reach 10 mm, 64 rays;
   `COLOR_0` vec4 uint16 normalized grey = 0.2 + 0.8 x AO of the part alone (reach 40 mm).
+- `beside.py`: two muscles that ran through each other at rest lie beside each other (on the finished models, any region).
+- `ends.py`: frayed ends of tendons and stepped rims are even (on the finished models; then `tools/tendons/even.py`).
 - `write_glb.mjs`: one node per part (name and `extras.part_id` = part id), no transforms, material `muscle`,
   `VertexLayout.SEPARATE`, no compression.

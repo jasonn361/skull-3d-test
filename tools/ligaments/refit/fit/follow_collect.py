@@ -5,6 +5,7 @@ import sys, json, glob, pickle, os
 from paths import WORK, REPO, CARTILAGES
 from itertools import combinations
 import numpy as np, follow as F
+from scipy.spatial import cKDTree
 from follow_region import HOME
 
 ROOT = REPO
@@ -111,6 +112,21 @@ def runs(region):
     ]
 
 
+def along(region, out, far=0.3):
+    """a last clean-up of the shapes may move a few points of a part by a hair after its shares were worked out: the stored points go along"""
+    for r in (region, "vertebral_column"):  # (the larynx's shapes are in the spine's file)
+        S = np.load(f"{OUT}/{r}.npz") if os.path.exists(f"{OUT}/{r}.npz") else {}
+        for a in [x[:-2] for x in out if x.endswith("|v")]:
+            q = a.replace("|", "/") + "__v"
+            if q not in S or len(S[q]) != len(out[a + "|v"]):
+                continue
+            v = S[q].astype(float) * 1000
+            d, i = cKDTree(v).query(out[a + "|v"].astype(float))
+            if 0.01 < d.max() <= far and len(np.unique(i)) == len(v):
+                out[a + "|v"] = v[i].astype(np.float32)
+                print(a, "moved a hair since:", int((d > 0.01).sum()), "points go along, at most", round(float(d.max()), 2), "mm")
+
+
 if __name__ == "__main__":
     mv = movers()
     M = F.Moves(ROOT + "/content/joints.json")
@@ -150,5 +166,6 @@ if __name__ == "__main__":
                 [x for x in sorted(worst)[::-1][:4] if x[0] > 0.05],
             )
         os.makedirs(OUT, exist_ok=True)
+        along(region, out)
         np.savez_compressed(f"{OUT}/follow_{region}.npz", bones=np.array(json.dumps(names)), **out)
         print(region, "parts and levels", len(names), "kB", os.path.getsize(f"{OUT}/follow_{region}.npz") // 1000)

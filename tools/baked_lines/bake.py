@@ -3,15 +3,21 @@ The page draws these same lines on every detail level, laid onto the surface on 
 light model never draws stray lines of its own (person, 2026-12-17). Same rule as
 js/inner-lines.js findCreases at the full level: the angles and the shortest run are read from
 that file, per material (bone, tooth).
+The tendons and sheets among the muscles, pale all over (2026-12-23): the folds js/inner-lines.js draws on the detailed one
+(its angles and shortest run for `muscle`), without those that lie inside it (in_sight), and with a 13th number per edge:
+on which of the lighter levels it is drawn (on_level). A muscle with a belly takes no line (js/inner-lines.js, fleshy) and is
+not listed. Needs scipy, trimesh and embreex.
 usage (from the repo root): python3 -I tools/baked_lines/bake.py   -> models/<region>/baked_lines.json
-       (the skull: models/skull/baked_lines.json). Rerun after any model or crease-angle change."""
+       (the skull: models/skull/baked_lines.json). Rerun after any model or crease-angle change.
+       ONLY=region,region: just those. --check: writes nothing, exits 1 when a stored file is not what the models give."""
 import json, re, sys, os
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glbio
 js = open('js/inner-lines.js').read()
-DEG = {m: tuple(map(float, re.search(m + r":\s*\{[^}]*full:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)", js).groups())) for m in ('bone', 'tooth')}
+DEG = {m: tuple(map(float, re.search(m + r":\s*\{[^}]*full:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)", js).groups())) for m in ('bone', 'tooth', 'muscle')}
 MIN_RUN = float(re.search(r"MIN_RUN = \{[^}]*full:\s*([\d.]+)", js).group(1))
+MUSCLE_RUN = float(re.search(r"MIN_RUN_MUSCLE = ([\d.]+)", js).group(1))
 TOOTH = tuple(float(x) for x in os.environ.get('TOOTH', '35,20,0.0015').split(','))  # ridge deg, valley deg, shortest run m
 # the inside-bone view (code-made models; its spongy-bone lattice has some 87,000 crease edges, a
 # 6 MB file and as many line quads on every level, also on the light levels slow devices fall back to)
@@ -100,6 +106,47 @@ def creases(V, F, ridge, valley, min_run, any_order=False, face_ok=None):
     for a, b, _, _ in out: r = find(a); run[r] = run.get(r, 0) + float(np.linalg.norm(V[a] - V[b]))
     keep = [e for e in out if run[find(e[0])] >= min_run]
     return [[round(float(x), 5) for x in V[a]] + [round(float(x), 5) for x in V[b]] + [round(float(x), 2) for x in fn[f1]] + [round(float(x), 2) for x in fn[f2]] for a, b, f1, f2 in keep]
+def in_sight(V, F, edges, share=0.12, rays=64, reach=0.03):
+    """The edges one can see. Some of these parts are several closed bodies that lie in one another: a body's border inside
+    its neighbour is a fold like any other, and the detailed model hides it; laid on a lighter model it would come out on
+    the surface as a dash. An edge stays when, from just above it, at least `share` of the directions on its outer side are
+    free of the same part over `reach` metres."""
+    if not edges: return edges
+    import trimesh
+    E = np.array(edges); mid = (E[:, :3] + E[:, 3:6]) / 2; n = E[:, 6:9] + E[:, 9:12]; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-30
+    i = np.arange(rays) + 0.5; t = np.pi * (1 + 5 ** 0.5) * i; z = 1 - 2 * i / rays; r = np.sqrt(1 - z * z); D = np.stack([r * np.cos(t), r * np.sin(t), z], 1)
+    out = np.einsum('ik,jk->ij', n, D) > 0.05; e, d = np.nonzero(out)
+    # (embree works in single precision: millimetres)
+    hit = trimesh.ray.ray_pyembree.RayMeshIntersector(trimesh.Trimesh(V * 1000, F, process=False))
+    loc, ray, _ = hit.intersects_location((mid[e] + n[e] * 2e-4) * 1000, D[d], multiple_hits=False)
+    shut = np.zeros(len(e), bool); shut[ray] = np.linalg.norm(loc / 1000 - mid[e][ray], axis=1) < reach
+    free = np.bincount(e, ~shut, len(E)) / np.maximum(1, np.bincount(e, minlength=len(E)))
+    return [x for x, k in zip(edges, free) if k >= share]
+LIGHT = (('medium', 1, 0.003), ('low', 2, 0.004))   # level, its bit in an edge's 13th number, how far a fold of that level may lie (m)
+def on_level(edges, light):
+    """The lighter levels an edge is drawn on: those that have a fold there too. A shallow groove of the detailed sheet is
+    gone from a model of fewer triangles, and its line lay on the smooth face there as a scratch. What is left of a run
+    has to be as long as any run. light: level -> (V, F) of the same part."""
+    from scipy.spatial import cKDTree
+    if not edges: return edges
+    E = np.array(edges); mid = (E[:, :3] + E[:, 3:6]) / 2; bits = np.zeros(len(E), int)
+    ends = np.unique(np.round(E[:, :6].reshape(-1, 3), 5), axis=0, return_inverse=True)[1].reshape(-1, 2)
+    for level, bit, near in LIGHT:
+        if level not in light: continue
+        L = np.array(creases(*light[level], 50.0, 70.0, 0.0)).reshape(-1, 12)
+        if not len(L): continue
+        n = np.maximum(1, np.ceil(np.linalg.norm(L[:, :3] - L[:, 3:6], axis=1) / 0.001).astype(int)); i = np.repeat(np.arange(len(L)), n)
+        k = np.concatenate([(np.arange(m) + 0.5) / m for m in n]); keep = cKDTree(L[i, :3] + (L[i, 3:6] - L[i, :3]) * k[:, None]).query(mid)[0] < near
+        par = {}
+        def find(x):
+            while par.get(x, x) != x: x = par[x]
+            return x
+        for a, b in ends[keep]:
+            if find(a) != find(b): par[find(b)] = find(a)
+        run = {}
+        for (a, b), e in zip(ends[keep], E[keep]): run[find(a)] = run.get(find(a), 0) + float(np.linalg.norm(e[:3] - e[3:6]))
+        bits[keep] += np.array([bit if run[find(a)] >= MUSCLE_RUN else 0 for a, _ in ends[keep]], int)
+    return [x + [int(b)] for x, b in zip(edges, bits) if b]
 def unflag_registry(ids):
     html = open('index.html').read()
     for rid in ids: html = html.replace('"id":"%s","baked_lines":true' % rid, '"id":"%s"' % rid)
@@ -117,12 +164,13 @@ def flag_registry(ids):
             break
     open('index.html', 'w').write(html)
 if __name__ == '__main__':
-    done = []
+    done = []; old = []; empty = []; check = '--check' in sys.argv
     only = [x for x in os.environ.get('ONLY', '').split(',') if x]   # (ONLY=region,region: bake just those)
     for region, glb, man in regions():
         if only and region not in only: continue
-        mat = {p['id']: p.get('material', 'bone') for p in json.load(open(man))['parts']}
+        listed = json.load(open(man))['parts']; mat = {p['id']: p.get('material', 'bone') for p in listed}; plain = {p['id'] for p in listed if p.get('no_lines')}
         _, P = glbio.read_glb(glb)
+        light = {l: glbio.read_glb(glb.replace('_full.glb', f'_{l}.glb'))[1] for l, _, _ in LIGHT} if 'muscle' in mat.values() else {}
         parts = []
         for pid, d in P.items():
             V = d['POSITION'].astype(float); F = d['indices'].reshape(-1, 3).astype(np.int64)
@@ -131,6 +179,10 @@ if __name__ == '__main__':
                 # teeth (2026-12-17): their grooves and ridges baked here, in place of the on-screen
                 # crease pass of edge-ink.js (whose light-model facets drew stray strokes)
                 edges = creases(V, F, TOOTH[0], TOOTH[1], TOOTH[2], any_order=True)
+            elif mat.get(pid) == 'muscle':
+                if d['COLOR_0'].shape[1] == 4 and (d['COLOR_0'][:, 3] > 32767).any(): continue   # (as fleshy() there: the alpha is 1 on a belly, 0 on a tendon)
+                edges = [] if pid in plain else in_sight(V, F, creases(V, F, *DEG['muscle'], MUSCLE_RUN))
+                edges = on_level(edges, {l: (Q[pid]['POSITION'].astype(float), Q[pid]['indices'].reshape(-1, 3).astype(np.int64)) for l, Q in light.items() if pid in Q})
             elif (region, pid) in SCANNED:
                 cfg = SCANNED[(region, pid)]
                 edges = creases(V, F, cfg['ridge'], cfg['valley'], cfg['min_run'], face_ok=scanned_faces_ok(V, F, cfg))
@@ -149,10 +201,20 @@ if __name__ == '__main__':
                 for p in parts:
                     if p['id'] in add: p['edges'] = p['edges'] + add[p['id']].get('edges', [])
         out = f'models/{region}/baked_lines.json'
+        if check:
+            now = {p['id']: p['edges'] for p in json.load(open(out))['parts']} if os.path.exists(out) else {}
+            off = [p['id'] for p in parts if json.loads(json.dumps(p['edges'])) != now.get(p['id'])] + [q for q in now if q not in {p['id'] for p in parts}]
+            print('ok ' if not off else 'OLD', region, *off[:6], f'and {len(off) - 6} more' if len(off) > 6 else '')
+            if off: old.append(region)
+            continue
+        if not parts:   # (a muscle layer without a single tendon or sheet of its own)
+            if os.path.exists(out): os.remove(out)
+            empty.append(region); print(region, 'nothing to bake'); continue
         json.dump({'version': 1, 'region': region, 'from': os.path.basename(glb), 'angles': DEG, 'min_run_m': MIN_RUN,
                    'about': 'inner crease lines baked from the full level (tools/baked_lines/bake.py); each edge: a xyz, b xyz, face normal 1, face normal 2',
                    'parts': parts}, open(out, 'w'), separators=(',', ':'))
         done.append(region)
         print(region, len(parts), 'parts', sum(len(p['edges']) for p in parts), 'edges', os.path.getsize(out), 'bytes ->', out)
+    if check: print('BAKED LINES:', 'PASS' if not old else 'FAIL (run the tool for ' + ', '.join(old) + ')'); sys.exit(bool(old))
     flag_registry(done)
-    unflag_registry(SKIP)
+    unflag_registry([*SKIP, *empty])

@@ -424,7 +424,8 @@ export const CHECKS = [
         for ( let y = 260; y < innerHeight - 200; y += 12 ) for ( let x = 120; x < innerWidth - 40; x += 12 ) { if ( document.elementFromPoint( x, y ) !== c ) continue; const id = v.pick( x, y ); if ( id && id === v.pick( x + 8, y + 8 ) && ! W.ready( id ) ) return { x: x + 4, y: y + 4, id }; }
         return null;
       } ) );
-      const now = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( null ); return { on: v._tap?.id || null, begun: !! v._tap && ( !! v._tap.g || W.ready( v._tap.id ) ), selected: v.selected, eye: ( W.eye || [] ).map( ( n ) => n.toFixed( 4 ) ).join() }; } );
+      // (begun: its steps on the page, or a question the worker has, answered or not: on a busy machine the answer takes longer than the finger rests)
+      const now = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( null ); return { on: v._tap?.id || null, begun: !! v._tap && ( !! v._tap.g || !! v._tap.q || W.ready( v._tap.id ) ), selected: v.selected, eye: ( W.eye || [] ).map( ( n ) => n.toFixed( 4 ) ).join() }; } );
       const spot = await fresh(), idle = await now();
       await touch( 'touchStart', spot.x, spot.y ); await p.waitForTimeout( 150 ); const rests = await now();
       await touch( 'touchMove', spot.x + 30, spot.y ); await p.waitForTimeout( 80 ); const turns = await now();
@@ -1002,6 +1003,9 @@ export const CHECKS = [
     id: 'notes', title: 'Notes: new page saved at once, finger drawing, sticky note, scrolling, all kept after reload',
     async run( t ) {
       const p = t.page;
+      // (notes pinned before the wrist was set right on the forearm: each still on its bone)
+      const spots = spawnSync( process.execPath, [ path.join( path.dirname( fileURLToPath( import.meta.url ) ), '..', 'places.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( spots.status === 0, 'data: a note pinned to a hand made before 2026-12-23 stays on its bone (tests/places.mjs)', ( spots.stdout || spots.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
       if ( ! await openNotePage( t, rx( 'kẻ dòng', 'lined' ) ) ) return;
       let st = await L.notesStore( p );
       const pg = st.pages.find( ( x ) => ! x.deleted );
@@ -3695,6 +3699,73 @@ export const CHECKS = [
     }
   },
   {
+    // (2026-12-23) with several layers on, the plans and the solids they are made with are the work of a worker beside the page
+    // (js/spread_worker.js): with every region on they took the page 0.1 to 1 s a pick, and seven seconds after it opened, in
+    // turns between its frames. The parts must stand where the page's own plans put them, and where no worker is to be had the
+    // page must go on by itself
+    id: 'spreadbeside', title: 'With every layer on, the spread is worked out beside the page: the same places, and by the page itself where that cannot be', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&level=low',
+    async run( t ) {
+      const walk = async ( p ) => {
+        await L.dismissHints( p );
+        return p.evaluate( async () => {
+          const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { plansState } = await import( './js/spread_plans.js' );
+          if ( app.spreadReady ) await app.spreadReady;
+          v.renderer.render = () => {}; // (only places and times are read: no pictures drawn)
+          // the longest the page is held by one turn of the spread's work
+          let held = [ 0, '' ];
+          for ( const f of [ '_apartAim', '_planBeside', '_turnBeside', '_tapBeside', '_sendShapes', '_planMade' ] ) { const was = v[ f ]; v[ f ] = function ( ...a ) { const t0 = performance.now(); try { return was.apply( this, a ); } finally { const ms = performance.now() - t0; if ( ms > held[ 0 ] ) held = [ Math.round( ms ), f ]; } }; }
+          for ( let i = 0; i < 1200 && ( v._solidsBusy || ! v.treesReady ); i ++ ) await wait( 25 );
+          const hash = ( s ) => { let h = 5381; for ( let i = 0; i < s.length; i ++ ) h = ( h * 33 ^ s.charCodeAt( i ) ) >>> 0; return h.toString( 36 ); };
+          // (the worker makes the solids ahead, too)
+          for ( let i = 0; i < 400 && plansState() === 'worker'; i ++ ) await wait( 50 );
+          const out = { state: plansState(), steps: [], loose: [] };
+          // once the model is calm: where every part stands, its rails, what is spread
+          const say = async ( name ) => {
+            let n = 0;
+            for ( let i = 0; i < 400 && n < 3; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._glide ? n + 1 : 0; }
+            if ( n < 3 ) out.loose.push( name );
+            const a = v._ap, to = [ ...a.to ].map( ( [ k, x ] ) => k + x.toArray().map( ( q ) => q.toFixed( 7 ) ).join() ).sort();
+            out.steps.push( name + ': ' + [ v.selected, a.on, to.length, hash( to.join() ), v.rails.map( ( r ) => r.len.toFixed( 5 ) + r.dir.toArray().map( ( x ) => x.toFixed( 5 ) ) ), a.rail.i, a.rail.t ].join( ' ' ) );
+          };
+          const face = ( theta ) => v.flyTo( { theta, phi: 1.4, radius: v.fitDistance() * 0.95, target: v.homeTarget() }, 0 );
+          face( - 0.5 ); await say( 'opened' );
+          v.select( 'femur_r' ); await say( 'femur' );
+          face( 2.4 ); await say( 'turned to the back' );
+          v.select( 'muscle.vastus_medialis_r' ); await say( 'vastus medialis' );
+          face( - 0.5 ); await say( 'turned to the front' );
+          v.railTo( 0, 0.02 ); await say( 'slid by hand' );
+          v.select( 'femur_r' ); await say( 'the femur after it' );
+          face( 2.4 ); await say( 'turned after it' );
+          face( - 0.5 ); await say( 'and back' );
+          v.select( 'muscle.vastus_medialis_r' ); await say( 'the vastus again' );
+          v.setApart( false, 0 ); await say( 'put back' );
+          v.select( 'rib_5_r' ); await say( 'rib' );
+          v.select( 'hip_bone_r' ); await wait( 20 ); v.setHidden( 'femur_r', true ); await say( 'hip bone, the femur hidden meanwhile' );
+          v.setHidden( 'femur_r', false ); await say( 'shown again' );
+          v.select( 'scapula_r' ); await wait( 5 ); face( 1.2 ); await say( 'scapula, turned meanwhile' );
+          v.select( 'mandible' ); await wait( 5 ); v.select( 'sacrum' ); await wait( 5 ); v.select( 'humerus_r' ); await say( 'three picks at once' );
+          // (a sheet of cartilage goes with its bone; picked, it is planned for as a part of its own)
+          const sheet = [ ...( v.riders?.on.keys() || [] ) ].find( ( k ) => v.riders.on.get( k ).includes( 'femur_r' ) );
+          if ( sheet ) { v.select( sheet ); await say( 'the cartilage ' + sheet ); v.select( 'femur_r' ); await say( 'the femur under it' ); }
+          // (a bone that is off has its place in the plan while the cartilage on it is drawn, but it covers nothing: a turn asks
+          // both. Until the walk through random steps of 2026-12-23 the worker laid the parts out anew where they were in sight)
+          v.setLayerOff( 'bone', true ); v.setLayerOff( 'muscle', true );
+          for ( const id of [ 'lig.trapezoid_r', 'nerve.maxillary_l' ] ) { face( - 0.5 ); await say( 'to the front' ); v.select( id ); await say( id + ', bones and muscles off' ); face( 2.4 ); await say( id + ' from the back' ); }
+          return { ...out, end: plansState(), solids: v._world()._solid.size, parts: v._world().parts.size, held };
+        } );
+      };
+      const a = await walk( t.page ), others = await Promise.all( [ 'main', 'broken' ].map( async ( how ) => { const o = await t.open( this.query + '&plans=' + how ), r = await walk( o.page ); await o.ctx.close(); return r; } ) );
+      const [ m, x ] = others, unlike = ( r ) => a.steps.filter( ( s, i ) => s !== r.steps[ i ] ).map( ( s, i ) => s.slice( 0, 120 ) );
+      t.ok( a.end.startsWith( 'worker' ), 'the plans are asked of a worker (' + a.parts + ' parts)', a.state + ', at the end ' + a.end );
+      t.ok( a.solids === 0 && a.state === 'worker, ' + a.parts + ' solids made', 'which has made all the solids before the first pick; the page makes none', a.state + ', on the page ' + a.solids );
+      t.ok( [ a, m, x ].every( ( r ) => ! r.loose.length ), 'every step comes to its end', JSON.stringify( [ a.loose, m.loose, x.loose ] ) );
+      t.ok( a.steps.length >= 14 && m.end.startsWith( 'page' ) && ! unlike( m ).length, 'the parts stand where the page\'s own plans put them, after each of ' + a.steps.length + ' steps (picks, turns, a slide by hand, parts hidden and the view turned meanwhile, a sheet of cartilage, layers off)', m.end + ': ' + unlike( m ).slice( 0, 4 ).join( '; ' ) );
+      t.ok( x.end.startsWith( 'page' ) && x.solids > 0 && ! unlike( x ).length, 'without a worker the page works them out by itself, the same (' + x.end.slice( 0, 60 ) + ')', unlike( x ).slice( 0, 4 ).join( '; ' ) );
+      t.ok( a.held[ 0 ] <= 50, 'the page is never held by the spread (longest turn ' + a.held[ 0 ] + ' ms, at most 50)', a.held.join( ' ' ) );
+    }
+  },
+  {
     // the person (2026-12-18): "Add all joints to everything". Generic: every ready region. Every joint of
     // content/joints.json whose bones are in the view: each of its movements turns the bones past the joint
     // (and only keeps them whole: the joint's own centre stays within the joint), the joint's bone on the
@@ -5166,15 +5237,16 @@ export const CHECKS = [
     id: 'playsolid', title: 'While a muscle plays, tendons, neighbours and the muscles that take part stay as they are', orientations: [ 'portrait' ],
     async run( t ) {
       // [ view, how many Plays it has at least, tendons of a muscle that are parts of their own, [ muscle, tendons that have to be
-      // seen all along ] ]
+      // seen all along, from which side (none: from the view the Play opens in) ] ]
       const calcaneal = [ 'muscle.calcaneal_tendon_r' ], tract = [ 'muscle.iliotibial_tract_r' ], galea = [ 'muscle.epicranial_aponeurosis_r' ], alba = [ 'muscle.linea_alba' ];
       const VIEWS = [
         [ 'mix-lower_limb--bone-muscle', 60, { 'muscle.gastrocnemius_r': calcaneal, 'muscle.soleus_r': calcaneal, 'muscle.tensor_fasciae_latae_r': tract, 'muscle.gluteus_maximus_r': tract },
           [ [ 'muscle.soleus_r', calcaneal ], [ 'muscle.gastrocnemius_r', [ ...calcaneal, 'muscle.gastrocnemius_r' ] ], [ 'muscle.vastus_intermedius_r', tract ], [ 'muscle.extensor_hallucis_longus_r', [ 'muscle.extensor_digitorum_longus_r' ] ] ] ],
         [ 'mix-upper_limb--bone-muscle', 55, {}, [ [ 'muscle.supinator_r', [ 'muscle.extensor_carpi_radialis_longus_r', 'muscle.extensor_digitorum_r' ] ] ] ],
         [ 'mix-skull-vertebral_column--bone-muscle', 80, { 'muscle.frontalis_r': galea, 'muscle.occipitalis_r': galea }, [ [ 'muscle.frontalis_r', galea ] ] ],
-        // (the sheath of the rectus abdominis is not drawn any more: the linea alba beside the muscle, and under the flat muscles that end in it)
-        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': alba }, [ [ 'muscle.rectus_abdominis_r', alba ], [ 'muscle.external_oblique_r', alba ] ] ],
+        // (the sheath of the rectus abdominis is not drawn any more: the linea alba beside the muscle, and under the flat muscles that end in it.
+        // It lies in the groove between the two straight muscles: open from the front, half behind the nearer one from the side)
+        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': alba }, [ [ 'muscle.rectus_abdominis_r', alba, 'front' ], [ 'muscle.external_oblique_r', alba ] ] ],
       ];
       for ( const [ sec, least, tendonsOf, cases ] of VIEWS ) {
         const { ctx, page } = await t.open( '?section=' + sec );
@@ -5186,8 +5258,8 @@ export const CHECKS = [
         t.ok( ! all.bad.length, sec + ': only what hides a deep muscle goes see-through, never what takes part, a tendon or its bones', all.bad.slice( 0, 12 ).join( '; ' ) );
         t.ok( ! all.pale.length, sec + ': no tendon in the picture is lost to it', all.pale.slice( 0, 12 ).join( '; ' ) );
         t.ok( ! all.gone.length, sec + ': "Show only affected muscles" leaves all that take part, with their tendons', all.gone.slice( 0, 12 ).join( '; ' ) );
-        for ( const [ id, tendons ] of cases ) {
-          const r = await page.evaluate( tendonsSeen, { id, tendons } );
+        for ( const [ id, tendons, from ] of cases ) {
+          const r = await page.evaluate( tendonsSeen, { id, tendons, from } );
           for ( const k of tendons ) {
             const x = r?.tendons[ k ];
             // (it may turn or slip behind something as the muscle works, the linea alba as the trunk bends: less than half stays then)

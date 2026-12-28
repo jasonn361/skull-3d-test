@@ -113,7 +113,7 @@ OWN = {
     'draw_knee_capsule': {'kind': 'contract', 'muscle': 'muscle.articularis_genus_r', 'fixed': [-0.0898, 0.554, 0.0083], 'amount': 0,
                           'name': {'vi': 'kéo bao khớp gối lên trên', 'en': 'drawing up of the capsule of the knee joint'}},
     # palmaris brevis (p. 94: it tenses the skin of the palm): its ends in the skin are drawn towards the palmar aponeurosis (SHAPES)
-    'draw_palm_skin': {'kind': 'contract', 'muscle': 'muscle.palmaris_brevis_r', 'fixed': [-0.256, 0.8293, 0.041], 'amount': 0.3,
+    'draw_palm_skin': {'kind': 'contract', 'muscle': 'muscle.palmaris_brevis_r', 'fixed': [-0.2613, 0.8277, 0.0441], 'amount': 0.3,
                        'name': {'vi': 'kéo da bờ trong bàn tay về phía giữa gan tay', 'en': 'drawing of the skin of the medial border of the hand towards the middle of the palm'}},
 }
 # a muscle whose shapes while it plays are worked out with its model (tools/muscles/own_pieces.py, drawn): palmaris brevis goes round

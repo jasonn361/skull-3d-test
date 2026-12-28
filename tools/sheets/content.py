@@ -190,7 +190,7 @@ def pack(name):
     data['sheets'] = {f'muscle.{pid}_r': {'ends': [end(pid, *x) for x in HELD[pid]]} for pid in mine if pid in HELD}
     data['sheets'].update({f'muscle.{pid}_r': {'clear': bone + '_r'} for pid, bone in CLEAR.items() if pid in mine})
     if onto := {f'muscle.{m}_r': [f'muscle.{pid}_r' for pid in on] for m, on in ENDS_ON.items() if set(on) <= set(mine)}:
-        data['onto'] = onto
+        data.setdefault('onto', {}).update(onto)   # (tools/motions/attached.py adds to it)
     for pid in mine:
         node, after = PARTS[pid]['place']
         if node in data['groups']:

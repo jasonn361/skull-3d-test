@@ -25,7 +25,8 @@ bones round it). The commands below are the leg's; for another set its name and 
     NODE_PATH=$(npm root -g) node tools/follow/record.mjs http://127.0.0.1:8765/ \
       mix-vertebral_column-thorax-pelvis-lower_limb--bone-muscle /tmp/follow_lower_limb
                                                                 # what the muscles there do in every movement (2 minutes)
-    OMP_NUM_THREADS=3 $PY tools/follow/shares.py lower_limb     # the shares, into the models of all three levels (2 minutes)
+    OMP_NUM_THREADS=1 $PY tools/follow/shares.py lower_limb     # the shares, into the models of all three levels (2 minutes;
+                                                                # works on all cores but one, FOLLOW_JOBS=n: on n)
     $PY tools/follow/check.py                                   # every set that is built; must end FOLLOW: PASS (1 minute)
     NODE_PATH=$(npm root -g) node tests/motion_width.mjs \
       "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-nerve-vessel"         # MOTION WIDTH: PASS
@@ -49,11 +50,15 @@ along with what was moved since the version REV.
 - check.py: the models hold the lines of `lines/`, all levels move alike, no branch comes off its trunk, no line leaves
   the bone it lies on, none folds back on itself. Needs nothing but the repository; part of the checks before a release.
 - lib.py: the sets, model files in and out, the joints' turns, the hose reckoned as js/follow_tube.js does.
+- pace.py: how fast the shares may change along a line, and which three bones each place keeps where more than three
+  carry it (a small quadratic program a line; used by shares.py).
+- crew.py: works out several lines at a time and comes to what one after the other would come to (used by shares.py).
 - lines/: the middle lines the models' shares were worked out with (check.py reads them).
 
 In a model file: `extras.follow` = the bones a part goes with; `extras.tube` = its middle lines (per line its number of
-stations; per station its place, three bones and their shares, and how much of the short way it takes); `_FOLLOW_AT` =
-the place of each point on those lines (the station before it, plus how far on to the next).
+stations; per station its place, three bones and their shares, and how much of the short way it takes); `extras.past` =
+the bones it only runs past, however near (`past` in lib.py; the app does not read it, tests/layers_move.mjs does);
+`_FOLLOW_AT` = the place of each point on those lines (the station before it, plus how far on to the next).
 
 ## What was learnt
 
@@ -84,6 +89,41 @@ the place of each point on those lines (the station before it, plus how far on t
   stays, a wave goes), not near the joint, where they have to change fast.
 - A bone was left out from 15 cm on. Its share was a few hundredths there still, and the line had a step where it ended. It
   counts up to 30 cm now, and its share runs out by itself.
+
+From the arm, whose lines pass from the neck and the chest over the shoulder blade to the hand:
+
+- What the muscles beside a line say is not always where the line goes. `past` in lib.py: bones that have no part of a
+  line however near they lie (the hanging arm lies against the ribs). `apart`: muscles that do not carry what runs beside
+  them (pectoralis major, latissimus dorsi and serratus anterior are the walls of the armpit, and the vessels and nerves
+  that run through it to the arm go with the humerus, not with the walls). `joins`: bones that lines pass between though
+  no joint joins them (the shoulder blade glides on the ribs).
+- How fast the shares may change goes with the shares themselves: below the shoulder the first half of the way from the
+  shoulder blade to the humerus presses a line together when the arm is raised, the second half draws it out. A limit that
+  holds for every stage of the change kept the vessels on the shoulder blade half way down the arm. So the limit is worked
+  out for the shares as they are, again after every change.
+- Lines that run on into one another are one line for this: in front of the elbow the change from the humerus to the
+  radius takes 4 cm, and the radial nerve parts in two in the middle of it.
+- Where more than three bones carry a line (rib, first thoracic vertebra, shoulder blade, humerus behind the collarbone),
+  which three a place keeps is chosen for the whole line at once, and a bone that comes or goes grows from nothing.
+- What ties two lines that run side by side is by how far the one had to leave its own shares. Drawn to the other's shares,
+  the median nerve hung half way between its muscles and the veins in the fat of the armpit, 4 cm off.
+- Between two bones that come together there may be no room: with the elbow bent, the front of the humerus and of the
+  radius meet, and a nerve that lies on both would be folded up between them. It lifts off both, up to 18 mm in the middle.
+  check.py tells this from a line that simply leaves its bone: there is no room where the line is pressed or drawn out as
+  far as it may be all the way to where it goes with that bone. Such a place is not let go: it is drawn to its bone as near
+  as the line may come.
+- The limits are worked out for the shares as they are, and every line looks at the lines beside it, so one pass does not
+  settle it. Each round tries every movement and tightens the limit where a line folded. The first three rounds move
+  everything; from then on only what folds, is drawn out too far or is off its bone by check.py's own rule is touched, or
+  a line that had become good is spoilt again by its neighbour. It ends when nothing of that is left, and the best round
+  is kept.
+- A line may only lie on a bone all the way if there is a way from that bone to the next one. Nothing joined the ulna to
+  the wrist (no movement turns the one against the other by itself), so the back branch of the ulnar nerve went to the hand
+  by way of the radius and hung 13 mm off the ulna when the forearm turned (`joins`: ulna to the bones beside it).
+- A line has to stay on a bone that stands still as well. When the elbow bends the humerus does not move, and a radial nerve
+  that left it for the forearm was not noticed as long as only the bones that move were asked about.
+- Look at what the app does with the muscles before judging the lines: until PR 116 the biceps' tendon sheet stood still in
+  every joint movement, and the vein in front of it was drawn in two.
 
 ## What it does not see
 

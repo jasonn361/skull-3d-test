@@ -26,7 +26,7 @@ REG = {
     ),
     "skull": (["skull", "vertebral_column"], ["head_muscles", "neck_muscles"], ["larynx_ligaments"]),
 }
-from paths import SOURCE as LIVE, MUSCLES as MUSC, REPO as NEW, ROOM
+from paths import SOURCE as LIVE, MUSCLES as MUSC, REPO as NEW, ROOM, CARTILAGES
 
 SH = NEW + "/tools/ligaments/refit/shapes/%s.npz"
 W_, PATCH, HIDE = 600, 60.0, 0.3
@@ -57,10 +57,13 @@ def shapes(region, lv):
     return {i: (S[f"{lv}/{i}__v"].astype(float) * 1000, S[f"{lv}/{i}__f"].astype(np.int64), S[f"{lv}/{i}__o"] > 0) for i in ids}
 
 
-def balls(joints, lv):
+def balls(joints, lv, now=None):
+    """now: {part: (points, ..)}, where the parts lie now, if that is no longer as in the joint's file"""
     out = []
     for j in joints:
         F = pickle.load(open(f"{WORK}/{j}_{lv}.pkl", "rb"))
+        if now:
+            F = {k: now[k] for k in ("lig." + x.replace("lig.", "") for x in F) if k in now}
         V = np.vstack([np.asarray(x[0]) for x in F.values()])
         lo, hi = V.min(0), V.max(0)
         a = int(np.argmax(hi - lo))
@@ -143,15 +146,41 @@ FACE = {
 }  # samples of a triangle; mm: this much of the outer face stays over the bone between its points
 
 
+def below(N, bone):
+    """{part: the parts that lie under it}, the deepest first: of two outer faces over the same places of the bone the nearer one is the deeper"""
+    X = {}
+    for k, (v, f, top) in N.items():
+        f = f[top[f].all(1)]
+        p = np.vstack([v[top], v[f].mean(1)])
+        h, _, c = bone.sd(p)
+        q = h < 12
+        X[k] = h[q], c[q], cKDTree(c[q]) if q.any() else None, float(np.median(h))
+    D = {k: set() for k in N}
+    for k, j in itertools.combinations(N, 2):
+        a, b = X[k], X[j]
+        if a[2] is None or b[2] is None or (a[1].min(0) > b[1].max(0) + 1).any() or (b[1].min(0) > a[1].max(0) + 1).any():
+            continue
+        d, i = b[2].query(a[1])
+        q = d < 0.8
+        x = float(np.median(a[0][q] - b[0][i[q]])) if q.sum() > 5 else a[3] - b[3]
+        D[k].add(j) if x > 0 else D[j].add(k)
+    out, rest = {}, sorted(N, key=lambda k: X[k][3])
+    while rest:  # (a part comes after all that lie under it; where that goes round in a ring, the one with the fewest of them left)
+        k = min(rest, key=lambda k: len(D[k] & set(rest)))
+        out[k] = D[k]
+        rest.remove(k)
+    return out
+
+
 def back(V, N, bone, low):
-    """between its points the face of a part that was pressed down may cut through the bone, or through a deeper part: there its points go back a little. low: the other solids, which did not move"""
+    """between its points the face of a part that was pressed down may cut through the bone, or through a deeper part: there its points go back a little. low: the other solids, which did not move, and the joint cartilage"""
     mv = {k: np.linalg.norm(V[k] - N[k][0], axis=1) for k in N}
-    mid = {k: float(np.median(bone.sd(N[k][0][N[k][2]])[0])) for k in N}
+    deeper = below(N, bone)
     left = 0
     bx = lambda v: (v.min(0) - 1, v.max(0) + 1)
     st = {k: (Solid([(x[0], x[1])]), *bx(x[0])) for k, x in low.items()}
     S0 = {}
-    for k in sorted(N, key=mid.get):
+    for k in deeper:  # (the deepest first)
         v0, f, top = N[k]
         if mv[k].max() <= 0.01:
             continue
@@ -165,9 +194,7 @@ def back(V, N, bone, low):
         h0 = bone.sd(p0)[0]
         lo, hi = bx(p0)
         O = []
-        for j in N:
-            if j == k or mid[j] > mid[k]:
-                continue
+        for j in deeper[k]:
             a, b = bx(N[j][0])
             if (a < hi).all() and (b > lo).all():
                 if j not in S0:
@@ -209,11 +236,12 @@ def tuck(region, lv, joints, rounds=None):
     inb = lambda x: (x[0].max(0) > lo).all() and (x[0].min(0) < hi).all()
     bone = Solid([x for x in Bn.values() if inb(x)])
     cart = Solid([x for x in [*Bn.values(), *K.values()] if inb(x)]) if K else None
+    sheets = load([region + "_joint_cartilages"], lv, CARTILAGES)  # (the joint cartilage as it is: a face that lies over it is not pressed into it, or the cartilage shows through)
     V = {k: x[0].copy() for k, x in N.items()}
     un = {k: x for k, x in load([region + "_ligaments"], lv, NEW).items() if k not in N}  # (parts that were not refitted)
     for it in range(rounds + 1):
         if it:
-            n = back(V, N, bone, {k: x for k, x in {**OL, **un}.items() if inb(x)})
+            n = back(V, N, bone, {k: x for k, x in {**OL, **un, **sheets}.items() if inb(x)})
             print("   points of a face still under the bone or a deeper part:", n)
         o = look({**Bn, **M, **OL, **un, **{k: (V[k], N[k][1]) for k in N}}, kind, Bl)
         print(f"   round {it}:", *tell(o), flush=True)

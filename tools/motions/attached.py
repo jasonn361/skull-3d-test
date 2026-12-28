@@ -10,6 +10,9 @@ tendons: { a tendon that is a part of its own: [its muscles] }: the calcaneal te
   insertion rows of the relations, and those that its own fact says form it or lie in it (COURSE).
 fastened: { muscle: [bones] }: the bones and cartilages it arises from and inserts on, by the same rows and the facts behind
   them. A muscle pulls on both its ends, so neither goes see-through while it plays (js/play_view.js).
+onto: { muscle: [such a tendon] }: a muscle that reaches no bone at one end, only the tendon it runs out into: it goes along with
+  the bones that the tendon lies on. The tensor fasciae latae ends in the iliotibial tract, and its lower end stayed behind, up
+  to 44 mm, when the thigh turned (2026-12-23). tools/sheets/content.py names the heads of the quadriceps the same way.
 
 Both from the packs' relations.json and facts.json (two sources each); a row can stand in the bone's pack or in the muscle's.
 usage: python3 tools/motions/attached.py        (any time after the layers' builders)"""
@@ -19,6 +22,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 COURSE = {
     'muscle.inguinal_ligament': ['muscle.external_oblique'],  # f.inguinal_ligament.course
 }
+ONTO = {'muscle.tensor_fasciae_latae': 'muscle.iliotibial_tract'}   # f.muscle.tensor_fasciae_latae.insertion
 ENDS = ('origin', 'insertion')
 bare = lambda i: re.sub(r'_[rl]$', '', i)
 side = lambda i: i[-2:] if i[-2:] in ('_r', '_l') else ''
@@ -70,6 +74,9 @@ def main():
         for k, v in (('tendons', tendons), ('fastened', fastened)):
             d.pop(k, None); v = {i: l for i, l in v.items() if l}
             if v: d[k] = v
+        for m, t in ONTO.items():
+            for x in parts:
+                if bare(x) == m: d.setdefault('onto', {})[x] = [i for i in tendons if bare(i) == t and side(i) == side(x)]
         if json.dumps(d) != was: json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         for i, ms in d.get('tendons', {}).items(): print(f'{layer}: {i} of {", ".join(m.replace("muscle.", "") for m in ms)}')
         print(f'{layer}: on no bone: {", ".join(sorted({bare(m).replace("muscle.", "") for m in d["muscles"] if not fastened[m]})) or "none"}')

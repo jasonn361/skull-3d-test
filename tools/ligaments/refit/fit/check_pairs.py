@@ -33,5 +33,5 @@ for k, v in R.items():
         if m.any():
             p = v[q][m]
             out.append((int(m.sum()), round(float(-d.min()), 2), k[4:], o[4:], tuple(int(x) for x in v[q][np.argmin(d)].round())))
-for o in sorted(out, reverse=True)[:40]:
+for o in sorted(out, reverse=True)[: int(os.environ.get("MOST", 40))]:
     print("%5d points of %-30s inside %-30s deepest %.2f at %s" % (o[0], o[2], o[3], o[1], o[4]))

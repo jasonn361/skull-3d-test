@@ -50,7 +50,7 @@ def glb(path):
     return out
 
 
-from paths import SOURCE as ROOT  # noqa: E402
+from paths import SOURCE as ROOT, REPO  # noqa: E402
 
 FILES = {"skull": "models/skull_%s.glb"}
 
@@ -59,6 +59,10 @@ def region(r, level="full", root=None):
     import glob
 
     root = root or ROOT
+    if r == "upper_limb" and root == ROOT != REPO:
+        import place
+
+        root = REPO if place.right() else root  # (the wrist and the hand were set right after the release the sources are read from: the bones as they stand now)
     if r == "skull":
         return glb(f"{root}/models/skull_{level}.glb")
     fs = [f for f in glob.glob(f"{root}/models/{r}/*_{level}.glb") if not f.endswith(".mo.glb")]

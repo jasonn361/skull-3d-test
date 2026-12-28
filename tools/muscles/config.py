@@ -13,6 +13,7 @@ A region file defines PARTS = [(part id, [Z-Anatomy object names]), ...] (the no
           e.g. ['models/upper_limb/upper_limb_{level}.glb'] (default: the region's own bone model); an entry may be
           (file, [part ids]): only these parts of that file (the heart's vessels lie on its chambers, not on the ribs)
   BUDGET, MIN   triangle budgets per level {'full','medium','low'} (default: the muscle budgets)
+  SHEETS  part ids (without _r, _l) of wide thin sheets: their narrow rim does not count in the shading normals (bake.py)
   SOURCE  the manifest's source line (default: Z-Anatomy Startup.blend, the layer's collection)
   NO_SHADE  part ids that cast no contact shade on the other parts when baking (thin sacs wrapped round organs:
           the pleura, the pericardium); default none
@@ -74,6 +75,7 @@ def bone_file(entry, level):
 
 
 FINE_NORMALS = getattr(_m, 'FINE_NORMALS', False)
+SHEETS = getattr(_m, 'SHEETS', ())
 SOURCE = getattr(_m, 'SOURCE', f'Z-Anatomy Startup.blend, collection "{COLLECTION}" (CC BY-SA 4.0)')
 WORK = {('lower_limb', 'muscle'): '/tmp/muscles_build', ('lower_limb', 'ligament'): '/tmp/ligaments_build'}.get(
     (REGION, LAYER), f'/tmp/{DIR}_build')
