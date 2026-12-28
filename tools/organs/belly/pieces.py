@@ -19,8 +19,8 @@ PIECES = [
     ('organ.mesentery', 'abdomen_digestive', 'bowel:mesentery', 15000),
     ('organ.caecum', 'abdomen_digestive', 'gut:caecum', 4500),
     ('organ.appendix', 'abdomen_digestive', 'appendix:appendix+mesoappendix', 5000),
-    ('organ.ascending_colon', 'abdomen_digestive', 'gut:ascending_colon', 9000),
-    ('organ.transverse_colon', 'abdomen_digestive', 'gut:transverse_colon', 12000),
+    ('organ.ascending_colon', 'abdomen_digestive', 'gut:ascending_colon', 10500),
+    ('organ.transverse_colon', 'abdomen_digestive', 'gut:transverse_colon', 14500),
     ('organ.descending_colon', 'abdomen_digestive', 'gut:descending_colon', 9000),
     ('organ.duodenum', 'abdomen_digestive', 'gut:duodenum', 7000),
     ('organ.pancreas', 'abdomen_digestive', 'gland:pancreas', 10000),
@@ -34,12 +34,12 @@ PIECES = [
     ('organ.gallbladder', 'abdomen_digestive', 'gland:gallbladder', 3000),
     ('organ.cystic_duct', 'abdomen_digestive', 'duct:cystic_duct', 1600),
     ('organ.bile_duct', 'abdomen_digestive', 'duct:bile_duct', 2200),
-    ('organ.sigmoid_colon', 'pelvis_digestive', 'sigmoid:sigmoid_colon+sigmoid_mesocolon', 15000),
+    ('organ.sigmoid_colon', 'pelvis_digestive', 'sigmoid:sigmoid_colon+sigmoid_mesocolon', 19000),
     ('organ.rectum', 'pelvis_digestive', 'gut:rectum', 6000),
     ('organ.anal_canal', 'pelvis_digestive', 'gut:anal_canal', 2000),
 ]
 # how the triangles of a bowel with its own mesentery are shared between the two
-SHARES = {'organ.appendix': (3200, 1800), 'organ.sigmoid_colon': (11000, 4000)}
+SHARES = {'organ.appendix': (3200, 1800), 'organ.sigmoid_colon': (15000, 4000)}
 # the sheets of peritoneum that cover other organs: away when the page opens, one switch puts them on (data.py SACS);
 # they cast no contact shade on what they cover
 SHEETS_ON_ORGANS = ['organ.lesser_omentum', 'organ.greater_omentum', 'organ.transverse_mesocolon', 'organ.parietal_peritoneum', 'organ.mesentery']
