@@ -1277,15 +1277,16 @@ export const CHECKS = [
         const gpu = v.gpuString, draw = v.renderNow;
         v.gpuString = () => 'Apple GPU';
         v.renderNow = function () { const t0 = performance.now(); draw.call( this ); while ( performance.now() - t0 < 300 ); }; // (a device far too slow)
-        let tm, c0 = v.frameCount;
+        let tm, c0 = v.frameCount; const begun = []; // (why a run before was cut short, if one was)
         try {
           tm = new M.StageTimer( v, { id: 'a-view', version: 'x', store } );
+          const begin = tm._begin.bind( tm ); tm._begin = () => { begun.push( tm.why ); begin(); };
           tm.poke();
           for ( let i = 0; i < 150 && ( tm.state === 'wait' || tm.state === 'run' ); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 200 ) );
           await new Promise( ( ok ) => setTimeout( ok, 2500 ) );
         } finally { v.gpuString = gpu; v.renderNow = draw; }
         const again = new M.StageTimer( v, { id: 'a-view', version: 'x', store } );
-        return { on: v.together.facts().on, state: tm.state, slow: tm.result?.slow === true, frames: tm.frames, drawn: v.frameCount - c0, again: again.state, run: m.get( 'skull.selftime.run' ) || null, kept: !! m.get( 'skull.selftime' ) };
+        return { on: v.together.facts().on, state: tm.state, slow: tm.result?.slow === true, frames: tm.frames, drawn: v.frameCount - c0, begun, again: again.state, run: m.get( 'skull.selftime.run' ) || null, kept: !! m.get( 'skull.selftime' ) };
       } );
       // (the frame, one with some of the parts drawn together and one with them drawn one by one, and the finished one again)
       t.ok( slow.state === 'done' && slow.slow && slow.frames === 4 && slow.drawn === 4 && slow.on, 'on a device whose frame takes over 150 ms the timing draws four frames, finds that drawing the parts together is not why, and stops', JSON.stringify( slow ) );
