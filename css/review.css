@@ -132,7 +132,7 @@ body.reviewing:not(.rv-card-front) #hint { display: none; }
 :root[data-theme="light"] .rv-option.missed { border-color: #1E8A55; }
 /* five card tabs (with Questions): a smaller gap, so the row fits a 1024 px laptop in English */
 #card-tabs:has(> button:nth-child(5)) { gap: 3px; }
-#card-tabs:has(> button:nth-child(5)) > button:nth-child(n) { padding-left: 2px; padding-right: 2px; }
+#card-tabs > :first-child:nth-last-child(n + 5) ~ button, #card-tabs > button:first-child:nth-last-child(n + 5):nth-child(n) { padding-left: 2px; padding-right: 2px; }
 /* the live score above a question */
 .rv-live { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
 
@@ -467,7 +467,7 @@ body.rv-focus #views .rv-apart[aria-pressed="true"] { background: color-mix(in s
   body.rv-focus #review-panel:is([data-page="result"], [data-page="end"]) { --rv-low: clamp(320px, 66vh, 620px); }
   body.rv-focus .rv-head { flex-wrap: wrap; gap: 8px 10px; min-height: 60px; padding-top: calc(var(--safe-t) + 8px); padding-bottom: 8px; }
   body.rv-focus .rv-title { flex: 1 1 0; }
-  body.rv-focus .rv-head:has(.rv-bar) .rv-title { flex-basis: calc(100% - 130px); }
+  body.rv-focus .rv-head > .rv-title:has(~ .rv-bar) { flex-basis: calc(100% - 130px); }
   .rv-head > .rv-bar { order: 1; flex: 1 1 80px; }
   .rv-head > :is(.rv-count, .rv-live) { order: 2; }
   body.rv-focus .rv-stage { border-radius: 20px; }
@@ -481,9 +481,9 @@ body.rv-focus #views .rv-apart[aria-pressed="true"] { background: color-mix(in s
   body.rv-focus .rv-apart { position: absolute; right: 0; bottom: calc(100% + 8px); }
   /* the line that no part can be picked: after the answers when no button stands under them (over them, it hid two of
      four on a small phone); a refused tap shows it at the top in any case */
-  body.rv-focus .rv-foot:not(:has(.rv-acts > button:not([hidden]))) { position: static; margin-top: 4px; box-shadow: none; }
-  body.rv-focus .rv-foot:not(:has(.rv-acts > button:not([hidden])))::before { display: none; }
-  body.rv-focus .rv-foot:has(.rv-acts > button:not([hidden])) .rv-lock { display: none; }
+  body.rv-focus .rv-foot:not(.has-acts) { position: static; margin-top: 4px; box-shadow: none; }
+  body.rv-focus .rv-foot:not(.has-acts)::before { display: none; }
+  body.rv-focus .rv-foot.has-acts .rv-lock { display: none; }
   /* the answers gone through again: Previous and Next stay in view; the way back to the dashboard goes on above them */
   body.rv-focus .rv-areview > .rv-foot { display: contents; }
   body.rv-focus .rv-areview > .rv-foot > .rv-dash-back { order: 1; flex: none; width: 100%; margin: 6px 0 18px; }

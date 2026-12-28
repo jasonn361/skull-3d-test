@@ -143,7 +143,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 #rail .rail-btn[aria-busy="true"] {
   background: var(--panel-solid); color: var(--hl-ink); font-weight: 700; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
 }
-#rail:has(.rail-btn[aria-busy="true"]) .rail-btn[aria-current="page"] { background: transparent; color: var(--muted); font-weight: 500; box-shadow: none; }
+#rail > .rail-btn[aria-busy="true"] ~ .rail-btn[aria-current="page"], #rail > .rail-btn[aria-current="page"]:has(~ .rail-btn[aria-busy="true"]) { background: transparent; color: var(--muted); font-weight: 500; box-shadow: none; }
 button[aria-busy="true"] > svg { animation: waits 1.2s ease-in-out infinite; }
 @keyframes waits { 50% { opacity: 0.25; } }
 /* (a note page is open: the Display menu and the language are not offered beside it: js/note_page.js modal) */
@@ -234,7 +234,7 @@ html.no3d #fps { display: none; }
 }
 #parts-search::placeholder { color: var(--muted); opacity: 1; }
 /* (no clear button yet: the words keep off the pill's round end) */
-.search:has(#search-clear[hidden]) #parts-search { padding-right: 12px; }
+.search > #parts-search:has(~ #search-clear[hidden]) { padding-right: 12px; }
 #search-clear { border-radius: 50%; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* the layers, while the list is open beside the rail (main.js moves the layer bar here) */
@@ -391,9 +391,9 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 }
 /* no stepper (a group's card, or the parts list not read yet): the name beside the X */
 .card-head:has(#card-step[hidden]) { grid-template-areas: "title close" "title fold"; row-gap: 0; }
-.card-head:has(#card-step[hidden]) #card-fold { display: none; }
+.card-head > #card-step[hidden] ~ #card-fold { display: none; }
 #card.folded .card-head:has(#card-step[hidden]) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title fold close"; }
-#card.folded .card-head:has(#card-step[hidden]) #card-fold { display: inline-grid; }
+#card.folded .card-head > #card-step[hidden] ~ #card-fold { display: inline-grid; }
 .card-title { grid-area: title; min-width: 0; cursor: pointer; }
 #card-step { grid-area: step; display: flex; align-items: center; gap: 4px; min-width: 0; }
 #card-step[hidden] { display: none; }
@@ -736,7 +736,7 @@ h3.sec-head { margin: 0; }
 }
 .tr .tr-gnotes::after { content: ""; position: absolute; inset: -7px -2px -7px -12px; } /* (44 px to the finger: the rest over the count beside it) */
 .tr .tr-gnotes.has { width: auto; padding: 0 6px; gap: 2px; color: var(--hl-ink); background: color-mix(in srgb, var(--hl) 12%, transparent); }
-.tr-group:not(:has(.chev[aria-expanded="true"])) .tr-gnotes:not(.has) { display: none; }
+.tr-group > .chev:not([aria-expanded="true"]) ~ .tr-gnotes:not(.has) { display: none; }
 .tr-part.on { background: var(--hl); color: #fff; }
 #parts-tree .tr.on button:focus-visible { outline-color: #fff; }
 /* the part's colour dot only says something while each bone has its own colour (Display: colour by bone) */
@@ -898,7 +898,7 @@ html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.loo
     grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "title step fold close";
     row-gap: 0; padding-bottom: 4px; touch-action: none;
   }
-  .card-head:has(#card-step[hidden]) #card-fold { display: inline-grid; }
+  .card-head > #card-step[hidden] ~ #card-fold { display: inline-grid; }
   #card-fold { align-self: center; }
   #card .card-head .card-title { cursor: grab; }
   #step-next { max-width: 200px; }
