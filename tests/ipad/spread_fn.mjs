@@ -16,6 +16,32 @@ export const spreadMeasured = ( page, nth = 13 ) => page.evaluate( async ( nth )
   // what always goes together (the data's groups and sets)
   const unitOf = new Map();
   for ( const l of [ ...W.groups.map( ( g ) => [ g.base, ...g.members ] ), ...W.sets ] ) for ( const k of l ) if ( ! unitOf.has( k ) ) unitOf.set( k, l );
+  // The share of the part sel that the others hide where they stand, on the models themselves: their triangles from the eye,
+  // in squares of a quarter of a millimetre, with the depth of each. (Asked where the cubes say that more than a fifth is
+  // covered: they are 2 mm wide and cannot tell a thin part from the one beside it. A vein of the sole, 2 mm across, with
+  // its artery 2 mm off counted as covered by 0 or by 75%, whichever way its cubes fell; 39% of it is.)
+  const hidden = ( sel, to ) => {
+    const e = W.eye, [ u, w ] = W._axes( e ), at = ( k ) => to.get( k ) || zero;
+    // the points of a part as [ across, up, near ], and what they span
+    const shot = ( k ) => { const S = v._shapeOf( k, true ), o = at( k ), p = []; if ( S ) for ( let i = 0; i < S.pos.length; i += 3 ) { const x = [ S.pos[ i ] + o[ 0 ], S.pos[ i + 1 ] + o[ 1 ], S.pos[ i + 2 ] + o[ 2 ] ]; p.push( [ dot( x, u ), dot( x, w ), dot( x, e ) ] ); } return { p, index: S?.index, lo: [ 0, 1, 2 ].map( ( a ) => p.reduce( ( m, x ) => Math.min( m, x[ a ] ), Infinity ) ), hi: [ 0, 1, 2 ].map( ( a ) => p.reduce( ( m, x ) => Math.max( m, x[ a ] ), - Infinity ) ) }; };
+    const A = shot( sel ), c = Math.max( 0.00025, ( A.hi[ 0 ] - A.lo[ 0 ] ) / 1500, ( A.hi[ 1 ] - A.lo[ 1 ] ) / 1500 ), n = [ 0, 1 ].map( ( a ) => Math.ceil( ( A.hi[ a ] - A.lo[ a ] ) / c ) + 1 );
+    const draw = ( S, dot ) => {
+      const p = S.p.map( ( x ) => [ ( x[ 0 ] - A.lo[ 0 ] ) / c, ( x[ 1 ] - A.lo[ 1 ] ) / c, x[ 2 ] ] );
+      for ( let t = 0; t < ( S.index || p ).length; t += 3 ) {
+        const [ a, b, d ] = [ t, t + 1, t + 2 ].map( ( i ) => p[ S.index ? S.index[ i ] : i ] ), area = ( b[ 0 ] - a[ 0 ] ) * ( d[ 1 ] - a[ 1 ] ) - ( d[ 0 ] - a[ 0 ] ) * ( b[ 1 ] - a[ 1 ] );
+        if ( Math.abs( area ) < 1e-9 ) continue;
+        const [ i0, j0 ] = [ 0, 1 ].map( ( x ) => Math.max( 0, Math.ceil( Math.min( a[ x ], b[ x ], d[ x ] ) ) ) ), [ i1, j1 ] = [ 0, 1 ].map( ( x ) => Math.min( n[ x ] - 1, Math.floor( Math.max( a[ x ], b[ x ], d[ x ] ) ) ) );
+        for ( let j = j0; j <= j1; j ++ ) for ( let i = i0; i <= i1; i ++ ) {
+          const s = ( ( i - a[ 0 ] ) * ( d[ 1 ] - a[ 1 ] ) - ( d[ 0 ] - a[ 0 ] ) * ( j - a[ 1 ] ) ) / area, r = ( ( b[ 0 ] - a[ 0 ] ) * ( j - a[ 1 ] ) - ( i - a[ 0 ] ) * ( b[ 1 ] - a[ 1 ] ) ) / area;
+          if ( s >= 0 && r >= 0 && s + r <= 1 ) dot( j * n[ 0 ] + i, a[ 2 ] + s * ( b[ 2 ] - a[ 2 ] ) + r * ( d[ 2 ] - a[ 2 ] ) );
+        }
+      }
+    };
+    const own = new Float32Array( n[ 0 ] * n[ 1 ] ).fill( - Infinity ), over = new Set();
+    draw( A, ( q, d ) => { if ( d > own[ q ] ) own[ q ] = d; } );
+    for ( const k of all ) if ( k !== sel ) { const B = shot( k ); if ( B.p.length && B.hi[ 2 ] > A.lo[ 2 ] && [ 0, 1 ].every( ( a ) => B.lo[ a ] < A.hi[ a ] && B.hi[ a ] > A.lo[ a ] ) ) draw( B, ( q, d ) => { if ( own[ q ] > - Infinity && d > own[ q ] ) over.add( q ); } ); }
+    return over.size / Math.max( 1, own.reduce( ( m, d ) => m + ( d > - Infinity ), 0 ) );
+  };
   for ( const dir of [ W.eyes[ 0 ] || v._eyeDir(), [ 0, 0, 1 ] ] ) {
     W.look( dir );
     const e = W.eye, axes = W._axes( e ); // (the eye the plans are made for: the direction to four digits)
@@ -91,7 +117,8 @@ export const spreadMeasured = ( page, nth = 13 ) => page.evaluate( async ( nth )
       // (in squares that fit the part, 1.5 mm for the smallest: at 3 mm the ring the eye muscles come from counted as
       // covered by the nerve beside it, 78%, while the picture shows all of it)
       const F = Object.create( W ); F.R = { ...W.R, seeCell: Math.min( W.R.seeCell, Math.max( 0.0015, W.parts.get( sel ).R / 14 ) ) }; F._views = new Map();
-      const c = F.covered( sel, e, P.to ), pc = sel + ' ' + Math.round( 100 * c ) + '%'; if ( c > 0.2 ) out.over.push( pc ); if ( c > 0.6 ) out.most.push( pc );
+      let c = F.covered( sel, e, P.to ); if ( c > 0.2 ) c = hidden( sel, P.to );
+      const pc = sel + ' ' + Math.round( 100 * c ) + '%'; if ( c > 0.2 ) out.over.push( pc ); if ( c > 0.6 ) out.most.push( pc );
       // An arm or a leg beside the selected part stays in one piece, where it goes and where it stays. (Only the collar
       // bone may stay on the breastbone where the shoulder blade makes way.)
       for ( const a of hard ) if ( limbs.has( W.homeOf( a ) ) && W.homeOf( a ) !== home ) for ( const b of W.near( a ) ) if ( a < b && ! W.soft.has( b ) && W.homeOf( b ) === W.homeOf( a ) && a + b !== 'clavicle_rscapula_r' && ! gave( a ) && ! gave( b ) && apart( at( a ), at( b ) ) ) out.limb.push( sel + ': ' + a + ' / ' + b );
