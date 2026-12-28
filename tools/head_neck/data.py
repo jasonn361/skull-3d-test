@@ -213,7 +213,7 @@ MUSCLES = [
     M('geniohyoid', 'hn_suprahyoid', 'cơ cằm móng', 'geniohyoid',
       (['mandible.inferior_mental_spine'], 'gai cằm dưới xương hàm dưới', 'the inferior mental spine of the mandible'),
       (['hyoid_bone.body'], 'mặt trước thân xương móng', 'the anterior surface of the body of the hyoid'),
-      ('các sợi của thần kinh C1 đi theo thần kinh hạ thiệt', 'C1 fibres carried by the hypoglossal nerve'), ('kéo xương móng ra trước và lên trên', 'pulls the hyoid forward and up'), alt=['cơ cằm – móng']),
+      ('các sợi của thần kinh C1 đi theo thần kinh hạ thiệt', 'C1 fibres carried by the hypoglossal nerve'), ('kéo xương móng ra trước và lên trên', 'draws the hyoid forwards and upwards'), alt=['cơ cằm – móng']),
     # ---- infrahyoid (quai cổ C1-C3) ----
     M('sternohyoid', 'hn_infrahyoid', 'cơ ức móng', 'sternohyoid',
       (['manubrium', 'clavicle.sternal_end'], 'mặt sau cán ức và đầu ức xương đòn', 'the posterior surface of the manubrium and the sternal end of the clavicle'),
@@ -302,7 +302,7 @@ MUSCLES = [
     M('cricothyroid', 'hn_larynx', 'cơ nhẫn giáp', 'cricothyroid',
       (['larynx.cricoid_cartilage'], 'mặt trước – ngoài cung sụn nhẫn', 'the anterolateral surface of the arch of the cricoid cartilage'),
       (['larynx.thyroid_cartilage'], 'bờ dưới và sừng dưới sụn giáp', 'the inferior border and inferior horn of the thyroid cartilage'),
-      ('nhánh ngoài thần kinh thanh quản trên (dây X)', 'external branch of the superior laryngeal nerve (CN X)'), ('nghiêng sụn giáp ra trước, làm căng dây thanh', 'tilts the thyroid cartilage forward, tensing the vocal folds')),
+      ('nhánh ngoài thần kinh thanh quản trên (dây X)', 'external branch of the superior laryngeal nerve (CN X)'), ('nghiêng sụn giáp ra trước, làm căng dây thanh', 'tilts the thyroid cartilage forwards, tensing the vocal folds')),
     M('posterior_crico_arytenoid', 'hn_larynx', 'cơ nhẫn phễu sau', 'posterior crico-arytenoid',
       (['larynx.cricoid_cartilage'], 'mặt sau mảnh sụn nhẫn', 'the posterior surface of the lamina of the cricoid cartilage'),
       (['larynx.arytenoid_cartilage'], 'mỏm cơ sụn phễu', 'the muscular process of the arytenoid cartilage'),

@@ -79,7 +79,7 @@ def make(cards, facts, ok_fact):
             m1, [four[2], four[3], four[0], four[1]], m1[0], ['f.occlusion.curve_of_spee.identity'], [fw[2], fw[3], fw[0], fw[1]])
     concept(m1[1], 'mcq.articulation:' + m1[1] + ':curve_of_spee_shape',
             {'vi': 'Ở hàm dưới, đường cong Spee (đi qua múi được tô sáng) có hình gì?', 'en': 'In the lower arch, what shape is the curve of Spee (through the highlighted cusp)?'},
-            m1[1:4], [{'vi': 'lõm lên trên', 'en': 'concave (dips upward)'}, {'vi': 'lồi xuống dưới', 'en': 'convex'}, {'vi': 'thẳng', 'en': 'straight'}],
+            m1[1:4], [{'vi': 'lõm lên trên', 'en': 'concave (dips upwards)'}, {'vi': 'lồi xuống dưới', 'en': 'convex'}, {'vi': 'thẳng', 'en': 'straight'}],
             m1[1], ['f.occlusion.curve_of_spee.shape'])
     m2 = ['teeth.lower_second_molar.' + x for x in ('mesiobuccal_cusp', 'mesiolingual_cusp', 'distobuccal_cusp', 'distolingual_cusp')]
     concept(m2[0], 'mcq.articulation:' + m2[0] + ':curve_of_wilson',

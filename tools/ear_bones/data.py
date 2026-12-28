@@ -42,7 +42,7 @@ BONES = {
         ('incus', 'articulation', 'core', 'Chỏm xương búa khớp với thân xương đe.',
          'Its head articulates with the body of the incus.', [VTT, YHN, TMA, KH, GRAY]),
         ('tensor', 'attachment', 'extra', 'Cơ căng màng nhĩ bám tận vào phần trên của cán xương búa; khi co, cơ kéo cán vào trong và làm căng màng nhĩ. Cơ này do một nhánh của thần kinh hàm dưới chi phối.',
-         'The tensor tympani inserts on the upper part of the handle; it pulls the handle inward and tenses the eardrum. A branch of the mandibular nerve supplies it.', [YHN, TMA, KH]),
+         'Tensor tympani is inserted into the upper part of the handle; it draws the handle medially and tenses the tympanic membrane. It is supplied by a branch of the mandibular nerve.', [YHN, TMA, KH]),
     ]},
     'incus': {'vi': 'xương đe', 'en': 'incus', 'la': 'incus', 'alt_en': ['anvil'], 'facts': [
         ('identity', 'identity', 'core', 'Xương đe là xương ở giữa, nối xương búa với xương bàn đạp.',
@@ -74,19 +74,19 @@ LANDMARKS = {
          'The neck is the narrow part just below the head of the malleus.', [YHN, GRAY])]},
     'malleus.handle': {'vi': 'cán xương búa', 'alt_vi': ['cán búa'], 'en': 'handle of malleus', 'alt_en': ['manubrium of malleus'], 'la': 'manubrium mallei', 'facts': [
         ('where', 'attachment', 'core', 'Cán xương búa đi xuống dưới và dính vào mặt trong màng nhĩ.',
-         'The handle runs downward and is attached to the inner surface of the eardrum.', [YHN, KH, GRAY])]},
+         'The handle passes downwards and is attached to the medial surface of the tympanic membrane.', [YHN, KH, GRAY])]},
     'malleus.lateral_process': {'vi': 'mỏm ngoài xương búa', 'en': 'lateral process of malleus', 'la': 'processus lateralis', 'facts': [
         ('where', 'attachment', 'core', 'Mỏm ngoài là một mấu hình nón ở gốc cán xương búa, dính vào phần trên của màng nhĩ.',
          'The lateral process is a conical projection at the root of the handle, attached to the upper part of the tympanic membrane.', [YHN, KH, GRAY])]},
     'malleus.anterior_process': {'vi': 'mỏm trước xương búa', 'en': 'anterior process of malleus', 'la': 'processus anterior', 'depth': 'all', 'facts': [
         ('where', 'attachment', 'core', 'Mỏm trước ở ngay dưới cổ, hướng ra trước; một dây chằng nối mỏm này với khe đá – nhĩ.',
-         'The anterior process lies just below the neck and points forward; a ligament ties it to the petrotympanic fissure.', [YHN, GRAY])]},
+         'The anterior process lies just below the neck and is directed forwards; a ligament attaches it to the petrotympanic fissure.', [YHN, GRAY])]},
     'incus.body': {'vi': 'thân xương đe', 'en': 'body of incus', 'la': 'corpus incudis', 'facts': [
         ('where', 'articulation', 'core', 'Mặt trước của thân xương đe có mặt khớp tiếp nhận chỏm xương búa.',
          'The anterior surface of the body bears the articular facet for the head of the malleus.', [YHN, GRAY])]},
     'incus.short_limb': {'vi': 'trụ ngắn xương đe', 'alt_vi': ['ngành ngắn xương đe'], 'en': 'short limb of incus', 'alt_en': ['short process of incus', 'short crus of incus'], 'la': 'crus breve', 'facts': [
         ('where', 'attachment', 'core', 'Trụ ngắn hướng ra sau; một dây chằng giữ đầu trụ vào thành sau hòm nhĩ.',
-         'The short limb points backward; a ligament holds its tip to the back wall of the tympanic cavity.', [YHN, KH, GRAY])]},
+         'The short limb is directed backwards; a ligament attaches its tip to the posterior wall of the tympanic cavity.', [YHN, KH, GRAY])]},
     'incus.long_limb': {'vi': 'trụ dài xương đe', 'alt_vi': ['ngành dài xương đe'], 'en': 'long limb of incus', 'alt_en': ['long process of incus', 'long crus of incus'], 'la': 'crus longum', 'facts': [
         ('where', 'identity', 'core', 'Trụ dài đi xuống gần như song song với cán xương búa, đầu dưới tận cùng bằng mỏm đậu.',
          'The long limb descends almost parallel to the handle of the malleus and ends in the lenticular process.', [YHN, KH, GRAY])]},
@@ -95,7 +95,7 @@ LANDMARKS = {
          'The lenticular process is the small rounded projection at the end of the long limb; it articulates with the head of the stapes.', [VTT, YHN, KH, GRAY])]},
     'stapes.head': {'vi': 'chỏm xương bàn đạp', 'alt_vi': ['đầu xương bàn đạp'], 'en': 'head of stapes', 'la': 'caput stapedis', 'facts': [
         ('where', 'articulation', 'core', 'Chỏm xương bàn đạp hướng ra ngoài và khớp với mỏm đậu của xương đe.',
-         'The head of the stapes faces outward and articulates with the lenticular process of the incus.', [YHN, KH, GRAY])]},
+         'The head of the stapes is directed laterally and articulates with the lenticular process of the incus.', [YHN, KH, GRAY])]},
     'stapes.neck': {'vi': 'cổ xương bàn đạp', 'en': 'neck of stapes', 'la': None, 'depth': 'all', 'facts': [
         ('where', 'attachment', 'core', 'Cổ là chỗ thắt giữa chỏm và hai trụ; gân cơ bàn đạp bám vào đây.',
          'The neck is the narrow part between the head and the two limbs; the tendon of stapedius is inserted here.', [YHN, KH, GRAY])]},

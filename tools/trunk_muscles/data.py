@@ -181,7 +181,7 @@ F = {
          'Bám tận: 1/3 ngoài xương đòn, mỏm cùng vai và gai vai.',
          'Insertion: lateral third of the clavicle, acromion and spine of the scapula.', [S_TMA1, 'wp-trapezius']),
         ('action', [], 'Phần trên nâng xương vai, phần giữa kéo xương vai vào trong, phần dưới hạ xương vai; phần trên và dưới cùng xoay xương vai lên trên.',
-         'Upper fibres elevate the scapula, middle fibres retract it, lower fibres depress it; upper and lower fibres together rotate it upward.', [S_TMA1, 'wp-trapezius']),
+         'Upper fibres elevate the scapula, middle fibres retract it, lower fibres depress it; upper and lower fibres together rotate it upwards.', [S_TMA1, 'wp-trapezius']),
         ('nerve', [], 'Thần kinh phụ (dây XI), cùng các sợi từ C3 và C4.', 'Accessory nerve (XI), with fibres from C3 and C4.', [S_TMA1, 'wp-trapezius']),
     ],
     'latissimus_dorsi': [
@@ -399,7 +399,7 @@ F = {
     'coccygeus': [
         ('origin', ['hip_bone.ischial_spine'], 'Nguyên ủy: gai ngồi.', 'Origin: the ischial spine.', [S_TMAP, 'wp-coccygeus']),
         ('insertion', ['sacrum', 'coccyx'], 'Bám tận: đầu dưới xương cùng và bờ xương cụt.', 'Insertion: the lower end of the sacrum and the border of the coccyx.', [S_TMAP, 'wp-coccygeus']),
-        ('action', [], 'Kéo xương cụt ra trước.', 'Pulls the coccyx forward.', [S_TMAP, 'wp-coccygeus']),
+        ('action', [], 'Kéo xương cụt ra trước.', 'Pulls the coccyx forwards.', [S_TMAP, 'wp-coccygeus']),
         ('nerve', [], 'Nhánh trước các thần kinh cùng IV và V.', 'Anterior rami of S4 and S5.', [S_TMAP, 'wp-coccygeus']),
     ],
     'bulbospongiosus': [

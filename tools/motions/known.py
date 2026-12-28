@@ -181,12 +181,12 @@ PLAYS = {
     'fibularis_brevis': (LEG, ['subtalar_eversion', 'ankle_plantarflexion'], 'nghiêng ngoài bàn chân và gấp gan chân', 'everts and plantarflexes the foot'),
     'tibialis_posterior': (LEG, ['subtalar_inversion', 'ankle_plantarflexion'], 'nghiêng trong bàn chân và gấp gan chân', 'inverts and plantarflexes the foot'),
     # the sole's spreaders and closers (p. 130 to 132): the movement they are named for; the bending is their help
-    'abductor_hallucis': (LEG, ['mtp_1_abduction'], 'dạng ngón chân cái', 'abducts the big toe'),
+    'abductor_hallucis': (LEG, ['mtp_1_abduction'], 'dạng ngón chân cái', 'abducts the great toe'),
     'abductor_digiti_minimi': (LEG, ['mtp_5_abduction'], 'dạng ngón chân út', 'abducts the little toe'),
     'dorsal_interossei': (LEG, ['mtp_2_abduction_medial', 'mtp_2_abduction_lateral', 'mtp_3_abduction', 'mtp_4_abduction'], 'dạng các ngón chân II–IV', 'abduct toes II to IV'),
     'plantar_interossei': (LEG, [f'mtp_{i}_adduction' for i in (3, 4, 5)], 'khép các ngón chân III–V về phía ngón II', 'adduct toes III to V towards toe II'),
     # psoas minor (p. 66; its fact: Kenhub, Wikipedia): the lower back bends forwards, as in the Play of rectus abdominis
-    'psoas_minor': (LEG, [f'intervertebral_{x}_flexion' for x in LOWER_BACK[3:]], 'góp phần gấp thân ra trước', 'helps bend the trunk forward'),
+    'psoas_minor': (LEG, [f'intervertebral_{x}_flexion' for x in LOWER_BACK[3:]], 'góp phần gấp thân ra trước', 'helps bend the trunk forwards'),
     'articularis_genus': (LEG, ['knee_extension', 'draw_knee_capsule'], 'kéo túi hoạt dịch trên xương bánh chè lên trên khi duỗi gối', 'pulls the suprapatellar bursa upwards as the knee extends'),
     'subclavius': (ARM, ['sink_hang', 'sink_sc'], None, None),
     'palmaris_brevis': (ARM, ['draw_palm_skin'], 'kéo da bờ trong bàn tay về phía giữa gan tay, làm căng da gan bàn tay', 'draws the skin of the medial border of the hand towards the middle of the palm and tenses it'),
@@ -224,7 +224,7 @@ WORDS = {LEG: {
     **dict.fromkeys(['pectineus', 'adductor_magnus', 'gracilis'], ('khép đùi', 'adducts the thigh')),
     **dict.fromkeys(['biceps_femoris', 'short_head_of_biceps_femoris', 'semitendinosus', 'semimembranosus'], ('gấp cẳng chân tại khớp gối', 'flexes the knee')),
     'gastrocnemius': ('gấp gan chân', 'plantarflexes the foot'), 'plantaris': ('góp phần gấp gan chân', 'helps plantarflex the foot'),
-    'adductor_hallucis': ('khép ngón chân cái', 'adducts the big toe'),
+    'adductor_hallucis': ('khép ngón chân cái', 'adducts the great toe'),
 }, ARM: {
     'anconeus': ('hỗ trợ duỗi cẳng tay', 'helps extend the elbow'), 'subclavius': ('kéo xương đòn xuống', 'pulls the clavicle down'),
     'flexor_digitorum_profundus': ('gấp các ngón tay II đến V, kể cả ở khớp gian đốt xa', 'flexes fingers II to V, including at the distal interphalangeal joints'),
@@ -237,7 +237,7 @@ WORDS = {LEG: {
 }, SKULL: {
     'digastric': ('hạ hàm dưới (há miệng)', 'lowers the mandible (opens the mouth)'),
     'mylohyoid': ('nâng sàn miệng và xương móng', 'raises the floor of the mouth and the hyoid'),
-    'lateral_pterygoid': ('đưa hàm dưới ra trước', 'pushes the mandible forward'),
+    'lateral_pterygoid': ('đưa hàm dưới ra trước', 'pushes the mandible forwards'),
     **dict.fromkeys(['medial_pterygoid', 'temporalis'], ('nâng hàm dưới', 'raises the mandible')),
     'nasalis': ('làm hẹp lỗ mũi', 'narrows the nostrils'), 'orbicularis_oculi': ('nhắm mắt', 'closes the eye'),
 }, PELVIS: {

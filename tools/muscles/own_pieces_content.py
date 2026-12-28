@@ -29,7 +29,7 @@ OWN = {
                     'more': [('v', 'variant', 'Cơ này nhiều khi không có: các nghiên cứu chỉ gặp cơ ở khoảng 40–60% số người.',
                               'It is often absent: studies found it in only about 40 to 60% of people.',
                               ['folia-2024-psoas-minor', 'pmc-5991928', 'tma-posterior-abdominal-wall', 'wp-psoas-minor'])],
-                    'role': ('Helps bend the trunk forward; many people do not have this muscle at all.', 'Góp phần gấp thân ra trước; nhiều người hoàn toàn không có cơ này.',
+                    'role': ('Helps bend the trunk forwards; many people do not have this muscle at all.', 'Góp phần gấp thân ra trước; nhiều người hoàn toàn không có cơ này.',
                              ['tma-posterior-abdominal-wall', 'wp-psoas-minor'], [['flexi', 'flexor'], ['present']])},
     'articularis_genus': {'layer': LEG, 'vi': 'cơ khớp gối', 'en': 'articularis genus', 'home': 'thigh', 'group': 'm_thigh_ant', 'after': 'vastus_medialis',
                           'more': [('s', 'structure', 'Cơ gồm vài bó nhỏ, dẹt; đôi khi các bó này dính liền với cơ rộng giữa.',
