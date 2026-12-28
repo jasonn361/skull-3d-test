@@ -2,8 +2,8 @@
 At the very end of a movement the edge of a joint surface can stand out of its capsule although the shares are the best there are: between the first two neck vertebrae, with the head turned all the way,
 11 mm2 of cartilage by 0.6 mm; behind the outer condyle of the thigh bone, with the lower leg turned inwards, 550 mm2 by 1.9 mm. The capsule is looked at from 26 sides in every pose that bends it; round
 such a spot its points are raised at rest, both faces alike, by what is missing and OVER more, at most MOST, softly towards the sides. Which way: outwards as the capsule stands in that pose, turned back.
-What lies on the capsule (ligaments within NEAR of its outer face) is raised with it.
-Points only move, their number and order stay. So the shares still count: the points in shapes/follow_REGION.npz move along, as after crumbs.py. Then build the models again. DRY=1 only says what it would do, JOBS = how many at a time."""
+What lies on the capsule (ligaments within NEAR of its outer face) is raised with it, and its underside stays inside the capsule (under.py), no further than MOST from where it was.
+Points only move, their number and order stay. So the shares still count: the points in shapes/follow_REGION.npz move along, as after crumbs.py. Then build the models again. DRY=1 only says what it would do, JOBS = how many at a time, MOST = the highest raise (mm) if not 2, POSES=1 lists what shows through pose by pose as it is before the raise."""
 
 import sys, os, json
 import numpy as np, scipy.ndimage as nd, igl
@@ -20,6 +20,7 @@ from paths import REPO
 
 PX, LEAST, OVER, MOST, SOFT, NEAR, ROUNDS = 0.1, 0.4, 0.12, 2.0, 0.3, (1.0, 2.5), 12  # mm a pixel (more for a large part); mm2 of a spot that counts; mm; mm; mm less for each mm to the side; what is as near as the
 # first (mm) goes along with it, what is further than the second does not; tries
+MOST = float(os.environ.get("MOST", MOST))  # (MOST=0.45: a part with no place further than half a millimetre from its old surface is not drawn anew for the notes pinned on it, tools/places/step.py)
 TALL, FURTHER, WORTH = 3.0, 0.8, 2.0  # what stands higher over a ligament (mm) is a fold beside it; how far a ligament on the capsule goes further than the capsule at most, and from what area in one pose on (mm2)
 OPEN = {"lig.knee_capsule": ("patella",)}  # a bone that lies in an opening of its capsule: seen there it does not come through it
 EDGE = {"lig.knee_capsule": ("lig.medial_meniscus", "lig.lateral_meniscus")}  # what shows in a gap of the capsule: beside it (up to 3 mm) the capsule stays, or the gap loses its even border
@@ -228,7 +229,7 @@ def lift(job):
             need[q], way[q] = here[q], np.einsum("nji,nj->ni", turn, vnormals(p, fo))[q]
         worst = max(sizes, default=(0, ""))
         if whole:
-            now = (sum(a for a, _ in sizes), by.copy(), worst)
+            now = (sum(a for a, _ in sizes), by.copy(), worst, sizes)
             first, best = first or now, now if best is None or now[0] < 0.85 * best[0] else best  # (a raise that brings little is none)
             if worst[0] < LEAST or (i and now[0] > 0.7 * last):
                 break
@@ -244,6 +245,11 @@ def lift(job):
         by[out] = even(by[out], apart, most[out])
     say = f"{lv} {part[4:]} at {c0.round().astype(int).tolist()}: shows through {first[0]:.1f} mm2 (the largest {first[2][0]:.1f}, {first[2][1]}) > {best[0]:.1f} ({best[2][0]:.1f} {best[2][1]}), "
     far = np.linalg.norm(best[1], axis=1)
+    if os.environ.get("POSES"):  # (the sum over all poses can hide one pose that got worse)
+        per = {}
+        for a, k in first[3]:
+            per.setdefault(k, []).append(a)
+        say = "".join(f"  {lv} {part[4:]} {k}: {sum(x):.1f} mm2 (the largest {max(x):.1f})\n" for k, x in per.items()) + say
     return best[1][mate], say + f"points moved {int((far > 0.01).sum())}, at most {far.max():.2f} mm" if first[2][0] >= LEAST else ""
 
 
@@ -344,6 +350,13 @@ def over(job):
     far = np.linalg.norm(best[2], axis=1).max()
     say = f"{lv} {part[4:]} at {c0.round().astype(int).tolist()}: a capsule stood over {first[0]:.1f} mm2 more of it ({first[1]:.1f} in one pose) > {best[0]:.1f} ({best[1]:.1f}), at most {far:.2f} mm further"
     return best[2][mate], say if first[1] >= LEAST else ""
+
+
+def within(gone, u, most):
+    """how much of its step u a point that has gone already may take, to end no further than most from where it stood"""
+    a, b, c = (u * u).sum(1), (gone * u).sum(1), (gone * gone).sum(1) - most**2
+    t = (-b + np.sqrt(np.maximum(b * b - a * c, 0))) / np.maximum(a, 1e-12)
+    return np.clip(np.where(a > 1e-12, t, 0), 0, 1)
 
 
 def move(lv, part, by):
@@ -455,6 +468,17 @@ if __name__ == "__main__":
         if not again:
             break
         print("\n".join(x for x in say if ": back " in x), flush=True)
+    import under
+
+    for l in sorted({l for l, _ in raised}):  # the undersides of the ligaments that went along still end inside the capsule they lie on: with the bones hidden they would come through its inner face
+        ks = sorted({p for m, p in raised if m == l} | {k for (m, k), (_, _, went) in on.items() if m == l and went.any()})
+        P = {k: (S[f"{l}/{k}__v"].astype(float) * 1000, S[f"{l}/{k}__f"].astype(np.int64), S[f"{l}/{k}__o"] == 1) for k in ks}
+        for k, v in under.lift(P).items():
+            if (l, k) in on:
+                u = v - P[k][0]
+                u *= within(P[k][0] - first[0][f"{l}/{k}__v"].astype(float) * 1000, u, MOST)[:, None]
+                move(l, k, u)
+                say.append(f"{l} {k[4:]}: its underside stays inside the capsule, {int((np.abs(u).max(1) > 0.005).sum())} points, at most {np.linalg.norm(u, axis=1).max():.2f} mm")
     print("\n".join(x for x in say if ": back " not in x))
     if not os.environ.get("DRY"):
         [np.savez_compressed(p, **x) for p, x in zip(files, (S, N))]
