@@ -1577,7 +1577,7 @@ function wireControls() {
     syncApart();
   } );
   railArrows = new RailArrows( {
-    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'rail' ), $( 'parts-tab' ), $( 'stage-search' ), $( 'layer-bar' ), $( 'cut-bar' ), $( 'parts-drawer' ), $( 'views' ), $( 'spread-amount' ), $( 'hint' ), $( 'notice' ), $( 'update-banner' ), $( 'btn-putback' ) ],
+    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'rail' ), $( 'parts-tab' ), $( 'stage-search' ), $( 'layer-bar' ), $( 'btn-layers' ), $( 'cut-bar' ), $( 'parts-drawer' ), $( 'views' ), $( 'spread-amount' ), $( 'hint' ), $( 'notice' ), $( 'update-banner' ), $( 'btn-putback' ) ],
     // the arrows went away with the keyboard focus: to the card's spread button, else the model
     focusOut: () => { const b = $( 'btn-apart' ); return ! $( 'card' ).hidden && ! b.disabled && b.getClientRects().length ? b : $( 'view' ); },
     // a tap on "back in place": a second tap of a double tap where it stood picks nothing
@@ -2421,7 +2421,7 @@ function placePutBack() {
   b.hidden = false;
   const app = $( 'app' ).getBoundingClientRect(), W = app.width, H = app.height, ins = viewer.insets;
   const w = b.offsetWidth, h = b.offsetHeight;
-  const boxes = [ 'rail', 'parts-tab', 'stage-search', 'layer-bar', 'cut-bar', 'parts-drawer', 'card', 'hint', 'notice', 'update-banner', 'display-menu', 'speed', 'views', 'spread-amount' ]
+  const boxes = [ 'rail', 'parts-tab', 'stage-search', 'layer-bar', 'btn-layers', 'cut-bar', 'parts-drawer', 'card', 'hint', 'notice', 'update-banner', 'display-menu', 'speed', 'views', 'spread-amount' ]
     .map( ( id ) => $( id ) ).filter( ( el ) => el && ! el.hidden && el.getClientRects().length )
     .map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 && r.height > 0 )
     .map( ( r ) => ( { l: r.left - app.left, r: r.right - app.left, t: r.top - app.top, b: r.bottom - app.top } ) );
