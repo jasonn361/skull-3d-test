@@ -260,14 +260,16 @@ export async function runCases( app, { check, stage, out } ) {
     stage( 'relations: groups and counts' );
     await show( top.part );
     const order = all( panel, '.rel-grp' ).map( ( box ) => box.dataset.group );
-    test( 'relations: the groups stand in one order, and only the ones this kind of card can never have rows in are left out', order.join() === index.groupsFor( top.id ).join()
+    test( 'relations: the groups stand in one order, and none that has rows is left out', order.join() === index.groupsFor( top.id ).join()
       && RELATION_GROUPS.every( ( group ) => order.includes( group ) || ! index.counts( top.id, 'all' )[ group ] ), order );
-    // "Attachments" stands on the card of a muscle or a ligament alone: a bone, a nerve or a vessel is attached
-    // nowhere (coordinator, 2026-12-22), but for a cartilage that has such rows; no group with rows is ever left out
+    // no group with rows is ever left out, and one without rows stands only for a layer that the part's region has not
+    // got yet (coordinator, 2026-12-28)
+    const layerOf = { ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel' };
     const kinds = new Map(), groupBad = [];
     for ( const card of cards ) {
       const layer = index.entity( card.id )?.layer, drawn = index.groupsFor( card.id );
-      if ( drawn.includes( 'attachments' ) !== ( layer === 'muscle' || layer === 'ligament' || card.views.some( ( view ) => view.group === 'attachments' ) ) || card.views.some( ( view ) => ! drawn.includes( view.group ) ) ) groupBad.push( card.id );
+const live = index.layersAt( card.id ), counts = index.counts( card.id, 'all' );
+      if ( ! live || drawn.some( ( group ) => ! counts[ group ] && ( ! layerOf[ group ] || live.has( layerOf[ group ] ) ) ) || card.views.some( ( view ) => ! drawn.includes( view.group ) ) ) groupBad.push( card.id );
       if ( ! kinds.has( layer ) ) kinds.set( layer, card );
     }
     for ( const [ layer, card ] of kinds ) {
@@ -278,7 +280,7 @@ export async function runCases( app, { check, stage, out } ) {
     await show( top.part );
     const turned = cards.filter( ( card ) => /insertion.*origin/.test( card.views.filter( ( view ) => view.group === 'attachments' ).map( ( view ) => view.rel.type ).join() ) );
     test( 'relations: a muscle\'s origins stand before its insertions', ! turned.length, turned.slice( 0, 8 ).map( ( card ) => card.id ) );
-    test( 'relations: only a muscle or a ligament has the group of its attachments, and no card leaves out a group that has rows', ! groupBad.length, { bad: groupBad.slice( 0, 8 ), kinds: [ ...kinds.keys() ] } );
+    test( 'relations: an empty group stands only for a layer the region has not got yet, and no card leaves out a group that has rows', ! groupBad.length, { bad: groupBad.slice( 0, 8 ), kinds: [ ...kinds.keys() ] } );
     test( 'relations: every group is closed until it is tapped', ! panel.querySelector( '.rel-grp.open' ) && ! panel.querySelector( '.rel-row' ) );
     // (the rows once stood in a second column, past the screen's edge on an upright iPad)
     const first = RELATION_GROUPS.find( ( group ) => countOf( group ) > 0 );

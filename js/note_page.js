@@ -15,7 +15,7 @@ import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book, forgetLeaf } from './notes_book.js';
-import { latinOf, nowId } from './content.js';
+import { contentPartId, latinOf, nowId } from './content.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 import { PLACES, isOld, spotNow, spotThen, viewNow, sameModel, asThen } from './places.js';
 
@@ -316,11 +316,34 @@ export function labelRows( sheet, n, below, top ) {
   }
   return rows;
 }
+// A joint or a space painted on a bone lies over the bone's own places: the hip joint on the head of the femur. Of the two
+// the page asks for the bone's own place, as the textbook's figure of the bone does (coordinator, 2026-12-28). It goes when
+// at least half of it lies on places of which it covers half or more; a suture within a larger part stays.
+const OF_NO_BONE = /^(joint|space)\./;
+function overOwnPlaces( regions, entry, own ) {
+  const faces = regions?.facesOf( entry.id );
+  if ( ! faces?.size ) return false;
+  const held = new Set();
+  for ( const place of own ) {
+    const its = regions.facesOf( place.id );
+    if ( ! its?.size ) continue;
+    let all = 0, shared = 0;
+    for ( const [ face, area ] of its ) { all += area; if ( faces.has( face ) ) shared += area; }
+    if ( shared >= all / 2 ) for ( const face of its.keys() ) if ( faces.has( face ) ) held.add( face );
+  }
+  let all = 0, over = 0;
+  for ( const [ face, area ] of faces ) { all += area; if ( held.has( face ) ) over += area; }
+  return over >= all / 2;
+}
 // the landmarks of a part that a label page can ask for (the ones her depth setting shows)
 export function labelEntries( app, partId ) {
   const lm = app.landmarks;
   if ( ! lm || typeof lm.cardRows !== 'function' ) return [];
-  try { return lm.cardRows( { id: partId } ).filter( ( e ) => lm.entitled( e ) ); } catch ( e ) { return []; }
+  try {
+    const list = lm.cardRows( { id: partId } ).filter( ( e ) => lm.entitled( e ) );
+    const own = list.filter( ( e ) => e.id.startsWith( contentPartId( partId ) + '.' ) );
+    return list.filter( ( e ) => ! OF_NO_BONE.test( e.id ) || ! overOwnPlaces( lm.regions, e, own ) );
+  } catch ( e ) { return []; }
 }
 // ---- where a label line ends. A line must end on its landmark as the picture shows it: on the
 // coloured patch of a region (its middle as seen from here, not the stored pin, which can sit on the
