@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 from landmarks import Round, fields, log, rings  # noqa: E402
-from meshops import halve  # noqa: E402
+from meshops import halve, no_needles  # noqa: E402
 
 COLUMNS = (('POSITION', np.float32, 3), ('NORMAL', np.float32, 3), ('COLOR_0', np.uint16, 4), ('_SNORMAL', np.float32, 3), ('_AUX', np.float32, 4))
 # (longest edge beside a border, how far off the drawn border may be), metres: the parts as wide as the chest, the valves (two
@@ -40,6 +40,7 @@ COLUMNS = (('POSITION', np.float32, 3), ('NORMAL', np.float32, 3), ('COLOR_0', n
 WIDE, SMALL, OTHERS = (0.0040, 0.00030), (0.0012, 0.00006), (0.0025, 0.00015)
 
 RINGED = 'trachea', 'main_bronchus'
+NEAR = 0.0004        # a colour's value this near its border draws the border's line on a picked part, metres
 SOFT = 0.0012        # the mark runs from 0 to 1 over this distance on each side of a ring's border, metres of its field
 EVEN = 0.0010        # the longest edge of the copy the rings are found on
 
@@ -160,15 +161,15 @@ def ring_marks(shapes):
 
 def torn(at, aim, least):
     """picks the edges longer than `least` along which the straight line between their two ends would draw a ring's border more than
-    `aim` off (metres)"""
+    `aim` off (metres), or all but draw one where there is none: an edge right across a ring from border to border"""
     mark = lambda x: at(x[:, :3], x[:, 3:6])      # noqa: E731
 
     def pick(v, edge, d):
         a, b = v[edge[:, 0], :6], v[edge[:, 1], :6]
         A, B, bad = mark(a), mark(b), np.zeros(len(edge), bool)
         for t in (0.25, 0.5, 0.75):
-            true, drawn = mark(a + (b - a) * t), A + (B - A) * t
-            bad |= (np.abs(true - drawn) * 2 * SOFT > aim) & ((true < 0.5) != (drawn < 0.5))
+            true, drawn = mark(a + (b - a) * t), A + (B - A) * t; off = np.abs(true - drawn) * 2 * SOFT
+            bad |= (off > aim) & ((true < 0.5) != (drawn < 0.5)) | (off > NEAR) & (np.abs(drawn - 0.5) * 2 * SOFT < NEAR)
         return bad & (d > least)
     return pick
 
@@ -200,6 +201,7 @@ def main(place, work):
         for pid, at in marks.items():
             v, f, _ = halve(*light[pid], torn(at, aim, least)); v[:, 9] = at(v[:, :3], v[:, 3:6]) * 65535    # (the fourth of COLOR_0's four)
             log(level, pid, len(light[pid][1]), '->', len(f)); light[pid] = (v, f)
+        light = {pid: no_needles(*x) for pid, x in light.items()}
         write_bake(work, light, meta, level)
     subprocess.run(['node', os.path.join(ROOT, 'tools/muscles/write_glb.mjs'), work], check=True, cwd=ROOT)
     subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools/muscles/check.py')], check=True, cwd=ROOT)

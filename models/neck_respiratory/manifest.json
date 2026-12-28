@@ -15,66 +15,66 @@
   "min": [
    -0.010855,
    1.421292,
-   -0.002252
+   -0.002251
   ],
   "max": [
-   0.011014,
-   1.455286,
-   0.017985
+   0.011016,
+   1.456774,
+   0.017982
   ]
  },
  "levels": {
   "low": {
    "file": "models/neck_respiratory/organs_low.glb",
-   "triangles": 604,
-   "vertices": 302,
-   "bytes": 23592,
+   "triangles": 1770,
+   "vertices": 885,
+   "bytes": 65576,
    "bbox": {
     "min": [
-     -0.010994,
-     1.421517,
-     -0.002289
+     -0.011004,
+     1.421508,
+     -0.002273
     ],
     "max": [
-     0.010961,
-     1.455287,
-     0.017947
+     0.011157,
+     1.456913,
+     0.017951
     ]
    }
   },
   "medium": {
    "file": "models/neck_respiratory/organs_medium.glb",
-   "triangles": 1372,
-   "vertices": 686,
-   "bytes": 51244,
+   "triangles": 1956,
+   "vertices": 978,
+   "bytes": 72272,
    "bbox": {
     "min": [
-     -0.010912,
-     1.421363,
-     -0.00229
+     -0.010874,
+     1.42133,
+     -0.002257
     ],
     "max": [
-     0.010972,
-     1.455287,
-     0.017941
+     0.010963,
+     1.45678,
+     0.017886
     ]
    }
   },
   "full": {
    "file": "models/neck_respiratory/organs_full.glb",
-   "triangles": 3866,
-   "vertices": 1933,
-   "bytes": 141044,
+   "triangles": 4552,
+   "vertices": 2276,
+   "bytes": 165740,
    "bbox": {
     "min": [
      -0.010855,
      1.421292,
-     -0.002252
+     -0.002251
     ],
     "max": [
-     0.011014,
-     1.455286,
-     0.017985
+     0.011016,
+     1.456774,
+     0.017982
     ]
    }
   }
@@ -92,32 +92,32 @@
    "layer": "respiratory",
    "en": "Cervical part of the trachea",
    "vi": "Phần cổ của khí quản",
-   "color": "#7FB7BE",
+   "color": "#B9A6D3",
    "natural": "#DCD3C2",
    "material": "organ",
    "marked": "cartilage",
    "source_object": "trachea_cervical (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 604,
-    "medium": 1372,
-    "full": 3866
+    "low": 1770,
+    "medium": 1956,
+    "full": 4552
    },
    "bbox": {
     "min": [
      -0.010855,
      1.421292,
-     -0.002252
+     -0.002251
     ],
     "max": [
-     0.011014,
-     1.455286,
-     0.017985
+     0.011016,
+     1.456774,
+     0.017982
     ]
    },
    "center": [
-    8e-05,
-    1.438289,
-    0.007866
+    8.1e-05,
+    1.439033,
+    0.007865
    ]
   }
  ],

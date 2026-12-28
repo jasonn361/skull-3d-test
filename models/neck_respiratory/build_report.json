@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/neck_respiratory/organs_low.glb",
-   "triangles": 1040,
-   "vertices": 520,
-   "bytes": 39292,
+   "triangles": 1770,
+   "vertices": 885,
+   "bytes": 65576,
    "bbox": {
     "min": [
      -0.011004,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/neck_respiratory/organs_medium.glb",
-   "triangles": 1452,
-   "vertices": 726,
-   "bytes": 54124,
+   "triangles": 1956,
+   "vertices": 978,
+   "bytes": 72272,
    "bbox": {
     "min": [
      -0.010874,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/neck_respiratory/organs_full.glb",
-   "triangles": 4086,
-   "vertices": 2043,
-   "bytes": 148964,
+   "triangles": 4552,
+   "vertices": 2276,
+   "bytes": 165740,
    "bbox": {
     "min": [
      -0.010855,
@@ -78,14 +78,14 @@
     "built:trachea_cervical (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 1040,
-    "medium": 1452,
-    "full": 4086
+    "low": 1770,
+    "medium": 1956,
+    "full": 4552
    },
    "vertices": {
-    "low": 520,
-    "medium": 726,
-    "full": 2043
+    "low": 885,
+    "medium": 978,
+    "full": 2276
    },
    "bbox": {
     "min": [

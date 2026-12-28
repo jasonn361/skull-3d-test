@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_respiratory/organs_low.glb",
-   "triangles": 27884,
-   "vertices": 13836,
-   "bytes": 1017916,
+   "triangles": 37448,
+   "vertices": 18618,
+   "bytes": 1362276,
    "bbox": {
     "min": [
      -0.131576,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_respiratory/organs_medium.glb",
-   "triangles": 69732,
-   "vertices": 34760,
-   "bytes": 2524548,
+   "triangles": 76994,
+   "vertices": 38392,
+   "bytes": 2786084,
    "bbox": {
     "min": [
      -0.131581,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_respiratory/organs_full.glb",
-   "triangles": 151904,
-   "vertices": 75846,
-   "bytes": 5482836,
+   "triangles": 158106,
+   "vertices": 78947,
+   "bytes": 5706108,
    "bbox": {
     "min": [
      -0.131581,
@@ -92,15 +92,15 @@
    "layer": "respiratory",
    "en": "Thoracic part of the trachea",
    "vi": "Phần ngực của khí quản",
-   "color": "#7FB7BE",
+   "color": "#B9A6D3",
    "natural": "#DCD3C2",
    "material": "organ",
    "marked": "cartilage",
    "source_object": "trachea_thoracic (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 744,
-    "medium": 1862,
-    "full": 6822
+    "low": 4460,
+    "medium": 3722,
+    "full": 7954
    },
    "bbox": {
     "min": [
@@ -127,15 +127,15 @@
    "side": "R",
    "en": "Right main bronchus",
    "vi": "Phế quản chính phải",
-   "color": "#5FA8B5",
+   "color": "#A78FC9",
    "natural": "#DCD3C2",
    "material": "organ",
    "marked": "cartilage",
    "source_object": "right_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 548,
-    "medium": 1372,
-    "full": 4820
+    "low": 3208,
+    "medium": 3740,
+    "full": 7224
    },
    "bbox": {
     "min": [
@@ -162,15 +162,15 @@
    "side": "L",
    "en": "Left main bronchus",
    "vi": "Phế quản chính trái",
-   "color": "#5FA8B5",
+   "color": "#A78FC9",
    "natural": "#DCD3C2",
    "material": "organ",
    "marked": "cartilage",
    "source_object": "left_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 566,
-    "medium": 1416,
-    "full": 5184
+    "low": 3760,
+    "medium": 4460,
+    "full": 7882
    },
    "bbox": {
     "min": [
@@ -197,14 +197,14 @@
    "side": "R",
    "en": "Right superior lobar bronchus",
    "vi": "Phế quản thùy trên phải",
-   "color": "#3E8E9C",
+   "color": "#7F63AE",
    "natural": "#D8CEBB",
    "material": "organ",
    "source_object": "right_superior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
     "low": 1012,
     "medium": 2532,
-    "full": 5916
+    "full": 5912
    },
    "bbox": {
     "min": [
@@ -231,7 +231,7 @@
    "side": "R",
    "en": "Right middle lobar bronchus",
    "vi": "Phế quản thùy giữa phải",
-   "color": "#57A0AD",
+   "color": "#9579BE",
    "natural": "#D8CEBB",
    "material": "organ",
    "source_object": "right_middle (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
@@ -265,7 +265,7 @@
    "side": "R",
    "en": "Right inferior lobar bronchus",
    "vi": "Phế quản thùy dưới phải",
-   "color": "#2F7C8A",
+   "color": "#61468F",
    "natural": "#D8CEBB",
    "material": "organ",
    "source_object": "right_inferior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
@@ -299,14 +299,14 @@
    "side": "L",
    "en": "Left superior lobar bronchus",
    "vi": "Phế quản thùy trên trái",
-   "color": "#3E8E9C",
+   "color": "#7F63AE",
    "natural": "#D8CEBB",
    "material": "organ",
    "source_object": "left_superior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
     "low": 1146,
     "medium": 2866,
-    "full": 7906
+    "full": 7902
    },
    "bbox": {
     "min": [
@@ -333,14 +333,14 @@
    "side": "L",
    "en": "Left inferior lobar bronchus",
    "vi": "Phế quản thùy dưới trái",
-   "color": "#2F7C8A",
+   "color": "#61468F",
    "natural": "#D8CEBB",
    "material": "organ",
    "source_object": "left_inferior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 1316,
-    "medium": 3294,
-    "full": 9680
+    "low": 1314,
+    "medium": 3288,
+    "full": 9676
    },
    "bbox": {
     "min": [
@@ -374,7 +374,7 @@
    "triangles": {
     "low": 2232,
     "medium": 5584,
-    "full": 11692
+    "full": 11688
    },
    "bbox": {
     "min": [
@@ -476,7 +476,7 @@
    "triangles": {
     "low": 2556,
     "medium": 6392,
-    "full": 13298
+    "full": 13294
    },
    "bbox": {
     "min": [
@@ -508,9 +508,9 @@
    "material": "organ",
    "source_object": "Inferior lobe of left lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
    "triangles": {
-    "low": 2728,
-    "medium": 6824,
-    "full": 13262
+    "low": 2724,
+    "medium": 6820,
+    "full": 13250
    },
    "bbox": {
     "min": [

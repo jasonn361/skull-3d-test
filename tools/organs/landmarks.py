@@ -62,7 +62,7 @@ class Part:
     """A part at its detailed level; its fields live on the welded points (v, n), `corner` leads back to the model's"""
 
     def __init__(self, pid, shape=None):
-        self.rid, self.id = MEMBER[pid], pid
+        self.packed = shape is None; self.rid, self.id = MEMBER[pid], pid
         m = SL.meshes(self.rid, 'full')[pid] if shape is None else dict(zip('vf', shape))
         _, first, self.corner = np.unique(m['v'].round(6), axis=0, return_index=True, return_inverse=True)
         self.corner = self.corner.reshape(-1)
@@ -79,6 +79,10 @@ class Part:
         for k in range(3):
             np.add.at(self.area, self.f[:, k], np.linalg.norm(fn, axis=1) / 6)
         self._lu, self._graph, self._tree = {}, None, None
+
+    def welded(self, x):
+        """values of the model's own points on the welded ones"""
+        out = np.zeros(len(self.v)); out[self.corner] = x; return out
 
     @property
     def edges(self):
@@ -563,6 +567,7 @@ def tidy(p, field, least=0.00002):
 # to the next chamber, the way over the surface), which trembles by a millimetre or so from point to point
 EVEN = (('valve', 0.0005), ('bronchus', 0.0008), ('trachea', 0.0008), ('oesophagus', 0.0012), ('pleura', 0.0020), ('pericardium', 0.0020), ('', 0.0015))
 WIDER = {'hilum': 0.0030, 'pressed': 0.0025, 'lung_surface': 0.0025, 'segment': 0.0025}     # (large areas of the lungs)
+ON_RINGS = ('rings', 'between_rings')              # (their border is that of the rings' colour)
 AS_THEY_ARE = ('cords', 'leaflet', 'cusp', 'nodules', 'rings', 'between_rings')   # (many small pieces by nature)
 
 
@@ -820,14 +825,35 @@ def ring_field(R, pid):
     return airway.ring_border(key, p.v, d['V'][np.unique(d['F'][d['part'] == airway.PARTS.index(key)])], d['cut_' + key])
 
 
-def rings(R, pid):
+def ringed_wall(R, pid):
+    """below 0 on the part of the outside that has rings and bands: not on the membranous wall, not past the fork"""
     p = R.part(pid); out, *_ = tube_frame(R, pid)
-    return both(ring_field(R, pid), -flat_back(R, pid), fork(R, pid), p.edge(out, 0.001))
+    return both(-flat_back(R, pid), fork(R, pid), p.edge(out, 0.001))
+
+
+def rings(R, pid):
+    return both(ring_field(R, pid), ringed_wall(R, pid))
 
 
 def between_rings(R, pid):
-    p = R.part(pid); out, *_ = tube_frame(R, pid)
-    return both(-ring_field(R, pid), -flat_back(R, pid), fork(R, pid), p.edge(out, 0.001))
+    return both(-ring_field(R, pid), ringed_wall(R, pid))
+
+
+def on_rings(R, p, rule, lv='full'):
+    """the rings, or the bands between them, on a level's own points: they end where the rings' colour ends there (finer.py: 0 on a ring, 1
+    beside it), so that the two borders are one line"""
+    m = SL.meshes(p.rid, lv)[p.id]; ring = (np.asarray(m['mesh'].visual.vertex_attributes['color'])[:, 3] / 65535 - 0.5) * 2 * MM
+    if rule == 'rings':
+        return ring
+    room = R.kept(('ringed wall', p.id), lambda: p.even(np.clip(ringed_wall(R, p.id), -3 * MM, 3 * MM), 0.8 * MM))
+    return both(-ring, carried(p, m, room))
+
+
+def carried(p, m, field):
+    """a field of the detailed level at the points of another level: from the nearest places that face the same way (a thin wall's other
+    side lies nearer than many of them)"""
+    d, i = p.tree.query(m['v'], k=12); w = ((p.n[i] * unit(m['n'])[:, None]).sum(2) > 0.2) / (d + 1e-4) ** 2
+    w[w.sum(1) == 0, 0] = 1; return (w * field[i]).sum(1) / w.sum(1)
 
 
 def fork(R, pid):
@@ -1091,16 +1117,14 @@ def covered(v, f, field):
     return float((a * (field[f] < 0).mean(1)).sum())
 
 
-def levels(p, field):
+def levels(p, field, R=None, rule=None):
     """the field on every level's own points; on the light ones widened until it covers as much as on the detailed one"""
+    if rule in ON_RINGS:
+        return {lv: on_rings(R, p, rule, lv) for lv in SL.LEVELS}
     out = {'full': field[p.corner]}
     want = covered(p.v, p.f, field)
     for lv in SL.LEVELS[1:]:
-        m = SL.meshes(p.rid, lv)[p.id]
-        d, i = p.tree.query(m['v'], k=12)
-        w = ((p.n[i] * unit(m['n'])[:, None]).sum(2) > 0.2) / (d + 1e-4) ** 2
-        w[w.sum(1) == 0, 0] = 1
-        g = (w * field[i]).sum(1) / w.sum(1)
+        m = SL.meshes(p.rid, lv)[p.id]; g = carried(p, m, field)
         for wider in np.arange(0, 0.0061, 0.0005):
             if covered(m['v'], m['f'], g - wider) >= 0.8 * want:
                 break
@@ -1137,7 +1161,7 @@ def fields(R, place, only=None, trial=False):
             if f is None or not (f < 0).any():
                 log('--', cid, pid, 'nothing there')
                 continue
-            f = evened(R.part(pid), f, name)
+            p = R.part(pid); f = p.welded(on_rings(R, p, name)) if name in ON_RINGS and p.packed else evened(p, f, name)
             out.append((row, R.part(pid), f))
             log(cid, pid, round(covered(R.part(pid).v, R.part(pid).f, f) * 1e6, 1), 'mm2')
     return out
@@ -1236,7 +1260,7 @@ def write_member(R, rid, found, place):
     cards = {}
     for row, p, f, colour in found:
         cid, parts, vi, alt, en, en_alt, la, depth, rule, opt = row
-        mark, pn = SL.store(rid, p.id, scaled(p, levels(p, f)), colour)
+        mark, pn = SL.store(rid, p.id, scaled(p, levels(p, f, R, rule)), colour)
         if mark is None:
             raise SystemExit(f'{cid} on {p.id}: empty on a level')
         pn = seen_from(R, p, f) or pn

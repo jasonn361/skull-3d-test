@@ -203,3 +203,45 @@ def no_specks(v, f, across=0.0008):
     if keep.all():
         return v, f
     return v[keep], (np.cumsum(keep) - 1)[f[keep[f[:, 0]]]]
+
+
+def no_needles(v, f, thin=0.00008, rounds=12):
+    """the triangles lower than `thin` turned over the longest of their sides, or drawn together where two of their points all but touch: the
+    page draws a dark line along a needle that lies in a painted place, although no border runs there (its colour value changes too fast
+    across it). The surface moves by less than `thin`; the points of an open rim stay. v may hold more than the place (halve): columns 3
+    to 5 are taken for the points' directions when they are there"""
+    v, f = np.asarray(v, dtype=np.float64), np.asarray(f, dtype=np.int64).copy(); P, N = v[:, :3], v[:, 3:6] if v.shape[1] >= 6 else None
+
+    def low(t):
+        a, b, c = P[t[..., 0]], P[t[..., 1]], P[t[..., 2]]; n = np.cross(b - a, c - a); area = np.linalg.norm(n, axis=-1)
+        side = np.stack([np.linalg.norm(b - a, axis=-1), np.linalg.norm(c - b, axis=-1), np.linalg.norm(a - c, axis=-1)], -1); return area / np.maximum(side.max(-1), 1e-15), side, n / np.maximum(area, 1e-20)[..., None]
+    for _ in range(rounds):
+        h, side, n = low(f); bad = np.flatnonzero(h < thin); bad = bad[np.argsort(h[bad])]
+        if not len(bad):
+            break
+        e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); key = e[:, 0] * len(v) + e[:, 1]; o = np.argsort(key, kind='stable'); ks = key[o]
+        def find(a, b):                                                          # the triangle with the side a -> b
+            i = np.searchsorted(ks, a * len(v) + b); return int(o[i] % len(f)) if i < len(ks) and ks[i] == a * len(v) + b else -1
+        rim = np.zeros(len(v), bool); back = e[:, 1] * len(v) + e[:, 0]; alone = ks[np.minimum(np.searchsorted(ks, back), len(ks) - 1)] != back; rim[e[alone].ravel()] = True
+        done = np.zeros(len(f), bool); same = np.arange(len(v)); touched = np.zeros(len(v), bool); turned = 0
+        for i in bad.tolist():
+            if done[i]:
+                continue
+            k = int(side[i].argmin()); a, b = int(f[i, k]), int(f[i, (k + 1) % 3])
+            if side[i, k] < thin and not (rim[a] and rim[b]) and not touched[a] and not touched[b] and (N is None or N[a] @ N[b] > 0.3):      # (two points as good as one)
+                a, b = (b, a) if rim[a] else (a, b); near = np.flatnonzero((f == a).any(1)); t = np.where(f[near] == a, b, f[near]); t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 2] != t[:, 0])]; was = near[~(f[near] == b).any(1)]
+                if len(t) == len(was) and len(t) and (np.einsum('ij,ij->i', low(t)[2], n[was]) > 0.2)[low(t)[0] > thin / 4].all():
+                    same[a] = b; touched[[a, b]] = True; touched[f[near].ravel()] = True; done[near] = True; turned += 1; continue
+            k = int(side[i].argmax()); a, b, c = (int(f[i, (k + q) % 3]) for q in range(3)); j = find(b, a)
+            if j < 0 or done[j] or touched[[a, b, c]].any():
+                continue
+            d = int(f[j].sum() - a - b)
+            if d == c or touched[d] or find(c, d) >= 0 or find(d, c) >= 0:
+                continue
+            t = np.array([[a, d, c], [d, b, c]]); g, _, m = low(t); way = n[j] if h[j] > h[i] else m.sum(0)
+            if g.min() > 1.3 * h[i] and (m @ way > 0.3).all():
+                f[i], f[j] = t; done[[i, j]] = True; turned += 1
+        if not turned:
+            break
+        f = same[f]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    used = np.unique(f); new = np.full(len(v), -1); new[used] = np.arange(len(used)); return v[used], new[f]

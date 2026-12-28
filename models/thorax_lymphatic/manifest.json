@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_lymphatic/organs_full.glb",
-   "triangles": 4994,
-   "vertices": 2501,
-   "bytes": 181856,
+   "triangles": 4992,
+   "vertices": 2500,
+   "bytes": 181784,
    "bbox": {
     "min": [
      -0.005918,
@@ -99,7 +99,7 @@
    "triangles": {
     "low": 400,
     "medium": 1000,
-    "full": 4994
+    "full": 4992
    },
    "bbox": {
     "min": [

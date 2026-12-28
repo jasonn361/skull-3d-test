@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_respiratory/organs_low.glb",
-   "triangles": 33990,
-   "vertices": 16889,
-   "bytes": 1237776,
+   "triangles": 37448,
+   "vertices": 18618,
+   "bytes": 1362276,
    "bbox": {
     "min": [
      -0.131576,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/thorax_respiratory/organs_medium.glb",
-   "triangles": 71832,
-   "vertices": 35810,
-   "bytes": 2600172,
+   "triangles": 76994,
+   "vertices": 38392,
+   "bytes": 2786084,
    "bbox": {
     "min": [
      -0.131581,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/thorax_respiratory/organs_full.glb",
-   "triangles": 153562,
-   "vertices": 76675,
-   "bytes": 5542524,
+   "triangles": 158106,
+   "vertices": 78947,
+   "bytes": 5706108,
    "bbox": {
     "min": [
      -0.131581,
@@ -78,14 +78,14 @@
     "built:trachea_thoracic (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 3066,
-    "medium": 2406,
-    "full": 7330
+    "low": 4460,
+    "medium": 3722,
+    "full": 7954
    },
    "vertices": {
-    "low": 1527,
-    "medium": 1197,
-    "full": 3659
+    "low": 2224,
+    "medium": 1855,
+    "full": 3971
    },
    "bbox": {
     "min": [
@@ -111,14 +111,14 @@
     "built:right_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 2250,
-    "medium": 2042,
-    "full": 5418
+    "low": 3208,
+    "medium": 3740,
+    "full": 7224
    },
    "vertices": {
-    "low": 1121,
-    "medium": 1017,
-    "full": 2705
+    "low": 1600,
+    "medium": 1866,
+    "full": 3608
    },
    "bbox": {
     "min": [
@@ -144,14 +144,14 @@
     "built:left_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 2648,
-    "medium": 2302,
-    "full": 5736
+    "low": 3760,
+    "medium": 4460,
+    "full": 7882
    },
    "vertices": {
-    "low": 1308,
-    "medium": 1135,
-    "full": 2852
+    "low": 1864,
+    "medium": 2214,
+    "full": 3925
    },
    "bbox": {
     "min": [
@@ -179,12 +179,12 @@
    "triangles": {
     "low": 1012,
     "medium": 2532,
-    "full": 5916
+    "full": 5912
    },
    "vertices": {
     "low": 484,
     "medium": 1244,
-    "full": 2936
+    "full": 2934
    },
    "bbox": {
     "min": [
@@ -278,12 +278,12 @@
    "triangles": {
     "low": 1146,
     "medium": 2866,
-    "full": 7906
+    "full": 7902
    },
    "vertices": {
     "low": 555,
     "medium": 1415,
-    "full": 3935
+    "full": 3933
    },
    "bbox": {
     "min": [
@@ -309,14 +309,14 @@
     "built:left_inferior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 1316,
-    "medium": 3294,
-    "full": 9680
+    "low": 1314,
+    "medium": 3288,
+    "full": 9676
    },
    "vertices": {
-    "low": 636,
-    "medium": 1625,
-    "full": 4818
+    "low": 635,
+    "medium": 1623,
+    "full": 4816
    },
    "bbox": {
     "min": [
@@ -344,12 +344,12 @@
    "triangles": {
     "low": 2232,
     "medium": 5584,
-    "full": 11692
+    "full": 11688
    },
    "vertices": {
     "low": 1118,
     "medium": 2794,
-    "full": 5848
+    "full": 5846
    },
    "bbox": {
     "min": [
@@ -443,12 +443,12 @@
    "triangles": {
     "low": 2556,
     "medium": 6392,
-    "full": 13298
+    "full": 13294
    },
    "vertices": {
     "low": 1280,
     "medium": 3198,
-    "full": 6651
+    "full": 6649
    },
    "bbox": {
     "min": [
@@ -474,14 +474,14 @@
     "built:Inferior lobe of left lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))"
    ],
    "triangles": {
-    "low": 2728,
-    "medium": 6824,
-    "full": 13262
+    "low": 2724,
+    "medium": 6820,
+    "full": 13250
    },
    "vertices": {
-    "low": 1366,
-    "medium": 3414,
-    "full": 6633
+    "low": 1364,
+    "medium": 3412,
+    "full": 6627
    },
    "bbox": {
     "min": [

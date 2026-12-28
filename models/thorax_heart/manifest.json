@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_heart/organs_full.glb",
-   "triangles": 86558,
-   "vertices": 43183,
-   "bytes": 3122680,
+   "triangles": 86502,
+   "vertices": 43155,
+   "bytes": 3120664,
    "bbox": {
     "min": [
      -0.038519,
@@ -100,7 +100,7 @@
    "triangles": {
     "low": 1460,
     "medium": 3650,
-    "full": 10022
+    "full": 10020
    },
    "bbox": {
     "min": [
@@ -134,7 +134,7 @@
    "triangles": {
     "low": 1318,
     "medium": 3296,
-    "full": 9422
+    "full": 9412
    },
    "bbox": {
     "min": [
@@ -168,7 +168,7 @@
    "triangles": {
     "low": 1626,
     "medium": 4068,
-    "full": 11604
+    "full": 11600
    },
    "bbox": {
     "min": [
@@ -202,7 +202,7 @@
    "triangles": {
     "low": 1652,
     "medium": 4130,
-    "full": 11632
+    "full": 11628
    },
    "bbox": {
     "min": [
@@ -236,7 +236,7 @@
    "triangles": {
     "low": 580,
     "medium": 1450,
-    "full": 13624
+    "full": 13622
    },
    "bbox": {
     "min": [
@@ -270,7 +270,7 @@
    "triangles": {
     "low": 552,
     "medium": 1380,
-    "full": 12022
+    "full": 12018
    },
    "bbox": {
     "min": [
@@ -304,7 +304,7 @@
    "triangles": {
     "low": 518,
     "medium": 1296,
-    "full": 3426
+    "full": 3410
    },
    "bbox": {
     "min": [
@@ -338,7 +338,7 @@
    "triangles": {
     "low": 434,
     "medium": 1088,
-    "full": 2750
+    "full": 2736
    },
    "bbox": {
     "min": [

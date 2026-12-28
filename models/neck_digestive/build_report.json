@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/neck_digestive/organs_full.glb",
-   "triangles": 1838,
-   "vertices": 919,
-   "bytes": 68032,
+   "triangles": 1836,
+   "vertices": 918,
+   "bytes": 67960,
    "bbox": {
     "min": [
      -0.008416,
@@ -80,12 +80,12 @@
    "triangles": {
     "low": 434,
     "medium": 988,
-    "full": 1838
+    "full": 1836
    },
    "vertices": {
     "low": 217,
     "medium": 494,
-    "full": 919
+    "full": 918
    },
    "bbox": {
     "min": [

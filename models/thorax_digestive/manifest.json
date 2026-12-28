@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_digestive/organs_full.glb",
-   "triangles": 7756,
-   "vertices": 3878,
-   "bytes": 281092,
+   "triangles": 7748,
+   "vertices": 3874,
+   "bytes": 280804,
    "bbox": {
     "min": [
      -0.010017,
@@ -99,7 +99,7 @@
    "triangles": {
     "low": 1202,
     "medium": 3006,
-    "full": 7756
+    "full": 7748
    },
    "bbox": {
     "min": [

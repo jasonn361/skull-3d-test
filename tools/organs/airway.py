@@ -232,11 +232,13 @@ def ring_places(key, P, pts, cut):
         a = a + ndimage.gaussian_filter1d(off, 6, axis=0, mode='nearest')
     tan = unit(np.gradient(a, axis=0))
     first = np.flatnonzero((a - cut[0]) @ cut[1] > 0)[0] * 0.0005
-    _, i = cKDTree(a).query(P)
-    d = P - a[i]; along = (d * tan[i]).sum(1)
-    back = unit(np.array([0, 0, -1.0]) + tan[i] * tan[i][:, 2:3])                                      # straight back, across the tube
-    turn = np.degrees(np.arccos(np.clip((unit(d - along[:, None] * tan[i]) * back).sum(1), -1, 1)))
-    return (i * 0.0005 + along - first) / RING_STEP, turn, tube_field(others, P)
+    at, turn = np.zeros(len(P)), np.zeros(len(P))
+    for k in range(0, len(P), 20000):                                            # (from all of the line that lies about as near as its nearest point:
+        d = P[k:k + 20000, None] - a; far = (d ** 2).sum(2); along = (d * tan).sum(2)      # on the inner side of a bend that one jumps, and with it a ring's border)
+        w = np.exp((far.min(1, keepdims=True) - far) / (2 * 0.0012 ** 2)); w /= w.sum(1, keepdims=True); at[k:k + 20000] = (w * (np.arange(len(a)) * 0.0005 + along)).sum(1)
+        way, out = unit(w @ tan), unit((w[..., None] * (d - along[..., None] * tan)).sum(1)); back = unit(np.array([0, 0, -1.0]) + way * way[:, 2:3])      # (straight back, across the tube)
+        turn[k:k + 20000] = np.degrees(np.arccos(np.clip((out * back).sum(1), -1, 1)))
+    return (at - first) / RING_STEP, turn, tube_field(others, P)
 
 
 def ring_relief(key, P, pts, cut):

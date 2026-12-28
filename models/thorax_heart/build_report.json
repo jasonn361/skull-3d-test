@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/thorax_heart/organs_full.glb",
-   "triangles": 86558,
-   "vertices": 43183,
-   "bytes": 3122680,
+   "triangles": 86502,
+   "vertices": 43155,
+   "bytes": 3120664,
    "bbox": {
     "min": [
      -0.038519,
@@ -80,12 +80,12 @@
    "triangles": {
     "low": 1460,
     "medium": 3650,
-    "full": 10022
+    "full": 10020
    },
    "vertices": {
     "low": 728,
     "medium": 1823,
-    "full": 5009
+    "full": 5008
    },
    "bbox": {
     "min": [
@@ -113,12 +113,12 @@
    "triangles": {
     "low": 1318,
     "medium": 3296,
-    "full": 9422
+    "full": 9412
    },
    "vertices": {
     "low": 641,
     "medium": 1630,
-    "full": 4693
+    "full": 4688
    },
    "bbox": {
     "min": [
@@ -146,12 +146,12 @@
    "triangles": {
     "low": 1626,
     "medium": 4068,
-    "full": 11604
+    "full": 11600
    },
    "vertices": {
     "low": 813,
     "medium": 2034,
-    "full": 5802
+    "full": 5800
    },
    "bbox": {
     "min": [
@@ -179,12 +179,12 @@
    "triangles": {
     "low": 1652,
     "medium": 4130,
-    "full": 11632
+    "full": 11628
    },
    "vertices": {
     "low": 826,
     "medium": 2065,
-    "full": 5816
+    "full": 5814
    },
    "bbox": {
     "min": [
@@ -212,12 +212,12 @@
    "triangles": {
     "low": 580,
     "medium": 1450,
-    "full": 13624
+    "full": 13622
    },
    "vertices": {
     "low": 240,
     "medium": 675,
-    "full": 6762
+    "full": 6761
    },
    "bbox": {
     "min": [
@@ -245,12 +245,12 @@
    "triangles": {
     "low": 552,
     "medium": 1380,
-    "full": 12022
+    "full": 12018
    },
    "vertices": {
     "low": 236,
     "medium": 650,
-    "full": 5971
+    "full": 5969
    },
    "bbox": {
     "min": [
@@ -278,12 +278,12 @@
    "triangles": {
     "low": 518,
     "medium": 1296,
-    "full": 3426
+    "full": 3410
    },
    "vertices": {
     "low": 265,
     "medium": 654,
-    "full": 1719
+    "full": 1711
    },
    "bbox": {
     "min": [
@@ -311,12 +311,12 @@
    "triangles": {
     "low": 434,
     "medium": 1088,
-    "full": 2750
+    "full": 2736
    },
    "vertices": {
     "low": 223,
     "medium": 550,
-    "full": 1381
+    "full": 1374
    },
    "bbox": {
     "min": [
