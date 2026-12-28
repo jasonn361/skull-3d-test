@@ -601,6 +601,8 @@ export const CHECKS = [
       const ready = await does( async () => {
         const v = window.skullApp.viewer, G = v.together, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
         for ( let i = 0; i < 300 && ! ( v.treesReady && ! v._solidsBusy && ! v.moving && ! v.ahead.left.length ); i ++ ) await wait( 100 );
+        // (what comes last after opening, the lines inside the parts, brings a picture of its own: a second without one)
+        for ( let i = 0, n = 0, f = - 1; i < 100 && n < 10 && ! G.table?.light; i ++ ) { n = v.frameCount === f ? n + 1 : 0; f = v.frameCount; await wait( 100 ); }
         const f0 = v.frameCount, t0 = performance.now();
         for ( let i = 0; i < 1500 && ! G.table?.light && ! G.lighter.off; i ++ ) await wait( 100 );
         return { ...G.facts().lighter, frames: v.frameCount - f0, waited: Math.round( performance.now() - t0 ), full: G.table.corners };
