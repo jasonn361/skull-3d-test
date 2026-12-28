@@ -409,7 +409,10 @@ def main(check=False, only=('',)):
     for lv, wrong, size, moved, k in sorted(rows, key=lambda x: -max(x[1], x[3] / 3)):
         if wrong > 0.1 or moved > 0.3:
             print(f'{k} {lv}: {size * 1e6:.0f} mm2, {wrong:.0%} of it painted otherwise than it ought to be, {moved:.0%} otherwise than it was')
-    n = sum(map(len, new.values())); print(f'{n} of {sum(len(j[3]) for j in jobs)} areas ' + ('would get' if check else 'got') + ' a curved border'); return n
+    n = sum(map(len, new.values()))
+    if n <= 30:
+        print('\n'.join(f'{rid} {k}' for rid, d in new.items() for k in d))
+    print(f'{n} of {sum(len(j[3]) for j in jobs)} areas ' + ('would get' if check else 'got') + ' a curved border'); return n
 
 
 if __name__ == '__main__':
