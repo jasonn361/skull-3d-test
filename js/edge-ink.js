@@ -521,6 +521,7 @@ export class EdgeInk {
     this.failed = false;
     this.far = { value: viewer.camera.far };
     this.target = this._newTarget();
+    this._kept = [];   // the off-screen pictures in the sizes in use, the one used last at the end (_sized)
     this._restored = 0;
     const inkMaterial = ( fragmentShader, uniforms ) => new THREE.ShaderMaterial( {
       name: 'edgeink',
@@ -593,6 +594,30 @@ export class EdgeInk {
       minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, stencilBuffer: false,
       generateMipmaps: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, colorSpace: THREE.NoColorSpace,
     } );
+  }
+
+  // The off-screen picture in this size. Two are kept, the one at rest and the one of a movement: a change of size makes
+  // such a picture anew, and every movement began and ended with one (js/picture.js, which also asks for the next
+  // movement's ahead and gives back what is not needed).
+  _sized( w, h ) {
+    const K = this._kept, i = K.findIndex( ( t ) => t.width === w && t.height === h );
+    const t = i >= 0 ? K.splice( i, 1 )[ 0 ] : K.length > 1 ? K.shift() : this._newTarget();
+    if ( i < 0 ) t.setSize( w, h );
+    K.push( t );
+    return t;
+  }
+  sized( w, h ) {
+    if ( ! this.active || this._kept.some( ( t ) => t.width === w && t.height === h ) ) return;
+    if ( this._restored !== this.viewer.contextRestored ) return;   // (made again by the next picture first)
+    this.viewer.renderer.initRenderTarget( this._sized( w, h ) );
+    if ( this._kept.includes( this.target ) ) this._sized( this.target.width, this.target.height );   // (still the one used last)
+  }
+  unsized( w, h ) {
+    const i = this._kept.findIndex( ( t ) => t.width === w && t.height === h );
+    if ( i < 0 ) return;
+    const t = this._kept.splice( i, 1 )[ 0 ];
+    t.dispose();
+    if ( t === this.target ) this.target = this._newTarget();   // (nothing is drawn from it before the next picture asks for its size)
   }
 
   // the material that writes a part's number and distance (a part drawn on its own);
@@ -893,10 +918,13 @@ export class EdgeInk {
     // one is not disposed of: deleting buffers of the lost context only draws warnings)
     if ( this._restored !== v.contextRestored ) {
       this._restored = v.contextRestored;
-      this.target = this._newTarget();
+      this._kept.length = 0;
+      this.target = null;
+    }
+    if ( this.target?.width !== w || this.target.height !== h ) {
+      this.target = this._sized( w, h );
       this.material.uniforms.tId.value = this.target.texture;
     }
-    if ( this.target.width !== w || this.target.height !== h ) this.target.setSize( w, h );
     const u = this.material.uniforms;
     u.uTexel.value.set( 1 / w, 1 / h );
     u.uTanPx.value = 2 / ( cam.projectionMatrix.elements[ 5 ] * h );
