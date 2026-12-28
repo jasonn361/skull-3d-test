@@ -629,13 +629,13 @@ async function loadLevel( level, early ) {
   // the background load of the same level is still busy: wait for it (one download, one parse)
   if ( loads[ level ]?.busy ) await loads[ level ].p.catch( () => {} );
   // a level kept in memory comes back at once: no download, no parsing, no progress bar
-  if ( viewer.show( level ) ) { state.level = level; syncControls(); refreshSpeedFacts(); return; }
+  if ( viewer.whole( level ) && viewer.show( level ) ) { state.level = level; syncControls(); refreshSpeedFacts(); return; }
   ui.setProgress( 0.02 );
   try {
     const dl = await viewer.download( level, ( f ) => ui.setProgress( 0.02 + f * 0.93 ), early );
     // the crash guard's marker is set just before a parse (install parses unless the level is in
     // memory) and follows what is on screen afterwards
-    const parses = ! viewer.loaded( level );
+    const parses = ! viewer.whole( level );
     if ( parses ) guard.parsing( level );
     let info;
     try { info = await viewer.install( level, dl ); } finally { if ( parses ) guard.parsed( level ); }
@@ -865,6 +865,11 @@ function saveMove() {
   try { localStorage.setItem( MOVE_KEY, text ); } catch ( e ) { /* private mode */ }
 }
 
+// (2026-12-28) A movement that stands still (a Play that is paused, or held by its slider) has to be worked out anew on a finer level, at
+// once: 0.3 to 0.8 s with the whole body on, and it came just when she had tapped Pause. So it comes when the page has not been touched for so long.
+const STOOD_MS = 4000;
+let stoodTimer = 0;
+
 // Shows what the governor decided: the moving picture size, and the level wanted for the parts
 // shown (from memory; a level not yet loaded is loaded in the background first).
 function applyDetail( reason ) {
@@ -884,6 +889,12 @@ function applyDetail( reason ) {
   const poorer = LEVELS.indexOf( want ) < LEVELS.indexOf( viewer.level );
   if ( ! poorer && reason !== 'visibility' && viewer.moving ) return; // the next 'rest' comes back here
   if ( ! poorer && ! viewer.rowReady( want, () => applyDetail( 'ready' ) ) ) return;
+  if ( ! poorer && viewer._motionParts?.size ) {
+    if ( viewer.moving ) return; // (it plays: 'rest' comes back here)
+    clearTimeout( stoodTimer );
+    const left = lastTouch + STOOD_MS - performance.now();
+    if ( left > 0 ) { stoodTimer = setTimeout( () => applyDetail( 'stood' ), left ); return; }
+  }
   const from = viewer.level;
   viewer.show( want );
   detailLog( 'shows ' + want + ' (was ' + from + ', ' + reason + ')' );
@@ -897,17 +908,19 @@ function loadInBackground( name ) {
   const L = loads[ name ] ||= { busy: false, fails: 0, timer: 0, unavailable: false };
   if ( L.busy || L.timer || viewer.loaded( name ) ) return;
   L.busy = true;
-  detailLog( 'loading ' + name + ' in the background' );
+  // (a large view: only the files that hold what is shown now)
+  const only = ( manifest.levels[ name ]?.triangles || 0 ) > FULL_PRELOAD_MAX ? viewer.missingFiles( name ) : null;
+  detailLog( 'loading ' + name + ' in the background' + ( only ? ', files ' + [ ...only ].join() : '' ) );
   // kept, so that a pinned load of the same level (loadLevel) waits for it instead of downloading
   // the file a second time
   L.p = ( async () => {
-    const dl = await viewer.download( name );
+    const dl = await viewer.download( name, null, null, false, only );
     await atRest();
     // the parse counts for the crash guard (the preload of Full included): marked while it runs,
     // and for 2 s after it while the level is not on screen
     if ( viewer.loaded( name ) ) return;
     guard.parsing( name );
-    try { await viewer.prepare( name, dl ); } finally { guard.parsed( name ); }
+    try { await viewer.prepare( name, dl, smallMemory ? TRY_MOST : Infinity ); } finally { guard.parsed( name ); }
   } )();
   L.p.then( () => {
     L.busy = false;

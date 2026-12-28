@@ -352,11 +352,12 @@ class ReviewFeature {
   // the Study page's button: the panel open on today's review (a short practice once it is done)
   startDaily() {
     if ( ! this.runner ) return false;
-    if ( ! this.open ) this.openPanel();
-    this.from = 'home';
     let plan = null;
     try { plan = this.runner.plan(); } catch ( e ) { plan = null; }
-    if ( plan && plan.list.length ) this.begin();
+    const daily = !! plan && plan.list.length > 0;
+    if ( ! this.open ) this.openPanel( daily );
+    this.from = 'home';
+    if ( daily ) this.begin();
     else if ( this.engine && this.engine.q && this.engine.q.size ) this.beginQuiz( 'quick' );
     return true;
   }
@@ -513,7 +514,7 @@ class ReviewFeature {
     const f = this.cardFocus();
     if ( ! f ) return;
     this.setCustom( [ f ] );
-    if ( ! this.open ) this.openPanel(); else this.renderStart();
+    if ( ! this.open ) this.openPanel( this.engine.partItems( f ).length > 0 ); else this.renderStart();
     this.from = 'card';
     // the part's questions start at once (his word 2026-12-16: picking a part should let her review it)
     this.beginStudy( f );
@@ -624,7 +625,9 @@ class ReviewFeature {
   }
 
   // ---- the panel ----
-  openPanel() {
+  // round: questions begin at once (practice from a part's card, the Study page's daily review): the first of them is what
+  // is drawn, not the dashboard under it for nobody to see
+  openPanel( round = false ) {
     if ( ! this.runner ) return;
     this.open = true;
     this.tappedPart = null;
@@ -639,10 +642,13 @@ class ReviewFeature {
     this.seq = null;
     this.from = null;
     focusNext = true;
-    this.renderStart();
-    this.syncPartButton();
-    this.host.layout?.( true, true );
-    this.model.standWhole();
+    if ( round ) { this.stats = null; this.unmark(); this.syncPartButton( false ); } // (its page asks for the layout: setRound)
+    else {
+      this.renderStart( byHand() );
+      this.syncPartButton();
+      this.host.layout?.( true, true );
+      this.model.standWhole();
+    }
     // kept events are written and another tab's answers read; the page never waits for it (note 6)
     // (only while the dashboard is what shows: a round's last page stays)
     this.store.flush().then( () => { if ( this.open && ! this.top ) this.startAgain(); this.refreshDot(); }, () => {} );
@@ -819,7 +825,8 @@ class ReviewFeature {
   // The dashboard (his ask, 2026-12-15): one page with a jump bar. Today (tiles, the daily review,
   // weak spots), Practice (scope, filters, tools), Mock exam, Progress (regions, bones, landmarks,
   // the last 14 days, her last tests). Every control keeps its old id.
-  renderStart() {
+  // soon: what stands at its top is on the screen first, the mock exam and the progress under it come after that picture
+  renderStart( soon = false ) {
     this.drawnOf = this.startKey();
     this.result = null;
     this.areview = null;
@@ -923,37 +930,41 @@ class ReviewFeature {
     sp.append( filters );
     dash.append( sp );
 
-    // ---- the mock exam (the whole course), timed or not
-    const se = section( 'dash-exam' );
-    const exam = examBlock( {
-      count: this.saved.examCount,
-      onCount: ( c ) => { this.saved.examCount = c; this.writeSettings(); this.renderStart(); },
-      onStart: () => this.beginExam(),
-      disabled: ! this.engine || ! this.engine.q.size,
-    } );
-    exam.querySelector( '.rv-exam-start' ).before( seg( null, [ [ true, 'dash_timed' ], [ false, 'dash_untimed' ] ], this.saved.timed, ( v ) => { this.saved.timed = v; this.writeSettings(); this.renderStart(); }, 'timed' ) );
-    se.append( exam );
-    dash.append( se );
+    const below = () => {
+      // ---- the mock exam (the whole course), timed or not
+      const se = section( 'dash-exam' );
+      const exam = examBlock( {
+        count: this.saved.examCount,
+        onCount: ( c ) => { this.saved.examCount = c; this.writeSettings(); this.renderStart(); },
+        onStart: () => this.beginExam(),
+        disabled: ! this.engine || ! this.engine.q.size,
+      } );
+      exam.querySelector( '.rv-exam-start' ).before( seg( null, [ [ true, 'dash_timed' ], [ false, 'dash_untimed' ] ], this.saved.timed, ( v ) => { this.saved.timed = v; this.writeSettings(); this.renderStart(); }, 'timed' ) );
+      se.append( exam );
 
-    // ---- progress: regions, bones, landmarks; the last 14 days; her last tests
-    const pr = section( 'dash-progress', 'dash_sec_progress' );
-    pr.append( legend() );
-    pr.append( treeView( progressTree( this.engine, stats ), {
-      labelOf: ( r ) => this.regionLabel( r.id ), nameOf: ( id ) => cap( nameOfItem( id ) ), layerOf: ( l ) => this.layerLabel( l ), statOf: stats.statOf,
-      onStudy: ( f ) => this.beginStudy( f ), onShow: ( id ) => this.showItem( id ),
-    } ) );
-    pr.append( el( 'h3', 'dash-h', t( 'dash_activity' ) ), activityBars( activity( stats, today, zone ) ) );
-    const hist = readHistory( HISTORY_KEY( this.section ) );
-    pr.append( el( 'h3', 'dash-h', t( 'dash_history' ) ) );
-    if ( hist.length ) pr.append( historyList( hist, { onOpen: ( i ) => this.openHistory( i ) } ) );
-    else pr.append( el( 'p', 'rv-note', t( 'dash_history_none' ) ) );
-    dash.append( pr );
+      // ---- progress: regions, bones, landmarks; the last 14 days; her last tests
+      const pr = section( 'dash-progress', 'dash_sec_progress' );
+      pr.append( legend() );
+      pr.append( treeView( progressTree( this.engine, stats ), {
+        labelOf: ( r ) => this.regionLabel( r.id ), nameOf: ( id ) => cap( nameOfItem( id ) ), layerOf: ( l ) => this.layerLabel( l ), statOf: stats.statOf,
+        onStudy: ( f ) => this.beginStudy( f ), onShow: ( id ) => this.showItem( id ),
+      } ) );
+      pr.append( el( 'h3', 'dash-h', t( 'dash_activity' ) ), activityBars( activity( stats, today, zone ) ) );
+      const hist = readHistory( HISTORY_KEY( this.section ) );
+      pr.append( el( 'h3', 'dash-h', t( 'dash_history' ) ) );
+      if ( hist.length ) pr.append( historyList( hist, { onOpen: ( i ) => this.openHistory( i ) } ) );
+      else pr.append( el( 'p', 'rv-note', t( 'dash_history_none' ) ) );
+      dash.append( se, pr );
+    };
 
+    const late = soon && ! keepScroll;
+    if ( ! late ) below();
     swap( this.body, nav, dash );
     this.body.onscroll = nav.spy;
     if ( keepScroll ) this.body.scrollTop = keepScroll;
-    nav.spy();
+    if ( late ) nav.firstElementChild.setAttribute( 'aria-current', 'true' ); else nav.spy();
     this.syncStorageLine();
+    if ( late ) afterPaint( () => { if ( dash.isConnected ) { below(); nav.spy(); } } );
   }
   focusLabel( f ) {
     const s = String( f || '' );

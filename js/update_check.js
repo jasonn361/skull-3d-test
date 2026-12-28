@@ -22,7 +22,7 @@ const CSS = `
 #update-banner { position: absolute; z-index: 10; left: calc((var(--foot-l, 0px) + 100% - var(--top-r, 0px)) / 2); transform: translateX(-50%); top: calc(var(--bar-b, 62px) + 10px);
   display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(520px, calc(100% - var(--foot-l, 0px) - var(--top-r, 0px) - 24px));
   padding: 4px 4px 4px 16px; border-radius: 999px; background: rgba(24, 29, 39, 0.97); color: #E9EDF3;
-  box-shadow: 0 6px 24px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 15px; }
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35); font-size: 15px; }
 #update-banner[hidden] { display: none; }
 /* the Study page has no model: a strip of its own at the top, and the page begins under it */
 html[data-page="home"] #update-banner { z-index: 14; top: calc(var(--safe-t, 0px) + 8px); left: calc(50% + (var(--safe-l, 0px) + var(--rail-w, 0px)) / 2);

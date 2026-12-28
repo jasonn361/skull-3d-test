@@ -4,7 +4,7 @@
 // surfaces where the joint has no card of its own) gets a "Movements" block: one button per movement and a
 // slider; the movement is played on the model itself by js/muscle_motion.js (the bones past the joint turn,
 // the muscles that do the movement shorten and the opposite ones are stretched, where the view has muscles).
-// Selecting another part, another landmark or another level puts everything back at rest.
+// Selecting another part or another landmark puts everything back at rest.
 import { MuscleMotion } from './muscle_motion.js';
 import { MuscleDrape } from './muscle_drape.js';
 import { motionAhead } from './play_ahead.js';
@@ -102,7 +102,8 @@ export function mountJointMotion( viewer, app ) {
     mine = null;
   };
   viewer.on( 'select', stop );
-  viewer.on( 'level', stop );
+  // (2026-12-28) a new level of detail: a movement that plays or stands goes on, on it, as a muscle's Play does (it fell back to rest)
+  viewer.on( 'level', () => { if ( motion && motion !== ahead.m ) motion.relevel(); } );
   // (redesign) the model is covered (the Study page): a playing movement stands still where it is, as after a
   // second tap on its button (pauseRow: the pause of the card's block that was drawn last)
   let pauseRow = null;

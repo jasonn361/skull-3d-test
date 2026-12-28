@@ -612,6 +612,7 @@ export class Viewer {
     this._poseSeen = null; this._poseAt = - Infinity; // the Play's last pose seen by a frame, and when
     // levels kept in memory (option keepLevels): name -> { geoms: id -> geometry, ... }
     this.kept = new Map();
+    this._set = null; // the one on screen
     this.parseCount = 0; // GLB files parsed so far (a test hook: a kept level is never parsed again)
     // "Spread apart" (see the section of that name): on, the centre part, the target offsets
     // (part id -> Vector3, model metres; empty while off), the offsets on screen (cur), the
@@ -908,11 +909,11 @@ export class Viewer {
     group.updateMatrixWorld( true );
   }
 
-  // Downloads a level. `early` may hold a fetch started by the inline script.
-  async download( name, onProgress, early, plain ) {
+  // Downloads a level. `early` may hold a fetch started by the inline script. only: a Set of file numbers, just these (see missingFiles)
+  async download( name, onProgress, early, plain, only = null ) {
     // brief 64: a region made of other regions has one file per member at each level (joined manifest)
     const files = this.manifest.levels[ name ].files;
-    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain, early );
+    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain, early, only );
     // brief 07: a packed region's level comes as its .mo.glb twin, unless that could not be read before
     const file = this.manifest.levels[ name ].file, packed = !! this.section.packed && ! this.meshoptOff && ! plain && packedName( file ) !== file;
     const url = packed ? packedName( file ) : file;
@@ -957,7 +958,7 @@ export class Viewer {
   }
 
   // every member's file of a level, at once; the progress counts the bytes of them all
-  async _downloadAll( name, files, onProgress, plain, early ) {
+  async _downloadAll( name, files, onProgress, plain, early, only ) {
     const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
     // (2026-12-23: each member packed or not by itself, as the bones that only a Play needs were already (js/joined.js
     // playParts): the bones of a view with muscles come in the same files as those of the bones alone, so a layer turned
@@ -973,7 +974,8 @@ export class Viewer {
     // the rest of the model is drawn, and the page says so (event 'skipped'). A region's own bones still stop the load.
     const skipped = [];
     const buffers = await Promise.all( urls.map( async ( url, i ) => {
-      const n = ( this.section.members || [] ).length, optional = ( n > 1 && members[ i ]?.status === 'member' ) || i >= n;  // (the hidden bones a Play needs; a view's only layer is not optional)
+      if ( only && ! only.has( i ) ) return null;
+      const n = ( this.section.members || [] ).length, optional = ! only && ( n > 1 && members[ i ]?.status === 'member' || i >= n );  // (the hidden bones a Play needs; a view's only layer is not optional)
       // (the inline script's request, for a region that brings member regions with it: the skull)
       const begun = early?.level === name && early.url === url ? early.response : null;
       try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); }, begun ); } catch ( e ) {
@@ -985,7 +987,7 @@ export class Viewer {
     } ) );
     if ( skipped.length ) { this.skippedMembers = [ ...new Set( [ ...( this.skippedMembers || [] ), ...skipped ] ) ]; this.emit( 'skipped', this.skippedMembers ); }
     onProgress?.( 1 );
-    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed: urls.some( ( u, i ) => u !== files[ i ] ), url: urls.join( ' + ' ) };
+    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed: urls.some( ( u, i ) => u !== files[ i ] && buffers[ i ] ), url: urls.filter( ( u, i ) => buffers[ i ] ).join( ' + ' ), only };
   }
 
   // one file of a level (tried again on a passing fault); onBytes: each chunk's size, for the progress
@@ -1013,12 +1015,12 @@ export class Viewer {
   // is already in memory is put on screen without being parsed again.
   async install( name, dl ) {
     const keep = !! this.opts.keepLevels;
-    if ( keep && this.loaded( name ) ) { this.show( name ); return this.lastLoad; }
+    if ( keep && this.whole( name ) ) { this.show( name ); return this.lastLoad; }
     const t0 = performance.now();
     let set = await this._parse( name, dl );
     if ( keep ) {
       // parsed twice at the same time (a background load and a pinned one): the first one stays
-      if ( this.kept.has( name ) ) { this._disposeSet( set ); set = this.kept.get( name ); } else this.kept.set( name, set );
+      if ( this.kept.has( name ) && this.whole( name ) ) { this._disposeSet( set ); set = this.kept.get( name ); } else this._keep( name, set );
     }
     this._put( set, ! keep );
     this.lastLoad = { ...set.load, parseMs: performance.now() - t0 };
@@ -1027,26 +1029,28 @@ export class Viewer {
 
   // Parse a downloaded level and keep it in memory WITHOUT showing it (nothing on screen
   // changes); its bounds trees are built later, while nothing moves. Does nothing when the level
-  // is already loaded. Returns true when it was parsed.
-  async prepare( name, dl ) {
+  // is already loaded. Returns true when it was parsed. most: of a level of which only some files are there, so many triangles are kept
+  async prepare( name, dl, most = Infinity ) {
     if ( this.loaded( name ) ) return false;
     // (a little at a time: the whole body's full detail held the page for 200 to 300 ms)
     const set = await this._parse( name, dl, rests( SIDE_SLICE_MS ) );
-    if ( this.loaded( name ) ) { this._disposeSet( set ); return false; }
-    this.kept.set( name, set );
+    if ( this.whole( name ) ) { this._disposeSet( set ); return false; }
+    if ( dl.only ) this._some( set, dl.only, most );
+    this._keep( name, set );
     this._keptTreesSoon();
     this.together.ahead( set );
     return true;
   }
 
-  // the level is on screen or kept in memory
-  loaded( name ) { return this.level === name || this.kept.has( name ); }
+  // the level is on screen or kept in memory, with everything that is shown now; whole: with every part there is
+  loaded( name ) { const set = this.kept.get( name ); return set ? this._covers( set ) : this.level === name; }
+  whole( name ) { const set = this.kept.get( name ); return set ? ! set.files : this.level === name; }
 
   // Put a kept level on screen at once (synchronously). False when it is not in memory.
   show( name ) {
     const set = this.kept.get( name );
-    if ( ! set ) return false;
-    if ( name === this.level ) return true;
+    if ( ! set || ! this._covers( set ) ) return false;
+    if ( set === this._set ) return true;
     this._put( set, false );
     this.lastLoad = { ...set.load, downloadMs: 0, parseMs: 0, fromMemory: true };
     return true;
@@ -1058,10 +1062,108 @@ export class Viewer {
   // Free a kept level that is not on screen (memory; a test hook). False when there was none.
   forget( name ) {
     const set = this.kept.get( name );
-    if ( ! set || name === this.level ) return false;
+    if ( ! set || name === this.level || set === this._set?.under ) return false;
     this.kept.delete( name );
     this._disposeSet( set );
     return true;
+  }
+
+  // ---- a level of which only some files are there
+  // (2026-12-28) A part looked at alone is shown in full detail. The full detail of a large view is many files: 36 for the whole body with
+  // every layer, 90 MB to load and some 250 to hold, for one bone; a tablet may close the page over it. So only the files that hold
+  // what is shown are loaded then (js/main.js loadInBackground). The set of such a level has "files", their numbers in the
+  // level's list. It comes on screen over a whole level, whose shapes the parts that it lacks keep (under), and stands there only as long as
+  // it has every part that is shown (applyVisibility).
+
+  // which file a part's shape is in, and which files go with it: a layer's with the bones it lies on, which a Play reckons with, and with those that
+  // its muscles' Plays move; a bone's with the hidden bones (aux) that a joint's movement may show
+  get _files() {
+    if ( this._fileTable ) return this._fileTable;
+    const M = this.manifest, hidden = this.section.auxMembers || [], n = ( this.section.members || [] ).length, members = [ ...( this.section.members || [] ), ...hidden ], of = new Map();
+    const read = ( list, from ) => ( list || [] ).forEach( ( m, i ) => { if ( from + i < members.length ) for ( const id of m.parts ) if ( ! of.has( id ) ) of.set( id, from + i ); } );
+    read( M.members, 0 );
+    read( M.playMembers, n ); // (js/joined.js withPlayParts)
+    for ( const p of [ ...this.parts.values(), ...( this.playParts?.values() || [] ) ] ) if ( p.def.mirror_of && ! of.has( p.def.id ) ) of.set( p.def.id, of.get( p.def.mirror_of ) );
+    const at = new Map( members.map( ( m, i ) => [ m.id, i ] ) );
+    const go = ( m ) => ( m.layerOf ? [ ...m.layerOf, ...( m.playsWith || [] ) ].map( ( id ) => at.get( id ) ).filter( ( k ) => k !== undefined ) : hidden.map( ( h, k ) => n + k ) );
+    return this._fileTable = { of, need: new Map(), go: members.map( ( m, i ) => [ i, ...go( m ) ] ) };
+  }
+  // (a hidden bone that a movement shows does not count: the model must not turn coarser as the movement begins)
+  _shows( p ) { return ! p.hidden && ! p.aux; }
+  // The files that a shown part needs: its own and those that go with it. A muscle, which may play, is bent by the muscles and bones round it, hidden or
+  // not (js/muscle_motion.js reckons with those within 4 cm): beside a coarser latissimus dorsi the biceps had a notch
+  _filesFor( id, p ) {
+    const F = this._files, had = F.need.get( id );
+    if ( had ) return had;
+    const own = F.of.get( id ), out = new Set( F.go[ own ] ), b = p.def.layer === 'muscle' && p.def.bbox;
+    if ( b ) for ( const [ other, q ] of [ ...this.parts, ...( this.playParts || [] ) ] ) {
+      const i = F.of.get( other ), c = q.def.bbox;
+      if ( i === undefined || out.has( i ) || ! c || ! [ 'muscle', 'bone', 'cartilage' ].includes( q.def.layer || 'bone' ) ) continue;
+      if ( c.min.every( ( x, k ) => x <= b.max[ k ] + 0.04 && c.max[ k ] >= b.min[ k ] - 0.04 ) ) out.add( i );
+    }
+    F.need.set( id, [ ...out ] );
+    return F.need.get( id );
+  }
+  _filesShown() {
+    const out = new Set();
+    for ( const [ id, p ] of this.parts ) if ( this._shows( p ) && this._files.of.has( id ) ) for ( const i of this._filesFor( id, p ) ) out.add( i );
+    return out;
+  }
+  _covers( set ) {
+    if ( ! set.files ) return true;
+    for ( const [ id, p ] of this.parts ) if ( this._shows( p ) && this._files.of.has( id ) && ! this._filesFor( id, p ).every( ( i ) => set.files.has( i ) ) ) return false;
+    return true;
+  }
+  // does the part have this level's own shape now, or that of the level under it?
+  ownShape( id ) { return ! this._set?.files || this._set.geoms.has( id ); }
+  levelOf( id ) { return this.ownShape( id ) ? this.level : this._set.under.name; }
+
+  // These parts are drawn or measured next, whatever is hidden (a figure of the notes; none named: every part). A level that lacks one gives way
+  cover( ids = this.parts.keys() ) {
+    if ( this._set?.files ) for ( const id of ids ) if ( this.parts.has( id ) && ! this.ownShape( id ) ) { this._put( this._set.under, false ); return; }
+  }
+
+  // The files to load for what is shown now in this level; null: all of it
+  missingFiles( name ) {
+    const files = this.manifest.levels[ name ].files, had = this.kept.get( name )?.files;
+    if ( ! this.opts.keepLevels || ! Array.isArray( files ) || files.length < 2 ) return null;
+    const need = [ ...this._filesShown() ].filter( ( i ) => ! had?.has( i ) );
+    return need.length && need.length < files.length ? new Set( need ) : null;
+  }
+
+  // a set made of these files alone, with what was loaded of the level before as long as there is room (most: triangles)
+  _some( set, only, most ) {
+    const was = this.kept.get( set.name ), F = this._files, now = this._filesShown(), size = new Map(), count = ( g ) => ( g.index ? g.index.count : g.getAttribute( 'position' ).count ) / 3;
+    let all = set.load.triangles;
+    set.files = new Set( only );
+    if ( was ) {
+      for ( const [ id, g ] of was.geoms ) size.set( F.of.get( id ), ( size.get( F.of.get( id ) ) || 0 ) + count( g ) );
+      for ( const i of was.files ) {
+        const n = size.get( i ) || 0;
+        if ( set.files.has( i ) || ! now.has( i ) && all + n > most ) continue;
+        set.files.add( i ); all += n;
+      }
+      for ( const what of [ 'geoms', 'play' ] ) for ( const [ id, g ] of was[ what ] ) if ( set.files.has( F.of.get( id ) ) && ! set[ what ].has( id ) ) set[ what ].set( id, g );
+    }
+    set.load.triangles = all;
+    if ( set.files.size === this.manifest.levels[ set.name ].files.length ) set.files = null;
+  }
+
+  // The level's set from now on. One that it takes the place of (some of its files) goes, with what the new one did not take over; on screen, it goes when it leaves
+  _keep( name, set ) {
+    const was = this.kept.get( name );
+    this.kept.set( name, set );
+    this.keptCount = ( this.keptCount || 0 ) + 1;
+    if ( ! was ) return;
+    const has = new Set( [ ...set.geoms.values(), ...set.play.values() ] );
+    was.gone = [ ...was.geoms.values(), ...was.play.values() ].filter( ( g ) => ! has.has( g ) );
+    if ( was !== this._set ) this._drop( was );
+  }
+  _drop( set ) {
+    this.together.forget( set );
+    for ( const g of set.gone ) { if ( g.boundsTree ) g.disposeBoundsTree(); g.dispose(); }
+    set.gone = [];
+    set.empty?.dispose();
   }
 
   _disposeSet( set ) {
@@ -1087,7 +1189,7 @@ export class Viewer {
       // brief 07: a packed file that cannot be read (no decoder, no WebAssembly): the plain twin, for the rest of the visit
       if ( ! dl.packed ) throw failed;
       this.meshoptOff = true;
-      return this._parse( name, await this.download( name, null, null, true ), rest );
+      return this._parse( name, await this.download( name, null, null, true, dl.only ), rest );
     }
     this.parseCount ++;
     const found = new Map();
@@ -1130,7 +1232,7 @@ export class Viewer {
     const missing = [];
     for ( const id of this.parts.keys() ) {
       const g = found.get( id );
-      if ( ! g ) { missing.push( id ); continue; }
+      if ( ! g ) { if ( ! dl.only || dl.only.has( this._files.of.get( id ) ) ) missing.push( id ); continue; }
       triangles += g.index ? g.index.count / 3 : g.getAttribute( 'position' ).count / 3;
     }
     return { name, geoms: found, play, load: { level: name, downloadMs: dl.downloadMs, parseMs: performance.now() - t0, bytes: dl.bytes, triangles, missing, unknown, attrs } };
@@ -1140,14 +1242,16 @@ export class Viewer {
   // level and its tuning, visibility, colours, the x-ray's geometry, the stress copies, the
   // fit-points cache and treesReady. dispose: free the geometry it replaces (without keepLevels).
   _put( set, dispose ) {
-    const name = set.name;
-    this.suspended = true;
+    const name = set.name, before = this._set, under = set.files ? before?.files ? before.under : before : null;
+    set.under = under; // (only some files of it are there: the other parts, none of them shown, keep the shapes of the level under it)
+    const paused = this.suspended;
+    this.suspended = this._putting = true;
     try {
       this.treeToken = ( this.treeToken || 0 ) + 1;
       this.treesReady = false;
       const old = [];
       for ( const [ id, p ] of this.parts ) {
-        const g = set.geoms.get( id );
+        const g = set.geoms.get( id ) || under?.geoms.get( id );
         if ( ! g ) {
           if ( p.mesh ) {
             old.push( p.mesh.geometry );
@@ -1175,7 +1279,7 @@ export class Viewer {
         }
         p.missing = false;
       }
-      for ( const [ id, p ] of this.playParts || [] ) { const g = set.play.get( id ); p.mesh = g ? { geometry: g } : null; }
+      for ( const [ id, p ] of this.playParts || [] ) { const g = set.play.get( id ) || under?.play.get( id ); p.mesh = g ? { geometry: g } : null; }
       if ( dispose ) {
         for ( const g of old ) {
           if ( g.boundsTree ) g.disposeBoundsTree();
@@ -1183,6 +1287,7 @@ export class Viewer {
         }
       }
       this.level = name;
+      this._set = set;
       this.riders.relevel( dispose ? old : null );
       this.together.show( set );
       this.applyLevelTuning();
@@ -1196,8 +1301,10 @@ export class Viewer {
       const geos = [ ...this.parts.values() ].filter( ( p ) => p.mesh && ! p.missing ).map( ( p ) => p.mesh.geometry );
       if ( ! dispose && geos.every( ( g ) => g.boundsTree ) ) this.treesReady = true;
       else this._needTrees = true;
+      if ( before?.gone && before !== set ) this._drop( before );
     } finally {
-      this.suspended = false;
+      this._putting = false;
+      this.suspended = paused;
     }
     this.requestRender();
     this.emit( 'level', { level: name } );
@@ -1211,7 +1318,7 @@ export class Viewer {
     this._keptTrees = true;
     // brief 07: in the worker (the page does not stop, so movement need not wait); on the page as before when it says no
     const kept = [];
-    for ( const [ name, set ] of this.kept ) if ( name !== this.level ) for ( const g of set.geoms.values() ) if ( ! g.boundsTree ) kept.push( g );
+    for ( const set of this.kept.values() ) if ( set !== this._set ) for ( const g of set.geoms.values() ) if ( ! g.boundsTree ) kept.push( g );
     if ( ! kept.length ) { this._keptTrees = false; return; }
     if ( treeWorkerState() !== 'main' && treeWorkerState() !== 'fallback' ) {
       buildTrees( kept, this.section.landmarksUrl ? { indirect: true } : {}, () => false ).then( ( r ) => {
@@ -1224,8 +1331,8 @@ export class Viewer {
       if ( this.moving || this.suspended ) { this._keptTrees = false; this._keptTreesLater = true; this._learnTry(); return; }
       const s = performance.now();
       let left = false;
-      for ( const [ name, set ] of this.kept ) {
-        if ( name === this.level ) continue;
+      for ( const set of this.kept.values() ) {
+        if ( set === this._set ) continue;
         for ( const g of set.geoms.values() ) {
           if ( g.boundsTree ) continue;
           if ( performance.now() - s >= 6 ) { left = true; break; }
@@ -1526,6 +1633,8 @@ export class Viewer {
   }
 
   applyVisibility() {
+    // (a level of which only some files are there, and now a part is shown that is in none of them: back to the whole one under it)
+    if ( this._set?.files && ! this._putting && ! this._covers( this._set ) ) { this._put( this._set.under, false ); return; }
     let shown = 0, sig = 0, at = 0;
     for ( const p of this.parts.values() ) {
       at ++;
@@ -3670,10 +3779,11 @@ export class Viewer {
     if ( ! this.parts.has( id ) ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
     if ( this.keeping && this.frameShown( ms ) ) return;
-    const now = ! side && this.keepAngle && this.spreadOnSelect ? had || this._direction() : null;
     // The camera stands on this part already (the window was turned, a panel opened): it is framed again from the side
-    // found for it then. What is drawn may have changed since (a layer switched off), and the view would turn for it.
-    const s = this.focusSide, on = ! side && id === this.focusId, again = on && ! now && s && s.id === id && s.study === this.studySide ? s : null;
+    // found for it then, or from the one the view had and kept. What is drawn may have changed since (a layer switched
+    // off, the review's own rules), and the view would turn for it.
+    const s = this.focusSide, on = ! side && id === this.focusId, found = on && s && s.id === id && s.study === this.studySide ? s : null;
+    const now = ! side && this.keepAngle && ( this.spreadOnSelect || on && ! found ) ? had || this._direction() : null, again = now ? null : found;
     this.focusId = id;
     this.framed = false;
     const pose = yield* now && ! on ? this._poseSteps( [ id ], null, { usual: now } ) : this._poseSteps( [ id ], now || side || again );
