@@ -404,7 +404,7 @@ def _name(vi, en, why_vi, why_en, src=NAME_SRC):
 
 
 TIPS = {
-    'sartorius': [_name('Tên “sartorius” đến từ tiếng Latin sartor, nghĩa là thợ may; tên tiếng Việt “cơ may” dịch đúng nghĩa đó.',
+    'sartorius': [_name('Tên “sartorius” bắt nguồn từ tiếng Latin sartor, có nghĩa là thợ may; tên tiếng Việt “cơ may” dịch đúng nghĩa đó.',
                         'The name sartorius comes from the Latin sartor, a tailor.',
                         'Cơ gấp, dạng và xoay ngoài đùi, gấp gối: đúng tư thế ngồi xếp bằng của người thợ may ngày xưa.',
                         'It flexes, abducts and laterally rotates the hip and flexes the knee: the cross-legged pose of an old-time tailor.')],
@@ -418,10 +418,10 @@ TIPS = {
     'gastrocnemius': [_name('Tên “gastrocnemius” nghĩa là “bụng của cẳng chân”; tên tiếng Việt “cơ bụng chân” giữ đúng ý đó.',
                             'Gastrocnemius means the belly of the leg.',
                             'Hai đầu cơ tạo thành phần phình to nhất ở bắp chân.', 'Its two heads make the bulge of the calf.')],
-    'soleus': [_name('Tên “soleus” đến từ tiếng Latin solea, chiếc dép; tên tiếng Việt “cơ dép” dịch đúng nghĩa đó.',
+    'soleus': [_name('Tên “soleus” bắt nguồn từ tiếng Latin solea, có nghĩa là chiếc dép; tên tiếng Việt “cơ dép” dịch đúng nghĩa đó.',
                      'Soleus comes from the Latin solea, a sandal.',
                      'Cơ dẹt và rộng, nằm dưới cơ bụng chân, như một chiếc đế dép.', 'It is a flat, broad muscle under gastrocnemius, like the sole of a sandal.')],
-    'lumbricals': [_name('Tên “lumbricals” đến từ tiếng Latin lumbricus, con giun đất; tên tiếng Việt “các cơ giun” dịch đúng nghĩa đó.',
+    'lumbricals': [_name('Tên “lumbricals” bắt nguồn từ tiếng Latin lumbricus, có nghĩa là con giun đất; tên tiếng Việt “các cơ giun” dịch đúng nghĩa đó.',
                          'Lumbricals comes from the Latin lumbricus, an earthworm.',
                          'Bốn cơ nhỏ, dài và mảnh, bám vào các gân cơ gấp các ngón chân dài, trông như những con giun.',
                          'The four small, thin muscles on the long flexor tendons look like worms.')],
@@ -494,7 +494,7 @@ INFO['articularis_genus'] = {
           ['elsevier-articularis-genus', 'wp-articularis-genus', W]),
     'n': ('femoral nerve', 'thần kinh đùi', ['elsevier-articularis-genus', 'wp-articularis-genus', 'pmc-6133144']),
     'b': ('branches of the femoral artery', 'các nhánh của động mạch đùi', ['elsevier-articularis-genus', 'wp-articularis-genus', W])}
-TIPS['psoas_minor'] = [_name('Tên “psoas” đến từ tiếng Hy Lạp psoa, nghĩa là cơ vùng thắt lưng, còn “minor” nghĩa là bé hơn; tên tiếng Việt “cơ thắt lưng bé” dịch đúng nghĩa đó.',
+TIPS['psoas_minor'] = [_name('Tên “psoas” bắt nguồn từ tiếng Hy Lạp psoa, có nghĩa là cơ vùng thắt lưng, còn “minor” có nghĩa là bé hơn; tên tiếng Việt “cơ thắt lưng bé” dịch đúng nghĩa đó.',
                              'Psoas comes from the Greek psoa, a muscle of the loins; minor means the smaller one.',
                              'Cơ nhỏ và mảnh, nằm trước cơ thắt lưng lớn.', 'It is a small, slender muscle in front of psoas major.',
                              ['dictionary-psoas', 'wp-psoas-minor'])]

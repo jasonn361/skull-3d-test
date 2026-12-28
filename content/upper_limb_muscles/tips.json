@@ -889,7 +889,7 @@
      ],
      "why": {
       "vi": "Trẽ cân tách ra từ gân và phủ lên hai thành phần cuối: động mạch cánh tay và thần kinh giữa.",
-      "en": "The aponeurosis leaves the tendon and covers the last two: the artery and the median nerve."
+      "en": "The aponeurosis arises from the tendon and covers the last two: the brachial artery and the median nerve."
      },
      "origin": {
       "type": "circulating-en",
@@ -965,8 +965,8 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “aponeurosis” đến từ tiếng Hy Lạp, chỉ phần của cơ chuyển thành gân; tiếng Việt gọi là “cân”.",
-      "en": "Aponeurosis comes from the Greek for the part of a muscle that becomes a tendon."
+      "vi": "Tên “aponeurosis” bắt nguồn từ tiếng Hy Lạp, chỉ phần của cơ chuyển thành gân; tiếng Việt gọi là “cân”.",
+      "en": "The name aponeurosis is derived from the Greek for the part of a muscle that becomes a tendon."
      },
      "refers_to": [
       "f.upper_limb_muscles.palmar_aponeurosis.function"
@@ -1013,8 +1013,8 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
-      "en": "Retinaculum comes from the Latin retinere, to hold back."
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
@@ -1134,8 +1134,8 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
-      "en": "Retinaculum comes from the Latin retinere, to hold back."
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
@@ -1184,14 +1184,14 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “palmaris brevis” trong tiếng Latin nghĩa là “cơ ngắn của gan tay” (palma: gan tay, brevis: ngắn); tên tiếng Việt “cơ gan tay ngắn” dịch đúng nghĩa đó.",
+      "vi": "Tên “palmaris brevis” trong tiếng Latin có nghĩa là “cơ ngắn của gan tay” (palma: gan tay, brevis: ngắn); tên tiếng Việt “cơ gan tay ngắn” dịch đúng nghĩa đó.",
       "en": "Palmaris brevis is Latin for “the short one of the palm”: palma, the palm; brevis, short."
      },
      "refers_to": [
       "f.upper_limb_muscles.palmaris_brevis.action"
      ],
      "why": {
-      "vi": "Cơ chỉ nằm gọn trong gan tay, còn cơ gan tay dài đi từ khuỷu tay xuống cân gan tay.",
+      "vi": "Cơ này chỉ nằm gọn trong gan tay, còn cơ gan tay dài đi từ khuỷu tay xuống cân gan tay.",
       "en": "It lies within the palm; its long namesake, palmaris longus, runs down to the palm from the elbow."
      },
      "origin": {

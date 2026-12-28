@@ -59,7 +59,8 @@ def lang_of(path):
     keys = [k for k in path if isinstance(k, str)]
     if not keys or keys[-1] not in LANGS:
         return None
-    if any(k in NAME_KEYS for k in keys[:-1]):
+    named = [k for k in keys[:-1] if k in NAME_KEYS]
+    if named and not (named == ['parts'] and 'tips' in keys):   # (tips.json keeps its tips under "parts": no names)
         return None
     return keys[-1]
 

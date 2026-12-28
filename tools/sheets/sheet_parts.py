@@ -22,8 +22,8 @@ VTT = 'vtt-bai-giang-giai-phau-2026'
 HAN_HAND, HAN_FOOT = 'tyh-co-cang-tay-ban-tay', 'tyh-co-cang-chan-ban-chan'     # the Hanoi textbook
 
 HOLDS = ('name',
-         'Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.',
-         'Retinaculum comes from the Latin retinere, to hold back.',
+         'Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.',
+         'The name retinaculum is derived from the Latin retinere, to hold back.',
          'Mạc giữ các gân nằm sát xương khi khớp cử động.', 'The band holds the tendons against the bones while the joint moves.',
          ['merriam-webster-retinaculum', 'wp-fibular-retinacula'])
 
@@ -60,7 +60,7 @@ ARM = {
                     'Radial Nerve (thần kinh quay), Biceps Tendon (gân cơ nhị đầu cánh tay), Brachial Artery (động mạch cánh tay), Median Nerve (thần kinh giữa)',
                     'Radial Nerve, Biceps Tendon, Brachial Artery, Median Nerve',
                     'Trẽ cân tách ra từ gân và phủ lên hai thành phần cuối: động mạch cánh tay và thần kinh giữa.',
-                    'The aponeurosis leaves the tendon and covers the last two: the artery and the median nerve.',
+                    'The aponeurosis arises from the tendon and covers the last two: the brachial artery and the median nerve.',
                     ['tma-cubital-fossa', 'osmosis-cubital-fossa'])]),
     'palmar_aponeurosis': dict(
         vi='cân gan tay', en='palmar aponeurosis', vtt=92, alt=[], alt_en=[],
@@ -82,8 +82,8 @@ ARM = {
         joins=[('attaches_to', 'muscle.flexor_retinaculum_hand', 'attachments')],
         under=['muscle.flexor_digitorum_superficialis', 'muscle.flexor_digitorum_profundus'], under_line='function',
         tips=[('name',
-               'Tên “aponeurosis” đến từ tiếng Hy Lạp, chỉ phần của cơ chuyển thành gân; tiếng Việt gọi là “cân”.',
-               'Aponeurosis comes from the Greek for the part of a muscle that becomes a tendon.',
+               'Tên “aponeurosis” bắt nguồn từ tiếng Hy Lạp, chỉ phần của cơ chuyển thành gân; tiếng Việt gọi là “cân”.',
+               'The name aponeurosis is derived from the Greek for the part of a muscle that becomes a tendon.',
                'Gân cơ gan tay dài tỏa rộng ra thành cân gan tay.', 'The tendon of palmaris longus spreads out into the palmar aponeurosis.',
                ['merriam-webster-aponeurosis', 'dictionary-aponeurosis'])]),
     'flexor_retinaculum_hand': dict(

@@ -14,6 +14,9 @@ RULES = {
         (r'^(?P<a>[^,;:.]+?) được cấp máu bởi (?P<b>[^;:.]+)\.$', r'\g<a> do \g<b> cấp máu.'),
         # tooth numbering: "được" stood twice; now the same shape as the FDI and Universal questions
         (r'^Răng được tô sáng được ghi thế nào theo hệ thống Palmer\?$', 'Răng được tô sáng mang ký hiệu nào theo hệ thống Palmer?'),
+        # a muscle named after its attachments (tools/head_neck/tips.py): no "nó"; the parts of the name are a list
+        (r'^Tên (?P<a>[^:]+) kể chỗ bám của nó: (?P<b>.+)\.$',
+         lambda m: f'Tên {m.group("a")} cho biết chỗ bám của cơ này: ' + m.group('b').replace(' – “', ', “') + '.'),
     ],
     'en': [
         (r'^(?P<a>[^,;:.]+?) is supplied with blood by (?P<b>[^;:.]+)\.$', r'\g<a> receives its blood supply from \g<b>.'),
@@ -22,6 +25,7 @@ RULES = {
         (r'^(?P<a>.+): what is notable\?(?P<n> \(\d+/\d+\))?$', r'\g<a>: notable features?\g<n>'),
         # orientation of a bone (the page's own wording of this question is q_orientation in js/i18n.js)
         (r'^How do you hold this bone the right way up, and which side is it\?$', 'How is this bone oriented, and which side does it belong to?'),
+        (r'^The name (?P<a>[^:]+) spells its attachments: (?P<b>.+)$', r'The name \g<a> spells out its attachments: \g<b>'),
     ],
 }
 

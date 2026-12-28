@@ -6,7 +6,8 @@
         texts that follow a sentence or a rule by themselves (see fix.py) are left out unless --built is given;
         --skip FILE: lines "vi<TAB>regex" or "en<TAB>regex" of template wordings already judged, left out too
     python3 tools/wording/review.py add EDITS.tsv NAME
-        EDITS.tsv: one line "id<TAB>new sentence" for each sentence that changes (others are left out);
+        EDITS.tsv: one line "id<TAB>new sentence" for each sentence that changes (others are left out; a text of
+        several lines is written on one line with \\n between its lines);
         they go into tables/vi-NAME.json and tables/en-NAME.json after the checks below
 
 Checks at "add" (a change of wording must not change a fact): the numbers, vertebra and nerve-root codes, blanks
@@ -64,7 +65,8 @@ def units(text):
             if pair:
                 yield ctx, pair
             for k, v in o.items():
-                if k in texts.NAME_KEYS or (k in texts.LANGS and isinstance(v, str)):
+                tips = k == 'parts' and isinstance(v, dict) and any(isinstance(x, dict) and 'tips' in x for x in v.values())
+                if (k in texts.NAME_KEYS and not tips) or (k in texts.LANGS and isinstance(v, str)):
                     continue
                 sub = ctx
                 if not isinstance(o.get('id'), str) and isinstance(v, (dict, list)) and not k.isdigit() and k not in ('text', 'core', 'extra', 'tips', 'why', 'cards', 'facts', 'questions', 'relations'):
@@ -220,7 +222,7 @@ def cmd_add(args):
             bad += 1
             continue
         lang, old = next(iter(fits.values()))
-        new = new.strip()
+        new = new.strip().replace('\\n', '\n')   # (a text of several lines is written on one line, with \n between them)
         if new == old:
             same += 1
             continue

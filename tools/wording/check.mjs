@@ -57,7 +57,9 @@ function* texts() {
       if ( typeof o === 'string' ) {
         const keys = p.filter( ( k ) => typeof k === 'string' );
         const lang = keys[ keys.length - 1 ];
-        if ( ( lang === 'vi' || lang === 'en' ) && o.trim() && ! keys.slice( 0, -1 ).some( ( k ) => NAME_KEYS.has( k ) ) ) yield { file: rel, at: p.join( '/' ), where: rel + '#' + ( near || p.slice( 0, -1 ).join( '/' ) ) + '#' + lang, lang, kind, text: o };
+        const named = keys.slice( 0, -1 ).filter( ( k ) => NAME_KEYS.has( k ) );
+        const isName = named.length && ! ( named.length === 1 && named[ 0 ] === 'parts' && keys.includes( 'tips' ) ); // (tips.json keeps its tips under "parts": no names)
+        if ( ( lang === 'vi' || lang === 'en' ) && o.trim() && ! isName ) yield { file: rel, at: p.join( '/' ), where: rel + '#' + ( near || p.slice( 0, -1 ).join( '/' ) ) + '#' + lang, lang, kind, text: o };
       } else if ( Array.isArray( o ) ) o.forEach( ( v, i ) => stack.push( [ v, p.concat( i ), near ] ) );
       else if ( o && typeof o === 'object' ) { const here = typeof o.id === 'string' ? o.id : near; for ( const [ k, v ] of Object.entries( o ) ) stack.push( [ v, p.concat( k ), here ] ); }
     }
@@ -90,7 +92,8 @@ const FAULTS = [
   [ 'vi', TEXT, vi( '<<(cơ|đầu|bó|phần)( [^.,;:]{0,40})? bắt nguồn từ(?! (tiếng|từ|chữ|tên)>>)' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("bắt nguồn từ" is for a word: "bắt nguồn từ tiếng Hy Lạp")' ],
   [ 'vi', TEXT, vi( '<<đến từ (chữ|tiếng|từ)>>' ), 'a name\'s origin: "bắt nguồn từ tiếng Latin …", "bắt nguồn từ tiếng Hy Lạp …"' ],
   [ 'vi', TEXT, vi( '<<[Cc]hữ (Latin|Hy Lạp)>>' ), 'write "từ Latin …", "tiếng Hy Lạp …" (a word, not a letter)' ],
-  [ 'vi', TEXT, vi( '<<(cục xương|u nhỏ|sần sùi|chĩa|chúc( mạnh)? (xuống|ra|vào|lên)|cái (gờ|nêm|quạt|mấu|mỏm|hố|rãnh|lỗ|khuyết)|máu nuôi|xương ống chân)>>' ), 'an everyday word where the textbook has its own: củ, mấu, gồ ghề, hướng (xuống dưới), gờ xương, hình nêm, hình quạt, được cấp máu' ],
+  [ 'vi', TEXT, vi( '<<(cục xương|u nhỏ|sần sùi|chĩa|chúc( mạnh)? (xuống|ra|vào|lên)|cái (gờ|mấu|mỏm|hố|rãnh|lỗ|khuyết)|máu nuôi|xương ống chân)>>' ), 'an everyday word where the textbook has its own: củ, mấu, gồ ghề, hướng (xuống dưới), gờ xương, được cấp máu' ],
+  [ 'vi', CARD, vi( '<<cái (nêm|quạt)>>' ), 'a card gives the shape: hình nêm, hình quạt (a memory tip may draw the picture: "Chêm là cái nêm")' ],
   [ 'vi', CARD, vi( '<<[Bb]ạn>>' ), 'a card speaks of the part, not to the student: no "bạn" ("sờ được dưới da", not "bạn sờ thấy")' ],
   [ 'vi', ALL, vi( '<<(của của|là là|và và|ở ở|các các|những những|được được|có có|với với|vào vào|trong trong|một một)>>' ), 'a word stands twice' ],
   [ 'vi', TEXT, vi( 'được tô sáng được' ), '"được" twice in a row: "Răng được tô sáng có ký hiệu gì …"' ],
@@ -106,7 +109,7 @@ const FAULTS = [
   [ 'en', TEXT, /\b(is|are) supplied with blood by\b/i, 'write "receives its blood supply from …"' ],
   [ 'en', TEXT, /(?<!\bsutures? )\bmeets?\b[^.;]*\b(joint|suture|symphysis)\b/i, 'bones articulate: "articulates with … at the … joint (suture)"; two sutures or two borders may meet' ],
   [ 'en', ALL, /\b(centers?|centered|fibers?|colored|colors?|neighbor\w*|tumors?|esophag\w+|hematoma\w*|hemorrhag\w+|anesthe\w+|edema|toward|gray matter)\b|\b(?!(size|sized|sizes|seize|seized|seizes|prize|prized|capsize|resize)\b)[a-z]+i(ze|zes|zed|zing|zation)\b/, 'British spelling, as in the rest of the app: centre, fibre, neighbouring, oesophagus, haematoma, towards, stabilise' ],
-  [ 'en', TEXT, /\bsits\b/i, 'a part lies, is situated or rests: not "sits"' ],
+  [ 'en', TEXT, /\b[Ss]its\b/, 'a part lies, is situated or rests: not "sits"' ],   // (SITS, the rotator cuff's letters, is no verb)
   [ 'en', TEXT, /\bknuckle joints?\b|\b(tip|middle) joints?\b/i, 'name the joint: metacarpophalangeal, proximal or distal interphalangeal' ],
   [ 'en', ALL, /\b(the|a|an|of|to|in|on|is|are|and|with|at|by|for|from) \1\b/i, 'a word stands twice' ],
   // both
@@ -120,7 +123,7 @@ const FAULTS = [
 const knownFile = path.join( HERE, 'known.json' );
 const known = fs.existsSync( knownFile ) ? JSON.parse( fs.readFileSync( knownFile, 'utf8' ) ) : { old: [], fine: {} };
 const waiting = new Set( known.old || [] );
-const fine = new Set( Object.keys( known.fine || {} ) );
+const fineIds = Object.keys( known.fine || {} ), fine = { has: ( key ) => fineIds.some( ( k ) => k.length >= 7 && key.startsWith( k ) ) }; // (the 7 letters of the message are enough)
 const tables = { vi: new Map(), en: new Map() };
 const tablesDir = path.join( HERE, 'tables' );
 if ( fs.existsSync( tablesDir ) ) for ( const f of fs.readdirSync( tablesDir ).sort() ) {
@@ -146,7 +149,7 @@ for ( const t of all ) {
   const at = places.get( key + t.kind );
   for ( const w of at ) today.add( w );
   const waits = at.some( ( w ) => waiting.has( w ) );
-  for ( const why of whys ) ( waits ? old : findings ).push( { ...t, id: key, why } );
+  for ( const why of whys ) ( waits ? old : findings ).push( { ...t, id: key, why, places: at } );
 }
 
 // names joined for a sentence: the value of a slot of fill(), or of a .replace( '{slot}', … ), made with .join( ', ' )

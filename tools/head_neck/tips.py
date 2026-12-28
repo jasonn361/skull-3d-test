@@ -64,8 +64,8 @@ def main():
             fids = [f'f.{eid}.origin', f'f.{eid}.insertion']
             tips.append({'kind': 'rule', 'rating': 'clean', 'langs': ['vi', 'en'],
                          'origin': {'type': 'from-facts', 'label': 'Mẹo nhớ', 'facts': fids, 'sources': [], 'wording_copied': False},
-                         'text': {'vi': f'Tên {m["vi"]} kể chỗ bám của nó: ' + ' – '.join(f'“{w}” là {v}' for w, v in zip(words, vi_parts)) + '.',
-                                  'en': f'The name {m["en"]} spells its attachments: ' + ', '.join(f'{s}- = {WORD[w][2]}' for s, w in zip(stems, words)) + '.'},
+                         'text': {'vi': f'Tên {m["vi"]} cho biết chỗ bám của cơ này: ' + ', '.join(f'“{w}” là {v}' for w, v in zip(words, vi_parts)) + '.',
+                                  'en': f'The name {m["en"]} spells out its attachments: ' + ', '.join(f'{s}- = {WORD[w][2]}' for s, w in zip(stems, words)) + '.'},
                          'why': {'vi': 'Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.', 'en': 'Neck and larynx muscles are mostly named after their two attachments.'}})
         r = 'head_muscles' if n in head else 'neck_muscles'
         if tips:

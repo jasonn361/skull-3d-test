@@ -189,9 +189,9 @@ OWN = {'palmaris_brevis': [
 OWN_NAMES = {'palmaris_brevis': ('cơ gan tay ngắn', ['cơ gan tay bì'], 'palmaris brevis')}   # (its other name: YHN, "Giải phẫu chức năng hệ vận động", p. 95; the plates of the arm's muscles)
 # a tip: the meaning of the name; why it fits
 OWN_TIPS = {'palmaris_brevis': [
-    ('name', 'Tên “palmaris brevis” trong tiếng Latin nghĩa là “cơ ngắn của gan tay” (palma: gan tay, brevis: ngắn); tên tiếng Việt “cơ gan tay ngắn” dịch đúng nghĩa đó.',
+    ('name', 'Tên “palmaris brevis” trong tiếng Latin có nghĩa là “cơ ngắn của gan tay” (palma: gan tay, brevis: ngắn); tên tiếng Việt “cơ gan tay ngắn” dịch đúng nghĩa đó.',
      'Palmaris brevis is Latin for “the short one of the palm”: palma, the palm; brevis, short.',
-     'Cơ chỉ nằm gọn trong gan tay, còn cơ gan tay dài đi từ khuỷu tay xuống cân gan tay.', 'It lies within the palm; its long namesake, palmaris longus, runs down to the palm from the elbow.',
+     'Cơ này chỉ nằm gọn trong gan tay, còn cơ gan tay dài đi từ khuỷu tay xuống cân gan tay.', 'It lies within the palm; its long namesake, palmaris longus, runs down to the palm from the elbow.',
      ['anatomyatlases-muscle-terminology', 'etymonline-palmar', 'wp-brevis-muscle'])]}
 _read = lambda i, title, publisher, url, licence='not stated; read and cite only': {'id': i, 'title': title, 'publisher': publisher, 'url': url, 'licence': licence, 'use': 'cite', 'lang': 'en'}
 OWN_SOURCES = [

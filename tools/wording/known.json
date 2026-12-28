@@ -1,8 +1,10 @@
 {
  "note": "old: the cards, facts and questions (file#id#language) whose texts broke a wording rule when the check was written and still wait for their rewording. This list only gets shorter (node tools/wording/check.mjs --known drops what has been reworded). A new text is never added: write it again, or put its id under \"fine\" with the reason.",
- "fine": {},
+ "fine": {
+  "ca6fb7a": "a mnemonic's own word: “My Little Eye Sits” (S for the sphenoid)",
+  "fb27340": "a mnemonic's own word: “… That They Can't Handle” (C for the capitate)"
+ },
  "old": [
-  "content/back_muscles/cards.json#muscle.trapezius.insertion#en",
   "content/back_muscles/cards.json#muscle.trapezius.muscle.trapezius.descending_part#en",
   "content/bone_tissue/cards.json#bc_concentric_lamellae#vi",
   "content/bone_tissue/cards.json#bc_endosteum#en",
