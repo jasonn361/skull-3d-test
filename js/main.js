@@ -19,6 +19,7 @@ import { SectionCard } from './card.js';
 import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
 import { NextView } from './next_view.js';
+import { nextTurn } from './turns.js';
 import { CARTILAGE_COLOUR, isCartilage } from './tissue.js';
 import { Themes } from './themes.js';
 import { Home, partPicture } from './home.js';
@@ -505,7 +506,7 @@ async function start() {
   applyDetail( 'start' );
 
   const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo, jumpToMark, findUnloaded, openFound, openWhole,
-    layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
+    layout: updateInsets, startFraming: framingStarts, refreshCard: ( soon = false ) => onSelect( viewer.selected, true, soon ),
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
     setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) { viewer.fpsMeter.drop(); updateInsets( false ); } syncGuard(); syncRail(); },
@@ -870,6 +871,7 @@ function applyDetail( reason ) {
   // has just been loaded): at rest, so a movement never stutters for it
   const poorer = LEVELS.indexOf( want ) < LEVELS.indexOf( viewer.level );
   if ( ! poorer && reason !== 'visibility' && viewer.moving ) return; // the next 'rest' comes back here
+  if ( ! poorer && ! viewer.rowReady( want, () => applyDetail( 'ready' ) ) ) return;
   const from = viewer.level;
   viewer.show( want );
   detailLog( 'shows ' + want + ' (was ' + from + ', ' + reason + ')' );
@@ -1588,8 +1590,8 @@ function wireControls() {
   for ( const id of [ 'hint', 'notice' ] ) new MutationObserver( aroundNotices ).observe( $( id ), { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
   wireCard();
   // (redesign) the card's stepper: the part before or after this one, in the order of the parts list
-  $( 'step-prev' ).addEventListener( 'click', () => step( - 1 ) );
-  $( 'step-next' ).addEventListener( 'click', () => step( 1 ) );
+  $( 'step-prev' ).addEventListener( 'click', ( e ) => step( - 1, e.isTrusted ) );
+  $( 'step-next' ).addEventListener( 'click', ( e ) => step( 1, e.isTrusted ) );
   wireRail();
   wireSoon();
   // the line under the buttons: opens the parts drawer and scrolls the tree to the selected part
@@ -1780,7 +1782,8 @@ function openLast( last ) {
 // (feat_review.js partStates: 'new', 'learning', 'known'); the legend at the list's foot shows with them ----
 let partProgress = null;
 let marksIn = false, notesGone = false; // the review's marks are in, or will not come; the notes will not come (tree.js refresh)
-function readProgress() {
+// (now: all of it at once, for a page that is put away)
+async function readProgress( now = false ) {
   let next = null;
   try { next = window.skullApp?.review?.partStates?.() || null; } catch ( e ) { next = null; }
   partProgress = next && next.size ? next : null;
@@ -1793,6 +1796,7 @@ function readProgress() {
     if ( seen ) tree.scrollTo( id );
   }
   refreshTree();
+  if ( ! now ) await new Promise( nextTurn );
   readHomeData();
 }
 // the Study page's numbers (feat_review.js homeData); done: the review has started, or there is none
@@ -1926,7 +1930,11 @@ function needTree() {
 }
 
 // names, counts and eyes of the tree, and the count on the tab ("51", or "3/51")
+// (a round of the review fills the screen, the list is put away: it follows when the round ends, updateInsets)
+let treeWaits = false;
 function refreshTree() {
+  treeWaits = document.body.classList.contains( 'rv-focus' );
+  if ( treeWaits ) return;
   const { n: shown, total } = ui.partCounts( manifest, viewer );
   const text = shown >= total ? String( total ) : shown + '/' + total;
   if ( $( 'parts-count' ).textContent !== text ) $( 'parts-count' ).textContent = text;
@@ -1978,10 +1986,10 @@ function framingStarts() {
   updateInsets( true, false );
 }
 
-function pickFromTree( id ) {
+function pickFromTree( id, soon = false ) {
   leaveListPage();
   framingStarts();
-  pickFromList( id );
+  pickFromList( id, { soon } );
 }
 // a phone: the list is a page over the model, so a row that opens something on the model closes it
 function leaveListPage() { if ( matchMedia( FEW ).matches && drawerOpen() ) setPartsOpen( false ); }
@@ -2062,11 +2070,12 @@ function setSpeedOpen( open ) {
 // are kept ("Only this" was used) it joins them and all the parts shown are framed together
 // (focusPart does that itself while keeping); otherwise the part is turned towards the user with
 // the whole skull in view, or, with several regions on, brought into view from the angle as it is.
-function pickFromList( id ) {
+// soon: by her finger (see Viewer.select): the part is lit first, then its card comes, then the camera goes to it
+function pickFromList( id, { soon = false } = {} ) {
   // a review or a test running: the model is part of the question, nothing is picked (feat_review.js)
   if ( featureAction( 'blockPartPick' ) ) return;
   featureAction( 'beforePartPick' );
-  if ( selectPart( id ) ) viewer.focusPart( id );
+  if ( selectPart( id, { soon: soon && ! document.body.classList.contains( 'reviewing' ) } ) ) viewer.focusPart( id );
 }
 
 function selectPart( id, { transient = false, soon = false } = {} ) {
@@ -2104,7 +2113,7 @@ function stepFrom( id, by, order = stepOrder() ) {
 }
 // a part's or a group's name as its row of the parts list shows it
 function stepName( id ) {
-  return tree?.rows.get( id )?.name.querySelector( '.nm' )?.textContent || '';
+  return tree?.nameAt( id ) || '';
 }
 // Fills the stepper and the path for the selected part (none on a group's card, or before the
 // parts list is read). True when the stepper came or went (the card's head changed its height).
@@ -2155,11 +2164,11 @@ function fitStep() {
   if ( lines() > 2 ) $( 'step-pos' ).textContent = fill( t( 'step_pos_short' ), stepCount );
   if ( lines() > 3 ) { box.classList.add( 'long' ); $( 'step-pos' ).textContent = fill( t( 'step_pos' ), stepCount ); }
 }
-function step( by ) {
+function step( by, soon = false ) {
   const to = viewer?.selected && stepFrom( viewer.selected, by );
   if ( ! to || featureAction( 'blockPartPick' ) ) return;
   framingStarts();
-  pickFromList( to );
+  pickFromList( to, { soon } );
 }
 
 // ---- Relations: a jump to another part keeps the way back (up to five steps). The back button
@@ -2955,7 +2964,8 @@ function updateInsets( animate = true, framing = true ) {
   const fromRight = ( box ) => Math.round( W - ( box.left - app.left ) );
   // (redesign) a round of the review fills the screen: the model stands in the review's frame, and the rail, the
   // list, the top strip and the card are put away (css/review.css: body.rv-focus)
-  const frame = document.body.classList.contains( 'rv-focus' ) ? rect( $( 'review-stage' ) ) : null;
+  const round = document.body.classList.contains( 'rv-focus' ), frame = round ? rect( $( 'review-stage' ) ) : null;
+  if ( treeWaits && ! round ) { treeWaits = false; nextTurn( refreshTree ); }
   // the stage's left edge: the rail, and the parts list beside it when wide
   const railR = railWidth(), dw = drawerWidth( W, wide );
   const listed = wide && drawerOpen();
