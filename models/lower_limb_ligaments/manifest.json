@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 15228,
-   "vertices": 7876,
-   "bytes": 738540,
+   "triangles": 15262,
+   "vertices": 7893,
+   "bytes": 739904,
    "bbox": {
     "min": [
      -0.147718,
@@ -374,7 +374,7 @@
    "material": "ligament",
    "source_object": "Articular capsule of knee joint.r",
    "triangles": {
-    "low": 1984,
+    "low": 2018,
     "medium": 3156,
     "full": 5460
    },

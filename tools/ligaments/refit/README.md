@@ -219,11 +219,16 @@ What holds a ligament (`holders` in `follow.py`):
   - The ligaments named last lie on the wall: each of their points takes the wall's own change at the nearest place of its outer face (`ON`), or their edges stand out of the wall in the bend.
   - Lending only where a point "needs" it (where it comes down with the shin turned) leaves large patches in the turn: tried by height and by depth, with the highest and with the mean of the neighbours.
   - `turn.py lend lower_limb knee_capsule_r femur_r tibia_r+fibula_r patella_r oblique_popliteal_r arcuate_popliteal_r`: over all poses 4304 > 1265 mm2 on the full model and 2569 > 553 on the medium one,
-    with the shin turned 2764 > 25 and 1674 > 7. The bend itself stays as it was (the largest patch at the full bend 52.5 > 53.0 mm2); on the low model the front wall at the full bend stays, too (464 mm2).
+    with the shin turned 2764 > 25 and 1674 > 7. The bend itself stays as it was (the largest patch at the full bend 52.5 > 53.0 mm2); for the front wall of the low model (464 mm2) see `denser.py`.
+- `fit/denser.py <region> <part> <level> <finer level> <movement>[@how far] ..` gives a light version of a capsule a few more points where a movement draws its wall out over a joint surface, at the places of the
+  finer level and with its shares. A raise cannot do that: it moves the points there are. The front wall of the knee is folded above the kneecap at rest; at the full bend its flat triangles on the low model cut
+  through the cartilage of the thigh bone's groove. `denser.py lower_limb knee_capsule_r low medium knee_flexion@1 knee_flexion@0.85` (after `turn.py lend`): 17 points, 464 > 46 mm2 in one view, all poses
+  5125 > 865; at rest nothing changes. The painted ends of the part on that level go along, then the landmark tools as always. The models' baked shading draws its rays from one row of random numbers: with
+  more points in one part every other part gets another grain (2 % at most); the parts that did not change kept their old shading here.
 - `fit/sink.py <region> <part> <over>`: where PART runs under OVER (the tip of one band under the band that crosses it) less than 0.45 mm under OVER's outer face, its points go deeper. Otherwise its edge
   shows as a ringed mark on OVER as soon as the joint moves (the arcuate popliteal ligament under the oblique one). `DRY=1` only says what it would do.
 - The leg's capsules were done in this order, from the shapes and shares of 11.9.3: `turn.py lend ..` as above, `lift.py lower_limb hip_capsule_r`,
-  `sink.py lower_limb arcuate_popliteal_r oblique_popliteal_r`, then the models and `tools/ligaments/tones.py`. Checks afterwards: `check_levels.py`, `check_hold.py` and `check_inside.py` on the three levels.
+  `sink.py lower_limb arcuate_popliteal_r oblique_popliteal_r`, `denser.py ..` as above, then the models and `tools/ligaments/tones.py`. Checks afterwards: `check_levels.py`, `check_hold.py` and `check_inside.py` on the three levels.
 - Vessels and nerves that lie on a raised ligament stand in it then. `tools/vessels/planes.py` of their build says which (`artery.` and `vein.medial_circumflex_femoral_r` at the hip): lay these, and only these, on top
   again with `tools/vessels/off_ligaments.py .. --again` and `relay.py`, then work out how they move (`tools/follow`: stations, `record.mjs`, `shares.py --only`). A step in `js/places.js` for both layers
   (`tools/places/step.py`), and the attachment areas of the raised ligaments painted again (`tools/landmark_levels`, `curves.py` last).
