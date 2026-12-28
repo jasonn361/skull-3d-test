@@ -1401,7 +1401,7 @@ async function endCover() {
   if ( cover.holds() ) {
     const list = carriedView()?.list;
     const until = performance.now() + 2500;
-    while ( performance.now() < until && ( viewer.apartPending || viewer._ap.anim || viewer.tween ) ) await new Promise( ( r ) => setTimeout( r, 30 ) );
+    while ( performance.now() < until && ( viewer.apartPending || viewer._planJob || viewer._ap.anim || viewer.tween ) ) await new Promise( ( r ) => setTimeout( r, 30 ) );
     if ( list && tree ) tree.toPlace( list );
     await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
   }
@@ -3223,7 +3223,6 @@ function applyViewPresets() {
       // (several regions on: found by the search in a layer that was off, seen from the angle the view had before where it shows from there)
       const had = viewer.keepAngle && kept?.cam ? viewer._toFrame( new THREE.Vector3( ...kept.cam.p ).sub( new THREE.Vector3( ...kept.cam.t ) ) ) : null;
       if ( addressed && ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0, null, had ); }
-      if ( carried?.apart ) viewer.setApartSoon();
     }
     if ( carried?.cam ) {
       const c = viewer.camera, k = carried.cam;
@@ -3250,7 +3249,10 @@ function applyViewPresets() {
       }
       window.__skull.carriedView = carried;   // (the checks read it)
     }
-    // (spread with no part selected, a tap beside the model after a pick: the same, from the camera put back above)
+    // (the spread, once the camera stands where it was: the others go aside for what is seen from there. Before, the plan
+    // was made for the opening view first and then once more)
+    if ( carried?.apart && sel && viewer.selected === sel ) viewer.setApartSoon();
+    // (with no part selected, a tap beside the model after a pick: the same)
     if ( carried?.apart && ! carried.selected && carried.around ) viewer.apartAround( carried.around );
     viewer.requestRender();
   } finally { applyingViewPresets = false; }
