@@ -7,7 +7,8 @@
 //   2  2026-12-28  nerves of the arm brought out of its ligaments, joint capsules raised off the bone (tools/places)
 //   3  2026-12-28  muscles of the leg and the arm that stood in one another laid side by side (tools/muscles/apart.py)
 //   4  2026-12-28  nerves and vessels of the leg brought out of its ligaments and joint capsules (tools/vessels/off_ligaments.py)
-//   5  2026-12-28  the capsule of the hip raised where the head of the femur came through it (tools/ligaments/refit/fit/lift.py)
+//   5  2026-12-28  the capsule of the hip raised where the head of the femur came through it, the retinacula of the knee
+//                  where its capsule came through them (tools/ligaments/refit/fit/lift.py)
 import * as THREE from 'three';
 const { smoothstep } = THREE.MathUtils;
 
@@ -171,11 +172,11 @@ const LEG_ANEW = ["artery.anterior_lateral_malleolar_r", "artery.arcuate_r", "ar
 const LEG = laid( LEG_LAID, LEG_ANEW );
 
 // ---- step 5, the back of the hip's capsule and the ligaments on it, raised over the head of the femur; the small artery
-// and vein that lie on them, laid on top again
+// and vein that lie on them, laid on top again; the two retinacula beside the kneecap, raised over the knee's capsule
 // <step 5> written by tools/places/step.py
 const HIP_LAID = {
 };
-const HIP_ANEW = ["artery.medial_circumflex_femoral_r", "lig.hip_capsule_r", "lig.ischiofemoral_r", "vein.medial_circumflex_femoral_r"];
+const HIP_ANEW = ["artery.medial_circumflex_femoral_r", "lig.hip_capsule_r", "lig.ischiofemoral_r", "lig.lateral_patellar_retinaculum_r", "lig.medial_patellar_retinaculum_r", "vein.medial_circumflex_femoral_r"];
 // </step 5>
 const HIP = laid( HIP_LAID, HIP_ANEW );
 

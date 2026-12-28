@@ -3,7 +3,10 @@ At the very end of a movement the edge of a joint surface can stand out of its c
 11 mm2 of cartilage by 0.6 mm; behind the outer condyle of the thigh bone, with the lower leg turned inwards, 550 mm2 by 1.9 mm. The capsule is looked at from 26 sides in every pose that bends it; round
 such a spot its points are raised at rest, both faces alike, by what is missing and OVER more, at most MOST, softly towards the sides. Which way: outwards as the capsule stands in that pose, turned back.
 What lies on the capsule (ligaments within NEAR of its outer face) is raised with it, and its underside stays inside the capsule (under.py), no further than MOST from where it was.
-Points only move, their number and order stay. So the shares still count: the points in shapes/follow_REGION.npz move along, as after crumbs.py. Then build the models again. DRY=1 only says what it would do, JOBS = how many at a time, MOST = the highest raise (mm) if not 2, POSES=1 lists what shows through pose by pose as it is before the raise."""
+For a PART that is no capsule but a ligament lying on one, the capsule counts as what lies below, like bone and cartilage: it may not come through its ligament either (the sheets beside the kneecap in the
+bent knee, 78 mm2 in one view on the full model and 34 on the medium one).
+Points only move, their number and order stay. So the shares still count: the points in shapes/follow_REGION.npz move along, as after crumbs.py. Then build the models again. DRY=1 only says what it would do, JOBS = how many at a time, MOST = the highest raise (mm) if not 2, POSES=1 lists what shows through pose by pose as it is before the raise. SHAPES=<folder>: takes and
+writes the two shape files there, for a try."""
 
 import sys, os, json
 import numpy as np, scipy.ndimage as nd, igl
@@ -181,8 +184,10 @@ def lift(job):
     # the other ligaments round it: what lies inside the joint, and what lies on the capsule and hides it
     other = {q[len(lv) + 1 : -3]: shares(lv, q[len(lv) + 1 : -3]) for q in S if q.startswith(lv + "/") and q.endswith("__v") and q != f"{lv}/{part}__v" and np.linalg.norm(S[q] * 1000.0 - c0, axis=1).min() < r}
     kind = {k: INSIDE if any(x in k for x in F.INNER) else COVER for k in other}
+    below = [] if "capsule" in part else [k for k in other if "capsule" in k]  # (the capsule a ligament lies on may not come through it either)
+    who, gristle = who + below, gristle + [True] * len(below)
     most = np.full(len(v0), MOST)
-    ends = [places(x[0], x[1])[0] for k, x in other.items() if kind[k] == COVER]
+    ends = [places(x[0], x[1])[0] for k, x in other.items() if kind[k] == COVER and k not in below]
     if ends:  # (where such a ligament is attached to its bone it cannot give way: there the capsule under it stays)
         ends = np.vstack(ends)
         ends = ends[np.linalg.norm(ends - c0, axis=1) < r + 3]
@@ -210,10 +215,12 @@ def lift(job):
             for b in near:
                 M = o.get(b, np.eye(4))
                 sh += [(np.asarray(x[0], float) @ M[:3, :3].T + M[:3, 3], x[1]) for x in [B[b], *C.get(b, [])]]
+            posed = {k: F.pose(w, Y, np.array([F.dq(o.get(b, np.eye(4))) for b in bs])) for k, (w, _, _, bs, Y) in other.items()}
+            sh += [(posed[k], other[k][1][other[k][2][other[k][1]].all(1)]) for k in below]
             own = [np.full(len(g), i) for i, (_, g) in enumerate(sh)]
-            for k, (w, g, _, bs, Y) in other.items():
-                sh.append((F.pose(w, Y, np.array([F.dq(o.get(b, np.eye(4))) for b in bs])), g))
-                own.append(np.full(len(g), kind[k]))
+            for k in [k for k in other if k not in below]:
+                sh.append((posed[k], other[k][1]))
+                own.append(np.full(len(other[k][1]), kind[k]))
             sides = range(len(DIR)) if todo is None else sorted({x[2] for x in todo if x[:2] == (m, t)})
             z = spots(np.vstack([a[g] for a, g in sh]), np.concatenate(own), p.mean(0), r, sides)
             z = [x for x in z if F.cid(who[x[2]]) not in OPEN.get(F.cid(part), ())]
@@ -450,7 +457,7 @@ def settle(region, on, was):
 
 if __name__ == "__main__":
     region, parts = sys.argv[1], ["lig." + p for p in sys.argv[2].split(",")]
-    d = os.path.join(REPO, "tools", "ligaments", "refit", "shapes")
+    d = os.environ.get("SHAPES", os.path.join(REPO, "tools", "ligaments", "refit", "shapes"))
     files = [os.path.join(d, x) for x in (f"{region}.npz", f"follow_{region}.npz")]
     S, N = (dict(np.load(p)) for p in files)
     jobs = [(region, p, l, ix) for p in parts for l in sys.argv[3:] or ["full", "medium", "low"] for ix in split(S[f"{l}/{p}__v"], S[f"{l}/{p}__f"].astype(int))]

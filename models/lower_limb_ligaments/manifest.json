@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 15262,
-   "vertices": 7893,
-   "bytes": 739904,
+   "triangles": 15326,
+   "vertices": 7925,
+   "bytes": 742464,
    "bbox": {
     "min": [
      -0.147718,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
-   "triangles": 29644,
-   "vertices": 15082,
-   "bytes": 1315492,
+   "triangles": 29704,
+   "vertices": 15112,
+   "bytes": 1317892,
    "bbox": {
     "min": [
      -0.147718,
@@ -204,7 +204,7 @@
    "material": "ligament",
    "source_object": "Ischiofemoral ligament.r",
    "triangles": {
-    "low": 136,
+    "low": 140,
     "medium": 320,
     "full": 608
    },
@@ -816,8 +816,8 @@
    "material": "ligament",
    "source_object": "Medial patellar retinaculum (built).r",
    "triangles": {
-    "low": 272,
-    "medium": 640,
+    "low": 320,
+    "medium": 672,
     "full": 1052
    },
    "bbox": {
@@ -850,8 +850,8 @@
    "material": "ligament",
    "source_object": "Lateral patellar retinaculum (built).r",
    "triangles": {
-    "low": 248,
-    "medium": 596,
+    "low": 260,
+    "medium": 624,
     "full": 1056
    },
    "bbox": {

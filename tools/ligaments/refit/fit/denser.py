@@ -4,6 +4,9 @@ stretches, so its flat triangles cut through the round cartilage (464 mm2 of it 
 Each edge of the outer face longer than LONG in such a pose that dips into bone or cartilage, where one sees that from outside, gets a point in its middle: the place of the finer level (FINER) next to it in
 the pose, with its place at rest and its shares. Again, until no edge is left, ROUNDS times at most. What the finer level does not do better by GAIN stays, and a place more than ASIDE from the edge at rest is
 taken for another fold of the wall. Not touched: the border, and edges under another ligament (raised there, the wall would come out of it).
+A ligament that lies on a capsule gets points the same way: the capsule under it counts as what lies below, and only a ligament over it hides it. The sheets beside the kneecap are pulled tight in the bent
+knee, and the capsule came through their flat triangles (34 mm2 in one view on the medium model, 229 on the low one). Such a sheet lies only tenths of a millimetre over the capsule, so finer measures count
+for it (SHEET instead of WALL).
 Points are only added, at the end of the list; the old ones stay as they are. The painted ends of the part on this level go along: the number at a new point is the mean of the two ends of its edge. Then the
 models again, and the landmark tools as after every change of a ligament (tools/landmark_levels: levels.py lays an end again where that is not good enough, curves.py draws the borders).
 DRY=1 only says what it would do. SHAPES=<folder>: takes and writes the two shape files there, for a try."""
@@ -20,9 +23,9 @@ from eng import Solid, edges, vnormals
 from check_outline import DIR
 from paths import REPO
 
-LONG, DIP, GAIN, ASIDE, ROUNDS = 8.0, 0.05, 0.3, 6.0, 4  # mm
+ROUNDS = 6
+WALL, SHEET = (8.0, 0.05, 0.3, 6.0, 1.5), (5.0, 0.0, 0.15, 8.0, 0.4)  # LONG, DIP, GAIN, ASIDE (mm) and SPOT (mm2 seen in one view through one triangle): for the wall of a capsule, for a ligament on a capsule
 ATTACHED, THICK, COVERED = 2.5, 0.25, 6.0  # mm: so much of an edge from an end that is attached to its bone does not count; a point lies so far over the inner face at least; a ligament so near over the wall hides it
-SPOT = 1.5  # mm2 seen in one view through one triangle of the wall
 AT = np.linspace(0, 1, 25)
 
 
@@ -96,7 +99,9 @@ def once(region, part, lv, finer, poses):
     near = [b for b in B if np.linalg.norm(np.asarray(B[b][0]) - c0, axis=1).min() < r]
     who = [b for b in near for _ in range(1 + len(C.get(b, [])))]
     on = [k[len(lv) + 1 : -3] for k in L.S if k.startswith(lv + "/") and k.endswith("__v") and k != f"{lv}/{part}__v" and np.linalg.norm(L.S[k] * 1000.0 - c0, axis=1).min() < r]
-    on = [L.shares(lv, k) for k in on if not any(x in k for x in F.INNER)]
+    lies = [] if "capsule" in part else [k for k in on if "capsule" in k]  # (a ligament on a capsule: it may not dip under the capsule's outer face either)
+    lies, on = ([L.shares(lv, k) for k in ks] for ks in (lies, [k for k in on if k not in lies and not any(x in k for x in F.INNER)]))
+    LONG, DIP, GAIN, ASIDE, SPOT = SHEET if lies else WALL
     best = {}
     for m, t in poses:
         o = mv.bones(m, t)
@@ -110,27 +115,36 @@ def once(region, part, lv, finer, poses):
             M = o.get(b, np.eye(4))
             sol += [(np.asarray(x[0], float) @ M[:3, :3].T + M[:3, 3], np.asarray(x[1], np.int64)) for x in [B[b], *C.get(b, [])]]
         solid, lig = Solid(sol), [(posed(w, Z, bs), g) for w, g, _, bs, Z in on]
-        # the long edges that dip into bone or cartilage
+        caps = [(posed(w, Z, bs), g[t_[g].all(1)]) for w, g, t_, bs, Z in lies]
+
+        def under(q, n):
+            """how deep places lie in bone or cartilage, or below the outer face of the capsule the ligament lies on (n: the way out)"""
+            d = -solid.sd(q)[0]
+            for a, g in caps:
+                h = over(a, g, q, n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None], 0.0)
+                d = np.maximum(d, np.where(h < L.TALL, h, -np.inf))
+            return d
+
+        # the long edges that dip into bone, cartilage or that capsule
         long = np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1)
         i = np.nonzero(inner & (long > LONG))[0]
-        q = p[e[i, 0]][:, None] * (1 - AT[None, :, None]) + p[e[i, 1]][:, None] * AT[None, :, None]
-        d = solid.sd(q.reshape(-1, 3))[0].reshape(len(i), -1)
-        held, far = d[:, [0, -1]] < 0.02, AT * long[i][:, None]
-        dips = (d < -DIP) & ~((held[:, :1] & (far < ATTACHED)) | (held[:, 1:] & (long[i][:, None] - far < ATTACHED)))
+        n = vnormals(p, fo)
+        q, n = (x[e[i, 0]][:, None] * (1 - AT[None, :, None]) + x[e[i, 1]][:, None] * AT[None, :, None] for x in (p, n))
+        d = solid.sd(q[:, [0, -1]].reshape(-1, 3))[0].reshape(len(i), 2)
+        held, far = d < 0.02, AT * long[i][:, None]
+        dips = (under(q.reshape(-1, 3), n.reshape(-1, 3)).reshape(len(i), -1) > DIP) & ~((held[:, :1] & (far < ATTACHED)) | (held[:, 1:] & (long[i][:, None] - far < ATTACHED)))
         # ... where one sees it: of what shows through the wall from all sides, the triangles of the wall over it
-        sh = [(p, f), *sol, *lig]
-        own = np.repeat(np.r_[np.arange(len(sol) + 1), np.full(len(lig), L.COVER)], [len(g) for _, g in sh])
+        sh = [(p, f), *sol, *caps, *lig]
+        own = np.repeat(np.r_[np.arange(len(sol) + len(caps) + 1), np.full(len(lig), L.COVER)], [len(g) for _, g in sh])
         seen = np.zeros(len(fo))
         for k in range(len(DIR)):
             for area, at, one, _, _ in L.spots(np.vstack([a[g] for a, g in sh]), own, p.mean(0), r + 3, [k]):
-                if area > SPOT and F.cid(who[one - 1]) not in L.OPEN.get(F.cid(part), ()):
+                if area > SPOT and (one > len(who) or F.cid(who[one - 1]) not in L.OPEN.get(F.cid(part), ())):
                     d2, j, _ = igl.point_mesh_squared_distance(np.ascontiguousarray(at), p, fo)
                     seen = np.maximum(seen, np.bincount(j[d2 < 6.25], minlength=len(fo)) * area / len(at))
         hit = np.zeros(len(e), bool)
         hit[side[face][seen > SPOT]] = True
         # ... and not under another ligament
-        n = vnormals(p, fo)
-        n = n[e[i, 0]][:, None] * (1 - AT[None, :, None]) + n[e[i, 1]][:, None] * AT[None, :, None]
         a, g = np.vstack([a for a, _ in lig]), np.vstack([g + k for (_, g), k in zip(lig, np.cumsum([0] + [len(a) for a, _ in lig]))])
         dips &= over(a, g, q.reshape(-1, 3), n.reshape(-1, 3), 2.0).reshape(dips.shape) > COVERED
         i = i[hit[i] & dips.any(1)]
@@ -143,7 +157,9 @@ def once(region, part, lv, finer, poses):
         w = np.clip(igl.barycentric_coordinates(*(np.ascontiguousarray(x) for x in (c, P[g[:, 0]], P[g[:, 1]], P[g[:, 2]]))), 0, 1)
         w /= w.sum(1)[:, None]
         rest, y = np.einsum("nk,nkc->nc", w, V[g]), np.einsum("nk,nkb->nb", w, Y[g])
-        gain = solid.sd(posed(rest, y, Names))[0] - solid.sd(mid)[0]
+        n = vnormals(p, fo)
+        n = n[e[i, 0]] + n[e[i, 1]]
+        gain = under(mid, n) - under(posed(rest, y, Names), n)
         aside = np.linalg.norm(rest - (v[e[i, 0]] + v[e[i, 1]]) / 2, axis=1)
         for k in np.nonzero((gain > GAIN) & (aside < ASIDE))[0]:
             if i[k] not in best or gain[k] > best[i[k]][0]:

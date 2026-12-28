@@ -1,8 +1,9 @@
-"""turn.py level BONE KEEP PART.. | firm BONE PART X,Y,Z SHARE WIDE | lend REGION PART HOME FROM[+FROM] TO [RIDER ..] : last touches to how ligaments go along with their bones. Only shares change (shapes/follow_REGION.npz; level and firm: the arm), no shape
+"""turn.py level BONE KEEP PART.. | firm BONE PART X,Y,Z SHARE WIDE | lend REGION PART HOME FROM[+FROM] TO [RIDER ..] | even REGION LEVEL X,Y,Z SMOOTH WIDE PART.. : last touches to how ligaments go along with their bones. Only shares change (shapes/follow_REGION.npz; level and firm: the arm), no shape
 
     turn.py level radius_r annular_radius_r elbow_capsule_r radial_collateral_elbow_r
     turn.py firm ulna_r elbow_capsule_r -219.3,1096,-19 0.3 8
     turn.py lend lower_limb knee_capsule_r femur_r tibia_r+fibula_r patella_r oblique_popliteal_r arcuate_popliteal_r
+    turn.py even lower_limb full -106,440,-6 9 15 lateral_patellar_retinaculum_r knee_capsule_r
 
 level: how far the light models of a part turn with BONE is taken from the full model. The shares are worked out on every level for itself, and with the few points of a light model a wall can come out
 going along with a turning bone far more than on the full one: the front of the elbow's capsule went a third of the way with the radius, sank into the joint when the forearm turned, and let the cartilage
@@ -22,17 +23,21 @@ RIDERs are the ligaments lying on that wall: where they lie within ON of its out
 the wall, and on each other, as they did. (Changed by the wall's rule on their own shares instead, a band that had more of the tibia than the wall under it rose off it when the knee bent, and the
 tip of one band came through the band over it.)
 Measured at the knee, what shows through from 26 sides in all poses, live > now: 4304 > 1265 mm2 on the full level, 2569 > 553 on the medium one; with the shin turned 2764 > 25 and 1674 > 7.
-Both faces of a wall go alike in all three."""
+even: round a place (mm, at rest) the shares of a sheet and of the wall under it are evened over SMOOTH mm, less with the distance (a bell, WIDE mm), not where they lie on bone (HELD). Beside the outer
+edge of the kneecap the shares went up and down from point to point. In the bent knee, where the kneecap comes down beside the condyle, wall and sheet were pushed into small folds there, and a fold of
+the wall came through the sheet as a long strip (78 mm2 in one view, evened 18, after the raise by lift.py 3).
+Both faces of a wall go alike in all four. SHAPES=<folder>: takes and writes the shape files there, for a try."""
 import json, os, sys
 import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
-AT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "shapes")
+AT = os.environ.get("SHAPES", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "shapes"))
 WIDE, NEAR = 2.5, (7.0, 14.0)  # mm: how even the full model's share is taken; to the first of these from KEEP nothing changes, from the second on all
 SIDE, AWAY, ON = 8.0, (20.0, 35.0), (2.5, 5.0)  # lend, mm: where FROM is as near as HOME nothing changes, where HOME is nearer by this much all; nearer to TO than the first nothing changes, from the second on all; a rider's reach
 EVEN = 6.0  # lend, mm: how even the change is along the wall (over a hollow of the bone, like the notch between the condyles, the place alone would change it in patches, and the wall tore there in bending)
 FIT, DOWN = (0.7, 1.4), (0.3, 0.2)  # lend: between these TO's share for each share given is looked for; mm: a point the change brings nearer to HOME than the first, and lower than it comes now by the second, stays as it is
+HELD = (0.3, 1.5)  # even, mm: as near to a bone as the first nothing changes, from the second on all
 S, N, BONES, REGION = None, None, None, None
 
 
@@ -202,7 +207,27 @@ def lend(part, home, frm, to, *riders):
     N["bones"] = np.array(json.dumps(BONES))
 
 
+def even(lv, place, smooth, wide, *parts):
+    import follow_region as R
+    from eng import Solid
+
+    c = np.array([float(x) for x in place.split(",")])
+    bones = [(np.asarray(v, float), np.asarray(f, np.int64)) for v, f in R.bones(lv)[0].values()]
+    bones = Solid([x for x in bones if np.linalg.norm(x[0] - c, axis=1).min() < 4 * float(wide)])
+    for part in ("lig." + p for p in parts):
+        v, mate, n, was = read(lv, part)
+        top = np.unique(mate)
+        back = np.searchsorted(top, mate)
+        w = np.exp(-((np.linalg.norm(v[top][:, None] - v[top][None], axis=2) / float(smooth)) ** 2)) * np.clip(n[top] @ n[top].T, 0, 1) ** 2
+        off = np.full(len(top), np.inf)
+        np.minimum.at(off, back, bones.sd(v)[0])
+        k = np.exp(-((np.linalg.norm(v[top] - c, axis=1) / float(wide)) ** 2)) * step((off - HELD[0]) / (HELD[1] - HELD[0]))
+        x = np.maximum(was + (((w @ was[top]) / w.sum(1)[:, None] - was[top]) * k[:, None])[back], 0)
+        write(lv, part, v, was, x / x.sum(1)[:, None])
+
+
 if __name__ == "__main__":
-    to = use(sys.argv[2] if sys.argv[1] == "lend" else "upper_limb")
-    {"level": level, "firm": firm, "lend": lend}[sys.argv[1]](*sys.argv[2 if sys.argv[1] != "lend" else 3 :])
+    own = sys.argv[1] in ("lend", "even")  # (these two name the region)
+    to = use(sys.argv[2] if own else "upper_limb")
+    {"level": level, "firm": firm, "lend": lend, "even": even}[sys.argv[1]](*sys.argv[3 if own else 2 :])
     np.savez_compressed(to, **N)
