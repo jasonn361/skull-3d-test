@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_muscles/muscles_low.glb",
-   "triangles": 14294,
-   "vertices": 7957,
-   "bytes": 605052,
+   "triangles": 14356,
+   "vertices": 7992,
+   "bytes": 607520,
    "bbox": {
     "min": [
      -0.140406,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 39366,
-   "vertices": 20945,
-   "bytes": 1535032,
+   "triangles": 39580,
+   "vertices": 21056,
+   "bytes": 1542964,
    "bbox": {
     "min": [
      -0.140991,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 124632,
-   "vertices": 64380,
-   "bytes": 4652976,
+   "triangles": 124514,
+   "vertices": 64325,
+   "bytes": 4648972,
    "bbox": {
     "min": [
      -0.140919,
@@ -131,25 +131,25 @@
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 692,
+    "low": 700,
     "medium": 1912,
     "full": 6276
    },
    "bbox": {
     "min": [
      -0.138959,
-     1.057599,
+     1.058439,
      -0.095942
     ],
     "max": [
-     -0.033583,
+     -0.035167,
      1.438561,
      0.095269
     ]
    },
    "center": [
-    -0.086271,
-    1.24808,
+    -0.087063,
+    1.2485,
     -0.000336
    ],
    "no_lines": true
@@ -167,12 +167,12 @@
    "triangles": {
     "low": 788,
     "medium": 2116,
-    "full": 6956
+    "full": 6976
    },
    "bbox": {
     "min": [
      -0.136222,
-     1.072542,
+     1.07271,
      -0.089569
     ],
     "max": [
@@ -183,7 +183,7 @@
    },
    "center": [
     -0.072548,
-    1.243039,
+    1.243123,
     0.009397
    ],
    "no_lines": true
@@ -200,13 +200,13 @@
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
     "low": 364,
-    "medium": 948,
+    "medium": 960,
     "full": 3144
    },
    "bbox": {
     "min": [
      -0.134107,
-     1.09223,
+     1.093413,
      -0.081642
     ],
     "max": [
@@ -217,7 +217,7 @@
    },
    "center": [
     -0.097754,
-    1.245511,
+    1.246102,
     -0.012043
    ],
    "no_lines": true
@@ -240,19 +240,19 @@
    "bbox": {
     "min": [
      -0.091106,
-     1.152762,
+     1.158465,
      -0.088657
     ],
     "max": [
-     -0.046999,
+     -0.042477,
      1.311841,
-     -0.069304
+     -0.061858
     ]
    },
    "center": [
-    -0.069052,
-    1.232302,
-    -0.07898
+    -0.066792,
+    1.235153,
+    -0.075257
    ],
    "no_lines": true
   },
@@ -536,28 +536,28 @@
    "vi": "Cơ vuông thắt lưng (phải)",
    "color": "#D98778",
    "material": "muscle",
-   "source_object": "Quadratus lumborum muscle.r",
+   "source_object": "drawn on the app's bones (tools/trunk_muscles/quadratus.py)",
    "triangles": {
-    "low": 150,
-    "medium": 468,
-    "full": 3014
+    "low": 156,
+    "medium": 584,
+    "full": 2960
    },
    "bbox": {
     "min": [
-     -0.069128,
-     0.940414,
-     -0.073831
+     -0.067528,
+     0.995889,
+     -0.064783
     ],
     "max": [
-     -0.017697,
-     1.146801,
-     -0.028612
+     -0.037139,
+     1.124682,
+     -0.030703
     ]
    },
    "center": [
-    -0.043412,
-    1.043608,
-    -0.051221
+    -0.052333,
+    1.060285,
+    -0.047743
    ],
    "no_lines": true
   },
@@ -606,14 +606,14 @@
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 692,
+    "low": 700,
     "medium": 1912,
     "full": 6276
    },
    "bbox": {
     "min": [
-     0.033583,
-     1.057599,
+     0.035167,
+     1.058439,
      -0.095942
     ],
     "max": [
@@ -623,8 +623,8 @@
     ]
    },
    "center": [
-    0.086271,
-    1.24808,
+    0.087063,
+    1.2485,
     -0.000336
    ],
    "no_lines": true
@@ -642,12 +642,12 @@
    "triangles": {
     "low": 788,
     "medium": 2116,
-    "full": 6956
+    "full": 6976
    },
    "bbox": {
     "min": [
      0.008874,
-     1.072542,
+     1.07271,
      -0.089569
     ],
     "max": [
@@ -658,7 +658,7 @@
    },
    "center": [
     0.072548,
-    1.243039,
+    1.243123,
     0.009397
    ],
    "no_lines": true
@@ -675,13 +675,13 @@
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
     "low": 364,
-    "medium": 948,
+    "medium": 960,
     "full": 3144
    },
    "bbox": {
     "min": [
      0.0614,
-     1.09223,
+     1.093413,
      -0.081642
     ],
     "max": [
@@ -692,7 +692,7 @@
    },
    "center": [
     0.097754,
-    1.245511,
+    1.246102,
     -0.012043
    ],
    "no_lines": true
@@ -714,20 +714,20 @@
    },
    "bbox": {
     "min": [
-     0.046999,
-     1.152762,
+     0.042477,
+     1.158465,
      -0.088657
     ],
     "max": [
      0.091106,
      1.311841,
-     -0.069304
+     -0.061858
     ]
    },
    "center": [
-    0.069052,
-    1.232302,
-    -0.07898
+    0.066792,
+    1.235153,
+    -0.075257
    ],
    "no_lines": true
   },
@@ -1011,28 +1011,28 @@
    "vi": "Cơ vuông thắt lưng (trái)",
    "color": "#D98778",
    "material": "muscle",
-   "source_object": "Quadratus lumborum muscle.l",
+   "source_object": "drawn on the app's bones (tools/trunk_muscles/quadratus.py)",
    "triangles": {
-    "low": 150,
-    "medium": 468,
-    "full": 3014
+    "low": 156,
+    "medium": 584,
+    "full": 2960
    },
    "bbox": {
     "min": [
-     0.017697,
-     0.940414,
-     -0.073831
+     0.037139,
+     0.995889,
+     -0.064783
     ],
     "max": [
-     0.069128,
-     1.146801,
-     -0.028612
+     0.067528,
+     1.124682,
+     -0.030703
     ]
    },
    "center": [
-    0.043412,
-    1.043608,
-    -0.051221
+    0.052333,
+    1.060285,
+    -0.047743
    ],
    "no_lines": true
   },
@@ -1046,15 +1046,15 @@
    "material": "muscle",
    "source_object": "Diaphragm",
    "triangles": {
-    "low": 1522,
-    "medium": 3530,
-    "full": 14280
+    "low": 1556,
+    "medium": 3488,
+    "full": 14230
    },
    "bbox": {
     "min": [
      -0.125146,
      1.042213,
-     -0.066605
+     -0.066597
     ],
     "max": [
      0.124393,
@@ -1065,7 +1065,7 @@
    "center": [
     -0.000377,
     1.152106,
-    0.016701
+    0.016705
    ],
    "no_lines": true
   },

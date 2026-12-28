@@ -33,6 +33,7 @@ import trimesh
 from scipy.ndimage import gaussian_filter1d
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
+from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
@@ -58,16 +59,31 @@ def soft(x, mm):
     return gaussian_filter1d(np.concatenate([2 * x[:1] - x[1:n + 1][::-1], x, 2 * x[-1:] - x[-n - 1:-1][::-1]]), mm, axis=0)[n:n + len(x)]
 
 
+def over(m):
+    """the edges of a mesh with their lengths, to measure ways over its surface"""
+    e = m.edges_unique; w = np.linalg.norm(m.vertices[e[:, 0]] - m.vertices[e[:, 1]], axis=1); N = len(m.vertices)
+    return coo_matrix((np.r_[w, w], (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(N, N)).tocsr()
+
+
 def middle(m, start, n=140):
     """the middle line of a long bone, from its end beside `start` to the other one: the mean of each ring that lies equally
     far from there over the surface"""
-    e = m.edges_unique; w = np.linalg.norm(m.vertices[e[:, 0]] - m.vertices[e[:, 1]], axis=1); N = len(m.vertices)
-    G = coo_matrix((np.r_[w, w], (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(N, N)).tocsr()
-    d = dijkstra(G, indices=np.argmin(np.linalg.norm(m.vertices - start, axis=1))); a, b = d[e[:, 0]], d[e[:, 1]]; P = []
+    e = m.edges_unique; d = dijkstra(over(m), indices=np.argmin(np.linalg.norm(m.vertices - start, axis=1))); a, b = d[e[:, 0]], d[e[:, 1]]; P = []
     for t in np.linspace(3, d.max() - 3, n):
         k = (a - t) * (b - t) < 0; f = ((t - a[k]) / (b[k] - a[k]))[:, None]
         P.append((m.vertices[e[k, 0]] * (1 - f) + m.vertices[e[k, 1]] * f).mean(0))
     return np.array(P)
+
+
+def head_of(m, reach=20.0):
+    """where the middle line of a right rib starts: the point of its head that lies farthest back and towards the midline, of
+    those within `reach` mm of the bone's end at the spine. (Of the whole bone that point can be one of the shaft: rib 11's head
+    stands so far forward of its shaft that the line began 36 mm from the head, ran outside the bone for its first 35 mm, and
+    everything that is measured along this rib lay as far out of place)"""
+    G, v = over(m), m.vertices; a = np.argmax(dijkstra(G, indices=0)); d = dijkstra(G, indices=a); b = np.argmax(d)      # the bone's two ends
+    if v[b, 0] > v[a, 0]:
+        d = dijkstra(G, indices=b)
+    k = np.where(d < reach)[0]; return v[k[np.argmax(v[k, 0] - 0.6 * v[k, 2])]]
 
 
 class Bones:
@@ -81,15 +97,16 @@ class Bones:
             d = self.raw[pid]; self.kept[pid] = trimesh.Trimesh(np.asarray(d['POSITION'], float) * 1000, np.asarray(d['indices']).reshape(-1, 3), process=True)
         return self.kept[pid]
 
-    # how far from the head of the rib its tubercle lies (mm; ribs 11 and 12 have none: where the back muscles leave them)
-    TUBERCLE = {1: 19, 11: 14, 12: 14}
+    # how far from the head of the rib its tubercle lies (mm; ribs 11 and 12 have none: where the back muscles leave them, which on
+    # rib 11 is 21 mm from its head, beside the tip of the eleventh transverse process)
+    TUBERCLE = {1: 19, 11: 21, 12: 14}
 
     def rib(self, n):
         """rib n of the right side with its cartilage: the middle line from the tubercle on (one point per mm), the way along it,
         where its cartilage starts, and both bones as one mesh"""
         key = ('rib', n)
         if key not in self.kept:
-            m = self.mesh(f'rib_{n}_r'); v = m.vertices; P = middle(m, v[np.argmax(v[:, 0] - 0.6 * v[:, 2])]); s = way_along(P); tub = self.TUBERCLE.get(n, 30)
+            m = self.mesh(f'rib_{n}_r'); P = middle(m, head_of(m)); s = way_along(P); tub = self.TUBERCLE.get(n, 30)
             bony = s[-1] - tub; P = P[s >= tub]; body = m
             if n < 11:
                 c = self.mesh(f'cartilage.costal_{n}_r'); P = np.r_[P, middle(c, P[-1], 60)]; body = trimesh.util.concatenate([m, c])
@@ -262,8 +279,9 @@ def outwards(P, up=0.0):
     return unit(unit((P - [0, P[1], 10.0]) * [1, 0, 1]) + np.multiply.outer(up, [0, 1.0, 0]))
 
 
-# where a levator ends on its rib, mm past the tubercle: between tubercle and angle (Gray); the upper ribs have their angle near it
-ENDS = {1: (2, 13), 2: (3, 18), 3: (3, 23), 4: (3, 26), 11: (9, 30), 12: (6, 26)}
+# where a levator ends on its rib, mm past the tubercle: between tubercle and angle (Gray); the upper ribs have their angle near it,
+# the two floating ribs have none and take the slip on the same stretch of their back
+ENDS = {1: (2, 13), 2: (3, 18), 3: (3, 23), 4: (3, 26), 11: (6, 31), 12: (6, 26)}
 
 
 def levatores_costarum(W, level):
@@ -493,19 +511,47 @@ def bake(B, P, put, level, seed=11):
         d.update({'NORMAL': n, '_AUX': np.stack([x, np.ones(nv), np.ones(nv), w], 1).clip(0, 1), 'COLOR_0': np.stack([grey, grey, grey, np.full(nv, 65535)], 1)})
 
 
+SAME, SHADE, GREY = 1e-3, 15.0, 45.0     # mm: two points in one place; how far a change is felt in the fine shade (its rays reach 10) and in the grey (40)
+
+
+def twins(old, new):
+    """for each point of a new shape the point of the old one that stood in the same place and faced the same way (-1: none did)"""
+    a, b = np.asarray(old['POSITION'], np.float64) * 1000, np.asarray(new['POSITION'], np.float64) * 1000; k = min(4, len(a)); row = np.arange(len(b))
+    i = cKDTree(a).query(b, k=k, distance_upper_bound=SAME)[1].reshape(len(b), k)
+    off = np.linalg.norm(np.r_[np.asarray(old['_SNORMAL'], np.float64), [[9.0, 9, 9]]][i] - np.asarray(new['_SNORMAL'], np.float64)[:, None], axis=2); best = off.argmin(1)
+    return np.where(off[row, best] < SAME, i[row, best], -1)
+
+
+def stays(was, put):
+    """the points that stand where they stood keep what was baked for them, unless something changed within the bake's reach: the
+    fine shade when no point of any part written here came, went or moved within SHADE of them, the grey when none of their own part
+    did within GREY, the tendon's mark always (tools/tendons/apply.py sets it by the place). So a second run leaves the files as they
+    are, and a run that moves one slip leaves the rest of the wall as it was. (The shade of a whole part baked again differs a
+    little all over, because its rays are thrown anew and the parts round it have changed since)"""
+    T = {pid: twins(was[pid], d) for pid, d in put.items() if pid in was}; new = {}
+    for pid, t in T.items():
+        left = np.ones(len(was[pid]['POSITION']), bool); left[t[t >= 0]] = False
+        new[pid] = np.r_[np.asarray(put[pid]['POSITION'], np.float64)[t < 0], np.asarray(was[pid]['POSITION'], np.float64)[left]] * 1000
+    far = lambda v, places, mm: np.ones(len(v), bool) if not len(places) else cKDTree(places).query(v)[0] > mm   # noqa: E731
+    for pid, t in T.items():
+        d, o = put[pid], was[pid]; v = np.asarray(d['POSITION'], np.float64) * 1000; same = t >= 0
+        shade = same & far(v, np.concatenate(list(new.values())), SHADE); grey = same & far(v, new[pid], GREY)
+        d['NORMAL'][shade] = o['NORMAL'][t[shade]]; d['_AUX'][shade] = o['_AUX'][t[shade]]; d['COLOR_0'][grey, :3] = o['COLOR_0'][t[grey], :3]; d['COLOR_0'][same, 3] = o['COLOR_0'][t[same], 3]
+
+
 def write(make, names, made_by):
     """put new shapes for both sides into the three model files and the manifest; make(name, level): the bodies of the right side, or
     of a part that has no sides; made_by(name): where they come from (None: still the source's own shape)"""
     B = IX.bake_module(); count, box, sizes = {}, {}, {}
     for level in LEVELS:
-        path = os.path.join(DIR, f'muscles_{level}.glb'); j, b = IX.read_glb(path); P = IX.parts_of(j, b); put = {}
+        path = os.path.join(DIR, f'muscles_{level}.glb'); j, b = IX.read_glb(path); P = IX.parts_of(j, b); put, was = {}, {}
         for name in names:
             bodies = make(name, level); V, F, N = bodies[0]
             for side, (V, F, N) in (joined(bodies) if f'muscle.{name}_r' in P else {'': (V / 1000, F, N)}).items():
-                pid = f'muscle.{name}_{side}' if side else f'muscle.{name}'; P[pid] = put[pid] = {**P[pid], 'POSITION': V, 'indices': F, '_SNORMAL': N}; count.setdefault(pid, {})[level] = len(F)
+                pid = f'muscle.{name}_{side}' if side else f'muscle.{name}'; was[pid] = P[pid]; P[pid] = put[pid] = {**P[pid], 'POSITION': V, 'indices': F, '_SNORMAL': N}; count.setdefault(pid, {})[level] = len(F)
                 if level == 'full':
                     box[pid] = V.min(0), V.max(0)
-        bake(B, P, put, level); IX.write_glb(path, j, b, put); P = IX.parts_of(*IX.read_glb(path))
+        bake(B, P, put, level); stays(was, put); IX.write_glb(path, j, b, put); P = IX.parts_of(*IX.read_glb(path))
         sizes[level] = {'triangles': int(sum(len(d['indices']) for d in P.values())), 'vertices': int(sum(len(d['POSITION']) for d in P.values())), 'bytes': os.path.getsize(path)}
         print(level, {k: count[f'muscle.{k}_r' if f'muscle.{k}_r' in count else f'muscle.{k}'][level] for k in names}, 'whole file', sizes[level]['triangles'], 'triangles', sizes[level]['bytes'] // 1000, 'kB')
     noted(count, box, sizes, made_by)
