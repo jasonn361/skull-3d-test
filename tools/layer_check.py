@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'names'))
 from vtt_names import unshown      # (the other names of a card that its "còn gọi" line does not show)
 SOFT = {'muscle', 'ligament', 'nerve', 'vessel', 'organ'}
 # muscles whose role no second source states (looked for in Wikipedia, TeachMeAnatomy, OpenStax): shown without one
-ROLES_LOOKED = {'temporoparietalis'}
+ROLES_LOOKED = {'temporoparietalis', 'auricularis_anterior', 'auricularis_posterior', 'auricularis_superior'}
 
 
 def read(p):

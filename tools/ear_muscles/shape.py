@@ -1,6 +1,7 @@
 """The muscles of the ear, worked out on the app's own bones, muscles and ear cartilage, both sides:
 
   superior, anterior, posterior auricular muscle     from the side of the head to the auricle (VTT p. 30, "Các cơ tai")
+  tensor tympani, stapedius                          to the malleus and the stapes, inside the temporal bone (VTT p. 147)
 
 No free model has them. Nothing is drawn by eye: both ends of a muscle are lines on the app's own surfaces, every fibre is a thread
 pulled tight between them over whatever lies under it, and the width, the length and the slips come from dissections:
@@ -14,6 +15,9 @@ pulled tight between them over whatever lies under it, and the width, the length
               helix (Gray's; Elsevier, Complete Anatomy). No study gives its size: 24 mm long, 19 mm wide where it starts, as Gray's draws it
 
 The three lie in one layer with temporoparietalis, which blends with them on the side of the head (VTT p. 29).
+
+  tensor tympani, stapedius    as they stand in the colour slices of a real ear, the one the app's ear bones come from (OpenEar, specimen
+              ZETA, Sieber et al. 2019, CC BY 4.0): the middle and the two widths of belly and tendon, read off slice by slice (TT_, ST_)
 
     /tmp/v/bin/python -I tools/ear_muscles/shape.py [muscle ...]      writes models/head_muscles on every level
 Needs numpy, scipy, trimesh, embreex. Run again it writes the same muscles again. README.md: what has to run after it."""

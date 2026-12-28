@@ -17,7 +17,8 @@ The three auricular muscles have no Play: in man they do nothing (VTT, p. 30); m
 
     /tmp/v/bin/python -I tools/ear_muscles/plays.py             writes content/head_muscles/motions.json and content/drape/{tensor_tympani,stapedius}.json
     /tmp/v/bin/python -I tools/ear_muscles/plays.py --check     measures the joints all along both Plays, as written
-Needs numpy, scipy, trimesh. After shape.py and after tools/head_neck/build_motions.py (that one writes the head's Plays from nothing)."""
+Needs numpy, scipy, trimesh. After shape.py and after tools/head_neck/build_motions.py (that one writes the head's Plays from nothing);
+tools/motions/attached.py runs after it."""
 import base64, json, os, sys
 import numpy as np
 import trimesh
@@ -199,16 +200,14 @@ OTHER = {'tensor_tympani': 'stapedius', 'stapedius': 'tensor_tympani'}
 # where each is looked at from: the eye's direction, for the right ear, and how near to it one has to look from already for the view not to
 # turn (the least cosine). From inside the head and above, where the whole muscle, the malleus' handle and the stapes lie side by side;
 # what lies before them turns to glass (js/play_view.js, inBone)
-FROM = {'tensor_tympani': [0.45, 0.6, 0.66, 0.5], 'stapedius': [0.69, 0.25, -0.69, 0.5]}
-# the bones that stay solid because the muscle ends on them (tools/motions/attached.py): not the temporal bone, both muscles lie inside it
-HOLDS = {'tensor_tympani': ['malleus', 'sphenoid_bone'], 'stapedius': ['stapes']}
+FROM = {'tensor_tympani': [0.2, 0.65, 0.73, 0.5], 'stapedius': [0.69, 0.25, -0.69, 0.5]}
 STATIC = ['auricularis_anterior', 'auricularis_posterior', 'auricularis_superior']
 r5 = lambda v, n=6: [round(float(x), n) for x in v]      # noqa: E731
 
 
 def rows(T):
     """the joints and motions of both Plays, right and left, and what else motions.json says of the two muscles"""
-    out = {k: {} for k in ('joints', 'motions', 'muscles', 'labels', 'drape', 'seen_from', 'fastened')}
+    out = {k: {} for k in ('joints', 'motions', 'muscles', 'labels', 'drape', 'seen_from')}
     for side in 'rl':
         s = -1 if side == 'l' else 1; tail = '_l' if side == 'l' else ''
         for m, bones in T.items():
@@ -220,7 +219,7 @@ def rows(T):
                 out['motions'][name] = {'joint': j, 'axis': r5(axis, 4), 'pivot': r5(np.r_[s * k.c[0], k.c[1:]] * MM) if a else out['joints'][j]['pivot'], 'from': 0, 'to': round(float(np.degrees(a)), 2) if a else 1, **({} if a else {'slide': r5(np.r_[s * k.v[0], k.v[1:]] * MM)}),
                                         'moving': [f'{b}_{side}'], 'opposite': f'{OTHER[m]}_{b}{tail}', 'larger': FACTOR[m], 'name': {'vi': does[b][0], 'en': does[b][1]}}
             out['muscles'][pid] = [f'{m}_{b}{tail}' for b in BONES]; out['labels'][pid] = {'vi': f'{label[0]} ({note[0]})', 'en': f'{label[1]} ({note[1]})'}; out['drape'][pid] = f'content/drape/{m}.json'
-            out['seen_from'][pid] = [s * FROM[m][0], *FROM[m][1:]]; out['fastened'][pid] = [b if b == 'sphenoid_bone' else f'{b}_{side}' for b in HOLDS[m]]
+            out['seen_from'][pid] = [s * FROM[m][0], *FROM[m][1:]]
     return out
 
 

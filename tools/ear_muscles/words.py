@@ -5,7 +5,7 @@ con"), Latin and English: Terminologia Anatomica (A04.1.03.020 to .022, A15.3.02
 our own wording. Two things the book says and the cards do not:
   "TK III" for the tensor tympani (p. 147): a misprint, every other source has the mandibular nerve (V3), so it says that
   the tensor tympani as the muscle "for soft and low sounds", the stapedius for "high" ones: no second source; others say both answer loud sounds
-How far the ear bones move (the Plays): PLAY below."""
+How far the ear bones move (the Plays): plays.py."""
 
 VTT, HN_HEAD, HN_EAR, GRAY, GRAYX = 'vtt-bai-giang-giai-phau-2026', 'tyh-co-dau', 'tyh-tai', 'gray1918-auditory-ossicles', 'gray1918-external-ear'
 IM, WPS, WPA, WPP, WPE = 'imaios-extrinsic-auricular-muscles', 'wp-superior-auricular-muscle', 'wp-anterior-auricular-muscle', 'wp-posterior-auricular-muscle', 'wp-outer-ear'
