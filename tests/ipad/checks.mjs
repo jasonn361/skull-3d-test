@@ -514,14 +514,18 @@ export const CHECKS = [
         await still();
         return { ...await facts(), asked: [ ...new Set( asked ) ].sort() };
       };
+      // (the painted landmarks of a bone that is not among them, mm2 each)
+      const paint = () => does( async () => { const app = window.skullApp; await app.featuresReady; const R = app.landmarks.regions; return ( R.byPart.get( 'humerus_r' ) || [] ).map( ( { id } ) => Math.round( [ ...( R.facesOf( id )?.values() || [] ) ].reduce( ( a, b ) => a + b, 0 ) ) ).join( ' ' ); } );
       await still();
-      const before = await facts(), many = await does( () => window.skullApp.viewer.manifest.levels.full.files.length );
+      const before = await facts(), painted = await paint(), many = await does( () => window.skullApp.viewer.manifest.levels.full.files.length );
       const femur = await alone( [ 'femur_r' ] );
       t.ok( femur.level === 'full' && femur.full === 1 && femur.asked.join() === 'lower_limb', 'the thigh bone alone: in full detail, from one file of ' + many, JSON.stringify( femur ) );
       const same = await does( togetherSame );
       t.ok( togetherFine( same ) && same.drawn > 500, 'drawn as if it stood there on its own (' + togetherSaid( same ) + ')', JSON.stringify( same ) );
       const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2000 );
       t.ok( await does( () => window.skullApp.viewer.frameCount ) === f0, 'left alone, nothing is drawn' );
+      await does( () => window.skullApp.landmarks.regions.loadLevel( 'full' ) );
+      t.ok( /[1-9]/.test( painted ) && await paint() === painted, 'the landmarks of a hidden bone still lie where they lay on its lighter shape', painted + ' / ' + await paint() );
       const muscle = await alone( [ 'muscle.masseter_r' ] );
       // (its Play reckons with the muscles and bones round it, hidden or not: those in the same detail, and nothing from further off)
       t.ok( muscle.full === 1 && [ 'head_muscles', 'neck_muscles' ].every( ( f ) => muscle.asked.includes( f ) ) && ! muscle.asked.some( ( f ) => /limb|pelvi|nerve|vessel/.test( f ) ), 'then a muscle: its own file and those of the muscles and bones round it (' + muscle.asked.join( ', ' ) + ')', JSON.stringify( muscle ) );

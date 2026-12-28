@@ -1075,29 +1075,31 @@ export class Viewer {
   // level's list. It comes on screen over a whole level, whose shapes the parts that it lacks keep (under), and stands there only as long as
   // it has every part that is shown (applyVisibility).
 
-  // which file a part's shape is in, and which files go with it: a layer's with the bones it lies on, which a Play reckons with
+  // which file a part's shape is in, and which files go with it: a layer's with the bones it lies on, which a Play reckons with, and with those that
+  // its muscles' Plays move; a bone's with the hidden bones (aux) that a joint's movement may show
   get _files() {
     if ( this._fileTable ) return this._fileTable;
-    const M = this.manifest, members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ], of = new Map();
+    const M = this.manifest, hidden = this.section.auxMembers || [], n = ( this.section.members || [] ).length, members = [ ...( this.section.members || [] ), ...hidden ], of = new Map();
     const read = ( list, from ) => ( list || [] ).forEach( ( m, i ) => { if ( from + i < members.length ) for ( const id of m.parts ) if ( ! of.has( id ) ) of.set( id, from + i ); } );
     read( M.members, 0 );
-    read( M.playMembers, ( this.section.members || [] ).length ); // (js/joined.js withPlayParts)
+    read( M.playMembers, n ); // (js/joined.js withPlayParts)
     for ( const p of [ ...this.parts.values(), ...( this.playParts?.values() || [] ) ] ) if ( p.def.mirror_of && ! of.has( p.def.id ) ) of.set( p.def.id, of.get( p.def.mirror_of ) );
     const at = new Map( members.map( ( m, i ) => [ m.id, i ] ) );
-    return this._fileTable = { of, need: new Map(), go: members.map( ( m, i ) => [ i, ...( m.layerOf || [] ).map( ( id ) => at.get( id ) ).filter( ( k ) => k !== undefined ) ] ) };
+    const go = ( m ) => ( m.layerOf ? [ ...m.layerOf, ...( m.playsWith || [] ) ].map( ( id ) => at.get( id ) ).filter( ( k ) => k !== undefined ) : hidden.map( ( h, k ) => n + k ) );
+    return this._fileTable = { of, need: new Map(), go: members.map( ( m, i ) => [ i, ...go( m ) ] ) };
   }
-  _shows( p ) { return ! p.hidden && ! ( p.aux && ! this.auxOn?.has( p.aux ) ); }
+  // (a hidden bone that a movement shows does not count: the model must not turn coarser as the movement begins)
+  _shows( p ) { return ! p.hidden && ! p.aux; }
   // The files that a shown part needs: its own and those that go with it. A muscle, which may play, is bent by the muscles and bones round it, hidden or
-  // not (js/muscle_motion.js reckons with those within 4 cm): beside a coarser latissimus dorsi the biceps had a notch. And what may move brings the
-  // hidden bones that only a movement shows (aux), else the model turned coarser as it began
+  // not (js/muscle_motion.js reckons with those within 4 cm): beside a coarser latissimus dorsi the biceps had a notch
   _filesFor( id, p ) {
     const F = this._files, had = F.need.get( id );
     if ( had ) return had;
-    const own = F.of.get( id ), out = new Set( [ own, ...F.go[ own ] ] ), solid = ( q ) => [ 'muscle', 'bone', 'cartilage' ].includes( q.def.layer || 'bone' ), b = p.def.layer === 'muscle' && p.def.bbox;
-    if ( solid( p ) ) for ( const [ other, q ] of [ ...this.parts, ...( this.playParts || [] ) ] ) {
+    const own = F.of.get( id ), out = new Set( F.go[ own ] ), b = p.def.layer === 'muscle' && p.def.bbox;
+    if ( b ) for ( const [ other, q ] of [ ...this.parts, ...( this.playParts || [] ) ] ) {
       const i = F.of.get( other ), c = q.def.bbox;
-      if ( i === undefined || out.has( i ) ) continue;
-      if ( q.aux || b && c && solid( q ) && c.min.every( ( x, k ) => x <= b.max[ k ] + 0.04 && c.max[ k ] >= b.min[ k ] - 0.04 ) ) out.add( i );
+      if ( i === undefined || out.has( i ) || ! c || ! [ 'muscle', 'bone', 'cartilage' ].includes( q.def.layer || 'bone' ) ) continue;
+      if ( c.min.every( ( x, k ) => x <= b.max[ k ] + 0.04 && c.max[ k ] >= b.min[ k ] - 0.04 ) ) out.add( i );
     }
     F.need.set( id, [ ...out ] );
     return F.need.get( id );
@@ -1114,6 +1116,7 @@ export class Viewer {
   }
   // does the part have this level's own shape now, or that of the level under it?
   ownShape( id ) { return ! this._set?.files || this._set.geoms.has( id ); }
+  levelOf( id ) { return this.ownShape( id ) ? this.level : this._set.under.name; }
 
   // These parts are drawn or measured next, whatever is hidden (a figure of the notes; none named: every part). A level that lacks one gives way
   cover( ids = this.parts.keys() ) {
