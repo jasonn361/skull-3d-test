@@ -452,6 +452,11 @@ class Round:
             for k in keys:
                 gap, away, _ = self.side(k).at(p.v)
                 cost.append(np.maximum(gap, 0) + 0.006 * (1 + (away * nn).sum(1)))    # (the second: 0 where the lobe faces it straight on)
+            if not lobe:                                                         # (between chest wall and diaphragm the sac is a sheet, pleura.py: one side of it is
+                w, m, d = (self.room.at(k, p.v) for k in 'WMD')                  # the costal pleura and the other the diaphragmatic, down to the sheet's border)
+                sheet = (beyond_lung(self, pid) > SHEET) & (d < m) & (w < 0.010); facing = (inward(self.room, 'W', p.v) * nn).sum(1)
+                for k, x in zip(keys, (0.006 * (1 + facing), 1.0, 0.006 * (1 - facing), 1.0)):
+                    cost[keys.index(k)] = np.where(sheet, x, cost[keys.index(k)])
             if lobe:
                 keys.append('F')
                 d = np.min([self.gap(pid, q) for q in self.SISTERS[pid]], axis=0)
@@ -566,7 +571,8 @@ def tidy(p, field, least=0.00002):
 # how far the borders are evened out along the surface, metres, by the size of the part; a border follows what the rule measures (the gap
 # to the next chamber, the way over the surface), which trembles by a millimetre or so from point to point
 EVEN = (('valve', 0.0005), ('bronchus', 0.0008), ('trachea', 0.0008), ('oesophagus', 0.0012), ('pleura', 0.0020), ('pericardium', 0.0020), ('', 0.0015))
-WIDER = {'hilum': 0.0030, 'pressed': 0.0025, 'lung_surface': 0.0025, 'segment': 0.0025}     # (large areas of the lungs)
+WIDER = {'pleura_surface': 0.0040, 'costodiaphragmatic_recess': 0.0050, 'costomediastinal_recess': 0.0030, 'hilum': 0.0030, 'pressed': 0.0025, 'lung_surface': 0.0025, 'segment': 0.0025}     # (large areas of the lungs)
+SPECK = {'pleura_surface': 0.0005, 'costodiaphragmatic_recess': 0.0005, 'costomediastinal_recess': 0.0002}     # (loose bits and holes smaller than this go, square metres)
 ON_RINGS = ('rings', 'between_rings')              # (their border is that of the rings' colour)
 AS_THEY_ARE = ('cords', 'leaflet', 'cusp', 'nodules', 'rings', 'between_rings')   # (many small pieces by nature)
 
@@ -582,7 +588,7 @@ def evened(p, field, rule):
         if lab.max() < 1:
             continue
         size = np.bincount(lab[lab >= 0], weights=p.area[lab >= 0])
-        speck = (lab >= 0) & (size[np.maximum(lab, 0)] < min(0.00002, size.max() * 0.05))
+        speck = (lab >= 0) & (size[np.maximum(lab, 0)] < min(SPECK.get(rule, 0.00002), size.max() * 0.05))
         f = np.where(speck, sign * 0.001, f)
     return f
 
@@ -945,14 +951,16 @@ def lung_apex(R, pid):
     return np.where(p.pieces(f < 0) > 0, 0.001, f)
 
 
+def upright(line, share):
+    """which points of a line lie where it runs up and down (share: the upright part of its direction)"""
+    return np.array([abs(np.linalg.svd(line[near] - line[near].mean(0), full_matrices=False)[2][0, 1]) if len(near) > 3 else 0 for near in cKDTree(line).query_ball_point(line, 0.007)]) > share
+
+
 def lung_border(R, pid, which):
     p = R.part(pid)
     line = {'low': lambda: R.border(pid, 'D', 'WMV'), 'back': lambda: R.border(pid, 'W', 'V'), 'front': lambda: front_line(R, pid)}[which]()
     if which == 'back' and len(line):                                            # (its upright part: not the upper end of the spine's side)
-        t = cKDTree(line); up = []
-        for near in t.query_ball_point(line, 0.007):
-            up.append(abs(np.linalg.svd(line[near] - line[near].mean(0), full_matrices=False)[2][0, 1]) if len(near) > 3 else 0)
-        line = line[np.array(up) > 0.7]
+        line = line[upright(line, 0.7)]
     return tidy(p, off(line, p.v) - 0.0030, 0.00006) if len(line) else None
 
 
@@ -1048,6 +1056,14 @@ def lingula(R, pid):
 
 
 # ---- pleura
+SHEET = 0.0045               # this far from the lung the sac is a recess: its two walls lie on each other
+
+
+def inward(room, key, P, step=0.001):
+    """the direction away from one of the smooth walls of the lungs' room"""
+    return unit(np.stack([room.at(key, P + step * e) - room.at(key, P - step * e) for e in np.eye(3)], 1))
+
+
 def pleura_surface(R, pid, key):
     return both(R.surfaces(pid)[1][key], 0.0002 - cupula(R, pid))
 
@@ -1064,7 +1080,7 @@ def costodiaphragmatic_recess(R, pid):
     p = R.part(pid); lobes = [R.part(q) for q in LOBES_OF[pid]]
     low = np.concatenate([q.v[R.surfaces(q.id)[0] == 'D'] for q in lobes])
     top = low[:, 1].max()
-    return both(0.0045 - p.even(beyond_lung(R, pid), 0.003), p.v[:, 1] - top, front_of_recess(R, pid))
+    return both(SHEET - p.even(beyond_lung(R, pid), 0.006), p.v[:, 1] - top, front_of_recess(R, pid))
 
 
 def front_of_recess(R, pid):
@@ -1073,9 +1089,25 @@ def front_of_recess(R, pid):
 
 
 def costomediastinal_recess(R, pid):
+    """along the front border of the sac, where the costal pleura turns into the mediastinal pleura behind the sternum: a band on both sides
+    of that border, from the sternal angle down to the costodiaphragmatic recess, and what the sac has beyond the lung beside it (the left
+    lung's cardiac notch)"""
     p = R.part(pid); w, m = R.room.at('W', p.v), R.room.at('M', p.v)
-    ahead = p.v[:, 2] - np.median(p.v[:, 2])
-    return both(0.0035 - p.even(beyond_lung(R, pid), 0.002), p.even(np.maximum(w, m), 0.003) - 0.008, 0.02 - ahead, -costodiaphragmatic_recess(R, pid), cupula(R, pid) * -1 - 0.0)
+    line = R.border(pid, 'W', 'M'); line = line[line[:, 2] > np.median(p.v[:, 2]) + 0.02]
+    line = line[upright(line, 0.5)]                                              # (the front border itself: not where the line turns back at its upper end)
+    f = off(line, p.v) - 0.007
+    if pid.endswith('_l'):                                                       # (the left lung's cardiac notch: the sac has no lung there)
+        f = np.minimum(f, both(SHEET - p.even(beyond_lung(R, pid), 0.003), p.even(np.maximum(w, m), 0.003) - 0.008, off(line, p.v) - 0.025))
+    return both(f, p.v[:, 1] - sternal_angle(R), 0.0004 - costodiaphragmatic_recess(R, pid))
+
+
+def sternal_angle(R):
+    """the height where the manubrium meets the body of the sternum"""
+    def make():
+        import trimesh
+        g = trimesh.load(os.path.join(ROOT, 'models/thorax/thorax_full.glb'), process=False).geometry
+        return (np.asarray(g['manubrium'].vertices)[:, 1].min() + np.asarray(g['sternum_body'].vertices)[:, 1].max()) / 2
+    return R.kept('sternal angle', make)
 
 
 # ---- oesophagus, thymus

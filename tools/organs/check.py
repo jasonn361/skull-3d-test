@@ -14,7 +14,9 @@ For every level (full, medium, low):
      lie in the other). A lung's thin lower and front leaf may dip into the chest wall or the diaphragm by
      lungs.py's DIP where their slit is pinched: LEAF allows for that. Past the lung's borders the pleural sac is
      a sheet between the chest wall and the diaphragm (pleura.py, step 4), which touch there in this body: SHEET
-     allows for that sheet, for points farther than RECESS from every lobe of its side;
+     allows for that sheet, for points farther than RECESS from every lobe of its side. The mouth of the inferior vena
+     cava at the right atrium passes through the diaphragm's caval opening, the oesophagus through its own: neither
+     may stand in the muscle or the central tendon;
   4. branches: a lobar bronchus lies outside its lobe only where it begins, in the hilum: no branch farther out comes
      through the lobe's surface (airway.py --ends).
   5. whole: nothing floats free: every body of a piece touches the rest of it (a bronchus' twigs hang on its tree, a
@@ -153,7 +155,7 @@ def check(level):
             continue
         for bname, (bv, bf) in load(path, starts).items():
             lo, hi = bv.min(0) - 0.002, bv.max(0) + 0.002
-            for a in LUNGS + ['organ.pleura_r', 'organ.pleura_l', 'organ.pericardium', 'organ.thymus', 'organ.oesophagus_thoracic', 'organ.trachea_thoracic']:
+            for a in LUNGS + HEART + ['organ.pleura_r', 'organ.pleura_l', 'organ.pericardium', 'organ.thymus', 'organ.oesophagus_thoracic', 'organ.trachea_thoracic']:
                 if a not in org:
                     continue
                 P = points(*org[a])

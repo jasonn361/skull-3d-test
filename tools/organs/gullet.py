@@ -7,7 +7,9 @@ below it, too far back in the crura. Behind the heart (y 1.24 to 1.30) it also l
 aorta. The muscle's opening and the aorta are where they are, so the tube gives way: every height between FROM and TO
 is moved sideways as a whole (its shape and width stay), by the smallest shift that takes it GAP off the diaphragm,
 the vertebrae, the aorta, the sac of the heart and the pleural sacs, with the shifts of neighbouring heights as alike
-as possible (the cheapest path through all heights, then smoothed). Where the way is narrower than the tube (between
+as possible (the cheapest path through all heights, then smoothed). In the opening itself (HIATUS) it asks for MIDDLE on
+every side instead of GAP: there the tube stands in the middle of the hole, not against one of its rims. The tube's lower
+end keeps the place END gives it, whatever changes above: the stomach is fitted to it. Where the way is narrower than the tube (between
 the aorta, the heart's sac and the right pleura, by up to half a millimetre), its wall is pressed in by what is
 missing. Above TO nothing moves: there the heart, the airway and the sacs were fitted to the source's own oesophagus.
 
@@ -29,6 +31,9 @@ GAP = 0.0005                 # wanted distance from its neighbours
 FAR = 0.008                  # the farthest shift tried
 GRID = 0.0005                # shifts tried in steps of this
 STIFF = 6.0                  # how strongly neighbouring heights hold together (against the size of the shift, 1)
+HIATUS = (1.226, 1.250)      # the heights of the opening in the diaphragm
+MIDDLE = 0.0020              # ... and the distance from its rims the tube asks for there (the hole is 3 to 4 mm wider than the tube)
+END = ((0.0, 0.0010), (0.0, 0.0010), (0.0, 0.0015))   # the shifts (x, z) of the lowest heights, from FROM up
 
 
 def neighbours(WORK):
@@ -86,6 +91,22 @@ def off(P, solids, gap, tries=8, reach=0.0025):
 def through_the_hiatus(v, WORK, log=print):
     solids = neighbours(WORK)
     ys = np.arange(FROM, TO + STEP / 2, STEP)
+    way = way_past(v, solids, ys)
+    at = PchipInterpolator(ys, way, axis=0)
+    out = v.copy()
+    m = v[:, 1] < TO
+    sh = at(np.clip(v[m, 1], FROM, TO))
+    out[m, 0] += sh[:, 0]; out[m, 2] += sh[:, 1]
+    out[m] = off(out[m], solids, GAP / 2)                                        # (what is still too near where the way is narrow)
+    c0, c1 = clearance(v[m], solids), clearance(out[m], solids)
+    log('oesophagus at the hiatus: nearest neighbour', round(float(c0.min()) * 1000, 2), '->', round(float(c1.min()) * 1000, 2), 'mm; farthest shift',
+        round(float(np.linalg.norm(way, axis=1).max()) * 1000, 1), 'mm; shifts (y: right-left, front-back mm)',
+        {round(float(y), 3): [round(float(a) * 1000, 1) for a in w] for y, w in zip(ys[::3], way[::3])})
+    return out
+
+
+def way_past(v, solids, ys):
+    """the shift (x, z) of every height that takes the tube GAP off its neighbours, in the diaphragm's opening MIDDLE off them"""
     k = np.arange(-int(FAR / GRID), int(FAR / GRID) + 1) * GRID
     shifts = np.array([(dx, dz) for dx in k for dz in k if dx * dx + dz * dz <= FAR * FAR])
     cost = np.zeros((len(ys), len(shifts)))
@@ -98,6 +119,10 @@ def through_the_hiatus(v, WORK, log=print):
         P = (s[None] + np.stack([shifts[:, 0], np.zeros(len(shifts)), shifts[:, 1]], 1)[:, None]).reshape(-1, 3)
         c = clearance(P, solids).reshape(len(shifts), -1).min(1)
         cost[i] = size + np.maximum(GAP - c, 0) * 1e3 * 100
+        if HIATUS[0] <= y <= HIATUS[1]:
+            cost[i] += np.maximum(MIDDLE - c, 0) * 1e3 * 400
+    for i, end in enumerate(END):
+        cost[i] = np.where(np.linalg.norm(shifts - end, axis=1) < 1e-6, 0, 1e9)
     cost[-1] = np.where(size == 0, 0, 1e9); cost[-2] = np.where(size <= 0.3, cost[-2], 1e9)
     pair = ((shifts[:, None] - shifts[None]) ** 2).sum(2) * 1e6 * STIFF
     best = cost[0].copy(); back = []
@@ -108,18 +133,7 @@ def through_the_hiatus(v, WORK, log=print):
     for b in back[::-1]:
         path.append(int(b[path[-1]]))
     way = shifts[path[::-1]]
-    way = np.stack([gaussian_filter1d(way[:, 0], 1.0, mode='nearest'), gaussian_filter1d(way[:, 1], 1.0, mode='nearest')], 1)
-    at = PchipInterpolator(ys, way, axis=0)
-    out = v.copy()
-    m = v[:, 1] < TO
-    sh = at(np.clip(v[m, 1], FROM, TO))
-    out[m, 0] += sh[:, 0]; out[m, 2] += sh[:, 1]
-    out[m] = off(out[m], solids, GAP / 2)                                        # (what is still too near where the way is narrow)
-    c0, c1 = clearance(v[m], solids), clearance(out[m], solids)
-    log('oesophagus at the hiatus: nearest neighbour', round(float(c0.min()) * 1000, 2), '->', round(float(c1.min()) * 1000, 2), 'mm; farthest shift',
-        round(float(np.linalg.norm(way, axis=1).max()) * 1000, 1), 'mm; shifts (y: right-left, front-back mm)',
-        {round(float(y), 3): [round(float(a) * 1000, 1) for a in w] for y, w in zip(ys[::3], way[::3])})
-    return out
+    return np.stack([gaussian_filter1d(way[:, 0], 1.0, mode='nearest'), gaussian_filter1d(way[:, 1], 1.0, mode='nearest')], 1)
 
 
 if __name__ == '__main__':

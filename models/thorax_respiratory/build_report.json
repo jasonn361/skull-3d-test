@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/thorax_respiratory/organs_medium.glb",
-   "triangles": 76994,
-   "vertices": 38392,
-   "bytes": 2786084,
+   "triangles": 76988,
+   "vertices": 38389,
+   "bytes": 2785868,
    "bbox": {
     "min": [
      -0.131581,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/thorax_respiratory/organs_full.glb",
-   "triangles": 158106,
-   "vertices": 78947,
-   "bytes": 5706108,
+   "triangles": 156894,
+   "vertices": 78341,
+   "bytes": 5662476,
    "bbox": {
     "min": [
      -0.131581,
@@ -79,12 +79,12 @@
    ],
    "triangles": {
     "low": 4460,
-    "medium": 3722,
+    "medium": 3720,
     "full": 7954
    },
    "vertices": {
     "low": 2224,
-    "medium": 1855,
+    "medium": 1854,
     "full": 3971
    },
    "bbox": {
@@ -410,12 +410,12 @@
    "triangles": {
     "low": 2664,
     "medium": 6662,
-    "full": 13058
+    "full": 13072
    },
    "vertices": {
     "low": 1334,
     "medium": 3333,
-    "full": 6531
+    "full": 6538
    },
    "bbox": {
     "min": [
@@ -442,12 +442,12 @@
    ],
    "triangles": {
     "low": 2556,
-    "medium": 6392,
+    "medium": 6390,
     "full": 13294
    },
    "vertices": {
     "low": 1280,
-    "medium": 3198,
+    "medium": 3197,
     "full": 6649
    },
    "bbox": {
@@ -475,13 +475,13 @@
    ],
    "triangles": {
     "low": 2724,
-    "medium": 6820,
-    "full": 13250
+    "medium": 6818,
+    "full": 13226
    },
    "vertices": {
     "low": 1364,
-    "medium": 3412,
-    "full": 6627
+    "medium": 3411,
+    "full": 6615
    },
    "bbox": {
     "min": [
@@ -509,12 +509,12 @@
    "triangles": {
     "low": 4386,
     "medium": 10966,
-    "full": 18394
+    "full": 17796
    },
    "vertices": {
     "low": 2195,
     "medium": 5485,
-    "full": 9199
+    "full": 8900
    },
    "bbox": {
     "min": [
@@ -542,12 +542,12 @@
    "triangles": {
     "low": 4302,
     "medium": 10754,
-    "full": 18440
+    "full": 17836
    },
    "vertices": {
     "low": 2153,
     "medium": 5379,
-    "full": 9222
+    "full": 8920
    },
    "bbox": {
     "min": [

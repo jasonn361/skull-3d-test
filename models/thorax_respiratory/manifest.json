@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_respiratory/organs_medium.glb",
-   "triangles": 76994,
-   "vertices": 38392,
-   "bytes": 2786084,
+   "triangles": 76988,
+   "vertices": 38389,
+   "bytes": 2785868,
    "bbox": {
     "min": [
      -0.131581,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_respiratory/organs_full.glb",
-   "triangles": 158106,
-   "vertices": 78947,
-   "bytes": 5706108,
+   "triangles": 156894,
+   "vertices": 78341,
+   "bytes": 5662476,
    "bbox": {
     "min": [
      -0.131581,
@@ -99,7 +99,7 @@
    "source_object": "trachea_thoracic (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
     "low": 4460,
-    "medium": 3722,
+    "medium": 3720,
     "full": 7954
    },
    "bbox": {
@@ -442,7 +442,7 @@
    "triangles": {
     "low": 2664,
     "medium": 6662,
-    "full": 13058
+    "full": 13072
    },
    "bbox": {
     "min": [
@@ -475,7 +475,7 @@
    "source_object": "Superior lobe of left lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
    "triangles": {
     "low": 2556,
-    "medium": 6392,
+    "medium": 6390,
     "full": 13294
    },
    "bbox": {
@@ -509,8 +509,8 @@
    "source_object": "Inferior lobe of left lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
    "triangles": {
     "low": 2724,
-    "medium": 6820,
-    "full": 13250
+    "medium": 6818,
+    "full": 13226
    },
    "bbox": {
     "min": [
@@ -545,7 +545,7 @@
    "triangles": {
     "low": 4386,
     "medium": 10966,
-    "full": 18394
+    "full": 17796
    },
    "bbox": {
     "min": [
@@ -580,7 +580,7 @@
    "triangles": {
     "low": 4302,
     "medium": 10754,
-    "full": 18440
+    "full": 17836
    },
    "bbox": {
     "min": [
