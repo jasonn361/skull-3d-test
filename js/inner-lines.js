@@ -363,7 +363,7 @@ export class InnerLines {
     while ( job.i < this.ids.length && performance.now() - t0 < SLICE_MS ) {
       let g = job.src[ job.i ];
       // (some more files of a level: the lines that were found on the others stay)
-      if ( g && had && ! had.raw && had.src[ job.i ] === g && ! this._bent() ) { job.found.push( [ job.i, linesOf( had, job.i ) ] ); job.i ++; continue; }
+      if ( g && had && ! had.raw && had.src[ job.i ] === g && ! this._played() ) { job.found.push( [ job.i, this._linesOf( had, job.i ) ] ); job.i ++; continue; }
       // (2026-12-18) a muscle the motion has bent: its lines are found on its resting shape (js/muscle_motion.js
       // keeps it), else they were bent a second time and ink marks stayed behind
       const rest = g && v._motionRest?.get( g );
@@ -413,8 +413,14 @@ export class InnerLines {
     this._schedule( 0 );
   }
 
-  // (lines on screen stand bent now: a Play, or a sheet of cartilage apart with its bones)
-  _bent() { const v = this.viewer; return !! ( v._motionParts?.size || v._motionLines || v.riders?.bent.size ); }
+  // (a Play has moved ends of the lines on screen: they cannot be taken over into another list now)
+  _played() { const v = this.viewer; return !! ( v._motionParts?.size || v._motionLines ); }
+  // A part's lines out of a level's list, as they lie on its resting shape (on screen those of a sheet of cartilage whose bones stand
+  // apart go with them: js/riders.js keeps how they lay)
+  _linesOf( L, i ) {
+    const c = linesOf( L, i ), on = this.viewer.riders?.ink, rest = on?.g === L.geom ? on.rest.get( this.ids[ i ] ) : null;
+    return rest ? { ...c, a: rest[ 1 ], b: rest[ 2 ] } : c;
+  }
 
   // The lines of a mixed set (viewer.lay: some parts in the shapes of a finer level), in one list as a level's: each part's from the level
   // that its shape is of. They stay with the set (lines). False: not yet
@@ -422,8 +428,8 @@ export class InnerLines {
     if ( set.lines ) return true;
     const src = this.ids.map( ( id ) => set.geoms.get( id ) || null );
     const [ fine, whole ] = [ set.near, set.base ].map( ( s ) => { const L = this.levels.get( s.name ); return L && ! L.raw && s.geoms.size && this.ids.every( ( id, i ) => L.src[ i ] === ( s.geoms.get( id ) || null ) ) ? L : null; } );
-    if ( ! fine || ! whole || this._bent() ) { this._schedule( 0 ); return false; }
-    const t0 = performance.now(), geom = merge( src.map( ( g, i ) => [ i, g ? linesOf( g === fine.src[ i ] ? fine : whole, i ) : NO_LINES ] ) );
+    if ( ! fine || ! whole || this._played() ) { this._schedule( 0 ); return false; }
+    const t0 = performance.now(), geom = merge( src.map( ( g, i ) => [ i, g ? this._linesOf( g === fine.src[ i ] ? fine : whole, i ) : NO_LINES ] ) );
     set.lines = { geom, src, raw: false };
     this.facts.mixed = { edges: geom.instanceCount, ms: Math.round( performance.now() - t0 ), bytes: geom.instanceCount * BYTES_PER_EDGE };
     if ( this.viewer._set === set ) this.viewer.requestRender();

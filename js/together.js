@@ -679,7 +679,7 @@ export class Together {
     }
     S.begins( shown );
     if ( v._ap.anim ) S.forget();   // (a spread opens or closes)
-    const none = hulls ? null : S.hidden( cam );
+    const none = may && ! hulls ? S.hidden( cam ) : null;   // (the finished picture does not go by it: thin things that no dot of a look met can be seen in it)
     let out = 0, saved = 0;
     const perMm = F ? v.closeUpTo( FINE_TO ) : 0;
     if ( ! this._named ) {

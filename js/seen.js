@@ -252,20 +252,15 @@ export class Seen {
     const v = this.v;
     if ( L.gone || this.off ) { if ( ! v.moving ) this.restSoon(); return; }
     if ( ! L.rest && now() - L.at > LATE_MS ) { this.late ++; return; }
-    const { none, misses } = this, dots = this._count.fill( 0 ), px = new Uint32Array( L.px.buffer ), drawn = L.drawn;
+    const { none } = this, dots = this._count.fill( 0 ), px = new Uint32Array( L.px.buffer ), drawn = L.drawn;
     for ( let i = 0; i < px.length; i ++ ) dots[ px[ i ] & 0xffff ] ++;   // (red and green: the number; nothing there: 0)
     if ( dots[ 0 ] === px.length ) { this.forget(); return; }   // (nothing of the model in the view, or a picture that says nothing)
-    let came = false;   // is one seen that was taken for hidden?
-    for ( let n = 0; n < none.length; n ++ ) {
-      if ( dots[ n + 1 ] || ! drawn[ n ] ) { came ||= none[ n ] >= misses && drawn[ n ] === 1; none[ n ] = 0; }   // (one that is not in the view is not known)
-      else none[ n ] = L.rest ? 255 : Math.min( 255, none[ n ] + 1 );
-    }
+    for ( let n = 0; n < none.length; n ++ ) none[ n ] = dots[ n + 1 ] || ! drawn[ n ] ? 0 : L.rest ? 255 : Math.min( 255, none[ n ] + 1 );   // (one that is not in the view is not known)
     this.known = true;
     this._eye.copy( L.eye ); this._reach = L.reach;
     if ( ! L.rest ) return;
     this._key = L.key;
     this.dots = { w: L.w, h: L.h, of: dots.slice( 1, none.length + 1 ) };
-    if ( came && v.together.fine && ! v.moving ) v.requestRender();   // (the finished picture shows it in the lighter shape still)
     v.emit( 'looked' );
   }
 

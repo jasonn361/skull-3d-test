@@ -664,19 +664,19 @@ export const CHECKS = [
       const facts = () => does( () => {
         const v = window.skullApp.viewer, count = ( q ) => q.mesh.geometry.index.count / 3, all = [ ...v.parts.entries() ].filter( ( [ , q ] ) => ! q.hidden && ! q.missing );
         const fine = all.filter( ( [ id, q ] ) => v.levelOf( id ) === 'full' && count( q ) === q.def.triangles.full ).map( ( [ id ] ) => id );
-        return { level: v.level, shown: all.length, none: all.filter( ( [ , q ] ) => ! q.mesh?.geometry ).length, fine, wrong: all.filter( ( [ id, q ] ) => count( q ) !== q.def.triangles[ v.levelOf( id ) ] ).length, drawnFine: v.together.last.fine, triangles: v.lastInfo.triangles };
+        return { level: v.level, shown: all.length, none: all.filter( ( [ , q ] ) => ! q.mesh?.geometry ).length, fine, wrong: all.filter( ( [ id, q ] ) => count( q ) !== q.def.triangles[ v.levelOf( id ) ] ).length, drawnFine: v.together.last.fine, bent: v.riders.bent.size, triangles: v.lastInfo.triangles };
       } );
       await still(); await p.waitForTimeout( 1500 );
-      const whole = await facts();
+      const whole = await facts();   // (wrong: the two latissimus dorsi, which the app makes finer itself)
       t.ok( whole.level === 'medium' && ! whole.fine.length && ! asked.length, 'the whole body in view: on the medium level, and no file of the full one is asked for', JSON.stringify( [ whole.level, whole.fine.length, asked ] ) );
       const came = await go( 'patella_r', 0.3 ); await still();
       const knee = await facts(), files = [ ...new Set( asked ) ].sort();
       t.ok( came && knee.level === 'medium' && [ 'patella_r', 'femur_r', 'tibia_r' ].every( ( id ) => knee.fine.includes( id ) ) && ! knee.fine.includes( 'mandible' ), 'close to the knee: its bones stand there in full detail (' + knee.fine.length + ' of ' + knee.shown + ' parts), the jaw does not', JSON.stringify( { came, ...knee, fine: knee.fine.length } ) );
       t.ok( files.length && files.every( ( f ) => /lower_limb|leg|pelvi/.test( f ) ), 'only files of the leg were loaded for it (' + files.join( ', ' ) + ')' );
-      t.ok( ! knee.none && ! knee.wrong && knee.drawnFine > 10, 'every part has all the triangles that the list of parts says for its level (' + knee.drawnFine + ' drawn from the full one)', JSON.stringify( { ...knee, fine: 0 } ) );
+      t.ok( ! knee.none && knee.wrong === whole.wrong && knee.drawnFine > 10, 'every part has all the triangles that the list of parts says for its level (' + knee.drawnFine + ' drawn from the full one)', JSON.stringify( { ...knee, fine: 0 } ) );
       const same = await does( togetherSame );
       t.ok( togetherFine( same ) && same.drawn > 500, 'the picture is the same as with every part drawn on its own (' + togetherSaid( same ) + ')', JSON.stringify( same ) );
-      const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2500 );
+      await still(); const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2500 );
       t.ok( await does( () => window.skullApp.viewer.frameCount ) === f0, 'left alone, nothing is drawn' );
       // a tap finds what is seen, and its landmarks lie on it
       const box = await does( () => { const v = window.skullApp.viewer, i = v.insets, b = v.canvas.getBoundingClientRect(); return { x: b.left + ( i.left + v.width - i.right ) / 2, y: b.top + ( i.top + v.height - i.bottom ) / 2 }; } );
@@ -687,15 +687,24 @@ export const CHECKS = [
       const paint = () => does( async () => { const app = window.skullApp; await app.featuresReady; app.viewer.select( 'femur_r' ); const R = app.landmarks.regions; await R.readFor( [ 'femur_r' ] ); return ( R.byPart.get( 'femur_r' ) || [] ).map( ( { id } ) => Math.round( [ ...( R.facesOf( id )?.values() || [] ) ].reduce( ( a, b ) => a + b, 0 ) ) ).filter( Boolean ); } );
       const areas = await paint();
       t.ok( areas.length > 5, 'the landmarks of the thigh bone are painted on that shape (' + areas.length + ' with an area)', areas.join() );
-      // far away again: drawn as before, from the whole level's shapes, and nothing is loaded
+      // far away again: drawn with the whole level's shapes, as if the finer ones were not there (but for the few sheets that a spread has bent: they
+      // are drawn as they stand on screen), and nothing is loaded
+      await does( () => window.skullApp.viewer.select( null ) ); await still();   // (the view glides back to the middle of the model)
+      await go( 'patella_r', 0.3 ); await still(); const close = await facts();
       asked = [];
-      await does( () => window.skullApp.viewer.select( null ) ); await go( 'sacrum', 2.4 ); await still();
-      const far = await facts(), sameFar = await does( togetherSame );
-      t.ok( far.drawnFine === 0 && Math.abs( far.triangles / whole.triangles - 1 ) < 0.1 && ! asked.length, 'seen from far off it is drawn with the medium level\'s triangles again', JSON.stringify( { ...far, fine: far.fine.length, before: whole.triangles, asked } ) );
+      await go( 'sacrum', 2.4 ); await still();
+      const far = await facts(), plain = await does( () => {
+        const v = window.skullApp.viewer, gl = v.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, shot = () => { const a = new Uint8Array( W * H * 4 ); v.renderNow(); gl.readPixels( 0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, a ); return a; };
+        const a = shot(), had = v.unlay(), b = shot(); let differ = 0, drawn = 0;
+        for ( let i = 0; i < a.length; i += 4 ) { if ( Math.max( ...[ 0, 1, 2 ].map( ( k ) => Math.abs( b[ i + k ] - b[ k ] ) ) ) > 8 ) drawn ++; if ( Math.max( ...[ 0, 1, 2 ].map( ( k ) => Math.abs( a[ i + k ] - b[ i + k ] ) ) ) > 8 ) differ ++; }
+        return { had, near: !! v.near, triangles: v.lastInfo.triangles, differ, drawn };
+      } );
+      t.ok( far.drawnFine <= far.bent && Math.abs( far.triangles / plain.triangles - 1 ) < 0.03 && plain.had && ! plain.near && ! asked.length, 'seen from far off it is drawn with the medium level\'s triangles again', JSON.stringify( { ...far, fine: far.fine.length, plain, asked } ) );
+      t.ok( plain.drawn > 100000 && plain.differ < plain.drawn * 0.002, 'and that picture is the one of the medium level alone (' + plain.differ + ' of ' + plain.drawn + ' dots differ)', JSON.stringify( plain ) );
       // and back: at once, from memory
       await go( 'patella_r', 0.3 ); await still();
       const back = await facts();
-      t.ok( back.drawnFine === knee.drawnFine && ! asked.length, 'close to the knee again: in full detail, nothing loaded for it', JSON.stringify( { ...back, fine: back.fine.length, asked } ) );
+      t.ok( back.triangles === close.triangles && Math.abs( back.drawnFine - close.drawnFine ) <= back.bent && ! asked.length, 'close to the knee again: in full detail, nothing loaded for it', JSON.stringify( { ...back, fine: back.fine.length, close: [ close.drawnFine, close.triangles ], asked } ) );
     },
   },
   {
