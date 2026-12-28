@@ -467,7 +467,7 @@ const SECTION_TEXT = {
   dash_scope_here: {"vi": "Vùng này", "en": "This region"},
   dash_scope_custom: {"vi": "Tự chọn", "en": "Custom"},
   dash_scope_every_note: {"vi": "Câu hỏi từ mọi vùng, lần lượt từng vùng. Chạm vào một vùng để chỉ luyện vùng đó.", "en": "Questions from every region, one region after another. Tap a region to practise only that one."},
-  dash_scope_here_note: {"vi": "Chỉ hỏi nội dung đang mở: {name}.", "en": "Only what is open: {name}."},
+  dash_scope_here_note: {"vi": "Chỉ hỏi về nội dung đang mở: {name}.", "en": "Only what is open: {name}."},
   dash_scope_custom_note: {"vi": "Đánh dấu các nhóm hoặc các xương muốn luyện.", "en": "Tick the groups or the bones you want to practise."},
   dash_scope_custom_note_teeth: {"vi": "Đánh dấu các nhóm, các xương hoặc các răng muốn luyện.", "en": "Tick the groups, bones or teeth you want to practise."},
   dash_scope_custom_note_parts: {"vi": "Đánh dấu các nhóm hoặc các phần muốn luyện.", "en": "Tick the groups or the parts you want to practise."},
