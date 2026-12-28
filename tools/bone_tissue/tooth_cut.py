@@ -75,7 +75,7 @@ BLOCK = {'1': (3.2, 5.5, 5.5), '14': (3.2, 5.5, 4.0), '15': (3.2, 5.5, 4.0), '16
          '4': (3.2, None, None), '41': (2.2, 3.0, 5.5), '42': (2.2, 3.0, 5.5), '43': (2.2, 3.0, 5.5)}                                  # toward the cheek and toward the tongue (None: as far as the jaw; the jaw of the model is low: its lower edge would stand too near to the long roots of the front teeth)
 UNDER = 0.9                                                           # the least bone between a root and the jaw's canal
 HOLLOW = 1.25                                                         # half the width of the jaw's canal, the same in all (in the model it is narrower)
-BUNDLE = {'nerve': (0.70, -0.38, -0.05), 'vein': (0.32, 0.72, -0.10), 'artery': (0.26, 0.40, -0.72)}      # what runs in it: half width, how far above its middle and how far toward the tongue
+BUNDLE = {'nerve': (0.70, -0.42, -0.05), 'vein': (0.28, 0.90, -0.15), 'artery': (0.22, 0.42, 0.50)}      # what runs in it: half width, how far above its middle and how far toward the tongue (the vessels above the nerve, the artery on the tongue's side of the vein: Kim 2009, Pogrel 2009)
 SUPPLY = {'41': ('nerve.incisive', 'artery.inferior_alveolar', 'vein.inferior_alveolar'), '45': ('nerve.inferior_alveolar', 'artery.inferior_alveolar', 'vein.inferior_alveolar'),      # the first tooth of a group: which nerve, artery and vein its strands are
           '11': ('nerve.anterior_superior_alveolar', 'artery.anterior_superior_alveolar', 'bc_superior_alveolar_veins'), '14': ('nerve.middle_superior_alveolar', 'artery.posterior_superior_alveolar', 'bc_superior_alveolar_veins'),
           '16': ('nerve.posterior_superior_alveolar', 'artery.posterior_superior_alveolar', 'bc_superior_alveolar_veins')}
@@ -162,7 +162,7 @@ class Tooth:
             low = min(r[-1][0] for r in roots.values())
             hole = min((q for q in holes if q.area < 3 * MM ** 2 and q.centroid.x < low), key=lambda q: np.hypot(q.centroid.x - low, q.centroid.y))
             aims.append(np.array([0, hole.centroid.x, hole.centroid.y]) @ axes)
-        w = np.cross(*(aims[:2] if len(aims) == 2 else (aims[0], f) if len(aims) == 1 else (aims[1] - aims[0], aims[2] - aims[0])))
+        w = np.cross(*(aims[:2] if len(aims) == 2 else (aims[0], f if seen == 'mesial' else m) if len(aims) == 1 else (aims[1] - aims[0], aims[2] - aims[0])))
         w *= np.sign(w @ (m if seen == 'mesial' else f)) / np.linalg.norm(w)
         o = o + w * (aims[0] @ w) / K                                 # (the origin: beside the middle of the neck, in the plane)
         v = up - w * (up @ w)
@@ -439,8 +439,8 @@ class Pulp:
         floor = self.floor + 0.3 * k * (1 - np.minimum(r, 1.5)) - X[:, 1]
         return smax(smax(side, (X[:, 1] - roof) * 0.75, 0.3 * k), floor, 0.35 * k)
 
-    def surface(self, step):
-        """Its surface as far as the plane of the cut (and a little farther), in the view's metres; step: the grid's (mm)."""
+    def surface(self, step, whole=False):
+        """Its surface as far as the plane of the cut (and a little farther), or all of it, in the view's metres; step: the grid's (mm)."""
         lo, hi = [np.min([np.min(np.column_stack([c['mid'][:, 0] - 1.2, c['v'], c['mid'][:, 1] - 1.2]), 0) for c in self.canals], 0),
                   np.max([np.max(np.column_stack([c['mid'][:, 0] + 1.2, c['v'], c['mid'][:, 1] + 1.2]), 0) for c in self.canals], 0)]
         c = np.concatenate([self.middle - self.size.max() - 0.6, self.middle + self.size.max() + 0.6])
@@ -452,7 +452,7 @@ class Pulp:
             leans = np.hypot(*((way[6:] - way[:-6]) / 0.6).T)
             least = 2 * np.maximum(np.minimum(np.interp(v[3:-3], c['v'], c['a']), np.interp(v[3:-3], c['v'], c['b'])), 0.85 * step[0]) - step[0]
             step[1] = min(step[1], (least / np.maximum(leans, 1e-9)).min())
-        hi[2] = 2 * step[2]
+        hi[2] = hi[2] if whole else 2 * step[2]
         n = np.ceil((hi - lo) / step).astype(int) + 1
         lo[2] = hi[2] - (n[2] - 1) * step[2]                          # (one layer of the grid lies in the plane of the cut)
         X = np.stack(np.meshgrid(*(lo[i] + np.arange(n[i]) * step[i] for i in range(3)), indexing='ij'), -1).reshape(-1, 3)
