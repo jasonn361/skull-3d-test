@@ -13,6 +13,7 @@ import { blueEdge } from './edge_fn.mjs';
 import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
+import { oneLayerAsked, spreadMeasured } from './spread_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -3235,77 +3236,18 @@ export const CHECKS = [
   },
   {
     // (person, 2026-12-22: "the spread is broken if there are multiple regions toggled on") In a view of several
-    // regions what hangs together must go together, as it does in each region on its own: on 9.27.0 the forearm went
-    // and the hand stayed, half of the ribcage flew off, the scapula left the humerus. Every part of the body plans
-    // its spread (a sample in the large views) from the usual view and from the front, and the joints that open are
-    // counted: two parts that touch, neither of them selected, that go to different places. Next to it the same
-    // region on its own, planned from the same side. Then a real pick, and the spread kept, with a part selected and
-    // with none, while regions and layers are added and taken away.
+    // regions what hangs together must go together: on 9.27.0 the forearm went and the hand stayed, half of the
+    // ribcage flew off, the scapula left the humerus. The bones of some regions together spread as with everything on
+    // (2026-12-23, the person, asked about views of one layer: "Open up there too"; check spreadone has each region alone
+    // and the whole skeleton): the picked part's region opens up, another one goes only where it has to, an arm or a leg
+    // in one piece. Then picks from the list and by the search, and the spread kept, with a part selected and with none,
+    // while regions and layers are added and taken away.
     id: 'spreadmix', title: 'Spread with several regions on: what hangs together stays together, a pick from the list turns the view only to a hidden part, and it is kept when regions change', orientations: [ 'portrait' ],
     async run( t ) {
-      // [ view, its regions, every nth part, parts asked too ]
-      const VIEWS = [
-        [ 'mix-skull-upper_limb--bone', [ 'skull', 'upper_limb' ], 4 ],
-        [ 'mix-vertebral_column-thorax-upper_limb--bone', [ 'vertebral_column', 'thorax', 'upper_limb' ], 4, [ 'rib_3_r', 'rib_6_r', 'cartilage.costal_3_r' ] ],
-        [ 'leg_pelvis_view', [ 'pelvis', 'lower_limb' ], 2 ],
-        [ 'mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone', [ 'skull', 'vertebral_column', 'pelvis', 'thorax', 'upper_limb', 'lower_limb' ], 8 ],
-      ];
-      for ( const [ id, regions, nth, also = [] ] of VIEWS ) {
-        const { ctx, page } = await t.open( '?section=' + id );
-        const r = await page.evaluate( async ( [ regions, nth, also ] ) => {
-          const app = window.skullApp, v = app.viewer;
-          if ( app.spreadReady ) await app.spreadReady;
-          const { SpreadWorld } = await import( new URL( 'js/spread.js', location.href ).href );
-          const W = v._world(), up = [ 0, 1, 0 ];
-          for ( const k of W.missing() ) W.solid( k );
-          const all = [ ...W.parts.keys() ], reg = new Map(), LAYER = Object.fromEntries( window.__skull.registry.regions.map( ( x ) => [ x.id, x.layer_of || [] ] ) );
-          for ( const m of v.manifest.members || [] ) { const of = LAYER[ m.id ] || [], home = of.find( ( x ) => regions.includes( x ) ) || m.id; for ( const k of m.parts ) if ( ! reg.has( k ) ) reg.set( k, home ); }
-          const lone = {};
-          const alone = async ( id ) => {
-            if ( lone[ id ] ) return lone[ id ];
-            const d = await ( await fetch( 'content/' + id + '_spread.json' ) ).json();
-            delete d.side; // (the mirror image of a limb is not drawn beside the other regions)
-            const A = lone[ id ] = new SpreadWorld( all.filter( ( k ) => reg.get( k ) === id ).map( ( k ) => W.parts.get( k ) ).map( ( q ) => ( { id: q.id, c: q.c, min: q.min, max: q.max } ) ), { ...d, rules: { aside: 1, ...d.rules } }, ( k ) => W.solid( k ), up );
-            for ( const k of A.missing() ) A.solid( k );
-            return A;
-          };
-          const pairs = []; for ( const a of all ) for ( const b of W.near( a ) ) if ( a < b ) pairs.push( [ a, b ] );
-          const open = ( to, a, b ) => { const x = to.get( a ) || [ 0, 0, 0 ], y = to.get( b ) || [ 0, 0, 0 ]; return Math.hypot( x[ 0 ] - y[ 0 ], x[ 1 ] - y[ 1 ], x[ 2 ] - y[ 2 ] ) > 0.0015; };
-          const limb = ( k ) => /_limb$/.test( reg.get( k ) );
-          const keep = W.eye, out = { n: 0, more: 0, limbN: 0, limb: [], left: [], into: [], over: [], most: [], moved: [], worst: [], rules: [], regions: [ ...new Set( reg.values() ) ].sort() };
-          for ( const id of regions ) { const A = await alone( id ), k = [ ...A.parts.keys() ][ 0 ], R = W.rulesOf ? W.rulesOf( k ) : W.R; if ( R.gapMax !== A.R.gapMax || R.railMax !== A.R.railMax ) out.rules.push( id ); }
-          for ( const e of [ W.eyes[ 0 ] || [ 0, 0, 1 ], [ 0, 0, 1 ] ] ) {
-            W.look( e );
-            for ( const sel of all.filter( ( k, i ) => i % nth === 0 || also.includes( k ) ) ) {
-              const mine = reg.get( sel ), A = await alone( mine ), P = W.planned( sel );
-              A.look( e );
-              const Q = A.planned( sel ), rest = pairs.filter( ( [ a, b ] ) => a !== sel && b !== sel );
-              // (joints inside a region: where a region stays, the joints between it and one that spreads open)
-              const n = rest.filter( ( [ a, b ] ) => reg.get( a ) === reg.get( b ) && open( P.to, a, b ) ).length, was = rest.filter( ( [ a, b ] ) => A.parts.has( a ) && A.parts.has( b ) && open( Q.to, a, b ) ).length;
-              const arm = limb( sel ) ? [] : rest.filter( ( [ a, b ] ) => limb( a ) && limb( b ) && open( P.to, a, b ) );
-              out.n ++; out.more += Math.max( 0, n - was ); if ( n > was ) out.worst.push( [ n - was, sel ] );
-              if ( ! limb( sel ) ) { out.limbN ++; if ( arm.length ) out.limb.push( sel + ' (' + arm[ 0 ].join( ' / ' ) + ')' ); }
-              if ( P.left.length ) out.left.push( sel );
-              // (asked of the places themselves, not of the plan: a rib beside the arm once stood in the scapula and the plan did not say so)
-              const at = ( k ) => P.to.get( k ) || [ 0, 0, 0 ], in_ = all.flatMap( ( a, x ) => ( a === sel ? [] : all.slice( x + 1 ).filter( ( b ) => b !== sel && open( P.to, a, b ) && W.hits( a, at( a ), b, at( b ) ) ).map( ( b ) => a + ' / ' + b ) ) );
-              if ( in_.length ) out.into.push( sel + ' (' + in_[ 0 ] + ')' );
-              const over = W.covered( sel, e, P.to ), pc = sel + ' ' + Math.round( 100 * over ) + '%'; if ( over > 0.2 ) out.over.push( pc ); if ( over > 0.4 ) out.most.push( pc );
-              // (person, 2026-12-22: "Some regions get affected even though its not blocking the part at all in another region")
-              for ( const id of regions ) if ( id !== mine && W.covered( sel, W.eye, new Map(), ( k ) => reg.get( k ) !== id ) <= 0.02 && [ ...P.to.keys() ].some( ( k ) => reg.get( k ) === id ) ) out.moved.push( sel + ': ' + id );
-              await new Promise( ( ok ) => setTimeout( ok, 0 ) );
-            }
-          }
-          if ( keep ) W.look( keep );
-          out.worst = out.worst.sort( ( a, b ) => b[ 0 ] - a[ 0 ] ).slice( 0, 6 ).map( ( x ) => x[ 1 ] + ' +' + x[ 0 ] );
-          return out;
-        }, [ regions, nth, also ] );
-        t.ok( ! r.rules.length, id + ': every region keeps its own spread distances', r.rules.join( ', ' ) );
-        t.ok( ! r.left.length, id + ': no two parts are left inside each other (' + r.n + ' spreads)', r.left.join( ', ' ) );
-        t.ok( ! r.into.length, id + ': no part stands in another one', r.into.slice( 0, 6 ).join( ', ' ) );
-        t.ok( ! r.moved.length, id + ': a region that hides nothing of the selected part stays where it is', r.moved.length + ': ' + r.moved.slice( 0, 6 ).join( ', ' ) );
-        t.ok( ! r.most.length && r.over.length <= 0.05 * r.n, id + ': the selected part is seen: at most a fifth of it covered (' + ( r.n - r.over.length ) + ' of ' + r.n + ' spreads, at least 95%), never more than two fifths', [ ...r.most, ...r.over ].slice( 0, 6 ).join( ', ' ) );
-        t.ok( r.more / r.n <= 6.5, id + ': few joints of a region open that stay closed in the region on its own (' + ( r.more / r.n ).toFixed( 1 ) + ' a spread, at most 6.5)', r.worst.join( ', ' ) );
-        if ( r.limbN ) t.ok( r.limb.length <= 0.05 * r.limbN, id + ': an arm or leg beside the selected part stays in one piece (' + ( r.limbN - r.limb.length ) + ' of ' + r.limbN + ' spreads, at least 95%)', r.limb.slice( 0, 6 ).join( ', ' ) );
+      // [ view, every nth part, in how many of 100 spreads bones may step aside ]
+      for ( const [ id, nth, bent ] of [ [ 'mix-skull-upper_limb--bone', 4, 12 ], [ 'mix-vertebral_column-thorax-upper_limb--bone', 3, 12 ], [ 'leg_pelvis_view', 1, 12 ] ] ) {
+        const { ctx, page } = await t.open( '?section=' + id + '&level=low' );
+        oneLayerAsked( t, id, await spreadMeasured( page, nth ), bent );
         await ctx.close();
       }
       // a pick from the list: with several regions on the view keeps its angle where the part shows from it, and the part
@@ -3367,10 +3309,9 @@ export const CHECKS = [
         t.ok( x.on && x.sel === sel, what + ': the spread stays, with ' + ( sel ? 'the same part' : 'no part' ) + ' selected (' + x.sec + ')', JSON.stringify( x ) );
         t.ok( x.on && x.humerus === 0 && x.forearm >= 10, what + ': the forearm stands off the humerus, which stays put (' + x.forearm + ' mm)', JSON.stringify( x ) );
         // (2026-12-23, the person, of a view with several layers: "I think b look better": everything around the
-        // selected part opens up, every part on its own line. There the hand comes a little apart from the forearm,
-        // no part goes far, and no layer is drawn see-through.)
-        if ( x.layers > 1 ) t.ok( x.on && x.handOff >= 1 && x.handOff <= 30 && x.far <= 250 && x.faded === 0, what + ': with several layers the arm opens up around the humerus: the hand a little apart from the forearm (' + x.handOff + ' mm), no part far off (' + x.far + ' mm at most), none see-through', JSON.stringify( x ) );
-        else t.ok( x.on && x.handOff <= 1 && x.shoulder <= 1, what + ': the hand goes with the forearm, the scapula with the clavicle', JSON.stringify( x ) );
+        // selected part opens up, every part on its own line; asked about one layer: "Open up there too". The hand
+        // comes a little apart from the forearm, no part goes far, and no layer is drawn see-through.)
+        t.ok( x.on && x.handOff >= 1 && x.handOff <= 30 && x.far <= 250 && x.faded === 0, what + ': the arm opens up around the humerus (' + x.layers + ( x.layers > 1 ? ' layers' : ' layer' ) + '): the hand a little apart from the forearm (' + x.handOff + ' mm), no part far off (' + x.far + ' mm at most), none see-through', JSON.stringify( x ) );
       };
       const change = async ( tap ) => { const id = await p.evaluate( () => window.skullApp.section.id ); await tap();
         await p.waitForFunction( ( id ) => window.skullApp?.section?.id && window.skullApp.section.id !== id && window.skullApp.viewer?.parts?.size > 0, id, { timeout: 90000 } ).catch( () => {} ); await still(); };
@@ -3493,101 +3434,15 @@ export const CHECKS = [
     // are left inside each other. Then real picks, as drawn: an upper tooth (the jaw drops), a rib, a muscle, a nerve.
     // Where the opened bones would end in the bones of the next region (the thigh bone in the hip bone, the ribs in
     // the shoulder blade: 2,171 places over all 904 parts in 11.1.0) that region goes along, whole, and what hangs on
-    // it too. No region goes along without such a reason, and no bones of two regions are left standing in each other.
+    // it too. No region goes along without such a reason, and no bones of two regions are left standing in each other:
+    // where it would be only a little (the head of a rib in a vertebra that went down), one of the two gives way by itself
+    // (after 11.7.0: until then 116 such places over all 934 parts, 735 seen from six sides; now 5 and 68).
     id: 'spreadall', title: 'Spread with every region and layer on: the picked part\'s region opens up around it, another region goes along only where its bones would end in the opened ones', orientations: [ 'portrait' ],
     query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel',
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p );
-      const r = await p.evaluate( async () => {
-        const app = window.skullApp, v = app.viewer;
-        if ( app.spreadReady ) await app.spreadReady;
-        const W = v._world(), keep = W.eye, all = [ ...W.parts.keys() ], homes = [ ...new Set( all.map( ( k ) => W.homeOf( k ) ) ) ], name = ( h ) => all.find( ( k ) => W.homeOf( k ) === h );
-        const out = { n: 0, parts: all.length, kinds: [ ...v._spreadKinds ].sort().join(), worlds: v._spreadWorlds.size, front: W.R.front, open: Math.round( 1000 * W.R.frontOpen ), homes: homes.length, by: {}, put: [], shut: [], moved: [], calm: 0, along: 0, idle: [], split: [], joint: [], ends: 0, inside: [], deep: [], over: [], most: [], torn: [], left: [], far: [] };
-        const hard = all.filter( ( k ) => ! W.soft.has( k ) ), zero = [ 0, 0, 0 ], dot = ( a, b ) => a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ], apart = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ) > 1e-6;
-        // how many of their cubes two parts have in each other, moved by oa and ob, more than at home
-        const { overlap } = await import( new URL( 'js/spread.js', location.href ).href );
-        const inside = ( a, oa, b, ob ) => { if ( ! W.hits( a, oa, b, ob ) ) return 0; const A = W.solid( a ), B = W.solid( b ), r = oa.map( ( x, i ) => x - ob[ i ] ); return Math.max( overlap( A, B, ...r ) - overlap( A, B ), overlap( B, A, ...r.map( ( x ) => - x ) ) - overlap( B, A ) ); };
-        // whether two regions hang together: a bone of the one within 13 mm of a bone of the other
-        const hung = new Map(), close = ( a, b ) => { const p = W.parts.get( a ), q = W.parts.get( b ); return p.min.every( ( x, i ) => x < q.max[ i ] + 0.013 && q.min[ i ] < p.max[ i ] + 0.013 ) && W.apartness( a, b, 0.013 ) < 0.013; };
-        const hangs = ( X, H ) => { const key = [ homes.indexOf( X ), homes.indexOf( H ) ].sort().join(); if ( ! hung.has( key ) ) hung.set( key, hard.some( ( a ) => W.homeOf( a ) === X && hard.some( ( b ) => W.homeOf( b ) === H && close( a, b ) ) ) ); return hung.get( key ); };
-        // what always goes together (the data's groups and sets)
-        const unitOf = new Map();
-        for ( const l of [ ...W.groups.map( ( g ) => [ g.base, ...g.members ] ), ...W.sets ] ) for ( const k of l ) if ( ! unitOf.has( k ) ) unitOf.set( k, l );
-        for ( const dir of [ W.eyes[ 0 ] || v._eyeDir(), [ 0, 0, 1 ] ] ) {
-          W.look( dir );
-          const e = W.eye, axes = W._axes( e ); // (the eye the plans are made for: the direction to four digits)
-          for ( let i = 0; i < all.length; i += 13 ) {
-            const sel = all[ i ], home = W.homeOf( sel ), P = W.planned( sel ), d = ( k ) => { const x = P.to.get( k ); return x ? 1000 * Math.hypot( ...x ) : 0; };
-            out.n ++; out.by[ v._spreadKind( sel ) ] = ( out.by[ v._spreadKind( sel ) ] || 0 ) + 1;
-            if ( P.to.has( sel ) ) out.put.push( sel );
-            const own = all.filter( ( k ) => k !== sel && W.homeOf( k ) === home ), mine = new Set( W.groups.find( ( g ) => g.base === sel )?.members || [] );
-            if ( own.filter( ( k ) => d( k ) > 1 ).length < 0.8 * own.filter( ( k ) => ! mine.has( k ) ).length ) out.shut.push( sel );
-            // A part of another region goes only for a reason: it stands in front of the selected part (measured here on
-            // its own, in the pictures of the two at home: some of it nearer the eye than the selected part, within 9 mm
-            // of that part's outline), or it is fastened to something that goes (a muscle on a bone, kind 'with'), or it
-            // belongs to a part of the selected part's region.
-            const seen = W._seen( [ sel ], e, axes ); let ring = null;
-            const ahead = ( k, v = zero ) => {
-              const S = W._seen( [ k ], e, axes ), by = Math.round( dot( v, axes[ 0 ] ) / W.R.seeCell ) * 8192 + Math.round( dot( v, axes[ 1 ] ) / W.R.seeCell ), up = dot( v, e );
-              for ( let n = 0; n < S.n; n ++ ) { const x = seen.m.get( S.q[ n ] + by ); if ( x !== undefined && S.d[ n ] + up > x ) return true; }
-              if ( ! ring ) { ring = new Map(); for ( let n = 0; n < seen.n; n ++ ) for ( let a = - 3; a <= 3; a ++ ) for ( let b = - 3; b <= 3; b ++ ) { const q = seen.q[ n ] + a * 8192 + b, x = ring.get( q ); if ( x === undefined || seen.d[ n ] < x ) ring.set( q, seen.d[ n ] ); } }
-              for ( let n = 0; n < S.n; n ++ ) { const x = ring.get( S.q[ n ] + by ); if ( x !== undefined && S.d[ n ] + up > x ) return true; }
-              return false;
-            };
-            // the regions that go along (kind 'along'), and their way: that of most of their parts
-            const goes = new Map(), at = ( k ) => P.to.get( k ) || zero;
-            for ( const [ k, o ] of P.to ) if ( P.kind.get( k ) === 'along' ) { const H = W.homeOf( k ), l = goes.get( H ) || goes.set( H, [] ).get( H ), x = l.find( ( x ) => ! apart( x.o, o ) ); if ( x ) x.n ++; else l.push( { o, n: 1 } ); }
-            for ( const [ H, l ] of goes ) goes.set( H, l.sort( ( a, b ) => b.n - a.n )[ 0 ].o );
-            // (one of which every part then went aside, too, to show the selected part, has none left of that kind: its way is in the plan)
-            for ( const x of P.along ) if ( ! goes.has( W.homeOf( x.of ) ) ) goes.set( W.homeOf( x.of ), x.v );
-            let others = 0;
-            for ( const k of P.to.keys() ) {
-              if ( W.homeOf( k ) === home ) continue;
-              others ++;
-              if ( P.kind.get( k ) === 'along' ) continue; // (asked of the whole region, below)
-              const kind = P.kind.get( k ), unit = ( unitOf.get( k ) || [ k ] ).filter( ( x ) => x !== sel );
-              const why = kind === 'with' ? unit.some( ( x ) => W.near( x ).some( ( y ) => P.to.has( y ) && ! unit.includes( y ) ) ) : kind === 'front' ? unit.some( ( x ) => ahead( x ) || ahead( x, goes.get( W.homeOf( x ) ) ) ) : unit.some( ( x ) => W.homeOf( x ) === home );
-              if ( ! why ) out.moved.push( sel + ': ' + k + ' (' + kind + ')' );
-            }
-            if ( ! others ) out.calm ++;
-            // A region goes along (kind 'along') only when it must: its bones would stand in those of the selected part's
-            // region if it stayed (measured here on its own, in cubes of 2 mm: 125, a cubic centimetre, or more, and at
-            // most half of that is left), or one of its bones is in front of the selected part, or it hangs on a region
-            // that goes. It goes whole, one way; but a soft part of it that would end in the selected part by that way
-            // goes with its set another way.
-            const stand = ( list, o ) => { let n = 0; for ( const a of hard ) if ( W.homeOf( a ) === home ) for ( const b of list ) n += inside( a, at( a ), b, o ); return n; };
-            const must = new Set( hard.filter( ( k ) => /front|with/.test( P.kind.get( k ) ) && W.homeOf( k ) !== home ).map( ( k ) => W.homeOf( k ) ) ); // (some of it goes aside: asked above)
-            if ( goes.size ) out.along ++;
-            for ( const [ H, o ] of goes ) {
-              const list = hard.filter( ( k ) => W.homeOf( k ) === H ), n = stand( list, zero );
-              if ( ( n >= 125 && stand( list, o ) <= n / 2 ) || list.some( ( k ) => ahead( k ) ) ) must.add( H );
-              const lost = all.filter( ( k ) => W.homeOf( k ) === H && k !== sel && ! /front|with/.test( P.kind.get( k ) ) && apart( at( k ), o ) && ! ( W.soft.has( k ) && ( unitOf.get( k ) || [ k ] ).some( ( x ) => W.hits( x, o, sel, zero ) ) ) );
-              if ( lost.length ) out.split.push( sel + ': ' + lost.length + ' of the region of ' + name( H ) + ' (' + lost[ 0 ] + ')' );
-            }
-            for ( let more = true; more; ) { more = false; for ( const H of goes.keys() ) if ( ! must.has( H ) && [ ...must ].some( ( X ) => hangs( X, H ) ) ) { must.add( H ); more = true; } }
-            for ( const H of goes.keys() ) if ( ! must.has( H ) ) out.idle.push( sel + ': the region of ' + name( H ) );
-            // no bones of two regions are left standing in each other: 250 cubes, 2 cubic centimetres, more than at home
-            let ends = 0; for ( const a of hard ) for ( const b of hard ) if ( a < b && W.homeOf( a ) !== W.homeOf( b ) && ( P.to.has( a ) || P.to.has( b ) ) ) { const n = inside( a, at( a ), b, at( b ) ); if ( n >= 250 ) { ends ++; out.joint.push( sel + ': ' + a + ' / ' + b + ' ' + n ); } }
-            if ( ends ) out.ends ++;
-            // nothing that goes ends in the selected part: 25 cubes of it, a fifth of a cubic centimetre, more in there than at
-            // home (two parts that touch at home share a few cubes along their border, others when one of them has moved a little)
-            for ( const [ k, o ] of P.to ) { const n = inside( k, o, sel, zero ); if ( n >= 25 ) out.inside.push( sel + ': ' + k + ' ' + n ); if ( n >= 100 ) out.deep.push( sel + ': ' + k + ' ' + n ); }
-            // (in squares that fit the part, 1.5 mm for the smallest: at 3 mm the ring the eye muscles come from counted as
-            // covered by the nerve beside it, 78%, while the picture shows all of it)
-            const F = Object.create( W ); F.R = { ...W.R, seeCell: Math.min( W.R.seeCell, Math.max( 0.0015, W.parts.get( sel ).R / 14 ) ) }; F._views = new Map();
-            const c = F.covered( sel, e, P.to ), pc = sel + ' ' + Math.round( 100 * c ) + '%'; if ( c > 0.2 ) out.over.push( pc ); if ( c > 0.6 ) out.most.push( pc );
-            const key = ( k ) => ( P.to.get( k ) || [ 0, 0, 0 ] ).map( ( x ) => Math.round( x * 1e5 ) ).join();
-            for ( const g of W.groups ) { const l = [ g.base, ...g.members ].filter( ( k ) => k !== sel && W.parts.has( k ) ); if ( g.base !== sel && new Set( l.map( key ) ).size > 1 ) out.torn.push( sel + ': ' + g.base ); }
-            if ( P.left.length ) out.left.push( sel );
-            out.far.push( [ Math.max( 0, ...all.map( d ) ), sel ] );
-            await new Promise( ( ok ) => setTimeout( ok, 0 ) );
-          }
-        }
-        if ( keep ) W.look( keep );
-        out.far.sort( ( a, b ) => a[ 0 ] - b[ 0 ] );
-        return { ...out, far: undefined, farthest: out.far[ out.n - 1 ][ 0 ], worst: out.far.slice( - 4 ).map( ( x ) => x[ 1 ] + ' ' + Math.round( x[ 0 ] ) ) };
-      } );
+      const r = await spreadMeasured( p, 13 );
       t.ok( r.worlds === 1 && r.front > 0 && r.open > 0 && r.homes === 6, 'the whole body with every layer (' + r.parts + ' parts: ' + r.kinds + ') is one world for the spread, six regions, the opening on (' + r.open + ' mm)', JSON.stringify( { worlds: r.worlds, front: r.front, homes: r.homes } ) );
       t.ok( r.n >= 120 && Object.keys( r.by ).length >= 4, r.n + ' spreads planned, of every kind of part (' + Object.entries( r.by ).map( ( [ k, n ] ) => k + ' ' + n ).join( ', ' ) + ')' );
       t.ok( ! r.put.length, 'the selected part stays put', r.put.slice( 0, 6 ).join( ', ' ) );
@@ -3595,11 +3450,13 @@ export const CHECKS = [
       t.ok( ! r.moved.length, 'a part of another region goes only when it stands in front of the selected part, or with a bone that goes', r.moved.length + ': ' + r.moved.slice( 0, 6 ).join( ', ' ) );
       t.ok( r.along >= r.n / 4 && ! r.idle.length, 'a region goes along only when its bones would end in the opened ones, or with one it hangs on (some region does in ' + r.along + ' of ' + r.n + ' spreads)', r.idle.length + ': ' + r.idle.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.split.length, 'and it goes whole, one way', r.split.length + ': ' + r.split.slice( 0, 6 ).join( ', ' ) );
-      t.ok( r.ends <= 0.02 * r.n, 'no bones of two regions are left standing in each other (2 cubic centimetres or more in ' + r.ends + ' of ' + r.n + ' spreads, at most 2%)', r.joint.length + ': ' + r.joint.slice( 0, 6 ).join( ', ' ) );
+      t.ok( r.ends <= 0.02 * r.n, 'no bones of two regions are left standing in each other (four fifths of a cubic centimetre or more in ' + r.ends + ' of ' + r.n + ' spreads, at most 2%)', r.joint.length + ': ' + r.joint.slice( 0, 6 ).join( ', ' ) );
+      t.ok( ! r.gave.length, 'where only a little of two bones would be left in each other, one gives way by itself, 24 mm at most', r.gave.length + ': ' + r.gave.slice( 0, 6 ).join( ', ' ) );
       t.ok( r.calm >= r.n / 4, 'the other regions stay where they are when nothing of them is in the way (in ' + r.calm + ' of ' + r.n + ' spreads no part of another region moves at all)' );
       t.ok( ! r.deep.length && r.inside.length <= 0.02 * r.n, 'nothing that goes ends in the selected part (a fifth of a cubic centimetre or more in ' + r.inside.length + ' of ' + r.n + ' spreads, at most 2%; nowhere four fifths)', r.inside.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.most.length && r.over.length <= 0.1 * r.n, 'the selected part is seen: at most a fifth of it covered (' + ( r.n - r.over.length ) + ' of ' + r.n + ' spreads, at least 90%), never more than three fifths', [ ...r.most, ...r.over ].slice( 0, 8 ).join( ', ' ) );
       t.ok( ! r.torn.length, 'what belongs together (a jaw with its teeth) goes as one', r.torn.slice( 0, 6 ).join( ', ' ) );
+      t.ok( r.teeth > 0 && ! r.socket.length, 'a tooth comes out of its jaw along its root (' + r.teeth + ' teeth)', r.socket.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.left.length, 'no two parts are left inside each other', r.left.slice( 0, 6 ).join( ', ' ) );
       t.ok( r.farthest <= 350, 'no part flies off (the farthest goes ' + r.farthest.toFixed( 0 ) + ' mm, at most 350)', r.worst.join( ', ' ) );
       // real picks, as drawn (the drawing itself left out: a frame of this view takes about a second in the cloud)
@@ -3633,9 +3490,85 @@ export const CHECKS = [
     },
   },
   {
+    // The person (2026-12-23), asked "Open up around the picked part also when only one layer is on?": "Open up there too".
+    // A view of one kind of part, a region's bones or a limb's muscles, has the same spread as the one with everything on
+    // (check spreadall): what is around the picked part opens up, each part on its own line, what then still stands in front
+    // of it goes on along that line or aside, and no bones end in each other. A row of vertebrae stays a row. The finger
+    // around the bone picked in it goes in the pieces that still hang together: its tip away from it, not with the rest.
+    // A view stored with a note before that has its parts where they stood then, so that what was written on its picture
+    // stays on its part (apart.way, js/still.js); and a page whose picture is gone is drawn again with its parts spread.
+    id: 'spreadone', title: 'Spread with one layer on: the same as with everything on; a note\'s older view keeps the places it was made with', orientations: [ 'portrait' ],
+    async run( t ) {
+      // [ view, every nth part, in how many of 100 spreads bones may step aside ] (bones of several regions, not all: spreadmix)
+      const VIEWS = [ [ 'vertebral_column', 1, 0 ], [ 'thorax', 1, 12 ], [ 'pelvis', 1, 0 ], [ 'upper_limb', 1, 3 ], [ 'lower_limb', 1, 6 ], [ 'skull', 1, 16 ],
+        [ 'mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone', 3, 12 ], [ 'mix-lower_limb--muscle', 3, 0 ], [ 'mix-lower_limb--ligament', 3, 0 ], [ 'mix-lower_limb--vessel', 3, 0 ] ];
+      for ( const [ id, nth, bent ] of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + id + '&level=low' );
+        oneLayerAsked( t, id, await spreadMeasured( page, nth ), bent );
+        // (from the sides the app turns to for a vertebra, and from the opening one; seen along the row it has to go aside)
+        if ( id === 'vertebral_column' ) {
+          const off = await page.evaluate( () => {
+            const v = window.skullApp.viewer, W = v._world(), keep = W.eye, out = [];
+            for ( const eye of [ [ 0, -0.296, 0.955 ], [ 0, 0.565, 0.825 ], [ 0, 0.565, -0.825 ], [ -0.629, 0.21, 0.748 ] ] ) for ( const sel of W.parts.keys() ) {
+              W.look( eye );
+              for ( const [ k, o ] of W.planned( sel ).to ) if ( Math.abs( o[ 0 ] ) > 0.003 ) out.push( sel + ' from ' + eye + ': ' + k + ' ' + Math.round( 1000 * o[ 0 ] ) + ' mm' );
+            }
+            if ( keep ) W.look( keep );
+            return out;
+          } );
+          t.ok( ! off.length, id + ': the row stays a row, no vertebra leaves the middle line whichever is picked', off.length + ': ' + off.slice( 0, 4 ).join( ' | ' ) );
+        }
+        await ctx.close();
+      }
+      // a finger around the bone picked in it, and real picks as drawn
+      const { ctx, page: p } = await t.open( '?section=upper_limb' );
+      await L.dismissHints( p );
+      await p.evaluate( () => {
+        const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        window.__calm = async () => { let n = 0; for ( let i = 0; i < 400 && n < 3; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._solidsBusy ? n + 1 : 0; } };
+        window.__places = () => Object.fromEntries( [ ...v._ap.to ].map( ( [ k, x ] ) => [ k, x.toArray().map( ( q ) => Math.round( 1e4 * q ) / 10 ) ] ) );
+      } );
+      const f = await p.evaluate( async () => { const app = window.skullApp, v = app.viewer; if ( app.spreadReady ) await app.spreadReady; await window.__calm(); app.pickFromList( 'middle_phalanx_hand_3_r' ); await window.__calm();
+        const to = window.__places(), [ tip, near, palm ] = [ 'distal_phalanx_hand_3_r', 'proximal_phalanx_hand_3_r', 'metacarpal_3_r' ].map( ( k ) => to[ k ] || [ 0, 0, 0 ] ), W = v._world();
+        return { on: v.apart.on, tip, near, palm, apart: Math.round( 10 * Math.hypot( ...tip.map( ( x, i ) => x - near[ i ] ) ) ) / 10, cos: tip.reduce( ( a, x, i ) => a + x * near[ i ], 0 ), covered: Math.round( 100 * W.covered( ...v._coverArgs( v._eyeDir() ) ) ) }; } );
+      t.ok( f.on && f.cos < 0 && f.apart >= 15 && String( f.near ) === String( f.palm ) && f.covered <= 5, 'the middle bone of a finger picked: the tip goes the other way than the rest of the finger, which goes as one (' + f.apart + ' mm apart)', JSON.stringify( f ) );
+      await t.shot( 'spreadone-finger', p );
+      await ctx.close();
+      // a note's view from before (its spread has no way of its own written down): the parts stand as they did, until another
+      // part is picked; and one stored now comes back as it is. Drawn in the very task that shows it, as a note page does
+      // when its picture is gone.
+      const { ctx: c2, page: q } = await t.open( '?section=vertebral_column&level=low' );
+      await L.dismissHints( q );
+      const w = await q.evaluate( async () => {
+        const app = window.skullApp, v = app.viewer, { currentView, showView } = await import( './js/still.js' ), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        if ( app.spreadReady ) await app.spreadReady;
+        const calm = async () => { let n = 0; for ( let i = 0; i < 400 && n < 3; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._solidsBusy ? n + 1 : 0; } };
+        const at = () => { const o = {}; for ( const [ k, x ] of v._ap.to ) o[ k ] = x.toArray().map( ( y ) => Math.round( 1e4 * y ) / 10 ); return o; }, drawn = () => [ ...v.parts.values() ].filter( ( p ) => p.mesh && Math.hypot( ...[ 12, 13, 14 ].map( ( i ) => p.mesh.matrix.elements[ i ] ) ) > 0.001 ).length;
+        const far = ( a, b ) => Math.max( 0, ...[ ...new Set( [ ...Object.keys( a ), ...Object.keys( b ) ] ) ].map( ( k ) => Math.hypot( ...( a[ k ] || [ 0, 0, 0 ] ).map( ( x, i ) => x - ( b[ k ] || [ 0, 0, 0 ] )[ i ] ) ) ) );
+        await calm(); app.pickFromList( 'vertebra_t9' ); await calm();
+        const now = currentView( app ), opened = at(), old = JSON.parse( JSON.stringify( now ) ); delete old.apart.way;
+        const home = async () => { v.setApart( false, 0 ); v.select( null ); await calm(); };
+        const out = { way: now.apart.way || 0, moved: Object.keys( opened ).length };
+        // (each way of asking: the parts stand in the same task, and are still there once the page is calm)
+        await home(); showView( app, old ); const o1 = at(); out.old = { n: Object.keys( o1 ).length, drawn: drawn(), front: v._world().R.front || 0, other: Math.round( far( o1, opened ) ) }; await calm(); out.old.stays = far( at(), o1 ); out.old.way = currentView( app ).apart.way || 0;
+        // what the page itself made of such a view before: the planner of one region alone, no opening
+        { const { SpreadWorld } = await import( new URL( 'js/spread.js', location.href ).href ), W = v._world(), A = new SpreadWorld( [ ...W.parts.values() ].map( ( x ) => ( { id: x.id, c: x.c, min: x.min, max: x.max } ) ), { ...v._spreadData, rules: { aside: 1, ...( v._spreadData?.rules || {} ) } }, ( k ) => W.solid( k ), [ 0, 1, 0 ] ); A.look( v._ap.plan.eye || W.eye ); const P = A.planned( 'vertebra_t9' ), b = {}; for ( const [ k, x ] of P.to ) b[ k ] = [ ...x ].map( ( y ) => Math.round( 1e4 * y ) / 10 ); out.old.then = Math.round( 10 * far( b, o1 ) ) / 10; }
+        app.pickFromList( 'vertebra_t5' ); await calm(); out.next = { front: v._world().R.front || 0, way: currentView( app ).apart.way || 0, n: v._ap.to.size };
+        await home(); showView( app, now ); const n1 = at(); out.now = { n: Object.keys( n1 ).length, drawn: drawn(), off: Math.round( 10 * far( n1, opened ) ) / 10 }; await calm(); out.now.stays = far( at(), n1 );
+        return out;
+      } );
+      t.ok( w.way === 2 && w.moved >= 20, 'a view stored now says how its parts are spread (apart.way ' + w.way + ')', JSON.stringify( w ) );
+      t.ok( w.old.n > 0 && w.old.front === 0 && w.old.other >= 5 && w.old.then <= 0.1 && w.old.stays <= 0.1 && ! w.old.way, 'a view from before has its parts where they stood then (' + w.old.n + ' parts, up to ' + w.old.other + ' mm from where they would go now), and is stored again as one', JSON.stringify( w.old ) );
+      t.ok( w.old.drawn > 0 && w.now.drawn > 0, 'its parts stand apart in the very task that shows it: a page whose picture is gone is drawn right', JSON.stringify( [ w.old, w.now ] ) );
+      t.ok( w.next.front > 0 && w.next.way === 2 && w.next.n >= 20, 'the next part picked opens up as everywhere', JSON.stringify( w.next ) );
+      t.ok( w.now.off <= 0.1 && w.now.stays <= 0.1, 'a view stored now comes back as it is (' + w.now.off + ' mm off)', JSON.stringify( w.now ) );
+      await c2.close();
+    },
+  },
+  {
     // (2026-12-23) with every layer on, the pick after a slide by hand held the page for one to three seconds, and then laid the whole
     // body out around the place where the new part stood, a few centimetres away from what had been moved (SpreadWorld._frontFrom)
-    id: 'spreadhand', title: 'With every layer on, a part slid by hand stays where it was put, and the next pick opens up around its own part at once', orientations: [ 'portrait' ],
+    id: 'spreadhand', title: 'A part slid by hand takes along what belongs to it and stays where it was put, and the next pick opens up around its own part at once', orientations: [ 'portrait' ],
     query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&level=low',
     async run( t ) {
       const p = t.page;
@@ -3687,6 +3620,42 @@ export const CHECKS = [
       t.ok( r.every( ( o ) => ! o.back.length && o.out ), 'the slid part picked again: its spread is as it was left, the part out on its rail', J( r ) );
       t.ok( r.every( ( o ) => ! o.home.length ), 'and sent back it stands as if it had never been moved', J( r ) );
       t.ok( r.every( ( o ) => o.put === 0 ), '"Put back" brings every part home', J( r ) );
+      // What belongs to a part goes along with it: a lower jaw's teeth, the ear bones in a temporal bone. (Up to 11.7.0 the
+      // jaw could not be slid at all with several layers on, its own teeth stood in its way; a maxilla left its teeth
+      // behind.) A tooth picked in a jaw that was slid stays there, and the jaw opens up around it.
+      const { ctx, page: q } = await t.open( '?section=skull&level=low' );
+      await L.dismissHints( q );
+      for ( const [ what, page ] of [ [ 'every layer on', p ], [ 'only bones on', q ] ] ) {
+        const g = await page.evaluate( async () => {
+          const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+          if ( app.spreadReady ) await app.spreadReady;
+          v.renderer.render = () => {};
+          const calm = async () => { for ( let i = 0, n = 0; i < 400 && n < 3; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; } };
+          const at = ( k ) => ( v._ap.to.get( k ) || { toArray: () => [ 0, 0, 0 ] } ).toArray(), off = ( a, b ) => 1000 * Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ), all = () => [ ...v.parts.keys() ].map( ( k ) => [ k, at( k ) ] );
+          const drawn = ( k ) => { const e = v.parts.get( k ).mesh.matrix.elements; return [ e[ 12 ], e[ 13 ], e[ 14 ] ]; }, pick = async ( id ) => { v.select( id ); await calm(); }, out = [];
+          for ( const [ A, B ] of [ [ 'mandible', 'maxilla_r' ], [ 'temporal_bone_r', 'mandible' ] ] ) {
+            v.setApart( false, 0 ); v.select( null ); await calm();
+            const own = v._world().groupOf.get( A ).members.filter( ( k ) => v.parts.has( k ) ), together = () => own.every( ( k ) => off( at( k ), at( A ) ) < 0.001 );
+            await pick( A );
+            const o = { A, own: own.length, rail: v.rails.length ? Math.round( 1000 * v.rails[ 0 ].len ) : 0 }; out.push( o );
+            if ( ! o.rail ) continue;
+            const plain = all();
+            v.railTo( 0, Math.min( 0.02, v.rails[ 0 ].len ) ); await calm();
+            const slid = at( A ); o.slid = Math.round( off( slid, [ 0, 0, 0 ] ) ); o.along = together();
+            v.setSpreadScale( 2 ); await calm(); o.slider = own.every( ( k ) => off( drawn( k ), drawn( A ) ) < 0.01 ) && off( drawn( A ), slid ) < 0.01; v.setSpreadScale( 1 ); await calm();
+            await pick( B ); o.kept = together() && off( at( A ), slid ) < 0.001;
+            await pick( own[ 0 ] ); o.member = { id: own[ 0 ], stays: off( at( own[ 0 ] ), slid ) < 0.001, rail: v.rails.length, opens: Math.round( off( at( A ), slid ) ), covered: Math.round( 100 * v._world().covered( ...v._coverArgs( v._eyeDir() ) ) ) };
+            await pick( A ); o.again = together() && off( at( A ), slid ) < 0.001 && v.railState.i === 0;
+            v.railHome( 0 ); await calm(); o.home = all().filter( ( [ , x ], i ) => off( x, plain[ i ][ 1 ] ) > 0.01 ).length;
+            v.setApart( false, 0 ); await calm();
+          }
+          return out;
+        } );
+        t.ok( g.every( ( o ) => o.own >= 3 && o.rail >= 6 && o.slid >= 6 && o.along && o.slider ), what + ': what belongs to a part goes along when it is slid by hand (' + g.map( ( o ) => o.A + ' ' + o.slid + ' mm with ' + o.own ).join( ', ' ) + ')', J( g ) );
+        t.ok( g.every( ( o ) => o.kept && o.again && o.home === 0 ), what + ': it stays with it when another part is picked, and goes home with it', J( g ) );
+        t.ok( g.every( ( o ) => o.member?.stays && o.member.rail > 0 && o.member.opens >= 1 && o.member.covered <= 20 ), what + ': a tooth or an ear bone picked in a part that was slid stays there, and that part opens up around it (' + g.map( ( o ) => o.member?.id + ' ' + o.member?.opens + ' mm' ).join( ', ' ) + ')', J( g ) );
+      }
+      await ctx.close();
     }
   },
   {

@@ -5439,7 +5439,7 @@ export function picMeta( app, kind, partId, shot ) {
   if ( ! shot || ! shot.from || ! app.viewer ) return null;
   const cv = currentView( app ), v = app.viewer;
   const out = { v: 1, kind, section: app.section.id, part: partId, selected: cv.selected || null, hidden: cv.hidden || [],
-    apart: { on: !! cv.apart.on, id: cv.apart.id || null }, look: { mode: cv.look.mode, theme: cv.look.theme, outlines: !! cv.look.outlines }, places: PLACES,
+    apart: cv.apart, look: { mode: cv.look.mode, theme: cv.look.theme, outlines: !! cv.look.outlines }, places: PLACES,
     cam: shot.cam ? cropCamera( shot.cam, shot.dist, shot.from, shot.crop ) : cropCamera( v.camera, v.camera.position.distanceTo( v.controls.target ), shot.from, shot.crop ) };
   if ( kind === 'part' && shot.cam ) {
     out.solo = partId;
