@@ -37,7 +37,7 @@ Left to others: the muscles of back and chest wall and the pectoralis major (OTH
 that lies on the ribs), and the ends in CLOSE and FREE_END in tools/soft_landmarks/build.py (muscles thinner than the band
 painted here; serratus anterior and pectoralis minor, which lie on the ribs they pass and arise only with the tips of their
 slips). What REACH there says of muscles that lie along their bone all the way holds here too."""
-import itertools, os, re, sys
+import glob, itertools, os, re, sys
 import numpy as np
 import trimesh
 from scipy.sparse import coo_matrix
@@ -66,7 +66,8 @@ SHARED, KEPT = 0.10, 0.35           # two ends of a ligament that share more tha
                                     # this much of what it was
 CLEAN = 0.003                       # m: no spot of an end further than this from where it ends (a large triangle at its border can leave one)
 FACING = 0.001                      # m: how far before a ligament's surface its bones are measured from: of a thin disc each face has its bone
-RIM, END = (0.006, 0.25), (0.003, 0.35, 0.18)     # how far a capsule is fastened from its rim (m, or this share of its size, if that is less), a band
+RIM, END = (0.006, 0.25, 0.002), (0.003, 0.35, 0.18)      # how far a capsule is fastened from its rim (m; or this share of the rim's size, if that is
+                                    # less, but the last at least), a band
 BY, SCRAP = 0.0035, 0.05            # one of several bands lies between two bones that come this near to it (m); one that has less than this share of
 TINY = 6e-5                         # the most any has of it only passes. A band smaller than this (m2, all round) has an end on either side, however
 MEET, SMALL, WIDE = 0.25, 0.1, 0.5  # near both bones run to all of it; so has a larger one of several where its ends share this much of the smaller
@@ -75,7 +76,7 @@ RIBS = {'radiate_head_of_rib': 0, 'intra_articular_costal': 0.005}      # from a
                                     # or lie this near (m; the one inside the joint is fastened to the disc between the two)
 NO_BAND = re.compile('_disc|labrum|menisc|annular|membrane|sacroiliac|pubic|intercornual')      # from its end (or, if more)
 STEP = {'muscle': 0.0009, 'lig': 0.0006}
-PAGES = {}
+PAGES, SHAPES = {}, {}
 MEANS = {'zygomatic_arch': ('zygomatic_bone.temporal_process', 'temporal_bone.zygomatic_process')}      # (one name for places on two bones)
 # Ends whose rows name less than the muscle is fastened to, or a wider place: all their places (a bone, a landmark on it).
 WHERE = {
@@ -169,7 +170,15 @@ LIGAMENTS = {       # (where the bone that runs near a ligament says too much, o
     'median_cricothyroid.larynx.thyroid_cartilage': lambda V, on: furthest(V, UP, 0.002), 'median_cricothyroid.larynx.cricoid_cartilage': lambda V, on: furthest(V, DOWN, 0.002),
     'thyroepiglottic.larynx.epiglottis': lambda V, on: furthest(V, UP, 0.002), 'thyroepiglottic.larynx.thyroid_cartilage': lambda V, on: furthest(V, DOWN, 0.002),
     'cricotracheal.larynx.cricoid_cartilage': lambda V, on: belt(V, UP) > 0.65,             # the windpipe's first ring is not in the app
+    # two capsules of 5 mm, whose rims are slits: the third of the wall next to each cartilage
+    'cricothyroid_capsule.larynx.thyroid_cartilage': lambda V, on: belt(V, between(V, 'larynx.thyroid_cartilage', 'larynx.cricoid_cartilage')) > 0.67,
+    'cricothyroid_capsule.larynx.cricoid_cartilage': lambda V, on: belt(V, between(V, 'larynx.thyroid_cartilage', 'larynx.cricoid_cartilage')) < 0.33,
+    'cricoarytenoid_capsule.larynx.arytenoid_cartilage': lambda V, on: belt(V, between(V, 'larynx.arytenoid_cartilage', 'larynx.cricoid_cartilage')) > 0.67,
+    'cricoarytenoid_capsule.larynx.cricoid_cartilage': lambda V, on: belt(V, between(V, 'larynx.arytenoid_cartilage', 'larynx.cricoid_cartilage')) < 0.33,
     'distal_radioulnar_disc.ulna': lambda V, on: furthest(V, -outward(V), 0.004),          # its tip, at the root of the styloid process (Gray)
+    # from the styloid process of the ulna one bundle to the triquetrum's side, which it passes on its way, and one to the pisiform (Gray)
+    'ulnar_collateral_wrist.ulna': lambda V, on: furthest(V, unit(UP + 0.5 * BACK - 0.8 * outward(V)), 0.005), 'ulnar_collateral_wrist.pisiform': lambda V, on: furthest(V, FRONT, 0.005),
+    'ulnar_collateral_wrist.triquetrum': lambda V, on: furthest(V, DOWN, 0.004) & close(V, 'triquetrum', 0.003),
     # from the transverse ligament up to the occipital bone and down to the back of the axis: in the middle neither is fastened to bone
     'cruciform_longitudinal.occipital_bone': lambda V, on: furthest(V, UP, 0.005), 'cruciform_longitudinal.axis': lambda V, on: furthest(V, DOWN, 0.005),
     # the plate in the second rib's joint with the breastbone: from the tip of the costal cartilage to the joint between manubrium
@@ -204,6 +213,12 @@ def nearer(V, bone, other):
 def close(V, bone, reach):
     """Which points lie no further than this from the bone of their own side."""
     return cKDTree(place(bone + ('_l' if V.p[:, 0].mean() > 0 else '_r'), None)).query(V.p)[0] < reach
+
+
+def between(V, bone, other):
+    """The way to one bone from another, where a part lies between the two."""
+    a, b = (np.vstack([x for x in (place(k, None), place(k + ('_l' if V.p[:, 0].mean() > 0 else '_r'), None)) if x is not None]) for k in (bone, other))
+    return unit((a[cKDTree(a).query(V.p)[1]] - b[cKDTree(b).query(V.p)[1]]).mean(0))
 
 
 def breadth(V, wide=0.002):
@@ -370,17 +385,27 @@ def parted(V, part, marks):
     return {k: m for k, m, a in zip(names, cut, was) if m.any() and (mixed or size(m ^ on[k]) > 0.05 * a)}
 
 
+def free_edge(part):
+    """The points along the free edge of a capsule's wall, on both sides of its narrow face: tools/ligaments/refit/shapes says
+    which points of a ligament are on its outer face. Known by how sharp it is, a fold in the wall would pass for an edge."""
+    if not SHAPES:
+        for f in glob.glob(os.path.join(HERE, '../ligaments/refit/shapes/[!f]*.npz')):
+            s = np.load(f); SHAPES.update({k[5:-3]: s for k in s.files if k.startswith('full/') and k.endswith('__o')})
+    v, f, o = (SHAPES[part]['full/%s__%s' % (part, k)] for k in 'vfo'); m = trimesh.Trimesh(np.round(v, 7), f, process=True)
+    outer = o.astype(bool)[f].sum(1); narrow = ((outer > 0) & (outer < 3))[m.face_adjacency]
+    return np.vstack([along(x, 0.0004) for x in m.vertices[m.face_adjacency_edges[narrow[:, 0] != narrow[:, 1]]]])
+
+
 def rims(V, part, names):
-    """The parts of a capsule's attachments that lie along its rims, the sharp edges of its thin sheet. A bone with a rim of its own
+    """The parts of a capsule's attachments that lie along its rims, the free edges of its thin sheet. A bone with a rim of its own
     gets no scraps of another, and no rim takes more than its share of the way to the next."""
-    m = trimesh.Trimesh(np.round(V.v, 7), V.f, process=True); e = m.vertices[m.face_adjacency_edges[(m.face_adjacency_angles > 1.0) & m.face_adjacency_convex]]
-    q = np.vstack([along(x, 0.0004) for x in e]); pair = cKDTree(q).query_pairs(0.0008, output_type='ndarray'); loop = joined(pair[:, 0], pair[:, 1], len(q)); long = np.bincount(loop)
+    q = free_edge(part); pair = cKDTree(q).query_pairs(0.0008, output_type='ndarray'); loop = joined(pair[:, 0], pair[:, 1], len(q)); long = np.bincount(loop)
     of = bodies(V)[cKDTree(V.p).query(q)[1]][np.unique(loop, return_index=True)[1]]; loops = np.where((long > 0.15 * long.max()) | (long > 0.3 * np.array([long[of == b].max() for b in of])))[0]
     bone = np.argmin([(t := ground(k, part)).query(q)[0] - t.query(V.p)[0].min() for k in names], axis=0); new = [np.zeros(len(V.p), bool) for _ in names]; off, at = zip(*(cKDTree(q[loop == i]).query(V.p) for i in loops))
     share = np.array([np.bincount(bone[loop == i], minlength=len(names)) / (loop == i).sum() for i in loops]); has = (share > 0.75).any(0)
     for n, i in enumerate(loops):
         k = bone[loop == i]; k = np.where(has[k] & (share[n][k] < 0.25), share[n].argmax(), k); others = np.min([o for j, o in enumerate(off) if j != n] or [np.full(len(V.p), np.inf)], axis=0)
-        zone = (off[n] < min(RIM[0], RIM[1] * np.ptp(q[loop == i], axis=0).max())) & (off[n] < 0.4 * (off[n] + others))
+        zone = (off[n] < min(RIM[0], max(RIM[2], RIM[1] * np.ptp(q[loop == i], axis=0).max()))) & (off[n] < 0.4 * (off[n] + others))
         for j in range(len(names)):
             new[j] |= zone & (k[at[n]] == j)
     return new
@@ -404,7 +429,10 @@ def end_toward(V, here, near, other, least=0.0012):
     """The end of a band that points to one bone, away from another, as deep as END has it and so much (m) at least. near,
     other: how far each point is from the two."""
     i = np.where(here)[0]; a = V.a[i, None] / V.a[i].sum(); q = V.p[i] - (V.p[i] * a).sum(0); x = other[i] - near[i]; c = (q * a).T @ q; y = q @ unit(np.linalg.solve(c + 0.05 * np.trace(c) * np.eye(3), (q * a).T @ (x - (x * a[:, 0]).sum())))
-    long = np.ptp(y); out = np.zeros(len(here), bool); out[i[y > y.max() - min(max(least, min(END[0], END[1] * long), END[2] * long), 0.4 * long)]] = True; return out
+    long = np.ptp(y); from_ = y.max() - min(max(least, min(END[0], END[1] * long), END[2] * long), 0.4 * long); out = np.zeros(len(here), bool)
+    if V.a[i].sum() < TINY:         # (a corner is no end: of a small band each end has a fifth at least)
+        o = np.argsort(-y); from_ = min(from_, y[o[np.searchsorted(np.cumsum(a[o, 0]), 0.2)]])
+    out[i[y >= from_]] = True; return out
 
 
 def rests(here, near, other):

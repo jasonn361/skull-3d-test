@@ -174,10 +174,26 @@ What holds a ligament (`holders` in `follow.py`):
   over all poses, 455 before), more at the very end on the light ones, inside the crook. Looked at: the knee and the fingers have no such spikes.
 - `HOME` in `follow_region.py`: a ligament that is in no joint's fit is worked out with the movements that bend it (the interosseous membrane of the forearm with the elbow).
 
-- `fit/lift.py <region> <part> [level ..]` comes last, after `follow_collect.py`: at the very end of a movement the edge of a joint surface can stand out of its capsule by some tenths of a millimetre although
-  no shares would do better. Between the first two neck vertebrae it did, with the head turned all the way (11 mm2 of cartilage on the right, 33 on the left, up to 0.6 mm). The tool looks at the capsule from
-  26 sides in every pose of its group and raises its points at rest by what is missing there, 1.6 mm at most; shapes and shares get the moved points, then the models are built again.
-  `DRY=1` only says what it would do.
+- `fit/lift.py <region> <part>[,<part> ..] [level ..]` comes last, after `follow_collect.py`: at the end of a movement bone or cartilage can stand out of its capsule although no shares would do better. Between
+  the first two neck vertebrae it did with the head turned (11 mm2, 0.6 mm), behind the outer condyle of the thigh bone with the lower leg turned inwards (478 mm2 in one view, 1.9 mm). The tool looks at the
+  capsule from 26 sides in every pose that bends it and raises its points at rest by what is missing there, 2 mm at most; shapes and shares get the moved points, then the models are built again. Its rules:
+  - Its border stays where it is, all round and round every window in it. It never comes out of a muscle or tendon that lies on it (`headroom()`).
+  - A raise has no steps: from point to point it changes by `STEEP` at most, and neighbours rise side by side (`even()`). Otherwise the light models get dents (the back of the shoulder did).
+  - What lies on the capsule goes up with it (`along()`), except where it is attached to a bone: there the capsule under it stays. What lies inside the joint (`INNER` in `follow.py`: discs, menisci, cruciates) stays.
+  - Then every ligament that went along is looked at in all poses (`over()`): where the capsule stands over it by more than it did in the same pose before the raise, it goes a little further, 0.8 mm at most.
+    Where that is not enough at rest, or the capsule comes out of a muscle, the capsule goes back there (`lower()`), and all starts again from the shapes before the raise.
+  - Bone seen beside the capsule's border, through its open end (the toes) or between the capsule and a ligament on it is no finding; cartilage always is.
+  - `OPEN`: a bone that lies in an opening of the capsule (the kneecap). `EDGE`: beside what shows in a gap of the capsule (the menisci) it stays, or the gap loses its even border.
+  - Used on the facet joints and the neck, the toes, the knee, the fingers, the shoulder, the elbow (light models) and the outer end of the collarbone (lightest model). Not at the wrist and the thumb's saddle
+    joint: short ligaments lie side by side there, and what a raise closes on the capsule it opens on them. Nothing to do at the hip, the jaw and between shin bone and fibula.
+  - `DRY=1` only says what it would do. `RAISED=<file.npz>` keeps what the slow first step found, to try the rest again. Put the shapes back from git before a second run on the same part: each run raises what
+    the last one left.
+  - Look at the result with the muscles on as well: beside a tendon the capsule must end at the tendon, not in front of it.
+- `fit/relight.py <region> <part> <medium|low> <triangles a body>` draws a light version of a part of many plates again, body by body, with its shares. One simplification over the whole part shares the triangles
+  out badly: on the lightest level one interspinous plate kept four of them and stood 10 mm short of its edge. Its painted ends have to be laid again afterwards (`tools/landmark_levels/levels.py`).
+- `fit/turn.py <bone> <ligament> <part> ..` gives the light models of a part the full model's share in the turning of one bone, and leaves how far they bend. Every level works out its shares by itself,
+  and with few points a wall can go along with a turning bone far more than on the full model. Used at the elbow (`radius_r annular_radius_r elbow_capsule_r radial_collateral_elbow_r`): on the medium and
+  low level the front of its capsule sank into the joint when the forearm turned. So look at EVERY level at the end of each movement, not at the full one alone.
 
 **After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.
 For a single part: `follow_region.py ... tag=_x redo=<part with its side>`, then `TAG=_x ONLY=<part> follow_collect.py <region>`: it takes the place of the part's old rows and leaves all others alone,
