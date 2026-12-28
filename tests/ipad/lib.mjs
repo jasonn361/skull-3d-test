@@ -3,6 +3,7 @@
 // notes store read straight from the page's IndexedDB.
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -41,6 +42,12 @@ export const IPAD_UA = 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKi
 export const ORIENTATIONS = { portrait: { width: 810, height: 1080 }, landscape: { width: 1080, height: 810 }, phone: { width: 390, height: 844 }, phone_side: { width: 844, height: 390 } };
 // GPU-less machines (the cloud) draw WebGL with SwiftShader; a real GPU can be used with --gpu
 export const launchArgs = ( gpu ) => gpu ? [] : [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist' ];
+// the browser of the tests: Chrome's engine, or 'webkit', the engine of Safari and of every iPad (tests/ipad/webkit.sh fetches Playwright's
+// own build of it; WEBKIT names its pw_run.sh when it lies somewhere else)
+export function launch( name = 'chromium', gpu = false ) {
+  const pw = loadPlaywright(), own = process.env.WEBKIT || path.join( os.homedir(), '.cache', 'ipad-webkit', 'pw_run.sh' );
+  return name === 'webkit' ? pw.webkit.launch( fs.existsSync( own ) ? { executablePath: own } : {} ) : pw.chromium.launch( { args: launchArgs( gpu ) } );
+}
 
 const IGNORED_CONSOLE = [ /GL Driver Message/i, /GPU stall/i, /WebGL.*performance/i, /Automatic fallback to software WebGL/i ];
 
@@ -72,6 +79,8 @@ function shadersAsOnIpad( most ) {
 export async function newIpad( browser, orient ) {
   const ctx = await browser.newContext( { viewport: ORIENTATIONS[ orient ], hasTouch: true, isMobile: true, deviceScaleFactor: 1, userAgent: IPAD_UA, locale: 'vi-VN' } );
   await ctx.addInitScript( shadersAsOnIpad, IPAD_UNIFORM_VECTORS );
+  // (Playwright's WebKit takes touches but says that there is no touch screen; an iPad says five fingers)
+  if ( browser.browserType().name() === 'webkit' ) await ctx.addInitScript( () => Object.defineProperty( Navigator.prototype, 'maxTouchPoints', { get: () => 5, configurable: true } ) );
   return ctx;
 }
 
@@ -177,19 +186,27 @@ export async function closeReview( page ) {
   }
 }
 
-// ---- touch gestures (Chrome DevTools touch events: real touchstart/move/end and pointer events)
+// ---- touch gestures (real touchstart/move/end and pointer events: Chrome's DevTools, or the same call of Playwright's WebKit)
+export const inSafari = ( page ) => page.context().browser().browserType().name() === 'webkit';
 async function cdp( page ) { return page._cdp || ( page._cdp = await page.context().newCDPSession( page ) ); }
+// ( type, points ) => sent. WebKit wants whole pixels, and at the end the fingers that lift
+export async function finger( page ) {
+  if ( page._finger ) return page._finger;
+  if ( ! inSafari( page ) ) { const c = await cdp( page ); return page._finger = ( type, touchPoints ) => c.send( 'Input.dispatchTouchEvent', { type, touchPoints } ); }
+  const s = page._connection.toImpl( page ).delegate._pageProxySession; let last = [];
+  return page._finger = ( type, pts ) => { if ( pts.length ) last = pts.map( ( q ) => ( { x: Math.round( q.x ), y: Math.round( q.y ), id: q.id } ) ); return s.send( 'Input.dispatchTouchEvent', { type, modifiers: 0, touchPoints: last } ); };
+}
 // The touches are sent on a clock, without waiting for each to be handled: a software-drawn page
 // (no GPU) takes far longer per frame than an iPad, and waiting would stretch a quick flick into a
 // slow drag. The page then sees moves about a frame apart and the lift right after the last one.
 export async function fingerPath( page, pts, stepMs = 16, holdMs = 0 ) {
-  const c = await cdp( page );
+  const touch = await finger( page );
   const tp = ( [ x, y ] ) => [ { x, y, id: 1, radiusX: 6, radiusY: 6, force: 1 } ];
   const sent = [];
-  const at = ( ms, ev ) => sent.push( new Promise( ( r ) => setTimeout( () => c.send( 'Input.dispatchTouchEvent', ev ).then( r, r ), ms ) ) );
-  at( 0, { type: 'touchStart', touchPoints: tp( pts[ 0 ] ) } );
-  pts.slice( 1 ).forEach( ( q, i ) => at( stepMs * ( i + 1 ), { type: 'touchMove', touchPoints: tp( q ) } ) );
-  at( stepMs * pts.length + holdMs, { type: 'touchEnd', touchPoints: [] } );
+  const at = ( ms, type, q ) => sent.push( new Promise( ( r ) => setTimeout( () => touch( type, q ).then( r, r ), ms ) ) );
+  at( 0, 'touchStart', tp( pts[ 0 ] ) );
+  pts.slice( 1 ).forEach( ( q, i ) => at( stepMs * ( i + 1 ), 'touchMove', tp( q ) ) );
+  at( stepMs * pts.length + holdMs, 'touchEnd', [] );
   await Promise.all( sent );
   await page.waitForTimeout( 50 );
 }
@@ -206,14 +223,14 @@ export const slowDrag = ( page, a, b ) => fingerPath( page, line( ...a, ...b, 20
 export const flick = ( page, a, b ) => fingerPath( page, line( ...a, ...b, 10 ), 16, 0 );
 // two fingers brought together in the middle of the model's free area, `times` times: zooms out
 export async function pinchOut( page, times = 4 ) {
-  const c = await cdp( page );
+  const touch = await finger( page );
   for ( let i = 0; i < times; i ++ ) {
     const m = await page.evaluate( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), n = v.insets; return { x: ( r.left + n.left + r.right - n.right ) / 2, y: ( r.top + n.top + r.bottom - n.bottom ) / 2, r: 0.28 * Math.min( r.width - n.left - n.right, r.height - n.top - n.bottom ) }; } );
     const at = ( r ) => [ { x: m.x - r, y: m.y - r, id: 1, radiusX: 6, radiusY: 6, force: 1 }, { x: m.x + r, y: m.y + r, id: 2, radiusX: 6, radiusY: 6, force: 1 } ];
-    await c.send( 'Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at( m.r ) } );
-    for ( let k = 1; k <= 10; k ++ ) await c.send( 'Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at( m.r + ( 10 - m.r ) * k / 10 ) } );
+    await touch( 'touchStart', at( m.r ) );
+    for ( let k = 1; k <= 10; k ++ ) await touch( 'touchMove', at( m.r + ( 10 - m.r ) * k / 10 ) );
     await page.waitForTimeout( 150 );
-    await c.send( 'Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] } );
+    await touch( 'touchEnd', [] );
     await page.waitForTimeout( 200 );
   }
 }
