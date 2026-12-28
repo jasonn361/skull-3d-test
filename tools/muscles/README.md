@@ -33,5 +33,20 @@ or step by step (WORKDIR defaults to `/tmp/muscles_build`, intermediates only):
   `COLOR_0` vec4 uint16 normalized grey = 0.2 + 0.8 x AO of the part alone (reach 40 mm).
 - `beside.py`: two muscles that ran through each other at rest lie beside each other (on the finished models, any region).
 - `ends.py`: frayed ends of tendons and stepped rims are even (on the finished models; then `tools/tendons/even.py`).
+- `apart.py`: 38 pairs of neighbours in leg and arm that stood in one another lie side by side (on the finished models, after
+  `tools/sheets`; its state is kept in `APART.json`). See "Neighbours side by side" below.
 - `write_glb.mjs`: one node per part (name and `extras.part_id` = part id), no transforms, material `muscle`,
   `VertexLayout.SEPARATE`, no compression.
+
+## Neighbours side by side (`apart.py`)
+The source's muscles were shaped one by one; 38 pairs of neighbours in leg and arm stood 1.5 to 8.6 mm in one another. After any
+rebuild of leg or arm muscles, on the finished models (needs numpy, scipy, trimesh, embreex; six minutes on four cores):
+
+    tools/sheets (its README has the order)                          # the straps and aponeuroses, laid on the muscles
+    python tools/muscles/apart.py                                    # what stood in one another lies side by side, full and medium level
+    python -I tools/tendons/even.py upper_limb_muscles lower_limb_muscles    # the borders between flesh and tendon
+    python tools/muscles/apart.py --check                            # no pair deeper than when it was laid apart; then every other
+                                                                     # --check in this folder, in tools/tendons and in tools/trunk_muscles
+Then look at what goes by these muscles: the lines of nerves and vessels between them (`tools/nerves`, `tools/vessels`, `tools/follow`),
+`tools/motions/lifts.py --check` and `stand_ins.py --check`, `tools/motions/peaks.py` for the worked-out shapes at the shoulder, and the
+cut views of the limbs. A run on models that were done already changes nothing.
