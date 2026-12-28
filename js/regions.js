@@ -461,6 +461,24 @@ export class LandmarkRegions {
     return m.get( key );
   }
 
+  // The bone's triangles that a landmark's paint lies on, on the level shown: Map triangle -> its area (mm2). null: this
+  // level's paint is not loaded, or the landmark is drawn as a line or a tube of its own.
+  facesOf( id ) {
+    const record = this.byId.get( id ), level = this.viewer.level;
+    const geometry = record && level && this.viewer.parts.get( record.part )?.mesh?.geometry;
+    const cut = geometry && this._cut( record, level, geometry );
+    if ( ! cut?.tris?.length ) return null;
+    if ( cut.faces ) return cut.faces;
+    const pos = geometry.getAttribute( 'position' ), [ a, b, c ] = [ 0, 1, 2 ].map( () => new THREE.Vector3() );
+    cut.faces = new Map();
+    for ( let i = 0; i < cut.tris.length; i ++ ) {
+      if ( cut.g[ i * 3 ] + cut.g[ i * 3 + 1 ] + cut.g[ i * 3 + 2 ] >= 0 ) continue;
+      [ a, b, c ].forEach( ( v, k ) => v.fromBufferAttribute( pos, cut.corners[ i * 3 + k ] ) );
+      cut.faces.set( cut.tris[ i ], b.sub( a ).cross( c.sub( a ) ).length() / 2 * 1e6 );
+    }
+    return cut.faces;
+  }
+
   // Where a landmark's paint lies on the level shown: points spread evenly over it, each with its normal, and the area
   // (mm2) that each stands for, in the bone's own frame on its resting shape. null: this level's paint is not loaded, or
   // the landmark is a canal drawn through the bone (seen from every side).

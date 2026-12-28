@@ -15,7 +15,7 @@ import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book, forgetLeaf } from './notes_book.js';
-import { latinOf, nowId } from './content.js';
+import { contentPartId, latinOf, nowId } from './content.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 import { PLACES, isOld, spotNow, spotThen, viewNow, sameModel, asThen } from './places.js';
 
@@ -297,6 +297,14 @@ function textWidth( text, font ) {
   try { measureCtx = measureCtx || document.createElement( 'canvas' ).getContext( '2d' ); measureCtx.font = font; return measureCtx.measureText( String( text || '' ) ).width; }
   catch ( e ) { return String( text || '' ).length * 7; }
 }
+// Where an answer's Latin name stands: after the answer on its line, else on a line of its own under it. It is never
+// cut (bug sweep 2026-12-26: "Linea supracondylaris me…", and a long answer had no Latin name at all).
+// font: the family the words are drawn in (the page's own on the screen, the system's in a picture of the page)
+function latinSpot( r, name, latin, font ) {
+  const after = textWidth( name, '400 13px ' + font ) + 10, room = r.w - 30;
+  const fits = after + textWidth( latin, 'italic 400 11.5px ' + font ) + 2 <= room;
+  return fits ? { x: r.x + 30 + after, y: r.y + 20, w: room - after } : { x: r.x + 30, y: r.y + 34, w: room };
+}
 export function labelRows( sheet, n, below, top ) {
   const rows = [];
   if ( ! below ) {
@@ -308,11 +316,34 @@ export function labelRows( sheet, n, below, top ) {
   }
   return rows;
 }
+// A joint or a space painted on a bone lies over the bone's own places: the hip joint on the head of the femur. Of the two
+// the page asks for the bone's own place, as the textbook's figure of the bone does (coordinator, 2026-12-28). It goes when
+// at least half of it lies on places of which it covers half or more; a suture within a larger part stays.
+const OF_NO_BONE = /^(joint|space)\./;
+function overOwnPlaces( regions, entry, own ) {
+  const faces = regions?.facesOf( entry.id );
+  if ( ! faces?.size ) return false;
+  const held = new Set();
+  for ( const place of own ) {
+    const its = regions.facesOf( place.id );
+    if ( ! its?.size ) continue;
+    let all = 0, shared = 0;
+    for ( const [ face, area ] of its ) { all += area; if ( faces.has( face ) ) shared += area; }
+    if ( shared >= all / 2 ) for ( const face of its.keys() ) if ( faces.has( face ) ) held.add( face );
+  }
+  let all = 0, over = 0;
+  for ( const [ face, area ] of faces ) { all += area; if ( held.has( face ) ) over += area; }
+  return over >= all / 2;
+}
 // the landmarks of a part that a label page can ask for (the ones her depth setting shows)
 export function labelEntries( app, partId ) {
   const lm = app.landmarks;
   if ( ! lm || typeof lm.cardRows !== 'function' ) return [];
-  try { return lm.cardRows( { id: partId } ).filter( ( e ) => lm.entitled( e ) ); } catch ( e ) { return []; }
+  try {
+    const list = lm.cardRows( { id: partId } ).filter( ( e ) => lm.entitled( e ) );
+    const own = list.filter( ( e ) => e.id.startsWith( contentPartId( partId ) + '.' ) );
+    return list.filter( ( e ) => ! OF_NO_BONE.test( e.id ) || ! overOwnPlaces( lm.regions, e, own ) );
+  } catch ( e ) { return []; }
 }
 // ---- where a label line ends. A line must end on its landmark as the picture shows it: on the
 // coloured patch of a region (its middle as seen from here, not the stored pin, which can sit on the
@@ -845,7 +876,7 @@ function figSheets( app, part ) {
 }
 // one page laid out: the figures on top (side by side or one above the other, whichever shows them
 // larger), the numbered lines below in two columns
-const FIG_TOP = 112, FIG_CAP = 26, ROW_STEP = 58, ROW_STEP_TIGHT = 46;
+const FIG_TOP = 112, FIG_CAP = 26, ROW_STEP = 58, ROW_STEP_TIGHT = 52;
 // the bearings inset sits OUTSIDE its figure, right of the right tag column (owner 2026-12-16: an inset
 // in a corner covered what she was labelling): each figure's box keeps INSET_ROOM on its right for it
 const INSET_S = 88, INSET_ROOM = INSET_S + 8;
@@ -1864,14 +1895,12 @@ class NotePage {
       a.style.color = labelInk( i );
       a.style.left = ( r.x + 30 ) + 'px'; a.style.top = ( r.y + 19 ) + 'px'; a.style.width = ( r.w - 30 ) + 'px';
       box.append( a );
-      // the official Latin name after the answer, on the same line (a line of its
-      // own would sit beside the next row's number)
+      // the official Latin name after the answer, or under it where the line has no room for both
       const la = latinOf( this.label.pins[ i ]?.id );
-      const nw = la ? textWidth( names[ i ], '400 13px ' + LABEL_FONT ) + 10 : 0;
-      if ( la && nw < r.w - 90 ) {
-        const l = el( 'span', 'np-label-latin', la );
+      if ( la ) {
+        const l = el( 'span', 'np-label-latin', la ), at = latinSpot( r, names[ i ], la, getComputedStyle( document.body ).fontFamily );
         l.lang = 'la';
-        l.style.left = ( r.x + 30 + nw ) + 'px'; l.style.top = ( r.y + 20 ) + 'px'; l.style.width = ( r.w - 30 - nw ) + 'px';
+        l.style.left = at.x + 'px'; l.style.top = at.y + 'px'; l.style.width = at.w + 'px';
         box.append( l );
       }
     } );
@@ -1927,11 +1956,11 @@ class NotePage {
     const names = this.answerNames();
     L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
       c.fillStyle = labelInk( i ); c.font = '400 13px ' + font; c.fillText( names[ i ], r.x + 30, r.y + 33 );
-      const la = latinOf( L.pins[ i ]?.id ), nw = la ? c.measureText( names[ i ] ).width + 10 : 0;
-      if ( la && nw < r.w - 90 ) {
+      const la = latinOf( L.pins[ i ]?.id );
+      if ( la ) {
+        const at = latinSpot( r, names[ i ], la, font );
         c.fillStyle = '#5b6b82'; c.font = 'italic 400 11.5px ' + font;
-        let s = la; while ( s.length > 3 && c.measureText( s ).width > r.w - 30 - nw ) s = s.slice( 0, -2 );
-        c.fillText( s === la ? la : s + '…', r.x + 30 + nw, r.y + 33 );
+        c.fillText( la, at.x, at.y + 13 );
       }
     } );
   }
@@ -3996,7 +4025,7 @@ class NotePage {
       out.push( [ f.pic.x - TAG_GUTTER, f.pic.y - FIG_CAP, f.pic.x + f.pic.w + TAG_GUTTER, f.pic.y + f.pic.h ] );
       if ( f.inset ) out.push( [ f.inset.x, f.inset.y, f.inset.x + f.inset.s, f.inset.y + f.inset.s ] );
     }
-    for ( const r of L.rows ) out.push( [ r.x, r.y, r.x + r.w, r.y + 40 ] );
+    for ( const r of L.rows ) out.push( [ r.x, r.y, r.x + r.w, r.y + 50 ] );
     return out;
   }
   // why the page takes no new picture of this shape (one of the page's words), or null

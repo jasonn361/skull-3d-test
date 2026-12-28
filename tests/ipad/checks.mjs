@@ -1349,6 +1349,17 @@ export const CHECKS = [
         // (2026-12-22: all but the first were painted white)
         const faint = await L.faintLines( p );
         t.ok( ! faint.length, 'every numbered line to write on can be seen', 'not seen: ' + faint.join( ', ' ) );
+        // (2026-12-26: "Linea supracondylaris me…"; a long answer had no Latin name at all)
+        const words = await p.evaluate( async () => {
+          const { latinOf } = await import( './js/content.js' ), pins = ( await import( './js/note_page.js' ) ).openPage().label.pins;
+          const all = ( sel ) => [ ...document.querySelectorAll( '.np-label.answers ' + sel ) ];
+          return { want: pins.map( ( q ) => latinOf( q.id ) ).filter( Boolean ), latin: all( '.np-label-latin' ).map( ( e ) => e.textContent ),
+            cut: [ ...all( '.np-label-answer' ), ...all( '.np-label-latin' ) ].filter( ( e ) => e.scrollWidth > e.clientWidth ).map( ( e ) => e.textContent ) };
+        } );
+        // (2026-12-26: the head of the femur was a blank whose answer was "hip joint")
+        const ids = await p.evaluate( async () => { const { labelEntries } = await import( './js/note_page.js' ); return labelEntries( window.skullApp, 'femur_r' ).map( ( e ) => e.id ); } );
+        t.ok( ids.includes( 'femur.head' ) && ! ids.some( ( id ) => /^(joint\.hip|joint\.knee|space\.popliteal_fossa)@/.test( id ) ), 'the page asks for the bone\'s own places, not for a joint painted over them', ids.join( ' ' ) );
+        t.ok( words.want.length > 0 && words.want.join() === words.latin.join() && ! words.cut.length, 'every answer has its whole Latin name, none cut', JSON.stringify( words ) );
         await t.shot( 'label-answers' );
       }
     },
@@ -2839,6 +2850,8 @@ export const CHECKS = [
           for ( const row of await open( p, group.id ) ) { seen ++; if ( ! row.go || row.no3d ) bare.push( group.id + ' ' + row.other ); }
         }
         t.ok( seen > 25 && ! bare.length, 'femur, only bones loaded: every row leads to its part, also to muscles and ligaments that are not in the view', JSON.stringify( { seen, bare } ) );
+        const empty = ( await groups( p ) ).filter( ( g ) => ! g.rows ).map( ( g ) => g.name );
+        t.ok( ! empty.length, 'no heading says "coming later" in the leg, which has every layer', empty.join( ', ' ) );
         await t.shot( 'relations-femur' );
         // 2. to another bone of the model, and back
         await open( p, 'joints' );
@@ -2852,6 +2865,9 @@ export const CHECKS = [
         t.ok( femur.selected === 'femur_r' && femur.tab === 'relations' && femur.open === 'joints' && ! femur.back, 'back: the femur, its Relations tab and its open group', JSON.stringify( femur ) );
         // 3. to a space painted on the bone, and back
         await open( p, 'spaces' );
+        const scroll = () => p.evaluate( async () => ( await import( './js/ui.js' ) ).cardScroll() ), arrow = p.locator( `${ tab } .rel-row[data-other="space.popliteal_fossa"] .rel-go` ).first();
+        await arrow.scrollIntoViewIfNeeded(); await p.waitForTimeout( 300 );
+        const from = await scroll();
         await go( p, 'space.popliteal_fossa' );
         await until( p, () => !! window.skullApp.landmarks?.active );
         const fossa = await state( p );
@@ -2862,8 +2878,9 @@ export const CHECKS = [
         await p.locator( '#card-back' ).tap();
         await until( p, () => ! window.skullApp.landmarks?.active );
         const again = await state( p );
-        const row = await inSight( p, [ `${ tab } .rel-row[data-other="space.popliteal_fossa"] .rel-go`, `${ tab } .rel-grp[data-group="spaces"] .rel-grp-head` ] );
-        t.ok( again.selected === 'femur_r' && again.tab === 'relations' && again.open === 'spaces' && ! again.place && row.every( Boolean ), 'back from the fossa: the femur\'s Relations tab again, scrolled to where it was', JSON.stringify( { ...again, row } ) );
+        // (its row in sight and the card scrolled as she left it, whatever stands above the row)
+        const row = await inSight( p, [ `${ tab } .rel-row[data-other="space.popliteal_fossa"] .rel-go` ] ), to = await scroll();
+        t.ok( again.selected === 'femur_r' && again.tab === 'relations' && again.open === 'spaces' && ! again.place && row.every( Boolean ) && to.every( ( y, i ) => Math.abs( y - from[ i ] ) <= 2 ), 'back from the fossa: the femur\'s Relations tab again, scrolled to where it was', JSON.stringify( { ...again, row, from, to } ) );
         // 4. to a whole of a layer that is not loaded: the iliopsoas is two muscles, both lit
         await open( p, 'muscles' );
         await away( p, 'muscle.iliopsoas' );
