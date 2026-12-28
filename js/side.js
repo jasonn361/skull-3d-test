@@ -13,7 +13,7 @@
 // looked at there from where the fewest others lie over it (through): the spread moves them out of the way, and a muscle
 // under the trapezius picked while the chest was in front had half the body moved.
 import * as THREE from 'three';
-import { look as seen } from './play_view.js';
+import { lookSteps as seen } from './play_view.js';
 
 const DOT = 0.004;              // (metres) what is drawn has one dot for each square of this size
 const FINEST = 0.004, COARSEST = 0.01, CELLS = 12;   // (metres) the pictures' cells: the part is so many of them long, within these sizes
@@ -21,8 +21,10 @@ const OVER = 0.004;             // (metres) in front means at least this much ne
 const OWN = 300;                // the part itself has so many dots, however small it is
 const ROUND = 16, STEP = 2 * Math.PI / ROUND;
 const FRONT = 0.25;             // seen about as well from two sides (a lone bone): from the front
+const TIE = 0.03;               // ... and so is one of two sides apart from each other of which the other is better by less than this
 const STRAIGHT = 0.6;           // a part in the body's midline is seen straight from the front, or from behind, when at least this share shows there of what shows from its best side
 const ENOUGH = 0.5;             // the usual side stays when at least this share shows there of what shows from the best one
+const LEAK = 0.4;               // ... and less than this share of what would show with nothing in front may come through the gaps between the dots alone: looked at once more
 const OPEN = 0.2;               // ... and it is left only for a side where at least this share of the part really shows
 const DEEP = 0.05;              // in a limb: a part of which less than this share really shows from the side found lies deep, and keeps its side
 const SURE = 0.003, LEAST = 24, MOST = 96;   // the look that makes sure of it: its cells (metres), and how many of them the part is long
@@ -61,7 +63,9 @@ const along = ( p, i, a ) => p[ i ] * a.x + p[ i + 1 ] * a.y + p[ i + 2 ] * a.z;
 // hardly more of them do from the usual one.
 // { theta, phi } in the section's frame, within its phiClamp; null when nothing of the part can be seen.
 // (Everything counts where it lies at rest, also the layers that go see-through for the part selected before.)
-export function openSide( viewer, ids, usual = null, lies = true, through = false ) {
+export function openSide( ...a ) { const job = sideSteps( ...a ); for ( ;; ) { const r = job.next(); if ( r.done ) return r.value; } }
+// The same a little at a time (it takes as long as a few frames): it stops after each look, and gives the side back at its end
+export function* sideSteps( viewer, ids, usual = null, lies = true, through = false ) {
   const own = [], others = [], mine = new Set( ids ), box = new THREE.Box3();
   for ( const [ id, part ] of viewer.parts ) {
     const g = part.mesh?.geometry;
@@ -76,8 +80,9 @@ export function openSide( viewer, ids, usual = null, lies = true, through = fals
   const { radius: r, center: c } = box.getBoundingSphere( new THREE.Sphere() ), cell = THREE.MathUtils.clamp( 2 * r / CELLS, FINEST, COARSEST );
   const every = 6 * Math.max( 1, Math.floor( ( cell / DOT ) ** 2 ) ), n = Math.ceil( 2 * r / cell ) + 1;
   const d = new THREE.Vector3(), u = new THREE.Vector3(), w = new THREE.Vector3(), top = new Float32Array( n * n );
+  let facing = 0;   // (what would show of it from the side last looked at with nothing in front)
   // how much of the part shows from a side
-  const look = ( phi, theta ) => {
+  const look = function* ( phi, theta ) {
     d.setFromSphericalCoords( 1, phi, theta ).applyQuaternion( viewer.frameQi );
     u.set( Math.cos( theta ), 0, - Math.sin( theta ) ).applyQuaternion( viewer.frameQi );
     w.crossVectors( d, u );
@@ -86,25 +91,28 @@ export function openSide( viewer, ids, usual = null, lies = true, through = fals
     for ( const { g, ball: b } of others ) {
       // (beside the part, or all of it behind the part: covers nothing)
       if ( Math.abs( b.center.dot( u ) - x0 - r ) > r + b.radius || Math.abs( b.center.dot( w ) - y0 - r ) > r + b.radius || b.center.dot( d ) + b.radius < far ) continue;
-      const { at } = dotsFor( g );
+      if ( ! kept.has( g ) ) { dotsFor( g ); yield; }
+      const { at } = dotsFor( g ), { x: ux, y: uy, z: uz } = u, { x: wx, y: wy, z: wz } = w, { x: dx, y: dy, z: dz } = d;   // (numbers of their own: half the time)
       for ( let i = 0; i < at.length; i += every ) {
-        const x = Math.floor( ( along( at, i, u ) - x0 ) / cell );
+        const px = at[ i ], py = at[ i + 1 ], pz = at[ i + 2 ], x = Math.floor( ( px * ux + py * uy + pz * uz - x0 ) / cell );
         if ( x < 0 || x >= n ) continue;
-        const y = Math.floor( ( along( at, i, w ) - y0 ) / cell );
+        const y = Math.floor( ( px * wx + py * wy + pz * wz - y0 ) / cell );
         if ( y < 0 || y >= n ) continue;
-        const z = along( at, i, d ), q = y * n + x;
+        const z = px * dx + py * dy + pz * dz, q = y * n + x;
         if ( z > top[ q ] ) top[ q ] = z;
       }
     }
     let shown = 0;
+    facing = 0;
     for ( const p of own ) for ( let i = 0; i < p.length; i += 6 ) {
       const f = along( p, i + 3, d );
+      if ( f > 0 ) facing += f;
       if ( f > 0 && top[ Math.floor( ( along( p, i, w ) - y0 ) / cell ) * n + Math.floor( ( along( p, i, u ) - x0 ) / cell ) ] <= along( p, i, d ) + OVER ) shown += f;
     }
     return shown;
   };
   // the same for a part under others: the cells of its picture, each counted by how many parts lie over it there (LAYER)
-  const veil = ( phi, theta ) => {
+  const veil = function* ( phi, theta ) {
     d.setFromSphericalCoords( 1, phi, theta ).applyQuaternion( viewer.frameQi );
     u.set( Math.cos( theta ), 0, - Math.sin( theta ) ).applyQuaternion( viewer.frameQi );
     w.crossVectors( d, u );
@@ -115,6 +123,7 @@ export function openSide( viewer, ids, usual = null, lies = true, through = fals
     for ( const { g, ball: b } of others ) {
       nth ++;
       if ( Math.abs( b.center.dot( u ) - x0 - r ) > r + b.radius || Math.abs( b.center.dot( w ) - y0 - r ) > r + b.radius || b.center.dot( d ) + b.radius < far ) continue;
+      if ( ! kept.has( g ) ) { dotsFor( g ); yield; }
       const { at } = dotsFor( g );
       for ( let i = 0; i < at.length; i += every ) {
         const x = Math.floor( ( along( at, i, u ) - x0 ) / cell );
@@ -130,7 +139,7 @@ export function openSide( viewer, ids, usual = null, lies = true, through = fals
     return sum;
   };
   const [ low, high ] = viewer.section.phiClamp, heights = [ low, ( low + high ) / 2, high ];
-  const round = ( f ) => heights.flatMap( ( phi ) => Array.from( { length: ROUND }, ( _, k ) => f( phi, k * STEP ) ) );
+  const round = function* ( f ) { const out = []; for ( const phi of heights ) for ( let k = 0; k < ROUND; k ++ ) { out.push( yield* f( phi, k * STEP ) ); yield; } return out; };
   const straight = Math.abs( box.min.x + box.max.x ) < 0.15 * ( box.max.x - box.min.x );
   // the side in the middle of what shows from each of them (shows: ROUND sides at each height); null: nothing does
   const middle = ( shows ) => {
@@ -145,12 +154,29 @@ export function openSide( viewer, ids, usual = null, lies = true, through = fals
     };
     let best = null, most = 0;
     const halves = shows.slice( 0, ROUND ).map( ( _, k ) => half( k ) );
-    halves.forEach( ( h, k ) => { const s = h.sum * ( 1 + FRONT * Math.cos( k * STEP ) ); if ( s > most ) { most = s; best = h; } } );
+    const worth = halves.map( ( h, k ) => h.sum * ( 1 + FRONT * Math.cos( k * STEP ) ) );
+    worth.forEach( ( s, k ) => { if ( s > most ) { most = s; best = halves[ k ]; } } );
+    // (which of two such sides was the better one was chance, the dots have gaps: a knee capsule that lay a few tenths of a
+    // millimetre deeper, and the femur was looked at from behind)
+    const tops = ! best ? [] : halves.filter( ( h, k ) => worth[ k ] >= ( 1 - TIE ) * most && worth[ k ] >= worth[ ( k + 1 ) % ROUND ] && worth[ k ] >= worth[ ( k + ROUND - 1 ) % ROUND ] );
+    for ( const h of tops ) if ( Math.cos( h.theta ) > Math.cos( best.theta ) ) best = h;
     if ( best && straight ) for ( const k of [ 0, ROUND / 2 ] ) if ( halves[ k ].sum >= STRAIGHT ** 3 * best.sum ) return { theta: k * STEP, phi: halves[ k ].phi };
     return best && { theta: best.theta, phi: best.phi };
   };
-  const shows = round( look );
-  if ( usual && lies && ! through && look( usual.phi, usual.theta ) >= ENOUGH * Math.max( ...shows ) ) return usual;
+  const shows = yield* round( look );
+  // (a side once more, triangle by triangle: n cells of its picture show the part, free of them with nothing in front)
+  const drawn = ( id, part ) => part.mesh?.visible && ! part.aux, eye = ( s ) => new THREE.Vector3().setFromSphericalCoords( 1, s.phi, s.theta ).applyQuaternion( viewer.frameQi );
+  const cells = THREE.MathUtils.clamp( Math.ceil( Math.max( ...box.getSize( new THREE.Vector3() ).toArray() ) / SURE ), LEAST, MOST );
+  const sure = ( s ) => seen( viewer, ids, eye( s ), drawn, cells );   // (the cells of all these looks are the same size)
+  const dots = usual && lies && ! through ? yield* look( usual.phi, usual.theta ) : 0;
+  let here = null;
+  if ( dots && dots >= ENOUGH * Math.max( ...shows ) ) {
+    if ( dots >= LEAK * facing ) return usual;
+    // (the muscle behind the breastbone would have kept the front, where 0 of its 459 cells show. Of a thin nerve the picture
+    // has too few cells to tell)
+    here = yield* sure( usual );
+    if ( here.n < LEAST || here.free >= OPEN * here.n ) return usual;
+  }
   const side = middle( shows );
   if ( ! side && ! through ) return null;
   // The usual side is left only for one where the part really shows, and twice as much of it: the dots let a part that
@@ -160,15 +186,14 @@ export function openSide( viewer, ids, usual = null, lies = true, through = fals
   // joints of the ribs' heads are twelve bands of a few millimetres along the whole chest). In a limb the side found is:
   // of 76 bones and muscles of the arm 4 cannot be seen from it, of the leg's 85 it is 10, and their side was chance.
   if ( usual ) {
-    const drawn = ( id, part ) => part.mesh?.visible && ! part.aux, eye = ( s ) => new THREE.Vector3().setFromSphericalCoords( 1, s.phi, s.theta ).applyQuaternion( viewer.frameQi );
-    const cells = THREE.MathUtils.clamp( Math.ceil( Math.max( ...box.getSize( new THREE.Vector3() ).toArray() ) / SURE ), LEAST, MOST );
-    // (n cells show the part, free of them with nothing in front; the cells of both looks are the same size)
-    const there = side && seen( viewer, ids, eye( side ), drawn, cells ), deep = ! there || there.free < ( lies ? OPEN : DEEP ) * there.n;
+    const there = side && ( yield* sure( side ) ), deep = ! there || there.free < ( lies ? OPEN : DEEP ) * there.n;
     if ( deep && ! through ) return usual;
-    const here = lies && seen( viewer, ids, eye( usual ), drawn, cells );
-    if ( ! deep ) return here && here.free >= ENOUGH * there.free ? usual : side;
-    const under = round( veil ), best = middle( under );
-    return ! best || veil( usual.phi, usual.theta ) >= ENOUGH * Math.max( ...under ) ? usual : best;
+    if ( ! deep ) {
+      if ( lies ) here ||= yield* sure( usual );
+      return here && here.free >= ENOUGH * there.free ? usual : side;
+    }
+    const under = yield* round( veil ), best = middle( under );
+    return ! best || ( yield* veil( usual.phi, usual.theta ) ) >= ENOUGH * Math.max( ...under ) ? usual : best;
   }
   return side;
 }

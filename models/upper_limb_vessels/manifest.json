@@ -1,0 +1,2113 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "upper_limb_vessels",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.339768,
+   0.702171,
+   -0.079296
+  ],
+  "max": [
+   -0.029416,
+   1.419029,
+   0.095187
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/upper_limb_vessels/vessels_low.glb",
+   "triangles": 21944,
+   "vertices": 11234,
+   "bytes": 1041264,
+   "bbox": {
+    "min": [
+     -0.339736,
+     0.702249,
+     -0.079298
+    ],
+    "max": [
+     -0.029444,
+     1.419101,
+     0.09522
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/upper_limb_vessels/vessels_medium.glb",
+   "triangles": 59974,
+   "vertices": 30249,
+   "bytes": 2554172,
+   "bbox": {
+    "min": [
+     -0.339764,
+     0.702216,
+     -0.079296
+    ],
+    "max": [
+     -0.029416,
+     1.419021,
+     0.095164
+    ]
+   }
+  },
+  "full": {
+   "file": "models/upper_limb_vessels/vessels_full.glb",
+   "triangles": 82920,
+   "vertices": 41722,
+   "bytes": 3560200,
+   "bbox": {
+    "min": [
+     -0.339768,
+     0.702171,
+     -0.079296
+    ],
+    "max": [
+     -0.029416,
+     1.419029,
+     0.095187
+    ]
+   }
+  }
+ },
+ "classes": {
+  "artery": {
+   "en": "Arteries",
+   "vi": "Động mạch"
+  },
+  "vein": {
+   "en": "Veins",
+   "vi": "Tĩnh mạch"
+  }
+ },
+ "parts": [
+  {
+   "id": "artery.axillary_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Axillary artery",
+   "vi": "Động mạch nách",
+   "color": "#C8463C",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Axillary artery.r, Brachial artery.r",
+   "triangles": {
+    "low": 616,
+    "medium": 800,
+    "full": 800
+   },
+   "bbox": {
+    "min": [
+     -0.158036,
+     1.307859,
+     -0.020797
+    ],
+    "max": [
+     -0.079755,
+     1.41115,
+     0.001249
+    ]
+   },
+   "center": [
+    -0.118896,
+    1.359505,
+    -0.009774
+   ]
+  },
+  {
+   "id": "artery.superior_thoracic_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Superior thoracic artery",
+   "vi": "Động mạch ngực trên",
+   "color": "#B5382F",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "built:superior_thoracic_artery",
+   "triangles": {
+    "low": 144,
+    "medium": 432,
+    "full": 432
+   },
+   "bbox": {
+    "min": [
+     -0.099032,
+     1.390081,
+     -0.006178
+    ],
+    "max": [
+     -0.069513,
+     1.402465,
+     0.019031
+    ]
+   },
+   "center": [
+    -0.084272,
+    1.396273,
+    0.006427
+   ]
+  },
+  {
+   "id": "artery.thoracoacromial_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Thoracoacromial artery",
+   "vi": "Động mạch cùng vai ngực",
+   "color": "#D65A4E",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Thoraco-acromial artery.r, Pectoral branches of thoraco-acromial artery.r, built:clavicular_branch, built:acromial_branch, built:deltoid_branch",
+   "triangles": {
+    "low": 528,
+    "medium": 1806,
+    "full": 2968
+   },
+   "bbox": {
+    "min": [
+     -0.186748,
+     1.275636,
+     -0.030801
+    ],
+    "max": [
+     -0.029416,
+     1.419029,
+     0.053892
+    ]
+   },
+   "center": [
+    -0.108082,
+    1.347333,
+    0.011545
+   ]
+  },
+  {
+   "id": "artery.lateral_thoracic_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Lateral thoracic artery",
+   "vi": "Động mạch ngực ngoài",
+   "color": "#A83228",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Lateral thoracic artery.r",
+   "triangles": {
+    "low": 402,
+    "medium": 1374,
+    "full": 2216
+   },
+   "bbox": {
+    "min": [
+     -0.131375,
+     1.184956,
+     -0.014157
+    ],
+    "max": [
+     -0.114982,
+     1.375902,
+     0.067209
+    ]
+   },
+   "center": [
+    -0.123178,
+    1.280429,
+    0.026526
+   ]
+  },
+  {
+   "id": "artery.subscapular_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Subscapular artery",
+   "vi": "Động mạch dưới vai",
+   "color": "#DD6E60",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Subscapular artery.r",
+   "triangles": {
+    "low": 206,
+    "medium": 216,
+    "full": 216
+   },
+   "bbox": {
+    "min": [
+     -0.143399,
+     1.328908,
+     -0.04537
+    ],
+    "max": [
+     -0.13211,
+     1.353201,
+     -0.010894
+    ]
+   },
+   "center": [
+    -0.137754,
+    1.341054,
+    -0.028132
+   ]
+  },
+  {
+   "id": "artery.circumflex_scapular_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Circumflex scapular artery",
+   "vi": "Động mạch mũ vai",
+   "color": "#BE4035",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Circumflex scapular artery.r",
+   "triangles": {
+    "low": 176,
+    "medium": 504,
+    "full": 504
+   },
+   "bbox": {
+    "min": [
+     -0.141048,
+     1.328431,
+     -0.063149
+    ],
+    "max": [
+     -0.132167,
+     1.364362,
+     -0.044083
+    ]
+   },
+   "center": [
+    -0.136607,
+    1.346397,
+    -0.053616
+   ]
+  },
+  {
+   "id": "artery.thoracodorsal_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Thoracodorsal artery",
+   "vi": "Động mạch ngực lưng",
+   "color": "#C8463C",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Thoracodorsal artery.r",
+   "triangles": {
+    "low": 214,
+    "medium": 608,
+    "full": 608
+   },
+   "bbox": {
+    "min": [
+     -0.141009,
+     1.24704,
+     -0.079294
+    ],
+    "max": [
+     -0.124749,
+     1.330563,
+     -0.043798
+    ]
+   },
+   "center": [
+    -0.132879,
+    1.288801,
+    -0.061546
+   ]
+  },
+  {
+   "id": "artery.anterior_circumflex_humeral_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Anterior circumflex humeral artery",
+   "vi": "Động mạch mũ cánh tay trước",
+   "color": "#B5382F",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Anterior circumflex humeral artery.r",
+   "triangles": {
+    "low": 258,
+    "medium": 880,
+    "full": 936
+   },
+   "bbox": {
+    "min": [
+     -0.195209,
+     1.343928,
+     -0.02222
+    ],
+    "max": [
+     -0.143772,
+     1.391161,
+     -0.007578
+    ]
+   },
+   "center": [
+    -0.169491,
+    1.367544,
+    -0.014899
+   ]
+  },
+  {
+   "id": "artery.posterior_circumflex_humeral_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Posterior circumflex humeral artery",
+   "vi": "Động mạch mũ cánh tay sau",
+   "color": "#D65A4E",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Posterior circumflex humeral artery.r",
+   "triangles": {
+    "low": 322,
+    "medium": 648,
+    "full": 648
+   },
+   "bbox": {
+    "min": [
+     -0.19868,
+     1.341142,
+     -0.044338
+    ],
+    "max": [
+     -0.141153,
+     1.356596,
+     -0.010815
+    ]
+   },
+   "center": [
+    -0.169917,
+    1.348869,
+    -0.027576
+   ]
+  },
+  {
+   "id": "artery.brachial_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Brachial artery",
+   "vi": "Động mạch cánh tay",
+   "color": "#A83228",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Brachial artery.r",
+   "triangles": {
+    "low": 752,
+    "medium": 1104,
+    "full": 1104
+   },
+   "bbox": {
+    "min": [
+     -0.226032,
+     1.075545,
+     -0.031807
+    ],
+    "max": [
+     -0.153873,
+     1.3096,
+     -0.011032
+    ]
+   },
+   "center": [
+    -0.189952,
+    1.192572,
+    -0.02142
+   ]
+  },
+  {
+   "id": "artery.deep_brachial_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Deep artery of arm",
+   "vi": "Động mạch cánh tay sâu",
+   "color": "#DD6E60",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Deep brachial artery.r, built:deltoid_branch_of_deep_brachial_artery",
+   "triangles": {
+    "low": 340,
+    "medium": 1160,
+    "full": 1192
+   },
+   "bbox": {
+    "min": [
+     -0.210383,
+     1.219722,
+     -0.049925
+    ],
+    "max": [
+     -0.164565,
+     1.346676,
+     -0.020647
+    ]
+   },
+   "center": [
+    -0.187474,
+    1.283199,
+    -0.035286
+   ]
+  },
+  {
+   "id": "artery.middle_collateral_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Medial collateral artery",
+   "vi": "Động mạch bên giữa",
+   "color": "#BE4035",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Middle collateral artery.r",
+   "triangles": {
+    "low": 216,
+    "medium": 740,
+    "full": 848
+   },
+   "bbox": {
+    "min": [
+     -0.228834,
+     1.118052,
+     -0.058648
+    ],
+    "max": [
+     -0.208851,
+     1.220071,
+     -0.047854
+    ]
+   },
+   "center": [
+    -0.218842,
+    1.169062,
+    -0.053251
+   ]
+  },
+  {
+   "id": "artery.radial_collateral_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Radial collateral artery",
+   "vi": "Động mạch bên quay",
+   "color": "#C8463C",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Radial collateral artery.r",
+   "triangles": {
+    "low": 296,
+    "medium": 704,
+    "full": 704
+   },
+   "bbox": {
+    "min": [
+     -0.242526,
+     1.099276,
+     -0.049337
+    ],
+    "max": [
+     -0.208842,
+     1.220538,
+     -0.018973
+    ]
+   },
+   "center": [
+    -0.225684,
+    1.159907,
+    -0.034155
+   ]
+  },
+  {
+   "id": "artery.superior_ulnar_collateral_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Superior ulnar collateral artery",
+   "vi": "Động mạch bên trụ trên",
+   "color": "#B5382F",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Superior ulnar collateral artery.r",
+   "triangles": {
+    "low": 308,
+    "medium": 1052,
+    "full": 1344
+   },
+   "bbox": {
+    "min": [
+     -0.201181,
+     1.090629,
+     -0.050563
+    ],
+    "max": [
+     -0.173872,
+     1.246006,
+     -0.028335
+    ]
+   },
+   "center": [
+    -0.187526,
+    1.168317,
+    -0.039449
+   ]
+  },
+  {
+   "id": "artery.inferior_ulnar_collateral_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Inferior ulnar collateral artery",
+   "vi": "Động mạch bên trụ dưới",
+   "color": "#D65A4E",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Inferior ulnar collateral artery.r, built:posterior_branches_of_inferior_ulnar_collateral_artery",
+   "triangles": {
+    "low": 236,
+    "medium": 760,
+    "full": 760
+   },
+   "bbox": {
+    "min": [
+     -0.225033,
+     1.116827,
+     -0.057279
+    ],
+    "max": [
+     -0.187382,
+     1.145562,
+     -0.012876
+    ]
+   },
+   "center": [
+    -0.206208,
+    1.131194,
+    -0.035077
+   ]
+  },
+  {
+   "id": "artery.ulnar_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Ulnar artery",
+   "vi": "Động mạch trụ",
+   "color": "#A83228",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Ulnar artery.r, Deep palmar arch.r, Palmar carpal branch of radial artery.r, Dorsal carpal branch of ulnar artery.r, Dorsal metacarpal arteries.r",
+   "triangles": {
+    "low": 702,
+    "medium": 2344,
+    "full": 2344
+   },
+   "bbox": {
+    "min": [
+     -0.267922,
+     0.796099,
+     -0.020469
+    ],
+    "max": [
+     -0.211727,
+     1.076481,
+     0.043886
+    ]
+   },
+   "center": [
+    -0.239824,
+    0.93629,
+    0.011709
+   ]
+  },
+  {
+   "id": "artery.ulnar_recurrent_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Ulnar recurrent artery",
+   "vi": "Động mạch quặt ngược trụ",
+   "color": "#DD6E60",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "(Ulnar recurrent artery).r, built:anterior_ulnar_recurrent_artery",
+   "triangles": {
+    "low": 232,
+    "medium": 796,
+    "full": 976
+   },
+   "bbox": {
+    "min": [
+     -0.22119,
+     1.057141,
+     -0.0466
+    ],
+    "max": [
+     -0.197419,
+     1.119839,
+     -0.014442
+    ]
+   },
+   "center": [
+    -0.209305,
+    1.08849,
+    -0.030521
+   ]
+  },
+  {
+   "id": "artery.common_interosseous_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Common interosseous artery",
+   "vi": "Động mạch gian cốt chung",
+   "color": "#BE4035",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Common interosseous artery.r",
+   "triangles": {
+    "low": 124,
+    "medium": 168,
+    "full": 168
+   },
+   "bbox": {
+    "min": [
+     -0.235897,
+     1.036467,
+     -0.027229
+    ],
+    "max": [
+     -0.220213,
+     1.054839,
+     -0.017731
+    ]
+   },
+   "center": [
+    -0.228055,
+    1.045653,
+    -0.02248
+   ]
+  },
+  {
+   "id": "artery.anterior_interosseous_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Anterior interosseous artery",
+   "vi": "Động mạch gian cốt trước",
+   "color": "#C8463C",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "built:anterior_interosseous_artery",
+   "triangles": {
+    "low": 434,
+    "medium": 1486,
+    "full": 2400
+   },
+   "bbox": {
+    "min": [
+     -0.267843,
+     0.840656,
+     -0.027153
+    ],
+    "max": [
+     -0.234001,
+     1.037304,
+     0.026292
+    ]
+   },
+   "center": [
+    -0.250922,
+    0.93898,
+    -0.00043
+   ]
+  },
+  {
+   "id": "artery.posterior_interosseous_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Posterior interosseous artery",
+   "vi": "Động mạch gian cốt sau",
+   "color": "#B5382F",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "built:posterior_interosseous_artery",
+   "triangles": {
+    "low": 264,
+    "medium": 900,
+    "full": 1104
+   },
+   "bbox": {
+    "min": [
+     -0.251051,
+     0.89493,
+     -0.033175
+    ],
+    "max": [
+     -0.234473,
+     1.037534,
+     -0.000713
+    ]
+   },
+   "center": [
+    -0.242762,
+    0.966232,
+    -0.016944
+   ]
+  },
+  {
+   "id": "artery.recurrent_interosseous_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Recurrent interosseous artery",
+   "vi": "Động mạch quặt ngược gian cốt",
+   "color": "#D65A4E",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Recurrent interosseous artery.r",
+   "triangles": {
+    "low": 208,
+    "medium": 712,
+    "full": 864
+   },
+   "bbox": {
+    "min": [
+     -0.241785,
+     1.01764,
+     -0.058913
+    ],
+    "max": [
+     -0.227613,
+     1.118318,
+     -0.031356
+    ]
+   },
+   "center": [
+    -0.234699,
+    1.067979,
+    -0.045134
+   ]
+  },
+  {
+   "id": "artery.superficial_palmar_arch_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Superficial palmar arch",
+   "vi": "Cung động mạch gan tay nông",
+   "color": "#A83228",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Superficial palmar arch.r",
+   "triangles": {
+    "low": 204,
+    "medium": 456,
+    "full": 456
+   },
+   "bbox": {
+    "min": [
+     -0.286016,
+     0.806805,
+     0.040146
+    ],
+    "max": [
+     -0.255557,
+     0.838637,
+     0.04351
+    ]
+   },
+   "center": [
+    -0.270787,
+    0.822721,
+    0.041828
+   ]
+  },
+  {
+   "id": "artery.common_palmar_digital_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Common palmar digital arteries",
+   "vi": "Các động mạch gan ngón tay chung",
+   "color": "#DD6E60",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Common palmar digital arteries.r",
+   "triangles": {
+    "low": 222,
+    "medium": 560,
+    "full": 560
+   },
+   "bbox": {
+    "min": [
+     -0.290133,
+     0.779896,
+     0.040652
+    ],
+    "max": [
+     -0.251574,
+     0.81359,
+     0.049943
+    ]
+   },
+   "center": [
+    -0.270854,
+    0.796743,
+    0.045298
+   ]
+  },
+  {
+   "id": "artery.proper_palmar_digital_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Proper palmar digital arteries",
+   "vi": "Các động mạch gan ngón tay riêng",
+   "color": "#BE4035",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Proper palmar digital arteries.r",
+   "triangles": {
+    "low": 538,
+    "medium": 1834,
+    "full": 5008
+   },
+   "bbox": {
+    "min": [
+     -0.316996,
+     0.702171,
+     0.04157
+    ],
+    "max": [
+     -0.229658,
+     0.825865,
+     0.092852
+    ]
+   },
+   "center": [
+    -0.273327,
+    0.764018,
+    0.067211
+   ]
+  },
+  {
+   "id": "artery.radial_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Radial artery",
+   "vi": "Động mạch quay",
+   "color": "#C8463C",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Radial artery.r, Deep palmar arch.r, Palmar carpal branch of radial artery.r, Superficial palmar arch.r, Dorsal carpal anastomosis.r",
+   "triangles": {
+    "low": 726,
+    "medium": 2368,
+    "full": 2368
+   },
+   "bbox": {
+    "min": [
+     -0.295898,
+     0.818151,
+     -0.019436
+    ],
+    "max": [
+     -0.223501,
+     1.077709,
+     0.046504
+    ]
+   },
+   "center": [
+    -0.2597,
+    0.94793,
+    0.013534
+   ]
+  },
+  {
+   "id": "artery.radial_recurrent_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Radial recurrent artery",
+   "vi": "Động mạch quặt ngược quay",
+   "color": "#B5382F",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Radial collateral artery.r",
+   "triangles": {
+    "low": 150,
+    "medium": 408,
+    "full": 408
+   },
+   "bbox": {
+    "min": [
+     -0.244144,
+     1.071246,
+     -0.021036
+    ],
+    "max": [
+     -0.234432,
+     1.100005,
+     -0.012239
+    ]
+   },
+   "center": [
+    -0.239288,
+    1.085626,
+    -0.016637
+   ]
+  },
+  {
+   "id": "artery.first_dorsal_metacarpal_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "First dorsal metacarpal artery",
+   "vi": "Động mạch mu đốt bàn tay thứ nhất",
+   "color": "#D65A4E",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Dorsal metacarpal arteries.r, Dorsal digital arteries of hand.r",
+   "triangles": {
+    "low": 224,
+    "medium": 764,
+    "full": 1488
+   },
+   "bbox": {
+    "min": [
+     -0.328335,
+     0.737907,
+     0.015878
+    ],
+    "max": [
+     -0.287467,
+     0.845322,
+     0.055784
+    ]
+   },
+   "center": [
+    -0.307901,
+    0.791615,
+    0.035831
+   ]
+  },
+  {
+   "id": "artery.princeps_pollicis_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Princeps pollicis artery",
+   "vi": "Động mạch chính ngón cái",
+   "color": "#A83228",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Palmar metacarpal arteries.r, Proper palmar digital arteries.r",
+   "triangles": {
+    "low": 226,
+    "medium": 776,
+    "full": 1120
+   },
+   "bbox": {
+    "min": [
+     -0.339768,
+     0.769471,
+     0.028339
+    ],
+    "max": [
+     -0.292211,
+     0.830455,
+     0.07636
+    ]
+   },
+   "center": [
+    -0.315989,
+    0.799963,
+    0.052349
+   ]
+  },
+  {
+   "id": "artery.radialis_indicis_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Radialis indicis artery",
+   "vi": "Động mạch quay ngón trỏ",
+   "color": "#DD6E60",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Common palmar digital arteries.r, Proper palmar digital arteries.r",
+   "triangles": {
+    "low": 238,
+    "medium": 812,
+    "full": 992
+   },
+   "bbox": {
+    "min": [
+     -0.327808,
+     0.712428,
+     0.028876
+    ],
+    "max": [
+     -0.290863,
+     0.829129,
+     0.082968
+    ]
+   },
+   "center": [
+    -0.309335,
+    0.770778,
+    0.055922
+   ]
+  },
+  {
+   "id": "artery.deep_palmar_arch_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Deep palmar arch",
+   "vi": "Cung động mạch gan tay sâu",
+   "color": "#BE4035",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Deep palmar arch.r, built:perforating_branches_of_deep_palmar_arch",
+   "triangles": {
+    "low": 176,
+    "medium": 606,
+    "full": 704
+   },
+   "bbox": {
+    "min": [
+     -0.293561,
+     0.822753,
+     0.014563
+    ],
+    "max": [
+     -0.255316,
+     0.830832,
+     0.036295
+    ]
+   },
+   "center": [
+    -0.274439,
+    0.826792,
+    0.025429
+   ]
+  },
+  {
+   "id": "artery.palmar_metacarpal_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Palmar metacarpal arteries",
+   "vi": "Các động mạch gan đốt bàn tay",
+   "color": "#C8463C",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Palmar metacarpal arteries.r",
+   "triangles": {
+    "low": 200,
+    "medium": 682,
+    "full": 1088
+   },
+   "bbox": {
+    "min": [
+     -0.286343,
+     0.79023,
+     0.02608
+    ],
+    "max": [
+     -0.253106,
+     0.828034,
+     0.046856
+    ]
+   },
+   "center": [
+    -0.269724,
+    0.809132,
+    0.036468
+   ]
+  },
+  {
+   "id": "artery.dorsal_metacarpal_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Dorsal metacarpal arteries",
+   "vi": "Các động mạch mu đốt bàn tay",
+   "color": "#B5382F",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Dorsal metacarpal arteries.r",
+   "triangles": {
+    "low": 264,
+    "medium": 904,
+    "full": 1584
+   },
+   "bbox": {
+    "min": [
+     -0.287001,
+     0.776316,
+     0.011384
+    ],
+    "max": [
+     -0.251571,
+     0.842088,
+     0.033628
+    ]
+   },
+   "center": [
+    -0.269286,
+    0.809202,
+    0.022506
+   ]
+  },
+  {
+   "id": "artery.dorsal_digital_hand_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Dorsal digital arteries of hand",
+   "vi": "Các động mạch mu ngón tay",
+   "color": "#D65A4E",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Dorsal digital arteries of hand.r",
+   "triangles": {
+    "low": 324,
+    "medium": 1104,
+    "full": 2912
+   },
+   "bbox": {
+    "min": [
+     -0.306214,
+     0.733666,
+     0.031285
+    ],
+    "max": [
+     -0.233078,
+     0.796617,
+     0.061086
+    ]
+   },
+   "center": [
+    -0.269646,
+    0.765141,
+    0.046186
+   ]
+  },
+  {
+   "id": "vein.axillary_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Axillary vein",
+   "vi": "Tĩnh mạch nách",
+   "color": "#345C96",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Axillary vein.r",
+   "triangles": {
+    "low": 798,
+    "medium": 1024,
+    "full": 1024
+   },
+   "bbox": {
+    "min": [
+     -0.15687,
+     1.288932,
+     -0.01683
+    ],
+    "max": [
+     -0.077496,
+     1.407036,
+     0.007443
+    ]
+   },
+   "center": [
+    -0.117183,
+    1.347984,
+    -0.004694
+   ]
+  },
+  {
+   "id": "vein.thoracoacromial_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Thoracoacromial vein",
+   "vi": "Tĩnh mạch cùng vai ngực",
+   "color": "#6E98D0",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "built:thoracoacromial_vein",
+   "triangles": {
+    "low": 312,
+    "medium": 792,
+    "full": 792
+   },
+   "bbox": {
+    "min": [
+     -0.126047,
+     1.29945,
+     -0.000404
+    ],
+    "max": [
+     -0.106152,
+     1.388656,
+     0.050805
+    ]
+   },
+   "center": [
+    -0.1161,
+    1.344053,
+    0.025201
+   ]
+  },
+  {
+   "id": "vein.lateral_thoracic_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Lateral thoracic vein",
+   "vi": "Tĩnh mạch ngực ngoài",
+   "color": "#4370AE",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Lateral thoracic vein.r",
+   "triangles": {
+    "low": 346,
+    "medium": 1180,
+    "full": 1920
+   },
+   "bbox": {
+    "min": [
+     -0.132025,
+     1.189797,
+     -0.003548
+    ],
+    "max": [
+     -0.117194,
+     1.368017,
+     0.051608
+    ]
+   },
+   "center": [
+    -0.124609,
+    1.278907,
+    0.02403
+   ]
+  },
+  {
+   "id": "vein.subscapular_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Subscapular vein",
+   "vi": "Tĩnh mạch dưới vai",
+   "color": "#4A78B8",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Subscapular vein.r",
+   "triangles": {
+    "low": 228,
+    "medium": 288,
+    "full": 288
+   },
+   "bbox": {
+    "min": [
+     -0.136771,
+     1.329363,
+     -0.045401
+    ],
+    "max": [
+     -0.128853,
+     1.348942,
+     -0.002472
+    ]
+   },
+   "center": [
+    -0.132812,
+    1.339152,
+    -0.023937
+   ]
+  },
+  {
+   "id": "vein.circumflex_scapular_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Circumflex scapular vein",
+   "vi": "Tĩnh mạch mũ vai",
+   "color": "#3D69A6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Circumflex scapular vein.r",
+   "triangles": {
+    "low": 182,
+    "medium": 384,
+    "full": 384
+   },
+   "bbox": {
+    "min": [
+     -0.14237,
+     1.329097,
+     -0.060522
+    ],
+    "max": [
+     -0.129056,
+     1.363505,
+     -0.043651
+    ]
+   },
+   "center": [
+    -0.135713,
+    1.346301,
+    -0.052086
+   ]
+  },
+  {
+   "id": "vein.thoracodorsal_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Thoracodorsal vein",
+   "vi": "Tĩnh mạch ngực lưng",
+   "color": "#5C89C6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Subscapular vein.r",
+   "triangles": {
+    "low": 214,
+    "medium": 608,
+    "full": 608
+   },
+   "bbox": {
+    "min": [
+     -0.13908,
+     1.247488,
+     -0.079296
+    ],
+    "max": [
+     -0.124076,
+     1.331055,
+     -0.04381
+    ]
+   },
+   "center": [
+    -0.131578,
+    1.289272,
+    -0.061553
+   ]
+  },
+  {
+   "id": "vein.anterior_circumflex_humeral_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Anterior circumflex humeral vein",
+   "vi": "Tĩnh mạch mũ cánh tay trước",
+   "color": "#345C96",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Anterior circumflex humeral vein.r",
+   "triangles": {
+    "low": 268,
+    "medium": 918,
+    "full": 1032
+   },
+   "bbox": {
+    "min": [
+     -0.194646,
+     1.334463,
+     -0.023235
+    ],
+    "max": [
+     -0.135093,
+     1.392172,
+     -0.004909
+    ]
+   },
+   "center": [
+    -0.164869,
+    1.363318,
+    -0.014072
+   ]
+  },
+  {
+   "id": "vein.posterior_circumflex_humeral_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Posterior circumflex humeral vein",
+   "vi": "Tĩnh mạch mũ cánh tay sau",
+   "color": "#6E98D0",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Posterior circumflex humeral vein.r",
+   "triangles": {
+    "low": 246,
+    "medium": 844,
+    "full": 912
+   },
+   "bbox": {
+    "min": [
+     -0.198417,
+     1.323438,
+     -0.04496
+    ],
+    "max": [
+     -0.138523,
+     1.357279,
+     -0.008001
+    ]
+   },
+   "center": [
+    -0.16847,
+    1.340359,
+    -0.02648
+   ]
+  },
+  {
+   "id": "vein.brachial_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Brachial veins",
+   "vi": "Các tĩnh mạch cánh tay",
+   "color": "#4370AE",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Brachial veins.r",
+   "triangles": {
+    "low": 770,
+    "medium": 1104,
+    "full": 1104
+   },
+   "bbox": {
+    "min": [
+     -0.231452,
+     1.064315,
+     -0.023887
+    ],
+    "max": [
+     -0.152364,
+     1.291353,
+     -0.009306
+    ]
+   },
+   "center": [
+    -0.191908,
+    1.177834,
+    -0.016596
+   ]
+  },
+  {
+   "id": "vein.deep_brachial_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Deep veins of arm",
+   "vi": "Các tĩnh mạch cánh tay sâu",
+   "color": "#4A78B8",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "built:deep_brachial_vein",
+   "triangles": {
+    "low": 272,
+    "medium": 792,
+    "full": 792
+   },
+   "bbox": {
+    "min": [
+     -0.208285,
+     1.219142,
+     -0.050384
+    ],
+    "max": [
+     -0.155758,
+     1.287875,
+     -0.01565
+    ]
+   },
+   "center": [
+    -0.182022,
+    1.253509,
+    -0.033017
+   ]
+  },
+  {
+   "id": "vein.radial_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Radial veins",
+   "vi": "Các tĩnh mạch quay",
+   "color": "#3D69A6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Radial veins.r",
+   "triangles": {
+    "low": 564,
+    "medium": 1608,
+    "full": 1608
+   },
+   "bbox": {
+    "min": [
+     -0.298565,
+     0.829276,
+     -0.0164
+    ],
+    "max": [
+     -0.227737,
+     1.066407,
+     0.030836
+    ]
+   },
+   "center": [
+    -0.263151,
+    0.947842,
+    0.007218
+   ]
+  },
+  {
+   "id": "vein.ulnar_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Ulnar veins",
+   "vi": "Các tĩnh mạch trụ",
+   "color": "#5C89C6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Ulnar veins.r",
+   "triangles": {
+    "low": 594,
+    "medium": 1344,
+    "full": 1344
+   },
+   "bbox": {
+    "min": [
+     -0.259467,
+     0.838247,
+     -0.020714
+    ],
+    "max": [
+     -0.213396,
+     1.066096,
+     0.044818
+    ]
+   },
+   "center": [
+    -0.236432,
+    0.952171,
+    0.012052
+   ]
+  },
+  {
+   "id": "vein.anterior_interosseous_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Anterior interosseous veins",
+   "vi": "Các tĩnh mạch gian cốt trước",
+   "color": "#345C96",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "built:anterior_interosseous_vein",
+   "triangles": {
+    "low": 368,
+    "medium": 1256,
+    "full": 1584
+   },
+   "bbox": {
+    "min": [
+     -0.252418,
+     0.87733,
+     -0.029071
+    ],
+    "max": [
+     -0.225218,
+     1.056235,
+     0.018773
+    ]
+   },
+   "center": [
+    -0.238818,
+    0.966783,
+    -0.005149
+   ]
+  },
+  {
+   "id": "vein.posterior_interosseous_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Posterior interosseous veins",
+   "vi": "Các tĩnh mạch gian cốt sau",
+   "color": "#6E98D0",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "built:posterior_interosseous_vein",
+   "triangles": {
+    "low": 324,
+    "medium": 1110,
+    "full": 1440
+   },
+   "bbox": {
+    "min": [
+     -0.247836,
+     0.898932,
+     -0.035307
+    ],
+    "max": [
+     -0.226099,
+     1.050518,
+     -0.004195
+    ]
+   },
+   "center": [
+    -0.236968,
+    0.974725,
+    -0.019751
+   ]
+  },
+  {
+   "id": "vein.deep_palmar_arch_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Deep venous palmar arch",
+   "vi": "Cung tĩnh mạch gan tay sâu",
+   "color": "#4370AE",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Deep venous palmar arch.r",
+   "triangles": {
+    "low": 162,
+    "medium": 416,
+    "full": 416
+   },
+   "bbox": {
+    "min": [
+     -0.294571,
+     0.822871,
+     0.030201
+    ],
+    "max": [
+     -0.255221,
+     0.84459,
+     0.044791
+    ]
+   },
+   "center": [
+    -0.274896,
+    0.833731,
+    0.037496
+   ]
+  },
+  {
+   "id": "vein.palmar_metacarpal_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Palmar metacarpal veins",
+   "vi": "Các tĩnh mạch gan đốt bàn tay",
+   "color": "#4A78B8",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "built:palmar_metacarpal_veins",
+   "triangles": {
+    "low": 214,
+    "medium": 732,
+    "full": 944
+   },
+   "bbox": {
+    "min": [
+     -0.287137,
+     0.793936,
+     0.024986
+    ],
+    "max": [
+     -0.251894,
+     0.827759,
+     0.039862
+    ]
+   },
+   "center": [
+    -0.269516,
+    0.810847,
+    0.032424
+   ]
+  },
+  {
+   "id": "vein.superficial_palmar_arch_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Superficial venous palmar arch",
+   "vi": "Cung tĩnh mạch gan tay nông",
+   "color": "#3D69A6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Superficial venous palmar arch.r",
+   "triangles": {
+    "low": 266,
+    "medium": 688,
+    "full": 688
+   },
+   "bbox": {
+    "min": [
+     -0.288142,
+     0.805256,
+     0.025602
+    ],
+    "max": [
+     -0.253456,
+     0.871038,
+     0.045958
+    ]
+   },
+   "center": [
+    -0.270799,
+    0.838147,
+    0.03578
+   ]
+  },
+  {
+   "id": "vein.palmar_digital_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Palmar digital veins",
+   "vi": "Các tĩnh mạch gan ngón tay",
+   "color": "#5C89C6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Palmar digital veins.r",
+   "triangles": {
+    "low": 746,
+    "medium": 2546,
+    "full": 6880
+   },
+   "bbox": {
+    "min": [
+     -0.334402,
+     0.706266,
+     0.038304
+    ],
+    "max": [
+     -0.231112,
+     0.825574,
+     0.095187
+    ]
+   },
+   "center": [
+    -0.282757,
+    0.76592,
+    0.066745
+   ]
+  },
+  {
+   "id": "vein.dorsal_venous_network_hand_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Dorsal venous network of hand",
+   "vi": "Mạng lưới tĩnh mạch mu tay",
+   "color": "#3D69A6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Dorsal venous network of hand.r, built:cross_links_of_dorsal_venous_network",
+   "triangles": {
+    "low": 436,
+    "medium": 1096,
+    "full": 1096
+   },
+   "bbox": {
+    "min": [
+     -0.297303,
+     0.798078,
+     0.012459
+    ],
+    "max": [
+     -0.238774,
+     0.841397,
+     0.02155
+    ]
+   },
+   "center": [
+    -0.268038,
+    0.819737,
+    0.017005
+   ]
+  },
+  {
+   "id": "vein.dorsal_metacarpal_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Dorsal metacarpal veins",
+   "vi": "Các tĩnh mạch mu đốt bàn tay",
+   "color": "#5C89C6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "built:dorsal_metacarpal_veins",
+   "triangles": {
+    "low": 250,
+    "medium": 816,
+    "full": 816
+   },
+   "bbox": {
+    "min": [
+     -0.288296,
+     0.772166,
+     0.01612
+    ],
+    "max": [
+     -0.249103,
+     0.80723,
+     0.036985
+    ]
+   },
+   "center": [
+    -0.2687,
+    0.789698,
+    0.026553
+   ]
+  },
+  {
+   "id": "vein.dorsal_digital_hand_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Dorsal digital veins of hand",
+   "vi": "Các tĩnh mạch mu ngón tay",
+   "color": "#345C96",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Dorsal digital veins of hand.r",
+   "triangles": {
+    "low": 654,
+    "medium": 2232,
+    "full": 7696
+   },
+   "bbox": {
+    "min": [
+     -0.339673,
+     0.702471,
+     0.013374
+    ],
+    "max": [
+     -0.229258,
+     0.836751,
+     0.092865
+    ]
+   },
+   "center": [
+    -0.284466,
+    0.769611,
+    0.053119
+   ]
+  },
+  {
+   "id": "vein.intercapitular_hand_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Intercapitular veins of hand",
+   "vi": "Các tĩnh mạch gian chỏm bàn tay",
+   "color": "#6E98D0",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "built:intercapitular_veins",
+   "triangles": {
+    "low": 128,
+    "medium": 432,
+    "full": 432
+   },
+   "bbox": {
+    "min": [
+     -0.290563,
+     0.768819,
+     0.026561
+    ],
+    "max": [
+     -0.249321,
+     0.787026,
+     0.052927
+    ]
+   },
+   "center": [
+    -0.269942,
+    0.777923,
+    0.039744
+   ]
+  },
+  {
+   "id": "vein.cephalic_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Cephalic vein",
+   "vi": "Tĩnh mạch đầu",
+   "color": "#345C96",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Cephalic vein.r",
+   "triangles": {
+    "low": 1138,
+    "medium": 3000,
+    "full": 3000
+   },
+   "bbox": {
+    "min": [
+     -0.294699,
+     0.830922,
+     -0.021101
+    ],
+    "max": [
+     -0.101434,
+     1.399566,
+     0.020503
+    ]
+   },
+   "center": [
+    -0.198066,
+    1.115244,
+    -0.000299
+   ]
+  },
+  {
+   "id": "vein.basilic_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Basilic vein",
+   "vi": "Tĩnh mạch nền",
+   "color": "#6E98D0",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Basilic vein.r",
+   "triangles": {
+    "low": 1078,
+    "medium": 2208,
+    "full": 2208
+   },
+   "bbox": {
+    "min": [
+     -0.241225,
+     0.839843,
+     -0.024934
+    ],
+    "max": [
+     -0.151962,
+     1.290527,
+     0.015079
+    ]
+   },
+   "center": [
+    -0.196594,
+    1.065185,
+    -0.004927
+   ]
+  },
+  {
+   "id": "vein.median_cubital_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Median cubital vein",
+   "vi": "Tĩnh mạch giữa khuỷu",
+   "color": "#4370AE",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Median cubital vein.r",
+   "triangles": {
+    "low": 346,
+    "medium": 384,
+    "full": 384
+   },
+   "bbox": {
+    "min": [
+     -0.237471,
+     1.084736,
+     -0.021453
+    ],
+    "max": [
+     -0.183461,
+     1.139356,
+     0.001953
+    ]
+   },
+   "center": [
+    -0.210466,
+    1.112046,
+    -0.00975
+   ]
+  },
+  {
+   "id": "vein.median_antebrachial_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Median antebrachial vein",
+   "vi": "Tĩnh mạch giữa cẳng tay",
+   "color": "#4A78B8",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Median antebrachial vein.r",
+   "triangles": {
+    "low": 570,
+    "medium": 1704,
+    "full": 1704
+   },
+   "bbox": {
+    "min": [
+     -0.263689,
+     0.833363,
+     -0.016826
+    ],
+    "max": [
+     -0.18308,
+     1.081729,
+     0.048213
+    ]
+   },
+   "center": [
+    -0.223385,
+    0.957546,
+    0.015693
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html Vessels: Z-Anatomy centre lines and radii, tubes rebuilt (tools/vessels).",
+ "source": "Z-Anatomy Startup.blend, collection \"5: Cardiovascular system\" (CC BY-SA 4.0): vessel centre lines and thickness; tubes rebuilt on their textbook course (tools/vessels)",
+ "landmarks": {
+  "file": "models/upper_limb_vessels/landmarks.json",
+  "count": 103
+ }
+}

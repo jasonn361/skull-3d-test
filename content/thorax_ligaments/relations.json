@@ -28,6 +28,30 @@
    "fact": "f.l.radiate_sternocostal.o"
   },
   {
+   "id": "r.l.intra_articular_sternocostal.cartilage.costal_2",
+   "type": "attaches_to",
+   "a": "lig.intra_articular_sternocostal",
+   "b": "cartilage.costal_2",
+   "depth": "core",
+   "fact": "f.l.intra_articular_sternocostal.o"
+  },
+  {
+   "id": "r.l.intra_articular_sternocostal.manubrium.costal_notches",
+   "type": "attaches_to",
+   "a": "lig.intra_articular_sternocostal",
+   "b": "manubrium.costal_notches",
+   "depth": "core",
+   "fact": "f.l.intra_articular_sternocostal.o"
+  },
+  {
+   "id": "r.l.intra_articular_sternocostal.sternum_body.costal_notches",
+   "type": "attaches_to",
+   "a": "lig.intra_articular_sternocostal",
+   "b": "sternum_body.costal_notches",
+   "depth": "core",
+   "fact": "f.l.intra_articular_sternocostal.o"
+  },
+  {
    "id": "r.l.sternal_membrane.manubrium",
    "type": "attaches_to",
    "a": "lig.sternal_membrane",

@@ -26,6 +26,7 @@ models; the left side is mirrored by the app):
 | `build.py` | puts the sheets into the models and moves what runs on them clear; writes `laid.json` (their ends and middles) |
 | `content.py` | writes the packs, the shared files, the Latin names, what holds each sheet in the Plays (`HELD`) and the tendons that the spread moves in one piece with their muscle (`GOES_WITH` in `sheet_parts.py`) |
 | `landmarks.py` | paints the landmarks and writes their cards |
+| `check.py` | no nerve or vessel lies in a sheet, and each runs on the side the books give it |
 | `palm_piece.npz` | the lower end of the palmaris longus, cut off by `build.py`: the middle of the palmar aponeurosis |
 | `thigh.py` | the vastus medialis back to the linea aspera and the adductors behind it, with the deep femoral vessels between them |
 | `forearm.py` | extensor and flexor carpi ulnaris out of the ulna and at its back border, the anconeus beside them |
@@ -43,6 +44,7 @@ the packs from their own tables and drop these parts. The models go first, one l
 python3 -I tools/tendons/apply.py lower_limb_muscles --only semimembranosus,semitendinosus,gracilis,vastus_intermedius,extensor_digitorum_brevis      # their tendon marks (once)
 python3 -I tools/sheets/build.py arm              # needs numpy, scipy, trimesh, embreex, shapely, manifold3d, mapbox_earcut
 python3 -I tools/sheets/build.py leg
+python3 -I tools/sheets/check.py                  # nerves and vessels against the sheets: must end SHEETS: PASS (two seconds)
 python3 -I tools/tendons/even.py                  # the last step of all that write tendon marks: their borders run evenly (half a minute)
 python3 tools/sheets/content.py
 python3 -I tools/sheets/landmarks.py arm leg
@@ -56,10 +58,20 @@ python3 tools/muscle_colours/apply.py             # each part its own red in "Co
 
 `build.py` can run again on its own result: a sheet is laid afresh, and what was moved clear of it stays where it is. After
 a change in `arm.py` or `leg.py` start from the models without the sheets, or the parts on them keep their old places.
+On its own result the whole arm does not stand quite still: the flexor retinaculum bows out into the room that the palmaris
+longus made for it, by up to 1.5 mm, and lifts the ulnar nerve further. To change one sheet, lay that one alone:
+`build.py arm --only bicipital_aponeurosis`; every other part stays as it is, to the last bit. `landmarks.py` has the same
+option, and needs it by now: the ends of the muscles that it paints beside the sheets have been painted again since, by
+`tools/landmark_levels`.
+
+The vessels are laid by `tools/vessels/planes.py` clear of the sheets that are there (`STRAPS`), so nothing has to be moved
+for them here. What runs beneath a sheet that has to give way (the brachial artery and its veins under the bicipital
+aponeurosis) is let through it there (`THROUGH`), the sheet is laid over them here, and then the vessels once more, for the vein
+that lies on it.
 Two runs on the same models give the same files, byte for byte (2026-12-23: the parts are shaded in the order of their
 names; in the order of a set the shading differed by up to 3 % from run to run).
 
-Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and vessels of both limbs),
+Checks: `tools/sheets/check.py`, `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and vessels of both limbs),
 `tools/relations/check.mjs`, `tools/layer_check.py`, `tools/caps/check.mjs`, `tools/soft_landmarks/attach_names.py`, and
 `tests/motion_attach.mjs`, `motion_clip.mjs`, `motion_visible.mjs`, `layers_move.mjs` for the Plays.
 
@@ -108,7 +120,7 @@ fibres are drawn by their edges.
 - A landmark is a place the book names: what the sheet is fixed to, the six compartments of the wrist, the limbs of the Y
   at the ankle, the bands to the fingers and toes. `tools/soft_landmarks/build.py` leaves them alone (`attach_extra.json`).
 - A row "passes beneath" (`passes_under`) stands on the card of what runs there and on the strap's, there in the order of
-  the book. When the vessels of the arm come, add the brachial artery to the bicipital aponeurosis.
+  the book.
 
 ## The quadriceps tendon
 

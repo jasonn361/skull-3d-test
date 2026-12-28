@@ -467,6 +467,10 @@
    "url": "content/cut_skull/pack.json"
   },
   {
+   "id": "upper_limb_vessels",
+   "url": "content/upper_limb_vessels/pack.json"
+  },
+  {
    "id": "ear_bones",
    "url": "content/ear_bones/pack.json"
   }

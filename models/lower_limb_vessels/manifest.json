@@ -28,7 +28,7 @@
    "file": "models/lower_limb_vessels/vessels_low.glb",
    "triangles": 21998,
    "vertices": 11367,
-   "bytes": 907396,
+   "bytes": 1085844,
    "bbox": {
     "min": [
      -0.146239,
@@ -46,7 +46,7 @@
    "file": "models/lower_limb_vessels/vessels_medium.glb",
    "triangles": 60068,
    "vertices": 30402,
-   "bytes": 2278472,
+   "bytes": 2618776,
    "bbox": {
     "min": [
      -0.146487,
@@ -64,7 +64,7 @@
    "file": "models/lower_limb_vessels/vessels_full.glb",
    "triangles": 105776,
    "vertices": 53256,
-   "bytes": 3924260,
+   "bytes": 4527408,
    "bbox": {
     "min": [
      -0.146467,

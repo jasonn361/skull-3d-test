@@ -1418,24 +1418,23 @@ def no_room(S, A, D, I, w, t, ends, runs, off, far):
             b, m = t['drift_to'][run[i]], t['drift_at'][run[i]]
             for s, back in ((run[i:], run[i::-1]), (run[i::-1], run[i:])):
                 gap = np.linalg.norm(lib.placed(S.X[s], I[s], w[s], S.mean[s], A.T[m]) - (S.X[s] @ A.T[m, b, :3, :3].T + A.T[m, b, :3, 3]), axis=1)
-                there = np.flatnonzero(gap <= far)
-                if not len(there):
-                    continue
-                s = s[:there[0] + 1]
-                same = S.line[s[1:]] == S.line[s[:-1]]
-                used = np.where(same, tight[np.minimum(s[1:], s[:-1])], 1)
-                change = np.where(same, np.abs(np.diff(W[s, b])), 0)
-                full = used >= FULL / 2
-                if not full.any():
-                    continue
-                left = (change[full] / used[full]).max() * np.maximum(1 - used / FULL, 0).sum()
-                if gap[0] * (1 - left / max(1 - W[s[0], b], 1e-6)) <= far:
-                    continue
                 share = W[back, b]
-                other = trunk[back] | (D[back, I[back, 0]] < D[back, b])
-                gone = np.flatnonzero(other)
-                if len(gone) and (share[:gone[0] + 1] <= np.minimum.accumulate(share[:gone[0] + 1]) + 0.02).all():
-                    out[run[i]] = True
+                gone = np.flatnonzero(trunk[back] | (D[back, I[back, 0]] < D[back, b]))
+                if not len(gone) or (share[:gone[0] + 1] > np.minimum.accumulate(share[:gone[0] + 1]) + 0.02).any():
+                    continue
+                # (up to where it is with its bone; or as good as with it, a tenth more than `far` off: the line may run on just
+                # beyond the limit for a while, with room to spare that would not help this station)
+                for there in (np.flatnonzero(gap <= near) for near in (far, 1.1 * far)):
+                    if not len(there) or not there[0]:
+                        continue
+                    way = s[:there[0] + 1]
+                    same = S.line[way[1:]] == S.line[way[:-1]]
+                    used = np.where(same, tight[np.minimum(way[1:], way[:-1])], 1)
+                    change = np.where(same, np.abs(np.diff(W[way, b])), 0)
+                    full = used >= FULL / 2
+                    left = (change[full] / used[full]).max() * np.maximum(1 - used / FULL, 0).sum() if full.any() else np.inf
+                    if gap[0] * (1 - left / max(1 - W[way[0], b], 1e-6)) > far:
+                        out[run[i]] = True
     return out
 
 
@@ -1644,10 +1643,15 @@ def fit(S, name, over):
 EVERY = {'full': 1, 'medium': 2, 'low': 4}   # of a line's stations a level of detail keeps every so many (and its last): the light models' own rings stand 7 to 14 mm apart
 
 
+def stations_at(lines, every):
+    """The stations of these lines that a level of detail keeps, line by line: one of so many, and the last"""
+    return [np.unique(np.r_[np.arange(0, l['n'], every), l['n'] - 1]) + l['first'] for l in lines]
+
+
 def tube_of(S, lines, I, w, mean, bones, V, every, pid):
     """One part's middle lines as a model file of one level of detail holds them, and the place of each of its points V on
     them: the station before it, plus how far on to the next."""
-    keeps = [np.unique(np.r_[np.arange(0, l['n'], every), l['n'] - 1]) + l['first'] for l in lines]
+    keeps = stations_at(lines, every)
     counts = [len(k) for k in keeps]
     keep = np.concatenate(keeps)
     first = np.cumsum(np.r_[0, counts[:-1]])
@@ -1729,6 +1733,9 @@ def main():
     put(name, S, A.bones, I, w, extra['mean'], A.only_past(S, D), over, to, dry)
     json.dump(report, open(os.path.join(work, 'report.json'), 'w'), indent=1)
     print('->', os.path.join(work, 'report.json'))
+    if not dry and not to:
+        import afloat  # (what runs under the skin on a muscle that swells; it reads the models written above)
+        afloat.work(name)
 
 
 if __name__ == '__main__':

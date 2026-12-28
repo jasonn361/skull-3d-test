@@ -9,6 +9,7 @@ and sacrospinous ligaments; "Pubic symphysis") and TeachMeAnatomy ("The sacroili
 from common import S, wp
 
 MID, BONES_REGION = 'pelvis_ligaments', 'pelvis'
+DATA_VERSION = '2026-12-23.1'   # the ligaments between sacrum and coccyx
 MORE_BONE_REGIONS = ['vertebral_column']
 TITLE = ('Dây chằng khung chậu', 'Ligaments of the pelvis')
 TIPS_SEARCHED = ['tma-sacroiliac-joint', 'kh-sacroiliac-joint', 'tma-pelvic-girdle', 'kh-pubic-symphysis', 'tma-coccyx', 'kh-joints-ligaments-vertebral-column']
@@ -19,7 +20,8 @@ TREE = {'pelvis': [
     ('joint.sacroiliac', None, None, ['anterior_sacroiliac', 'interosseous_sacroiliac', 'posterior_sacroiliac', 'sacrotuberous', 'sacrospinous']),
     (None, None, None, ['iliolumbar', 'obturator_membrane']),
     ('joint.pubic_symphysis', None, None, ['interpubic_disc', 'superior_pubic', 'inferior_pubic']),
-    ('joint.sacrococcygeal', None, None, ['sacrococcygeal', 'intercornual']),
+    ('joint.sacrococcygeal', None, None, ['sacrococcygeal', 'intercornual', 'anterior_sacrococcygeal', 'deep_posterior_sacrococcygeal',
+                                           'superficial_posterior_sacrococcygeal', 'lateral_sacrococcygeal']),
 ]}
 
 L = {
@@ -65,10 +67,10 @@ L = {
            'Dây chằng biến khuyết ngồi lớn thành lỗ ngồi lớn và, cùng dây chằng cùng ụ ngồi, biến khuyết ngồi bé thành lỗ ngồi bé.',
            ['wp-sacrospinous-ligament', 'wp-greater-sciatic-foramen', 'tma-hip-bone'])),
     'iliolumbar': dict(
-        vi='dây chằng chậu thắt lưng', en='iliolumbar ligament', la='lig. iliolumbale', draft=True, bones=['vertebra_l5', 'hip_bone'],
-        A=('The iliolumbar ligament runs from the tip of the transverse process of the fifth lumbar vertebra to the back of the inner lip of the iliac crest.',
-           'Dây chằng chậu thắt lưng đi từ đầu mỏm ngang đốt sống thắt lưng V tới phần sau mép trong mào chậu.',
-           ['wp-iliolumbar-ligament', 'els-iliolumbar'], ['vertebra_l5.transverse_process', 'hip_bone.iliac_crest_inner_lip']),
+        vi='dây chằng chậu thắt lưng', en='iliolumbar ligament', la='lig. iliolumbale', draft=True, bones=['vertebra_l5', 'vertebra_l4', 'hip_bone'],
+        A=('The iliolumbar ligament runs from the tip of the transverse process of the fifth lumbar vertebra, sometimes also of the fourth, to the back of the inner lip of the iliac crest.',
+           'Dây chằng chậu thắt lưng đi từ đầu mỏm ngang đốt sống thắt lưng V, đôi khi cả đốt sống thắt lưng IV, tới phần sau mép trong mào chậu.',
+           ['wp-iliolumbar-ligament', 'els-iliolumbar'], ['vertebra_l5.transverse_process', 'vertebra_l4.transverse_process', 'hip_bone.iliac_crest_inner_lip']),
         F=('It steadies the lumbosacral junction and limits its movement.', 'Dây chằng giữ vững vùng nối thắt lưng – cùng và hạn chế cử động ở đây.',
            ['wp-iliolumbar-ligament', 'els-iliolumbar'])),
     'obturator_membrane': dict(
@@ -109,6 +111,42 @@ L = {
         A=('The intercornual ligament runs from the cornu of the sacrum to the cornu of the coccyx.', 'Dây chằng gian sừng đi từ sừng cùng tới sừng cụt.',
            ['tma-coccyx', 'wp-sacrococcygeal-symphysis'], ['sacrum.sacral_cornu', 'coccyx.coccygeal_cornu']),
         F=('It is one of the ligaments that support the sacrococcygeal joint.', 'Đây là một trong các dây chằng giữ vững khớp cùng – cụt.', ['tma-coccyx', 'wp-sacrococcygeal-symphysis'])),
+    # the four below are shaped on the app's own bones (tools/ligaments/sacrococcygeal.py): the source atlas has none of them.
+    # Left out because the sources differ: what the superficial posterior ligament corresponds to (ligamenta flava or
+    # supraspinous ligament), and the median sacral crest as its upper end (two pages) against the edge of the hiatus (three).
+    'anterior_sacrococcygeal': dict(
+        vi='dây chằng cùng – cụt trước', en='anterior sacrococcygeal ligament', la='lig. sacrococcygeum anterius', draft=True, bones=['sacrum', 'coccyx'],
+        A=('The anterior sacrococcygeal ligament runs from the pelvic surface of the sacrum, across the sacrococcygeal joint, to the front of the coccyx.',
+           'Dây chằng cùng – cụt trước đi từ mặt chậu hông xương cùng, bắc qua khớp cùng – cụt, tới mặt trước xương cụt.',
+           ['wp-anterior-sacrococcygeal-ligament', 'kh-sacrococcygeal-joint', 'els-anterior-sacrococcygeal'], ['sacrum.pelvic_surface', 'coccyx']),
+        F=('It continues the anterior longitudinal ligament downwards and helps hold the sacrum and the coccyx together.',
+           'Dây chằng là phần tiếp nối xuống dưới của dây chằng dọc trước và góp phần giữ xương cùng với xương cụt.',
+           ['wp-anterior-sacrococcygeal-ligament', 'tma-coccyx', 'kh-sacrococcygeal-joint'])),
+    'deep_posterior_sacrococcygeal': dict(
+        vi='dây chằng cùng – cụt sau sâu', en='deep posterior sacrococcygeal ligament', la='lig. sacrococcygeum posterius profundum', draft=True,
+        bones=['sacrum', 'coccyx'],
+        A=('The deep posterior sacrococcygeal ligament runs from the back of the body of the fifth sacral vertebra to the back of the coccyx, under the superficial ligament.',
+           'Dây chằng cùng – cụt sau sâu đi từ mặt sau thân đốt sống cùng V tới mặt sau xương cụt, nằm dưới dây chằng cùng – cụt sau nông.',
+           ['wp-posterior-sacrococcygeal-ligament', 'els-deep-posterior-sacrococcygeal', 'kh-sacrococcygeal-joint', 'tma-coccyx'], ['sacrum', 'coccyx']),
+        F=('It corresponds to the posterior longitudinal ligament of the spine and helps hold the sacrum and the coccyx together.',
+           'Dây chằng tương ứng với dây chằng dọc sau của cột sống và góp phần giữ xương cùng với xương cụt.',
+           ['wp-posterior-sacrococcygeal-ligament', 'els-deep-posterior-sacrococcygeal'])),
+    'superficial_posterior_sacrococcygeal': dict(
+        vi='dây chằng cùng – cụt sau nông', en='superficial posterior sacrococcygeal ligament', la='lig. sacrococcygeum posterius superficiale', draft=True,
+        bones=['sacrum', 'coccyx'],
+        A=('The superficial posterior sacrococcygeal ligament runs from the edge of the sacral hiatus to the back of the coccyx, over the deep ligament.',
+           'Dây chằng cùng – cụt sau nông đi từ bờ khe cùng tới mặt sau xương cụt, phủ lên dây chằng cùng – cụt sau sâu.',
+           ['wp-posterior-sacrococcygeal-ligament', 'els-superficial-posterior-sacrococcygeal', 'kh-sacrococcygeal-joint'], ['sacrum.sacral_hiatus', 'coccyx']),
+        F=('It closes the lower end of the sacral canal from behind.', 'Dây chằng đóng kín đầu dưới ống cùng ở phía sau.',
+           ['wp-posterior-sacrococcygeal-ligament', 'els-superficial-posterior-sacrococcygeal'])),
+    'lateral_sacrococcygeal': dict(
+        vi='dây chằng cùng – cụt bên', en='lateral sacrococcygeal ligament', la='lig. sacrococcygeum laterale', draft=True, bones=['sacrum', 'coccyx'],
+        A=('The lateral sacrococcygeal ligament runs from the lower outer angle of the sacrum to the transverse process of the coccyx, one on each side.',
+           'Dây chằng cùng – cụt bên đi từ góc dưới ngoài xương cùng tới mỏm ngang xương cụt, mỗi bên có một dây chằng.',
+           ['wp-lateral-sacrococcygeal-ligament', 'kh-sacrococcygeal-joint', 'els-lateral-sacrococcygeal'], ['sacrum', 'coccyx']),
+        F=('With the other sacrococcygeal ligaments it steadies the joint; with the sacrum and the coccyx it closes an opening for the front branch of the fifth sacral nerve.',
+           'Cùng các dây chằng cùng – cụt khác, dây chằng giữ vững khớp; cùng với xương cùng và xương cụt, dây chằng giới hạn một lỗ cho nhánh trước của dây thần kinh cùng thứ năm đi qua.',
+           ['wp-lateral-sacrococcygeal-ligament', 'rp-coccyx', 'imaios-lateral-sacrococcygeal', 'kh-sacrococcygeal-joint'])),
 }
 
 SOURCES = [
@@ -123,5 +161,18 @@ SOURCES = [
     S('els-inferior-pubic', 'Inferior pubic ligament (Elsevier Complete Anatomy)', 'elsevier',
       'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/inferior-pubic-ligament/20471'),
     S(PT, 'Tình trạng khớp cùng chậu (Physiotutors, tiếng Việt)', 'physiotutors', 'https://www.physiotutors.com/vi/conditions/sacroiliac-joint-pain/', lang='vi', use='names'),
+    S('kh-sacrococcygeal-joint', 'Sacrococcygeal joint (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/sacrococcygeal-joint'),
+    S('els-anterior-sacrococcygeal', 'Anterior sacrococcygeal ligament (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/anterior-sacrococcygeal-ligament/21473'),
+    S('els-deep-posterior-sacrococcygeal', 'Deep posterior sacrococcygeal ligament (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/deep-posterior-sacrococcygeal-ligament/22479'),
+    S('els-superficial-posterior-sacrococcygeal', 'Superficial posterior sacrococcygeal ligament (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/superficial-posterior-sacrococcygeal-ligament/23109'),
+    S('els-lateral-sacrococcygeal', 'Lateral sacrococcygeal ligament (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/lateral-sacrococcygeal-ligament-left/18423'),
+    S('rp-coccyx', 'Coccyx (Radiopaedia)', 'radiopaedia', 'https://radiopaedia.org/articles/coccyx'),
+    S('imaios-lateral-sacrococcygeal', 'Lateral sacrococcygeal ligament (IMAIOS e-Anatomy)', 'imaios',
+      'https://www.imaios.cn/en/e-anatomy/anatomical-structures/lateral-sacrococcygeal-ligament-1160208'),
 ] + wp('Anterior sacroiliac ligament', 'Interosseous sacroiliac ligament', 'Posterior sacroiliac ligament', 'Sacrotuberous ligament', 'Sacrospinous ligament',
-       'Iliolumbar ligament', 'Obturator membrane', 'Pubic symphysis', 'Sacrococcygeal symphysis', 'Lesser sciatic foramen')
+       'Iliolumbar ligament', 'Obturator membrane', 'Pubic symphysis', 'Sacrococcygeal symphysis', 'Lesser sciatic foramen',
+       'Anterior sacrococcygeal ligament', 'Posterior sacrococcygeal ligament', 'Lateral sacrococcygeal ligament')

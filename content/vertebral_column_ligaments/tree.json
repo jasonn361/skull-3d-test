@@ -27,11 +27,13 @@
         "vi": "Khớp đội – chẩm",
         "en": "Atlanto-occipital joint"
        },
+       "card": "lgg.atlanto_occipital",
        "children": [
         "lig.anterior_atlanto_occipital",
-        "lig.posterior_atlanto_occipital"
-       ],
-       "card": "lgg.atlanto_occipital"
+        "lig.posterior_atlanto_occipital",
+        "lig.atlanto_occipital_capsule",
+        "lig.lateral_atlanto_occipital"
+       ]
       },
       {
        "kind": "group",
@@ -40,13 +42,28 @@
         "vi": "Khớp đội – trục giữa",
         "en": "Median atlanto-axial joint"
        },
+       "card": "lgg.atlanto_axial_median",
        "children": [
         "lig.transverse_atlas",
+        "lig.cruciform_longitudinal",
         "lig.alar",
         "lig.apical_dens",
-        "lig.tectorial"
-       ],
-       "card": "lgg.atlanto_axial_median"
+        "lig.tectorial",
+        "lig.anterior_atlantoaxial",
+        "lig.posterior_atlantoaxial"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_atlanto_axial_lateral",
+       "label": {
+        "vi": "Khớp đội – trục bên",
+        "en": "Lateral atlanto-axial joint"
+       },
+       "card": "lgg.atlanto_axial_lateral",
+       "children": [
+        "lig.lateral_atlantoaxial_capsule"
+       ]
       },
       {
        "kind": "group",
@@ -55,6 +72,7 @@
         "vi": "Các khớp giữa các thân đốt sống",
         "en": "Joints of the vertebral bodies"
        },
+       "card": "lg_vertebral_bodies",
        "children": [
         "lig.intervertebral_disc_c2_c3",
         "lig.intervertebral_disc_c3_c4",
@@ -81,8 +99,7 @@
         "lig.intervertebral_disc_l5_s1",
         "lig.anterior_longitudinal",
         "lig.posterior_longitudinal"
-       ],
-       "card": "lg_vertebral_bodies"
+       ]
       },
       {
        "kind": "group",
@@ -91,14 +108,15 @@
         "vi": "Các khớp giữa các cung đốt sống",
         "en": "Joints of the vertebral arches"
        },
+       "card": "lg_vertebral_arches",
        "children": [
         "lig.ligamenta_flava",
         "lig.interspinous",
         "lig.supraspinous",
         "lig.nuchal",
-        "lig.intertransverse"
-       ],
-       "card": "lg_vertebral_arches"
+        "lig.intertransverse",
+        "lig.zygapophysial_capsules"
+       ]
       }
      ]
     }

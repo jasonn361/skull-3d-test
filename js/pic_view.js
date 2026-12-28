@@ -483,10 +483,10 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     const k = at.clone().sub( o ).dot( f ) / ( d.dot( f ) || 1 );
     return { p: r5( o.clone().add( d.clone().multiplyScalar( k ) ) ), n: r5( f.clone().negate() ), on: false };
   };
-  // the same for a picture from before the wrist was set right (js/places.js; m: the camera it was taken with): the
-  // spot of the part it shows there, where that is now, and z: how far it was from the camera. Beside the bones of a
-  // group: with the nearest of them. null: off the model
-  const anchorThen = ( m, fx, fy ) => {
+  // the same for an older picture, whose parts stood elsewhere (js/places.js; m: the camera it was taken with, meta: what
+  // is stored with it): the spot of the part it shows there, where that is now, and z: how far it was from the camera.
+  // Beside the bones of a group: with the nearest of them. null: off the model
+  const anchorThen = ( m, fx, fy, meta ) => {
     const c = new THREE.PerspectiveCamera( m.fov || 30, m.aspect || 1, 0.001, 1000 ), rc = new THREE.Raycaster();
     c.position.fromArray( m.p ); c.up.fromArray( m.up ); c.lookAt( ...m.t ); c.updateMatrixWorld();
     const f = c.getWorldDirection( new THREE.Vector3() ), ids = soloIds.length ? soloIds : [ opts.pinPart ].flat();
@@ -495,7 +495,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       let best = null;
       for ( const id of ids ) {
         const mesh = v.parts.get( id )?.mesh;
-        const hit = mesh && mesh.visible && castThen( id, app, ( M ) => {
+        const hit = mesh && mesh.visible && castThen( id, meta, app, ( M ) => {
           rc.ray.copy( ray ).applyMatrix4( M );
           const h = rc.intersectObject( mesh, false )[ 0 ];
           return h && { point: h.point, distance: h.distance, n: h.face.normal.clone().transformDirection( mesh.matrixWorld ), way: rc.ray.direction.clone(), M };

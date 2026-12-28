@@ -1349,6 +1349,17 @@ export const CHECKS = [
         // (2026-12-22: all but the first were painted white)
         const faint = await L.faintLines( p );
         t.ok( ! faint.length, 'every numbered line to write on can be seen', 'not seen: ' + faint.join( ', ' ) );
+        // (2026-12-26: "Linea supracondylaris me…"; a long answer had no Latin name at all)
+        const words = await p.evaluate( async () => {
+          const { latinOf } = await import( './js/content.js' ), pins = ( await import( './js/note_page.js' ) ).openPage().label.pins;
+          const all = ( sel ) => [ ...document.querySelectorAll( '.np-label.answers ' + sel ) ];
+          return { want: pins.map( ( q ) => latinOf( q.id ) ).filter( Boolean ), latin: all( '.np-label-latin' ).map( ( e ) => e.textContent ),
+            cut: [ ...all( '.np-label-answer' ), ...all( '.np-label-latin' ) ].filter( ( e ) => e.scrollWidth > e.clientWidth ).map( ( e ) => e.textContent ) };
+        } );
+        // (2026-12-26: the head of the femur was a blank whose answer was "hip joint")
+        const ids = await p.evaluate( async () => { const { labelEntries } = await import( './js/note_page.js' ); return labelEntries( window.skullApp, 'femur_r' ).map( ( e ) => e.id ); } );
+        t.ok( ids.includes( 'femur.head' ) && ! ids.some( ( id ) => /^(joint\.hip|joint\.knee|space\.popliteal_fossa)@/.test( id ) ), 'the page asks for the bone\'s own places, not for a joint painted over them', ids.join( ' ' ) );
+        t.ok( words.want.length > 0 && words.want.join() === words.latin.join() && ! words.cut.length, 'every answer has its whole Latin name, none cut', JSON.stringify( words ) );
         await t.shot( 'label-answers' );
       }
     },
@@ -2851,6 +2862,8 @@ export const CHECKS = [
           for ( const row of await open( p, group.id ) ) { seen ++; if ( ! row.go || row.no3d ) bare.push( group.id + ' ' + row.other ); }
         }
         t.ok( seen > 25 && ! bare.length, 'femur, only bones loaded: every row leads to its part, also to muscles and ligaments that are not in the view', JSON.stringify( { seen, bare } ) );
+        const empty = ( await groups( p ) ).filter( ( g ) => ! g.rows ).map( ( g ) => g.name );
+        t.ok( ! empty.length, 'no heading says "coming later" in the leg, which has every layer', empty.join( ', ' ) );
         await t.shot( 'relations-femur' );
         // 2. to another bone of the model, and back
         await open( p, 'joints' );
@@ -2864,6 +2877,9 @@ export const CHECKS = [
         t.ok( femur.selected === 'femur_r' && femur.tab === 'relations' && femur.open === 'joints' && ! femur.back, 'back: the femur, its Relations tab and its open group', JSON.stringify( femur ) );
         // 3. to a space painted on the bone, and back
         await open( p, 'spaces' );
+        const scroll = () => p.evaluate( async () => ( await import( './js/ui.js' ) ).cardScroll() ), arrow = p.locator( `${ tab } .rel-row[data-other="space.popliteal_fossa"] .rel-go` ).first();
+        await arrow.scrollIntoViewIfNeeded(); await p.waitForTimeout( 300 );
+        const from = await scroll();
         await go( p, 'space.popliteal_fossa' );
         await until( p, () => !! window.skullApp.landmarks?.active );
         const fossa = await state( p );
@@ -2874,8 +2890,9 @@ export const CHECKS = [
         await p.locator( '#card-back' ).tap();
         await until( p, () => ! window.skullApp.landmarks?.active );
         const again = await state( p );
-        const row = await inSight( p, [ `${ tab } .rel-row[data-other="space.popliteal_fossa"] .rel-go`, `${ tab } .rel-grp[data-group="spaces"] .rel-grp-head` ] );
-        t.ok( again.selected === 'femur_r' && again.tab === 'relations' && again.open === 'spaces' && ! again.place && row.every( Boolean ), 'back from the fossa: the femur\'s Relations tab again, scrolled to where it was', JSON.stringify( { ...again, row } ) );
+        // (its row in sight and the card scrolled as she left it, whatever stands above the row)
+        const row = await inSight( p, [ `${ tab } .rel-row[data-other="space.popliteal_fossa"] .rel-go` ] ), to = await scroll();
+        t.ok( again.selected === 'femur_r' && again.tab === 'relations' && again.open === 'spaces' && ! again.place && row.every( Boolean ) && to.every( ( y, i ) => Math.abs( y - from[ i ] ) <= 2 ), 'back from the fossa: the femur\'s Relations tab again, scrolled to where it was', JSON.stringify( { ...again, row, from, to } ) );
         // 4. to a whole of a layer that is not loaded: the iliopsoas is two muscles, both lit
         await open( p, 'muscles' );
         await away( p, 'muscle.iliopsoas' );
@@ -3695,7 +3712,9 @@ export const CHECKS = [
       t.ok( picks.length >= 5 && picks.every( ( x ) => x.moved === 0 ), 'a part slid by hand stays where it was put when other parts are picked after it (' + picks.length + ' picks)', J( picks ) );
       t.ok( picks.every( ( x ) => x.ms <= 150 ), 'such a pick does not hold the page (' + picks.map( ( x ) => x.ms ).join( ', ' ) + ' ms, at most 150)', J( picks ) );
       t.ok( picks.every( ( x ) => ! x.in && ! x.idle && x.off <= 40 ), 'the part picked then goes to its place, or as near as it is free of the one that was slid (' + picks.map( ( x ) => x.off ).join( ', ' ) + ' mm off)', J( picks ) );
-      t.ok( picks.every( ( x ) => x.other <= 20 ), 'and the others open up around it as after any pick, but for the few that make room (' + picks.map( ( x ) => x.other ).join( ', ' ) + ' parts, at most 20)', J( picks ) );
+      // (at most 30 since 11.8.0, 20 before: the arm's arteries and veins lie round the humerus too, and 9 of them step aside for it where it
+      // was slid, with the 12 parts that did before; none further than the 40 mm of the rule)
+      t.ok( picks.every( ( x ) => x.other <= 30 ), 'and the others open up around it as after any pick, but for the few that make room (' + picks.map( ( x ) => x.other ).join( ', ' ) + ' parts, at most 30)', J( picks ) );
       t.ok( r.every( ( o ) => ! o.back.length && o.out ), 'the slid part picked again: its spread is as it was left, the part out on its rail', J( r ) );
       t.ok( r.every( ( o ) => ! o.home.length ), 'and sent back it stands as if it had never been moved', J( r ) );
       t.ok( r.every( ( o ) => o.put === 0 ), '"Put back" brings every part home', J( r ) );
@@ -5176,14 +5195,19 @@ export const CHECKS = [
         // switched off since: without that the femur turned by 118 degrees)
         { sec: 'mix-lower_limb--bone-muscle-ligament', picks: { patella_r: 'front', 'lig.patellar_r': 'front', 'muscle.tibialis_anterior_r': 'front', tibia_r: 'front', 'muscle.gluteus_maximus_r': 'back', metatarsal_1_r: '' }, stays: [ 'muscle.vastus_intermedius_r', 'muscle.popliteus_r', 'lig.anterior_cruciate_r' ], again: 'femur_r' },
         { sec: 'mix-lower_limb--bone-muscle-ligament', left: true, picks: { patella_r: 'front', 'muscle.tibialis_anterior_r': 'front' } },
+        // (2026-12-23) two sides that show as much of a part: from the front. New ligaments moved the dots of the knee's capsule a
+        // little, and the femur was looked at from behind. And a side from which nothing shows is no side to keep: the right
+        // transversus thoracis was looked at from the front, through the breastbone, the left one from behind
+        { sec: 'mix-lower_limb--bone-ligament', level: 'medium', picks: { femur_r: 'front' } },
+        { sec: 'mix-thorax--bone-muscle-ligament', level: 'medium', picks: { 'muscle.transversus_thoracis_r': 'back', 'muscle.transversus_thoracis_l': 'back' } },
         { sec: 'mix-upper_limb--bone-muscle-ligament', picks: { 'muscle.biceps_brachii_r': 'front', 'muscle.palmaris_longus_r': 'front', 'muscle.triceps_brachii_r': 'back', humerus_r: '' }, stays: [ 'muscle.supinator_r', 'lig.annular_radius_r' ] },
         // (stays: what lies deep, inside the voice box and under the jaw muscles, keeps the side it lies on)
         { sec: 'mix-skull--bone-muscle-ligament-nerve', picks: { 'muscle.masseter_r': '', 'nerve.facial_r': '', 'muscle.temporalis_l': '' }, stays: [ 'lig.vocal_r', 'larynx.arytenoid_cartilage_r', 'muscle.lateral_pterygoid_r' ] },
         // (the ear bones lie inside the temporal bones: looked at from their own side, from close by)
         { sec: 'skull', picks: {}, stays: [ 'temporal_bone_r', 'mandible', 'occipital_bone', 'zygomatic_bone_l', 'parietal_bone_r', 'malleus_r', 'incus_l', 'stapes_r' ] },
       ];
-      await Promise.all( VIEWS.map( async ( { sec, left = false, picks, stays = [], again = null } ) => {
-        const { ctx, page: p } = await t.open( '?section=' + sec + '&level=low' );
+      await Promise.all( VIEWS.map( async ( { sec, level = 'low', left = false, picks, stays = [], again = null } ) => {
+        const { ctx, page: p } = await t.open( '?section=' + sec + '&level=' + level );
         await p.waitForFunction( ( ids ) => window.skullApp?.viewer?.level && ids.every( ( id ) => window.skullApp.viewer.parts.has( id ) ), [ ...Object.keys( picks ), ...stays ], { timeout: 240000 } ); await L.dismissHints( p );
         const r = await p.evaluate( async ( [ ids, stays, left ] ) => {
           const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { look } = await import( new URL( 'js/play_view.js', location.href ).href );
