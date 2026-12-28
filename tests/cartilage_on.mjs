@@ -90,16 +90,17 @@ const out = await p.evaluate( async ( [ share, shares, only ] ) => {
         if ( worst > 1e-5 ) rows.push( { level, id, motion: mid, problem: 'off its bone by ' + ( worst * 1000 ).toFixed( 3 ) + ' mm' } );
         else if ( should && ! moved ) rows.push( { level, id, motion: mid, problem: 'its bone turns but it stays' } );
       }
-      // the ink lines: each end with its own bone (the lines are in the world's frame: no part matrix on them)
+      // the ink lines: each end with its own bone (on a part that bends each end is put where it belongs; on one that turns whole they
+      // stay as at rest and are turned with it as they are drawn: js/inner-lines.js)
       for ( const [ id, o ] of info ) {
         if ( ! o.lines ) continue;
-        const g = L.mesh.geometry, A = g.getAttribute( 'aA' ).array, B = g.getAttribute( 'aB' ).array, { from, ol, a, b } = o.lines;
+        const g = L.mesh.geometry, A = g.getAttribute( 'aA' ).array, B = g.getAttribute( 'aB' ).array, { from, ol, a, b } = o.lines, W = v._motionLines?.has( id ) ? null : v.parts.get( id ).mesh.matrix.elements;
         let at = 0, worst = 0, off = 0;
         for ( const [ bid, k ] of ol ) {
           const M = v.parts.get( bid ).mesh.matrix.elements;
           for ( let i = at; i < at + k; i ++ ) for ( const [ now, rest ] of [ [ A, a ], [ B, b ] ] ) {
-            const want = ap( M, rest, i * 3 ), o3 = ( from + i ) * 3;
-            const d = Math.hypot( now[ o3 ] - want[ 0 ], now[ o3 + 1 ] - want[ 1 ], now[ o3 + 2 ] - want[ 2 ] );
+            const want = ap( M, rest, i * 3 ), o3 = ( from + i ) * 3, is = W ? ap( W, now, o3 ) : now.subarray( o3, o3 + 3 );
+            const d = Math.hypot( is[ 0 ] - want[ 0 ], is[ 1 ] - want[ 1 ], is[ 2 ] - want[ 2 ] );
             if ( d > worst ) worst = d;
             if ( d > 1e-5 ) off ++;
           }
