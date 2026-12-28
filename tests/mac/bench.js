@@ -1,7 +1,7 @@
 // Put into the app's page by serve.mjs (?bench=...): the app is used as a finger would use it, times itself, and tells the server.
 // It knows only what every version since 11.0 has, so that an old version and a new one can be measured the same way.
 ( async () => {
-  const q = new URLSearchParams( location.search ), tag = q.get( 'tag' ) || '?', steps = ( q.get( 'bench' ) || 'facts' ).split( ',' ), quick = q.has( 'quick' );   // (quick: only to see that it works)
+  const q = new URLSearchParams( location.search ), tag = q.get( 'tag' ) || '?', steps = ( q.get( 'bench' ) || 'facts' ).split( ',' ), quick = q.has( 'quick' ), load = + q.get( 'load' ) || 1;   // (quick: only to see that it works)
   const now = () => performance.now(), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
   const r1 = ( x ) => Number.isFinite( x ) ? Math.round( x * 10 ) / 10 : null, r2 = ( x ) => Number.isFinite( x ) ? Math.round( x * 100 ) / 100 : null;
   const say = ( what, data ) => fetch( '/__say', { method: 'POST', body: JSON.stringify( { tag, what, s: r1( now() / 1000 ), data } ) } ).catch( () => {} );
@@ -15,6 +15,11 @@
   const beat = [], work = [];
   requestAnimationFrame( function tick( t ) { beat.push( t ); requestAnimationFrame( tick ); } );
   const watch = () => { const v = V(); if ( v.__watched ) return; v.__watched = true; const real = v.renderNow; v.renderNow = function () { const a = now(); try { return real.call( v ); } finally { work.push( [ a, now() - a, v.lastInfo?.triangles || 0 ] ); } }; };
+  // load=3: every picture is worked out and drawn three times over, as on a chip a third as fast as this one (an iPad of 2020 beside an M1)
+  const heavier = () => {
+    const v = V(), P = v.picture, more = ( o, k ) => { const f = o[ k ]; o[ k ] = function ( ...a ) { for ( let i = 1; i < load; i ++ ) f.apply( this, a ); return f.apply( this, a ); }; };
+    more( v, '_draw' ); if ( P?._put ) more( P, '_put' );
+  };
   const frames = ( from, to ) => {
     const t = beat.filter( ( x ) => x >= from && x <= to ), d = t.slice( 1 ).map( ( x, i ) => x - t[ i ] ).sort( ( a, b ) => a - b ), w = work.filter( ( x ) => x[ 0 ] >= from && x[ 0 ] <= to );
     const at = ( p ) => d.length ? r1( d[ Math.min( d.length - 1, Math.floor( d.length * p ) ) ] ) : null, ms = w.map( ( x ) => x[ 1 ] ).sort( ( a, b ) => a - b );
@@ -134,7 +139,9 @@
     const kindOf = ( k ) => {
       if ( /^(texSub|texImage|bufferSub|bufferData)/.test( k ) ) return 'up';
       if ( ! P.now ) return /^(clear$|blit|invalidate|draw)/.test( k ) ? 'put' : '';   // (the picture is finished: js/picture.js end)
-      const map = to !== P.now.all;
+      const both = !! P.now.both && to === P.now.both, map = ! both && to !== P.now.all;   // (both: every part drawn once, js/once.js)
+      if ( both && /^(draw(Arrays|Elements)|multiDraw)/.test( k ) ) return 'parts';
+      if ( /^clearBuffer/.test( k ) ) return 'wipe';
       if ( /^(draw(Arrays|Elements)|multiDraw)/.test( k ) ) return /widths/.test( prog ) ? 'widths' : map ? 'map' : /ink/.test( prog ) ? 'ink' : /^cel/.test( prog ) ? 'parts' : /line/.test( prog ) ? 'lines' : 'other';
       return k === 'clear' ? map ? 'map' : 'wipe' : '';
     };
@@ -297,7 +304,7 @@
           rows[ name ] = Math.min( rows[ name ] ?? Infinity, r2( ms ) );
           await wait( 20 );
         }
-        out[ tag ] = { ...rows, k: Math.round( v.lastInfo.triangles / 1000 ), size: [ P.w, P.h ], squares: I.lastMask?.on ?? null, of: I.lastMask?.all };
+        out[ tag ] = { ...rows, once: v.once?.why ?? null, k: Math.round( v.lastInfo.triangles / 1000 ), size: [ P.w, P.h ], squares: I.lastMask?.on ?? null, of: I.lastMask?.all };
         await say( 'replay ' + tag, out[ tag ] );
       };
       const at = ( ratio ) => { v.forcedRatio = ratio; v.setRatioNow( ratio ); };
@@ -310,7 +317,7 @@
         };
         at( 2 );
         await measure( 'rest', 'full' ); await measure( 'slow', 'move' );
-        if ( brief ) return near();
+        if ( brief ) { for ( const r of [ 1.5, 1 ] ) { at( r ); await measure( 'slow, size ' + r, 'move', [ 'all', 'one triangle each' ] ); } at( 2 ); return near(); }
         for ( const n of [ 0, 2 ] ) { put( n ); await measure( 'rest, samples ' + n, 'full', few ); await measure( 'slow, samples ' + n, 'move', few ); }
         put( had );
         for ( const r of [ 1.5, 1, 0.1 ] ) { at( r ); await measure( 'rest, size ' + r, 'full', few ); await measure( 'slow, size ' + r, 'move', few ); }
@@ -370,6 +377,7 @@
   for ( let i = 0; i < 1800 && ! ( V() && document.getElementById( 'loading' )?.hidden ); i ++ ) await wait( 100 );
   if ( ! V() ) { await say( 'done', 'the app never came' ); return; }
   watch();
+  if ( load > 1 ) heavier();
   await say( 'ready', { quiet: await quiet( 120000, 2500 ), level: V().level } );
   for ( const s of steps ) {
     try { await say( s, await DO[ s ]() ); } catch ( e ) { await say( s, 'failed: ' + ( e.stack || e ) ); }
