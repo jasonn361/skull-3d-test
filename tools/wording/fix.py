@@ -53,14 +53,20 @@ def quoted(s):
 LABEL = re.compile(r'^([^:.]{2,30}): (.+?)\.?$', re.S)
 
 
-def body(old, new):
-    """A labelled line as some builders keep it, without its label and its full stop ("Origin: " + text + "."):
-    (old text, new text), or None when the two lines do not carry the same label or the text is too short to be told
-    from a name."""
+def bodies(old, new):
+    """A labelled line as some builders keep it, without its label ("Origin: " + text + "."): the pairs (old text,
+    new text) to look for, with and without the full stop, and with a capital first letter (a builder that lowers
+    it behind the label). Nothing when the two lines do not carry the same label or the text is too short to be
+    told from a name."""
     a, b = LABEL.match(old), LABEL.match(new)
-    if a and b and a.group(1) == b.group(1) and len(a.group(2)) >= 12 and a.group(2) != b.group(2):
-        return a.group(2), b.group(2)
-    return None
+    if not (a and b and a.group(1) == b.group(1) and len(a.group(2)) >= 12 and a.group(2) != b.group(2)):
+        return []
+    x, y = a.group(2), b.group(2)
+    cap = lambda t: t[:1].upper() + t[1:]
+    pairs = [(x, y), (x + '.', y + '.')]
+    if cap(x) != x:
+        pairs += [(cap(x), cap(y)), (cap(x) + '.', cap(y) + '.')]
+    return pairs
 
 
 # tools whose short texts are the Play row's words, not a card's line without its label: only whole sentences there
@@ -72,7 +78,7 @@ def fix_source(text, tables, rel=''):
     bare = not rel.startswith(NO_BODY)
     for lang in texts.LANGS:
         for old, new in tables[lang].items():
-            for a, b in filter(None, ((old, new), body(old, new) if bare else None)):
+            for a, b in [(old, new)] + (bodies(old, new) if bare else []):
                 if a not in text and a.replace("'", "\\'") not in text and a.replace('"', '\\"') not in text:
                     continue
                 for form, q in quoted(a):

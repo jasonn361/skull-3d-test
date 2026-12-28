@@ -11,8 +11,8 @@
     "en": "capsule of the TMJ"
    },
    "text": {
-    "vi": "Chỗ bám: bao khớp bám từ bờ hõm hàm dưới, bọc quanh củ khớp xương thái dương và bám vào cổ xương hàm dưới.",
-    "en": "Attachments: the capsule starts at the edges of the mandibular fossa, surrounds the articular tubercle of the temporal bone and attaches to the neck of the mandible."
+    "vi": "Chỗ bám: bao khớp bám vào bờ hố hàm dưới, bọc quanh củ khớp xương thái dương và bám vào cổ xương hàm dưới.",
+    "en": "Attachments: the capsule is attached to the margins of the mandibular fossa, encloses the articular tubercle of the temporal bone and is attached below to the neck of the mandible."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -37,7 +37,7 @@
    },
    "text": {
     "vi": "Chức năng: bao khớp lỏng nên hàm dưới có thể trượt ra trước; phần ngoài của bao dày lên tạo thành dây chằng ngoài.",
-    "en": "Function: it is loose, so the jaw can glide forwards; its outer part thickens into the lateral ligament."
+    "en": "Function: it is lax, which allows the mandible to glide forwards; its lateral part is thickened to form the lateral ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -61,8 +61,8 @@
     "en": "articular disc of the TMJ"
    },
    "text": {
-    "vi": "Chỗ bám: đĩa khớp nằm giữa chỏm xương hàm dưới và hõm hàm dưới; bờ đĩa dính vào bao khớp.",
-    "en": "Attachments: the articular disc lies between the head of the mandible and the mandibular fossa; its edges are joined to the capsule."
+    "vi": "Chỗ bám: đĩa khớp nằm giữa chỏm xương hàm dưới và hố hàm dưới; bờ đĩa dính vào bao khớp.",
+    "en": "Attachments: the articular disc lies between the head of the mandible and the mandibular fossa; its margins are attached to the capsule."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -112,7 +112,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng ngoài là phần dày lên ở mặt ngoài bao khớp, đi từ củ khớp tới cổ xương hàm dưới.",
-    "en": "Attachments: the lateral ligament is the thickened outer part of the capsule, running from the articular tubercle to the neck of the mandible."
+    "en": "Attachments: the lateral ligament is the thickened lateral part of the capsule, running from the articular tubercle to the neck of the mandible."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -137,7 +137,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng tăng cường phía ngoài khớp và góp phần ngăn trật khớp ra sau.",
-    "en": "Function: it strengthens the joint on the outer side and helps prevent the jaw dislocating backwards."
+    "en": "Function: it reinforces the joint laterally and helps to prevent posterior dislocation of the mandible."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -162,7 +162,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng bướm – hàm dưới đi từ gai xương bướm tới lưỡi xương hàm dưới, ở phía trong khớp.",
-    "en": "Attachments: the sphenomandibular ligament runs from the spine of the sphenoid bone to the lingula of the mandible, on the inner side of the joint."
+    "en": "Attachments: the sphenomandibular ligament runs from the spine of the sphenoid bone to the lingula of the mandible, on the medial side of the joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -190,7 +190,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng nằm ở phía trong khớp, tách rời bao khớp, là dây chằng phụ (ngoài bao) của khớp.",
-    "en": "Function: it lies on the inner side of the joint, apart from the capsule, and is an accessory (extrinsic) ligament of the joint."
+    "en": "Function: it lies on the medial side of the joint, separate from the capsule, and is an accessory (extrinsic) ligament of the joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -215,7 +215,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng trâm – hàm dưới đi từ mỏm trâm xương thái dương tới góc và bờ sau xương hàm dưới.",
-    "en": "Attachments: the stylomandibular ligament runs from the styloid process of the temporal bone to the angle and back border of the mandible."
+    "en": "Attachments: the stylomandibular ligament runs from the styloid process of the temporal bone to the angle and posterior border of the mandible."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -268,7 +268,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng chân bướm – gai đi từ bờ sau mảnh ngoài chân bướm tới gai xương bướm.",
-    "en": "Attachments: the pterygospinous ligament runs from the back border of the lateral pterygoid plate to the spine of the sphenoid bone."
+    "en": "Attachments: the pterygospinous ligament runs from the posterior border of the lateral pterygoid plate to the spine of the sphenoid bone."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -292,8 +292,8 @@
     "en": "pterygospinous ligament"
    },
    "text": {
-    "vi": "Chức năng: dây chằng đôi khi cốt hóa; khi đó nó khép một lỗ cho các nhánh của thần kinh hàm dưới đi tới các cơ nhai.",
-    "en": "Function: it sometimes turns to bone; it then closes a foramen through which branches of the mandibular nerve pass to the chewing muscles."
+    "vi": "Chức năng: dây chằng đôi khi cốt hóa; khi đó dây chằng khép kín một lỗ cho các nhánh của thần kinh hàm dưới đi tới các cơ nhai.",
+    "en": "Function: it is sometimes ossified; it then completes a foramen through which branches of the mandibular nerve pass to the muscles of mastication."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -343,7 +343,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng góp phần treo xương móng và là nguyên ủy của những thớ cao nhất của cơ khít hầu giữa.",
-    "en": "Function: it helps hang the hyoid bone and gives origin to the highest fibres of the middle pharyngeal constrictor."
+    "en": "Function: it helps to suspend the hyoid bone and gives origin to the uppermost fibres of the middle pharyngeal constrictor."
    },
    "depth": "core",
    "status": "cross_checked",
