@@ -250,7 +250,7 @@
       "en": "Try Pulling My Aorta: the order in which blood passes through the valves. Tricuspid, Pulmonary, Mitral, Aortic."
      },
      "why": {
-      "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).",
+      "vi": "Trước hết, máu đi qua tim phải (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).",
       "en": "Blood first passes through the right side of the heart (tricuspid and pulmonary valves), goes to the lungs and then passes through the left side (mitral and aortic valves)."
      },
      "refers_to": [
@@ -284,7 +284,7 @@
       "vi": "“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ)."
      },
      "why": {
-      "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ)."
+      "vi": "Trước hết, máu đi qua tim phải (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ)."
      },
      "refers_to": [
       "organ.pulmonary_valve"
@@ -327,7 +327,7 @@
       "en": "Try Pulling My Aorta: the order in which blood passes through the valves. Tricuspid, Pulmonary, Mitral, Aortic."
      },
      "why": {
-      "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).",
+      "vi": "Trước hết, máu đi qua tim phải (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).",
       "en": "Blood first passes through the right side of the heart (tricuspid and pulmonary valves), goes to the lungs and then passes through the left side (mitral and aortic valves)."
      },
      "refers_to": [
@@ -361,7 +361,7 @@
       "vi": "“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ)."
      },
      "why": {
-      "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ)."
+      "vi": "Trước hết, máu đi qua tim phải (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ)."
      },
      "refers_to": [
       "organ.aortic_valve"

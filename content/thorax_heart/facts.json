@@ -47,8 +47,8 @@
    "about": "organ.right_ventricle",
    "kind": "function",
    "text": {
-    "vi": "Tâm thất phải nhận máu từ tâm nhĩ phải rồi bơm máu qua lỗ động mạch phổi (có van thân động mạch phổi) vào thân động mạch phổi để đưa máu lên phổi.",
-    "en": "The right ventricle receives blood from the right atrium and pumps it through the pulmonary orifice (guarded by the pulmonary valve) into the pulmonary trunk, which carries it to the lungs."
+    "vi": "Tâm thất phải nhận máu từ tâm nhĩ phải rồi bơm máu qua lỗ thân động mạch phổi (có van thân động mạch phổi) vào thân động mạch phổi để đưa máu lên phổi.",
+    "en": "The right ventricle receives blood from the right atrium and pumps it through the opening of the pulmonary trunk (guarded by the pulmonary valve) into the pulmonary trunk, which carries it to the lungs."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -133,7 +133,7 @@
    "kind": "identity",
    "text": {
     "vi": "Van ba lá có ba lá van: lá trước, lá sau và lá vách.",
-    "en": "The tricuspid valve has three cusps: anterior, posterior and septal."
+    "en": "The tricuspid valve has three leaflets: anterior, posterior and septal."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -174,7 +174,7 @@
    "kind": "identity",
    "text": {
     "vi": "Van hai lá có hai lá van: lá trước và lá sau.",
-    "en": "The mitral valve has two cusps: anterior and posterior."
+    "en": "The mitral valve has two leaflets: anterior and posterior."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -192,8 +192,8 @@
    "about": "organ.pulmonary_valve",
    "kind": "function",
    "text": {
-    "vi": "Van thân động mạch phổi nằm ở lỗ động mạch phổi, giữa tâm thất phải và thân động mạch phổi: van mở khi tâm thất phải co và đóng lại khi tâm thất giãn, ngăn máu chảy ngược về tâm thất.",
-    "en": "The pulmonary valve lies at the pulmonary orifice, between the right ventricle and the pulmonary trunk: it opens when the right ventricle contracts and closes when the ventricle relaxes, preventing blood from flowing back into the ventricle."
+    "vi": "Van thân động mạch phổi nằm ở lỗ thân động mạch phổi, giữa tâm thất phải và thân động mạch phổi: van mở khi tâm thất phải co và đóng lại khi tâm thất giãn, ngăn máu chảy ngược về tâm thất.",
+    "en": "The pulmonary valve lies at the opening of the pulmonary trunk, between the right ventricle and the pulmonary trunk: it opens when the right ventricle contracts and closes when the ventricle relaxes, preventing blood from flowing back into the ventricle."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -275,7 +275,7 @@
    "kind": "function",
    "text": {
     "vi": "Ngoại tâm mạc là túi sợi và thanh mạc bao quanh tim và gốc các mạch máu lớn; túi này giữ tim tại chỗ trong trung thất và ngăn tim giãn quá mức, còn lớp dịch mỏng bên trong làm giảm ma sát khi tim co bóp.",
-    "en": "The pericardium is a fibroserous sac that encloses the heart and the roots of the great vessels; it holds the heart in place in the mediastinum and prevents it from overfilling, and the thin film of fluid inside it reduces friction as the heart beats."
+    "en": "The pericardium is a fibroserous sac that encloses the heart and the roots of the great vessels; it holds the heart in place in the mediastinum and prevents its overdistension, and the thin film of fluid inside it reduces friction as the heart beats."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -508,7 +508,7 @@
    "about": "organ.heart.apex",
    "kind": "identity",
    "text": {
-    "vi": "Đỉnh tim hướng ra trước và sang trái, nằm ngay sau thành ngực, ngang mức khoang gian sườn 5 bên trái.",
+    "vi": "Đỉnh tim hướng ra trước và sang trái, nằm ngay sau thành ngực, ngang mức khoang gian sườn V bên trái.",
     "en": "The apex of the heart is directed forwards and to the left and lies just behind the thoracic wall, at the level of the left fifth intercostal space."
    },
    "depth": "core",
@@ -666,7 +666,7 @@
    "about": "organ.heart.interatrial_sulcus",
    "kind": "identity",
    "text": {
-    "vi": "Rãnh gian nhĩ chạy dọc trên đáy tim, ngăn cách tâm nhĩ phải với tâm nhĩ trái.",
+    "vi": "Rãnh gian nhĩ chạy dọc ở đáy tim, ngăn cách tâm nhĩ phải với tâm nhĩ trái.",
     "en": "The interatrial groove runs vertically on the base of the heart and separates the right atrium from the left atrium."
    },
    "depth": "core",
@@ -954,7 +954,7 @@
    "kind": "identity",
    "text": {
     "vi": "Lá vách là lá của van ba lá nằm về phía vách gian thất.",
-    "en": "The septal leaflet is the leaflet of the tricuspid valve that lies on the side of the interventricular septum."
+    "en": "The septal leaflet is the leaflet of the tricuspid valve that lies towards the interventricular septum."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -973,7 +973,7 @@
    "kind": "identity",
    "text": {
     "vi": "Lá trước là lá của van hai lá nằm về phía lỗ động mạch chủ.",
-    "en": "The anterior leaflet is the leaflet of the mitral valve that lies on the side of the aortic orifice."
+    "en": "The anterior leaflet is the leaflet of the mitral valve that lies towards the aortic orifice."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -994,8 +994,8 @@
    "about": "organ.mitral_valve.posterior_leaflet",
    "kind": "identity",
    "text": {
-    "vi": "Lá sau là lá của van hai lá nằm về phía thành ngoài của tâm thất trái.",
-    "en": "The posterior leaflet is the leaflet of the mitral valve that lies on the side of the lateral wall of the left ventricle."
+    "vi": "Lá sau là lá của van hai lá nằm về phía thành bên của tâm thất trái.",
+    "en": "The posterior leaflet is the leaflet of the mitral valve that lies towards the lateral wall of the left ventricle."
    },
    "depth": "core",
    "status": "cross_checked",

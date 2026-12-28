@@ -332,7 +332,7 @@ def tips():
                       'Hai nhánh, hai rãnh: nhánh gian thất trước đi xuống trong rãnh gian thất trước, nhánh mũ đi vòng trong rãnh vành.',
                       'Two branches, two grooves: the anterior interventricular branch descends in the anterior interventricular sulcus, and the circumflex branch curves round in the coronary sulcus.',
                       'Tên của mỗi nhánh cho biết đường đi của nhánh đó: “gian thất” nghĩa là giữa hai tâm thất; “mũ”, tiếng Latin “circumflexus”, nghĩa là uốn vòng quanh.',
-                      'The name of each branch tells its course: “interventricular” means between the ventricles, “circumflex” means bent around.', [A_L]),
+                      'The name of each branch tells its course: “interventricular” means between the ventricles, and “circumflex” means bent around.', [A_L]),
         **{v: _from_facts(v + '.r1', v, three, [V, Y, T, SP], *vein, [GREAT, MID_, SMALL]) for v in (GREAT, MID_, SMALL)},
         FRONT: _from_facts(FRONT + '.r1', FRONT, [_f(FRONT, 'origin')], [V, 'wp-anterior-cardiac-veins'],
                            'Các tĩnh mạch tim trước “đi tắt”: không vòng ra sau tới xoang tĩnh mạch vành mà đổ thẳng vào tâm nhĩ phải ngay ở phía trước.',

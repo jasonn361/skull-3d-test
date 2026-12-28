@@ -419,7 +419,7 @@
     "core": [
      {
       "vi": "Phổi phải có ba thùy: thùy trên, thùy giữa và thùy dưới, ngăn cách nhau bởi khe ngang và khe chếch.",
-      "en": "The right lung has three lobes, superior, middle and inferior, separated by the horizontal and the oblique fissure.",
+      "en": "The right lung has three lobes, superior, middle and inferior, separated by the horizontal and oblique fissures.",
       "facts_in_text": [
        "f.thorax_respiratory.o_right_lung"
       ]
@@ -1443,7 +1443,7 @@
      },
      {
       "vi": "Qua cơ hoành, mặt này của phổi phải nằm trên gan, còn mặt này của phổi trái nằm trên đáy vị của dạ dày.",
-      "en": "Separated from them by the diaphragm, this surface of the right lung lies above the liver, and that of the left lung above the fundus of the stomach.",
+      "en": "This surface of the right lung lies above the liver, and that of the left lung above the fundus of the stomach, separated from them by the diaphragm.",
       "facts_in_text": [
        "f.organ.lung.diaphragmatic_surface.more"
       ]
@@ -1475,8 +1475,8 @@
    "text": {
     "core": [
      {
-      "vi": "Mặt gian thùy là mặt mà qua đó các thùy phổi áp vào nhau ở các khe gian thùy.",
-      "en": "The interlobar surface is the surface by which the lobes of the lung face each other in the fissures.",
+      "vi": "Mặt gian thùy là mặt nơi các thùy phổi áp vào nhau, ở các khe gian thùy.",
+      "en": "The interlobar surface is the surface along which the lobes of the lung face each other in the fissures.",
       "facts_in_text": [
        "f.organ.lung.interlobar_surface.identity"
       ]
@@ -1546,7 +1546,7 @@
       ]
      },
      {
-      "vi": "Ở phổi phải, bờ trước chạy xuống tới sụn sườn 6; ở phổi trái, bờ trước tới sụn sườn 4 thì vòng ra ngoài, tạo nên khuyết tim.",
+      "vi": "Ở phổi phải, bờ trước chạy xuống tới sụn sườn VI; ở phổi trái, bờ trước tới sụn sườn IV thì vòng ra ngoài, tạo nên khuyết tim.",
       "en": "In the right lung the anterior border descends to the sixth costal cartilage; in the left lung it turns laterally at the fourth costal cartilage, forming the cardiac notch.",
       "facts_in_text": [
        "f.organ.lung.anterior_border.more"
@@ -1905,7 +1905,7 @@
    "text": {
     "core": [
      {
-      "vi": "Đây là vết ấn của động mạch dưới đòn trên mặt trung thất của phổi, phía trên rốn phổi và gần đỉnh phổi.",
+      "vi": "Đây là vết ấn của động mạch dưới đòn ở mặt trung thất của phổi, phía trên rốn phổi và gần đỉnh phổi.",
       "en": "This is the impression of the subclavian artery on the mediastinal surface of the lung, above the hilum and near the apex.",
       "facts_in_text": [
        "f.organ.lung.groove_subclavian_artery.identity"
@@ -1939,7 +1939,7 @@
    "text": {
     "core": [
      {
-      "vi": "Đây là vết ấn của tĩnh mạch cánh tay đầu trên mặt trung thất của phổi, phía trên rốn phổi.",
+      "vi": "Đây là vết ấn của tĩnh mạch cánh tay đầu ở mặt trung thất của phổi, phía trên rốn phổi.",
       "en": "This is the impression of the brachiocephalic vein on the mediastinal surface of the lung, above the hilum.",
       "facts_in_text": [
        "f.organ.lung.groove_brachiocephalic_vein.identity"
@@ -1971,7 +1971,7 @@
    "text": {
     "core": [
      {
-      "vi": "Đây là vết ấn của tĩnh mạch đơn trên mặt trung thất của phổi phải, sát rốn phổi.",
+      "vi": "Đây là vết ấn của tĩnh mạch đơn ở mặt trung thất của phổi phải, sát rốn phổi.",
       "en": "This is the impression of the azygos vein on the mediastinal surface of the right lung, close to the hilum.",
       "facts_in_text": [
        "f.organ.right_lung.groove_azygos_vein.identity"
@@ -2005,7 +2005,7 @@
    "text": {
     "core": [
      {
-      "vi": "Đây là vết ấn của thực quản trên mặt trung thất của phổi phải, phía sau rốn phổi.",
+      "vi": "Đây là vết ấn của thực quản ở mặt trung thất của phổi phải, phía sau rốn phổi.",
       "en": "This is the impression of the oesophagus on the mediastinal surface of the right lung, behind the hilum.",
       "facts_in_text": [
        "f.organ.right_lung.groove_oesophagus.identity"
@@ -2037,7 +2037,7 @@
    "text": {
     "core": [
      {
-      "vi": "Đây là vết ấn của động mạch chủ trên mặt trung thất của phổi trái: cung động mạch chủ ở trên rốn phổi, động mạch chủ xuống ở phía sau rốn phổi.",
+      "vi": "Đây là vết ấn của động mạch chủ ở mặt trung thất của phổi trái: cung động mạch chủ ở trên rốn phổi, động mạch chủ xuống ở phía sau rốn phổi.",
       "en": "This is the impression of the aorta on the mediastinal surface of the left lung: the aortic arch above the hilum, the descending aorta behind it.",
       "facts_in_text": [
        "f.organ.left_lung.groove_aorta.identity"
@@ -2221,7 +2221,7 @@
    "text": {
     "core": [
      {
-      "vi": "Phân thùy này của thùy dưới phổi phải nhận khí từ phế quản phân thùy đỉnh (B6).",
+      "vi": "Phân thùy này của thùy dưới phổi phải nhận khí từ phế quản phân thùy đỉnh của thùy dưới (B6).",
       "en": "This segment of the inferior lobe of the right lung receives its air from the superior segmental bronchus (B6).",
       "facts_in_text": [
        "f.organ.right_lung_inferior_lobe.superior_segment.identity"
@@ -2432,7 +2432,7 @@
     "core": [
      {
       "vi": "Phân thùy này của thùy trên phổi trái nhận khí từ phế quản phân thùy lưỡi trên (B4).",
-      "en": "This segment of the superior lobe of the left lung receives its air from the superior lingular segmental bronchus (B4).",
+      "en": "This segment of the superior lobe of the left lung receives its air from the superior lingular bronchus (B4).",
       "facts_in_text": [
        "f.organ.left_lung_superior_lobe.superior_lingular_segment.identity"
       ]
@@ -2462,7 +2462,7 @@
     "core": [
      {
       "vi": "Phân thùy này của thùy trên phổi trái nhận khí từ phế quản phân thùy lưỡi dưới (B5).",
-      "en": "This segment of the superior lobe of the left lung receives its air from the inferior lingular segmental bronchus (B5).",
+      "en": "This segment of the superior lobe of the left lung receives its air from the inferior lingular bronchus (B5).",
       "facts_in_text": [
        "f.organ.left_lung_superior_lobe.inferior_lingular_segment.identity"
       ]
@@ -2493,7 +2493,7 @@
    "text": {
     "core": [
      {
-      "vi": "Phân thùy này của thùy dưới phổi trái nhận khí từ phế quản phân thùy đỉnh (B6).",
+      "vi": "Phân thùy này của thùy dưới phổi trái nhận khí từ phế quản phân thùy đỉnh của thùy dưới (B6).",
       "en": "This segment of the inferior lobe of the left lung receives its air from the superior segmental bronchus (B6).",
       "facts_in_text": [
        "f.organ.left_lung_inferior_lobe.superior_segment.identity"
