@@ -361,7 +361,7 @@ BESIDE = [
     ('nerve.long_thoracic', (1.325, 1.240), 'muscle.serratus_anterior', 4.0, 'it runs down on the outer surface of serratus anterior'),
     ('Thoracodorsal nerve.r#0', (1.262, 1.225), 'muscle.latissimus_dorsi', 4.0, 'it runs down on the inner surface of latissimus dorsi'),
     ('Radial nerve.r#0', (1.262, 1.222), 'humerus', 5.0, 'it runs in its groove on the back of the humerus'),
-    ('Ulnar nerve.r#1', (1.100, 1.090), 'humerus', 6.0, 'it passes behind the medial epicondyle, in its groove'),
+    ('Ulnar nerve.r#1', (1.112, 1.102), 'humerus', 6.5, 'it passes behind the medial epicondyle, in its groove'),
     ('Anterior interosseous nerve of forearm.r#0', (1.000, .945), 'lig.interosseous_membrane_forearm', 4.5, 'it runs down on the front of the interosseous membrane'),
     ('Ulnar nerve.r#1', (.850, .846), 'pisiform', 6.0, 'it passes on the outer side of the pisiform'),
 ]
@@ -390,6 +390,9 @@ ROWS = [
 
 # these courses were read off sections: a small error of reading must not show as a wave (planes.smooth, planes.BEND)
 STIFF, BEND = 200, 25.0
+# They lie on the ligaments and joint capsules, not in them. The digital nerves pass this one on its palm side; the ulnar nerve
+# lies in the groove behind the medial epicondyle, so it passes the capsule of the elbow on its inner side, not behind it.
+BANDS = {'deep_transverse_metacarpal': (0, .37, .93), ('Ulnar nerve.r#1', 'elbow_capsule'): (.94, 0, -.34)}
 BENDS = [
     ('Suprascapular nerve.r#0', (-.1416, 1.3834, -.0561), 14, 60, 'it turns round the base of the spine of the scapula'),
     ('Anterior division of middle trunk of brachial plexus.r#0', (-.0906, 1.4106, -.0125), 14, 40, 'it finds its way between the clavicle and the first two ribs'),

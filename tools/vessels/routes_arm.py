@@ -437,6 +437,10 @@ ORDER = {
 
 # these courses were read off sections: a small error of reading must not show as a wave (planes.smooth, planes.BEND)
 STIFF, BEND = 120, 30.0
+# They lie on the ligaments and joint capsules, not in them. The vessels of the fingers pass this one on its palm side; the
+# intercapitular veins go from the palm to the back of the hand, round its lower border.
+BANDS = {'deep_transverse_metacarpal': PALM,
+         **{(f'built:intercapitular_veins#{k}', 'deep_transverse_metacarpal'): (0, -1, 0) for k in range(3)}}
 GENTLE = {n: 18.0 for n in ['Brachial artery.r#0', 'Brachial veins.r#0', 'Radial artery.r#0', 'Radial veins.r#0', 'Ulnar artery.r#0', 'Ulnar veins.r#0']}
 
 # Y Hà Nội 1.1 to 1.6 and VTT 7.2.3, unless said otherwise (that a deep vein runs with its artery is checked from its way)
