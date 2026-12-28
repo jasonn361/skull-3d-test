@@ -1,5 +1,5 @@
 import { fetchRetry } from './net.js';
-import { nextTurn } from './turns.js';
+import { rests } from './turns.js';
 
 // Brief 64: a region made of other regions (content/registry.json "members"; the trunk view = the spine
 // and the ribcage). It stores nothing of its own but a small ghost file: its models, parts tree, cards,
@@ -71,13 +71,15 @@ export function joinJson( list ) {
   return xs.length ? xs.reduce( joinTwo ) : null;
 }
 
-// the same, one member at a time with a pause after each (the landmark areas of the whole body: 45 ms in one go)
+// the same with a pause whenever it has taken 7 ms (the landmark areas of the whole body: 45 ms in one go). Not one after
+// every member: while a page opens each pause waits for the model's first pictures, and the parts list waits for this
 export async function joinSoon( list ) {
+  const rest = rests( 7 );
   let out = null;
   for ( const x of list ) {
     if ( x == null ) continue;
     if ( out === null ) { out = x; continue; }
-    await new Promise( nextTurn );
+    await rest();
     out = joinTwo( out, x );
   }
   return out;
