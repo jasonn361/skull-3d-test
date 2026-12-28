@@ -26,7 +26,10 @@ import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vtt_names import ROOT, load, low, save  # noqa: E402
 
-LEG, FOOT = r'lower_limb\w*/.*', range(1, 6)
+# the packs of one limb, with the views of its cut bones ("See inside")
+LEG = r'(lower_limb\w*|cut_(ankle|fibula|foot_\d|leg_\w+|midfoot|patella|thigh_\w+|tibia))/.*'
+ARM = r'(upper_limb\w*|cut_(clavicle|hand_\d|humerus|radius|scapula|ulna|wrist))/.*'
+FOOT = range(1, 6)
 ROMAN = {3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX'}
 
 # landmark: (the app's name before, the VTT book's name, page)
@@ -91,10 +94,10 @@ SWAP = {
 }
 # running text, in this order: ("pack/file", id the text belongs to, words, the book's words)
 WORDS = [
-    (r'upper_limb(_joint_cartilages)?/.*', None, 'hố khuỷu', 'hố mỏm khuỷu'),
-    (r'upper_limb\w*/.*', None, 'diện khớp cùng vai', 'diện khớp mỏm cùng'),
-    (r'upper_limb\w*/.*', None, 'vành khăn (?:xương )?quay', 'diện khớp vòng xương quay'),
-    (r'upper_limb\w*/.*', None, 'mặt khớp cổ tay', 'diện khớp cổ tay'),
+    (r'(upper_limb(_joint_cartilages)?|cut_(humerus|ulna))/.*', None, 'hố khuỷu', 'hố mỏm khuỷu'),
+    (ARM, None, 'diện khớp cùng vai', 'diện khớp mỏm cùng'),
+    (ARM, None, 'vành khăn (?:xương )?quay', 'diện khớp vòng xương quay'),
+    (ARM, None, 'mặt khớp cổ tay', 'diện khớp cổ tay'),
     (None, None, 'diện nhĩ', 'diện tai'),
     (None, None, 'mặt khớp mu', 'diện mu'),
     (None, None, 'đường lược xương mu', 'mào lược xương mu'),
