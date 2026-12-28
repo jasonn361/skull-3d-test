@@ -52,7 +52,7 @@ FACTS = {
     'vertebral_column': [
         {'id': 'f.column.curvatures.four', 'about': 'column.thoracic_curvature', 'kind': 'shape',
          'text': {'vi': 'Nhìn từ bên, cột sống có bốn đoạn cong: đoạn cổ và đoạn thắt lưng lồi về phía trước, đoạn ngực và đoạn cùng cụt lồi về phía sau.',
-                  'en': 'Seen from the side, the column has four curves: the cervical and lumbar parts bulge forward, the thoracic and sacral parts bulge backward.'},
+                  'en': 'Seen from the side, the vertebral column has four curvatures: the cervical and lumbar are convex anteriorly, the thoracic and sacral convex posteriorly.'},
          'refs': ['openstax-ap2e-vertebral-column', 'vtt-bai-giang-giai-phau-2026'],
          'checked': {'openstax-ap2e-vertebral-column': 'two primary curvatures (thoracic and sacrococcygeal curves) and two secondary curvatures (cervical and lumbar curves) ... Secondary curves are concave posteriorly, opposite in direction to the original fetal curvature',
                      'vtt-bai-giang-giai-phau-2026': 'Các đoạn cong của cột sống: nhìn nghiêng có 4 đoạn cong; đoạn cổ và thắt lưng lồi ra trước, đoạn ngực và cùng cụt lồi ra sau'}},

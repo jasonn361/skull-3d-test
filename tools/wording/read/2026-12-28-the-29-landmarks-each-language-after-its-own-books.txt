@@ -1,0 +1,3 @@
+# The 29 landmarks, each language after its own books: read by a fresh reader
+# 5 texts, 1 corrected by the reader, 0 kept as they were after a question
+25bfac4ebf 814b8eff2e 980139eb41 d4c6b39ee4 e1cfae124a

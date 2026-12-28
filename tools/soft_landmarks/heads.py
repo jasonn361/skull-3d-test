@@ -195,7 +195,7 @@ HEADS = {
                 (IS, 'Phần ngoài đi từ mặt trong góc sụn giáp ra sau đến mặt trước – ngoài sụn phễu.', 'The external part passes backwards from the internal surface of the angle of the thyroid cartilage to the anterolateral surface of the arytenoid cartilage.', (VTT, W_THYRO, T_LARYNX))]),
             'thyro_epiglottic_part': (None, 'pars thyroepiglottica', [
                 (IS, 'Cơ giáp nắp gồm các sợi đi từ mặt trong mảnh sụn giáp lên bờ sụn nắp thanh môn và nếp phễu nắp.',
-                 'The thyro-epiglottic part consists of fibres that pass upwards from the internal surface of the thyroid cartilage to the margin of the epiglottis and the aryepiglottic fold.', (VTT, W_THYRO))])},
+                 'The thyro-epiglottic part consists of fibres that pass upwards from the internal surface of the thyroid cartilage to the margin of the epiglottis and the ary-epiglottic fold.', (VTT, W_THYRO))])},
     },
     'lower_limb_muscles': {
         'gastrocnemius': {
@@ -207,17 +207,17 @@ HEADS = {
         'flexor_hallucis_brevis': {
             'medial_head': (None, 'caput mediale', [
                 (IS, 'Đầu trong bám tận vào phía trong nền đốt gần ngón chân cái; gân của đầu này chứa xương vừng trong.',
-                 'The medial head ends on the medial side of the base of the proximal phalanx of the big toe; its tendon holds the medial sesamoid bone.', (VTT, 'wp-flexor-hallucis-brevis', 'tma-foot-muscles'))]),
+                 'The medial head is inserted into the medial side of the base of the proximal phalanx of the great toe; its tendon contains the medial sesamoid bone.', (VTT, 'wp-flexor-hallucis-brevis', 'tma-foot-muscles'))]),
             'lateral_head': (None, 'caput laterale', [
                 (IS, 'Đầu ngoài bám tận vào phía ngoài nền đốt gần ngón chân cái; gân của đầu này chứa xương vừng ngoài.',
-                 'The lateral head ends on the lateral side of the base of the proximal phalanx of the big toe; its tendon holds the lateral sesamoid bone.', (VTT, 'wp-flexor-hallucis-brevis', 'tma-foot-muscles'))])},
+                 'The lateral head is inserted into the lateral side of the base of the proximal phalanx of the great toe; its tendon contains the lateral sesamoid bone.', (VTT, 'wp-flexor-hallucis-brevis', 'tma-foot-muscles'))])},
         'adductor_hallucis': {
             'oblique_head': (None, 'caput obliquum', [
                 (IS, 'Đầu chéo đi từ xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III chếch ra trước và vào trong, đến ngón chân cái.',
-                 'The oblique head runs from the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3 forwards and inwards to the big toe.', (VTT, YL))]),
+                 'The oblique head passes from the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3 forwards and medially to the great toe.', (VTT, YL))]),
             'transverse_head': (None, 'caput transversum', [
                 (IS, 'Đầu ngang đi từ các khớp đốt bàn chân – đốt ngón chân III đến V, chạy ngang bàn chân đến ngón chân cái.',
-                 'The transverse head runs from the metatarsophalangeal joints of toes 3 to 5 across the foot to the big toe.', (VTT, YL, 'tma-foot-muscles'))])},
+                 'The transverse head runs from the metatarsophalangeal joints of toes 3 to 5 across the foot to the great toe.', (VTT, YL, 'tma-foot-muscles'))])},
     },
     'upper_limb_muscles': {
         'pectoralis_major': {'clavicular_head': (None, 'pars clavicularis', []), 'sternocostal_head': (None, 'pars sternocostalis', []), 'abdominal_part': (None, 'pars abdominalis', [])},

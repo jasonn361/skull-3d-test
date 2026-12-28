@@ -105,6 +105,57 @@ const ANEW = [
     'vein.plantar_venous_arch_r': [ [ - 0.094527, 0.035486, 0.006071 ], [ - 0.092395, 0.040580, 0.009908 ] ],
     'artery.plantar_metatarsal_r': [ [ - 0.090412, 0.040264, 0.015423 ], [ - 0.089549, 0.043616, 0.022967 ] ],
   }, false, 30 ],
+  // muscles of the trunk set right between their neighbours, and the nerves on quadratus lumborum
+  [ 4, 'models/thorax_muscles/muscles_full.glb', {
+    'muscle.diaphragm': [ [ - 0.011932, 1.161857, - 0.001930 ], [ - 0.003211, 1.154689, 0.008601 ] ],
+    'muscle.levatores_costarum_r': [ [ - 0.041318, 1.167152, - 0.066345 ], [ - 0.043680, 1.165471, - 0.067996 ] ],
+  } ],
+  [ 4, 'models/pelvic_muscles/muscles_full.glb', { 'muscle.coccygeus_r': [ [ - 0.045261, 0.871196, - 0.051052 ], [ - 0.011346, 0.849326, - 0.071477 ] ] } ],
+  [ 4, 'models/lower_limb_muscles/muscles_full.glb', { 'muscle.piriformis_r': [ [ - 0.043366, 0.882703, - 0.060140 ], [ - 0.035772, 0.884552, - 0.063254 ], [ - 0.043698, 0.895409, - 0.062745 ], [ - 0.052651, 0.875452, - 0.050391 ] ] } ],
+  [ 4, 'models/thorax_nerves/nerves_full.glb', {
+    'nerve.subcostal_r': [ [ - 0.044767, 1.114018, - 0.055923 ], [ - 0.039441, 1.118758, - 0.051535 ] ],
+    'nerve.subcostal_l': [ [ 0.049699, 1.107879, - 0.056953 ] ],
+  } ],
+  [ 4, 'models/lower_limb_nerves/nerves_full.glb', { 'nerve.iliohypogastric_r': [ [ - 0.072358, 1.073646, - 0.042889 ], [ - 0.068127, 1.077947, - 0.042774 ] ] } ],
+  // nerves and vessels laid anew beside pronator teres and round piriformis, where they leave the pelvis
+  [ 4, 'models/upper_limb_nerves/nerves_full.glb', {
+    'nerve.radial_r': [ [ - 0.248691, 1.045793, - 0.010838 ], [ - 0.256595, 1.032062, - 0.008002 ], [ - 0.245642, 1.057423, - 0.011688 ] ],
+  }, false, 30 ],
+  [ 4, 'models/upper_limb_vessels/vessels_full.glb', {
+    'artery.radial_r': [ [ - 0.241862, 1.053037, - 0.010209 ] ],
+    'vein.radial_r': [ [ - 0.229287, 1.063551, - 0.016197 ], [ - 0.236837, 1.056676, - 0.009553 ] ],
+    'vein.brachial_r': [ [ - 0.230496, 1.064475, - 0.013088 ] ],
+  }, false, 30 ],
+  [ 4, 'models/lower_limb_nerves/nerves_full.glb', {
+    'nerve.pudendal_r': [ [ - 0.040862, 0.873318, - 0.057748 ] ],
+    'nerve.inferior_gluteal_r': [ [ - 0.040909, 0.879097, - 0.052173 ] ],
+    'nerve.posterior_femoral_cutaneous_r': [ [ - 0.044192, 0.877266, - 0.053407 ], [ - 0.0434, 0.885724, - 0.044405 ] ],
+    'nerve.superior_gluteal_r': [ [ - 0.042064, 0.929105, - 0.026251 ], [ - 0.049439, 0.916493, - 0.027967 ], [ - 0.037981, 0.939908, - 0.022892 ] ],
+    'nerve.to_obturator_internus_r': [ [ - 0.047816, 0.863277, - 0.055468 ] ],
+  }, false, 30 ],
+  [ 4, 'models/lower_limb_vessels/vessels_full.glb', {
+    'vein.inferior_gluteal_r': [ [ - 0.039304, 0.875459, - 0.050558 ] ],
+    'artery.inferior_gluteal_r': [ [ - 0.043486, 0.888133, - 0.039348 ] ],
+    'vein.plantar_digital_r': [ [ - 0.125065, 0.010663, 0.062988 ], [ - 0.127075, 0.008344, 0.074868 ] ],
+  }, false, 30 ],
+];
+
+// muscles that were drawn in another place: spots of the old one, each with the spot of the new one that it stands for. Quadratus
+// lumborum: its lower end, which had hung 60 mm below the iliac crest, its outer and its inner border, front and back beside L3,
+// its upper end; coccygeus, right and left: the face to the pelvis and the one to the ligament behind it
+const STANDS_FOR = [
+  [ 4, 'models/thorax_muscles/muscles_full.glb', { 'muscle.quadratus_lumborum_r': [
+    [ [ - 0.039291, 0.940433, - 0.067963 ], [ - 0.0580, 0.9974, - 0.0395 ] ],
+    [ [ - 0.065057, 1.059317, - 0.054985 ], [ - 0.0665, 1.0589, - 0.0468 ] ],
+    [ [ - 0.027952, 1.062188, - 0.043554 ], [ - 0.0416, 1.0609, - 0.0353 ] ],
+    [ [ - 0.042740, 1.058069, - 0.044271 ], [ - 0.0522, 1.0579, - 0.0347 ] ],
+    [ [ - 0.043364, 1.060866, - 0.065643 ], [ - 0.0548, 1.0613, - 0.0510 ] ],
+    [ [ - 0.021498, 1.145742, - 0.050079 ], [ - 0.0394, 1.1237, - 0.0554 ] ],
+  ] } ],
+  [ 4, 'models/pelvic_muscles/muscles_full.glb', {
+    'muscle.coccygeus_r': [ [ [ - 0.029114, 0.856764, - 0.063026 ], [ - 0.0294, 0.8603, - 0.0563 ] ], [ [ - 0.027104, 0.868371, - 0.069365 ], [ - 0.0271, 0.8712, - 0.0616 ] ] ],
+    'muscle.coccygeus_l': [ [ [ 0.029114, 0.856764, - 0.063026 ], [ 0.0294, 0.8603, - 0.0563 ] ], [ [ 0.027104, 0.868371, - 0.069365 ], [ 0.0271, 0.8712, - 0.0616 ] ] ],
+  } ],
 ];
 
 // pieces of a part that are gone since (its own card ruled them out: the costotransverse ligament of rib 11, the ligament
@@ -176,6 +227,13 @@ for ( const [ places, file, set, , reach = 9 ] of ANEW ) {   // (reach: how far 
     if ( limb ) ok( name + ', the other arm', far( other( spotNow( { p: other( p ), n, places }, [ id ], app ).p ), spot.p ), 0.02 );
     ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, { places }, [ id ], app ).p, p ), /^(nerve|artery|vein)\./.test( id ) ? 1 : 9 );   // (only a line knows its way back)
     ok( name + ', stored since then', far( spotNow( { p, n, places: PLACES }, [ id ], app ).p, p ), 0 );
+  } );
+}
+for ( const [ places, file, set ] of STANDS_FOR ) {
+  load( file, set );
+  for ( const [ id, spots ] of Object.entries( set ) ) spots.forEach( ( [ p, there ], i ) => {
+    if ( ! now.has( id ) ) return ok( `${ id } ${ i + 1 }: no such part in ${ file }`, Infinity, 0 );
+    ok( `${ id } ${ i + 1 }, drawn in another place: where it belongs`, far( spotNow( { p, n: [ 0, 0, 1 ], places }, [ id ], app ).p, there ), 1.5 );
   } );
 }
 for ( const [ places, file, set ] of GONE ) {

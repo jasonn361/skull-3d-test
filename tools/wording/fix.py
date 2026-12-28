@@ -73,6 +73,30 @@ def bodies(old, new):
 NO_BODY = ('tools/motions/',)
 
 
+LITERAL = re.compile(r"""'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)\"""")
+
+
+def followed(text, rewriter, app):
+    """The sentences of a tool that no table holds as they stand there: one from before a swap ("big toe"), one that follows
+    a rule. Only those whose new wording is a text of the app now (app), so that no other string of a tool is touched."""
+    n, failed = 0, len(rewriter.failed)
+
+    def new(m):
+        nonlocal n
+        q, body = m[0][0], m[1] if m[1] is not None else m[2]
+        s = re.sub(r'\\(.)', r'\1', body)
+        if ' ' in s and s not in app:
+            for lang in texts.LANGS:
+                made = rewriter.new(lang, s)[0]
+                if made in app:
+                    n += 1
+                    return q + made.replace('\\', '\\\\').replace(q, '\\' + q) + q
+        return m[0]
+    text = LITERAL.sub(new, text)
+    del rewriter.failed[failed:]   # (a piece of a sentence in a tool is no text of the app that has to follow)
+    return text, n
+
+
 def fix_source(text, tables, rel=''):
     n = 0
     bare = not rel.startswith(NO_BODY)
@@ -105,6 +129,7 @@ def main():
                 open(p, 'w', encoding='utf-8').write(new)
     if '--sources' in sys.argv:
         import glob
+        app = {v for rel in texts.data_files() for path, _, _, v in texts.strings(open(os.path.join(texts.ROOT, rel), encoding='utf-8').read()) if texts.lang_of(path)}
         for pat in ('tools/**/*.py', 'tools/**/*.mjs', 'tools/**/*.json'):
             for p in sorted(glob.glob(os.path.join(texts.ROOT, pat), recursive=True)):
                 rel = os.path.relpath(p, texts.ROOT).replace(os.sep, '/')
@@ -114,7 +139,11 @@ def main():
                 if rel.endswith('.json'):
                     new, n = fix_json(text, rewriter)
                 else:
-                    new, n = fix_source(text, tables, rel)
+                    new, n, more = text, 0, True
+                    while more:   # (a line put in from the tables may need a swap after it)
+                        new, a = fix_source(new, tables, rel)
+                        new, more = followed(new, rewriter, app)
+                        n += a + more
                 if n and new != text:
                     changed += n
                     print(f'{"old wording" if check else "fixed"}: {n:>5}  {rel}')

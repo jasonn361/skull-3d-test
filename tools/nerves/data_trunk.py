@@ -41,7 +41,7 @@ GROUP_FACTS = {
                            'en': 'The anterior rami of the upper eleven thoracic nerves are the intercostal nerves; the anterior ramus of the twelfth thoracic nerve is the subcostal nerve. They form no plexus.'},
                           [WI, KI]),
     'n_intercostal_nerves': ({'vi': 'Mỗi thần kinh gian sườn chạy ra trước trong khoang gian sườn, nằm trong rãnh sườn của xương sườn phía trên, dưới tĩnh mạch và động mạch gian sườn.',
-                              'en': 'Each intercostal nerve runs forward in its intercostal space, in the costal groove under the rib above, below the intercostal vein and artery.'},
+                              'en': 'Each intercostal nerve runs forwards in its intercostal space, in the costal groove under the rib above, below the intercostal vein and artery.'},
                              [YH, KI, TR]),
 }
 
@@ -91,7 +91,7 @@ COURSE_FACTS = {'twelfth_rib': ('Thần kinh dưới sườn chạy dọc bờ d
                                 'The subcostal nerve runs along the lower border of the twelfth rib.', [WS, KS, RS])}
 # the stretch of a nerve beyond the ribs (where it leaves the ribcage for the abdominal wall): (nerve, id, vi, en, fact)
 WALL_FACT = ('Các thần kinh gian sườn dưới và thần kinh dưới sườn đi ra trước giữa cơ chéo bụng trong và cơ ngang bụng.',
-             'The lower intercostal nerves and the subcostal nerve run forward between internal oblique and transversus abdominis.',
+             'The lower intercostal nerves and the subcostal nerve run forwards between internal oblique and transversus abdominis.',
              [YH, KS, WS])
 TAILS = [(f'intercostal_{n}', 'abdominal_wall', f'đoạn thần kinh gian sườn {ROM[n]} ở thành bụng',
           f'{ORD[n]} intercostal nerve in the abdominal wall') for n in range(7, 12)] + \

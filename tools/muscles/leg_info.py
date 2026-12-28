@@ -282,7 +282,7 @@ INFO = {
     'flexor_hallucis_longus': {
         'o': ('the posterior surface of the fibula and the interosseous membrane', 'mặt sau xương mác và màng gian cốt', [PL, X]),
         'i': ('the base of the distal phalanx of the big toe', 'nền đốt xa ngón chân cái', [PL]),
-        'a': ('flexes the big toe', 'gấp ngón chân cái', [PL, X]),
+        'a': ('flexes the great toe', 'gấp ngón chân cái', [PL, X]),
         'n': ('tibial nerve', 'thần kinh chày', [PL, W]),
         'b': ('fibular artery', 'động mạch mác', [W, 'kh-flexor-hallucis-longus-muscle'])},
     # foot, dorsum
@@ -295,7 +295,7 @@ INFO = {
     'extensor_hallucis_brevis': {
         'o': ('the calcaneus', 'xương gót', [FT, W]),
         'i': ('the base of the proximal phalanx of the big toe', 'nền đốt gần ngón chân cái', [FT, W]),
-        'a': ('extends the big toe', 'duỗi ngón chân cái', [FT, W]),
+        'a': ('extends the great toe', 'duỗi ngón chân cái', [FT, W]),
         'n': ('deep fibular nerve', 'thần kinh mác sâu', [FT, W]),
         'b': ('dorsalis pedis artery', 'động mạch mu chân', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     # foot, sole layer 1
@@ -336,7 +336,7 @@ INFO = {
         'o': ('the plantar surfaces of the three cuneiforms (medial, intermediate, lateral) and the plantar calcaneocuboid ligament',
               'mặt gan chân của ba xương chêm (trong, giữa, ngoài) và dây chằng gót hộp gan chân', [VTT, 'wp-flexor-hallucis-brevis']),
         'i': ('both sides of the base of the proximal phalanx of the big toe, through tendons holding the sesamoids', 'hai bên nền đốt gần ngón chân cái, qua các gân chứa xương vừng', [FT, W]),
-        'a': ('flexes the big toe', 'gấp ngón chân cái', [FT, X]),
+        'a': ('flexes the great toe', 'gấp ngón chân cái', [FT, X]),
         'n': ('medial plantar nerve', 'thần kinh gan chân trong', [FT, W]),
         'b': ('medial plantar artery', 'động mạch gan chân trong', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'adductor_hallucis': {

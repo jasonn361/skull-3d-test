@@ -23,7 +23,7 @@
      },
      {
       "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát trong những cử động trượt và xoay rất nhỏ của khớp cùng chậu.",
-      "en": "Function: keeps the surface smooth and reduces friction during the very slight gliding and rotatory movements of the sacroiliac joint.",
+      "en": "Function: keeps the surface smooth and reduces friction during the very slight gliding and rotatory movements of the sacro-iliac joint.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_sacrum.a"
       ]
@@ -39,7 +39,7 @@
      },
      {
       "vi": "Ở khớp cùng chậu, lớp sụn trên xương cùng dày hơn lớp sụn trên xương chậu.",
-      "en": "At the sacroiliac joint the cartilage on the sacrum is thicker than that on the hip bone.",
+      "en": "At the sacro-iliac joint the cartilage on the sacrum is thicker than that on the hip bone.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_sacrum.thicker_sacrum"
       ]
@@ -75,7 +75,7 @@
      },
      {
       "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát trong những cử động trượt và xoay rất nhỏ của khớp cùng chậu.",
-      "en": "Function: keeps the surface smooth and reduces friction during the very slight gliding and rotatory movements of the sacroiliac joint.",
+      "en": "Function: keeps the surface smooth and reduces friction during the very slight gliding and rotatory movements of the sacro-iliac joint.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_hip_bone.a"
       ]
@@ -84,7 +84,7 @@
     "extra": [
      {
       "vi": "Ở khớp cùng chậu, lớp sụn trên xương cùng dày hơn lớp sụn trên xương chậu.",
-      "en": "At the sacroiliac joint the cartilage on the sacrum is thicker than that on the hip bone.",
+      "en": "At the sacro-iliac joint the cartilage on the sacrum is thicker than that on the hip bone.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_hip_bone.thicker_sacrum"
       ]

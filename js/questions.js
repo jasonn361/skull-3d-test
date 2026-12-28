@@ -50,11 +50,14 @@ export function fold( s ) {
     .replace( /([a-z0-9])\s*[-\u2010\u2011\u2013]\s*(?=[a-z0-9])/g, '$1 ' )
     .replace( /\s+/g, ' ' ).replace( /[\s.]+$/, '' ).trim();
 }
-// The folded form without one leading English article: "the femur" is the femur. Only the plain
+// a hyphen inside a word, which many books leave out: "sacroiliac joint" is right for "sacro-iliac joint"
+const HYPHEN = /[a-z][-\u2010\u2011][a-z]/i, HYPHENS = /([a-z])[-\u2010\u2011](?=[a-z])/gi;
+// The folded form without the English articles: "the femur" is the femur, "attachment of patellar ligament to tibia" is
+// "attachment of the patellar ligament to the tibia". Only the plain
 // word "the" before a space counts (looked for before the tone marks go, so a Vietnamese word
 // that folds to "the", such as the word for "body", is never taken for it).
 export function bare( s ) {
-  return fold( String( s == null ? '' : s ).normalize( 'NFC' ).replace( /^\s*the\s+/i, '' ) );
+  return fold( String( s == null ? '' : s ).normalize( 'NFC' ).replace( /(^|\s)the(?=\s)/gi, '$1' ) );
 }
 // The numbers in a text, in order ('2 - 3,5 cm' gives [ 2, 3.5 ]).
 export function numbersIn( s ) {
@@ -664,12 +667,13 @@ export class Engine {
     return isText( o ) ? o : this.names( key );
   }
   // A typed answer is right when it is a name of one of the keys or one of the question's
-  // accept_text forms (the short name of B4, the Arabic and ordinal forms of B6), compared
-  // folded, or folded without a leading "the" on both sides.
+  // accept_text forms (the short name of B4, the Arabic and ordinal forms of B6), with a hyphen inside a word or without it, compared
+  // folded, or folded without the articles ("the") on both sides.
   _typedRight( q, raw, keys ) {
     const typed = fold( raw ), b = bare( raw );
     const forms = Array.isArray( q.accept_text ) ? q.accept_text.slice() : [];
     for ( const key of keys ) forms.push( ...this._forms( key ) );
+    for ( const x of forms.slice() ) if ( typeof x === 'string' && HYPHEN.test( x ) ) forms.push( x.replace( HYPHENS, '$1' ) );
     return forms.some( ( x ) => typeof x === 'string' && ( fold( x ) === typed || ( !! bare( x ) && bare( x ) === b ) ) );
   }
 

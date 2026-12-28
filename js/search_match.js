@@ -57,13 +57,16 @@ const BRACKETS = /[([][^)\]]*[)\]]?/g;
 // a name written with Vietnamese marks (a tone or vowel mark, or the d with stroke): its first letters are
 // Vietnamese ones, which no English short form stands for
 const MARKED = /[\u0300-\u036f]|[đĐ]/;
-// a name read: text = plain; out = the same without what stands in brackets ('' without brackets); inits = its first
-// letters; marked. Each name is read once: the two sides of a bone, their landmarks and the other lists share them
+// a hyphen inside a word: many books leave it out ("sacroiliac" for sacro-iliac)
+const HYPHEN = /([a-z])[-\u2010\u2011](?=[a-z])/g;
+// a name read: text = plain; closed = the same with its hyphens left out ('' without any); out = the same without
+// what stands in brackets ('' without brackets); inits = its first letters; marked. Each name is read once: the two sides of a bone, their landmarks and the other lists share them
 const READ = new Map();
 function read( raw ) {
   let r = READ.get( raw );
   if ( r ) return r;
   const nfd = raw.normalize( 'NFD' ), f = unmarked( nfd ), text = spaced( f ), own = new Set();
+  const closed = f.search( HYPHEN ) < 0 ? '' : spaced( f.replace( HYPHEN, '$1' ) );
   let out = '';
   if ( ! /[([]/.test( f ) ) initials( text.split( ' ' ), own );
   else {
@@ -71,7 +74,7 @@ function read( raw ) {
     if ( out ) initials( out.split( ' ' ), own );
     for ( const m of f.match( BRACKETS ) || [] ) { const inner = spaced( m ); if ( inner ) initials( inner.split( ' ' ), own ); }
   }
-  READ.set( raw, r = { text, out, inits: [ ...own ], marked: MARKED.test( nfd ) } );
+  READ.set( raw, r = { text, closed, out, inits: [ ...own ], marked: MARKED.test( nfd ) } );
   return r;
 }
 export function record( names, more = [] ) {
@@ -79,10 +82,9 @@ export function record( names, more = [] ) {
   const take = ( list, inside ) => {
     for ( const raw of list || [] ) {
       if ( typeof raw !== 'string' ) continue;
-      const { text, out, inits: own, marked } = read( raw );
+      const { text, closed, out, inits: own, marked } = read( raw );
       if ( ! text || texts.includes( text ) ) continue;
-      texts.push( text );
-      if ( inside ) mid.push( text );
+      for ( const t of [ text, closed ] ) if ( t && ! texts.includes( t ) ) { texts.push( t ); if ( inside ) mid.push( t ); }
       if ( out && ! texts.includes( out ) ) texts.push( out );
       for ( const i of own ) { inits.add( i ); if ( marked ) kept.add( i ); }
     }

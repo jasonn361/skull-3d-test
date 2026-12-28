@@ -255,7 +255,7 @@ for g, fid in (('teeth_upper', 'f.teeth.arch_count'), ('teeth_lower', 'f.teeth.a
     f = facts.get(fid)
     if not ok_fact(f): continue
     add({'item': g, 'depth': 'core', 'id': 'fill.number:' + g + ':' + fid, 'kind': 'fill', 'template': 'number', 'fact': fid, 'facts': [fid],
-         'text': {'vi': 'Mỗi cung răng, trên và dưới, có ____ răng vĩnh viễn.', 'en': 'Each arch, upper and lower, holds ____ permanent teeth.'},
+         'text': {'vi': 'Mỗi cung răng, trên và dưới, có ____ răng vĩnh viễn.', 'en': 'Each dental arch, upper and lower, has ____ permanent teeth.'},
          'answer': '16', 'accept_text': ['16', 'mười sáu', 'sixteen']})
     n_num += 1
 

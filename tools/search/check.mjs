@@ -13,6 +13,8 @@
 //     word still fit surely (the old search looked for the letters anywhere in a name)
 //   - a Vietnamese name with a dash ("khớp quay – trụ dưới") is not found when the dash is typed without spaces,
 //     as a hyphen, or left out
+//   - an English name with a hyphen inside a word ("sacro-iliac joint") is not found when the hyphen is left out
+//     ("sacroiliac") or typed as a space
 //     node tools/search/check.mjs        exit 0 pass / 1 fail; last line "PART SEARCH: PASS|FAIL"
 import fs from 'node:fs';
 import path from 'node:path';
@@ -213,6 +215,14 @@ for ( const [ text, want ] of GOLD ) {
   }
   if ( dropped.length ) bad( 'a name with a dash is not found however it is typed: ' + dropped.join( '; ' ) );
   if ( dashed.length < 50 ) bad( 'only ' + dashed.length + ' names with a dash tried' );
+  // the hyphen inside an English word: as the name has it, left out, or typed as a space
+  const inWord = /([a-z])-(?=[a-z])/gi, hyphened = index.entries.filter( ( e ) => ( e.en || '' ).search( inWord ) >= 0 ), missed = [];
+  for ( const e of hyphened ) for ( const between of [ '-', '', ' ' ] ) {
+    const text = e.en.replace( inWord, '$1' + between );
+    if ( ! score( plan( text, short ), e.rec, true ) && missed.length < 12 ) missed.push( e.id + ' by "' + text + '"' );
+  }
+  if ( missed.length ) bad( 'a name with a hyphen is not found however it is typed: ' + missed.join( '; ' ) );
+  if ( hyphened.length < 20 ) bad( 'only ' + hyphened.length + ' names with a hyphen tried' );
   // tone marks and case never matter
   if ( fold( 'Đốt SỐNG cổ' ) !== 'dot song co' || plain( 'facet (zygapophyseal) joint' ) !== 'facet zygapophyseal joint' ) bad( 'fold() or plain() changed' );
 }
