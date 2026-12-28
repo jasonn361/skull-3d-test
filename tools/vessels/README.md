@@ -76,7 +76,10 @@ Files:
   ligaments are finished says so with BANDS in its routes file: then planes.py holds every line against them. A row of
   BANDS gives, for a ligament where the nearest way out is the wrong side, the way out ({ligament: direction}, or
   {(line, ligament): direction} for one line alone): the common palmar digital arteries lie in front of the deep
-  transverse metacarpal ligament, the intercapitular veins pass through its gaps to the back of the hand.
+  transverse metacarpal ligament, the intercapitular veins pass through its gaps to the back of the hand. A ligament with
+  None has no outer side, the lines go round its edge: the nerves and vessels of the buttock leave the pelvis over the upper
+  border of the sacrospinous ligament. A thin ligament has hardly a tube inside it, so planes.py also finds a line that goes
+  straight through one ("runs through"). Ligaments of a neighbouring region stand in surf.py under near_ligaments.
 - wall.py: the grooves under the ribs (vein, artery and nerve in them), the layers of the belly's wall, and on which side of
   each muscle a line runs. The intercostal nerves are laid with it; the intercostal vessels take theirs from it too.
 - data_leg.py: names, còn gọi, groups (TREE), LINKS (branch_of / continuation_of / tributary_of), origin and function

@@ -75,10 +75,14 @@ ROUTES = {
     # ischial tuberosity and the greater trochanter ("điểm B", VTT); then "đi sau cơ khép lớn và bị bắt chéo sau bởi đầu dài cơ
     # nhị đầu đùi" (Y Hà Nội). Z-Anatomy runs it through piriformis, behind the tuberosity and down inside biceps
     'Sciatic nerve.r#0': {'way': [
-        (-.0496, .8950, -.0360), (-.0482, .8870, -.0400), (-.0488, .8800, -.0460), (-.0502, .8750, -.0525), (-.0540, .8690, -.0588), (-.0640, .8580, -.0610),
+        (-.0496, .8968, -.0342), (-.0487, .8905, -.0367), (-.0475, .8850, -.0402), (-.0467, .8814, -.0443), (-.0472, .8797, -.0476), (-.0481, .8781, -.0505), (-.0493, .8764, -.0530),
+        (-.0508, .8745, -.0553), (-.0528, .8712, -.0577), (-.0554, .8673, -.0597), (-.0640, .8580, -.0610),
         (-.0775, .8450, -.0592), (-.0845, .8320, -.0525), (-.0875, .8200, -.0478), (-.0885, .8080, -.0440), (-.0880, .7960, -.0405), (-.0870, .7840, -.0388),
         (-.0845, .7720, -.0335), (-.0815, .7600, -.0268), (-.0772, .7450, -.0218), (-.0715, .7200, -.0245), (-.0692, .6900, -.0268), (-.0684, .6600, -.0318),
         (-.0720, .6300, -.0300), (-.0768, .6000, -.0325), (-.0780, .5750, -.0345), (-.0772, .5560, -.0365)]},
+    # its second sacral root comes from behind and joins it on its inner side, in front of piriformis
+    'Sciatic nerve.r#2': {'on': {'end': (-.0456, .8834, -.0447)}, 'way': [
+        (-.0366, .8992, -.0493), (-.0386, .8956, -.0482), (-.0406, .8922, -.0475), (-.0426, .8887, -.0467), (-.0442, .8857, -.0456), 'end']},
     # its lower branch goes "ngang qua cơ mông bé, phân nhánh vào cơ mông nhỡ, cơ mông bé và tận cùng ở cơ căng mạc đùi" (Y Hà
     # Nội): on between the two muscles to the deep surface of tensor fasciae latae. Z-Anatomy's ends half way
     'Superior gluteal nerve.r#2': {'way': [
@@ -87,15 +91,16 @@ ROUTES = {
     # "nằm giữa cơ mông lớn và phía sau TK ngồi, nằm trên đầu dài cơ nhị đầu và xuyên qua lớp mạc ở gần hố khoeo" (VTT), beneath
     # the fascia lata on the way; Z-Anatomy runs it through gluteus maximus and leaves it 3 cm behind the hamstrings
     'Posterior femoral cutaneous nerve.r#0': {'way': [
-        'start', (-.0418, .8960, -.0385), (-.0436, .8860, -.0445), (-.0452, .8785, -.0525), (-.0474, .8700, -.0632), (-.0550, .8580, -.0682), (-.0675, .8450, -.0685),
+        'start', (-.0418, .8960, -.0385), (-.0413, .8898, -.0424), (-.0412, .8864, -.0457), (-.0424, .8844, -.0489), (-.0443, .8831, -.0518), (-.0459, .8816, -.0547), (-.0469, .8797, -.0568),
+        (-.0473, .8772, -.0583), (-.0471, .8740, -.0604), (-.0473, .8706, -.0628), (-.0550, .8580, -.0682), (-.0675, .8450, -.0685),
         (-.0750, .8320, -.0628), (-.0788, .8200, -.0590), (-.0792, .8080, -.0555), (-.0765, .7960, -.0568), (-.0735, .7840, -.0588), (-.0690, .7720, -.0612),
         (-.0675, .7600, -.0622), (-.0665, .7450, -.0612), (-.0665, .7200, -.0632), (-.0670, .6900, -.0678), (-.0675, .6600, -.0705), (-.0692, .6300, -.0712),
         (-.0705, .6000, -.0702), (-.0730, .5750, -.0698), (-.0745, .5550, -.0698), (-.0752, .5300, -.0710), (-.0755, .5000, -.0725), (-.0748, .4700, -.0760), (-.0740, .4450, -.0815), 'end']},
     # its roots: "do các sợi sau của các nhánh trước thần kinh Cg I, II và các sợi trước của các nhánh trước C II, III tạo nên"
     # (Y Hà Nội), all of them in front of piriformis. Z-Anatomy leads the posterior root out through the holes in the BACK of
     # the sacrum and round behind it, and begins two more lines on the fifth lumbar nerve (left out, tools/nerves/leg.py)
-    'Posterior root of posterior femoral cutaneous nerve.r#0': {'on': {'end': ('Posterior femoral cutaneous nerve.r#0', (-.0436, .8860, -.0445))}, 'way': [
-        'start', (-.0207, .9325, -.0384), (-.0270, .9255, -.0375), (-.0330, .9180, -.0375), (-.0385, .9100, -.0370), (-.0410, .9020, -.0390), (-.0425, .8920, -.0425), (-.0436, .8860, -.0445), 'end']},
+    'Posterior root of posterior femoral cutaneous nerve.r#0': {'on': {'end': ('Posterior femoral cutaneous nerve.r#0', (-.0410, .8863, -.0457))}, 'way': [
+        'start', (-.0207, .9325, -.0384), (-.0270, .9255, -.0375), (-.0330, .9180, -.0375), (-.0385, .9100, -.0370), (-.0410, .9020, -.0390), (-.0419, .8953, -.0414), (-.0415, .8909, -.0436), (-.0410, .8863, -.0457), 'end']},
     'Posterior root of posterior femoral cutaneous nerve.r#1': {'on': {'end': ('Posterior root of posterior femoral cutaneous nerve.r#0', (-.0410, .9020, -.0390))}, 'way': [
         'start', (-.0166, .9225, -.0607), (-.0222, .9190, -.0555), (-.0295, .9140, -.0470), (-.0365, .9080, -.0410), (-.0410, .9020, -.0390), 'end']},
     'Anterior root of posterior femoral cutaneous nerve.r#2': {'on': {'end': ('Posterior femoral cutaneous nerve.r#0', (-.0418, .8960, -.0385))}, 'way': [
@@ -104,16 +109,17 @@ ROUTES = {
         'start', (-.0120, .9079, -.0800), (-.0167, .9060, -.0759), (-.0222, .9035, -.0690), (-.0290, .9010, -.0580), (-.0335, .9010, -.0495), (-.0370, .9010, -.0440), 'end']},
     # "đi từ ngành trước TK cùng 2, 3, 4, chui qua khuyết ngồi lớn ở bờ dưới cơ hình lê, rồi ôm lấy gai ngồi, quặt ngược vào
     # trong qua khuyết ngồi bé. TK đi cùng ĐM thẹn trong" (VTT): the three roots meet in front of the lower border of piriformis,
-    # then behind the ischial spine and the sacrospinous ligament, forward on the inner side of obturator internus (the
-    # pudendal canal). Z-Anatomy leaves out the turn round the spine and runs it forward along levator ani
+    # then over the upper border of the sacrospinous ligament, behind it and the ischial spine, forward on the inner side of
+    # obturator internus (the pudendal canal). Z-Anatomy leaves out the turn round the spine and runs it forward along levator ani
     'Pudendal nerve.r#0': {'way': [
-        (-.0167, .9013, -.0759), (-.0199, .8944, -.0729), (-.0270, .8895, -.0640), (-.0335, .8865, -.0585), (-.0395, .8840, -.0525), (-.0405, .8790, -.0545),
-        (-.0415, .8700, -.0590), (-.0415, .8660, -.0600), (-.0430, .8580, -.0540), (-.0405, .8500, -.0480), (-.0368, .8420, -.0390), (-.0355, .8340, -.0270),
+        (-.0167, .9013, -.0759), (-.0199, .8944, -.0729), (-.0265, .8898, -.0645), (-.0300, .8878, -.0608), (-.0332, .8855, -.0570), (-.0360, .8825, -.0532), (-.0388, .8790, -.0503),
+        (-.0413, .8757, -.0490), (-.0428, .8731, -.0494), (-.0427, .8712, -.0514), (-.0422, .8688, -.0540), (-.0420, .8655, -.0556), (-.0425, .8612, -.0550), (-.0424, .8570, -.0530),
+        (-.0405, .8500, -.0480), (-.0368, .8420, -.0390), (-.0355, .8340, -.0270),
         (-.0322, .8260, -.0130), (-.0195, .8180, .0010), (-.0150, .8165, .0080), (-.0111, .8183, .0149), (-.0091, .8207, .0228), 'end']},
-    'Pudendal nerve.r#3': {'on': {'end': (-.0395, .8840, -.0525)}, 'way': [
-        (-.0200, .9153, -.0661), (-.0230, .9016, -.0658), (-.0265, .8970, -.0620), (-.0300, .8930, -.0600), (-.0350, .8890, -.0560), (-.0395, .8840, -.0525), 'end']},
-    'Pudendal nerve.r#2': {'on': {'end': (-.0395, .8840, -.0525)}, 'way': [
-        (-.0165, .8875, -.0790), (-.0225, .8850, -.0725), (-.0300, .8835, -.0620), (-.0350, .8835, -.0560), (-.0395, .8840, -.0525), 'end']},
+    'Pudendal nerve.r#3': {'on': {'end': (-.0360, .8825, -.0532)}, 'way': [
+        (-.0200, .9153, -.0661), (-.0230, .9016, -.0658), (-.0264, .8970, -.0621), (-.0290, .8925, -.0592), (-.0318, .8885, -.0562), (-.0342, .8850, -.0542), (-.0360, .8825, -.0532), 'end']},
+    'Pudendal nerve.r#2': {'on': {'end': (-.0360, .8825, -.0532)}, 'way': [
+        (-.0165, .8875, -.0790), (-.0225, .8850, -.0725), (-.0263, .8840, -.0650), (-.0300, .8832, -.0612), (-.0333, .8828, -.0570), (-.0360, .8825, -.0532), 'end']},
     # ---------------------------------------------------------------- front and inner side of the thigh
     # in the femoral triangle the nerve lies lateral to the artery ("nằm ngoài động mạch đùi") and divides at once. Its branch to
     # vastus medialis runs down with the saphenous nerve, lateral to the femoral vessels, into the muscle. Z-Anatomy leads all
@@ -212,9 +218,10 @@ DRAWN = {
         [(-.0200, 1.0045, -.0265), (-.0265, .9960, -.0215), (-.0300, .9850, -.0200), (-.0318, .9750, -.0215), (-.0330, .9650, -.0245), (-.0345, .9560, -.0240)],
         [(-.0120, .9079, -.0800), (-.0170, .9050, -.0752), (-.0235, .9010, -.0675), (-.0310, .8965, -.0575), (-.0375, .8930, -.0500), (-.0425, .8890, -.0470)]]},
     # "ra khỏi chậu hông qua lỗ ngồi lớn ở dưới cơ hình quả lê và chia thành các nhánh đi vào mặt sâu cơ mông lớn" (Y Hà Nội),
-    # medial to the sciatic nerve with the inferior gluteal vessels (VTT)
+    # medial to the sciatic nerve with the inferior gluteal vessels (VTT), over the upper border of the sacrospinous ligament
     'built:inferior_gluteal': {'lines': [
-        [(-.0385, .8955, -.0482), (-.0402, .8880, -.0475), (-.0408, .8820, -.0500), (-.0420, .8765, -.0560), (-.0440, .8715, -.0650), (-.0520, .8710, -.0715), (-.0600, .8740, -.0765), (-.0680, .8790, -.0800)],
+        [(-.0385, .8955, -.0482), (-.0391, .8920, -.0477), (-.0402, .8880, -.0476), (-.0409, .8852, -.0488), (-.0424, .8839, -.0520), (-.0436, .8823, -.0550), (-.0435, .8803, -.0571),
+         (-.0432, .8778, -.0588), (-.0431, .8747, -.0610), (-.0440, .8715, -.0650), (-.0520, .8710, -.0715), (-.0600, .8740, -.0765), (-.0680, .8790, -.0800)],
         [(-.0440, .8715, -.0650), (-.0520, .8655, -.0720), (-.0640, .8610, -.0765), (-.0760, .8590, -.0785), (-.0850, .8590, -.0780)],
         [(-.0440, .8715, -.0650), (-.0452, .8620, -.0730), (-.0455, .8500, -.0760), (-.0450, .8380, -.0750), (-.0435, .8270, -.0740)]]},
     # the intermediate cutaneous nerve of the thigh: "các nhánh xuyên, đi xuyên qua cơ may và cảm giác da ở 2/3 dưới đùi trước"
@@ -227,9 +234,10 @@ DRAWN = {
     # through the lesser sciatic foramen to the pelvic surface of the muscle; on the way its branch to superior gemellus
     # (Wikipedia; UAMS)
     'built:to_obturator_internus': {'lines': [
-        [(-.0468, .8950, -.0385), (-.0450, .8880, -.0418), (-.0438, .8820, -.0460), (-.0436, .8760, -.0505), (-.0455, .8700, -.0555), (-.0478, .8650, -.0568),
+        [(-.0468, .8950, -.0385), (-.0438, .8883, -.0420), (-.0424, .8856, -.0439), (-.0415, .8826, -.0461), (-.0420, .8794, -.0472), (-.0427, .8770, -.0494), (-.0430, .8752, -.0515),
+         (-.0433, .8721, -.0525), (-.0442, .8687, -.0540), (-.0460, .8662, -.0552), (-.0478, .8650, -.0568),
          (-.0485, .8600, -.0545), (-.0462, .8560, -.0500), (-.0442, .8525, -.0440), (-.0428, .8490, -.0380), (-.0418, .8460, -.0335)]]},
-    'built:to_superior_gemellus': {'lines': [[(-.0470, .8668, -.0565), (-.0490, .8680, -.0553), (-.0515, .8690, -.0542)]]},
+    'built:to_superior_gemellus': {'lines': [[(-.0457, .8661, -.0545), (-.0475, .8673, -.0557), (-.0490, .8680, -.0553), (-.0515, .8690, -.0542)]]},
     # from the common fibular nerve in the back of the knee over the lateral head of gastrocnemius, under the skin (Gray's; UAMS)
     'built:lateral_sural_cutaneous': {'lines': [
         [(-.0870, .5050, -.0520), (-.0960, .4900, -.0590), (-.1040, .4750, -.0640), (-.1100, .4600, -.0690), (-.1145, .4420, -.0745), (-.1185, .4100, -.0850),
@@ -319,5 +327,6 @@ ROWS = [
 EXCEPT = []
 
 
-# Ligaments and joint capsules (planes.py holds every line of the region against them).
-BANDS = {'deep_transverse_metatarsal': SOLE}
+# Ligaments and joint capsules (planes.py holds every line of the region against them). What leaves the pelvis below piriformis
+# goes round the upper border of the sacrospinous ligament; the pudendal nerve passes between it and the sacrotuberous one.
+BANDS = {'deep_transverse_metatarsal': SOLE, 'sacrospinous': None, 'sacrotuberous': None, 'posterior_sacroiliac': (0, 0, 1)}
