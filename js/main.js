@@ -865,6 +865,11 @@ function saveMove() {
   try { localStorage.setItem( MOVE_KEY, text ); } catch ( e ) { /* private mode */ }
 }
 
+// (2026-12-28) A movement that stands still (a Play that is paused, or held by its slider) has to be worked out anew on a finer level, at
+// once: 0.3 to 0.8 s with the whole body on, and it came just when she had tapped Pause. So it comes when the page has not been touched for so long.
+const STOOD_MS = 4000;
+let stoodTimer = 0;
+
 // Shows what the governor decided: the moving picture size, and the level wanted for the parts
 // shown (from memory; a level not yet loaded is loaded in the background first).
 function applyDetail( reason ) {
@@ -884,6 +889,12 @@ function applyDetail( reason ) {
   const poorer = LEVELS.indexOf( want ) < LEVELS.indexOf( viewer.level );
   if ( ! poorer && reason !== 'visibility' && viewer.moving ) return; // the next 'rest' comes back here
   if ( ! poorer && ! viewer.rowReady( want, () => applyDetail( 'ready' ) ) ) return;
+  if ( ! poorer && viewer._motionParts?.size ) {
+    if ( viewer.moving ) return; // (it plays: 'rest' comes back here)
+    clearTimeout( stoodTimer );
+    const left = lastTouch + STOOD_MS - performance.now();
+    if ( left > 0 ) { stoodTimer = setTimeout( () => applyDetail( 'stood' ), left ); return; }
+  }
   const from = viewer.level;
   viewer.show( want );
   detailLog( 'shows ' + want + ' (was ' + from + ', ' + reason + ')' );

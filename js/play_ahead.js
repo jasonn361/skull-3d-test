@@ -25,6 +25,9 @@ class MotionAhead {
     this.more = null;      // what else there is to find out for it (also)
     this._timer = this._stand = this._later = 0;
     viewer.on( 'lines', () => this.soon( 60 ) );   // (other lines have come on screen: js/inner-lines.js)
+    // another level of detail came on screen, the parts have other shapes now: what was found out about them goes. One that plays or
+    // stands goes on, on the new shapes
+    viewer.on( 'level', () => { if ( this.m ) { this.m.relevel(); this.done = false; this.soon( 60 ); } } );
   }
 
   // this movement from now on. after: not before that is there
@@ -45,9 +48,6 @@ class MotionAhead {
     this.key = this.m = null; this.done = false; this.asked = 0;
     this.v.together?.unpose(); this.v.innerLines?.dropPlay();
   }
-
-  // its parts have other shapes now (a level of detail came or went)
-  relevel() { if ( this.m ) { this.done = false; this.soon( 60 ); } }
 
   // it is to play, and goes on until stands() or drop()
   play() { if ( ! this.m ) return; clearTimeout( this._stand ); this.also( null ); this.asked = performance.now(); this.soon( 0 ); }
