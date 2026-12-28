@@ -3718,7 +3718,11 @@ export const CHECKS = [
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p );
-      const r = await spreadMeasured( p, 13 );
+      // (with six that a thin part lay over until 11.9.4: the breastbone under its membrane, a disc under the ligament along
+      // the spine, an artery beside its vein; and a small bone of the ear, inside the temporal bone)
+      const thin = [ 'sternum_body', 'lig.intervertebral_disc_l2_l3', 'lig.stylohyoid_r', 'artery.anterior_circumflex_humeral_r', 'artery.lateral_plantar_r', 'incus_r' ];
+      const r = await spreadMeasured( p, 13, thin ), veiled = r.over.filter( ( x ) => thin.includes( x.split( ' ' )[ 0 ] ) );
+      t.ok( ! veiled.length, 'a thin part that lies on the selected one, or right beside it, makes room, too', veiled.join( ', ' ) );
       t.ok( r.worlds === 1 && r.front > 0 && r.open > 0 && r.homes === 6, 'the whole body with every layer (' + r.parts + ' parts: ' + r.kinds + ') is one world for the spread, six regions, the opening on (' + r.open + ' mm)', JSON.stringify( { worlds: r.worlds, front: r.front, homes: r.homes } ) );
       t.ok( r.n >= 120 && Object.keys( r.by ).length >= 4, r.n + ' spreads planned, of every kind of part (' + Object.entries( r.by ).map( ( [ k, n ] ) => k + ' ' + n ).join( ', ' ) + ')' );
       t.ok( ! r.put.length, 'the selected part stays put', r.put.slice( 0, 6 ).join( ', ' ) );
