@@ -2175,10 +2175,30 @@ export class Viewer {
   // The spread as it stands with no part selected (a tap beside the model after a pick, see _apartDrop), put back in
   // another view (main.js takeView): spread around the part id at once, without selecting it.
   apartAround( id ) {
-    const p = this.parts.get( id );
-    if ( this.selected || this._ap.on || ! p || ! p.mesh || this.stressCount !== 1 || this.shownCount() < 2 ) return false;
+    if ( ! this._canAround( id ) ) return false;
     this._apFree = id;
     this._apartAim( id, 0 );
+    return true;
+  }
+
+  _canAround( id ) { return ! this.selected && ! this._ap.on && !! this.parts.get( id )?.mesh && this.stressCount === 1 && this.shownCount() >= 2; }
+
+  // A page that goes on from another one (js/main.js carryView): the parts stand where they stood there, spread around the
+  // part id (the selected one, or with none selected as in apartAround), until this page's own plan is made; then they go on
+  // from there to its places. places: [ [ id, x, y, z ], ... ] as they were drawn. Only where several layers are one world,
+  // whose plan comes a moment later (false else: nothing done).
+  apartFrom( id, places ) {
+    const a = this._ap;
+    if ( a.on || ! this._layered || ! ( this.selected ? this.selected === id && this.canApart() : this._canAround( id ) ) ) return false;
+    const to = new Map();
+    for ( const [ k, ...at ] of places || [] ) if ( this.parts.get( k )?.mesh ) to.set( k, new THREE.Vector3( ...at ).divideScalar( this._spreadK( k ) ) );
+    if ( ! to.size ) return false;
+    if ( ! this.selected ) this._apFree = id;
+    a.on = true; a.id = id; a.to = to;
+    this._apartShow( 1, a.cur, 1 );
+    this._apartAim( id, 0 );
+    if ( this._planJob ) this._planJob.ms = this._apartMs( APART_MS ); // (nothing moves until the plan is there)
+    this.emit( 'apart', { on: true, id } );
     return true;
   }
 

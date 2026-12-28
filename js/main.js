@@ -1099,7 +1099,8 @@ function carryView() {
     const only = mine.length > 1 && mine.every( ( [ k, p ] ) => ( k === sel ) === ! p.hidden );
     sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel, only,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden && ! p.aux ).map( ( [ k ] ) => k ),
-      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1, beside: uprightInset, list: tree && ! tree.data.fallback ? tree.place() : null,
+      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1, stood: v.apart?.on ? [ ...v._ap.cur ].map( ( [ k, o ] ) => [ k, ...o.toArray().map( ( x ) => + x.toFixed( 6 ) ) ] ) : null,
+      marks: !! window.skullApp?.landmarks?.byPart.has( sel ), beside: uprightInset, list: tree && ! tree.data.fallback ? tree.place() : null,
       cam: { p: c.position.toArray(), t: v.controls.target.toArray(), up: c.up.toArray(), zoom: c.zoom } } ) );
   } catch ( e ) { /* (no store: the new page opens as before) */ }
 }
@@ -1398,12 +1399,14 @@ async function endCover() {
     if ( ready ) await Promise.race( [ ready.then( ( n ) => n?.addressOpen ).catch( () => {} ), new Promise( ( r ) => setTimeout( r, Math.max( 0, until - performance.now() ) ) ) ] );
   }
   await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
-  // (the old page's picture stands there: it goes when all is back as it was in it, the spread and the camera too)
+  // (the old page's picture stands there: it goes when all is back as it was in it, the camera, the spread and the picked
+  // part's landmarks too, their colours on it and their rows on its card. Parts that stand where they stood in the old page
+  // have not to wait for this page's own plan)
   if ( cover.holds() ) {
-    const list = carriedView()?.list;
-    const until = performance.now() + 2500;
-    while ( performance.now() < until && ( viewer.apartPending || viewer._planJob || viewer._ap.anim || viewer.tween ) ) await new Promise( ( r ) => setTimeout( r, 30 ) );
-    if ( list && tree ) tree.toPlace( list );
+    const back = carriedView(), until = performance.now() + 2500;
+    const waits = () => viewer.apartPending || ( viewer._planJob && ! viewer.apart.offsets.size ) || viewer._ap.anim || viewer.tween || ( back?.marks && ! window.skullApp?.landmarks );
+    while ( performance.now() < until && waits() ) await new Promise( ( r ) => setTimeout( r, 30 ) );
+    if ( back?.list && tree ) tree.toPlace( back.list );
     await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
   }
   cover.hide( ! reducedMotion() );
@@ -3254,9 +3257,9 @@ function applyViewPresets() {
     }
     // (the spread, once the camera stands where it was: the others go aside for what is seen from there. Before, the plan
     // was made for the opening view first and then once more)
-    if ( carried?.apart && sel && viewer.selected === sel ) viewer.setApartSoon();
-    // (with no part selected, a tap beside the model after a pick: the same)
-    if ( carried?.apart && ! carried.selected && carried.around ) viewer.apartAround( carried.around );
+    // (with no part selected, a tap beside the model after a pick: the same. The parts stand where they stood until the plan is there)
+    if ( carried?.apart && sel && viewer.selected === sel ) { if ( ! viewer.apartFrom( sel, carried.stood ) ) viewer.setApartSoon(); }
+    else if ( carried?.apart && ! carried.selected && carried.around && ! viewer.apartFrom( carried.around, carried.stood ) ) viewer.apartAround( carried.around );
     viewer.requestRender();
   } finally { applyingViewPresets = false; }
 }

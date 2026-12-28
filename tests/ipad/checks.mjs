@@ -4510,7 +4510,14 @@ export const CHECKS = [
       } );
       const { page: p } = await t.open( '?section=lower_limb&lang=vi&level=medium', setup );
       const pages = []; // every page's own start, and whether it was covered or held the old picture
-      await p.addInitScript( () => { addEventListener( 'pagereveal', ( e ) => { window.__held = !! e.viewTransition; } ); } );
+      const watch = () => {
+        addEventListener( 'pagereveal', ( e ) => { window.__held = !! e.viewTransition; } );
+        // (where the parts stand and whether the picked bone wears its landmarks; the same at the moment the old picture goes)
+        window.__stands = () => { const a = window.skullApp, v = a.viewer; return { at: Object.fromEntries( [ ...v.parts ].filter( ( [ , x ] ) => x.mesh && ! x.aux ).map( ( [ k, x ] ) => [ k, x.mesh.matrix.elements.slice( 12, 15 ) ] ) ),
+          marks: !! a.landmarks?.regions.overlay, spread: !! v.apart.on, ms: Math.round( performance.now() - v.firstFrameAt ) }; };
+        const iv = setInterval( () => { const s = window.__skull; if ( ! s?.cover || ! window.skullApp?.viewer?.firstFrameAt || ( s.coverAtBoot && s.cover.element() ) ) return; clearInterval( iv ); window.__went = window.__stands(); }, 4 );
+      };
+      await p.addInitScript( watch ); await p.evaluate( watch );
       const calm = () => p.waitForFunction( () => { const v = window.skullApp?.viewer, still = v?.firstFrameAt && v.level && ! v.moving && ! v.tween && ! v._planJob && ! v._ap.anim && ! v.apartPending; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 120000, polling: 200 } );
       const chip = ( id ) => p.evaluate( ( id ) => { const c = document.querySelector( `.layer-bar-chip[data-layer="${ id }"]` ); return c && { on: c.getAttribute( 'aria-pressed' ) === 'true', coming: c.classList.contains( 'coming' ), share: c.style.getPropertyValue( '--come' ), w: Math.round( c.getBoundingClientRect().width * 10 ) / 10 }; }, id );
       const press = ( id ) => p.tap( `.layer-bar-chip[data-layer="${ id }"]` );
@@ -4544,7 +4551,7 @@ export const CHECKS = [
       await t.shot( 'seamless-no-file', p );
       // 4. two layers, one after the other: one change of the page, the same picture, both there
       slow.fail = false; slow.ms = 1500; await calm();
-      const before = await state();
+      const before = await state(), stood = await p.evaluate( () => window.__stands() );
       await press( 'muscle' ); await p.waitForTimeout( 500 ); await press( 'ligament' ); await p.waitForTimeout( 300 );
       const both = [ await chip( 'muscle' ), await chip( 'ligament' ) ]; t.ok( both.every( ( x ) => x.coming ), 'a second layer pressed meanwhile is on its way too', JSON.stringify( both ) );
       await p.waitForFunction( ( born ) => Math.round( performance.timeOrigin ) !== born && window.skullApp?.viewer?.firstFrameAt, before.born, { timeout: 120000, polling: 100 } );
@@ -4554,6 +4561,12 @@ export const CHECKS = [
       t.ok( on.every( ( x ) => x.on && ! x.coming ) && /muscle/.test( after.sec ) && /ligament/.test( after.sec ), 'both layers are there', after.sec );
       t.ok( early.held && ! early.cover, 'the old picture stood there until the new page had drawn its own', JSON.stringify( early ) );
       t.ok( after.sel === before.sel && far( after.cam, before.cam ) < 1 && far( after.at, before.at ) < 1, 'the same part picked, the camera where it was', `${ before.sel } / ${ after.sel }, ${ far( after.cam, before.cam ).toFixed( 2 ) } mm, ${ far( after.at, before.at ).toFixed( 2 ) } mm` );
+      // (person, 2026-12-22: "dynamic loading thats seamless": the spread went together and apart again, the colours of the
+      // bone's landmarks went and came back)
+      const went = await p.evaluate( () => window.__went ), end = await p.evaluate( () => window.__stands() );
+      const third = Object.keys( stood.at ).filter( ( k ) => went.at[ k ] && far( went.at[ k ], stood.at[ k ] ) > 1 && far( went.at[ k ], end.at[ k ] ) > 1 );
+      t.ok( stood.spread && went.spread && ! third.length, 'when the old picture goes the spread parts stand where they stood', `${ third.length } of ${ Object.keys( stood.at ).length } elsewhere: ${ third.slice( 0, 5 ).join() }` );
+      t.ok( stood.marks && end.marks && ( went.marks || went.ms > 2400 ), 'and the bone wears its landmarks again', JSON.stringify( [ stood.marks, went.marks, end.marks, went.ms ] ) );
       t.ok( after.open === before.open, 'the list has the same groups open', after.open + ' / ' + before.open );
       t.ok( ! after.covered && ! after.left, 'nothing of the change is left over', JSON.stringify( [ after.covered, after.left ] ) );
       await t.shot( 'seamless-both-layers', p );
