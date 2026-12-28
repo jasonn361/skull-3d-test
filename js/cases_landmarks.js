@@ -2,7 +2,7 @@
 import { Raycaster, Vector3 } from 'three';
 import { readJson as joinedJson } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
 import { fill, getLang, nameOf, t } from './i18n.js';
-import { decodeBytes, decodeRuns } from './regions.js';
+import { decodeBytes, decodeRuns, valueAt } from './regions.js';
 
 const $ = ( id ) => document.getElementById( id );
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
@@ -306,6 +306,8 @@ async function checkRegions( app, feature, test, evidence ) {
       const tris = packed ? decodeRuns( packed.t ) : [];
       const inside = packed ? decodeBytes( packed.g ).some( ( value ) => value < 0 ) : false;
       const limit = app.manifest.levels[ level ].triangles;
+      const edge = packed?.b ? decodeRuns( packed.b ) : null;   // (the triangles that a curved edge runs through, and their values)
+      if ( edge && ( ! edge.length || edge[ edge.length - 1 ] >= limit || ! decodeBytes( packed.q ).some( ( value ) => value < 0 ) ) ) empty.push( id + '@' + level + ' (edge)' );
       if ( ! tris.length || ! inside || tris[ tris.length - 1 ] >= limit || tris.some( ( x, i ) => i && x <= tris[ i - 1 ] ) ) empty.push( id + '@' + level );
     }
   }
@@ -344,9 +346,11 @@ async function checkRegions( app, feature, test, evidence ) {
     feature.sync();
     const o = regions.overlay, below = o && [ ...o.scraps.keys() ][ 0 ];
     if ( ! below ) continue;
-    const kinds = o.mesh.geometry.getAttribute( 'mark' ), n = o.index.get( below ), seen = new Set();
-    for ( let i = 0; i < kinds.count; i++ ) if ( kinds.getX( i ) === n ) seen.add( kinds.getY( i ) >> 3 );
-    test( 'regions: a zone does not tint those that lie on it, only what they leave of it is drawn until it is picked', seen.has( 1 ) && [ ...seen ].every( ( k ) => k === 1 || k === 2 ), { id: below, kinds: [ ...seen ] } );
+    const kinds = o.mesh.geometry.getAttribute( 'mark' ), start = o.starts.get( below ), { tris } = o.cuts.get( below ), left = o.scraps.get( below ).length;
+    const above = o.shown.slice( o.index.get( below ) + 1 ).filter( ( r ) => r.zone ).map( ( r ) => o.cuts.get( r.id ) );
+    const under = ( t ) => above.some( ( cut ) => cut.at.has( t ) && valueAt( cut, cut.at.get( t ), 1 / 3, 1 / 3, 1 / 3 ) < 0 ), kind = ( i ) => kinds.getY( start + i ) >> 3;   // 1: drawn while it is picked, 2: at any other time
+    const wrong = [ ...tris ].filter( ( t, i ) => ( under( t ) ? kind( i * 3 ) !== 1 : kind( i * 3 ) > 1 ) ).length + Array.from( { length: left }, ( _, i ) => kind( tris.length * 3 + i ) ).filter( ( k ) => k !== 2 ).length;
+    test( 'regions: a zone does not tint those that lie on it, only what they leave of it is drawn until it is picked', [ ...tris ].some( under ) && ! wrong, { id: below, wrong, left: left / 3 } );
     break;
   }
   depthControl( 'core' ).click();
@@ -699,7 +703,7 @@ async function checkAttachmentAndLevels( app, feature, test, evidence ) {
     levels[ level ].preservedFaceOrder = exact && m.geometry.boundsTree?.indirect === true;
     test( 'regions: painted triangles agree with the GLB face order after building the BVH at ' + level, levels[ level ].preservedFaceOrder );
     // a tap in the middle of the patellar surface still finds it at this level
-    const deep = Array.from( cut.tris ).filter( ( tri, i ) => cut.g[ i * 3 ] < 0 && cut.g[ i * 3 + 1 ] < 0 && cut.g[ i * 3 + 2 ] < 0 );
+    const deep = Array.from( cut.tris ).filter( ( tri, i ) => cut.g[ i * 3 ] < 0 && cut.g[ i * 3 + 1 ] < 0 && cut.g[ i * 3 + 2 ] < 0 && valueAt( cut, i, 1 / 3, 1 / 3, 1 / 3 ) < 0 );
     const face = deep[ Math.floor( deep.length / 2 ) ];
     const own = m.geometry.getAttribute( 'position' ), index = m.geometry.index;
     const centre = new Vector3();

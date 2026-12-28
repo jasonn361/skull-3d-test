@@ -124,6 +124,8 @@ picture draws twice.
 ```
 tests/ipad/webkit.sh                                          # once per machine, some seconds: fetches the engine
 node tests/ipad/run.mjs --browser webkit --only card,menus    # the same checks, with a real finger
+node tests/ipad/safari.mjs --site DIR                         # the checks of a release, 3 at a time, about 10 minutes
+node tests/ipad/safari.mjs --site DIR --all                   # every check that says something there, for the weekly sweep
 ```
 
 It is Playwright's own build of WebKit for Linux. It shows errors, looks, layout and how long the page's own work takes as

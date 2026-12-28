@@ -12,13 +12,17 @@ leave the least on its wrong side (lay() of tools/cartilage/repaint.py; "wrong" 
 landmark's size). What the light model's own triangles cannot follow stays wrong: that model is the one shown from far away.
 
 An area is let be when it is right already (less than FINE wrong), when laying it again makes it little better (GAIN), and
-when it would be lost (a hole that the light model has closed). The areas of the joint surfaces (tools/cartilage/
-joint_areas.py), the holes in the vertebrae and the sacrum (tools/bone_tissue) and the diaphragm (tools/trunk_muscles/
-diaphragm_places.py) have tools of their own, on all three levels, and are let be here too. Lines and dots that are drawn from their own points at every level (the teeth's ridges and
-pits, the lips of the iliac crest) are not looked at, nor are the places that vary from person to person (typical_area): they
-are drawn from patches of their own (typical_area_patches.json), their stored area only takes the taps.
+when it would be lost (a hole that the light model has closed, a seam a few mm2 small). If one that would be lost shows
+elsewhere on the light model (its part was built anew), or next to nothing of it shows, a round patch of its size at the nearest
+corner stands for it, or the little that can be laid, whichever leaves less wrong.
 
-Run after every tool that paints landmarks, on all pages or on those named:
+The areas of the joint surfaces (tools/cartilage/joint_areas.py), the holes in the vertebrae and the sacrum
+(tools/bone_tissue) and the diaphragm (tools/trunk_muscles/diaphragm_places.py) have tools of their own, on all three levels,
+and are let be here too. Lines and dots that are drawn from their own points at every level (the teeth's ridges and pits, the
+lips of the iliac crest) are not looked at, nor are the places that vary from person to person (typical_area): they are drawn
+from patches of their own (typical_area_patches.json), their stored area only takes the taps.
+
+Run after every tool that paints landmarks and after tidy.py, on all pages or on those named:
     /tmp/bvenv/bin/python tools/landmark_levels/levels.py [--check] ["skull temporal" "pelvis "]     (--check: writes nothing)"""
 import os, re, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -87,8 +91,23 @@ def wrong(bone, area, far, mark):
     return float(a[has != want].sum()) + beyond, float(a[want].sum())
 
 
+def painted(bone, area, mark):
+    """How much of a light model an area covers now (m2)."""
+    q = P.stored(mark, bone['f']); t = np.where((q < 0).any(1))[0]
+    if not len(t):
+        return 0.0
+    T, W, A = P.points_on(bone['v'], bone['f'][t], area.step); return float(A[(W * q[t][T]).sum(1) < 0].sum())
+
+
+def speck(bone, area):
+    """What stands for an area that a light model cannot show: a round patch of its size, about the corner nearest to its middle."""
+    v = bone['v']; middle = v[np.linalg.norm(v - area.p[area.d.argmin()], axis=1).argmin()]
+    return P.packed(bone, np.linalg.norm(v - middle, axis=1) - np.sqrt(area.size / np.pi))
+
+
 def job(arg):
     """All areas of one bone (muscle, ligament ...) on one page."""
+    import tidy                                         # (here: it asks this file for the pages)
     rid, model, part, marks = arg; out = []; full = B.meshes(model, 'full')[part]
     for at, mark in marks.items():
         area = Area(full, mark['full'])
@@ -105,12 +124,15 @@ def job(arg):
             row = [rid, at, part, lv, area.size * 1e6, want * 1e6, was / area.size, None, k]; out.append((row, None))
             if was < FINE * area.size:
                 continue
-            if want < LEAST * area.size:
-                row[7] = 'lost'; continue
-            g, size, *_ = P.fit(m, far, area.boxes, step=area.step); new = P.packed(m, g)
-            if new is None or size < LEAST * area.size:
-                row[7] = 'lost'; continue
-            now = wrong(m, area, far, new)[0]; row[7] = now / area.size
+            g, size = P.fit(m, far, area.boxes, step=area.step)[:2] if want >= LEAST * area.size else (None, 0); new = P.packed(m, g) if size else None
+            if size < LEAST * area.size:
+                row[7] = 'lost'
+                if was > area.size or painted(m, area, mark[lv]) < LEAST * area.size:       # (what is painted lies elsewhere, or is too little to see)
+                    new = min([x for x in (new, speck(m, area)) if x], key=lambda x: wrong(m, area, far, x)[0])
+                    if any(new[i] != mark[lv].get(i) for i in 'tg'):
+                        out[-1] = (row, new)
+                continue
+            new = tidy.clean(rid, model, part, lv, new)[0]; now = wrong(m, area, far, new)[0]; row[7] = now / area.size
             if was - now > GAIN * area.size:
                 out[-1] = (row, new)
     return out
