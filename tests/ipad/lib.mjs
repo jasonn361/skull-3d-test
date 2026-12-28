@@ -73,7 +73,8 @@ export async function openApp( browser, base, query, orient, setup, wait = waitR
   const page = await ctx.newPage();
   if ( setup ) await setup( page );
   page.problems = [];
-  page.on( 'pageerror', ( e ) => page.problems.push( 'page error: ' + e.message ) );
+  // (the browser drops its own fade between two pages, css @view-transition, when the new one stood there first: no fault)
+  page.on( 'pageerror', ( e ) => { if ( ! /^Transition was (aborted|skipped)/.test( e.message ) ) page.problems.push( 'page error: ' + e.message ); } );
   page.on( 'console', ( m ) => { if ( m.type() === 'error' && ! IGNORED_CONSOLE.some( ( r ) => r.test( m.text() ) ) ) page.problems.push( 'console error: ' + m.text().slice( 0, 300 ) ); } );
   page.on( 'response', ( r ) => { if ( r.url().startsWith( base ) && r.status() >= 400 ) page.problems.push( 'HTTP ' + r.status() + ' ' + r.url().slice( base.length ) ); } );
   page.on( 'requestfailed', ( r ) => { if ( r.url().startsWith( base ) ) page.problems.push( 'request failed: ' + r.url().slice( base.length ) + ' ' + ( r.failure()?.errorText || '' ) ); } );
