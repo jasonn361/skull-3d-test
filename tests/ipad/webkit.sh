@@ -26,11 +26,17 @@ if [ ! -x "$DIR/pw_run.sh" ]; then
   tar -xzf "$TMP/webkit.tgz" -C "$TMP" --no-same-owner --wildcards 'ms-playwright/webkit-*'
   mv "$TMP"/ms-playwright/webkit-* "$DIR"
 fi
-# the system libraries it needs (Ubuntu 24.04; the names of its packages)
-missing() { ( cd "$DIR/minibrowser-wpe" && for f in bin/* lib/*.so*; do LD_LIBRARY_PATH="$PWD/lib:$PWD/sys/lib" ldd "$f" 2>/dev/null; done | awk '/not found/ { print $1 }' | sort -u ); }
+# the system libraries it needs (Ubuntu 24.04; the names of its packages). libGLESv2 and libEGL are opened only when a page
+# opens, so ldd does not name them: without them the browser starts and closes at its first page.
+PACKAGES="libevent-2.1-7t64 libgstreamer-plugins-bad1.0-0 libavif16 libenchant-2-2 libmanette-0.2-0 libwayland-server0 libgles2 libegl1 libegl-mesa0 libgl1-mesa-dri"
+missing() {
+  ( cd "$DIR/minibrowser-wpe" && for f in bin/* lib/*.so*; do LD_LIBRARY_PATH="$PWD/lib:$PWD/sys/lib" ldd "$f" 2>/dev/null; done | awk '/not found/ { print $1 }' | sort -u )
+  local has; has=$(ldconfig -p)
+  for lib in libGLESv2.so.2 libEGL.so.1; do [[ "$has" == *"$lib "* ]] || echo "$lib"; done
+}
 if [ -n "$(missing)" ]; then
   export DEBIAN_FRONTEND=noninteractive
-  apt-get install -y --no-install-recommends libevent-2.1-7t64 libgstreamer-plugins-bad1.0-0 libavif16 > /dev/null 2>&1 || { apt-get update > /dev/null && apt-get install -y --no-install-recommends libevent-2.1-7t64 libgstreamer-plugins-bad1.0-0 libavif16 > /dev/null; }
+  apt-get install -y --no-install-recommends $PACKAGES > /dev/null 2>&1 || { apt-get update > /dev/null && apt-get install -y --no-install-recommends $PACKAGES > /dev/null; }
   [ -z "$(missing)" ] || { echo "still missing: $(missing | tr '\n' ' ')" >&2; exit 1; }
 fi
 echo "$DIR/pw_run.sh"
