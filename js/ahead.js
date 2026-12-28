@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import { asRuns } from './together.js';
 
-const SOON_MS = 700;   // no frame came by itself for so long: one is asked for
+const SOON_MS = 500;   // no frame came by itself for so long: one is asked for
 const BEHIND = 50;     // metres
 
 export class DrawnAhead {
