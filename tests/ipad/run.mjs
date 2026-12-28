@@ -2,10 +2,11 @@
 // iPad release tests: taps through the app like a student on an iPad (portrait 810x1080 and
 // landscape 1080x810, touch only) and fails if anything is broken.
 //
-//   node tests/ipad/run.mjs [--site DIR | --url URL] [--out DIR] [--only a,b] [--skip a,tag] [--orient portrait|landscape] [--gpu]
+//   node tests/ipad/run.mjs [--site DIR | --url URL] [--out DIR] [--only a,b] [--skip a,tag] [--orient portrait|landscape] [--browser webkit] [--gpu]
 //
 // --site  the folder that is published (default: this repository's root). It is served locally.
 // --url   test an already-served site instead (for example the live app).
+// --browser webkit: in Safari's engine, the one of every iPad (tests/ipad/README.md, "In Safari's engine").
 // --skip  check ids or tags to leave out (tag "momentum": the flick-glide check).
 // Exit code 0 = every check passed; 1 = something failed (block the release); 2 = the tests could not run.
 // The last line of output is "IPAD TESTS: PASS" or "IPAD TESTS: FAIL"; the report (report.md,
@@ -36,8 +37,7 @@ async function main() {
     server = await L.serve( site ); base = server.url;
   }
   if ( ! base.endsWith( '/' ) ) base += '/';
-  const { chromium } = L.loadPlaywright();
-  const browser = await chromium.launch( { args: L.launchArgs( flag( 'gpu' ) ) } );
+  const browser = await L.launch( opt( 'browser' ), flag( 'gpu' ) );
   console.log( 'Testing ' + base + ( server ? ' (serving ' + site + ')' : '' ) + '\nPictures and report: ' + out );
   const results = [];
   let n = 0;
