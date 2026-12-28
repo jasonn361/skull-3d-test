@@ -668,6 +668,8 @@ export class Viewer {
     this.pivotOnSelect = true;
     this._pivotBack = false;
     this._litKind = null; // the kind of the parts of a whole that is lit (setLit)
+    this._rest = null;     // "Only this": { kind: the layer it hides, gone: what was hidden before it } (keepOnly)
+    this.restPale = false; // its switch: the other layers stand pale round it (setRestPale); off: nothing but the part
     this._pivotHold = null; // the selected part whose view she moved sideways (see the controls' 'end')
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ), muscle: naturalTones( 'muscle' ) };
@@ -750,7 +752,7 @@ export class Viewer {
     const some = [ ...this.parts.values() ][ 0 ];
     if ( some ) this.ahead.add( some.mat ); // (a picked part is drawn on its own: js/together.js)
     for ( const m of [ this.xray, this.selRim ] ) this.ahead.add( m.material ); // (selLine has selRim's program)
-    if ( new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ) this.ahead.add( fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ), null, true ); // ("Only this" leaves the other layers pale)
+    if ( new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ) this.ahead.add( fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ), null, true ); // (a whole that a card's row lights, and "Only this" with its switch on, leave the other layers pale)
     this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
     this.riders = new Riders( this );
     this.on( 'trees', () => this.riders.treesCame() );
@@ -1108,7 +1110,7 @@ export class Viewer {
     return this._fileTable = { of, need: new Map(), go: members.map( ( m, i ) => [ i, ...go( m ) ] ) };
   }
   // (a hidden bone that a movement shows does not count: the model must not turn coarser as the movement begins)
-  _shows( p ) { return ! p.hidden && ! p.aux; }
+  _shows( p ) { return ! p.aux && ( ! p.hidden || this.isRest( p ) ); }
   // The files that a shown part needs: its own and those that go with it. A muscle, which may play, is bent by the muscles and bones round it, hidden or
   // not (js/muscle_motion.js reckons with those within 4 cm): beside a coarser latissimus dorsi the biceps had a notch
   _filesFor( id, p ) {
@@ -1800,11 +1802,13 @@ export class Viewer {
       if ( ! p.mesh ) continue;
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
       const asked = !! this._asked?.has( p.def.id ); // (setAsked)
-      const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
-      // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer), or a
-      // sheet of cartilage on a bone whose landmarks are painted (setBare)
-      const away = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
-        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) || !! this._aside?.has( p.def.id ) || !! this._bare?.has( p.def.id ) );
+      // ("Only this": nothing but the kept parts, so not the bones that a Play brings along either; rest: the other layers
+      // round them, pale, while its switch is on, and those bones with them)
+      const rest = p.aux ? this.keeping && this.restPale : this.isRest( p );
+      const show = ( ! p.hidden || rest ) && ! p.missing && ! ( p.aux && ( this.keeping && ! rest || ! this.auxOn?.has( p.aux ) ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
+      // faded: the rest round what "Only this" keeps, another layer than the whole that is lit (not hidden: only the toggles
+      // and "Only this" hide a layer), or a sheet of cartilage on a bone whose landmarks are painted (setBare)
+      const away = show && ! asked && ( rest || this._apartAway( p.def.id ) || ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) || !! this._aside?.has( p.def.id ) || !! this._bare?.has( p.def.id ) );
       // or what lies in front of a deep muscle while its Play runs (js/play_view.js; it counts as shown)
       const front = show && ! asked && ! away && ! this.fallback && !! this.seeThrough?.has( p.def.id );
       p.mesh.visible = show; p.away = away;
@@ -1826,7 +1830,7 @@ export class Viewer {
     // A layer turned on, or "Show all", buried the picked part under what came until the model was turned.)
     if ( sig !== this._shownSig ) { this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; if ( this._layered ) this._ap.eye = null; }
     // every part back: nothing is kept any more
-    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
+    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._rest = null; }
     this._shownCount = shown;
     // the selected part alone is drawn plain: when that flips, the colours follow
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
@@ -1936,8 +1940,6 @@ export class Viewer {
     this._untold = null; // (a pick not told yet: this one takes its place)
     if ( soon ) this._tellSoon( id ); // (before the spread asks for its own turn below: the card comes first)
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
-    // (a part of a faded layer picked from the list: its layer is shown again)
-    if ( id && this._fadeKind && this._spreadKind( id ) !== this._fadeKind ) this._fadeKind = null;
     // spreadOnSelect (the default): a part selected is spread around at once; while spread, the
     // parts stay where they are and the spread goes on around the new part (only "Put back"
     // sends them home; with no part selected they stay too). Without it: re-centred, or back.
@@ -1994,14 +1996,16 @@ export class Viewer {
     this.emit( 'visibility' );
     if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
   }
-  // The layer toggles (person, 2026-12-17: only they hide a layer): a layer off is not drawn whatever else
-  // shows or hides parts ("Show all" included); a selected part of it is let go
+  // The layer toggles (person, 2026-12-17: only they hide a layer, and since 2026-12-28 "Only this"): a layer off is not
+  // drawn whatever else shows or hides parts ("Show all" included); a selected part of it is let go. With the layer of the
+  // only part kept turned off nothing would be left to look at: "Only this" is over then, and the layers still on are back
   setLayerOff( layer, off ) {
     if ( off === this.layerOff.has( layer ) ) return;
     if ( off ) this.layerOff.add( layer ); else this.layerOff.delete( layer );
     // (a tooth goes with the bones too)
     if ( off && this.selected && ! this._asked?.has( this.selected ) && this.layersOffOf( this.selected ).includes( layer ) ) this.select( null );
     this.applyVisibility();
+    if ( off && this.keeping && ! this.shownCount() ) this.showAll();
     this.requestRender();
     this.emit( 'visibility' );
     this.emit( 'layers', [ ...this.layerOff ] );
@@ -2013,8 +2017,6 @@ export class Viewer {
     const kind = ids?.length && this._spreadKinds.size > 1 ? this._spreadKind( ids[ 0 ] ) : null;
     if ( kind === this._litKind ) return;
     this._litKind = kind;
-    // ("only this" had faded the layer of these parts: it is shown again, as for a picked part, see select)
-    if ( kind && this._fadeKind && this._fadeKind !== kind ) this._fadeKind = null;
     this.applyVisibility();
     this.requestRender();
   }
@@ -2044,25 +2046,44 @@ export class Viewer {
   isolate( id ) {
     if ( ! this.parts.has( id ) ) return;
     const dir = this._direction();
-    // (person, 2026-12-17: in a view with layers, "only this" hides only the other parts of the part's own
-    // kind: a muscle's other muscles, a bone's other bones; the other layers stay as their toggles have them)
-    const kind = this._spreadKind( id );
-    for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = k !== id;
-    this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
-    this.keeping = true;
     this.isolated = { id };   // (each time another object: whose doing it was, see js/feat_landmarks.js setAlone)
+    this.keepOnly( [ id ], this._spreadKind( id ) );
+    if ( this.level && this._soloPart() === id ) this._frameShownFrom( dir.theta, dir.phi );
+  }
+  // These parts and nothing else, whatever layer it is of (person, 2026-12-28: "should only show that part all others are
+  // hidden", then "Actually keep the ghosting but allow toggle": setRestPale). The camera stays. kind: the layer whose other
+  // parts stay hidden with the switch on as well; gone: what was hidden before, else what is hidden now. False: none is here
+  keepOnly( ids, kind = null, gone = null ) {
+    const keep = new Set( ids.filter( ( id ) => this.parts.has( id ) ) );
+    if ( ! keep.size ) return false;
+    this._rest = { kind: kind ?? this._spreadKind( ids.find( ( id ) => keep.has( id ) ) ),
+      gone: gone ? new Set( gone ) : this.keeping && this._rest?.gone || new Set( [ ...this.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ) ) };
+    for ( const [ id, p ] of this.parts ) if ( ! p.aux ) p.hidden = ! keep.has( id );
+    this.keeping = true;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
-    if ( this.level && this._soloPart() === id ) this._frameShownFrom( dir.theta, dir.phi );
+    return true;
+  }
+  // Is the part one of the rest round what "Only this" keeps, that is of another layer and shown before? With the switch on
+  // the rest is drawn pale. It counts as hidden all the same: not picked, framed, spread or counted, its eye is shut
+  isRest( p, on = this.restPale ) { return !! on && this.keeping && !! this._rest && p.hidden && ! p.aux && ! this._rest.gone.has( p.def.id ) && this._spreadKind( p.def.id ) !== this._rest.kind; }
+  // the switch has something to show: a layer that is on beside the kept parts
+  get hasRest() { return this.keeping && [ ...this.parts.values() ].some( ( p ) => ! p.missing && this.isRest( p, true ) && ! this._isLayerOff( p ) ); }
+  setRestPale( on ) {
+    if ( !! on === this.restPale ) return;
+    this.restPale = !! on;
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
   }
   // what is shown now, and back to it: a place that its neighbours cover is shown on its bone alone (isolate), and
   // the way back from it (js/main.js goBack) shows again what that hid; the camera is the caller's
-  shownNow() { return { ids: [ ...this.parts.keys() ].filter( ( id ) => ! this.parts.get( id ).hidden ), keeping: this.keeping, fadeKind: this._fadeKind }; }
-  showAgain( { ids, keeping, fadeKind } ) {
+  shownNow() { return { ids: [ ...this.parts.keys() ].filter( ( id ) => ! this.parts.get( id ).hidden ), keeping: this.keeping, rest: this._rest }; }
+  showAgain( { ids, keeping, rest } ) {
     for ( const id of ids ) if ( this.parts.has( id ) ) this.parts.get( id ).hidden = false;
     this.keeping = keeping;
-    this._fadeKind = fadeKind;
+    this._rest = rest || null;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -2075,7 +2096,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) p.hidden = false;
     this.keeping = false;
     this.framed = false;
-    this._fadeKind = this._aside = null;
+    this._aside = this._rest = null;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -2091,7 +2112,8 @@ export class Viewer {
   reset( ms = 350 ) {
     // a spread goes back (animated; at once with ms 0); the selection stays
     this._apartAim( null, ms > 0 ? this._apartMs( APART_MS ) : 0 );
-    let any = false;
+    let any = !! this._aside;
+    this._aside = this._rest = null;
     for ( const p of this.parts.values() ) if ( p.hidden ) { p.hidden = false; any = true; }
     this.keeping = false;
     this.framed = false;
@@ -2251,7 +2273,7 @@ export class Viewer {
     return id;
   }
   // ids may also name a class of the manifest (cranial, facial, hyoid, teeth_upper, teeth_lower)
-  setHidden( ids ) { for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
+  setHidden( ids ) { this._rest = null; for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
   // Hide or show several parts in one batch (an eye in the parts tree): every part named is set,
   // visibility is applied once, one 'visibility' event, at most one re-framing (as hide(): only
   // while parts are kept and the camera still sits where a framing put it). A selected part that
@@ -2264,7 +2286,7 @@ export class Viewer {
     if ( hidden ) {
       const going = new Set( list );
       let left = 0;
-      for ( const p of this.parts.values() ) if ( ! p.hidden && ! p.missing && ! going.has( p ) ) left ++;
+      for ( const p of this.parts.values() ) if ( ! p.hidden && ! p.missing && ! p.aux && ! going.has( p ) ) left ++;
       if ( ! left ) return false;
     }
     const spread = this._ap.on; // never re-framed while spread (the camera stays)
@@ -2282,7 +2304,7 @@ export class Viewer {
   shownTriangles() {
     const t = { low: 0, medium: 0, full: 0 };
     for ( const p of this.parts.values() ) {
-      if ( p.hidden ) continue;
+      if ( p.hidden && ! this.isRest( p ) ) continue;
       const d = p.def.triangles || {};
       for ( const k in t ) t[ k ] += d[ k ] || 0;
     }

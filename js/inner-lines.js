@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { shared, frameLook, POSE } from './cel-material.js';
 import { readJson } from './joined.js';
+import { FADES, NEARNESS, nearness } from './far.js';
 
 // crease angle between the two faces of an edge, degrees: [ ridge, valley ] per material and
 // level. Coarser levels turn by more on the same rounded rim, so they need a larger angle.
@@ -64,13 +65,13 @@ uniform highp sampler2D uPart; // see PART_COLS: the rows of the part's matrix (
 uniform vec2 uViewport;        // canvas size, CSS pixels
 uniform float uLineW;          // line width, CSS pixels
 uniform float uPull;           // share of the distance by which a line comes towards the camera
-varying vec3 vInk;
+varying vec4 vInk;             // a: 1 close by, 0 from far off (js/far.js)
+${ NEARNESS }
 void main() {
   int i = int( aPart + 0.5 );
   ivec2 at = ivec2( i % PART_COLS, i / PART_COLS * 4 );
   vec4 x = texelFetch( uPart, at, 0 ), y = texelFetch( uPart, at + ivec2( 0, 1 ), 0 ), z = texelFetch( uPart, at + ivec2( 0, 2 ), 0 ), ink = texelFetch( uPart, at + ivec2( 0, 3 ), 0 );
   mat4 place = mat4( x.x, y.x, z.x, 0.0, x.y, y.y, z.y, 0.0, x.z, y.z, z.z, 0.0, x.w, y.w, z.w, 1.0 );
-  vInk = ink.rgb;
   vec4 va = modelViewMatrix * ( place * vec4( aA, 1.0 ) );
   vec4 vb = modelViewMatrix * ( place * vec4( aB, 1.0 ) );
   // at least one of the two faces turns towards the camera (view space, perspective)
@@ -83,7 +84,8 @@ void main() {
   vec4 cb = projectionMatrix * vb;
   // an end in front of the near plane (the camera close to the model) would blow the line up into
   // a large quad across the screen: such a line is not drawn
-  if ( ink.w != DRAWN || facing <= 0.0 || ca.w <= 1e-4 || cb.w <= 1e-4 || ca.z < - ca.w || cb.z < - cb.w ) {
+  vInk = vec4( ink.rgb, nearness( 0.5 * ( ca.w + cb.w ) ) );
+  if ( ink.w != DRAWN || vInk.a <= 0.0 || facing <= 0.0 || ca.w <= 1e-4 || cb.w <= 1e-4 || ca.z < - ca.w || cb.z < - cb.w ) {
     gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); // outside the clip volume: nothing drawn
     return;
   }
@@ -108,9 +110,9 @@ const LINE_VERT_POSED = LINE_VERT
   .replace( 'vec4( aB, 1.0 )', 'vec4( aB * uPose.x + aB1 * uPose.y + aB2 * uPose.z + aB3 * uPose.w, 1.0 )' );
 
 const LINE_FRAG = /* glsl */`
-varying vec3 vInk;
+varying vec4 vInk;
 void main() {
-  gl_FragColor = vec4( vInk, 1.0 );
+  gl_FragColor = vInk;
   #include <colorspace_fragment>
 }`;
 
@@ -238,6 +240,7 @@ export class InnerLines {
       fragmentShader: LINE_FRAG,
       defines: { PART_COLS, DRAWN: '1.0' },
       depthWrite: false,
+      ...FADES,
       // These quads are built in screen space, so their winding stays fixed when a model mirrors.
       side: viewer.ghostModel ? THREE.DoubleSide : THREE.FrontSide,
       uniforms: {
@@ -272,10 +275,11 @@ export class InnerLines {
     this.namedMesh.visible = false;
     viewer.root.add( this.namedMesh );
     this._posed = null;     // a Play's own lines, in poses (forPlay)
-    if ( viewer.section.motionsUrl ) {   // (their program: made while the page rests)
-      const end = [ Float32Array, 3, false, 'each' ], face = [ Int8Array, 3, true, 'each' ];
-      viewer.ahead?.add( this.posedMaterial(), { aA: end, aA1: end, aA2: end, aA3: end, aB: end, aB1: end, aB2: end, aB3: end, aN1: face, aN2: face, aPart: [ Uint16Array, 1, false, 'each' ] }, true );
-    }
+    // (the programs of both: made while the page rests. From far off no line is drawn, see sync: the first look from close
+    // by would wait for the one, the first Play for the other)
+    const end = [ Float32Array, 3, false, 'each' ], face = [ Int8Array, 3, true, 'each' ], like = { aA: end, aB: end, aN1: face, aN2: face, aPart: [ Uint16Array, 1, false, 'each' ] };
+    viewer.ahead?.add( this.material, like, true );
+    if ( viewer.section.motionsUrl ) viewer.ahead?.add( this.posedMaterial(), { ...like, aA1: end, aA2: end, aA3: end, aB1: end, aB2: end, aB3: end }, true );
     // baked lines: part id -> { n, a, b, n1, n2 } (the detailed model's crease edges)
     this.baked = null;
     const bakedUrl = viewer.section.bakedLinesUrl;
@@ -310,7 +314,7 @@ export class InnerLines {
     // before each frame is put together (after the world matrices, before the draw list): the
     // lines, and the look values that follow what is shown (see frameLook)
     const prev = viewer.scene.onBeforeRender;
-    viewer.scene.onBeforeRender = ( ...args ) => { prev.apply( viewer.scene, args ); frameLook( viewer ); this.sync(); };
+    viewer.scene.onBeforeRender = ( ...args ) => { prev.apply( viewer.scene, args ); frameLook( viewer ); this.sync( args[ 2 ] ); };
   }
 
   // the part geometries of a level (slot -> geometry, null where the part is not in it)
@@ -537,8 +541,9 @@ export class InnerLines {
 
   // Each frame: the lines of the level on screen (when found), and each part's offset,
   // visibility and ink. A part's lines are drawn exactly when its outline hull is drawn (so the
-  // Outlines setting, a hidden part and the fallback look need nothing here).
-  sync() {
+  // Outlines setting, a hidden part and the fallback look need nothing here). Where the camera is so far off that no line
+  // of any part would show (js/far.js), nothing is drawn.
+  sync( camera = this.viewer.camera ) {
     const v = this.viewer;
     // a level newly kept in memory: its lines are found while nothing moves, before it is shown
     const keptN = v.keptCount || 0;
@@ -567,7 +572,8 @@ export class InnerLines {
     const keys = v._motionPoses || null, inPoses = keys ? keys.groups.bent : null, moved = keys ? null : v._motionLines;
     // (the table goes to the graphics chip again only when something in it changed)
     const table = this.table.image.data, ROW = PART_COLS * 4;
-    let any = false, changed = false;
+    const high = shared.uViewport.value.y;
+    let any = false, near = false, changed = false;
     const put = ( at, x ) => { x = Math.fround( x ); if ( table[ at ] !== x ) { table[ at ] = x; changed = true; } };
     for ( const [ id, p ] of v.parts ) {
       const s = this.slot.get( id ), at = ( Math.floor( s / PART_COLS ) * 4 * PART_COLS + s % PART_COLS ) * 4;
@@ -582,12 +588,19 @@ export class InnerLines {
       const ink = p.hullMat.uniforms.uColor.value;
       put( at + 3 * ROW, ink.r ); put( at + 3 * ROW + 1, ink.g ); put( at + 3 * ROW + 2, ink.b );
       any = true;
+      near ||= on === 2 || this._near( p, camera, high );   // (one that a Play bends may be anywhere: its lines look for themselves)
     }
+    any &&= near;
     if ( changed ) this.table.needsUpdate = true;
     this.mesh.visible = any;
     this.namedMesh.visible = any && namedOk;
     const P = keys && any ? this.forPlay( keys ) : this._posed;
     if ( P ) P.meshes.forEach( ( m, i ) => { m.visible = !! keys && any && m.userData.n > 0 && ( ! i || namedOk ); if ( m.visible ) m.geometry = P.frameOf( i, keys.now ); } );
+  }
+
+  _near( p, camera, high ) {
+    const g = p.mesh.geometry, { center, radius } = g.boundingSphere || ( g.computeBoundingSphere(), g.boundingSphere );
+    return nearness( camera, _q.copy( center ).applyMatrix4( p.mesh.matrixWorld ), high, radius * 1.1 + 0.03 ) > 0;
   }
 
   // The lines on what a Play bends (js/play_poses.js runs), in poses: two small meshes, the creases and the named lines, with the
