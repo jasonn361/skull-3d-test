@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_muscles/muscles_low.glb",
-   "triangles": 14356,
-   "vertices": 7992,
-   "bytes": 607520,
+   "triangles": 14592,
+   "vertices": 8110,
+   "bytes": 616020,
    "bbox": {
     "min": [
      -0.140406,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 39580,
-   "vertices": 21056,
-   "bytes": 1542964,
+   "triangles": 39604,
+   "vertices": 21068,
+   "bytes": 1543828,
    "bbox": {
     "min": [
      -0.140991,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 124514,
-   "vertices": 64325,
-   "bytes": 4648972,
+   "triangles": 126922,
+   "vertices": 65529,
+   "bytes": 4735660,
    "bbox": {
     "min": [
      -0.140919,
@@ -1046,9 +1046,9 @@
    "material": "muscle",
    "source_object": "Diaphragm",
    "triangles": {
-    "low": 1556,
-    "medium": 3488,
-    "full": 14230
+    "low": 1792,
+    "medium": 3512,
+    "full": 16638
    },
    "bbox": {
     "min": [
