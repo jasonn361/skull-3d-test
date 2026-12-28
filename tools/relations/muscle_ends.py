@@ -182,8 +182,8 @@ ENDS = {
                    at('ulna.posterior_border', by=[VTT, 'kh-flexor-carpi-ulnaris'], detail=('đầu trụ', 'ulnar head'))],
     },
     'flexor_digitorum_superficialis': {
-        'origin': [at('humerus.medial_epicondyle', detail=('đầu cánh tay – trụ', 'humeroulnar head')),
-                   at('ulna.coronoid_process', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu cánh tay – trụ', 'humeroulnar head')),
+        'origin': [at('humerus.medial_epicondyle', detail=('đầu cánh tay – trụ', 'humero-ulnar head')),
+                   at('ulna.coronoid_process', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu cánh tay – trụ', 'humero-ulnar head')),
                    at('radius.anterior_border', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu quay', 'radial head'))],
     },
     'flexor_digitorum_profundus': {'origin': ['ulna.medial_surface', 'ulna.anterior_surface', at(BETWEEN, by=[VTT, 'wp-flexor-digitorum-profundus'])]},

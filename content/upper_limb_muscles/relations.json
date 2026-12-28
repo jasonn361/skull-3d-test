@@ -291,7 +291,7 @@
    "b": "humerus.medial_epicondyle",
    "detail": {
     "vi": "đầu cánh tay – trụ",
-    "en": "humeroulnar head"
+    "en": "humero-ulnar head"
    },
    "depth": "core",
    "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
@@ -303,11 +303,11 @@
    "b": "ulna.coronoid_process",
    "detail": {
     "vi": "đầu cánh tay – trụ",
-    "en": "humeroulnar head"
+    "en": "humero-ulnar head"
    },
    "text": {
     "vi": "Nguyên ủy: mỏm vẹt (đầu cánh tay – trụ).",
-    "en": "Origin: the coronoid process (humeroulnar head)."
+    "en": "Origin: the coronoid process (humero-ulnar head)."
    },
    "depth": "core",
    "status": "cross_checked",

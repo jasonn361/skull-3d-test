@@ -40,8 +40,8 @@ export class LandmarkCurves {
 
   get size() { return this.byId.size; }
 
-  setDisplay( { part, ids, selected, colours = null } ) {
-    this.display = { part, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, colours };
+  setDisplay( { part, ids, selected, colours = null, lines = false } ) {
+    this.display = { part, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, colours, lines };
     this._rebuild();
   }
 
@@ -52,10 +52,10 @@ export class LandmarkCurves {
     this.viewer.requestRender?.();
   }
 
-  // before a picture is drawn: from far off the lines go (js/far.js), but for the picked landmark's
+  // before a picture is drawn: from far off the lines go (js/far.js), but for the picked landmark's and where they are asked for (lines)
   _fade( camera ) {
     for ( const [ id, item ] of this.shown ) {
-      const near = id === this.display.selected ? 1 : nearness( camera, _at.copy( item.middle ).applyMatrix4( item.group.matrixWorld ), shared.uViewport.value.y );
+      const near = id === this.display.selected || this.display.lines ? 1 : nearness( camera, _at.copy( item.middle ).applyMatrix4( item.group.matrixWorld ), shared.uViewport.value.y );
       item.group.visible = ! this.quiet && near > 0;
       item.mat.opacity = item.ink.opacity = near;
     }

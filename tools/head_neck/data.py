@@ -317,7 +317,7 @@ MUSCLES = [
       ('thần kinh thanh quản quặt ngược (dây X)', 'recurrent laryngeal nerve (CN X)'), ('khép thanh môn, làm chùng dây thanh', 'closes the glottis and relaxes the vocal folds')),
     M('oblique_arytenoid', 'hn_larynx', 'cơ phễu chéo', 'oblique arytenoid',
       (['larynx.arytenoid_cartilage'], 'mỏm cơ sụn phễu một bên', 'the muscular process of one arytenoid cartilage'),
-      (['larynx.arytenoid_cartilage', None], 'đỉnh sụn phễu bên đối diện; phần phễu nắp đi tiếp trong nếp phễu nắp', 'the apex of the opposite arytenoid; its aryepiglottic part continues in the aryepiglottic fold'),
+      (['larynx.arytenoid_cartilage', None], 'đỉnh sụn phễu bên đối diện; phần phễu nắp đi tiếp trong nếp phễu nắp', 'the apex of the opposite arytenoid; its ary-epiglottic part continues in the ary-epiglottic fold'),
       ('thần kinh thanh quản quặt ngược (dây X)', 'recurrent laryngeal nerve (CN X)'), ('khép thanh môn và lỗ vào thanh quản', 'closes the glottis and the laryngeal inlet')),
     M('transverse_arytenoid', 'hn_larynx', 'cơ phễu ngang', 'transverse arytenoid',
       (['larynx.arytenoid_cartilage'], 'mặt sau sụn phễu một bên', 'the posterior surface of one arytenoid cartilage'),

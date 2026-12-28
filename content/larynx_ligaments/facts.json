@@ -11,7 +11,7 @@
     "en": "capsule of the cricothyroid joint"
    },
    "text": {
-    "vi": "Chỗ bám: bao khớp bọc khớp nhẫn giáp, giữa sừng dưới sụn giáp và mặt bên sụn nhẫn.",
+    "vi": "Chỗ bám: bao khớp bọc khớp nhẫn – giáp, giữa sừng dưới sụn giáp và mặt bên sụn nhẫn.",
     "en": "Attachments: the capsule surrounds the cricothyroid joint, between the inferior horn of the thyroid cartilage and the lateral surface of the cricoid cartilage."
    },
    "depth": "core",
@@ -64,7 +64,7 @@
     "en": "ceratocricoid ligament"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng sừng nhẫn gồm ba dải nhỏ ở mỗi bên, nằm phía trước, phía bên và phía sau khớp nhẫn giáp, đi từ các bờ của sừng dưới sụn giáp tới mặt bên và mặt sau sụn nhẫn.",
+    "vi": "Chỗ bám: dây chằng sừng nhẫn gồm ba dải nhỏ ở mỗi bên, nằm phía trước, phía bên và phía sau khớp nhẫn – giáp, đi từ các bờ của sừng dưới sụn giáp tới mặt bên và mặt sau sụn nhẫn.",
     "en": "Attachments: the ceratocricoid ligament consists of three small bands on each side, in front of, beside and behind the cricothyroid joint, running from the edges of the inferior horn of the thyroid cartilage to the lateral and posterior surfaces of the cricoid cartilage."
    },
    "depth": "core",
@@ -111,11 +111,11 @@
    "relation": "attachment",
    "object": {
     "vi": "bao khớp nhẫn phễu",
-    "en": "capsule of the cricoarytenoid joint"
+    "en": "capsule of the crico-arytenoid joint"
    },
    "text": {
-    "vi": "Chỗ bám: bao khớp bọc khớp nhẫn phễu, giữa đáy sụn phễu và bờ trên mảnh sụn nhẫn.",
-    "en": "Attachments: the capsule surrounds the cricoarytenoid joint, between the base of the arytenoid cartilage and the upper border of the lamina of the cricoid cartilage."
+    "vi": "Chỗ bám: bao khớp bọc khớp nhẫn – phễu, giữa đáy sụn phễu và bờ trên mảnh sụn nhẫn.",
+    "en": "Attachments: the capsule surrounds the crico-arytenoid joint, between the base of the arytenoid cartilage and the upper border of the lamina of the cricoid cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -139,7 +139,7 @@
    "relation": null,
    "object": {
     "vi": "bao khớp nhẫn phễu",
-    "en": "capsule of the cricoarytenoid joint"
+    "en": "capsule of the crico-arytenoid joint"
    },
    "text": {
     "vi": "Chức năng: khớp cho phép sụn phễu xoay và trượt, làm mở và khép nếp thanh âm.",
@@ -597,11 +597,11 @@
    "relation": "attachment",
    "object": {
     "vi": "dây chằng giáp nắp",
-    "en": "thyroepiglottic ligament"
+    "en": "thyro-epiglottic ligament"
    },
    "text": {
     "vi": "Chỗ bám: dây chằng giáp nắp nối cuống sụn nắp thanh môn với mặt trong sụn giáp.",
-    "en": "Attachments: the thyroepiglottic ligament connects the stalk of the epiglottis to the internal surface of the thyroid cartilage."
+    "en": "Attachments: the thyro-epiglottic ligament connects the stalk of the epiglottis to the internal surface of the thyroid cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -622,7 +622,7 @@
    "relation": null,
    "object": {
     "vi": "dây chằng giáp nắp",
-    "en": "thyroepiglottic ligament"
+    "en": "thyro-epiglottic ligament"
    },
    "text": {
     "vi": "Chức năng: dây chằng giữ đầu dưới sụn nắp thanh môn vào sụn giáp.",
@@ -647,11 +647,11 @@
    "relation": "attachment",
    "object": {
     "vi": "dây chằng móng nắp",
-    "en": "hyoepiglottic ligament"
+    "en": "hyo-epiglottic ligament"
    },
    "text": {
     "vi": "Chỗ bám: dây chằng móng nắp nối mặt trước sụn nắp thanh môn với bờ trên thân xương móng.",
-    "en": "Attachments: the hyoepiglottic ligament connects the anterior surface of the epiglottis to the upper border of the body of the hyoid bone."
+    "en": "Attachments: the hyo-epiglottic ligament connects the anterior surface of the epiglottis to the upper border of the body of the hyoid bone."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -675,7 +675,7 @@
    "relation": null,
    "object": {
     "vi": "dây chằng móng nắp",
-    "en": "hyoepiglottic ligament"
+    "en": "hyo-epiglottic ligament"
    },
    "text": {
     "vi": "Chức năng: khi soi thanh quản trực tiếp, nâng đáy lưỡi sẽ kéo sụn nắp thanh môn ra trước qua dây chằng này.",

@@ -52,7 +52,9 @@ for ( const id of views ) {
         verdict = engine.judge( q, { show: true } );
         if ( ! verdict.valid ) verdict = engine.judge( q, { typed: listed } );
         want = q.template === 'number' && q.kind === 'fill' ? verdict.right : verdict.right.map( ( key ) => engine.answerName( q.id, key )?.[ lang ] || '' );
-        for ( const name of want ) if ( ! engine.judge( q, { typed: name } ).ok ) say( 'typing "' + name + '" is not marked right' );
+        // (a hyphen inside an English word may be left out or typed as a space: many books write "sacroiliac"; so may "the")
+        const forms = ( name ) => ( typeof name === 'string' ? [ '-', '', ' ' ].map( ( x ) => name.replace( /([a-z])-(?=[a-z])/gi, '$1' + x ) ).concat( name.replace( /(^|\s)the(?=\s)/gi, '$1' ) ) : [ name ] );
+        for ( const name of want.flatMap( forms ) ) if ( ! engine.judge( q, { typed: name } ).ok ) say( 'typing "' + name + '" is not marked right' );
       }
       if ( ! want.length || want.some( ( name ) => ! name ) ) say( 'its right answer has no name' );
       if ( listed !== want.join( ', ' ) ) say( 'the list says "' + listed + '", the right answer is "' + want.join( ', ' ) + '"' );
