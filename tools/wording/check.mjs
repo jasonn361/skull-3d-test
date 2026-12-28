@@ -89,6 +89,7 @@ const FAULTS = [
   [ 'vi', ALL, vi( '<<[Cc]húng>>(?! ta>>)' ), 'no "chúng" for parts: write "các xương này", "hai cơ này", or name them again' ],
   [ 'vi', ALL, vi( 'được (cấp máu|chi phối|nuôi dưỡng) (chủ yếu )?bởi' ), 'write "do … cấp máu", "do … chi phối" (the textbook\'s order), not "được … bởi"' ],
   [ 'vi', TEXT, vi( '<<bám (gốc )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …"; its insertion: "bám tận vào …"' ],
+  [ 'vi', TEXT, vi( '<<nguyên ủy (một phần )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("nguyên ủy" is a noun, not a verb)' ],
   [ 'vi', TEXT, vi( '<<(cơ|đầu|bó|phần)( [^.,;:]{0,40})? bắt nguồn từ(?! (tiếng|từ|chữ|tên)>>)' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("bắt nguồn từ" is for a word: "bắt nguồn từ tiếng Hy Lạp")' ],
   [ 'vi', TEXT, vi( '<<đến từ (chữ|tiếng|từ)>>' ), 'a name\'s origin: "bắt nguồn từ tiếng Latin …", "bắt nguồn từ tiếng Hy Lạp …"' ],
   [ 'vi', TEXT, vi( '<<[Cc]hữ (Latin|Hy Lạp)>>' ), 'write "từ Latin …", "tiếng Hy Lạp …" (a word, not a letter)' ],

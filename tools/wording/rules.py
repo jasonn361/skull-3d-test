@@ -14,6 +14,8 @@ RULES = {
         (r'^(?P<a>[^,;:.]+?) được cấp máu bởi (?P<b>[^;:.]+)\.$', r'\g<a> do \g<b> cấp máu.'),
         # tooth numbering: "được" stood twice; now the same shape as the FDI and Universal questions
         (r'^Răng được tô sáng được ghi thế nào theo hệ thống Palmer\?$', 'Răng được tô sáng mang ký hiệu nào theo hệ thống Palmer?'),
+        # a muscle's origin on a landmark's card: "nguyên ủy" is a noun, the textbook writes "có nguyên ủy ở …"
+        (r'^(?P<a>Cơ [^,;:.]+?) nguyên ủy (?P<p>một phần )?từ (?P<b>[^;:.]+)\.$', r'\g<a> có nguyên ủy \g<p>ở \g<b>.'),
         # a muscle named after its attachments (tools/head_neck/tips.py): no "nó"; the parts of the name are a list
         (r'^Tên (?P<a>[^:]+) kể chỗ bám của nó: (?P<b>.+)\.$',
          lambda m: f'Tên {m.group("a")} cho biết chỗ bám của cơ này: ' + m.group('b').replace(' – “', ', “') + '.'),

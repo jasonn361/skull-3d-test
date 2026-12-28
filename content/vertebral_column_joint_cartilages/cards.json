@@ -82,8 +82,8 @@
       ]
      },
      {
-      "vi": "Răng đốt trục và hố răng tạo khớp đội – trục giữa, một khớp trục cho đầu xoay sang hai bên.",
-      "en": "The dens and this facet form the median atlanto-axial joint, a pivot joint that turns the head from side to side.",
+      "vi": "Răng đốt trục và hố răng tạo khớp đội – trục giữa, một khớp trục cho phép đầu xoay sang hai bên.",
+      "en": "The dens and this facet form the median atlanto-axial joint, a pivot joint at which the head turns from side to side.",
       "facts_in_text": [
        "f.atlas.facet_for_dens.pivot"
       ]
@@ -222,7 +222,7 @@
      },
      {
       "vi": "Khớp mỏm khớp (khớp diện khớp) là khớp hoạt dịch giữa các cung đốt sống liền nhau.",
-      "en": "A facet joint is the synovial joint between the arches of neighbouring vertebrae.",
+      "en": "A facet (zygapophysial) joint is the synovial joint between the arches of adjacent vertebrae.",
       "facts_in_text": [
        "f.vertebra_l3.inferior_articular_facet.facet_joint"
       ]
@@ -266,14 +266,14 @@
     "extra": [
      {
       "vi": "Hố sườn trên là hõm nhỏ ở bờ trên hai bên thân đốt sống ngực, khớp với đầu xương sườn cùng số.",
-      "en": "The superior costal facet is the small hollow at the upper edge of each side of the body; it meets the head of the rib of the same number.",
+      "en": "The superior costal facet is a small depression at the superior border of each side of the body; it articulates with the head of the rib of the same number.",
       "facts_in_text": [
        "f.vertebra_t8.superior_costal_facet.identity"
       ]
      },
      {
       "vi": "Hố sườn dưới là hõm nhỏ ở bờ dưới hai bên thân đốt sống ngực, khớp với đầu xương sườn ở dưới.",
-      "en": "The inferior costal facet is the small hollow at the lower edge of each side of the body; it meets the head of the rib below.",
+      "en": "The inferior costal facet is a small depression at the inferior border of each side of the body; it articulates with the head of the rib below.",
       "facts_in_text": [
        "f.vertebra_t8.inferior_costal_facet.identity"
       ]
