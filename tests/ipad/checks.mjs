@@ -343,6 +343,49 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-28) Every iPad runs Safari's engine, and some things hold the page there that Chrome's does at once: up to 11.7.1 a word typed in the
+    // search held it for 9 to 30 s, the first tap on Play for 1 s, and every test passed. For both engines (--browser webkit), alone on the machine. The
+    // drawing is left out: what counts is the longest time for which the page's own work lets nothing else in (L.longestHold)
+    id: 'holds', title: 'No tap holds the page for long, in Safari\'s engine neither', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel',
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a ), MOST = 300, all = [];
+      const calm = () => does( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 4; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v.tween && ! v._planJob ? n + 1 : 0; } } );
+      const holds = async ( what, act, ms ) => {
+        const h = await L.longestHold( p, act, ms ); all.push( h );
+        t.ok( h.tasks > 0 && h.own <= MOST, what + ': the page is held for ' + h.own + ' ms at most', h.tasks ? 'more than ' + MOST : 'nothing was measured' );
+        await calm();
+      };
+      const tap = async ( sel ) => { const e = await L.visible( p, sel ); if ( ! e ) throw new Error( 'not there: ' + sel ); await e.tap(); };
+      const type = ( word ) => does( ( word ) => { const s = document.getElementById( 'parts-search' ); s.focus(); s.value = word; s.dispatchEvent( new Event( 'input', { bubbles: true } ) ); }, word );
+      await L.noDrawing( p );
+      // (first with the tip about the Home Screen still there, as at a first visit: with it on the page the search was slowest)
+      await p.waitForFunction( () => document.querySelector( '.ih-ok' ), null, { timeout: 12000 } ).catch( () => {} );
+      await calm();
+      await holds( 'the parts list opened', () => tap( '#parts-tab' ) );
+      await holds( '"biceps" typed in its search, letter by letter', async () => { for ( let i = 1; i <= 6; i ++ ) { await type( 'biceps'.slice( 0, i ) ); await p.waitForTimeout( 200 ); } } );
+      await holds( 'cleared again', () => type( '' ) );
+      await holds( 'the list closed', () => tap( '#drawer-close' ) );
+      await L.dismissHints( p );
+      const box = await does( () => { const v = window.skullApp.viewer, i = v.insets, b = v.canvas.getBoundingClientRect(); return [ b.left + ( i.left + v.width - i.right ) / 2, b.top + ( i.top + v.height - i.bottom ) / 2 ]; } );
+      await holds( 'the first tap on a part', () => p.touchscreen.tap( box[ 0 ], box[ 1 ] - 60 ), 2000 );
+      t.ok( await does( () => !! window.skullApp.viewer.selected ), 'the tap picked a part' );
+      await holds( 'the next part', () => tap( '#step-next' ), 2000 );
+      await holds( 'only this', () => tap( '#btn-isolate' ) );
+      await holds( 'all shown again', () => does( () => document.getElementById( 'btn-showall' ).click() ) );
+      await holds( 'a turn with a finger', () => L.fingerPath( p, L.line( box[ 0 ] - 60, box[ 1 ], box[ 0 ] + 60, box[ 1 ], 12 ), 30, 0 ) );
+      for ( const [ id, name ] of [ [ 'muscle.masseter_r', 'masseter' ], [ 'muscle.biceps_brachii_r', 'biceps' ] ] ) {
+        await does( ( id ) => window.skullApp.pickFromList( id ), id ); await calm();
+        await does( async () => { const a = window.skullApp.viewer.motionAhead, t0 = performance.now(); while ( ! a.done && performance.now() - t0 < 30000 ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); } );
+        await p.waitForTimeout( 1500 );
+        await holds( 'the first tap on Play: ' + name, () => tap( '#motion-play' ), 2500 );
+        await does( () => document.getElementById( 'motion-play' ).click() ); await calm();
+      }
+      const list = ( k ) => all.map( ( h ) => h[ k ] ).join( ', ' );
+      console.log( '   ' + all.length + ' things done, the page held for ' + Math.max( ...all.map( ( h ) => h.own ) ) + ' ms at most (' + list( 'own' ) + ')' + ( L.inSafari( p ) ? '; drawing, which an iPad\'s chip does: ' + list( 'drawn' ) : '' ) );
+    },
+  },
+  {
     // (person, 2026-12-22: "Just interacting with the model in general is laggy and slow") all of a pick's work stood between
     // the finger's lift and the picture with the highlight: the card, the list, the landmarks' names, and on an iPad the
     // chip's programs, which are made when something is drawn with them for the first time
