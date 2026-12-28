@@ -18,7 +18,7 @@
 //     limb so far"): js/i18n.js listOf() writes "and" / "và" before the last name.
 // known.json lists the cards, facts and questions whose texts broke a rule on the day the check was written
 // and have not been reworded yet (the rewording goes pack by pack). It only ever gets shorter: a NEW text never
-// goes into it. A new text that breaks a rule is written again; when a rule is wrong for it, its id goes under
+// goes into it. The same sentence in another place (a line that a build tool copies from such a card) waits with it. A new text that breaks a rule is written again; when a rule is wrong for it, its id goes under
 // "fine" with the reason.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -131,7 +131,11 @@ for ( const lang of [ 'vi', 'en' ] ) for ( const n of new Set( tables[ lang ].va
 
 const findings = [], old = [], seen = new Set(), today = new Set();
 let count = 0;
-for ( const t of texts() ) {
+// every place a text stands in: a text waits when one of its places is on the list of known.json, so a sentence that
+// a build tool copies from a card that still waits (a line lent to an inside view) is old there too, not a new fault
+const all = [ ...texts() ], places = new Map();
+for ( const t of all ) { const k = id( t.lang, t.text ) + t.kind; if ( ! places.has( k ) ) places.set( k, [] ); places.get( k ).push( t.where ); }
+for ( const t of all ) {
   const key = id( t.lang, t.text );
   if ( seen.has( key + t.kind ) ) continue;
   seen.add( key + t.kind );
@@ -139,8 +143,10 @@ for ( const t of texts() ) {
   if ( t.kind !== 'ui' && tables[ t.lang ].has( t.text ) ) { findings.push( { ...t, id: key, why: 'an old sentence is back (a build tool wrote it): run python3 tools/wording/fix.py, and fix.py --sources once. New wording: ' + tables[ t.lang ].get( t.text ) } ); continue; }
   const whys = FAULTS.filter( ( [ lang, kinds, re ] ) => ( lang === '*' || lang === t.lang ) && kinds.includes( t.kind ) && re.test( t.text ) ).map( ( f ) => f[ 3 ] );
   if ( ! whys.length || fine.has( key ) ) continue;
-  today.add( t.where );
-  for ( const why of whys ) ( waiting.has( t.where ) ? old : findings ).push( { ...t, id: key, why } );
+  const at = places.get( key + t.kind );
+  for ( const w of at ) today.add( w );
+  const waits = at.some( ( w ) => waiting.has( w ) );
+  for ( const why of whys ) ( waits ? old : findings ).push( { ...t, id: key, why } );
 }
 
 // names joined for a sentence: the value of a slot of fill(), or of a .replace( '{slot}', … ), made with .join( ', ' )
