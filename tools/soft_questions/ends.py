@@ -12,6 +12,11 @@ names one bone for "the third to fifth ribs" or "the spinous processes of T2 to 
                 never offered as a wrong answer there.
   WITHOUT       muscles with no end to ask, by reason. A muscle that stands in none of these lists is reported by
                 build.py: read its card, then put it here.
+  ENDS_EN, ALSO_NAMED_EN
+                the English page follows the English books, the Vietnamese page the VTT book (person, 2026-12-28). A muscle
+                whose English card names other bones has its whole line here again, and what an English book names besides.
+                Where the two answers differ, build.py makes a question for each language (the English one's id ends in ".en");
+                an end with several bones in one language is asked in the other alone.
 
 C1-C7, T1-T12, L1-L5 are vertebrae, R1-R12 ribs; "R5-R12" is a range, also for numbered ids (metatarsal_2-4)."""
 
@@ -246,4 +251,17 @@ WITHOUT = {
         'bicipital_aponeurosis palmar_aponeurosis flexor_retinaculum_hand extensor_retinaculum_hand superior_extensor_retinaculum '
         'inferior_extensor_retinaculum superior_fibular_retinaculum inferior_fibular_retinaculum flexor_retinaculum_foot plantar_aponeurosis '
         'quadriceps_tendon'),
+}
+
+ENDS_EN = {
+    'rectus_abdominis': 'hip_bone | xiphoid_process',                                         # (and the costal cartilages 5 to 7)
+    'flexor_carpi_radialis': 'humerus | metacarpal_2-3',
+    'flexor_digiti_minimi_brevis': 'metatarsal_5 | proximal_phalanx_5',
+}
+
+ALSO_NAMED_EN = {
+    ('rectus_abdominis', 'origin'): '',
+    ('rectus_abdominis', 'insertion'): 'R5-R7 sternum_body manubrium',   # by the costal cartilages 5 to 7
+    ('flexor_carpi_radialis', 'insertion'): '',
+    ('flexor_digiti_minimi_brevis', 'origin'): 'cuboid',                 # the sheath of fibularis longus on it (Gray)
 }

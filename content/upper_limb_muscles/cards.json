@@ -951,7 +951,7 @@
      },
      {
       "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II.",
-      "en": "Flexor carpi radialis inserts on the base of the second metacarpal.",
+      "en": "Flexor carpi radialis inserts on the bases of the second and third metacarpals.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
       ]
@@ -1617,7 +1617,7 @@
      },
      {
       "vi": "Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.",
-      "en": "Extensor digiti minimi inserts on the dorsal surface of the proximal phalanx of the little finger.",
+      "en": "Extensor digiti minimi inserts on the extensor expansion over the dorsum of the proximal phalanx of the little finger.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
       ]
@@ -4556,7 +4556,7 @@
     "core": [
      {
       "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II.",
-      "en": "Flexor carpi radialis inserts on the base of the second metacarpal.",
+      "en": "Flexor carpi radialis inserts on the bases of the second and third metacarpals.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
       ]
@@ -5504,7 +5504,7 @@
     "core": [
      {
       "vi": "Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.",
-      "en": "Extensor digiti minimi inserts on the dorsal surface of the proximal phalanx of the little finger.",
+      "en": "Extensor digiti minimi inserts on the extensor expansion over the dorsum of the proximal phalanx of the little finger.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
       ]

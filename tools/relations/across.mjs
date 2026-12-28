@@ -11,7 +11,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { contentPartId, joinPacks } from '../../js/content.js';
 import '../../js/mix.js';
-import { ROOT, reg, regionOf, packs, index } from './app.mjs';
+import { ROOT, reg, regionOf, packs, index, languages } from './app.mjs';
 
 export const FILE = 'content/relations_across.json';
 const { SkullMix } = globalThis;
@@ -32,7 +32,8 @@ export function across() {
     const own = packs.filter( ( pack ) => membersOf( base ).includes( pack.id ) );
     const depth = new Map( joinPacks( own ).relations.relations.map( ( row ) => [ row.id, row.depth ] ) );
     const told = new Set( own.flatMap( ( pack ) => Object.values( pack.tips ).flatMap( ( entry ) => ( entry.tips || [] ).map( ( tip ) => tip.id ) ) ) );
-    for ( const part of new Set( own.flatMap( ( pack ) => pack.defs.map( ( def ) => contentPartId( def.id ) ) ) ) ) {
+    const mine = new Set( own.flatMap( ( pack ) => pack.defs.map( ( def ) => contentPartId( def.id ) ) ) );
+    for ( const _ of languages() ) for ( const part of mine ) {
       if ( ! index.entity( part ) ) continue;
       for ( const view of index.relationsFor( part, 'all' ) ) {
         // (a row its own packs call a detail and another pack a core one is needed too: js/content.js joinPacks)

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RelationIndex, contentPartId, joinPacks } from '../../js/content.js';
+import { setLang } from '../../js/i18n.js';
 
 export const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
 export const read = ( p ) => JSON.parse( fs.readFileSync( path.join( ROOT, p ), 'utf8' ) );
@@ -59,6 +60,14 @@ for ( const region of [ ...reg.regions ].sort( ( a, b ) => place( a.id ) - place
   };
   const tree = file( 'tree' );
   for ( const node of tree?.nodes || [] ) walk( node );
+}
+// The page's language, one after the other: a row or a sentence may be there for one of them only ("langs"; 2026-12-28:
+// rectus abdominis arises from the pubis in English books, from the xiphoid process in Vietnamese ones), so what a card
+// lists is asked in each. for ( const lang of languages() ) { ... }
+globalThis.document ??= { documentElement: {} };
+export function * languages() {
+  for ( const lang of [ 'vi', 'en' ] ) { setLang( lang ); yield lang; }
+  setLang( 'vi' );
 }
 export const types = read( 'content/relation_types.json' );
 export const index = new RelationIndex( { types, cards, facts, parts: defs, ...joinPacks( packs ), tips: packs.map( ( pack ) => pack.tips ) } );

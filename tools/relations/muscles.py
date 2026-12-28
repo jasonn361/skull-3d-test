@@ -11,6 +11,8 @@ complete list of ends for such a muscle, and this tool writes the rows into the 
   - three or more neighbours are ONE row, to a set of the pack's entities.json: "spinous processes of T2 to T5". The
     row stands on the card of each member (js/content.js RelationIndex.sets)
   - a level that the muscle's own fact does not give has a sentence and sources of its own in the row
+  - an end that only one language's books teach carries "langs" and is on that language's page alone (js/content.js
+    langOk); its sentence is in that language
   - the nerves that no pack names yet (NAMES), and "each" on the rows said of a whole (OF_THE_WHOLE)
 
     python3 tools/relations/muscles.py            writes what differs from the table, says what it wrote
@@ -112,6 +114,9 @@ def wanted():
     return out
 
 
+BOTH = ('vi', 'en')
+
+
 def is_fact_of(kind, fact):
     relation = (fact.get('kind'), fact.get('relation'))
     return relation in ((('innervation', 'nerve'), ('innervation', None)) if kind == 'innervated_by' else (('attachment', kind),))
@@ -124,18 +129,20 @@ class Muscles:
         self.wholes = read('content/relation_types.json').get('wholes', {})
         self.home = {part: key for key, pack in self.packs.items() for part in pack['parts'] if part.startswith('muscle.')}
         self.facts = {}   # (muscle, kind) -> the checked facts of its own pack, the bone packs' copies last
+        self.langs = {}   # fact -> the languages that show it
         for key in dict.fromkeys(self.home.values()):
             for fact in read(self.packs[key]['folder'] + 'facts.json')['facts']:
                 for kind in KINDS:
                     if fact['status'] == 'cross_checked' and is_fact_of(kind, fact) and self.home.get(fact['about']) == key:
                         self.facts.setdefault((fact['about'], kind), []).append(fact['id'])
+                        self.langs[fact['id']] = fact.get('langs', BOTH)
         for ids in self.facts.values():
             ids.sort(key=lambda i: '.from.' in i)
-        self.said = {}    # (muscle, kind) -> the ends that other packs give it: { end: pack }
+        self.said = {}    # (muscle, kind) -> the ends that other packs give it: { end: (pack, its languages) }
         for key, pack in self.packs.items():
             for rel in pack['rows']:
                 if rel['type'] in KINDS and rel['a'] in self.home and self.home[rel['a']] != key:
-                    self.said.setdefault((rel['a'], rel['type']), {})[rel['b']] = key
+                    self.said.setdefault((rel['a'], rel['type']), {})[rel['b']] = (key, tuple(rel.get('langs', BOTH)))
 
     def named(self, end):
         names = {**{k: {'vi': v[1], 'en': v[2]} for k, v in table.NAMES.items()}}.get(end)
@@ -144,7 +151,7 @@ class Muscles:
 
     def row(self, muscle, kind, spec):
         """One row of the table: the row, and the set it leads to, if it does."""
-        at, by, detail = '%s, %s: ' % (muscle, kind), spec.get('by'), spec.get('detail')
+        at, by, detail, langs = '%s, %s: ' % (muscle, kind), spec.get('by'), spec.get('detail'), spec.get('langs', BOTH)
         if spec.get('run'):
             group, the = set_of(*spec['run'], self.places, spec.get('but'))
             end, names, members = group['id'], group['names'], group['members']
@@ -155,19 +162,21 @@ class Muscles:
             here = one in self.places or any(one in pack['parts'] for pack in self.packs.values()) or one.startswith('nerve.')
             if not here or not self.named(one):
                 self.problems.append(at + one + (' has no name in any pack' if here else ' is no part of the app and no place painted on one'))
-        facts = self.facts.get((muscle, kind), [])
+        facts = [fact for fact in self.facts.get((muscle, kind), []) if set(langs) <= set(self.langs[fact])]
         if not facts:
             self.problems.append(at + 'its pack has no checked fact that says it')
             return None, None
         rel = {'id': 'r.%s.%s.%s' % (muscle, kind, end), 'type': kind, 'a': muscle, 'b': end}
+        if len(langs) == 1:
+            rel['langs'] = list(langs)
         if spec.get('each'):
             rel['each'] = True
         if detail:
-            rel['detail'] = {'vi': detail[0], 'en': detail[1]}
+            rel['detail'] = {lang: detail[BOTH.index(lang)] for lang in langs}
         if by:
             said = [KINDS[kind][0] + names['vi'], KINDS[kind][1] + (the if KINDS[kind][1] else '') + names['en']]
             said = [one[0].upper() + one[1:] + (' (%s).' % detail[i] if detail else '.') for i, one in enumerate(said)]
-            rel['text'] = {'vi': said[0], 'en': said[1]}
+            rel['text'] = {lang: said[BOTH.index(lang)] for lang in langs}
             unknown = [ref for ref in by if ref not in self.sources]
             if unknown or len(set(by)) < 2:
                 self.problems.append(at + end + (' has a source that content/sources.json lacks: ' + ', '.join(unknown) if unknown else ' stands on one source'))
@@ -193,20 +202,23 @@ class Muscles:
                 if (muscle, kind) not in self.want:
                     out += was
                     continue
-                said, all_ends = self.said.get((muscle, kind), {}), set()
+                said, all_ends = self.said.get((muscle, kind), {}), {}
                 for spec in self.want[(muscle, kind)]:
                     rel, group = self.row(muscle, kind, spec)
                     if not rel:
                         continue
-                    all_ends |= {rel['b'], *(group or {}).get('members', [])}
+                    langs = tuple(rel.get('langs', BOTH))
+                    all_ends.update(dict.fromkeys([rel['b'], *(group or {}).get('members', [])], langs))
                     if rel['b'] in said and not any(old['b'] == rel['b'] for old in was):
                         continue
                     out.append(rel)
                     if group and sets.setdefault(group['id'], group) != group:
                         self.problems.append('%s: %s is two different runs' % (key, group['id']))
-                for end, where in said.items():
+                for end, (where, langs) in said.items():
                     if end not in all_ends:
                         self.problems.append('%s, %s: %s says it of %s, the table does not' % (muscle, kind, where, end))
+                    elif all_ends[end] != langs:
+                        self.problems.append('%s, %s: %s says it of %s in %s, the table in %s' % (muscle, kind, where, end, '+'.join(langs), '+'.join(all_ends[end])))
             out += [rel for rel in had if rel['type'] not in KINDS]
             if sorted(map(json.dumps, out)) == sorted(map(json.dumps, had)):
                 continue
@@ -241,14 +253,19 @@ class Muscles:
             if muscle not in self.home:
                 self.problems.append('the table has %s, the app does not' % muscle)
         reason = {('muscle.' + name, kind): why for kind, table_ in table.NO_ROW.items() for why, names in table_.items() for name in names.split()}
-        has = {(muscle, rel['type']) for rel in all_rows for muscle in [rel['a'], *(self.wholes.get(rel['a'], {}).get('parts', []) if rel.get('each') else [])]}
+        has = {(muscle, rel['type'], lang) for rel in all_rows for lang in rel.get('langs', BOTH)
+               for muscle in [rel['a'], *(self.wholes.get(rel['a'], {}).get('parts', []) if rel.get('each') else [])]}
         for muscle in self.home:
             for kind in KINDS:
-                row, fact, why = (muscle, kind) in has, self.facts.get((muscle, kind)), reason.pop((muscle, kind), None)
-                if fact and not row and not why:
-                    self.problems.append('%s has a checked %s (%s) and no row: give its ends in the table, or the reason in NO_ROW' % (muscle, kind, fact[0]))
-                elif why and (row or not fact):
-                    self.problems.append('NO_ROW: %s, %s %s; take it out' % (muscle, kind, 'has a row now' if row else 'has no checked fact'))
+                why, facts = reason.pop((muscle, kind), None), self.facts.get((muscle, kind), [])
+                fact = {lang: next((fact for fact in facts if lang in self.langs[fact]), None) for lang in BOTH}
+                row = {lang: (muscle, kind, lang) in has for lang in BOTH}
+                # (a reason may hold for one language alone: the Vietnamese book ends the platysma in the skin, the English ones on the mandible)
+                missing = [lang for lang in BOTH if fact[lang] and not row[lang]]
+                if missing and not why:
+                    self.problems.append('%s has a checked %s (%s) and no row on the %s page: give its ends in the table, or the reason in NO_ROW' % (muscle, kind, fact[missing[0]], '/'.join(missing)))
+                elif why and not missing:
+                    self.problems.append('NO_ROW: %s, %s %s; take it out' % (muscle, kind, 'has a row now' if any(row.values()) else 'has no checked fact'))
         self.problems += ['NO_ROW: the app has no %s' % muscle for muscle, _ in reason]
 
 

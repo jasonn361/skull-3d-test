@@ -204,7 +204,9 @@ for name in sorted(os.listdir(os.path.join(ROOT, 'content'))):
     p = os.path.join(ROOT, 'content', name, 'relations.json')
     if os.path.isfile(p):
         for r in read(f'content/{name}/relations.json').get('relations', []):
-            if r.get('type') in ('origin', 'insertion'):
+            # (an end that the English books alone teach, "langs": ["en"], is no part of the area: that lies where the Vietnamese book
+            # has the end, on the one model that both pages show)
+            if r.get('type') in ('origin', 'insertion') and 'vi' in r.get('langs', ['vi']):
                 RELS.setdefault(r['a'], []).append({**r, '_region': name})
 FACTS = {}
 

@@ -179,6 +179,17 @@
    "fact": "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
   },
   {
+   "id": "r.muscle.flexor_carpi_radialis.insertion.metacarpal_3.base",
+   "type": "insertion",
+   "a": "muscle.flexor_carpi_radialis",
+   "b": "metacarpal_3.base",
+   "langs": [
+    "en"
+   ],
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
+  },
+  {
    "id": "r.muscle.palmaris_longus.origin.humerus.medial_epicondyle",
    "type": "origin",
    "a": "muscle.palmaris_longus",

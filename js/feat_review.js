@@ -566,18 +566,31 @@ class ReviewFeature {
   // (also for the self-test: a fresh memory store, then back)
   useStore( store, { now } = {} ) { return allNow( this._useSteps( store, now ) ); }
   * _useSteps( store, now ) {
+    const lang = getLang();
     const r = yield * reviewSteps( { tree: this.treeData, content: this.content, questions: this.questionsData, manifest: this.app.manifest,
       section: this.section, store, now, zone: null, mode: this.saved.mode, typeName: this.saved.typeName, askKinds: ASK_KINDS, landmarks: this.landmarks() } );
     this.store = store;
     this.engine = r.engine;
     this.runner = r.runner;
     this.engines = ( this.engines || 0 ) + 1;
+    this.askedIn = lang;
+    this.clock = now;
     this.dropped = r.dropped;
     this.count = r.count;
     this.seq = null;
     this.tabSeq = null;
     this.tabCard = null;
     return r;
+  }
+
+  // The questions of the page's language: a question or a fact may be there for one language only (2026-12-28: a muscle
+  // that arises elsewhere in English textbooks than in Vietnamese ones). What is on the screen keeps its own: a round,
+  // a result and its answers; the dashboard after it asks in the new language. now: at once, else in the page's spare turns
+  askInLanguage( now = false ) {
+    const kept = () => this.askedIn === getLang() || !! ( this.seq || this.result || this.areview );
+    if ( ! this.engine || kept() ) return;
+    if ( now ) { this.useStore( this.store, { now: this.clock } ); return; }
+    inTurns( this._useSteps( this.store, this.clock ), () => ! kept(), 6 ).then( ( done ) => { if ( done ) this.refreshDot(); }, () => {} );
   }
 
   // which landmarks are asked: 'core' (the first choice) or 'all'
@@ -629,6 +642,7 @@ class ReviewFeature {
   // is drawn, not the dashboard under it for nobody to see
   openPanel( round = false ) {
     if ( ! this.runner ) return;
+    this.askInLanguage( true );
     this.open = true;
     this.tappedPart = null;
     this.cardIsFront = false;
@@ -830,9 +844,10 @@ class ReviewFeature {
   // the last 14 days, her last tests). Every control keeps its old id.
   // soon: what stands at its top is on the screen first, the mock exam and the progress under it come after that picture
   renderStart( soon = false ) {
-    this.drawnOf = this.startKey();
     this.result = null;
     this.areview = null;
+    this.askInLanguage( true );
+    this.drawnOf = this.startKey();
     this.unmark();
     document.body.classList.remove( 'rv-asking' );
     this.setRound( null );
@@ -1813,7 +1828,7 @@ class ReviewFeature {
     this.panel.setAttribute( 'aria-label', t( 'review_button' ) );
     this.button.setAttribute( 'aria-label', ( this.dot.hidden ? t( 'review_button' ) : t( 'review_due' ) ) );
     if ( this.partButton ) this.partButton.lastChild.textContent = t( 'dash_card_review' );
-    if ( ! this.open ) return;
+    if ( ! this.open ) { this.askInLanguage(); return; }
     if ( ! this.seq ) { if ( this.areview ) this.drawReview(); else if ( this.result ) this.showResult(); else if ( this.body.querySelector( '.rv-end' ) ) this.end(); else this.renderStart(); return; }
     if ( ! ( this.seq._cur && this.seq._cur.verdict ) ) this.showCurrent();
   }

@@ -11,7 +11,8 @@ practice questions included). One general rule for every region and layer:
                                                up to two bones of the muscle's other end, with their checked line as the
                                                reason ("Why not"), then the bones of the region nearest to the place
                                                itself, one of a kind (one rib, one vertebra); never a bone that a
-                                               textbook also names
+                                               textbook also names. Where the books of the two languages name other bones,
+                                               each language has its own question ("langs")
 
 Only names, places and checked facts (status cross_checked, two sources); no new text claims. Idempotent: questions it
 made carry "by": TAG and are replaced on every run; others are left alone.
@@ -22,7 +23,7 @@ made carry "by": TAG and are replaced on every run; others are left alone.
 """
 import json, os, re, struct, sys, hashlib
 import numpy as np
-from ends import ENDS, NOT_ASKED, ALSO_NAMED, WITHOUT
+from ends import ENDS, ENDS_EN, NOT_ASKED, ALSO_NAMED, ALSO_NAMED_EN, WITHOUT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -120,9 +121,17 @@ def ids(words):
     return out
 
 
-def ends_of(muscle):
-    o, i = ENDS[muscle].split('|')
+BOTH = ('vi', 'en')
+
+
+def ends_of(muscle, lang='vi'):
+    """the bones of its two ends in the books of a language"""
+    o, i = (ENDS_EN if lang == 'en' and muscle in ENDS_EN else ENDS)[muscle].split('|')
     return {'origin': ids(o), 'insertion': ids(i)}
+
+
+def also_named(muscle, end, lang='vi'):
+    return ids((ALSO_NAMED_EN if lang == 'en' and (muscle, end) in ALSO_NAMED_EN else ALSO_NAMED).get((muscle, end), ''))
 
 
 def family(bone):
@@ -134,7 +143,7 @@ def near(points, others):
     return np.concatenate([np.sqrt(((q[:, None] - others[None]) ** 2).sum(-1)).min(1) for q in np.array_split(points, len(points) // 400 + 1)])
 
 
-def which_bone(rid, man_path, cards, F, add):
+def which_bone(rid, man_path, cards, F, add, before):
     lines = {}         # (muscle, end): its checked facts
     for f in F.values():
         if f.get('kind') == 'attachment' and f.get('relation') in ('origin', 'insertion') and f.get('status') == 'cross_checked':
@@ -145,63 +154,80 @@ def which_bone(rid, man_path, cards, F, add):
         print(f'  {rid}: no word in ends.py about', ', '.join(unread))
     flesh = surfaces(man_path)
 
-    def said(e, end, bone):
+    def said(e, end, bone, langs):
         """the checked lines that say this end is on this bone: the card's one line for the end stands for every bone it
         names; where there are several, or the line was taken over from a bone's card, the one that is about this bone"""
-        fs = lines.get((e, end), [])
+        fs = [f for f in lines.get((e, end), []) if set(langs) <= set(f.get('langs', BOTH))]
         if len(fs) == 1 and 'copied_from' not in fs[0]:
             return fs
         return [f for f in fs if {bone, GROUPS.get(family(bone))} & {b.split('.', 1)[0] for b in f.get('bones', [])}]
 
-    for c in cards:
+    def ask(c, end, other, langs):
+        """one question about an end, for the languages whose books agree on its bone"""
         e, m = c['id'], c['id'][7:]
+        ats = [ends_of(m, lang) for lang in langs]
+        at = {end: ats[0][end], other: [b for b in ats[0][other] if all(b in x[other] for x in ats)]}
+        right = at[end][0]
+        told = said(e, end, right, langs)
+        if not told:
+            raise SystemExit(f'{e} {end}: no checked line about {right}')
+        barred = {right}.union(*(also_named(m, end, lang) for lang in langs))
+        # the place: the part of the bone next to the muscle
+        pts = bones()[right][1]; d = near(pts, flesh[e]); place = pts[d < d.min() + 0.004]
+        place = place[np.linspace(0, len(place) - 1, min(len(place), 60)).astype(int)]
+        own = [b for x in ats for b in x['origin'] + x['insertion']]
+        around = set(REG[rid]['layer_of']).union(*(bones()[b][2] for b in own))       # the muscle's region and those of its bones
+        inside = INSIDE | ({'sphenoid_bone'} if right in FRONT else set())
+        far = {b: float(near(place, p).min()) for b, (_, p, regions) in bones().items() if b not in barred and (b in own or (b not in inside and regions & around))}
+        count = {family(right): 1}
+        wrong = []
+
+        def take(pool, most):
+            for b in pool:
+                k = family(b)
+                if len(wrong) < most and count.get(k, 0) < (2 if k == family(right) else 1):
+                    wrong.append(b); count[k] = count.get(k, 0) + 1
+
+        kinds = [family(b) for b in at[other]]      # the other end's bones in the order of ends.py, of a row of ribs or vertebrae the nearest
+        nearest = sorted([b for b in at[other] if b in far], key=lambda x: (kinds.index(family(x)), far[x], x))
+        qid = f'mcq.{end}:{e}' + ('.en' if langs == ('en',) else '')
+        kept = before.get(qid, [])       # (--keep: the same wrong answers as before, where none of them has become a right one)
+        if right in kept and not barred & {b for b in kept if b != right} and all(b in bones() for b in kept):
+            wrong = [b for b in nearest if b in kept] + [b for b in kept if b != right and b not in nearest]
+        else:
+            kept = None
+            take(nearest, 2)
+            take(sorted([b for b in far if b not in at[other]], key=lambda x: (far[x], x)), 3)
+        why, why_text, shown = {right: told[0]['id']}, {}, set()
+        if len(told) > 1:
+            why_text[right] = {k: ' '.join(f['text'][k] for f in told) for k in langs}
+        for b in wrong:
+            fs = said(e, other, b, langs) if b in at[other] else []
+            key = tuple(f['id'] for f in fs)
+            why[b] = key[0] if key and key not in shown else None      # one line is given once, for the first bone it names
+            if why[b] and len(fs) > 1:
+                why_text[b] = {k: ' '.join(f['text'][k] for f in fs) for k in langs}
+            shown.add(key)
+        vi, en = c['names']['vi'], re.sub(r'^(?=(long head|short head) |.* (muscle|sphincter|constrictor)$)', 'the ', c['names']['en'])  # "lateral pterygoid" stands without an article (tools/wording/README.md)
+        prompt = {'origin': {'vi': f'{cap(vi)} có nguyên ủy ở xương nào?', 'en': f'Which bone does {en} arise from?'},
+                  'insertion': {'vi': f'{cap(vi)} bám tận vào xương nào?', 'en': f'Which bone does {en} insert on?'}}[end]
+        options = kept or [right] + seeded(e + end, wrong)
+        add({'item': e, 'depth': 'core', 'id': qid, 'kind': 'mcq', 'template': end,
+             **({'langs': list(langs)} if langs != BOTH else {}), 'facts': [f['id'] for f in told], 'prompt': {k: prompt[k] for k in langs},
+             'options': options, 'answer': right, 'why': {b: why[b] for b in options}, **({'why_text': why_text} if why_text else {}),
+             'option_names': {b: {k: cap(bones()[b][0]['names'][k]) for k in langs} for b in options}})
+
+    for c in cards:
+        m = c['id'][7:]
         if m not in ENDS:
             continue
-        at = ends_of(m)
+        at = {lang: ends_of(m, lang) for lang in BOTH}
         for end, other in (('origin', 'insertion'), ('insertion', 'origin')):
-            if len(at[end]) != 1 or (m, end) in NOT_ASKED:
+            if (m, end) in NOT_ASKED:
                 continue
-            right = at[end][0]
-            told = said(e, end, right)
-            if not told:
-                raise SystemExit(f'{e} {end}: no checked line about {right}')
-            barred = set(ids(ALSO_NAMED.get((m, end), ''))) | {right}
-            # the place: the part of the bone next to the muscle
-            pts = bones()[right][1]; d = near(pts, flesh[e]); place = pts[d < d.min() + 0.004]
-            place = place[np.linspace(0, len(place) - 1, min(len(place), 60)).astype(int)]
-            own = at['origin'] + at['insertion']
-            around = set(REG[rid]['layer_of']).union(*(bones()[b][2] for b in own))       # the muscle's region and those of its bones
-            inside = INSIDE | ({'sphenoid_bone'} if right in FRONT else set())
-            far = {b: float(near(place, p).min()) for b, (_, p, regions) in bones().items() if b not in barred and (b in own or (b not in inside and regions & around))}
-            count = {family(right): 1}
-            wrong = []
-
-            def take(pool, most):
-                for b in pool:
-                    k = family(b)
-                    if len(wrong) < most and count.get(k, 0) < (2 if k == family(right) else 1):
-                        wrong.append(b); count[k] = count.get(k, 0) + 1
-
-            kinds = [family(b) for b in at[other]]      # the other end's bones in the order of ends.py, of a row of ribs or vertebrae the nearest
-            take(sorted([b for b in at[other] if b in far], key=lambda x: (kinds.index(family(x)), far[x], x)), 2)
-            take(sorted([b for b in far if b not in at[other]], key=lambda x: (far[x], x)), 3)
-            why, why_text, shown = {right: told[0]['id']}, {}, set()
-            if len(told) > 1:
-                why_text[right] = {k: ' '.join(f['text'][k] for f in told) for k in ('vi', 'en')}
-            for b in wrong:
-                fs = said(e, other, b) if b in at[other] else []
-                key = tuple(f['id'] for f in fs)
-                why[b] = key[0] if key and key not in shown else None      # one line is given once, for the first bone it names
-                if why[b] and len(fs) > 1:
-                    why_text[b] = {k: ' '.join(f['text'][k] for f in fs) for k in ('vi', 'en')}
-                shown.add(key)
-            vi, en = c['names']['vi'], re.sub(r'^(?=(long head|short head) |.* (muscle|sphincter|constrictor)$)', 'the ', c['names']['en'])  # "lateral pterygoid" stands without an article (tools/wording/README.md)
-            prompt = {'origin': {'vi': f'{cap(vi)} có nguyên ủy ở xương nào?', 'en': f'Which bone does {en} arise from?'},
-                      'insertion': {'vi': f'{cap(vi)} bám tận vào xương nào?', 'en': f'Which bone does {en} insert on?'}}[end]
-            options = [right] + seeded(e + end, wrong)
-            add({'item': e, 'depth': 'core', 'id': f'mcq.{end}:{e}', 'kind': 'mcq', 'template': end, 'facts': [f['id'] for f in told], 'prompt': prompt,
-                 'options': options, 'answer': right, 'why': {b: why[b] for b in options}, **({'why_text': why_text} if why_text else {}),
-                 'option_names': {b: {k: cap(bones()[b][0]['names'][k]) for k in ('vi', 'en')} for b in options}})
+            for langs in (BOTH,) if at['vi'][end] == at['en'][end] else (('vi',), ('en',)):
+                if len(at[langs[0]][end]) == 1:
+                    ask(c, end, other, langs)
 
 
 def cap(s):
@@ -219,18 +245,20 @@ def check_rows(muscles):
                 m, end, bone = r.get('a', '')[7:], r.get('type'), r.get('b', '').split('.', 1)[0]
                 if r.get('a') not in muscles or m not in ENDS or end not in ('origin', 'insertion') or bone not in bones() or F.get(r.get('fact'), {}).get('status') != 'cross_checked':
                     continue
-                known = ends_of(m)[end] + ids(ALSO_NAMED.get((m, end), ''))
-                if bone not in known and not (family(bone) in ('rib', 'vertebra') and family(bone) in [family(b) for b in known]):
-                    wrong.append(f"{r['id']} ({name})")
+                for lang in r.get('langs', BOTH):
+                    known = ends_of(m, lang)[end] + also_named(m, end, lang)
+                    if bone not in known and not (family(bone) in ('rib', 'vertebra') and family(bone) in [family(b) for b in known]):
+                        wrong.append(f"{r['id']} ({name}, {lang})")
     if wrong:
         raise SystemExit('relation rows that ends.py does not know: ' + ', '.join(sorted(set(wrong))))
 
 
 def show(q):
+    lang = 'en' if 'en' in q['prompt'] else 'vi'
     F = facts_of(next(r for r in REG if r.endswith('_muscles') and any(c['id'] == q['item'] for c in read(f'content/{r}/cards.json')['cards'])))
-    line = lambda b: '' if not q['why'][b] else ': ' + (q.get('why_text', {}).get(b) or F[q['why'][b]]['text'])['en']
-    print(f"{q['prompt']['en']}\n    = {q['option_names'][q['answer']]['en']}{line(q['answer'])}")
-    print('\n'.join(f"      {q['option_names'][b]['en']}{line(b)}" for b in q['options'] if b != q['answer']))
+    line = lambda b: '' if not q['why'][b] else ': ' + (q.get('why_text', {}).get(b) or F[q['why'][b]]['text'])[lang]
+    print(f"{q['prompt'][lang]}{' (' + lang + ' alone)' if q.get('langs') else ''}\n    = {q['option_names'][q['answer']][lang]}{line(q['answer'])}")
+    print('\n'.join(f"      {q['option_names'][b][lang]}{line(b)}" for b in q['options'] if b != q['answer']))
 
 
 def build(rid, only_print=False, keep=False):
@@ -300,7 +328,7 @@ def build(rid, only_print=False, keep=False):
                      'facts': [], 'prompt': {'vi': 'Vùng được tô sáng là mốc nào?', 'en': 'Which landmark is in the highlighted area?'},
                      'options': [l] + seeded(l, choices)})
     if 'muscle' in reg.get('layers', []):
-        which_bone(rid, reg['manifest'], [c for c in cards if c['id'] in centre], facts_of(rid), add)
+        which_bone(rid, reg['manifest'], [c for c in cards if c['id'] in centre], facts_of(rid), add, before)
     if only_print:
         for q in out:
             if q['template'] in ('origin', 'insertion'):

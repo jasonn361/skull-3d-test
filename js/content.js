@@ -426,7 +426,7 @@ export class RelationIndex {
     const mine = this.boneOf( rel.a );
     const out = [];
     for ( const other of this.byJoint.get( rel.b ) || [] ) {
-      if ( this.boneOf( other.a ) !== mine && ! out.includes( other.a ) ) out.push( other.a );
+      if ( langOk( other ) && this.boneOf( other.a ) !== mine && ! out.includes( other.a ) ) out.push( other.a );
     }
     return out;
   }
@@ -603,11 +603,12 @@ export class RelationIndex {
     return [ ...out ];
   }
 
-  // every other shown row of the same hub (a muscle's or ligament's other ends, a joint's other bones)
+  // every other shown row of the same hub (a muscle's or ligament's other ends, a joint's other bones), in the page's
+  // language (2026-12-28: rectus abdominis arises from the pubis in English books, from the xiphoid process in Vietnamese ones)
   siblings( view ) {
     const hub = view.side === 'b' ? view.rel.a : view.rel.type === 'articulates_at' ? view.rel.b : null;
     if ( ! hub ) return [];
-    const said = view.rels || [ view.rel ], rows = ( this.byEntity.get( hub ) || [] ).filter( ( rel ) => rel.a === hub || rel.b === hub );
+    const said = view.rels || [ view.rel ], rows = ( this.byEntity.get( hub ) || [] ).filter( ( rel ) => ( rel.a === hub || rel.b === hub ) && langOk( rel ) );
     return rows.filter( ( rel ) => ! said.includes( rel ) && ! this.within( rel, rows ) );
   }
 

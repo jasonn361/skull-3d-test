@@ -36,7 +36,9 @@ export const NAME_PROMPTS = [ 'q_name_it', 'q_name_it_part', 'q_name_it_parts', 
 
 const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
 const str = ( v ) => typeof v === 'string' ? v : '';
-const isText = ( v ) => isPlain( v ) && !! str( v.vi ) && !! str( v.en ); // { vi, en }, both given
+const BOTH = [ 'vi', 'en' ];
+// { vi, en }, both given; in a question that is asked in one language only (its langs), that one
+const isText = ( v, q ) => isPlain( v ) && ( q?.langs || BOTH ).every( ( lang ) => !! str( v[ lang ] ) );
 
 // Typed answers are compared without tone marks and case (the search's rule in tree.js: NFD, the
 // combining marks removed, the d with stroke mapped to d by hand), and with the spaces at the
@@ -193,7 +195,7 @@ export class Engine {
       // which comes first is drawn too (true was always first: a pattern she could learn)
       for ( const claim of r() < 0.5 ? [ answer, wrong ] : [ wrong, answer ] ) {
         add( { id: 'tf:' + q.id + ':' + claim, item: q.item, depth: q.depth, kind: 'true_false', template: q.template,
-          base: q.id, claim, answer: claim === answer, fact: q.fact, facts: Array.isArray( q.facts ) ? q.facts.slice() : [] } );
+          base: q.id, claim, answer: claim === answer, fact: q.fact, facts: Array.isArray( q.facts ) ? q.facts.slice() : [], ...( q.langs && { langs: q.langs } ) } );
       }
     }
     // choose_all: "choose every landmark on this bone", for a bone with two or more asked
@@ -271,8 +273,9 @@ export class Engine {
     if ( typeof q.item !== 'string' || ! q.item ) return 'no item';
     if ( ! KINDS.includes( q.kind ) ) return 'kind';
     if ( ! TEMPLATES.includes( q.template ) ) return 'template';
+    if ( q.langs !== undefined && ! ( Array.isArray( q.langs ) && q.langs.length && q.langs.every( ( lang ) => BOTH.includes( lang ) ) ) ) return 'langs';
     if ( q.kind === 'mcq' && ! ( Array.isArray( q.options ) && q.options.length >= 2 && q.options.includes( this.answerOf( q ) ) ) ) return 'mcq options';
-    if ( q.kind === 'fill' && ! ( isPlain( q.text ) && str( q.text.vi ).includes( BLANK ) && str( q.text.en ).includes( BLANK ) ) ) return 'fill text';
+    if ( q.kind === 'fill' && ! ( isText( q.text, q ) && ( q.langs || BOTH ).every( ( lang ) => q.text[ lang ].includes( BLANK ) ) ) ) return 'fill text';
     if ( q.kind === 'fill' && q.template === 'number' && numbersIn( q.answer ).length < 1 ) return 'number';
     if ( q.kind === 'fill' && ( q.template === 'attachment' || q.template === 'articulation' ) && ! ( Array.isArray( q.accept ) && q.accept.length ) ) return 'accept';
     if ( q.kind === 'point_it' && q.template === 'attachment' ) return 'point_it about a muscle';
@@ -282,17 +285,17 @@ export class Engine {
     // the fields shown or accepted in place of the engine's own: a malformed one leaves the
     // question out (a name she sees, or a typed answer marked right, must come from the file as
     // the generator wrote it)
-    if ( q.prompt !== undefined && ! isText( q.prompt ) ) return 'prompt';
+    if ( q.prompt !== undefined && ! isText( q.prompt, q ) ) return 'prompt';
     if ( q.option_names !== undefined ) {
       if ( ! isPlain( q.option_names ) ) return 'option_names';
-      for ( const k of Object.keys( q.option_names ) ) if ( ! ( Array.isArray( q.options ) && q.options.includes( k ) && isText( q.option_names[ k ] ) ) ) return 'option_names ' + k;
+      for ( const k of Object.keys( q.option_names ) ) if ( ! ( Array.isArray( q.options ) && q.options.includes( k ) && isText( q.option_names[ k ], q ) ) ) return 'option_names ' + k;
     }
     // why_text (F5, F13): an option's own "why not" line; accept_names (F6): an accepted place's
     // name with its bone. Keyed by an option, or by an id of accept, each { vi, en }.
     for ( const [ f, keys ] of [ [ 'why_text', q.options ], [ 'accept_names', q.accept ] ] ) {
       if ( q[ f ] === undefined ) continue;
       if ( ! isPlain( q[ f ] ) ) return f;
-      for ( const k of Object.keys( q[ f ] ) ) if ( ! ( Array.isArray( keys ) && keys.includes( k ) && isText( q[ f ][ k ] ) ) ) return f + ' ' + k;
+      for ( const k of Object.keys( q[ f ] ) ) if ( ! ( Array.isArray( keys ) && keys.includes( k ) && isText( q[ f ][ k ], q ) ) ) return f + ' ' + k;
     }
     if ( q.accept_text !== undefined && ! ( Array.isArray( q.accept_text ) && q.accept_text.every( ( x ) => typeof x === 'string' ) ) ) return 'accept_text';
     if ( q.accept_also !== undefined ) {
@@ -591,7 +594,7 @@ export class Engine {
   }
   _whyText( q, key ) {
     const t = isPlain( q.why_text ) ? q.why_text[ key ] : null;
-    return isText( t ) ? t : null;
+    return isText( t, q ) ? t : null;
   }
   // What "Show answer" lists on an attachment fill (F6): one entry per id of accept, in its order,
   // with the name the file gives it (accept_names: the name with its bone) or else the item's
@@ -599,7 +602,7 @@ export class Engine {
   acceptNames( q ) {
     if ( ! ( q.kind === 'fill' && q.template === 'attachment' && Array.isArray( q.accept ) ) ) return null;
     const own = isPlain( q.accept_names ) ? q.accept_names : {};
-    return q.accept.map( ( id ) => ( { id, names: isText( own[ id ] ) ? own[ id ] : this.names( id ) } ) );
+    return q.accept.map( ( id ) => ( { id, names: isText( own[ id ], q ) ? own[ id ] : this.names( id ) } ) );
   }
 
   // ---- what the page shows
@@ -617,7 +620,7 @@ export class Engine {
     const it = this.items.get( q.item );
     const type = it ? it.type : null;
     const v = { qid: q.id, item: q.item, itemType: type, kind: q.kind, template: q.template, slot: slotOf( q ),
-      prompt: null, promptText: isText( q.prompt ) ? q.prompt : null, text: isPlain( q.text ) ? q.text : null, mark: null, options: null, typed: false, fact: typeof q.fact === 'string' ? q.fact : null,
+      prompt: null, promptText: isText( q.prompt, q ) ? q.prompt : null, text: isPlain( q.text ) ? q.text : null, mark: null, options: null, typed: false, fact: typeof q.fact === 'string' ? q.fact : null,
       back: null, names: this.names( q.item ), acceptNames: this.acceptNames( q ) };
     const members = type === 'group' && isPlain( this.groups[ q.item ] ) && Array.isArray( this.groups[ q.item ].parts ) ? this.groups[ q.item ].parts.slice() : null;
     v.mark = { type: type === 'metatarsal' ? 'bone' : type, id: q.item, part: it ? it.part : q.item, parts: members || [ it ? it.part : q.item ] };
@@ -634,7 +637,7 @@ export class Engine {
     } else if ( q.kind === 'true_false' ) {
       const base = this.q.get( q.base );
       v.prompt = base && base.template === 'identity' ? this.namePrompt( q.item, null, q.claim ) : null;
-      v.promptText = base && isText( base.prompt ) ? base.prompt : null;
+      v.promptText = base && isText( base.prompt, base ) ? base.prompt : null;
       v.claim = q.claim;
       v.claimNames = this._shown( base, q.claim );
     } else if ( q.kind === 'choose_all' ) {
@@ -650,7 +653,7 @@ export class Engine {
     }
     // asked about what is marked on the model: "which bone is highlighted?", but also "which FDI number does the
     // highlighted tooth have?" (2026-12-22: in a test that tooth was not marked). Its words tell, so a new one is not missed.
-    v.onModel = q.kind === 'name_it' || q.kind === 'point_it' || q.template === 'identity' || /\bhighlighted\b/i.test( v.promptText ? v.promptText.en : '' );
+    v.onModel = q.kind === 'name_it' || q.kind === 'point_it' || q.template === 'identity' || /\bhighlighted\b|được tô sáng/i.test( v.promptText ? v.promptText.en || v.promptText.vi : '' );
     return v;
   }
   // The options of a name_it: its own when the file gives them, else those of the item's
@@ -664,7 +667,7 @@ export class Engine {
   }
   _shown( src, key ) {
     const o = src && isPlain( src.option_names ) ? src.option_names[ key ] : null;
-    return isText( o ) ? o : this.names( key );
+    return isText( o, src ) ? o : this.names( key );
   }
   // A typed answer is right when it is a name of one of the keys or one of the question's
   // accept_text forms (the short name of B4, the Arabic and ordinal forms of B6), with a hyphen inside a word or without it, compared
