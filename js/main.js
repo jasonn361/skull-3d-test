@@ -404,10 +404,14 @@ async function start() {
   startGovernor( SELFTEST ? null : savedDetail );
   // the spread's data: asked for now, used when it is there (a spread that is on is worked out again)
   const spreadReady = loadSpreadFile().then( ( d ) => { if ( d ) viewer.setSpreadData( d ); return d; } );
+  // (a view that goes on from another one: the text is read at once. The old page's picture stands there until the picked
+  // part's card and its landmarks are back too, endCover)
+  const text = sectionCard && window.__skull?.cover?.holds() ? loadSectionContent( section ) : null;
+  text?.catch( () => {} ); // (told below)
   const contentReady = sectionCard ? new Promise( ( resolve ) => {
     viewer.on( 'firstframe', () => {
       // Request study text once a frame has actually been drawn.
-      queueMicrotask( () => loadSectionContent( section ).then( ( content ) => {
+      queueMicrotask( () => ( text || loadSectionContent( section ) ).then( ( content ) => {
         sectionCard.content = content;
         onSelect( viewer.selected, true );
         refreshTree(); // the intro lines of the Parts panel come from the cards
