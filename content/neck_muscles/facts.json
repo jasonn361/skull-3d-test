@@ -219,7 +219,7 @@
     "en": "sternocleidomastoid"
    },
    "text": {
-    "vi": "Động tác: khi co một bên, cơ làm nghiêng đầu sang cùng bên và xoay mặt sang bên đối diện; khi co cả hai bên, hai cơ gấp cổ.",
+    "vi": "Động tác: khi co một bên, cơ làm nghiêng đầu sang cùng bên và xoay mặt sang bên đối diện; khi co cả hai bên, cơ làm gấp cổ.",
     "en": "Action: acting alone, tilts the head to the same side and rotates the face to the opposite side; acting together, the two muscles flex the neck."
    },
    "depth": "core",
@@ -460,8 +460,8 @@
     "en": "omohyoid"
    },
    "text": {
-    "vi": "Nguyên ủy: bụng dưới: bờ trên xương vai, gần khuyết vai.",
-    "en": "Origin: inferior belly: the superior border of the scapula, near the suprascapular notch."
+    "vi": "Nguyên ủy: bụng dưới có nguyên ủy ở bờ trên xương vai, gần khuyết vai.",
+    "en": "Origin: the inferior belly arises from the superior border of the scapula, near the suprascapular notch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -493,8 +493,8 @@
     "en": "omohyoid"
    },
    "text": {
-    "vi": "Bám tận: bụng trên: bờ dưới thân xương móng (hai bụng nối với nhau bằng một gân trung gian).",
-    "en": "Insertion: superior belly: the lower border of the body of the hyoid (the two bellies are united by an intermediate tendon)."
+    "vi": "Bám tận: bụng trên bám tận vào bờ dưới thân xương móng (hai bụng nối với nhau bằng một gân trung gian).",
+    "en": "Insertion: the superior belly inserts on the lower border of the body of the hyoid (the two bellies are united by an intermediate tendon)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -864,7 +864,7 @@
     "en": "thyrohyoid"
    },
    "text": {
-    "vi": "Thần kinh: các sợi của C1 đi theo thần kinh hạ thiệt.",
+    "vi": "Thần kinh: các sợi của thần kinh C1 đi theo thần kinh hạ thiệt.",
     "en": "Nerve supply: C1 fibres carried by the hypoglossal nerve."
    },
    "depth": "core",
@@ -921,8 +921,8 @@
     "en": "longus colli"
    },
    "text": {
-    "vi": "Nguyên ủy: mặt trước cột sống cổ và ngực trên: mỏm ngang các đốt sống cổ giữa và thân các đốt sống ngực trên.",
-    "en": "Origin: the anterior surface of the cervical and upper thoracic parts of the vertebral column: the transverse processes of the middle cervical vertebrae and the bodies of the upper thoracic vertebrae."
+    "vi": "Nguyên ủy: mặt trước cột sống cổ và ngực trên, cụ thể là mỏm ngang các đốt sống cổ giữa và thân các đốt sống ngực trên.",
+    "en": "Origin: the anterior surface of the cervical and upper thoracic parts of the vertebral column, namely the transverse processes of the middle cervical vertebrae and the bodies of the upper thoracic vertebrae."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3404,7 +3404,7 @@
    },
    "text": {
     "vi": "Động tác: mở thanh môn (cơ duy nhất mở thanh môn).",
-    "en": "Action: opens the glottis (the only muscle that does)."
+    "en": "Action: opens the glottis (the only muscle to do so)."
    },
    "depth": "core",
    "status": "cross_checked",

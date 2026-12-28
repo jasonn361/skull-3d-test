@@ -1054,7 +1054,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: xoay đầu về cùng bên; hai bên co: ngửa đầu.",
-    "en": "Acting alone: rotates the head to the same side; acting together: extend the head."
+    "en": "Acting alone, rotates the head to the same side; acting together, the two muscles extend the head."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1193,7 +1193,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: xoay cổ về cùng bên; hai bên co: ngửa cổ.",
-    "en": "Acting alone: rotates the neck to the same side; acting together: extend the neck."
+    "en": "Acting alone, rotates the neck to the same side; acting together, the two muscles extend the neck."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1331,7 +1331,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.",
-    "en": "Acting alone: bends the vertebral column to the same side; acting together: extend it."
+    "en": "Acting alone, flexes the vertebral column laterally to the same side; acting together, the two muscles extend it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1471,7 +1471,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: nghiêng cột sống (và đầu) sang cùng bên; hai bên co: duỗi cột sống.",
-    "en": "Acting alone: bends the vertebral column (and head) to the same side; acting together: extend it."
+    "en": "Acting alone, flexes the vertebral column (and head) laterally to the same side; acting together, the two muscles extend it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1610,7 +1610,7 @@
    "bones": [],
    "text": {
     "vi": "Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.",
-    "en": "Acting alone: bends the vertebral column to the same side; acting together: extend it."
+    "en": "Acting alone, flexes the vertebral column laterally to the same side; acting together, the two muscles extend it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1902,7 +1902,7 @@
    "bones": [],
    "text": {
     "vi": "Duỗi và nghiêng cột sống sang bên.",
-    "en": "Extends the vertebral column and bends it to the side."
+    "en": "Extends the vertebral column and flexes it laterally."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2837,7 +2837,7 @@
    },
    "text": {
     "vi": "Cơ bán gai đầu đi từ các đốt sống cổ IV đến ngực VI lên xương chẩm, giữa đường gáy trên và đường gáy dưới.",
-    "en": "Semispinalis capitis runs from the vertebrae C4 to T6 up to the occipital bone, between the superior and the inferior nuchal line."
+    "en": "Semispinalis capitis runs from vertebrae C4 to T6 up to the occipital bone, between the superior and inferior nuchal lines."
    },
    "depth": "core",
    "status": "cross_checked",

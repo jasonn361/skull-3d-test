@@ -47,7 +47,7 @@ def fact(fid, about, kind, vi, en, refs, depth='core'):
 
 FACTS = [
     fact('f.bony_pelvis.composition', 'bony_pelvis', 'identity',
-         'Chậu hông do hai xương chậu ở hai bên và phía trước, cùng với xương cùng và xương cụt ở phía sau tạo nên.',
+         'Chậu hông gồm hai xương chậu ở hai bên và phía trước, cùng với xương cùng và xương cụt ở phía sau.',
          'The bony pelvis is formed by the two hip bones at the sides and in front, and by the sacrum and the coccyx behind.', [E1, E2, V1, V2]),
     fact('f.bony_pelvis.divisions', 'bony_pelvis', 'relation',
          'Đường vô danh chia chậu hông thành chậu hông lớn ở trên và chậu hông bé ở dưới.',
@@ -80,8 +80,8 @@ FACTS = [
          'Eo chậu dưới được giới hạn ở phía trước bởi bờ dưới khớp mu, ở hai bên bởi hai ụ ngồi và ở phía sau bởi đỉnh xương cụt.',
          'The pelvic outlet is bounded in front by the inferior border of the pubic symphysis, at the sides by the ischial tuberosities, and behind by the apex of the coccyx.', [E1, E3, V3]),
     fact('f.pelvis.pubic_arch.identity', 'pelvis.pubic_arch', 'identity',
-         'Cung mu do ngành ngồi – mu của hai bên tạo nên; hai ngành này khớp với nhau tại khớp mu.',
-         'The pubic arch is formed by the ischiopubic rami of the two sides, which are united at the pubic symphysis.', [E1, E3, V5]),
+         'Cung mu do ngành ngồi – mu của hai bên tạo nên; hai ngành này gặp nhau ở khớp mu.',
+         'The pubic arch is formed by the ischiopubic rami of the two sides, which meet at the pubic symphysis.', [E1, E3, V5]),
     fact('f.pelvis.subpubic_angle.identity', 'pelvis.subpubic_angle', 'identity',
          'Góc dưới mu là góc giữa hai ngành dưới xương mu, ngay dưới khớp mu.',
          'The subpubic angle is the angle between the two inferior pubic rami, just below the pubic symphysis.', [E1, E3, V5]),

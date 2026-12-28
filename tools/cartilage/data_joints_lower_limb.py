@@ -165,7 +165,7 @@ CARDS = {
     'cart.patella': {
         'facts': [
             covers('mặt khớp ở mặt sau xương bánh chè.',
-                   'the articular surface on the posterior surface of the patella.', [WP_PAT, TMA_KNEE, TYH]),
+                   'the articular surface of the patella, on its posterior aspect.', [WP_PAT, TMA_KNEE, TYH]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi xương bánh chè trượt trên mặt bánh chè của xương đùi.',
                  'keeps the surface smooth and reduces friction as the patella glides on the patellar surface of the femur.',
                  [TYH_G, TMA_SYN, WP_KNEE]),
@@ -221,7 +221,7 @@ CARDS = {
     },
     'cart.trochlea_of_talus': {
         'facts': [
-            covers('ròng rọc xương sên: mặt trên, mặt mắt cá trong và mặt mắt cá ngoài.',
+            covers('ròng rọc xương sên, gồm mặt trên, mặt mắt cá trong và mặt mắt cá ngoài.',
                    'the trochlea of the talus, namely its superior surface and its medial and lateral malleolar surfaces.',
                    [TYH, VTT, TMA_ANK, WP_ANK]),
             does('làm ròng rọc xương sên trơn nhẵn, giảm ma sát khi xương sên chuyển động giữa xương chày và hai mắt cá.',

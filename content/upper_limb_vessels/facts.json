@@ -6,7 +6,7 @@
    "about": "artery.axillary",
    "kind": "origin",
    "text": {
-    "vi": "Động mạch nách chạy tiếp theo động mạch dưới đòn, bắt đầu ở bờ ngoài xương sườn I, sau điểm giữa xương đòn.",
+    "vi": "Động mạch nách tiếp theo động mạch dưới đòn, bắt đầu ở bờ ngoài xương sườn I, sau điểm giữa xương đòn.",
     "en": "The axillary artery is the continuation of the subclavian artery, beginning at the lateral border of the first rib, behind the midpoint of the clavicle."
    },
    "depth": "core",
@@ -405,7 +405,7 @@
    "about": "artery.brachial",
    "kind": "origin",
    "text": {
-    "vi": "Động mạch cánh tay chạy tiếp theo động mạch nách, bắt đầu ở giới hạn dưới của hố nách: bờ dưới cơ ngực lớn ở phía trước, bờ dưới cơ tròn lớn ở phía sau.",
+    "vi": "Động mạch cánh tay tiếp theo động mạch nách, bắt đầu ở giới hạn dưới của hố nách: bờ dưới cơ ngực lớn ở phía trước, bờ dưới cơ tròn lớn ở phía sau.",
     "en": "The brachial artery is the continuation of the axillary artery, beginning at the lower limit of the axilla: the lower border of pectoralis major in front, that of teres major behind."
    },
    "depth": "core",
@@ -4045,7 +4045,7 @@
    "about": "v_ul_arteries",
    "kind": "origin",
    "text": {
-    "vi": "Chi trên do động mạch nách, động mạch cánh tay, động mạch quay, động mạch trụ và các nhánh của những động mạch này cấp máu.",
+    "vi": "Chi trên được cấp máu bởi động mạch nách, động mạch cánh tay, động mạch quay, động mạch trụ và các nhánh của những động mạch này.",
     "en": "The upper limb is supplied by the axillary, brachial, radial and ulnar arteries and their branches."
    },
    "depth": "core",

@@ -114,7 +114,7 @@ ROLES = {
     'infraspinatus': (SH, 'Turns the arm outwards and, as part of the rotator cuff, holds the shoulder joint together.', 'Xoay cánh tay ra ngoài; là một cơ của chóp xoay, cơ này giữ cho khớp vai khít.', [('rotator cuff',), ('lateral',)]),
     'teres_minor': (SH, 'Turns the arm outwards and, as part of the rotator cuff, holds the shoulder joint together.', 'Xoay cánh tay ra ngoài; là một cơ của chóp xoay, cơ này giữ cho khớp vai khít.', [('rotator cuff',), ('lateral',)]),
     'subscapularis': (SH, 'Turns the arm inwards and, as the front of the rotator cuff, keeps the head of the humerus from slipping forward.', 'Xoay cánh tay vào trong; là phần trước của chóp xoay, cơ này giữ cho chỏm xương cánh tay không trượt ra trước.', [('rotator cuff',), ('medial',)]),
-    'teres_major': (SH, 'Pulls the raised arm down and back and turns it in.', 'Kéo cánh tay đang giơ lên xuống dưới và ra sau, đồng thời xoay cánh tay vào trong.', [('medial',), ('adduct',)]),
+    'teres_major': (SH, 'Pulls the raised arm down and back and turns it in.', 'Kéo cánh tay đang giơ cao xuống dưới và ra sau, đồng thời xoay cánh tay vào trong.', [('medial',), ('adduct',)]),
     'coracobrachialis': (ARM_A, 'Helps bring the arm forward and in, and holds the head of the humerus up in the shoulder.', 'Góp phần đưa cánh tay ra trước, vào trong và giữ chỏm xương cánh tay ở khớp vai.', [('flex',), ('adduct',)]),
     'biceps_brachii': (ARM_A, 'Bends the elbow and is the strongest muscle for turning the palm up (supination), as when turning a screwdriver.',
                        'Gấp khuỷu và là cơ ngửa cẳng tay mạnh nhất, như khi vặn tuốc nơ vít.', [('supinat',), ('flex',)]),

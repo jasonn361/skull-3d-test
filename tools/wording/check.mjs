@@ -86,8 +86,13 @@ const ALL = [ 'content', 'tip', 'ui' ], TEXT = [ 'content', 'tip' ], CARD = [ 'c
 const FAULTS = [
   // Vietnamese
   [ 'vi', ALL, vi( '<<[Nn]ó>>' ), 'no "nó" for a bone, a muscle or any part: name it again, or write "xương này", "cơ này", "mặt khớp này"' ],
-  [ 'vi', ALL, vi( '<<[Cc]húng>>(?! ta>>)' ), 'no "chúng" for parts: write "các xương này", "hai cơ này", or name them again' ],
-  [ 'vi', ALL, vi( 'được (cấp máu|chi phối|nuôi dưỡng) (chủ yếu )?bởi' ), 'write "do … cấp máu", "do … chi phối" (the textbook\'s order), not "được … bởi"' ],
+  // ("chúng" is right after a plural named in the same text; "được … bởi" is right before a long list: second reading, 2026-12-28)
+  [ 'vi', ALL, vi( '^(?:(?!<<(?:[Cc]ác|[Nn]hững|[Hh]ai|[Bb]a|[Bb]ốn|[Nn]ăm|[Ss]áu|[Bb]ảy|[Tt]ám|[Nn]hiều|[Mm]ọi)>>)[^])*?<<[Cc]húng>>(?! ta>>)' ), '"chúng" needs a plural named before it in the same text ("các xương cổ tay … giữ vững chúng"): else write "các xương này", "hai cơ này", or name them again' ],
+  [ 'vi', ALL, vi( 'được (cấp máu|chi phối|nuôi dưỡng) (chủ yếu )?bởi (?![^.;]{60,})' ), 'with a short agent write "do … cấp máu", "do … chi phối" (the textbook\'s order); "được … bởi" stands only before a long list (60 letters or more)' ],
+  [ 'vi', TEXT, vi( '<<do (?:(?! (?:tạo nên|tạo thành|hợp thành|cấp máu|chi phối)>>)[^.;:]){75,}? (tạo nên|tạo thành|hợp thành|cấp máu|chi phối)>>' ), 'the agent between "do" and its verb is too long to read: write "được tạo nên bởi …", "được cấp máu bởi …", or turn the sentence round with "gồm"' ],
+  [ 'vi', TEXT, vi( '<<bắt ngang>>' ), 'write "bắc ngang (qua)" for a part that lies across another; "bắt chéo" only for crossing at an angle' ],
+  [ 'vi', TEXT, vi( '<<chạy tiếp theo>>|<<là sự tiếp tục của>>' ), 'a vessel that continues another: "Động mạch khoeo tiếp theo động mạch đùi" (the textbook\'s wording)' ],
+  [ 'vi', TEXT, vi( '<<cùng (xương|khớp|đám rối|các đốt sống|đốt sống|dây chằng) cùng>>' ), 'write "cùng với" before a name that has "cùng" (sacral) in it, so that the two words are not read as one' ],
   [ 'vi', TEXT, vi( '<<bám (gốc )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …"; its insertion: "bám tận vào …"' ],
   [ 'vi', TEXT, vi( '<<nguyên ủy (một phần )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("nguyên ủy" is a noun, not a verb)' ],
   [ 'vi', TEXT, vi( '<<(cơ|đầu|bó|phần)( [^.,;:]{0,40})? bắt nguồn từ(?! (tiếng|từ|chữ|tên)>>)' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("bắt nguồn từ" is for a word: "bắt nguồn từ tiếng Hy Lạp")' ],
@@ -108,7 +113,7 @@ const FAULTS = [
   [ 'en', TEXT, /\b(inner|outer) (surface|side|border|edge|end|aspect|face|margin|half|third|part|wall|corner)\b/i, 'write medial or lateral for a limb, internal or external for the skull and hollow parts' ],
   [ 'en', TEXT, /(?<!\bin )\b(front|back) of the (?!(hand|head|neck|thigh|leg|knee|elbow|forearm|arm|upper arm|shoulder|wrist|ankle|foot|trunk|chest|abdomen|mouth|throat|eye|heel|calf|ear|hip|joint|skull|tongue|nose)\b)/i, 'for a bone or a landmark write "anterior surface (aspect, part) of the …", "posterior surface of the …"; "in front of" and "the back of the hand" are fine' ],
   [ 'en', TEXT, /\b(is|are) supplied with blood by\b/i, 'write "receives its blood supply from …"' ],
-  [ 'en', TEXT, /(?<!\bsutures? )\bmeets?\b[^.;]*\b(joint|suture|symphysis)\b/i, 'bones articulate: "articulates with … at the … joint (suture)"; two sutures or two borders may meet' ],
+  [ 'en', TEXT, /(?<!\b(?:sutures?|rami|ramus|borders?|margins?|lines?|lips?|crests?|ridges?|halves|arches|fibres) )\bmeets?\b[^.;]*\b(joint|suture|symphysis)\b/i, 'bones and articular surfaces articulate: "articulates with … at the … joint (suture)"; two sutures, borders, rami, lines or lips meet' ],
   [ 'en', ALL, /\b(centers?|centered|fibers?|colored|colors?|neighbor\w*|tumors?|esophag\w+|hematoma\w*|hemorrhag\w+|anesthe\w+|edema|toward|gray matter)\b|\b(?!(size|sized|sizes|seize|seized|seizes|prize|prized|capsize|resize)\b)[a-z]+i(ze|zes|zed|zing|zation)\b/, 'British spelling, as in the rest of the app: centre, fibre, neighbouring, oesophagus, haematoma, towards, stabilise' ],
   [ 'en', TEXT, /\b[Ss]its\b/, 'a part lies, is situated or rests: not "sits"' ],   // (SITS, the rotator cuff's letters, is no verb)
   [ 'en', TEXT, /\bknuckle joints?\b|\b(tip|middle) joints?\b/i, 'name the joint: metacarpophalangeal, proximal or distal interphalangeal' ],

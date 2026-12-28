@@ -259,7 +259,7 @@
     "core": [
      {
       "vi": "Che phủ: mặt khớp ở mặt sau xương bánh chè.",
-      "en": "Covers: the articular surface on the posterior surface of the patella.",
+      "en": "Covers: the articular surface of the patella, on its posterior aspect.",
       "facts_in_text": [
        "f.cart.patella.o"
       ]
@@ -444,7 +444,7 @@
      },
      {
       "vi": "Khớp chày mác dưới chủ yếu là khớp sợi: dây chằng, không phải sụn, giữ đầu dưới xương mác trong khuyết mác.",
-      "en": "The inferior tibiofibular joint is essentially a fibrous joint (a syndesmosis): ligaments, not cartilage, hold the lower end of the fibula in the fibular notch.",
+      "en": "The inferior tibiofibular joint is mainly a fibrous joint (a syndesmosis): ligaments, not cartilage, hold the lower end of the fibula in the fibular notch.",
       "facts_in_text": [
        "f.tibia.fibular_notch.syndesmosis"
       ]
@@ -524,7 +524,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: ròng rọc xương sên: mặt trên, mặt mắt cá trong và mặt mắt cá ngoài.",
+      "vi": "Che phủ: ròng rọc xương sên, gồm mặt trên, mặt mắt cá trong và mặt mắt cá ngoài.",
       "en": "Covers: the trochlea of the talus, namely its superior surface and its medial and lateral malleolar surfaces.",
       "facts_in_text": [
        "f.cart.trochlea_of_talus.o"

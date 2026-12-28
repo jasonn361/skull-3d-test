@@ -68,7 +68,7 @@ L.update({
            'Các dây chằng vàng nối mảnh cung đốt sống của các đốt sống kề nhau, từ mặt trước mảnh cung trên tới mặt sau mảnh cung dưới, từ đốt trục xuống xương cùng.',
            ['kh-joints-ligaments-vertebral-column', 'tma-vertebral-column', 'wp-ligamenta-flava'], ['axis.lamina', 'vertebra_t6.lamina']),
         F=('They are elastic; they resist separation of the laminae when the spine bends forward and help it straighten again.',
-           'Các dây chằng vàng có tính đàn hồi, chống lại sự tách rời các mảnh cung khi cột sống gấp và giúp cột sống duỗi thẳng trở lại.',
+           'Các dây chằng vàng có tính đàn hồi, hạn chế các mảnh cung tách xa nhau khi cột sống gấp và giúp cột sống duỗi thẳng trở lại.',
            ['kh-joints-ligaments-vertebral-column', 'wp-ligamenta-flava', 'tma-cervical-spine'])),
     'interspinous': dict(
         vi='dây chằng gian gai', en='interspinous ligaments', la='ligg. interspinalia', alt=['dây chằng liên gai'], src=[VTT], bones=V[1:],
@@ -82,7 +82,7 @@ L.update({
         A=('The supraspinous ligament connects the tips of the spinous processes from the seventh cervical vertebra to the sacrum; above C7 it is continuous with the nuchal ligament.',
            'Dây chằng trên gai nối đỉnh các mỏm gai từ đốt sống cổ VII tới xương cùng; trên C7, dây chằng liên tiếp với dây chằng gáy.',
            ['kh-joints-ligaments-vertebral-column', 'wp-supraspinous-ligament', 'tma-vertebral-column'], ['vertebra_c7.spinous_process', 'sacrum.median_sacral_crest']),
-        F=('It resists separation of the spinous processes and excessive flexion of the vertebral column.', 'Dây chằng chống lại sự tách rời các mỏm gai và chống gấp cột sống quá mức.',
+        F=('It resists separation of the spinous processes and excessive flexion of the vertebral column.', 'Dây chằng hạn chế các mỏm gai tách xa nhau và chống gấp cột sống quá mức.',
            ['kh-joints-ligaments-vertebral-column', 'wp-supraspinous-ligament'])),
     'nuchal': dict(
         known=True, la='lig. nuchae', bones=['occipital_bone', 'atlas', 'axis'] + [f'vertebra_c{i}' for i in range(3, 8)],
@@ -105,25 +105,25 @@ L.update({
     'transverse_atlas': dict(
         known=True, la='lig. transversum atlantis', bones=['atlas'],
         A=('The transverse ligament of the atlas runs between the tubercles on the medial surfaces of the two lateral masses of the atlas, arching behind the dens.',
-           'Dây chằng ngang đốt đội căng giữa hai củ ở mặt trong hai khối bên đốt đội, bắt ngang phía sau mỏm răng.',
+           'Dây chằng ngang đốt đội căng giữa hai củ ở mặt trong hai khối bên đốt đội, bắc ngang phía sau răng đốt trục.',
            [KHV, 'wp-transverse-ligament-of-atlas', 'tma-cervical-spine'], ['atlas.tubercle_for_transverse_ligament', 'atlas.lateral_mass']),
-        F=('It holds the dens of the axis against the anterior arch of the atlas.', 'Dây chằng giữ mỏm răng đốt trục áp vào cung trước đốt đội.',
+        F=('It holds the dens of the axis against the anterior arch of the atlas.', 'Dây chằng giữ răng đốt trục áp vào cung trước đốt đội.',
            [KHV, 'tma-cervical-spine', 'wp-transverse-ligament-of-atlas'])),
     'alar': dict(
         known=True, la='ligg. alaria', bones=['axis', 'occipital_bone'],
         A=('Each alar ligament runs almost horizontally from the side of the upper part of the dens to the medial side of the occipital condyle at the margin of the foramen magnum.',
-           'Mỗi dây chằng cánh chạy gần nằm ngang từ bờ bên phần trên mỏm răng tới mặt trong lồi cầu chẩm, ở bờ lỗ lớn.',
+           'Mỗi dây chằng cánh chạy gần như nằm ngang từ bờ bên phần trên răng đốt trục tới mặt trong lồi cầu chẩm, ở bờ lỗ lớn.',
            [KHV, 'wp-alar-ligament'], ['axis.dens', 'occipital_bone.condyle']),
         F=('They limit excessive rotation of the head to the side.', 'Dây chằng hạn chế đầu xoay quá mức sang bên.', [KHV, 'wp-alar-ligament'])),
     'apical_dens': dict(
         known=True, la='lig. apicis dentis', bones=['axis', 'occipital_bone'],
         A=('The apical ligament runs from the tip of the dens to the anterior margin of the foramen magnum.',
-           'Dây chằng đỉnh răng đi từ đỉnh mỏm răng tới bờ trước lỗ lớn xương chẩm.', [KHV, 'wp-apical-ligament-of-dens'], ['axis.apex_of_dens', 'occipital_bone.foramen_magnum']),
+           'Dây chằng đỉnh răng đi từ đỉnh răng đốt trục tới bờ trước lỗ lớn xương chẩm.', [KHV, 'wp-apical-ligament-of-dens'], ['axis.apex_of_dens', 'occipital_bone.foramen_magnum']),
         F=('It is a small fibrous cord, a remnant of the notochord.', 'Đây là một dải xơ nhỏ, di tích của dây sống.', [KHV, 'wp-apical-ligament-of-dens'])),
     'tectorial': dict(
         vi='màng mái', en='tectorial membrane', la='membrana tectoria', draft=True, bones=['axis', 'occipital_bone'],
         A=('The tectorial membrane runs from the posterior surface of the body of the axis, behind the dens and its ligaments, through the foramen magnum to the base of the skull above it.',
-           'Màng mái đi từ mặt sau thân đốt trục, phía sau mỏm răng và các dây chằng của mỏm răng, qua lỗ lớn tới nền sọ phía trên lỗ.',
+           'Màng mái đi từ mặt sau thân đốt trục, phía sau răng đốt trục và các dây chằng của mỏm này, qua lỗ lớn tới nền sọ phía trên lỗ.',
            [KHV, 'wp-tectorial-membrane-of-atlanto-axial-joint'], ['axis.body', 'occipital_bone.foramen_magnum']),
         F=('It is the upward continuation of the posterior longitudinal ligament and covers the median atlanto-axial joint from behind.',
            'Màng là phần liên tiếp lên trên của dây chằng dọc sau, che phủ khớp đội – trục giữa từ phía sau.', [KHV, 'wp-tectorial-membrane-of-atlanto-axial-joint'])),
@@ -152,8 +152,8 @@ KHA, KHO, KHZ = 'kh-atlantoaxial-joint', 'kh-atlanto-occipital-joint', 'kh-zygap
 L.update({
     'atlanto_occipital_capsule': dict(
         vi='bao khớp đội – chẩm', en='articular capsule of the atlanto-occipital joint', draft=True, bones=['occipital_bone', 'atlas'],
-        A=('The capsule surrounds the occipital condyle and the superior articular surface of the atlas and is attached around their margins, one on each side; it is thin and loose.',
-           'Bao khớp bọc quanh lồi cầu chẩm và mặt khớp trên của đốt đội, bám quanh bờ của hai mặt khớp này, mỗi bên có một bao; bao mỏng và lỏng.',
+        A=('On each side a capsule surrounds the occipital condyle and the superior articular surface of the atlas and is attached around their margins; it is thin and loose.',
+           'Bao khớp bọc quanh lồi cầu chẩm và hố khớp trên của đốt đội, bám quanh bờ của hai mặt khớp này, mỗi bên có một bao; bao mỏng và lỏng.',
            [KHO, 'gray-vertebral-column-cranium', 'els-atlanto-occipital-capsule'], ['occipital_bone.condyle', 'atlas.superior_articular_surface']),
         F=('It is lax enough to allow nodding of the head, and it helps to stabilise the joint.', 'Bao khớp đủ lỏng để đầu gật được, đồng thời góp phần giữ vững khớp.',
            ['els-atlanto-occipital-capsule', KHO])),
@@ -192,18 +192,18 @@ L.update({
         vi='các bó dọc của dây chằng hình chữ thập', en='longitudinal bands of the cruciate ligament of the atlas', la='fasciculi longitudinales', src=['vn-bachmai-cot-song-co-cao', 'vn-nguyentriphuong-khop-cot-song-co'],
         bones=['occipital_bone', 'axis'],
         A=('Two bands pass upwards and downwards from the middle of the transverse ligament of the atlas: the upper one to the basilar part of the occipital bone, the lower one to the posterior surface of the body of the axis.',
-           'Hai bó đi lên và đi xuống từ phần giữa dây chằng ngang đốt đội: bó trên tới phần nền xương chẩm, bó dưới tới mặt sau thân đốt trục.',
+           'Hai bó đi lên và đi xuống từ phần giữa dây chằng ngang đốt đội; bó trên tới phần nền xương chẩm, bó dưới tới mặt sau thân đốt trục.',
            [KHA, 'els-cruciform-longitudinal', 'wp-cruciate-ligament-of-atlas'], ['occipital_bone.basilar_part', 'axis.body']),
         F=('With the transverse ligament they form the cross-shaped cruciate ligament, which holds the dens against the anterior arch of the atlas.',
-           'Cùng với dây chằng ngang đốt đội, các bó dọc tạo thành dây chằng hình chữ thập, giữ mỏm răng áp vào cung trước đốt đội.',
+           'Cùng với dây chằng ngang đốt đội, các bó dọc tạo thành dây chằng hình chữ thập, giữ răng đốt trục áp vào cung trước đốt đội.',
            ['els-cruciform-longitudinal', 'rp-cruciform-ligament'])),
     'zygapophysial_capsules': dict(
         vi='bao khớp của các khớp giữa các mỏm khớp', en='articular capsules of the facet (zygapophysial) joints', src=[VTT], bones=V[1:],
-        A=('Each capsule surrounds one facet joint: it is attached around the margins of the articular facets on the articular processes of two adjacent vertebrae, from the axis down to the sacrum.',
-           'Mỗi bao khớp bọc quanh một khớp giữa các mỏm khớp: bao bám quanh bờ các diện khớp trên mỏm khớp của hai đốt sống kề nhau, từ đốt trục xuống tới xương cùng.',
+        A=('Each capsule surrounds one facet joint and is attached around the margins of the articular facets on the articular processes of two adjacent vertebrae, from the axis down to the sacrum.',
+           'Mỗi bao khớp bọc quanh một khớp giữa các mỏm khớp và bám quanh bờ các diện khớp ở mỏm khớp của hai đốt sống kề nhau, từ đốt trục xuống tới xương cùng.',
            [KHZ, 'rp-facet-joint-capsule', 'gray-vertebral-column'], ['vertebra_t6.superior_articular_process', 'vertebra_t6.inferior_articular_process']),
         F=('The capsules are thin and lax; they hold the articular processes together while allowing them to glide on each other, and are most lax in the cervical region.',
-           'Bao khớp mỏng và lỏng, vừa giữ các mỏm khớp với nhau vừa cho phép các mỏm này trượt lên nhau; ở cổ, bao khớp lỏng nhất.',
+           'Bao khớp mỏng và lỏng, vừa liên kết các mỏm khớp với nhau vừa cho phép các mỏm này trượt lên nhau; ở cổ, bao khớp lỏng nhất.',
            ['rp-facet-joint-capsule', 'gray-vertebral-column', KHZ, 'els-zygapophysial-capsule'])),
 })
 

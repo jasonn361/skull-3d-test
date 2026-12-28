@@ -232,7 +232,7 @@ INFO = {
     # lateral leg
     'fibularis_longus': {
         'o': ('the head and upper lateral surface of the fibula', 'chỏm và phần trên mặt ngoài xương mác', [LL, X]),
-        'i': ('the medial cuneiform and the base of the first metatarsal, after crossing the sole of the foot', 'xương chêm trong và nền xương đốt bàn chân I, sau khi bắt chéo qua gan chân', [LL]),
+        'i': ('the medial cuneiform and the base of the first metatarsal, after crossing the sole of the foot', 'xương chêm trong và nền xương đốt bàn chân I, sau khi chạy qua gan chân', [LL]),
         'a': ('everts and plantarflexes the foot and supports its arches', 'nghiêng bàn chân ra ngoài, gấp gan chân và đỡ các vòm gan chân', [LL, X]),
         'n': ('superficial fibular nerve', 'thần kinh mác nông', [LL, W]),
         'b': ('fibular artery', 'động mạch mác', [W, 'ttuhsc-leg-foot', 'kh-peroneal-muscles'])},
@@ -328,7 +328,7 @@ INFO = {
         'o': ('the tendons of flexor digitorum longus', 'các gân cơ gấp các ngón chân dài', [FT, X, W]),
         'i': ('the extensor expansions of the lateral four toes', 'các trẽ gân duỗi của bốn ngón chân ngoài', [FT, W]),
         'a': ('flex the toes at the metatarsophalangeal joints and extend them at the interphalangeal joints', 'gấp các ngón chân ở khớp bàn ngón và duỗi ở các khớp gian đốt', [FT, X]),
-        'n': ('first: medial plantar nerve; lateral three: lateral plantar nerve', 'cơ thứ nhất: thần kinh gan chân trong; ba cơ ngoài: thần kinh gan chân ngoài', [FT, W]),
+        'n': ('the medial plantar nerve to the first; the lateral plantar nerve to the lateral three', 'thần kinh gan chân trong cho cơ thứ nhất; thần kinh gan chân ngoài cho ba cơ ngoài', [FT, W]),
         'b': ('branches of the plantar arteries', 'các nhánh của động mạch gan chân', ['sp-foot-muscles', W])},
     # layer 3
     'flexor_hallucis_brevis': {
@@ -341,8 +341,8 @@ INFO = {
         'b': ('medial plantar artery', 'động mạch gan chân trong', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'adductor_hallucis': {
         # (the book, p. 131, and Y Hà Nội)
-        'o': ('oblique head: the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; transverse head: the metatarsophalangeal joints of toes 3 to 5',
-              'đầu chéo: xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang: các khớp đốt bàn chân – đốt ngón chân III đến V', [VTT, YHN]),
+        'o': ('the oblique head arises from the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; the transverse head from the metatarsophalangeal joints of toes 3 to 5',
+              'đầu chéo ở xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang ở các khớp đốt bàn chân – đốt ngón chân III đến V', [VTT, YHN]),
         'i': ('the lateral side of the base of the proximal phalanx of the big toe', 'mặt ngoài nền đốt gần ngón chân cái', [FT, W]),
         'a': ('adducts the big toe and supports the transverse arch', 'khép ngón chân cái và đỡ vòm ngang gan chân', [FT, X]),
         'n': ('deep branch of the lateral plantar nerve', 'nhánh sâu thần kinh gan chân ngoài', [FT, W]),

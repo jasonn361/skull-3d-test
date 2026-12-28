@@ -1425,7 +1425,7 @@
    "bones": [],
    "text": {
     "vi": "Nghiêng thân sang bên.",
-    "en": "Bends the trunk to the side."
+    "en": "Flexes the trunk laterally."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1732,7 +1732,7 @@
    "bones": [],
    "text": {
     "vi": "Nghiêng cột sống sang bên.",
-    "en": "Bends the vertebral column to the side."
+    "en": "Flexes the vertebral column laterally."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2328,7 +2328,7 @@
    },
    "text": {
     "vi": "Trung tâm gân là tấm gân hình ba lá nằm gần giữa cơ hoành, hơi lệch ra trước; các sợi cơ từ mọi phía bám tận vào đây.",
-    "en": "The central tendon is a thin aponeurosis with three leaves, lying near the centre of the diaphragm but slightly nearer the front; the muscle fibres from all sides are inserted into it."
+    "en": "The central tendon is an aponeurosis with three leaves, lying near the centre of the diaphragm but slightly nearer the front; the muscle fibres from all sides are inserted into it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2462,7 +2462,7 @@
     "en": "diaphragm"
    },
    "text": {
-    "vi": "Dây chằng cung giữa là cung gân do bờ trong của hai cột trụ hợp lại ở đường giữa tạo nên; cung này bắt ngang qua phía trước động mạch chủ.",
+    "vi": "Dây chằng cung giữa là cung gân do bờ trong của hai cột trụ hợp lại ở đường giữa tạo nên; cung này bắc ngang qua phía trước động mạch chủ.",
     "en": "The median arcuate ligament is the tendinous arch formed where the medial borders of the two crura unite in the midline; it crosses in front of the aorta."
    },
    "depth": "core",

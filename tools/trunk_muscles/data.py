@@ -231,32 +231,32 @@ F = {
         ('origin', ['vertebra_c7.spinous_process', 'vertebra_t1.spinous_process', 'vertebra_t2.spinous_process', 'vertebra_t3.spinous_process'],
          'Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.', 'Origin: the nuchal ligament and the spinous processes of C7 to T3.', [S_TMA3, 'wp-splenius-capitis']),
         ('insertion', ['temporal_bone.mastoid_process', 'occipital_bone.superior_nuchal_line'], 'Bám tận: mỏm chũm xương thái dương và xương chẩm.', 'Insertion: mastoid process of the temporal bone and the occipital bone.', [S_TMA3, 'wp-splenius-capitis']),
-        ('action', [], 'Một bên co: xoay đầu về cùng bên; hai bên co: ngửa đầu.', 'Acting alone: rotates the head to the same side; acting together: extend the head.', [S_TMA3, 'wp-splenius-capitis']),
+        ('action', [], 'Một bên co: xoay đầu về cùng bên; hai bên co: ngửa đầu.', 'Acting alone, rotates the head to the same side; acting together, the two muscles extend the head.', [S_TMA3, 'wp-splenius-capitis']),
         ('nerve', [], 'Nhánh sau các thần kinh sống cổ III và IV.', 'Posterior rami of C3 and C4.', [S_TMA3, 'wp-splenius-capitis']),
     ],
     'splenius_cervicis': [
         ('origin', ['vertebra_t3.spinous_process', 'vertebra_t4.spinous_process', 'vertebra_t5.spinous_process', 'vertebra_t6.spinous_process'],
          'Nguyên ủy: mỏm gai đốt sống ngực III đến VI.', 'Origin: spinous processes of T3 to T6.', [S_TMA3, 'wp-splenius-cervicis']),
         ('insertion', ['atlas.transverse_process', 'axis.transverse_process', 'vertebra_c3.transverse_process'], 'Bám tận: mỏm ngang đốt sống cổ I đến III.', 'Insertion: transverse processes of C1 to C3.', [S_TMA3, 'wp-splenius-cervicis']),
-        ('action', [], 'Một bên co: xoay cổ về cùng bên; hai bên co: ngửa cổ.', 'Acting alone: rotates the neck to the same side; acting together: extend the neck.', [S_TMA3, 'wp-splenius-cervicis']),
+        ('action', [], 'Một bên co: xoay cổ về cùng bên; hai bên co: ngửa cổ.', 'Acting alone, rotates the neck to the same side; acting together, the two muscles extend the neck.', [S_TMA3, 'wp-splenius-cervicis']),
         ('nerve', [], 'Nhánh sau các thần kinh sống cổ dưới.', 'Posterior rami of the lower cervical nerves.', [S_TMA3, 'wp-splenius-cervicis']),
     ],
     'iliocostalis': [
         ('origin', ['hip_bone.iliac_crest', 'sacrum'], 'Nguyên ủy: gân chung của cơ dựng sống ở vùng thắt lưng cùng.', 'Origin: the common tendon of erector spinae in the lumbosacral region.', [S_TMA3, 'wp-iliocostalis']),
         ('insertion', ['rib_6_r.angle', 'rib_9_r.angle', 'vertebra_c4.transverse_process', 'vertebra_c6.transverse_process'], 'Bám tận: góc các xương sườn và mỏm ngang các đốt sống cổ dưới.', 'Insertion: angles of the ribs and the transverse processes of the lower cervical vertebrae.', [S_TMA3, 'wp-iliocostalis']),
-        ('action', [], 'Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.', 'Acting alone: bends the vertebral column to the same side; acting together: extend it.', [S_TMA3, 'wp-iliocostalis']),
+        ('action', [], 'Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.', 'Acting alone, flexes the vertebral column laterally to the same side; acting together, the two muscles extend it.', [S_TMA3, 'wp-iliocostalis']),
         ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-iliocostalis']),
     ],
     'longissimus': [
         ('origin', ['hip_bone.iliac_crest', 'sacrum'], 'Nguyên ủy: gân chung của cơ dựng sống và mỏm ngang các đốt sống.', 'Origin: the common tendon of erector spinae and the transverse processes of vertebrae.', [S_TMA3, 'wp-longissimus']),
         ('insertion', ['vertebra_t6.transverse_process', 'vertebra_c4.transverse_process', 'temporal_bone.mastoid_process'], 'Bám tận: mỏm ngang các đốt sống ngực và cổ, các xương sườn dưới và mỏm chũm.', 'Insertion: transverse processes of the thoracic and cervical vertebrae, the lower ribs and the mastoid process.', [S_TMA3, 'wp-longissimus']),
-        ('action', [], 'Một bên co: nghiêng cột sống (và đầu) sang cùng bên; hai bên co: duỗi cột sống.', 'Acting alone: bends the vertebral column (and head) to the same side; acting together: extend it.', [S_TMA3, 'wp-longissimus']),
+        ('action', [], 'Một bên co: nghiêng cột sống (và đầu) sang cùng bên; hai bên co: duỗi cột sống.', 'Acting alone, flexes the vertebral column (and head) laterally to the same side; acting together, the two muscles extend it.', [S_TMA3, 'wp-longissimus']),
         ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-longissimus']),
     ],
     'spinalis': [
         ('origin', ['vertebra_l1.spinous_process', 'vertebra_t12.spinous_process'], 'Nguyên ủy: mỏm gai các đốt sống ngực dưới và thắt lưng trên.', 'Origin: spinous processes of the lower thoracic and upper lumbar vertebrae.', [S_TMA3, 'wp-spinalis']),
         ('insertion', ['vertebra_t2.spinous_process', 'axis.spinous_process'], 'Bám tận: mỏm gai các đốt sống ngực trên và các đốt sống cổ.', 'Insertion: spinous processes of the upper thoracic and the cervical vertebrae.', [S_TMA3, 'wp-spinalis']),
-        ('action', [], 'Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.', 'Acting alone: bends the vertebral column to the same side; acting together: extend it.', [S_TMA3, 'wp-spinalis']),
+        ('action', [], 'Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.', 'Acting alone, flexes the vertebral column laterally to the same side; acting together, the two muscles extend it.', [S_TMA3, 'wp-spinalis']),
         ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-spinalis']),
     ],
     'semispinalis': [
@@ -268,7 +268,7 @@ F = {
     'multifidus': [
         ('origin', ['sacrum', 'hip_bone.posterior_superior_iliac_spine', 'vertebra_l3.mammillary_process'], 'Nguyên ủy: xương cùng, gai chậu sau trên, cân cơ dựng sống và mỏm (ngang, núm vú, khớp) các đốt sống.', 'Origin: sacrum, posterior superior iliac spine, erector spinae aponeurosis and the processes (transverse, mammillary, articular) of the vertebrae.', [S_TMA3, 'wp-multifidus']),
         ('insertion', ['vertebra_l1.spinous_process', 'vertebra_t6.spinous_process', 'axis.spinous_process'], 'Bám tận: mỏm gai các đốt sống phía trên.', 'Insertion: spinous processes of the vertebrae above.', [S_TMA3, 'wp-multifidus']),
-        ('action', [], 'Duỗi và nghiêng cột sống sang bên.', 'Extends the vertebral column and bends it to the side.', [S_OS, 'wp-multifidus']),
+        ('action', [], 'Duỗi và nghiêng cột sống sang bên.', 'Extends the vertebral column and flexes it laterally.', [S_OS, 'wp-multifidus']),
         ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-multifidus']),
     ],
     'rotatores': [
@@ -366,7 +366,7 @@ F = {
     'internal_oblique': [
         ('origin', ['hip_bone.iliac_crest'], 'Nguyên ủy: mạc ngực thắt lưng, mào chậu và dây chằng bẹn.', 'Origin: thoracolumbar fascia, iliac crest and inguinal ligament.', [S_DUKE, 'wp-internal-oblique']),
         ('insertion', ['rib_10_r', 'rib_11_r', 'rib_12_r', 'hip_bone.pubic_crest', 'hip_bone.pecten_pubis'], 'Bám tận: các xương sườn dưới, đường trắng, mào mu và đường lược xương mu.', 'Insertion: the lowest ribs, linea alba, pubic crest and pecten pubis.', [S_DUKE, 'wp-internal-oblique']),
-        ('action', [], 'Nghiêng thân sang bên.', 'Bends the trunk to the side.', [S_DUKE, S_OS]),
+        ('action', [], 'Nghiêng thân sang bên.', 'Flexes the trunk laterally.', [S_DUKE, S_OS]),
         ('nerve', [], 'Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.', 'Lower intercostal, subcostal, iliohypogastric and ilioinguinal nerves.', [S_DUKE, 'wp-internal-oblique']),
     ],
     'cremaster': [
@@ -387,7 +387,7 @@ F = {
     'quadratus_lumborum': [
         ('origin', ['hip_bone.iliac_crest'], 'Nguyên ủy: phần sau mào chậu.', 'Origin: the posterior part of the iliac crest.', ['physiopedia-quadratus-lumborum', 'wp-quadratus-lumborum']),
         ('insertion', ['rib_12_r', 'vertebra_l1.transverse_process', 'vertebra_l2.transverse_process', 'vertebra_l3.transverse_process', 'vertebra_l4.transverse_process'], 'Bám tận: bờ dưới xương sườn XII và mỏm ngang các đốt sống thắt lưng.', 'Insertion: lower border of rib 12 and the transverse processes of the lumbar vertebrae.', ['physiopedia-quadratus-lumborum', 'wp-quadratus-lumborum']),
-        ('action', [], 'Nghiêng cột sống sang bên.', 'Bends the vertebral column to the side.', ['physiopedia-quadratus-lumborum', 'wp-quadratus-lumborum', S_OS]),
+        ('action', [], 'Nghiêng cột sống sang bên.', 'Flexes the vertebral column laterally.', ['physiopedia-quadratus-lumborum', 'wp-quadratus-lumborum', S_OS]),
         ('nerve', [], 'Thần kinh dưới sườn và nhánh trước các thần kinh thắt lưng trên.', 'Subcostal nerve and anterior rami of the upper lumbar nerves.', ['physiopedia-quadratus-lumborum', 'wp-quadratus-lumborum']),
     ],
     'levator_ani': [
@@ -428,7 +428,7 @@ F = {
     ],
     'external_urethral_sphincter': [
         ('origin', ['hip_bone.ischiopubic_ramus'], 'Nguyên ủy: chỗ nối giữa ngành dưới xương mu và ngành xương ngồi.', 'Origin: the junction of the inferior pubic ramus and the ischial ramus.', ['luc-pelvis-muscles', 'wp-external-urethral-sphincter', 'dartmouth-bha-38']),
-        ('insertion', [], 'Bám tận: các thớ cơ vòng quanh niệu đạo màng và hợp với các thớ bên đối diện ở đường giữa.', 'Insertion: its fibres encircle the membranous urethra and unite with those of the opposite side in the midline.', ['luc-pelvis-muscles', 'dartmouth-bha-38']),
+        ('insertion', [], 'Bám tận: các thớ cơ đi vòng quanh niệu đạo màng và hợp với các thớ bên đối diện ở đường giữa.', 'Insertion: its fibres encircle the membranous urethra and unite with those of the opposite side in the midline.', ['luc-pelvis-muscles', 'dartmouth-bha-38']),
         ('action', [], 'Thắt niệu đạo màng.', 'Constricts the membranous urethra.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
     ],
