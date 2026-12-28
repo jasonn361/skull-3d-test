@@ -11,6 +11,8 @@
 // styled, set where the other one comes or goes (js/ui.js showAction), costs nothing.
 // And: the stage's edges (--stage-l ...) stand at the root and end at the few elements that read them (css/app.css, "end at the few that stand by them").
 // A rule somewhere else that reads one would get nothing: it is named here.
+// And no blur of what lies behind an element (backdrop-filter): over the model Safari works it out anew in every frame for as long as the element is
+// there. The two cards that had one were 97 % solid: nobody saw it (2026-12-28).
 // usage: node tests/style_rules.mjs   -> one line per rule, then "STYLE RULES: PASS|FAIL"
 import fs from 'node:fs';
 import path from 'node:path';
@@ -114,6 +116,12 @@ export function lostEdges( root = ROOT ) {
   return lost;
 }
 
+// the elements that blur what lies behind them
+export function blurs( root = ROOT ) {
+  const files = [ 'index.html', ...[ 'css', 'js' ].flatMap( ( d ) => fs.readdirSync( path.join( root, d ) ).filter( ( f ) => /\.(css|js)$/.test( f ) ).sort().map( ( f ) => d + '/' + f ) ) ];
+  return files.flatMap( ( f ) => fs.readFileSync( path.join( root, f ), 'utf8' ).split( '\n' ).flatMap( ( l, i ) => ( /backdrop-filter:\s*(?!none)\w/.test( l ) ? [ `${ f }:${ i + 1 } blurs what lies behind it (backdrop-filter)` ] : [] ) ) );
+}
+
 if ( process.argv[ 1 ] === fileURLToPath( import.meta.url ) ) {
   // (the reader itself first: it must know the two kinds apart)
   const known = [ [ '.a:has(.b[hidden]) .c', true ], [ '.a:not(:has(.b)) > .c', true ], [ 'body:is(.x, :has(#c:not([hidden]))) #d', true ], [ '.a:has(.b) ~ .c:has(.d)', true ],
@@ -126,7 +134,9 @@ if ( process.argv[ 1 ] === fileURLToPath( import.meta.url ) ) {
   for ( const d of dear ) console.log( d );
   const lost = lostEdges( process.argv[ 2 ] ? path.resolve( process.argv[ 2 ] ) : ROOT );
   for ( const d of lost ) console.log( d );
-  const pass = ! dear.length && ! wrong.length && ! lost.length;
-  console.log( `STYLE RULES: ${ pass ? 'PASS' : 'FAIL' } (${ asked } rules ask with :has; ${ dear.length } rules are dear in Safari; ${ lost.length } read an edge of the stage that does not reach them)` );
+  const blur = blurs( process.argv[ 2 ] ? path.resolve( process.argv[ 2 ] ) : ROOT );
+  for ( const d of blur ) console.log( d );
+  const pass = ! dear.length && ! wrong.length && ! lost.length && ! blur.length;
+  console.log( `STYLE RULES: ${ pass ? 'PASS' : 'FAIL' } (${ asked } rules ask with :has; ${ dear.length } rules are dear in Safari; ${ lost.length } read an edge of the stage that does not reach them; ${ blur.length } blur what lies behind them)` );
   process.exit( pass ? 0 : 1 );
 }

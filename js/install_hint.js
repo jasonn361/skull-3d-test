@@ -172,7 +172,7 @@ const CSS = `
    look's own colours for its text, line, button, focus ring and shadow instead of the page's. */
 #install-hint { --text: #E9EDF3; --muted: #A3AEBC; --line: rgba(255, 255, 255, 0.09); --on-bg: #E9EDF3; --on-text: #151A22;
   --focus: #7CC4FF; --shadow: 0 6px 24px rgba(0, 0, 0, 0.35); color: var(--text); color-scheme: dark;
-  background: rgba(24, 29, 39, 0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  background: rgba(24, 29, 39, 0.97); }
 @media (max-width: 520px) {
   #install-hint .ih-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; }
   #install-hint .ih-steps li { width: auto; }

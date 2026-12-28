@@ -139,6 +139,19 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+// colour: the landmark's; a: the area's half sizes (m)
+const softMaterial = ( colour, a ) => new THREE.ShaderMaterial( {
+  name: 'typical area',
+  uniforms: {
+    uTint: { value: new THREE.Color( colour ) }, uState: { value: 0 }, uPx: { value: 1 },
+    uAB: { value: new THREE.Vector2( a[ 0 ] * 1000, a[ 1 ] * 1000 ) },
+  },
+  vertexShader: SOFT_VERTEX, fragmentShader: SOFT_FRAGMENT,
+  transparent: true, depthTest: true, depthWrite: false, side: THREE.DoubleSide,
+  polygonOffset: true, polygonOffsetFactor: REGION_OFFSET * 2, polygonOffsetUnits: REGION_OFFSET * 2,
+  toneMapped: false,
+} );
+
 export function decodeRuns( runs ) {
   let count = 0;
   for ( let i = 1; i < runs.length; i += 2 ) count += runs[ i ] + 1;
@@ -362,6 +375,7 @@ export class LandmarkRegions {
       toneMapped: false,
     } );
     viewer.ahead?.add( this.material, { normal: 3, tint: 3, g: 1, mark: 2, deep: 1 } ); // (the first pick finds it ready)
+    if ( [ ...this.byId.values() ].some( ( record ) => record.soft ) ) this._keepProgram( softMaterial( PALE, [ 0.01, 0.01 ] ), { tp: 2, r: 1 }, true );
     this.display = { part: null, ids: [], selected: null, lang: null };
     this.overlay = null;   // { mesh, part, level, shown: [ record ], index: Map id -> n, cuts: Map id -> { tris: Map, g } }
     this.builds = 0;
@@ -654,19 +668,7 @@ export class LandmarkRegions {
     for ( const record of shown ) {
       if ( ! record.soft || ! cuts.has( record.id ) ) continue;
       const geometry = this._softGeometry( record, viewer.level );
-      const material = new THREE.ShaderMaterial( {
-        name: 'typical area',
-        uniforms: {
-          uTint: { value: new THREE.Color( this.display.colours?.get( record.id ) || record.colour ) },
-          uState: { value: 0 }, uPx: { value: 1 },
-          uAB: { value: new THREE.Vector2( geometry.userData.a[ 0 ] * 1000, geometry.userData.a[ 1 ] * 1000 ) },
-        },
-        vertexShader: SOFT_VERTEX, fragmentShader: SOFT_FRAGMENT,
-        transparent: true, depthTest: true, depthWrite: false, side: THREE.DoubleSide,
-        polygonOffset: true, polygonOffsetFactor: REGION_OFFSET * 2, polygonOffsetUnits: REGION_OFFSET * 2,
-        toneMapped: false,
-      } );
-      this._keepProgram( material, { tp: 2, r: 1 } );
+      const material = softMaterial( this.display.colours?.get( record.id ) || record.colour, geometry.userData.a );
       const patch = new THREE.Mesh( geometry, material );
       patch.renderOrder = SOFT_RENDER_ORDER;
       patch.raycast = noRaycast;
@@ -763,11 +765,11 @@ export class LandmarkRegions {
 
   // A program goes with the last thing drawn with it, and the next bone would have it made again: a copy of the
   // material, drawn once out of sight and kept, holds it (js/ahead.js)
-  _keepProgram( material, points ) {
+  _keepProgram( material, points, later = false ) {
     const kind = material.type + material.name + material.transparent, kept = this._kept ||= new Set();
     if ( kept.has( kind ) ) return;
     kept.add( kind );
-    this.viewer.ahead?.add( material.clone(), points );
+    this.viewer.ahead?.add( material.clone(), points, later );
   }
 
   // The regions of a bone are one mesh drawn in order, the later over the earlier. The selected landmark's triangles go last (the

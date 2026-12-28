@@ -500,7 +500,7 @@ export const CHECKS = [
     // (2026-12-28) The full detail of the whole body is 36 files, 90 MB; one bone on its own needs one of them (js/viewer.js "a level of which
     // only some files are there"). All of them made the page hold 440 MB: more than a tablet may let it.
     id: 'alonefiles', title: 'A part shown alone in a large view: only the files that hold it are loaded for its full detail', orientations: [ 'portrait' ],
-    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel',
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&selftime=0', // (js/selftime.js times itself at rest in a browser that does not say it draws in software: Safari's engine)
     async run( t ) {
       const p = t.page, does = ( f, a ) => p.evaluate( f, a ); let asked = [];
       p.on( 'request', ( q ) => { const f = /models\/([^?]+)_full\.(mo\.)?glb/.exec( q.url() ); if ( f ) asked.push( f[ 1 ].split( '/' )[ 0 ] ); } );
@@ -528,7 +528,9 @@ export const CHECKS = [
       t.ok( femur.level === 'full' && femur.full === 1 && femur.asked.join() === 'lower_limb', 'the thigh bone alone: in full detail, from one file of ' + many, JSON.stringify( femur ) );
       const same = await does( togetherSame );
       t.ok( togetherFine( same ) && same.drawn > 500, 'drawn as if it stood there on its own (' + togetherSaid( same ) + ')', JSON.stringify( same ) );
-      const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2000 );
+      // (its own lines and a program made ahead still bring a picture each, later in a slower engine: a second without one, ten at most, then two more)
+      const f0 = await does( async () => { const v = window.skullApp.viewer; let f = - 1; for ( let i = 0, n = 0; i < 100 && n < 10; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.frameCount === f ? n + 1 : 0; f = v.frameCount; } return f; } );
+      await p.waitForTimeout( 2000 );
       t.ok( await does( () => window.skullApp.viewer.frameCount ) === f0, 'left alone, nothing is drawn' );
       await does( () => window.skullApp.landmarks.regions.loadLevel( 'full' ) );
       t.ok( /[1-9]/.test( painted ) && await paint() === painted, 'the landmarks of a hidden bone still lie where they lay on its lighter shape', painted + ' / ' + await paint() );
