@@ -47,17 +47,23 @@ No question is answered by "Remembered" or "Not yet": every question in the revi
   an eye for each part and group; the teeth are grouped by jaw and side.
 - **Card:** a tap on a part opens its card. Its buttons: Hide, Only this, Spread apart, Show all,
   See inside where the part has a cut view, and Review this part.
-- **Spread apart:** the parts that touch the selected part step back from it (4 to 10 mm),
-  and what they would run into goes with them; the rest stays. A part standing in the
-  selected part's way out is moved aside (for an upper tooth, the lower jaw with its teeth).
-  While spread, round arrows
+- **Spread apart:** the selected part stays where it is and everything around it opens up, whether one
+  layer is on or all of them. Every part of its region goes away from it on its own line, the farther off
+  it is the farther it goes (70 mm at most), and what belongs together goes as one (a jaw with its teeth,
+  a hand). What then still stands in front of the selected part goes aside, bone, muscle or nerve, of any
+  region; a region whose bones would end in the opened ones moves along in one piece, and the others stay
+  where they are. After a turn of the model the parts in the way go aside for the new view, a second
+  after the finger lifts. While spread, round arrows
   let the selected part slide out along a rail (drag, or tap to step) and "Back in place"
-  brings it home. Selecting a part spreads it automatically. Selecting another part adds to the
-  spread, and Put back reassembles the model. The planning is in
-  `js/spread.js` (solids of 2 mm cubes; nothing in it knows the region), the arrows in
+  brings it home. Selecting a part spreads it automatically. What was slid by hand stays where it was
+  put when another part is selected, and Put back reassembles the model. The planning is in
+  `js/spread.js` (`_front`; solids of 2 mm cubes; nothing in it knows the region) and runs beside the page
+  (`js/spread_worker.js`), the arrows are in
   `js/rails.js`. What is special about a region is in `content/skull_spread.json`: the
   midline, the groups that move as one unit (a jaw with its teeth) and a part's own way out
-  (a tooth's long axis). Without that file the general rules alone are used.
+  (a tooth's long axis). Without that file the general rules alone are used. A view of one layer that was
+  stored with a note before 11.9.0 is drawn with the planner of then (`viewer.spreadThen`), so what was
+  written on its picture stays on its part.
 - **Look:** smooth light and shade on every layer (`uSmooth` 1 in `js/cel-material.js`; set per
   part in `js/viewer.js`) with outlines and thin inner lines (`js/inner-lines.js`, one extra
   draw call, from each detail level's own mesh). The cut views of "See inside" keep the flat
