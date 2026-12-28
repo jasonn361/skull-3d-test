@@ -84,6 +84,11 @@
 "ta": "A12.2.09.020",
 "ta_en": "profunda brachii artery"
 },
+"artery.deep_brachial.deltoid_branch": {
+"la": "r. deltoideus",
+"ta": "A12.2.09.022",
+"ta_en": "deltoid branch"
+},
 "artery.deep_external_pudendal": {
 "la": "a. pudenda externa profunda",
 "ta": "A12.2.16.014",
@@ -144,6 +149,16 @@
 "ta": "A12.2.16.071",
 "ta_en": "fibular artery"
 },
+"artery.fibular.calcaneal_branches": {
+"la": "rr. calcanei",
+"ta": "A12.2.16.075",
+"ta_en": "calcaneal branches"
+},
+"artery.fibular.perforating_branch": {
+"la": "r. perforans",
+"ta": "A12.2.16.072",
+"ta_en": "perforating branch"
+},
 "artery.genicular_anastomosis": {
 "la": "rete articulare genus",
 "ta": "A12.2.16.040",
@@ -199,6 +214,11 @@
 "ta": "A12.2.16.027",
 "ta_en": "lateral circumflex femoral artery"
 },
+"artery.lateral_circumflex_femoral.descending_branch": {
+"la": "r. descendens",
+"ta": "A12.2.16.029",
+"ta_en": "descending branch"
+},
 "artery.lateral_plantar": {
 "la": "arteria plantaris lateralis",
 "ta": "A12.2.16.064",
@@ -233,6 +253,11 @@
 "la": "arteria plantaris medialis",
 "ta": "A12.2.16.061",
 "ta_en": "medial plantar artery"
+},
+"artery.medial_plantar.superficial_branch": {
+"la": "r. superficialis",
+"ta": "A12.2.16.063",
+"ta_en": "superficial branch"
 },
 "artery.medial_tarsal": {
 "la": "aa. tarsales mediales",
@@ -279,6 +304,11 @@
 "ta": "A12.2.16.066",
 "ta_en": "plantar metatarsal arteries"
 },
+"artery.plantar_metatarsal.perforating_branches": {
+"la": "rr. perforantes",
+"ta": "A12.2.16.067",
+"ta_en": "perforating branches"
+},
 "artery.popliteal": {
 "la": "arteria poplitea",
 "ta": "A12.2.16.033",
@@ -304,6 +334,16 @@
 "ta": "A12.2.16.055",
 "ta_en": "posterior tibial artery"
 },
+"artery.posterior_tibial.calcaneal_branches": {
+"la": "rr. calcanei",
+"ta": "A12.2.16.059",
+"ta_en": "calcaneal branches"
+},
+"artery.posterior_tibial.circumflex_fibular_branch": {
+"la": "r. circumflexus fibularis",
+"ta": "A12.2.16.056",
+"ta_en": "circumflex fibular branch"
+},
 "artery.posterior_tibial_recurrent": {
 "la": "a. recurrens tibialis posterior",
 "ta": "A12.2.16.044",
@@ -328,6 +368,21 @@
 "la": "arteria radialis",
 "ta": "A12.2.09.027",
 "ta_en": "radial artery"
+},
+"artery.radial.dorsal_carpal_branch": {
+"la": "r. carpalis dorsalis",
+"ta": "A12.2.09.032",
+"ta_en": "dorsal carpal branch"
+},
+"artery.radial.palmar_carpal_branch": {
+"la": "r. carpalis palmaris",
+"ta": "A12.2.09.030",
+"ta_en": "palmar carpal branch"
+},
+"artery.radial.superficial_palmar_branch": {
+"la": "r. palmaris superficialis",
+"ta": "A12.2.09.031",
+"ta_en": "superficial palmar branch"
 },
 "artery.radial_collateral": {
 "la": "a. collateralis radialis",
@@ -424,10 +479,35 @@
 "ta": "A12.2.09.041",
 "ta_en": "ulnar artery"
 },
+"artery.ulnar.deep_palmar_branch": {
+"la": "r. palmaris profundus",
+"ta": "A12.2.09.055",
+"ta_en": "deep palmar branch"
+},
+"artery.ulnar.dorsal_carpal_branch": {
+"la": "r. carpalis dorsalis",
+"ta": "A12.2.09.053",
+"ta_en": "dorsal carpal branch"
+},
+"artery.ulnar.palmar_carpal_branch": {
+"la": "r. carpalis palmaris",
+"ta": "A12.2.09.054",
+"ta_en": "palmar carpal branch"
+},
 "artery.ulnar_recurrent": {
 "la": "a. recurrens ulnaris",
 "ta": "A12.2.09.042",
 "ta_en": "ulnar recurrent artery"
+},
+"artery.ulnar_recurrent.anterior_branch": {
+"la": "r. anterior",
+"ta": "A12.2.09.043",
+"ta_en": "anterior branch"
+},
+"artery.ulnar_recurrent.posterior_branch": {
+"la": "r. posterior",
+"ta": "A12.2.09.044",
+"ta_en": "posterior branch"
 },
 "artery.vertebral": {
 "la": "arteria vertebralis",
@@ -4904,6 +4984,16 @@
 "ta": "A14.2.03.059",
 "ta_en": "axillary nerve"
 },
+"nerve.axillary.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.03.060",
+"ta_en": "muscular branches"
+},
+"nerve.axillary.superior_lateral_cutaneous_arm": {
+"la": "n. cutaneus lateralis superior brachii",
+"ta": "A14.2.03.061",
+"ta_en": "superior lateral cutaneous nerve of arm"
+},
 "nerve.cauda_equina": {
 "la": "cauda equina",
 "ta": "A14.2.00.036",
@@ -4914,10 +5004,20 @@
 "ta": "A14.2.07.047",
 "ta_en": "common fibular nerve"
 },
+"nerve.common_fibular.sural_communicating_branch": {
+"la": "r. communicans fibularis",
+"ta": "A14.2.07.049",
+"ta_en": "sural communicating branch"
+},
 "nerve.deep_fibular": {
 "la": "n. fibularis profundus",
 "ta": "A14.2.07.055",
 "ta_en": "deep fibular nerve"
+},
+"nerve.deep_fibular.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.07.056",
+"ta_en": "muscular branches"
 },
 "nerve.deep_temporal": {
 "la": "nn. temporales profundi",
@@ -4934,15 +5034,60 @@
 "ta": "A14.2.01.099",
 "ta_en": "facial nerve [VII]"
 },
+"nerve.facial.buccal_branches": {
+"la": "rr. buccales",
+"ta": "A14.2.01.111",
+"ta_en": "buccal branches"
+},
+"nerve.facial.cervical_branch": {
+"la": "r. colli",
+"ta": "A14.2.01.114",
+"ta_en": "cervical branch"
+},
+"nerve.facial.chorda_tympani": {
+"la": "chorda tympani",
+"ta": "A14.2.01.118",
+"ta_en": "chorda tympani"
+},
+"nerve.facial.marginal_mandibular_branch": {
+"la": "r. marginalis mandibularis",
+"ta": "A14.2.01.113",
+"ta_en": "marginal mandibular branch"
+},
+"nerve.facial.temporal_branches": {
+"la": "rr. temporales",
+"ta": "A14.2.01.109",
+"ta_en": "temporal branches"
+},
+"nerve.facial.zygomatic_branches": {
+"la": "rr. zygomatici",
+"ta": "A14.2.01.110",
+"ta_en": "zygomatic branches"
+},
 "nerve.femoral": {
 "la": "n. femoralis",
 "ta": "A14.2.07.020",
 "ta_en": "femoral nerve"
 },
+"nerve.femoral.anterior_cutaneous_branches": {
+"la": "rr. cutanei anteriores",
+"ta": "A14.2.07.022",
+"ta_en": "anterior cutaneous branches"
+},
 "nerve.genitofemoral": {
 "la": "n. genitofemoralis",
 "ta": "A14.2.07.008",
 "ta_en": "genitofemoral nerve"
+},
+"nerve.genitofemoral.femoral_branch": {
+"la": "r. femoralis",
+"ta": "A14.2.07.010",
+"ta_en": "femoral branch"
+},
+"nerve.genitofemoral.genital_branch": {
+"la": "r. genitalis",
+"ta": "A14.2.07.009",
+"ta_en": "genital branch"
 },
 "nerve.glossopharyngeal": {
 "la": "nervus glossopharyngeus [IX]",
@@ -4994,6 +5139,16 @@
 "ta": "A14.2.07.069",
 "ta_en": "lateral plantar nerve"
 },
+"nerve.lateral_plantar.common_plantar_digital": {
+"la": "nn. digitales plantares communes",
+"ta": "A14.2.07.071",
+"ta_en": "common plantar digital nerves"
+},
+"nerve.lateral_plantar.proper_plantar_digital": {
+"la": "nn. digitales plantares proprii",
+"ta": "A14.2.07.072",
+"ta_en": "proper plantar digital nerves"
+},
 "nerve.lateral_sural_cutaneous": {
 "la": "n. cutaneus lateralis surae",
 "ta": "A14.2.07.048",
@@ -5024,6 +5179,31 @@
 "ta": "A14.2.01.064",
 "ta_en": "mandibular nerve"
 },
+"nerve.mandibular.buccal_nerve": {
+"la": "n. buccalis",
+"ta": "A14.2.01.073",
+"ta_en": "buccal nerve"
+},
+"nerve.mandibular.inferior_alveolar_nerve": {
+"la": "n. alveolaris inferior",
+"ta": "A14.2.01.089",
+"ta_en": "inferior alveolar nerve"
+},
+"nerve.mandibular.lingual_nerve": {
+"la": "n. lingualis",
+"ta": "A14.2.01.081",
+"ta_en": "lingual nerve"
+},
+"nerve.mandibular.mental_nerve": {
+"la": "n. mentalis",
+"ta": "A14.2.01.094",
+"ta_en": "mental nerve"
+},
+"nerve.mandibular.nerve_to_mylohyoid": {
+"la": "n. mylohyoideus",
+"ta": "A14.2.01.090",
+"ta_en": "nerve to mylohyoid"
+},
 "nerve.masseteric": {
 "la": "n. massetericus",
 "ta": "A14.2.01.070",
@@ -5043,6 +5223,16 @@
 "la": "n. cutaneus medialis antebrachii",
 "ta": "A14.2.03.028",
 "ta_en": "medial cutaneous nerve of forearm"
+},
+"nerve.medial_cutaneous_forearm.anterior_branch": {
+"la": "r. anterior",
+"ta": "A14.2.03.029",
+"ta_en": "anterior branch"
+},
+"nerve.medial_cutaneous_forearm.posterior_branch": {
+"la": "r. posterior",
+"ta": "A14.2.03.030",
+"ta_en": "posterior branch"
 },
 "nerve.medial_pectoral": {
 "la": "n. pectoralis medialis",
@@ -5064,6 +5254,46 @@
 "ta": "A14.2.03.031",
 "ta_en": "median nerve"
 },
+"nerve.median.anterior_interosseous": {
+"la": "n. interosseus antebrachii anterior",
+"ta": "A14.2.03.034",
+"ta_en": "anterior interosseous nerve"
+},
+"nerve.median.common_palmar_digital": {
+"la": "nn. digitales palmares communes",
+"ta": "A14.2.03.038",
+"ta_en": "common palmar digital nerves"
+},
+"nerve.median.communicating_branch_ulnar": {
+"la": "r. communicans ulnaris",
+"ta": "A14.2.03.037",
+"ta_en": "communicating branch with ulnar nerve"
+},
+"nerve.median.lateral_root": {
+"la": "radix lateralis nervi mediani",
+"ta": "A14.2.03.033",
+"ta_en": "lateral root of median nerve"
+},
+"nerve.median.medial_root": {
+"la": "radix medialis nervi mediani",
+"ta": "A14.2.03.032",
+"ta_en": "medial root of median nerve"
+},
+"nerve.median.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.03.035",
+"ta_en": "muscular branches"
+},
+"nerve.median.palmar_branch": {
+"la": "r. palmaris",
+"ta": "A14.2.03.036",
+"ta_en": "palmar branch"
+},
+"nerve.median.proper_palmar_digital": {
+"la": "nn. digitales palmares proprii",
+"ta": "A14.2.03.039",
+"ta_en": "proper palmar digital nerves"
+},
 "nerve.mental": {
 "la": "n. mentalis",
 "ta": "A14.2.01.094",
@@ -5074,6 +5304,11 @@
 "ta": "A14.2.03.024",
 "ta_en": "musculocutaneous nerve"
 },
+"nerve.musculocutaneous.lateral_cutaneous_forearm": {
+"la": "n. cutaneus lateralis antebrachii",
+"ta": "A14.2.03.026",
+"ta_en": "lateral cutaneous nerve of forearm"
+},
 "nerve.nasopalatine": {
 "la": "n. nasopalatinus",
 "ta": "A14.2.01.043",
@@ -5083,6 +5318,16 @@
 "la": "n. obturatorius",
 "ta": "A14.2.07.012",
 "ta_en": "obturator nerve"
+},
+"nerve.obturator.anterior_branch": {
+"la": "r. anterior",
+"ta": "A14.2.07.013",
+"ta_en": "anterior branch"
+},
+"nerve.obturator.posterior_branch": {
+"la": "r. posterior",
+"ta": "A14.2.07.016",
+"ta_en": "posterior branch"
 },
 "nerve.oculomotor": {
 "la": "nervus oculomotorius [III]",
@@ -5119,6 +5364,36 @@
 "ta": "A14.2.03.049",
 "ta_en": "radial nerve"
 },
+"nerve.radial.deep_branch": {
+"la": "r. profundus",
+"ta": "A14.2.03.054",
+"ta_en": "deep branch"
+},
+"nerve.radial.inferior_lateral_cutaneous_arm": {
+"la": "n. cutaneus lateralis inferior brachii",
+"ta": "A14.2.03.051",
+"ta_en": "inferior lateral cutaneous nerve of arm"
+},
+"nerve.radial.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.03.053",
+"ta_en": "muscular branches"
+},
+"nerve.radial.posterior_cutaneous_forearm": {
+"la": "n. cutaneus antebrachii posterior",
+"ta": "A14.2.03.052",
+"ta_en": "posterior cutaneous nerve of forearm"
+},
+"nerve.radial.posterior_interosseous": {
+"la": "n. interosseus antebrachii posterior",
+"ta": "A14.2.03.055",
+"ta_en": "posterior interosseous nerve"
+},
+"nerve.radial.superficial_branch": {
+"la": "r. superficialis",
+"ta": "A14.2.03.056",
+"ta_en": "superficial branch"
+},
 "nerve.sacral": {
 "la": "nervi sacrales",
 "ta": "A14.2.06.008",
@@ -5128,6 +5403,11 @@
 "la": "n. saphenus",
 "ta": "A14.2.07.023",
 "ta_en": "saphenous nerve"
+},
+"nerve.saphenous.infrapatellar_branch": {
+"la": "r. infrapatellaris",
+"ta": "A14.2.07.024",
+"ta_en": "infrapatellar branch"
 },
 "nerve.sciatic": {
 "la": "n. ischiadicus",
@@ -5158,6 +5438,16 @@
 "la": "n. fibularis superficialis",
 "ta": "A14.2.07.050",
 "ta_en": "superficial fibular nerve"
+},
+"nerve.superficial_fibular.intermediate_dorsal_cutaneous": {
+"la": "n. cutaneus dorsalis intermedius",
+"ta": "A14.2.07.053",
+"ta_en": "intermediate dorsal cutaneous nerve"
+},
+"nerve.superficial_fibular.medial_dorsal_cutaneous": {
+"la": "n. cutaneus dorsalis medialis",
+"ta": "A14.2.07.052",
+"ta_en": "medial dorsal cutaneous nerve"
 },
 "nerve.superior_gluteal": {
 "la": "n. gluteus superior",
@@ -5229,6 +5519,41 @@
 "ta": "A14.2.03.040",
 "ta_en": "ulnar nerve"
 },
+"nerve.ulnar.deep_branch": {
+"la": "r. profundus",
+"ta": "A14.2.03.048",
+"ta_en": "deep branch"
+},
+"nerve.ulnar.dorsal_branch": {
+"la": "r. dorsalis",
+"ta": "A14.2.03.042",
+"ta_en": "dorsal branch"
+},
+"nerve.ulnar.dorsal_digital": {
+"la": "nn. digitales dorsales",
+"ta": "A14.2.03.043",
+"ta_en": "dorsal digital nerves"
+},
+"nerve.ulnar.muscular_branches": {
+"la": "rr. musculares",
+"ta": "A14.2.03.041",
+"ta_en": "muscular branches"
+},
+"nerve.ulnar.palmar_branch": {
+"la": "r. palmaris",
+"ta": "A14.2.03.044",
+"ta_en": "palmar branch"
+},
+"nerve.ulnar.proper_palmar_digital": {
+"la": "nn. digitales palmares proprii",
+"ta": "A14.2.03.047",
+"ta_en": "proper palmar digital nerves"
+},
+"nerve.ulnar.superficial_branch": {
+"la": "r. superficialis",
+"ta": "A14.2.03.045",
+"ta_en": "superficial branch"
+},
 "nerve.vagus": {
 "la": "nervus vagus [X]",
 "ta": "A14.2.01.153",
@@ -5238,6 +5563,11 @@
 "la": "nervus vestibulocochlearis [VIII]",
 "ta": "A14.2.01.121",
 "ta_en": "vestibulocochlear nerve [VIII]"
+},
+"nerve.vestibulocochlear.vestibular_nerve": {
+"la": "nervus vestibularis",
+"ta": "A14.2.01.122",
+"ta_en": "vestibular nerve"
 },
 "nose.major_alar_cartilage": {
 "la": "cartilago alaris major",

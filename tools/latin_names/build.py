@@ -8,7 +8,7 @@ bone's own TA block). Every name must be a TA98 Latin term or official Latin syn
 RULE names (a TA term plus a Roman numeral or a singular of a TA plural), which are listed in
 the report. Terms TA98 does not have (dental grooves and pits, cephalometric points, bone
 histology, tooth thirds) get no Latin line rather than a made-up one."""
-import json, re, sqlite3, sys, os
+import glob, json, re, sqlite3, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 c = sqlite3.connect(sys.argv[1])
@@ -70,6 +70,8 @@ def rule(k):
         if x == 'transverse_ridge': return 'crista transversalis', None
         if x == 'cingulum': return 'cingulum', None
         return None
+    m = re.fullmatch(r'nerve\.(superior|middle|inferior)_trunk\.(anterior|posterior)_division', k)
+    if m: return 'divisio ' + m.group(2), 'divisiones ' + m.group(2) + 'es'
     m = re.fullmatch(r'joint\.metatarsophalangeal_\d', k)
     if m: return 'articulatio metatarsophalangea', 'articulationes metatarsophalangeae'
     m = re.fullmatch(r'joint\.(proximal|distal)_interphalangeal_\d', k)
@@ -85,6 +87,11 @@ def show(la):
     for a, b in ABBR: s = re.sub(a, b, s)
     s = re.sub(r'\s*\[[^\]]*\]', '', s).strip()   # TA's bracketed codes ([C I], [VI], [I - XII])
     return s[:1].upper() + s[1:]
+
+# the named branches of nerves and vessels (landmarks of their nerve or vessel, not in the index): those that have a term
+for f in sorted(glob.glob(REPO + '/content/*_nerves/cards.json') + glob.glob(REPO + '/content/*_vessels/cards.json')):
+    for card in json.load(open(f))['cards']:
+        if card['type'] == 'landmark' and (card['id'] in manual or card['id'] in auto or rule(card['id'])): E_[card['id']] = {'en': card['names']['en']}
 
 names, rules, missing, bad = {}, [], [], []
 for k, v in sorted(E_.items()):

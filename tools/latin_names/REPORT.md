@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1968 entities have a Latin name; 237 have none (TA98 has no term, or held).
+2053 entities have a Latin name; 237 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -29,6 +29,12 @@
 - metatarsal_3: Os metatarsi III (TA: ossa metatarsi)
 - metatarsal_4: Os metatarsi IV (TA: ossa metatarsi)
 - metatarsal_5: Os metatarsi V (TA: ossa metatarsi)
+- nerve.inferior_trunk.anterior_division: Divisio anterior (TA: divisiones anteriores)
+- nerve.inferior_trunk.posterior_division: Divisio posterior (TA: divisiones posteriores)
+- nerve.middle_trunk.anterior_division: Divisio anterior (TA: divisiones anteriores)
+- nerve.middle_trunk.posterior_division: Divisio posterior (TA: divisiones posteriores)
+- nerve.superior_trunk.anterior_division: Divisio anterior (TA: divisiones anteriores)
+- nerve.superior_trunk.posterior_division: Divisio posterior (TA: divisiones posteriores)
 - rib_1: Costa prima (TA: costa)
 - rib_10: Costa X (TA: costa)
 - rib_11: Costa XI (TA: costa)
