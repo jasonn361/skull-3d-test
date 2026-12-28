@@ -26,14 +26,14 @@ NOTE = ('Mô hình của cơ này được dựng trên chính bộ xương củ
 # stands next to, after or before it (the book's order), a line more, why it matters (sources read for it)
 OWN = {
     'psoas_minor': {'layer': LEG, 'vi': 'cơ thắt lưng bé', 'en': 'psoas minor', 'home': 'hip', 'group': 'm_iliopsoas', 'after': 'psoas_major',
-                    'more': [('v', 'variant', 'Cơ này thường không có: các nghiên cứu chỉ gặp ở khoảng 40–60% số người.',
+                    'more': [('v', 'variant', 'Cơ này nhiều khi không có: các nghiên cứu chỉ gặp cơ ở khoảng 40–60% số người.',
                               'It is often absent: studies found it in only about 40 to 60% of people.',
                               ['folia-2024-psoas-minor', 'pmc-5991928', 'tma-posterior-abdominal-wall', 'wp-psoas-minor'])],
                     'role': ('Helps bend the trunk forward; many people do not have this muscle at all.', 'Góp phần gấp thân ra trước; nhiều người hoàn toàn không có cơ này.',
                              ['tma-posterior-abdominal-wall', 'wp-psoas-minor'], [['flexi', 'flexor'], ['present']])},
     'articularis_genus': {'layer': LEG, 'vi': 'cơ khớp gối', 'en': 'articularis genus', 'home': 'thigh', 'group': 'm_thigh_ant', 'after': 'vastus_medialis',
                           'more': [('s', 'structure', 'Cơ gồm vài bó nhỏ, dẹt; đôi khi các bó này dính liền với cơ rộng giữa.',
-                                    'It is made of several small, flat bundles, sometimes joined to vastus intermedius.',
+                                    'It consists of several small, flat bundles, sometimes blended with vastus intermedius.',
                                     ['wp-articularis-genus', 'pmc-6133144', 'rp-articularis-genu'])],
                           'role': ('Pulls the lining of the knee joint up when the knee straightens, so that it is not pinched under the patella.',
                                    'Kéo lớp hoạt dịch của khớp gối lên khi duỗi gối, để lớp này không bị kẹt dưới xương bánh chè.',

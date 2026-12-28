@@ -410,17 +410,17 @@ TIPS = {
                         'It flexes, abducts and laterally rotates the hip and flexes the knee: the cross-legged pose of an old-time tailor.')],
     'gracilis': [_name('Tên “gracilis” trong tiếng Latin nghĩa là mảnh, thon; tên tiếng Việt “cơ thon” dịch đúng nghĩa đó.',
                        'Gracilis is Latin for slender.',
-                       'Đây là cơ dài và mảnh nhất ở mặt trong đùi.', 'It is the long, thin muscle of the inner thigh.')],
+                       'Đây là cơ dài và mảnh nhất ở mặt trong đùi.', 'It is the long, slender muscle on the medial side of the thigh.')],
     'piriformis': [_name('Tên “piriformis” nghĩa là hình quả lê; tên tiếng Việt “cơ hình lê” dịch đúng nghĩa đó.',
                          'Piriformis means pear-shaped.',
                          'Cơ rộng ở xương cùng rồi thon dần tới mấu chuyển lớn, như một quả lê.',
                          'It is broad at the sacrum and narrows to the greater trochanter, like a pear.')],
     'gastrocnemius': [_name('Tên “gastrocnemius” nghĩa là “bụng của cẳng chân”; tên tiếng Việt “cơ bụng chân” giữ đúng ý đó.',
                             'Gastrocnemius means the belly of the leg.',
-                            'Hai đầu cơ tạo thành phần phình to nhất ở bắp chân.', 'Its two heads make the bulge of the calf.')],
+                            'Hai đầu cơ tạo thành phần phình to nhất ở bắp chân.', 'Its two heads form the bulge of the calf.')],
     'soleus': [_name('Tên “soleus” bắt nguồn từ tiếng Latin solea, có nghĩa là chiếc dép; tên tiếng Việt “cơ dép” dịch đúng nghĩa đó.',
                      'Soleus comes from the Latin solea, a sandal.',
-                     'Cơ dẹt và rộng, nằm dưới cơ bụng chân, như một chiếc đế dép.', 'It is a flat, broad muscle under gastrocnemius, like the sole of a sandal.')],
+                     'Cơ dẹt và rộng, nằm dưới cơ bụng chân, như một chiếc đế dép.', 'It is a flat, broad muscle deep to gastrocnemius, like the sole of a sandal.')],
     'lumbricals': [_name('Tên “lumbricals” bắt nguồn từ tiếng Latin lumbricus, có nghĩa là con giun đất; tên tiếng Việt “các cơ giun” dịch đúng nghĩa đó.',
                          'Lumbricals comes from the Latin lumbricus, an earthworm.',
                          'Bốn cơ nhỏ, dài và mảnh, bám vào các gân cơ gấp các ngón chân dài, trông như những con giun.',
@@ -428,7 +428,7 @@ TIPS = {
     'superior_gemellus': [_name('Tên “gemellus” nghĩa là sinh đôi; tên tiếng Việt “cơ sinh đôi” dịch đúng nghĩa đó.',
                                 'Gemellus means twin.',
                                 'Cơ sinh đôi trên và dưới là một cặp cơ nhỏ giống nhau, kẹp gân cơ bịt trong ở giữa.',
-                                'The superior and inferior gemelli are a matched pair of small muscles on either side of the obturator internus tendon.',
+                                'The superior and inferior gemelli are a matched pair of small muscles on either side of the tendon of obturator internus.',
                                 ['wp-gemelli', 'meals-muscle-monikers-2'])],
     'quadratus_femoris': [_name('Tên “quadratus” nghĩa là vuông; tên tiếng Việt “cơ vuông đùi” dịch đúng nghĩa đó.',
                                 'Quadratus means square.', 'Cơ có hình gần vuông, đi ngang từ ụ ngồi tới xương đùi.',
@@ -440,12 +440,12 @@ TIPS['inferior_gemellus'] = [TIPS['superior_gemellus'][0]]
 
 # circulating English mnemonics (shown in the English view only)
 _SGT = ('rule', 'circulating-en',
-        {'vi': 'Chữ tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân bám thành chân ngỗng ở mặt trong xương chày, từ trước ra sau.',
-         'en': '“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial tibia, from front to back.'},
+        {'vi': 'Câu tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân tạo nên chân ngỗng ở mặt trong xương chày, từ trước ra sau.',
+         'en': '“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial surface of the tibia, from front to back.'},
         {'vi': 'Ba chữ cái giữ đúng thứ tự từ trước ra sau.', 'en': 'The three letters keep the front-to-back order.'},
         ['rp-pes-anserinus-mnemonic', 'epomedicine-pes-anserinus'], ['en'])
 _TDH = ('rule', 'circulating-en',
-        {'vi': 'Chữ tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần sau mắt cá trong, từ trước ra sau.',
+        {'vi': 'Câu tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần đi sau mắt cá trong, từ trước ra sau.',
          'en': '“Tom, Dick And Very Nervous Harry”: behind the medial malleolus, from front to back: tibialis posterior, flexor digitorum longus, posterior tibial artery, vein and tibial nerve, flexor hallucis longus.'},
         {'vi': 'Thứ tự các chữ cái giữ đúng thứ tự các thành phần.', 'en': 'The initials keep the structures in order.'},
         ['rp-posterior-ankle-tendons-mnemonic', 'wsu-posterior-leg'], ['en'])
@@ -500,5 +500,5 @@ TIPS['psoas_minor'] = [_name('Tên “psoas” bắt nguồn từ tiếng Hy L�
                              ['dictionary-psoas', 'wp-psoas-minor'])]
 TIPS['articularis_genus'] = [_name('Tên “articularis genus” trong tiếng Latin nghĩa là “thuộc khớp gối”; tên tiếng Việt “cơ khớp gối” dịch đúng nghĩa đó.',
                                    'Articularis genus is Latin for “of the knee joint”.',
-                                   'Cơ bám vào bao khớp gối và kéo bao lên khi duỗi gối.', 'It ends on the capsule of the knee joint and pulls it up when the knee extends.',
+                                   'Cơ bám vào bao khớp gối và kéo bao lên khi duỗi gối.', 'It is attached to the capsule of the knee joint and pulls the capsule upwards as the knee extends.',
                                    ['dictionary-articulary', 'dictionary-genu', 'wiktionary-genu'])]

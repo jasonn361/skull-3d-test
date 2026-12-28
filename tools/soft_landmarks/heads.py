@@ -200,10 +200,10 @@ HEADS = {
     'lower_limb_muscles': {
         'gastrocnemius': {
             'medial_head': (None, 'caput mediale', [
-                (IS, 'Đầu trong có nguyên ủy ở lồi cầu trong xương đùi và phần xương quanh lồi cầu này.', 'The medial head arises from the medial condyle of the femur and the bone round it.', (VTT, 'wp-gastrocnemius', YL))]),
+                (IS, 'Đầu trong có nguyên ủy ở lồi cầu trong xương đùi và phần xương quanh lồi cầu này.', 'The medial head arises from the medial condyle of the femur and the adjacent bone.', (VTT, 'wp-gastrocnemius', YL))]),
             'lateral_head': (None, 'caput laterale', [
-                (IS, 'Đầu ngoài có nguyên ủy ở lồi cầu ngoài xương đùi và phần xương quanh lồi cầu này.', 'The lateral head arises from the lateral condyle of the femur and the bone round it.', (VTT, 'wp-gastrocnemius', YL)),
-                ('sesamoid', 'Trong đầu này có thể có một xương vừng nhỏ.', 'It may hold a small sesamoid bone, the fabella.', (VTT, 'wp-gastrocnemius'))])},
+                (IS, 'Đầu ngoài có nguyên ủy ở lồi cầu ngoài xương đùi và phần xương quanh lồi cầu này.', 'The lateral head arises from the lateral condyle of the femur and the adjacent bone.', (VTT, 'wp-gastrocnemius', YL)),
+                ('sesamoid', 'Trong đầu này có thể có một xương vừng nhỏ.', 'It may contain a small sesamoid bone, the fabella.', (VTT, 'wp-gastrocnemius'))])},
         'flexor_hallucis_brevis': {
             'medial_head': (None, 'caput mediale', [
                 (IS, 'Đầu trong bám tận vào phía trong nền đốt gần ngón chân cái; gân của đầu này chứa xương vừng trong.',
