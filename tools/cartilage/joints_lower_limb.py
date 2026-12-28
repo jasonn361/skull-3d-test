@@ -91,7 +91,7 @@ MORE = {
 }
 
 PARTS = [
-    # (names: "sụn khớp" + the surface, in the words the app's own landmark of that surface carries ("mặt khớp trên";
+    # (names: "sụn khớp" + the surface, in the words the app's own landmark of that surface carries ("diện khớp trên";
     # VTT's joint chapter writes "diện khớp trên", which the landmark keeps as its "còn gọi"), so that a card's name
     # and its text say one thing; a joint's own name where the part is a joint's whole cartilage. Pattern names: draft.)
     # --- hip (VTT 5.2.1.8.1: ổ cối, chỏm xương đùi)
@@ -103,12 +103,12 @@ PARTS = [
     {'id': 'cart.femoral_condyles_r', 'group': 'l_knee_joint', 't': 2.1, 'pieces': [comp('femur_r', ('tibia_r', 'patella_r'))],
      'vi': 'sụn khớp lồi cầu xương đùi', 'en': 'articular cartilage of the condyles of the femur'},
     {'id': 'cart.tibial_plateau_r', 'group': 'l_knee_joint', 't': 2.2, 'pieces': [comp('tibia_r', 'femur_r')],
-     'vi': 'sụn khớp của mặt khớp trên xương chày', 'en': 'articular cartilage of the superior articular surfaces of the tibia'},
+     'vi': 'sụn khớp của diện khớp trên xương chày', 'en': 'articular cartilage of the superior articular surfaces of the tibia'},
     {'id': 'cart.patella_r', 'group': 'l_knee_joint', 't': 3.0, 'pieces': [comp('patella_r', 'femur_r')],
      'vi': 'sụn khớp xương bánh chè', 'en': 'articular cartilage of the patella'},
     # --- superior tibiofibular joint (VTT 5.2.1.10.1 khớp động chày mác: diện khớp mác của xương chày, diện khớp chỏm xương mác)
     {'id': 'cart.fibular_facet_of_tibia_r', 'group': 'l_superior_tibiofibular', 't': 1.0, 'pieces': [comp('tibia_r', 'fibula_r')],
-     'vi': 'sụn khớp của mặt khớp mác xương chày', 'en': 'articular cartilage of the fibular articular facet of the tibia'},
+     'vi': 'sụn khớp của diện khớp mác xương chày', 'en': 'articular cartilage of the fibular articular facet of the tibia'},
     {'id': 'cart.head_of_fibula_r', 'group': 'l_superior_tibiofibular', 't': 1.0, 'pieces': [comp('fibula_r', 'tibia_r', pick='highest')],
      'vi': 'sụn khớp chỏm mác', 'en': 'articular cartilage of the head of the fibula'},
     # --- ankle (VTT 5.2.1.11.1.1: diện khớp dưới và diện khớp mắt cá xương chày, diện khớp mắt cá xương mác, ròng rọc xương sên)

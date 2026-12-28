@@ -84,6 +84,12 @@ export async function newIpad( browser, orient ) {
   await ctx.addInitScript( shadersAsOnIpad, IPAD_UNIFORM_VECTORS );
   // (Playwright's WebKit takes touches but says that there is no touch screen; an iPad says five fingers)
   if ( browser.browserType().name() === 'webkit' ) await ctx.addInitScript( () => Object.defineProperty( Navigator.prototype, 'maxTouchPoints', { get: () => 5, configurable: true } ) );
+  // (WebKit never says what draws; here it is the processor. Told so, the app does as in a Chrome that draws in software: it
+  // does not time its own drawing once it is at rest, js/selftime.js, where the checks look that nothing is drawn)
+  if ( browser.browserType().name() === 'webkit' ) await ctx.addInitScript( () => {
+    const P = window.WebGL2RenderingContext?.prototype, get = P?.getParameter, UNMASKED_RENDERER = 0x9246;
+    if ( P ) P.getParameter = function ( what ) { return what === UNMASKED_RENDERER ? 'software (WebKit in the cloud)' : get.call( this, what ); };
+  } );
   return ctx;
 }
 
@@ -96,10 +102,12 @@ export async function openApp( browser, base, query, orient, setup, wait = waitR
   if ( setup ) await setup( page );
   page.problems = [];
   // (the browser drops its own fade between two pages, css @view-transition, when the new one stood there first: no fault)
-  page.on( 'pageerror', ( e ) => { if ( ! /^Transition was (aborted|skipped)/.test( e.message ) ) page.problems.push( 'page error: ' + e.message ); } );
-  page.on( 'console', ( m ) => { if ( m.type() === 'error' && ! IGNORED_CONSOLE.some( ( r ) => r.test( m.text() ) ) ) page.problems.push( 'console error: ' + m.text().slice( 0, 300 ) ); } );
+  // (WebKit reports what was still loading when the page is left, here for the next view, as failed: no fault either)
+  const left = ( text ) => inSafari( page ) && /due to access control checks|Load request cancelled/.test( text );
+  page.on( 'pageerror', ( e ) => { if ( ! /^Transition was (aborted|skipped)/.test( e.message ) && ! left( e.message ) ) page.problems.push( 'page error: ' + e.message ); } );
+  page.on( 'console', ( m ) => { if ( m.type() === 'error' && ! left( m.text() ) && ! IGNORED_CONSOLE.some( ( r ) => r.test( m.text() ) ) ) page.problems.push( 'console error: ' + m.text().slice( 0, 300 ) ); } );
   page.on( 'response', ( r ) => { if ( r.url().startsWith( base ) && r.status() >= 400 ) page.problems.push( 'HTTP ' + r.status() + ' ' + r.url().slice( base.length ) ); } );
-  page.on( 'requestfailed', ( r ) => { if ( r.url().startsWith( base ) ) page.problems.push( 'request failed: ' + r.url().slice( base.length ) + ' ' + ( r.failure()?.errorText || '' ) ); } );
+  page.on( 'requestfailed', ( r ) => { if ( r.url().startsWith( base ) && ! left( r.failure()?.errorText || '' ) ) page.problems.push( 'request failed: ' + r.url().slice( base.length ) + ' ' + ( r.failure()?.errorText || '' ) ); } );
   await page.goto( base + ( query || '' ) );
   await wait( page );
   return { ctx, page };
@@ -217,8 +225,18 @@ export async function fingerPath( page, pts, stepMs = 16, holdMs = 0 ) {
   await Promise.all( sent );
   await page.waitForTimeout( 50 );
 }
-// the same with the Apple Pencil
+// the same with the Apple Pencil. WebKit takes no pen from outside: there the page is handed the Pencil's pointer events
 export async function penPath( page, pts, stepMs = 16 ) {
+  if ( inSafari( page ) ) {
+    const ev = ( type, [ clientX, clientY ], down ) => page.evaluate( ( [ type, o ] ) => {
+      const to = ( type !== 'pointerdown' && window.__penOn ) || document.elementFromPoint( o.clientX, o.clientY );
+      window.__penOn = type === 'pointerup' ? null : to;
+      to.dispatchEvent( new PointerEvent( type, { ...o, pointerId: 77, pointerType: 'pen', isPrimary: true, bubbles: true, cancelable: true, composed: true } ) );
+    }, [ type, { clientX, clientY, button: type === 'pointermove' ? - 1 : 0, buttons: down ? 1 : 0, pressure: down ? 0.5 : 0 } ] );
+    await ev( 'pointerdown', pts[ 0 ], true );
+    for ( const q of pts.slice( 1 ) ) { await ev( 'pointermove', q, true ); await page.waitForTimeout( stepMs ); }
+    return ev( 'pointerup', pts[ pts.length - 1 ], false );
+  }
   const c = await cdp( page ), ev = ( type, [ x, y ], buttons ) => c.send( 'Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons, clickCount: 1, pointerType: 'pen', force: buttons ? 0.5 : 0 } );
   await ev( 'mousePressed', pts[ 0 ], 1 );
   for ( const q of pts.slice( 1 ) ) { await ev( 'mouseMoved', q, 1 ); await page.waitForTimeout( stepMs ); }

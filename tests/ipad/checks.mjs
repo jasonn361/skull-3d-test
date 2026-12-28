@@ -733,14 +733,18 @@ export const CHECKS = [
         v.moveSize.turn.step = 3;
         return { x: r.left + ( i.left + v.width - i.right ) / 2, y: r.top + ( i.top + v.height - i.bottom ) / 2 };
       } );
-      for ( const way of [ 1, -1 ] ) {
+      // (on a slow computer one picture takes over half a second, and two turns may hold only three smaller ones: it turns until there are four)
+      const smaller = () => a.evaluate( () => window.__one.frames.filter( ( f ) => f[ 0 ] < f[ 2 ] ).length );
+      let turns = 0;
+      for ( let way = 1; turns < 2 || ( turns < 8 && await smaller() < 4 ); way = - way ) {
         await L.fingerPath( a, L.line( box.x - 110 * way, box.y, box.x + 110 * way, box.y, 14 ), 30, 0 );
         await a.waitForFunction( () => ! window.skullApp.viewer.moving, null, { timeout: 60000 } );
         await a.waitForTimeout( 900 );
+        turns ++;
       }
       const one = await a.evaluate( () => { const v = window.skullApp.viewer, W = window.__one; W.seen.disconnect(); delete v.renderNow; return { set: W.set, frames: W.frames }; } );
       const small = one.frames.filter( ( f ) => f[ 0 ] < f[ 2 ] ), end = one.frames[ one.frames.length - 1 ], sizes = new Set( one.frames.map( ( f ) => f[ 2 ] + 'x' + f[ 3 ] ) );
-      t.ok( small.length > 3 && end[ 0 ] === end[ 2 ] && end[ 1 ] === end[ 3 ], 'two turns with the finger: ' + small.length + ' smaller pictures (' + ( small[ 0 ] || [] ).slice( 0, 2 ).join( 'x' ) + '), and at rest the sharp one (' + end.slice( 0, 2 ).join( 'x' ) + ')', JSON.stringify( one.frames.slice( 0, 6 ) ) );
+      t.ok( small.length > 3 && end[ 0 ] === end[ 2 ] && end[ 1 ] === end[ 3 ], turns + ' turns with the finger: ' + small.length + ' smaller pictures (' + ( small[ 0 ] || [] ).slice( 0, 2 ).join( 'x' ) + '), and at rest the sharp one (' + end.slice( 0, 2 ).join( 'x' ) + ')', JSON.stringify( one.frames.slice( 0, 6 ) ) );
       t.ok( one.set === 0 && sizes.size === 1, 'the size of the canvas is never set meanwhile (' + one.set + ' times; ' + [ ...sizes ].join( ', ' ) + ')' );
       t.ok( one.frames.every( ( f ) => f[ 4 ] <= 2 ), 'memory for two pictures at most' );
       // the same view in both pages: the sharp picture, and the small one of a movement as it is stretched over the canvas
@@ -1333,15 +1337,16 @@ export const CHECKS = [
         const gpu = v.gpuString, draw = v.renderNow;
         v.gpuString = () => 'Apple GPU';
         v.renderNow = function () { const t0 = performance.now(); draw.call( this ); while ( performance.now() - t0 < 300 ); }; // (a device far too slow)
-        let tm, c0 = v.frameCount;
+        let tm, c0 = v.frameCount; const begun = []; // (why a run before was cut short, if one was)
         try {
           tm = new M.StageTimer( v, { id: 'a-view', version: 'x', store } );
+          const begin = tm._begin.bind( tm ); tm._begin = () => { begun.push( tm.why ); begin(); };
           tm.poke();
           for ( let i = 0; i < 150 && ( tm.state === 'wait' || tm.state === 'run' ); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 200 ) );
           await new Promise( ( ok ) => setTimeout( ok, 2500 ) );
         } finally { v.gpuString = gpu; v.renderNow = draw; }
         const again = new M.StageTimer( v, { id: 'a-view', version: 'x', store } );
-        return { on: v.together.facts().on, state: tm.state, slow: tm.result?.slow === true, frames: tm.frames, drawn: v.frameCount - c0, again: again.state, run: m.get( 'skull.selftime.run' ) || null, kept: !! m.get( 'skull.selftime' ) };
+        return { on: v.together.facts().on, state: tm.state, slow: tm.result?.slow === true, frames: tm.frames, drawn: v.frameCount - c0, begun, again: again.state, run: m.get( 'skull.selftime.run' ) || null, kept: !! m.get( 'skull.selftime' ) };
       } );
       // (the frame, one with some of the parts drawn together and one with them drawn one by one, and the finished one again)
       t.ok( slow.state === 'done' && slow.slow && slow.frames === 4 && slow.drawn === 4 && slow.on, 'on a device whose frame takes over 150 ms the timing draws four frames, finds that drawing the parts together is not why, and stops', JSON.stringify( slow ) );
@@ -1933,7 +1938,7 @@ export const CHECKS = [
               const cut = lm.regions._cut( rec, v.level, mesh.geometry ), at = mesh.geometry.getAttribute( 'position' ), pins = [ rec.anchor, ...( lm.pins.byPart.get( e.part ) || [] ).filter( ( x ) => x.record.id === e.id ).map( ( x ) => x.local ) ];
               let best = null;
               for ( let n = 0; n < ( cut?.tris?.length || 0 ); n ++ ) {
-                if ( [ 0, 1, 2 ].some( ( i ) => cut.g[ n * 3 + i ] >= 0 ) ) continue;
+                if ( [ 0, 1, 2 ].some( ( i ) => cut.g[ n * 3 + i ] >= 0 ) || [ 0, 1, 2 ].reduce( ( sum, i ) => sum + cut.g[ n * 3 + i ] / 3 + ( cut.bow?.[ n * 3 + i ] || 0 ) * 4 / 9, 0 ) >= 0 ) continue;   // (its middle, as valueAt in js/regions.js)
                 const mid = new Place(); for ( const i of [ 0, 1, 2 ] ) mid.addScaledVector( new Place().fromBufferAttribute( at, cut.corners[ n * 3 + i ] ), 1 / 3 );
                 const far = Math.min( ...pins.map( ( x ) => x.distanceTo( mid ) ) ); if ( ! best || far > best.far ) best = { far, mid, face: cut.tris[ n ] };
               }
@@ -2794,6 +2799,7 @@ export const CHECKS = [
                 const on = i % 3 === 2 ? i - 2 : i + 1, a = cut.g[ i ], b = cut.g[ on ], x = pos.getX( c );
                 if ( a < 0 ) xs.push( x );
                 if ( a < 0 !== b < 0 ) xs.push( x + ( pos.getX( cut.corners[ on ] ) - x ) * a / ( a - b ) );
+                else if ( a >= 0 && ( a + b ) / 2 + ( cut.bow?.[ i ] || 0 ) < 0 ) xs.push( ( x + pos.getX( cut.corners[ on ] ) ) / 2 );   // (a curved edge that only bows over this side)
               } );
               else if ( cut?.ribbon ) for ( let i = 0; i < cut.ribbon.count; i ++ ) if ( cut.ribbon.G[ i ] < 0 ) xs.push( cut.ribbon.P[ i * 3 ] );
             }
@@ -3966,7 +3972,11 @@ export const CHECKS = [
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p );
-      const r = await spreadMeasured( p, 13 );
+      // (with six that a thin part lay over until 11.9.4: the breastbone under its membrane, a disc under the ligament along
+      // the spine, an artery beside its vein; and a small bone of the ear, inside the temporal bone)
+      const thin = [ 'sternum_body', 'lig.intervertebral_disc_l2_l3', 'lig.stylohyoid_r', 'artery.anterior_circumflex_humeral_r', 'artery.lateral_plantar_r', 'incus_r' ];
+      const r = await spreadMeasured( p, 13, thin ), veiled = r.over.filter( ( x ) => thin.includes( x.split( ' ' )[ 0 ] ) );
+      t.ok( ! veiled.length, 'a thin part that lies on the selected one, or right beside it, makes room, too', veiled.join( ', ' ) );
       t.ok( r.worlds === 1 && r.front > 0 && r.open > 0 && r.homes === 6, 'the whole body with every layer (' + r.parts + ' parts: ' + r.kinds + ') is one world for the spread, six regions, the opening on (' + r.open + ' mm)', JSON.stringify( { worlds: r.worlds, front: r.front, homes: r.homes } ) );
       t.ok( r.n >= 120 && Object.keys( r.by ).length >= 4, r.n + ' spreads planned, of every kind of part (' + Object.entries( r.by ).map( ( [ k, n ] ) => k + ' ' + n ).join( ', ' ) + ')' );
       t.ok( ! r.put.length, 'the selected part stays put', r.put.slice( 0, 6 ).join( ', ' ) );

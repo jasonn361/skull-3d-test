@@ -10,7 +10,7 @@
 // spread and a rail slide, and a muscle's motion bends it with the part (js/follow.js); nothing is pickable (a tap on a
 // twin picks its own bone, as before).
 import * as THREE from 'three';
-import { depthOf } from './regions.js';
+import { Paint } from './regions.js';
 import { followPaint } from './follow.js';
 
 const RADIUS = 0.0009;    // as js/curves.js
@@ -48,40 +48,18 @@ export function installTwins( feature ) {
     if ( ! record ) return;
     const cut = regions._cut( record, viewer.level, mesh.geometry );
     if ( ! cut ) return;
-    const position = mesh.geometry.getAttribute( 'position' ), normal = mesh.geometry.getAttribute( 'normal' );
     const total = cut.ribbon ? cut.ribbon.count : cut.corners.length;
     if ( ! total ) return;
-    const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
-    const G = new Float32Array( total ), M = new Float32Array( total * 2 ), SRC = new Int32Array( total ).fill( - 1 );
-    const colour = new THREE.Color( given || record.colour );
-    for ( let o = 0; o < total; o ++ ) {
-      if ( cut.ribbon ) {
-        P.set( cut.ribbon.P.subarray( o * 3, o * 3 + 3 ), o * 3 );
-        N.set( cut.ribbon.N.subarray( o * 3, o * 3 + 3 ), o * 3 );
-        G[ o ] = cut.ribbon.G[ o ];
-      } else {
-        const v = cut.corners[ o ];
-        P[ o * 3 ] = position.getX( v ); P[ o * 3 + 1 ] = position.getY( v ); P[ o * 3 + 2 ] = position.getZ( v ); SRC[ o ] = v;
-        if ( normal ) { N[ o * 3 ] = normal.getX( v ); N[ o * 3 + 1 ] = normal.getY( v ); N[ o * 3 + 2 ] = normal.getZ( v ); }
-        G[ o ] = cut.g[ o ];
-      }
-      C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
-      M[ o * 2 ] = index; M[ o * 2 + 1 ] = record.zone ? 2 : 0;   // region 0 with uSel 0: drawn as the selected one
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute( 'position', new THREE.BufferAttribute( P, 3 ) );
-    geometry.setAttribute( 'normal', new THREE.BufferAttribute( N, 3 ) );
-    geometry.setAttribute( 'tint', new THREE.BufferAttribute( C, 3 ) );
-    geometry.setAttribute( 'g', new THREE.BufferAttribute( G, 1 ) );
-    geometry.setAttribute( 'mark', new THREE.BufferAttribute( M, 2 ) );
-    geometry.setAttribute( 'deep', new THREE.BufferAttribute( new Float32Array( total ).fill( depthOf( cut ) ), 1 ) );
+    const buffers = new Paint( total, mesh.geometry );
+    buffers.lay( cut, new THREE.Color( given || record.colour ), index, record.zone ? 2 : 0 );   // region 0 with uSel 0: drawn as the selected one
+    const geometry = buffers.geometry();
     const material = regions.material.clone();
     material.uniforms.uSel.value = sel;
     const paint = new THREE.Mesh( geometry, material );
     paint.renderOrder = record.zone ? 5 : 6;
     paint.raycast = noRaycast;
     paint.userData = { landmarkTwin: twin.id };
-    const follow = followPaint( paint, mesh, SRC );
+    const follow = followPaint( paint, mesh, buffers.src );
     paint.onBeforeRender = ( renderer ) => { material.uniforms.uPx.value = renderer.getPixelRatio(); follow(); };
     mesh.add( paint );
     shown.push( { mesh: paint, dispose: () => { geometry.dispose(); material.dispose(); } } );

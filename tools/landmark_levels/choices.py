@@ -5,8 +5,8 @@ The choices were picked when the questions were made (tools/practice_gaps, tools
 the landmarks had then. This step looks at them again once the areas are painted anew. A wrong choice that shares SHARE of the
 smaller one's ground with the right one, or whose place lies closer to it than NEAR, makes way for another landmark of the
 bone: the same rules as when they were made, those shown in the same depth first. So does one that by its card holds the right
-one or lies in it ("contains"), and one whose card is gone (one_card.py). Where a bone has none left that lies elsewhere, the
-choice comes from another bone of the page. A joint's choices are other joints. The name of the question decides which one is
+one or lies in it ("contains"), one whose card is gone (one_card.py), and one that is listed twice. Where a bone has none left that lies elsewhere, the
+choice comes from another bone of the page, from one close by if there is any. A joint's choices are other joints. The name of the question decides which one is
 taken, so a second run changes nothing, and what is right already is let be.
 
 Run after order.py, then tools/right_answers/check.mjs:
@@ -44,6 +44,10 @@ class Places:
             self.made[k] = s, s.near(np.vstack([np.array(w) for w in l['curve']['full']]), LINE) if 'curve' in l else ground(s, self.page.marks[k]), np.array(l['p'])
         return self.made[k]
 
+    def steps(self, a, b):
+        """How far two landmarks lie from each other, in steps of 2 cm."""
+        return int(min(np.linalg.norm(np.array(self.page.by[x]['p']) - self.page.by[y]['p']) for x in self.of[a].values() for y in self.of[b].values()) / 0.02)
+
     def apart(self, a, b):
         """Whether two landmarks lie in different places."""
         for part in self.of[a].keys() & self.of[b].keys():
@@ -60,7 +64,7 @@ def main(check=False, only=''):
         for f in B.read(f'{home}/facts.json')['facts']:
             if f['kind'] == 'identity' and f.get('status') == 'cross_checked' and len(f.get('sources') or []) >= 2:
                 ident.setdefault(f['about'], f['id'])
-        names = {i: {fold(c['names']['vi']), fold(c['names']['en'])} for i, c in cards.items() if c['type'] == 'landmark'}; deep = lambda i: cards[i].get('depth') == 'core'  # noqa: E731
+        names = {i: {fold(c['names']['vi']), fold(c['names']['en'])} for i, c in cards.items() if c['type'] == 'landmark'}; deep = lambda i: cards[i].get('depth') == 'core'; whole = lambda i: bool(cards[i].get('whole'))  # noqa: E731, E702
         inside = lambda a, b: b in cards[a].get('contains', ()) or a in cards[b].get('contains', ()); elsewhere = lambda i, o: at.apart(i, o) and not inside(i, o)  # noqa: E731
         varies = {l.get('card', l['id']) for l in at.page.L['landmarks'] if l.get('typical_area')}; joint = lambda i: i.startswith('joint.')  # noqa: E731
         for i in names:
@@ -70,13 +74,13 @@ def main(check=False, only=''):
             i, has = q['item'], q.get('options') or []
             if q['template'] != 'identity' or q['kind'] not in ('mcq', 'name_it') or i not in names or not at.of.get(i) or cards[i]['part'].startswith('tooth') or only not in f'{rid} {q["id"]}' or not all(o in names or o in sent for o in has):
                 continue
-            keep = [o for o in has if o == i or o in names and elsewhere(i, o)]
+            keep = [o for o in dict.fromkeys(has) if o == i or o in names and elsewhere(i, o)]
             if len(keep) == len(has):
                 continue
             used = set().union(*(names[o] for o in keep)); r = random.Random(int(hashlib.md5(('choices:' + i).encode()).hexdigest()[:8], 16)); own = cards[i]['part']
             here, there = ([o for p, k in by_part.items() if (p == own) == same for o in k if joint(o) == joint(i)] for same in (True, False))
-            for pool, least in ((here, len(has)), (there, FEWEST + 1)):
-                pool = [o for o in pool if o not in has]; r.shuffle(pool); pool.sort(key=lambda o: deep(o) != deep(i))
+            for pool, least, far in ((here, len(has), False), (there, FEWEST + 1, True)):
+                pool = [o for o in pool if o not in has]; r.shuffle(pool); pool.sort(key=lambda o: (whole(o) != whole(i), deep(o) != deep(i), at.steps(i, o) if far else 0))
                 for o in pool:
                     if len(keep) >= least:
                         break
