@@ -61,13 +61,13 @@ FIBRO = ('fibrocartilage', 'composition', 'core',
 CARDS = {
     'cart.mandibular_fossa': {
         'facts': [
-            covers('hố hàm dưới và củ khớp ở phía trước hố, là mặt khớp của xương thái dương.',
+            covers('hố hàm và củ khớp ở phía trước hố, là mặt khớp của xương thái dương.',
                    'the mandibular fossa and the articular tubercle in front of it, the joint surface of the temporal bone.', [VTT, TMA, KH]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi đĩa khớp trượt trên đó lúc hàm dưới đưa ra trước.',
                  'makes the surface smooth and cuts friction as the disc glides on it when the jaw moves forward.', [TYH_G, TMA_SYN, KH, VTT]),
             FIBRO,
             ('thin_roof', 'shape', 'extra',
-             'Lớp sụn mỏng nhất ở vòm hố hàm dưới và dày hơn ở sườn củ khớp.',
+             'Lớp sụn mỏng nhất ở vòm hố hàm và dày hơn ở sườn củ khớp.',
              'The layer is thinnest in the roof of the fossa and thicker on the slope of the articular tubercle.', [HAN, FLY])],
     },
     'cart.head_of_mandible': {

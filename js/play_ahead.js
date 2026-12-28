@@ -25,6 +25,9 @@ class MotionAhead {
     this.more = null;      // what else there is to find out for it (also)
     this._timer = this._stand = this._later = 0;
     viewer.on( 'lines', () => this.soon( 60 ) );   // (other lines have come on screen: js/inner-lines.js)
+    // another level of detail came on screen, the parts have other shapes now: what was found out about them goes. One that plays or
+    // stands goes on, on the new shapes
+    viewer.on( 'level', () => { if ( this.m ) { this.m.relevel(); this.done = false; this.soon( 60 ); } } );
   }
 
   // this movement from now on. after: not before that is there
@@ -45,9 +48,6 @@ class MotionAhead {
     this.key = this.m = null; this.done = false; this.asked = 0;
     this.v.together?.unpose(); this.v.innerLines?.dropPlay();
   }
-
-  // its parts have other shapes now (a level of detail came or went)
-  relevel() { if ( this.m ) { this.done = false; this.soon( 60 ); } }
 
   // it is to play, and goes on until stands() or drop()
   play() { if ( ! this.m ) return; clearTimeout( this._stand ); this.also( null ); this.asked = performance.now(); this.soon( 0 ); }
@@ -89,7 +89,8 @@ class MotionAhead {
         if ( v.together?.pose( poses ) ) { this.soon( 0 ); return; }   // (its bent parts are on their way)
         v.innerLines?.forPlay( poses );
         this.done = true;
-        if ( ! asked && m.keys && m.plan.size ) { if ( poses.holds( m.t, m.lead ) ) m.set( m.t ); else this.stands(); }   // (it stands still: shown from its very own pose, once that is there)
+        // (it stands still: shown from its very own pose, once that is there; until then not from one it had for other lines)
+        if ( ! asked && m.keys && m.plan.size ) { const own = poses.holds( m.t, m.lead ); if ( own || poses.now?.parts ) m.set( m.t ); if ( ! own ) this.stands(); }
         return;
       }
     } catch ( e ) { console.error( 'a movement could not be worked out ahead: ' + ( e && e.message ) ); m.poses = null; this.done = true; return; }

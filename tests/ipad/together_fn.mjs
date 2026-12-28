@@ -8,6 +8,8 @@
 // a thousandth of a millimetre elsewhere, and the outlines' map holds distances that fine (24 bits; a nerve's or a vessel's in steps of
 // 0.007 % of the distance). So with such parts in the picture a pixel of the map counts when it names another part or lies more than
 // MAP_MM further or nearer, and as in the finished picture a few on the very rim of a part are let through.
+// Without such parts a pixel of the map counts when it is off by more than the smallest step of what is written there (0.0012 mm): Safari's engine
+// rounds a point's place the other way by that much when it comes out of a table.
 export const togetherSame = () => {
   const v = window.skullApp.viewer, R = v.renderer, gl = R.getContext(), T = v.together, ask = v.requestRender;
   const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
@@ -25,7 +27,10 @@ export const togetherSame = () => {
   // (a pixel of the outlines' map read as js/edge-ink.js writes it: the part in r, 127 for a strand with its number in g; the distance, in metres)
   const MAP_MM = 0.1, strand = ( M, i ) => M[ i ] === 127;
   const metres = ( M, i ) => ( strand( M, i ) ? 0.002 * 2 ** ( ( ( M[ i + 1 ] > 127 ? 65536 : 0 ) + M[ i + 2 ] * 256 + M[ i + 3 ] ) / 131071 * 13.5 ) : ( M[ i + 1 ] / 255 + M[ i + 2 ] / 65025 + M[ i + 3 ] / 16581375 ) * v.ink.far.value );
-  const close = ( A, B, i ) => same( A, B, i ) || A[ i ] === B[ i ] && ( ! strand( A, i ) || ( A[ i + 1 ] & 127 ) === ( B[ i + 1 ] & 127 ) ) && Math.abs( metres( A, i ) - metres( B, i ) ) * 1000 <= MAP_MM;
+  const steps = ( M, i ) => ( strand( M, i ) ? ( M[ i + 1 ] > 127 ? 65536 : 0 ) + M[ i + 2 ] * 256 + M[ i + 3 ] : M[ i + 1 ] * 65025 + M[ i + 2 ] * 255 + M[ i + 3 ] );
+  const named = ( A, B, i ) => A[ i ] === B[ i ] && ( ! strand( A, i ) || ( A[ i + 1 ] & 127 ) === ( B[ i + 1 ] & 127 ) );
+  const step = ( A, B, i ) => same( A, B, i ) || named( A, B, i ) && Math.abs( steps( A, i ) - steps( B, i ) ) <= 1;
+  const close = ( A, B, i ) => same( A, B, i ) || named( A, B, i ) && Math.abs( metres( A, i ) - metres( B, i ) ) * 1000 <= MAP_MM;
   const count = ( A, B ) => { let n = 0; for ( let i = 0; i < A.length; i += 4 ) if ( ! same( A, B, i ) ) n ++; return n; };
   // A and B differ here, and nothing within `near` pixels changes with the order of drawing
   const others = ( A, B, C, w, near, alike = same ) => {
@@ -51,7 +56,7 @@ export const togetherSame = () => {
     if ( out.differ || inMap ) {
       const C = draw( true, true ), o = others( A.a, B.a, C.a, W, 3 );
       out.others = o.n; out.by = o.by; out.at = o.at; out.ties = count( A.a, C.a );
-      if ( A.m ) out.map = others( A.m, B.m, C.m, v.ink.target.width, 1, facts.posed ? close : same ).n;
+      if ( A.m ) out.map = others( A.m, B.m, C.m, v.ink.target.width, 1, facts.posed ? close : step ).n;
     }
     return out;
   } finally { T.off = was; v.requestRender = ask; v.renderNow(); }

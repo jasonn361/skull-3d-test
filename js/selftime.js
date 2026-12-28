@@ -4,8 +4,8 @@
 // frames and waits for the graphics chip after each: the page's own work for a frame, the
 // finished frame, its stages (the outlines' map of the parts, the model, the outlines' pass), the
 // same frame with the outlines' pass on the whole screen (as it was drawn before the pass was kept
-// to its squares), the frame at the small moving size, and what re-making the canvas for another
-// size costs. The numbers stay on
+// to its squares), the frame at the small moving size, and what the change to it and back costs (the
+// memory of the smaller picture made anew: js/picture.js). The numbers stay on
 // the device (localStorage, one small record per view) and nothing of it shows anywhere but in
 // the developer's speed panel (dev=1 in the address).
 // One thing is decided by it: the parts that look alike are drawn together (js/together.js), which
@@ -323,8 +323,8 @@ export class StageTimer {
     return true;
   }
 
-  // 6. the small moving picture (1 CSS px a pixel), and what re-making the canvas costs on the
-  // way there and back
+  // 6. the small moving picture (1 CSS px a pixel), and what the change of size costs on the way there
+  // and back (with own=0 in the address: what re-making the canvas costs)
   _small( R ) {
     const v = this.v, base = Math.min( window.devicePixelRatio || 1, 1 ), hi = v.highRatio;
     if ( hi <= base ) { R.small = null; return true; }
@@ -389,6 +389,6 @@ export function timeLine( r ) {
     + ( r.inkWhole !== null && r.inkWhole !== undefined ? `, on the whole screen ${ ms( r.inkWhole ) }` : '' ) + ')'
     + ( r.ways ? `; ${ WAYS_PARTS } parts drawn together ${ ms( r.ways[ 0 ] ) } ms (the page ${ ms( r.ways[ 2 ] ) }), one by one ${ ms( r.ways[ 1 ] ) } (${ ms( r.ways[ 3 ] ) })${ Number.isFinite( r.other ) ? `, ${ r.other } % of the pixels differ` : '' }` : '' ) + ( r.apart ? '; drawn one by one here' : '' )
     + ( r.light ? `; with ${ r.light[ 2 ] } % of the triangles ${ ms( r.light[ 0 ] ) } ms, with all ${ ms( r.light[ 1 ] ) }` : '' )
-    + ( r.small !== null && r.small !== undefined ? `; at the small moving size ${ ms( r.small ) } ms; canvas re-made in ${ r.remade ? ms( r.remade[ 0 ] ) + ' and ' + ms( r.remade[ 1 ] ) : '-' } ms` : '' )
+    + ( r.small !== null && r.small !== undefined ? `; at the small moving size ${ ms( r.small ) } ms; the change to it and back ${ r.remade ? ms( r.remade[ 0 ] ) + ' and ' + ms( r.remade[ 1 ] ) : '-' } ms` : '' )
     + `; ${ r.canvas }, ${ r.level }, ${ r.parts } parts, ${ r.calls } draws, screen ${ ms( r.refresh ) } ms${ r.learned ? '' : ' (not learned)' }, ${ r.at }`;
 }

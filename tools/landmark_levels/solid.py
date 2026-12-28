@@ -299,18 +299,27 @@ class Solid:
         out[i] = cKDTree(self.p[mask]).query(self.p[i] - self.n[i] * t[i, None], distance_upper_bound=gap)[0] < gap
         return out
 
+    def only(self, i):
+        """The same part with some of its points alone, as if the rest of it were not there."""
+        out = object.__new__(type(self)); out.v, out.f, out.mesh, out.step = self.v, self.f, self.mesh, self.step
+        out.tri, out.w, out.a, out.p, out.n = (x[i] for x in (self.tri, self.w, self.a, self.p, self.n))
+        out.tree = cKDTree(np.column_stack([out.p, out.n * FACE])); out._ring = out._scene = None; return out
+
     def outline(self, mask, soft=0.001):
         """The area of these points as repaint.fit() asks for it: the box it lies in, and a function of places and the way
         the part faces there: how far they are from its border (below nought inside). soft: the border is evened out over
         about this much (m)."""
-        r, k = self.ring; s, i = self.evened(mask, soft)
-        a = np.repeat(i, RING); b = k[i].ravel(); on = (s[a] < 0.5) != (s[b] < 0.5); a, b = a[on], b[on]; x = ((0.5 - s[a]) / (s[b] - s[a]))[:, None]
+        s, i = self.evened(mask, soft); return self.outlined(s - 0.5, i)
+
+    def outlined(self, s, i):
+        """The same for the points whose number lies above nought. i: the points close to that border."""
+        r, k = self.ring; a = np.repeat(i, RING); b = k[i].ravel(); on = (s[a] < 0) != (s[b] < 0); a, b = a[on], b[on]; x = (-s[a] / (s[b] - s[a]))[:, None]
         line = cKDTree(np.column_stack([self.p[a] + (self.p[b] - self.p[a]) * x, unit(self.n[a] * (1 - x) + self.n[b] * x) * FACE]))
-        inside = s > 0.5; box = (self.p[inside].min(0), self.p[inside].max(0))
+        inside = s > 0; box = (self.p[inside].min(0), self.p[inside].max(0))
 
         def far(x, n):
             y = np.column_stack([x, n * FACE]); d, j = self.tree.query(y, k=6); w = 1 / (d ** 2 + self.step ** 2)
-            return np.where((w * s[j]).sum(1) / w.sum(1) > 0.5, -1, 1) * np.minimum(line.query(y, distance_upper_bound=FAR)[0], FAR)
+            return np.where((w * s[j]).sum(1) / w.sum(1) > 0, -1, 1) * np.minimum(line.query(y, distance_upper_bound=FAR)[0], FAR)
         return [box], far
 
 

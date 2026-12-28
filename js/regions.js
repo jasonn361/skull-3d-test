@@ -3,7 +3,8 @@
 // follows a spread and a rail slide exactly); built once, freed on a level switch or deselection.
 // The data (models/lower_limb/landmark_regions.json, tools/make_landmark_regions.py) gives, per
 // landmark and level, the triangles a region touches and one signed value per vertex: the shader
-// interpolates it and cuts at zero, so an edge is smooth on a coarse mesh. A section may keep one
+// interpolates it and cuts at zero. The triangles its edge runs through have three values more, at the
+// middles of their sides: there the edge is a curve, and stays smooth on a coarse mesh. A section may keep one
 // file per level (models/skull/landmark_regions_<level>.json): data.load( level ) reads another
 // level's values when the page changes level, and the overlay is built once they are in.
 import * as THREE from 'three';
@@ -21,16 +22,21 @@ const OCCLUSION_EVERY = 140;      // ms between cover checks while the picture m
 const PALE = '#EDE5D6';
 // brief 56: a typical area (its place varies from person to person) is drawn from its patch,
 // lifted this far along its normal (m) and offset in depth; its stored region only takes taps
+export const BOW_ROOM = 2;        // the largest bow: from one end of the values to the other (they run from - 1 to 1)
 export const SOFT_LIFT = 0.0003;
 export const SOFT_RENDER_ORDER = 7;
 const SOFT_TAP = 1.15;            // a tap counts inside the area's ellipse times this
 
 const VERTEX = /* glsl */ `
 attribute float g;
+attribute vec4 bow;
+attribute vec2 place;
 attribute vec2 mark;
 attribute vec3 tint;
 attribute float deep;
 varying float vG;
+varying vec3 vBow;
+varying vec2 vPlace;
 varying float vDeep;
 varying vec2 vMark;
 varying vec3 vTint;
@@ -38,6 +44,8 @@ varying vec3 vN;
 varying vec3 vP;
 void main() {
   vG = g;
+  vBow = bow.xyz;
+  vPlace = place;
   vDeep = deep;
   vMark = mark;
   vTint = tint;
@@ -55,20 +63,24 @@ uniform float uPx;
 uniform vec3 uLight;
 uniform vec3 uPale;
 varying float vG;
+varying vec3 vBow;                           // the same for the whole triangle: how far the value bows at the middle of each side
+varying vec2 vPlace;                         // the shares of the triangle's second and third corner here
 varying float vDeep;                         // how deep the middle of the paint lies inside its edge (see depthOf)
 varying vec2 vMark;
 varying vec3 vTint;
 varying vec3 vN;
 varying vec3 vP;
 void main() {
-  float w = max( fwidth( vG ), 1e-6 );
-  float px = - vG / w;                       // device pixels inside the region's edge
+  float a = 1.0 - vPlace.x - vPlace.y;       // (as valueAt)
+  float g = vG + ${ BOW_ROOM.toFixed( 1 ) } * 4.0 * ( a * vPlace.x * vBow.x + vPlace.x * vPlace.y * vBow.y + vPlace.y * a * vBow.z );
+  float w = max( fwidth( g ), 1e-6 );
+  float px = - g / w;                        // device pixels inside the region's edge
   float alpha = clamp( px + 0.5, 0.0, 1.0 );
   if ( alpha <= 0.0 ) discard;
   bool sel = abs( vMark.x - uSel ) < 0.5;
   float kind = vMark.y;                      // 1: an extra landmark, 2: a zone under the others
-  if ( kind > 7.5 ) {                        // 8: a zone that others lie on, all of it: drawn while it is picked; 16: what they
-    if ( kind > 15.5 ? sel : ! sel ) discard;       // leave of it: drawn at any other time
+  if ( kind > 7.5 ) {                        // 8: where others lie on a zone: drawn while it is picked; 16: what they leave of
+    if ( kind > 15.5 ? sel : ! sel ) discard;       // it there: drawn at any other time
     kind = mod( kind, 8.0 );
   }
   if ( kind > 3.5 ) discard;                 // a typical area: drawn soft by its own patch, this region only takes taps
@@ -138,6 +150,19 @@ void main() {
   gl_FragColor = vec4( c, a * alpha );
   #include <colorspace_fragment>
 }`;
+
+// colour: the landmark's; a: the area's half sizes (m)
+const softMaterial = ( colour, a ) => new THREE.ShaderMaterial( {
+  name: 'typical area',
+  uniforms: {
+    uTint: { value: new THREE.Color( colour ) }, uState: { value: 0 }, uPx: { value: 1 },
+    uAB: { value: new THREE.Vector2( a[ 0 ] * 1000, a[ 1 ] * 1000 ) },
+  },
+  vertexShader: SOFT_VERTEX, fragmentShader: SOFT_FRAGMENT,
+  transparent: true, depthTest: true, depthWrite: false, side: THREE.DoubleSide,
+  polygonOffset: true, polygonOffsetFactor: REGION_OFFSET * 2, polygonOffsetUnits: REGION_OFFSET * 2,
+  toneMapped: false,
+} );
 
 export function decodeRuns( runs ) {
   let count = 0;
@@ -234,6 +259,77 @@ function placesOf( packed ) {
   return { ways, w: ( packed.w || 0.3 ) / 1000 };
 }
 
+// The value of a region in its triangle n (its place in cut.tris) where the triangle's corners have the shares a, b and c:
+// straight from corner to corner, and in the triangles the edge runs through bowed by what the middles of the sides say
+// (cut.bow, three to a triangle: how far each of them is from the straight line).
+export function valueAt( cut, n, a, b, c ) {
+  const i = n * 3, g = a * cut.g[ i ] + b * cut.g[ i + 1 ] + c * cut.g[ i + 2 ], bow = cut.bow;
+  return bow ? g + 4 * ( a * b * bow[ i ] + b * c * bow[ i + 1 ] + c * a * bow[ i + 2 ] ) : g;
+}
+const valuesOf = ( { g, bow }, n ) => [ g[ n * 3 ], g[ n * 3 + 1 ], g[ n * 3 + 2 ], bow ? bow[ n * 3 ] : 0, bow ? bow[ n * 3 + 1 ] : 0, bow ? bow[ n * 3 + 2 ] : 0 ];
+const valueOf = ( x, a, b, c ) => a * x[ 0 ] + b * x[ 1 ] + c * x[ 2 ] + 4 * ( a * b * x[ 3 ] + b * c * x[ 4 ] + c * a * x[ 5 ] );
+// The least value at the corners of a triangle and the middles of its sides: below 0 where the paint has a part of it.
+export function leastOf( cut, n ) {
+  const i = n * 3, g = cut.g, bow = cut.bow, least = Math.min( g[ i ], g[ i + 1 ], g[ i + 2 ] );
+  return bow ? Math.min( least, ( g[ i ] + g[ i + 1 ] ) / 2 + bow[ i ], ( g[ i + 1 ] + g[ i + 2 ] ) / 2 + bow[ i + 1 ], ( g[ i + 2 ] + g[ i ] ) / 2 + bow[ i + 2 ] ) : least;
+}
+
+// A region whose edge is curved: b, the triangles the edge runs through (runs), and q, their values, one byte each (its root,
+// so that small ones are fine): first of every corner they have, then of the middle of every side they have, both in the order
+// of the mesh's points. Of the other triangles t and g only say which lie in it as a whole; there the corners that b does not
+// have keep their value of g, brought to the scale of q by r.
+function curvedOf( packed, tris, corners, g, corner, points ) {
+  const edge = decodeRuns( packed.b ), bytes = decodeBytes( packed.q ), own = new Int32Array( edge.length * 3 ), sides = new Float64Array( own.length );
+  const value = ( i ) => ( i < bytes.length ? bytes[ i ] * Math.abs( bytes[ i ] ) / 16129 : 1 );
+  for ( let i = 0; i < own.length; i ++ ) own[ i ] = corner( edge[ ( i - i % 3 ) / 3 ], i % 3 );
+  for ( let i = 0; i < own.length; i ++ ) { const a = own[ i ], b = own[ i % 3 === 2 ? i - 2 : i + 1 ]; sides[ i ] = Math.min( a, b ) * points + Math.max( a, b ); }
+  const order = orderOf( own ), sorted = sides.slice().sort(), every = sorted.filter( ( k, i ) => ! i || k !== sorted[ i - 1 ] );
+  // both lists are in order: the triangles of the edge, and between them those that lie in the region as a whole (from: the
+  // place in the one list, or - 1 - the place in the other)
+  const from = new Int32Array( tris.length + edge.length );
+  let count = 0;
+  for ( let i = 0, j = 0; i < edge.length || j < tris.length; ) {
+    if ( j === tris.length || edge[ i ] <= tris[ j ] ) { if ( edge[ i ] === tris[ j ] ) j ++; from[ count ++ ] = - 1 - i ++; continue; }
+    if ( g[ j * 3 ] < 0 && g[ j * 3 + 1 ] < 0 && g[ j * 3 + 2 ] < 0 ) from[ count ++ ] = j;
+    j ++;
+  }
+  const cut = { tris: new Int32Array( count ), corners: new Int32Array( count * 3 ), g: new Float32Array( count * 3 ), bow: new Float32Array( count * 3 ) };
+  for ( let n = 0; n < count; n ++ ) {
+    const j = from[ n ], i = - 1 - j, o = n * 3;
+    cut.tris[ n ] = j < 0 ? edge[ i ] : tris[ j ];
+    for ( let c = 0; c < 3; c ++ ) {
+      const v = cut.corners[ o + c ] = j < 0 ? own[ i * 3 + c ] : corners[ j * 3 + c ], at = order.at( v );
+      cut.g[ o + c ] = at < 0 ? g[ j * 3 + c ] * packed.r : value( at );
+    }
+    for ( let c = 0; j < 0 && c < 3; c ++ ) cut.bow[ o + c ] = value( order.count + placeOf( every, sides[ i * 3 + c ] ) ) - ( cut.g[ o + c ] + cut.g[ o + ( c + 1 ) % 3 ] ) / 2;
+  }
+  cut.at = new Places( cut.tris );
+  return cut;
+}
+
+// Where a number stands in a list that is in order (- 1: not in it).
+function placeOf( list, number ) {
+  let a = 0, b = list.length;
+  while ( a < b ) { const m = ( a + b ) >> 1; if ( list[ m ] < number ) a = m + 1; else b = m; }
+  return list[ a ] === number ? a : - 1;
+}
+// Where a triangle of the bone stands among those of a region (as a Map would say it, without the room of one).
+class Places {
+  constructor( tris ) { this.tris = tris; }
+  get( t ) { const n = placeOf( this.tris, t ); return n < 0 ? undefined : n; }
+  has( t ) { return placeOf( this.tris, t ) >= 0; }
+  keys() { return this.tris.values(); }
+}
+// The points of a list in the order of the mesh, each once: how many, and the place of a point among them (- 1: not one of them).
+function orderOf( list ) {
+  let low = Infinity, high = - 1, count = 0;
+  for ( const v of list ) { if ( v < low ) low = v; if ( v > high ) high = v; }
+  const place = new Int32Array( Math.max( 0, high - low + 1 ) );
+  for ( const v of list ) place[ v - low ] = 1;
+  for ( let i = 0; i < place.length; i ++ ) if ( place[ i ] ) place[ i ] = ++ count;
+  return { count, at: ( v ) => ( v < low || v > high ? - 1 : place[ v - low ] - 1 ) };
+}
+
 // How deep a place on a bone's triangle lies inside a landmark's paint: below 0 on the paint, null where there is none.
 // A drawn landmark (a line, a dot) has no triangles of the bone: a place near its line is on it, a finger may miss it by a
 // little (TAP_ROOM), and the other side of a thin bone is not meant.
@@ -246,7 +342,7 @@ export function paintValue( cut, geometry, face, place ) {
   tapFace.setFromAttributeAndIndices( position, corner( 0 ), corner( 1 ), corner( 2 ) );
   if ( ! cut.line ) {
     if ( ! tapFace.getBarycoord( place, tapBary ) ) return null;
-    return tapBary.x * cut.g[ n * 3 ] + tapBary.y * cut.g[ n * 3 + 1 ] + tapBary.z * cut.g[ n * 3 + 2 ];
+    return valueAt( cut, n, tapBary.x, tapBary.y, tapBary.z );
   }
   tapFace.getNormal( tapN );
   let least = Infinity;
@@ -264,47 +360,150 @@ export function paintValue( cut, geometry, face, place ) {
 // line): the middle one of what its triangles reach.
 export function depthOf( cut ) {
   if ( cut.deep ) return cut.deep;
-  const g = cut.ribbon ? cut.ribbon.G : cut.g, deep = [];
-  for ( let i = 0; i + 2 < g.length; i += 3 ) { const d = - Math.min( g[ i ], g[ i + 1 ], g[ i + 2 ] ); if ( d > 0 ) deep.push( d ); }
-  deep.sort( ( a, b ) => a - b );
-  return cut.deep = deep.length ? deep[ deep.length >> 1 ] : 1;
+  const from = cut.ribbon ? { g: cut.ribbon.G } : cut, deep = new Float32Array( Math.floor( from.g.length / 3 ) );
+  let count = 0;
+  for ( let n = 0; n < deep.length; n ++ ) { const d = - leastOf( from, n ); if ( d > 0 ) deep[ count ++ ] = d; }
+  deep.subarray( 0, count ).sort();
+  return cut.deep = count ? deep[ count >> 1 ] : 1;
 }
 
 // Two washes on the same ground would mix to a colour that is neither's, so the one below gives way: the wash of a shaft is
-// drawn only where the washes of its surfaces leave it bare. In every triangle the edge of a landmark is a straight line, so
-// what is left there is what stays of the triangle when it is cut along all of them. Its corners by threes: a triangle of the
-// landmark's (its place in cut.tris) and the shares of that triangle's corners.
-export function scrapsOf( cut, others ) {
-  const out = [], corners = [ 0, 1, 2 ];
-  cut.tris.forEach( ( t, i ) => {
-    const edges = [];
-    for ( const over of others ) {
-      const j = over.at.get( t );
-      if ( j === undefined ) continue;
-      const edge = corners.map( ( k ) => over.g[ j * 3 + k ] );
-      if ( edge.every( ( g ) => g <= 0 ) ) return;   // (all of it covered by this one)
-      edges.push( edge );
+// drawn only where the washes of its surfaces leave it bare. A triangle that none of them reaches is drawn as it is. One that
+// they reach (under) is drawn only while the landmark is picked; at any other time what is left of it is, when it is cut along
+// their edges: in every triangle the edge of a landmark is a straight line, or, where it bends by more than a hair, a line
+// through each of the small triangles it is first taken apart into. What is left, by threes: a triangle of the landmark's (tri,
+// its place in cut.tris) and the shares of that triangle's second and third corner. rest: the bone's points.
+export function scrapsOf( cut, others, rest ) {
+  const under = new Uint8Array( cut.tris.length ), next = others.map( () => 0 ), tri = [], shares = [];
+  for ( let i = 0; i < under.length; i ++ ) {
+    const t = cut.tris[ i ], edges = [];
+    let fine = 0, covered = false;
+    for ( let k = 0; k < others.length && ! covered; k ++ ) {
+      const { tris } = others[ k ];
+      while ( tris[ next[ k ] ] < t ) next[ k ] ++;
+      const j = next[ k ], values = tris[ j ] === t && valuesOf( others[ k ], j );
+      if ( ! values || edges.some( ( edge ) => edge.values.every( ( x, n ) => x === values[ n ] ) ) ) continue;   // (one edge of two landmarks is cut once)
+      const size = sizeFor( bendOf( others[ k ], j, rest ) ), at = ( size ? SPLIT[ 2 ] : SPLIT[ 0 ] ).points.map( ( q ) => valueOf( values, ...q ) );
+      if ( Math.min( ...at ) > 0 ) continue;
+      under[ i ] = 1;
+      covered = Math.max( ...at ) <= 0;
+      fine = Math.max( fine, size );
+      edges.push( Object.assign( ( q ) => valueOf( values, ...q ) - 1e-6, { values } ) );   // (two edges that are one leave nothing)
     }
-    let left = [ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ] ];
-    for ( const edge of edges ) {
-      const at = left.map( ( q ) => q[ 0 ] * edge[ 0 ] + q[ 1 ] * edge[ 1 ] + q[ 2 ] * edge[ 2 ] - 1e-6 ), old = left;   // (two edges that are one leave nothing)
-      left = old.flatMap( ( q, n ) => {
-        const m = ( n + 1 ) % old.length, a = at[ n ], b = at[ m ];
-        const cross = ( a > 0 ) === ( b > 0 ) ? [] : [ q.map( ( x, k ) => x + ( old[ m ][ k ] - x ) * a / ( a - b ) ) ];
-        return a > 0 ? [ q, ...cross ] : cross;
-      } );
-      if ( left.length < 3 ) return;
+    if ( covered || ! edges.length ) continue;
+    for ( let left of SPLIT[ fine ].small ) {
+      for ( const edge of edges ) {
+        const at = left.map( edge ), old = left;
+        left = old.flatMap( ( q, n ) => {
+          const m = ( n + 1 ) % old.length, a = at[ n ], b = at[ m ];
+          const cross = ( a > 0 ) === ( b > 0 ) ? [] : [ q.map( ( x, k ) => x + ( old[ m ][ k ] - x ) * a / ( a - b ) ) ];
+          return a > 0 ? [ q, ...cross ] : cross;
+        } );
+        if ( left.length < 3 ) break;
+      }
+      for ( let n = 2; n < left.length; n ++ ) for ( const q of [ left[ 0 ], left[ n - 1 ], left[ n ] ] ) { tri.push( i ); shares.push( q[ 1 ], q[ 2 ] ); }
     }
-    for ( let n = 2; n < left.length; n ++ ) out.push( ...[ left[ 0 ], left[ n - 1 ], left[ n ] ].map( ( shares ) => ( { i, shares } ) ) );
-  } );
-  return out;
+  }
+  return { length: tri.length, under, tri: Int32Array.from( tri ), shares: Float32Array.from( shares ) };
 }
+// How far (mm) the edge of a region bends away from a straight line within one of its triangles.
+function bendOf( { g, bow, corners }, n, rest ) {
+  const i = n * 3, most = bow ? Math.max( Math.abs( bow[ i ] ), Math.abs( bow[ i + 1 ] ), Math.abs( bow[ i + 2 ] ) ) : 0;
+  if ( ! most ) return 0;
+  let side = 0;
+  for ( let c = 0; c < 3; c ++ ) {
+    const a = corners[ i + c ] * 3, b = corners[ i + ( c + 1 ) % 3 ] * 3;
+    side = Math.max( side, Math.hypot( rest[ a ] - rest[ b ], rest[ a + 1 ] - rest[ b + 1 ], rest[ a + 2 ] - rest[ b + 2 ] ) );
+  }
+  return most / ( Math.max( g[ i ], g[ i + 1 ], g[ i + 2 ] ) - Math.min( g[ i ], g[ i + 1 ], g[ i + 2 ] ) ) * side * 1000;
+}
+// A triangle whole (0), or taken apart into small ones, two (1) or four (2) to a side: the shares of its corners at theirs, and at
+// every point. Half as large, a triangle has a quarter of the bend; what is left of it may be a hair.
+const HAIR = 0.02, SPLIT = [ 1, 2, 4 ].map( ( n ) => {
+  const q = ( x, y ) => [ 1 - ( x + y ) / n, x / n, y / n ], small = [], points = [];
+  for ( let b = 0; b <= n; b ++ ) for ( let c = 0; b + c <= n; c ++ ) {
+    points.push( q( b, c ) );
+    if ( b + c < n ) small.push( [ q( b, c ), q( b + 1, c ), q( b, c + 1 ) ] );
+    if ( b + c < n - 1 ) small.push( [ q( b + 1, c ), q( b + 1, c + 1 ), q( b, c + 1 ) ] );
+  }
+  return { small, points };
+} );
+const sizeFor = ( bend ) => ( bend <= HAIR ? 0 : bend <= HAIR * 4 ? 1 : 2 );
 
 export function decodeBytes( text ) {
   const raw = atob( text );
   const out = new Int8Array( raw.length );
   for ( let i = 0; i < raw.length; i++ ) out[ i ] = raw.charCodeAt( i ) << 24 >> 24;
   return out;
+}
+
+// The paint of a part's landmarks in the buffers that the shader reads, laid one region after the other: the place and normal of
+// each corner, the region's colour, number and kind (see the shader), the value, how deep the region is, the bows of the
+// triangle (the same at each of its corners), which corner this is (or the shares of them, inside a triangle), and src, the
+// part's own point that it sits on. Small numbers: a bone's paint has many corners.
+export class Paint {
+  constructor( total, geometry ) {
+    this.rest = restOf( geometry );
+    this.normal = geometry.getAttribute( 'normal' );
+    this.at = 0;   // the next corner
+    this.P = new Float32Array( total * 3 ); this.N = new Int16Array( total * 4 ); this.tint = new Uint16Array( total * 4 ); this.G = new Float32Array( total );
+    this.mark = new Float32Array( total * 2 ); this.deep = new Float32Array( total ); this.bow = new Int16Array( total * 4 ); this.place = new Uint16Array( total * 2 );
+    this.src = new Int32Array( total ).fill( - 1 );
+  }
+  // what is the same for a whole region
+  _same( count, cut, colour, number ) {
+    const from = this.at, to = from + count, rgb = [ colour.r, colour.g, colour.b ].map( ( x ) => Math.round( x * 65535 ) );
+    this.deep.fill( depthOf( cut ), from, to );
+    for ( let o = from; o < to; o ++ ) { this.tint[ o * 4 ] = rgb[ 0 ]; this.tint[ o * 4 + 1 ] = rgb[ 1 ]; this.tint[ o * 4 + 2 ] = rgb[ 2 ]; this.mark[ o * 2 ] = number; }
+    this.at = to;
+    return from;
+  }
+  // a region: its triangles of the part, or a drawn landmark's own ones (a ribbon on the surface). bare: only its name shows and
+  // it takes taps, nothing of it is painted; under: what others lie on is drawn while the region is picked (8)
+  lay( cut, colour, number, kind, { bare = false, under = null } = {} ) {
+    const { ribbon, corners, g, bow } = cut, { P, N, G, mark, place, src, rest, normal } = this, from = this._same( ribbon ? ribbon.count : corners.length, cut, colour, number );
+    if ( ribbon ) {
+      P.set( ribbon.P, from * 3 ); G.set( ribbon.G, from );
+      for ( let i = 0, o = from; i < ribbon.count; i ++, o ++ ) { for ( let k = 0; k < 3; k ++ ) N[ o * 4 + k ] = Math.round( ribbon.N[ i * 3 + k ] * 32767 ); mark[ o * 2 + 1 ] = kind % 2; }
+      return;
+    }
+    for ( let i = 0, o = from; i < corners.length; i ++, o ++ ) {
+      const v = corners[ i ], c = i % 3, q = o * 4;
+      P[ o * 3 ] = rest[ v * 3 ]; P[ o * 3 + 1 ] = rest[ v * 3 + 1 ]; P[ o * 3 + 2 ] = rest[ v * 3 + 2 ];
+      if ( normal ) { N[ q ] = Math.round( normal.getX( v ) * 32767 ); N[ q + 1 ] = Math.round( normal.getY( v ) * 32767 ); N[ q + 2 ] = Math.round( normal.getZ( v ) * 32767 ); }
+      G[ o ] = bare ? 1 : g[ i ];
+      mark[ o * 2 + 1 ] = under && under[ ( i - c ) / 3 ] ? kind + 8 : kind;
+      if ( bow && ! bare ) this._bows( o, bow, i - c );
+      place[ o * 2 ] = c === 1 ? 65535 : 0; place[ o * 2 + 1 ] = c === 2 ? 65535 : 0;
+      src[ o ] = v;
+    }
+  }
+  // what others leave of a region (see scrapsOf), drawn while it is not picked (16)
+  layScraps( cut, { length, tri, shares }, colour, number, kind ) {
+    const { corners, g } = cut, { P, N, G, mark, place, src, rest, normal } = this, from = this._same( length, cut, colour, number ), n = new THREE.Vector3(), sum = new THREE.Vector3();
+    for ( let k = 0, o = from; k < length; k ++, o ++ ) {
+      const i = tri[ k ] * 3, b = shares[ k * 2 ], c = shares[ k * 2 + 1 ], own = [ 1 - b - c, b, c ];
+      sum.set( 0, 0, 0 );
+      for ( let j = 0; j < 3; j ++ ) {
+        const v = corners[ i + j ];
+        for ( let x = 0; x < 3; x ++ ) P[ o * 3 + x ] += own[ j ] * rest[ v * 3 + x ];
+        if ( normal ) sum.addScaledVector( n.fromBufferAttribute( normal, v ), own[ j ] );
+        G[ o ] += own[ j ] * g[ i + j ];
+        if ( own[ j ] >= Math.max( ...own ) ) src[ o ] = v;
+      }
+      N[ o * 4 ] = Math.round( sum.x * 32767 ); N[ o * 4 + 1 ] = Math.round( sum.y * 32767 ); N[ o * 4 + 2 ] = Math.round( sum.z * 32767 );
+      mark[ o * 2 + 1 ] = kind + 16;
+      if ( cut.bow ) this._bows( o, cut.bow, i );
+      place[ o * 2 ] = Math.round( b * 65535 ); place[ o * 2 + 1 ] = Math.round( c * 65535 );
+    }
+  }
+  _bows( o, bow, i ) { for ( let k = 0; k < 3; k ++ ) this.bow[ o * 4 + k ] = Math.round( bow[ i + k ] / BOW_ROOM * 32767 ); }
+  geometry() {
+    const out = new THREE.BufferGeometry(), give = ( name, array, size, whole = false ) => out.setAttribute( name, new THREE.BufferAttribute( array, size, whole ) );
+    give( 'position', this.P, 3 ); give( 'normal', this.N, 4, true ); give( 'tint', this.tint, 4, true ); give( 'g', this.G, 1 );
+    give( 'mark', this.mark, 2 ); give( 'deep', this.deep, 1 ); give( 'bow', this.bow, 4, true ); give( 'place', this.place, 2, true );
+    return out;
+  }
 }
 
 const noRaycast = () => {};
@@ -361,7 +560,8 @@ export class LandmarkRegions {
       polygonOffset: true, polygonOffsetFactor: REGION_OFFSET, polygonOffsetUnits: REGION_OFFSET,
       toneMapped: false,
     } );
-    viewer.ahead?.add( this.material, { normal: 3, tint: 3, g: 1, mark: 2, deep: 1 } ); // (the first pick finds it ready)
+    viewer.ahead?.add( this.material, { normal: [ Int16Array, 4, true ], tint: [ Uint16Array, 4, true ], g: 1, bow: [ Int16Array, 4, true ], place: [ Uint16Array, 2, true ], mark: 2, deep: 1 } ); // (the first pick finds it ready: its points as Paint lays them)
+    if ( [ ...this.byId.values() ].some( ( record ) => record.soft ) ) this._keepProgram( softMaterial( PALE, [ 0.01, 0.01 ] ), { tp: 2, r: 1 }, true );
     this.display = { part: null, ids: [], selected: null, lang: null };
     this.overlay = null;   // { mesh, part, level, shown: [ record ], index: Map id -> n, cuts: Map id -> { tris: Map, g } }
     this.builds = 0;
@@ -450,6 +650,7 @@ export class LandmarkRegions {
   // The values of one region at the corners of its triangles, read against this level's own index.
   // kept per geometry, region and level: a bone's regions are cut once, not at every repaint
   _cut( record, level, geometry ) {
+    if ( level === this.viewer.level ) level = this.viewer.levelOf( record.part );   // (a part that is hidden may have another level's shape)
     if ( ! this._cuts ) this._cuts = new WeakMap();
     let m = this._cuts.get( geometry );
     if ( ! m ) { m = new Map(); this._cuts.set( geometry, m ); }
@@ -473,7 +674,7 @@ export class LandmarkRegions {
     const pos = geometry.getAttribute( 'position' ), [ a, b, c ] = [ 0, 1, 2 ].map( () => new THREE.Vector3() );
     cut.faces = new Map();
     for ( let i = 0; i < cut.tris.length; i ++ ) {
-      if ( cut.g[ i * 3 ] + cut.g[ i * 3 + 1 ] + cut.g[ i * 3 + 2 ] >= 0 ) continue;
+      if ( valueAt( cut, i, 1 / 3, 1 / 3, 1 / 3 ) >= 0 ) continue;
       [ a, b, c ].forEach( ( v, k ) => v.fromBufferAttribute( pos, cut.corners[ i * 3 + k ] ) );
       cut.faces.set( cut.tris[ i ], b.sub( a ).cross( c.sub( a ) ).length() / 2 * 1e6 );
     }
@@ -506,7 +707,7 @@ export class LandmarkRegions {
     let whole = 0;
     for ( let t = 0; t < sums.length; t ++ ) {
       read( t );
-      if ( Math.min( ...g ) < 0 ) whole += face.subVectors( at[ 1 ], at[ 0 ] ).cross( side.subVectors( at[ 2 ], at[ 0 ] ) ).length() / 2;
+      if ( ( soft || r ? Math.min( ...g ) : leastOf( cut, t ) ) < 0 ) whole += face.subVectors( at[ 1 ], at[ 0 ] ).cross( side.subVectors( at[ 2 ], at[ 0 ] ) ).length() / 2;
       sums[ t ] = whole;
     }
     const points = [];
@@ -516,7 +717,7 @@ export class LandmarkRegions {
       let u = ( 0.5 + k * 0.7548776662466927 ) % 1, v = ( 0.5 + k * 0.5698402909980532 ) % 1;
       if ( u + v > 1 ) { u = 1 - u; v = 1 - v; }
       const w = 1 - u - v;
-      if ( w * g[ 0 ] + u * g[ 1 ] + v * g[ 2 ] >= 0 ) continue;
+      if ( ( soft || r ? w * g[ 0 ] + u * g[ 1 ] + v * g[ 2 ] : valueAt( cut, t, w, u, v ) ) >= 0 ) continue;
       face.subVectors( at[ 1 ], at[ 0 ] ).cross( side.subVectors( at[ 2 ], at[ 0 ] ) ).normalize();
       if ( face.dot( side.copy( n[ 0 ] ).add( n[ 1 ] ).add( n[ 2 ] ) ) < 0 ) face.negate();
       points.push( { at: new THREE.Vector3().addScaledVector( at[ 0 ], w ).addScaledVector( at[ 1 ], u ).addScaledVector( at[ 2 ], v ), normal: face.clone() } );
@@ -537,14 +738,11 @@ export class LandmarkRegions {
     for ( let i = 0; i < tris.length; i++ ) {
       for ( let c = 0; c < 3; c++ ) corners[ i * 3 + c ] = index ? index.getX( tris[ i ] * 3 + c ) : tris[ i ] * 3 + c;
     }
-    const verts = Int32Array.from( new Set( corners ) ).sort();
-    const where = new Map();
-    verts.forEach( ( v, i ) => where.set( v, i ) );
-    const g = new Float32Array( corners.length );
-    for ( let i = 0; i < corners.length; i++ ) g[ i ] = ( values[ where.get( corners[ i ] ) ] ?? 127 ) / 127;
-    const at = new Map();
-    tris.forEach( ( t, i ) => at.set( t, i ) );
-    return { tris, corners, g, at, tube: packed.tube ? packed : undefined };
+    const order = orderOf( corners ), g = new Float32Array( corners.length );
+    for ( let i = 0; i < corners.length; i++ ) g[ i ] = ( values[ order.at( corners[ i ] ) ] ?? 127 ) / 127;
+    const tube = packed.tube ? packed : undefined;
+    if ( packed.b ) return { ...curvedOf( packed, tris, corners, g, ( t, c ) => index ? index.getX( t * 3 + c ) : t * 3 + c, geometry.getAttribute( 'position' ).count ), tube };
+    return { tris, corners, g, at: new Places( tris ), tube };
   }
 
   _build() {
@@ -562,9 +760,7 @@ export class LandmarkRegions {
     }
     const mesh = part && viewer.parts.get( part )?.mesh;
     const geometry = mesh?.geometry;
-    const position = geometry?.getAttribute( 'position' );
-    if ( ! position?.count ) return;
-    const normal = geometry.getAttribute( 'normal' ), atRest = restOf( geometry );
+    if ( ! geometry?.getAttribute( 'position' )?.count ) return;
     const want = new Set( ids );
     const shown = this.byPart.get( part ).filter( ( record ) => want.has( record.id ) );
     const cuts = new Map(), scraps = new Map();
@@ -578,73 +774,33 @@ export class LandmarkRegions {
     if ( ! cuts.size ) return;
     // the washes that others lie on give way to them (what is left is kept for the next time)
     const washes = shown.filter( ( record ) => record.zone && cuts.get( record.id )?.tris.length );
-    washes.forEach( ( record, i ) => {
-      const cut = cuts.get( record.id ), over = washes.slice( i + 1 ).filter( ( { id } ) => cuts.get( id ).tris.some( ( t ) => cut.at.has( t ) ) );
-      if ( ! over.length ) return;
-      const by = over.map( ( { id } ) => id ).join();
-      if ( cut.scraps?.by !== by ) cut.scraps = { by, list: scrapsOf( cut, over.map( ( { id } ) => cuts.get( id ) ) ) };
-      scraps.set( record.id, cut.scraps.list );
-      total += cut.scraps.list.length;
+    washes.forEach( ( { id }, i ) => {
+      const cut = cuts.get( id ), over = washes.slice( i + 1 ).map( ( record ) => record.id ), by = over.join();
+      if ( cut.scraps?.by !== by ) cut.scraps = { by, ...scrapsOf( cut, over.map( ( other ) => cuts.get( other ) ), restOf( geometry ) ) };
+      if ( ! cut.scraps.under.includes( 1 ) ) return;
+      scraps.set( id, cut.scraps );
+      total += cut.scraps.length;
     } );
-    const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
-    const G = new Float32Array( total ), M = new Float32Array( total * 2 ), D = new Float32Array( total );
     // (person 2026-12-19: "all landmarks should move with the animation") each overlay point keeps the bone's point it
     // sits on (a ribbon point: the nearest one) and its offset from it, so a bent muscle carries its landmarks along
-    const SRC = new Int32Array( total ).fill( - 1 );
-    const colour = new THREE.Color();
-    const index = new Map(), starts = new Map();
-    let o = 0, n = 0;
+    const buffers = new Paint( total, geometry ), colour = new THREE.Color(), index = new Map(), starts = new Map();
     for ( const record of shown ) {
-      const cut = cuts.get( record.id );
+      const cut = cuts.get( record.id ), left = scraps.get( record.id ), n = index.size, kind = ( record.extra ? 1 : 0 ) + ( record.zone ? 2 : 0 );
       if ( ! cut ) continue;
       colour.set( this.display.colours?.get( record.id ) || record.colour );
       index.set( record.id, n );
-      starts.set( record.id, o );
-      D.fill( depthOf( cut ), o, o + ( cut.ribbon ? cut.ribbon.count : cut.corners.length ) );
-      // a drawn landmark: its own triangles (a ribbon on the surface), not the bone's
-      for ( let i = 0; cut.ribbon && i < cut.ribbon.count; i++, o++ ) {
-        P.set( cut.ribbon.P.subarray( i * 3, i * 3 + 3 ), o * 3 );
-        N.set( cut.ribbon.N.subarray( i * 3, i * 3 + 3 ), o * 3 );
-        C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
-        G[ o ] = cut.ribbon.G[ i ];
-        M[ o * 2 ] = n; M[ o * 2 + 1 ] = record.extra ? 1 : 0;
-      }
-      for ( let i = 0; i < cut.corners.length; i++, o++ ) {
-        const v = cut.corners[ i ];
-        P.set( atRest.subarray( v * 3, v * 3 + 3 ), o * 3 ); SRC[ o ] = v;
-        if ( normal ) { N[ o * 3 ] = normal.getX( v ); N[ o * 3 + 1 ] = normal.getY( v ); N[ o * 3 + 2 ] = normal.getZ( v ); }
-        C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
-        G[ o ] = record.line ? 1 : cut.g[ i ];
-        M[ o * 2 ] = n; M[ o * 2 + 1 ] = ( record.extra ? 1 : 0 ) + ( record.zone ? 2 : 0 ) + ( record.soft ? 4 : 0 ) + ( scraps.has( record.id ) ? 8 : 0 );
-      }
-      D.fill( depthOf( cut ), o, o + ( scraps.get( record.id )?.length || 0 ) );
-      for ( const { i, shares } of scraps.get( record.id ) || [] ) {
-        for ( let c = 0; c < 3; c ++ ) {
-          const v = cut.corners[ i * 3 + c ];
-          G[ o ] += shares[ c ] * cut.g[ i * 3 + c ];
-          if ( shares[ c ] >= Math.max( ...shares ) ) SRC[ o ] = v;
-          P[ o * 3 ] += shares[ c ] * position.getX( v ); P[ o * 3 + 1 ] += shares[ c ] * position.getY( v ); P[ o * 3 + 2 ] += shares[ c ] * position.getZ( v );
-          if ( normal ) { N[ o * 3 ] += shares[ c ] * normal.getX( v ); N[ o * 3 + 1 ] += shares[ c ] * normal.getY( v ); N[ o * 3 + 2 ] += shares[ c ] * normal.getZ( v ); }
-        }
-        C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
-        M[ o * 2 ] = n; M[ o * 2 + 1 ] = ( record.extra ? 1 : 0 ) + 2 + 16; o ++;
-      }
-      n ++;
+      starts.set( record.id, buffers.at );
+      buffers.lay( cut, colour, n, kind + ( record.soft ? 4 : 0 ), { bare: record.line, under: left?.under } );
+      if ( left ) buffers.layScraps( cut, left, colour, n, kind );
     }
-    const overlay = new THREE.BufferGeometry();
-    overlay.setAttribute( 'position', new THREE.BufferAttribute( P, 3 ) );
-    overlay.setAttribute( 'normal', new THREE.BufferAttribute( N, 3 ) );
-    overlay.setAttribute( 'tint', new THREE.BufferAttribute( C, 3 ) );
-    overlay.setAttribute( 'g', new THREE.BufferAttribute( G, 1 ) );
-    overlay.setAttribute( 'mark', new THREE.BufferAttribute( M, 2 ) );
-    overlay.setAttribute( 'deep', new THREE.BufferAttribute( D, 1 ) );
+    const overlay = buffers.geometry();
     const paint = new THREE.Mesh( overlay, [ this.material ] );   // groups, so the selected region can be drawn last (see _order)
     paint.renderOrder = 6;
     paint.raycast = noRaycast;
     paint.userData = { landmarkRegions: part, level: viewer.level };
     // the overlay follows the part's own points when they move (a muscle's motion bends its mesh in place, and the spread
     // moves a sheet of cartilage with its bones: one picked there glides home)
-    const follow = followPaint( paint, mesh, SRC );
+    const follow = followPaint( paint, mesh, buffers.src );
     paint.onBeforeRender = ( renderer ) => { this.material.uniforms.uPx.value = renderer.getPixelRatio(); follow(); };
     if ( geometry.userData.bent ) follow();   // (laid on the resting shape: a sheet picked where it stood apart with its bones)
     mesh.add( paint );
@@ -653,19 +809,7 @@ export class LandmarkRegions {
     for ( const record of shown ) {
       if ( ! record.soft || ! cuts.has( record.id ) ) continue;
       const geometry = this._softGeometry( record, viewer.level );
-      const material = new THREE.ShaderMaterial( {
-        name: 'typical area',
-        uniforms: {
-          uTint: { value: new THREE.Color( this.display.colours?.get( record.id ) || record.colour ) },
-          uState: { value: 0 }, uPx: { value: 1 },
-          uAB: { value: new THREE.Vector2( geometry.userData.a[ 0 ] * 1000, geometry.userData.a[ 1 ] * 1000 ) },
-        },
-        vertexShader: SOFT_VERTEX, fragmentShader: SOFT_FRAGMENT,
-        transparent: true, depthTest: true, depthWrite: false, side: THREE.DoubleSide,
-        polygonOffset: true, polygonOffsetFactor: REGION_OFFSET * 2, polygonOffsetUnits: REGION_OFFSET * 2,
-        toneMapped: false,
-      } );
-      this._keepProgram( material, { tp: 2, r: 1 } );
+      const material = softMaterial( this.display.colours?.get( record.id ) || record.colour, geometry.userData.a );
       const patch = new THREE.Mesh( geometry, material );
       patch.renderOrder = SOFT_RENDER_ORDER;
       patch.raycast = noRaycast;
@@ -762,11 +906,11 @@ export class LandmarkRegions {
 
   // A program goes with the last thing drawn with it, and the next bone would have it made again: a copy of the
   // material, drawn once out of sight and kept, holds it (js/ahead.js)
-  _keepProgram( material, points ) {
+  _keepProgram( material, points, later = false ) {
     const kind = material.type + material.name + material.transparent, kept = this._kept ||= new Set();
     if ( kept.has( kind ) ) return;
     kept.add( kind );
-    this.viewer.ahead?.add( material.clone(), points );
+    this.viewer.ahead?.add( material.clone(), points, later );
   }
 
   // The regions of a bone are one mesh drawn in order, the later over the earlier. The selected landmark's triangles go last (the
