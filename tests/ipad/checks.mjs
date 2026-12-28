@@ -381,6 +381,12 @@ export const CHECKS = [
         await holds( 'the first tap on Play: ' + name, () => tap( '#motion-play' ), 2500 );
         await does( () => document.getElementById( 'motion-play' ).click() ); await calm();
       }
+      // the review from the part's card: its first question, an answer, the next one (2026-12-28: 0.35 s at that tap)
+      await does( () => window.skullApp.pickFromList( 'femur_r' ) ); await calm(); await p.waitForTimeout( 1000 );
+      await holds( 'the review of a part, from its card', () => tap( '#card-review-part' ), 2000 );
+      t.ok( await does( () => !! document.querySelector( '#review-panel .rv-prompt' ) && document.body.classList.contains( 'rv-focus' ) ), 'its first question stands there' );
+      await holds( 'a question answered', () => does( () => ( document.querySelector( '#review-panel .rv-dunno' ) || document.querySelector( '#review-panel .rv-option' ) ).click() ) );
+      await holds( 'the next question', () => does( () => document.querySelector( '#review-panel .rv-next' )?.click() ), 2000 );
       const list = ( k ) => all.map( ( h ) => h[ k ] ).join( ', ' );
       console.log( '   ' + all.length + ' things done, the page held for ' + Math.max( ...all.map( ( h ) => h.own ) ) + ' ms at most (' + list( 'own' ) + ')' + ( L.inSafari( p ) ? '; drawing, which an iPad\'s chip does: ' + list( 'drawn' ) : '' ) );
     },
@@ -5492,6 +5498,24 @@ export const CHECKS = [
         t.ok( rows.length === 6 && rows.every( ( [ , deg ] ) => deg !== null && deg < 3 ), sec + ' (' + id + '): "Only this", "Show all", "Hide" and the spread keep the angle', JSON.stringify( rows ) );
         await ctx.close();
       }
+      // several regions on: a pick keeps the angle, and so does the review that opens beside it, also when the part is framed
+      // again for the room its question leaves (2026-12-28: the part's best side was looked for anew, and the model turned)
+      const { ctx, page: p } = await t.open( '?section=mix-pelvis-lower_limb--bone-muscle-nerve' );
+      await p.waitForFunction( () => window.skullApp?.viewer?.level && window.skullApp.review?.runner, null, { timeout: 240000 } ); await L.dismissHints( p );
+      const turned = await p.evaluate( async () => {
+        const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+        v.renderer.render = () => {};
+        const settle = async () => { await wait( 700 ); for ( let w = 0, n = 0; w < 60 && n < 3; w ++ ) { await wait( 120 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v._turn && ! v._focusWait ? n + 1 : 0; } };
+        const side = () => v.camera.position.clone().sub( v.controls.target ).normalize(), out = [];
+        await settle();
+        const c = v.controls.target, r = v.camera.position.distanceTo( c );
+        v.camera.position.set( c.x + r * 0.75, c.y + r * 0.3, c.z + r * 0.58 ); v.camera.lookAt( c ); v.controls.update(); v.framed = false; v.focusId = null; await settle();
+        let a = side();
+        for ( const [ what, act ] of [ [ 'pick', () => app.pickFromList( 'femur_r' ) ], [ 'review', () => app.review.openPanel() ], [ 'framed again', () => v.focusPart( 'femur_r', 0 ) ], [ 'closed', () => app.review.close() ] ] ) { act(); await settle(); const b = side(); out.push( [ what, + ( Math.acos( Math.min( 1, a.dot( b ) ) ) * 180 / Math.PI ).toFixed( 1 ), v.selected ] ); a = b; }
+        return out;
+      } );
+      t.ok( turned.length === 4 && turned.every( ( [ , deg, id ] ) => deg < 3 && id === 'femur_r' ), 'leg and pelvis (femur_r): a pick, the review opened beside it, the part framed again there and the review closed keep the angle', JSON.stringify( turned ) );
+      await ctx.close();
     },
   },
   {

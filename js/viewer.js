@@ -3779,10 +3779,11 @@ export class Viewer {
     if ( ! this.parts.has( id ) ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
     if ( this.keeping && this.frameShown( ms ) ) return;
-    const now = ! side && this.keepAngle && this.spreadOnSelect ? had || this._direction() : null;
     // The camera stands on this part already (the window was turned, a panel opened): it is framed again from the side
-    // found for it then. What is drawn may have changed since (a layer switched off), and the view would turn for it.
-    const s = this.focusSide, on = ! side && id === this.focusId, again = on && ! now && s && s.id === id && s.study === this.studySide ? s : null;
+    // found for it then, or from the one the view had and kept. What is drawn may have changed since (a layer switched
+    // off, the review's own rules), and the view would turn for it.
+    const s = this.focusSide, on = ! side && id === this.focusId, found = on && s && s.id === id && s.study === this.studySide ? s : null;
+    const now = ! side && this.keepAngle && ( this.spreadOnSelect || on && ! found ) ? had || this._direction() : null, again = now ? null : found;
     this.focusId = id;
     this.framed = false;
     const pose = yield* now && ! on ? this._poseSteps( [ id ], null, { usual: now } ) : this._poseSteps( [ id ], now || side || again );
