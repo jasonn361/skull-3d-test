@@ -135,6 +135,7 @@ export class Together {
     this.lighter = new Lighter( viewer, { off: ! lighter } ); // lighter corner lists for a model that moves
     this.seen = new Seen( viewer, { off: off || ! seen } );   // which parts are seen, which lie hidden
     this.onTheMove = false;     // the next picture is one of a movement (viewer._frame)
+    this.sparing = false;       // and only a triangle of each of its lists is drawn: nobody will see it (js/awake.js)
     this.off = off;
     this.why = off ? 'switched off' : ''; // why the parts are drawn one by one, if they are
     this.tables = new Map();    // a level's shapes (viewer._put's set) -> their row on the chip { list, slots, geometry, ... }
@@ -925,8 +926,16 @@ export class Together {
   // (like: the material of a part that looks so)
   _draw( T, look, like ) {
     let d = T.draws.get( look );
-    if ( ! d ) T.draws.set( look, d = this._runs( T, T.poses ? look.posed ||= celTogether( like, this._tablePlaces(), look.own ? this._tableTones() : null, true ) : look.material, 0 ) );
+    if ( ! d ) T.draws.set( look, d = this._runs( T, T.poses ? this.posedOf( look, like ) : look.material, 0 ) );
     return d;
+  }
+  // the same look for the parts that a Play bends on the chip
+  posedOf( look, like ) {
+    if ( ! look.posed ) {
+      look.posed = celTogether( like, this._tablePlaces(), look.own ? this._tableTones() : null, true );
+      Object.assign( look.posed.uniforms, look.material.uniforms );   // (as the look has them: the part may have got other colours since, which nobody spoke of)
+    }
+    return look.posed;
   }
   _runs( T, material, layer, order ) { const d = new Runs( T, material, layer, order ); T.group.add( d ); return d; }
   // a row drawn by somebody else, with lists of runs of its own (js/seen.js)
@@ -942,8 +951,13 @@ export class Together {
   _with( list, draw ) {
     const root = this.v.root, all = root.children, groups = [ this.table.group, this.fine?.group ];
     const show = ( on ) => { for ( const g of groups ) if ( g ) g.visible = on; };
+    const was = this.sparing ? this.open.map( ( d ) => [ d, d._multiDrawCount, d._multiDrawCounts[ 0 ] ] ) : [];   // (js/awake.js: one triangle of each list)
+    for ( const [ d ] of was ) { d._multiDrawCount = 1; d._multiDrawCounts[ 0 ] = 3; }
     root.children = list; show( true );
-    try { draw(); } finally { root.children = all; show( false ); }
+    try { draw(); } finally {
+      root.children = all; show( false );
+      for ( const [ d, n, first ] of was ) { d._multiDrawCount = n; d._multiDrawCounts[ 0 ] = first; }
+    }
   }
 
   // every part on its own from now on, and why (js/selftime.js: this device is slower at drawing them together)
