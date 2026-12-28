@@ -11,7 +11,8 @@
           name that a soft-tissue card stores (names.vi_alt) gets its row there. HIDE holds what is no name of its own
           (a shortening), with the reason.
 
-Run it after any builder of a soft-tissue layer, then node tools/relations/across.mjs. Idempotent.
+The bones' landmarks have their own list, tools/names/vtt_bones.py; this tool runs it too.
+Run it after any builder of a layer or a bone page, then node tools/relations/across.mjs. Idempotent.
 
     python3 tools/names/vtt_names.py            writes what is left to do
     python3 tools/names/vtt_names.py --check    writes nothing; exit 1 with a list when something is left to do
@@ -276,7 +277,9 @@ def main():
         save(p, A, how)
     print('\n'.join(('left to do: ' if check else 'done: ') + x for x in left))
     print(f'NAMES CHECK: {"FAIL" if left and check else "PASS"} ({len(cards)} soft-tissue cards)')
-    sys.exit(1 if left and check else 0)
+    import vtt_bones      # (here, because it uses this file's helpers)
+    bones = vtt_bones.report(check)
+    sys.exit(1 if (left or bones) and check else 0)
 
 
 if __name__ == '__main__':

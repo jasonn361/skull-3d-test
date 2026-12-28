@@ -13,7 +13,7 @@ the book only names, "sụn khớp của" + the joint's name as the ligament tre
 sheets one by one, so they are pattern names (draft); Terminologia Anatomica has no term for them (Latin: none).
 
 No landmarks of their own: no textbook names a part of a cartilage sheet; the named surfaces under them (diện nguyệt,
-mặt bánh chè, ròng rọc sên, ...) are the bones' own landmarks and stay there.
+diện bánh chè, ròng rọc sên, ...) are the bones' own landmarks and stay there.
 
 Every fact: two sources or more that say it (the pages were read on 2026-12-22; the sentence each one gives is
 quoted beside the source list below). "also" names facts the leg's bone pack already has (checked there), shown as
@@ -143,7 +143,7 @@ CARDS = {
     # ---------------------------------------------------------------- knee
     'cart.femoral_condyles': {
         'facts': [
-            covers('mặt khớp của lồi cầu trong và lồi cầu ngoài xương đùi, cùng mặt bánh chè ở phía trước.',
+            covers('mặt khớp của lồi cầu trong và lồi cầu ngoài xương đùi, cùng diện bánh chè ở phía trước.',
                    'the articular surfaces of the medial and lateral condyles of the femur, and the patellar surface in front.',
                    [TMA_KNEE, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi xương đùi chuyển động trên xương chày và khi xương bánh chè trượt trên xương đùi.',
@@ -154,9 +154,9 @@ CARDS = {
     },
     'cart.tibial_plateau': {
         'facts': [
-            covers('hai mặt khớp trên của xương chày, mỗi mặt nằm trên một lồi cầu.',
+            covers('hai diện khớp trên của xương chày, mỗi mặt nằm trên một lồi cầu.',
                    'the two superior articular surfaces of the tibia, one on each condyle.', [TMA_KNEE, TYH, VTT]),
-            does('làm mặt khớp trên của xương chày trơn nhẵn, giảm ma sát khi lồi cầu xương đùi chuyển động trên đó.',
+            does('làm diện khớp trên của xương chày trơn nhẵn, giảm ma sát khi lồi cầu xương đùi chuyển động trên đó.',
                  'keeps the superior articular surfaces of the tibia smooth and reduces friction as the condyles of the femur move on them.',
                  [TYH_G, TMA_SYN, WP_KNEE]),
             NATURE, ORDER],
@@ -166,7 +166,7 @@ CARDS = {
         'facts': [
             covers('mặt khớp ở mặt sau xương bánh chè.',
                    'the articular surface of the patella, on its posterior aspect.', [WP_PAT, TMA_KNEE, TYH]),
-            does('làm mặt khớp trơn nhẵn, giảm ma sát khi xương bánh chè trượt trên mặt bánh chè của xương đùi.',
+            does('làm mặt khớp trơn nhẵn, giảm ma sát khi xương bánh chè trượt trên diện bánh chè của xương đùi.',
                  'keeps the surface smooth and reduces friction as the patella glides on the patellar surface of the femur.',
                  [TYH_G, TMA_SYN, WP_KNEE]),
             ('thickest', 'shape', 'extra',
@@ -181,7 +181,7 @@ CARDS = {
     # ---------------------------------------------------------------- superior tibiofibular joint
     'cart.fibular_facet_of_tibia': {
         'facts': [
-            covers('mặt khớp mác của xương chày, ở phía sau dưới lồi cầu ngoài.',
+            covers('diện khớp mác của xương chày, ở phía sau dưới lồi cầu ngoài.',
                    'the fibular articular facet of the tibia, below and behind the lateral condyle.', [TMA_TF, WP_STF, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi chỏm xương mác trượt nhẹ trên xương chày.',
                  'keeps the facet smooth and reduces friction as the head of the fibula glides slightly on the tibia.',
@@ -190,7 +190,7 @@ CARDS = {
     },
     'cart.head_of_fibula': {
         'facts': [
-            covers('mặt khớp chỏm mác, ở phía trong chỏm xương mác.',
+            covers('diện khớp chỏm mác, ở phía trong chỏm xương mác.',
                    'the articular facet of the head of the fibula, on its medial side.', [TMA_TF, WP_STF, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi chỏm xương mác trượt nhẹ trên xương chày.',
                  'keeps the facet smooth and reduces friction as the head of the fibula glides slightly on the tibia.',
@@ -200,7 +200,7 @@ CARDS = {
     # ---------------------------------------------------------------- ankle
     'cart.distal_tibia': {
         'facts': [
-            covers('mặt khớp dưới của xương chày và mặt khớp của mắt cá trong.',
+            covers('diện khớp dưới và diện khớp mắt cá của xương chày.',
                    'the inferior articular surface of the tibia and the articular facet of the medial malleolus.',
                    [TMA_ANK, WP_ANK, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi ròng rọc xương sên chuyển động dưới xương chày.',
@@ -211,7 +211,7 @@ CARDS = {
     },
     'cart.lateral_malleolus': {
         'facts': [
-            covers('mặt khớp mắt cá ngoài, ở mặt trong mắt cá ngoài của xương mác.',
+            covers('diện khớp mắt cá xương mác, ở mặt trong mắt cá ngoài.',
                    'the malleolar articular facet, on the medial side of the lateral malleolus of the fibula.',
                    [TMA_ANK, WP_ANK, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi mặt ngoài ròng rọc xương sên trượt trên mắt cá ngoài.',
@@ -221,7 +221,7 @@ CARDS = {
     },
     'cart.trochlea_of_talus': {
         'facts': [
-            covers('ròng rọc xương sên, gồm mặt trên, mặt mắt cá trong và mặt mắt cá ngoài.',
+            covers('ròng rọc xương sên, gồm mặt trên, diện mắt cá trong và diện mắt cá ngoài.',
                    'the trochlea of the talus, namely its superior surface and its medial and lateral malleolar surfaces.',
                    [TYH, VTT, TMA_ANK, WP_ANK]),
             does('làm ròng rọc xương sên trơn nhẵn, giảm ma sát khi xương sên chuyển động giữa xương chày và hai mắt cá.',
