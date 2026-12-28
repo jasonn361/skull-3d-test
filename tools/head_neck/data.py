@@ -338,20 +338,20 @@ CART_SRC = ['tma-larynx-cartilages', 'ykhoa-thanh-quan']
 # facts about each cartilage (card id without side): [(fact key, vi, en)]
 CART_FACTS = {
     'larynx.thyroid_cartilage': [
-        ('identity', 'Sụn giáp là sụn lớn nhất của thanh quản, gồm hai mảnh nối nhau ở phía trước.', 'The thyroid cartilage is the largest laryngeal cartilage: two plates (laminae) joined at the front.'),
-        ('prominence', 'Chỗ hai mảnh gặp nhau tạo lồi thanh quản (quả táo Adam), thấy rõ ở nam giới.', 'Where the plates meet they form the laryngeal prominence (Adam\'s apple), easy to see in men.'),
-        ('horns', 'Bờ sau mỗi mảnh kéo dài thành sừng trên (nối với xương móng) và sừng dưới (khớp với sụn nhẫn).', 'The back border of each plate runs up as the superior horn (tied to the hyoid) and down as the inferior horn (jointed to the cricoid).'),
+        ('identity', 'Sụn giáp là sụn lớn nhất của thanh quản, gồm hai mảnh nối nhau ở phía trước.', 'The thyroid cartilage is the largest cartilage of the larynx; it consists of two plates (laminae) fused anteriorly.'),
+        ('prominence', 'Nơi hai mảnh gặp nhau tạo nên lồi thanh quản (quả táo Adam), thấy rõ ở nam giới.', 'Where the two plates meet they form the laryngeal prominence (Adam\'s apple), which is conspicuous in men.'),
+        ('horns', 'Bờ sau mỗi mảnh kéo dài thành sừng trên (nối với xương móng) và sừng dưới (khớp với sụn nhẫn).', 'The posterior border of each plate is prolonged upwards as the superior horn (connected to the hyoid bone) and downwards as the inferior horn (which articulates with the cricoid cartilage).'),
     ],
     'larynx.cricoid_cartilage': [
-        ('identity', 'Sụn nhẫn là vòng sụn kín duy nhất của đường thở, hình nhẫn có mặt: mảnh rộng ở sau, cung hẹp ở trước.', 'The cricoid is the only complete ring of cartilage in the airway, shaped like a signet ring: a broad plate behind, a narrow arch in front.'),
-        ('level', 'Sụn nhẫn ở ngang đốt sống cổ VI, là giới hạn dưới của thanh quản.', 'It lies at the level of C6 and marks the lower end of the larynx.'),
+        ('identity', 'Sụn nhẫn là vòng sụn kín duy nhất của đường thở, hình nhẫn có mặt: mảnh rộng ở sau, cung hẹp ở trước.', 'The cricoid cartilage is the only complete ring of cartilage in the airway; it is shaped like a signet ring, with a broad plate behind and a narrow arch in front.'),
+        ('level', 'Sụn nhẫn ở ngang đốt sống cổ VI, là giới hạn dưới của thanh quản.', 'It lies at the level of C6 and marks the lower limit of the larynx.'),
     ],
     'larynx.arytenoid_cartilage': [
-        ('identity', 'Hai sụn phễu hình tháp ngồi trên bờ trên mảnh sụn nhẫn.', 'The two arytenoid cartilages are small pyramids sitting on the upper border of the cricoid plate.'),
-        ('processes', 'Mỗi sụn phễu có mỏm thanh âm (dây thanh bám) và mỏm cơ (các cơ nhẫn phễu bám).', 'Each has a vocal process (for the vocal fold) and a muscular process (for the crico-arytenoid muscles).'),
+        ('identity', 'Hai sụn phễu hình tháp nằm trên bờ trên mảnh sụn nhẫn.', 'The two arytenoid cartilages are small pyramids that rest on the upper border of the plate of the cricoid cartilage.'),
+        ('processes', 'Mỗi sụn phễu có mỏm thanh âm (nơi dây thanh bám) và mỏm cơ (nơi các cơ nhẫn phễu bám).', 'Each has a vocal process (for the attachment of the vocal fold) and a muscular process (for the attachment of the crico-arytenoid muscles).'),
     ],
     'larynx.epiglottis': [
-        ('identity', 'Sụn nắp thanh môn là mảnh sụn chun hình lá ở lối vào thanh quản; cuống của nó bám vào mặt sau sụn giáp.', 'The epiglottis is a leaf-shaped plate of elastic cartilage at the entrance of the larynx; its stalk is fixed behind the thyroid cartilage.'),
-        ('swallow', 'Khi nuốt, sụn nắp thanh môn ngả ra sau, đậy lối vào thanh quản.', 'When we swallow it tips back to close the entrance of the larynx.'),
+        ('identity', 'Sụn nắp thanh môn là mảnh sụn chun hình lá ở lối vào thanh quản; cuống của sụn này bám vào mặt sau sụn giáp.', 'The epiglottis is a leaf-shaped plate of elastic cartilage at the inlet of the larynx; its stalk is attached to the posterior surface of the thyroid cartilage.'),
+        ('swallow', 'Khi nuốt, sụn nắp thanh môn ngả ra sau, đậy lối vào thanh quản.', 'During swallowing it tilts backwards and closes the inlet of the larynx.'),
     ],
 }

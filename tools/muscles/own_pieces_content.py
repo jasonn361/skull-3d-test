@@ -35,13 +35,13 @@ OWN = {
                           'more': [('s', 'structure', 'Cơ gồm vài bó nhỏ, dẹt; đôi khi các bó này dính liền với cơ rộng giữa.',
                                     'It consists of several small, flat bundles, sometimes blended with vastus intermedius.',
                                     ['wp-articularis-genus', 'pmc-6133144', 'rp-articularis-genu'])],
-                          'role': ('Pulls the lining of the knee joint up when the knee straightens, so that it is not pinched under the patella.',
+                          'role': ('Pulls the synovial lining of the knee joint upwards when the knee straightens, so that it is not pinched under the patella.',
                                    'Kéo lớp hoạt dịch của khớp gối lên khi duỗi gối, để lớp này không bị kẹt dưới xương bánh chè.',
                                    ['wp-articularis-genus', 'rp-articularis-genu'], [['pinch'], ['synovial']])},
     'palmaris_brevis': {'layer': ARM, 'vi': supply.OWN_NAMES['palmaris_brevis'][0], 'vi_alt': supply.OWN_NAMES['palmaris_brevis'][1], 'en': supply.OWN_NAMES['palmaris_brevis'][2],
                         'home': 'hand', 'group': 'm_hypothenar', 'before': 'abductor_digiti_minimi_hand', 'motions': ['draw_palm_skin'],
                         'role': ('Deepens the hollow of the palm and tightens the skin over it, so that the hand grips more firmly.',
-                                 'Làm lòng bàn tay lõm sâu thêm và căng da ở đó, để bàn tay nắm chắc hơn.', ['wp-palmaris-brevis', 'tma-hand-muscles'], [['grip'], ['deepen']])},
+                                 'Làm lòng bàn tay lõm sâu thêm và làm căng da vùng này, để bàn tay nắm chắc hơn.', ['wp-palmaris-brevis', 'tma-hand-muscles'], [['grip'], ['deepen']])},
 }
 
 

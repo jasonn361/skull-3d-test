@@ -48,38 +48,38 @@ CARDS = {
     'cart.heads_of_ribs': {
         'facts': [
             covers('mặt khớp của các đầu sườn, nơi xương sườn tiếp khớp với thân đốt sống ngực.',
-                   'the facets on the heads of the ribs, where the ribs meet the thoracic vertebral bodies.', [KH_CV, GRAY, TMA_R]),
+                   'the facets on the heads of the ribs, where the ribs articulate with the bodies of the thoracic vertebrae.', [KH_CV, GRAY, TMA_R]),
             does('làm mặt khớp đầu sườn trơn nhẵn, giảm ma sát khi đầu sườn trượt nhẹ lúc thở.',
-                 'makes the facets smooth and cuts friction as the heads of the ribs glide a little in breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV])],
+                 'keeps the facets smooth and reduces friction as the heads of the ribs glide slightly during breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV])],
         'also': ['f.rib_6.head.two_vertebrae'],
         'rel': [f'rib_{i}' for i in range(1, 13)],
     },
     'cart.tubercles_of_ribs': {
         'facts': [
             covers('mặt khớp của các củ sườn, nơi xương sườn tiếp khớp với mỏm ngang đốt sống ngực.',
-                   'the facets on the tubercles of the ribs, where the ribs meet the transverse processes of the thoracic vertebrae.', [KH_CV, GRAY, TMA_R]),
+                   'the facets on the tubercles of the ribs, where the ribs articulate with the transverse processes of the thoracic vertebrae.', [KH_CV, GRAY, TMA_R]),
             does('làm mặt khớp củ sườn trơn nhẵn, giảm ma sát khi củ sườn trượt nhẹ lúc thở.',
-                 'makes the facets smooth and cuts friction as the tubercles of the ribs glide a little in breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV]),
+                 'keeps the facets smooth and reduces friction as the tubercles of the ribs glide slightly during breathing.', [TYH_G, TMA_SYN, GRAY, PP_CV]),
             ('ribs_1_10', 'shape', 'extra', 'Xương sườn XI và XII không có khớp với mỏm ngang nên không có lớp sụn này.',
-             'The eleventh and twelfth ribs have no joint with a transverse process, so they have no such cartilage.', [KH_CV, GRAY])],
+             'The eleventh and twelfth ribs do not articulate with a transverse process, so they have no such cartilage.', [KH_CV, GRAY])],
         'rel': [f'rib_{i}' for i in range(1, 11)],
     },
     'cart.costal_notches': {
         'facts': [
             covers('các khuyết sườn ở hai bờ bên xương ức, nơi sụn sườn II đến VII tiếp khớp với xương ức.',
-                   'the costal notches on the side borders of the sternum, where costal cartilages 2 to 7 meet it.', [KH_SC, GR_SC, UAMS]),
+                   'the costal notches on the lateral borders of the sternum, where costal cartilages 2 to 7 articulate with it.', [KH_SC, GR_SC, UAMS]),
             does('làm các khuyết sườn trơn nhẵn, giảm ma sát khi các sụn sườn trượt nhẹ lúc thở.',
-                 'makes the notches smooth and cuts friction as the costal cartilages glide a little in breathing.', [TYH_G, TMA_SYN, KH_SC, GR_SC])],
+                 'keeps the notches smooth and reduces friction as the costal cartilages glide slightly during breathing.', [TYH_G, TMA_SYN, KH_SC, GR_SC])],
         'also': ['f.costal_cartilages.sternocostal'],
         'rel': ['manubrium.costal_notches', 'sternum_body.costal_notches'],
     },
     'cart.clavicular_notch': {
         'facts': [
             covers('khuyết đòn ở góc trên cán ức, nơi cán ức tiếp khớp với đầu ức của xương đòn; một đĩa khớp nằm giữa hai xương.',
-                   'the clavicular notch at the upper corner of the manubrium, where it meets the sternal end of the clavicle; an articular disc lies between the two bones.',
+                   'the clavicular notch at the upper angle of the manubrium, where it articulates with the sternal end of the clavicle; an articular disc lies between the two bones.',
                    [TMA_SC, WP_SC]),
             does('làm khuyết đòn trơn nhẵn, giảm ma sát khi xương đòn chuyển động theo vai.',
-                 'makes the notch smooth and cuts friction as the clavicle moves with the shoulder.', [TYH_G, TMA_SYN, WP_SC])],
+                 'keeps the notch smooth and reduces friction as the clavicle moves with the shoulder.', [TYH_G, TMA_SYN, WP_SC])],
         'rel': ['manubrium.clavicular_notch'],
     },
 }

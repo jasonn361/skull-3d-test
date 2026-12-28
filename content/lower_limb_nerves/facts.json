@@ -7,7 +7,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh chậu hạ vị tách từ đám rối thắt lưng, rễ L1 (có thêm sợi từ T12).",
-    "en": "The iliohypogastric nerve comes from the lumbar plexus, root L1 (with fibres from T12)."
+    "en": "The iliohypogastric nerve arises from the lumbar plexus (root L1, with fibres from T12)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -25,8 +25,8 @@
    "about": "nerve.iliohypogastric",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh chậu hạ vị vận động cơ chéo bụng trong và cơ ngang bụng, cảm giác da vùng mông phía trên ngoài và vùng trên xương mu.",
-    "en": "The iliohypogastric nerve supplies internal oblique and transversus abdominis, and the skin of the upper lateral buttock and the suprapubic region."
+    "vi": "Thần kinh chậu hạ vị vận động cơ chéo bụng trong và cơ ngang bụng, đồng thời chi phối cảm giác cho da vùng mông phía trên ngoài và vùng trên xương mu.",
+    "en": "The iliohypogastric nerve supplies internal oblique and transversus abdominis, and the skin of the upper lateral part of the buttock and of the suprapubic region."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -45,7 +45,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh chậu bẹn tách từ đám rối thắt lưng, rễ L1.",
-    "en": "The ilio-inguinal nerve comes from the lumbar plexus, root L1."
+    "en": "The ilio-inguinal nerve arises from the lumbar plexus (root L1)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -63,8 +63,8 @@
    "about": "nerve.ilioinguinal",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh chậu bẹn vận động cơ chéo bụng trong và cơ ngang bụng, cảm giác da phía trên mặt trong đùi và da vùng sinh dục ngoài phía trước.",
-    "en": "The ilio-inguinal nerve supplies internal oblique and transversus abdominis, and the skin of the upper medial thigh and the front of the external genitalia."
+    "vi": "Thần kinh chậu bẹn vận động cơ chéo bụng trong và cơ ngang bụng, đồng thời chi phối cảm giác cho da phía trên mặt trong đùi và da vùng sinh dục ngoài phía trước.",
+    "en": "The ilio-inguinal nerve supplies internal oblique and transversus abdominis, and the skin of the upper medial part of the thigh and of the anterior part of the external genitalia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -83,7 +83,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh sinh dục đùi tách từ đám rối thắt lưng, rễ L1–L2.",
-    "en": "The genitofemoral nerve comes from the lumbar plexus, roots L1–L2."
+    "en": "The genitofemoral nerve arises from the lumbar plexus (roots L1–L2)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -101,8 +101,8 @@
    "about": "nerve.genitofemoral",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh sinh dục đùi vận động cơ bìu (nhánh sinh dục), cảm giác da bìu phía trước và da phía trên mặt trước đùi (nhánh đùi).",
-    "en": "The genitofemoral nerve supplies cremaster (genital branch), and the skin of the front of the scrotum and of the upper front of the thigh (femoral branch)."
+    "vi": "Thần kinh sinh dục đùi vận động cơ bìu (nhánh sinh dục), đồng thời chi phối cảm giác cho da bìu phía trước và da phía trên mặt trước đùi (nhánh đùi).",
+    "en": "The genitofemoral nerve supplies cremaster (genital branch), and the skin of the anterior part of the scrotum and of the upper anterior part of the thigh (femoral branch)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -121,7 +121,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh bì đùi ngoài tách từ đám rối thắt lưng, rễ L2–L3.",
-    "en": "The lateral femoral cutaneous nerve comes from the lumbar plexus, roots L2–L3."
+    "en": "The lateral femoral cutaneous nerve arises from the lumbar plexus (roots L2–L3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -139,8 +139,8 @@
    "about": "nerve.lateral_femoral_cutaneous",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh bì đùi ngoài chỉ có cảm giác: da mặt ngoài đùi.",
-    "en": "The lateral femoral cutaneous nerve is sensory only: the skin of the lateral thigh."
+    "vi": "Thần kinh bì đùi ngoài là thần kinh cảm giác đơn thuần, chi phối da mặt ngoài đùi.",
+    "en": "The lateral femoral cutaneous nerve is purely sensory and supplies the skin of the lateral aspect of the thigh."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -159,7 +159,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh đùi tách từ đám rối thắt lưng, rễ L2–L4.",
-    "en": "The femoral nerve comes from the lumbar plexus, roots L2–L4."
+    "en": "The femoral nerve arises from the lumbar plexus (roots L2–L4)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -177,8 +177,8 @@
    "about": "nerve.femoral",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh đùi vận động cơ tứ đầu đùi, cơ may và cơ lược, cảm giác da mặt trước đùi.",
-    "en": "The femoral nerve supplies quadriceps femoris, sartorius and pectineus, and the skin of the front of the thigh."
+    "vi": "Thần kinh đùi vận động cơ tứ đầu đùi, cơ may và cơ lược, đồng thời chi phối cảm giác cho da mặt trước đùi.",
+    "en": "The femoral nerve supplies quadriceps femoris, sartorius and pectineus, and the skin of the anterior aspect of the thigh."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -215,8 +215,8 @@
    "about": "nerve.saphenous",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh hiển chỉ có cảm giác: da mặt trong cẳng chân và bờ trong bàn chân.",
-    "en": "The saphenous nerve is sensory only: the skin of the medial leg and the medial side of the foot."
+    "vi": "Thần kinh hiển là thần kinh cảm giác đơn thuần, chi phối da mặt trong cẳng chân và bờ trong bàn chân.",
+    "en": "The saphenous nerve is purely sensory and supplies the skin of the medial aspect of the leg and the medial side of the foot."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -235,7 +235,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh bịt tách từ đám rối thắt lưng, rễ L2–L4.",
-    "en": "The obturator nerve comes from the lumbar plexus, roots L2–L4."
+    "en": "The obturator nerve arises from the lumbar plexus (roots L2–L4)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -253,8 +253,8 @@
    "about": "nerve.obturator",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh bịt vận động các cơ khép đùi, cơ thon và cơ bịt ngoài, cảm giác da mặt trong đùi.",
-    "en": "The obturator nerve supplies the adductors of the thigh, gracilis and obturator externus, and the skin of the medial thigh."
+    "vi": "Thần kinh bịt vận động các cơ khép đùi, cơ thon và cơ bịt ngoài, đồng thời chi phối cảm giác cho da mặt trong đùi.",
+    "en": "The obturator nerve supplies the adductors of the thigh, gracilis and obturator externus, and the skin of the medial aspect of the thigh."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -273,7 +273,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh mông trên tách từ đám rối cùng, rễ L4–S1.",
-    "en": "The superior gluteal nerve comes from the sacral plexus, roots L4–S1."
+    "en": "The superior gluteal nerve arises from the sacral plexus (roots L4–S1)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -292,7 +292,7 @@
    "kind": "function",
    "text": {
     "vi": "Thần kinh mông trên vận động cơ mông nhỡ, cơ mông bé và cơ căng mạc đùi; không có nhánh cảm giác da.",
-    "en": "The superior gluteal nerve supplies gluteus medius, gluteus minimus and tensor fasciae latae; it has no skin branch."
+    "en": "The superior gluteal nerve supplies gluteus medius, gluteus minimus and tensor fasciae latae; it has no cutaneous branch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -311,7 +311,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh mông dưới tách từ đám rối cùng, rễ L5–S2.",
-    "en": "The inferior gluteal nerve comes from the sacral plexus, roots L5–S2."
+    "en": "The inferior gluteal nerve arises from the sacral plexus (roots L5–S2)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -330,7 +330,7 @@
    "kind": "function",
    "text": {
     "vi": "Thần kinh mông dưới vận động cơ mông lớn; không có nhánh cảm giác da.",
-    "en": "The inferior gluteal nerve supplies gluteus maximus; it has no skin branch."
+    "en": "The inferior gluteal nerve supplies gluteus maximus; it has no cutaneous branch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -387,7 +387,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh cơ bịt trong tách từ đám rối cùng, rễ L5–S2.",
-    "en": "The nerve to obturator internus comes from the sacral plexus, roots L5–S2."
+    "en": "The nerve to obturator internus arises from the sacral plexus (roots L5–S2)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -425,7 +425,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh cơ vuông đùi tách từ đám rối cùng, rễ L4–S1.",
-    "en": "The nerve to quadratus femoris comes from the sacral plexus, roots L4–S1."
+    "en": "The nerve to quadratus femoris arises from the sacral plexus (roots L4–S1)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -463,7 +463,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh bì đùi sau tách từ đám rối cùng, rễ S1–S3.",
-    "en": "The posterior femoral cutaneous nerve comes from the sacral plexus, roots S1–S3."
+    "en": "The posterior femoral cutaneous nerve arises from the sacral plexus (roots S1–S3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -481,8 +481,8 @@
    "about": "nerve.posterior_femoral_cutaneous",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh bì đùi sau chỉ có cảm giác: da phần dưới mông và mặt sau đùi.",
-    "en": "The posterior femoral cutaneous nerve is sensory only: the skin of the lower buttock and the back of the thigh."
+    "vi": "Thần kinh bì đùi sau là thần kinh cảm giác đơn thuần, chi phối da phần dưới mông và mặt sau đùi.",
+    "en": "The posterior femoral cutaneous nerve is purely sensory and supplies the skin of the lower part of the buttock and the posterior aspect of the thigh."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -501,7 +501,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh thẹn tách từ đám rối cùng, rễ S2–S4.",
-    "en": "The pudendal nerve comes from the sacral plexus, roots S2–S4."
+    "en": "The pudendal nerve arises from the sacral plexus (roots S2–S4)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -519,7 +519,7 @@
    "about": "nerve.pudendal",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh thẹn vận động các cơ đáy chậu, cơ thắt ngoài hậu môn và cơ thắt ngoài niệu đạo, cảm giác da vùng đáy chậu và cơ quan sinh dục ngoài.",
+    "vi": "Thần kinh thẹn vận động các cơ đáy chậu, cơ thắt ngoài hậu môn và cơ thắt ngoài niệu đạo, đồng thời chi phối cảm giác cho da vùng đáy chậu và cơ quan sinh dục ngoài.",
     "en": "The pudendal nerve supplies the perineal muscles and the external anal and urethral sphincters, and the skin of the perineum and the external genitalia."
    },
    "depth": "core",
@@ -539,7 +539,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh ngồi tách từ đám rối cùng, rễ L4–S3.",
-    "en": "The sciatic nerve comes from the sacral plexus, roots L4–S3."
+    "en": "The sciatic nerve arises from the sacral plexus (roots L4–S3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -557,7 +557,7 @@
    "about": "nerve.sciatic",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh ngồi vận động các cơ vùng đùi sau và phần ụ ngồi của cơ khép lớn; qua hai nhánh tận, nó chi phối cẳng chân và bàn chân.",
+    "vi": "Thần kinh ngồi vận động các cơ vùng đùi sau và phần ụ ngồi của cơ khép lớn; qua hai nhánh tận, thần kinh ngồi chi phối cẳng chân và bàn chân.",
     "en": "The sciatic nerve supplies the hamstrings and the hamstring part of adductor magnus; through its two terminal branches it supplies the leg and foot."
    },
    "depth": "core",
@@ -595,8 +595,8 @@
    "about": "nerve.tibial",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh chày vận động các cơ vùng cẳng chân sau và hầu hết các cơ gan chân, cảm giác da gan chân.",
-    "en": "The tibial nerve supplies the muscles of the back of the leg and most muscles of the sole, and the skin of the sole."
+    "vi": "Thần kinh chày vận động các cơ vùng cẳng chân sau và hầu hết các cơ gan chân, đồng thời chi phối cảm giác cho da gan chân.",
+    "en": "The tibial nerve supplies the muscles of the posterior compartment of the leg and most of the muscles of the sole, and the skin of the sole."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -633,8 +633,8 @@
    "about": "nerve.medial_plantar",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh gan chân trong vận động cơ dạng ngón chân cái, cơ gấp các ngón chân ngắn, cơ gấp ngón chân cái ngắn và cơ giun thứ nhất, cảm giác da phần trong gan chân.",
-    "en": "The medial plantar nerve supplies abductor hallucis, flexor digitorum brevis, flexor hallucis brevis and the first lumbrical, and the skin of the medial sole."
+    "vi": "Thần kinh gan chân trong vận động cơ dạng ngón chân cái, cơ gấp các ngón chân ngắn, cơ gấp ngón chân cái ngắn và cơ giun thứ nhất, đồng thời chi phối cảm giác cho da phần trong gan chân.",
+    "en": "The medial plantar nerve supplies abductor hallucis, flexor digitorum brevis, flexor hallucis brevis and the first lumbrical, and the skin of the medial part of the sole."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -671,8 +671,8 @@
    "about": "nerve.lateral_plantar",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh gan chân ngoài vận động cơ vuông gan chân, cơ dạng ngón chân út, cơ gấp ngón chân út ngắn, cơ khép ngón chân cái, các cơ gian cốt và ba cơ giun ngoài, cảm giác da phần ngoài gan chân và ngón út.",
-    "en": "The lateral plantar nerve supplies quadratus plantae, abductor digiti minimi, flexor digiti minimi brevis, adductor hallucis, the interossei and the lateral three lumbricals, and the skin of the lateral sole and the little toe."
+    "vi": "Thần kinh gan chân ngoài vận động cơ vuông gan chân, cơ dạng ngón chân út, cơ gấp ngón chân út ngắn, cơ khép ngón chân cái, các cơ gian cốt và ba cơ giun ngoài, đồng thời chi phối cảm giác cho da phần ngoài gan chân và ngón út.",
+    "en": "The lateral plantar nerve supplies quadratus plantae, abductor digiti minimi, flexor digiti minimi brevis, adductor hallucis, the interossei and the lateral three lumbricals, and the skin of the lateral part of the sole and the little toe."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -709,8 +709,8 @@
    "about": "nerve.medial_sural_cutaneous",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh bì bắp chân trong chỉ có cảm giác: da mặt sau cẳng chân.",
-    "en": "The medial sural cutaneous nerve is sensory only: the skin of the back of the leg."
+    "vi": "Thần kinh bì bắp chân trong là thần kinh cảm giác đơn thuần, chi phối da mặt sau cẳng chân.",
+    "en": "The medial sural cutaneous nerve is purely sensory and supplies the skin of the posterior aspect of the leg."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -728,8 +728,8 @@
    "about": "nerve.sural",
    "kind": "origin",
    "text": {
-    "vi": "Thần kinh bắp chân được tạo bởi thần kinh bì bắp chân trong hợp với nhánh nối mác của thần kinh mác chung.",
-    "en": "The sural nerve is formed by the medial sural cutaneous nerve joined by the sural communicating branch of the common fibular nerve."
+    "vi": "Thần kinh bắp chân do thần kinh bì bắp chân trong hợp với nhánh nối mác của thần kinh mác chung tạo nên.",
+    "en": "The sural nerve is formed by the union of the medial sural cutaneous nerve with the sural communicating branch of the common fibular nerve."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -747,8 +747,8 @@
    "about": "nerve.sural",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh bắp chân chỉ có cảm giác: da phần dưới mặt sau ngoài cẳng chân và bờ ngoài bàn chân.",
-    "en": "The sural nerve is sensory only: the skin of the lower back of the leg and the lateral side of the foot."
+    "vi": "Thần kinh bắp chân là thần kinh cảm giác đơn thuần, chi phối da phần dưới mặt sau ngoài cẳng chân và bờ ngoài bàn chân.",
+    "en": "The sural nerve is purely sensory and supplies the skin of the lower part of the posterior aspect of the leg and the lateral side of the foot."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -785,8 +785,8 @@
    "about": "nerve.common_fibular",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh mác chung vận động đầu ngắn cơ nhị đầu đùi; qua thần kinh mác nông và mác sâu, nó chi phối các cơ khu cẳng chân ngoài, khu cẳng chân trước và mu chân.",
-    "en": "The common fibular nerve supplies the short head of biceps femoris; through the superficial and deep fibular nerves it supplies the lateral and anterior leg muscles and the dorsum of the foot."
+    "vi": "Thần kinh mác chung vận động đầu ngắn cơ nhị đầu đùi; qua thần kinh mác nông và mác sâu, thần kinh mác chung chi phối các cơ khu cẳng chân ngoài, khu cẳng chân trước và mu chân.",
+    "en": "The common fibular nerve supplies the short head of biceps femoris; through the superficial and deep fibular nerves it supplies the muscles of the lateral and anterior compartments of the leg and the dorsum of the foot."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -823,8 +823,8 @@
    "about": "nerve.lateral_sural_cutaneous",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh bì bắp chân ngoài chỉ có cảm giác: da mặt ngoài cẳng chân.",
-    "en": "The lateral sural cutaneous nerve is sensory only: the skin of the lateral leg."
+    "vi": "Thần kinh bì bắp chân ngoài là thần kinh cảm giác đơn thuần, chi phối da mặt ngoài cẳng chân.",
+    "en": "The lateral sural cutaneous nerve is purely sensory and supplies the skin of the lateral aspect of the leg."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -861,8 +861,8 @@
    "about": "nerve.superficial_fibular",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh mác nông vận động cơ mác dài và cơ mác ngắn, cảm giác da phần dưới mặt ngoài cẳng chân và phần lớn mu chân.",
-    "en": "The superficial fibular nerve supplies fibularis longus and fibularis brevis, and the skin of the lower lateral leg and most of the dorsum of the foot."
+    "vi": "Thần kinh mác nông vận động cơ mác dài và cơ mác ngắn, đồng thời chi phối cảm giác cho da phần dưới mặt ngoài cẳng chân và phần lớn mu chân.",
+    "en": "The superficial fibular nerve supplies fibularis longus and fibularis brevis, and the skin of the lower lateral part of the leg and most of the dorsum of the foot."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -899,8 +899,8 @@
    "about": "nerve.deep_fibular",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh mác sâu vận động các cơ khu cẳng chân trước và các cơ mu chân, cảm giác da kẽ ngón chân thứ nhất.",
-    "en": "The deep fibular nerve supplies the muscles of the anterior leg and of the dorsum of the foot, and the skin of the first web space."
+    "vi": "Thần kinh mác sâu vận động các cơ khu cẳng chân trước và các cơ mu chân, đồng thời chi phối cảm giác cho da kẽ ngón chân thứ nhất.",
+    "en": "The deep fibular nerve supplies the muscles of the anterior compartment of the leg and of the dorsum of the foot, and the skin of the first web space."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1419,7 +1419,7 @@
    "kind": "innervation",
    "text": {
     "vi": "Thần kinh mác chung chi phối vận động đầu ngắn cơ nhị đầu đùi.",
-    "en": "The common fibular nerve supplies short head of biceps femoris."
+    "en": "The common fibular nerve supplies the short head of biceps femoris."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1919,7 +1919,7 @@
    "kind": "innervation",
    "text": {
     "vi": "Thần kinh gan chân ngoài chi phối vận động các cơ gian cốt mu chân.",
-    "en": "The lateral plantar nerve supplies dorsal interossei."
+    "en": "The lateral plantar nerve supplies the dorsal interossei."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1939,7 +1939,7 @@
    "kind": "innervation",
    "text": {
     "vi": "Thần kinh gan chân ngoài chi phối vận động các cơ gian cốt gan chân.",
-    "en": "The lateral plantar nerve supplies plantar interossei."
+    "en": "The lateral plantar nerve supplies the plantar interossei."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1996,7 +1996,7 @@
    "about": "n_lumbar_plexus",
    "kind": "origin",
    "text": {
-    "vi": "Đám rối thắt lưng được tạo bởi ngành trước các thần kinh gai sống thắt lưng 1 đến 4 (L1–L4).",
+    "vi": "Đám rối thắt lưng do ngành trước của các thần kinh gai sống thắt lưng 1 đến 4 (L1–L4) tạo nên.",
     "en": "The lumbar plexus is formed by the anterior rami of the first to fourth lumbar spinal nerves (L1–L4)."
    },
    "depth": "core",
@@ -2015,7 +2015,7 @@
    "about": "n_sacral_plexus",
    "kind": "origin",
    "text": {
-    "vi": "Đám rối cùng được tạo bởi thân thắt lưng cùng (L4–L5) và ngành trước các thần kinh gai sống cùng 1 đến 4 (S1–S4).",
+    "vi": "Đám rối cùng do thân thắt lưng cùng (L4–L5) và ngành trước của các thần kinh gai sống cùng 1 đến 4 (S1–S4) tạo nên.",
     "en": "The sacral plexus is formed by the lumbosacral trunk (L4–L5) and the anterior rami of the first to fourth sacral spinal nerves (S1–S4)."
    },
    "depth": "core",

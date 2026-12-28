@@ -16,29 +16,29 @@
    "text": {
     "core": [
      {
-      "vi": "Sụn vách mũi là một mảnh sụn trong hình gần tứ giác, nằm trên mặt phẳng giữa; nó tạo nên phần trước của vách mũi, ngăn hai ổ mũi.",
-      "en": "The septal nasal cartilage is a four-sided plate of hyaline cartilage in the median plane; it forms the front part of the nasal septum, between the two nasal cavities.",
+      "vi": "Sụn vách mũi là một mảnh sụn trong hình gần tứ giác, nằm trên mặt phẳng giữa; sụn này tạo nên phần trước của vách mũi, ngăn cách hai ổ mũi.",
+      "en": "The septal nasal cartilage is a quadrilateral plate of hyaline cartilage in the median plane; it forms the anterior part of the nasal septum, between the two nasal cavities.",
       "facts_in_text": [
        "f.nose.septal_cartilage.identity"
       ]
      },
      {
-      "vi": "Phía sau trên, sụn nối với mảnh thẳng đứng xương sàng; phía sau dưới với xương lá mía; bờ dưới tựa lên mỏm khẩu cái của hai xương hàm trên.",
-      "en": "Behind and above it joins the perpendicular plate of the ethmoid, behind and below the vomer; its lower border rests on the palatine processes of the maxillae.",
+      "vi": "Ở phía sau trên, sụn nối với mảnh thẳng đứng xương sàng; ở phía sau dưới, sụn nối với xương lá mía; bờ dưới tựa lên mỏm khẩu cái của hai xương hàm trên.",
+      "en": "Posterosuperiorly it is attached to the perpendicular plate of the ethmoid and posteroinferiorly to the vomer; its inferior border rests on the palatine processes of the maxillae.",
       "facts_in_text": [
        "f.nose.septal_cartilage.bones"
       ]
      },
      {
       "vi": "Bờ trước trên của sụn nối với hai xương mũi; dưới xương mũi, sụn nâng đỡ sống mũi.",
-      "en": "Its front upper border is attached to the nasal bones; below them it supports the dorsum of the nose.",
+      "en": "Its anterosuperior border is attached to the nasal bones; below them it supports the dorsum of the nose.",
       "facts_in_text": [
        "f.nose.septal_cartilage.dorsum"
       ]
      },
      {
-      "vi": "Phía trước trên, sụn liên tiếp với hai sụn mũi bên; phía trước dưới, nó nối với trụ trong của hai sụn cánh mũi lớn.",
-      "en": "In front and above it is continuous with the two lateral cartilages; in front and below it meets the medial crura of the two major alar cartilages.",
+      "vi": "Phía trước trên, sụn liên tiếp với hai sụn mũi bên; phía trước dưới, sụn nối với trụ trong của hai sụn cánh mũi lớn.",
+      "en": "Anterosuperiorly it is continuous with the two lateral cartilages; anteroinferiorly it is connected to the medial crura of the two major alar cartilages.",
       "facts_in_text": [
        "f.nose.septal_cartilage.cartilages"
       ]
@@ -47,7 +47,7 @@
     "extra": [
      {
       "vi": "Từ phía sau của sụn, một dải sụn hẹp gọi là mỏm sau có thể kéo dài ra sau, nằm giữa mảnh thẳng đứng xương sàng ở trên và xương lá mía ở dưới.",
-      "en": "From the back of the cartilage a narrow strip, the posterior process, may run backwards between the perpendicular plate of the ethmoid above and the vomer below.",
+      "en": "From the posterior part of the cartilage a narrow strip, the posterior process, may extend backwards between the perpendicular plate of the ethmoid above and the vomer below.",
       "facts_in_text": [
        "f.nose.septal_cartilage.process"
       ]
@@ -77,15 +77,15 @@
    "text": {
     "core": [
      {
-      "vi": "Sụn mũi bên là mảnh sụn dẹt hình tam giác, nằm ngay dưới xương mũi; nó tạo phần trên của thành bên mũi ngoài.",
-      "en": "The lateral nasal cartilage is a flat, triangular plate just below the nasal bone; it forms the upper part of the side wall of the external nose.",
+      "vi": "Sụn mũi bên là mảnh sụn dẹt hình tam giác, nằm ngay dưới xương mũi; sụn này tạo nên phần trên của thành bên mũi ngoài.",
+      "en": "The lateral nasal cartilage is a flat, triangular plate just below the nasal bone; it forms the upper part of the lateral wall of the external nose.",
       "facts_in_text": [
        "f.nose.lateral_cartilage.identity"
       ]
      },
      {
       "vi": "Bờ trên bám vào xương mũi và mỏm trán xương hàm trên; bờ trước liên tiếp với sụn vách mũi; bờ dưới nối với sụn cánh mũi lớn bằng mô xơ.",
-      "en": "Its upper border is attached to the nasal bone and the frontal process of the maxilla; its front border is continuous with the septal cartilage; fibrous tissue ties its lower border to the major alar cartilage.",
+      "en": "Its superior border is attached to the nasal bone and the frontal process of the maxilla; its anterior border is continuous with the septal cartilage; fibrous tissue connects its inferior border to the major alar cartilage.",
       "facts_in_text": [
        "f.nose.lateral_cartilage.borders"
       ]
@@ -94,7 +94,7 @@
     "extra": [
      {
       "vi": "Danh pháp giải phẫu quốc tế xếp sụn này là mỏm bên của sụn vách mũi, vì ở phía trên hai sụn liền nhau.",
-      "en": "Terminologia Anatomica lists it as the lateral process of the septal nasal cartilage, because the two are one piece above.",
+      "en": "Terminologia Anatomica lists it as the lateral process of the septal nasal cartilage, because the two are continuous superiorly.",
       "facts_in_text": [
        "f.nose.lateral_cartilage.process"
       ]
@@ -122,29 +122,29 @@
    "text": {
     "core": [
      {
-      "vi": "Sụn cánh mũi lớn là mảnh sụn mỏng, mềm dẻo nằm ngay dưới sụn mũi bên; nó gập lại thành hai trụ ôm lấy lỗ mũi trước cùng bên.",
-      "en": "The major alar cartilage is a thin, flexible plate just below the lateral cartilage, folded on itself into two crura around the nostril of its side.",
+      "vi": "Sụn cánh mũi lớn là mảnh sụn mỏng, mềm dẻo nằm ngay dưới sụn mũi bên; sụn này gập lại thành hai trụ ôm lấy lỗ mũi trước cùng bên.",
+      "en": "The major alar cartilage is a thin, flexible plate just below the lateral cartilage, folded on itself to form two crura around the nostril of its own side.",
       "facts_in_text": [
        "f.nose.major_alar_cartilage.identity"
       ]
      },
      {
       "vi": "Trụ ngoài nâng đỡ cánh mũi; trụ trong đi vào phần di động của vách mũi, nằm sát trụ trong của sụn bên đối diện.",
-      "en": "The lateral crus supports the ala (wing) of the nose; the medial crus runs into the mobile part of the septum, beside the medial crus of the other side.",
+      "en": "The lateral crus supports the ala (wing) of the nose; the medial crus extends into the mobile part of the septum, alongside the medial crus of the opposite side.",
       "facts_in_text": [
        "f.nose.major_alar_cartilage.crura"
       ]
      },
      {
       "vi": "Hai sụn cánh mũi lớn tạo khung cho đỉnh mũi và bao quanh hai lỗ mũi trước.",
-      "en": "The two major alar cartilages frame the apex (tip) of the nose and surround the nostrils.",
+      "en": "The two major alar cartilages form the framework of the apex (tip) of the nose and surround the nostrils.",
       "facts_in_text": [
        "f.nose.major_alar_cartilage.apex"
       ]
      },
      {
       "vi": "Phía trên, mô xơ nối sụn với sụn mũi bên; phía sau, mô xơ nối trụ ngoài với ba hoặc bốn sụn cánh mũi nhỏ.",
-      "en": "Above, fibrous tissue ties it to the lateral cartilage; behind, fibrous tissue ties the lateral crus to three or four minor alar cartilages.",
+      "en": "Superiorly, fibrous tissue connects it to the lateral cartilage; posteriorly, fibrous tissue connects the lateral crus to three or four minor alar cartilages.",
       "facts_in_text": [
        "f.nose.major_alar_cartilage.ties"
       ]
@@ -174,21 +174,21 @@
     "core": [
      {
       "vi": "Khung sụn nâng đỡ phần dưới của mũi ngoài; phần trên là khung xương, gồm hai xương mũi, phần mũi xương trán và mỏm trán của hai xương hàm trên.",
-      "en": "Cartilage supports the lower part of the external nose; the upper part is bone: the nasal bones, the nasal part of the frontal bone and the frontal processes of the maxillae.",
+      "en": "A cartilaginous framework supports the lower part of the external nose; the upper part has a bony framework formed by the nasal bones, the nasal part of the frontal bone and the frontal processes of the maxillae.",
       "facts_in_text": [
        "f.nasal_cartilages.frame"
       ]
      },
      {
       "vi": "Các sụn mũi gồm sụn vách mũi, hai sụn mũi bên, hai sụn cánh mũi lớn, cùng các sụn nhỏ: các sụn cánh mũi nhỏ, các sụn mũi phụ và sụn lá mía mũi. Mô hình này chỉ có năm sụn lớn.",
-      "en": "The nasal cartilages are the septal cartilage, two lateral cartilages and two major alar cartilages, with the small ones: the minor alar, accessory and vomeronasal cartilages. This model shows the five large ones only.",
+      "en": "The nasal cartilages comprise the septal cartilage, two lateral cartilages and two major alar cartilages, together with smaller ones: the minor alar, accessory and vomeronasal cartilages. This model shows only the five large cartilages.",
       "facts_in_text": [
        "f.nasal_cartilages.list"
       ]
      },
      {
       "vi": "Các sụn mũi là sụn trong.",
-      "en": "The nasal cartilages are hyaline cartilage.",
+      "en": "The nasal cartilages consist of hyaline cartilage.",
       "facts_in_text": [
        "f.nasal_cartilages.hyaline"
       ]
