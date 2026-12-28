@@ -87,6 +87,9 @@ How a text gets its new wording (`texts.py`):
    covers the texts a later build adds.
 3. Texts built from a sentence follow it by themselves: `Xương chậu: ` in front of the sentence (joint cards,
    the reason after a wrong answer), the sentence with a blank (fill-in questions), several sentences joined.
+   When the blank hides the very words that changed, the fill-in cannot follow and `fix.py` says so
+   ("cannot follow"). Write the fill-in into a table: with its new wording, or with itself as the new
+   wording when it is right as it stands.
 4. `rules.py` `SWAPS`: a word with one right form everywhere (`big toe` to `great toe`, `toward` to `towards`,
    `forward` to `forwards` where it is an adverb).
 

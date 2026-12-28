@@ -80,6 +80,11 @@ def encode(value, like):
     return json.dumps(value, ensure_ascii='\\u' in like and not re.search(r'[^\x00-\x7f]', like))
 
 
+# A fill-in whose blank hides the very words that changed cannot follow its sentence, and needs no change. A table
+# says so by naming the text as its own new wording; fix.py then stops asking for it.
+KEPT = {lang: set() for lang in LANGS}
+
+
 def load_tables(here=HERE):
     """{'vi': {old: new}, 'en': {old: new}} from tables/<lang>-*.json. A new text is never itself an old one."""
     tables = {lang: {} for lang in LANGS}
@@ -99,7 +104,8 @@ def load_tables(here=HERE):
                 new = table[new]
             table[old] = new
         for old, new in list(table.items()):
-            if old == new:
+            if old == new:   # "text": the same text. A built text that is right as it is (see KEPT)
+                KEPT[lang].add(old)
                 del table[old]
     return tables
 
@@ -263,7 +269,8 @@ class Rewriter:
             if len(results) == 1:
                 made = results.pop()
                 return (made, 'built') if made != value else (None, None)
-            self.failed.append((lang, value, ways[0][1]))
+            if value not in KEPT[lang]:
+                self.failed.append((lang, value, ways[0][1]))
             return None, None
         parts = pieces(value)
         if len(parts) > 1:   # several sentences in one text: each follows its own table entry or rule

@@ -162,7 +162,7 @@ BRANCH_FACTS = {
     ('mandibular', 'nerve_to_mylohyoid'): ('Thần kinh cơ hàm móng tách từ thần kinh huyệt răng dưới trước khi nó vào lỗ hàm dưới, và vận động cơ hàm móng và bụng trước cơ nhị thân.',
                                            'The nerve to mylohyoid leaves the inferior alveolar nerve before it enters the mandibular foramen and supplies mylohyoid and the anterior belly of digastric.',
                                            [YH, 'wp-nerve-to-mylohyoid']),
-    ('mandibular', 'mental_nerve'): ('Thần kinh cằm cảm giác cho da cằm và môi dưới.', 'The mental nerve carries sensation from the skin of the chin and the lower lip.',
+    ('mandibular', 'mental_nerve'): ('Thần kinh cằm chi phối cảm giác cho da cằm và môi dưới.', 'The mental nerve carries sensation from the skin of the chin and the lower lip.',
                                      [YH, 'wp-mental-nerve']),
     ('mandibular', 'buccal_nerve'): ('Thần kinh má cảm giác cho da và niêm mạc má.', 'The buccal nerve carries sensation from the skin and mucosa of the cheek.',
                                      [YH, 'wp-buccal-nerve']),

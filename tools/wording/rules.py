@@ -26,6 +26,12 @@ RULES = {
         # orientation of a bone (the page's own wording of this question is q_orientation in js/i18n.js)
         (r'^How do you hold this bone the right way up, and which side is it\?$', 'How is this bone oriented, and which side does it belong to?'),
         (r'^The name (?P<a>[^:]+) spells its attachments: (?P<b>.+)$', r'The name \g<a> spells out its attachments: \g<b>'),
+        # the teeth: neighbours and opposing teeth of each tooth (one sentence shape for all 28)
+        (r'^Towards the midline(?: \(mesial\))? it touches (?P<a>\d+)(?P<p>, its partner across the midline)?; away from the midline \(distal\) it touches (?P<b>\d+)\.$',
+         r'Mesially (towards the midline) it is in contact with tooth \g<a>\g<p>; distally (away from the midline) with tooth \g<b>.'),
+        (r'^Towards the midline \(mesial\) it touches (?P<a>\d+); behind it \(distal\) the model has no tooth; in life the wisdom tooth (?P<b>\d+) sits there when present\.$',
+         r'Mesially (towards the midline) it is in contact with tooth \g<a>; distally the model has no tooth: in life the wisdom tooth \g<b> lies there when present.'),
+        (r'^In a normal bite it meets (?P<r>.+)$', r'In normal occlusion it occludes with \g<r>'),
     ],
 }
 
