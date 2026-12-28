@@ -24,7 +24,7 @@
 // own=0 in the address: the browser's own memory, as before (to compare).
 
 const SAMPLES = 4;        // a pixel, for the smooth edges: what the browsers take themselves
-const KEEP_MS = 10000;    // memory that the next movement does not need is given back when nothing was drawn into it for so long
+const KEEP_MS = 60000;    // memory that the next movement does not need is given back when nothing was drawn into it for so long (as long as js/awake.js keeps the rest at hand)
 const AHEAD_MS = 400;     // the next movement's memory is made in a quiet moment, this long after a frame at rest
 const NOTHING = [ 0, 0, 0, 0 ], NO_PART = [ 1, 1, 1, 1 ];   // an empty picture, and an empty map (js/edge-ink.js: the background)
 const ATTRIBUTES = { alpha: true, depth: false, stencil: false, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: false,
@@ -270,6 +270,17 @@ export class Picture {
       this._bind( gl.FRAMEBUFFER, null );
       if ( ! this._later ) this._later = setTimeout( this._tidy, KEEP_MS );
     }, AHEAD_MS );
+  }
+  // The finished picture's memory, there and at hand on the chip (js/awake.js): wiped, and what is in it given up again
+  atHand() {
+    const gl = this.gl, W = this.canvas.width, H = this.canvas.height, { color, depth, stencil } = this.v.renderer.state.buffers;
+    this.v.renderer.state.bindFramebuffer( gl.FRAMEBUFFER, null );
+    const s = this.sets.find( ( s ) => ! s.two && s.w === W && s.h === H ) || this._set( W, H );
+    this._bind( gl.FRAMEBUFFER, s.all );
+    color.setMask( true ); depth.setMask( true ); stencil.setMask( 0xffffffff );
+    gl.clear( gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT );
+    gl.invalidateFramebuffer( gl.FRAMEBUFFER, [ gl.COLOR_ATTACHMENT0, ...this._deep ] );
+    this._bind( gl.FRAMEBUFFER, null );
   }
   // Memory that nothing was drawn into for a while and that the next movement does not need goes back to the device.
   _tidy = () => {

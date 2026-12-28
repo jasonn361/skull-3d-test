@@ -58,13 +58,14 @@ export class Awake {
       this._played = false;
       v._draw();
       if ( ! this._played ) this.play();
-      P.gl.flush();
     } catch ( e ) {
       if ( ++ this.fails >= 3 ) { this.off = true; this.why = String( e?.message || e ); console.warn( 'the model is not kept at hand: ' + this.why ); }
     } finally {
       G.onTheMove = G.sparing = false; G.lighter.rested(); Object.assign( G.last, last );
       P.leave(); v._order = null;
       v.setRatioNow( ratio );
+      P.atHand();   // (a tap draws the finished picture)
+      P.gl.flush();
     }
     this._at = now(); this.times ++; this.ms = Math.max( this.ms, this._at - t0 );
     return true;
