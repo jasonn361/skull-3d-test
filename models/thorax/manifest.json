@@ -261,7 +261,7 @@
    "side": "R",
    "en": "Second rib (right)",
    "vi": "Xương sườn II (phải)",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Second rib.r",
    "triangles": {
@@ -294,7 +294,7 @@
    "side": "L",
    "en": "Second rib (left)",
    "vi": "Xương sườn II (trái)",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Second rib.l",
    "triangles": {
@@ -657,7 +657,7 @@
    "side": "R",
    "en": "Eighth rib (right)",
    "vi": "Xương sườn VIII (phải)",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Eighth rib.r",
    "triangles": {
@@ -690,7 +690,7 @@
    "side": "L",
    "en": "Eighth rib (left)",
    "vi": "Xương sườn VIII (trái)",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Eighth rib.l",
    "triangles": {
@@ -1251,7 +1251,7 @@
    "side": "R",
    "en": "Costal cartilage 5 (right)",
    "vi": "Sụn sườn V (phải)",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Costal cartilage of fifth rib.r",
    "triangles": {
@@ -1284,7 +1284,7 @@
    "side": "L",
    "en": "Costal cartilage 5 (left)",
    "vi": "Sụn sườn V (trái)",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Costal cartilage of fifth rib.l",
    "triangles": {

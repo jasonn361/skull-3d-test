@@ -237,8 +237,9 @@ Jaw, skull base, spine, ribcage and pelvis (`joints_skull.py`, `joints_vertebral
   touch), the first costal notch (its cartilage is joined to the bone, no joint space). The costochondral
   and interchondral joints are the costal cartilages themselves.
 
-Colour: one light blue for every cartilage in both looks, so that it is told at a glance from cream
-bone, white ligaments and grey capsules. It is set once, in `js/tissue.js` (`CARTILAGE_COLOUR`), for
+Colour: one soft green for every cartilage in both looks, so that it is told at a glance from cream
+bone, white ligaments and grey capsules, and never looks like the blue highlight of a picked part (it was
+light blue, as in VTT's figures, until the person saw the two side by side on 2026-12-28). It is set once, in `js/tissue.js` (`CARTILAGE_COLOUR`), for
 the whole cartilage layer (nose, ear, larynx, ribs), for these sheets and for the menisci, labra and
 discs that lie among the ligaments; the colours in the model lists are not used for them. The ligaments'
 and capsules' own tones come from `tools/ligaments/tones.py`. The card's group line reads "Sụn khớp" /

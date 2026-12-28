@@ -75,20 +75,25 @@ const VIEW_MARK_RAD = 0.1;
 const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m4 = new THREE.Matrix4();
 const _v1 = new THREE.Vector3(), _zero = new THREE.Vector3(), _sph = new THREE.Spherical();
 // Selection (2026-12-07.11, the owner's wish: no blue fill, no greyed-out rest): every part keeps
-// its own colours, the selected one included; the selected part gets a thin soft sky blue outline (the owner's wish of 2026-12-08: less obstructive, thinner and lighter)
+// its own colours, the selected one included; the selected part gets a thin blue outline
 // (SEL_WIDTH CSS px) with a thin dark rim outside it (SEL_RIM px more), so it reads on the dark
 // and the light page and next to every bone. The outline goes round the part's whole shape on
 // screen, drawn over its neighbours (a tooth or a nasal bone sits among other parts, where a
-// depth-tested outline hardly showed), and also round the parts of it that others hide. The soft sky blue (#6EC1FF) is more saturated than
-// any colour-by-bone colour (chroma 0.085, see main.js) and was picked to stay clear of them
-// (the bone colours sit between warm and green hues). Where other parts hide the
-// selected one, the x-ray shows it as a see-through soft blue layer. A short soft pulse (outline a
-// little wider, the x-ray a little stronger, SEL_PULSE_MS) marks a new selection; none with
+// depth-tested outline hardly showed), and also round the parts of it that others hide.
+// 2026-12-28, the person: "The highlight on some parts isnt the visible". The line was a pale sky blue (#6EC1FF, 2.5 px):
+// among the many nerves, vessels, tendons and ligaments of a region it was one more light line. It is a clear blue now
+// (chroma 0.17, twice that of any colour-by-bone colour, see sections.js; nothing else in the model has it: veins are
+// darker, cartilage is no longer blue, see tissue.js), half a pixel wider, and a soft glow lies round it, which tells
+// at a glance where the picked part is however small or thin it is, and hides next to nothing.
+// Where other parts hide the selected one, the x-ray shows it as a see-through blue layer. A short soft pulse (outline
+// and glow a little wider, the x-ray a little stronger, SEL_PULSE_MS) marks a new selection; none with
 // prefers-reduced-motion.
-const SEL_COLOR = new THREE.Color( '#6EC1FF' );
+const SEL_COLOR = new THREE.Color( '#2F9DFF' );
 const SEL_RIM_COLOR = new THREE.Color( '#06243D' );
-const SEL_WIDTH = 2.5;
+const SEL_WIDTH = 3;
 const SEL_RIM = 1;
+// the glow, in bands from the rim outwards: how far each reaches from the part (CSS px), how strong it is
+const SEL_GLOW = [ [ 5.5, 0.5 ], [ 7.5, 0.34 ], [ 9.5, 0.2 ], [ 12, 0.09 ] ];
 const SEL_XRAY_ALPHA = 0.28;
 const SEL_XRAY_FOCUS_ALPHA = 0.12; // selectFocus sections: the rest is greyed, so a fainter see-through layer
 const ASKED_XRAY_ALPHA = 0.45; // the parts a question asks about: nothing else says which part is meant
@@ -706,7 +711,7 @@ export class Viewer {
     // (js/muscle_motion.js). They are not among the parts above and have no place in the scene: part id -> { def, aux, mesh: { geometry } }
     this.playParts = manifest.playParts?.length ? new Map( manifest.playParts.map( ( p ) => [ p.def.id, { ...p, mesh: null } ] ) ) : null;
     // the selection's look (read by the self-test): its outline colour and width
-    this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, pulseMs: SEL_PULSE_MS };
+    this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, glow: SEL_GLOW, pulseMs: SEL_PULSE_MS };
     this._pulse = null; // { id, t0 }: the soft pulse of a new selection
     // The blue outline of the selected part and its dark rim: its hull, drawn after the x-ray
     // without the depth test, only where the stencil does not hold 1. The selected part's own
@@ -737,13 +742,23 @@ export class Viewer {
     this.xray.matrixAutoUpdate = false;
     this.xray.visible = false;
     this.root.add( this.xray );
-    // these three mark one part; a question about several parts has a set for each (_markSet), with the same materials
-    this._marks = [ { xray: this.xray, rim: this.selRim, line: this.selLine, part: null } ];
+    // the glow round it: the same hull again, wider and see-through, under the rim. A second bit of the stencil keeps each
+    // pixel to one band (the innermost comes first), and like the line it leaves out what the part itself covers
+    this.selGlow = SEL_GLOW.map( ( [ width, alpha ], i ) => {
+      const m = selHull( SEL_COLOR, width, 3.5 + i / 10 ), mat = m.material;
+      mat.name = 'glow';
+      mat.fragmentShader = this.xray.material.fragmentShader;   // (a colour and how strong it is)
+      mat.uniforms.uAlpha = { value: alpha };
+      Object.assign( mat, { stencilRef: 0, stencilFunc: THREE.EqualStencilFunc, stencilFuncMask: 3, stencilWriteMask: 2, stencilZPass: THREE.InvertStencilOp } );
+      return m;
+    } );
+    // these mark one part; a question about several parts has a set for each (_markSet), with the same materials
+    this._marks = [ { xray: this.xray, rim: this.selRim, line: this.selLine, glow: this.selGlow, part: null } ];
     // what the first tap draws with is made ready before it (js/ahead.js)
     this.ahead = new DrawnAhead( this );
     const some = [ ...this.parts.values() ][ 0 ];
     if ( some ) this.ahead.add( some.mat ); // (a picked part is drawn on its own: js/together.js)
-    for ( const m of [ this.xray, this.selRim ] ) this.ahead.add( m.material ); // (selLine has selRim's program)
+    for ( const m of [ this.xray, this.selRim, this.selGlow[ 0 ] ] ) this.ahead.add( m.material ); // (selLine has selRim's program, the glow's bands have one)
     if ( new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ) this.ahead.add( fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ), null, true ); // ("Only this" leaves the other layers pale)
     this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
     this.riders = new Riders( this );
@@ -1426,7 +1441,7 @@ export class Viewer {
     const list = asked.length ? asked : [ sel ];
     const show = !! asked.length || ( can( sel ) && ! this._plain );
     const color = asked.length ? this._tints.get( asked[ 0 ].def.id ).base : SEL_COLOR;
-    for ( const m of [ this.xray, this.selLine ] ) m.material.uniforms.uColor.value.copy( color );
+    for ( const m of [ this.xray, this.selLine, ...this.selGlow ] ) m.material.uniforms.uColor.value.copy( color );
     this.xray.material.uniforms.uAlpha.value = this._xrayAlpha();
     // cut-open shells (the periosteum of a halved bone) show their inside: both faces mark the
     // stencil, or the blue outline's hull would fill the open shell
@@ -1438,9 +1453,11 @@ export class Viewer {
       if ( on ) s.xray.geometry = s.part.mesh.geometry;
       else if ( s.xray.geometry.attributes.position ) s.xray.geometry = new THREE.BufferGeometry();
       // the blue outline and its rim go with the x-ray (they need its stencil marks)
-      s.rim.geometry = s.line.geometry = s.xray.geometry;
+      for ( const m of [ s.rim, s.line, ...s.glow ] ) {
+        m.geometry = s.xray.geometry;
+        m.visible = on;   // (whatever the Outlines switch says: setOutlines)
+      }
       s.xray.visible = on;
-      s.rim.visible = s.line.visible = on;   // (whatever the Outlines switch says: setOutlines)
     }
     this._marksFollow();
     if ( ! show ) this._pulseSet( 0 );
@@ -1459,21 +1476,21 @@ export class Viewer {
         return o;
       };
       const s = this._marks[ 0 ];
-      this._marks.push( { xray: copy( s.xray ), rim: copy( s.rim ), line: copy( s.line ), part: null } );
+      this._marks.push( { xray: copy( s.xray ), rim: copy( s.rim ), line: copy( s.line ), glow: s.glow.map( copy ), part: null } );
     }
     return this._marks[ i ];
   }
   // every mark sits where its part is drawn (a part may be sliding home after a spread)
   _marksFollow() {
     for ( const s of this._marks ) {
-      for ( const m of [ s.xray, s.rim, s.line ] ) {
+      for ( const m of [ s.xray, s.rim, s.line, ...s.glow ] ) {
         if ( s.part && s.part.mesh ) m.matrix.copy( s.part.mesh.matrix ); else m.matrix.identity();
         m.matrixWorldNeedsUpdate = true;
       }
     }
   }
   // all of them, for a figure that leaves the marks out
-  get marks() { return this._marks.flatMap( ( s ) => [ s.xray, s.rim, s.line ] ); }
+  get marks() { return this._marks.flatMap( ( s ) => [ s.xray, s.rim, s.line, ...s.glow ] ); }
 
   // the soft pulse of a new selection: 0 -> 1 -> 0 over SEL_PULSE_MS (a smooth bump)
   _pulseStart() {
@@ -1481,7 +1498,7 @@ export class Viewer {
     this._pulse = this.selected && ! this._plain && ! this.fallback && ! this.testing && ! reducedMotion() ? { id: this.selected, t0: performance.now() } : null;
   }
   _pulseSet( k ) {
-    this.selRim.material.uniforms.uGrow.value = this.selLine.material.uniforms.uGrow.value = k * SEL_PULSE_PX;
+    for ( const m of [ this.selRim, this.selLine, ...this.selGlow ] ) m.material.uniforms.uGrow.value = k * SEL_PULSE_PX;
     // (a cut view keeps its fainter see-through layer once the pulse is over: it used to end on the full one, which
     // painted every covered face of the picked part blue)
     this.xray.material.uniforms.uAlpha.value = this._xrayAlpha() + k * 0.25;

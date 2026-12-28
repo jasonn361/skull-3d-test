@@ -220,7 +220,7 @@
    "side": "R",
    "en": "Ulna",
    "vi": "Xương trụ",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Ulna.r",
    "triangles": {
@@ -476,7 +476,7 @@
    "side": "R",
    "en": "Hamate",
    "vi": "Xương móc",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Hamate bone.r",
    "triangles": {
@@ -540,7 +540,7 @@
    "side": "R",
    "en": "Second metacarpal",
    "vi": "Xương đốt bàn tay II",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Second metacarpal bone.r",
    "triangles": {
@@ -732,7 +732,7 @@
    "side": "R",
    "en": "Proximal phalanx of the 3rd finger",
    "vi": "Đốt gần ngón tay III",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Proximal phalanx of third finger of hand.r",
    "triangles": {
@@ -924,7 +924,7 @@
    "side": "R",
    "en": "Middle phalanx of the 5th finger",
    "vi": "Đốt giữa ngón tay V",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Middle phalanx of fifth finger of hand.r",
    "triangles": {

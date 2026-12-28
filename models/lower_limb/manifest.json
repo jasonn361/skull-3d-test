@@ -348,7 +348,7 @@
    "side": "R",
    "en": "Cuboid",
    "vi": "Xương hộp",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Cuboid bone.r",
    "triangles": {
@@ -508,7 +508,7 @@
    "side": "R",
    "en": "Second metatarsal",
    "vi": "Xương đốt bàn chân II",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Second metatarsal bone.r",
    "triangles": {
@@ -700,7 +700,7 @@
    "side": "R",
    "en": "Proximal phalanx of the 3rd toe",
    "vi": "Đốt gần ngón chân III",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Proximal phalanx of third finger of foot.r",
    "triangles": {
@@ -892,7 +892,7 @@
    "side": "R",
    "en": "Middle phalanx of the 5th toe",
    "vi": "Đốt giữa ngón chân V",
-   "color": "#88D0B0",
+   "color": "#F1E6C9",
    "material": "bone",
    "source_object": "Middle phalanx of fifth finger of foot.r",
    "triangles": {
