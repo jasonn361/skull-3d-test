@@ -64,7 +64,7 @@
    "file": "models/upper_limb_nerves/nerves_full.glb",
    "triangles": 79700,
    "vertices": 40066,
-   "bytes": 3346836,
+   "bytes": 3346884,
    "bbox": {
     "min": [
      -0.336578,

@@ -13,6 +13,8 @@ near, a rib beside the arm's vessels, the ischium beside the thigh's, pulls on i
                                                       (_FOLLOW_AT, extras.follow, extras.tube: js/follow_tube.js)
   options: --lines <models folder>=<its build's work folder>, --work <folder> (default /tmp/follow_<SET>), --dry (no files),
            --to <folder> (into copies of the models there, for trying; the repository's stay as they are)
+           --only <part>,<part>... (only these parts' shares are written, the others keep theirs: for a few lines that were
+           laid on another course, tools/vessels/relay.py. The shares are found for the whole set all the same.)
 
 How the shares of a station are found:
 1. What lies beside it: the points of the muscles (recorded in the app) and of the bones within 18 mm, each counted by
@@ -1669,21 +1671,26 @@ def tube_of(S, lines, I, w, mean, bones, V, every, pid):
     return {'bones': [bones[k] for k in mine], 'at': at, 'tube': lib.tube_as_stored(S.X[keep], np.searchsorted(mine, np.where(w[keep] > 0, I[keep], I[keep][:, :1])), w[keep], mean[keep], counts)}
 
 
-def put(name, S, bones, I, w, mean, past, over, to=None, dry=False):
+def put(name, S, bones, I, w, mean, past, over, to=None, dry=False, only=None):
     """The middle lines with their shares into the models of every level of detail (to: into copies of them in that
-    folder, for trying; the repository's stay as they are)."""
+    folder, for trying; the repository's stay as they are; only: these parts, the others keep what they have)."""
+    missing = set(only or ()) - {l['part'] for l in S.lines}
+    if missing:
+        raise SystemExit(f'--only names no part of {name}: {sorted(missing)}')
     for folder, stem in lib.layers_of(name):
         for level in lib.LEVELS:
             path = os.path.join(lib.ROOT, 'models', folder, f'{stem}_{level}.glb')
             out = {}
             for pid, d in lib.parts_of(path).items():
+                if only and pid not in only:
+                    continue
                 out[pid] = tube_of(S, S.of_part(folder, pid), I, w, mean, bones, d['v'], EVERY[level], pid)
                 out[pid]['past'] = past[folder, pid]
             if to and not dry:
                 os.makedirs(os.path.join(to, folder), exist_ok=True)
                 path = shutil.copyfile(path, os.path.join(to, folder, os.path.basename(path)))
             if not dry:
-                lib.write_follow(path, out)
+                lib.write_follow(path, out, keep=bool(only))
         if not dry and not to and os.path.abspath(lines_file(folder, over)) != os.path.join(KEPT, f'{folder}.json'):
             os.makedirs(KEPT, exist_ok=True)
             shutil.copyfile(lines_file(folder, over), os.path.join(KEPT, f'{folder}.json'))
@@ -1691,7 +1698,7 @@ def put(name, S, bones, I, w, mean, past, over, to=None, dry=False):
 
 
 def main():
-    args, over, work, dry, to = [], {}, None, False, None
+    args, over, work, dry, to, only = [], {}, None, False, None, None
     it = iter(sys.argv[1:])
     for x in it:
         if x == '--dry':
@@ -1703,6 +1710,8 @@ def main():
             over[folder] = path
         elif x == '--work':
             work = next(it)
+        elif x == '--only':
+            only = next(it).split(',')
         else:
             args.append(x)
     if not args or args[0] not in lib.SETS:
@@ -1730,7 +1739,7 @@ def main():
         ls = np.concatenate([np.arange(l['first'], l['first'] + l['n']) for l in S.of_part(folder, pid)])
         report['parts'][pid] = {'bones': [A.bones[k] for k in np.unique(I[ls][w[ls] > 0])], 'least_length': round(float(min([t['press'][np.isin(S.ei, ls)].min()], default=1)), 2),
                                 'off_bone_mm': round(float(t['drift'][ls].max() / MM), 1), 'deeper_in_bone_mm': round(float(t['deep'][ls].max() / MM), 1)}
-    put(name, S, A.bones, I, w, extra['mean'], A.only_past(S, D), over, to, dry)
+    put(name, S, A.bones, I, w, extra['mean'], A.only_past(S, D), over, to, dry, only)
     json.dump(report, open(os.path.join(work, 'report.json'), 'w'), indent=1)
     print('->', os.path.join(work, 'report.json'))
     if not dry and not to:

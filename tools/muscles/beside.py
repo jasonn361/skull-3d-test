@@ -66,7 +66,7 @@ def axes_of(way):
     return np.stack([a, np.cross(n, a), n])
 
 
-def spread(need, flat):
+def spread(need, flat, step=STEP):
     """a change on the grid that fades out over the surface around it, nowhere less than what is needed (`flat`: it starts to fade that
     far off, so that a long triangle whose middle stands out finds its corners moved)"""
     out = np.zeros_like(need)
@@ -74,9 +74,9 @@ def spread(need, flat):
         left = np.where(need > 0, need - out, 0).clip(0)
         if left.max() < .02 * MM:
             break
-        r = int(np.ceil((left.max() / SLOPE + flat) / STEP)) + 1
+        r = int(np.ceil((left.max() / SLOPE + flat) / step)) + 1
         y, x = np.mgrid[-r:r + 1, -r:r + 1]
-        out += gaussian_filter(np.maximum(grey_dilation(left, structure=-SLOPE * np.maximum(STEP * np.hypot(x, y) - flat, 0)), 0), 1 * MM / STEP)
+        out += gaussian_filter(np.maximum(grey_dilation(left, structure=-SLOPE * np.maximum(step * np.hypot(x, y) - flat, 0)), 0), 1 * MM / step)
     return out
 
 

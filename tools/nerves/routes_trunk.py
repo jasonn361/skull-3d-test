@@ -42,9 +42,13 @@ START = {
     10: [(-15.2, 1200.1, -58.4), (-22.7, 1197.9, -59.8), (-29.8, 1197.2, -63.4), (-37.3, 1197.8, -65.8), (-44.6, 1196.2, -68.5)],
     11: [(-12.8, 1168.8, -49.9), (-20.0, 1165.7, -51.4), (-26.9, 1163.6, -54.8), (-33.8, 1163.7, -58.5)],
     # the subcostal nerve has no groove: along the lower border of the twelfth rib, in front of the small muscles between the
-    # transverse processes and of quadratus lumborum, behind the diaphragm, to where it goes through transversus abdominis
-    12: [(-10.4, 1137.5, -41.4), (-18, 1133.5, -42.0), (-26, 1129, -42.0), (-34.5, 1124.0, -47.0), (-40, 1118.5, -53.0), (-46, 1112.5, -58.0),
-         (-51, 1106, -59.5), (-56.5, 1098, -57.0), (-63.5, 1088, -52.5), (-69.5, 1078, -50.5), (-74, 1070, -50.5), (-76, 1064, -49.5)],
+    # transverse processes, of the lumbocostal ligament and of quadratus lumborum, behind the diaphragm (under its lateral
+    # arcuate ligament, which lies right on the muscle), to where it goes through transversus abdominis. The points on the
+    # ligament and on the muscle are their front faces, measured on the models (quadratus lumborum as drawn by
+    # tools/trunk_muscles/quadratus.py), 0.7 mm in front of them.
+    12: [(-10.4, 1137.5, -41.4), (-18, 1133.5, -42.0), (-26, 1129, -42.0), (-31.7, 1126.5, -44.4), (-35.1, 1122.7, -45.3), (-38.9, 1119.4, -46.8),
+         (-42.6, 1115.7, -48.4), (-46.3, 1111.5, -51.4), (-50.1, 1107.0, -53.7), (-53.6, 1102.1, -56.0), (-56.5, 1098, -57.0), (-63.5, 1088, -52.5),
+         (-69.5, 1078, -50.5), (-74, 1070, -50.5), (-76, 1064, -49.5)],
 }
 # over the belly: (way round from the front, height) from where the nerve leaves its groove (mm, wall.unroll)
 BELLY = {
@@ -110,12 +114,14 @@ BENDS = [(name(n), TURN[n], 14, 60, 'turns forward to its last branch') for n in
 
 BESIDE = []
 # ((axis, place), direction, things in that order, why)
-ROWS = [(('y', 1.100), (0, 0, 1), ['muscle.quadratus_lumborum', 'nerve.subcostal'], 'in front of quadratus lumborum (Wikipedia)')]
+# (the muscle is a plate that faces forward and outward there; half way down its crossing the nerve lies on the middle of its width)
+ROWS = [(('y', 1.110), (-0.75, 0, 0.65), ['muscle.quadratus_lumborum', 'nerve.subcostal'], 'in front of quadratus lumborum (Wikipedia)')]
 
 
 # mm between a nerve's middle and its rib, where the bone lies above it: the vein and the artery find room between them; the
-# first rib has no groove, the eleventh only a shallow one, and the twelfth is only followed
-OFF_RIB = {n: {1: 7.0, 11: 6.5, 12: 8.0}.get(n, 5.5) for n in LINES}
+# first rib has no groove, the eleventh only a shallow one, and the twelfth is only followed, with quadratus lumborum (up to
+# 11 mm thick under the rib) between the bone and the nerve
+OFF_RIB = {n: {1: 7.0, 11: 6.5, 12: 12.0}.get(n, 5.5) for n in LINES}
 
 
 def check(world, lines):

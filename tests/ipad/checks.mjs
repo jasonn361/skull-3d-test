@@ -6202,10 +6202,13 @@ export const CHECKS = [
           for ( const k of tendons ) {
             const x = r?.tendons[ k ];
             // (it may turn or slip behind something as the muscle works, the linea alba as the trunk bends: less than half stays then)
-            t.ok( x && x.rest > 20 && Math.min( ...x.play ) > 0.3 * x.rest, id + ' plays: the tendon of ' + k + ' stays in sight', JSON.stringify( x ) );
+            t.ok( x && x.rest > 20 && Math.min( ...x.play ) > 0.3 * x.rest, id + ' plays: the tendon of ' + k + ' stays in sight', r ? JSON.stringify( x ) : 'its Play did not start' );
           }
           await t.shot( 'playsolid-' + id.replace( 'muscle.', '' ), page );
         }
+        // (and would a tendon that goes be noticed? one is taken off while the muscle plays)
+        const [ id, tendons, from ] = cases[ 0 ], gone = ( await page.evaluate( tendonsSeen, { id, tendons: tendons.slice( 0, 1 ), from, off: true } ) )?.tendons[ tendons[ 0 ] ];
+        t.ok( gone && gone.rest > 20 && Math.max( ...gone.play ) < 0.1 * gone.rest, id + ' plays: a tendon that is taken off is missed', JSON.stringify( gone ) );
         await ctx.close();
       }
     },

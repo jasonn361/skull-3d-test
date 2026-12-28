@@ -238,12 +238,15 @@ ROUTES = {
     'Posterior antebrachial cutaneous nerve.r#0': {'on': {'start': ('Radial nerve.r#0', (-.2075, 1.2350, -.0467))}, 'way': [
         'start', (-.2075, 1.2350, -.0467), (-.2150, 1.2250, -.0490), (-.2225, 1.2130, -.0490), (-.2290, 1.1980, -.0475), (-.2335, 1.1800, -.0480), (-.2370, 1.1600, -.0505), (-.2410, 1.1400, -.0530),
         (-.2455, 1.1200, -.0555), (-.2490, 1.1000, -.0580), (-.2520, 1.0800, -.0565), (-.2520, 1.0650, -.0540)]},
-    # it runs beneath brachioradialis, lateral to the radial artery; where the middle and the lower third of the forearm meet it
+    # it runs beneath brachioradialis, on supinator and then on pronator teres, lateral to the radial artery; where the middle and the lower third of the forearm meet it
     # turns backward beneath the tendon of brachioradialis and divides over the tendons of the thumb. Z-Anatomy runs it in
     # front of the tendon with the artery to the wrist
     'Superficial branch of radial nerve.r#0': {'on': {'start': ('Radial nerve.r#0', FORK)}, 'way': [
-        'start', FORK, (-.2400, 1.0920, -.0180), (-.2402, 1.0840, -.0162), (-.2415, 1.0750, -.0150), (-.2442, 1.0650, -.0122), (-.2468, 1.0550, -.0100), (-.2495, 1.0450, -.0088), (-.2540, 1.0350, -.0082),
-        (-.2582, 1.0250, -.0085), (-.2608, 1.0150, -.0090), (-.2635, 1.0000, -.0098), (-.2648, .9850, -.0085), (-.2668, .9700, -.0068), (-.2700, .9550, -.0065), (-.2738, .9440, -.0058), (-.2788, .9330, -.0045),
+        # (between brachioradialis and pronator teres: the two lie wall to wall in this model, and it goes round the outer edge of
+        # pronator teres onto its front)
+        'start', FORK, (-.2400, 1.0920, -.0180), (-.2362, 1.0864, -.0132), (-.2380, 1.0815, -.0131), (-.2407, 1.0765, -.0126), (-.2434, 1.0718, -.0115), (-.2452, 1.0680, -.0100), (-.2463, 1.0645, -.0086),
+        (-.2469, 1.0610, -.0070), (-.2474, 1.0570, -.0052), (-.2481, 1.0525, -.0038), (-.2492, 1.0480, -.0023), (-.2507, 1.0430, -.0014), (-.2524, 1.0380, -.0015), (-.2541, 1.0335, -.0019), (-.2559, 1.0285, -.0024),
+        (-.2576, 1.0235, -.0032), (-.2591, 1.0180, -.0041), (-.2603, 1.0120, -.0047), (-.2613, 1.0055, -.0052), (-.2622, .9985, -.0062), (-.2632, .9915, -.0073), (-.2645, .9845, -.0082), (-.2668, .9700, -.0068), (-.2700, .9550, -.0065), (-.2738, .9440, -.0058), (-.2788, .9330, -.0045),
         (-.2815, .9200, -.0030), (-.2832, .9050, -.0008), (-.2855, .8900, .0040), (-.2880, .8774, .0095), (-.2912, .8680, .0155), (-.2947, .8598, .0234), (-.3002, .8510, .0340), (-.3049, .8424, .0431), (-.3072, .8354, .0486), 'end']},
     'Superficial branch of radial nerve.r#1': {'on': {'start': ('Superficial branch of radial nerve.r#0', (-.2880, .8774, .0095))}, 'way': ['start', (-.2880, .8774, .0095), (-.2892, .8690, .0110), (-.2896, .8610, .0133), (-.2903, .8534, .0184), 'end']},
     # it winds round the radius between the two layers of supinator, comes out at the muscle's lower border and gives branches to
@@ -383,6 +386,8 @@ ROWS = [
     (('y', .970), REAR, ['nerve.median', 'Anterior interosseous nerve of forearm.r#0', 'lig.interosseous_membrane_forearm', 'Posterior interosseous nerve of forearm.r#0'], 'the membrane lies between the two interosseous nerves'),
     (('y', .940), REAR, ['Anterior interosseous nerve of forearm.r#0', 'lig.interosseous_membrane_forearm'], 'the anterior interosseous nerve stays in front of the membrane'),
     (('y', 1.000), REAR, ['muscle.brachioradialis', 'Superficial branch of radial nerve.r#0'], 'the superficial branch of the radial nerve runs beneath brachioradialis'),
+    (('y', 1.045), AHEAD, ['muscle.pronator_teres', 'Superficial branch of radial nerve.r#0'], 'the superficial branch of the radial nerve runs down in front of pronator teres'),
+    (('y', 1.020), AHEAD, ['muscle.pronator_teres', 'Superficial branch of radial nerve.r#0'], 'the superficial branch of the radial nerve runs down in front of pronator teres'),
     (('y', .970), AHEAD, ['muscle.extensor_digitorum', 'Posterior interosseous nerve of forearm.r#0', 'muscle.abductor_pollicis_longus'], 'the posterior interosseous nerve runs between the two layers of extensors'),
     (('y', .850), AHEAD, ['muscle.flexor_digitorum_profundus', 'Median nerve.r#1'], 'in the carpal tunnel the median nerve lies in front of the tendons'),
     (('y', .850), OUT, ['pisiform', 'Ulnar nerve.r#1', 'Median nerve.r#1'], 'the ulnar nerve passes between the pisiform and the carpal tunnel'),

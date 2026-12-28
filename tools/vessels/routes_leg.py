@@ -222,13 +222,16 @@ ROUTES = {
     'Intercapitular veins of foot.r#7': {'way': ['start', (-.1045, .0223, .0060), (-.1030, .0248, .0072), (-.1024, .0276, .0086), (-.1057, .0290, .0134)]},
     # ---------------------------------------------------------------- buttock
     # "đi qua khuyết ngồi lớn tới vùng mông" below piriformis; "đi xuống giữa mấu chuyển lớn và củ ngồi cùng với các thần kinh
-    # ngồi và bì đùi sau, ở trước cơ mông lớn, tới tận phần trên của đùi" (Y Hà Nội), medial to the sciatic nerve
+    # ngồi và bì đùi sau, ở trước cơ mông lớn, tới tận phần trên của đùi" (Y Hà Nội), medial to the sciatic nerve, over the
+    # upper border of the sacrospinous ligament: the artery on it, the vein between the sciatic nerve and the inferior gluteal one
     'Inferior gluteal artery.r#0': {'way': [
-        (-.0405, .9000, -.0315), (-.0425, .8880, -.0385), (-.0440, .8780, -.0470), (-.0450, .8700, -.0560), (-.0462, .8620, -.0640), (-.0480, .8480, -.0680),
+        (-.0405, .9000, -.0315), (-.0414, .8915, -.0360), (-.0407, .8860, -.0388), (-.0405, .8815, -.0425), (-.0413, .8776, -.0454), (-.0430, .8755, -.0477),
+        (-.0445, .8743, -.0504), (-.0452, .8726, -.0529), (-.0452, .8696, -.0570), (-.0456, .8661, -.0605), (-.0462, .8620, -.0640), (-.0480, .8480, -.0680),
         (-.0520, .8300, -.0688), (-.0553, .8180, -.0660), (-.0575, .8090, -.0640), 'end']},
     'Inferior gluteal veins.r#0': {'way': [
-        'start', (-.0535, .8090, -.0655), (-.0515, .8180, -.0675), (-.0482, .8300, -.0702), (-.0442, .8480, -.0695), (-.0425, .8620, -.0660), (-.0412, .8700, -.0580),
-        (-.0400, .8780, -.0495), (-.0385, .8890, -.0410), (-.0372, .9000, -.0345)]},
+        'start', (-.0535, .8090, -.0655), (-.0515, .8180, -.0675), (-.0482, .8300, -.0702), (-.0442, .8480, -.0695), (-.0428, .8602, -.0668), (-.0422, .8655, -.0632),
+        (-.0420, .8708, -.0582), (-.0431, .8752, -.0558), (-.0439, .8783, -.0549), (-.0439, .8806, -.0533), (-.0421, .8822, -.0501), (-.0404, .8834, -.0466), (-.0394, .8858, -.0434),
+        (-.0387, .8885, -.0413), (-.0372, .9000, -.0345)]},
     # the deep branch "đi giữa các cơ mông nhỡ và nhỏ" with the superior gluteal nerve
     'Superior gluteal artery.r#3': {'way': ['start', (-.0622, .9178, -.0527), (-.0672, .9225, -.0445), (-.0745, .9310, -.0388), (-.0800, .9420, -.0362), (-.0850, .9549, -.0335), 'end']},
     'Superior gluteal artery.r#4': {'way': ['start', (-.0622, .9178, -.0527), (-.0690, .9180, -.0440), (-.0780, .9190, -.0396), (-.0850, .9180, -.0390), 'end']},
@@ -349,8 +352,9 @@ EXCEPT = []
 
 # They lie on the ligaments and joint capsules, not in them. In the sole the vessels pass the ligament between the heads of
 # the metatarsals and the ends of the long plantar ligament on their lower side; the inferior lateral genicular artery and
-# its vein go beneath the fibular collateral ligament.
-BANDS = {'deep_transverse_metatarsal': SOLE, 'long_plantar': SOLE, 'plantar_metatarsal': SOLE, 'plantar_tarsometatarsal': SOLE,
+# its vein go beneath the fibular collateral ligament. The inferior gluteal vessels go round the upper border of the
+# sacrospinous ligament.
+BANDS = {'sacrospinous': None, 'sacrotuberous': None, 'deep_transverse_metatarsal': SOLE, 'long_plantar': SOLE, 'plantar_metatarsal': SOLE, 'plantar_tarsometatarsal': SOLE,
          ('Inferior lateral genicular artery.r#0', 'fibular_collateral'): IN}
 
 
