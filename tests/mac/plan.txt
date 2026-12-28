@@ -1,0 +1,3 @@
+next facts,idle,mem,turn,chip,seen,mem mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel &selftime=0
+live facts,turn,chip,mem mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel &selftime=0
+before facts,turn,chip,mem mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel &selftime=0

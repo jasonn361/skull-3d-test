@@ -1,0 +1,39 @@
+# The app times itself in Safari on one of GitHub's Macs, and in the Safari of a simulated iPad there (tests/mac). Only on this branch, never on main.
+# It runs when tests/mac/plan.txt changes. The results are the run's notices; it cannot fail.
+name: Speed timing on a Mac
+on:
+  push:
+    branches: [ claude/project-thread-quz35b ]
+    paths: [ tests/mac/plan.txt ]
+permissions:
+  contents: read
+concurrency:
+  group: mac-timing
+jobs:
+  time:
+    name: ${{ matrix.kind }}
+    runs-on: macos-26
+    timeout-minutes: 30
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [ safari, ipad ]
+    env:
+      R: ${{ github.workspace }}/../r
+    steps:
+      - uses: actions/checkout@v4
+      - name: Time the app
+        run: bash tests/mac/run.sh ${{ matrix.kind }} "$R/results.jsonl" || true
+      - name: Results 1
+        if: always()
+        run: node tests/mac/say.mjs "$R/results.jsonl" 0 10 || true
+      - name: Results 2
+        if: always()
+        run: node tests/mac/say.mjs "$R/results.jsonl" 10 10 || true
+      - name: Picture 1
+        if: always()
+        run: node tests/mac/say.mjs "$R/1-next.jpg" 0 10 || true
+      - name: Picture 2
+        if: always()
+        run: node tests/mac/say.mjs "$R/1-next.jpg" 10 10 || true
