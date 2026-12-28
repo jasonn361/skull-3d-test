@@ -162,10 +162,10 @@ def tight(under, A, B, out, gap, reach=30 * MM, floor=(-3 * MM, -3 * MM)):
 def strap(under, A, B, out, gap, cols, bones, sink=.5 * MM, across=3, along=1.2, end=.5 * MM, via=(), **kw):
     """grid of rows pulled tight from A[i] to B[i], both ends going a little (sink, one value or one for A and one for B)
     into what they are fastened to (bones: the names of the parts at A and at B, or their normals there). via: rows of points that the strings pass on the way; `out` is then one direction for
-    each stretch between them"""
+    each stretch between them, and so is any other setting of `tight` that is given as a list"""
     sA, sB = np.broadcast_to(sink, 2); nA, nB = (n if isinstance(n, np.ndarray) else under.normal(p, n)[0] for p, n in zip((A, B), bones)); G, info = [], []; stops = [A, *via, B]
     for i in range(len(A)):
-        t = [tight(under, p[i], q[i], o[i] if np.ndim(o) == 2 else o, gap, **kw) for p, q, o in zip(stops, stops[1:], out if len(via) else [out])]; info.append((t[0][1], t[-1][2])); p = np.concatenate([x[0] for x in t])
+        t = [tight(under, p[i], q[i], o[i] if np.ndim(o) == 2 else o, gap, **{x: y[s] if isinstance(y, list) else y for x, y in kw.items()}) for s, (p, q, o) in enumerate(zip(stops, stops[1:], out if len(via) else [out]))]; info.append((t[0][1], t[-1][2])); p = np.concatenate([x[0] for x in t])
         p = np.concatenate([[A[i] - nA[i] * sA, A[i] + nA[i] * .1 * MM], p, [B[i] + nB[i] * .1 * MM, B[i] - nB[i] * sB]]); G.append(resample(p, cols, end))
     S = np.stack(G); E = S[:, [0, -1]].copy(); S = smooth_rows(S, across, along); S[:, [0, -1]] = smooth_rows(E, across, 0); return S, np.array(info)
 

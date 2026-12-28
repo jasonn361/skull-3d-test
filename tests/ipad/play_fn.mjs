@@ -65,8 +65,9 @@ export async function everyPlay( tendonsOf = {} ) {
 }
 
 // How well a tendon is seen at rest and during a Play, from the same place: how much the picture changes (all its points added
-// up) when the tendon's own pale colour is turned green. id: the muscle whose Play it is; tendons: the parts looked at.
-export async function tendonsSeen( { id, tendons } ) {
+// up) when the tendon's own pale colour is turned green. id: the muscle whose Play it is; tendons: the parts looked at; from:
+// the side they are looked at from, one of the view buttons (none: as the Play opens).
+export async function tendonsSeen( { id, tendons, from } ) {
   const app = window.skullApp, v = app.viewer, r = v.renderer, g = r.getContext(), wait = ( ms ) => new Promise( ( f ) => setTimeout( f, ms ) );
   const set = async ( t ) => { const e = document.getElementById( 'motion-range' ); e.value = String( t ); e.dispatchEvent( new Event( 'input' ) ); await wait( 60 ); };
   const still = async () => { for ( let i = 0, n = 0; i < 100 && n < 3; i ++ ) { await wait( 100 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v._turn && ! v.apartPending && ! v._pulse ? n + 1 : 0; } };
@@ -74,6 +75,7 @@ export async function tendonsSeen( { id, tendons } ) {
   const button = () => document.getElementById( 'motion-play' );
   if ( ! button() ) return null;
   button().click(); await wait( 700 ); button().click(); await still();
+  if ( from ) { document.querySelector( '#views [data-view="' + from + '"]' ).click(); await wait( 300 ); await still(); }
   const ratio = r.getPixelRatio(); r.setPixelRatio( 1 );   // (a point of the picture to a CSS pixel)
   const w = g.drawingBufferWidth, h = g.drawingBufferHeight;
   const shot = () => { if ( v.together ) v.together.stale = true; v.renderNow(); const a = new Uint8Array( w * h * 4 ); g.readPixels( 0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, a ); return a; };   // (stale: the colours are changed here behind the page's back)

@@ -1,7 +1,8 @@
 """Step 2: nerve centre lines -> tubes, written as tools/muscles' raw.npz so the shared steps (decimate, bake, GLBs,
 checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRACT is set).
 
-1. Paths: Z-Anatomy's own centre lines (tools/nerves/dump_za.py). In a region with a routes_<region>.py here, every
+1. Paths: Z-Anatomy's own centre lines (tools/nerves/dump_za.py), the arm's with the wrist set right
+   (tools/vessels/wrist.py). In a region with a routes_<region>.py here, every
    nerve then runs in the layer the textbook gives it: a stretch Z-Anatomy has in another layer is led along its
    textbook course, and every line is moved, no further than needed, out of the bones, the muscles it only passes and the
    other nerves (tools/vessels/planes.py, the same tool the vessels use; raw_report.json "_moved" lists what was moved).
@@ -10,15 +11,14 @@ checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRA
    d = 2 sqrt(CSA / pi) (PROFILE, sources beside each entry); between levels it is interpolated along the height,
    and above a nerve's first level (its roots) Z-Anatomy's own radius is kept. Everything else keeps Z-Anatomy's.
 3. Nerves Z-Anatomy lacks are drawn from their textbook course ("built:<id>"), placed on this model's own bones and
-   muscles, at Z-Anatomy's usual small-nerve thickness (1 mm): the leg's and the trunk's in routes_leg.py and
-   routes_trunk.py (DRAWN; trunk_build.py mirrors the trunk's), the others in arm_build.py and head_build.py.
+   muscles, at Z-Anatomy's usual small-nerve thickness (1 mm): the leg's, the arm's and the trunk's in routes_leg.py,
+   routes_arm.py and routes_trunk.py (DRAWN; trunk_build.py mirrors the trunk's), the others in head_build.py.
 
 Run: /tmp/bvenv/bin/python -I tools/nerves/build_paths.py [ZA_LINES_JSON] [WORKDIR]
 Out: WORKDIR/raw.npz (<part>__v, <part>__f), WORKDIR/raw_report.json (per part: its pieces, in vertex order),
      WORKDIR/lines.json (per part: per piece: polylines [x, y, z, r]) for the landmark tool."""
 import sys, os, json, math
 import numpy as np
-import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -115,6 +115,9 @@ def takes(piece, obj, k):
 MOVED = {}
 sys.path.insert(0, os.path.join(HERE, '..', 'vessels'))
 import clear, planes  # noqa: E402,E401
+if REGION == 'upper_limb':
+    import wrist
+    wrist.lines(za)                              # (the source's hand stands beside its place)
 if os.path.exists(planes.routes_path(REGION)):   # (the measured sizes first, so that the tube that is drawn finds its place)
     pieces = [n for _, ps in PARTS for n in ps]
     for name in clear.objects_of(PARTS):
@@ -125,40 +128,8 @@ if os.path.exists(planes.routes_path(REGION)):   # (the measured sizes first, so
     za, MOVED = planes.settled(za, clear.objects_of(PARTS), REGION, WORK)
 
 
-# ------------------------------------------------------------------ the model's own bones and muscles
-def glb(path):
-    sc = trimesh.load(os.path.join(ROOT, path), process=False)
-    return {n: g for n, g in sc.geometry.items()}
-
-
-if REGION == 'upper_limb':
-    MUS = glb(os.environ.get('ARM_MUSCLES', 'models/upper_limb_muscles/muscles_full.glb'))
-
-
-def spline(ctrl, step=0.002):
-    """Catmull-Rom through the control points, sampled about every `step` metres."""
-    P = np.asarray(ctrl, float)
-    P = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
-    out = []
-    for i in range(1, len(P) - 2):
-        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
-        n = max(2, int(np.linalg.norm(p2 - p1) / step))
-        for t in np.linspace(0, 1, n, endpoint=False):
-            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-    out.append(P[-2])
-    return np.array(out)
-
-
-def with_r(pts, r=THIN):
-    return np.concatenate([pts, np.full((len(pts), 1), r)], 1)
-
-
-if REGION == 'lower_limb':                       # (its drawn nerves: routes_leg.py DRAWN, in za already)
+if REGION in ('lower_limb', 'upper_limb'):       # (their drawn nerves: DRAWN in routes_leg.py and routes_arm.py, in za already)
     BUILT = {}
-elif REGION == 'upper_limb':
-    sys.path.insert(0, HERE)
-    import arm_build
-    BUILT = arm_build.built(za, sys.modules[__name__], MUS)
 elif REGION == 'head':
     sys.path.insert(0, HERE)
     import head_build

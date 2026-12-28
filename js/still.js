@@ -2,6 +2,7 @@
 // currentView, showView, canTakeStill, and the model's version. Only public members of the
 // viewer are used; nothing here keeps a canvas (the short-lived one is let go at once).
 import { shared } from './cel-material.js';
+import { PLACES } from './places.js';
 
 export const STILL_LONG = 2048; // the longest side of a still, in pixels
 export const STILL_QUALITY = 0.85;
@@ -31,7 +32,7 @@ export function currentView( app ) {
     selected: v.selected || null, apart: { on: !! v.apart.on, id: v.apart.id || null },
     look: { mode: s.look, theme: s.theme, outlines: !! s.outlines },
     pins: { on: s.landmarks === true, open: ( app.landmarks && app.landmarks.active ) || null },
-    ghost: s.ghost === 'faint' ? 'faint' : 'off',
+    ghost: s.ghost === 'faint' ? 'faint' : 'off', places: PLACES,
   };
 }
 

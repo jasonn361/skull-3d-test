@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { shared } from './cel-material.js';
 import { canTakeStill, currentView, showView, freeViewer } from './still.js';
 import { okPicView as okMeta } from './notes_store.js';
+import { PLACES, castThen } from './places.js';
 import { nowId } from './content.js';
 
 const DEG = Math.PI / 180;
@@ -77,7 +78,7 @@ export function partMeta( app, ids ) {
   const cv = currentView( app );
   const r5 = ( a ) => a.toArray().map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
   return { v: 1, kind: 'part', section: app.section.id, part: list[ 0 ], selected: cv.selected || null, hidden: cv.hidden || [],
-    apart: { on: !! ( cv.apart && cv.apart.on ), id: ( cv.apart && cv.apart.id ) || null }, look: cv.look || null, solo: list[ 0 ], ...( list.length > 1 ? { soloParts: list } : {} ), keep: true,
+    apart: { on: !! ( cv.apart && cv.apart.on ), id: ( cv.apart && cv.apart.id ) || null }, look: cv.look || null, solo: list[ 0 ], ...( list.length > 1 ? { soloParts: list } : {} ), keep: true, places: PLACES,
     cam: { p: r5( p ), t: r5( sphere.center ), up: r5( cam.up ), fov, aspect: 1 } };
 }
 // opts (2026-12-16, notes pinned in 3D): onFrame( cam ) after each frame (the page moves its pins);
@@ -482,6 +483,38 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     const k = at.clone().sub( o ).dot( f ) / ( d.dot( f ) || 1 );
     return { p: r5( o.clone().add( d.clone().multiplyScalar( k ) ) ), n: r5( f.clone().negate() ), on: false };
   };
+  // the same for a picture from before the wrist was set right (js/places.js; m: the camera it was taken with): the
+  // spot of the part it shows there, where that is now, and z: how far it was from the camera. Beside the bones of a
+  // group: with the nearest of them. null: off the model
+  const anchorThen = ( m, fx, fy ) => {
+    const c = new THREE.PerspectiveCamera( m.fov || 30, m.aspect || 1, 0.001, 1000 ), rc = new THREE.Raycaster();
+    c.position.fromArray( m.p ); c.up.fromArray( m.up ); c.lookAt( ...m.t ); c.updateMatrixWorld();
+    const f = c.getWorldDirection( new THREE.Vector3() ), ids = soloIds.length ? soloIds : [ opts.pinPart ].flat();
+    const rayAt = ( x, y ) => { rc.setFromCamera( new THREE.Vector2( x * 2 - 1, - y * 2 + 1 ), c ); return rc.ray.clone(); };
+    const seen = ( ray ) => {
+      let best = null;
+      for ( const id of ids ) {
+        const mesh = v.parts.get( id )?.mesh;
+        const hit = mesh && mesh.visible && castThen( id, app, ( M ) => {
+          rc.ray.copy( ray ).applyMatrix4( M );
+          const h = rc.intersectObject( mesh, false )[ 0 ];
+          return h && { point: h.point, distance: h.distance, n: h.face.normal.clone().transformDirection( mesh.matrixWorld ), way: rc.ray.direction.clone(), M };
+        } );
+        if ( hit && ( ! best || hit.distance < best.distance ) ) best = hit;
+      }
+      return best;
+    };
+    const ray = rayAt( fx, fy );
+    let hit = seen( ray );
+    if ( hit ) {
+      if ( hit.n.dot( hit.way ) > 0 ) hit.n.negate();
+      return { p: r5( hit.point ), n: r5( hit.n ), on: true, z: hit.distance * ray.direction.dot( f ) };
+    }
+    for ( let k = 0; k < 32 && ids.length > 1 && ! hit; k ++ ) { const a = k * Math.PI / 4, r = [ 0.01, 0.03, 0.06, 0.1 ][ k >> 3 ]; hit = seen( rayAt( fx + r * Math.cos( a ) / c.aspect, fy + r * Math.sin( a ) ) ); }
+    if ( ! hit ) return null;
+    const z = new THREE.Vector3().fromArray( m.t ).sub( c.position ).dot( f );
+    return { p: r5( ray.at( z / ray.direction.dot( f ), new THREE.Vector3() ).applyMatrix4( hit.M ) ), n: r5( f.clone().negate().transformDirection( hit.M ) ), on: false, z };
+  };
   // pointers on the frame (the note page does not take them: no ink, no move of the page)
   const pts = new Map();
   let pinch = null;
@@ -557,7 +590,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     get cam() { return camNow(); },
     get pinning() { return pinning; },
     set pinning( on ) { pinning = !! on; canvas.classList.toggle( 'pinning', pinning ); },
-    pinAt, anchorAt, anchorFor,
+    pinAt, anchorAt, anchorFor, anchorThen,
     turn, zoom, pan,
     redraw() { ask(); },
     follow() { lent.follow(); }, // (its window has another size)
