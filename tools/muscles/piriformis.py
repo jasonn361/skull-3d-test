@@ -11,18 +11,20 @@ between the notch and the muscle (the same sources), so that border goes down a 
     python tools/muscles/piriformis.py            lays it so, all three levels (what lies well stays untouched: it can run at any time)
     python tools/muscles/piriformis.py --check    -> PIRIFORMIS: PASS|FAIL
 
-How: under the notch its upper border goes down by DROP, which fades out along its way and downwards. At the exit its lower border goes up by LIFT, which fades out over the lower part of the muscle and along its way. Where its hind face
-still stands behind the front of the ligament it comes forwards, and the front face only as far as the muscle would get too thin (LEAST);
-that fades out over the surface around. The long triangles that bend are cut first (LONG); the painted ends keep their borders. Its origin on
-the sacrum, all of it beside x -75 mm and its tendon stay where they are; landmark pins and spots go along. After any rebuild of this muscle
-or of the ligament, on the finished models, after apart.py (needs numpy, scipy, trimesh, embreex); then the curved borders of its ends
-(tools/landmark_levels/curves.py) and the nerves and vessels that leave above and below it."""
+How: under the notch its upper border goes down by DROP, which fades out along its way and downwards; a sharp fin that the source had there,
+hidden while the border lay against the bone, is taken off (Fins). At the exit its lower border goes up by LIFT, which fades out over the
+lower part of the muscle and along its way. Where its hind face still stands behind the front of the ligament it comes forwards, and the
+front face only as far as the muscle would get too thin (LEAST); that fades out over the surface around. The long triangles that bend are
+cut first (LONG); the painted ends keep their borders. Its origin on the sacrum, all of it beside x -75 mm and its tendon stay where they
+are; landmark pins and spots go along. After any rebuild of this muscle or of the ligament, on the finished models, after apart.py (needs
+numpy, scipy, trimesh, embreex); then the curved borders of its ends (tools/landmark_levels/curves.py) and the nerves and vessels that
+leave above and below it."""
 import json
 import os
 import sys
 
 import numpy as np
-from scipy.ndimage import map_coordinates
+from scipy.ndimage import distance_transform_edt, grey_opening, map_coordinates, maximum_filter
 
 import apart as AP
 import beside as BS
@@ -45,6 +47,7 @@ LEAST = .55                                                         # it keeps t
 DROP, DEEP = 4.0 * MM, 26 * MM                                      # so far its upper border goes down; so deep below it nothing moves any more
 UNDER = np.array([5, 18, 29, 46]) * MM                              # from the sacrum: no drop, all of it, all of it, no drop
 OPEN = {'full': 2.8 * MM, 'medium': 2.3 * MM, 'low': 1.6 * MM}      # the least room between it and the notch (the vessels are 2 mm thick)
+NARROW, LOW, RIM = 2.4 * MM, .4 * MM, 3 * MM                        # what is narrower than twice the first on its upper face, and higher than the second, is a fin; near its border only
 BONE = 'hip_bone_r'
 
 
@@ -68,11 +71,31 @@ def lift(p, low):
     return LIFT * go * smooth(1 - (h - low(a)) / HIGH)
 
 
-def drop(p, top):
+def drop(p, top, fins):
     """how far its upper border goes down under the notch, and what lies below it with it"""
     a, h, _ = ((p - START) @ AXES.T).T
-    go = smooth((a - UNDER[0]) / (UNDER[1] - UNDER[0])) * smooth((UNDER[3] - a) / (UNDER[3] - UNDER[2]))
-    return DROP * go * smooth(1 - (top(a) - h) / DEEP)
+    far = smooth((UNDER[3] - a) / (UNDER[3] - UNDER[2]))
+    down = DROP * smooth((a - UNDER[0]) / (UNDER[1] - UNDER[0])) * smooth(1 - (top(a) - h) / DEEP)
+    return far * (down + smooth((a - 2 * UNDER[0]) / NARROW) * smooth(2 - (top(a) - h) / RIM) * fins.over(p))
+
+
+class Fins:
+    """its upper face, and the narrow crests that stand out of it"""
+    def __init__(self, q, f):
+        s = BS.Sheet(q, f, Notch.ACROSS)
+        self.lo, hi = s.q.min(0)[:2] - 2 * STEP, s.q.max(0)[:2] + 2 * STEP
+        at = np.stack(np.meshgrid(*(np.arange(self.lo[k], hi[k], STEP) for k in (0, 1)), indexing='ij'), -1)
+        h = s.faces(at.reshape(-1, 2))[1].reshape(at.shape[:2])
+        h = h[tuple(distance_transform_edt(np.isnan(h), return_distances=False, return_indices=True))]
+        r = np.arange(-NARROW, NARROW + STEP / 2, STEP)
+        self.face = grey_opening(h, footprint=np.hypot(r[:, None], r) <= NARROW)
+        self.high = maximum_filter(np.where(h - self.face > LOW, h - self.face, 0), 3)      # (its edge lies between the places looked at)
+
+    def over(self, p):
+        """how far a point of a crest stands above that"""
+        q = (p - START) @ Notch.ACROSS.T
+        face, high = (map_coordinates(x, ((q[:, :2] - self.lo) / STEP).T, order=1, mode='nearest') for x in (self.face, self.high))
+        return np.minimum((q[:, 2] - face).clip(0), high)
 
 
 class Notch:
@@ -205,6 +228,7 @@ def main():
     folder = os.path.join(BS.ROOT, 'models', REGION)
     marks, full, wall = BS.S.Marks(folder), M['full'][3][ME], None
     low, top = (border(full['POSITION'].astype(float) - START, full['indices'], x) for x in (False, True))
+    fins = Fins(full['POSITION'].astype(float) - START, full['indices'])
     for level, (path, j, b, P, lig, notch) in M.items():
         d = P[ME]
         far, room = deep(d, lig, level), notch.room(d)
@@ -217,7 +241,7 @@ def main():
         d = dict(d, _was=d['POSITION'].astype(float), parent=np.arange(len(d['indices'])))
         painted = AP.carried(marks, ME, level, d)
         first[level] = dict(d)
-        move = lambda p: (lift(p, low) if behind else 0) - (drop(p, top) if shut else 0)      # noqa: E731
+        move = lambda p: (lift(p, low) if behind else 0) - (drop(p, top, fins) if shut else 0)      # noqa: E731
         d = finer(d, move, Wall.of(lig) if behind else None, level)
         p = d['_was'] + move(d['_was'])[:, None] * UP
         if behind:

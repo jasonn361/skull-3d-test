@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/lower_limb_muscles/muscles_medium.glb",
-   "triangles": 56858,
-   "vertices": 28781,
-   "bytes": 2155132,
+   "triangles": 56864,
+   "vertices": 28784,
+   "bytes": 2155348,
    "bbox": {
     "min": [
      -0.161016,
@@ -263,7 +263,7 @@
    "source_object": "Piriformis muscle.r",
    "triangles": {
     "low": 306,
-    "medium": 632,
+    "medium": 638,
     "full": 2150
    },
    "bbox": {
