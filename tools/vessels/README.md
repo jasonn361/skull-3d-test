@@ -46,13 +46,17 @@ Files:
 - planes.py: settles the lines along those routes, outside bones, nerves, other vessels, muscles and joint capsules, takes
   the sharp bends out that this leaves, and checks the result.
   The nerves use it too (LAYER=nerve, tools/nerves/routes_<region>.py). surf.py: the surfaces of our models it reads.
+- tubes.py: the tubes round the lines, with a ring wherever a line has turned 12 degrees; `tubes.py WORK` makes them for finished
+  lines (off_ligaments.py), then tools/muscles/run_all.sh builds the models: for a layer whose landmarks are painted again
+  anyhow (the vessels). relay.py keeps the rings where they are and the painted areas with them (the nerves).
 - relay.py: lays single parts of the finished layer on a new course, when a muscle near them was corrected afterwards and
   the rest of the layer still passes planes.py. Cross-sections, triangles and painted areas stay; its head has the commands.
 - off_ligaments.py: brings the finished nerves or vessels out of ligaments and joint capsules that were laid anew or added
   after the layer was built: nerves first, then the vessels, each with relay.py and planes.py after it (its head has the
   commands). A line moves by no more than its tube stands in the ligament, runs out along itself, and comes no nearer to
   anything else than it was. Better than building the layer again: a full build of the arm is not a fixed point (the ulnar
-  nerve comes to lie up to 5 mm elsewhere at the wrist).
+  nerve comes to lie up to 5 mm elsewhere at the wrist). When a line comes out wrong, correct its way (DRAWN) and run it for
+  that part alone (--again, --drawn): the way starts beside the ligament, not beneath it.
   How a tube may meet a ligament: beneath it, or on it with the ligament's edge under it, never in it. A region whose
   ligaments are finished says so with BANDS in its routes file: then planes.py holds every line against them. A row of
   BANDS gives, for a ligament where the nearest way out is the wrong side, the way out ({ligament: direction}, or

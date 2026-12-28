@@ -333,10 +333,11 @@ DRAWN = {
     'built:posterior_branches_of_inferior_ulnar_collateral_artery': {'r': (.0008, .0006), 'lines': [
         [(-.1940, 1.1290, -.0220), (-.1922, 1.1295, -.0285), (-.1925, 1.1300, -.0370), (-.1985, 1.1300, -.0445), (-.2080, 1.1300, -.0478), (-.2170, 1.1300, -.0505), (-.2245, 1.1300, -.0528)],
         [(-.1925, 1.1300, -.0370), (-.1905, 1.1250, -.0415), (-.1890, 1.1180, -.0478)]]},
-    # from the short trunk of the ulnar recurrent artery up between brachialis and pronator teres to the inferior ulnar collateral
-    # artery; the thinner one of its two branches
+    # from the short trunk of the ulnar recurrent artery up between brachialis and pronator teres, over the front of the elbow's
+    # capsule, to the inferior ulnar collateral artery; the thinner one of its two branches
     'built:anterior_ulnar_recurrent_artery': {'r': (.0006, .0005), 'lines': [[
-        RECURRENT, (-.2165, 1.0650, -.0203), (-.2145, 1.0700, -.0196), (-.2125, 1.0740, -.0195), (-.2090, 1.0850, -.0192), (-.2095, 1.0980, -.0195), (-.2080, 1.1050, -.0200), (-.2050, 1.1110, -.0220), INNER]]},
+        RECURRENT, (-.2165, 1.0650, -.0203), (-.2145, 1.0700, -.0196), (-.2125, 1.0760, -.0190), (-.2113, 1.0820, -.0178), (-.2110, 1.0880, -.0164), (-.2110, 1.0940, -.0152),
+        (-.2100, 1.0980, -.0158), (-.2090, 1.1020, -.0161), (-.2075, 1.1060, -.0178), (-.2050, 1.1100, -.0201), (-.2025, 1.1140, -.0227), INNER]]},
     # on the front of the interosseous membrane with its nerve between flexor digitorum profundus and flexor pollicis longus;
     # behind pronator quadratus one branch goes on to the front of the wrist, the other through the membrane to the arch at its back
     'built:anterior_interosseous_artery': {'r': (.0010, .0006), 'lines': [
@@ -398,6 +399,8 @@ THROUGH = {
     'built:anterior_interosseous_artery': (('flexor_digitorum_profundus', 1.040, .925), ('flexor_pollicis_longus', 1.040, .925), ('pronator_quadratus', .945, .860)),
     'built:posterior_interosseous_artery': (('supinator', 1.040, 1.015),),
     'built:posterior_branches_of_inferior_ulnar_collateral_artery': ('triceps_brachii',),
+    # (the front of the elbow's capsule stands 2 to 3 mm in the back of pronator teres in this model: the artery runs between them)
+    'built:anterior_ulnar_recurrent_artery': (('pronator_teres', 1.116, 1.084),),
     # (the bicipital aponeurosis is laid over them afterwards, tools/sheets)
     'Brachial artery.r#0': (('bicipital_aponeurosis', 1.150, 1.095),),
     'Brachial veins.r#0': (('bicipital_aponeurosis', 1.150, 1.095),),

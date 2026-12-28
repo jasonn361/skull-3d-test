@@ -45,6 +45,7 @@ from config import PARTS, WORK as WORK_DEFAULT, REGION  # noqa: E402
 import planes  # noqa: E402
 from clear import objects_of  # noqa: E402
 from planes import KEY  # noqa: E402
+from tubes import tube  # noqa: E402
 sizes = importlib.import_module(f'sizes_{KEY[REGION]}')
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
@@ -94,7 +95,6 @@ def floored(line):
     return a
 
 
-# ------------------------------------------------------------------ tubes (as tools/nerves/build_paths.py makes them)
 def spline(ctrl, step=0.002):
     """Catmull-Rom through the control points, sampled about every `step` metres."""
     P = np.asarray(ctrl, float)
@@ -107,57 +107,6 @@ def spline(ctrl, step=0.002):
             out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
     out.append(P[-2])
     return np.array(out)
-
-
-def resample(a):
-    pts = [a[0]]
-    for p in a[1:]:
-        step = float(np.clip(3 * p[3], 0.0015, 0.005))
-        if np.linalg.norm(p[:3] - pts[-1][:3]) >= step:
-            pts.append(p)
-    if np.linalg.norm(a[-1][:3] - pts[-1][:3]) > 1e-6:
-        if len(pts) > 1 and np.linalg.norm(a[-1][:3] - pts[-1][:3]) < 0.0008:
-            pts[-1] = a[-1]
-        else:
-            pts.append(a[-1])
-    out = [pts[0]]   # long straight gaps get in-between rings (every <= 6 mm), so landmarks can be painted along them
-    for p, q in zip(pts[:-1], pts[1:]):
-        n = int(np.ceil(np.linalg.norm(q[:3] - p[:3]) / 0.006))
-        out += [(1 - t) * p + t * q for t in np.linspace(0, 1, max(n, 1) + 1)[1:]]
-    return np.array(out)
-
-
-def tube(a):
-    a = resample(np.asarray(a, float))
-    P, R = a[:, :3], a[:, 3]
-    if len(P) < 2:
-        return np.zeros((0, 3)), np.zeros((0, 3), int)
-    sides = 8 if R.max() < 0.001 else 12 if R.max() < 0.003 else 16     # (rounder where the vessel is wide)
-    T = np.gradient(P, axis=0)
-    T /= np.maximum(np.linalg.norm(T, axis=1), 1e-12)[:, None]
-    ref = np.array([0, 0, 1.0]) if abs(T[0] @ [0, 0, 1]) < 0.9 else np.array([1.0, 0, 0])
-    N = [np.cross(T[0], ref)]
-    N[0] /= np.linalg.norm(N[0])
-    for i in range(1, len(P)):   # parallel transport
-        n = N[-1] - (N[-1] @ T[i]) * T[i]
-        N.append(n / max(np.linalg.norm(n), 1e-12))
-    N = np.array(N)
-    B = np.cross(T, N)
-    ang = np.linspace(0, 2 * np.pi, sides, endpoint=False)
-    V = (P[:, None, :] + R[:, None, None] * (np.cos(ang)[None, :, None] * N[:, None, :] + np.sin(ang)[None, :, None] * B[:, None, :])).reshape(-1, 3)
-    F = []
-    for i in range(len(P) - 1):
-        for j in range(sides):
-            a0, a1 = i * sides + j, i * sides + (j + 1) % sides
-            b0, b1 = a0 + sides, a1 + sides
-            F += [[a0, b1, b0], [a0, a1, b1]]
-    c0, c1 = len(V), len(V) + 1   # caps
-    V = np.vstack([V, P[0], P[-1]])
-    last = (len(P) - 1) * sides
-    for j in range(sides):
-        F.append([c0, (j + 1) % sides, j])
-        F.append([c1, last + j, last + (j + 1) % sides])
-    return V, np.array(F, int)
 
 
 def meeting(line, other):

@@ -6,6 +6,8 @@ else about them as it is: for ligaments that were laid anew, or added, after the
     LAYER=nerve  REGION=upper_limb python tools/vessels/planes.py WORK               # the check
     (then the same with LAYER=vessel: the vessels give way to the nerves)
 BUILT is the folder in which build_paths.py laid the layer: its report says from which lines of the source each piece is made.
+--again PART,...   only these parts are worked out, once more; the others stand as WORK/lines.json has them from the run before
+--drawn PIECE,...  a piece that starts from its way in routes_<region>.py (DRAWN), not from its finished line: that way was changed
 
 A line is moved by no more than its tube stands in a ligament, and the move runs out along it. Nothing else may get nearer
 to it than it was before: where the tube already lay in a muscle or against another tube, it may stay so but not go deeper
@@ -24,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from surf import ROOT, arc, even, step01  # noqa: E402
 import planes  # noqa: E402
-from planes import COVER, GAP, SOFT, STEP, STEP_MAX, Band, Keep, World, across, around, beneath, eased, over, routes_of, short, signed, smooth, through, turns  # noqa: E402
+from planes import COVER, GAP, SOFT, STEP, STEP_MAX, Band, Keep, World, across, around, beneath, eased, over, routes_of, short, signed, smooth, spline, through, turns  # noqa: E402
 
 ROUNDS = 30           # (of spreading the move along the line, and pushing the line out again)
 PUSHES = 10
@@ -34,7 +36,7 @@ FOLDER = {'nerve': '{}_nerves', 'vessel': '{}_vessels'}
 MOVED = 0.0002        # (metres) less than this is no move
 
 
-def finished(region, built):
+def finished(region, built, routes, drawn):
     """[{part, piece, k, P, R, source}] every line of the layer as its models have it, points 1 mm apart"""
     report = json.load(open(os.path.join(built, 'raw_report.json')))
     made = {(part, info['object']): info['from'] for part, pieces in report.items() if part != '_moved' for info in pieces}
@@ -45,6 +47,9 @@ def finished(region, built):
             for k, line in enumerate(lines):
                 a = np.asarray(line, float)
                 a = a[np.r_[True, np.linalg.norm(np.diff(a[:, :3], axis=0), axis=1) > 1e-9]]
+                if piece in drawn:
+                    way = spline(routes.DRAWN[piece]['lines'][k])
+                    a = np.column_stack([way, np.interp(arc(way) / arc(way)[-1], arc(a) / arc(a)[-1], a[:, 3])])
                 P = even(a[:, :3], STEP) if len(a) > 1 else a[:, :3]
                 L.append({'part': part, 'piece': piece, 'k': k, 'old': a, 'P0': P, 'P': P.copy(), 'R': np.interp(arc(P), arc(a), a[:, 3]) if len(a) > 1 else a[:, 3],
                           'source': made[part, piece][k]})
@@ -184,16 +189,25 @@ def deep(world, routes, l, P):
 
 def main():
     region, (work, built) = os.environ['REGION'], sys.argv[1:3]
+    more = dict(zip(sys.argv[3::2], (x.split(',') for x in sys.argv[4::2])))
+    again, drawn = more.get('--again'), more.get('--drawn', [])
     routes, world = routes_of(region), World(region)
     if not world.ligaments:
         raise SystemExit(f'{planes.routes_path(region)} does not ask for the ligaments (BANDS)')
-    kept, L = finished(region, built)
+    kept, L = finished(region, built, routes, drawn)
     joined(L)
+    if again:                                              # (the others stand where the run before laid them)
+        before = json.load(open(os.path.join(work, 'lines.json')))
+        for l in L:
+            line = before[l['part']][l['piece']][l['k']]
+            if l['part'] not in again and line != kept[l['part']][l['piece']][l['k']]:
+                l['P'] = np.asarray(line, float)[:, :3]
     parts, left = {}, []
     for i in hosts_first(L):
         l = L[i]
         world.line = l['source']
-        l['P'] = lifted(world, routes, L, i)
+        if not again or l['part'] in again:
+            l['P'] = lifted(world, routes, L, i)
         far = np.linalg.norm(l['P'] - l['P0'], axis=1)
         if far.max() > MOVED:
             parts[l['part']] = max(parts.get(l['part'], 0.0), float(far.max()))
