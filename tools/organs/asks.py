@@ -286,68 +286,90 @@ def segments(names, facts):
     return rows
 
 
-def build():
-    """{member: its questions}"""
-    names, facts, home, depth, pack = {}, {}, {}, {}, {}
-    for m in MEMBERS:
-        for c in json.load(open(os.path.join(ROOT, 'content', m, 'cards.json'), encoding='utf-8'))['cards']:
-            names[c['id']], home[c['id']], depth[c['id']] = {x: c['names'][x] for x in ('vi', 'en')}, m, c.get('depth', 'core')
-        for f in json.load(open(os.path.join(ROOT, 'content', m, 'facts.json'), encoding='utf-8'))['facts']:
+def read(packs):
+    """what each pack says: {pack: (its cards' names, their depth, {part or place: {end of the fact's id: fact}})}"""
+    got = {}
+    for m in packs:
+        cards, checked = (json.load(open(os.path.join(ROOT, 'content', m, x + '.json'), encoding='utf-8'))[x] for x in ('cards', 'facts')); facts = {}
+        for f in checked:
             if f['status'] == 'cross_checked':
-                facts.setdefault(f['about'], {})[f['id'].rsplit('.', 1)[1]] = f; pack[f['id']] = m
-    groups = {k: next(iter(v.values())) for k, v in facts.items() if k.startswith('o_')}      # (a group's own fact, for its members)
-    out = {m: [] for m in MEMBERS}
-
-    def found(item, fact):
-        place, _, end = fact.partition('/')[0].rpartition('>'); return facts[place or item].get(end) or groups[end]
-
-    def add(kind, template, item, fact, more):
-        f = found(item, fact); m = home[item]
-        q = {'item': item, 'depth': depth[item], 'id': f'{kind}.{template}:{item}:' + fact.replace('/', ':'), 'kind': kind, 'template': template, 'fact': f['id'], 'facts': [f['id']], **more, 'by': TAG}
-        assert pack[f['id']] == m, (item, f['id']); assert q['id'] not in {x['id'] for x in out[m]}, q['id']; out[m].append(q); return q
-
-    def reason(member, key, fact):
-        """the fact an answer brings: the question's own for the right one, else the first of that part, when this pack has it"""
-        f = fact if fact else next((x for x in facts.get(key, {}).values()), None); return f['id'] if f and pack[f['id']] == member else None
-
-    def choice(item, fact, vi, en, right, wrong, shown=None, tail=''):
-        m = home[item]; f = found(item, fact); options = [right, *wrong]
-        assert len(set(options)) == len(options) and len({(shown or names)[x]['vi'] for x in options}) == len(options), (item, options)
-        q = add('mcq', 'identity', item, fact + tail, {'prompt': {'vi': vi, 'en': en}, 'options': options, 'answer': right, 'why': {x: reason(m, x, f if x == right else None) for x in options}})
-        if shown or any(x in SHORT or home[x] != m for x in options):
-            q['option_names'] = {x: shown[x] if shown else dict(zip(('vi', 'en'), SHORT[x])) if x in SHORT else names[x] for x in options}
-    for item, fact, vi, en, wrong in WHICH:
-        choice(item, fact, vi, en, item, wrong)
-    for item, fact, vi, en, right, wrong in OTHER:
-        choice(item, fact, vi, en, right, wrong, tail='' if '/' in fact else '/other')
-    for item, fact, vi, en, wrong, shown in segments(names, facts):
-        choice(item, fact, vi, en, item, wrong, shown)
-    for item, fact, vi, en, *said in WORDS:
-        keys = [f'w{i}' for i in range(len(said))]; assert len({x[0] for x in said}) == len({x[1] for x in said}) == len(said), item
-        add('mcq', 'identity', item, fact if '/' in fact else fact + '/words', {'prompt': {'vi': vi, 'en': en}, 'options': keys, 'option_names': {k: {'vi': v, 'en': e} for k, (v, e) in zip(keys, said)}, 'answer': keys[0], 'why': {k: None for k in keys}})
-    for item, fact, vi, en, *also in BLANK:
-        add('fill', 'identity', item, fact, {'text': {'vi': vi, 'en': en}, **({'accept_text': also} if also else {})})
-        for x, text in (('vi', vi), ('en', en)):                                 # (the sentence must not give the name away)
-            assert text.count('____') == 1 and names[item][x].lower() not in text.lower(), (item, text)
-    for item, fact, vi, en, number, *also in NUMBER:
-        add('fill', 'number', item, fact, {'text': {'vi': vi, 'en': en}, 'answer': number, 'accept_text': [number, *also]})
-    return out, names
+                facts.setdefault(f['about'], {})[f['id'].rsplit('.', 1)[1]] = f
+        got[m] = ({c['id']: {x: c['names'][x] for x in ('vi', 'en')} for c in cards}, {c['id']: c.get('depth', 'core') for c in cards}, facts)
+    return got
 
 
-def main():
-    out, names = build(); total = {}
+def rows():
+    """the questions of this file as rows: (kind of row, item, fact, vi, en, the rest)"""
+    got = read(MEMBERS); names, facts = ({k: v for g in got.values() for k, v in g[i].items()} for i in (0, 2))
+    return [(kind, *r) for kind, table in (('which', WHICH), ('other', OTHER), ('shown', segments(names, facts)), ('words', WORDS), ('blank', BLANK), ('number', NUMBER)) for r in table]
+
+
+def build(packs=MEMBERS, asked=None, short=SHORT, lent=None, by=TAG):
+    """({pack: its questions}, the names of all parts and places, the rows no pack could ask). A row is asked in every pack that has its item and
+    its fact, under the same id; an answer that the pack has no card for is shown by the name it bears elsewhere (lent: names of still other packs)"""
+    asked = asked or rows(); got = read(packs); every = {**(lent or {}), **{k: n for g in got.values() for k, n in g[0].items()}}; out, used = {}, set()
+    for m, (names, depth, facts) in got.items():
+        groups = {k: next(iter(v.values())) for k, v in facts.items() if k.startswith('o_')}      # (a group's own fact, for its members)
+        out[m] = []
+
+        def found(item, fact):
+            place, _, end = fact.partition('/')[0].rpartition('>'); return facts.get(place or item, {}).get(end) or groups.get(end)
+
+        def add(kind, template, item, fact, more):
+            f = found(item, fact); q = {'item': item, 'depth': depth[item], 'id': f'{kind}.{template}:{item}:' + fact.replace('/', ':'), 'kind': kind, 'template': template, 'fact': f['id'], 'facts': [f['id']], **more, 'by': by}
+            assert q['id'] not in {x['id'] for x in out[m]}, q['id']; out[m].append(q)
+
+        def reason(key, fact):
+            """the fact an answer brings: the question's own for the right one, else the first of that part, when this pack has it"""
+            f = fact if fact else next((x for x in facts.get(key, {}).values()), None); return f['id'] if f else None
+
+        def choice(item, fact, vi, en, right, wrong, shown=None, tail=''):
+            f = found(item, fact); options = [right, *wrong]
+            assert len(set(options)) == len(options) and len({(shown or every)[x]['vi'] for x in options}) == len(options), (item, options)
+            add('mcq', 'identity', item, fact + tail, {'prompt': {'vi': vi, 'en': en}, 'options': options, 'answer': right, 'why': {x: reason(x, f if x == right else None) for x in options}})
+            if shown or any(x in short or x not in names for x in options):
+                out[m][-1]['option_names'] = {x: shown[x] if shown else dict(zip(('vi', 'en'), short[x])) if x in short else every[x] for x in options}
+        for n, (row, item, fact, vi, en, *more) in enumerate(asked):
+            if item not in names or not found(item, fact):
+                continue
+            used.add(n)
+            if row == 'which':
+                choice(item, fact, vi, en, item, *more)
+            elif row == 'other':
+                choice(item, fact, vi, en, *more, tail='' if '/' in fact else '/other')
+            elif row == 'shown':
+                choice(item, fact, vi, en, item, *more)
+            elif row == 'words':
+                keys = [f'w{i}' for i in range(len(more))]; assert len({x[0] for x in more}) == len({x[1] for x in more}) == len(more), item
+                add('mcq', 'identity', item, fact if '/' in fact else fact + '/words', {'prompt': {'vi': vi, 'en': en}, 'options': keys, 'option_names': {k: {'vi': v, 'en': e} for k, (v, e) in zip(keys, more)}, 'answer': keys[0], 'why': {k: None for k in keys}})
+            elif row == 'blank':
+                add('fill', 'identity', item, fact, {'text': {'vi': vi, 'en': en}, **({'accept_text': more} if more else {})})
+                for x, text in (('vi', vi), ('en', en)):                         # (the sentence must not give the name away)
+                    assert text.count('____') == 1 and names[item][x].lower() not in text.lower(), (item, text)
+            else:
+                add('fill', 'number', item, fact, {'text': {'vi': vi, 'en': en}, 'answer': more[0], 'accept_text': more})
+    return out, every, [r for n, r in enumerate(asked) if n not in used]
+
+
+def write(out, every, by=TAG):
+    """the questions into the packs' files (with --list: printed as text instead)"""
+    total = {}
     for m, new in out.items():
-        path = os.path.join(ROOT, 'content', m, 'questions.json'); Q = json.load(open(path, encoding='utf-8')); Q['questions'] = [q for q in Q['questions'] if q.get('by') != TAG] + new
+        path = os.path.join(ROOT, 'content', m, 'questions.json'); Q = json.load(open(path, encoding='utf-8')); Q['questions'] = [q for q in Q['questions'] if q.get('by') != by] + new
         for q in new:
             total[q['kind']] = total.get(q['kind'], 0) + 1
             if '--list' in sys.argv:
                 t = q.get('prompt') or q['text']; print(f"{q['id']}\n   {t['vi']}\n   {t['en']}")
                 for k in q.get('options', []):
-                    n = q.get('option_names', {}).get(k) or names[k]; print(f"      {'*' if k == q['answer'] else '-'} {n['vi']} | {n['en']}")
+                    n = q.get('option_names', {}).get(k) or every[k]; print(f"      {'*' if k == q['answer'] else '-'} {n['vi']} | {n['en']}")
         if '--list' not in sys.argv:
             json.dump(Q, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(m, len(new), 'questions')
     print('together', total)
+
+
+def main():
+    out, every, left = build(); assert not left, left; write(out, every)
 
 
 if __name__ == '__main__':
