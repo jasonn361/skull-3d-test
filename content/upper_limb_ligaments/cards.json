@@ -188,8 +188,8 @@
     ],
     "extra": [
      {
-      "vi": "Vết ấn dây chằng sườn đòn là chỗ thô ở mặt dưới, gần đầu ức, nơi dây chằng sườn đòn bám.",
-      "en": "The impression for the costoclavicular ligament is a rough patch on the underside near the sternal end, where that ligament attaches.",
+      "vi": "Vết ấn dây chằng sườn đòn là vùng nhám ở mặt dưới, gần đầu ức, nơi dây chằng sườn đòn bám vào.",
+      "en": "The impression for the costoclavicular ligament is a rough area on the inferior surface near the sternal end, where that ligament attaches.",
       "facts_in_text": [
        "f.clavicle.costal_tuberosity.identity"
       ]
@@ -322,8 +322,8 @@
     ],
     "extra": [
      {
-      "vi": "Củ nón là một gờ nhỏ ở mặt dưới xương đòn, gần đầu cùng vai; dây chằng nón bám vào đây.",
-      "en": "The conoid tubercle is a small bump on the underside of the clavicle near its outer end, where the conoid ligament attaches.",
+      "vi": "Củ nón là một chỗ gồ nhỏ ở mặt dưới xương đòn, gần đầu cùng vai; dây chằng nón bám vào đây.",
+      "en": "The conoid tubercle is a small prominence on the inferior surface of the clavicle near its lateral end; the conoid ligament attaches to it.",
       "facts_in_text": [
        "f.clavicle.conoid_tubercle.identity"
       ]
@@ -362,7 +362,7 @@
     "extra": [
      {
       "vi": "Đường thang là một gờ chạy chếch ra ngoài từ củ nón; dây chằng thang bám vào đây.",
-      "en": "The trapezoid line is a ridge running outwards from the conoid tubercle, where the trapezoid ligament attaches.",
+      "en": "The trapezoid line is a ridge running laterally from the conoid tubercle; the trapezoid ligament attaches to it.",
       "facts_in_text": [
        "f.clavicle.trapezoid_line.identity"
       ]
@@ -431,8 +431,8 @@
     ],
     "extra": [
      {
-      "vi": "Ổ chảo nông; một vành sụn sợi là sụn viền ổ chảo làm cho nó sâu thêm.",
-      "en": "The glenoid cavity is shallow; a rim of fibrocartilage, the glenoid labrum, makes it deeper.",
+      "vi": "Ổ chảo nông; một vành sụn sợi, gọi là sụn viền ổ chảo, làm cho ổ chảo sâu thêm.",
+      "en": "The glenoid cavity is shallow; a rim of fibrocartilage, the glenoid labrum, deepens it.",
       "facts_in_text": [
        "f.scapula.glenoid_cavity.labrum"
       ]
@@ -594,8 +594,8 @@
     ],
     "extra": [
      {
-      "vi": "Dây chằng ngang vai trên bắc qua khuyết trên vai; thần kinh trên vai đi bên dưới dây chằng này.",
-      "en": "The superior transverse scapular ligament crosses over the suprascapular notch; the suprascapular nerve passes underneath it.",
+      "vi": "Dây chằng ngang vai trên bắc qua khuyết vai; thần kinh trên vai đi bên dưới dây chằng này.",
+      "en": "The superior transverse scapular ligament bridges the suprascapular notch; the suprascapular nerve passes beneath it.",
       "facts_in_text": [
        "f.scapula.suprascapular_notch.foramen"
       ]
@@ -695,8 +695,8 @@
     ],
     "extra": [
      {
-      "vi": "Mặt trong mỏm vẹt cho một phần dây chằng bên trụ của khớp khuỷu bám.",
-      "en": "The inner side of the coronoid process gives attachment to part of the ulnar collateral ligament of the elbow.",
+      "vi": "Mặt trong mỏm vẹt là chỗ bám của một phần dây chằng bên trụ của khớp khuỷu.",
+      "en": "The medial surface of the coronoid process gives attachment to part of the ulnar collateral ligament of the elbow.",
       "facts_in_text": [
        "f.ulna.coronoid_process.ucl"
       ]
@@ -741,7 +741,7 @@
     ],
     "extra": [
      {
-      "vi": "Dây chằng bên quay đi từ mỏm trên lồi cầu ngoài xuống, hòa vào dây chằng vòng quay quanh chỏm xương quay.",
+      "vi": "Dây chằng bên quay đi từ mỏm trên lồi cầu ngoài xuống dưới và hòa lẫn vào dây chằng vòng quay bao quanh chỏm xương quay.",
       "en": "The radial collateral ligament runs down from the lateral epicondyle and blends with the annular ligament around the head of the radius.",
       "facts_in_text": [
        "f.humerus.lateral_epicondyle.rcl"
@@ -783,13 +783,13 @@
     "extra": [
      {
       "vi": "Dây chằng vòng quay quấn quanh chỏm, giữ chỏm áp vào xương trụ.",
-      "en": "The annular ligament wraps around the head and holds it against the ulna.",
+      "en": "The annular ligament encircles the head and holds it against the ulna.",
       "facts_in_text": [
        "f.radius.head.annular"
       ]
      },
      {
-      "vi": "Dây chằng bên quay đi từ mỏm trên lồi cầu ngoài xuống, hòa vào dây chằng vòng quay quanh chỏm xương quay.",
+      "vi": "Dây chằng bên quay đi từ mỏm trên lồi cầu ngoài xuống dưới và hòa lẫn vào dây chằng vòng quay bao quanh chỏm xương quay.",
       "en": "The radial collateral ligament runs down from the lateral epicondyle and blends with the annular ligament around the head of the radius.",
       "facts_in_text": [
        "f.humerus.lateral_epicondyle.rcl"
