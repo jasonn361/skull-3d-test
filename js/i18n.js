@@ -205,17 +205,18 @@ const SECTION_TEXT = {
   cut_back: {"vi": "Đóng", "en": "Close"},
   cut_back_aria: {"vi": "Đóng hình cắt, về lại mô hình", "en": "Close the cut view, back to the model"},
   // brief 64 (the trunk view: the spine and the ribcage together): the vi text is a draft for the Vietnamese reader (brief 13)
-  section_trunk_view: {"vi": "Thân mình (cột sống + lồng ngực)", "en": "Trunk (spine + ribcage)"},
-  // its short name on the title button (the long one does not fit there on an iPad held upright)
-  section_trunk_view_short: {"vi": "Thân mình", "en": "Trunk"},
+  // (person, 2026-12-28: a view of several regions is named by their number, one with several layers by theirs, by the
+  // rule of js/mix.js nameOf; tools/regions/check.mjs compares. "_short": the regions alone, on the button over the list)
+  section_trunk_view: {"vi": "2 vùng", "en": "2 regions"},
+  section_trunk_view_short: {"vi": "2 vùng", "en": "2 regions"},
   // the leg + pelvis view (2026-12-17, tools/leg_pelvis_view: the pelvis and the lower limb together, like the trunk view)
-  section_leg_pelvis_view: {"vi": "Chi dưới + khung chậu", "en": "Lower limb + pelvis"},
-  section_leg_pelvis_view_short: {"vi": "Chi dưới + chậu", "en": "Leg + pelvis"},
+  section_leg_pelvis_view: {"vi": "2 vùng", "en": "2 regions"},
+  section_leg_pelvis_view_short: {"vi": "2 vùng", "en": "2 regions"},
   // the leg with its muscles (soft tissue, 2026-12-17, tools/muscles)
-  section_leg_muscles_view: {"vi": "Chi dưới + cơ", "en": "Lower limb + muscles"},
+  section_leg_muscles_view: {"vi": "Chi dưới · 2 lớp", "en": "Lower limb · 2 layers"},
   // (redesign: over the parts list a view is named by its regions only, its layers stand right under the name)
   section_leg_muscles_view_short: {"vi": "Chi dưới", "en": "Lower limb"},
-  section_arm_muscles_view: {"vi": "Chi trên + cơ", "en": "Upper limb + muscles"},
+  section_arm_muscles_view: {"vi": "Chi trên · 2 lớp", "en": "Upper limb · 2 layers"},
   section_arm_muscles_view_short: {"vi": "Chi trên", "en": "Upper limb"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
@@ -466,7 +467,7 @@ const SECTION_TEXT = {
   dash_scope_here: {"vi": "Vùng này", "en": "This region"},
   dash_scope_custom: {"vi": "Tự chọn", "en": "Custom"},
   dash_scope_every_note: {"vi": "Câu hỏi từ mọi vùng, lần lượt từng vùng. Chạm vào một vùng để chỉ luyện vùng đó.", "en": "Questions from every region, one region after another. Tap a region to practise only that one."},
-  dash_scope_here_note: {"vi": "Chỉ các câu hỏi của vùng đang mở: {name}.", "en": "Only the questions of the open region: {name}."},
+  dash_scope_here_note: {"vi": "Chỉ hỏi về nội dung đang mở: {name}.", "en": "Only what is open: {name}."},
   dash_scope_custom_note: {"vi": "Đánh dấu các nhóm hoặc các xương muốn luyện.", "en": "Tick the groups or the bones you want to practise."},
   dash_scope_custom_note_teeth: {"vi": "Đánh dấu các nhóm, các xương hoặc các răng muốn luyện.", "en": "Tick the groups, bones or teeth you want to practise."},
   dash_scope_custom_note_parts: {"vi": "Đánh dấu các nhóm hoặc các phần muốn luyện.", "en": "Tick the groups or the parts you want to practise."},
@@ -634,7 +635,6 @@ const SECTION_TEXT = {
   picker_title: {"vi": "Chọn vùng và lớp", "en": "Choose regions and layers"},
   picker_hint: {"vi": "Chạm vào hình hoặc danh sách để chọn một hay nhiều vùng", "en": "Tap the figure or the list to pick one or more regions"},
   picker_show: {"vi": "Xem", "en": "Show"},
-  picker_sum: {"vi": "{r} vùng · {l} lớp", "en": "Regions: {r} · layers: {l}"},
   picker_none: {"vi": "Chưa chọn vùng nào", "en": "No region picked"},
   picker_layer_only: {"vi": "{layer} hiện chỉ có ở {regions}.", "en": "{layer}: only in the {regions} so far."},
   picker_soon: {"vi": "Sắp có", "en": "Coming soon"},

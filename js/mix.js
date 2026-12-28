@@ -145,36 +145,48 @@
     return { regions: order( reg, ids ), layers: layersOrder( layers ) };
   }
 
-  // the name of a choice: "Khung chậu + chi dưới + cơ" (sentence case: only the first word capitalised)
+  // The name of a choice (person, 2026-12-28: "find a different naming convention", the regions and layers joined with
+  // "+" were far too long): one region or layer keeps its name, several are counted, all of them are "Whole body" and
+  // "all layers": "Upper limb · muscles", "3 regions · 4 layers", "Whole body · all layers". The bones alone are not named.
+  // Which ones they are stands in the picker (its ticks), in listOf() for a screen reader, and on the layers' buttons.
   function lowerFirst( s ) { return s ? s.charAt( 0 ).toLowerCase() + s.slice( 1 ) : s; }
-  function labelOf( reg, ids, layers, layerNames ) {
-    var out = { vi: [], en: [] }, i, r, k;
-    for ( i = 0; i < ids.length; i ++ ) { r = byId( reg, ids[ i ] ); if ( r && r.label ) { out.vi.push( r.label.vi ); out.en.push( r.label.en ); } }
-    for ( i = 0; i < layers.length; i ++ ) if ( ! HARD[ layers[ i ] ] && layerNames[ layers[ i ] ] ) { out.vi.push( layerNames[ layers[ i ] ].vi ); out.en.push( layerNames[ layers[ i ] ].en ); }
-    var label = {};
-    for ( k in out ) label[ k ] = out[ k ].map( function ( s, j ) { return j ? lowerFirst( s ) : s; } ).join( ' + ' );
-    return label;
-  }
-
-  // The name on the button over the parts list: the regions alone (the layers are buttons of their own under it). With
-  // every region on it says just that: the six names took five lines there.
+  function both( make ) { return { vi: make( 'vi' ), en: make( 'en' ) }; }
+  // the regions of a choice: what stands on the button over the parts list, whose layers are buttons right under it
   function titleOf( reg, ids ) {
-    var every = regions( reg ).filter( function ( r ) { return isBase( r ) && ! alone( r ); } );
-    if ( every.length > 2 && ids.length === every.length ) return { vi: 'Cả ' + every.length + ' vùng', en: 'All ' + every.length + ' regions' };
-    return labelOf( reg, shown( reg, ids ), [], LAYER_NAMES );
+    var on = shown( reg, ids ), every = regions( reg ).filter( function ( r ) { return isBase( r ) && ! alone( r ); } );
+    if ( on.length === 1 ) return both( function ( l ) { return byId( reg, on[ 0 ] ).label[ l ]; } );
+    if ( on.length === every.length ) return { vi: 'Toàn thân', en: 'Whole body' };
+    return { vi: on.length + ' vùng', en: on.length + ' regions' };
+  }
+  // the layers of a choice (null: the bones alone, unless they are asked for too)
+  function layersTitle( reg, ids, layers, bones ) {
+    var on = layersOrder( layers ), have = [];
+    ids.forEach( function ( id ) { layersOf( reg, id ).forEach( function ( l ) { if ( have.indexOf( l ) < 0 ) have.push( l ); } ); } );
+    if ( on.length < 2 ) return on[ 0 ] && ( on[ 0 ] !== 'bone' || bones ) ? both( function ( l ) { return lowerFirst( LAYER_NAMES[ on[ 0 ] ][ l ] ); } ) : null;
+    if ( on.length === have.length ) return { vi: 'mọi lớp', en: 'all layers' };
+    return { vi: on.length + ' lớp', en: on.length + ' layers' };
+  }
+  // both in one line; bones: the bones alone are named as well (the line at the foot of the picker)
+  function nameOf( reg, ids, layers, bones ) {
+    var where = titleOf( reg, ids ), what = layersTitle( reg, ids, layers, bones );
+    return both( function ( l ) { return where[ l ] + ( what ? ' · ' + what[ l ] : '' ); } );
+  }
+  // every region of a choice by name, head to toe: "xương đầu mặt, cột sống, lồng ngực"
+  function listOf( reg, ids ) {
+    return both( function ( l ) { return shown( reg, ids ).map( function ( id ) { return lowerFirst( byId( reg, id ).label[ l ] ); } ).join( ', ' ); } );
   }
 
   // The registry entry of a mix id (null when the id names no choice that can be shown). Everything is taken
   // from its members and from the entries already made for part of it: the trees that show a shared bone once
   // (the leg + pelvis view's), the ghost of the same bones, the muscles' actions.
-  var LAYER_NAMES = { muscle: { vi: 'Cơ', en: 'Muscles' }, ligament: { vi: 'Dây chằng', en: 'Ligaments' }, nerve: { vi: 'Thần kinh', en: 'Nerves' }, vessel: { vi: 'Mạch máu', en: 'Vessels' }, organ: { vi: 'Tạng và tuyến', en: 'Organs and glands' } };
+  var LAYER_NAMES = { bone: { vi: 'Xương', en: 'Bones' }, muscle: { vi: 'Cơ', en: 'Muscles' }, ligament: { vi: 'Dây chằng', en: 'Ligaments' }, nerve: { vi: 'Thần kinh', en: 'Nerves' }, vessel: { vi: 'Mạch máu', en: 'Vessels' }, organ: { vi: 'Tạng và tuyến', en: 'Organs and glands' } };
   function synth( reg, id ) {
     var p = parse( id );
     if ( ! p ) return null;
     if ( resolve( reg, p.regions, p.layers ) !== id ) return null; // not the one name of a choice
     var ids = order( reg, p.regions ), layers = p.layers, members = membersOf( reg, ids, layers );
     var first = byId( reg, ids[ 0 ] ), rs = regions( reg ), i, j, r, m;
-    var region = { id: id, mix: true, status: 'ready', label: labelOf( reg, shown( reg, ids ), layers, LAYER_NAMES ), title: titleOf( reg, ids ), group: first.group,
+    var region = { id: id, mix: true, status: 'ready', label: nameOf( reg, ids, layers ), title: titleOf( reg, ids ), group: first.group,
       members: members, layers: layers, features: [ 'landmarks', 'review' ], cases: [ 'landmarks', 'relations', 'review' ] };
     // the view and the review: the first region's, the review's skips of them all
     if ( first.view ) { region.view = {}; for ( var k in first.view ) if ( k !== 'framingCases' ) region.view[ k ] = first.view[ k ]; }
@@ -244,5 +256,5 @@
     return true;
   }
 
-  W.SkullMix = { LAYERS: LAYERS, canon: canon, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, membersOf: membersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone, shown: shown };
+  W.SkullMix = { LAYERS: LAYERS, canon: canon, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, membersOf: membersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone, shown: shown, nameOf: nameOf, listOf: listOf };
 } )( typeof window !== 'undefined' ? window : globalThis );
