@@ -57,7 +57,7 @@ for ( const [ set, most ] of [ [ BONES, 0.02 ], [ SOFT, 0.8 ] ] ) for ( const [ 
   const n = [ 0, 0, 1 ], spot = spotNow( { p, n }, [ id ], app ), name = `${ id } ${ i + 1 }`;
   ok( name, off( id, spot.p ), most );
   ok( name + ', the other arm', far( other( spotNow( { p: other( p ), n }, [ id ], app ).p ), spot.p ), 0.02 );
-  ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, [ id ], app ).p, p ), set === BONES ? 0.02 : 0.3 );
+  ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, {}, [ id ], app ).p, p ), set === BONES ? 0.02 : 0.3 );
   ok( name + ', stored since then', far( spotNow( { p, n, places: PLACES }, [ id ], app ).p, p ), 0 );
   if ( set !== BONES ) return;
   ok( name + ', in a picture of all these bones', far( spotNow( { p, n }, wrist, app ).p, spot.p ), 0.02 );

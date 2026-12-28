@@ -1231,8 +1231,8 @@ function keepKept( id ) {
 function keptOn( id, f, app ) {
   const list = keptOf( id ).filter( ( k ) => ! k.off && k.part === f.meta.part && k.section === app.section.id );
   for ( const k of list ) if ( isOld( k ) ) {
-    if ( k.a ) k.a = { ...spotNow( { p: k.a.p, n: k.a.n }, f.meta.soloParts || [ k.part ], app ), on: k.a.on };
-    k.cam = viewNow( { ...f.meta, cam: k.cam, places: 0 }, app ).cam;
+    if ( k.a ) k.a = { ...spotNow( { p: k.a.p, n: k.a.n, on: k.a.on, places: k.places }, f.meta.soloParts || [ k.part ], app ), on: k.a.on };
+    k.cam = viewNow( { ...f.meta, cam: k.cam, places: k.places }, app ).cam;
     k.places = PLACES;
   }
   return list;
@@ -2854,13 +2854,13 @@ class NotePage {
     for ( const b of this.boxes.values() ) {
       if ( ! this.fullFits( f, b ) ) continue;
       const meta = this.picView( b ), top = b.top ?? b.y, H = b.w * b.pic.ar, pc = { ...meta.cam, aspect: 1 / b.pic.ar };
-      // (a picture from before the wrist was set right: where that camera sees the same of the part now, js/places.js)
+      // (an older picture: where that camera sees the same of the part now, js/places.js)
       const now = isOld( meta ) ? { ...viewNow( meta, this.app ).cam, aspect: pc.aspect } : pc;
       for ( const rec of this.ink.insideRecs( [ b.x, top, b.x + b.w, top + H ], this.inkOf( b ) ) ) {
         const cx = ( rec.x0 + rec.x1 ) / 2, cy = ( rec.y0 + rec.y1 ) / 2;
         const x = ( cx - b.x ) / b.w, y = ( cy - top ) / H;
         let a = null;
-        try { a = now !== pc && sess.anchorThen( pc, x, y ) || sess.anchorFor( now, x, y ); } catch ( e ) { a = null; }
+        try { a = now !== pc && sess.anchorThen( pc, x, y, meta ) || sess.anchorFor( now, x, y ); } catch ( e ) { a = null; }
         const z0 = a ? a.z ?? camDepth( now, a.p ) : 0;
         if ( ! a || z0 <= 0 ) continue;
         out.push( { rec, cx, cy, a, P: H / ( 2 * z0 * Math.tan( ( pc.fov || 30 ) * Math.PI / 360 ) ) } );
@@ -3060,9 +3060,9 @@ class NotePage {
     return null;
   }
   pinsOf( pic ) { const r = this.rootOf( pic.hlc ); return [ ...this.boxes.values() ].filter( ( b ) => b.at && b.at.box === r ); }
-  // a spot of the model as a 3D picture shows it (meta: how that was drawn): one from before the wrist was set right
-  // has the hand where it stood then (js/places.js)
-  spotOn( meta, at ) { return isOld( meta ) ? spotThen( at, this.partIds, this.app ) : spotNow( at, this.partIds, this.app ); }
+  // a spot of the model as a 3D picture shows it (meta: how that was drawn): an older one has the parts where they
+  // stood then (js/places.js)
+  spotOn( meta, at ) { return isOld( meta ) ? spotThen( at, meta, this.partIds, this.app ) : spotNow( at, this.partIds, this.app ); }
   // cam: the live camera while the picture is being turned (else the one it was drawn with)
   placePins( pic, cam ) {
     const shown = pinsShown();
@@ -4326,7 +4326,7 @@ class NotePage {
     this.cancelShape();
     this.ink.flush();
     // (one from before the wrist was set right: its view goes with the bone, js/places.js; was: the camera it was taken with)
-    const ed = this.viewEdit = { box: b, meta: viewNow( meta, this.app ), was: isOld( meta ) ? { ...meta.cam, aspect: 1 / b.pic.ar } : null, session: null, layer: null, bar: null, off: [] };
+    const ed = this.viewEdit = { box: b, meta: viewNow( meta, this.app ), was: isOld( meta ) ? { ...meta.cam, aspect: 1 / b.pic.ar } : null, then: meta, session: null, layer: null, bar: null, off: [] };
     this.closeMini();
     if ( this.split ) $( 'view' ).style.visibility = 'hidden';
     this.unchoosePic();
@@ -4419,7 +4419,7 @@ class NotePage {
     ed.riders = recs.map( ( rec ) => {
       const cx = ( rec.x0 + rec.x1 ) / 2, cy = ( rec.y0 + rec.y1 ) / 2;
       let a = null;
-      try { a = ed.was && sess.anchorThen( ed.was, ( cx - b.x ) / b.w, ( cy - top ) / H ) || sess.anchorAt( ( cx - b.x ) / b.w, ( cy - top ) / H ); } catch ( e ) { a = null; }
+      try { a = ed.was && sess.anchorThen( ed.was, ( cx - b.x ) / b.w, ( cy - top ) / H, ed.then ) || sess.anchorAt( ( cx - b.x ) / b.w, ( cy - top ) / H ); } catch ( e ) { a = null; }
       const z0 = a && f ? a.z ?? camDepth( cam, a.p ) : 0;
       return { rec, cx, cy, a, z0, now: null };
     } );
