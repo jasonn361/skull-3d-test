@@ -545,7 +545,7 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ cằm lưỡi cho biết chỗ bám của cơ này: “cằm” chỉ gai cằm, “lưỡi” chỉ lưỡi.",
+      "vi": "Tên cơ cằm lưỡi cho biết chỗ bám của cơ này: gai cằm (“cằm”) và lưỡi.",
       "en": "The name genioglossus spells out its attachments: genio- = chin, glossus- = tongue."
      },
      "why": {
@@ -602,7 +602,7 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ móng lưỡi cho biết chỗ bám của cơ này: “móng” chỉ xương móng, “lưỡi” chỉ lưỡi.",
+      "vi": "Tên cơ móng lưỡi cho biết chỗ bám của cơ này: xương móng (“móng”) và lưỡi.",
       "en": "The name hyoglossus spells out its attachments: hyoid- = hyoid bone, glossus- = tongue."
      },
      "why": {
@@ -654,7 +654,7 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng.",
+      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, nhị thân.",
       "en": "My Gut Seems Damaged: the four suprahyoid muscles. Mylohyoid, Geniohyoid, Stylohyoid, Digastric."
      },
      "why": {
@@ -667,7 +667,7 @@
       "muscle.digastric"
      ],
      "caveat": {
-      "vi": "Cơ hai bụng (cơ nhị thân) bám vào xương móng qua một vòng xơ ở gân trung gian.",
+      "vi": "Cơ nhị thân bám vào xương móng qua một vòng xơ ở gân trung gian.",
       "en": "Digastric is attached to the hyoid by a fibrous loop around its intermediate tendon."
      },
      "checked": {
@@ -750,7 +750,7 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng.",
+      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, nhị thân.",
       "en": "My Gut Seems Damaged: the four suprahyoid muscles. Mylohyoid, Geniohyoid, Stylohyoid, Digastric."
      },
      "why": {
@@ -763,7 +763,7 @@
       "muscle.stylohyoid"
      ],
      "caveat": {
-      "vi": "Cơ hai bụng (cơ nhị thân) bám vào xương móng qua một vòng xơ ở gân trung gian.",
+      "vi": "Cơ nhị thân bám vào xương móng qua một vòng xơ ở gân trung gian.",
       "en": "Digastric is attached to the hyoid by a fibrous loop around its intermediate tendon."
      },
      "checked": {
@@ -894,7 +894,7 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng.",
+      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, nhị thân.",
       "en": "My Gut Seems Damaged: the four suprahyoid muscles. Mylohyoid, Geniohyoid, Stylohyoid, Digastric."
      },
      "why": {
@@ -907,7 +907,7 @@
       "muscle.mylohyoid"
      ],
      "caveat": {
-      "vi": "Cơ hai bụng (cơ nhị thân) bám vào xương móng qua một vòng xơ ở gân trung gian.",
+      "vi": "Cơ nhị thân bám vào xương móng qua một vòng xơ ở gân trung gian.",
       "en": "Digastric is attached to the hyoid by a fibrous loop around its intermediate tendon."
      },
      "checked": {
@@ -1038,7 +1038,7 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng.",
+      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, nhị thân.",
       "en": "My Gut Seems Damaged: the four suprahyoid muscles. Mylohyoid, Geniohyoid, Stylohyoid, Digastric."
      },
      "why": {
@@ -1051,7 +1051,7 @@
       "muscle.geniohyoid"
      ],
      "caveat": {
-      "vi": "Cơ hai bụng (cơ nhị thân) bám vào xương móng qua một vòng xơ ở gân trung gian.",
+      "vi": "Cơ nhị thân bám vào xương móng qua một vòng xơ ở gân trung gian.",
       "en": "Digastric is attached to the hyoid by a fibrous loop around its intermediate tendon."
      },
      "checked": {

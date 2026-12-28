@@ -133,7 +133,7 @@ INFO = {
         'a': ('lies deep to the long plantar ligament and connects the calcaneus to the cuboid on the plantar aspect', 'nằm sâu dưới dây chằng gan chân dài, nối xương gót với xương hộp ở gan chân', ['wp-short-plantar', 'els-short-plantar'])},
     'long_plantar': {
         'o': ('from the plantar surface of the calcaneus to the tuberosity of the cuboid, its superficial fibres continuing to the bases of the metatarsals', 'từ mặt gan chân xương gót tới lồi củ xương hộp; các thớ nông đi tiếp tới nền các xương đốt bàn chân', ['wp-long-plantar', KF, 'els-long-plantar']),
-        'a': ('the longest ligament of the foot; it converts the groove on the inferior surface of the cuboid into a tunnel for the tendon of fibularis longus', 'dây chằng dài nhất của bàn chân; biến rãnh dưới xương hộp thành đường hầm cho gân cơ mác dài', ['wp-long-plantar', 'els-long-plantar'])},
+        'a': ('it is the longest ligament of the foot and converts the groove on the inferior surface of the cuboid into a tunnel for the tendon of fibularis longus', 'đây là dây chằng dài nhất của bàn chân; dây chằng biến rãnh dưới xương hộp thành đường hầm cho gân cơ mác dài', ['wp-long-plantar', 'els-long-plantar'])},
     'dorsal_cuboideonavicular': {
         'o': ('from the navicular to the cuboid, on their dorsal surfaces', 'từ xương ghe tới xương hộp, ở mặt mu', ['wp-cuboideonavicular-joint', KF]),
         'a': ('stabilises the cuboideonavicular joint', 'giữ vững khớp hộp – ghe', ['wp-cuboideonavicular-joint', KF])},
@@ -184,16 +184,16 @@ INFO = {
         'a': ('stabilise the intermetatarsal joints', 'giữ vững các khớp gian đốt bàn chân', ['wp-intermetatarsal-joints', KF])},
     'mtp_capsules': {
         'o': ('around each joint between the head of a metatarsal and the base of the proximal phalanx', 'bao quanh mỗi khớp giữa chỏm xương đốt bàn chân và nền đốt ngón gần', ['wp-mtp-joints', KF]),
-        'a': ('enclose the metatarsophalangeal joints; the plantar and two collateral ligaments strengthen them', 'bao các khớp đốt bàn chân – đốt ngón chân bọc quanh các khớp này và được dây chằng gan chân cùng hai dây chằng bên tăng cường', ['wp-mtp-joints', 'els-mtp-capsules'])},
+        'a': ('enclose the metatarsophalangeal joints; the plantar and two collateral ligaments strengthen them', 'bao khớp bọc quanh các khớp đốt bàn chân – đốt ngón chân và được dây chằng gan chân cùng hai dây chằng bên tăng cường', ['wp-mtp-joints', 'els-mtp-capsules'])},
     'mtp_collateral': {
         'o': ('one on each side of each joint, from the tubercle on the side of the metatarsal head to the base of the proximal phalanx', 'mỗi bên một dây ở mỗi khớp, từ củ ở mặt bên chỏm xương đốt bàn chân tới nền đốt ngón gần', ['wp-mtp-collateral', KF]),
-        'a': ('stabilise the metatarsophalangeal joints on each side', 'giữ vững hai bên các khớp đốt bàn chân – đốt ngón chân', ['wp-plantar-plate', 'els-mtp-collateral'])},
+        'a': ('they stabilise the metatarsophalangeal joints against side-to-side movement', 'giữ vững hai bên các khớp đốt bàn chân – đốt ngón chân', ['wp-plantar-plate', 'els-mtp-collateral'])},
     'mtp_plantar': {
-        'o': ('the plantar aspect of each metatarsophalangeal joint, attached loosely to the metatarsal and firmly to the base of the phalanx', 'ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn và bám chắc vào nền đốt ngón', ['wp-plantar-plate', 'els-plantar-mtp']),
+        'o': ('the plantar aspect of each metatarsophalangeal joint, attached loosely to the metatarsal and firmly to the base of the phalanx', 'ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn chân và bám chắc vào nền đốt ngón', ['wp-plantar-plate', 'els-plantar-mtp']),
         'a': ('reinforce the plantar part of the capsule of the metatarsophalangeal joints', 'tăng cường mặt gan chân của bao khớp đốt bàn chân – đốt ngón chân', ['wp-mtp-joints', 'els-plantar-mtp'])},
     'deep_transverse_metatarsal': {
         'o': ('a narrow band across the heads of the metatarsals, continuous with the plantar ligaments of the metatarsophalangeal joints', 'dải hẹp nối ngang chỏm các xương đốt bàn chân, liền với các dây chằng gan chân của khớp đốt bàn chân – đốt ngón chân', ['wp-deep-transverse-metatarsal', KF]),
-        'a': ('holds the heads of the metatarsals together', 'giữ chỏm các xương đốt bàn chân với nhau', ['wp-deep-transverse-metatarsal', 'els-deep-transverse-metatarsal'])},
+        'a': ('holds the heads of the metatarsals together', 'liên kết chỏm các xương đốt bàn chân với nhau', ['wp-deep-transverse-metatarsal', 'els-deep-transverse-metatarsal'])},
     'ip_capsules_foot': {
         'o': ('around each interphalangeal joint of the toes', 'bao quanh mỗi khớp gian đốt ngón chân', ['wp-ip-joints-foot', KF]),
         'a': ('enclose the interphalangeal (hinge) joints; one plantar and two collateral ligaments strengthen each', 'bao khớp bọc quanh các khớp gian đốt ngón chân (khớp bản lề); mỗi khớp được một dây chằng gan chân và hai dây chằng bên tăng cường', ['wp-ip-joints-foot', 'els-ip-joints-foot'])},

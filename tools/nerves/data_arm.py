@@ -39,7 +39,7 @@ GROUPS = [
      ['musculocutaneous', 'median', 'ulnar', 'radial', 'axillary', 'medial_cutaneous_arm', 'medial_cutaneous_forearm']),
 ]
 GROUP_FACTS = {
-    'n_brachial_plexus': ({'vi': 'Đám rối cánh tay do nhánh trước của các thần kinh sống C5 đến T1 tạo nên; các rễ hợp thành ba thân, mỗi thân chia thành phần trước và phần sau, rồi các phần này hợp thành ba bó.',
+    'n_brachial_plexus': ({'vi': 'Đám rối cánh tay do nhánh trước của các thần kinh gai sống C5 đến T1 tạo nên; các rễ hợp thành ba thân, mỗi thân chia thành phần trước và phần sau, rồi các phần này hợp thành ba bó.',
                            'en': 'The brachial plexus is formed by the anterior rami of spinal nerves C5 to T1; the roots unite to form three trunks, each trunk divides into an anterior and a posterior division, and the divisions unite to form three cords.'},
                           [WB, TB]),
     'n_bp_supraclavicular': ({'vi': 'Phần trên đòn gồm các rễ, các thân và các nhánh tách từ rễ và thân.',
@@ -124,7 +124,7 @@ LINE_MARKS = [('nerve.brachial_plexus_roots_r', 'Roots of brachial plexus.r', 't
                [(f'root_{r.lower()}', f'rễ {r}', f'{r} root') for r in ('C5', 'C6', 'C7', 'C8', 'T1')])]
 
 ORIGIN = {
-    'brachial_plexus_roots': ('Các rễ của đám rối cánh tay là nhánh trước các thần kinh sống C5, C6, C7, C8 và T1.',
+    'brachial_plexus_roots': ('Các rễ của đám rối cánh tay là nhánh trước các thần kinh gai sống C5, C6, C7, C8 và T1.',
                               'The roots of the brachial plexus are the anterior rami of spinal nerves C5, C6, C7, C8 and T1.', [WB, TB]),
     'superior_trunk': ('Thân trên do rễ C5 và C6 hợp thành.', 'The superior trunk is formed by the C5 and C6 roots.', [WB, TB]),
     'middle_trunk': ('Thân giữa là phần tiếp nối của rễ C7.', 'The middle trunk is the continuation of the C7 root.', [WB, TB]),

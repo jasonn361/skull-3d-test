@@ -181,8 +181,8 @@ CARDS = {
     # ---------------------------------------------------------------- superior tibiofibular joint
     'cart.fibular_facet_of_tibia': {
         'facts': [
-            covers('mặt khớp mác của xương chày, ở phía sau dưới lồi cầu ngoài.',
-                   'the fibular articular facet of the tibia, below and behind the lateral condyle.', [TMA_TF, WP_STF, TYH, VTT]),
+            covers('mặt khớp mác của xương chày, ở phần sau dưới của lồi cầu ngoài.',
+                   'the fibular articular facet of the tibia, on the posteroinferior aspect of the lateral condyle.', [TMA_TF, WP_STF, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi chỏm xương mác trượt nhẹ trên xương chày.',
                  'keeps the facet smooth and reduces friction as the head of the fibula glides slightly on the tibia.',
                  [TYH_G, TMA_SYN, TMA_TF]),

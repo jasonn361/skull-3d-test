@@ -11,8 +11,8 @@
     "en": "articular capsule of the hip joint"
    },
    "text": {
-    "vi": "Chỗ bám: vành ổ cối ở trên; đường gian mấu ở trước và cổ xương đùi ở sau, ở dưới.",
-    "en": "Attachments: the rim of the acetabulum above; the intertrochanteric line in front and the femoral neck behind, below."
+    "vi": "Chỗ bám: ở trên bám vào vành ổ cối; ở dưới bám vào đường gian mấu ở phía trước và cổ xương đùi ở phía sau.",
+    "en": "Attachments: above, the rim of the acetabulum; below, the intertrochanteric line in front and the neck of the femur behind."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2229,8 +2229,8 @@
     "en": "long plantar ligament"
    },
    "text": {
-    "vi": "Chức năng: dây chằng dài nhất của bàn chân; biến rãnh dưới xương hộp thành đường hầm cho gân cơ mác dài.",
-    "en": "Function: the longest ligament of the foot; it converts the groove on the inferior surface of the cuboid into a tunnel for the tendon of fibularis longus."
+    "vi": "Chức năng: đây là dây chằng dài nhất của bàn chân; dây chằng biến rãnh dưới xương hộp thành đường hầm cho gân cơ mác dài.",
+    "en": "Function: it is the longest ligament of the foot and converts the groove on the inferior surface of the cuboid into a tunnel for the tendon of fibularis longus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3079,7 +3079,7 @@
     "en": "articular capsules of the metatarsophalangeal joints"
    },
    "text": {
-    "vi": "Chức năng: bao các khớp đốt bàn chân – đốt ngón chân bọc quanh các khớp này và được dây chằng gan chân cùng hai dây chằng bên tăng cường.",
+    "vi": "Chức năng: bao khớp bọc quanh các khớp đốt bàn chân – đốt ngón chân và được dây chằng gan chân cùng hai dây chằng bên tăng cường.",
     "en": "Function: enclose the metatarsophalangeal joints; the plantar and two collateral ligaments strengthen them."
    },
    "depth": "core",
@@ -3130,7 +3130,7 @@
    },
    "text": {
     "vi": "Chức năng: giữ vững hai bên các khớp đốt bàn chân – đốt ngón chân.",
-    "en": "Function: stabilise the metatarsophalangeal joints on each side."
+    "en": "Function: they stabilise the metatarsophalangeal joints against side-to-side movement."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3154,7 +3154,7 @@
     "en": "plantar ligaments of the metatarsophalangeal joints"
    },
    "text": {
-    "vi": "Chỗ bám: ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn và bám chắc vào nền đốt ngón.",
+    "vi": "Chỗ bám: ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn chân và bám chắc vào nền đốt ngón.",
     "en": "Attachments: the plantar aspect of each metatarsophalangeal joint, attached loosely to the metatarsal and firmly to the base of the phalanx."
    },
    "depth": "core",
@@ -3229,7 +3229,7 @@
     "en": "deep transverse metatarsal ligament"
    },
    "text": {
-    "vi": "Chức năng: giữ chỏm các xương đốt bàn chân với nhau.",
+    "vi": "Chức năng: liên kết chỏm các xương đốt bàn chân với nhau.",
     "en": "Function: holds the heads of the metatarsals together."
    },
    "depth": "core",

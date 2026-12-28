@@ -93,6 +93,18 @@ const FAULTS = [
   [ 'vi', TEXT, vi( '<<bắt ngang>>' ), 'write "bắc ngang (qua)" for a part that lies across another; "bắt chéo" only for crossing at an angle' ],
   [ 'vi', TEXT, vi( '<<chạy tiếp theo>>|<<là sự tiếp tục của>>' ), 'a vessel that continues another: "Động mạch khoeo tiếp theo động mạch đùi" (the textbook\'s wording)' ],
   [ 'vi', TEXT, vi( '<<cùng (xương|khớp|đám rối|các đốt sống|đốt sống|dây chằng) cùng>>' ), 'write "cùng với" before a name that has "cùng" (sacral) in it, so that the two words are not read as one' ],
+  // (second reading, round 2: one name for one thing, and turns that a Vietnamese teacher does not write)
+  [ 'vi', TEXT, vi( '<<thần kinh sống>>' ), 'a spinal nerve is "thần kinh gai sống", as the VTT book writes it' ],
+  [ 'vi', TEXT, vi( '<<ngành (trước|sau)>>' ), 'the branches of a spinal nerve are "nhánh trước" and "nhánh sau" ("ngành" is the ramus of a bone)' ],
+  [ 'vi', TEXT, vi( '<<nhân nhầy>>' ), 'the core of an intervertebral disc is "nhân tủy", as the VTT book writes it' ],
+  [ 'vi', TEXT, vi( '<<[Xx]ương đốt bàn(?! chân)' ), 'a bone of the hand is "xương bàn tay" (the app\'s name); a bone of the foot is "xương đốt bàn chân", written in full' ],
+  [ 'vi', TEXT, vi( '<<mặt nhĩ>>' ), 'the ear-shaped surface is "diện nhĩ" (the app\'s name)' ],
+  [ 'vi', TEXT, vi( '<<gợi đến hình>>' ), 'write "gợi hình ảnh …" ("Tên ổ cối gợi hình ảnh lòng cối")' ],
+  [ 'vi', TEXT, vi( '<<cử động [^.;,]{0,20}trên nhau>>' ), 'bones move "so với nhau"; only "trượt trên nhau" (glide on each other) takes "trên"' ],
+  [ 'vi', TEXT, vi( '<<giữ (?!vững)[^.;,:]{0,70} với nhau>>' ), '"giữ … với nhau" is the English turn: write "liên kết … với nhau"' ],
+  [ 'vi', TEXT, vi( '“([^”]+)” chỉ \\1(?![\\p{L}])' ), 'a word is not explained by itself (“lưỡi” chỉ lưỡi): name the two attachments, "xương móng (“móng”) và lưỡi"' ],
+  [ 'vi', TEXT, vi( '^Củ [^.;,]*? là (một )?củ (tròn )?nhỏ>>(?! hơn)' ), 'a tubercle is not defined as a small tubercle: "là một chỗ gồ nhỏ …"' ],
+  [ 'vi', TEXT, vi( '<<(thiếu|không có|vắng mặt)[^.;]*: chỉ (gặp )?ở khoảng' ), 'after saying that a part is rarely missing, say who lacks it ("chỉ khoảng 2–3% số người không có cơ này"): "chỉ gặp ở …" reads as how many have it' ],
   [ 'vi', TEXT, vi( '<<bám (gốc )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …"; its insertion: "bám tận vào …"' ],
   [ 'vi', TEXT, vi( '<<nguyên ủy (một phần )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("nguyên ủy" is a noun, not a verb)' ],
   [ 'vi', TEXT, vi( '<<(cơ|đầu|bó|phần)( [^.,;:]{0,40})? bắt nguồn từ(?! (tiếng|từ|chữ|tên)>>)' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("bắt nguồn từ" is for a word: "bắt nguồn từ tiếng Hy Lạp")' ],
@@ -115,6 +127,11 @@ const FAULTS = [
   [ 'en', TEXT, /\b(is|are) supplied with blood by\b/i, 'write "receives its blood supply from …"' ],
   [ 'en', TEXT, /(?<!\b(?:sutures?|rami|ramus|borders?|margins?|lines?|lips?|crests?|ridges?|halves|arches|fibres) )\bmeets?\b[^.;]*\b(joint|suture|symphysis)\b/i, 'bones and articular surfaces articulate: "articulates with … at the … joint (suture)"; two sutures, borders, rami, lines or lips meet' ],
   [ 'en', ALL, /\b(centers?|centered|fibers?|colored|colors?|neighbor\w*|tumors?|esophag\w+|hematoma\w*|hemorrhag\w+|anesthe\w+|edema|toward|gray matter)\b|\b(?!(size|sized|sizes|seize|seized|seizes|prize|prized|capsize|resize)\b)[a-z]+i(ze|zes|zed|zing|zation)\b/, 'British spelling, as in the rest of the app: centre, fibre, neighbouring, oesophagus, haematoma, towards, stabilise' ],
+  // (second reading, round 2)
+  [ 'en', TEXT, /: The ____/, 'a fill-in goes on in lower case after the part\'s name: "Femur: the ____ is …"' ],
+  [ 'en', TEXT, /^Which bone does the (?!(long head|short head) )(?![^?]* (muscle|sphincter|constrictor) (arise|insert))/, 'a muscle\'s name stands without an article ("Which bone does lateral pterygoid insert on?"); a part of a muscle and a name that ends in muscle, sphincter or constrictor take one' ],
+  [ 'en', TEXT, /\b(tubercle|tuberosity) is an? ((small|large|rounded|rough|low) )*\1\b/i, 'a tubercle is not defined as a tubercle: prominence, elevation, eminence' ],
+  [ 'en', TEXT, /\b(absent|missing|lacking)\b[^.;]*: in only about\b/i, 'after saying that a part is rarely absent, say who lacks it ("only about 2 to 3% of people lack it")' ],
   [ 'en', TEXT, /\b[Ss]its\b/, 'a part lies, is situated or rests: not "sits"' ],   // (SITS, the rotator cuff's letters, is no verb)
   [ 'en', TEXT, /\bknuckle joints?\b|\b(tip|middle) joints?\b/i, 'name the joint: metacarpophalangeal, proximal or distal interphalangeal' ],
   [ 'en', ALL, /\b(the|a|an|of|to|in|on|is|are|and|with|at|by|for|from) \1\b/i, 'a word stands twice' ],
@@ -156,6 +173,26 @@ for ( const t of all ) {
   for ( const w of at ) today.add( w );
   const waits = at.some( ( w ) => waiting.has( w ) );
   for ( const why of whys ) ( waits ? old : findings ).push( { ...t, id: key, why, places: at } );
+}
+
+// a sentence that the app shows never says that books differ (the person's rule: what books dispute is not shown).
+// The app shows a card's line when every fact it tells is cross-checked, and a fact's own text when the fact is
+// (sentences() and factLines() in js/content.js); a disputed fact keeps its text in the files and is hidden.
+const DIFFER = {
+  en: /\b(books?|textbooks?|sources?|authors?|authorities|accounts) (differ|disagree|vary)\b|\bdiffers? between (sources|books|textbooks|authors)\b|\bdepending on the (book|source|textbook)\b|\bsome (English |Vietnamese )?(text)?books (call|describe|place|give|count|divide|say|number)\b|\b(is|are) disputed\b/i,
+  vi: vi( '(sách|nguồn|tài liệu|tác giả)[^.;:]{0,30}(khác nhau|không thống nhất|chưa thống nhất)|<<tùy (sách|tài liệu|nguồn)>>|<<[Mm]ột số (sách|tài liệu|tác giả)>>|<<[Cc]ó (sách|tài liệu)>>|<<còn tranh cãi>>' ),
+};
+for ( const dir of fs.readdirSync( path.join( ROOT, 'content' ), { withFileTypes: true } ).filter( ( d ) => d.isDirectory() ).map( ( d ) => d.name ).sort() ) {
+  const read = ( n ) => { const f = path.join( ROOT, 'content', dir, n ); return fs.existsSync( f ) ? JSON.parse( fs.readFileSync( f, 'utf8' ) ) : null; };
+  const facts = read( 'facts.json' ), cards = read( 'cards.json' );
+  if ( ! facts || ! Array.isArray( facts.facts ) ) continue;
+  const shown = new Map( facts.facts.map( ( f ) => [ f.id, f.status === 'cross_checked' ] ) );
+  const says = ( file, at, text ) => { for ( const lang of [ 'vi', 'en' ] ) if ( typeof text?.[ lang ] === 'string' && DIFFER[ lang ].test( text[ lang ] ) ) findings.push( { file, at, where: file + '#' + at + '#' + lang, lang, kind: 'content', text: text[ lang ], id: id( lang, text[ lang ] ),
+    why: 'a sentence that the app shows says that books differ: mark its fact "disputed" (the app then hides it) or take the disputed part out, see tools/wording/notes_out.py' } ); };
+  for ( const f of facts.facts ) if ( shown.get( f.id ) ) says( `content/${ dir }/facts.json`, f.id, f.text );
+  for ( const c of cards?.cards || [] ) for ( const part of [ 'core', 'extra' ] ) for ( const row of c.text?.[ part ] || [] ) {
+    if ( row.facts_in_text?.length && row.facts_in_text.every( ( k ) => shown.get( k ) ) ) says( `content/${ dir }/cards.json`, c.id, row );
+  }
 }
 
 // names joined for a sentence: the value of a slot of fill(), or of a .replace( '{slot}', … ), made with .join( ', ' )

@@ -232,68 +232,68 @@ F = {
          'Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.', 'Origin: the nuchal ligament and the spinous processes of C7 to T3.', [S_TMA3, 'wp-splenius-capitis']),
         ('insertion', ['temporal_bone.mastoid_process', 'occipital_bone.superior_nuchal_line'], 'Bám tận: mỏm chũm xương thái dương và xương chẩm.', 'Insertion: mastoid process of the temporal bone and the occipital bone.', [S_TMA3, 'wp-splenius-capitis']),
         ('action', [], 'Một bên co: xoay đầu về cùng bên; hai bên co: ngửa đầu.', 'Acting alone, rotates the head to the same side; acting together, the two muscles extend the head.', [S_TMA3, 'wp-splenius-capitis']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống cổ III và IV.', 'Posterior rami of C3 and C4.', [S_TMA3, 'wp-splenius-capitis']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống cổ III và IV.', 'Posterior rami of C3 and C4.', [S_TMA3, 'wp-splenius-capitis']),
     ],
     'splenius_cervicis': [
         ('origin', ['vertebra_t3.spinous_process', 'vertebra_t4.spinous_process', 'vertebra_t5.spinous_process', 'vertebra_t6.spinous_process'],
          'Nguyên ủy: mỏm gai đốt sống ngực III đến VI.', 'Origin: spinous processes of T3 to T6.', [S_TMA3, 'wp-splenius-cervicis']),
         ('insertion', ['atlas.transverse_process', 'axis.transverse_process', 'vertebra_c3.transverse_process'], 'Bám tận: mỏm ngang đốt sống cổ I đến III.', 'Insertion: transverse processes of C1 to C3.', [S_TMA3, 'wp-splenius-cervicis']),
         ('action', [], 'Một bên co: xoay cổ về cùng bên; hai bên co: ngửa cổ.', 'Acting alone, rotates the neck to the same side; acting together, the two muscles extend the neck.', [S_TMA3, 'wp-splenius-cervicis']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống cổ dưới.', 'Posterior rami of the lower cervical nerves.', [S_TMA3, 'wp-splenius-cervicis']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống cổ dưới.', 'Posterior rami of the lower cervical nerves.', [S_TMA3, 'wp-splenius-cervicis']),
     ],
     'iliocostalis': [
         ('origin', ['hip_bone.iliac_crest', 'sacrum'], 'Nguyên ủy: gân chung của cơ dựng sống ở vùng thắt lưng cùng.', 'Origin: the common tendon of erector spinae in the lumbosacral region.', [S_TMA3, 'wp-iliocostalis']),
         ('insertion', ['rib_6_r.angle', 'rib_9_r.angle', 'vertebra_c4.transverse_process', 'vertebra_c6.transverse_process'], 'Bám tận: góc các xương sườn và mỏm ngang các đốt sống cổ dưới.', 'Insertion: angles of the ribs and the transverse processes of the lower cervical vertebrae.', [S_TMA3, 'wp-iliocostalis']),
         ('action', [], 'Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.', 'Acting alone, flexes the vertebral column laterally to the same side; acting together, the two muscles extend it.', [S_TMA3, 'wp-iliocostalis']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-iliocostalis']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-iliocostalis']),
     ],
     'longissimus': [
         ('origin', ['hip_bone.iliac_crest', 'sacrum'], 'Nguyên ủy: gân chung của cơ dựng sống và mỏm ngang các đốt sống.', 'Origin: the common tendon of erector spinae and the transverse processes of vertebrae.', [S_TMA3, 'wp-longissimus']),
         ('insertion', ['vertebra_t6.transverse_process', 'vertebra_c4.transverse_process', 'temporal_bone.mastoid_process'], 'Bám tận: mỏm ngang các đốt sống ngực và cổ, các xương sườn dưới và mỏm chũm.', 'Insertion: transverse processes of the thoracic and cervical vertebrae, the lower ribs and the mastoid process.', [S_TMA3, 'wp-longissimus']),
         ('action', [], 'Một bên co: nghiêng cột sống (và đầu) sang cùng bên; hai bên co: duỗi cột sống.', 'Acting alone, flexes the vertebral column (and head) laterally to the same side; acting together, the two muscles extend it.', [S_TMA3, 'wp-longissimus']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-longissimus']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-longissimus']),
     ],
     'spinalis': [
         ('origin', ['vertebra_l1.spinous_process', 'vertebra_t12.spinous_process'], 'Nguyên ủy: mỏm gai các đốt sống ngực dưới và thắt lưng trên.', 'Origin: spinous processes of the lower thoracic and upper lumbar vertebrae.', [S_TMA3, 'wp-spinalis']),
         ('insertion', ['vertebra_t2.spinous_process', 'axis.spinous_process'], 'Bám tận: mỏm gai các đốt sống ngực trên và các đốt sống cổ.', 'Insertion: spinous processes of the upper thoracic and the cervical vertebrae.', [S_TMA3, 'wp-spinalis']),
         ('action', [], 'Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.', 'Acting alone, flexes the vertebral column laterally to the same side; acting together, the two muscles extend it.', [S_TMA3, 'wp-spinalis']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-spinalis']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-spinalis']),
     ],
     'semispinalis': [
         ('origin', ['vertebra_c4.transverse_process', 'vertebra_c7.transverse_process', 'vertebra_t6.transverse_process', 'vertebra_t10.transverse_process'], 'Nguyên ủy: mỏm ngang các đốt sống cổ dưới và ngực (C4 đến T10).', 'Origin: transverse processes of the lower cervical and the thoracic vertebrae (C4 to T10).', [S_TMA3, 'wp-semispinalis', 'physiopedia-semispinalis']),
         ('insertion', ['axis.spinous_process', 'vertebra_t4.spinous_process', 'occipital_bone'], 'Bám tận: mỏm gai các đốt sống cổ và ngực trên (cao hơn nguyên ủy 4 đến 6 đốt); phần đầu bám vào xương chẩm.', 'Insertion: spinous processes of the cervical and upper thoracic vertebrae (4 to 6 levels above the origin); the head part attaches to the occipital bone.', [S_TMA3, 'wp-semispinalis', 'physiopedia-semispinalis']),
         ('action', [], 'Duỗi đầu và cột sống; một bên co thì xoay sang bên đối diện.', 'Extends the head and vertebral column; acting alone, rotates them to the opposite side.', [S_TMA3, 'physiopedia-semispinalis']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-semispinalis', 'physiopedia-semispinalis']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-semispinalis', 'physiopedia-semispinalis']),
     ],
     'multifidus': [
         ('origin', ['sacrum', 'hip_bone.posterior_superior_iliac_spine', 'vertebra_l3.mammillary_process'], 'Nguyên ủy: xương cùng, gai chậu sau trên, cân cơ dựng sống và mỏm (ngang, núm vú, khớp) các đốt sống.', 'Origin: sacrum, posterior superior iliac spine, erector spinae aponeurosis and the processes (transverse, mammillary, articular) of the vertebrae.', [S_TMA3, 'wp-multifidus']),
         ('insertion', ['vertebra_l1.spinous_process', 'vertebra_t6.spinous_process', 'axis.spinous_process'], 'Bám tận: mỏm gai các đốt sống phía trên.', 'Insertion: spinous processes of the vertebrae above.', [S_TMA3, 'wp-multifidus']),
         ('action', [], 'Duỗi và nghiêng cột sống sang bên.', 'Extends the vertebral column and flexes it laterally.', [S_OS, 'wp-multifidus']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-multifidus']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-multifidus']),
     ],
     'rotatores': [
         ('origin', ['vertebra_t6.transverse_process'], 'Nguyên ủy: mỏm ngang đốt sống.', 'Origin: transverse process of a vertebra.', [S_TMA3, 'wp-rotatores']),
         ('insertion', ['vertebra_t5.lamina', 'vertebra_t5.spinous_process'], 'Bám tận: mảnh và mỏm gai đốt sống ở trên.', 'Insertion: lamina and spinous process of the vertebra above.', [S_TMA3, 'wp-rotatores']),
         ('action', [], 'Có nhiều thụ thể cảm giác bản thể, giúp nhận biết vị trí của các đốt sống.', 'Rich in proprioceptors: they sense the position of the vertebrae.', [S_TMA3, 'wp-rotatores']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-rotatores']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-rotatores']),
     ],
     'interspinales': [
         ('origin', ['vertebra_l3.spinous_process'], 'Nguyên ủy: mỏm gai một đốt sống.', 'Origin: the spinous process of one vertebra.', ['uams-back-muscles', 'luc-back-muscles', 'wp-interspinales']),
         ('insertion', ['vertebra_l2.spinous_process'], 'Bám tận: mỏm gai đốt sống ngay trên.', 'Insertion: the spinous process of the vertebra just above.', ['uams-back-muscles', 'luc-back-muscles', 'wp-interspinales']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', ['uams-back-muscles', 'luc-back-muscles', 'wp-interspinales']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống.', 'Posterior rami of the spinal nerves.', ['uams-back-muscles', 'luc-back-muscles', 'wp-interspinales']),
         ('action', [], 'Giữ vững cột sống.', 'Stabilise the vertebral column.', [S_TMA3, S_OS]),
     ],
     'intertransversarii': [
         ('origin', ['vertebra_l3.transverse_process'], 'Nguyên ủy: mỏm ngang một đốt sống.', 'Origin: the transverse process of one vertebra.', ['uams-back-muscles', 'luc-back-muscles', 'wp-intertransversarii']),
         ('insertion', ['vertebra_l2.transverse_process'], 'Bám tận: mỏm ngang đốt sống ngay trên.', 'Insertion: the transverse process of the vertebra just above.', ['uams-back-muscles', 'luc-back-muscles', 'wp-intertransversarii']),
-        ('nerve', [], 'Các nhánh của thần kinh sống.', 'Rami of the spinal nerves.', ['uams-back-muscles', 'luc-back-muscles', 'wp-intertransversarii']),
+        ('nerve', [], 'Các nhánh của thần kinh gai sống.', 'Rami of the spinal nerves.', ['uams-back-muscles', 'luc-back-muscles', 'wp-intertransversarii']),
         ('action', [], 'Giữ vững cột sống.', 'Stabilise the vertebral column.', [S_TMA3, S_OS, 'wp-intertransversarii']),
     ],
     'levatores_costarum': [
         ('origin', ['vertebra_c7.transverse_process', 'vertebra_t6.transverse_process', 'vertebra_t11.transverse_process'], 'Nguyên ủy: mỏm ngang đốt sống cổ VII đến đốt sống ngực XI.', 'Origin: transverse processes of C7 to T11.', [S_TMA3, 'wp-levatores-costarum']),
         ('insertion', ['rib_7_r', 'rib_12_r'], 'Bám tận: xương sườn ngay bên dưới.', 'Insertion: the rib just below.', [S_TMA3, 'wp-levatores-costarum']),
         ('action', [], 'Nâng các xương sườn.', 'Elevate the ribs.', [S_TMA3, 'wp-levatores-costarum']),
-        ('nerve', [], 'Nhánh sau các thần kinh sống cùng đoạn.', 'Posterior rami of the spinal nerves at the same levels.', ['wp-levatores-costarum', 'uams-thorax-muscles', 'kh-levatores-costarum']),
+        ('nerve', [], 'Nhánh sau các thần kinh gai sống cùng đoạn.', 'Posterior rami of the spinal nerves at the same levels.', ['wp-levatores-costarum', 'uams-thorax-muscles', 'kh-levatores-costarum']),
     ],
     'external_intercostals': [
         ('origin', ['rib_5_r'], 'Nguyên ủy: bờ dưới một xương sườn.', 'Origin: the lower border of a rib.', [S_TMAT, 'wp-external-intercostal', 'uams-thorax-muscles', 'kh-intercostal-muscles']),
@@ -515,4 +515,4 @@ BLOOD = {
     'external_anal_sphincter': ('Động mạch trực tràng dưới.', 'The inferior rectal artery.', ['luc-pelvis-muscles', 'wp-inferior-rectal-artery']),
 }
 for _m, (_vi, _en, _src) in BLOOD.items():
-    F[_m].append(('blood', [], 'Cấp máu: ' + _vi[0].lower() + _vi[1:], 'Blood supply: ' + _en[0].lower() + _en[1:], _src))
+    F[_m].append(('blood', [], 'Mạch máu: ' + _vi[0].lower() + _vi[1:], 'Blood supply: ' + _en[0].lower() + _en[1:], _src))

@@ -195,7 +195,7 @@ def which_bone(rid, man_path, cards, F, add):
                 if why[b] and len(fs) > 1:
                     why_text[b] = {k: ' '.join(f['text'][k] for f in fs) for k in ('vi', 'en')}
                 shown.add(key)
-            vi, en = c['names']['vi'], re.sub(r'^(?=(superficial|deep|external|internal|superior|inferior|middle|lateral|medial|long head|short head) )', 'the ', c['names']['en'])
+            vi, en = c['names']['vi'], re.sub(r'^(?=(long head|short head) |.* (muscle|sphincter|constrictor)$)', 'the ', c['names']['en'])  # "lateral pterygoid" stands without an article (tools/wording/README.md)
             prompt = {'origin': {'vi': f'{cap(vi)} có nguyên ủy ở xương nào?', 'en': f'Which bone does {en} arise from?'},
                       'insertion': {'vi': f'{cap(vi)} bám tận vào xương nào?', 'en': f'Which bone does {en} insert on?'}}[end]
             options = [right] + seeded(e + end, wrong)

@@ -127,7 +127,7 @@ L = {
         A=('It connects the twelfth rib, near its neck, to the transverse process of the first lumbar vertebra.',
            'Dây chằng nối xương sườn XII, gần cổ sườn, với mỏm ngang đốt sống thắt lưng I.',
            ['wp-lumbocostal-ligament', 'els-lumbocostal', 'gray-costovertebral'], ['rib_12.body', 'vertebra_l1']),
-        F=('a strong fibrous band that anchors the twelfth rib to the lumbar part of the vertebral column.', 'Một dải sợi chắc buộc xương sườn XII vào cột sống thắt lưng.',
+        F=('this strong fibrous band anchors the twelfth rib to the lumbar part of the vertebral column.', 'Một dải sợi chắc buộc xương sườn XII vào cột sống thắt lưng.',
            ['els-lumbocostal', 'gray-costovertebral'])),
 }
 

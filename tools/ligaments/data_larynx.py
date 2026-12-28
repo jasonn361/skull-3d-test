@@ -75,14 +75,14 @@ L.update({
         A=('The vestibular ligament runs from the internal surface of the angle of the thyroid cartilage to the anterolateral surface of the arytenoid cartilage, a little above the vocal process.',
            'Dây chằng tiền đình đi từ mặt trong góc sụn giáp tới mặt trước ngoài sụn phễu, ở trên mỏm thanh âm một chút.',
            ['wp-vestibular-fold', WSU], [THY, ARY]),
-        F=('Covered with mucous membrane it forms the vestibular fold (the false vocal cord).', 'Được niêm mạc phủ, dây chằng tạo thành nếp tiền đình (dây thanh giả).',
+        F=('Covered with mucous membrane, it forms the vestibular fold (the false vocal cord).', 'Dây chằng được niêm mạc phủ, tạo nên nếp tiền đình (dây thanh giả).',
            ['wp-vestibular-fold', TMA_LX, WSU])),
     'vocal': dict(
         vi='dây chằng thanh âm', en='vocal ligament', la='lig. vocale', draft=True, src=[YK], bones=[THY, ARY],
         A=('The vocal ligament runs from the internal surface of the angle of the thyroid cartilage to the vocal process of the arytenoid cartilage.',
            'Dây chằng thanh âm đi từ mặt trong góc sụn giáp tới mỏm thanh âm sụn phễu.',
            ['wp-cricothyroid-ligament', WSU, YK], [THY, ARY + '.vocal_process']),
-        F=('Covered with mucous membrane it forms the vocal fold, which vibrates to produce the voice.', 'Được niêm mạc phủ, dây chằng tạo thành nếp thanh âm, rung lên để phát ra tiếng.',
+        F=('Covered with mucous membrane, it forms the vocal fold, which vibrates to produce the voice.', 'Dây chằng được niêm mạc phủ, tạo nên nếp thanh âm; nếp này rung lên để phát ra tiếng.',
            [WSU, 'wp-vocal-cords'])),
     'thyroepiglottic': dict(
         vi='dây chằng giáp nắp', en='thyroepiglottic ligament', la='lig. thyroepiglotticum', draft=True, src=[YK], bones=[EPI, THY],

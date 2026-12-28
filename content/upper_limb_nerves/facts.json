@@ -6,7 +6,7 @@
    "about": "nerve.brachial_plexus_roots",
    "kind": "origin",
    "text": {
-    "vi": "Các rễ của đám rối cánh tay là nhánh trước các thần kinh sống C5, C6, C7, C8 và T1.",
+    "vi": "Các rễ của đám rối cánh tay là nhánh trước các thần kinh gai sống C5, C6, C7, C8 và T1.",
     "en": "The roots of the brachial plexus are the anterior rami of spinal nerves C5, C6, C7, C8 and T1."
    },
    "depth": "core",
@@ -1873,7 +1873,7 @@
    "about": "n_brachial_plexus",
    "kind": "origin",
    "text": {
-    "vi": "Đám rối cánh tay do nhánh trước của các thần kinh sống C5 đến T1 tạo nên; các rễ hợp thành ba thân, mỗi thân chia thành phần trước và phần sau, rồi các phần này hợp thành ba bó.",
+    "vi": "Đám rối cánh tay do nhánh trước của các thần kinh gai sống C5 đến T1 tạo nên; các rễ hợp thành ba thân, mỗi thân chia thành phần trước và phần sau, rồi các phần này hợp thành ba bó.",
     "en": "The brachial plexus is formed by the anterior rami of spinal nerves C5 to T1; the roots unite to form three trunks, each trunk divides into an anterior and a posterior division, and the divisions unite to form three cords."
    },
    "depth": "core",

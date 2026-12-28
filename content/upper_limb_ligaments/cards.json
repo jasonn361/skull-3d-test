@@ -22,8 +22,8 @@
       ]
      },
      {
-      "vi": "Chức năng: bao khớp dày và chắc, ở trước và sau dày hơn ở trên và dưới.",
-      "en": "Function: the capsule is thick and strong, and it is thicker in front and behind than above and below.",
+      "vi": "Bao khớp dày và chắc, ở trước và sau dày hơn ở trên và dưới.",
+      "en": "The capsule is thick and strong, and it is thicker in front and behind than above and below.",
       "facts_in_text": [
        "f.l.sternoclavicular_capsule.a"
       ]
@@ -218,8 +218,8 @@
       ]
      },
      {
-      "vi": "Chức năng: bao khớp mỏng; dây chằng cùng đòn tăng cường cho bao khớp ở phía trên.",
-      "en": "Function: the capsule is thin; the acromioclavicular ligament reinforces it superiorly.",
+      "vi": "Bao khớp mỏng; dây chằng cùng đòn tăng cường cho bao khớp ở phía trên.",
+      "en": "The capsule is thin; the acromioclavicular ligament reinforces it superiorly.",
       "facts_in_text": [
        "f.l.acromioclavicular_capsule.a"
       ]
@@ -920,7 +920,7 @@
       ]
      },
      {
-      "vi": "Chức năng: dây chằng giữ chặt đầu dưới xương quay và xương trụ với nhau và ngăn xương trụ tiếp khớp với các xương cổ tay.",
+      "vi": "Chức năng: dây chằng liên kết chặt đầu dưới xương quay và xương trụ với nhau và ngăn xương trụ tiếp khớp với các xương cổ tay.",
       "en": "Function: it binds the lower ends of the radius and ulna together and prevents the ulna from articulating with the carpal bones.",
       "facts_in_text": [
        "f.l.distal_radioulnar_disc.a"
@@ -1013,8 +1013,8 @@
       ]
      },
      {
-      "vi": "Chức năng: bao khớp có màng hoạt dịch lót mặt trong và được các dây chằng quay cổ tay gan tay, quay cổ tay mu tay cùng hai dây chằng bên tăng cường.",
-      "en": "Function: the capsule is lined by synovial membrane and is reinforced by the palmar and dorsal radiocarpal ligaments and the two collateral ligaments.",
+      "vi": "Bao khớp có màng hoạt dịch lót mặt trong và được các dây chằng quay cổ tay gan tay, quay cổ tay mu tay cùng hai dây chằng bên tăng cường.",
+      "en": "The capsule is lined by synovial membrane and is reinforced by the palmar and dorsal radiocarpal ligaments and the two collateral ligaments.",
       "facts_in_text": [
        "f.l.wrist_capsule.a"
       ]
@@ -1388,14 +1388,14 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng đậu đốt bàn nối xương đậu với nền xương đốt bàn tay V.",
+      "vi": "Chỗ bám: dây chằng đậu đốt bàn nối xương đậu với nền xương bàn tay V.",
       "en": "Attachments: the pisometacarpal ligament connects the pisiform to the base of the fifth metacarpal.",
       "facts_in_text": [
        "f.l.pisometacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng giữ vững xương đậu và nối tiếp lực kéo của gân cơ gấp cổ tay trụ tới xương đốt bàn tay V.",
+      "vi": "Chức năng: dây chằng giữ vững xương đậu và nối tiếp lực kéo của gân cơ gấp cổ tay trụ tới xương bàn tay V.",
       "en": "Function: it stabilises the pisiform and transmits the pull of the tendon of flexor carpi ulnaris to the fifth metacarpal.",
       "facts_in_text": [
        "f.l.pisometacarpal.a"
@@ -1419,7 +1419,7 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng cổ tay đốt bàn tay mu tay chạy ở mu tay từ hàng dưới các xương cổ tay tới nền các xương đốt bàn tay II đến V.",
+      "vi": "Chỗ bám: dây chằng cổ tay đốt bàn tay mu tay chạy ở mu tay từ hàng dưới các xương cổ tay tới nền các xương bàn tay II đến V.",
       "en": "Attachments: the dorsal carpometacarpal ligaments run on the back of the hand from the distal row of carpal bones to the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.dorsal_carpometacarpal.o"
@@ -1450,7 +1450,7 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng cổ tay đốt bàn tay gan tay chạy ở mặt gan tay từ hàng dưới các xương cổ tay tới nền các xương đốt bàn tay II đến V.",
+      "vi": "Chỗ bám: dây chằng cổ tay đốt bàn tay gan tay chạy ở mặt gan tay từ hàng dưới các xương cổ tay tới nền các xương bàn tay II đến V.",
       "en": "Attachments: the palmar carpometacarpal ligaments run on the palmar aspect from the distal row of carpal bones to the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.palmar_carpometacarpal.o"
@@ -1519,8 +1519,8 @@
       ]
      },
      {
-      "vi": "Chức năng: bao khớp lỏng, được các dây chằng ở phía trước, phía sau và ở bên tăng cường.",
-      "en": "Function: the capsule is lax and is reinforced by ligaments in front, behind and at the side.",
+      "vi": "Bao khớp lỏng, được các dây chằng ở phía trước, phía sau và ở bên tăng cường.",
+      "en": "The capsule is lax and is reinforced by ligaments in front, behind and at the side.",
       "facts_in_text": [
        "f.l.thumb_carpometacarpal_capsule.a"
       ]
@@ -1667,14 +1667,14 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng đốt bàn tay mu tay nối mặt mu nền các xương đốt bàn tay II đến V.",
+      "vi": "Chỗ bám: dây chằng đốt bàn tay mu tay nối mặt mu nền các xương bàn tay II đến V.",
       "en": "Attachments: the dorsal metacarpal ligaments connect the dorsal surfaces of the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.dorsal_metacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: cùng các dây chằng đốt bàn tay gan tay và gian cốt, các dây chằng này giữ vững các khớp giữa nền các xương đốt bàn tay.",
+      "vi": "Chức năng: cùng các dây chằng đốt bàn tay gan tay và gian cốt, các dây chằng này giữ vững các khớp giữa nền các xương bàn tay.",
       "en": "Function: with the palmar and interosseous metacarpal ligaments they stabilise the joints between the bases of the metacarpals.",
       "facts_in_text": [
        "f.l.dorsal_metacarpal.a"
@@ -1698,14 +1698,14 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng đốt bàn tay gan tay nối mặt gan tay nền các xương đốt bàn tay II đến V.",
+      "vi": "Chỗ bám: dây chằng đốt bàn tay gan tay nối mặt gan tay nền các xương bàn tay II đến V.",
       "en": "Attachments: the palmar metacarpal ligaments connect the palmar surfaces of the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.palmar_metacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: cùng các dây chằng đốt bàn tay mu tay và gian cốt, các dây chằng này giữ vững các khớp giữa nền các xương đốt bàn tay.",
+      "vi": "Chức năng: cùng các dây chằng đốt bàn tay mu tay và gian cốt, các dây chằng này giữ vững các khớp giữa nền các xương bàn tay.",
       "en": "Function: with the dorsal and interosseous metacarpal ligaments they stabilise the joints between the bases of the metacarpals.",
       "facts_in_text": [
        "f.l.palmar_metacarpal.a"
@@ -1729,14 +1729,14 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng đốt bàn tay gian cốt là những thớ ngắn, chắc nối các mặt kề nhau của nền các xương đốt bàn tay II đến V.",
+      "vi": "Chỗ bám: dây chằng đốt bàn tay gian cốt là những thớ ngắn, chắc nối các mặt kề nhau của nền các xương bàn tay II đến V.",
       "en": "Attachments: the interosseous metacarpal ligaments are short, strong fibres connecting the facing surfaces of the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.interosseous_metacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: cùng các dây chằng đốt bàn tay mu tay và gan tay, các dây chằng này giữ vững các khớp giữa nền các xương đốt bàn tay.",
+      "vi": "Chức năng: cùng các dây chằng đốt bàn tay mu tay và gan tay, các dây chằng này giữ vững các khớp giữa nền các xương bàn tay.",
       "en": "Function: with the dorsal and palmar metacarpal ligaments they stabilise the joints between the bases of the metacarpals.",
       "facts_in_text": [
        "f.l.interosseous_metacarpal.a"
@@ -1760,15 +1760,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: mỗi khớp đốt bàn – đốt ngón tay có một bao xơ lỏng, bám sát bờ chỏm xương đốt bàn và nền đốt ngón gần.",
+      "vi": "Chỗ bám: mỗi khớp đốt bàn – đốt ngón tay có một bao xơ lỏng, bám sát bờ chỏm xương bàn tay và nền đốt ngón gần.",
       "en": "Attachments: each metacarpophalangeal joint has a loose fibrous capsule attached close to the margins of the head of the metacarpal and the base of the proximal phalanx.",
       "facts_in_text": [
        "f.l.metacarpophalangeal_capsules.o"
       ]
      },
      {
-      "vi": "Chức năng: bao khớp được các dây chằng bên tăng cường ở hai bên và được dây chằng gan tay tăng cường ở phía trước.",
-      "en": "Function: the capsule is reinforced at the sides by the collateral ligaments and in front by the palmar ligament.",
+      "vi": "Bao khớp được các dây chằng bên tăng cường ở hai bên và được dây chằng gan tay tăng cường ở phía trước.",
+      "en": "The capsule is reinforced at the sides by the collateral ligaments and in front by the palmar ligament.",
       "facts_in_text": [
        "f.l.metacarpophalangeal_capsules.a"
       ]
@@ -1791,7 +1791,7 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: mỗi bên khớp đốt bàn – đốt ngón tay có một dây chằng bên, đi từ chỏm xương đốt bàn tới nền đốt ngón gần.",
+      "vi": "Chỗ bám: mỗi bên khớp đốt bàn – đốt ngón tay có một dây chằng bên, đi từ chỏm xương bàn tay tới nền đốt ngón gần.",
       "en": "Attachments: a collateral ligament lies on each side of every metacarpophalangeal joint, from the head of the metacarpal to the base of the proximal phalanx.",
       "facts_in_text": [
        "f.l.collateral_metacarpophalangeal.o"
@@ -1853,14 +1853,14 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng ngang sâu đốt bàn tay nối các dây chằng gan tay của khớp đốt bàn – đốt ngón tay II đến V, bắc ngang qua chỏm bốn xương đốt bàn tay phía trong.",
+      "vi": "Chỗ bám: dây chằng ngang sâu đốt bàn tay nối các dây chằng gan tay của khớp đốt bàn – đốt ngón tay II đến V, bắc ngang qua chỏm bốn xương bàn tay phía trong.",
       "en": "Attachments: the deep transverse metacarpal ligament connects the palmar ligaments of the second to fifth metacarpophalangeal joints, across the heads of the medial four metacarpals.",
       "facts_in_text": [
        "f.l.deep_transverse_metacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng giữ bốn xương đốt bàn tay phía trong với nhau và giữ vững khớp đốt bàn – đốt ngón tay khi cầm nắm.",
+      "vi": "Chức năng: dây chằng liên kết bốn xương bàn tay phía trong với nhau và giữ vững khớp đốt bàn – đốt ngón tay khi cầm nắm.",
       "en": "Function: it binds the medial four metacarpals together and stabilises the metacarpophalangeal joints during gripping.",
       "facts_in_text": [
        "f.l.deep_transverse_metacarpal.a"
@@ -1891,8 +1891,8 @@
       ]
      },
      {
-      "vi": "Chức năng: bao khớp có màng hoạt dịch lót mặt trong và được các dây chằng bên cùng dây chằng gan tay tăng cường.",
-      "en": "Function: the capsule is lined by synovial membrane and reinforced by the collateral ligaments and the palmar plate.",
+      "vi": "Bao khớp có màng hoạt dịch lót mặt trong và được các dây chằng bên cùng dây chằng gan tay tăng cường.",
+      "en": "The capsule is lined by synovial membrane and reinforced by the collateral ligaments and the palmar plate.",
       "facts_in_text": [
        "f.l.proximal_interphalangeal_capsules.a"
       ]
@@ -1922,8 +1922,8 @@
       ]
      },
      {
-      "vi": "Chức năng: bao khớp gồm lớp xơ ở ngoài và màng hoạt dịch ở trong, được dây chằng gan tay và các dây chằng bên tăng cường.",
-      "en": "Function: the capsule has an outer fibrous and an inner synovial layer and is reinforced by the palmar and collateral ligaments.",
+      "vi": "Bao khớp gồm lớp xơ ở ngoài và màng hoạt dịch ở trong, được dây chằng gan tay và các dây chằng bên tăng cường.",
+      "en": "The capsule has an outer fibrous and an inner synovial layer and is reinforced by the palmar and collateral ligaments.",
       "facts_in_text": [
        "f.l.distal_interphalangeal_capsules.a"
       ]

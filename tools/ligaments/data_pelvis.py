@@ -28,7 +28,7 @@ L = {
     'anterior_sacroiliac': dict(
         vi='dây chằng cùng chậu trước', en='anterior sacro-iliac ligament', la='lig. sacroiliacum anterius', draft=True, bones=['sacrum', 'hip_bone'],
         A=('The anterior sacro-iliac ligament is a thickening of the anterior part of the joint capsule, from the anterior surface of the lateral part of the sacrum to the margin of the auricular surface of the ilium.',
-           'Dây chằng cùng chậu trước là phần dày lên ở mặt trước bao khớp, đi từ mặt trước phần bên xương cùng tới bờ mặt nhĩ xương chậu.',
+           'Dây chằng cùng chậu trước là phần dày lên ở mặt trước bao khớp, đi từ mặt trước phần bên xương cùng tới bờ diện nhĩ xương chậu.',
            ['tma-sacroiliac-joint', 'wp-anterior-sacroiliac-ligament', 'kh-joints-ligaments-vertebral-column'], ['sacrum.pelvic_surface', 'hip_bone.auricular_surface']),
         F=('It is thin and the weakest of the sacro-iliac ligaments; it reinforces the joint anteriorly.',
            'Dây chằng mỏng, yếu nhất trong các dây chằng cùng chậu; dây chằng tăng cường mặt trước khớp.', ['tma-sacroiliac-joint', 'wp-anterior-sacroiliac-ligament'])),

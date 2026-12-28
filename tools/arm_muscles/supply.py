@@ -184,7 +184,7 @@ OWN = {'palmaris_brevis': [
      ['kh-palmaris-brevis-muscle', 'elsevier-palmaris-brevis', 'tma-palmaris-brevis']),
     ('structure', 'structure', None, 'extra', 'Cơ nằm ngay dưới da, trước động mạch trụ và thần kinh trụ ở gan tay.', 'It lies immediately beneath the skin, in front of the ulnar artery and the ulnar nerve in the palm.',
      ['kh-palmaris-brevis-muscle', 'pmc-5696130']),
-    ('variant', 'variant', None, 'extra', 'Hiếm khi thiếu cơ này: chỉ gặp ở khoảng 2–3% số người.', 'It is rarely absent: in only about 2 to 3% of people.',
+    ('variant', 'variant', None, 'extra', 'Cơ này hiếm khi vắng mặt: chỉ khoảng 2–3% số người không có cơ này.', 'It is rarely absent: only about 2 to 3% of people lack it.',
      ['anatomyatlases-palmaris-brevis', 'pmc-5696130'])]}
 OWN_NAMES = {'palmaris_brevis': ('cơ gan tay ngắn', ['cơ gan tay bì'], 'palmaris brevis')}   # (its other name: YHN, "Giải phẫu chức năng hệ vận động", p. 95; the plates of the arm's muscles)
 # a tip: the meaning of the name; why it fits

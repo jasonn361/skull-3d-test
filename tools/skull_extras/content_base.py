@@ -48,7 +48,7 @@ ITEMS = {
           ['wp-occipital-bone', 'tyh-xuong-khop-dau'])]),
     'occipital_bone.pharyngeal_tubercle': ('core',
         {'vi': 'củ hầu', 'vi_alt': [], 'en': 'pharyngeal tubercle', 'la': 'tuberculum pharyngeum', 'vi_draft': False},
-        [('identity', 'Củ hầu là một củ nhỏ ở mặt dưới phần nền xương chẩm, trước lỗ lớn.',
+        [('identity', 'Củ hầu là một chỗ gồ nhỏ ở mặt dưới phần nền xương chẩm, trước lỗ lớn.',
           'The pharyngeal tubercle is a small prominence on the inferior surface of the basilar part of the occipital bone, in front of the foramen magnum.',
           ['wp-pharyngeal-tubercle', 'kh-occipital-bone', 'tyh-xuong-khop-dau'])]),
     'occipital_bone.jugular_tubercle': ('extra',

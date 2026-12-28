@@ -242,28 +242,28 @@ CARDS = {
     },
     'cart.carpometacarpal': {
         'facts': [
-            covers('các mặt khớp giữa hàng dưới xương cổ tay và nền năm xương đốt bàn tay.',
+            covers('các mặt khớp giữa hàng dưới xương cổ tay và nền năm xương bàn tay.',
                    'the facets between the distal row of carpal bones and the bases of the five metacarpals.',
                    [WP_CMC, KH_CMC, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn tay chuyển động trên hàng dưới xương cổ tay.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương bàn tay chuyển động trên hàng dưới xương cổ tay.',
                  'keeps the facets smooth and reduces friction as the bases of the metacarpals move on the distal row.',
                  [TYH_G, TMA_SYN, WP_SYN]),
             NATURE],
     },
     'cart.intermetacarpal': {
         'facts': [
-            covers('các mặt khớp ở mặt bên của nền các xương đốt bàn tay II đến V kề nhau.',
+            covers('các mặt khớp ở mặt bên của nền các xương bàn tay II đến V kề nhau.',
                    'the facets on the adjacent sides of the bases of the second to fifth metacarpals.', [WP_IMC, KH_MCB, VTT_MC]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn tay trượt nhẹ trên nhau.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương bàn tay trượt nhẹ trên nhau.',
                  'keeps the facets smooth and reduces friction as the bases of the metacarpals glide slightly on each other.',
                  [TYH_G, TMA_SYN, ELS_IMC]),
             NATURE],
     },
     'cart.metacarpophalangeal': {
         'facts': [
-            covers('chỏm các xương đốt bàn tay và nền các đốt gần ngón tay.',
+            covers('chỏm các xương bàn tay và nền các đốt gần ngón tay.',
                    'the heads of the metacarpals and the bases of the proximal phalanges.', [TMA_MCP, WP_MCP, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các ngón tay cử động trên chỏm xương đốt bàn tay.',
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các ngón tay cử động trên chỏm xương bàn tay.',
                  'keeps the surfaces smooth and reduces friction as the fingers move on the heads of the metacarpals.',
                  [TYH_G, TMA_SYN, TMA_MCP]),
             NATURE],

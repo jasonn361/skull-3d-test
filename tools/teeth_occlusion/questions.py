@@ -65,7 +65,7 @@ def make(cards, facts, ok_fact):
     fw = ['f.occlusion.overjet.identity', 'f.occlusion.overbite.identity', 'f.occlusion.curve_of_spee.identity', 'f.occlusion.curve_of_wilson.identity']
     inc = ['tooth_11', 'tooth_21', 'tooth_12', 'tooth_22']
     concept('tooth_11', 'mcq.articulation:tooth_11:overjet',
-            {'vi': 'Độ chồng theo chiều ngang (khoảng cách răng cửa hàm trên nằm phía trước răng cửa hàm dưới) gọi là gì?',
+            {'vi': 'Độ chồng theo chiều ngang (mức độ răng cửa hàm trên nằm ra trước so với răng cửa hàm dưới) gọi là gì?',
              'en': 'What is the horizontal overlap (the distance by which the upper incisors lie in front of the lower incisors) called?'},
             inc, four, 'tooth_11', ['f.occlusion.overjet.identity'], fw)
     concept('tooth_11', 'mcq.articulation:tooth_11:overbite',

@@ -98,7 +98,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh cổ.",
-    "en": "Nerve supply: facial nerve (CN VII), cervical branch."
+    "en": "Nerve: facial nerve (CN VII), cervical branch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -250,7 +250,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh phụ (dây XI).",
-    "en": "Nerve supply: accessory nerve (CN XI)."
+    "en": "Nerve: accessory nerve (CN XI)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -404,7 +404,7 @@
    },
    "text": {
     "vi": "Thần kinh: quai cổ (C1–C3).",
-    "en": "Nerve supply: ansa cervicalis (C1–C3)."
+    "en": "Nerve: ansa cervicalis (C1–C3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -557,7 +557,7 @@
    },
    "text": {
     "vi": "Thần kinh: quai cổ (C1–C3).",
-    "en": "Nerve supply: ansa cervicalis (C1–C3)."
+    "en": "Nerve: ansa cervicalis (C1–C3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -711,7 +711,7 @@
    },
    "text": {
     "vi": "Thần kinh: quai cổ (C1–C3).",
-    "en": "Nerve supply: ansa cervicalis (C1–C3)."
+    "en": "Nerve: ansa cervicalis (C1–C3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -865,7 +865,7 @@
    },
    "text": {
     "vi": "Thần kinh: các sợi của thần kinh C1 đi theo thần kinh hạ thiệt.",
-    "en": "Nerve supply: C1 fibres carried by the hypoglossal nerve."
+    "en": "Nerve: C1 fibres carried by the hypoglossal nerve."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1011,8 +1011,8 @@
     "en": "longus colli"
    },
    "text": {
-    "vi": "Thần kinh: các nhánh trước thần kinh sống cổ (C2–C6).",
-    "en": "Nerve supply: anterior rami of the cervical spinal nerves (C2–C6)."
+    "vi": "Thần kinh: các nhánh trước thần kinh gai sống cổ (C2–C6).",
+    "en": "Nerve: anterior rami of the cervical spinal nerves (C2–C6)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1150,8 +1150,8 @@
     "en": "longus capitis"
    },
    "text": {
-    "vi": "Thần kinh: các nhánh trước thần kinh sống cổ (C1–C3).",
-    "en": "Nerve supply: anterior rami of the cervical spinal nerves (C1–C3)."
+    "vi": "Thần kinh: các nhánh trước thần kinh gai sống cổ (C1–C3).",
+    "en": "Nerve: anterior rami of the cervical spinal nerves (C1–C3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1290,7 +1290,7 @@
    },
    "text": {
     "vi": "Thần kinh: các nhánh trước C1–C2.",
-    "en": "Nerve supply: anterior rami of C1–C2."
+    "en": "Nerve: anterior rami of C1–C2."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1428,7 +1428,7 @@
    },
    "text": {
     "vi": "Thần kinh: các nhánh trước C1–C2.",
-    "en": "Nerve supply: anterior rami of C1–C2."
+    "en": "Nerve: anterior rami of C1–C2."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1567,7 +1567,7 @@
    },
    "text": {
     "vi": "Thần kinh: các nhánh trước C5–C6.",
-    "en": "Nerve supply: anterior rami of C5–C6."
+    "en": "Nerve: anterior rami of C5–C6."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1707,7 +1707,7 @@
    },
    "text": {
     "vi": "Thần kinh: các nhánh trước C3–C8.",
-    "en": "Nerve supply: anterior rami of C3–C8."
+    "en": "Nerve: anterior rami of C3–C8."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1845,7 +1845,7 @@
    },
    "text": {
     "vi": "Thần kinh: các nhánh trước C6–C8.",
-    "en": "Nerve supply: anterior rami of C6–C8."
+    "en": "Nerve: anterior rami of C6–C8."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1983,7 +1983,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh dưới chẩm (C1).",
-    "en": "Nerve supply: suboccipital nerve (C1)."
+    "en": "Nerve: suboccipital nerve (C1)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2124,7 +2124,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh dưới chẩm (C1).",
-    "en": "Nerve supply: suboccipital nerve (C1)."
+    "en": "Nerve: suboccipital nerve (C1)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2262,7 +2262,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh dưới chẩm (C1).",
-    "en": "Nerve supply: suboccipital nerve (C1)."
+    "en": "Nerve: suboccipital nerve (C1)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2397,7 +2397,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh dưới chẩm (C1).",
-    "en": "Nerve supply: suboccipital nerve (C1)."
+    "en": "Nerve: suboccipital nerve (C1)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2548,7 +2548,7 @@
    },
    "text": {
     "vi": "Thần kinh: đám rối hầu (dây X).",
-    "en": "Nerve supply: pharyngeal plexus (vagus nerve, CN X)."
+    "en": "Nerve: pharyngeal plexus (vagus nerve, CN X)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2697,7 +2697,7 @@
    },
    "text": {
     "vi": "Thần kinh: đám rối hầu (dây X).",
-    "en": "Nerve supply: pharyngeal plexus (vagus nerve, CN X)."
+    "en": "Nerve: pharyngeal plexus (vagus nerve, CN X)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2849,7 +2849,7 @@
    },
    "text": {
     "vi": "Thần kinh: đám rối hầu (dây X).",
-    "en": "Nerve supply: pharyngeal plexus (vagus nerve, CN X)."
+    "en": "Nerve: pharyngeal plexus (vagus nerve, CN X)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2999,7 +2999,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh lưỡi – hầu (dây IX).",
-    "en": "Nerve supply: glossopharyngeal nerve (CN IX)."
+    "en": "Nerve: glossopharyngeal nerve (CN IX)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3149,7 +3149,7 @@
    },
    "text": {
     "vi": "Thần kinh: đám rối hầu (dây X).",
-    "en": "Nerve supply: pharyngeal plexus (vagus nerve, CN X)."
+    "en": "Nerve: pharyngeal plexus (vagus nerve, CN X)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3293,7 +3293,7 @@
    },
    "text": {
     "vi": "Thần kinh: nhánh ngoài thần kinh thanh quản trên (dây X).",
-    "en": "Nerve supply: external branch of the superior laryngeal nerve (CN X)."
+    "en": "Nerve: external branch of the superior laryngeal nerve (CN X)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3431,7 +3431,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
-    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+    "en": "Nerve: recurrent laryngeal nerve (CN X)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3572,7 +3572,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
-    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+    "en": "Nerve: recurrent laryngeal nerve (CN X)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3713,7 +3713,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
-    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+    "en": "Nerve: recurrent laryngeal nerve (CN X)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3854,7 +3854,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
-    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+    "en": "Nerve: recurrent laryngeal nerve (CN X)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3995,7 +3995,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
-    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+    "en": "Nerve: recurrent laryngeal nerve (CN X)."
    },
    "depth": "core",
    "status": "cross_checked",

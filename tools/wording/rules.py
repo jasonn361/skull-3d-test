@@ -48,8 +48,13 @@ RULES = {
 }
 
 SWAPS = {
-    'vi': [],
+    'vi': [
+        # one label for one line: the card's own word for a muscle's vessels is "Mạch máu" (fact_blood in js/i18n.js)
+        (r'^Cấp máu: ', 'Mạch máu: '),
+    ],
     'en': [
+        # one label for one line: the card's own word for a muscle's nerve is "Nerve" (fact_nerve in js/i18n.js)
+        (r'^Nerve supply: ', 'Nerve: '),
         (r'\b([Bb])ig toe(s?)\b', lambda m: ('G' if m.group(1) == 'B' else 'g') + 'reat toe' + m.group(2)),  # Terminologia Anatomica: great toe (hallux)
         (r'\b([Tt])oward\b', r'\1owards'),  # British spelling, as in the rest of the app
         # the adverb of direction ends in -wards; "a forward projection" (before a noun) is left as it is

@@ -147,7 +147,7 @@ ROLES = {
     'palmaris_brevis': (HD, 'Deepens the hollow of the palm and tightens the skin over it, so that the hand grips more firmly.', 'Làm lòng bàn tay lõm sâu thêm và làm căng da vùng này, để bàn tay nắm chắc hơn.', [('grip',), ('deepen',)]),
     'abductor_digiti_minimi_hand': (HD, 'Moves the little finger away from the others, spreading the hand.', 'Dạng ngón út ra xa các ngón khác, xòe bàn tay.', [('abduct',), ('little finger', 'digit')]),
     'flexor_digiti_minimi_brevis_hand': (HD, 'Bends the little finger at its metacarpophalangeal joint.', 'Gấp ngón út ở khớp bàn – đốt.', [('flex',), ('little finger', 'digit')]),
-    'opponens_digiti_minimi': (HD, 'Draws the fifth metacarpal forward to cup the palm and meet the thumb.', 'Kéo xương đốt bàn V ra trước để lòng bàn tay khum lại và ngón út chạm được ngón cái.', [('oppos',), ('metacarpal',)]),
+    'opponens_digiti_minimi': (HD, 'Draws the fifth metacarpal forward to cup the palm and meet the thumb.', 'Kéo xương bàn tay V ra trước để lòng bàn tay khum lại và ngón út chạm được ngón cái.', [('oppos',), ('metacarpal',)]),
     'lumbricals_hand': (HD, 'Bend the fingers at the metacarpophalangeal joints while keeping the fingers themselves straight, as when holding a book or a plate.', 'Gấp các ngón ở khớp bàn – đốt trong khi giữ các đốt thẳng, như khi đỡ quyển sách hay cái đĩa.', [('lumbrical',), ('interphalangeal',)]),
     'palmar_interossei': (HD, 'Bring the fingers together (towards the middle finger).', 'Khép các ngón tay (về phía ngón giữa).', [('adduct',), ('interossei',)]),
     'dorsal_interossei_hand': (HD, 'Spread the fingers apart (away from the middle finger).', 'Dạng các ngón tay (ra xa ngón giữa).', [('abduct',), ('interossei',)]),

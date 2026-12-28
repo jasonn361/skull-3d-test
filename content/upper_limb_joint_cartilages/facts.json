@@ -1006,7 +1006,7 @@
    "about": "cart.carpometacarpal",
    "kind": "attachment",
    "text": {
-    "vi": "Che phủ: các mặt khớp giữa hàng dưới xương cổ tay và nền năm xương đốt bàn tay.",
+    "vi": "Che phủ: các mặt khớp giữa hàng dưới xương cổ tay và nền năm xương bàn tay.",
     "en": "Covers: the facets between the distal row of carpal bones and the bases of the five metacarpals."
    },
    "depth": "core",
@@ -1034,7 +1034,7 @@
    "about": "cart.carpometacarpal",
    "kind": "function",
    "text": {
-    "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn tay chuyển động trên hàng dưới xương cổ tay.",
+    "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương bàn tay chuyển động trên hàng dưới xương cổ tay.",
     "en": "Function: keeps the facets smooth and reduces friction as the bases of the metacarpals move on the distal row."
    },
    "depth": "core",
@@ -1085,7 +1085,7 @@
    "about": "cart.intermetacarpal",
    "kind": "attachment",
    "text": {
-    "vi": "Che phủ: các mặt khớp ở mặt bên của nền các xương đốt bàn tay II đến V kề nhau.",
+    "vi": "Che phủ: các mặt khớp ở mặt bên của nền các xương bàn tay II đến V kề nhau.",
     "en": "Covers: the facets on the adjacent sides of the bases of the second to fifth metacarpals."
    },
    "depth": "core",
@@ -1113,7 +1113,7 @@
    "about": "cart.intermetacarpal",
    "kind": "function",
    "text": {
-    "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn tay trượt nhẹ trên nhau.",
+    "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương bàn tay trượt nhẹ trên nhau.",
     "en": "Function: keeps the facets smooth and reduces friction as the bases of the metacarpals glide slightly on each other."
    },
    "depth": "core",
@@ -1164,7 +1164,7 @@
    "about": "cart.metacarpophalangeal",
    "kind": "attachment",
    "text": {
-    "vi": "Che phủ: chỏm các xương đốt bàn tay và nền các đốt gần ngón tay.",
+    "vi": "Che phủ: chỏm các xương bàn tay và nền các đốt gần ngón tay.",
     "en": "Covers: the heads of the metacarpals and the bases of the proximal phalanges."
    },
    "depth": "core",
@@ -1192,7 +1192,7 @@
    "about": "cart.metacarpophalangeal",
    "kind": "function",
    "text": {
-    "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các ngón tay cử động trên chỏm xương đốt bàn tay.",
+    "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các ngón tay cử động trên chỏm xương bàn tay.",
     "en": "Function: keeps the surfaces smooth and reduces friction as the fingers move on the heads of the metacarpals."
    },
    "depth": "core",

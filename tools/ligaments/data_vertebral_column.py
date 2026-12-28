@@ -43,7 +43,7 @@ for key, up, lo in DISCS:
            f'Đĩa {a}–{b} nối thân đốt sống {a} với thân đốt sống {b}; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.',
            SPINE + ['wp-intervertebral-disc'], [f'{up}.body', f'{lo}.body' if lo != 'sacrum' else 'sacrum.base']),
         F=('The disc binds the vertebrae together, allows slight movement between them and absorbs shock along the vertebral column.',
-           'Đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.', SPINE + ['wp-intervertebral-disc']))
+           'Đĩa nối các đốt sống với nhau, cho phép các đốt này cử động nhẹ so với nhau và làm giảm chấn động dọc cột sống.', SPINE + ['wp-intervertebral-disc']))
 
 L.update({
     'anterior_longitudinal': dict(

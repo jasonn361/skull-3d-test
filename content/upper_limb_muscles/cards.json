@@ -1452,7 +1452,7 @@
       ]
      },
      {
-      "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương đốt bàn tay III.",
+      "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương bàn tay III.",
       "en": "Extensor carpi radialis brevis inserts on the dorsal surface of the base of the third metacarpal.",
       "facts_in_text": [
        "f.upper_limb_muscles.extensor_carpi_radialis_brevis.from.metacarpal_3.styloid_process.ecrb"
@@ -2247,8 +2247,8 @@
       ]
      },
      {
-      "vi": "Hiếm khi thiếu cơ này: chỉ gặp ở khoảng 2–3% số người.",
-      "en": "It is rarely absent: in only about 2 to 3% of people.",
+      "vi": "Cơ này hiếm khi vắng mặt: chỉ khoảng 2–3% số người không có cơ này.",
+      "en": "It is rarely absent: only about 2 to 3% of people lack it.",
       "facts_in_text": [
        "f.upper_limb_muscles.palmaris_brevis.variant"
       ]
@@ -5305,7 +5305,7 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương đốt bàn tay III.",
+      "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương bàn tay III.",
       "en": "Extensor carpi radialis brevis inserts on the dorsal surface of the base of the third metacarpal.",
       "facts_in_text": [
        "f.metacarpal_3.styloid_process.ecrb"

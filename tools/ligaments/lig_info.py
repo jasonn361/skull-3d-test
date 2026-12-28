@@ -25,7 +25,7 @@ OB = 'orthobullets-ankle-ligaments'
 INFO = {
     # hip joint
     'hip_capsule': {
-        'o': ('the rim of the acetabulum above; the intertrochanteric line in front and the femoral neck behind, below', 'vành ổ cối ở trên; đường gian mấu ở trước và cổ xương đùi ở sau, ở dưới', [H, KH_H]),
+        'o': ('above, the rim of the acetabulum; below, the intertrochanteric line in front and the neck of the femur behind', 'ở trên bám vào vành ổ cối; ở dưới bám vào đường gian mấu ở phía trước và cổ xương đùi ở phía sau', [H, KH_H]),
         'a': ('encloses the hip joint and, with its ligaments, keeps it stable', 'bao quanh khớp hông và cùng các dây chằng giữ vững khớp', [H, KH_H])},
     'iliofemoral': {
         'o': ('from the anterior inferior iliac spine (and the acetabular rim) to the intertrochanteric line', 'từ gai chậu trước dưới (và vành ổ cối) tới đường gian mấu', [H, KH_H, 'wp-iliofemoral-ligament']),

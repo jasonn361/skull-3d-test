@@ -97,7 +97,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -234,7 +234,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -368,7 +368,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -502,7 +502,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -636,7 +636,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn ngoài (dây VI).",
-    "en": "Nerve supply: abducens nerve (CN VI)."
+    "en": "Nerve: abducens nerve (CN VI)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -772,7 +772,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh ròng rọc (dây IV).",
-    "en": "Nerve supply: trochlear nerve (CN IV)."
+    "en": "Nerve: trochlear nerve (CN IV)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -911,7 +911,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1115,7 +1115,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1267,7 +1267,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1416,7 +1416,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "extra",
    "status": "cross_checked",
@@ -1593,7 +1593,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh thái dương và gò má.",
-    "en": "Nerve supply: facial nerve (CN VII), temporal and zygomatic branches."
+    "en": "Nerve: facial nerve (CN VII), temporal and zygomatic branches."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1714,7 +1714,7 @@
    },
    "text": {
     "vi": "Động tác: kéo lông mày xuống và vào trong, tạo nếp nhăn dọc giữa hai lông mày.",
-    "en": "Action: draws the eyebrows downwards and medially, producing vertical wrinkles between them."
+    "en": "Action: draws the eyebrows downwards and medially, producing vertical frown lines."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1744,7 +1744,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh thái dương.",
-    "en": "Nerve supply: facial nerve (CN VII), temporal branch."
+    "en": "Nerve: facial nerve (CN VII), temporal branch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1892,7 +1892,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2040,7 +2040,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2191,7 +2191,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2339,7 +2339,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2481,7 +2481,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2632,7 +2632,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2780,7 +2780,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2931,7 +2931,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3080,7 +3080,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3231,7 +3231,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3379,7 +3379,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3527,7 +3527,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3676,7 +3676,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3828,7 +3828,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh má.",
-    "en": "Nerve supply: facial nerve (CN VII), buccal branch."
+    "en": "Nerve: facial nerve (CN VII), buccal branch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3982,7 +3982,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hàm dưới (V3), các nhánh thái dương sâu.",
-    "en": "Nerve supply: mandibular nerve (V3), deep temporal branches."
+    "en": "Nerve: mandibular nerve (V3), deep temporal branches."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4134,7 +4134,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hàm dưới (V3), thần kinh cơ cắn.",
-    "en": "Nerve supply: mandibular nerve (V3), masseteric nerve."
+    "en": "Nerve: mandibular nerve (V3), masseteric nerve."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4286,7 +4286,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hàm dưới (V3).",
-    "en": "Nerve supply: mandibular nerve (V3)."
+    "en": "Nerve: mandibular nerve (V3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4439,7 +4439,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hàm dưới (V3).",
-    "en": "Nerve supply: mandibular nerve (V3)."
+    "en": "Nerve: mandibular nerve (V3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4580,7 +4580,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hạ thiệt (dây XII).",
-    "en": "Nerve supply: hypoglossal nerve (CN XII)."
+    "en": "Nerve: hypoglossal nerve (CN XII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4720,7 +4720,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hạ thiệt (dây XII).",
-    "en": "Nerve supply: hypoglossal nerve (CN XII)."
+    "en": "Nerve: hypoglossal nerve (CN XII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4869,7 +4869,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh cơ hàm móng (V3) cho bụng trước; thần kinh mặt (dây VII) cho bụng sau.",
-    "en": "Nerve supply: the nerve to mylohyoid (V3) to the anterior belly; the facial nerve (CN VII) to the posterior belly."
+    "en": "Nerve: the nerve to mylohyoid (V3) to the anterior belly; the facial nerve (CN VII) to the posterior belly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5020,7 +5020,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5170,7 +5170,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh cơ hàm móng (nhánh V3).",
-    "en": "Nerve supply: nerve to mylohyoid (from V3)."
+    "en": "Nerve: nerve to mylohyoid (from V3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5320,7 +5320,7 @@
    },
    "text": {
     "vi": "Thần kinh: các sợi của thần kinh C1 đi theo thần kinh hạ thiệt.",
-    "en": "Nerve supply: C1 fibres carried by the hypoglossal nerve."
+    "en": "Nerve: C1 fibres carried by the hypoglossal nerve."
    },
    "depth": "core",
    "status": "cross_checked",

@@ -41,10 +41,10 @@ GROUPS = [
       'common_fibular', 'lateral_sural_cutaneous', 'sural', 'superficial_fibular', 'deep_fibular']),
 ]
 GROUP_FACTS = {
-    'n_lumbar_plexus': ({'vi': 'Đám rối thắt lưng do ngành trước của các thần kinh gai sống thắt lưng 1 đến 4 (L1–L4) tạo nên.',
+    'n_lumbar_plexus': ({'vi': 'Đám rối thắt lưng do nhánh trước của các thần kinh gai sống thắt lưng 1 đến 4 (L1–L4) tạo nên.',
                          'en': 'The lumbar plexus is formed by the anterior rami of the first to fourth lumbar spinal nerves (L1–L4).'},
                         ['uams-nerves-lower-limb', 'tma-lumbar-plexus']),
-    'n_sacral_plexus': ({'vi': 'Đám rối cùng được tạo nên bởi thân thắt lưng cùng (L4–L5) và ngành trước của các thần kinh gai sống cùng 1 đến 4 (S1–S4).',
+    'n_sacral_plexus': ({'vi': 'Đám rối cùng được tạo nên bởi thân thắt lưng cùng (L4–L5) và nhánh trước của các thần kinh gai sống cùng 1 đến 4 (S1–S4).',
                          'en': 'The sacral plexus is formed by the lumbosacral trunk (L4–L5) and the anterior rami of the first to fourth sacral spinal nerves (S1–S4).'},
                         ['uams-nerves-lower-limb', 'tma-sacral-plexus']),
 }
