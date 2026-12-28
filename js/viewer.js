@@ -740,7 +740,7 @@ export class Viewer {
     this.ink = new EdgeInk( this );
     this._slots = new Map( [ ...this.parts.keys() ].map( ( id, i ) => [ id, i ] ) );
     // the parts that look alike are drawn in one go (together=0 in the address: each on its own, as before)
-    this.together = new Together( this, { off: opts.together === false } );
+    this.together = new Together( this, { off: opts.together === false, lighter: opts.lighter !== false } );
     if ( some ) this.together.readyAhead( this.ahead, some.mat, new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ? fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ) : null );
     // (a part that a Play bends is drawn on its own into the outlines' map as well)
     for ( const strand of new Set( [ ...this.parts.values() ].map( ( p ) => p.def.layer === 'nerve' || p.def.layer === 'vessel' ) ) ) this.ahead.add( this.ink.idMaterial( 0, false, strand ), null, true, { layer: ID_LAYER } );
@@ -943,10 +943,12 @@ export class Viewer {
   // every member's file of a level, at once; the progress counts the bytes of them all
   async _downloadAll( name, files, onProgress, plain, early ) {
     const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
-    const packed = !! this.section.packed && ! this.meshoptOff && ! plain;
-    // (2026-12-22: the bones that only a Play needs, js/joined.js playParts: each packed or not by itself)
+    // (2026-12-23: each member packed or not by itself, as the bones that only a Play needs were already (js/joined.js
+    // playParts): the bones of a view with muscles come in the same files as those of the bones alone, so a layer turned
+    // on does not load them a second time)
+    const packed = ! this.meshoptOff && ! plain;
     const forPlay = ( i ) => !! this.section.playBones && i >= this.section.members.length;
-    const urls = files.map( ( f, i ) => ( ( forPlay( i ) ? members[ i ].packed && ! this.meshoptOff && ! plain : packed ) ? packedName( f ) : f ) );
+    const urls = files.map( ( f, i ) => ( packed && members[ i ]?.packed ? packedName( f ) : f ) );
     const expected = this.manifest.levels[ name ].bytes || 0;
     const start = performance.now();
     let got = 0;
@@ -967,7 +969,7 @@ export class Viewer {
     } ) );
     if ( skipped.length ) { this.skippedMembers = [ ...new Set( [ ...( this.skippedMembers || [] ), ...skipped ] ) ]; this.emit( 'skipped', this.skippedMembers ); }
     onProgress?.( 1 );
-    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed: packed || urls.some( ( u, i ) => u !== files[ i ] ), url: urls.join( ' + ' ) };
+    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed: urls.some( ( u, i ) => u !== files[ i ] ), url: urls.join( ' + ' ) };
   }
 
   // one file of a level (tried again on a passing fault); onBytes: each chunk's size, for the progress
@@ -3989,8 +3991,10 @@ export class Viewer {
     this._dyn = this.moveSize[ this._dynKind ].step;
     const ratio = this.forcedRatio || ( ( moving || this._restTimer ) ? this.lowRatio : this.highRatio );
     if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
+    this.together.onTheMove = moving || !! this._restTimer; // (the finished picture is made of the full lists)
     if ( moving || this._restTimer || pulsing || this._fingers.size ) this.renderNow();
     else this.ahead.drawWith( () => this.renderNow() );
+    this.together.onTheMove = false;
     if ( again ) this.requestRender( true );
     else if ( pulsing ) this.requestRender();
     this._wasMoving = moving;
