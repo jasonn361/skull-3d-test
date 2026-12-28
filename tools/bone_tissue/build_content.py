@@ -128,7 +128,7 @@ PARTS = {
     'bc_dental_pulp': ('tủy răng', 'dental pulp', [], ['tooth pulp'], '#CB6A66', '#E58FB8', 'tooth', False),
     'bc_pulp_chamber': ('buồng tủy', 'pulp chamber', [], [], '#3E9C74', '#3E9C74', 'tooth', False),
     'bc_root_canal': ('ống tủy chân răng', 'root canal', ['ống tủy', 'ống chân răng'], [], '#6F6BC8', '#9C92E0', 'tooth', False),
-    'bc_apical_foramen': ('lỗ đỉnh chân răng', 'apical foramen', ['lỗ chóp chân răng', 'lỗ chóp răng'], [], '#5A4636', '#5A4636', 'tooth', False),
+    'bc_apical_foramen': ('lỗ chóp chân răng', 'apical foramen', ['lỗ đỉnh chân răng', 'lỗ chóp răng'], [], '#5A4636', '#5A4636', 'tooth', False),
     'bc_gingiva': ('lợi', 'gingiva', ['nướu'], ['gum'], '#DB8D88', '#EDA7B9', 'tooth', False),
     'bc_gingival_sulcus': ('rãnh lợi', 'gingival sulcus', ['khe nướu'], ['gingival crevice'], '#3F5E8C', '#3F5E8C', 'tooth', False),
     'bc_superior_alveolar_veins': ('tĩnh mạch huyệt răng trên', 'superior alveolar veins', ['tĩnh mạch ổ răng trên'], [], '#4A78B8', '#4370AE', 'tooth', False),
@@ -773,7 +773,7 @@ def tooth_note(cid, n, ids):
         own['bc_root_canal'] = {'vi': own['bc_root_canal']['vi'] + ' Mặt cắt chỉ đi qua một trong hai ống tủy của chân gần.',
                                 'en': own['bc_root_canal']['en'] + ' The cut passes through only one of the two canals of the mesial root.'}
     if upper:
-        own['bc_yellow_marrow'] = {'vi': 'Trong hình, tủy xương ở đây được vẽ là tủy vàng; chi tiết này chỉ là gần đúng.', 'en': 'In this view the marrow is drawn as yellow marrow; this detail is approximate.'}
+        own['bc_yellow_marrow'] = {'vi': 'Trong hình, tủy xương ở đây được vẽ là tủy vàng để đơn giản hóa.', 'en': 'In this view the marrow is drawn as yellow marrow for simplicity.'}
     if n in ('46', '47'):
         where = {'vi': 'Bên trái: răng được cắt dọc theo chiều gần – xa, nhìn từ phía má, phía gần ở bên phải, được vẽ lớn gấp khoảng 4 lần kích thước thật. Bên phải: bờ lợi ở phía má, cắt từ phía má sang phía lưỡi qua chân răng gần, được vẽ lớn gấp khoảng 16 lần kích thước thật.',
                  'en': 'Left: the tooth cut longitudinally in the mesiodistal plane, seen from the buccal side, with the mesial side on the right, drawn at about 4 times life size. Right: the gingival margin on the buccal side, cut from the buccal to the lingual side through the mesial root, drawn at about 16 times life size.'}
