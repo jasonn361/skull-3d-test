@@ -109,7 +109,7 @@
    "note": "HMU, Huế and Thái Nguyên say 'lớp trong'. 'lớp tạo xương': Huế, lc-mangxuong. 'lớp sinh xương': tltv-moxuong, monhoc-mlk. No Vietnamese textbook read here uses a Vietnamese word for 'cambium' (Long Châu writes the English word, so it is not offered)."
   },
   "bc_diploic_vein": {
-   "vi": "tĩnh mạch lõi xốp",
+   "vi": "tĩnh mạch tủy xương sọ",
    "en": "diploic veins",
    "vi_alt": [
     "tĩnh mạch tủy xương sọ"
@@ -119,7 +119,7 @@
    ],
    "vi_name_sources": [],
    "vi_verified": false,
-   "note": "NOT VERIFIED to the two-source rule. 'tĩnh mạch lõi xốp' is my recollection of the HMU-style nomenclature and matches the app's existing 'lõi xốp' (diploë; confirmed in hmu-gp-dau and tn-giaiphau), but no page I could open contains the phrase. The only Vietnamese wording actually read is 'tĩnh mạch tuỷ xương sọ (tĩnh mạch diploic)' (ntp-ct) and 'tĩnh mạch tủy xương (TM diploic)' (rh-ct) - one shared sentence, so one source, and it does not match the app's 'lõi xốp'. Keep vi_draft true until checked in a printed anatomy book (HMU Giải phẫu người / Nguyễn Quang Quyền / Netter Vietnamese edition)."
+   "note": "NOT VERIFIED to the two-source rule. 'tĩnh mạch tủy xương sọ' is my recollection of the HMU-style nomenclature and matches the app's existing 'lõi xốp' (diploë; confirmed in hmu-gp-dau and tn-giaiphau), but no page I could open contains the phrase. The only Vietnamese wording actually read is 'tĩnh mạch tuỷ xương sọ (tĩnh mạch diploic)' (ntp-ct) and 'tĩnh mạch tủy xương (TM diploic)' (rh-ct) - one shared sentence, so one source, and it does not match the app's 'lõi xốp'. Keep vi_draft true until checked in a printed anatomy book (HMU Giải phẫu người / Nguyễn Quang Quyền / Netter Vietnamese edition)."
   },
   "bc_dura_mater": {
    "vi": "màng não cứng",
@@ -554,7 +554,7 @@
    "kind": "identity",
    "depth": "core",
    "text": {
-    "vi": "Tĩnh mạch lõi xốp là các tĩnh mạch chạy trong lõi xốp của xương sọ, giữa bản ngoài và bản trong.",
+    "vi": "Tĩnh mạch tủy xương sọ là các tĩnh mạch chạy trong lõi xốp của xương sọ, giữa bản ngoài và bản trong.",
     "en": "Diploic veins are veins that run within the diploë of the skull bones, between the outer and inner tables."
    },
    "sources": [
@@ -579,7 +579,7 @@
    "kind": "composition",
    "depth": "core",
    "text": {
-    "vi": "Tĩnh mạch lõi xốp không có van.",
+    "vi": "Tĩnh mạch tủy xương sọ không có van.",
     "en": "Diploic veins have no valves."
    },
    "sources": [
@@ -601,7 +601,7 @@
    "kind": "function",
    "depth": "core",
    "text": {
-    "vi": "Các tĩnh mạch lõi xốp dẫn máu của xương sọ về các xoang tĩnh mạch màng cứng và thông nối với các tĩnh mạch liên lạc.",
+    "vi": "Các tĩnh mạch tủy xương sọ dẫn máu của xương sọ về các xoang tĩnh mạch màng cứng và thông nối với các tĩnh mạch liên lạc.",
     "en": "The diploic veins drain blood from the bones of the skull into the dural venous sinuses and communicate with the emissary veins."
    },
    "sources": [
@@ -1083,7 +1083,7 @@
    "verified": true
   },
   "bc_diploic_vein": {
-   "vi": "tĩnh mạch lõi xốp",
+   "vi": "tĩnh mạch tủy xương sọ",
    "vi_alt": [
     "tĩnh mạch tủy xương sọ"
    ],

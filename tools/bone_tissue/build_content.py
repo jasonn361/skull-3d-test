@@ -194,7 +194,7 @@ MOTTLE_SPINE = {'bc_red_marrow': {'color': '#C68A5A', 'k': 0.35, 'scale': 1300}}
 GROUPS = [
     ('long', 'bc_long_bone_model', ('Xương dài cắt dọc', 'Long bone in longitudinal section'), ('xương dài (cắt dọc)', 'long bone (longitudinal section)')),
     ('compact', 'bc_compact_bone_model', ('Xương đặc phóng to', 'Compact bone, enlarged'), ('xương đặc và xương xốp', 'compact and spongy bone')),
-    ('flat', 'bc_flat_bone_model', ('Xương dẹt: vòm sọ', 'Flat bone: skull vault'), ('xương dẹt (vòm sọ)', 'flat bone (skull vault)')),
+    ('flat', 'bc_flat_bone_model', ('Xương dẹt: vòm sọ', 'Flat bone: calvaria'), ('xương dẹt (vòm sọ)', 'flat bone (calvaria)')),
     ('patella', 'bc_patella_model', ('Xương bánh chè', 'Patella'), ('xương bánh chè (cắt dọc và cắt ngang)', 'patella (longitudinal and transverse sections)')),
 ]
 # The cut views (person, 2026-12-18 and 2026-12-21: no "inside bone" page; every part carries its own textbook cut,
@@ -883,7 +883,7 @@ def main():
             x = dict(x, id=x['id'] + '-2')
         R['sources'].append(x)
     for f in R2['facts']:
-        f = dict(f, sources=[ren.get(q, q) for q in f['sources']], text=dict(f['text'], vi=f['text']['vi'].replace('Tĩnh mạch lõi xốp', 'Tĩnh mạch tủy xương sọ')))
+        f = dict(f, sources=[ren.get(q, q) for q in f['sources']])
         R['facts'].append(f)
     # facts shown only in some views ("where": region ids): the finger and toe views, the clavicle's; and shared facts that
     # a view leaves out ("not_in", with the reason)
