@@ -93,8 +93,8 @@ FACTS = {
     ],
     'lower_limb': [
         {'id': 'f.talus.os_trigonum.identity', 'about': 'talus.os_trigonum', 'kind': 'variant',
-         'text': {'vi': 'Củ ngoài của mỏm sau xương sên đôi khi không dính vào xương sên mà thành một xương nhỏ riêng, gọi là xương tam giác.',
-                  'en': 'The lateral tubercle of the talus\'s posterior process sometimes stays a separate small bone, the os trigonum.'},
+         'text': {'vi': 'Củ ngoài của mỏm sau xương sên đôi khi không liền với xương sên mà tạo thành một xương nhỏ riêng, gọi là xương tam giác.',
+                  'en': 'The lateral tubercle of the posterior process of the talus sometimes remains a separate small bone, the os trigonum.'},
          'refs': ['wp-os-trigonum', 'wp-talus'],
          'checked': {'wp-os-trigonum': 'represents a failure of fusion of the lateral tubercle of the posterior process of the talus bone',
                      'wp-talus': 'this process is sometimes separated ... and is then known as the os trigonum'}},

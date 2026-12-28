@@ -180,11 +180,11 @@ OWN = {'palmaris_brevis': [
      ['uams-upper-limb-muscles', 'pmc-5696130', 'tma-hand-muscles', 'wp-palmaris-brevis']),
     ('nerve', 'innervation', None, 'core', 'Cơ gan tay ngắn do nhánh nông thần kinh trụ chi phối.', 'Palmaris brevis is supplied by the superficial branch of the ulnar nerve.',
      ['uams-upper-limb-muscles', 'kh-palmaris-brevis-muscle', 'elsevier-palmaris-brevis', 'wp-palmaris-brevis']),
-    ('blood', 'blood_supply', None, 'extra', 'Cơ gan tay ngắn được cấp máu bởi cung động mạch gan tay nông.', 'Palmaris brevis is supplied with blood by the superficial palmar arch.',
+    ('blood', 'blood_supply', None, 'extra', 'Cơ gan tay ngắn do cung động mạch gan tay nông cấp máu.', 'Palmaris brevis receives its blood supply from the superficial palmar arch.',
      ['kh-palmaris-brevis-muscle', 'elsevier-palmaris-brevis', 'tma-palmaris-brevis']),
-    ('structure', 'structure', None, 'extra', 'Cơ nằm ngay dưới da, trước động mạch trụ và thần kinh trụ ở gan tay.', 'It lies just under the skin, in front of the ulnar artery and the ulnar nerve in the palm.',
+    ('structure', 'structure', None, 'extra', 'Cơ nằm ngay dưới da, trước động mạch trụ và thần kinh trụ ở gan tay.', 'It lies immediately beneath the skin, in front of the ulnar artery and the ulnar nerve in the palm.',
      ['kh-palmaris-brevis-muscle', 'pmc-5696130']),
-    ('variant', 'variant', None, 'extra', 'Cơ này hiếm khi không có: chỉ ở khoảng 2–3% số người.', 'It is rarely absent: in only about 2 to 3% of people.',
+    ('variant', 'variant', None, 'extra', 'Hiếm khi thiếu cơ này: chỉ gặp ở khoảng 2–3% số người.', 'It is rarely absent: in only about 2 to 3% of people.',
      ['anatomyatlases-palmaris-brevis', 'pmc-5696130'])]}
 OWN_NAMES = {'palmaris_brevis': ('cơ gan tay ngắn', ['cơ gan tay bì'], 'palmaris brevis')}   # (its other name: YHN, "Giải phẫu chức năng hệ vận động", p. 95; the plates of the arm's muscles)
 # a tip: the meaning of the name; why it fits

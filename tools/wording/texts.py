@@ -250,7 +250,8 @@ class Rewriter:
             return hit, 'table'
         hit = self.by_rule(lang, value)
         if hit is not None and hit != value:
-            return hit, 'rule'
+            # (a rule's result may have a wording of its own in the tables: the template sentence that was read later)
+            return self.tables[lang].get(hit, self.tables[lang].get(self.swap(lang, hit), hit)), 'rule'
         ways = self.bases[lang].of(value)
         if ways:
             results = set()
@@ -265,7 +266,7 @@ class Rewriter:
             return None, None
         parts = pieces(value)
         if len(parts) > 1:   # several sentences in one text: each follows its own table entry or rule
-            made = [self.tables[lang].get(part) or self.by_rule(lang, part) or part for part in parts]
+            made = [self.tables[lang].get(part) or self.reworded(lang, part)[0] or part for part in parts]
             if made != parts:
                 return ' '.join(made), 'built'
         return None, None

@@ -16,7 +16,7 @@ SYSTEMS = {
             lambda q, n: q + str(n), ['f.teeth.fdi', 'f.teeth.fdi_quadrants']),
     'universal': ({'vi': 'Răng được tô sáng mang số nào theo hệ thống Universal?', 'en': 'Which Universal number does the highlighted tooth have?'},
                   lambda q, n: str(UNI[q](n)), ['f.teeth_numbering.universal']),
-    'palmer': ({'vi': 'Răng được tô sáng được ghi thế nào theo hệ thống Palmer?', 'en': 'How is the highlighted tooth written in Palmer notation?'},
+    'palmer': ({'vi': 'Răng được tô sáng mang ký hiệu nào theo hệ thống Palmer?', 'en': 'How is the highlighted tooth written in Palmer notation?'},
                lambda q, n: SYM[q].format(n=n), ['f.teeth_numbering.palmer']),
 }
 CURVE_NAMES = {

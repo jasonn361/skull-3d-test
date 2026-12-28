@@ -90,22 +90,22 @@ FACTS = {
         bones=['metacarpal_2.base'], sources=[VTT, 'wp-flexor-carpi-radialis']),
     # extensor digiti minimi, p. 90
     ('upper_limb_muscles', 'f.upper_limb_muscles.extensor_digiti_minimi.insertion.2'): dict(
-        vi='Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.', en='Extensor digiti minimi inserts on the back of the proximal phalanx of the little finger.',
+        vi='Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.', en='Extensor digiti minimi inserts on the dorsal surface of the proximal phalanx of the little finger.',
         bones=['proximal_phalanx_hand_5'], sources=[VTT, 'wp-list-skeletal-muscles']),
     # pectoralis major, p. 83 and 84: "Phần đòn: bám vào 2/3 trong bờ trước xương đòn. Phần ức sườn: bám vào xương ức, sụn sườn I
     # đến 6 và xương sườn 5 đến 6. Phần bụng: bám vào bao cơ thẳng bụng." (in front of the ribs that sheath is the aponeurosis of
     # the external oblique alone, as the other two texts say)
     ('upper_limb', 'f.clavicle.pectoralis_major'): dict(
         vi='Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.',
-        en='The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.',
+        en='The clavicular head of pectoralis major arises from the anterior surface of the medial two-thirds of the clavicle.',
         sources=[VTT, 'tma-pectoral-muscles', 'wp-clavicle']),
     ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major'): dict(
         depth='core', vi='Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.',
-        en='The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.',
+        en='The clavicular head of pectoralis major arises from the anterior surface of the medial two-thirds of the clavicle.',
         sources=[VTT, 'tma-pectoral-muscles', 'wp-clavicle']),
     ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.origin.1'): dict(
         vi='Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.',
-        en='The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.',
+        en='The sternocostal head of pectoralis major arises from the anterior surface of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.',
         sources=[VTT, 'tma-pectoral-muscles', 'wp-list-skeletal-muscles']),
     ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.origin.2'): dict(
         after='f.upper_limb_muscles.pectoralis_major.origin.1',

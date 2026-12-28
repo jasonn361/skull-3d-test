@@ -45,7 +45,7 @@ ARM = {
              'Attachments: from the tendon of biceps brachii in front of the elbow, downwards and medially into the fascia of the forearm.',
              [VTT, 'wp-bicipital-aponeurosis', 'els-bicipital-aponeurosis']),
             ('function', 'function',
-             'Chức năng: che chở cho động mạch cánh tay và thần kinh giữa ở hố khuỷu.',
+             'Chức năng: che phủ và bảo vệ động mạch cánh tay và thần kinh giữa ở hố khuỷu.',
              'Function: covers and protects the brachial artery and the median nerve in the cubital fossa.',
              ['wp-bicipital-aponeurosis', 'kh-bicipital-aponeurosis', 'els-bicipital-aponeurosis'])],
         more=[
@@ -71,7 +71,7 @@ ARM = {
              'Attachments: the apex joins the flexor retinaculum and the tendon of palmaris longus; the base divides into four bands, one to each finger (not the thumb), which end in the fibrous sheaths of the flexor tendons.',
              ['tma-hand-fascia', 'wp-palmar-aponeurosis', HAN_HAND]),
             ('function', 'function',
-             'Chức năng: giúp bàn tay cầm nắm chắc và che chở cho các gân gấp nằm bên dưới.',
+             'Chức năng: giúp bàn tay cầm nắm chắc và bảo vệ các gân gấp nằm bên dưới.',
              'Function: improves the grip of the hand and protects the flexor tendons beneath it.',
              ['kh-palmar-aponeurosis', 'tma-hand-fascia'])],
         more=[
@@ -100,7 +100,7 @@ ARM = {
              ['tma-carpal-tunnel', 'wp-carpal-tunnel', 'kh-carpal-tunnel']),
             ('function', 'function',
              'Chức năng: cùng các xương cổ tay tạo thành ống cổ tay; giữ các gân gấp không bật ra ngoài khi gấp cổ tay.',
-             'Function: forms the carpal tunnel with the carpal bones and keeps the flexor tendons from springing away when the wrist flexes.',
+             'Function: forms the carpal tunnel with the carpal bones and prevents the flexor tendons from bowstringing when the wrist is flexed.',
              [VTT, 'tma-hand-fascia'])],
         more=[
             ('carpal_tunnel_syndrome', 'clinical',
@@ -128,12 +128,12 @@ ARM = {
              ['tma-extensor-compartments-wrist', 'wp-extensor-compartments-wrist', 'epomedicine-wrist-extensor-compartments']),
             ('function', 'function',
              'Chức năng: giữ các gân duỗi sát cổ tay, không bật lên khi duỗi cổ tay.',
-             'Function: holds the extensor tendons against the wrist and keeps them from bowstringing when it extends.',
+             'Function: holds the extensor tendons against the wrist and prevents them from bowstringing when the wrist is extended.',
              ['tma-hand-fascia', 'els-extensor-retinaculum-wrist'])],
         more=[
             ('de_quervain', 'clinical',
              'Viêm bao gân de Quervain: viêm các gân trong ngăn thứ nhất, gây đau và sưng ở cổ tay phía ngón cái.',
-             "De Quervain's tenosynovitis: inflammation of the tendons in the first compartment, with pain and swelling on the thumb side of the wrist.",
+             "De Quervain's tenosynovitis: inflammation of the tendons in the first compartment, with pain and swelling on the radial side of the wrist.",
              ['tma-extensor-compartments-wrist', 'wp-extensor-compartments-wrist'])],
         joins=[('attaches_to', 'radius', 'attachments'), ('attaches_to', 'triquetrum', 'attachments'), ('attaches_to', 'pisiform', 'attachments')],
         under=[('muscle.abductor_pollicis_longus', 1), ('muscle.extensor_pollicis_brevis', 1), ('muscle.extensor_carpi_radialis_longus', 2), ('muscle.extensor_carpi_radialis_brevis', 2),

@@ -223,7 +223,7 @@ HEADS = {
         'pectoralis_major': {'clavicular_head': (None, 'pars clavicularis', []), 'sternocostal_head': (None, 'pars sternocostalis', []), 'abdominal_part': (None, 'pars abdominalis', [])},
         'deltoid': {
             'clavicular_part': (None, 'pars clavicularis', [
-                (IS, 'Phần đòn có nguyên ủy ở 1/3 ngoài xương đòn.', 'The clavicular part arises from the outer third of the clavicle.', (VTT, 'wp-deltoid-muscle', T_SHOULDER)),
+                (IS, 'Phần đòn có nguyên ủy ở 1/3 ngoài xương đòn.', 'The clavicular part arises from the lateral third of the clavicle.', (VTT, 'wp-deltoid-muscle', T_SHOULDER)),
                 ('action', 'Phần này gấp cánh tay và xoay cánh tay vào trong.', 'It flexes the arm and rotates it medially.', ('wp-deltoid-muscle', T_SHOULDER))]),
             'acromial_part': (None, 'pars acromialis', [
                 (IS, 'Phần cùng vai có nguyên ủy ở mỏm cùng vai.', 'The acromial part arises from the acromion.', (VTT, 'wp-deltoid-muscle', T_SHOULDER)),
@@ -240,9 +240,9 @@ HEADS = {
             'long_head': (None, 'caput longum', [
                 (IS, 'Đầu dài có nguyên ủy ở củ dưới ổ chảo xương vai.', 'The long head arises from the infraglenoid tubercle of the scapula.', (VTT, T_ARM, 'wp-triceps'))]),
             'lateral_head': (None, 'caput laterale', [
-                (IS, 'Đầu ngoài có nguyên ủy ở mặt sau xương cánh tay, trên rãnh thần kinh quay.', 'The lateral head arises from the back of the humerus, above the radial groove.', (VTT, T_ARM, 'wp-triceps'))]),
+                (IS, 'Đầu ngoài có nguyên ủy ở mặt sau xương cánh tay, trên rãnh thần kinh quay.', 'The lateral head arises from the posterior surface of the humerus, above the radial groove.', (VTT, T_ARM, 'wp-triceps'))]),
             'medial_head': (None, 'caput mediale', [
-                (IS, 'Đầu trong có nguyên ủy ở mặt sau xương cánh tay, dưới rãnh thần kinh quay.', 'The medial head arises from the back of the humerus, below the radial groove.', (VTT, T_ARM, 'wp-triceps'))])},
+                (IS, 'Đầu trong có nguyên ủy ở mặt sau xương cánh tay, dưới rãnh thần kinh quay.', 'The medial head arises from the posterior surface of the humerus, below the radial groove.', (VTT, T_ARM, 'wp-triceps'))])},
         'pronator_teres': {
             'humeral_head': (None, 'caput humerale', [
                 (IS, 'Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay.', 'The humeral head arises from the medial epicondyle of the humerus.', (VTT, T_FRONT, 'wp-pronator-teres-muscle'))]),
@@ -273,7 +273,7 @@ HEADS = {
             'oblique_head': (None, 'caput obliquum', [
                 (IS, 'Đầu chéo có nguyên ủy ở xương cả và nền xương bàn tay II, III.', 'The oblique head arises from the capitate and the bases of the second and third metacarpals.', (VTT, T_HAND, W_ADD))]),
             'transverse_head': (None, 'caput transversum', [
-                (IS, 'Đầu ngang có nguyên ủy ở mặt trước xương bàn tay III.', 'The transverse head arises from the front of the third metacarpal.', (VTT, T_HAND, W_ADD))])},
+                (IS, 'Đầu ngang có nguyên ủy ở mặt trước xương bàn tay III.', 'The transverse head arises from the anterior surface of the third metacarpal.', (VTT, T_HAND, W_ADD))])},
     },
 }
 LONG = {'back_muscles', 'thorax_muscles', 'pelvic_muscles'}      # (packs whose heads' ids repeat the muscle's: kept, notes point at them)
