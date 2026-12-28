@@ -231,7 +231,7 @@ def palmaris_brevis(B):
     """seven flat bundles side by side, from the inner margin of the palmar aponeurosis (the uppermost from the flexor
     retinaculum) over the muscles of the little finger to the inner border of the hand"""
     sheet, little = B.all(['palmar_aponeurosis', 'flexor_retinaculum_hand']), B.all(['abductor_digiti_minimi_hand', 'flexor_digiti_minimi_brevis_hand', 'opponens_digiti_minimi', 'pisiform_r', 'flexor_carpi_ulnaris'])
-    rests = trimesh.util.concatenate([sheet, little]); under, out, longest = trimesh.util.concatenate([rests, B('nerve.ulnar_r')]), [], 0; x = np.arange(-262, -236, 0.2)
+    rests = trimesh.util.concatenate([sheet, little]); under, out, longest = trimesh.util.concatenate([rests, B('nerve.ulnar_r')]), [], 0; x = np.arange(-267.2, -241.2, 0.2)
     outward = lambda deg: unit(np.array([np.sin(np.radians(deg)), 0.22 * np.cos(np.radians(deg)), np.cos(np.radians(deg))]))   # noqa: E731
 
     def margin(y, inside):      # a point on the front of the sheet, `inside` mm from its inner margin (mm)
@@ -239,7 +239,7 @@ def palmaris_brevis(B):
         at = at[at[:, 2] > 34 * MM]; return at[np.argmin(np.abs(at[:, 0] - at[:, 0].max() + inside * MM))] / MM
 
     def border(ys, deg):        # points on the inner border of the hand, where it looks `deg` degrees inwards (mm); an even line
-        d = outward(deg); g = np.arange(800, 856, 0.5); far = [q[np.argmax(q @ (d * [1, 0, 1]))] for y in g for q in [trimesh.intersections.mesh_plane(little, [0, 1, 0], [0, y * MM, 0]).reshape(-1, 3)]]
+        d = outward(deg); g = np.arange(798.5, 854.5, 0.5); far = [q[np.argmax(q @ (d * [1, 0, 1]))] for y in g for q in [trimesh.intersections.mesh_plane(little, [0, 1, 0], [0, y * MM, 0]).reshape(-1, 3)]]
         far = gaussian_filter1d(np.array(far), 5, axis=0, mode='nearest'); o = np.stack([np.interp(ys, g, far[:, k]) for k in range(3)], 1) + d * 8 * MM
         at, ray, _ = little.ray.intersects_location(o, np.tile(-d, (len(o), 1)), multiple_hits=False); return at[np.argsort(ray)] / MM
 

@@ -85,10 +85,12 @@ def tell(o):
     return f"{len(o)} spots {sum(c.values()):.1f} mm2", [(a, b, round(float(x), 1)) for (a, b), x in c.most_common(5)]
 
 
-def clean(region, lv, joints, rounds=4):
+def clean(region, lv, joints, rounds=4, only=None):
+    """only: the parts whose points may move (all, if not given)"""
     br, mr, lr = tk.REG[region]
     Bn = tk.load(br, lv, tk.LIVE)
     S, V = moved(region, lv)
+    own = set(S) if only is None else set(only)
     T0 = {k: v.copy() for k, v in V.items()}
     OL = {k: x for k, x in tk.load([region + "_ligaments"] + lr, lv, tk.NEW).items() if k not in S}
     Bl = tk.balls(joints, lv)
@@ -104,13 +106,13 @@ def clean(region, lv, joints, rounds=4):
     for it in range(rounds + 1):
         o = [x for x in look({**Bn, **OL, **M, **{k: (V[k], S[k][1]) for k in S}}, lig, Bl, M) if mid[x[1]] < mid[x[2]]]
         print(region, lv, joints, f"round {it}:", *tell(o), flush=True)
-        z = sum(x[0] for x in o if x[2] in S)
+        z = sum(x[0] for x in o if x[2] in own)
         if best is None or z < best[0] - 0.05:
             best = (z, {k: v.copy() for k, v in V.items()})
         elif it > 1:
             break  # (no better any more)
         by = collections.defaultdict(list)
-        [by[x[2]].append((x[3], COVERS[1:] if x[1] in M else (OVER, MOST))) for x in o if x[2] in S]
+        [by[x[2]].append((x[3], COVERS[1:] if x[1] in M else (OVER, MOST))) for x in o if x[2] in own]
         if it == rounds or not by:
             break
         for k, A in by.items():

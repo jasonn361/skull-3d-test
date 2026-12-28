@@ -26,6 +26,7 @@ from data_joints_lower_limb import PART, CLASSES, CARD_TYPE, ENTITY_LAYER, INDEX
 
 MEMBER = J.MEMBER
 MODEL_STEM = 'cartilages'                 # models/upper_limb_joint_cartilages/cartilages_{level}.glb
+DATA_VERSION = '2026-12-23.1'             # raised when the shapes change after a release (js/still.js, js/places.js: pictures and pins kept from the old ones)
 BASE = 'upper_limb'
 LAYER_OF = ['upper_limb']
 REG_LAYER = 'ligament'                    # registry "layers": shown with the ligament layer

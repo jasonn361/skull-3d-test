@@ -1128,15 +1128,12 @@
  },
  "lig.radial_collateral_elbow": {
   "attachments": [
-   "humerus",
-   "radius",
-   "ulna"
+   "humerus"
   ]
  },
  "lig.annular_radius": {
   "attachments": [
-   "ulna",
-   "radius"
+   "ulna"
   ]
  },
  "lig.quadrate": {
@@ -2382,5 +2379,74 @@
  },
  "cart.occipital_condyle": {
   "attachments": []
+ },
+ "lig.dorsal_ulnocarpal": {
+  "attachments": [
+   "ulna",
+   "triquetrum"
+  ]
+ },
+ "lig.radiate_carpal": {
+  "attachments": [
+   "capitate",
+   "scaphoid",
+   "lunate",
+   "triquetrum",
+   "trapezium",
+   "trapezoid",
+   "hamate"
+  ]
+ },
+ "lig.interosseous_carpometacarpal": {
+  "attachments": [
+   "capitate",
+   "hamate",
+   "metacarpal_3",
+   "metacarpal_4"
+  ]
+ },
+ "lig.thumb_carpometacarpal_capsule": {
+  "attachments": [
+   "trapezium",
+   "metacarpal_1"
+  ]
+ },
+ "lig.anterior_oblique_thumb": {
+  "attachments": [
+   "trapezium",
+   "metacarpal_1"
+  ]
+ },
+ "lig.posterior_oblique_thumb": {
+  "attachments": [
+   "trapezium",
+   "metacarpal_1"
+  ]
+ },
+ "lig.dorsoradial_thumb": {
+  "attachments": [
+   "trapezium",
+   "metacarpal_1"
+  ]
+ },
+ "lig.first_intermetacarpal": {
+  "attachments": [
+   "metacarpal_1",
+   "metacarpal_2"
+  ]
+ },
+ "lig.palmar_metacarpophalangeal": {
+  "attachments": [
+   "metacarpal_1",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5",
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5"
+  ]
  }
 }

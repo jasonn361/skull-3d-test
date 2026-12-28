@@ -6,7 +6,9 @@
 // region has models/<region>/baked_lines.json (tools/baked_lines/bake.py), a part's lines are the
 // crease edges of its DETAILED model, found once, and every level draws those same lines, laid onto
 // its own surface (both ends moved to the nearest point of the part on screen): a light model then
-// draws no stray lines of its own, and the lines stay put when the level changes. Other parts' lines are found once per detail level in memory
+// draws no stray lines of its own, and the lines stay put when the level changes. The tendons and sheets among the
+// muscles too (2026-12-23: fewer triangles, more of them on edge; found on each level, the iliotibial tract had 0.4 m of
+// lines on its detailed model and 1.9 m on the medium one). Other parts' lines are found once per detail level in memory
 // (a few milliseconds per level, in small slices while nothing moves) and drawn for the whole
 // skull in ONE instanced draw call: one instance per edge, a quad a little over one CSS pixel
 // wide, built in the vertex shader, depth-tested against the surfaces, not writing depth.
@@ -34,6 +36,14 @@ const MIN_RUN_MUSCLE = 0.025;
 // or a vessel is a smooth tube: the edges between its facets are no folds. Drawn as lines, three or
 // four of them ran along a branch two pixels wide and left nothing of its colour. They take none.
 const SMOOTH = new Set( [ 'nerve', 'vessel' ] );
+// (2026-12-23: "stray lines everywhere") so is a muscle with a belly: its shade shows the folds. As ink, what came
+// out of a fold here and there were loose strokes across the back and the thigh. The tendons and sheets, pale all over,
+// keep their edges.
+const fleshy = ( g ) => {
+  const c = g.getAttribute( 'color' );   // (alpha: 1 belly, 0 tendon, see tools/tendons)
+  for ( let i = 0; c?.itemSize === 4 && i < c.count; i ++ ) if ( c.getW( i ) > 0.5 ) return true;
+  return false;
+};
 const NO_LINES = { n: 0, a: new Float32Array( 0 ), b: new Float32Array( 0 ), n1: new Float32Array( 0 ), n2: new Float32Array( 0 ) };
 // The table of the parts, a float texture: a column for each part, rows of PART_COLS parts, two texels
 // each (its offset and 1 = drawn; below it its ink). A view may hold any number of parts. (2026-12-22:
@@ -257,11 +267,16 @@ export class InnerLines {
     if ( bakedUrl ) readJson( bakedUrl ).then( ( d ) => {
       if ( ! d || ! Array.isArray( d.parts ) ) return;
       const out = new Map();
+      const lines = ( edges ) => {
+        const n = edges.length, a = new Float32Array( n * 3 ), b = new Float32Array( n * 3 ), n1 = new Float32Array( n * 3 ), n2 = new Float32Array( n * 3 );
+        edges.forEach( ( e, i ) => { a.set( e.slice( 0, 3 ), i * 3 ); b.set( e.slice( 3, 6 ), i * 3 ); n1.set( e.slice( 6, 9 ), i * 3 ); n2.set( e.slice( 9, 12 ), i * 3 ); } );
+        return { n, a, b, n1, n2 };
+      };
       for ( const p of d.parts ) {
         if ( ! this.slot.has( p.id ) || out.has( p.id ) || ! Array.isArray( p.edges ) ) continue;
-        const n = p.edges.length, a = new Float32Array( n * 3 ), b = new Float32Array( n * 3 ), n1 = new Float32Array( n * 3 ), n2 = new Float32Array( n * 3 );
-        p.edges.forEach( ( e, i ) => { a.set( e.slice( 0, 3 ), i * 3 ); b.set( e.slice( 3, 6 ), i * 3 ); n1.set( e.slice( 6, 9 ), i * 3 ); n2.set( e.slice( 9, 12 ), i * 3 ); } );
-        out.set( p.id, { n, a, b, n1, n2 } );
+        // (a tendon's edge has a 13th number: 1 = drawn on the medium level, 2 = on the low one, 3 = on both)
+        const own = p.edges[ 0 ]?.length > 12 && [ 1, 2 ].map( ( bit ) => lines( p.edges.filter( ( e ) => e[ 12 ] & bit ) ) );
+        out.set( p.id, own ? { medium: own[ 0 ], low: own[ 1 ] } : lines( p.edges ) );
       }
       this.baked = out;
       this.rebuild();
@@ -299,10 +314,19 @@ export class InnerLines {
     return !! L && L.src.length === src.length && L.src.every( ( g, i ) => g === src[ i ] );
   }
 
+  // The baked lines of the part a job is at, or null. (A tooth on the detailed level keeps its own creases: there the
+  // on-screen pass of edge-ink.js draws its grooves too, as before; the baked ones are for the light levels. A tendon
+  // on that level finds the same lines itself, without waiting for its search tree)
+  _bakedOf( { level, i } ) {
+    const { material } = this.viewer.parts.get( this.ids[ i ] ).def;
+    const b = this.baked && ! ( level === 'full' && ( material === 'tooth' || material === 'muscle' ) ) && this.baked.get( this.ids[ i ] );
+    return b && ( b[ level ] || b );
+  }
+
   // every part with baked lines has its search tree on this level
   _treesIn( level ) {
     if ( ! this.baked ) return true;
-    return this._src( level ).every( ( g, i ) => ! g || ! this.baked.has( this.ids[ i ] ) || !! g.boundsTree );
+    return this._src( level ).every( ( g, i ) => ! g || ! this._bakedOf( { level, i } )?.n || !! g.boundsTree );
   }
 
   // Find the lines of the level on screen (then of the other levels in memory) in small slices,
@@ -329,10 +353,12 @@ export class InnerLines {
       // keeps it), else they were bent a second time and ink marks stayed behind
       const rest = g && v._motionRest?.get( g );
       if ( rest ) {
-        const r = new THREE.BufferGeometry();
+        const r = new THREE.BufferGeometry(), tree = g.boundsTree;
         r.setAttribute( 'position', new THREE.BufferAttribute( rest.pos, 3 ) );
         if ( rest.nrm ) r.setAttribute( 'normal', new THREE.BufferAttribute( rest.nrm, 3 ) );
         if ( g.index ) r.setIndex( g.index );
+        // (a tendon's baked lines are laid on that shape at once, with a tree of its own)
+        if ( tree && this._bakedOf( job ) && v.parts.get( this.ids[ job.i ] ).def.material === 'muscle' ) r.boundsTree = new MeshBVH( r, { indirect: true } );
         g = r;
       } else if ( g?.userData.bent && g.userData.restPos ) {
         // (a sheet of cartilage that stands apart with its bones, js/riders.js: likewise; its baked lines are laid on
@@ -346,14 +372,13 @@ export class InnerLines {
       }
       if ( g && g.getAttribute( 'position' ) ) {
         const [ ridge, valley ] = ( deg[ v.parts.get( this.ids[ job.i ] ).def.material ] || deg.bone )[ job.level ] || deg.bone.medium;
-        // (a tooth on the detailed level keeps its own creases: there the on-screen pass of edge-ink.js
-        // draws its grooves too, as before; the baked ones are for the light levels)
         const { material, no_lines: plain } = v.parts.get( this.ids[ job.i ] ).def;   // (no_lines: a sheet or a slip without a fold of its own, manifest)
-        // (muscles: no baked lines, they were baked at the old flat look's angles; only their sharp folds are drawn)
-        const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && material !== 'muscle' && this.baked.get( this.ids[ job.i ] );
-        if ( baked && rest ) { this._job = null; this._schedule( 400 ); return; } // (laid on the surface: after the motion)
-        if ( baked && ! g.boundsTree ) job.raw = true; // laid again once the part's search tree is there
-        job.found.push( [ job.i, plain || SMOOTH.has( material ) ? NO_LINES : baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), material === 'muscle' ? MIN_RUN_MUSCLE : this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
+        // (a muscle with a belly takes none; the page does not wait for its search tree then)
+        const none = plain || SMOOTH.has( material ) || ( material === 'muscle' && fleshy( job.src[ job.i ] ) );   // (the resting shape of a Play has no colours)
+        const baked = ! none && this._bakedOf( job );
+        if ( baked?.n && rest && ! g.boundsTree ) { this._job = null; this._schedule( 400 ); return; } // (laid on the surface: after the motion)
+        if ( baked?.n && ! g.boundsTree ) job.raw = true; // laid again once the part's search tree is there
+        job.found.push( [ job.i, none ? NO_LINES : baked ? layBaked( baked, g, material === 'muscle' ) : findCreases( g, cos( ridge ), cos( valley ), material === 'muscle' ? MIN_RUN_MUSCLE : this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
       }
       job.i ++;
     }
@@ -480,7 +505,9 @@ export class InnerLines {
     };
     for ( const [ id, p ] of v.parts ) {
       const s = this.slot.get( id ), at = ( Math.floor( s / PART_COLS ) * 2 * PART_COLS + s % PART_COLS ) * 4;
-      const on = p.hullMesh && p.hullMesh.visible && p.mesh.visible ? 1 : 0;
+      // (a bone turned to where it once stood, for an older page's picture, js/places.js: without its fine lines, which
+      // only shift with a part)
+      const on = p.hullMesh && p.hullMesh.visible && p.mesh.visible && ( p.hullMesh.matrix.elements[ 0 ] === 1 || v._motionParts?.has( id ) ) ? 1 : 0;
       if ( table[ at + 3 ] !== on ) { table[ at + 3 ] = on; changed = true; }
       if ( ! on ) continue;
       const e = p.hullMesh.matrix.elements; // the part's offset (a translation; Spread apart)
@@ -499,18 +526,21 @@ export class InnerLines {
 }
 
 // A part's baked lines laid on a level's surface: each end moved to the nearest point of the part
-// (its search tree; without one yet, as baked). Ends further than 4 mm from it stay as baked.
+// (its search tree; without one yet, as baked). Ends further than 4 mm from it stay as baked; with `near` such a line
+// is left out (a tendon's thin slip that this level does not have: its lines hung in the air).
 const _q = new THREE.Vector3(), _hit = { point: new THREE.Vector3(), distance: 0, faceIndex: - 1 };
-function layBaked( baked, g ) {
+function layBaked( baked, g, near ) {
   const tree = g.boundsTree;
   if ( ! tree ) return baked;
-  const a = baked.a.slice(), b = baked.b.slice();
+  const a = baked.a.slice(), b = baked.b.slice(), off = near ? new Set() : null;
   for ( const arr of [ a, b ] ) for ( let k = 0; k < baked.n; k ++ ) {
     _q.fromArray( arr, k * 3 );
     const h = tree.closestPointToPoint( _q, _hit );
-    if ( h && h.distance < 0.004 ) h.point.toArray( arr, k * 3 );
+    if ( h && h.distance < 0.004 ) h.point.toArray( arr, k * 3 ); else off?.add( k );
   }
-  return { n: baked.n, a, b, n1: baked.n1, n2: baked.n2 };
+  if ( ! off?.size ) return { n: baked.n, a, b, n1: baked.n1, n2: baked.n2 };
+  const on = ( arr ) => arr.filter( ( _, i ) => ! off.has( ( i / 3 ) | 0 ) );
+  return { n: baked.n - off.size, a: on( a ), b: on( b ), n1: on( baked.n1 ), n2: on( baked.n2 ) };
 }
 
 // a, b: 12 bytes each; the two face normals: 3 bytes each; the part: 2 bytes
