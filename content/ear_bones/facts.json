@@ -671,8 +671,8 @@
    "about": "middle_ear",
    "kind": "parts",
    "text": {
-    "vi": "Tai giữa là khoang chứa khí nằm trong phần đá xương thái dương, giữa màng nhĩ và tai trong; trong khoang có chuỗi xương con. Mô hình này có ba xương con và hai cơ của chúng.",
-    "en": "The middle ear is an air-filled space in the petrous part of the temporal bone, between the eardrum and the inner ear; it holds the auditory ossicles. This model has the three ossicles and their two muscles."
+    "vi": "Tai giữa là khoang chứa khí nằm trong phần đá xương thái dương, giữa màng nhĩ và tai trong; trong khoang có chuỗi xương con. Mô hình này có ba xương con và hai cơ của chuỗi xương con.",
+    "en": "The middle ear is an air-filled space in the petrous part of the temporal bone, between the tympanic membrane (eardrum) and the inner ear; it contains the auditory ossicles. This model shows the three ossicles and their two muscles."
    },
    "depth": "core",
    "status": "cross_checked",

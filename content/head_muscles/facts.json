@@ -5939,7 +5939,7 @@
    },
    "text": {
     "vi": "Nguyên ủy: bờ ngoài cân trên sọ và mạc thái dương, ở phía trước tai.",
-    "en": "Origin: the lateral edge of the epicranial aponeurosis and the temporal fascia, in front of the ear."
+    "en": "Origin: the lateral border of the epicranial aponeurosis and the temporal fascia, in front of the ear."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5973,7 +5973,7 @@
    },
    "text": {
     "vi": "Bám tận: phía trước gờ nhĩ luân của loa tai.",
-    "en": "Insertion: the front of the helix of the auricle."
+    "en": "Insertion: the anterior part of the helix of the auricle."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6009,7 +6009,7 @@
    },
    "text": {
     "vi": "Động tác: kéo loa tai ra trước và lên trên; ở người, cơ thường kém phát triển và không có chức năng.",
-    "en": "Action: draws the auricle forward and up; in humans it is usually poorly developed and has no function."
+    "en": "Action: draws the auricle forwards and upwards; in humans it is usually poorly developed and has no function."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6154,7 +6154,7 @@
    },
    "text": {
     "vi": "Bám tận: chỗ lồi của xoắn tai, ở mặt sau loa tai.",
-    "en": "Insertion: the eminence of the concha, on the back of the auricle."
+    "en": "Insertion: the eminence of the concha, on the posterior surface of the auricle."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6187,7 +6187,7 @@
    },
    "text": {
     "vi": "Động tác: kéo loa tai ra sau; ở người, cơ thường kém phát triển và không có chức năng.",
-    "en": "Action: draws the auricle back; in humans it is usually poorly developed and has no function."
+    "en": "Action: draws the auricle backwards; in humans it is usually poorly developed and has no function."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6274,8 +6274,8 @@
    "about": "muscle.auricularis_posterior",
    "kind": "structure",
    "text": {
-    "vi": "Cơ gồm hai hoặc ba bó.",
-    "en": "It is made of two or three bundles."
+    "vi": "Cơ gồm hai hoặc ba bó sợi.",
+    "en": "It consists of two or three bundles of fibres."
    },
    "depth": "extra",
    "status": "cross_checked",
@@ -6336,7 +6336,7 @@
    },
    "text": {
     "vi": "Bám tận: phần trên mặt sau loa tai.",
-    "en": "Insertion: the upper part of the back of the auricle."
+    "en": "Insertion: the upper part of the posterior surface of the auricle."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6369,7 +6369,7 @@
    },
    "text": {
     "vi": "Động tác: kéo loa tai lên trên; ở người, cơ thường kém phát triển và không có chức năng.",
-    "en": "Action: draws the auricle up; in humans it is usually poorly developed and has no function."
+    "en": "Action: draws the auricle upwards; in humans it is usually poorly developed and has no function."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6477,8 +6477,8 @@
     "en": "tensor tympani"
    },
    "text": {
-    "vi": "Nguyên ủy: phần sụn của vòi tai và phần cánh lớn xương bướm ở kề bên; thân cơ nằm trong một ống xương riêng.",
-    "en": "Origin: the cartilaginous part of the auditory tube and the adjoining greater wing of the sphenoid; the belly lies in a bony canal of its own."
+    "vi": "Nguyên ủy: phần sụn của vòi tai và phần cánh lớn xương bướm kề bên; bụng cơ nằm trong một ống xương riêng.",
+    "en": "Origin: the cartilaginous part of the auditory tube and the adjoining greater wing of the sphenoid bone; the belly lies in its own bony canal."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6547,7 +6547,7 @@
    },
    "text": {
     "vi": "Động tác: kéo cán xương búa vào trong, làm căng màng nhĩ và ấn xương bàn đạp vào cửa sổ bầu dục.",
-    "en": "Action: draws the handle of the malleus inwards, which tenses the eardrum and presses the stapes into the oval window."
+    "en": "Action: draws the handle of the malleus medially, which tenses the tympanic membrane (eardrum) and presses the stapes into the oval window."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6698,7 +6698,7 @@
    },
    "text": {
     "vi": "Động tác: kéo chỏm xương bàn đạp ra sau, đưa phần trước của nền xương ra khỏi cửa sổ bầu dục và làm giảm rung động truyền vào tai trong.",
-    "en": "Action: pulls the head of the stapes backwards, which draws the front of its base out of the oval window and lessens the vibrations that reach the inner ear."
+    "en": "Action: draws the head of the stapes backwards, which tilts the anterior part of its base out of the oval window and reduces the vibrations that reach the inner ear."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6776,8 +6776,8 @@
    "about": "muscle.stapedius",
    "kind": "identity",
    "text": {
-    "vi": "Đây là cơ vân nhỏ nhất của cơ thể, bám vào xương nhỏ nhất.",
-    "en": "It is the smallest skeletal muscle of the body, and it pulls on the smallest bone."
+    "vi": "Đây là cơ vân nhỏ nhất của cơ thể, bám tận vào xương nhỏ nhất.",
+    "en": "It is the smallest skeletal muscle of the body, and it inserts on the smallest bone."
    },
    "depth": "extra",
    "status": "cross_checked",
@@ -6798,8 +6798,8 @@
    "about": "muscle.stapedius",
    "kind": "clinical",
    "text": {
-    "vi": "Khi cơ bị liệt, ví dụ trong liệt mặt, tiếng bình thường nghe quá to (tăng thính).",
-    "en": "When it is paralysed, for example in a facial palsy, ordinary sounds seem too loud (hyperacusis)."
+    "vi": "Khi cơ bị liệt, ví dụ trong liệt mặt, âm thanh bình thường trở nên quá to (tăng thính).",
+    "en": "When it is paralysed, for example in facial palsy, ordinary sounds seem too loud (hyperacusis)."
    },
    "depth": "extra",
    "status": "cross_checked",

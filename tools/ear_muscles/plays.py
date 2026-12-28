@@ -47,12 +47,12 @@ HARD = 40             # how strongly the incus gives way where the malleus would
 STEPS = 3             # shapes written between rest and the end
 BONES = ('malleus', 'incus', 'stapes')
 WORDS = {     # the label of the Play; what each bone does in it
-    'tensor_tympani': (('kéo cán xương búa vào trong, làm căng màng nhĩ', 'draws the handle of the malleus inwards and tenses the eardrum'), {
-        'malleus': ('cán xương búa vào trong', 'the handle of the malleus inwards'), 'incus': ('thân xương đe ra ngoài', 'the body of the incus outwards'),
+    'tensor_tympani': (('kéo cán xương búa vào trong, làm căng màng nhĩ', 'draws the handle of the malleus medially and tenses the tympanic membrane'), {
+        'malleus': ('cán xương búa vào trong', 'the handle of the malleus medially'), 'incus': ('thân xương đe ra ngoài', 'the body of the incus laterally'),
         'stapes': ('ấn xương bàn đạp vào cửa sổ bầu dục', 'the stapes pressed into the oval window')}),
-    'stapedius': (('kéo xương bàn đạp ra khỏi cửa sổ bầu dục, làm chùng màng nhĩ', 'pulls the stapes out of the oval window and slackens the eardrum'), {
-        'malleus': ('cán xương búa ra ngoài', 'the handle of the malleus outwards'), 'incus': ('thân xương đe vào trong', 'the body of the incus inwards'),
-        'stapes': ('kéo xương bàn đạp ra khỏi cửa sổ bầu dục', 'the stapes pulled out of the oval window')}),
+    'stapedius': (('kéo xương bàn đạp ra khỏi cửa sổ bầu dục, làm chùng màng nhĩ', 'draws the stapes out of the oval window and slackens the tympanic membrane'), {
+        'malleus': ('cán xương búa ra ngoài', 'the handle of the malleus laterally'), 'incus': ('thân xương đe vào trong', 'the body of the incus medially'),
+        'stapes': ('kéo xương bàn đạp ra khỏi cửa sổ bầu dục', 'the stapes drawn out of the oval window')}),
 }
 LARGER = ('chuyển động vẽ lớn gấp {} lần thực tế', 'movement drawn {} times larger than life')
 

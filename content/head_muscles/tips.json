@@ -1191,8 +1191,8 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ nói chỗ nằm và hướng kéo: cơ tai trước nằm trước tai và kéo loa tai ra trước.",
-      "en": "The name gives its place and its pull: auricularis anterior lies in front of the ear and draws the auricle forward."
+      "vi": "Tên cơ nói lên vị trí và hướng kéo của cơ: cơ tai trước nằm trước tai và kéo loa tai ra trước.",
+      "en": "The name gives its position and the direction of its pull: auricularis anterior lies in front of the ear and draws the auricle forwards."
      },
      "why": {
       "vi": "Ba cơ tai đều được đặt tên như vậy: trước, sau và trên.",
@@ -1251,8 +1251,8 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ nói chỗ nằm và hướng kéo: cơ tai sau nằm sau tai và kéo loa tai ra sau.",
-      "en": "The name gives its place and its pull: auricularis posterior lies behind the ear and draws the auricle back."
+      "vi": "Tên cơ nói lên vị trí và hướng kéo của cơ: cơ tai sau nằm sau tai và kéo loa tai ra sau.",
+      "en": "The name gives its position and the direction of its pull: auricularis posterior lies behind the ear and draws the auricle backwards."
      },
      "why": {
       "vi": "Ba cơ tai đều được đặt tên như vậy: trước, sau và trên.",
@@ -1311,8 +1311,8 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ nói chỗ nằm và hướng kéo: cơ tai trên nằm trên tai và kéo loa tai lên trên.",
-      "en": "The name gives its place and its pull: auricularis superior lies above the ear and draws the auricle up."
+      "vi": "Tên cơ nói lên vị trí và hướng kéo của cơ: cơ tai trên nằm trên tai và kéo loa tai lên trên.",
+      "en": "The name gives its position and the direction of its pull: auricularis superior lies above the ear and draws the auricle upwards."
      },
      "why": {
       "vi": "Ba cơ tai đều được đặt tên như vậy: trước, sau và trên.",
@@ -1365,11 +1365,11 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ nói việc nó làm: cơ căng màng nhĩ kéo cán xương búa vào trong và làm căng màng nhĩ.",
-      "en": "The name gives its action: tensor tympani draws the handle of the malleus inwards and tenses the eardrum."
+      "vi": "Tên cơ nói lên động tác của cơ: cơ căng màng nhĩ kéo cán xương búa vào trong và làm căng màng nhĩ.",
+      "en": "The name gives its action: tensor tympani draws the handle of the malleus medially and tenses the tympanic membrane."
      },
      "why": {
-      "vi": "Cơ còn lại của tai giữa mang tên xương nó bám vào: cơ bàn đạp.",
+      "vi": "Cơ còn lại của tai giữa mang tên xương mà cơ bám tận: cơ bàn đạp.",
       "en": "The other muscle of the middle ear is named after the bone it inserts on: stapedius."
      },
      "id": "muscle.tensor_tympani.t1",
@@ -1405,11 +1405,11 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“S – S, T – T” (giữ nguyên tiếng Anh): Stapedius – Seventh, cơ bàn đạp do dây VII; Tensor Tympani – Trigeminal, cơ căng màng nhĩ do dây V (nhánh V3).",
+      "vi": "“S – S, T – T” (giữ nguyên tiếng Anh): Stapedius – Seventh, cơ bàn đạp do dây VII chi phối; Tensor Tympani – Trigeminal, cơ căng màng nhĩ do dây V (nhánh V3) chi phối.",
       "en": "S with S, T with T: Stapedius, Seventh nerve (CN VII); Tensor Tympani, Trigeminal nerve (CN V, its branch V3)."
      },
      "why": {
-      "vi": "Cơ căng màng nhĩ bám vào xương búa, cơ bàn đạp bám vào xương bàn đạp.",
+      "vi": "Cơ căng màng nhĩ bám tận vào xương búa, cơ bàn đạp bám tận vào xương bàn đạp.",
       "en": "Tensor tympani inserts on the malleus, stapedius on the stapes."
      },
      "id": "muscle.tensor_tympani.t2",
@@ -1473,8 +1473,8 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Cơ nhỏ nhất bám vào xương nhỏ nhất: cơ bàn đạp và xương bàn đạp mang cùng một tên.",
-      "en": "The smallest muscle pulls on the smallest bone, and the two share a name: stapedius and stapes."
+      "vi": "Cơ nhỏ nhất bám tận vào xương nhỏ nhất: cơ bàn đạp và xương bàn đạp mang cùng một tên.",
+      "en": "The smallest muscle inserts on the smallest bone, and the two share a name: stapedius and stapes."
      },
      "why": {
       "vi": "Xương bàn đạp là xương nhỏ nhất của cơ thể.",
@@ -1513,11 +1513,11 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“S – S, T – T” (giữ nguyên tiếng Anh): Stapedius – Seventh, cơ bàn đạp do dây VII; Tensor Tympani – Trigeminal, cơ căng màng nhĩ do dây V (nhánh V3).",
+      "vi": "“S – S, T – T” (giữ nguyên tiếng Anh): Stapedius – Seventh, cơ bàn đạp do dây VII chi phối; Tensor Tympani – Trigeminal, cơ căng màng nhĩ do dây V (nhánh V3) chi phối.",
       "en": "S with S, T with T: Stapedius, Seventh nerve (CN VII); Tensor Tympani, Trigeminal nerve (CN V, its branch V3)."
      },
      "why": {
-      "vi": "Cơ căng màng nhĩ bám vào xương búa, cơ bàn đạp bám vào xương bàn đạp.",
+      "vi": "Cơ căng màng nhĩ bám tận vào xương búa, cơ bàn đạp bám tận vào xương bàn đạp.",
       "en": "Tensor tympani inserts on the malleus, stapedius on the stapes."
      },
      "id": "muscle.stapedius.t2",
