@@ -800,7 +800,7 @@ SOURCES = [
     {'id': KHA, 'title': 'Axillary vein (Kenhub)', 'publisher': 'Kenhub', 'url': 'https://www.kenhub.com/en/library/anatomy/axillary-vein'},
     {'id': KHB, 'title': 'The brachial vein (Kenhub)', 'publisher': 'Kenhub', 'url': 'https://www.kenhub.com/en/library/anatomy/the-brachial-vein'},
     {'id': 'kh-axillary-artery', 'title': 'The axillary artery (Kenhub)', 'publisher': 'Kenhub', 'url': 'https://kenhub.com/en/library/anatomy/the-axillary-artery'},
-    {'id': 'tma-cubital-fossa', 'title': 'The Cubital Fossa', 'publisher': 'teachmeanatomy', 'url': _TMA + 'areas/cubital-fossa/'},
+    {'id': 'tma-cubital-fossa', 'title': 'The cubital fossa (TeachMeAnatomy)', 'publisher': 'teachmeanatomy', 'url': _TMA + 'areas/cubital-fossa/'},   # (as tools/sheets lists it)
     {'id': 'tma-anatomical-snuffbox', 'title': 'The Anatomical Snuffbox', 'publisher': 'teachmeanatomy', 'url': _TMA + 'areas/anatomical-snuffbox/'},
     {'id': 'tma-quadrangular-space', 'title': 'Quadrangular Space', 'publisher': 'teachmeanatomy', 'url': _TMA + 'areas/quadrangular-space/'},
     {'id': 'tma-triangular-space', 'title': 'Triangular Space', 'publisher': 'teachmeanatomy', 'url': _TMA + 'areas/triangular-space/'},
@@ -810,7 +810,7 @@ SOURCES = [
     {'id': 'dc-thoracodorsal-vein', 'title': 'Thoracodorsal vein (DocCheck Flexikon)', 'publisher': 'DocCheck', 'url': 'https://flexikon.doccheck.com/de/Corpus:Thoracodorsal_vein'},
     {'id': 'brainscape-axillary-artery', 'title': 'Branches of the axillary artery (Brainscape flashcards)', 'publisher': 'Brainscape', 'url': 'https://www.brainscape.com/flashcards/4290049/packs/6423726'},
     {'id': 'sdn-anatomy-mnemonics', 'title': 'Anatomy mnemonics (Student Doctor Network)', 'publisher': 'Student Doctor Network', 'url': 'https://forums.studentdoctor.net/threads/anatomy-mnemonics.307356/page-2'},
-    {'id': 'osmosis-cubital-fossa', 'title': 'Cubital fossa (Osmosis)', 'publisher': 'Osmosis', 'url': 'https://www.osmosis.org/answers/cubital-fossa'},
+    {'id': 'osmosis-cubital-fossa', 'title': 'Cubital fossa (Osmosis)', 'publisher': 'osmosis', 'url': 'https://www.osmosis.org/answers/cubital-fossa'},
 ]
 # Elsevier Complete Anatomy pages: id (els-...) -> (title, page)
 ELS = {

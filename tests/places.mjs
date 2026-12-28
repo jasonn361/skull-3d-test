@@ -86,6 +86,25 @@ const ANEW = [
     'muscle.triceps_brachii_r': [ [ - 0.206874, 1.305381, - 0.06419 ], [ - 0.214026, 1.296894, - 0.049255 ] ],
     'muscle.infraspinatus_r': [ [ - 0.120302, 1.377797, - 0.091689 ], [ - 0.128698, 1.365615, - 0.095631 ] ],
   }, true ],
+  // the leg's nerves and vessels, brought out of its ligaments and joint capsules
+  [ 3, 'models/lower_limb_nerves/nerves_full.glb', {
+    'nerve.saphenous_r': [ [ - 0.032524, 0.462523, - 0.027502 ], [ - 0.031920, 0.470239, - 0.025823 ] ],
+    'nerve.deep_fibular_r': [ [ - 0.083468, 0.064339, 0.022626 ], [ - 0.082845, 0.058955, 0.029758 ] ],
+    'nerve.lateral_plantar_r': [ [ - 0.126316, 0.014983, 0.063616 ], [ - 0.133667, 0.014787, 0.073170 ] ],
+    'nerve.medial_plantar_r': [ [ - 0.082249, 0.014491, 0.078016 ], [ - 0.103714, 0.015004, 0.082426 ] ],
+  } ],
+  [ 3, 'models/lower_limb_vessels/vessels_full.glb', {
+    'artery.popliteal_r': [ [ - 0.079288, 0.435007, - 0.054439 ], [ - 0.079772, 0.447190, - 0.054091 ] ],
+    'vein.lateral_circumflex_femoral_r': [ [ - 0.102612, 0.843475, 0.007242 ], [ - 0.099563, 0.838593, 0.005691 ] ],
+  } ],
+  // and those laid on another course, up to 25 mm away: the great saphenous vein straight past the cord, the deep arch of
+  // the sole and what leaves it where they were measured
+  [ 3, 'models/lower_limb_vessels/vessels_full.glb', {
+    'vein.great_saphenous_r': [ [ - 0.024121, 0.733982, 0.047868 ], [ - 0.030403, 0.744682, 0.049417 ] ],
+    'artery.deep_plantar_arch_r': [ [ - 0.094098, 0.038010, 0.010724 ], [ - 0.094034, 0.034749, 0.010805 ] ],
+    'vein.plantar_venous_arch_r': [ [ - 0.094527, 0.035486, 0.006071 ], [ - 0.092395, 0.040580, 0.009908 ] ],
+    'artery.plantar_metatarsal_r': [ [ - 0.090412, 0.040264, 0.015423 ], [ - 0.089549, 0.043616, 0.022967 ] ],
+  }, false, 30 ],
 ];
 
 // pieces of a part that are gone since (its own card ruled them out: the costotransverse ligament of rib 11, the ligament
@@ -146,16 +165,16 @@ for ( const [ set, most ] of [ [ BONES, 0.02 ], [ SOFT, 0.8 ] ] ) for ( const [ 
   ok( name + ', seen in its picture', far( seen( view.cam, spot.p ), seen( cam, p ) ), 0.03 );
 } );
 const load = ( file, set ) => { for ( const [ id, p ] of read( file, true ) ) if ( set[ id ] ) { now.set( id, p ); parts.set( id, { def: { center: middle( p ) }, mesh: { geometry: { attributes: { position: attribute( p ) }, boundsTree: surface( id ) } } } ); } };
-for ( const [ places, file, set ] of ANEW ) {
+for ( const [ places, file, set, , reach = 9 ] of ANEW ) {   // (reach: how far its place may have gone, mm)
   load( file, set );
   const limb = /models\/(upper|lower)_limb/.test( file );   // (an arm or a leg can be drawn as the left one: the right one mirrored)
   for ( const [ id, spots ] of Object.entries( set ) ) spots.forEach( ( p, i ) => {
     const n = [ 0, 0, 1 ], spot = spotNow( { p, n, places }, [ id ], app ), name = `${ id } ${ i + 1 }, drawn anew`;
     if ( ! now.has( id ) ) return ok( name + ': no such part in ' + file, Infinity, 0 );
     ok( name, surface( id ).closestPointToPoint( new THREE.Vector3( ...spot.p ) ).distance * 1000, 0.5 );
-    ok( name + ', close by', far( spot.p, p ), 9 );
+    ok( name + ', close by', far( spot.p, p ), reach );
     if ( limb ) ok( name + ', the other arm', far( other( spotNow( { p: other( p ), n, places }, [ id ], app ).p ), spot.p ), 0.02 );
-    ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, { places }, [ id ], app ).p, p ), id.startsWith( 'nerve.' ) ? 1 : 9 );   // (only a line knows its way back)
+    ok( name + ', back where an older picture shows it', far( spotThen( { ...spot, places: PLACES }, { places }, [ id ], app ).p, p ), /^(nerve|artery|vein)\./.test( id ) ? 1 : 9 );   // (only a line knows its way back)
     ok( name + ', stored since then', far( spotNow( { p, n, places: PLACES }, [ id ], app ).p, p ), 0 );
   } );
 }

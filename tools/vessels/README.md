@@ -25,6 +25,9 @@ Rebuild (leg):
                                                                            # the check: must end VESSEL LAYERS: PASS
     LAYER=vessel REGION=lower_limb NO_PREVIEW=1 sh tools/muscles/run_all.sh
     python3 tools/vessels/build_content.py leg                             # cards, facts, relations, tips, tree, registry, packs, sources
+                                                                           # (only courses or sizes changed, off_ligaments.py:
+                                                                           # `leg --manifest` writes the models' numbers into the
+                                                                           # manifest and nothing else)
     LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/check_links.py leg
     python3 -I tools/latin_names/match.py <ta98.sqlite> . && python3 -I tools/latin_names/build.py <ta98.sqlite>
     LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/landmarks.py lower_limb_vessels
@@ -41,8 +44,12 @@ Files:
 - leg.py: which source objects make each part (pieces "Obj#0,1", "Obj#0<Other", "Obj#0>Other", "a+b", "built:<id>").
 - routes_leg.py: the course of every vessel that the source has in another layer than the books: way points read off cross
   sections of our own models (ROUTES), lines the source lacks (DRAWN), what may run through a muscle or a joint capsule
-  (THROUGH), what runs over and under what (ORDER), where a vessel turns sharply by nature (BENDS), the textbook
-  relations the check tests (BESIDE, ROWS) and what it accepts, with the reason (EXCEPT).
+  (THROUGH), what runs over and under what (ORDER; 'but' names what a line "over everything" does not run on: the great
+  saphenous vein and the cord that hangs in front of the thigh), where a vessel turns sharply by nature (BENDS), the
+  textbook relations the check tests (BESIDE, ROWS) and what it accepts, with the reason (EXCEPT). A routes file may have
+  a check(world, lines) of its own, which planes.py runs with the others: the leg's holds the deep arch of the sole where
+  it was measured (ARCH: how far in front of the tarsometatarsal joints it crosses each metatarsal, and that it lies on
+  the bones).
 - planes.py: settles the lines along those routes, outside bones, nerves, other vessels, muscles and joint capsules, takes
   the sharp bends out that this leaves, and checks the result.
   The nerves use it too (LAYER=nerve, tools/nerves/routes_<region>.py). surf.py: the surfaces of our models it reads.
@@ -57,6 +64,12 @@ Files:
   anything else than it was. Better than building the layer again: a full build of the arm is not a fixed point (the ulnar
   nerve comes to lie up to 5 mm elsewhere at the wrist). When a line comes out wrong, correct its way (DRAWN) and run it for
   that part alone (--again, --drawn): the way starts beside the ligament, not beneath it.
+  A line that the source has in the wrong place altogether gets a way in ROUTES and is named with --led: it is laid along
+  that way, and what leaves or joins it goes with it (the deep arch of the sole lay 15 mm too far back, and 16 lines with
+  it). The lines are gone through in the order of the build, arteries first, the thicker first: a line keeps off those
+  before it and off every thicker one, and the thinner ones after it give way to it; a led line holds its neighbours at
+  the full distance only where its way moved it. At the end the ligament has the last word over a muscle: where a muscle
+  lies right on a ligament, the line is left on the ligament (planes.py does not call that "deep in the muscle").
   How a tube may meet a ligament: beneath it, or on it with the ligament's edge under it, never in it. A region whose
   ligaments are finished says so with BANDS in its routes file: then planes.py holds every line against them. A row of
   BANDS gives, for a ligament where the nearest way out is the wrong side, the way out ({ligament: direction}, or

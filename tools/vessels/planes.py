@@ -442,7 +442,7 @@ def order_of(world, S, rule):
     out = []
     for how, group in (('over', world.muscles), ('under', world.muscles), ('bone', world.bone)):
         for k in group:
-            if how != 'bone' and rule.get(how) != '*' and short(k) not in (rule.get(how) or ()):
+            if how != 'bone' and (short(k) in rule.get('but', ()) or rule.get(how) != '*' and short(k) not in (rule.get(how) or ())):
                 continue
             if np.any(world.box[k][0] > ends.max(0)) or np.any(world.box[k][1] < ends.min(0)):
                 continue
@@ -918,13 +918,13 @@ def settle(za, objects, region, log=None):
             report.setdefault(l['obj'], {})[str(l['k'])] = {
                 'moved_mm': round(float(moved.max()) * 1000, 1), 'over_mm': int((moved > 5e-4).sum()), 'of_mm': int(round(l['len'] * 1000)),
                 'routed': l['routed']}
-        over = turns(l['P']) - limit                                     # (what is left; not where it turns into the vessel it joins)
+        sharp = turns(l['P']) - limit                                    # (what is left; not where it turns into the vessel it joins)
         for e in l['ends']:
-            over[np.linalg.norm(l['P'] - l['P'][0 if e == 0 else -1], axis=1) < 0.008] = 0
-        if over.max() > SHARP:
-            at = int(over.argmax())
+            sharp[np.linalg.norm(l['P'] - l['P'][0 if e == 0 else -1], axis=1) < 0.008] = 0
+        if sharp.max() > SHARP:
+            at = int(sharp.argmax())
             report.setdefault(l['obj'], {}).setdefault(str(l['k']), {'moved_mm': 0.0, 'over_mm': 0, 'of_mm': int(round(l['len'] * 1000)), 'routed': l['routed']})['bend'] = {
-                'degrees': int(round(over[at] + limit[at])), 'allowed': int(round(limit[at])), 'at': np.round(l['P'][at], 4).tolist()}
+                'degrees': int(round(sharp[at] + limit[at])), 'allowed': int(round(limit[at])), 'at': np.round(l['P'][at], 4).tolist()}
         if log:
             log(f"{l['obj']}#{l['k']}: moved up to {moved.max() * 1000:.1f} mm")
     out = copy.deepcopy(za)
@@ -1010,6 +1010,8 @@ def check(region, work, log=print):
             on_bone = np.zeros(len(P), bool)                               # (it rests on a bone: a muscle that reaches into that bone)
             for b, sel in world.near(world.bone, P, 0.006):
                 on_bone[sel] |= world.bones.m(b).closest(P[sel])[1] < R[sel] + 0.0010
+            for k, sel in world.near(world.ligaments, P, 0.006):           # (or on a ligament that the muscle lies right on)
+                on_bone[sel] |= signed(world.m(k), P[sel]) < R[sel] + 0.0010
             for k, sel in world.near(world.around, P, 0.0):
                 sel = sel[~on_bone[sel] & ~through(routes, source, short(k), P[sel])]
                 if not len(sel):

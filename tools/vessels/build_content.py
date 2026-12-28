@@ -15,6 +15,8 @@ Writes
 Names, groups, facts and relations: tools/vessels/data_<key>.py (two sources for every fact).
 One card per vessel, type "vessel" (tools/layer_check.py reads the info block by card type); an artery or a vein by
 its id (artery.<name> / vein.<name>) and its class in the manifest. Idempotent.
+Only the courses or sizes changed (same parts, names and facts): add --manifest, then nothing but the manifest's numbers
+of the models is written (triangles, boxes, middles, file sizes).
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -233,6 +235,16 @@ manifest = {
     'source': report.get('source'),
     'landmarks': {'file': f'models/{MID}/landmarks.json', 'count': 0},
 }
+if '--manifest' in sys.argv:        # (only the courses or sizes changed: what the manifest says of the models, and nothing else)
+    man, built = read(f'models/{MID}/manifest.json'), {p['id']: p for p in parts}
+    for p in man['parts']:
+        p.update({k: built[p['id']][k] for k in ('triangles', 'bbox', 'center')})
+    for k, v in man['levels'].items():                       # (tools/follow writes its lines into the files: their size is read off them)
+        v.update({kk: lv[k][kk] for kk in ('triangles', 'vertices', 'bbox')}, bytes=os.path.getsize(os.path.join(ROOT, v['file'])))
+    man['bbox'] = lv['full']['bbox']
+    write(f'models/{MID}/manifest.json', man)
+    print(MID, len(parts), 'parts, manifest only')
+    sys.exit()
 old_man = read(f'models/{MID}/manifest.json') if os.path.exists(os.path.join(ROOT, f'models/{MID}/manifest.json')) else {}
 if old_man.get('landmarks', {}).get('count') and os.path.exists(os.path.join(ROOT, f'models/{MID}/landmarks.json')):
     manifest['landmarks']['count'] = old_man['landmarks']['count']

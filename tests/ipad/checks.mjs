@@ -1241,6 +1241,13 @@ export const CHECKS = [
   {
     id: 'card', title: 'Tap a part: its card opens, every tab opens, card closes',
     async run( t ) {
+      // The data first (tools/sources/check.mjs): the lists that the cards are read from name every id once, and every
+      // source that a card cites is listed. (Of two sources with one id the app shows the later one and says nothing:
+      // since 11.8.0 18 sources stood in the list twice, two of them under two titles.)
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const listed = spawnSync( process.execPath, [ path.join( repo, 'tools', 'sources', 'check.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( listed.status === 0, 'data: every source, card and fact is listed once, and every source that a card cites is listed (tools/sources/check.mjs)',
+        ( listed.stdout || listed.stderr || '' ).trim().split( '\n' ).slice( 0, 8 ).join( ' | ' ) );
       const p = t.page;
       if ( ! await tapBone( t ) ) return;
       await L.dismissHints( p );
