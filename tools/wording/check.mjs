@@ -158,6 +158,13 @@ for ( const dir of fs.readdirSync( path.join( ROOT, 'content' ), { withFileTypes
   for ( const c of cards?.cards || [] ) for ( const part of [ 'core', 'extra' ] ) for ( const row of c.text?.[ part ] || [] ) {
     if ( row.facts_in_text?.length && row.facts_in_text.every( ( k ) => shown.get( k ) ) ) says( `content/${ dir }/cards.json`, c.id, row );
   }
+  // a memory tip that rests on a disputed fact (refers_to names it) is hidden like the fact; no shown tip says that books differ
+  for ( const part of Object.values( read( 'tips.json' )?.parts || {} ) ) for ( const tip of part.tips || [] ) {
+    if ( tip.checked?.status !== 'checked' ) continue;
+    for ( const key of [ 'text', 'why', 'caveat' ] ) says( `content/${ dir }/tips.json`, tip.id, tip[ key ] );
+    for ( const ref of tip.refers_to || [] ) if ( shown.get( ref ) === false ) findings.push( { file: `content/${ dir }/tips.json`, at: tip.id, where: `content/${ dir }/tips.json#${ tip.id }#disputed`,
+      lang: '*', kind: 'content', text: tip.text?.vi || tip.text?.en, id: id( '*', tip.id + ref ), why: `the tip rests on ${ ref }, which is not cross-checked: mark the tip "disputed" too, see tools/wording/notes_out.py` } );
+  }
 }
 
 // names joined for a sentence: the value of a slot of fill(), or of a .replace( '{slot}', … ), made with .join( ', ' )
