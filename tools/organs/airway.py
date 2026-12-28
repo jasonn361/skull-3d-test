@@ -205,7 +205,7 @@ def ease(x, a, b):
 
 def ring_places(key, P, pts, cut):
     """where the points P of a main bronchus lie among its rings: (how far along it, in rings: a whole number is the middle of a band
-    between two rings, a half the middle of a ring; the angle from straight back, degrees; 0 to 1: how clear of its branches).
+    between two rings, a half the middle of a ring; the angle from straight back, degrees; metres from its branches).
     `pts`: the points of its smooth surface, `cut`: (point, direction) where the piece begins, in a band."""
     curves = json.load(open(os.path.join(WORK, 'src', '_curves.json')))
     line, end = [], np.array(curves[RINGED['right_main'][0]]['lines'][0][-1][:3])                      # (the fork)
@@ -236,18 +236,20 @@ def ring_places(key, P, pts, cut):
     d = P - a[i]; along = (d * tan[i]).sum(1)
     back = unit(np.array([0, 0, -1.0]) + tan[i] * tan[i][:, 2:3])                                      # straight back, across the tube
     turn = np.degrees(np.arccos(np.clip((unit(d - along[:, None] * tan[i]) * back).sum(1), -1, 1)))
-    return (i * 0.0005 + along - first) / RING_STEP, turn, ease(tube_field(others, P), 0.0, 0.0025)
+    return (i * 0.0005 + along - first) / RING_STEP, turn, tube_field(others, P)
 
 
 def ring_relief(key, P, pts, cut):
     """how far the wall of a main bronchus stands out (+, a ring) or lies in (-, the band between two rings) at the points P"""
     at, turn, clear = ring_places(key, P, pts, cut)
-    return RING_HIGH * (ease(0.5 - 0.5 * np.cos(2 * np.pi * at), 0.2, 0.7) - 0.5) * ease(turn, *RING_ENDS) * clear
+    return RING_HIGH * (ease(0.5 - 0.5 * np.cos(2 * np.pi * at), 0.2, 0.7) - 0.5) * ease(turn, *RING_ENDS) * ease(clear, 0.0, 0.0025)
 
 
 def ring_border(key, P, pts, cut):
-    """below 0 on the rings of a main bronchus: metres from a ring's border (where its relief changes sign), measured along the tube"""
-    at = ring_places(key, P, pts, cut)[0] - 0.5; return (np.abs(at - np.round(at)) - np.arccos(-0.1) / (2 * np.pi)) * RING_STEP
+    """below 0 on the rings of a main bronchus: metres from a ring's border (where its relief changes sign), measured along the tube. The
+    first ring lies wholly below the fork, and a ring ends where a branch leaves the tube (half its height is left there)"""
+    at, _, clear = ring_places(key, P, pts, cut); at = at - 0.5
+    return np.maximum((np.abs(at - np.maximum(np.round(at), 0)) - np.arccos(-0.1) / (2 * np.pi)) * RING_STEP, 0.00125 - clear)
 
 
 def trachea_grooves():

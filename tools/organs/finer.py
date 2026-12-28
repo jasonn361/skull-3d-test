@@ -12,8 +12,8 @@ where the field is not the straight line between the two ends. That is about one
 
 The rings of cartilage of the trachea and the main bronchi are marked in the points themselves, on every level: the alpha
 of COLOR_0 is 0 on a ring and 1 elsewhere, as on a muscle's tendons (tools/tendons). The page draws them in the app's one
-colour for cartilage (js/tissue.js; the parts say so in their manifest: "marked": "cartilage"). The lighter levels get points
-beside the rings' borders as well, or their few triangles would tear the bands.
+colour for cartilage (js/tissue.js; the parts say so in their manifest: "marked": "cartilage"). Every level gets points beside
+the rings' borders, or its triangles would tear the bands.
 
 Run: /tmp/bvenv/bin/python tools/organs/finer.py thorax|neck [WORK]     after tools/muscles/run_all.sh, whose WORK/bake_full.*
      it changes (the untouched ones stay beside them as bake_plain.*; the lighter levels' as bake_plain_medium.* and
@@ -41,6 +41,7 @@ WIDE, SMALL, OTHERS = (0.0040, 0.00030), (0.0012, 0.00006), (0.0025, 0.00015)
 
 RINGED = 'trachea', 'main_bronchus'
 SOFT = 0.0012        # the mark runs from 0 to 1 over this distance on each side of a ring's border, metres of its field
+EVEN = 0.0010        # the longest edge of the copy the rings are found on
 
 
 def aims(pid):
@@ -135,18 +136,26 @@ def plain(work, level):
 
 
 def ring_marks(shapes):
-    """{part: its mark at any places: at(points, normals) -> 0 on a cartilage ring, 1 beside it}, found on the detailed level: the value
-    at the nearest place of its surface that faces the same way. With it the mark at the detailed level's own points"""
-    R, unit = Round({pid: (v[:, :3], f) for pid, (v, f) in shapes.items()}), lambda n: n / np.linalg.norm(n, axis=1)[:, None]
-    k = 6; bary = np.array([(i, j, k - i - j) for i in range(k + 1) for j in range(k + 1 - i)]) / k
-    spread = lambda x, f: (bary[None, :, :, None] * x[f][:, None]).sum(2).reshape(-1, x.shape[1])      # noqa: E731
-    out = {}
-    for pid in shapes:
-        if any(w in pid for w in RINGED):
-            p = R.part(pid); mark = np.clip(0.5 + rings(R, pid) / (2 * SOFT), 0, 1)
-            tree, there = cKDTree(np.concatenate([spread(p.v, p.f), 0.004 * unit(spread(p.n, p.f))], 1)), spread(mark[:, None], p.f)[:, 0]
-            out[pid] = (lambda v, n, tree=tree, there=there: there[tree.query(np.concatenate([v, 0.004 * unit(n)], 1))[1]]), mark[p.corner]
-    return out
+    """{part: its mark at any places: at(points, normals) -> 0 on a cartilage ring, 1 beside it}, found on a copy of the detailed level
+    with small triangles all over (EVEN; a long triangle beside the membranous wall reaches from one ring's tip to the next one's and
+    says nothing of the band between them): the value at the nearest place of its surface that faces the same way"""
+    even = {pid: halve(v, f, lambda u, edge, d: d > EVEN)[:2] if any(w in pid for w in RINGED) else (v, f) for pid, (v, f) in shapes.items()}
+    R, unit = Round({pid: (v[:, :3], f) for pid, (v, f) in even.items()}), lambda n: n / np.linalg.norm(n, axis=1)[:, None]
+
+    def where(p, mark):
+        T, M, tree = p.v[p.f], mark[p.f], cKDTree(np.concatenate([p.v[p.f].mean(1), 0.004 * unit(p.n[p.f].mean(1))], 1))
+
+        def at(v, n):
+            _, k = tree.query(np.concatenate([v, 0.004 * unit(n)], 1), k=12); t = T[k]      # (the triangles round each place)
+            a, b, w = t[:, :, 1] - t[:, :, 0], t[:, :, 2] - t[:, :, 0], v[:, None] - t[:, :, 0]
+            dot = lambda x, y: (x * y).sum(-1)      # noqa: E731
+            aa, ab, bb, wa, wb = dot(a, a), dot(a, b), dot(b, b), dot(w, a), dot(w, b); det = np.maximum(aa * bb - ab * ab, 1e-24)
+            i, j = (bb * wa - ab * wb) / det, (aa * wb - ab * wa) / det
+            c = np.maximum(np.stack([1 - i - j, i, j], -1), 0); c /= c.sum(-1, keepdims=True)
+            best = np.linalg.norm((t * c[..., None]).sum(2) - v[:, None], axis=2).argmin(1)[:, None]
+            return (np.take_along_axis(M[k], best[..., None], 1)[:, 0] * np.take_along_axis(c, best[..., None], 1)[:, 0]).sum(1)
+        return at
+    return {pid: where(R.part(pid), np.clip(0.5 + rings(R, pid) / (2 * SOFT), 0, 1)) for pid in shapes if any(w in pid for w in RINGED)}
 
 
 def torn(at, aim, least):
@@ -186,13 +195,10 @@ def main(place, work):
         log(pid, len(f), '->', len(out[pid][1]))
     log('all', sum(len(f) for _, f in shapes.values()), '->', sum(len(f) for _, f in out.values()))
     marks = ring_marks(out)
-    for pid, (_, mark) in marks.items():
-        out[pid][0][:, 9] = mark * 65535                             # (the fourth of COLOR_0's four columns)
-    write_bake(work, out, meta)
-    for level, aim, least in (('medium', 0.00035, 0.0020), ('low', 0.0004, 0.0026)):
-        light, meta = plain(work, level)
-        for pid, (at, _) in marks.items():
-            v, f, _ = halve(*light[pid], torn(at, aim, least)); v[:, 9] = at(v[:, :3], v[:, 3:6]) * 65535
+    for level, aim, least in (('full', 0.00012, 0.0007), ('medium', 0.0003, 0.0016), ('low', 0.0003, 0.0014)):
+        light, meta = (out, meta) if level == 'full' else plain(work, level)
+        for pid, at in marks.items():
+            v, f, _ = halve(*light[pid], torn(at, aim, least)); v[:, 9] = at(v[:, :3], v[:, 3:6]) * 65535    # (the fourth of COLOR_0's four)
             log(level, pid, len(light[pid][1]), '->', len(f)); light[pid] = (v, f)
         write_bake(work, light, meta, level)
     subprocess.run(['node', os.path.join(ROOT, 'tools/muscles/write_glb.mjs'), work], check=True, cwd=ROOT)
