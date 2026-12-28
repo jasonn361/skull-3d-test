@@ -164,8 +164,10 @@ const GHOST_OPACITY = 0.25;
 // region's own description (setSpreadData); nothing in this file knows which region it shows.
 const APART_MS = 280;
 const SPREAD_OPEN = 0.07; // how far the parts around the selected one open up at most (SpreadWorld rule frontOpen; 0: only what is in the way moves)
-const CLOSE_MM = 0.45; // (closeFiles) so little of the model in a dot of the picture is close by: a limb that fills the screen, as in a view of its own
-const CLOSE_SHARE = 0.01; // and its parts' boxes fill so much of the picture
+const CLOSE_MM = 0.35; // (closeFiles) so little of the model in a dot of the picture is close by: three quarters of a metre of the body on the screen. Measured (28 December 2026): there an
+// eighth of a muscle's dots looks different on the medium level, of a ligament's a twelfth, of a bone's hardly any
+const CLOSE_STRAND_MM = 0.12; // and of nerves and vessels, whose tubes are as round on the medium level: a hand that fills the screen
+const CLOSE_SHARE = 0.01; // and so much of the picture shows parts of its file
 const TAP_MOST = 280; // ms: how long the spread of the part under a resting finger is worked out ahead (tapAhead), and the longest turn of that work
 const TAP_SLICE_MS = 8;
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
@@ -756,7 +758,7 @@ export class Viewer {
     this.ink = new EdgeInk( this );
     this._slots = new Map( [ ...this.parts.keys() ].map( ( id, i ) => [ id, i ] ) );
     // the parts that look alike are drawn in one go (together=0 in the address: each on its own, as before)
-    this.together = new Together( this, { off: opts.together === false, lighter: opts.lighter !== false } );
+    this.together = new Together( this, { off: opts.together === false, lighter: opts.lighter !== false, seen: opts.seen !== false } );
     if ( some ) this.together.readyAhead( this.ahead, some.mat, new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ? fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ) : null );
     // (a part that a Play bends is drawn on its own into the outlines' map as well)
     for ( const strand of new Set( [ ...this.parts.values() ].map( ( p ) => p.def.layer === 'nerve' || p.def.layer === 'vessel' ) ) ) this.ahead.add( this.ink.idMaterial( 0, false, strand ), null, true, { layer: ID_LAYER } );
@@ -1201,41 +1203,44 @@ export class Viewer {
   // the name of the whole level (base), which gives every part its shape that is not in the files (laid) of the finer one (near).
 
   get near() { return this._set?.near || null; }
+  // so much of a part (mm) in a dot of the picture, at the most, is close by: its full detail can be seen
+  closeMm( p ) { return p.def.layer === 'nerve' || p.def.layer === 'vessel' ? CLOSE_STRAND_MM : CLOSE_MM; }
   // so far away (metres) a dot of the picture at rest covers that much of the model (mm)
   closeUpTo( mm ) { return mm / 2000 * this.camera.projectionMatrix.elements[ 5 ] * this.height * this.highRatio; }
 
-  // The files of that level with what is seen from close by, a picture dot being less than CLOSE_MM of it: what fills most of the picture
-  // first, as many as so many triangles allow. With those that a picked muscle's Play reckons with. null: nothing is so close
-  closeFiles( name, most = Infinity ) {
-    const files = this.manifest.levels[ name ]?.files, F = this._files;
-    if ( ! this.opts.keepLevels || ! Array.isArray( files ) || files.length < 2 || ! this.level ) return null;
-    const cam = this.camera, root = this.root, far = this.closeUpTo( CLOSE_MM );
+  // the parts in the view of which some is close by (by their boxes; behind others or not)
+  *_closeBy() {
+    if ( ! this.opts.keepLevels || ! this.level ) return;
+    const cam = this.camera, root = this.root, perMm = this.closeUpTo( 1 );
     root.updateWorldMatrix( true, false ); cam.updateMatrixWorld();
-    const see = _m4.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse ).multiply( root.matrixWorld ), cone = new THREE.Frustum().setFromProjectionMatrix( see );
-    const eye = root.worldToLocal( new THREE.Vector3().setFromMatrixPosition( cam.matrixWorld ) ), box = new THREE.Box3(), way = new THREE.Vector3(), at = new THREE.Vector3();
-    const fills = new Map();
+    const cone = new THREE.Frustum().setFromProjectionMatrix( _m4.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse ).multiply( root.matrixWorld ) );
+    const eye = root.worldToLocal( new THREE.Vector3().setFromMatrixPosition( cam.matrixWorld ) ), box = new THREE.Box3(), way = new THREE.Vector3();
     for ( const [ id, p ] of this.parts ) {
-      if ( ! p.mesh?.visible || p.missing || p.away || p.aux || ! F.of.has( id ) || ! p.def.bbox ) continue;
+      if ( ! p.mesh?.visible || p.missing || p.away || p.aux || ! p.def.bbox ) continue;
       way.setFromMatrixPosition( p.mesh.matrix );
       box.min.fromArray( p.def.bbox.min ).add( way ); box.max.fromArray( p.def.bbox.max ).add( way );
-      if ( box.distanceToPoint( eye ) > far || ! cone.intersectsBox( box ) ) continue;
-      // (how much of the picture its box fills)
-      let x0 = 1, x1 = - 1, y0 = 1, y1 = - 1;
-      for ( let i = 0; i < 8; i ++ ) {
-        at.set( ( i & 1 ? box.max : box.min ).x, ( i & 2 ? box.max : box.min ).y, ( i & 4 ? box.max : box.min ).z );
-        const w = see.elements[ 3 ] * at.x + see.elements[ 7 ] * at.y + see.elements[ 11 ] * at.z + see.elements[ 15 ];
-        if ( w <= 0 ) { x0 = y0 = - 1; x1 = y1 = 1; break; } // (a corner behind the eye)
-        at.applyMatrix4( see );
-        x0 = Math.min( x0, at.x ); x1 = Math.max( x1, at.x ); y0 = Math.min( y0, at.y ); y1 = Math.max( y1, at.y );
-      }
-      const share = Math.max( 0, Math.min( 1, x1 ) - Math.max( - 1, x0 ) ) * Math.max( 0, Math.min( 1, y1 ) - Math.max( - 1, y0 ) ) / 4;
-      fills.set( F.of.get( id ), ( fills.get( F.of.get( id ) ) || 0 ) + share );
+      if ( box.distanceToPoint( eye ) <= perMm * this.closeMm( p ) && cone.intersectsBox( box ) ) yield id;
     }
-    const picked = this.parts.get( this.selected ), own = F.of.get( this.selected ), out = new Set();
-    let sum = 0;
+  }
+  get someClose() { return ! this._closeBy().next().done; }
+
+  // The files of that level with what is seen from close by, a dot of the picture being no more than closeMm of it: what fills most of the
+  // picture first, as many as so many triangles allow. With those that a picked muscle's Play reckons with. null: nothing is so close,
+  // or what the view shows is not known yet (js/seen.js)
+  closeFiles( name, most = Infinity ) {
+    const files = this.manifest.levels[ name ]?.files, F = this._files, seen = this.together.seen;
+    if ( ! Array.isArray( files ) || files.length < 2 || ! seen.dots ) return null;
+    const fills = new Map(), out = new Set();
+    let sum = 0, own = false;
+    for ( const id of this._closeBy() ) {
+      const i = F.of.get( id );
+      if ( i === undefined ) continue;
+      own ||= id === this.selected;
+      fills.set( i, ( fills.get( i ) || 0 ) + seen.share( id ) );
+    }
     const take = ( i ) => { if ( ! out.has( i ) ) { out.add( i ); sum += this._sizeOf( i, name ); } };
-    if ( fills.has( own ) ) for ( const i of this._filesFor( this.selected, picked ) ) take( i );
-    for ( const [ i, share ] of [ ...fills ].sort( ( a, b ) => b[ 1 ] - a[ 1 ] ) ) if ( share > CLOSE_SHARE && ( out.has( i ) || sum + this._sizeOf( i, name ) <= most ) ) take( i );
+    if ( own ) for ( const i of this._filesFor( this.selected, this.parts.get( this.selected ) ) ) take( i );
+    for ( const [ i, share ] of [ ...fills ].sort( ( x, y ) => y[ 1 ] - x[ 1 ] ) ) if ( share > CLOSE_SHARE && ( out.has( i ) || sum + this._sizeOf( i, name ) <= most ) ) take( i );
     return out.size && sum <= most ? out : null;
   }
   // the triangles of a file at a level
@@ -4366,6 +4371,7 @@ export class Viewer {
       if ( pulsing ) this._pulse.rested = true;
       if ( this._keptTreesLater ) { this._keptTreesLater = false; this._keptTreesSoon(); }
       this.picture.ahead();
+      this.together.seen.restSoon();
       this.emit( 'rest' );
       this._turnSoon();
       this._learnAtRest();
@@ -4469,6 +4475,7 @@ export class Viewer {
         together = this._begin( true );
       }
     }
+    if ( together?.onTheMove ) together.seen.moving( together, this.camera );   // (now and then: which parts are seen)
     const drawScene = () => { if ( together ) together.forPicture( () => renderer.render( this.scene, this.camera ) ); else renderer.render( this.scene, this.camera ); };
     ink.mesh.visible = inkOn && ! this._noInkPass; // (_noInkPass: js/selftime.js times a frame without the pass)
     this.camera.layers.set( 0 );

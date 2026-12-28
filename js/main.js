@@ -369,6 +369,7 @@ async function start() {
       ownPicture: params.get( 'own' ) !== '0', // (own=0: drawn straight into the browser's canvas, as before: js/picture.js)
       // (together=0: every part drawn on its own, to compare: js/together.js. So does a device that turned out to be faster that way)
       lighter: params.get( 'lighter' ) !== '0', // (js/lighter.js: 0 = every moving picture from the full lists)
+      seen: params.get( 'seen' ) !== '0', // (js/seen.js: 0 = nothing is asked about which parts are hidden)
       together: params.has( 'together' ) ? params.get( 'together' ) !== '0' : ! fasterApart( storageOf( 'localStorage' ), VERSION ),
       poses: params.get( 'poses' ) !== '0', // (poses=0: the engine does every frame of a Play itself: js/play_ahead.js)
       moveStart: savedMove,
@@ -735,6 +736,8 @@ function wireDetail() {
     syncGuard();
     if ( ! viewer.near ) lookCloseSoon();
   } );
+  viewer.together.seen.also = () => mayLookClose() && viewer.someClose;
+  viewer.on( 'looked', () => lookCloseSoon() ); // (it is known which parts are seen: js/seen.js)
   viewer.on( 'rest', () => {
     // the picture is at rest: the first second and a half of the next movement is left out too
     // (after a rest the device may be slower, clocked down, or faster, cooler, for a second or two;
@@ -911,12 +914,14 @@ function applyDetail( reason ) {
 const CLOSE_MS = 700;
 const CLOSE = params.get( 'near' ) !== '0'; // (near=0: never)
 let closeTimer = 0, closeTries = 0, closePaint = false;
+// (not in the middle of a judgement, whose stages would hold different things; and a movement that stands would have to be worked out anew)
+const mayLookClose = () => CLOSE && auto && governor?.mode === 'normal' && governor.L > 0 && !! viewer?.level && viewer.level !== 'full' && ! guard.isOff( 'full' ) && ! navigator.connection?.saveData
+  && ! speedRunning && ! notePageOpen && ! document.hidden && ! pageIs( 'home' ) && ! viewer.moving && ! viewer.suspended && ! viewer.lent && viewer.stressCount === 1 && ! viewer._motionParts?.size
+  && governor.wanted( viewer.shownTriangles() ) === viewer.level;
 function lookCloseSoon( ms = CLOSE_MS ) { if ( ! CLOSE ) return; clearTimeout( closeTimer ); closeTimer = setTimeout( lookClose, ms ); }
 function lookClose() {
   closeTimer = 0;
-  // (not in the middle of a judgement, whose stages would hold different things; and a movement that stands would have to be worked out anew)
-  if ( ! auto || ! governor || governor.mode !== 'normal' || governor.L < 1 || ! viewer?.level || viewer.level === 'full' || guard.isOff( 'full' ) || navigator.connection?.saveData ) return;
-  if ( speedRunning || notePageOpen || document.hidden || pageIs( 'home' ) || viewer.moving || viewer.suspended || viewer.lent || viewer.stressCount !== 1 || viewer._motionParts?.size || governor.wanted( viewer.shownTriangles() ) !== viewer.level ) return;
+  if ( ! mayLookClose() ) return;
   const left = lastTouch + CLOSE_MS - performance.now();
   if ( left > 0 ) { lookCloseSoon( left ); return; }
   const files = viewer.closeFiles( 'full', smallMemory ? TRY_MOST : Infinity );

@@ -20,8 +20,9 @@
 // second row, with their points at every pose (posed): the chip puts each picture together from four of those, and nothing
 // is sent to it while the Play runs. Any other movement has a small row (live) whose places and normals are sent anew in
 // one go each time, instead of a hundred times a little. Until it is made they are drawn on their own.
-// What is looked at closely has the shapes of a finer level (viewer.lay): it is drawn from that level's row (fine), all the rest
-// from the whole level's, and while the model moves, seen from further off, from its lighter lists as ever.
+// What is looked at closely has the shapes of a finer level (viewer.lay): what is seen of it is drawn from that level's row (fine), all the
+// rest from the whole level's, and while the model moves, seen from further off, from its lighter lists as ever.
+// A part that lies hidden behind others (js/seen.js) is drawn from its lightest list while the model moves.
 // The parts' meshes stay where they are in the scene (picking, marks, spreads and Plays use them as ever); only
 // three.js' walk through the scene leaves out, for the length of a draw, those that are drawn together.
 //
@@ -38,7 +39,8 @@
 import * as THREE from 'three';
 import { celTogether, fadeTogether, TONE_NAMES, shared } from './cel-material.js';
 import { ID_LAYER } from './edge-ink.js';
-import { Lighter, lighterOf } from './lighter.js';
+import { Lighter, lighterOf, nearestOf } from './lighter.js';
+import { Seen, hides } from './seen.js';
 
 const ROOM = 65536;      // points that are sent to the chip at a time
 const BLOCK = 131072;    // corners: no run reaches over the end of such a block. The browser looks through a run's corners when it is first drawn, so what comes and goes at the picture's edge must change short runs only
@@ -53,7 +55,7 @@ const SLICE_MS = 5;      // work ahead, at a time
 // what a row holds of each point, a buffer for each, and one for the corners: name, kind of number, how many, bytes of each, read as shares of 1, whether it is written often
 const HOLDS = [ [ 'position', 'FLOAT', 3, 4, false ], [ 'normal', 'FLOAT', 3, 4, false ], [ 'snormal', 'FLOAT', 3, 4, false ], [ 'aux', 'FLOAT', 4, 4, false ], [ 'color', 'UNSIGNED_SHORT', 4, 2, true ], [ 'index', 'UNSIGNED_INT', 1, 4, false ] ];
 const LIVE_FROM = 4;     // so many bent parts are worth a row of their own
-const FINE_MM = 0.9;     // a part of which a dot of the finished picture covers more than that everywhere: the finer shape cannot be told from the whole level's
+const FINE_TO = 2.6;     // a part that is so many times as far away as where its full detail comes on (viewer.closeMm), all of it: drawn in the whole level's shape
 const POSED_ROOM = 8192; // points of a row of poses that are sent at a time: each of them has all its poses
 const POSED_MOST = 2700000; // points of such a row times its poses: 20 bytes each, on the chip
 
@@ -91,9 +93,10 @@ const isPlain = ( a, Kind, n, normalized ) => !! a && ! a.isInterleavedBufferAtt
 
 export class Together {
 
-  constructor( viewer, { off = false, lighter = true } = {} ) {
+  constructor( viewer, { off = false, lighter = true, seen = true } = {} ) {
     this.v = viewer;
     this.lighter = new Lighter( viewer, { off: ! lighter } ); // lighter corner lists for a model that moves
+    this.seen = new Seen( viewer, { off: off || ! seen } );   // which parts are seen, which lie hidden
     this.onTheMove = false;     // the next picture is one of a movement (viewer._frame)
     this.off = off;
     this.why = off ? 'switched off' : ''; // why the parts are drawn one by one, if they are
@@ -570,6 +573,7 @@ export class Together {
   readyAhead( ahead, mat, pale ) {
     if ( this.off ) return;
     try {
+      this.seen.readyAhead( ahead, this._tablePlaces(), !! this.v.section.motionsUrl );
       ahead.add( celTogether( mat, this._tablePlaces(), this._tableTones() ), null, true, { runs: true } ); // (Colour by bone)
       if ( pale && this._paleOf( pale ) >= 0 ) ahead.add( this._paleMat, null, true, { runs: true } );      // ("Only this")
       if ( this.v.section.motionsUrl ) {   // (a Play)
@@ -591,6 +595,7 @@ export class Together {
   _tablePlaces() {
     if ( ! this.places ) {
       const n = Math.ceil( this.v.parts.size / ROW ), t = new THREE.DataTexture( new Float32Array( ROW * 4 * 4 * n ), ROW * 4, n, THREE.RGBAFormat, THREE.FloatType );
+      for ( let i = 15; i < t.image.data.length; i += 16 ) t.image.data[ i ] = 1;   // (nothing is pushed back)
       t.needsUpdate = true;
       this.places = { value: t };
     }
@@ -659,9 +664,16 @@ export class Together {
     if ( play ) this._frameOf( play, keys.now ); else v._motionFresh?.();
     let changed = false, bent = false, parts = 0, posed = 0, fine = 0;
     // (a picture of a movement: each part from the lightest list that shows no difference; 0: the full lists)
-    const may = this.onTheMove && T.light ? this.lighter.offPerMetre( cam, this._ps, v.picture.tall ) : 0;
-    if ( ! may ) this.lighter.rested();
-    const reach = F ? v.closeUpTo( FINE_MM ) : 0;
+    const may = this.onTheMove && T.light ? this.lighter.offPerMetre( cam, this._ps, v.picture.tall ) : 0, S = this.seen;
+    if ( ! may ) { this.lighter.rested(); S.rested(); }
+    // (which parts are shown at all, and which of them see-through: the looks at what is seen hold for that)
+    let shown = 17, n = 0;
+    for ( const p of v.parts.values() ) { const m = p.mesh; if ( m?.visible ) shown = Math.imul( shown, 31 ) + n * 2 + ( m.material !== p.mat && m.material.userData.away ? 1 : 0 ) | 0; n ++; }
+    S.begins( shown );
+    if ( v._ap.anim ) S.forget();   // (a spread opens or closes)
+    const none = hulls ? null : S.hidden( cam );
+    let out = 0;
+    const perMm = F ? v.closeUpTo( FINE_TO ) : 0;
     if ( ! this._named ) {
       this._named = changed = true;
       for ( const s of T.list ) { const u = s.p.mesh?.userData.idMat?.uniforms; if ( u ) { table[ s.n * 16 + 12 ] = u.uId.value; table[ s.n * 16 + 13 ] = u.uNum ? u.uNum.value : 0; } }
@@ -680,9 +692,10 @@ export class Together {
       if ( ! m.visible ) continue;
       const pale = m.material !== p.mat && !! m.material.userData.away, q = play?.slots.get( id ), whole = T.slots.get( id );
       // (what is looked at closely: from the finer level's row. In the shape of the whole level: a see-through part, for those go from the back to the front,
-      // one so far off that nobody sees the difference, and every one while the model moves if this device is too slow for more)
+      // one that lies hidden or so far off that nobody sees the difference, and every one while the model moves if this device is too slow for more)
       const f = F?.slots.get( id ), own = !! f?.look && f.g === m.geometry, rests = own && f.rest && whole.rest && ! f.g.userData.bent && ! whole.g.userData.bent;
-      const plain = rests && ( pale || ( this.onTheMove && ! this.fineMoving || this._farther( whole.g, m, cam, reach ) ) && m.material === p.mat && ! m.children.some( ( c ) => c.visible ) );
+      const hid = !! none && ! pale && !! whole && hides( none, whole.n );
+      const plain = rests && ( pale || ( hid || this.onTheMove && ! this.fineMoving || this._farther( whole.g, m, cam, perMm * v.closeMm( p ) ) ) && m.material === p.mat && ! m.children.some( ( c ) => c.visible ) );
       const s = own && ! plain ? f : whole;
       let row = s === f ? F : T, r = s;   // the row it is drawn from, and its place there
       if ( q && q.g === m.geometry ) { posed ++; row = play; r = q; }
@@ -713,19 +726,27 @@ export class Together {
       // its place, as three.js works it out: the rows of the matrix
       mv.multiplyMatrices( cam.matrixWorldInverse, m.matrixWorld );
       const at = r.n * 16;
-      if ( ! changed ) for ( let i = 0; i < 12; i ++ ) if ( table[ at + i ] !== Math.fround( e[ ( i & 3 ) * 4 + ( i >> 2 ) ] ) ) { changed = true; break; }
-      if ( changed ) for ( let i = 0; i < 12; i ++ ) table[ at + i ] = e[ ( i & 3 ) * 4 + ( i >> 2 ) ];
-      let list = r;
+      let list = r, back = 1;
       if ( may && ! alone && ( row === T || row === F && rests ) ) {
-        const light = lighterOf( whole, e, may );   // (far enough off while the model moves: the finer shape is not needed either)
+        const light = lighterOf( whole, e, hid ? Infinity : may );   // (far enough off while the model moves: the finer shape is not needed either)
         if ( light !== whole ) { list = light; row = T; } else if ( row === T ) list = s;
+        if ( hid ) {
+          // (further back, along the line from the eye: by as much as its own surface and that over it may be off)
+          const near = nearestOf( whole, e ), b = whole.g.boundingSphere;
+          back = 1 + ( ( light.off || 0 ) + may * Math.max( 0, near ) ) / Math.max( near, ( near + b.radius ) / 2, 0.05 );
+          for ( let i = 0; i < 15; i ++ ) if ( ( i & 3 ) !== 3 ) e[ i ] *= back;
+          out ++;
+        }
       }
+      if ( ! changed ) { if ( table[ at + 15 ] !== Math.fround( 1 / back ) ) changed = true; else for ( let i = 0; i < 12; i ++ ) if ( table[ at + i ] !== Math.fround( e[ ( i & 3 ) * 4 + ( i >> 2 ) ] ) ) { changed = true; break; } }
+      if ( changed ) { for ( let i = 0; i < 12; i ++ ) table[ at + i ] = e[ ( i & 3 ) * 4 + ( i >> 2 ) ]; table[ at + 15 ] = 1 / back; }
       if ( ! alone ) {
         parts ++;
         if ( pale ) { if ( table[ at + 14 ] !== hue ) { table[ at + 14 ] = hue; changed = true; } s.z = this._depth( m ); s.now = list; pales.push( s ); }
         else this._add( this._draw( row, s.look, p.mat ), list );
       }
       if ( row === F ) fine ++;
+      if ( inMap ) S.draws( r.n );
       if ( inMap ) this._add( row.mapDraw ||= this._runs( row, v.ink.togetherMaterial( this._tablePlaces(), !! row.poses ), ID_LAYER ), list );
     }
     if ( T.live && T.live.to ) this._sendLive( T.live );
@@ -737,7 +758,7 @@ export class Together {
     r.initTexture( places );
     if ( this.tones ) r.initTexture( this.tones.value );
     if ( bent ) this._resend( T );
-    this.last.parts = parts; this.last.alone = main.length - ( F ? 2 : 1 ) - this._others.length; this.last.bent = curved.length + posed; this.last.posed = posed; this.last.fine = fine;
+    this.last.parts = parts; this.last.alone = main.length - ( F ? 2 : 1 ) - this._others.length; this.last.bent = curved.length + posed; this.last.posed = posed; this.last.fine = fine; this.last.out = out;
     this.last.draws = this.last.runs = 0;
     for ( const d of this.open ) if ( d.layers.mask === 1 ) { this.last.draws ++; this.last.runs += d._multiDrawCount; }
     return true;
@@ -816,5 +837,5 @@ export class Together {
     console.error( 'parts drawn together failed, drawing them one by one: ' + why );
   }
 
-  facts() { return { on: ! this.off && !! this.table, why: this.why, ...this.last, corners: this.table ? this.table.corners : 0, looks: this.lookCount, ms: this.table ? Math.round( this.table.ms ) : 0, lighter: this.lighter.facts() }; }
+  facts() { return { on: ! this.off && !! this.table, why: this.why, ...this.last, corners: this.table ? this.table.corners : 0, looks: this.lookCount, ms: this.table ? Math.round( this.table.ms ) : 0, lighter: this.lighter.facts(), seen: this.seen.facts() }; }
 }
