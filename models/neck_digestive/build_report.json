@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/neck_digestive/organs_low.glb",
-   "triangles": 428,
-   "vertices": 214,
-   "bytes": 17264,
+   "triangles": 434,
+   "vertices": 217,
+   "bytes": 17480,
    "bbox": {
     "min": [
      -0.008416,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/neck_digestive/organs_medium.glb",
-   "triangles": 976,
-   "vertices": 488,
-   "bytes": 36996,
+   "triangles": 988,
+   "vertices": 494,
+   "bytes": 37428,
    "bbox": {
     "min": [
      -0.008416,
@@ -78,13 +78,13 @@
     "built:cervical (Z-Anatomy Oesophagus, cut under the cricoid cartilage and at the superior thoracic aperture (tools/organs/build_raw.py))"
    ],
    "triangles": {
-    "low": 428,
-    "medium": 976,
+    "low": 434,
+    "medium": 988,
     "full": 1838
    },
    "vertices": {
-    "low": 214,
-    "medium": 488,
+    "low": 217,
+    "medium": 494,
     "full": 919
    },
    "bbox": {

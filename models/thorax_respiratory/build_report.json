@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_respiratory/organs_low.glb",
-   "triangles": 31638,
-   "vertices": 15713,
-   "bytes": 1153084,
+   "triangles": 30750,
+   "vertices": 15269,
+   "bytes": 1121112,
    "bbox": {
     "min": [
      -0.131576,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/thorax_respiratory/organs_medium.glb",
-   "triangles": 72780,
-   "vertices": 36284,
-   "bytes": 2634300,
+   "triangles": 71708,
+   "vertices": 35748,
+   "bytes": 2595700,
    "bbox": {
     "min": [
      -0.131581,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/thorax_respiratory/organs_full.glb",
-   "triangles": 151904,
-   "vertices": 75846,
-   "bytes": 5482836,
+   "triangles": 152000,
+   "vertices": 75894,
+   "bytes": 5486292,
    "bbox": {
     "min": [
      -0.131581,
@@ -78,14 +78,14 @@
     "built:trachea_thoracic (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 2310,
-    "medium": 3504,
-    "full": 6822
+    "low": 2236,
+    "medium": 2814,
+    "full": 6938
    },
    "vertices": {
-    "low": 1149,
-    "medium": 1746,
-    "full": 3405
+    "low": 1112,
+    "medium": 1401,
+    "full": 3463
    },
    "bbox": {
     "min": [
@@ -111,14 +111,14 @@
     "built:right_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 1534,
-    "medium": 1996,
-    "full": 4820
+    "low": 1134,
+    "medium": 1800,
+    "full": 4832
    },
    "vertices": {
-    "low": 763,
-    "medium": 994,
-    "full": 2406
+    "low": 563,
+    "medium": 896,
+    "full": 2412
    },
    "bbox": {
     "min": [
@@ -144,14 +144,14 @@
     "built:left_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 1768,
-    "medium": 2198,
-    "full": 5184
+    "low": 1354,
+    "medium": 2012,
+    "full": 5152
    },
    "vertices": {
-    "low": 868,
-    "medium": 1083,
-    "full": 2576
+    "low": 661,
+    "medium": 990,
+    "full": 2560
    },
    "bbox": {
     "min": [

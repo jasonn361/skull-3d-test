@@ -203,9 +203,10 @@ def ease(x, a, b):
     return t * t * (3 - 2 * t)
 
 
-def ring_relief(key, P, pts, cut):
-    """how far the wall of a main bronchus stands out (+, a ring) or lies in (-, the band between two rings) at the points
-    P. `pts`: the points of its smooth surface, `cut`: (point, direction) where the piece begins, in a band."""
+def ring_places(key, P, pts, cut):
+    """where the points P of a main bronchus lie among its rings: (how far along it, in rings: a whole number is the middle of a band
+    between two rings, a half the middle of a ring; the angle from straight back, degrees; 0 to 1: how clear of its branches).
+    `pts`: the points of its smooth surface, `cut`: (point, direction) where the piece begins, in a band."""
     curves = json.load(open(os.path.join(WORK, 'src', '_curves.json')))
     line, end = [], np.array(curves[RINGED['right_main'][0]]['lines'][0][-1][:3])                      # (the fork)
     for c in RINGED[key]:
@@ -235,8 +236,54 @@ def ring_relief(key, P, pts, cut):
     d = P - a[i]; along = (d * tan[i]).sum(1)
     back = unit(np.array([0, 0, -1.0]) + tan[i] * tan[i][:, 2:3])                                      # straight back, across the tube
     turn = np.degrees(np.arccos(np.clip((unit(d - along[:, None] * tan[i]) * back).sum(1), -1, 1)))
-    wave = 0.5 - 0.5 * np.cos(2 * np.pi * (i * 0.0005 + along - first) / RING_STEP)                    # (0 in the bands)
-    return RING_HIGH * (ease(wave, 0.2, 0.7) - 0.5) * ease(turn, *RING_ENDS) * ease(tube_field(others, P), 0.0, 0.0025)
+    return (i * 0.0005 + along - first) / RING_STEP, turn, ease(tube_field(others, P), 0.0, 0.0025)
+
+
+def ring_relief(key, P, pts, cut):
+    """how far the wall of a main bronchus stands out (+, a ring) or lies in (-, the band between two rings) at the points P"""
+    at, turn, clear = ring_places(key, P, pts, cut)
+    return RING_HIGH * (ease(0.5 - 0.5 * np.cos(2 * np.pi * at), 0.2, 0.7) - 0.5) * ease(turn, *RING_ENDS) * clear
+
+
+def ring_border(key, P, pts, cut):
+    """below 0 on the rings of a main bronchus: metres from a ring's border (where its relief changes sign), measured along the tube"""
+    at = ring_places(key, P, pts, cut)[0] - 0.5; return (np.abs(at - np.round(at)) - np.arccos(-0.1) / (2 * np.pi)) * RING_STEP
+
+
+def trachea_grooves():
+    """the bands between the trachea's own rings: every one lies in a plane, y = a + b x + c z. (their planes from the head down, half their
+    height), measured on the finished tube: where its wall, looked at from its middle, lies in between two places that stand out"""
+    kept = os.path.join(WORK, 'trachea_grooves.json')
+    if os.path.exists(kept) and os.path.getmtime(kept) > os.path.getmtime(os.path.join(WORK, 'airway.npz')):
+        d = json.load(open(kept)); return np.array(d['planes']), d['half']
+    from embreex import rtcore_scene as rtcs
+    from embreex.mesh_construction import TriangleMesh
+    d = np.load(os.path.join(WORK, 'airway.npz')); T = np.concatenate([d[k + '__v'][d[k + '__f']] for k in ('trachea_cervical', 'trachea_thoracic')]).astype(np.float32); V = T.reshape(-1, 3)
+    scene = rtcs.EmbreeScene(); TriangleMesh(scene, np.ascontiguousarray(T)); step = 0.0002; Y = np.arange(V[:, 1].min() + 0.008, V[:, 1].max() - 0.0035, step); turn = np.radians(np.arange(-100, 101, 4))      # (0: straight to the front)
+    near = [V[np.abs(V[:, 1] - y) < 0.002] for y in Y[::10]]; mid = ndimage.gaussian_filter1d(np.array([(q.min(0) + q.max(0)) / 2 for q in near])[:, [0, 2]], 2, axis=0, mode='nearest'); mid = np.stack([np.interp(Y, Y[::10], m) for m in mid.T], 1)
+    found = []
+    for a in turn:
+        w = np.array([np.sin(a), 0, np.cos(a)]); o = np.c_[mid[:, 0], Y, mid[:, 1]] + 0.03 * w; r = 0.03 - scene.run(o.astype(np.float32), np.tile(-w, (len(Y), 1)).astype(np.float32), query='DISTANCE').astype(float)
+        r = ndimage.median_filter(r, 5); r -= ndimage.gaussian_filter1d(r, 0.0027 / step); low = np.flatnonzero((r == ndimage.minimum_filter1d(r, 13)) & (r < -0.0003))
+        for i in low:
+            lo, hi = i, i
+            while lo > 0 and r[lo] < 0:
+                lo -= 1
+            while hi < len(r) - 1 and r[hi] < 0:
+                hi += 1
+            found.append([*(mid[i] + (r[i] + 0.0085) * w[[0, 2]]), Y[i], (hi - lo) * step / 2, a])
+    F = np.array(found); front = np.sort(F[np.abs(F[:, 4]) < 0.04, 2])[::-1]; planes = []; slope = np.zeros(2)
+    for _ in range(3):                                                           # (a band's points all round, with the slope known so far)
+        planes = []; at = F[:, 2] - F[:, :2] @ slope; start = [np.median(at[(np.abs(F[:, 2] - y) < 0.0008) & (np.abs(F[:, 4]) < 0.2)]) for y in front]
+        for a in start:
+            k = np.abs(at - a) < 0.0012; planes.append(np.linalg.lstsq(np.c_[np.ones(k.sum()), F[k, :2]], F[k, 2], rcond=None)[0])
+        slope = np.median(np.array(planes)[:, 1:], 0)
+    half = float(np.median(F[np.abs(F[:, 4]) < 1.2, 3])); json.dump({'planes': np.array(planes).tolist(), 'half': half}, open(kept, 'w')); return np.array(planes), half
+
+
+def between_grooves(P):
+    """below 0 on the trachea's rings: metres from a ring's border. Under the last band the wall widens to the fork and has no ring"""
+    planes, half = trachea_grooves(); d = P[:, 1, None] - (planes[:, 0] + P[:, [0, 2]] @ planes[:, 1:].T); return np.where(d[:, -1] < 0, half - d[:, -1], half - np.abs(d).min(1))
 
 
 def ring(mesh, q, n, least):
@@ -549,7 +596,8 @@ def build(key):
         ii = np.indices(grid.n, sparse=True)
         y = (grid.lo[1] + ii[1] * H).astype(np.float32)
         s = sum(((grid.lo[a] + ii[a] * H) - a0[a]) * n0[a] for a in range(3)).astype(np.float32)      # + = toward the head
-        top = np.maximum(field, y - np.float32(borders.trachea_top()))
+        end = borders.trachea_end()(grid.lo[0] + np.arange(grid.n[0])[:, None] * H, grid.lo[2] + np.arange(grid.n[2])[None] * H).astype(np.float32)
+        top = np.maximum(field, y - end[:, None, :])
         cuts = {'trachea_cervical': np.maximum(top, -s), 'trachea_thoracic': np.maximum(field, s)}
     out, rep = {}, {}
     for name, fld in cuts.items():

@@ -5,10 +5,12 @@ and their chest parts begin, and where both tubes start under the larynx.
                 notch of the manubrium, level from side to side (it slopes down toward the front). A tube's
                 piece above it is its neck part (shown with the head and neck), the piece below its chest part.
   cricoid       the oesophagus starts at the lower border of the cricoid cartilage; the trachea starts under the
-                cricotracheal ligament (the lower end of that ligament in models/larynx_ligaments)."""
+                cricotracheal ligament (the lower border of that ligament in models/larynx_ligaments, which rises
+                from front to back like the cricoid's)."""
 import os, json
 import numpy as np
 import trimesh
+from scipy import ndimage
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
@@ -44,7 +46,17 @@ def cricoid_lower():
 
 
 def trachea_top():
+    """the lowest place of the ligament above the trachea (in front)"""
     return _part_bbox('models/larynx_ligaments/manifest.json', 'lig.cricotracheal')['min'][1]
+
+
+def trachea_end():
+    """how high up the trachea reaches: a function of the places x, z (all round under the ligament's lower border)"""
+    g = trimesh.load(os.path.join(ROOT, 'models/larynx_ligaments/ligaments_full.glb'), process=False).geometry['lig.cricotracheal']
+    p = np.vstack([g.vertices, *(g.triangles[:, [0, 1, 2]].transpose(0, 2, 1) @ np.array(w) for w in ((.5, .5, 0), (0, .5, .5), (.5, 0, .5), (1 / 3,) * 3))])
+    c = (p.min(0) + p.max(0)) / 2; at = np.floor(np.degrees(np.arctan2(p[:, 0] - c[0], p[:, 2] - c[2])) / 10).astype(int) % 36
+    low = np.array([p[at == k, 1].min() for k in range(36)]); low = ndimage.gaussian_filter1d(ndimage.median_filter(low, 5, mode='wrap'), 1.0, mode='wrap')
+    return lambda x, z: np.interp(np.degrees(np.arctan2(np.asarray(x) - c[0], np.asarray(z) - c[2])) % 360, np.arange(-5, 370, 10), low[np.arange(-1, 37) % 36])
 
 
 if __name__ == '__main__':

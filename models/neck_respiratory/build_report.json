@@ -18,55 +18,55 @@
  "levels": {
   "low": {
    "file": "models/neck_respiratory/organs_low.glb",
-   "triangles": 1322,
-   "vertices": 661,
-   "bytes": 49444,
+   "triangles": 920,
+   "vertices": 460,
+   "bytes": 34972,
    "bbox": {
     "min": [
-     -0.010994,
-     1.421517,
-     -0.002289
+     -0.011004,
+     1.421508,
+     -0.002273
     ],
     "max": [
-     0.010961,
-     1.455287,
-     0.017947
+     0.011157,
+     1.456913,
+     0.017951
     ]
    }
   },
   "medium": {
    "file": "models/neck_respiratory/organs_medium.glb",
-   "triangles": 1988,
-   "vertices": 994,
-   "bytes": 73424,
+   "triangles": 1776,
+   "vertices": 888,
+   "bytes": 65792,
    "bbox": {
     "min": [
-     -0.010912,
-     1.421363,
-     -0.00229
+     -0.010874,
+     1.42133,
+     -0.002257
     ],
     "max": [
-     0.010972,
-     1.455287,
-     0.017941
+     0.010963,
+     1.45678,
+     0.017886
     ]
    }
   },
   "full": {
    "file": "models/neck_respiratory/organs_full.glb",
-   "triangles": 3866,
-   "vertices": 1933,
-   "bytes": 141044,
+   "triangles": 3856,
+   "vertices": 1928,
+   "bytes": 140684,
    "bbox": {
     "min": [
      -0.010855,
      1.421292,
-     -0.002252
+     -0.002251
     ],
     "max": [
-     0.011014,
-     1.455286,
-     0.017985
+     0.011016,
+     1.456774,
+     0.017982
     ]
    }
   }
@@ -78,31 +78,31 @@
     "built:trachea_cervical (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
    ],
    "triangles": {
-    "low": 1322,
-    "medium": 1988,
-    "full": 3866
+    "low": 920,
+    "medium": 1776,
+    "full": 3856
    },
    "vertices": {
-    "low": 661,
-    "medium": 994,
-    "full": 1933
+    "low": 460,
+    "medium": 888,
+    "full": 1928
    },
    "bbox": {
     "min": [
      -0.010855,
      1.421292,
-     -0.002252
+     -0.002251
     ],
     "max": [
-     0.011014,
-     1.455286,
-     0.017985
+     0.011016,
+     1.456774,
+     0.017982
     ]
    },
    "center": [
-    0.00008,
-    1.438289,
-    0.007866
+    0.000081,
+    1.439033,
+    0.007865
    ]
   }
  ]

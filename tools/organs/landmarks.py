@@ -37,6 +37,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'soft_landmarks'))
 import build as SL  # noqa: E402  (tools/soft_landmarks/build.py: meshes, store, writers)
 import sdf  # noqa: E402
 import borders  # noqa: E402
+import airway  # noqa: E402
 from meshops import tube_mesh  # noqa: E402
 from mouths import END, MOUTHS  # noqa: E402
 from landmark_data import ROWS, RA, LA, RV, LV, TV, MV, PV, AV, RS, RM, RI, LS, LI  # noqa: E402
@@ -48,7 +49,7 @@ MM = 0.001
 MEMBER = {p[0]: p[1] for p in PIECES}      # the member region (body system) a part is written into
 VEINS = {RA: ('Superior vena cava', 'Inferior vena cava (thoracic part)'),
          LA: ('Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Left superior pulmonary vein', 'Left inferior pulmonary vein')}
-WORK = os.environ.get('ORGANS_WORK') or WORK_DEFAULT
+WORK = airway.WORK = os.environ.get('ORGANS_WORK') or WORK_DEFAULT
 t0 = time.time()
 
 
@@ -810,17 +811,13 @@ def flat_back(R, pid):
 
 
 def ring_field(R, pid):
-    """below 0 on the cartilage rings. The trachea's lowest ring has a gap in the source where the wall turns into the left main bronchus:
-    it is painted as one whole band between its two borders (LOW_RING: metres above the fork)"""
-    p = R.part(pid); _, _, relief, _ = tube_frame(R, pid)
-    f = -relief * 3
-    if pid.endswith('trachea_thoracic'):
-        h = p.v[:, 1] - p.v[:, 1].min(); lo, hi = LOW_RING
-        f = np.where(h < hi + 0.0008, both(lo - h, h - hi), f)
-    return f
-
-
-LOW_RING = 0.0128, 0.0164
+    """below 0 on the cartilage rings: metres from a ring's border. Airway.py knows where each of them lies, also at its tips, where it
+    runs out into the wall: on the trachea between two planes, on a main bronchus by the way along it"""
+    p = R.part(pid)
+    if 'trachea' in pid:
+        return airway.between_grooves(p.v)
+    key = pid.split('.')[1].replace('_bronchus', ''); d = np.load(os.path.join(WORK, 'airway_pieces', '_surface.npz'))
+    return airway.ring_border(key, p.v, d['V'][np.unique(d['F'][d['part'] == airway.PARTS.index(key)])], d['cut_' + key])
 
 
 def rings(R, pid):
@@ -839,8 +836,8 @@ def fork(R, pid):
     p = R.part(pid)
     if pid.endswith('trachea_cervical'):
         return np.full(len(p.v), -0.01)
-    if pid.endswith('trachea_thoracic'):
-        return RINGS_END[pid] + p.v[:, 1].min() - p.v[:, 1]
+    if pid.endswith('trachea_thoracic'):                                         # (under its lowest ring)
+        planes, half = airway.trachea_grooves(); return planes[-1, 0] + p.v[:, [0, 2]] @ planes[-1, 1:] + half - p.v[:, 1]
     side = 'left' if 'left' in pid else 'right'
     joint = lambda *names: p.v[np.min([R.gap(pid, f'organ.{q}') for q in names], axis=0) < 0.0006].mean(0)      # noqa: E731
     a = joint('trachea_thoracic')
@@ -851,7 +848,7 @@ def fork(R, pid):
     return both(along, 0.0040 - p.even(R.gap(pid, 'organ.right_superior_lobar_bronchus'), 0.0015))
 
 
-RINGS_END = {'organ.trachea_thoracic': LOW_RING[0], 'organ.left_main_bronchus': 0.0107, 'organ.right_main_bronchus': 0.0080}
+RINGS_END = {'organ.left_main_bronchus': 0.0107, 'organ.right_main_bronchus': 0.0080}
 
 
 def membranous_wall(R, pid):
