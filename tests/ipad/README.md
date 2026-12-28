@@ -103,8 +103,9 @@ the pictures taken along the way.
 ## In Safari's engine
 
 Chrome's engine is what the tests run in unless told otherwise. An iPad has only one engine, Safari's (WebKit), in whatever
-browser the app is opened, and some things go wrong or are slow in it alone: thirteen style rules cost 8 to 13 ms at every
-small change of the page there until 11.9.1, and no check saw it (`tests/style_rules.mjs` keeps their kind out since).
+browser the app is opened, and some things go wrong or are slow in it alone: thirteen style rules cost 6 to 30 ms at every
+small change of the page there until 11.9.1, a search in the parts list held it for 9 seconds and more, and no check saw it
+(`tests/style_rules.mjs` keeps their kind out since).
 
 ```
 tests/ipad/webkit.sh                                          # once per machine, some seconds: fetches the engine

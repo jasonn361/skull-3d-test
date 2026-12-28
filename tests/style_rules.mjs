@@ -1,7 +1,8 @@
 // A style rule that asks what an element holds ( :has( ... ) ) and then goes on to another element, as ".head:has(.step[hidden]) .fold",
 // is very dear in Safari, on every iPad: whenever anything the question names changes anywhere in the page (above all the "hidden" of some
-// element), the engine goes through every element there is. With the whole body on that is 24,000: 11 ms for each thing shown or put away,
-// and a tap changes dozens (2026-12-28: the model turned at 5 pictures a second for 17 seconds after opening, in Chrome nothing was seen).
+// element), the engine goes through every element there is. With the whole body on that is 24,000: 6 to 30 ms for each thing shown or put
+// away, and a search in the parts list changes 1,370 of them: it held the page for 9 to 30 seconds (2026-12-28, live up to 11.9.0; in
+// Chrome nothing was seen).
 // Fine is a question about the very element that is styled: ".fold:has(~ .step[hidden])", ".head:has(.step[hidden])". Else: an element
 // that comes before it in the page (".step[hidden] ~ .fold"), or a class that the code sets.
 // usage: node tests/style_rules.mjs   -> one line per rule, then "STYLE RULES: PASS|FAIL"
