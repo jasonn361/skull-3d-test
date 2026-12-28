@@ -274,7 +274,8 @@ def facing(V, way, over=0.004):
 
 
 def pages_of(part):
-    return [r for r in B.REG if 'view' not in r and part in B.meshes(r, 'full')]
+    """The pages whose model has a part (not the joined views, nor the inside views: a part's name is there on its cut face)."""
+    return [r for r in B.REG if 'view' not in r and not B.REG[r].get('cut_of') and part in B.meshes(r, 'full')]
 
 
 def place(bone, mark, span=None):
