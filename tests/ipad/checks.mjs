@@ -3636,6 +3636,26 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-28) A part picked before the page is ready, by its address (a part of another region found by the search, a link) or by a
+    // tap in the first seconds: its spread waits for the bounds trees and the solids. Where the solids are made beside the page (several
+    // layers on since 11.5.1, one layer too now) nobody told it that they were there: the button said "Put back" and nothing went aside.
+    id: 'spreadearly', title: 'A part picked before the page is ready: the others go aside as soon as it is', orientations: [ 'portrait' ],
+    async run( t ) {
+      const early = ( p ) => p.waitForFunction( () => window.skullApp?.viewer?.firstFrameAt, null, { timeout: 60000, polling: 20 } );
+      await Promise.all( [ [ 'upper_limb', 'humerus_r', false ], [ 'mix-upper_limb--bone-muscle', 'humerus_r', false ], [ 'mix-pelvis-lower_limb--bone-muscle-ligament', 'muscle.rectus_femoris_r', true ] ].map( async ( [ section, id, tapped ] ) => {
+        const { ctx, page: p } = await t.open( '?section=' + section + ( tapped ? '' : '&select=' + id ), null, 'portrait', early );
+        const soon = await p.evaluate( ( [ id, tapped ] ) => { const v = window.skullApp.viewer, soon = ! v.treesReady; if ( tapped ) window.skullApp.pickFromList( id ); return soon; }, [ id, tapped ] );
+        const r = await p.evaluate( async () => {
+          const v = window.skullApp.viewer, t0 = performance.now(), there = () => v.treesReady && v.apart.on && v.apart.offsets.size > 0 && ! v.apartPending;
+          while ( performance.now() - t0 < 30000 && ! there() ) await new Promise( ( ok ) => setTimeout( ok, 100 ) );
+          return { there: there(), selected: v.selected, trees: v.treesReady, waits: v.apartPending, aside: v.apart.offsets.size };
+        } );
+        t.ok( r.there && r.selected === id, section + ': ' + id + ( tapped ? ' picked' : ' in the address' ) + ( soon ? ' before' : ' (once)' ) + ' the page was ready, and ' + r.aside + ' parts have gone aside for it', JSON.stringify( r ) );
+        await ctx.close();
+      } ) );
+    },
+  },
+  {
     // The person (2026-12-23), asked "Open up around the picked part also when only one layer is on?": "Open up there too".
     // A view of one kind of part, a region's bones or a limb's muscles, has the same spread as the one with everything on
     // (check spreadall): what is around the picked part opens up, each part on its own line, what then still stands in front

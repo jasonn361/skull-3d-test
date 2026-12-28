@@ -2925,7 +2925,8 @@ export class Viewer {
       // (several layers as one world: the worker makes them, and gets the shapes; a few milliseconds of copying)
       if ( this._beside( W ) ) {
         if ( this._sendShapes( W ) ) { setTimeout( step, 0 ); return; }
-        if ( this._beside( W ) ) { this._prepDone = this._plansDone = true; this._solidsBusy = false; return; }
+        // (a part picked before the bounds trees were there, by the address say: its spread has waited for this)
+        if ( this._beside( W ) ) { this._prepDone = this._plansDone = true; this._solidsBusy = false; this._apartGo(); return; }
       }
       let i = 0;
       while ( i < todo.length && performance.now() - s < ms ) W.solid( todo[ i ++ ] );
