@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_muscles/muscles_low.glb",
-   "triangles": 18370,
-   "vertices": 9373,
-   "bytes": 759160,
+   "triangles": 18432,
+   "vertices": 9404,
+   "bytes": 761392,
    "bbox": {
     "min": [
      -0.160778,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/lower_limb_muscles/muscles_medium.glb",
-   "triangles": 56654,
-   "vertices": 28679,
-   "bytes": 2147788,
+   "triangles": 56788,
+   "vertices": 28746,
+   "bytes": 2152612,
    "bbox": {
     "min": [
      -0.161016,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/lower_limb_muscles/muscles_full.glb",
-   "triangles": 217391,
-   "vertices": 109339,
-   "bytes": 7952416,
+   "triangles": 217779,
+   "vertices": 109533,
+   "bytes": 7966388,
    "bbox": {
     "min": [
      -0.161011,
@@ -262,9 +262,9 @@
    "material": "muscle",
    "source_object": "Piriformis muscle.r",
    "triangles": {
-    "low": 202,
-    "medium": 428,
-    "full": 1562
+    "low": 264,
+    "medium": 562,
+    "full": 1950
    },
    "bbox": {
     "min": [
