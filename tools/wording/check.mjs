@@ -22,59 +22,17 @@
 // "fine" with the reason.
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { id, shown } from './shown.mjs';
 
 const HERE = path.dirname( fileURLToPath( import.meta.url ) );
 const ROOT = path.resolve( HERE, '../..' );
 const args = process.argv.slice( 2 );
 
-// ---- the texts (the same files and fields as tools/wording/texts.py) ------------------------------------------
-const SKIP = /(^|\/)(content\/drape\/|content\/sources\.json$|content\/index\.json$)|_spread\.json$|(^|\/)(latin_names|search_abbr|entities|subparts|alt_names)\.json$/;
-const NAME_KEYS = new Set( [ 'names', 'name', 'label', 'short', 'kind_name', 'object', 'title', 'accept_text', 'find', 'muscles',
-  'item_names', 'parts', 'ui_text', 'la', 'vi_alt', 'en_alt', 'aka' ] );
-const id = ( lang, text ) => crypto.createHash( 'sha1' ).update( lang + '\0' + text ).digest( 'hex' ).slice( 0, 10 );
-
-function dataFiles() {
-  const out = [];
-  const walk = ( d ) => { for ( const e of fs.readdirSync( d, { withFileTypes: true } ) ) { const f = path.join( d, e.name ); if ( e.isDirectory() ) walk( f ); else if ( e.name.endsWith( '.json' ) ) out.push( f ); } };
-  walk( path.join( ROOT, 'content' ) );
-  const models = path.join( ROOT, 'models' );
-  if ( fs.existsSync( path.join( models, 'manifest.json' ) ) ) out.push( path.join( models, 'manifest.json' ) );
-  for ( const e of fs.readdirSync( models, { withFileTypes: true } ) ) if ( e.isDirectory() ) for ( const n of [ 'landmarks.json', 'manifest.json' ] ) { const f = path.join( models, e.name, n ); if ( fs.existsSync( f ) ) out.push( f ); }
-  return out.map( ( f ) => path.relative( ROOT, f ).split( path.sep ).join( '/' ) ).filter( ( f ) => ! SKIP.test( f ) ).sort();
-}
-
-// every sentence: { file, at, where, lang, kind, text }; kind: 'content', 'tip' (memory tips speak to the student),
-// 'ui'. where: the card, fact, question … the text belongs to (its nearest id), which stays the same when the
-// text itself is corrected: known.json lists the old texts by it.
+// ---- the texts ------------------------------------------------------------------------------------------------
+// (shown.mjs; kind: 'content', 'tip' (memory tips speak to the student), 'ui' (the page's own words))
 function* texts() {
-  for ( const rel of dataFiles() ) {
-    const kind = path.basename( rel ) === 'tips.json' ? 'tip' : 'content';
-    const stack = [ [ JSON.parse( fs.readFileSync( path.join( ROOT, rel ), 'utf8' ) ), [], null ] ];
-    while ( stack.length ) {
-      const [ o, p, near ] = stack.pop();
-      if ( typeof o === 'string' ) {
-        const keys = p.filter( ( k ) => typeof k === 'string' );
-        const lang = keys[ keys.length - 1 ];
-        const named = keys.slice( 0, -1 ).filter( ( k ) => NAME_KEYS.has( k ) );
-        const isName = named.length && ! ( named.length === 1 && named[ 0 ] === 'parts' && keys.includes( 'tips' ) ); // (tips.json keeps its tips under "parts": no names)
-        if ( ( lang === 'vi' || lang === 'en' ) && o.trim() && ! isName ) yield { file: rel, at: p.join( '/' ), where: rel + '#' + ( near || p.slice( 0, -1 ).join( '/' ) ) + '#' + lang, lang, kind, text: o };
-      } else if ( Array.isArray( o ) ) o.forEach( ( v, i ) => stack.push( [ v, p.concat( i ), near ] ) );
-      else if ( o && typeof o === 'object' ) { const here = typeof o.id === 'string' ? o.id : near; for ( const [ k, v ] of Object.entries( o ) ) stack.push( [ v, p.concat( k ), here ] ); }
-    }
-  }
-  // the page's own words: every { vi: '…', en: '…' } pair in js/*.js
-  const PAIR = /["']?\b(en|vi)["']?\s*:\s*(['"`])((?:\\.|(?!\2).)*)\2/g;
-  for ( const f of fs.readdirSync( path.join( ROOT, 'js' ) ).sort() ) {
-    if ( ! f.endsWith( '.js' ) || /cases|selftest|devicetest|speedtest/.test( f ) ) continue;
-    const src = fs.readFileSync( path.join( ROOT, 'js', f ), 'utf8' );
-    for ( const m of src.matchAll( PAIR ) ) {
-      let text = m[ 3 ];
-      try { text = JSON.parse( '"' + m[ 3 ].replace( /\\'/g, "'" ).replace( /(?<!\\)"/g, '\\"' ) + '"' ); } catch { /* as written */ }
-      if ( /\s/.test( text.trim() ) ) yield { file: 'js/' + f, at: 'line ' + src.slice( 0, m.index ).split( '\n' ).length, where: 'js/' + f + '#' + id( m[ 1 ], text ), lang: m[ 1 ], kind: 'ui', text };
-    }
-  }
+  for ( const t of shown( ROOT ) ) if ( t.kind === 'page' ) yield { ...t, kind: 'ui' }; else if ( [ 'content', 'tip', 'ui' ].includes( t.kind ) ) yield t;
 }
 
 // ---- the rules -----------------------------------------------------------------------------------------------
@@ -105,6 +63,10 @@ const FAULTS = [
   [ 'vi', TEXT, vi( '“([^”]+)” chỉ \\1(?![\\p{L}])' ), 'a word is not explained by itself (“lưỡi” chỉ lưỡi): name the two attachments, "xương móng (“móng”) và lưỡi"' ],
   [ 'vi', TEXT, vi( '^Củ [^.;,]*? là (một )?củ (tròn )?nhỏ>>(?! hơn)' ), 'a tubercle is not defined as a small tubercle: "là một chỗ gồ nhỏ …"' ],
   [ 'vi', TEXT, vi( '<<(thiếu|không có|vắng mặt)[^.;]*: chỉ (gặp )?ở khoảng' ), 'after saying that a part is rarely missing, say who lacks it ("chỉ khoảng 2–3% số người không có cơ này"): "chỉ gặp ở …" reads as how many have it' ],
+  // (full reading: every sentence that no sample had held)
+  [ 'vi', TEXT, vi( '<<gập (khuỷu|gối|cổ|hông|thân|cột sống|các ngón|ngón|cẳng|đùi|cánh tay|bàn|đầu)>>' ), 'the movement of a joint is "gấp" ("gập góc", "gập lại" are right for a bend or a fold)' ],
+  [ 'vi', TEXT, vi( '<<khớp bàn ngón>>' ), 'write "khớp bàn – đốt" (one short name for the joints at the base of the fingers and toes)' ],
+  [ 'vi', TEXT, vi( '<<(xương sườn|đốt sống( (cổ|ngực|thắt lưng|cùng|cụt))?|xương bàn tay|xương đốt bàn chân) \\d' ), 'vertebrae, ribs and the bones of hand and foot are counted in Roman numerals: "xương sườn IV", "đốt sống ngực V" (a code stays: T5)' ],
   [ 'vi', TEXT, vi( '<<bám (gốc )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …"; its insertion: "bám tận vào …"' ],
   [ 'vi', TEXT, vi( '<<nguyên ủy (một phần )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("nguyên ủy" is a noun, not a verb)' ],
   [ 'vi', TEXT, vi( '<<(cơ|đầu|bó|phần)( [^.,;:]{0,40})? bắt nguồn từ(?! (tiếng|từ|chữ|tên)>>)' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("bắt nguồn từ" is for a word: "bắt nguồn từ tiếng Hy Lạp")' ],
@@ -136,6 +98,7 @@ const FAULTS = [
   [ 'en', TEXT, /\bknuckle joints?\b|\b(tip|middle) joints?\b/i, 'name the joint: metacarpophalangeal, proximal or distal interphalangeal' ],
   [ 'en', ALL, /\b(the|a|an|of|to|in|on|is|are|and|with|at|by|for|from) \1\b/i, 'a word stands twice' ],
   // both
+  [ '*', TEXT, /"|(^|[\s(])'[^']{2,}'/, 'quotation marks are “…” in both languages' ],
   [ '*', ALL, / {2,}/, 'two spaces in a row' ],
   [ '*', ALL, /[^\s(“"'‘] [,.;!?](?![.\d])/, 'a space before a punctuation mark' ],
   [ '*', ALL, /[\p{L}\)][,;][\p{L}]/u, 'no space after a comma or a semicolon' ],

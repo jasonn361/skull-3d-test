@@ -1001,7 +1001,7 @@ const MODEL_TEXT = {
   group_tarsals: {"vi": "Xương cổ chân", "en": "Tarsal bones"},
   group_metatarsals: {"vi": "Xương đốt bàn chân", "en": "Metatarsals"},
   group_phalanges: {"vi": "Xương đốt ngón chân", "en": "Phalanges of the foot"},
-  region_all: {"vi": "Cả chân", "en": "Whole limb"},
+  region_all: {"vi": "Cả chi dưới", "en": "Whole limb"},
   model_label: {"vi": "Chi dưới 3D. Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ.", "en": "3D lower limb. Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom."},
 };
 

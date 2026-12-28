@@ -40,7 +40,8 @@ left out. Names are not this folder's business: they follow the VTT book and Ter
 - The question "X: what is notable?" / "X: có đặc điểm gì?" stays as the build tools write it.
 
 A second reader who had not written the sentences read a random sample on 2026-12-28. The rules marked
-"second reading" below were too strict before it, or were missing.
+"second reading" below were too strict before it, or were missing. Those marked "full reading" came out of the
+reading of every sentence that no sample had held.
 
 ### Vietnamese
 
@@ -68,6 +69,10 @@ A second reader who had not written the sentences read a random sample on 2026-1
 | `hai chân` (the limbs), `phụ duỗi`, `dựng nên`, `tả` | `hai chi dưới`, `hỗ trợ duỗi`, `tạo nên`, `mô tả` |
 | `Sách khác nhau`, `Sách Việt`, `mỗi nguồn ghi một khác` | `Các sách ghi khác nhau`, `Sách giải phẫu Việt Nam`, `khác nhau tùy tài liệu` |
 | `Bác sĩ dùng … để …` | `Trên lâm sàng, … được dùng để …` |
+| `mỏm gai đốt sống ngực II đến V`, `xương sườn 1 đến 4` | several of a kind take `các` and Roman numerals: `mỏm gai các đốt sống ngực II đến V`, `các xương sườn I đến IV`, `các đốt ngón tay II đến V`; the codes stay (`C5`, `L1–L4`) (full reading) |
+| `gập khuỷu`, `đối chiếu ngón cái`, `khớp bàn ngón` | `gấp khuỷu`, `đối ngón cái`, `khớp bàn – đốt` (`gập góc`, `gập lại` for a bend or a fold are right) (full reading) |
+| `Động tác:` in front of a part that does not contract (a raphe, a common tendon, an aponeurosis) | `Chức năng:` (`Function:` in English) (full reading) |
+| `'…'` or `"…"` around a quoted word | `“…”` in both languages (full reading) |
 
 - How to hold a bone starts with `Đặt …`, as the VTT book writes it.
 - These are good as they are: `sờ được dưới da`, `ngăn cách`, `nối với … bởi`, `được giới hạn bởi`, `là một xương …`.
@@ -100,7 +105,8 @@ A second reader who had not written the sentences read a random sample on 2026-1
 
 | Command | What it does |
 | --- | --- |
-| `node tools/wording/check.mjs` | Reads every sentence of the app (content, landmarks, the page's own words in `js/*.js`) and fails on a text that breaks a rule above, or when an old sentence is back. Part of the iPad check `names`, so of the release gate. |
+| `node tools/wording/check.mjs` | Reads every sentence of the app (content, landmarks, the page's own words in `js/*.js`, the pages) and fails on a text that breaks a rule above, or when an old sentence is back. Part of the iPad check `names`, so of the release gate. |
+| `node tools/wording/pass.mjs` | Fails while a text of the app has not been through the wording pass: a sentence, a memory tip, a practice question, a name, a button or a line of a page that no reading in `read/` holds. Part of the iPad check `names` too. `sheet` and `record`: see "A new or changed text". |
 | `python3 tools/wording/fix.py` | Puts the new wording into the data files. Run it after any build tool that writes content. It can run any number of times. `--check` changes nothing. `--sources` also corrects the sentences kept inside the build tools. |
 | `python3 tools/wording/review.py list <pack>` | Lists the sentences of a pack that nobody has read yet, Vietnamese over English, each with an id. |
 | `python3 tools/wording/review.py add edits.tsv <name>` | Takes a list of `id<TAB>new sentence` into `tables/`, after checking that numbers, sides, names, labels and blanks are untouched. |
@@ -121,11 +127,31 @@ How a text gets its new wording (`texts.py`):
 
 The data files keep their layout: a changed string is put back in its own place, nothing else is rewritten.
 
-## A new text
+## A new or changed text
 
-Write it by the rules, then run `node tools/wording/check.mjs`. When it names your sentence, write the
-sentence again; the message says how. When the rule is wrong for this one sentence, add it to `known.json`
-under `fine` with the reason (`"<id>": "why"`; the id stands in the message).
+The person's rule (2026-12-28): "Any new material should go through the english and Vietnamese wording and grammar
+pass". It holds for every text the app shows: sentences, memory tips, practice questions, names, buttons and menus. The
+release check `node tools/wording/pass.mjs` (part of the iPad check `names`) fails until all of them have been read.
+
+1. **Write** by the rules above, both languages, Vietnamese as its own sentence and not as a translation. After a build
+   tool ran: `python3 tools/wording/fix.py`, then the names (`tools/names/vtt_names.py`) and
+   `node tools/relations/across.mjs`.
+2. **Check**: `node tools/wording/check.mjs`. When it names your sentence, write the sentence again; the message says
+   how. When a rule is wrong for this one sentence, add it to `known.json` under `fine` with the reason (`"<id>": "why"`;
+   the id stands in the message).
+3. **Sheet**: `node tools/wording/pass.mjs sheet /tmp/new` writes every text that nobody has read yet, Vietnamese and
+   English side by side, with the reader's brief on top (`/tmp/new.md`), and `/tmp/new.json` for step 5.
+4. **A fresh reader**: somebody who did not write the texts reads the sheet and answers for every number (`12 ok`,
+   `13 vi: the whole new sentence`, `14 ? a doubt`). In this project the coordinator starts the reader: put the sheet
+   where the reader can open it and ask for one. Put the reader's sentences into the app, or write `13 kept: why`.
+5. **Enter it**: `node tools/wording/pass.mjs record /tmp/new.json answers.txt "What was read" "who read"` writes one
+   new file into `read/`. Commit it with the texts. It enters only what was answered for, so a sentence that you change
+   afterwards is asked for again: make a new, short sheet.
+
+Nobody writes into `read/` by hand, and nothing is entered that was not read. Two branches never touch the same file
+there, so they join without a clash. After a join run `node tools/wording/pass.mjs` again: a name that one branch changed
+inside the other's sentences makes new sentences. `read/waiting.txt` lists the texts of the inside views (`bone_tissue`,
+`cut_*`), which their own release writes anew and reads; like `known.json` it only gets shorter.
 
 `known.json` `old` lists the cards, facts and questions (`file#id#language`) whose texts broke a rule on the day
 the check was written and still wait for their turn. The rewording goes pack by pack, and `node tools/wording/check.mjs --known` drops what is done. The list

@@ -3226,6 +3226,13 @@ export const CHECKS = [
         const lines = ( r.stdout || '' ).trim().split( '\n' );
         t.ok( r.status === 0, 'content: every sentence follows the wording rules of its language, and no old wording is back (tools/wording/check.mjs)', lines.slice( 0, 8 ).join( ' | ' ) );
       }
+      // "Any new material should go through the english and Vietnamese wording and grammar pass" (the person, 2026-12-28)
+      const pass = path.join( repo, 'tools', 'wording', 'pass.mjs' );
+      if ( fs.existsSync( pass ) ) {
+        const r = spawnSync( process.execPath, [ pass ], { encoding: 'utf8' } );
+        const lines = ( r.stdout || '' ).trim().split( '\n' );
+        t.ok( r.status === 0, 'content: every sentence, question, name and button has been read in both languages (tools/wording/pass.mjs; the steps for a new text: tools/wording/README.md)', lines.slice( - 1 ).concat( lines.slice( 0, 9 ) ).join( ' | ' ) );
+      }
       const pf = [ path.join( repo, 'tools', 'caps', 'proper_words.json' ) ].find( ( f ) => fs.existsSync( f ) );
       const proper = pf ? JSON.parse( fs.readFileSync( pf, 'utf8' ) ).words : [];
       for ( const [ sec, lang ] of [ [ 'mix-upper_limb--bone-muscle-ligament-nerve', 'vi' ], [ 'mix-upper_limb--bone-muscle-ligament-nerve', 'en' ], [ 'mix-skull--bone-muscle-ligament-nerve', 'vi' ], [ 'mix-skull--bone-muscle-ligament-nerve', 'en' ] ] ) {

@@ -21,7 +21,7 @@ SKIP = re.compile(r'(^|/)(content/drape/|content/sources\.json$|content/index\.j
 # A text under one of these keys is a name, a heading or a search word, not a sentence: the wording tools leave
 # it alone (names follow the VTT book and Terminologia Anatomica; tools/names and tools/caps look after them).
 NAME_KEYS = {'names', 'name', 'label', 'short', 'kind_name', 'object', 'title', 'accept_text', 'find', 'muscles',
-             'item_names', 'parts', 'ui_text', 'la', 'vi_alt', 'en_alt', 'aka'}
+             'item_names', 'parts', 'la', 'vi_alt', 'en_alt', 'aka'}
 
 _TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|[{}\[\],:]|[^\s{}\[\],:"]+')
 
