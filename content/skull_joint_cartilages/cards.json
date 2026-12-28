@@ -5,7 +5,7 @@
    "id": "cart.mandibular_fossa",
    "type": "ligament",
    "names": {
-    "vi": "sụn khớp hố hàm dưới và củ khớp",
+    "vi": "sụn khớp hố hàm và củ khớp",
     "vi_alt": [],
     "en": "articular cartilage of the mandibular fossa and articular tubercle",
     "vi_draft": true
@@ -15,7 +15,7 @@
    "text": {
     "core": [
      {
-      "vi": "Che phủ: hố hàm dưới và củ khớp ở phía trước hố, là mặt khớp của xương thái dương.",
+      "vi": "Che phủ: hố hàm và củ khớp ở phía trước hố, là mặt khớp của xương thái dương.",
       "en": "Covers: the mandibular fossa and the articular tubercle in front of it, which together form the articular surface of the temporal bone.",
       "facts_in_text": [
        "f.cart.mandibular_fossa.o"
@@ -38,7 +38,7 @@
     ],
     "extra": [
      {
-      "vi": "Lớp sụn mỏng nhất ở vòm hố hàm dưới và dày hơn ở sườn dốc của củ khớp.",
+      "vi": "Lớp sụn mỏng nhất ở vòm hố hàm và dày hơn ở sườn dốc của củ khớp.",
       "en": "The layer is thinnest in the roof of the fossa and thicker on the slope of the articular tubercle.",
       "facts_in_text": [
        "f.cart.mandibular_fossa.thin_roof"

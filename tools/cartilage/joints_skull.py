@@ -48,13 +48,13 @@ MARKED = {f'temporal_bone_{s}': inside(f'lig.tmj_capsule_{s}', f'lig.tmj_disc_{s
 # J Clin Diagn Res 7:2674).
 EDITS = {'occipital_bone': [alike('atlas', (x, 1.5520, -0.0140), 0.0028) for x in (-0.0180, 0.0180)]}
 
-# (names: "sụn khớp" + the surface in the words of the app's own landmarks: hố hàm dưới, củ khớp, chỏm xương hàm dưới; draft)
+# (names: "sụn khớp" + the surface in the words of the app's own landmarks: hố hàm, củ khớp, chỏm xương hàm dưới; draft)
 PARTS = []
 for _s, _m in (('r', lambda p: p), ('l', _flip)):
     PARTS += [
         {'id': f'cart.mandibular_fossa_{_s}', 'group': 'lgg_temporomandibular', 't': 0.4,
          'pieces': [comp(f'temporal_bone_{_s}', ('mandible', None), t=graded(_m(_ROOF), 0.12, _m(_CREST), 0.62))],
-         'vi': 'sụn khớp hố hàm dưới và củ khớp', 'en': 'articular cartilage of the mandibular fossa and articular tubercle'},
+         'vi': 'sụn khớp hố hàm và củ khớp', 'en': 'articular cartilage of the mandibular fossa and articular tubercle'},
         {'id': f'cart.head_of_mandible_{_s}', 'group': 'lgg_temporomandibular', 't': 0.4,
          'pieces': [comp('mandible', f'temporal_bone_{_s}', t=graded(_m(_BACK), 0.26, _m(_TOP), 0.46))],
          'vi': 'sụn khớp chỏm xương hàm dưới', 'en': 'articular cartilage of the head of the mandible'},

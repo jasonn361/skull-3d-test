@@ -1578,7 +1578,7 @@ export const CHECKS = [
               const cut = lm.regions._cut( rec, v.level, mesh.geometry ), at = mesh.geometry.getAttribute( 'position' ), pins = [ rec.anchor, ...( lm.pins.byPart.get( e.part ) || [] ).filter( ( x ) => x.record.id === e.id ).map( ( x ) => x.local ) ];
               let best = null;
               for ( let n = 0; n < ( cut?.tris?.length || 0 ); n ++ ) {
-                if ( [ 0, 1, 2 ].some( ( i ) => cut.g[ n * 3 + i ] >= 0 ) ) continue;
+                if ( [ 0, 1, 2 ].some( ( i ) => cut.g[ n * 3 + i ] >= 0 ) || [ 0, 1, 2 ].reduce( ( sum, i ) => sum + cut.g[ n * 3 + i ] / 3 + ( cut.bow?.[ n * 3 + i ] || 0 ) * 4 / 9, 0 ) >= 0 ) continue;   // (its middle, as valueAt in js/regions.js)
                 const mid = new Place(); for ( const i of [ 0, 1, 2 ] ) mid.addScaledVector( new Place().fromBufferAttribute( at, cut.corners[ n * 3 + i ] ), 1 / 3 );
                 const far = Math.min( ...pins.map( ( x ) => x.distanceTo( mid ) ) ); if ( ! best || far > best.far ) best = { far, mid, face: cut.tris[ n ] };
               }
@@ -2439,6 +2439,7 @@ export const CHECKS = [
                 const on = i % 3 === 2 ? i - 2 : i + 1, a = cut.g[ i ], b = cut.g[ on ], x = pos.getX( c );
                 if ( a < 0 ) xs.push( x );
                 if ( a < 0 !== b < 0 ) xs.push( x + ( pos.getX( cut.corners[ on ] ) - x ) * a / ( a - b ) );
+                else if ( a >= 0 && ( a + b ) / 2 + ( cut.bow?.[ i ] || 0 ) < 0 ) xs.push( ( x + pos.getX( cut.corners[ on ] ) ) / 2 );   // (a curved edge that only bows over this side)
               } );
               else if ( cut?.ribbon ) for ( let i = 0; i < cut.ribbon.count; i ++ ) if ( cut.ribbon.G[ i ] < 0 ) xs.push( cut.ribbon.P[ i * 3 ] );
             }
