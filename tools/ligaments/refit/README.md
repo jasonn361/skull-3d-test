@@ -191,9 +191,11 @@ What holds a ligament (`holders` in `follow.py`):
   - Look at the result with the muscles on as well: beside a tendon the capsule must end at the tendon, not in front of it.
 - `fit/relight.py <region> <part> <medium|low> <triangles a body>` draws a light version of a part of many plates again, body by body, with its shares. One simplification over the whole part shares the triangles
   out badly: on the lightest level one interspinous plate kept four of them and stood 10 mm short of its edge. Its painted ends have to be laid again afterwards (`tools/landmark_levels/levels.py`).
-- `fit/turn.py <bone> <ligament> <part> ..` gives the light models of a part the full model's share in the turning of one bone, and leaves how far they bend. Every level works out its shares by itself,
-  and with few points a wall can go along with a turning bone far more than on the full model. Used at the elbow (`radius_r annular_radius_r elbow_capsule_r radial_collateral_elbow_r`): on the medium and
-  low level the front of its capsule sank into the joint when the forearm turned. So look at EVERY level at the end of each movement, not at the full one alone.
+- `fit/turn.py` has two last touches to the shares, both used at the elbow. `turn.py level <bone> <ligament> <part> ..` gives the light models of a part the full model's share in the turning of one bone and
+  leaves how far they bend: every level works out its shares by itself, and with few points a wall can go along with a turning bone far more than on the full model (on the medium and low level the front of
+  the elbow's capsule sank into the joint when the forearm turned). `turn.py firm <bone> <part> <place> <share> <width>` lets a wall go along more with a bone round one place, on every level (the tip of the
+  coronoid process came through the same wall when the elbow bent and the forearm turned at once). So look at EVERY level, and at movements put together, not at single ones on the full model alone. Start
+  from the shares before them (git), then in this order: `level radius_r annular_radius_r elbow_capsule_r radial_collateral_elbow_r`, `firm ulna_r elbow_capsule_r -219.3,1096,-19 0.3 8`.
 
 **After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.
 For a single part: `follow_region.py ... tag=_x redo=<part with its side>`, then `TAG=_x ONLY=<part> follow_collect.py <region>`: it takes the place of the part's old rows and leaves all others alone,
