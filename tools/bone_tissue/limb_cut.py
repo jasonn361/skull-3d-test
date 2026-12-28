@@ -548,7 +548,7 @@ class Level:
                     more.setdefault(k, []).extend(p for p in polys_of(g) if p.distance(grown[k]) < 0.02 * MM)
             if not more:
                 break
-            grown = {k: _area(unary_union([g, *more.get(k, [])]).buffer(0.01 * MM).buffer(-0.01 * MM)) for k, g in grown.items()}
+            grown = {k: _area(unary_union([g, *more.get(k, [])]).buffer(0.01 * MM).buffer(-0.01 * MM).buffer(0)) for k, g in grown.items()}      # (the last step: an outline may cross itself after the two before it)
         grown = {k: _area(g.buffer(-0.2 * MM, join_style=1).buffer(0.2 * MM, join_style=1)) for k, g in grown.items()}      # (no hair-thin tongues)
         grown = {k: _area(unary_union([q for q in polys_of(g) if q.area > 0.02 * max(p.area for p in polys_of(g))])) for k, g in grown.items()}
         # ---- a muscle whose model is cut in two pieces here (its two heads, or two parts of it) shows both: they meet along
