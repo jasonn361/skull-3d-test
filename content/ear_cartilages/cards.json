@@ -18,43 +18,43 @@
    "text": {
     "core": [
      {
-      "vi": "Sụn loa tai là một mảnh sụn chun mỏng nằm dưới da; nó tạo nên khung và hình dạng của loa tai.",
-      "en": "The auricular cartilage is a single thin plate of elastic cartilage under the skin; it gives the auricle its frame and its shape.",
+      "vi": "Sụn loa tai là một mảnh sụn chun mỏng nằm dưới da; sụn này tạo nên khung và hình dạng của loa tai.",
+      "en": "The auricular cartilage is a single thin plate of elastic cartilage beneath the skin; it forms the framework of the auricle and gives it its shape.",
       "facts_in_text": [
        "f.ear.auricular_cartilage.identity"
       ]
      },
      {
       "vi": "Dái tai không có sụn, chỉ có mô xơ và mô mỡ, nên mềm.",
-      "en": "The lobule has no cartilage, only fibrous tissue and fat, so it is soft.",
+      "en": "The lobule contains no cartilage, only fibrous tissue and fat, and is therefore soft.",
       "facts_in_text": [
        "f.ear.auricular_cartilage.lobule"
       ]
      },
      {
       "vi": "Sụn có các gờ: gờ nhĩ luân ở vành ngoài, gờ đối nhĩ luân chạy song song ở phía trước gờ này, bình tai ở trước lỗ ống tai ngoài và gờ đối bình ở phía đối diện.",
-      "en": "Its ridges are the helix, the outer rim; the antihelix, which runs parallel in front of it; the tragus, in front of the opening of the ear canal; and the antitragus opposite it.",
+      "en": "Its ridges are the helix, which forms the outer rim; the antihelix, which runs parallel to the helix and in front of it; the tragus, in front of the opening of the external acoustic meatus; and the antitragus, opposite the tragus.",
       "facts_in_text": [
        "f.ear.auricular_cartilage.ridges"
       ]
      },
      {
-      "vi": "Các chỗ lõm là hố thuyền giữa gờ nhĩ luân và gờ đối nhĩ luân, hố tam giác giữa hai trụ đối nhĩ luân, và xoắn tai, chỗ lõm sâu dẫn vào ống tai ngoài.",
-      "en": "Its hollows are the scapha, between helix and antihelix; the triangular fossa, between the two crura of the antihelix; and the concha, the deep hollow that leads into the ear canal.",
+      "vi": "Các chỗ lõm gồm hố thuyền giữa gờ nhĩ luân và gờ đối nhĩ luân, hố tam giác giữa hai trụ đối nhĩ luân, và xoắn tai, chỗ lõm sâu dẫn vào ống tai ngoài.",
+      "en": "Its depressions are the scapha, between the helix and the antihelix; the triangular fossa, between the two crura of the antihelix; and the concha, the deep depression that leads into the external acoustic meatus.",
       "facts_in_text": [
        "f.ear.auricular_cartilage.hollows"
       ]
      },
      {
       "vi": "Sụn loa tai liên tiếp với sụn của ống tai ngoài; phần sụn này chiếm một phần ba ngoài của ống.",
-      "en": "It is continuous with the cartilage of the external acoustic meatus, which makes up the outer third of the canal.",
+      "en": "It is continuous with the cartilage of the external acoustic meatus, which forms the lateral third of the meatus.",
       "facts_in_text": [
        "f.ear.auricular_cartilage.canal"
       ]
      },
      {
       "vi": "Loa tai hứng sóng âm và dẫn vào ống tai ngoài.",
-      "en": "The auricle collects sound waves and leads them into the external acoustic meatus.",
+      "en": "The auricle collects sound waves and directs them into the external acoustic meatus.",
       "facts_in_text": [
        "f.ear.auricular_cartilage.sound"
       ]
@@ -63,21 +63,21 @@
     "extra": [
      {
       "vi": "Giữa bình tai và gờ nhĩ luân, sụn có một chỗ hở, được lấp bằng mô xơ.",
-      "en": "Between the tragus and the helix the cartilage has a gap, closed by fibrous tissue.",
+      "en": "Between the tragus and the helix the cartilage has a gap, which is closed by fibrous tissue.",
       "facts_in_text": [
        "f.ear.auricular_cartilage.gap"
       ]
      },
      {
       "vi": "Mặt trong của loa tai nhô lên ở những chỗ mặt ngoài lõm xuống.",
-      "en": "The inner surface of the auricle bulges where its outer surface is hollow.",
+      "en": "The medial surface of the auricle is elevated where its lateral surface is depressed.",
       "facts_in_text": [
        "f.ear.auricular_cartilage.back"
       ]
      },
      {
       "vi": "Dây chằng trước nối sụn, ở chỗ bắt đầu của gờ nhĩ luân, với rễ mỏm gò má của xương thái dương; dây chằng sau nối mặt sau xoắn tai với mỏm chũm.",
-      "en": "The anterior ligament ties the cartilage, where the helix begins, to the root of the zygomatic process of the temporal bone; the posterior ligament ties the back of the concha to the mastoid process.",
+      "en": "The anterior ligament connects the cartilage, at the beginning of the helix, to the root of the zygomatic process of the temporal bone; the posterior ligament connects the posterior surface of the concha to the mastoid process.",
       "facts_in_text": [
        "f.ear.auricular_cartilage.ligaments"
       ]
@@ -111,21 +111,21 @@
     "core": [
      {
       "vi": "Tai ngoài gồm loa tai và ống tai ngoài. Mô hình này chỉ có sụn của loa tai, dựng theo hình dạng của chính loa tai.",
-      "en": "The external ear is the auricle and the external acoustic meatus. This model has the cartilage of the auricle only, built from the shape of the auricle itself.",
+      "en": "The external ear consists of the auricle and the external acoustic meatus. This model shows only the cartilage of the auricle, built from the shape of the auricle itself.",
       "facts_in_text": [
        "f.external_ear.list"
       ]
      },
      {
       "vi": "Loa tai gồm da, sụn, dây chằng và cơ.",
-      "en": "The auricle is made of skin, cartilage, ligaments and muscles.",
+      "en": "The auricle consists of skin, cartilage, ligaments and muscles.",
       "facts_in_text": [
        "f.external_ear.made"
       ]
      },
      {
-      "vi": "Ống tai ngoài có một phần ba ngoài bằng sụn và hai phần ba trong bằng xương thái dương.",
-      "en": "The outer third of the external acoustic meatus is cartilage, the inner two thirds are the temporal bone.",
+      "vi": "Một phần ba ngoài của ống tai ngoài là phần sụn, hai phần ba trong là phần xương thuộc xương thái dương.",
+      "en": "The lateral third of the external acoustic meatus is cartilaginous; the medial two thirds are formed by the temporal bone.",
       "facts_in_text": [
        "f.external_ear.meatus"
       ]

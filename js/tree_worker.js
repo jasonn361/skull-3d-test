@@ -63,7 +63,9 @@ function buildOne( geometry, options ) {
       const t1 = performance.now();
       try {
         // the geometry may have gone (a level switch) while its tree was made: then nothing to do
-        if ( geometry.attributes.position === pos ) geometry.boundsTree = MeshBVH.deserialize( data.serialized, geometry, { setIndex: true } );
+        // (a tree beside the corners' order leaves that order as it is: the corners of a part that is on screen already are
+        // not written again, see js/together.js)
+        if ( geometry.attributes.position === pos ) geometry.boundsTree = MeshBVH.deserialize( data.serialized, geometry, { setIndex: ! ( options?.indirect && geometry.index ) } );
       } catch ( e ) { giveUp(); resolve( null ); return; }
       main += performance.now() - t1;
       resolve( main );

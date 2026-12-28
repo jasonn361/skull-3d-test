@@ -12,7 +12,7 @@
    },
    "text": {
     "vi": "Nguyên ủy: mặt dưới cánh nhỏ xương bướm, trên ống thị giác.",
-    "en": "Origin: the underside of the lesser wing of the sphenoid, above the optic canal."
+    "en": "Origin: the inferior surface of the lesser wing of the sphenoid, above the optic canal."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -70,7 +70,7 @@
    },
    "text": {
     "vi": "Động tác: nâng mi trên, mở mắt.",
-    "en": "Action: raises the upper eyelid, opening the eye."
+    "en": "Action: elevates the upper eyelid, opening the eye."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -97,7 +97,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -178,8 +178,8 @@
     "en": "superior rectus"
    },
    "text": {
-    "vi": "Bám tận: củng mạc, nửa trên nhãn cầu phía trước.",
-    "en": "Insertion: the sclera on the upper front of the eyeball."
+    "vi": "Bám tận: củng mạc ở mặt trên nhãn cầu, về phía trước.",
+    "en": "Insertion: the sclera on the superior surface of the eyeball, anteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -207,7 +207,7 @@
    },
    "text": {
     "vi": "Động tác: đưa nhãn cầu lên trên và vào trong.",
-    "en": "Action: turns the eye up and in."
+    "en": "Action: turns the eye upwards and medially."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -234,7 +234,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -312,8 +312,8 @@
     "en": "inferior rectus"
    },
    "text": {
-    "vi": "Bám tận: củng mạc, nửa dưới nhãn cầu phía trước.",
-    "en": "Insertion: the sclera on the lower front of the eyeball."
+    "vi": "Bám tận: củng mạc ở mặt dưới nhãn cầu, về phía trước.",
+    "en": "Insertion: the sclera on the inferior surface of the eyeball, anteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -341,7 +341,7 @@
    },
    "text": {
     "vi": "Động tác: đưa nhãn cầu xuống dưới và vào trong.",
-    "en": "Action: turns the eye down and in."
+    "en": "Action: turns the eye downwards and medially."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -368,7 +368,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -475,7 +475,7 @@
    },
    "text": {
     "vi": "Động tác: đưa nhãn cầu vào trong.",
-    "en": "Action: turns the eye inward (adduction)."
+    "en": "Action: turns the eye medially (adduction)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -502,7 +502,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -609,7 +609,7 @@
    },
    "text": {
     "vi": "Động tác: đưa nhãn cầu ra ngoài.",
-    "en": "Action: turns the eye outward (abduction)."
+    "en": "Action: turns the eye laterally (abduction)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -636,7 +636,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn ngoài (dây VI).",
-    "en": "Nerve supply: abducens nerve (CN VI)."
+    "en": "Nerve: abducens nerve (CN VI)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -717,7 +717,7 @@
    },
    "text": {
     "vi": "Bám tận: củng mạc phía sau – ngoài nhãn cầu, sau khi gân vòng qua ròng rọc.",
-    "en": "Insertion: the sclera at the back and outer side of the eyeball, after its tendon turns through the trochlea."
+    "en": "Insertion: the sclera on the posterolateral aspect of the eyeball, after its tendon has passed through the trochlea."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -745,7 +745,7 @@
    },
    "text": {
     "vi": "Động tác: đưa nhãn cầu xuống dưới và ra ngoài.",
-    "en": "Action: turns the eye down and out."
+    "en": "Action: turns the eye downwards and laterally."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -772,7 +772,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh ròng rọc (dây IV).",
-    "en": "Nerve supply: trochlear nerve (CN IV)."
+    "en": "Nerve: trochlear nerve (CN IV)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -826,7 +826,7 @@
    },
    "text": {
     "vi": "Nguyên ủy: mặt ổ mắt xương hàm trên (sàn ổ mắt), phía trước.",
-    "en": "Origin: the orbital surface of the maxilla (front of the orbital floor)."
+    "en": "Origin: the orbital surface of the maxilla (anterior part of the floor of the orbit)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -856,7 +856,7 @@
    },
    "text": {
     "vi": "Bám tận: củng mạc phía sau – ngoài nhãn cầu.",
-    "en": "Insertion: the sclera at the back and outer side of the eyeball."
+    "en": "Insertion: the sclera on the posterolateral aspect of the eyeball."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -884,7 +884,7 @@
    },
    "text": {
     "vi": "Động tác: đưa nhãn cầu lên trên và ra ngoài.",
-    "en": "Action: turns the eye up and out."
+    "en": "Action: turns the eye upwards and laterally."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -911,7 +911,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
-    "en": "Nerve supply: oculomotor nerve (CN III)."
+    "en": "Nerve: oculomotor nerve (CN III)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -995,8 +995,8 @@
     "en": "common tendinous ring"
    },
    "text": {
-    "vi": "Động tác: là chỗ bám chung của bốn cơ thẳng.",
-    "en": "Action: the shared origin of the four rectus muscles."
+    "vi": "Chức năng: là nguyên ủy chung của bốn cơ thẳng.",
+    "en": "Function: the common origin of the four rectus muscles."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1115,7 +1115,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1267,7 +1267,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1324,7 +1324,7 @@
    },
    "text": {
     "vi": "Nguyên ủy: cân phía trên loa tai.",
-    "en": "Origin: the fascia above the ear."
+    "en": "Origin: the fascia above the auricle."
    },
    "depth": "extra",
    "status": "cross_checked",
@@ -1386,7 +1386,7 @@
    },
    "text": {
     "vi": "Động tác: làm căng da đầu (cơ kém phát triển).",
-    "en": "Action: tightens the scalp (a poorly developed muscle)."
+    "en": "Action: tenses the scalp (a poorly developed muscle)."
    },
    "depth": "extra",
    "status": "cross_checked",
@@ -1416,7 +1416,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "extra",
    "status": "cross_checked",
@@ -1466,8 +1466,8 @@
     "en": "epicranial aponeurosis"
    },
    "text": {
-    "vi": "Động tác: nối bụng trán với bụng chẩm của cơ chẩm trán.",
-    "en": "Action: the sheet of tendon joining the frontal and occipital bellies of occipitofrontalis."
+    "vi": "Chức năng: nối bụng trán với bụng chẩm của cơ chẩm trán.",
+    "en": "Function: connects the frontal and occipital bellies of occipitofrontalis."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1531,8 +1531,8 @@
     "en": "orbicularis oculi"
    },
    "text": {
-    "vi": "Bám tận: da quanh bờ ổ mắt và sụn mi; các thớ mi gặp nhau ở đường đan mi ngoài.",
-    "en": "Insertion: the skin around the orbit and the tarsal plates; the eyelid fibres meet at the lateral palpebral raphe."
+    "vi": "Bám tận: da quanh bờ ổ mắt và sụn mi; các thớ của phần mi hợp lại ở đường đan mi ngoài.",
+    "en": "Insertion: the skin around the orbital margin and the tarsal plates; the palpebral fibres unite at the lateral palpebral raphe."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1562,8 +1562,8 @@
     "en": "orbicularis oculi"
    },
    "text": {
-    "vi": "Động tác: nhắm mắt: phần mi nhắm nhẹ (chớp mắt), phần ổ mắt nhắm chặt.",
-    "en": "Action: closes the eye: the eyelid part gently (blinking), the orbital part tightly."
+    "vi": "Động tác: nhắm mắt; phần mi làm mắt nhắm nhẹ (như khi chớp mắt), phần ổ mắt làm mắt nhắm chặt.",
+    "en": "Action: closes the eyelids, the palpebral part gently (as in blinking) and the orbital part tightly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1593,7 +1593,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh thái dương và gò má.",
-    "en": "Nerve supply: facial nerve (CN VII), temporal and zygomatic branches."
+    "en": "Nerve: facial nerve (CN VII), temporal and zygomatic branches."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1623,7 +1623,7 @@
    },
    "text": {
     "vi": "Mạch máu: động mạch góc (nhánh tận của động mạch mặt) và các nhánh lân cận.",
-    "en": "Blood supply: the angular artery (the end branch of the facial artery) and nearby branches."
+    "en": "Blood supply: the angular artery (the terminal branch of the facial artery) and nearby branches."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1714,7 +1714,7 @@
    },
    "text": {
     "vi": "Động tác: kéo lông mày xuống và vào trong, tạo nếp nhăn dọc giữa hai lông mày.",
-    "en": "Action: draws the eyebrows down and together, making vertical frown lines."
+    "en": "Action: draws the eyebrows downwards and medially, producing vertical frown lines."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1744,7 +1744,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh thái dương.",
-    "en": "Nerve supply: facial nerve (CN VII), temporal branch."
+    "en": "Nerve: facial nerve (CN VII), temporal branch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1862,7 +1862,7 @@
    },
    "text": {
     "vi": "Động tác: kéo đầu trong lông mày xuống, tạo nếp nhăn ngang ở sống mũi.",
-    "en": "Action: pulls the inner ends of the eyebrows down, making transverse wrinkles over the nose."
+    "en": "Action: draws the medial ends of the eyebrows downwards, producing transverse wrinkles over the bridge of the nose."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1892,7 +1892,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1921,8 +1921,8 @@
     "en": "procerus"
    },
    "text": {
-    "vi": "Mạch máu: động mạch mặt hoặc các nhánh của động mạch mắt (các nguồn khác nhau).",
-    "en": "Blood supply: the facial artery or branches of the ophthalmic artery (sources differ)."
+    "vi": "Mạch máu: động mạch mặt hoặc các nhánh của động mạch mắt (các sách ghi khác nhau).",
+    "en": "Blood supply: the facial artery or branches of the ophthalmic artery (textbooks differ)."
    },
    "depth": "core",
    "status": "sources_differ",
@@ -1978,8 +1978,8 @@
     "en": "nasalis"
    },
    "text": {
-    "vi": "Bám tận: phần ngang: cân trên sống mũi; phần cánh: sụn cánh mũi.",
-    "en": "Insertion: transverse part: an aponeurosis over the bridge of the nose; alar part: the alar cartilage."
+    "vi": "Bám tận: phần ngang vào cân trên sống mũi; phần cánh vào sụn cánh mũi.",
+    "en": "Insertion: the transverse part into an aponeurosis over the bridge of the nose; the alar part into the alar cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2010,7 +2010,7 @@
    },
    "text": {
     "vi": "Động tác: phần ngang làm hẹp lỗ mũi; phần cánh làm nở lỗ mũi.",
-    "en": "Action: the transverse part narrows the nostril; the alar part widens it."
+    "en": "Action: the transverse part compresses the nostril; the alar part dilates it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2040,7 +2040,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2161,7 +2161,7 @@
    },
    "text": {
     "vi": "Động tác: kéo vách mũi xuống, làm nở lỗ mũi.",
-    "en": "Action: pulls the nasal septum down, widening the nostrils."
+    "en": "Action: depresses the nasal septum, widening the nostrils."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2191,7 +2191,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2339,7 +2339,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2393,7 +2393,7 @@
    },
    "text": {
     "vi": "Nguyên ủy: bờ ngoài ổ mắt và mặt ngoài xương gò má.",
-    "en": "Origin: the outer rim of the orbit and the outer surface of the zygomatic bone."
+    "en": "Origin: the lateral margin of the orbit and the lateral surface of the zygomatic bone."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2481,7 +2481,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2538,7 +2538,7 @@
    },
    "text": {
     "vi": "Nguyên ủy: mặt ngoài xương gò má.",
-    "en": "Origin: the outer surface of the zygomatic bone."
+    "en": "Origin: the lateral surface of the zygomatic bone."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2632,7 +2632,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2686,7 +2686,7 @@
    },
    "text": {
     "vi": "Nguyên ủy: mặt ngoài xương gò má, phía sau.",
-    "en": "Origin: the outer surface of the zygomatic bone, towards the back."
+    "en": "Origin: the lateral surface of the zygomatic bone, posteriorly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2750,7 +2750,7 @@
    },
    "text": {
     "vi": "Động tác: kéo góc miệng lên trên và ra ngoài (cười).",
-    "en": "Action: pulls the corner of the mouth up and out (smiling)."
+    "en": "Action: draws the angle of the mouth upwards and laterally (smiling)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2780,7 +2780,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2901,7 +2901,7 @@
    },
    "text": {
     "vi": "Động tác: nâng góc miệng.",
-    "en": "Action: raises the corner of the mouth."
+    "en": "Action: elevates the angle of the mouth."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2931,7 +2931,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3050,7 +3050,7 @@
    },
    "text": {
     "vi": "Động tác: kéo góc miệng sang bên.",
-    "en": "Action: pulls the corner of the mouth sideways."
+    "en": "Action: draws the angle of the mouth laterally."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3080,7 +3080,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3201,7 +3201,7 @@
    },
    "text": {
     "vi": "Động tác: kéo góc miệng xuống.",
-    "en": "Action: pulls the corner of the mouth down."
+    "en": "Action: depresses the angle of the mouth."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3231,7 +3231,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3349,7 +3349,7 @@
    },
    "text": {
     "vi": "Động tác: kéo môi dưới xuống và ra ngoài.",
-    "en": "Action: pulls the lower lip down and out."
+    "en": "Action: draws the lower lip downwards and laterally."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3379,7 +3379,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3497,7 +3497,7 @@
    },
    "text": {
     "vi": "Động tác: nâng và đưa môi dưới ra trước, làm nhăn da cằm.",
-    "en": "Action: raises and pushes out the lower lip, wrinkling the chin."
+    "en": "Action: elevates and protrudes the lower lip, wrinkling the skin of the chin."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3527,7 +3527,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3646,7 +3646,7 @@
    },
    "text": {
     "vi": "Động tác: khép môi và đưa môi ra trước.",
-    "en": "Action: closes and purses the lips."
+    "en": "Action: closes and protrudes the lips."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3676,7 +3676,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3732,8 +3732,8 @@
     "en": "buccinator"
    },
    "text": {
-    "vi": "Nguyên ủy: mặt ngoài mỏm huyệt răng xương hàm trên và xương hàm dưới (vùng răng hàm) và đường đan chân bướm – hàm dưới.",
-    "en": "Origin: the outer alveolar processes of the maxilla and mandible (molar region) and the pterygomandibular raphe."
+    "vi": "Nguyên ủy: mặt ngoài mỏm huyệt răng của xương hàm trên và xương hàm dưới (vùng răng hàm), đường đan chân bướm – hàm dưới.",
+    "en": "Origin: the external surfaces of the alveolar processes of the maxilla and mandible (molar region) and the pterygomandibular raphe."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3798,7 +3798,7 @@
    },
    "text": {
     "vi": "Động tác: ép má vào răng (thổi, mút, nhai).",
-    "en": "Action: presses the cheek against the teeth (blowing, sucking, chewing)."
+    "en": "Action: compresses the cheek against the teeth (blowing, sucking, chewing)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3828,7 +3828,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh má.",
-    "en": "Nerve supply: facial nerve (CN VII), buccal branch."
+    "en": "Nerve: facial nerve (CN VII), buccal branch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3918,7 +3918,7 @@
    },
    "text": {
     "vi": "Bám tận: mỏm vẹt và bờ trước ngành xương hàm dưới.",
-    "en": "Insertion: the coronoid process and the front border of the ramus of the mandible."
+    "en": "Insertion: the coronoid process and the anterior border of the ramus of the mandible."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3952,7 +3952,7 @@
    },
    "text": {
     "vi": "Động tác: nâng hàm dưới; các thớ sau kéo hàm ra sau.",
-    "en": "Action: raises the mandible; its back fibres pull the jaw back."
+    "en": "Action: elevates the mandible; its posterior fibres retract it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3982,7 +3982,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hàm dưới (V3), các nhánh thái dương sâu.",
-    "en": "Nerve supply: mandibular nerve (V3), deep temporal branches."
+    "en": "Nerve: mandibular nerve (V3), deep temporal branches."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4035,8 +4035,8 @@
     "en": "masseter"
    },
    "text": {
-    "vi": "Nguyên ủy: bờ dưới và mặt trong cung gò má; phần nông cả mỏm gò má xương hàm trên.",
-    "en": "Origin: the lower border and inner surface of the zygomatic arch; the superficial part also from the zygomatic process of the maxilla."
+    "vi": "Nguyên ủy: bờ dưới và mặt trong cung gò má; phần nông còn có nguyên ủy ở mỏm gò má xương hàm trên.",
+    "en": "Origin: the inferior border and medial surface of the zygomatic arch; the superficial part also from the zygomatic process of the maxilla."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4070,7 +4070,7 @@
    },
    "text": {
     "vi": "Bám tận: mặt ngoài ngành và góc xương hàm dưới.",
-    "en": "Insertion: the outer surface of the ramus and angle of the mandible."
+    "en": "Insertion: the lateral surface of the ramus and angle of the mandible."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4104,7 +4104,7 @@
    },
    "text": {
     "vi": "Động tác: nâng hàm dưới, cắn chặt hai hàm răng.",
-    "en": "Action: raises the mandible, closing the teeth together."
+    "en": "Action: elevates the mandible, clenching the teeth."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4134,7 +4134,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hàm dưới (V3), thần kinh cơ cắn.",
-    "en": "Nerve supply: mandibular nerve (V3), masseteric nerve."
+    "en": "Nerve: mandibular nerve (V3), masseteric nerve."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4187,8 +4187,8 @@
     "en": "lateral pterygoid"
    },
    "text": {
-    "vi": "Nguyên ủy: bó trên: mặt dưới cánh lớn xương bướm; bó dưới: mặt ngoài mảnh ngoài mỏm chân bướm.",
-    "en": "Origin: upper head: the underside of the greater wing of the sphenoid; lower head: the outer surface of the lateral pterygoid plate."
+    "vi": "Nguyên ủy: bó trên ở mặt dưới cánh lớn xương bướm; bó dưới ở mặt ngoài mảnh ngoài mỏm chân bướm.",
+    "en": "Origin: the superior head arises from the inferior surface of the greater wing of the sphenoid; the inferior head from the lateral surface of the lateral pterygoid plate."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4255,8 +4255,8 @@
     "en": "lateral pterygoid"
    },
    "text": {
-    "vi": "Động tác: kéo lồi cầu và đĩa khớp ra trước: đưa hàm ra trước, há miệng, đưa hàm sang bên.",
-    "en": "Action: pulls the condyle and disc forward: pushes the jaw forward, opens the mouth, moves the jaw sideways."
+    "vi": "Động tác: kéo lồi cầu và đĩa khớp ra trước, nhờ đó đưa hàm dưới ra trước, há miệng và đưa hàm dưới sang bên.",
+    "en": "Action: draws the condyle and the articular disc forwards, thereby protruding the mandible, opening the mouth and moving the mandible to the side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4286,7 +4286,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hàm dưới (V3).",
-    "en": "Nerve supply: mandibular nerve (V3)."
+    "en": "Nerve: mandibular nerve (V3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4340,7 +4340,7 @@
    },
    "text": {
     "vi": "Nguyên ủy: mặt trong mảnh ngoài mỏm chân bướm, mỏm tháp xương khẩu cái và củ xương hàm trên.",
-    "en": "Origin: the inner surface of the lateral pterygoid plate, the pyramidal process of the palatine bone and the maxillary tuberosity."
+    "en": "Origin: the medial surface of the lateral pterygoid plate, the pyramidal process of the palatine bone and the maxillary tuberosity."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4375,7 +4375,7 @@
    },
    "text": {
     "vi": "Bám tận: mặt trong ngành và góc xương hàm dưới.",
-    "en": "Insertion: the inner surface of the ramus and angle of the mandible."
+    "en": "Insertion: the medial surface of the ramus and angle of the mandible."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4409,7 +4409,7 @@
    },
    "text": {
     "vi": "Động tác: nâng hàm dưới; cùng cơ chân bướm ngoài đưa hàm ra trước và sang bên.",
-    "en": "Action: raises the mandible; with the lateral pterygoid pushes the jaw forward and sideways."
+    "en": "Action: elevates the mandible; with lateral pterygoid it protrudes the mandible and moves it to the side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4439,7 +4439,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hàm dưới (V3).",
-    "en": "Nerve supply: mandibular nerve (V3)."
+    "en": "Nerve: mandibular nerve (V3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4523,7 +4523,7 @@
    },
    "text": {
     "vi": "Bám tận: toàn bộ mặt dưới lưỡi và thân xương móng.",
-    "en": "Insertion: the whole underside of the tongue and the body of the hyoid."
+    "en": "Insertion: the whole of the inferior surface of the tongue and the body of the hyoid."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4553,7 +4553,7 @@
    },
    "text": {
     "vi": "Động tác: thè lưỡi và hạ lưỡi.",
-    "en": "Action: pushes the tongue out and lowers it."
+    "en": "Action: protrudes and depresses the tongue."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4580,7 +4580,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hạ thiệt (dây XII).",
-    "en": "Nerve supply: hypoglossal nerve (CN XII)."
+    "en": "Nerve: hypoglossal nerve (CN XII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4665,7 +4665,7 @@
    },
    "text": {
     "vi": "Bám tận: mặt bên và mặt dưới lưỡi.",
-    "en": "Insertion: the side and underside of the tongue."
+    "en": "Insertion: the lateral and inferior surfaces of the tongue."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4693,7 +4693,7 @@
    },
    "text": {
     "vi": "Động tác: hạ lưỡi và kéo lưỡi ra sau.",
-    "en": "Action: lowers and pulls back the tongue."
+    "en": "Action: depresses and retracts the tongue."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4720,7 +4720,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh hạ thiệt (dây XII).",
-    "en": "Nerve supply: hypoglossal nerve (CN XII)."
+    "en": "Nerve: hypoglossal nerve (CN XII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4770,8 +4770,8 @@
     "en": "digastric"
    },
    "text": {
-    "vi": "Nguyên ủy: bụng trước: hố cơ hai bụng xương hàm dưới; bụng sau: khuyết chũm xương thái dương.",
-    "en": "Origin: anterior belly: the digastric fossa of the mandible; posterior belly: the mastoid notch of the temporal bone."
+    "vi": "Nguyên ủy: bụng trước ở hố cơ hai bụng xương hàm dưới; bụng sau ở khuyết chũm xương thái dương.",
+    "en": "Origin: the anterior belly arises from the digastric fossa of the mandible; the posterior belly from the mastoid notch of the temporal bone."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4805,7 +4805,7 @@
    },
    "text": {
     "vi": "Bám tận: gân trung gian dính vào thân và sừng lớn xương móng.",
-    "en": "Insertion: the intermediate tendon is held to the body and greater horn of the hyoid."
+    "en": "Insertion: the intermediate tendon is attached to the body and greater horn of the hyoid."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4839,7 +4839,7 @@
    },
    "text": {
     "vi": "Động tác: nâng xương móng; hạ hàm dưới (há miệng).",
-    "en": "Action: raises the hyoid; lowers the mandible (opens the mouth)."
+    "en": "Action: elevates the hyoid; depresses the mandible (opens the mouth)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4868,8 +4868,8 @@
     "en": "digastric"
    },
    "text": {
-    "vi": "Thần kinh: bụng trước: thần kinh cơ hàm móng (V3); bụng sau: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: anterior belly: nerve to mylohyoid (V3); posterior belly: facial nerve (CN VII)."
+    "vi": "Thần kinh: thần kinh cơ hàm móng (V3) cho bụng trước; thần kinh mặt (dây VII) cho bụng sau.",
+    "en": "Nerve: the nerve to mylohyoid (V3) to the anterior belly; the facial nerve (CN VII) to the posterior belly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4898,8 +4898,8 @@
     "en": "digastric"
    },
    "text": {
-    "vi": "Mạch máu: bụng trước: động mạch dưới cằm (nhánh của động mạch mặt); bụng sau: động mạch chẩm.",
-    "en": "Blood supply: anterior belly: the submental artery (a branch of the facial artery); posterior belly: the occipital artery."
+    "vi": "Mạch máu: động mạch dưới cằm (nhánh của động mạch mặt) cho bụng trước; động mạch chẩm cho bụng sau.",
+    "en": "Blood supply: the submental artery (a branch of the facial artery) to the anterior belly; the occipital artery to the posterior belly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4956,7 +4956,7 @@
    },
    "text": {
     "vi": "Bám tận: chỗ nối thân với sừng lớn xương móng.",
-    "en": "Insertion: the hyoid, where the body meets the greater horn."
+    "en": "Insertion: the hyoid, at the junction of the body and the greater horn."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4990,7 +4990,7 @@
    },
    "text": {
     "vi": "Động tác: nâng và kéo xương móng ra sau.",
-    "en": "Action: raises the hyoid and pulls it back."
+    "en": "Action: elevates and retracts the hyoid."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5020,7 +5020,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh mặt (dây VII).",
-    "en": "Nerve supply: facial nerve (CN VII)."
+    "en": "Nerve: facial nerve (CN VII)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5140,7 +5140,7 @@
    },
    "text": {
     "vi": "Động tác: nâng sàn miệng và xương móng; hạ hàm dưới.",
-    "en": "Action: raises the floor of the mouth and the hyoid; lowers the mandible."
+    "en": "Action: elevates the floor of the mouth and the hyoid; depresses the mandible."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5170,7 +5170,7 @@
    },
    "text": {
     "vi": "Thần kinh: thần kinh cơ hàm móng (nhánh V3).",
-    "en": "Nerve supply: nerve to mylohyoid (from V3)."
+    "en": "Nerve: nerve to mylohyoid (from V3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5257,7 +5257,7 @@
    },
    "text": {
     "vi": "Bám tận: mặt trước thân xương móng.",
-    "en": "Insertion: the front of the body of the hyoid."
+    "en": "Insertion: the anterior surface of the body of the hyoid."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5290,7 +5290,7 @@
    },
    "text": {
     "vi": "Động tác: kéo xương móng ra trước và lên trên.",
-    "en": "Action: pulls the hyoid forward and up."
+    "en": "Action: draws the hyoid forwards and upwards."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5319,8 +5319,8 @@
     "en": "geniohyoid"
    },
    "text": {
-    "vi": "Thần kinh: sợi thần kinh C1 đi theo thần kinh hạ thiệt.",
-    "en": "Nerve supply: C1 fibres carried by the hypoglossal nerve."
+    "vi": "Thần kinh: các sợi của thần kinh C1 đi theo thần kinh hạ thiệt.",
+    "en": "Nerve: C1 fibres carried by the hypoglossal nerve."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5368,7 +5368,7 @@
    "about": "hn_extraocular",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ ngoài nhãn cầu gồm: cơ nâng mi trên, cơ thẳng trên, cơ thẳng dưới, cơ thẳng trong, cơ thẳng ngoài, cơ chéo trên, cơ chéo dưới, vòng gân chung.",
+    "vi": "Các cơ ngoài nhãn cầu gồm cơ nâng mi trên, cơ thẳng trên, cơ thẳng dưới, cơ thẳng trong, cơ thẳng ngoài, cơ chéo trên, cơ chéo dưới và vòng gân chung.",
     "en": "Extra-ocular muscles: levator palpebrae superioris, superior rectus, inferior rectus, medial rectus, lateral rectus, superior oblique, inferior oblique, common tendinous ring."
    },
    "depth": "core",
@@ -5390,7 +5390,7 @@
    "about": "hn_epicranius",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ trên sọ gồm: bụng trán cơ chẩm trán, bụng chẩm cơ chẩm trán, cơ thái dương đỉnh, cân trên sọ.",
+    "vi": "Các cơ trên sọ gồm bụng trán cơ chẩm trán, bụng chẩm cơ chẩm trán, cơ thái dương đỉnh và cân trên sọ.",
     "en": "Epicranius: frontal belly of occipitofrontalis, occipital belly of occipitofrontalis, temporoparietalis, epicranial aponeurosis."
    },
    "depth": "core",
@@ -5415,7 +5415,7 @@
    "about": "hn_eyelid",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ quanh ổ mắt gồm: cơ vòng mắt, cơ cau mày.",
+    "vi": "Các cơ quanh ổ mắt gồm cơ vòng mắt và cơ cau mày.",
     "en": "Muscles around the orbit: orbicularis oculi, corrugator supercilii."
    },
    "depth": "core",
@@ -5440,7 +5440,7 @@
    "about": "hn_nose",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ mũi gồm: cơ mảnh khảnh, cơ mũi, cơ hạ vách mũi.",
+    "vi": "Các cơ mũi gồm cơ mảnh khảnh, cơ mũi và cơ hạ vách mũi.",
     "en": "Muscles of the nose: procerus, nasalis, depressor septi nasi."
    },
    "depth": "core",
@@ -5465,7 +5465,7 @@
    "about": "hn_mouth",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ quanh miệng gồm: cơ nâng môi trên cánh mũi, cơ nâng môi trên, cơ gò má bé, cơ gò má lớn, cơ nâng góc miệng, cơ cười, cơ hạ góc miệng, cơ hạ môi dưới, cơ cằm, cơ vòng miệng, cơ mút.",
+    "vi": "Các cơ quanh miệng gồm cơ nâng môi trên cánh mũi, cơ nâng môi trên, cơ gò má bé, cơ gò má lớn, cơ nâng góc miệng, cơ cười, cơ hạ góc miệng, cơ hạ môi dưới, cơ cằm, cơ vòng miệng và cơ mút.",
     "en": "Muscles around the mouth: levator labii superioris alaeque nasi, levator labii superioris, zygomaticus minor, zygomaticus major, levator anguli oris, risorius, depressor anguli oris, depressor labii inferioris, mentalis, orbicularis oris, buccinator."
    },
    "depth": "core",
@@ -5490,7 +5490,7 @@
    "about": "hn_mastication",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ nhai gồm: cơ thái dương, cơ cắn, cơ chân bướm ngoài, cơ chân bướm trong.",
+    "vi": "Các cơ nhai gồm cơ thái dương, cơ cắn, cơ chân bướm ngoài và cơ chân bướm trong.",
     "en": "Muscles of mastication: temporalis, masseter, lateral pterygoid, medial pterygoid."
    },
    "depth": "core",
@@ -5515,7 +5515,7 @@
    "about": "hn_tongue",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ lưỡi gồm: cơ cằm lưỡi, cơ móng lưỡi.",
+    "vi": "Các cơ lưỡi gồm cơ cằm lưỡi và cơ móng lưỡi.",
     "en": "Muscles of the tongue: genioglossus, hyoglossus."
    },
    "depth": "core",
@@ -5537,7 +5537,7 @@
    "about": "hn_suprahyoid",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ trên móng gồm: cơ nhị thân, cơ trâm móng, cơ hàm móng, cơ cằm móng.",
+    "vi": "Các cơ trên móng gồm cơ nhị thân, cơ trâm móng, cơ hàm móng và cơ cằm móng.",
     "en": "Suprahyoid muscles: digastric, stylohyoid, mylohyoid, geniohyoid."
    },
    "depth": "core",
@@ -5567,7 +5567,7 @@
    },
    "text": {
     "vi": "Phần ổ mắt đi từ bờ trong ổ mắt và chạy vòng quanh cả ổ mắt.",
-    "en": "The orbital part arises from the medial margin of the orbit and runs in a ring round the whole orbit."
+    "en": "The orbital part arises from the medial margin of the orbit and encircles the whole orbit."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5593,8 +5593,8 @@
     "en": "orbicularis oculi"
    },
    "text": {
-    "vi": "Phần này nhắm chặt mắt.",
-    "en": "It closes the eye tightly."
+    "vi": "Phần này làm mắt nhắm chặt.",
+    "en": "It closes the eyelids tightly."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5618,7 +5618,7 @@
    },
    "text": {
     "vi": "Phần mi đi từ dây chằng mi trong và chạy trong hai mi đến góc mắt ngoài.",
-    "en": "The palpebral part arises from the medial palpebral ligament and runs through both eyelids to the outer corner of the eye."
+    "en": "The palpebral part arises from the medial palpebral ligament and passes through both eyelids to the lateral angle of the eye."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5641,7 +5641,7 @@
     "en": "orbicularis oculi"
    },
    "text": {
-    "vi": "Phần này nhắm mắt nhẹ nhàng, như khi chớp mắt.",
+    "vi": "Phần này làm mắt nhắm nhẹ, như khi chớp mắt.",
     "en": "It closes the eyelids gently, as in blinking."
    },
    "depth": "core",
@@ -5666,7 +5666,7 @@
    },
    "text": {
     "vi": "Phần nông đi từ 2/3 trước bờ dưới cung gò má chếch xuống dưới và ra sau, đến ngành và góc xương hàm dưới.",
-    "en": "The superficial part runs from the front two thirds of the lower border of the zygomatic arch down and back to the ramus and the angle of the mandible."
+    "en": "The superficial part passes downwards and backwards from the anterior two thirds of the inferior border of the zygomatic arch to the ramus and the angle of the mandible."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5690,7 +5690,7 @@
    },
    "text": {
     "vi": "Phần sâu đi từ mặt trong cung gò má xuống phần trên ngành xương hàm dưới và mỏm vẹt.",
-    "en": "The deep part runs from the inner surface of the zygomatic arch down to the upper part of the ramus of the mandible and the coronoid process."
+    "en": "The deep part passes downwards from the medial surface of the zygomatic arch to the upper part of the ramus of the mandible and the coronoid process."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5714,7 +5714,7 @@
    },
    "text": {
     "vi": "Bó trên có nguyên ủy ở mặt dưới và mào dưới thái dương của cánh lớn xương bướm.",
-    "en": "The superior head arises from the underside and the infratemporal crest of the greater wing of the sphenoid."
+    "en": "The superior head arises from the inferior surface and the infratemporal crest of the greater wing of the sphenoid."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5738,7 +5738,7 @@
    },
    "text": {
     "vi": "Bó dưới có nguyên ủy ở mặt ngoài mảnh ngoài mỏm chân bướm.",
-    "en": "The inferior head arises from the outer surface of the lateral pterygoid plate."
+    "en": "The inferior head arises from the lateral surface of the lateral pterygoid plate."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5765,7 +5765,7 @@
    },
    "text": {
     "vi": "Bụng trước đi từ hố cơ hai bụng của xương hàm dưới ra sau đến gân trung gian.",
-    "en": "The anterior belly runs from the digastric fossa of the mandible back to the intermediate tendon."
+    "en": "The anterior belly passes backwards from the digastric fossa of the mandible to the intermediate tendon."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5816,7 +5816,7 @@
    },
    "text": {
     "vi": "Bụng sau đi từ khuyết chũm xương thái dương chếch xuống dưới và ra trước đến gân trung gian.",
-    "en": "The posterior belly runs from the mastoid notch of the temporal bone down and forwards to the intermediate tendon."
+    "en": "The posterior belly passes downwards and forwards from the mastoid notch of the temporal bone to the intermediate tendon."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5870,7 +5870,7 @@
    },
    "text": {
     "vi": "Gân trung gian nối hai bụng cơ; gân xuyên qua cơ trâm móng và được giữ vào thân và sừng lớn xương móng.",
-    "en": "The intermediate tendon joins the two bellies; it passes through stylohyoid and is held to the body and the greater horn of the hyoid bone."
+    "en": "The intermediate tendon connects the two bellies; it passes through stylohyoid and is attached to the body and the greater horn of the hyoid bone."
    },
    "depth": "core",
    "status": "cross_checked",

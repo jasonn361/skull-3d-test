@@ -654,7 +654,7 @@
    "id": "set.spinous_process.c7_t12",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống cổ VII đến đốt sống ngực XII",
+    "vi": "mỏm gai các đốt sống từ cổ VII đến ngực XII",
     "en": "spinous processes of C7 to T12"
    },
    "members": [
@@ -678,7 +678,7 @@
    "id": "set.spinous_process.t6_t12",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống ngực VI đến XII",
+    "vi": "mỏm gai các đốt sống ngực VI đến XII",
     "en": "spinous processes of T6 to T12"
    },
    "members": [
@@ -696,7 +696,7 @@
    "id": "set.rib.9_12",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn IX đến XII",
+    "vi": "các xương sườn IX đến XII",
     "en": "ribs 9 to 12"
    },
    "members": [
@@ -711,7 +711,7 @@
    "id": "set.spinous_process.t2_t5",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống ngực II đến V",
+    "vi": "mỏm gai các đốt sống ngực II đến V",
     "en": "spinous processes of T2 to T5"
    },
    "members": [
@@ -726,7 +726,7 @@
    "id": "set.transverse_process.c1_c4",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống cổ I đến IV",
+    "vi": "mỏm ngang các đốt sống cổ I đến IV",
     "en": "transverse processes of C1 to C4"
    },
    "members": [
@@ -741,7 +741,7 @@
    "id": "set.spinous_process.c7_t3",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống cổ VII đến đốt sống ngực III",
+    "vi": "mỏm gai các đốt sống từ cổ VII đến ngực III",
     "en": "spinous processes of C7 to T3"
    },
    "members": [
@@ -756,7 +756,7 @@
    "id": "set.spinous_process.t11_l2",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống ngực XI đến đốt sống thắt lưng II",
+    "vi": "mỏm gai các đốt sống từ ngực XI đến thắt lưng II",
     "en": "spinous processes of T11 to L2"
    },
    "members": [
@@ -771,7 +771,7 @@
    "id": "set.intercostal_nerve.9_11",
    "layer": "nerve",
    "names": {
-    "vi": "thần kinh gian sườn IX đến XI",
+    "vi": "các thần kinh gian sườn IX đến XI",
     "en": "intercostal nerves 9 to 11"
    },
    "members": [
@@ -785,7 +785,7 @@
    "id": "set.spinous_process.t3_t6",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống ngực III đến VI",
+    "vi": "mỏm gai các đốt sống ngực III đến VI",
     "en": "spinous processes of T3 to T6"
    },
    "members": [
@@ -800,7 +800,7 @@
    "id": "set.transverse_process.c1_c3",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống cổ I đến III",
+    "vi": "mỏm ngang các đốt sống cổ I đến III",
     "en": "transverse processes of C1 to C3"
    },
    "members": [
@@ -814,7 +814,7 @@
    "id": "set.rib_angle.1_12",
    "layer": "bone",
    "names": {
-    "vi": "góc sườn I đến XII",
+    "vi": "góc các xương sườn I đến XII",
     "en": "angles of ribs 1 to 12"
    },
    "members": [
@@ -837,7 +837,7 @@
    "id": "set.transverse_process.c4_c7",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống cổ IV đến VII",
+    "vi": "mỏm ngang các đốt sống cổ IV đến VII",
     "en": "transverse processes of C4 to C7"
    },
    "members": [
@@ -852,7 +852,7 @@
    "id": "set.transverse_process.t1_t5",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống ngực I đến V",
+    "vi": "mỏm ngang các đốt sống ngực I đến V",
     "en": "transverse processes of T1 to T5"
    },
    "members": [
@@ -868,7 +868,7 @@
    "id": "set.transverse_process.t1_t12",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống ngực I đến XII",
+    "vi": "mỏm ngang các đốt sống ngực I đến XII",
     "en": "transverse processes of T1 to T12"
    },
    "members": [
@@ -891,7 +891,7 @@
    "id": "set.transverse_process.c2_c6",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống cổ II đến VI",
+    "vi": "mỏm ngang các đốt sống cổ II đến VI",
     "en": "transverse processes of C2 to C6"
    },
    "members": [
@@ -907,7 +907,7 @@
    "id": "set.rib.7_12",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn VII đến XII",
+    "vi": "các xương sườn VII đến XII",
     "en": "ribs 7 to 12"
    },
    "members": [
@@ -924,7 +924,7 @@
    "id": "set.spinous_process.c2_c4",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống cổ II đến IV",
+    "vi": "mỏm gai các đốt sống cổ II đến IV",
     "en": "spinous processes of C2 to C4"
    },
    "members": [
@@ -938,7 +938,7 @@
    "id": "set.spinous_process.t2_t8",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống ngực II đến VIII",
+    "vi": "mỏm gai các đốt sống ngực II đến VIII",
     "en": "spinous processes of T2 to T8"
    },
    "members": [
@@ -956,7 +956,7 @@
    "id": "set.transverse_process.c4_t10",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống cổ IV đến đốt sống ngực X",
+    "vi": "mỏm ngang các đốt sống từ cổ IV đến ngực X",
     "en": "transverse processes of C4 to T10"
    },
    "members": [
@@ -981,7 +981,7 @@
    "id": "set.spinous_process.c2_t4",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống cổ II đến đốt sống ngực IV",
+    "vi": "mỏm gai các đốt sống từ cổ II đến ngực IV",
     "en": "spinous processes of C2 to T4"
    },
    "members": [
@@ -1002,7 +1002,7 @@
    "id": "set.mammillary_process.l1_l5",
    "layer": "bone",
    "names": {
-    "vi": "mỏm núm vú đốt sống thắt lưng I đến V",
+    "vi": "mỏm núm vú các đốt sống thắt lưng I đến V",
     "en": "mammillary processes of L1 to L5"
    },
    "members": [
@@ -1018,7 +1018,7 @@
    "id": "set.articular_process.c4_c7",
    "layer": "bone",
    "names": {
-    "vi": "mỏm khớp đốt sống cổ IV đến VII",
+    "vi": "mỏm khớp các đốt sống cổ IV đến VII",
     "en": "articular processes of C4 to C7"
    },
    "members": [
@@ -1033,7 +1033,7 @@
    "id": "set.spinous_process.c2_l5",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống cổ II đến đốt sống thắt lưng V",
+    "vi": "mỏm gai các đốt sống từ cổ II đến thắt lưng V",
     "en": "spinous processes of C2 to L5"
    },
    "members": [
@@ -1067,7 +1067,7 @@
    "id": "set.transverse_process.t2_t12",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống ngực II đến XII",
+    "vi": "mỏm ngang các đốt sống ngực II đến XII",
     "en": "transverse processes of T2 to T12"
    },
    "members": [
@@ -1089,7 +1089,7 @@
    "id": "set.lamina.t1_t11",
    "layer": "bone",
    "names": {
-    "vi": "mảnh cung đốt sống ngực I đến XI",
+    "vi": "mảnh cung các đốt sống ngực I đến XI",
     "en": "laminae of T1 to T11"
    },
    "members": [
@@ -1111,7 +1111,7 @@
    "id": "set.spinous_process.t1_t11",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống ngực I đến XI",
+    "vi": "mỏm gai các đốt sống ngực I đến XI",
     "en": "spinous processes of T1 to T11"
    },
    "members": [
@@ -1133,7 +1133,7 @@
    "id": "set.spinous_process.c3_t2",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống cổ III đến đốt sống ngực II",
+    "vi": "mỏm gai các đốt sống từ cổ III đến ngực II",
     "en": "spinous processes of C3 to T2"
    },
    "members": [
@@ -1151,7 +1151,7 @@
    "id": "set.spinous_process.l2_l5",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống thắt lưng II đến V",
+    "vi": "mỏm gai các đốt sống thắt lưng II đến V",
     "en": "spinous processes of L2 to L5"
    },
    "members": [
@@ -1166,7 +1166,7 @@
    "id": "set.spinous_process.c2_t1",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống cổ II đến đốt sống ngực I",
+    "vi": "mỏm gai các đốt sống từ cổ II đến ngực I",
     "en": "spinous processes of C2 to T1"
    },
    "members": [
@@ -1184,7 +1184,7 @@
    "id": "set.spinous_process.l1_l4",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống thắt lưng I đến IV",
+    "vi": "mỏm gai các đốt sống thắt lưng I đến IV",
     "en": "spinous processes of L1 to L4"
    },
    "members": [
@@ -1199,7 +1199,7 @@
    "id": "set.transverse_process.l2_l5",
    "layer": "bone",
    "names": {
-    "vi": "mỏm sườn đốt sống thắt lưng II đến V",
+    "vi": "mỏm sườn các đốt sống thắt lưng II đến V",
     "en": "transverse processes of L2 to L5"
    },
    "members": [
@@ -1214,7 +1214,7 @@
    "id": "set.transverse_process.l1_l4",
    "layer": "bone",
    "names": {
-    "vi": "mỏm sườn đốt sống thắt lưng I đến IV",
+    "vi": "mỏm sườn các đốt sống thắt lưng I đến IV",
     "en": "transverse processes of L1 to L4"
    },
    "members": [
@@ -1229,7 +1229,7 @@
    "id": "nerve.posterior_rami",
    "layer": "nerve",
    "names": {
-    "vi": "nhánh sau các thần kinh sống",
+    "vi": "nhánh sau các thần kinh gai sống",
     "en": "posterior rami of the spinal nerves"
    },
    "vi_status": "checked"
@@ -2116,7 +2116,7 @@
    "layer": "nerve",
    "external": true,
    "names": {
-    "vi": "nhánh trước các thần kinh sống",
+    "vi": "nhánh trước các thần kinh gai sống",
     "en": "anterior rami of the spinal nerves"
    },
    "vi_status": "checked"
@@ -2125,7 +2125,7 @@
    "id": "set.transverse_process.c2_t1",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống cổ II đến đốt sống ngực I",
+    "vi": "mỏm ngang các đốt sống từ cổ II đến ngực I",
     "en": "transverse processes of C2 to T1"
    },
    "members": [
@@ -2143,7 +2143,7 @@
    "id": "set.transverse_process.c1_c7",
    "layer": "bone",
    "names": {
-    "vi": "mỏm ngang đốt sống cổ I đến VII",
+    "vi": "mỏm ngang các đốt sống cổ I đến VII",
     "en": "transverse processes of C1 to C7"
    },
    "members": [
@@ -2161,7 +2161,7 @@
    "id": "set.spinous_process.c6_t2",
    "layer": "bone",
    "names": {
-    "vi": "mỏm gai đốt sống cổ VI đến đốt sống ngực II",
+    "vi": "mỏm gai các đốt sống từ cổ VI đến ngực II",
     "en": "spinous processes of C6 to T2"
    },
    "members": [
@@ -2176,7 +2176,7 @@
    "id": "set.rib.1_4",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn I đến IV",
+    "vi": "các xương sườn I đến IV",
     "en": "ribs 1 to 4"
    },
    "members": [

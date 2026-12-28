@@ -32,11 +32,11 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“Standing Room Only” (giữ nguyên tiếng Anh): ba nhánh của dây sinh ba ra khỏi sọ. S: khe ổ mắt trên (nhánh mắt); R: lỗ tròn (nhánh hàm trên); O: lỗ bầu dục (nhánh hàm dưới).",
+      "vi": "“Standing Room Only” (giữ nguyên tiếng Anh): ba nhánh của thần kinh sinh ba ra khỏi sọ. S: khe ổ mắt trên (nhánh mắt); R: lỗ tròn (nhánh hàm trên); O: lỗ bầu dục (nhánh hàm dưới).",
       "en": "Standing Room Only: the three trigeminal divisions leave by the Superior orbital fissure (ophthalmic), foramen Rotundum (maxillary) and foramen Ovale (mandibular)."
      },
      "why": {
-      "vi": "Cả ba lỗ đều nằm ở xương bướm, nên nhớ câu này là nhớ ba lỗ lớn của xương bướm theo thứ tự trước ra sau.",
+      "vi": "Cả ba lỗ đều nằm ở xương bướm, nên nhớ câu này là nhớ ba lỗ lớn của xương bướm theo thứ tự từ trước ra sau.",
       "en": "All three openings are in the sphenoid, so the line also gives three of its openings from front to back."
      },
      "refers_to": [
@@ -70,7 +70,7 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“Khách Tràn Bến”: ba nhánh của dây sinh ba ra khỏi sọ. Khe ổ mắt trên (nhánh mắt), lỗ tròn (nhánh hàm trên), lỗ bầu dục (nhánh hàm dưới)."
+      "vi": "“Khách Tràn Bến”: ba nhánh của thần kinh sinh ba ra khỏi sọ. Khe ổ mắt trên (nhánh mắt), lỗ tròn (nhánh hàm trên), lỗ bầu dục (nhánh hàm dưới)."
      },
      "why": {
       "vi": "K – Khách: khe ổ mắt trên, cho nhánh mắt\nT – Tràn: lỗ tròn, cho nhánh hàm trên\nB – Bến: lỗ bầu dục, cho nhánh hàm dưới\nBến đông khách đến tràn ra: ba lối ra chật kín người. Cả ba lỗ đều ở xương bướm, xếp từ trước ra sau."
@@ -119,8 +119,8 @@
       "en": "To Zanzibar By Motor Car: the five branches of the facial nerve. Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical."
      },
      "why": {
-      "vi": "Dây thần kinh mặt ra khỏi sọ qua lỗ trâm chũm của xương thái dương, rồi mới chia năm nhánh trong tuyến mang tai.",
-      "en": "The facial nerve leaves the skull through the stylomastoid foramen of the temporal bone, then splits into these five in the parotid gland."
+      "vi": "Dây thần kinh mặt ra khỏi sọ qua lỗ trâm – chũm của xương thái dương, rồi mới chia năm nhánh trong tuyến mang tai.",
+      "en": "The facial nerve leaves the skull through the stylomastoid foramen of the temporal bone, then divides into these five branches in the parotid gland."
      },
      "refers_to": [
       "nerve.facial"
@@ -156,7 +156,7 @@
       "vi": "“Tôi Gửi Mẹ Bó Cúc”: năm nhánh của dây thần kinh mặt, từ trên xuống dưới. Thái dương, gò má, má, bờ hàm dưới, cổ."
      },
      "why": {
-      "vi": "T – Tôi: nhánh thái dương\nG – Gửi: nhánh gò má\nM – Mẹ: nhánh má\nB – Bó: nhánh bờ hàm dưới\nC – Cúc: nhánh cổ\nDây thần kinh mặt ra khỏi sọ qua lỗ trâm chũm của xương thái dương, rồi mới chia năm nhánh trong tuyến mang tai."
+      "vi": "T – Tôi: nhánh thái dương\nG – Gửi: nhánh gò má\nM – Mẹ: nhánh má\nB – Bó: nhánh bờ hàm dưới\nC – Cúc: nhánh cổ\nDây thần kinh mặt ra khỏi sọ qua lỗ trâm – chũm của xương thái dương, rồi mới chia năm nhánh trong tuyến mang tai."
      },
      "refers_to": [
       "nerve.facial"
@@ -240,12 +240,12 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“On Old Olympic's Towering Tops A Finn And German Vied At Hops” (giữ nguyên tiếng Anh): 12 đôi dây thần kinh sọ, I đến XII. Một sách dịch tiếng Việt cũng dạy câu này.",
+      "vi": "“On Old Olympic's Towering Tops A Finn And German Vied At Hops” (giữ nguyên tiếng Anh): 12 đôi dây thần kinh sọ, I đến XII.",
       "en": "On Old Olympic's Towering Tops A Finn And German Vied At Hops: the twelve cranial nerves, I to XII."
      },
      "why": {
       "vi": "Mỗi chữ cái đầu là một dây: khứu giác, thị giác, vận nhãn, ròng rọc, sinh ba, vận nhãn ngoài, mặt, tiền đình – ốc tai, lưỡi – hầu, lang thang, phụ, hạ thiệt. Chữ “And” là dây thính giác (auditory), tức dây tiền đình – ốc tai.",
-      "en": "Each first letter is one nerve, from olfactory to hypoglossal; 'And' stands for the auditory (vestibulocochlear) nerve."
+      "en": "Each first letter is one nerve, from olfactory to hypoglossal; “And” stands for the auditory (vestibulocochlear) nerve."
      },
      "refers_to": [
       "n_cranial_nerves"

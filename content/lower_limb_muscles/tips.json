@@ -76,7 +76,7 @@
      ],
      "why": {
       "vi": "Cơ sinh đôi trên và dưới là một cặp cơ nhỏ giống nhau, kẹp gân cơ bịt trong ở giữa.",
-      "en": "The superior and inferior gemelli are a matched pair of small muscles on either side of the obturator internus tendon."
+      "en": "The superior and inferior gemelli are a matched pair of small muscles on either side of the tendon of obturator internus."
      },
      "origin": {
       "type": "name-meaning",
@@ -124,7 +124,7 @@
      ],
      "why": {
       "vi": "Cơ sinh đôi trên và dưới là một cặp cơ nhỏ giống nhau, kẹp gân cơ bịt trong ở giữa.",
-      "en": "The superior and inferior gemelli are a matched pair of small muscles on either side of the obturator internus tendon."
+      "en": "The superior and inferior gemelli are a matched pair of small muscles on either side of the tendon of obturator internus."
      },
      "origin": {
       "type": "name-meaning",
@@ -212,7 +212,7 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “sartorius” đến từ tiếng Latin sartor, nghĩa là thợ may; tên tiếng Việt “cơ may” dịch đúng nghĩa đó.",
+      "vi": "Tên “sartorius” bắt nguồn từ tiếng Latin sartor, có nghĩa là thợ may; tên tiếng Việt “cơ may” dịch đúng nghĩa đó.",
       "en": "The name sartorius comes from the Latin sartor, a tailor."
      },
      "refers_to": [
@@ -249,8 +249,8 @@
       "en"
      ],
      "text": {
-      "vi": "Chữ tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân bám thành chân ngỗng ở mặt trong xương chày, từ trước ra sau.",
-      "en": "“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial tibia, from front to back."
+      "vi": "Câu tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân tạo nên chân ngỗng ở mặt trong xương chày, từ trước ra sau.",
+      "en": "“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial surface of the tibia, from front to back."
      },
      "refers_to": [
       "f.m.sartorius.a"
@@ -305,7 +305,7 @@
      ],
      "why": {
       "vi": "Đây là cơ dài và mảnh nhất ở mặt trong đùi.",
-      "en": "It is the long, thin muscle of the inner thigh."
+      "en": "It is the long, slender muscle on the medial side of the thigh."
      },
      "origin": {
       "type": "name-meaning",
@@ -334,8 +334,8 @@
       "en"
      ],
      "text": {
-      "vi": "Chữ tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân bám thành chân ngỗng ở mặt trong xương chày, từ trước ra sau.",
-      "en": "“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial tibia, from front to back."
+      "vi": "Câu tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân tạo nên chân ngỗng ở mặt trong xương chày, từ trước ra sau.",
+      "en": "“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial surface of the tibia, from front to back."
      },
      "refers_to": [
       "f.m.gracilis.a"
@@ -381,8 +381,8 @@
       "en"
      ],
      "text": {
-      "vi": "Chữ tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân bám thành chân ngỗng ở mặt trong xương chày, từ trước ra sau.",
-      "en": "“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial tibia, from front to back."
+      "vi": "Câu tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân tạo nên chân ngỗng ở mặt trong xương chày, từ trước ra sau.",
+      "en": "“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial surface of the tibia, from front to back."
      },
      "refers_to": [
       "f.m.semitendinosus.a"
@@ -437,7 +437,7 @@
      ],
      "why": {
       "vi": "Hai đầu cơ tạo thành phần phình to nhất ở bắp chân.",
-      "en": "Its two heads make the bulge of the calf."
+      "en": "Its two heads form the bulge of the calf."
      },
      "origin": {
       "type": "name-meaning",
@@ -477,7 +477,7 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “soleus” đến từ tiếng Latin solea, chiếc dép; tên tiếng Việt “cơ dép” dịch đúng nghĩa đó.",
+      "vi": "Tên “soleus” bắt nguồn từ tiếng Latin solea, có nghĩa là chiếc dép; tên tiếng Việt “cơ dép” dịch đúng nghĩa đó.",
       "en": "Soleus comes from the Latin solea, a sandal."
      },
      "refers_to": [
@@ -485,7 +485,7 @@
      ],
      "why": {
       "vi": "Cơ dẹt và rộng, nằm dưới cơ bụng chân, như một chiếc đế dép.",
-      "en": "It is a flat, broad muscle under gastrocnemius, like the sole of a sandal."
+      "en": "It is a flat, broad muscle deep to gastrocnemius, like the sole of a sandal."
      },
      "origin": {
       "type": "name-meaning",
@@ -524,7 +524,7 @@
       "en"
      ],
      "text": {
-      "vi": "Chữ tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần sau mắt cá trong, từ trước ra sau.",
+      "vi": "Câu tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần đi sau mắt cá trong, từ trước ra sau.",
       "en": "“Tom, Dick And Very Nervous Harry”: behind the medial malleolus, from front to back: tibialis posterior, flexor digitorum longus, posterior tibial artery, vein and tibial nerve, flexor hallucis longus."
      },
      "refers_to": [
@@ -571,7 +571,7 @@
       "en"
      ],
      "text": {
-      "vi": "Chữ tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần sau mắt cá trong, từ trước ra sau.",
+      "vi": "Câu tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần đi sau mắt cá trong, từ trước ra sau.",
       "en": "“Tom, Dick And Very Nervous Harry”: behind the medial malleolus, from front to back: tibialis posterior, flexor digitorum longus, posterior tibial artery, vein and tibial nerve, flexor hallucis longus."
      },
      "refers_to": [
@@ -618,7 +618,7 @@
       "en"
      ],
      "text": {
-      "vi": "Chữ tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần sau mắt cá trong, từ trước ra sau.",
+      "vi": "Câu tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần đi sau mắt cá trong, từ trước ra sau.",
       "en": "“Tom, Dick And Very Nervous Harry”: behind the medial malleolus, from front to back: tibialis posterior, flexor digitorum longus, posterior tibial artery, vein and tibial nerve, flexor hallucis longus."
      },
      "refers_to": [
@@ -714,7 +714,7 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “lumbricals” đến từ tiếng Latin lumbricus, con giun đất; tên tiếng Việt “các cơ giun” dịch đúng nghĩa đó.",
+      "vi": "Tên “lumbricals” bắt nguồn từ tiếng Latin lumbricus, có nghĩa là con giun đất; tên tiếng Việt “các cơ giun” dịch đúng nghĩa đó.",
       "en": "Lumbricals comes from the Latin lumbricus, an earthworm."
      },
      "refers_to": [
@@ -883,8 +883,8 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
-      "en": "Retinaculum comes from the Latin retinere, to hold back."
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.superior_extensor_retinaculum.beneath"
@@ -1004,8 +1004,8 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
-      "en": "Retinaculum comes from the Latin retinere, to hold back."
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.inferior_extensor_retinaculum.beneath"
@@ -1052,8 +1052,8 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
-      "en": "Retinaculum comes from the Latin retinere, to hold back."
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.superior_fibular_retinaculum.beneath"
@@ -1100,8 +1100,8 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
-      "en": "Retinaculum comes from the Latin retinere, to hold back."
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.inferior_fibular_retinaculum.beneath"
@@ -1221,8 +1221,8 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
-      "en": "Retinaculum comes from the Latin retinere, to hold back."
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.flexor_retinaculum_foot.beneath"
@@ -1317,7 +1317,7 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “psoas” đến từ tiếng Hy Lạp psoa, nghĩa là cơ vùng thắt lưng, còn “minor” nghĩa là bé hơn; tên tiếng Việt “cơ thắt lưng bé” dịch đúng nghĩa đó.",
+      "vi": "Tên “psoas” bắt nguồn từ tiếng Hy Lạp psoa, có nghĩa là cơ vùng thắt lưng, còn “minor” có nghĩa là bé hơn; tên tiếng Việt “cơ thắt lưng bé” dịch đúng nghĩa đó.",
       "en": "Psoas comes from the Greek psoa, a muscle of the loins; minor means the smaller one."
      },
      "refers_to": [
@@ -1373,7 +1373,7 @@
      ],
      "why": {
       "vi": "Cơ bám vào bao khớp gối và kéo bao lên khi duỗi gối.",
-      "en": "It ends on the capsule of the knee joint and pulls it up when the knee extends."
+      "en": "It is attached to the capsule of the knee joint and pulls the capsule upwards as the knee extends."
      },
      "origin": {
       "type": "name-meaning",

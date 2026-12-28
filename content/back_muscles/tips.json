@@ -36,11 +36,11 @@
      },
      "text": {
       "vi": "“I Like Standing” (giữ nguyên tiếng Anh): ba cột của cơ dựng sống, từ ngoài vào trong. Iliocostalis (cơ chậu sườn), Longissimus (cơ dài), Spinalis (cơ gai).",
-      "en": "I Like Standing: the three columns of the erector spinae, from lateral to medial. Iliocostalis, Longissimus, Spinalis."
+      "en": "I Like Standing: the three columns of erector spinae, from lateral to medial. Iliocostalis, Longissimus, Spinalis."
      },
      "why": {
       "vi": "Cơ chậu sườn nằm ngoài cùng, bám vào các góc sườn; cơ gai nằm sát các mỏm gai. Cơ dựng sống giữ cho ta đứng thẳng.",
-      "en": "Iliocostalis is the most lateral, on the rib angles; spinalis lies next to the spinous processes. The erector spinae keeps us standing upright."
+      "en": "Iliocostalis is the most lateral, on the rib angles; spinalis lies next to the spinous processes. Erector spinae keeps us standing upright."
      },
      "refers_to": [
       "muscle.iliocostalis",
@@ -131,11 +131,11 @@
      },
      "text": {
       "vi": "“I Like Standing” (giữ nguyên tiếng Anh): ba cột của cơ dựng sống, từ ngoài vào trong. Iliocostalis (cơ chậu sườn), Longissimus (cơ dài), Spinalis (cơ gai).",
-      "en": "I Like Standing: the three columns of the erector spinae, from lateral to medial. Iliocostalis, Longissimus, Spinalis."
+      "en": "I Like Standing: the three columns of erector spinae, from lateral to medial. Iliocostalis, Longissimus, Spinalis."
      },
      "why": {
       "vi": "Cơ chậu sườn nằm ngoài cùng, bám vào các góc sườn; cơ gai nằm sát các mỏm gai. Cơ dựng sống giữ cho ta đứng thẳng.",
-      "en": "Iliocostalis is the most lateral, on the rib angles; spinalis lies next to the spinous processes. The erector spinae keeps us standing upright."
+      "en": "Iliocostalis is the most lateral, on the rib angles; spinalis lies next to the spinous processes. Erector spinae keeps us standing upright."
      },
      "refers_to": [
       "muscle.iliocostalis",
@@ -224,11 +224,11 @@
      },
      "text": {
       "vi": "“I Like Standing” (giữ nguyên tiếng Anh): ba cột của cơ dựng sống, từ ngoài vào trong. Iliocostalis (cơ chậu sườn), Longissimus (cơ dài), Spinalis (cơ gai).",
-      "en": "I Like Standing: the three columns of the erector spinae, from lateral to medial. Iliocostalis, Longissimus, Spinalis."
+      "en": "I Like Standing: the three columns of erector spinae, from lateral to medial. Iliocostalis, Longissimus, Spinalis."
      },
      "why": {
       "vi": "Cơ chậu sườn nằm ngoài cùng, bám vào các góc sườn; cơ gai nằm sát các mỏm gai. Cơ dựng sống giữ cho ta đứng thẳng.",
-      "en": "Iliocostalis is the most lateral, on the rib angles; spinalis lies next to the spinous processes. The erector spinae keeps us standing upright."
+      "en": "Iliocostalis is the most lateral, on the rib angles; spinalis lies next to the spinous processes. Erector spinae keeps us standing upright."
      },
      "refers_to": [
       "muscle.iliocostalis",
@@ -316,10 +316,10 @@
      },
      "text": {
       "vi": "“The lady between two majors” (giữ nguyên tiếng Anh): cơ lưng rộng (Lady, latissimus) bám vào đáy rãnh gian củ, giữa cơ ngực lớn (pectoralis major) và cơ tròn lớn (teres major).",
-      "en": "The lady between two majors: the latissimus dorsi (the lady) inserts in the floor of the intertubercular sulcus, between pectoralis major and teres major."
+      "en": "The lady between two majors: latissimus dorsi (the lady) inserts on the floor of the intertubercular sulcus, between pectoralis major and teres major."
      },
      "why": {
-      "vi": "Cơ ngực lớn bám mép ngoài rãnh, cơ tròn lớn bám mép trong, cơ lưng rộng bám đáy rãnh ở giữa.",
+      "vi": "Cơ ngực lớn bám vào mép ngoài của rãnh, cơ tròn lớn bám vào mép trong, còn cơ lưng rộng bám vào đáy rãnh ở giữa.",
       "en": "Pectoralis major attaches to the lateral lip, teres major to the medial lip, and latissimus dorsi to the floor between them."
      },
      "refers_to": [
@@ -357,7 +357,7 @@
       "vi": "“The lady between two majors” (giữ nguyên tiếng Anh): cơ lưng rộng (Lady, latissimus) bám vào đáy rãnh gian củ, giữa cơ ngực lớn (pectoralis major) và cơ tròn lớn (teres major)."
      },
      "why": {
-      "vi": "Cơ ngực lớn bám mép ngoài rãnh, cơ tròn lớn bám mép trong, cơ lưng rộng bám đáy rãnh ở giữa."
+      "vi": "Cơ ngực lớn bám vào mép ngoài của rãnh, cơ tròn lớn bám vào mép trong, còn cơ lưng rộng bám vào đáy rãnh ở giữa."
      },
      "refers_to": [
       "muscle.latissimus_dorsi",

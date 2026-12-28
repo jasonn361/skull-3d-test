@@ -1,0 +1,8 @@
+{
+"joins {others}": "articulates with {others}",
+"holds {b}": "contains {b}",
+"covers the joint surface: {b}": "covers the articular surface: {b}",
+"covers the joint surface here": "covers the articular surface here",
+"felt at {b}": "palpable at {b}",
+"you feel {a}": "palpable here: {a}"
+}

@@ -1,7 +1,7 @@
 // Start-up and wiring between the 3D view and the page controls.
 import './page_lang.js'; // (window.PageLang; as a rule the page's head has loaded it already)
 import { Viewer, THREE, partLayer } from './viewer.js';
-import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
+import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill, listOf } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
@@ -125,6 +125,7 @@ const state = {
   // every visit opens on Core (the textbook landmarks); All lasts only for the visit it was chosen in
   depth: 'core',
   crude: studySettings.crude !== false,
+  restPale: studySettings.restPale === true, // "Only this": the other layers stand pale round the part (else hidden)
   // (redesign) wide, the parts list stands beside the rail unless it was folded away (kept on this device)
   listFolded: studySettings.listFolded === true,
   level: firstModel( null, SELFTEST, savedDetail, [] ),
@@ -294,7 +295,7 @@ function showSkipped() {
     const lang = getLang() === 'en' ? 'en' : 'vi';
     const names = [ ...new Set( [ ...skippedLayers ].map( ( id ) => ( REGISTRY.regions || [] ).find( ( r ) => r.id === id )?.layers?.[ 0 ] ) ) ]
       .map( ( l ) => SKIP_NAMES[ l ]?.[ lang ] ).filter( Boolean );
-    return names.length ? t( 'layer_skipped' ).replace( '{layers}', names.join( ', ' ) ) : t( 'layer_skipped_any' );
+    return names.length ? t( names.length > 1 ? 'layer_skipped_many' : 'layer_skipped' ).replace( '{layers}', listOf( names, lang ) ) : t( 'layer_skipped_any' );
   };
   ui.notice( text, 0, { label: () => t( 'retry' ), fn: () => location.reload() } );
 }
@@ -453,7 +454,7 @@ async function start() {
   for ( const type of [ 'pointerdown', 'keydown' ] ) window.addEventListener( type, () => viewer.tellNow(), true );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout
-  viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
+  viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(), switched = syncRest(); onShownChanged(); if ( formChanged || switched ) updateInsets(); syncGuard(); } );
   // the marked view button (aria-pressed) follows the viewer
   viewer.on( 'viewname', syncViewMark );
   wireDetail();
@@ -833,7 +834,7 @@ function onWindow( f ) {
 
 // The set of shown parts changed: what was measured no longer applies.
 function onShownChanged() {
-  const key = [ ...viewer.parts.values() ].map( ( p ) => ( p.hidden ? 0 : 1 ) ).join( '' );
+  const key = [ ...viewer.parts.values() ].map( ( p ) => ( p.hidden ? viewer.isRest( p ) ? 2 : 0 : 1 ) ).join( '' );
   if ( key === shownKey ) return;
   shownKey = key;
   if ( ! auto || ! governor ) return;
@@ -1138,10 +1139,11 @@ const CARRY_KEY = 'skull.carryView';
 function carryView() {
   try {
     const v = viewer, c = v.camera, sel = v.selected || null;
-    const kind = sel && v._spreadKind( sel ), mine = sel ? [ ...v.parts ].filter( ( [ k, p ] ) => ! p.aux && v._spreadKind( k ) === kind ) : [];
-    const only = mine.length > 1 && mine.every( ( [ k, p ] ) => ( k === sel ) === ! p.hidden );
-    sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel, only,
-      hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden && ! p.aux ).map( ( [ k ] ) => k ),
+    // (keep: the parts "Only this" keeps, and nothing else in whatever comes. A bone that stands alone only because its
+    // neighbours cover the landmark that is open is not kept: what was shown before it goes along)
+    const now = window.skullApp?.landmarks?.before?.() || v.shownNow(), shown = new Set( now.ids ), ids = [ ...v.parts ].filter( ( [ , p ] ) => ! p.aux ).map( ( [ k ] ) => k );
+    sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel,
+      keep: now.keeping ? ids.filter( ( k ) => shown.has( k ) ) : null, kind: now.rest?.kind || null, gone: [ ...now.rest?.gone || [] ], hidden: ids.filter( ( k ) => ! shown.has( k ) ),
       apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1, stood: v.apart?.on ? [ ...v._ap.cur ].map( ( [ k, o ] ) => [ k, ...o.toArray().map( ( x ) => + x.toFixed( 6 ) ) ] ) : null,
       marks: !! window.skullApp?.landmarks?.byPart.has( sel ), beside: uprightInset, list: tree && ! tree.data.fallback ? tree.place() : null,
       cam: { p: c.position.toArray(), t: v.controls.target.toArray(), up: c.up.toArray(), zoom: c.zoom } } ) );
@@ -1166,6 +1168,43 @@ function carriedView() {
     if ( d && Date.now() - d.at < 60000 && ( d.regions || [] ).some( ( r ) => now.includes( r ) ) ) carryRead.d = d;
   } catch ( e ) { /* (nothing carried) */ }
   return carryRead.d;
+}
+
+const SPREAD_KEY = 'skull.spreadScale';
+function setSpread( k ) {
+  viewer.setSpreadScale( k );
+  syncApart();
+  try { localStorage.setItem( SPREAD_KEY, String( viewer.spreadScale ) ); } catch ( e ) { /* private mode */ }
+}
+// (person, 2026-12-28: "Actually keep the ghosting but allow toggle")
+function setRestPale( on ) {
+  if ( on !== state.restPale ) { state.restPale = on; save( 'restPale' ); }
+  viewer.setRestPale( on );
+  syncRest();
+}
+// Reset (person, 2026-12-28: "The viewport reset should reset all views and toggles right now it doesnt reset “only this”"):
+// everything about the view as it was at first: the card closed and nothing picked, a Play at rest, the spread together and
+// its slider at 1, "Only this" over and its switch off, no part hidden, "Show on model" as at first, the home view. What is
+// loaded and which layers are on stays, and so do the settings of the Display menu and the notes.
+// A round of the review (a question, the answers gone through) or open notes have the model for themselves: there only the
+// parts and the view come back
+function resetView() {
+  framingStarts();
+  const whole = ! document.body.classList.contains( 'rv-focus' ) && ! window.skullApp?.partLock;
+  window.skullApp?.review?.viewReset?.( whole );
+  if ( whole ) {
+    window.__motion?.reset?.();
+    window.skullApp?.joints?.stop?.();
+    viewer.cancelApartSoon();
+    window.skullApp?.landmarks?.reset?.();
+    navStack.length = 0;
+    if ( sectionCard?.closeGroup() && ! viewer.selected ) onSelect( null, true );
+    viewer.select( null );
+    relationsFeature()?.reset?.();
+    setRestPale( false );
+  }
+  viewer.reset();
+  if ( whole && viewer.spreadScale !== 1 ) setSpread( 1 );   // (the parts are on their way home by now: no jump)
 }
 
 const reducedMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
@@ -1578,10 +1617,10 @@ function wireControls() {
     refreshSpeedFacts();
     requestAnimationFrame( () => updateInsets() );
   } ) );
-  // the views; "Reset" also brings every hidden part back
+  // the views; "Reset" puts everything about the view back (resetView)
   document.querySelectorAll( '#views button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
     framingStarts();
-    if ( b.classList.contains( 'reset' ) ) viewer.reset(); else viewer.view( b.dataset.view );
+    if ( b.classList.contains( 'reset' ) ) resetView(); else viewer.view( b.dataset.view );
   } ) );
   $( 'btn-outlines' ).addEventListener( 'click', () => setOutlines( ! state.outlines ) );
   document.querySelectorAll( '#theme-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setThemeMode( b.dataset.theme ) ) );
@@ -1601,16 +1640,15 @@ function wireControls() {
     syncApart();
   } );
   // the spread's slider: how far the other parts stand off (kept on this device)
-  const SPREAD_KEY = 'skull.spreadScale', range = $( 'spread-range' );
+  const range = $( 'spread-range' );
   let k0 = 1;
   try { k0 = + localStorage.getItem( SPREAD_KEY ) || 1; } catch ( e ) { /* private mode */ }
   viewer.setSpreadScale( k0 );
   range.value = String( viewer.spreadScale );
-  range.addEventListener( 'input', () => {
-    viewer.setSpreadScale( + range.value );
-    syncApart();
-    try { localStorage.setItem( SPREAD_KEY, String( viewer.spreadScale ) ); } catch ( e ) { /* private mode */ }
-  } );
+  range.addEventListener( 'input', () => setSpread( + range.value ) );
+  // "Only this": the other layers pale round the part, or not at all
+  viewer.setRestPale( state.restPale );
+  $( 'rest-pale' ).addEventListener( 'click', () => setRestPale( ! viewer.restPale ) );
   viewer.on( 'apart', syncApart );
   viewer.on( 'rails', placePutBack );
   // the floating "Put back": every part home (the card's own "Put back" does the same)
@@ -1620,7 +1658,7 @@ function wireControls() {
     syncApart();
   } );
   railArrows = new RailArrows( {
-    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'rail' ), $( 'parts-tab' ), $( 'stage-search' ), $( 'layer-bar' ), $( 'btn-layers' ), $( 'cut-bar' ), $( 'parts-drawer' ), $( 'views' ), $( 'spread-amount' ), $( 'hint' ), $( 'notice' ), $( 'update-banner' ), $( 'btn-putback' ) ],
+    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'rail' ), $( 'parts-tab' ), $( 'stage-search' ), $( 'layer-bar' ), $( 'btn-layers' ), $( 'cut-bar' ), $( 'parts-drawer' ), $( 'views' ), $( 'spread-amount' ), $( 'rest-pale' ), $( 'hint' ), $( 'notice' ), $( 'update-banner' ), $( 'btn-putback' ) ],
     // the arrows went away with the keyboard focus: to the card's spread button, else the model
     focusOut: () => { const b = $( 'btn-apart' ); return ! $( 'card' ).hidden && ! b.disabled && b.getClientRects().length ? b : $( 'view' ); },
     // a tap on "back in place": a second tap of a double tap where it stood picks nothing
@@ -2053,7 +2091,7 @@ function leaveListPage() { if ( matchMedia( FEW ).matches && drawerOpen() ) setP
 // batch that would leave nothing on screen; the eyes are disabled then anyway.
 function eyeTap( ids, hidden ) {
   if ( viewer.keeping && viewer.framed ) framingStarts();
-  viewer.setPartsHidden( ids, hidden );
+  viewer.setPartsHidden( ids, hidden, true );
 }
 
 function wireDrawer() {
@@ -2419,9 +2457,28 @@ function syncApart( place = true ) {
     r.setAttribute( 'aria-label', t( 'spread_amount' ) );
     if ( + r.value !== viewer.spreadScale ) r.value = String( viewer.spreadScale );
     // (measured only when the slider comes or goes: in the middle of a click a measurement costs a forced layout)
-    if ( turns ) { placeFootBoxes(); placeToasts(); if ( ! $( 'hint' ).hidden ) placeHint( $( 'hint' ) ); }
+    if ( turns ) footChanged();
   }
   if ( place ) placePutBack();
+}
+// something came or went over the row of views: what floats on the stage keeps clear of it
+function footChanged() { placeFootBoxes(); placeToasts(); if ( ! $( 'hint' ).hidden ) placeHint( $( 'hint' ) ); }
+
+// ---- the switch of "Only this", at the stage's foot as long as it has something to show: whether the other layers that
+// are on stand pale round the part. True: it came or went ----
+function syncRest() {
+  const b = $( 'rest-pale' );
+  if ( ! b || ! viewer ) return false;
+  // (a page's picture may have brought its own: that is over with its "Only this")
+  if ( ! viewer.keeping && viewer.restPale !== state.restPale ) viewer.restPale = state.restPale;
+  const on = String( viewer.restPale ), show = viewer.hasRest, turns = b.hidden === show;
+  if ( b.getAttribute( 'aria-checked' ) !== on ) b.setAttribute( 'aria-checked', on );
+  if ( ! turns ) return false;
+  const had = document.activeElement === b;
+  b.hidden = ! show;
+  if ( had ) $( 'view' ).focus( { preventScroll: true } );
+  footChanged();
+  return true;
 }
 
 // The floating "Put back" (owner, 2026-12-07): shown while any part is off its home and the card
@@ -2431,14 +2488,15 @@ function syncApart( place = true ) {
 // top left, bottom left); the arrows keep clear of it (see RailArrows' avoid). A focus on it
 // when it goes moves to the model.
 const PUTBACK_GAP = 12;
-// The spread's slider (and Reset, where it stands over the row of views) lies on the model's free area: it comes and
-// goes, so the area does not count it. The names on the model keep clear of it.
+// The spread's slider and the switch of "Only this" (and Reset, where it stands over the row of views) lie on the model's free
+// area: they come and go, so the area does not count them (but for the switch, see updateInsets). The names on
+// the model keep clear of them.
 let footBoxes = [];
 function placeFootBoxes( app = $( 'app' ).getBoundingClientRect() ) {
   const shown = ( el ) => !! el && ! el.hidden && el.getClientRects().length > 0;
   const views = $( 'views' ), row = views.querySelector( '.views-six' );
   const top = shown( row ) ? row.getBoundingClientRect().top : Infinity;
-  const now = [ $( 'spread-amount' ), views.querySelector( '.reset' ) ].filter( shown ).map( ( el ) => el.getBoundingClientRect() )
+  const now = [ $( 'rest-pale' ), $( 'spread-amount' ), views.querySelector( '.reset' ) ].filter( shown ).map( ( el ) => el.getBoundingClientRect() )
     .filter( ( r ) => r.height > 0 && r.bottom <= top + 1 ).map( ( r ) => ( { l: r.left - app.left - 4, t: r.top - app.top - 4, r: r.right - app.left + 4, b: r.bottom - app.top + 4 } ) );
   if ( JSON.stringify( now ) !== JSON.stringify( footBoxes ) ) { footBoxes = now; viewer?.requestRender(); }
 }
@@ -2470,7 +2528,7 @@ function placePutBack() {
   b.hidden = false;
   const app = $( 'app' ).getBoundingClientRect(), W = app.width, H = app.height, ins = viewer.insets;
   const w = b.offsetWidth, h = b.offsetHeight;
-  const boxes = [ 'rail', 'parts-tab', 'stage-search', 'layer-bar', 'btn-layers', 'cut-bar', 'parts-drawer', 'card', 'hint', 'notice', 'update-banner', 'display-menu', 'speed', 'views', 'spread-amount' ]
+  const boxes = [ 'rail', 'parts-tab', 'stage-search', 'layer-bar', 'btn-layers', 'cut-bar', 'parts-drawer', 'card', 'hint', 'notice', 'update-banner', 'display-menu', 'speed', 'views', 'spread-amount', 'rest-pale' ]
     .map( ( id ) => $( id ) ).filter( ( el ) => el && ! el.hidden && el.getClientRects().length )
     .map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 && r.height > 0 )
     .map( ( r ) => ( { l: r.left - app.left, r: r.right - app.left, t: r.top - app.top, b: r.bottom - app.top } ) );
@@ -3100,9 +3158,14 @@ function updateInsets( animate = true, framing = true, app = $( 'app' ).getBound
   const views = rect( $( 'views' ) );
   let left = stageL;
   const topB = frame ? barB : wide ? Math.min( barB, oneRow ) : oneRow;
-  const right = stageR, top = topB + ( topB ? 6 : 8 ), bottom = views ? Math.round( H - ( views.top - app.top ) ) + 6 : stageB + 6;
-  // a stage too short for it (a tall sheet; a phone's sheet at half): the spread's slider is put away
+  const right = stageR, top = topB + ( topB ? 6 : 8 );
+  let bottom = views ? Math.round( H - ( views.top - app.top ) ) + 6 : stageB + 6;
+  // a stage too short for them (a tall sheet; a phone's sheet at half): the spread's slider and the switch are put away
   document.body.classList.toggle( 'stage-short', H - bottom - top < ( phone ? 230 : 150 ) );
+  document.body.classList.toggle( 'stage-least', H - bottom - top < 150 ); // (the switch of "Only this" needs less)
+  // (the switch of "Only this" counts: what is shown on its own would reach under it, and where the slider comes as well
+  // the two hid the lower end of two parts)
+  if ( $( 'rest-pale' ).getClientRects().length ) bottom += 56;
   // upright: the list lies over the model; a framing that starts while it is open keeps clear of it (see framingStarts)
   if ( ! frame && ! wide && ! phone && drawerOpen() && uprightInset ) left = railR + dw + 6;
   // (the names on the model keep clear of it at once: one stood half under the list, its first letters covered)
@@ -3252,9 +3315,12 @@ function applyViewPresets() {
     // a view that stood beside it on the page before does so here: see framingStarts)
     if ( ( kept?.beside || params.has( 'select' ) ) && drawerOpen() && ! isWide() && ! isPhone() ) { uprightInset = true; updateInsets( false, false ); }
     if ( kept ) {
-      const there = kept.hidden.filter( ( k ) => viewer.parts.has( k ) );
-      if ( kept.only && viewer.parts.has( kept.selected ) ) viewer.isolate( kept.selected );
-      else if ( there.length ) { for ( const k of there ) viewer.parts.get( k ).hidden = true; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
+      // (nothing of what "Only this" kept is here, its layer or region was taken out: only what was hidden before it is)
+      const there = ( kept.keep ? kept.gone : kept.hidden ).filter( ( k ) => viewer.parts.has( k ) ), keep = ( kept.keep || [] ).filter( ( k ) => viewer.parts.has( k ) );
+      if ( keep.length ) {
+        viewer.keepOnly( keep, kept.kind, kept.gone );
+        if ( keep.length === 1 && keep[ 0 ] === kept.selected ) viewer.frameShown(); // (its picture: until the camera stands where it was)
+      } else if ( there.length ) { for ( const k of there ) viewer.parts.get( k ).hidden = true; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
       if ( kept.scale !== 1 ) viewer.setSpreadScale?.( kept.scale );
     }
     const addressed = params.has( 'select' );

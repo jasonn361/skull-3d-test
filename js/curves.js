@@ -5,6 +5,8 @@
 // middle (its region is only an invisible dot, see js/regions.js). Colour and selection as the regions: the
 // landmark's own colour, a dark ink edge, the selected one inked black, the others paled while one is selected.
 import * as THREE from 'three';
+import { shared } from './cel-material.js';
+import { FADES, nearness } from './far.js';
 
 const RADIUS = 0.0009;       // 0.9 mm
 const INK = 0.0015;          // the dark edge under it
@@ -12,6 +14,7 @@ const PICK = 0.0030;         // an invisible tube a finger can hit
 const RADIAL = 6;
 const PALE = new THREE.Color( '#EDE5D6' );
 const noRaycast = () => {};
+const _at = new THREE.Vector3();
 
 const segmentsFor = ( curve ) => Math.max( 64, Math.min( 120, Math.round( curve.getLength() * 700 ) ) );
 
@@ -25,18 +28,20 @@ export class LandmarkCurves {
     for ( const record of records ) {
       if ( record.curve && viewer.parts.has( record.part ) ) this.byId.set( record.id, record );
     }
-    this.shown = new Map();   // id -> { group, mat, ink, level, picks }
+    this.shown = new Map();   // id -> { group, mat, ink, level, picks, marks, middle }
     this.display = { part: null, ids: [], selected: null, colours: null };
     this.ray = new THREE.Raycaster();
     // every line is drawn with one plain program, which went with the last line shown: this material keeps it
-    if ( this.byId.size ) viewer.ahead?.add( new THREE.MeshBasicMaterial( { toneMapped: false } ), { normal: 3, uv: 2 } );
+    if ( this.byId.size ) viewer.ahead?.add( new THREE.MeshBasicMaterial( { toneMapped: false, ...FADES } ), { normal: 3, uv: 2 } );
     viewer.on( 'level', () => this._rebuild() );
+    const prev = viewer.scene.onBeforeRender;
+    if ( this.byId.size ) viewer.scene.onBeforeRender = ( ...args ) => { prev.apply( viewer.scene, args ); this._fade( args[ 2 ] ); };
   }
 
   get size() { return this.byId.size; }
 
-  setDisplay( { part, ids, selected, colours = null } ) {
-    this.display = { part, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, colours };
+  setDisplay( { part, ids, selected, colours = null, lines = false } ) {
+    this.display = { part, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, colours, lines };
     this._rebuild();
   }
 
@@ -44,8 +49,16 @@ export class LandmarkCurves {
   setQuiet( on ) {
     if ( !! this.quiet === !! on ) return;
     this.quiet = !! on;
-    for ( const item of this.shown.values() ) item.group.visible = ! this.quiet;
     this.viewer.requestRender?.();
+  }
+
+  // before a picture is drawn: from far off the lines go (js/far.js), but for the picked landmark's and where they are asked for (lines)
+  _fade( camera ) {
+    for ( const [ id, item ] of this.shown ) {
+      const near = id === this.display.selected || this.display.lines ? 1 : nearness( camera, _at.copy( item.middle ).applyMatrix4( item.group.matrixWorld ), shared.uViewport.value.y );
+      item.group.visible = ! this.quiet && near > 0;
+      item.mat.opacity = item.ink.opacity = near;
+    }
   }
 
   _clear() {
@@ -70,8 +83,8 @@ export class LandmarkCurves {
       const lines = record.curve[ level ] || record.curve.full;
       const group = new THREE.Group();
       group.name = 'landmark curve ' + id;
-      const mat = new THREE.MeshBasicMaterial( { toneMapped: false } );
-      const ink = new THREE.MeshBasicMaterial( { toneMapped: false, depthWrite: false } );   // drawn first and writing no depth: a dark rim round the tube, not a lid over it
+      const mat = new THREE.MeshBasicMaterial( { toneMapped: false, ...FADES } );
+      const ink = new THREE.MeshBasicMaterial( { toneMapped: false, depthWrite: false, ...FADES } );   // drawn first and writing no depth: a dark rim round the tube, not a lid over it
       const picks = [], marks = [];
       for ( const line of lines ) {
         const curve = new THREE.CatmullRomCurve3( line.map( ( p ) => new THREE.Vector3( p[ 0 ], p[ 1 ], p[ 2 ] ) ), !! record.closed, 'centripetal' );
@@ -89,9 +102,8 @@ export class LandmarkCurves {
         group.add( inkMesh, tube, pick );
       }
       group.userData.landmarkCurve = id;
-      group.visible = ! this.quiet;
       mesh.add( group );
-      this.shown.set( id, { group, mat, ink, level, picks, marks } );
+      this.shown.set( id, { group, mat, ink, level, picks, marks, middle: new THREE.Vector3().fromArray( lines[ 0 ][ lines[ 0 ].length >> 1 ] ) } );
     }
     this._paint();
     this.viewer.requestRender?.();
@@ -115,8 +127,8 @@ export class LandmarkCurves {
   // the curve under a client point (nearer than the bone there), or null
   hit( x, y ) {
     const picks = [];
-    for ( const item of this.shown.values() ) picks.push( ...item.picks );
-    if ( ! picks.length || this.quiet ) return null;
+    for ( const item of this.shown.values() ) if ( item.group.visible ) picks.push( ...item.picks );
+    if ( ! picks.length ) return null;
     const viewer = this.viewer;
     const rect = viewer.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2( ( x - rect.left ) / rect.width * 2 - 1, - ( y - rect.top ) / rect.height * 2 + 1 );
