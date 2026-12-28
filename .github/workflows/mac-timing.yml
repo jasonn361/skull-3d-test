@@ -1,5 +1,6 @@
 # The app times itself in Safari on one of GitHub's Macs, and in the Safari of a simulated iPad there (tests/mac). Only on this branch, never on main.
-# It runs when tests/mac/plan.txt changes. The results are the run's notices; it cannot fail.
+# It runs when tests/mac/plan.txt changes. The results are the run's notices; nothing in it can fail, but GitHub may have no Mac free (then the job is
+# called off after a quarter of an hour): so three kinds are asked for, and any one of them will do.
 name: Speed timing on a Mac
 on:
   push:
@@ -11,29 +12,38 @@ concurrency:
   group: mac-timing
 jobs:
   time:
-    name: ${{ matrix.kind }}
-    runs-on: macos-26
-    timeout-minutes: 30
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 55
     continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
-        kind: [ safari, ipad ]
+        os: [ macos-15, macos-26, xcode-27 ]
     env:
       R: ${{ github.workspace }}/../r
     steps:
       - uses: actions/checkout@v4
-      - name: Time the app
-        run: bash tests/mac/run.sh ${{ matrix.kind }} "$R/results.jsonl" || true
-      - name: Results 1
+      - name: Safari
+        timeout-minutes: 20
+        continue-on-error: true
+        run: bash tests/mac/run.sh safari "$R/safari/safari.jsonl"
+      - name: Safari, results
         if: always()
-        run: node tests/mac/say.mjs "$R/results.jsonl" 0 10 || true
-      - name: Results 2
+        run: node tests/mac/say.mjs "$R/safari/safari.jsonl" 0 10 || true
+      - name: iPad
+        timeout-minutes: 30
+        continue-on-error: true
+        run: bash tests/mac/run.sh ipad "$R/ipad/ipad.jsonl"
+      - name: iPad, results
         if: always()
-        run: node tests/mac/say.mjs "$R/results.jsonl" 10 10 || true
-      - name: Picture 1
+        run: node tests/mac/say.mjs "$R/ipad/ipad.jsonl" 0 10 || true
+      - name: iPad, picture
         if: always()
-        run: node tests/mac/say.mjs "$R/1-next.jpg" 0 10 || true
-      - name: Picture 2
+        run: node tests/mac/say.mjs "$R/ipad/1-next.jpg" 0 10 || true
+      - name: Safari, picture
         if: always()
-        run: node tests/mac/say.mjs "$R/1-next.jpg" 10 10 || true
+        run: node tests/mac/say.mjs "$R/safari/1-next.jpg" 0 10 || true
+      - name: More results
+        if: always()
+        run: node tests/mac/say.mjs "$R/ipad/ipad.jsonl" 10 5 || true; node tests/mac/say.mjs "$R/safari/safari.jsonl" 10 5 || true
