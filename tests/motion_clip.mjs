@@ -66,8 +66,9 @@ await p.evaluate((AT) => {
       per.sort((x, y) => y[1] - x[1]);
       // unrelated: moved, not acting, affected or pulled along (the mouth's corner goes along with the jaw), and resting on
       // no moving bone (carried muscles ride one)
-      const aff = new Set([...mm.affected, ...(mm.ids || [])]), bones = new Set(mm.motions.flatMap(m => mm.moving(m)));
-      const unrelated = moved.filter(([mi]) => { const k = mus[mi][0]; return !aff.has(k) && k !== id && !mm.plan.get(k)?.pull && ![...mm._touching(k, v.parts.get(k))].some(b => bones.has(b)); }).map(([mi, m]) => [mus[mi][0].replace('muscle.', ''), +(m * 1000).toFixed(0)]);
+      // (POSES=1: the chip's frame has a plan without the reasons; those stand in the poses')
+      const aff = new Set([...mm.affected, ...(mm.ids || [])]), bones = new Set(mm.motions.flatMap(m => mm.moving(m))), plan = mm.light ? mm.poses.plans.at(-1) : mm.plan;
+      const unrelated = moved.filter(([mi]) => { const k = mus[mi][0]; return !aff.has(k) && k !== id && !plan.get(k)?.pull && ![...mm._touching(k, v.parts.get(k))].some(b => bones.has(b)); }).map(([mi, m]) => [mus[mi][0].replace('muscle.', ''), +(m * 1000).toFixed(0)]);
       return { t, moved: moved.length, clip_cm2: +all.toFixed(1), clip_mm: +(deep * 1000).toFixed(1), share: per[0]?.[1] || 0, top: per.slice(0, 4), unrelated: unrelated.slice(0, 8), n_unrelated: unrelated.length };
     };
     const at = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await wait(150); chip = Math.max(chip, await window.__fromPoses()); }, list = []; let chip = 0;
