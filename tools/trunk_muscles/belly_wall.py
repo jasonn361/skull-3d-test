@@ -370,7 +370,7 @@ def linea_alba(abs_, level):
             for a, b in across:
                 y = r
                 for _ in range(8):                                   # (the rows bend into the outline of the xiphoid process)
-                    x = np.sign(a) * (abs(a) * at_(w, y) - (c * (1 - np.sqrt(1 - (1 - b) ** 2)) if abs(a) == 1 else 0)); y = r + bend * (top(x) - top(0))
+                    x = np.sign(a) * (at_(w, y) - c * (1 - np.sqrt(1 - (1 - b) ** 2)) if abs(a) == 1 else abs(a) * (at_(w, y) - c)); y = r + bend * (top(x) - top(0))
                 ring.append((x, y, at_(front, y) - c * (1 - np.sqrt(1 - b * b)) if face > 0 else at_(back, y) + c * (1 - np.sqrt(1 - b * b))))
         V += ring
     V = np.array(V); i, j = np.meshgrid(np.arange(len(rows) - 1), np.arange(n - 1), indexing='ij'); q = (i * 2 * n + j).ravel(); quads = [np.stack([q, q + 1, q + 2 * n + 1, q + 2 * n], 1), np.stack([q + n, q + 3 * n, q + 3 * n + 1, q + n + 1], 1)]; e = np.arange(len(rows) - 1) * 2 * n

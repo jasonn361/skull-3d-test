@@ -1118,11 +1118,11 @@ export class SpreadWorld {
     let rail = yield* longest( reach );
     // (Boxed in by nothing but a nerve or a vessel: the one that winds round the neck of the humerus comes off it with
     // the opening, stands round the head of the bone there, and the bone could not be slid any way at all. Such slim soft
-    // parts, no larger than the selected part, give way: the longest way they alone shut is taken, and each of them that
-    // stands in it goes aside by the shortest way that leaves it neither there nor in a bone nor in front of the selected
-    // part, frontOn at most. One that finds none ends the way where it stands.)
+    // parts of its own region, no larger than the selected part, give way: the longest way they alone shut is taken, and
+    // each of them that stands in it goes aside by the shortest way that leaves it neither there nor in a bone nor in
+    // front of the selected part, frontOn at most. One that finds none ends the way where it stands.)
     if ( ! rail ) {
-      const slim = reach.filter( ( k ) => isSoft( k ) && this.slim( k, A.m ) );
+      const slim = reach.filter( ( k ) => isSoft( k ) && this.homeOf( k ) === this.homeOf( sel ) && this.slim( k, A.m ) );
       rail = slim.length ? yield* longest( reach.filter( ( k ) => ! slim.includes( k ) ) ) : null;
       if ( rail ) {
         const step = 0.004, bones = reach.filter( ( k ) => ! isSoft( k ) && here( k ) ), done = new Set();

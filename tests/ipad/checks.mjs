@@ -421,7 +421,8 @@ export const CHECKS = [
         for ( let y = 260; y < innerHeight - 200; y += 12 ) for ( let x = 120; x < innerWidth - 40; x += 12 ) { if ( document.elementFromPoint( x, y ) !== c ) continue; const id = v.pick( x, y ); if ( id && id === v.pick( x + 8, y + 8 ) && ! W.ready( id ) ) return { x: x + 4, y: y + 4, id }; }
         return null;
       } ) );
-      const now = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( null ); return { on: v._tap?.id || null, begun: !! v._tap && ( !! v._tap.g || W.ready( v._tap.id ) ), selected: v.selected, eye: ( W.eye || [] ).map( ( n ) => n.toFixed( 4 ) ).join() }; } );
+      // (begun: its steps on the page, or a question the worker has, answered or not: on a busy machine the answer takes longer than the finger rests)
+      const now = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( null ); return { on: v._tap?.id || null, begun: !! v._tap && ( !! v._tap.g || !! v._tap.q || W.ready( v._tap.id ) ), selected: v.selected, eye: ( W.eye || [] ).map( ( n ) => n.toFixed( 4 ) ).join() }; } );
       const spot = await fresh(), idle = await now();
       await touch( 'touchStart', spot.x, spot.y ); await p.waitForTimeout( 150 ); const rests = await now();
       await touch( 'touchMove', spot.x + 30, spot.y ); await p.waitForTimeout( 80 ); const turns = await now();
@@ -5233,15 +5234,16 @@ export const CHECKS = [
     id: 'playsolid', title: 'While a muscle plays, tendons, neighbours and the muscles that take part stay as they are', orientations: [ 'portrait' ],
     async run( t ) {
       // [ view, how many Plays it has at least, tendons of a muscle that are parts of their own, [ muscle, tendons that have to be
-      // seen all along ] ]
+      // seen all along, from which side (none: from the view the Play opens in) ] ]
       const calcaneal = [ 'muscle.calcaneal_tendon_r' ], tract = [ 'muscle.iliotibial_tract_r' ], galea = [ 'muscle.epicranial_aponeurosis_r' ], alba = [ 'muscle.linea_alba' ];
       const VIEWS = [
         [ 'mix-lower_limb--bone-muscle', 60, { 'muscle.gastrocnemius_r': calcaneal, 'muscle.soleus_r': calcaneal, 'muscle.tensor_fasciae_latae_r': tract, 'muscle.gluteus_maximus_r': tract },
           [ [ 'muscle.soleus_r', calcaneal ], [ 'muscle.gastrocnemius_r', [ ...calcaneal, 'muscle.gastrocnemius_r' ] ], [ 'muscle.vastus_intermedius_r', tract ], [ 'muscle.extensor_hallucis_longus_r', [ 'muscle.extensor_digitorum_longus_r' ] ] ] ],
         [ 'mix-upper_limb--bone-muscle', 55, {}, [ [ 'muscle.supinator_r', [ 'muscle.extensor_carpi_radialis_longus_r', 'muscle.extensor_digitorum_r' ] ] ] ],
         [ 'mix-skull-vertebral_column--bone-muscle', 80, { 'muscle.frontalis_r': galea, 'muscle.occipitalis_r': galea }, [ [ 'muscle.frontalis_r', galea ] ] ],
-        // (the sheath of the rectus abdominis is not drawn any more: the linea alba beside the muscle, and under the flat muscles that end in it)
-        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': alba }, [ [ 'muscle.rectus_abdominis_r', alba ], [ 'muscle.external_oblique_r', alba ] ] ],
+        // (the sheath of the rectus abdominis is not drawn any more: the linea alba beside the muscle, and under the flat muscles that end in it.
+        // It lies in the groove between the two straight muscles: open from the front, half behind the nearer one from the side)
+        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': alba }, [ [ 'muscle.rectus_abdominis_r', alba, 'front' ], [ 'muscle.external_oblique_r', alba ] ] ],
       ];
       for ( const [ sec, least, tendonsOf, cases ] of VIEWS ) {
         const { ctx, page } = await t.open( '?section=' + sec );
@@ -5253,8 +5255,8 @@ export const CHECKS = [
         t.ok( ! all.bad.length, sec + ': only what hides a deep muscle goes see-through, never what takes part, a tendon or its bones', all.bad.slice( 0, 12 ).join( '; ' ) );
         t.ok( ! all.pale.length, sec + ': no tendon in the picture is lost to it', all.pale.slice( 0, 12 ).join( '; ' ) );
         t.ok( ! all.gone.length, sec + ': "Show only affected muscles" leaves all that take part, with their tendons', all.gone.slice( 0, 12 ).join( '; ' ) );
-        for ( const [ id, tendons ] of cases ) {
-          const r = await page.evaluate( tendonsSeen, { id, tendons } );
+        for ( const [ id, tendons, from ] of cases ) {
+          const r = await page.evaluate( tendonsSeen, { id, tendons, from } );
           for ( const k of tendons ) {
             const x = r?.tendons[ k ];
             // (it may turn or slip behind something as the muscle works, the linea alba as the trunk bends: less than half stays then)
