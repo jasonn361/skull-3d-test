@@ -3700,7 +3700,9 @@ export const CHECKS = [
       t.ok( picks.length >= 5 && picks.every( ( x ) => x.moved === 0 ), 'a part slid by hand stays where it was put when other parts are picked after it (' + picks.length + ' picks)', J( picks ) );
       t.ok( picks.every( ( x ) => x.ms <= 150 ), 'such a pick does not hold the page (' + picks.map( ( x ) => x.ms ).join( ', ' ) + ' ms, at most 150)', J( picks ) );
       t.ok( picks.every( ( x ) => ! x.in && ! x.idle && x.off <= 40 ), 'the part picked then goes to its place, or as near as it is free of the one that was slid (' + picks.map( ( x ) => x.off ).join( ', ' ) + ' mm off)', J( picks ) );
-      t.ok( picks.every( ( x ) => x.other <= 20 ), 'and the others open up around it as after any pick, but for the few that make room (' + picks.map( ( x ) => x.other ).join( ', ' ) + ' parts, at most 20)', J( picks ) );
+      // (at most 30 since 11.8.0, 20 before: the arm's arteries and veins lie round the humerus too, and 9 of them step aside for it where it
+      // was slid, with the 12 parts that did before; none further than the 40 mm of the rule)
+      t.ok( picks.every( ( x ) => x.other <= 30 ), 'and the others open up around it as after any pick, but for the few that make room (' + picks.map( ( x ) => x.other ).join( ', ' ) + ' parts, at most 30)', J( picks ) );
       t.ok( r.every( ( o ) => ! o.back.length && o.out ), 'the slid part picked again: its spread is as it was left, the part out on its rail', J( r ) );
       t.ok( r.every( ( o ) => ! o.home.length ), 'and sent back it stands as if it had never been moved', J( r ) );
       t.ok( r.every( ( o ) => o.put === 0 ), '"Put back" brings every part home', J( r ) );
