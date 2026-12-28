@@ -560,6 +560,82 @@ export function celTogether( like, places, tones = null, inPoses = false ) {
   return m;
 }
 
+// ---- the same look, drawn along with the outlines' map while the model moves (js/once.js) ----
+//
+// Most of the look above is off in nearly every view: the flat tones, the crease shadows, the dark hollows, the mottle, the gates that a few bones
+// of the skull need. Off means multiplied by a setting that is 0; the chip works all of it out all the same, at every point of the model. So for the
+// pictures of a movement such a setting is written into the shader as the number it is, and the compiler leaves out what hangs on it. Nothing
+// about the picture changes by that. What is left for a muscle, a nerve, a vessel or a ligament is a tenth of it (soft), for a bone about half.
+const AS_EVER = { uSmooth: 1, uAoShow: 0, uCavShow: 0, uNormalMix: 0, uMottle: 0, uCavFine: 0 };
+const NO_GATE = { uMidline: 0, uSutN: 0, uMidBand: 0, uOpenOut: 0, uFace: 0, uSide: 0, uSideF: 0, uVault: 0 };
+const SOFT = { ...NO_GATE, uSmoothN: 1, uBackLit: 1 };
+const LEAN = { any: AS_EVER, plain: { ...AS_EVER, ...NO_GATE }, soft: { ...AS_EVER, ...SOFT } };
+
+// Which of the three fits a part with these settings: 'soft', 'plain' or 'any'; null: none, the look is not the one of every day (a cut view,
+// marrow, a skull with its mouth open ...). open: no point of it lies in a hollow or near another bone (aux.y and aux.z are 1 everywhere)
+export function leanKind( mat, open ) {
+  const u = mat.uniforms, are = ( list ) => { for ( const k in list ) if ( u[ k ].value !== list[ k ] ) return false; return true; };
+  if ( mat.defines.STYLE !== 3 || mat.defines.DEBUG_CH || mat.defines.TENDON_ONLY || ! are( AS_EVER ) ) return null;
+  if ( ! are( NO_GATE ) ) return 'any';
+  return open && are( SOFT ) && u.uHollowT.value + u.uHollowSoft.value <= 1 && u.uSutMaxMm.value / 12 + u.uSutOffMm.value * u.uSutOffK.value / 6 < 0.99 ? 'soft' : 'plain';
+}
+// (the settings that all parts share, looked at for every picture: they may change at any moment)
+export const asEver = () => shared.uAoShow.value === 0 && shared.uCavShow.value === 0 && shared.uNormalMix.value === 0;
+
+// mat: a part's own material, or a look's for parts drawn together; kind: leanKind's; MAP: what writes a point into the map (js/edge-ink.js MAP_GLSL), uFar: its setting;
+// id: a part's own material: the settings with its number in the map; inPoses: for the points of a Play's poses
+const onceText = new Map();
+export function celOnce( mat, kind, MAP, uFar, { id = null, inPoses = false } = {} ) {
+  const key = [ kind, id ? 'alone' : 'together', mat.uniforms.uTones ? 'tones' : '', inPoses ? 'posed' : '' ].join();
+  let text = onceText.get( key );
+  if ( ! text ) onceText.set( key, text = onceShaders( mat, kind, MAP, id !== null, inPoses ) );
+  const m = new THREE.ShaderMaterial( {
+    name: id ? 'cel-once' : 'cel-together-once',
+    ...text,
+    defines: { ...mat.defines },
+    side: mat.side,
+    stencilWrite: mat.stencilWrite, stencilRef: mat.stencilRef, stencilFunc: mat.stencilFunc, stencilZPass: mat.stencilZPass,
+  } );
+  // (the very same settings: what changes them there reaches these too)
+  m.uniforms = { ...mat.uniforms, uFar, ...id ? { uId: id.uId, uNum: id.uNum || { value: 0 } } : {}, ...inPoses ? { uPose: POSE } : {} };
+  return m;
+}
+function onceShaders( mat, kind, MAP, alone, inPoses ) {
+  let vertex = mat.vertexShader, fragment = mat.fragmentShader;
+  const swap = ( src, a, b ) => { if ( src.split( a ).length !== 2 ) throw new Error( 'the look for parts drawn once no longer fits the parts\' own: ' + a.trim().slice( 0, 60 ) ); return src.replace( a, () => b ); };
+  for ( const [ k, x ] of Object.entries( LEAN[ kind ] ) ) {
+    const a = `uniform float ${ k };`, there = vertex.includes( a ) || fragment.includes( a );
+    if ( ! there ) throw new Error( 'the look for parts drawn once no longer fits the parts\' own: ' + k );
+    const b = `const float ${ k } = ${ x.toFixed( 1 ) };`;
+    vertex = vertex.replace( a, b ); fragment = fragment.replace( a, b );
+  }
+  fragment = swap( fragment, 'col = mix( col, sm, uSmooth );', 'col = sm;' );
+  // what the points then need not bring along any more
+  const drop = ( type, name, value ) => { vertex = swap( vertex, `varying ${ type } ${ name };`, `${ type } ${ name };` ); fragment = swap( fragment, `varying ${ type } ${ name };`, `const ${ type } ${ name } = ${ value };` ); };
+  drop( 'vec3', 'vMPos', 'vec3( 0.0 )' );
+  if ( kind !== 'any' ) { drop( 'float', 'vMid', '0.0' ); drop( 'float', 'vInward', '0.0' ); drop( 'vec3', 'vSn', 'vec3( 0.0, 0.0, 1.0 )' ); drop( 'float', 'vSide', '0.0' ); }
+  if ( kind === 'soft' ) {
+    drop( 'vec3', 'vN', 'vec3( 0.0, 0.0, 1.0 )' ); drop( 'vec4', 'vAux', 'vec4( 1.0 )' );
+    vertex = swap( swap( vertex, 'attribute vec3 snormal;', 'const vec3 snormal = vec3( 0.0, 0.0, 1.0 );' ), 'attribute vec4 aux;', 'const vec4 aux = vec4( 1.0 );' );
+    // (no hollow, no suture, lit from the ordinary normal alone)
+    fragment = swap( fragment, 'float hollow = ( 1.0 - aaStep( uHollowT, y ) ) * ( 1.0 - uIso ) * uCavK;', 'float hollow = 0.0;' );
+    fragment = swap( fragment, 'float hs = mix( hollow, ( 1.0 - smoothstep( uHollowT - uHollowSoft, uHollowT + uHollowSoft, y ) ) * ( 1.0 - uIso ) * uCavK, uSmoothWarm );', 'float hs = 0.0;' );
+    fragment = swap( fragment, 'float sut = 1.0 - smoothstep( half_ - zg * 0.6, half_ + zg * 0.6, z );', 'float sut = 0.0;' );
+    fragment = swap( fragment, 'float ns = max( uSmoothN, 1.0 - smoothstep( 0.0, 0.4, dot( n, normalize( vG ) ) ) );', 'float ns = 1.0;' );
+  } else {
+    vertex = swap( swap( vertex, 'varying vec4 vAux;', 'varying vec2 vAuxYZ;' ), 'vAux = aux;', 'vAuxYZ = aux.yz;' );
+    fragment = swap( fragment, 'varying vec4 vAux;', 'varying vec2 vAuxYZ;\n#define vAux vec4( 1.0, vAuxYZ, 1.0 )' );
+  }
+  // and the map, as a second colour
+  if ( ! alone ) {
+    const start = 'void main() {\n  mat4 place = placeOf( partAt( color.r ) );\n', given = vertex.includes( start ) ? start : 'void main() {\n  vPart = floor( color.r * 65535.0 + 0.5 );\n  mat4 place = placeOf( partAt( color.r ) );\n';
+    vertex = swap( vertex, given, 'varying float vId;\nvarying float vNum;\n' + given + '  vec4 numbers = texelFetch( uPlaces, partAt( color.r ) + ivec2( 3, 0 ), 0 );\n  vId = numbers.x; vNum = numbers.y;\n' );
+  }
+  fragment = 'layout(location = 1) out highp vec4 mapColor;\n' + MAP + ( alone ? 'uniform float uId;\nuniform float uNum;\n' : 'varying float vId;\nvarying float vNum;\n' )
+    + swap( fragment, '  #include <colorspace_fragment>\n}', `  #include <colorspace_fragment>\n  mapColor = mapOut( ${ alone ? 'uId, uNum' : 'vId, vNum' }, - vViewPos.z );\n}` );
+  return { vertexShader: inPoses ? posed( vertex ) : vertex, fragmentShader: fragment };
+}
+
 // The pale see-through look of the layers beside the one in question (js/viewer.js fadeMaterial), for many parts of several
 // colours drawn in one go: colours is the list of them, a part's own one stands in the table of places. The other settings
 // are the very same ones, so what changes them there reaches these too.

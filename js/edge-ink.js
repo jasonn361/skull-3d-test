@@ -92,6 +92,18 @@ vec4 strandOut( float num, float z ) {
   float hi = floor( q / 65536.0 ), mid = floor( ( q - hi * 65536.0 ) / 256.0 );
   return vec4( 127.0, num + hi * 128.0, mid, q - hi * 65536.0 - mid * 256.0 ) / 255.0;
 }`;
+// The same, for a shader that draws the parts' colours and this map in one go (js/once.js): id and num as the parts' materials for the map have them, z: how far
+export const MAP_GLSL = /* glsl */`
+uniform float uFar;
+${ STRAND_GLSL }
+vec4 mapOut( float id, float num, float z ) {
+  if ( abs( id - 127.0 / 255.0 ) < 0.002 ) return strandOut( floor( num + 0.5 ), z );
+  float v = clamp( z / uFar, 0.0, 0.999999 );
+  vec3 e = fract( v * vec3( 1.0, 255.0, 65025.0 ) );
+  e.xy -= e.yz / 255.0;
+  return vec4( id, e );
+}
+`;
 const ID_FRAG_STRAND = /* glsl */`
 // edge-ink
 uniform float uNum;
@@ -554,6 +566,8 @@ export class EdgeInk {
     this.masked = viewer.opts.inkMask !== false;
     this.maskTile = MASK_TILE;
     this._whole = g;
+    this._none = new THREE.BufferGeometry();   // (a triangle of no size: no point of the picture)
+    this._none.setAttribute( 'position', new THREE.BufferAttribute( new Float32Array( 9 ), 3 ) );
     this._boxes = new WeakMap();
     this._maskRest = 0;
     this.lastMask = null;
@@ -601,6 +615,8 @@ export class EdgeInk {
       generateMipmaps: false, type: THREE.UnsignedByteType, format: THREE.RedFormat, colorSpace: THREE.NoColorSpace,
     } );
   }
+  // the chip's texture of the map in this size (js/once.js draws into it itself)
+  mapFor( w, h ) { this.sized( w, h ); return this.viewer.renderer.properties.get( this._kept.find( ( t ) => t.width === w && t.height === h ).texture ).__webglTexture; }
   sized( w, h ) {
     if ( ! this.active || this._kept.some( ( t ) => t.width === w && t.height === h ) ) return;
     if ( this._restored !== this.viewer.contextRestored ) return;   // (made again by the next picture first)
@@ -925,8 +941,9 @@ export class EdgeInk {
   // Before the frame itself: the off-screen picture of the parts. meshes: every surface mesh
   // drawn ([ mesh, idMaterial ] pairs are read from mesh.userData.idMat). together: the parts that are drawn together
   // this frame (js/together.js, sorted for this camera already), or null. (While only the view changes their order is the same one from
-  // picture to picture, viewer._order, and so is all that follows from it here.)
-  prepass( meshes, together = null ) {
+  // picture to picture, viewer._order, and so is all that follows from it here.) once( texture ): draws the parts into the map and into the
+  // picture in one go (js/once.js), and returns how many draws and triangles that took
+  prepass( meshes, together = null, once = null ) {
     const v = this.viewer, r = v.renderer, cam = v.camera;
     r.getDrawingBufferSize( this._size );
     const w = Math.max( 1, this._size.x ), h = Math.max( 1, this._size.y );
@@ -970,8 +987,8 @@ export class EdgeInk {
     this.mesh.material = strands ? this.strandMaterial : this.material;
     if ( strands && ! this._plainAhead ) { this._plainAhead = true; this.viewer.ahead?.add( this.material, {}, true ); } // (needed once she switches the nerves and vessels off: js/ahead.js)
     this.lastStrands = strands;
-    const sparing = !! together?.sparing;   // (nobody will see it: js/awake.js)
-    if ( ! sparing ) this._setMask( live, cam, w, h, together, order );
+    if ( together?.sparing ) { this.mesh.geometry = this._none; this.lastMask = null; }   // (nobody will see it: js/awake.js)
+    else this._setMask( live, cam, w, h, together, order );
     if ( ! same ) alone.length = 0;
     if ( same ) { /* (alone: those of the picture before) */ }
     else if ( together ) { this._dropBatch(); for ( const m of live ) if ( ! together.inMap.has( m ) ) alone.push( m ); }
@@ -984,15 +1001,20 @@ export class EdgeInk {
     const one = this.oneByOne || alone.length > 0;
     if ( one && ! together ) { alone.length = 0; for ( const m of live ) alone.push( m ); }
     const batch = one || together ? null : this._batch;
-    if ( ! batch ) for ( const m of alone ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
+    if ( ! batch && once === null ) for ( const m of alone ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
     const mask = cam.layers.mask, alpha = r.getClearAlpha(), prev = r.getRenderTarget();
     r.getClearColor( this._clear );
     try {
-      cam.layers.set( ID_LAYER );
-      r.setRenderTarget( this.target );
-      r.setClearColor( 0xffffff, 1 );
       let calls = 0, tris = 0;
       let drawn = false;
+      if ( once !== null ) {
+        r.initRenderTarget( this.target );   // (it may be new)
+        [ calls, tris ] = once( r.properties.get( this.target.texture ).__webglTexture );
+      } else {
+        cam.layers.set( ID_LAYER );
+        r.setRenderTarget( this.target );
+        r.setClearColor( 0xffffff, 1 );
+      }
       if ( batch ) {
         try { r.render( this._idScene, cam ); drawn = true; }
         catch ( e ) {
@@ -1002,14 +1024,15 @@ export class EdgeInk {
           for ( const m of live ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
         }
       }
-      if ( together ) together.forMap( () => r.render( v.scene, cam ) );
-      else if ( ! drawn ) r.render( v.scene, cam );
-      calls += r.info.render.calls; tris += r.info.render.triangles;
+      if ( once === null ) {
+        if ( together ) together.forMap( () => r.render( v.scene, cam ) );
+        else if ( ! drawn ) r.render( v.scene, cam );
+        calls += r.info.render.calls; tris += r.info.render.triangles;
+      }
       this.lastCalls = calls;
       this.lastTriangles = tris;
       this.lastBatched = together ? live.length - alone.length : drawn ? live.length : 0;
-      if ( strands && this.strandLines && sparing ) { r.setRenderTarget( this._wideOf( this.target ) ); r.clear(); }
-      else if ( strands && this.strandLines ) this._drawWidths( r, cam );
+      if ( strands && this.strandLines ) this._drawWidths( r, cam );
     } finally {
       r.setRenderTarget( prev );
       r.setClearColor( this._clear, alpha );

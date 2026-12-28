@@ -40,7 +40,7 @@
 //    every draw anew, every frame. A number that is one for a whole triangle goes through a plain varying and is rounded;
 //  - the corners are never written again once they lie on the chip: a browser reads them back to look for wrong ones.
 import * as THREE from 'three';
-import { celTogether, fadeTogether, TONE_NAMES, shared } from './cel-material.js';
+import { celTogether, fadeTogether, leanKind, TONE_NAMES, shared } from './cel-material.js';
 import { ID_LAYER } from './edge-ink.js';
 import { Lighter, lighterOf } from './lighter.js';
 import { Seen } from './seen.js';
@@ -65,7 +65,7 @@ const POSED_MOST = 2700000; // points of such a row times its poses: 20 bytes ea
 
 const KNOWN = new Set( [ 'position', 'normal', 'snormal', 'aux', 'color' ] ); // what a part's points carry
 
-const noRaycast = () => {};
+const noRaycast = () => {}, NONE = [];
 const now = () => performance.now();
 const UNIT = new THREE.Matrix4().elements;
 const sameNumbers = ( a, b ) => { for ( let i = 0; i < 16; i ++ ) if ( a[ i ] !== b[ i ] ) return false; return true; };
@@ -91,6 +91,7 @@ class Runs extends THREE.Mesh {
     asRuns( this, T.list.length );
     this.renderOrder = order;
     this.upTo = - 1;
+    this.look = null;   // (whose parts it draws: _draw)
     this.frustumCulled = false;
     this.matrixAutoUpdate = this.matrixWorldAutoUpdate = false; // (it stands nowhere: the parts' places come from the table)
     this.raycast = noRaycast;
@@ -126,6 +127,8 @@ class Now {
   has( m ) { return m.userData.inMapNo === this.no; }
 }
 
+// Do a part's points say nothing of hollows and of bones nearby (js/cel-material.js: aux.y and aux.z are 1)? So in all soft tissue
+const isOpen = ( aux ) => { for ( let i = 1; i < aux.length; i += 4 ) if ( aux[ i ] !== 1 || aux[ i + 1 ] !== 1 ) return false; return true; };
 const isPlain = ( a, Kind, n, normalized ) => !! a && ! a.isInterleavedBufferAttribute && a.array instanceof Kind && a.itemSize === n && a.normalized === normalized;
 
 export class Together {
@@ -159,6 +162,7 @@ export class Together {
     this.open = [];             // the runs that draw something this frame
     this.walkMap = [];          // what is left for three.js to walk through: for the outlines' map, and for the picture
     this.walkMain = [];
+    this.walkRest = [];         // and for a picture in which every part is drawn once (js/once.js), when the parts are in it: what comes over them
     this.places = null; this.tones = null;
     this.last = { parts: 0, alone: 0, bent: 0, posed: 0, draws: 0, runs: 0, drawn: 0 };
     this._others = null;
@@ -285,7 +289,7 @@ export class Together {
       if ( Object.keys( a ).some( ( k ) => ! KNOWN.has( k ) ) ) continue; // (its points carry something that the row does not: on its own)
       if ( ! isPlain( a.position, Float32Array, 3, false ) || ! isPlain( a.normal, Float32Array, 3, false ) || ! isPlain( a.snormal, Float32Array, 3, false )
         || ! isPlain( a.aux, Float32Array, 4, false ) || ! isPlain( a.color, Uint16Array, 4, true ) ) continue;
-      list.push( { id, p, n, g, key: this._homeKey( p ), start: 0, count: g.index.count, point: 0, first: false, look: null, pos: a.position, nor: a.normal, posAt: 0, norAt: 0, rest: false, seenAt: 0, seen: - 1, z: 0 } );
+      list.push( { id, p, n, g, key: this._homeKey( p ), start: 0, count: g.index.count, point: 0, first: false, look: null, pos: a.position, nor: a.normal, posAt: 0, norAt: 0, rest: false, open: false, seenAt: 0, seen: - 1, z: 0 } );
     }
     const first = new Map();
     for ( const s of list ) if ( ! first.has( s.key ) ) first.set( s.key, s.n );
@@ -371,6 +375,7 @@ export class Together {
       for ( let k = at * 4, end = k + s.pos.count * 4; k < end; k += 4 ) C[ k ] = s.n; // (r: the part's number; the grey that was there is for the fallback look alone)
       for ( let k = 0, i = s.start - corner0, end = ix.length; k < end; k ++, i ++ ) I[ i ] = ix[ k ] + up;
       s.posAt = a.position.version; s.norAt = a.normal.version; s.rest = ! s.g.userData.bent;
+      s.open = isOpen( a.aux.array );
     }
     const bound = gl.getParameter( gl.VERTEX_ARRAY_BINDING ); // (as in _buffer)
     gl.bindVertexArray( null );
@@ -549,7 +554,7 @@ export class Together {
     const kinds = new Set();
     for ( let i = 0; i < list.length && kinds.size <= MANY; i ++ ) kinds.add( this._hash( all, i * size, 0 ) );
     const own = kinds.size > MANY;
-    for ( let i = 0; i < list.length; i ++ ) list[ i ].look = this._look( list[ i ].p, all, i * size, own );
+    for ( let i = 0; i < list.length; i ++ ) list[ i ].look = this._look( list[ i ].p, all, i * size, own, list[ i ].open );
     if ( own ) this._writeTones( list, all, size );
     // (looks of long ago)
     if ( this.lookCount > KEPT ) {
@@ -588,16 +593,16 @@ export class Together {
     return h;
   }
 
-  _look( p, all, at, own ) {
+  _look( p, all, at, own, open ) {
     const from = own ? this._toneSize : 0, h = this._hash( all, at, from ) ^ ( own ? 0x5bd1e995 : 0 );
     let bucket = this.looks.get( h );
     if ( ! bucket ) this.looks.set( h, bucket = [] );
     find: for ( const L of bucket ) {
-      if ( L.own !== own ) continue;
+      if ( L.own !== own || L.open !== open ) continue;
       for ( let i = from; i < this._size; i ++ ) if ( L.values[ i ] !== all[ at + i ] ) continue find;
       return L;
     }
-    const L = { own, values: all.slice( at, at + this._size ), material: celTogether( p.mat, this._tablePlaces(), own ? this._tableTones() : null ) };
+    const L = { own, open, kind: leanKind( p.mat, open ), values: all.slice( at, at + this._size ), material: celTogether( p.mat, this._tablePlaces(), own ? this._tableTones() : null ) };
     bucket.push( L );
     this.lookCount ++;
     return L;
@@ -632,7 +637,7 @@ export class Together {
 
   _dropLook( L ) {
     for ( const T of this.tables.values() ) for ( const t of [ T, T.live, T.posed ] ) if ( t ) { t.draws.get( L )?.removeFromParent(); t.draws.delete( L ); }
-    L.material.dispose(); L.posed?.dispose();
+    for ( const m of [ L.material, L.posed, L.once, L.posedOnce ] ) m?.dispose();
   }
 
   // ---- the tables -------------------------------------------------------
@@ -718,7 +723,7 @@ export class Together {
     this.news = false;
     if ( this.stale || this._changed( T ) ) {
       this._sortLooks( T );
-      if ( F ) for ( const f of F.list ) f.look = T.slots.get( f.id )?.look || null;
+      if ( F ) for ( const f of F.list ) { const look = T.slots.get( f.id )?.look; f.look = look && look.open === f.open ? look : null; }
     }
     if ( ! this._others ) {
       const own = new Set();
@@ -739,11 +744,20 @@ export class Together {
     if ( all?.length !== v.parts.size ) { all = this._known = []; for ( const [ id, p ] of v.parts ) all.push( new Known( all.length, id, p ) ); }
     // list: what is drawn from a row, or named in the outlines' map from one; at: the places that they stand in (most stand where the one before stands)
     const O = { T, F, hulls, stands, list: [], at: [], shown: 17, posed: 0, bent: 0, alone: 0 }, at = O.at;
-    const map = this.walkMap, main = this.walkMain, between = this._between, curved = this._curved;
-    map.length = main.length = between.length = curved.length = 0;
+    const map = this.walkMap, main = this.walkMain, over = this.walkRest, between = this._between, curved = this._curved;
+    map.length = main.length = over.length = between.length = curved.length = 0;
     map.push( T.group ); main.push( T.group );
     if ( F ) { map.push( F.group ); main.push( F.group ); }
-    for ( const o of this._others ) { map.push( o ); main.push( o ); }
+    for ( const o of this._others ) { map.push( o ); main.push( o ); over.push( o ); }
+    // (js/once.js: what three.js draws itself; not: why it cannot be)
+    const once = O.once = { solo: [], not: hulls ? 'hulls' : '' };
+    const solo = ( m, p, pale, hung, s ) => {
+      if ( pale ) { over.push( m ); if ( m.layers.isEnabled( ID_LAYER ) ) once.not ||= 'a see-through part in the map: ' + p.def.id; return; }
+      const kind = m.material === p.mat ? leanKind( p.mat, !! s?.open && s.g === m.geometry ) : null;
+      if ( kind === null || ! m.layers.isEnabled( ID_LAYER ) || ! m.userData.idMat ) once.not ||= 'a look of its own: ' + p.def.id;
+      once.solo.push( { m, p, kind } );
+      if ( hung ) for ( const c of m.children ) if ( c.visible ) over.push( c );
+    };
     this.inMap.clear();
     let bent = false, shown = 17;
     for ( const q of all ) {
@@ -772,7 +786,7 @@ export class Together {
           const l = pale ? null : same && T.live?.slots.get( id );   // (bent: it lies in the small row)
           bent ||= same;
           if ( same && ! pale ) curved.push( id );
-          if ( ! l || l.pos !== s.pos ) { map.push( m ); main.push( m ); if ( pale ) between.push( m ); continue; }
+          if ( ! l || l.pos !== s.pos ) { map.push( m ); main.push( m ); solo( m, p, pale, hung, s ); if ( pale ) between.push( m ); continue; }
           this._freshen( T.live, l, s );
           row = T.live; r = l;
         }
@@ -784,8 +798,8 @@ export class Together {
       if ( inMap ) this.inMap.add( m );
       if ( alone ) {
         if ( row === play ) g.userData.fresh?.();   // (three.js draws its own points)
-        main.push( m ); if ( pale ) between.push( m ); if ( ! inMap ) continue;
-      }
+        main.push( m ); solo( m, p, pale, hung, s ); if ( pale ) between.push( m ); if ( ! inMap ) continue;
+      } else if ( ! pale && ( ! inMap || s.look.kind === null ) ) once.not ||= ( inMap ? 'a look of its own: ' : 'not in the map: ' ) + id;
       q.whole = whole; q.s = s; q.row = row; q.r = r; q.pale = pale; q.hue = hue; q.alone = alone; q.inMap = inMap; q.culled = m.frustumCulled;
       q.free = row === F && rests; q.plain = m.material === p.mat && ! hung; q.light = ! alone && whole !== null && ( row === T || q.free );
       q.inRow = q.inT = null;
@@ -926,7 +940,7 @@ export class Together {
   // (like: the material of a part that looks so)
   _draw( T, look, like ) {
     let d = T.draws.get( look );
-    if ( ! d ) T.draws.set( look, d = this._runs( T, T.poses ? this.posedOf( look, like ) : look.material, 0 ) );
+    if ( ! d ) { T.draws.set( look, d = this._runs( T, T.poses ? this.posedOf( look, like ) : look.material, 0 ) ); d.look = look; }
     return d;
   }
   // the same look for the parts that a Play bends on the chip
@@ -948,6 +962,25 @@ export class Together {
   // draw() with three.js walking only through what is not drawn together
   forMap( draw ) { this._with( this.walkMap, draw ); }
   forPicture( draw ) { this._with( this.walkMain, draw ); }
+  // The solid parts alone, each with what once() gives for it (a draw's look, or a part that three.js draws itself), and then all the rest: js/once.js
+  forParts( draw, once ) {
+    const { solo } = this.order.once, solid = this.open.filter( ( d ) => d.look !== null ), pale = this.open.filter( ( d ) => d.look === null && d.visible ), was = [];
+    const wear = ( m, material ) => { was.push( m, m.material, m.children ); m.material = material; m.children = NONE; };
+    for ( const d of solid ) wear( d, once( d, null ) );
+    for ( const q of solo ) wear( q.m, once( null, q ) );
+    for ( const d of pale ) d.visible = false;
+    try { this._with( [ this.table.group, ...this.fine ? [ this.fine.group ] : [], ...solo.map( ( q ) => q.m ) ], draw ); } finally {
+      for ( let i = 0; i < was.length; i += 3 ) { was[ i ].material = was[ i + 1 ]; was[ i ].children = was[ i + 2 ]; }
+      for ( const d of pale ) d.visible = true;
+    }
+  }
+  forRest( draw ) {
+    const solid = this.open.filter( ( d ) => d.look !== null && d.visible );
+    for ( const d of solid ) d.visible = false;
+    try { this._with( [ this.table.group, ...this.walkRest ], draw ); } finally { for ( const d of solid ) d.visible = true; }
+  }
+  // is there anything but the outlines to be drawn over the parts?
+  get hasRest() { return this._paleNow.length > 0 || this.walkRest.some( ( o ) => o.visible ); }
   _with( list, draw ) {
     const root = this.v.root, all = root.children, groups = [ this.table.group, this.fine?.group ];
     const show = ( on ) => { for ( const g of groups ) if ( g ) g.visible = on; };

@@ -22,6 +22,7 @@ import { Together } from './together.js'; // the parts that look alike, drawn in
 import { MoveSize, moveText, SLOW } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
 import { Picture } from './picture.js'; // the memory the picture is drawn into
 import { Awake } from './awake.js'; // what the next picture is made of, kept at hand on the chip
+import { Once } from './once.js'; // while the model moves, every part is drawn once
 import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
 // brief 07: models packed with EXT_meshopt_compression (tools/meshopt_pack.py: lossless codecs, positions and
@@ -763,6 +764,7 @@ export class Viewer {
     this._slots = new Map( [ ...this.parts.keys() ].map( ( id, i ) => [ id, i ] ) );
     // the parts that look alike are drawn in one go (together=0 in the address: each on its own, as before)
     this.together = new Together( this, { off: opts.together === false, lighter: opts.lighter !== false, seen: opts.seen !== false } );
+    this.once = new Once( this, { off: opts.once === false } );
     this.awake = new Awake( this, { off: opts.awake === false } );
     if ( some ) this.together.readyAhead( this.ahead, some.mat, new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ? fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ) : null );
     // (a part that a Play bends is drawn on its own into the outlines' map as well)
@@ -776,6 +778,7 @@ export class Viewer {
     canvas.addEventListener( 'webglcontextrestored', () => {
       this.contextRestored ++;
       this.picture.again();
+      this.once.again();
       this.ahead.again();
       this.emit( 'context', { lost: false } );
       this.requestRender();
@@ -880,14 +883,17 @@ export class Viewer {
     if ( ! source ) throw new Error( 'Invalid comparison model' );
     gltf.scene.updateMatrixWorld( true );
     const geometry = source.geometry.applyMatrix4( source.matrixWorld );
-    const depth = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { colorWrite: false } ) );
-    const color = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( {
-      color: GHOST_COLOR, transparent: true, opacity: GHOST_OPACITY, depthWrite: false, depthFunc: THREE.EqualDepth,
-    } ) );
-    color.renderOrder = 1;
+    // It lies behind the studied parts wherever it stands: at the far end of the depth, so that it may be drawn before them or after them. One flat
+    // see-through layer, no tangle of inner walls: each point takes it once (it marks a bit of the stencil that nothing else asks for).
+    const pale = new THREE.MeshBasicMaterial( {
+      color: GHOST_COLOR, transparent: true, opacity: GHOST_OPACITY, depthWrite: false,
+      stencilWrite: true, stencilRef: 128, stencilFuncMask: 128, stencilWriteMask: 128, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp,
+    } );
+    pale.onBeforeCompile = ( s ) => { s.vertexShader = s.vertexShader.replace( '#include <project_vertex>', '#include <project_vertex>\n\tgl_Position.z = gl_Position.w;' ); };
+    pale.customProgramCacheKey = () => 'comparison';
     const mirror = new THREE.Group();
     this._setMirror( mirror, this.ghostSide === 'left' );
-    mirror.add( depth, color );
+    mirror.add( new THREE.Mesh( geometry, pale ) );
     this.ghostScene = new THREE.Scene();
     this.ghostScene.add( mirror );
     if ( this.ghostOn ) this.requestRender();
@@ -4501,7 +4507,6 @@ export class Viewer {
     shared.uPx.value = this.renderer.getPixelRatio(); // suture lines keep their CSS width
     const t0 = performance.now(), ink = this.ink;
     let inkOn = false;
-    this.picture.begin();
     try { inkOn = this._draw(); } finally { this.picture.end(); this._order = null; }
     this.lastRenderMs = performance.now() - t0;
     const info = this.renderer.info.render;
@@ -4531,35 +4536,35 @@ export class Viewer {
   _draw() {
     const renderer = this.renderer;
     // the ink outlines: the parts' off-screen picture first; the hulls only when the ink is off
-    const ink = this.ink;
+    const ink = this.ink, ghost = this._ghosted();
     let inkOn = ink.active;
     let together = this._begin( ! inkOn );
+    // (while the model moves: the parts go into both pictures at once, js/once.js)
+    const once = inkOn && this.once.begins( together );
+    if ( ! once ) this.picture.begin();
     if ( inkOn ) {
-      try { ink.prepass( this._meshes( together ), together ); }
+      try { ink.prepass( this._meshes( together ), together, once ? ( map ) => this.once.parts( together, map ) : null ); }
       catch ( e ) {
+        if ( once ) { this.once.fail( e ); return this._draw(); }
         ink.failed = true; inkOn = false; console.error( 'ink outlines failed, using the hull outlines: ' + ( e && e.message ) );
         together = this._begin( true );
       }
     }
     if ( together?.onTheMove && ! together.sparing ) together.seen.moving( together, this.camera );   // (now and then: which parts are seen)
-    const drawScene = () => { if ( together ) together.forPicture( () => renderer.render( this.scene, this.camera ) ); else renderer.render( this.scene, this.camera ); };
-    ink.mesh.visible = inkOn && ! this._noInkPass && ! together?.sparing; // (_noInkPass: js/selftime.js times a frame without the pass)
+    const drawScene = () => { if ( once ) together.forRest( () => renderer.render( this.scene, this.camera ) ); else if ( together ) together.forPicture( () => renderer.render( this.scene, this.camera ) ); else renderer.render( this.scene, this.camera ); };
+    ink.mesh.visible = inkOn && ! this._noInkPass; // (_noInkPass: js/selftime.js times a frame without the pass)
     this.camera.layers.set( 0 );
     if ( ! inkOn ) this.camera.layers.enable( HULL_LAYER );
-    if ( this.ghostOn && this.ghostScene && ! this._motionGhostOff && this._shownCount > 1 && ! this.keeping && this.stressCount === 1 ) {
-      // Clear between passes so even the medial view draws the studied parts over the comparison.
-      this.camera.updateMatrixWorld();
-      renderer.render( this.ghostScene, this.camera );
-      renderer.clearDepth();
-      const autoClear = renderer.autoClear;
-      renderer.autoClear = false;
-      try { drawScene(); }
-      finally { renderer.autoClear = autoClear; }
-    } else {
+    const autoClear = renderer.autoClear;
+    if ( once ) renderer.autoClear = false;
+    try {
+      if ( ghost ) { renderer.render( this.ghostScene, this.camera ); renderer.autoClear = false; }   // (behind the parts, before or after them)
       drawScene();
-    }
+    } finally { renderer.autoClear = autoClear; }
     return inkOn;
   }
+  // is the comparison drawn behind the model?
+  _ghosted() { return this.ghostOn && !! this.ghostScene && ! this._motionGhostOff && this._shownCount > 1 && ! this.keeping && this.stressCount === 1; }
 
   // Learning the screen's refresh. At the first frame the page is at its busiest (the bounds
   // trees are built in slices right after it), and on a slow processor empty frames then come
