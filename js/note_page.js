@@ -2045,7 +2045,8 @@ class NotePage {
     let hit = null, most = near ? Math.max( TAG_HIT, 22 / this.ink.getView().scale ) : TAG_HIT;
     for ( const h of this.tagHits ) { const d = Math.hypot( x - h.x, y - h.y ); if ( d <= most ) { most = d; hit = h; } }
     // (a tap beside a tag that has just closed a menu or a strip has done its work)
-    return hit && ( () => { if ( ! ( near && this.shut ) ) this.offerTag( hit.i, hit.b ); } );
+    // (Safari hands the click after a tap beside a button to that button: it must not close what the tap opened, tagTapT)
+    return hit && ( () => { this.tagTapT = performance.now(); if ( ! ( near && this.shut ) ) this.offerTag( hit.i, hit.b ); } );
   }
   offerTag( i, anchor ) {
     if ( this.closed ) return;
