@@ -33,16 +33,16 @@ LINES = {
         'Mặt hoành của tim hướng xuống dưới, nằm trên cơ hoành.',
         'The diaphragmatic surface of the heart faces downwards and rests on the diaphragm.', VTT, YT), F(
         'Rãnh vành chia mặt này thành phần tâm nhĩ hẹp và phần tâm thất rộng hơn.',
-        'The coronary sulcus divides this surface into a narrow atrial part and a wider ventricular part.', VTT, YT)],
+        'It is formed mainly by the two ventricles, which the coronary sulcus separates from the atria.', VTT, YT)],
     'organ.heart.left_pulmonary_surface': [F(
         'Mặt phổi của tim hướng sang trái, áp vào phổi trái; mặt này do tâm thất trái và tiểu nhĩ trái tạo nên.',
-        'The left pulmonary surface of the heart faces to the left and lies against the left lung; it is formed by the left ventricle and the left auricle.', VTT, YT)],
+        'The left pulmonary surface of the heart faces to the left and lies against the left lung; it is formed mainly by the left ventricle.', VTT, YT)],
     'organ.heart.base': [F(
         'Đáy tim hướng ra sau và sang phải, do mặt sau của hai tâm nhĩ tạo nên.',
-        'The base of the heart faces backwards and to the right and is formed by the posterior surfaces of the two atria.', VTT, YT)],
+        'The base of the heart faces backwards and to the right; it is formed mainly by the left atrium and, to a lesser extent, by the right atrium.', VTT, YT)],
     'organ.heart.apex': [F(
         'Đỉnh tim hướng ra trước và sang trái, nằm ngay sau thành ngực, ngang mức khoang gian sườn V bên trái.',
-        'The apex of the heart is directed forwards and to the left and lies just behind the thoracic wall, at the level of the left fifth intercostal space.', VTT, YT)],
+        'The apex of the heart is formed by the left ventricle; it is directed downwards, forwards and to the left and lies behind the left fifth intercostal space.', VTT, YT)],
     'organ.heart.apical_notch': [F(
         'Khuyết đỉnh tim nằm ở bên phải đỉnh tim, là nơi rãnh gian thất trước và rãnh gian thất sau gặp nhau.',
         'The notch of the cardiac apex lies to the right of the apex, where the anterior and the posterior interventricular sulci meet.',
@@ -64,7 +64,7 @@ LINES = {
         'It contains the posterior interventricular branch of the right coronary artery and the middle cardiac vein.', VTT, SU)],
     'organ.heart.interatrial_sulcus': [F(
         'Rãnh gian nhĩ chạy dọc ở đáy tim, ngăn cách tâm nhĩ phải với tâm nhĩ trái.',
-        'The interatrial groove runs vertically on the base of the heart and separates the right atrium from the left atrium.', VTT, YT)],
+        'The interatrial groove separates the right atrium from the left atrium; it is only faintly marked on the posterior surface of the heart and is hidden anteriorly by the ascending aorta and the pulmonary trunk.', VTT, YT)],
     # ---------------------------------------------------------------- the chambers
     'organ.right_atrium.auricle': [F(
         'Tiểu nhĩ phải là một túi cơ nhô ra trước từ tâm nhĩ phải.',
@@ -166,13 +166,13 @@ LINES = {
         'Mặt hoành của phổi lõm, úp lên vòm hoành.',
         'The diaphragmatic surface of the lung is concave and rests on the dome of the diaphragm.', VTT, YP, LU), F(
         'Qua cơ hoành, mặt này của phổi phải nằm trên gan, còn mặt này của phổi trái nằm trên đáy vị của dạ dày.',
-        'This surface of the right lung lies above the liver, and that of the left lung above the fundus of the stomach, separated from them by the diaphragm.', VTT, YP)],
+        'The diaphragm separates this surface of the right lung from the liver, and that of the left lung from the liver, the stomach and the spleen.', VTT, YP)],
     'organ.lung.interlobar_surface': [F(
         'Mặt gian thùy là mặt nơi các thùy phổi áp vào nhau, ở các khe gian thùy.',
         'The interlobar surface is the surface along which the lobes of the lung face each other in the fissures.', VTT, YP)],
     'organ.lung.apex': [F(
         'Đỉnh phổi nhô lên nền cổ qua lỗ trên của lồng ngực, cao hơn xương đòn khoảng 3 cm.',
-        'The apex of the lung extends into the root of the neck through the superior thoracic aperture, about 3 cm above the clavicle.', VTT, YP)],
+        'The apex of the lung extends into the root of the neck through the superior thoracic aperture, 2 to 3 cm above the medial third of the clavicle.', VTT, YP)],
     'organ.lung.anterior_border': [F(
         'Bờ trước của phổi ngăn cách mặt sườn với mặt trung thất ở phía trước.',
         'The anterior border of the lung separates the costal surface from the mediastinal surface anteriorly.', VTT, YP, LU), F(

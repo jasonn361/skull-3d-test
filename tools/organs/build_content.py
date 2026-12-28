@@ -22,6 +22,7 @@ sys.path.insert(0, HERE)
 import data as D  # noqa: E402
 import landmark_data as LD  # noqa: E402
 import landmark_facts as LF  # noqa: E402
+import english as EN  # noqa: E402
 from pieces import PLACE  # noqa: E402
 
 MIDS = sys.argv[1:] or list(D.MEMBERS)
@@ -267,6 +268,7 @@ def build(MID):
     keep = [c for c in old_cards if c.get('source') and c['id'] not in {x['id'] for x in cards}]   # landmark cards from the landmark tool
     write(C + 'tree.json', tree)
     write(C + 'cards.json', {'version': 1, 'cards': cards + keep})
+    said_in_english.update(EN.add(facts))
     write(C + 'facts.json', {'version': 1, 'facts': facts})
     tips = {'version': 1, 'about': f'Memory tips for the {M["label"]["en"].lower()}. A tip needs a real source; where none was found the sources searched are listed under "checked".',
             'parts': {}, 'checked': {}}
@@ -329,7 +331,7 @@ def build(MID):
     S, put = shared('content/sources.json')
     have = {x['id'] for x in S['sources']}
     used = {x['ref'] for f in facts for x in f['sources']} | {x['ref'] for t in tips['parts'].values() for tip in t['tips'] for x in tip['origin']['sources']}
-    for s in D.SOURCES + LF.SOURCES:
+    for s in D.SOURCES + LF.SOURCES + EN.SOURCES:
         if s['id'] in used and s['id'] not in have:
             S['sources'].append({'id': s['id'], 'title': s['title'], 'publisher': s['publisher'], 'url': s['url'],
                                  'licence': 'CC BY-SA 4.0' if s['publisher'] == 'wikipedia' else 'not stated; read and cite only',
@@ -375,7 +377,10 @@ for k, v in ORGAN_TYPES.items():
     RT['types'][k] = {**v, **old, 'a': sorted(set(old.get('a', [])) | set(v['a']), key=(old.get('a', []) + v['a']).index),
                       'b': sorted(set(old.get('b', [])) | set(v['b']), key=(old.get('b', []) + v['b']).index)}
 put_rt(RT)
+said_in_english = set()
 problems = [p for mid in MIDS for p in build(mid)]
+if set(MIDS) == set(D.MEMBERS):
+    problems += [f'english.py: no fact answers to {k}' for k in EN.ALSO if k not in said_in_english]
 if problems:
     print('PROBLEMS')
     print('\n'.join('  ' + p for p in problems))

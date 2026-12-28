@@ -64,6 +64,9 @@
     },
     {
      "ref": "wp-trachea"
+    },
+    {
+     "ref": "gray-trachea-bronchi"
     }
    ]
   },
@@ -105,6 +108,9 @@
     },
     {
      "ref": "wp-trachea"
+    },
+    {
+     "ref": "els-annular-ligaments-trachea"
     }
    ]
   },
@@ -127,6 +133,9 @@
     },
     {
      "ref": "wp-trachea"
+    },
+    {
+     "ref": "gray-trachea-bronchi"
     }
    ]
   }

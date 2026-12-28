@@ -16,7 +16,7 @@
     "core": [
      {
       "vi": "Động mạch vành phải tách từ động mạch chủ lên, ngay trên van bán nguyệt phải của van động mạch chủ, đi ra trước giữa tiểu nhĩ phải và thân động mạch phổi, rồi theo rãnh vành vòng sang phải ra mặt hoành của tim.",
-      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forwards between the right auricle and the pulmonary trunk, then follows the coronary sulcus to the right and onto the diaphragmatic surface of the heart.",
+      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forwards between the right auricle and the pulmonary trunk, then follows the coronary sulcus to the right and round to the posterior aspect of the heart.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.origin"
       ]
@@ -96,7 +96,7 @@
     "core": [
      {
       "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, tại đây tĩnh mạch giãn rộng thành xoang tĩnh mạch vành.",
-      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the diaphragmatic surface, where it widens to form the coronary sinus.",
+      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the posterior aspect of the heart, where it widens to form the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_great_cardiac.origin"
       ]
@@ -129,7 +129,7 @@
     "core": [
      {
       "vi": "Xoang tĩnh mạch vành là đoạn cuối giãn rộng của tĩnh mạch vành lớn; xoang nằm trong rãnh vành, ở mặt hoành của tim, và đổ vào tâm nhĩ phải.",
-      "en": "The coronary sinus is the dilated terminal part of the great cardiac vein; it lies in the coronary sulcus on the diaphragmatic surface of the heart and opens into the right atrium.",
+      "en": "The coronary sinus, the largest vein of the heart, is the continuation of the great cardiac vein; it lies in the coronary sulcus on the posterior aspect of the heart and opens into the right atrium.",
       "facts_in_text": [
        "f.heart_vessels.vein_coronary_sinus.origin"
       ]
@@ -369,7 +369,7 @@
     "core": [
      {
       "vi": "Động mạch vành phải tách từ động mạch chủ lên, ngay trên van bán nguyệt phải của van động mạch chủ, đi ra trước giữa tiểu nhĩ phải và thân động mạch phổi, rồi theo rãnh vành vòng sang phải ra mặt hoành của tim.",
-      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forwards between the right auricle and the pulmonary trunk, then follows the coronary sulcus to the right and onto the diaphragmatic surface of the heart.",
+      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forwards between the right auricle and the pulmonary trunk, then follows the coronary sulcus to the right and round to the posterior aspect of the heart.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.origin"
       ]
@@ -599,7 +599,7 @@
     "core": [
      {
       "vi": "Động mạch vành phải tách từ động mạch chủ lên, ngay trên van bán nguyệt phải của van động mạch chủ, đi ra trước giữa tiểu nhĩ phải và thân động mạch phổi, rồi theo rãnh vành vòng sang phải ra mặt hoành của tim.",
-      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forwards between the right auricle and the pulmonary trunk, then follows the coronary sulcus to the right and onto the diaphragmatic surface of the heart.",
+      "en": "The right coronary artery arises from the ascending aorta just above the right semilunar cusp of the aortic valve, passes forwards between the right auricle and the pulmonary trunk, then follows the coronary sulcus to the right and round to the posterior aspect of the heart.",
       "facts_in_text": [
        "f.heart_vessels.artery_right_coronary.origin"
       ]
@@ -699,7 +699,7 @@
     "core": [
      {
       "vi": "Nhánh mũ đi trong rãnh vành, vòng qua bờ trái ra mặt hoành của tim.",
-      "en": "The circumflex branch runs in the coronary sulcus round the left border to the diaphragmatic surface of the heart.",
+      "en": "The circumflex branch runs in the coronary sulcus round the left border to the posterior aspect of the heart.",
       "facts_in_text": [
        "f.heart_vessels.artery_left_coronary.circumflex_branch"
       ]
@@ -829,7 +829,7 @@
     "core": [
      {
       "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, tại đây tĩnh mạch giãn rộng thành xoang tĩnh mạch vành.",
-      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the diaphragmatic surface, where it widens to form the coronary sinus.",
+      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the posterior aspect of the heart, where it widens to form the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_great_cardiac.origin"
       ]
@@ -861,7 +861,7 @@
     "core": [
      {
       "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, tại đây tĩnh mạch giãn rộng thành xoang tĩnh mạch vành.",
-      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the diaphragmatic surface, where it widens to form the coronary sinus.",
+      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the posterior aspect of the heart, where it widens to form the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_great_cardiac.origin"
       ]
@@ -957,7 +957,7 @@
     "core": [
      {
       "vi": "Tĩnh mạch vành lớn bắt đầu ở đỉnh tim, đi lên trong rãnh gian thất trước, rồi theo rãnh vành vòng qua bờ trái ra mặt hoành của tim, tại đây tĩnh mạch giãn rộng thành xoang tĩnh mạch vành.",
-      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the diaphragmatic surface, where it widens to form the coronary sinus.",
+      "en": "The great cardiac vein begins at the apex of the heart, ascends in the anterior interventricular sulcus, then follows the coronary sulcus round the left border to the posterior aspect of the heart, where it widens to form the coronary sinus.",
       "facts_in_text": [
        "f.heart_vessels.vein_great_cardiac.origin"
       ]
@@ -989,7 +989,7 @@
     "core": [
      {
       "vi": "Xoang tĩnh mạch vành là đoạn cuối giãn rộng của tĩnh mạch vành lớn; xoang nằm trong rãnh vành, ở mặt hoành của tim, và đổ vào tâm nhĩ phải.",
-      "en": "The coronary sinus is the dilated terminal part of the great cardiac vein; it lies in the coronary sulcus on the diaphragmatic surface of the heart and opens into the right atrium.",
+      "en": "The coronary sinus, the largest vein of the heart, is the continuation of the great cardiac vein; it lies in the coronary sulcus on the posterior aspect of the heart and opens into the right atrium.",
       "facts_in_text": [
        "f.heart_vessels.vein_coronary_sinus.origin"
       ]
@@ -1021,7 +1021,7 @@
     "core": [
      {
       "vi": "Xoang tĩnh mạch vành là đoạn cuối giãn rộng của tĩnh mạch vành lớn; xoang nằm trong rãnh vành, ở mặt hoành của tim, và đổ vào tâm nhĩ phải.",
-      "en": "The coronary sinus is the dilated terminal part of the great cardiac vein; it lies in the coronary sulcus on the diaphragmatic surface of the heart and opens into the right atrium.",
+      "en": "The coronary sinus, the largest vein of the heart, is the continuation of the great cardiac vein; it lies in the coronary sulcus on the posterior aspect of the heart and opens into the right atrium.",
       "facts_in_text": [
        "f.heart_vessels.vein_coronary_sinus.origin"
       ]

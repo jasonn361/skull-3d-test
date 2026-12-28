@@ -16115,6 +16115,240 @@
    "licence": "CC BY-SA 4.0",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "gray-systemic-veins",
+   "title": "The systemic veins: veins of the heart (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_systemic_veins.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dartmouth-bha-ch23",
+   "title": "Basic Human Anatomy (O'Rahilly et al.), Chapter 23: The pericardium and heart",
+   "publisher": "dartmouth",
+   "url": "https://humananatomy.host.dartmouth.edu/BHA/public_html/part_4/chapter_23.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-19-1",
+   "title": "Anatomy and Physiology 2e, 19.1 Heart anatomy (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-coronary-sinus",
+   "title": "Coronary sinus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Coronary_sinus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-heart",
+   "title": "Heart (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heart",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray-heart",
+   "title": "The heart (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_heart.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray-pericardium",
+   "title": "The pericardium (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_pericardium.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dartmouth-bha-ch21",
+   "title": "Basic Human Anatomy (O'Rahilly et al.), Chapter 21: The esophagus, trachea and main bronchi",
+   "publisher": "dartmouth",
+   "url": "https://humananatomy.host.dartmouth.edu/BHA/public_html/part_4/chapter_21.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gpnotebook-posterior-surface-heart",
+   "title": "Posterior surface of heart (anatomy) (GPnotebook)",
+   "publisher": "gpnotebook",
+   "url": "https://gpnotebook.com/en-GB/pages/cardiovascular-medicine/posterior-surface-heart-anatomy",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-right-atrium",
+   "title": "Right atrium (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/cardiovascular-system/heart-pericardium/right-atrium/19455",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-interventricular-sulcus",
+   "title": "Posterior interventricular sulcus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_interventricular_sulcus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-infundibulum-heart",
+   "title": "Infundibulum (heart) (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Infundibulum_(heart)",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray-lungs",
+   "title": "The lungs (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_lungs.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray-pleurae",
+   "title": "The pleurae (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_pleurae.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray-trachea-bronchi",
+   "title": "The trachea and bronchi (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_trachea_and_bronchi.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dartmouth-bha-ch22",
+   "title": "Basic Human Anatomy (O'Rahilly et al.), Chapter 22: The pleurae and lungs",
+   "publisher": "dartmouth",
+   "url": "https://humananatomy.host.dartmouth.edu/BHA/public_html/part_4/chapter_22.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap-22-2",
+   "title": "Anatomy and Physiology, 22.2 The lungs (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/22-2-the-lungs",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wsu-lungs",
+   "title": "The pleura and lungs (WSU gross anatomy textbook)",
+   "publisher": "wsu",
+   "url": "https://learning.medicine.wsu.edu/gross-anatomy/textbook/37-lungs",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gpnotebook-apex-lung",
+   "title": "Apex of lung (anatomy) (GPnotebook)",
+   "publisher": "gpnotebook",
+   "url": "https://gpnotebook.com/en-GB/pages/surgery/apex-lung-anatomy",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gpnotebook-surface-anatomy-lung",
+   "title": "Surface anatomy of lung (GPnotebook)",
+   "publisher": "gpnotebook",
+   "url": "https://gpnotebook.com/en-GB/pages/surgery/surface-anatomy-lung",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-left-lung",
+   "title": "Left lung (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/respiratory-system/lower-respiratory-system/left-lung/18965",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-annular-ligaments-trachea",
+   "title": "Annular ligaments of trachea (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/respiratory-system/lower-respiratory-system/annular-ligaments-of-trachea/18649",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kenhub-bronchopulmonary-segments",
+   "title": "Bronchopulmonary segments (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/bronchopulmonary-segments",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-surfaces-of-lungs",
+   "title": "Surfaces of lungs (anatomy.app)",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/article/lungs/surfaces-of-lungs",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "imaios-interlobar-surface",
+   "title": "Interlobar surface of lung (IMAIOS e-Anatomy)",
+   "publisher": "imaios",
+   "url": "https://www.imaios.cn/en/e-anatomy/anatomical-structures/interlobar-surface-of-lung-1541214048",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "medbullets-lung-relationships",
+   "title": "Lung relationships (Medbullets)",
+   "publisher": "medbullets",
+   "url": "https://step1.medbullets.com/respiratory/117005/lung-relationships",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }
