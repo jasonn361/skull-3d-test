@@ -46,7 +46,7 @@ landscape 1080x810), with touch only, and go through:
 | `nosheath` | (portrait, both languages) the sheath of the rectus abdominis is not drawn: nothing but the pyramidalis stands in front of the rectus abdominis with nothing picked, with each flat belly muscle picked and playing, in its own Play and in the group's; the model, the list of parts and the bar hold nothing of the sheath; no question asks for it; its names stay for the notes made on it (it runs `rectus_fn.mjs` on the page) |
 | `seenasked` | every question that highlights a part or a group ("which part is highlighted?"), in every region with all its layers and in every cut view: at least 250 CSS px2 of it is marked where no bar or panel lies over it, and at least a quarter of its shape, whatever covers it; the same for the leg's ligaments and nerves with their layer switched off, and once through the review itself; a part that a question names ("which bone does the sartorius insert on?") stands in view, whatever the question before left, and so does every part looked at after a test or from the dashboard's lists; a test marks "the highlighted tooth" whose number it asks (portrait, about 5 minutes; it runs `seen_fn.mjs` on the page) |
 | `seenplace` | the same for every question that highlights a landmark: at least 200 CSS px2 of its paint in sight (portrait, about 6 minutes) |
-| `perf` | leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest (what stands there is the finished picture, the fine lines laid on the bones), one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms; the outlines' pass drawn only on the squares a line can reach gives the same picture to the pixel as on the whole screen, at two poses of a Play and after it |
+| `perf` | the style files hold no rule that is dear in Safari (`tests/style_rules.mjs`, also runs by itself); leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest (what stands there is the finished picture, the fine lines laid on the bones), one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms; the outlines' pass drawn only on the squares a line can reach gives the same picture to the pixel as on the whole screen, at two poses of a Play and after it |
 | `home` | a plain start opens the Study page ("Học"); the regions and layers chosen there open the model; "continue" goes back to the part last studied |
 | `looks` | light and dark: the look follows the device until one is chosen, and the choice is kept |
 | `menus` | the menus grow out of their button and fade away, on the note page too, and cost the 3D view nothing |
@@ -92,12 +92,28 @@ node tests/ipad/run.mjs --url https://…/      # an already-served site (e.g. t
 node tests/ipad/run.mjs --only notes,exam --orient portrait
 node tests/ipad/run.mjs --only review,exam --section skull   # the card/review/exam checks on another region (default lower_limb)
 node tests/ipad/run.mjs --skip momentum       # leave out the flick-glide check (a site without momentum yet)
+node tests/ipad/run.mjs --browser webkit      # in Safari's engine, see below
 ```
 
 Exit code `0` = all passed, `1` = something failed, `2` = the tests could not run. The last line
 is `IPAD TESTS: PASS` or `IPAD TESTS: FAIL (n/m checks passed)`. The report goes to
 `tests/ipad/results/<time>/` (or `--out DIR`): `report.md`, `report.json`, and `index.html` with
 the pictures taken along the way.
+
+## In Safari's engine
+
+Chrome's engine is what the tests run in unless told otherwise. An iPad has only one engine, Safari's (WebKit), in whatever
+browser the app is opened, and some things go wrong or are slow in it alone: thirteen style rules cost 8 to 13 ms at every
+small change of the page there until 11.9.1, and no check saw it (`tests/style_rules.mjs` keeps their kind out since).
+
+```
+tests/ipad/webkit.sh                                          # once per machine, some seconds: fetches the engine
+node tests/ipad/run.mjs --browser webkit --only card,menus    # the same checks, with a real finger
+```
+
+It is Playwright's own build of WebKit for Linux. It shows errors, looks, layout and how long the page's own work takes as
+on an iPad; it does not show the iPad's graphics chip (the 3D is drawn by the processor, as in Chrome's engine here), its
+memory limit, or the app opened from the Home Screen icon.
 
 ## As the publish gate
 
