@@ -2744,13 +2744,17 @@ export class Viewer {
     if ( this.treesReady ) this._solidsSoon(); // the solids are made again, ahead
   }
 
-  // one after the other, each in a task of its own. One that takes several (it gives back a promise) has the rest wait for it.
+  // one right after the other, each in a task of its own. One that takes several (it gives back a promise) has the rest wait for it.
+  // (Each asked for only when the one before was done, a frame came in between, and the spread set off that much later than the card.)
   _inTurn( q ) {
+    let busy = false;
+    const all = () => { for ( let i = q.length; i > 0; i -- ) setTimeout( next, 0 ); }, on = () => { busy = false; all(); };
     const next = () => {
-      let r;
-      try { r = q.shift()(); } finally { if ( q.length ) { if ( r?.then ) r.then( () => setTimeout( next, 0 ) ); else setTimeout( next, 0 ); } }
+      if ( busy || ! q.length ) return;
+      const r = q.shift()();
+      if ( r?.then ) { busy = true; r.then( on, on ); }
     };
-    setTimeout( next, 0 );
+    all();
   }
   // a search written in steps goes on for SIDE_SLICE_MS at a time, for as long as waits() is true (js/turns.js)
   inSteps( steps, waits ) { return inTurns( steps, waits, SIDE_SLICE_MS ); }
