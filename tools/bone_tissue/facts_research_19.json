@@ -1,0 +1,249 @@
+{
+ "about": "The skull cut open (cut_skull): the facts that its cards say beside those of the skull's own cards, their sources, and what the drawing follows.",
+ "sources": [
+  {
+   "id": "cleveland-paranasal-sinuses",
+   "title": "Paranasal sinuses (Cleveland Clinic)",
+   "publisher": "cleveland-clinic",
+   "url": "https://my.clevelandclinic.org/health/body/paranasal-sinuses",
+   "lang": "en"
+  },
+  {
+   "id": "els-frontal-sinus",
+   "title": "Frontal sinus (Elsevier, Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/respiratory-system/upper-respiratory-system/frontal-sinus/16471",
+   "lang": "en"
+  },
+  {
+   "id": "verma-2015-frontal-sinus",
+   "title": "Verma P et al. Combined use of frontal sinus and nasal septum patterns as an aid in forensics: a digital radiographic study. North American Journal of Medical Sciences 2015;7(2):47-52",
+   "publisher": "north-american-journal-of-medical-sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4358048",
+   "lang": "en"
+  },
+  {
+   "id": "ao-frontal-sinus",
+   "title": "Frontal sinus, anterior table: definition (AO Surgery Reference)",
+   "publisher": "ao-foundation",
+   "url": "https://surgeryreference.aofoundation.org/cmf/trauma/skull-base-cranial-vault/frontal-sinus-anterior-table/definition",
+   "lang": "en"
+  },
+  {
+   "id": "arnold-2019-frontal-sinus",
+   "title": "Arnold MA, Tatum SA. Frontal sinus fractures: evolving clinical considerations and surgical approaches. Craniomaxillofacial Trauma & Reconstruction 2019;12(2):85-94",
+   "publisher": "craniomaxillofacial-trauma-reconstruction",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6506255",
+   "lang": "en"
+  },
+  {
+   "id": "eyewiki-sinus",
+   "title": "Intranasal and sinus anatomy (EyeWiki, American Academy of Ophthalmology)",
+   "publisher": "eyewiki",
+   "url": "https://eyewiki.aao.org/Intranasal_and_Sinus_Anatomy",
+   "lang": "en"
+  },
+  {
+   "id": "rp-fovea-ethmoidalis",
+   "title": "Fovea ethmoidalis (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://www.radiopaedia.org/articles/fovea-ethmoidalis?lang=us",
+   "lang": "en"
+  },
+  {
+   "id": "francies-2018-skull-base",
+   "title": "Francies O et al. Imaging review of the anterior skull base. Acta Radiologica Open 2018;7(5):2058460118776487",
+   "publisher": "acta-radiologica-open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5977432",
+   "lang": "en"
+  },
+  {
+   "id": "som-2008-intersinus-septum",
+   "title": "Som PM, Lawson W. The frontal intersinus septal air cell: a new hypothesis of its origin. AJNR American Journal of Neuroradiology 2008;29(6):1215-1217",
+   "publisher": "ajnr",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8118814",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_paranasal_sinuses.identity",
+   "about": "bc_paranasal_sinuses",
+   "kind": "structure",
+   "text": {
+    "vi": "Các xoang cạnh mũi là những khoang chứa không khí nằm trong các xương quanh ổ mũi và thông với ổ mũi.",
+    "en": "The paranasal sinuses are air-filled cavities in the bones around the nasal cavity, into which they open."
+   },
+   "depth": "core",
+   "where": [
+    "cut_skull"
+   ],
+   "sources": [
+    "cleveland-paranasal-sinuses",
+    "=tma-paranasal-sinuses",
+    "=openstax-ap2e-skull"
+   ]
+  },
+  {
+   "id": "f.bc_paranasal_sinuses.lining",
+   "about": "bc_paranasal_sinuses",
+   "kind": "structure",
+   "text": {
+    "vi": "Mặt trong các xoang có niêm mạc lót, liên tiếp với niêm mạc mũi.",
+    "en": "The sinuses are lined with mucous membrane that is continuous with that of the nose."
+   },
+   "depth": "core",
+   "where": [
+    "cut_skull"
+   ],
+   "sources": [
+    "=dartmouth-bha-nose",
+    "=tma-paranasal-sinuses",
+    "=openstax-ap2e-skull"
+   ]
+  },
+  {
+   "id": "f.frontal_bone.frontal_sinus.tables",
+   "about": "frontal_bone.frontal_sinus",
+   "kind": "structure",
+   "text": {
+    "vi": "Mỗi xoang trán nằm giữa bản ngoài và bản trong của xương trán.",
+    "en": "Each frontal sinus lies between the outer and the inner table of the frontal bone."
+   },
+   "depth": "core",
+   "where": [
+    "cut_skull"
+   ],
+   "sources": [
+    "els-frontal-sinus",
+    "verma-2015-frontal-sinus"
+   ]
+  },
+  {
+   "id": "f.frontal_bone.frontal_sinus.walls",
+   "about": "frontal_bone.frontal_sinus",
+   "kind": "structure",
+   "text": {
+    "vi": "Thành trước của xoang trán dày; thành sau, về phía trong hộp sọ, mỏng.",
+    "en": "The anterior wall of the frontal sinus is thick; the posterior wall, towards the cranial cavity, is thin."
+   },
+   "depth": "core",
+   "where": [
+    "cut_skull"
+   ],
+   "sources": [
+    "ao-frontal-sinus",
+    "arnold-2019-frontal-sinus"
+   ]
+  },
+  {
+   "id": "f.frontal_bone.frontal_sinus.unequal",
+   "about": "frontal_bone.frontal_sinus",
+   "kind": "structure",
+   "text": {
+    "vi": "Hai xoang trán thường không bằng nhau; vách xương ngăn giữa hai xoang thường lệch về một bên.",
+    "en": "The two frontal sinuses are often unequal in size, and the bony septum between them usually deviates to one side."
+   },
+   "depth": "extra",
+   "where": [
+    "cut_skull"
+   ],
+   "sources": [
+    "=dartmouth-bha-nose",
+    "som-2008-intersinus-septum"
+   ]
+  },
+  {
+   "id": "f.sphenoid_bone.sphenoidal_sinus.sella",
+   "about": "sphenoid_bone.sphenoidal_sinus",
+   "kind": "structure",
+   "text": {
+    "vi": "Các xoang bướm nằm ngay dưới hố tuyến yên.",
+    "en": "The sphenoidal sinuses lie just below the sella turcica."
+   },
+   "depth": "core",
+   "where": [
+    "cut_skull"
+   ],
+   "sources": [
+    "=wp-sphenoid-sinus",
+    "eyewiki-sinus",
+    "=dartmouth-bha-nose"
+   ]
+  },
+  {
+   "id": "f.ethmoid_bone.ethmoidal_cells.roof",
+   "about": "ethmoid_bone.ethmoidal_cells",
+   "kind": "structure",
+   "text": {
+    "vi": "Xương trán đóng kín các xoang sàng ở phía trên.",
+    "en": "The frontal bone closes the ethmoidal cells superiorly."
+   },
+   "depth": "core",
+   "where": [
+    "cut_skull"
+   ],
+   "sources": [
+    "rp-fovea-ethmoidalis",
+    "francies-2018-skull-base",
+    "=dartmouth-bha-nose"
+   ]
+  },
+  {
+   "id": "f.cranial.brain",
+   "about": "cranial",
+   "kind": "structure",
+   "text": {
+    "vi": "Sọ não bao bọc và che chở não.",
+    "en": "The neurocranium encloses and protects the brain."
+   },
+   "depth": "core",
+   "where": [
+    "cut_skull"
+   ],
+   "sources": [
+    "=openstax-ap2e-skull",
+    "=tma-skull"
+   ]
+  },
+  {
+   "id": "f.facial.face",
+   "about": "facial",
+   "kind": "structure",
+   "text": {
+    "vi": "Sọ mặt nâng đỡ các phần mềm của mặt và chứa hai ổ mắt cùng ổ mũi.",
+    "en": "The facial skeleton supports the soft tissues of the face and contains the orbits and the nasal cavity."
+   },
+   "depth": "core",
+   "where": [
+    "cut_skull"
+   ],
+   "sources": [
+    "=openstax-ap2e-skull",
+    "=tma-skull"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_skull"
+   ],
+   "why": "the osteons are not drawn here"
+  },
+  "f.bc_red_marrow.long_bone_ends": {
+   "views": [
+    "cut_skull"
+   ],
+   "why": "it is about the long bones"
+  },
+  "f.bc_diploe.veins": {
+   "views": [
+    "cut_skull"
+   ],
+   "why": "the diploic veins are not drawn here"
+  }
+ },
+ "notes": [],
+ "measures": {}
+}

@@ -1,5 +1,5 @@
 // The landmark feature uses the existing card, parts tree and Display menu.
-import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
+import { fill, getLang, listOf, nameCap, nameOf, t } from './i18n.js';
 import { $, cardScroll, notice, scrollCard, softName } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { allNow, FRESH, inTurns } from './turns.js';
@@ -828,8 +828,8 @@ class LandmarkFeature {
     // nothing checked to say yet: name what it is and where, never an empty block
     if ( last === metadata && ! facts.length && ! sites.length ) {
       const regions = this.app.tree.ui.groups;
-      const region = entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || t( 'region_' + id ) )
-        .join( ', ' ).toLocaleLowerCase( getLang() );
+      const region = listOf( entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || t( 'region_' + id ) ) )
+        .toLocaleLowerCase( getLang() );
       const line = fill( t( region ? 'landmark_plain' : 'landmark_plain_bone' ), {
         name: nameOf( entry.card.names ), region,
         bone: nameOf( this.viewer.parts.get( entry.part )?.def ).toLocaleLowerCase( getLang() ),

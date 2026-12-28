@@ -324,7 +324,7 @@
    "depth": "core",
    "text": {
     "vi": "Thân xương là phần giữa, hình ống của xương dài.",
-    "en": "The diaphysis is the tube-shaped middle part (shaft) of a long bone."
+    "en": "The diaphysis is the tubular middle part (shaft) of a long bone."
    },
    "sources": [
     "w-diaphysis",
@@ -371,7 +371,7 @@
    "depth": "core",
    "text": {
     "vi": "Đầu xương là phần phình ra ở mỗi đầu của xương dài.",
-    "en": "The epiphysis is the rounded part at each end of a long bone."
+    "en": "The epiphysis is the expanded part at each end of a long bone."
    },
    "sources": [
     "w-epiphysis",
@@ -392,8 +392,8 @@
    "kind": "composition",
    "depth": "core",
    "text": {
-    "vi": "Đầu xương chủ yếu là xương xốp, bên ngoài bọc một lớp xương đặc mỏng.",
-    "en": "The epiphysis is mostly spongy bone covered by a thin layer of compact bone."
+    "vi": "Đầu xương chủ yếu là xương xốp, bên ngoài có một lớp xương đặc mỏng bao bọc.",
+    "en": "The epiphysis consists mainly of spongy bone covered by a thin layer of compact bone."
    },
    "sources": [
     "kh-bones",
@@ -416,7 +416,7 @@
    "kind": "structure",
    "depth": "extra",
    "text": {
-    "vi": "Ở khớp, mặt đầu xương được phủ bởi sụn khớp.",
+    "vi": "Ở khớp, mặt đầu xương có sụn khớp bao phủ.",
     "en": "At the joint, the surface of the epiphysis is covered with articular cartilage."
    },
    "sources": [
@@ -460,8 +460,8 @@
    "kind": "function",
    "depth": "core",
    "text": {
-    "vi": "Ở trẻ em, hành xương là nơi có sụn đầu xương, nhờ đó xương dài ra.",
-    "en": "In children the metaphysis contains the growth plate, where the bone grows in length."
+    "vi": "Ở trẻ em, hành xương là nơi có sụn đầu xương, nhờ đó xương phát triển về chiều dài.",
+    "en": "In children the metaphysis contains the growth plate, at which the bone grows in length."
    },
    "sources": [
     "w-metaphysis",
@@ -486,7 +486,7 @@
    "depth": "core",
    "text": {
     "vi": "Sụn khớp là lớp sụn trong phủ mặt khớp của xương.",
-    "en": "Articular cartilage is the layer of hyaline cartilage covering the joint surface of a bone."
+    "en": "Articular cartilage is the layer of hyaline cartilage covering the articular surface of a bone."
    },
    "sources": [
     "w-hyaline",
@@ -532,8 +532,8 @@
    "kind": "identity",
    "depth": "core",
    "text": {
-    "vi": "Màng xương là màng mô liên kết bọc mặt ngoài của xương, trừ các mặt khớp.",
-    "en": "The periosteum is a connective tissue membrane covering the outer surface of bone, except the joint surfaces."
+    "vi": "Màng xương là màng mô liên kết bao bọc mặt ngoài của xương, trừ các mặt khớp.",
+    "en": "The periosteum is a connective tissue membrane covering the external surface of a bone, except its articular surfaces."
    },
    "sources": [
     "w-periosteum",
@@ -579,8 +579,8 @@
    "kind": "function",
    "depth": "core",
    "text": {
-    "vi": "Các tế bào ở lớp trong của màng xương giúp xương to ra về bề ngang và giúp liền xương gãy.",
-    "en": "Cells of the inner layer of the periosteum make the bone grow wider and help fractures heal."
+    "vi": "Các tế bào ở lớp trong của màng xương giúp xương phát triển theo chiều ngang và giúp liền xương gãy.",
+    "en": "Cells of the inner layer of the periosteum enable the bone to grow in width and contribute to the healing of fractures."
    },
    "sources": [
     "w-periosteum",
@@ -608,7 +608,7 @@
    "depth": "extra",
    "text": {
     "vi": "Màng xương có nhiều mạch máu và thần kinh cảm giác nên rất nhạy cảm với đau.",
-    "en": "The periosteum has many blood vessels and sensory nerves, so it is very sensitive to pain."
+    "en": "The periosteum is richly supplied with blood vessels and sensory nerves and is therefore very sensitive to pain."
    },
    "sources": [
     "kh-periosteum",
@@ -680,7 +680,7 @@
    "depth": "core",
    "text": {
     "vi": "Xương đặc được cấu tạo bởi nhiều hệ thống Havers xếp sát nhau.",
-    "en": "Compact bone is built of many closely packed osteons (Haversian systems)."
+    "en": "Compact bone consists of many closely packed osteons (Haversian systems)."
    },
    "sources": [
     "seer-tissue",
@@ -705,7 +705,7 @@
    "depth": "core",
    "text": {
     "vi": "Xương xốp là mô xương gồm các bè xương đan thành mạng lưới, xen giữa là nhiều hốc nhỏ.",
-    "en": "Spongy bone is bone tissue made of a network of trabeculae with many small spaces between them."
+    "en": "Spongy bone is bone tissue consisting of a network of trabeculae with many small spaces between them."
    },
    "sources": [
     "seer-tissue",
@@ -730,7 +730,7 @@
    "depth": "core",
    "text": {
     "vi": "Xương xốp nằm ở bên trong xương, dưới lớp xương đặc, và có nhiều ở đầu các xương dài.",
-    "en": "Spongy bone lies inside the bone, deep to the compact bone, and is plentiful in the ends of long bones."
+    "en": "Spongy bone lies inside the bone, deep to the compact bone, and is abundant in the ends of long bones."
    },
    "sources": [
     "tma-bone",
@@ -780,7 +780,7 @@
    "depth": "core",
    "text": {
     "vi": "Tuỷ đỏ là phần tuỷ xương tạo ra các tế bào máu.",
-    "en": "Red marrow is the part of the bone marrow that makes blood cells."
+    "en": "Red marrow is the part of the bone marrow that produces blood cells."
    },
    "sources": [
     "kh-redmarrow",
@@ -827,7 +827,7 @@
    "depth": "extra",
    "text": {
     "vi": "Ở người trưởng thành, tuỷ đỏ còn có thể gặp ở đầu trên xương đùi và xương cánh tay.",
-    "en": "In adults, red marrow may also be found in the upper ends of the femur and humerus."
+    "en": "In adults, red marrow may also be found in the proximal ends of the femur and humerus."
    },
    "sources": [
     "w-marrow",
@@ -848,8 +848,8 @@
    "kind": "structure",
    "depth": "extra",
    "text": {
-    "vi": "Ở trẻ nhỏ, hầu hết các xương đều chứa tuỷ đỏ; lớn lên, phần lớn tuỷ đỏ chuyển dần thành tuỷ vàng.",
-    "en": "In young children almost all bones contain red marrow; with age most of it gradually turns into yellow marrow."
+    "vi": "Ở trẻ nhỏ, hầu hết các xương đều chứa tủy đỏ; theo tuổi, phần lớn tủy đỏ chuyển dần thành tủy vàng.",
+    "en": "In young children almost all bones contain red marrow; with age most of it is gradually converted into yellow marrow."
    },
    "sources": [
     "vm-hexuong",
@@ -874,7 +874,7 @@
    "depth": "core",
    "text": {
     "vi": "Tuỷ vàng là phần tuỷ xương có thành phần chủ yếu là mô mỡ.",
-    "en": "Yellow marrow is the part of the bone marrow made up mainly of fat tissue."
+    "en": "Yellow marrow is the part of the bone marrow consisting mainly of adipose tissue."
    },
    "sources": [
     "kh-redmarrow",
@@ -924,7 +924,7 @@
    "depth": "extra",
    "text": {
     "vi": "Khi cơ thể cần tạo thêm tế bào máu, tuỷ vàng có thể chuyển trở lại thành tuỷ đỏ.",
-    "en": "When the body needs more blood cells, yellow marrow can turn back into red marrow."
+    "en": "When the body requires more blood cells, yellow marrow can revert to red marrow."
    },
    "sources": [
     "kh-redmarrow",
@@ -949,7 +949,7 @@
    "depth": "core",
    "text": {
     "vi": "Ổ tuỷ là khoang rỗng ở giữa thân xương dài, chứa tuỷ xương.",
-    "en": "The marrow cavity is the hollow space in the middle of the shaft of a long bone; it holds bone marrow."
+    "en": "The marrow cavity is the hollow space in the middle of the shaft of a long bone; it contains bone marrow."
    },
    "sources": [
     "w-medcav",
@@ -973,8 +973,8 @@
    "kind": "structure",
    "depth": "core",
    "text": {
-    "vi": "Thành ổ tuỷ là xương đặc và được lót bởi nội cốt mạc.",
-    "en": "The wall of the marrow cavity is compact bone and is lined by the endosteum."
+    "vi": "Thành ổ tủy là xương đặc và có nội cốt mạc lót.",
+    "en": "The wall of the marrow cavity consists of compact bone and is lined by the endosteum."
    },
    "sources": [
     "w-medcav",
@@ -999,7 +999,7 @@
    "depth": "core",
    "text": {
     "vi": "Nội cốt mạc là lớp màng mỏng lót mặt trong của ổ tuỷ.",
-    "en": "The endosteum is a thin membrane lining the inner surface of the marrow cavity."
+    "en": "The endosteum is a thin membrane lining the internal surface of the marrow cavity."
    },
    "sources": [
     "w-endosteum",
@@ -1042,8 +1042,8 @@
    "kind": "identity",
    "depth": "core",
    "text": {
-    "vi": "Đường đầu xương là dấu vết còn lại của sụn đầu xương sau khi xương ngừng dài ra.",
-    "en": "The epiphyseal line is what remains of the growth plate after the bone has stopped growing in length."
+    "vi": "Đường đầu xương là dấu vết còn lại của sụn đầu xương sau khi xương ngừng phát triển về chiều dài.",
+    "en": "The epiphyseal line is the remnant of the growth plate after the bone has ceased to grow in length."
    },
    "sources": [
     "w-epiplate",
@@ -1065,7 +1065,7 @@
    "depth": "core",
    "text": {
     "vi": "Lỗ nuôi xương là lỗ ở thân xương dài, nơi động mạch nuôi xương đi vào trong xương.",
-    "en": "The nutrient foramen is an opening on the shaft of a long bone where the nutrient artery enters the bone."
+    "en": "The nutrient foramen is an opening in the shaft of a long bone through which the nutrient artery enters the bone."
    },
    "sources": [
     "w-nutcanal",
@@ -1156,7 +1156,7 @@
    "depth": "core",
    "text": {
     "vi": "Mỗi hệ thống Havers gồm các lá xương đồng tâm xếp quanh một ống Havers ở giữa.",
-    "en": "Each osteon consists of concentric lamellae arranged round a central Haversian canal."
+    "en": "Each osteon consists of concentric lamellae arranged around a central Haversian canal."
    },
    "sources": [
     "w-osteon",
@@ -1181,7 +1181,7 @@
    "depth": "extra",
    "text": {
     "vi": "Các hệ thống Havers có hình trụ và chạy song song với trục dọc của xương.",
-    "en": "Osteons are cylinder-shaped and run parallel to the long axis of the bone."
+    "en": "Osteons are cylindrical and run parallel to the long axis of the bone."
    },
    "sources": [
     "mcgill-bone",
@@ -1205,7 +1205,7 @@
    "depth": "core",
    "text": {
     "vi": "Lá xương đồng tâm là các lớp chất nền xương xếp thành những vòng quanh ống Havers.",
-    "en": "Concentric lamellae are layers of bone matrix arranged in rings round the Haversian canal."
+    "en": "Concentric lamellae are layers of bone matrix arranged in rings around the Haversian canal."
    },
    "sources": [
     "seer-tissue",
@@ -1229,8 +1229,8 @@
    "kind": "structure",
    "depth": "extra",
    "text": {
-    "vi": "Trong một lá xương, các sợi collagen chạy song song với nhau; ở lá xương kế bên, chúng chạy theo hướng khác.",
-    "en": "Within one lamella the collagen fibres run parallel; in the next lamella they run in a different direction."
+    "vi": "Trong một lá xương, các sợi collagen chạy song song với nhau; ở lá xương kế bên, các sợi này chạy theo hướng khác.",
+    "en": "Within one lamella the collagen fibres run parallel to one another; in the adjacent lamella they run in a different direction."
    },
    "sources": [
     "leeds-bone",
@@ -1302,7 +1302,7 @@
    "depth": "extra",
    "text": {
     "vi": "Ống Havers chạy dọc theo trục dài của xương.",
-    "en": "Haversian canals run lengthwise, along the long axis of the bone."
+    "en": "Haversian canals run longitudinally, parallel to the long axis of the bone."
    },
    "sources": [
     "w-haversian",
@@ -1349,7 +1349,7 @@
    "depth": "core",
    "text": {
     "vi": "Ống Volkmann đưa mạch máu từ màng xương vào trong xương, nối với mạch máu trong ống Havers.",
-    "en": "Volkmann's canals carry blood vessels from the periosteum into the bone, joining the vessels in the Haversian canals."
+    "en": "Volkmann's canals transmit blood vessels from the periosteum into the bone, where they join the vessels in the Haversian canals."
    },
    "sources": [
     "w-volkmann",
@@ -1421,7 +1421,7 @@
    "depth": "core",
    "text": {
     "vi": "Lá chu vi ngoài là những lá xương nằm ngay dưới màng xương, chạy song song với bề mặt xương.",
-    "en": "The outer circumferential lamellae are lamellae lying just under the periosteum, parallel to the surface of the bone."
+    "en": "The outer circumferential lamellae are lamellae lying immediately beneath the periosteum, parallel to the surface of the bone."
    },
    "sources": [
     "mcgill-bone",
@@ -1590,7 +1590,7 @@
    "depth": "core",
    "text": {
     "vi": "Bè xương là những thanh hoặc tấm xương nhỏ tạo nên xương xốp.",
-    "en": "A trabecula is one of the small bars or plates of bone that make up spongy bone."
+    "en": "A trabecula is one of the small bars or plates of bone that form spongy bone."
    },
    "sources": [
     "seer-tissue",
@@ -1662,7 +1662,7 @@
    "depth": "core",
    "text": {
     "vi": "Bản ngoài là lớp xương đặc ở mặt ngoài của các xương dẹt vòm sọ.",
-    "en": "The outer table is the layer of compact bone on the outer side of the flat bones of the skull vault."
+    "en": "The outer table is the layer of compact bone on the external surface of the flat bones of the calvaria."
    },
    "sources": [
     "w-calvaria",
@@ -1706,7 +1706,7 @@
    "depth": "core",
    "text": {
     "vi": "Bản trong là lớp xương đặc ở mặt trong của các xương dẹt vòm sọ.",
-    "en": "The inner table is the layer of compact bone on the inner side of the flat bones of the skull vault."
+    "en": "The inner table is the layer of compact bone on the internal surface of the flat bones of the calvaria."
    },
    "sources": [
     "w-calvaria",
@@ -1755,7 +1755,7 @@
    "depth": "core",
    "text": {
     "vi": "Lõi xốp là lớp xương xốp nằm giữa bản ngoài và bản trong của xương vòm sọ.",
-    "en": "The diploë is the layer of spongy bone between the outer and inner tables of the skull vault bones."
+    "en": "The diploë is the layer of spongy bone between the outer and inner tables of the bones of the calvaria."
    },
    "sources": [
     "w-diploe",
@@ -1943,7 +1943,7 @@
    "depth": "core",
    "text": {
     "vi": "Ở xương vòm sọ, hai lớp xương đặc gọi là bản ngoài và bản trong, lớp xương xốp ở giữa gọi là lõi xốp.",
-    "en": "In the skull vault the two compact layers are called the outer and inner tables, and the spongy layer between them the diploë."
+    "en": "In the calvaria, the two layers of compact bone are called the outer and inner tables, and the layer of spongy bone between them is called the diploë."
    },
    "sources": [
     "w-flatbone",
@@ -1968,7 +1968,7 @@
    "depth": "core",
    "text": {
     "vi": "Xương là mô sống, gồm các tế bào nằm trong chất nền ngấm muối khoáng.",
-    "en": "Bone is living tissue made of cells embedded in a mineralised matrix."
+    "en": "Bone is living tissue consisting of cells embedded in a mineralised matrix."
    },
    "sources": [
     "w-bone",
@@ -2037,7 +2037,7 @@
    "depth": "extra",
    "text": {
     "vi": "Các tinh thể khoáng làm cho xương cứng và chắc.",
-    "en": "The mineral crystals make bone hard and strong."
+    "en": "The mineral crystals give bone its hardness and strength."
    },
    "sources": [
     "tma-bone",

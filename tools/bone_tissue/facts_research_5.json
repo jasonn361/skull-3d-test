@@ -1,0 +1,1174 @@
+{
+ "about": "The spine's cut views (cut_spine_*): their facts, and what the drawing follows (measures). \"where\" and \"views\" may end in * (all views whose id begins so); a source id with = in front is one the app already has (content/sources.json). Read 2026-12-22.",
+ "facts": [
+  {
+   "id": "f.bc_vertebra_model.body",
+   "about": "bc_vertebra_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Thân đốt sống chủ yếu gồm xương xốp, bên ngoài có một lớp xương đặc mỏng bao bọc.",
+    "en": "The body of a vertebra consists mainly of spongy bone, covered by a thin layer of compact bone."
+   },
+   "sources": [
+    "gray-vertebra",
+    "bogduk-lumbar",
+    "=wp-vertebra"
+   ]
+  },
+  {
+   "id": "f.bc_vertebra_model.arch",
+   "about": "bc_vertebra_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Cung đốt sống và các mỏm có lớp xương đặc dày hơn thân đốt sống.",
+    "en": "The vertebral arch and its processes have a thicker covering of compact bone than the body."
+   },
+   "sources": [
+    "gray-vertebra",
+    "=wp-vertebra"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.vertebral_body",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Ở thân đốt sống, lớp xương đặc rất mỏng, trung bình chưa tới 1 mm.",
+    "en": "In a vertebral body the compact bone is very thin, on average less than 1 mm."
+   },
+   "sources": [
+    "ritzel-1998",
+    "silva-1994",
+    "edwards-2001"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.vertebral_body",
+   "about": "bc_spongy_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Trong thân đốt sống, các bè xương xếp thành những cột đứng, nối với nhau bằng các bè xương ngang.",
+    "en": "In a vertebral body the trabeculae form vertical columns connected to one another by horizontal trabeculae."
+   },
+   "sources": [
+    "bogduk-lumbar",
+    "gray-vertebra",
+    "anatomynote-lumbar"
+   ]
+  },
+  {
+   "id": "f.bc_basivertebral_vein.identity",
+   "about": "bc_basivertebral_vein",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Các tĩnh mạch nền đốt sống là những tĩnh mạch lớn, ngoằn ngoèo, chạy trong phần xương xốp của thân đốt sống.",
+    "en": "The basivertebral veins are large, tortuous veins that run in the spongy bone of the vertebral body."
+   },
+   "sources": [
+    "w-basivertebral",
+    "kh-spine-veins"
+   ]
+  },
+  {
+   "id": "f.bc_basivertebral_vein.exit",
+   "about": "bc_basivertebral_vein",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Phần lớn các tĩnh mạch này ra khỏi xương ở mặt sau thân đốt sống, thường qua một lỗ lớn.",
+    "en": "Most of these veins leave the bone on the posterior surface of the vertebral body, usually through one large opening."
+   },
+   "sources": [
+    "gray-vertebra",
+    "kh-spine-veins",
+    "w-basivertebral"
+   ]
+  },
+  {
+   "id": "f.bc_vertebral_canal.identity",
+   "about": "bc_vertebral_canal",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Lỗ đốt sống của các đốt sống chồng lên nhau tạo nên ống sống, chứa và bảo vệ tủy sống.",
+    "en": "The vertebral foramina of successive vertebrae together form the vertebral canal, which contains and protects the spinal cord."
+   },
+   "sources": [
+    "=openstax-ap2e-vertebral-column",
+    "=kh-vertebral-column"
+   ]
+  },
+  {
+   "id": "f.bc_vertebral_canal.cauda",
+   "about": "bc_vertebral_canal",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_spine_l1_l2",
+    "cut_spine_l2_l3",
+    "cut_spine_l3_l4",
+    "cut_spine_l4_l5",
+    "cut_spine_l5_s1"
+   ],
+   "text": {
+    "vi": "Tủy sống thường tận cùng quanh mức L1–L2; bên dưới, ống sống chứa chùm rễ thần kinh gọi là đuôi ngựa.",
+    "en": "The spinal cord usually ends at about the level of L1 to L2; below this the vertebral canal contains a bundle of nerve roots, the cauda equina."
+   },
+   "sources": [
+    "=tma-lumbar-spine",
+    "=wp-spinal-column",
+    "=kh-vertebral-column"
+   ]
+  },
+  {
+   "id": "f.bc_anulus_fibrosus.identity",
+   "about": "bc_anulus_fibrosus",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Vòng sợi là phần sụn sợi chắc ở phía ngoài của đĩa gian đốt sống, bao quanh nhân tủy.",
+    "en": "The anulus fibrosus is the tough outer ring of fibrocartilage of an intervertebral disc, surrounding the nucleus pulposus."
+   },
+   "sources": [
+    "kh-discs",
+    "=openstax-ap2e-vertebral-column",
+    "=wp-intervertebral-disc"
+   ]
+  },
+  {
+   "id": "f.bc_anulus_fibrosus.layers",
+   "about": "bc_anulus_fibrosus",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Vòng sợi gồm nhiều lá sợi xếp đồng tâm. Trong mỗi lá, các sợi collagen chạy chếch và song song với nhau; ở hai lá kề nhau, các sợi chếch ngược chiều nên bắt chéo nhau.",
+    "en": "It consists of many concentric layers (lamellae). Within each lamella the collagen fibres run obliquely, parallel to one another; in adjacent lamellae they slope in opposite directions and therefore cross one another."
+   },
+   "sources": [
+    "kh-discs",
+    "wheeless-discs",
+    "gray-column-joints"
+   ]
+  },
+  {
+   "id": "f.bc_nucleus_pulposus.identity",
+   "about": "bc_nucleus_pulposus",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Nhân tủy là phần lõi mềm, giống như thạch, ở giữa đĩa gian đốt sống.",
+    "en": "The nucleus pulposus is the soft, gel-like core of an intervertebral disc."
+   },
+   "sources": [
+    "=openstax-ap2e-vertebral-column",
+    "=tma-vertebral-column",
+    "kh-discs"
+   ]
+  },
+  {
+   "id": "f.bc_nucleus_pulposus.water",
+   "about": "bc_nucleus_pulposus",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Nhân tủy chứa nhiều nước, nhờ vậy chịu được lực nén khi cột sống mang trọng lượng cơ thể.",
+    "en": "It has a high water content, which enables it to resist compression when the vertebral column bears the weight of the body."
+   },
+   "sources": [
+    "=openstax-ap2e-vertebral-column",
+    "=wp-intervertebral-disc",
+    "wheeless-discs"
+   ]
+  },
+  {
+   "id": "f.bc_nucleus_pulposus.age",
+   "about": "bc_nucleus_pulposus",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Càng lớn tuổi, lượng nước trong nhân tủy càng giảm, làm đĩa gian đốt sống mỏng đi.",
+    "en": "With advancing age the nucleus pulposus loses water, and the disc becomes thinner."
+   },
+   "sources": [
+    "=openstax-ap2e-vertebral-column",
+    "=wp-intervertebral-disc"
+   ]
+  },
+  {
+   "id": "f.bc_nucleus_pulposus.herniation",
+   "about": "bc_nucleus_pulposus",
+   "kind": "clinical",
+   "depth": "extra",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Khi vòng sợi bị rách, nhân tủy có thể bị đẩy ra ngoài, thường về phía sau bên: đó là thoát vị đĩa đệm. Ở vùng thắt lưng, hay gặp nhất là đĩa L4–L5 và L5–S1.",
+    "en": "If the anulus fibrosus tears, the nucleus pulposus may be forced out, usually posterolaterally: this is a herniated disc. In the lumbar region the L4–L5 and L5–S1 discs are affected most often."
+   },
+   "sources": [
+    "w-herniation",
+    "=openstax-ap2e-vertebral-column",
+    "=tma-vertebral-column"
+   ]
+  },
+  {
+   "id": "f.bc_cartilage_end_plate.identity",
+   "about": "bc_cartilage_end_plate",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Mâm sụn là lớp sụn mỏng, thường dày chưa tới 1 mm, nằm giữa đĩa gian đốt sống và thân đốt sống ở cả phía trên và phía dưới đĩa.",
+    "en": "The cartilage end plate is a thin layer of cartilage, usually less than 1 mm thick, between the disc and the vertebral body, both above and below the disc."
+   },
+   "sources": [
+    "kh-discs",
+    "wheeless-discs",
+    "ta-disc"
+   ]
+  },
+  {
+   "id": "f.bc_cartilage_end_plate.nutrition",
+   "about": "bc_cartilage_end_plate",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Đĩa gian đốt sống ở người trưởng thành hầu như không có mạch máu; chất dinh dưỡng khuếch tán vào đĩa chủ yếu qua mâm sụn.",
+    "en": "The adult intervertebral disc is almost avascular; nutrients reach it mainly by diffusion through the cartilage end plates."
+   },
+   "sources": [
+    "wheeless-discs",
+    "radiopaedia-disc",
+    "vm-disc"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.facets",
+   "about": "bc_articular_cartilage",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_spine_*",
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Ở cột sống, sụn khớp phủ mặt khớp của các mỏm khớp, nơi hai đốt sống kề nhau khớp với nhau ở phía sau.",
+    "en": "In the vertebral column it covers the articular surfaces of the articular processes, where adjacent vertebrae articulate posteriorly."
+   },
+   "sources": [
+    "kh-facet-joints",
+    "longchau-facet-joints"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.costal_facets",
+   "about": "bc_articular_cartilage",
+   "kind": "position",
+   "depth": "extra",
+   "where": [
+    "cut_spine_c7_t1",
+    "cut_spine_t*"
+   ],
+   "text": {
+    "vi": "Ở các đốt sống ngực, sụn khớp còn phủ các hố sườn ở hai bên thân đốt sống, nơi tiếp khớp với các đầu sườn.",
+    "en": "In the thoracic vertebrae it also covers the costal facets on the sides of the bodies, which articulate with the heads of the ribs."
+   },
+   "sources": [
+    "gray-thoracic",
+    "=tma-thoracic-spine"
+   ]
+  },
+  {
+   "id": "f.lig.ligamenta_flava.colour",
+   "about": "lig.ligamenta_flava",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Dây chằng này có màu vàng vì chứa rất nhiều sợi đàn hồi.",
+    "en": "It is yellow because it is rich in elastic fibres."
+   },
+   "sources": [
+    "gray-column-joints",
+    "w-flava"
+   ]
+  },
+  {
+   "id": "f.bc_vertebra_model.sacrum",
+   "about": "bc_vertebra_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_l5_s1"
+   ],
+   "text": {
+    "vi": "Xương cùng gồm năm đốt sống dính lại thành một xương, thường vào khoảng 25 đến 30 tuổi.",
+    "en": "The sacrum consists of five vertebrae fused into a single bone, usually by the age of 25 to 30."
+   },
+   "sources": [
+    "gray-sacrum",
+    "statpearls-sacrum"
+   ]
+  },
+  {
+   "id": "f.bc_sacral_disc_remains.identity",
+   "about": "bc_sacral_disc_remains",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_l5_s1",
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Giữa các thân đốt sống đã dính nhau của xương cùng, ở người trưởng thành thường vẫn còn vết tích của đĩa gian đốt sống, ví dụ giữa S1 và S2.",
+    "en": "Between the fused bodies of the sacral vertebrae, remnants of the intervertebral discs often persist in the adult, for example between S1 and S2."
+   },
+   "sources": [
+    "jcca-sacral-discs",
+    "odriscoll-1996",
+    "gray-sacrum"
+   ]
+  },
+  {
+   "id": "f.bc_sacral_disc_remains.place",
+   "about": "bc_sacral_disc_remains",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_l5_s1",
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Phần còn lại thường chỉ nằm ở giữa; xung quanh, các thân đốt sống dính liền nhau bằng xương.",
+    "en": "The remnant usually lies only in the centre; around it the bodies are united by bone."
+   },
+   "sources": [
+    "gray-sacrum",
+    "odriscoll-1996"
+   ]
+  },
+  {
+   "id": "f.bc_sacral_canal.identity",
+   "about": "bc_sacral_canal",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_l5_s1",
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Ống cùng là đoạn cuối của ống sống, chạy trong xương cùng.",
+    "en": "The sacral canal is the terminal part of the vertebral canal, running downwards within the sacrum."
+   },
+   "sources": [
+    "=kh-sacrum",
+    "=wp-sacrum",
+    "=tma-sacrum"
+   ]
+  },
+  {
+   "id": "f.bc_sacral_canal.contents",
+   "about": "bc_sacral_canal",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_l5_s1",
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Ống cùng không chứa tủy sống mà chứa đuôi ngựa và dây tận cùng.",
+    "en": "It does not contain the spinal cord; it contains the cauda equina and the filum terminale."
+   },
+   "sources": [
+    "=kh-sacrum",
+    "=tma-sacrum"
+   ]
+  },
+  {
+   "id": "f.bc_sacrum_model.sacrum",
+   "about": "bc_sacrum_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Xương cùng gồm năm đốt sống dính lại thành một xương, thường vào khoảng 25 đến 30 tuổi.",
+    "en": "The sacrum consists of five vertebrae fused into a single bone, usually by the age of 25 to 30."
+   },
+   "sources": [
+    "gray-sacrum",
+    "statpearls-sacrum"
+   ]
+  },
+  {
+   "id": "f.bc_sacrum_model.coccyx",
+   "about": "bc_sacrum_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Xương cụt nằm dưới xương cùng, thường do bốn đốt sống cụt dính lại tạo thành.",
+    "en": "The coccyx lies below the sacrum and usually consists of four fused coccygeal vertebrae."
+   },
+   "sources": [
+    "=tma-coccyx",
+    "=wp-coccyx",
+    "=kh-coccyx"
+   ]
+  },
+  {
+   "id": "f.bc_sacral_canal.openings",
+   "about": "bc_sacral_canal",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Ở hai bên, ống cùng thông với các lỗ cùng chậu hông và lỗ cùng lưng; các dây thần kinh cùng ra khỏi ống qua những lỗ này.",
+    "en": "On each side it communicates with the anterior and the posterior sacral foramina, through which the sacral nerves leave the canal."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=wp-sacrum",
+    "statpearls-sacrum",
+    "=tma-sacrum"
+   ]
+  },
+  {
+   "id": "f.bc_anterior_sacral_foramina.identity",
+   "about": "bc_anterior_sacral_foramina",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Lỗ cùng chậu hông là bốn đôi lỗ ở mặt chậu hông của xương cùng.",
+    "en": "The anterior sacral foramina are four pairs of openings on the pelvic surface of the sacrum."
+   },
+   "sources": [
+    "=kh-sacrum",
+    "=wp-sacrum",
+    "wsu-vertebral"
+   ]
+  },
+  {
+   "id": "f.bc_anterior_sacral_foramina.nerves",
+   "about": "bc_anterior_sacral_foramina",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Nhánh trước của bốn dây thần kinh cùng đầu tiên đi qua các lỗ này.",
+    "en": "The anterior rami of the first four sacral nerves pass through them."
+   },
+   "sources": [
+    "=kh-sacrum",
+    "=wp-sacrum",
+    "wsu-vertebral"
+   ]
+  },
+  {
+   "id": "f.bc_posterior_sacral_foramina.identity",
+   "about": "bc_posterior_sacral_foramina",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Lỗ cùng lưng là bốn đôi lỗ ở mặt lưng của xương cùng.",
+    "en": "The posterior sacral foramina are four pairs of openings on the dorsal surface of the sacrum."
+   },
+   "sources": [
+    "=wp-sacrum",
+    "=tma-sacrum",
+    "=kh-sacrum"
+   ]
+  },
+  {
+   "id": "f.bc_posterior_sacral_foramina.nerves",
+   "about": "bc_posterior_sacral_foramina",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Nhánh sau của bốn dây thần kinh cùng đầu tiên đi qua các lỗ này.",
+    "en": "The posterior rami of the first four sacral nerves pass through them."
+   },
+   "sources": [
+    "=wp-sacrum",
+    "wsu-vertebral"
+   ]
+  },
+  {
+   "id": "f.bc_sacral_hiatus.identity",
+   "about": "bc_sacral_hiatus",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Lỗ cùng là chỗ hở ở đầu dưới của ống cùng, vì mảnh cung của S5 không liền nhau ở phía sau.",
+    "en": "The sacral hiatus is the opening at the lower end of the sacral canal, where the laminae of S5 fail to meet posteriorly."
+   },
+   "sources": [
+    "=kh-sacrum",
+    "=wp-sacrum"
+   ]
+  },
+  {
+   "id": "f.bc_sacral_hiatus.nerve",
+   "about": "bc_sacral_hiatus",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Dây thần kinh cùng thứ năm (S5) ra khỏi ống cùng qua lỗ này.",
+    "en": "The fifth sacral nerve (S5) leaves the canal through it."
+   },
+   "sources": [
+    "statpearls-sacrum",
+    "wsu-vertebral"
+   ]
+  },
+  {
+   "id": "f.bc_sacral_hiatus.injection",
+   "about": "bc_sacral_hiatus",
+   "kind": "clinical",
+   "depth": "extra",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Trong gây tê khoang cùng, thuốc được tiêm qua lỗ cùng vào khoang ngoài màng cứng.",
+    "en": "In caudal anaesthesia the drug is injected through the sacral hiatus into the epidural space."
+   },
+   "sources": [
+    "wp-caudal-anaesthesia",
+    "wsu-vertebral"
+   ]
+  },
+  {
+   "id": "f.lgg.sacrococcygeal.identity",
+   "about": "lgg.sacrococcygeal",
+   "kind": "articulation",
+   "depth": "core",
+   "where": [
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Khớp cùng – cụt nối đỉnh xương cùng với nền xương cụt bằng một đĩa sụn sợi.",
+    "en": "The sacrococcygeal joint unites the apex of the sacrum with the base of the coccyx by a disc of fibrocartilage."
+   },
+   "sources": [
+    "=kh-sacrum",
+    "=tma-coccyx",
+    "=wp-coccyx"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.auricular",
+   "about": "bc_articular_cartilage",
+   "kind": "position",
+   "depth": "extra",
+   "where": [
+    "cut_spine_l5_s1",
+    "cut_sacrum"
+   ],
+   "text": {
+    "vi": "Ở hai bên xương cùng, sụn khớp còn phủ diện tai, nơi xương cùng tiếp khớp với xương chậu.",
+    "en": "On each side of the sacrum it also covers the auricular surface, where the sacrum articulates with the hip bone."
+   },
+   "sources": [
+    "=kh-sacroiliac-joint",
+    "=wp-sacroiliac-joint"
+   ]
+  },
+  {
+   "id": "f.bc_atlas_axis_model.ring",
+   "about": "bc_atlas_axis_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Đốt đội không có thân và không có mỏm gai; đốt này là một vòng xương gồm cung trước, cung sau và hai khối bên.",
+    "en": "The atlas has neither a body nor a spinous process; it is a ring consisting of an anterior arch, a posterior arch and two lateral masses."
+   },
+   "sources": [
+    "=tma-cervical-spine",
+    "=wp-atlas",
+    "=kh-atlas"
+   ]
+  },
+  {
+   "id": "f.bc_atlas_axis_model.pivot",
+   "about": "bc_atlas_axis_model",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Đốt đội và đầu quay quanh răng đốt trục.",
+    "en": "The atlas and the head rotate around the dens of the axis."
+   },
+   "sources": [
+    "=wp-cervical-vertebrae",
+    "=kh-axis"
+   ]
+  },
+  {
+   "id": "f.bc_atlas_axis_model.no_disc",
+   "about": "bc_atlas_axis_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Giữa đốt đội và đốt trục không có đĩa gian đốt sống.",
+    "en": "There is no intervertebral disc between the atlas and the axis."
+   },
+   "sources": [
+    "statpearls-atlantoaxial",
+    "anatomyapp-atlantoaxial"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.dens",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Xương của răng đốt trục đặc chắc hơn xương ở thân đốt trục bên dưới.",
+    "en": "The bone of the dens is denser than that of the body of the axis below it."
+   },
+   "sources": [
+    "clin-orthop-2004-axis",
+    "calcif-2023-axis"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.dens_base",
+   "about": "bc_spongy_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Trong đốt trục, xương xốp thưa nhất ở chỗ răng đốt trục nối với thân.",
+    "en": "In the axis the spongy bone is least dense at the junction of the dens with the body."
+   },
+   "sources": [
+    "heggeness-1993",
+    "gebauer-2006"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.dens_fracture",
+   "about": "bc_spongy_bone",
+   "kind": "clinical",
+   "depth": "extra",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Răng đốt trục hay gãy nhất ở nền, chỗ nối với thân đốt trục (gãy loại II).",
+    "en": "The dens fractures most often at its base, at its junction with the body (type II fracture)."
+   },
+   "sources": [
+    "obrien-2015",
+    "gebauer-2006"
+   ]
+  },
+  {
+   "id": "f.bc_vertebral_canal.atlas",
+   "about": "bc_vertebral_canal",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Dây chằng ngang chia lỗ đốt sống của đốt đội thành hai phần: phần trước chứa răng đốt trục, phần sau chứa tủy sống.",
+    "en": "The transverse ligament of the atlas divides the vertebral foramen of the atlas: the anterior part contains the dens, the posterior part the spinal cord."
+   },
+   "sources": [
+    "=wp-atlas",
+    "=kh-atlas"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.atlas_axis",
+   "about": "bc_articular_cartilage",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Ở đây, sụn khớp phủ các mặt khớp giữa xương chẩm và đốt đội, và giữa đốt đội và đốt trục, kể cả các mặt khớp của răng đốt trục.",
+    "en": "Here it covers the articular surfaces between the occipital bone and the atlas, and between the atlas and the axis, including those of the dens."
+   },
+   "sources": [
+    "kh-atlanto-occipital",
+    "radiopaedia-atlas",
+    "kh-atlantoaxial",
+    "anatomyapp-atlantoaxial"
+   ]
+  },
+  {
+   "id": "f.lgg.atlanto_axial_median.pivot",
+   "about": "lgg.atlanto_axial_median",
+   "kind": "articulation",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Đây là khớp trục: đầu xoay sang hai bên quanh răng đốt trục.",
+    "en": "This is a pivot joint: the head rotates from side to side around the dens."
+   },
+   "sources": [
+    "=kh-atlas",
+    "=tma-cervical-spine",
+    "=wp-atlas"
+   ]
+  },
+  {
+   "id": "f.lgg.atlanto_axial_median.two",
+   "about": "lgg.atlanto_axial_median",
+   "kind": "articulation",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Răng đốt trục tiếp khớp ở hai chỗ: phía trước với cung trước đốt đội, phía sau với dây chằng ngang đốt đội.",
+    "en": "The dens articulates at two places: anteriorly with the anterior arch of the atlas and posteriorly with the transverse ligament of the atlas."
+   },
+   "sources": [
+    "kh-atlantoaxial",
+    "elsevier-median-joint",
+    "gray-atlas-axis"
+   ]
+  },
+  {
+   "id": "f.lgg.atlanto_occipital.nodding",
+   "about": "lgg.atlanto_occipital",
+   "kind": "articulation",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Hai lồi cầu của xương chẩm tiếp khớp với hai hố khớp trên đốt đội; khớp này cho phép động tác gật đầu.",
+    "en": "The two condyles of the occipital bone articulate with the superior articular surfaces of the atlas; this joint allows nodding of the head."
+   },
+   "sources": [
+    "=tma-cervical-spine",
+    "=kh-atlas",
+    "=wp-atlas"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_red_marrow.long_bone_ends": {
+   "views": [
+    "cut_spine_*",
+    "cut_sacrum"
+   ],
+   "why": "it is about the long bones"
+  },
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_spine_*",
+    "cut_sacrum"
+   ],
+   "why": "the shell of a vertebral body is too thin to be built of packed osteons; no two sources state it for a vertebra"
+  },
+  "f.bc_articular_cartilage.facets": {
+   "views": [
+    "cut_spine_c1_c2"
+   ],
+   "why": "the joints between the skull, the atlas and the axis are not at the back; the view has its own fact"
+  }
+ },
+ "sources": [
+  {
+   "id": "gray-vertebra",
+   "title": "General characteristics of a vertebra (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/general_characteristics_of_a_vertebra.html",
+   "lang": "en"
+  },
+  {
+   "id": "gray-column-joints",
+   "title": "Articulations of the vertebral column (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/articulations_of_the_vertebral_column.html",
+   "lang": "en"
+  },
+  {
+   "id": "bogduk-lumbar",
+   "title": "The lumbar vertebrae (Bogduk, Clinical and Radiological Anatomy of the Lumbar Spine)",
+   "publisher": "bogduk",
+   "url": "https://clinicalgate.com/the-lumbar-vertebrae/",
+   "lang": "en"
+  },
+  {
+   "id": "anatomynote-lumbar",
+   "title": "Lumbar vertebra: sagittal section, trabeculae",
+   "publisher": "anatomynote",
+   "url": "https://www.anatomynote.com/lumbar-vertebra-sagittal-section-trabeculae/",
+   "lang": "en"
+  },
+  {
+   "id": "ritzel-1998",
+   "title": "Quantitative morphology of the vertebral body cortex (Radiologe 1998;38:315-320)",
+   "publisher": "radiologe",
+   "url": "https://link.springer.com/article/10.1007/s001170050360",
+   "lang": "en"
+  },
+  {
+   "id": "silva-1994",
+   "title": "Direct and computed tomography thickness measurements of the human, lumbar vertebral shell and endplate (Bone 1994;15:409-414)",
+   "publisher": "bone (journal)",
+   "url": "https://profiles.wustl.edu/en/publications/direct-and-computed-tomography-thickness-measurements-of-the-huma/",
+   "lang": "en"
+  },
+  {
+   "id": "edwards-2001",
+   "title": "Structural features and thickness of the vertebral cortex in the thoracolumbar spine (Spine 2001;26:218-225)",
+   "publisher": "spine (journal)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11154545",
+   "lang": "en"
+  },
+  {
+   "id": "w-basivertebral",
+   "title": "Basivertebral veins",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Basivertebral_veins",
+   "lang": "en"
+  },
+  {
+   "id": "kh-spine-veins",
+   "title": "Veins of the vertebral column",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/veins-of-the-vertebral-column",
+   "lang": "en"
+  },
+  {
+   "id": "kh-discs",
+   "title": "Intervertebral discs",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/the-intervertebral-discs",
+   "lang": "en"
+  },
+  {
+   "id": "wheeless-discs",
+   "title": "Lumbar intervertebral discs: anatomy (ISSLS, Wheeless' Textbook of Orthopaedics)",
+   "publisher": "wheeless",
+   "url": "https://www.wheelessonline.com/issls/lumbar-intervertebral-discs-anatomy/",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-disc",
+   "title": "Intervertebral disc",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/intervertebral-disc",
+   "lang": "en"
+  },
+  {
+   "id": "ta-disc",
+   "title": "Đĩa đệm",
+   "publisher": "tamanh",
+   "url": "https://tamanhhospital.vn/co-the-nguoi/dia-dem/",
+   "lang": "vi"
+  },
+  {
+   "id": "vm-disc",
+   "title": "Chức năng của đĩa đệm",
+   "publisher": "vinmec",
+   "url": "https://www.vinmec.com/vie/co-the-nguoi/dia-dem-105",
+   "lang": "vi"
+  },
+  {
+   "id": "w-herniation",
+   "title": "Disc herniation",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Disc_herniation",
+   "lang": "en"
+  },
+  {
+   "id": "w-flava",
+   "title": "Ligamenta flava",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ligamenta_flava",
+   "lang": "en"
+  },
+  {
+   "id": "kh-facet-joints",
+   "title": "Zygapophyseal joints",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/zygapophyseal-joints",
+   "lang": "en"
+  },
+  {
+   "id": "longchau-facet-joints",
+   "title": "Giải phẫu khớp liên mấu là gì?",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/giai-phau-khop-lien-mau-la-gi.html",
+   "lang": "vi"
+  },
+  {
+   "id": "gray-thoracic",
+   "title": "The thoracic vertebrae (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://theodora.com/anatomy/the_thoracic_vertebrae.html",
+   "lang": "en"
+  },
+  {
+   "id": "gray-sacrum",
+   "title": "The sacral and coccygeal vertebrae (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_sacral_and_coccygeal_vertebrae.html",
+   "lang": "en"
+  },
+  {
+   "id": "statpearls-sacrum",
+   "title": "Anatomy, back, sacral vertebrae",
+   "publisher": "statpearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK551653/",
+   "lang": "en"
+  },
+  {
+   "id": "jcca-sacral-discs",
+   "title": "High incidence of persistence of sacral and coccygeal intervertebral discs in South Indians: a cadaveric study (2016)",
+   "publisher": "jcca",
+   "url": "https://researcher.manipal.edu/en/publications/high-incidence-of-persistence-of-sacral-and-coccygeal-interverteb/",
+   "lang": "en"
+  },
+  {
+   "id": "odriscoll-1996",
+   "title": "Variations in morphology of the lumbosacral junction on sagittal MRI: correlation with plain radiography (1996)",
+   "publisher": "skeletal radiology",
+   "url": "https://link.springer.com/article/10.1007/s002560050069",
+   "lang": "en"
+  },
+  {
+   "id": "wsu-vertebral",
+   "title": "The vertebral column (gross anatomy textbook)",
+   "publisher": "washington state university",
+   "url": "https://learning.medicine.wsu.edu/gross-anatomy/textbook/5-vertebral",
+   "lang": "en"
+  },
+  {
+   "id": "wp-caudal-anaesthesia",
+   "title": "Caudal anaesthesia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Caudal_anaesthesia",
+   "lang": "en"
+  },
+  {
+   "id": "kh-atlantoaxial",
+   "title": "Atlantoaxial joint",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint",
+   "lang": "en"
+  },
+  {
+   "id": "kh-atlanto-occipital",
+   "title": "Atlantooccipital joint",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlanto-occipital-joint",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-atlantoaxial",
+   "title": "Atlanto-axial joint",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/atlanto-axial-joint",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-atlas",
+   "title": "Atlas (C1)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/atlas-c1",
+   "lang": "en"
+  },
+  {
+   "id": "statpearls-atlantoaxial",
+   "title": "Anatomy, head and neck: atlantoaxial joint",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/17949",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-median-joint",
+   "title": "Median atlantoaxial joint (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/median-atlantoaxial-joint/20308",
+   "lang": "en"
+  },
+  {
+   "id": "gray-atlas-axis",
+   "title": "Articulation of the atlas with the epistropheus or axis (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://theodora.com/anatomy/articulation_of_the_atlas_with_the_epistropheus_or_axis.html",
+   "lang": "en"
+  },
+  {
+   "id": "heggeness-1993",
+   "title": "Heggeness and Doherty 1993: The trabecular anatomy of the axis (Spine 18:1945)",
+   "publisher": "spine (journal)",
+   "url": "https://doi.org/10.1097/00007632-199310001-00003",
+   "lang": "en"
+  },
+  {
+   "id": "gebauer-2006",
+   "title": "Gebauer et al. 2006: Subdental synchondrosis and anatomy of the axis in aging (European Spine Journal 15:292)",
+   "publisher": "european spine journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3489288",
+   "lang": "en"
+  },
+  {
+   "id": "obrien-2015",
+   "title": "O'Brien et al. 2015: The dens: normal development, developmental variants and anomalies, and traumatic injuries (Journal of Clinical Imaging Science 5:38)",
+   "publisher": "journal of clinical imaging science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4498315",
+   "lang": "en"
+  },
+  {
+   "id": "clin-orthop-2004-axis",
+   "title": "Structural properties of the axis studied in cadaveric specimens (Clinical Orthopaedics and Related Research, 2004)",
+   "publisher": "clinical orthopaedics (journal)",
+   "url": "https://ir.lib.uth.gr/xmlui/handle/11615/29657?show=full",
+   "lang": "en"
+  },
+  {
+   "id": "calcif-2023-axis",
+   "title": "Analysis of three-dimensional bone microarchitecture of the axis exposes pronounced regional heterogeneity associated with clinical fracture patterns (Calcified Tissue International, 2023)",
+   "publisher": "calcified tissue international",
+   "url": "https://link.springer.com/article/10.1007/s00223-023-01070-7",
+   "lang": "en"
+  }
+ ],
+ "notes": [
+  "Kind of the cartilage of the end plate: sources differ (hyaline: Kenhub, TeachMeAnatomy, Gray; hyaline and fibrocartilage: Radiopaedia, Wheeless), so no card states it.",
+  "Number of rings of the anulus: sources differ (10-12, 10-20, 15-20, 15-25), so no card states a number; fewer and thicker ones are drawn, and the card says so.",
+  "The vein's plexuses are not drawn, so no card names them.",
+  "Rule of thirds (dens, cord and space each a third of the ring of the atlas): measured otherwise by Kelly 2014, so no card states it.",
+  "The dens as the body of the atlas: stated by Kenhub and Wikipedia, doubted by O'Rahilly (Dartmouth, chapter 39), so no card of this view states it.",
+  "How much of the neck's rotation happens between atlas and axis: ranges differ (30 to 49 degrees), so no card states a number."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows; mm unless stated. No card states these unless a fact above does.",
+  "body_wall": {
+   "mean": "cervical 0.285, thoracic 0.244, lumbar 0.290, the front thicker than the back (Ritzel 1998); L1 shell and ends about 0.35 (Silva 1994); 0.64 with sd 0.41, front thicker than back (Edwards 2001). Drawn: 0.30-0.60 (spine_cut.WALLS), between these values, so that it can be seen"
+  },
+  "arch_wall": {
+   "lumbar": "lamina 1.2, inferior articular process 1.18, spinous process 1.04, pedicle 0.94, superior articular process 0.93, transverse process 0.68, body 0.78 (CT, https://pmc.ncbi.nlm.nih.gov/articles/PMC7734267, fig 6A). Drawn: 1.0, less where the bone is slender (arch_wall)"
+  },
+  "struts": "upright columns from end plate to end plate and cross struts (Bogduk; Sobotta's section at anatomynote.com; Gray: plates more pronounced at right angles to the upper and lower surfaces). Drawn thicker and further apart than real: the card says so",
+  "vein": "opening in the back wall 9.2 (sd 2.5) high, canal 4.4 (sd 1.6) deep, triangular in 65 %, nearer to the upper end plate (https://pmc.ncbi.nlm.nih.gov/articles/PMC10070850; also https://pmc.ncbi.nlm.nih.gov/articles/PMC10768310). Its branches are drawn from textbook pictures: approximate, the card says so",
+  "end_plate": "0.6-1 (Tâm Anh; Physiopedia), 0.74 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5882595), 0.62 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7765737), 0.85 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5720932); it leaves the bony rims free. Drawn 0.7",
+  "disc": "share of the anulus in front of and behind the nucleus: lumbar https://pmc.ncbi.nlm.nih.gov/articles/PMC4603132, cervical https://pmc.ncbi.nlm.nih.gov/articles/PMC2078298 (spine_cut.RING); the nucleus about 40 % of a lumbar disc's area (Wheeless). None found for the chest: straight in between, the card says approximate",
+  "fibres": "65 degrees from the vertical (Wheeless), 60 (Kenhub): drawn 60",
+  "flavum": "cervical 2.4 (C6-C7 2.67; https://pmc.ncbi.nlm.nih.gov/articles/PMC3854599), thoracic T10-T11 3.27 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5821932), lumbar 2.66-3.85 by level (https://pmc.ncbi.nlm.nih.gov/articles/PMC4444243), 3.4-3.8 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4404540)",
+  "other_ligaments": "anterior longitudinal: narrower and thicker over the bodies than over the discs (Gray, Wheeless), as thick as the space the model leaves; supraspinous: 5-6 wide and 3-4 thick (Wheeless; https://pmc.ncbi.nlm.nih.gov/articles/PMC4130951); posterior longitudinal and interspinous: no thickness found, the card says approximate",
+  "facet_cartilage": "a side: neck 0.5 in men (Yoganandan et al. 2003, Spine 28:2317); loins half of the joint space, which the two layers fill: 1.58 at L1/L2, 1.84, 1.88, 1.95 and 1.63 at L5/S1 (Simon et al. 2012, https://pmc.ncbi.nlm.nih.gov/articles/PMC3685171); none found for the chest: 0.6, between the two. Drawn so (spine_cut.CART), the joint spaces of the model made to fit; the card says approximate",
+  "axis": "compact bone: tip of the dens 2.61 (sd 1.74), base of the dens 1.79 (0.74), body 0.78 (0.30); share of bone in the spongy bone 0.49, 0.27, 0.17 (28 axes, https://pmc.ncbi.nlm.nih.gov/articles/PMC10106346, table 2); spongy bone loosest at the base of the dens (https://pmc.ncbi.nlm.nih.gov/articles/PMC3489288). Drawn: 2.6 at the tip, 1.8 at the base, 0.8-1.1 in the body (spine_cut.DENS_WALL). The vein's opening in the back wall at 30-44 % of the whole height, in all of 25 axes (https://pubmed.ncbi.nlm.nih.gov/27591099): drawn at 37 %. A remnant of cartilage at the base of the dens is found in most adults (26 of 30, PMC3489288): not drawn",
+  "sacrum": {
+   "segments": "where its bodies meet is read off the model: the four low ridges on its front in the midline (spine_cut.MEET)",
+   "compact_bone": "first sacral vertebra: front 2.01, back 1.04, lateral part 1.1-1.6 (https://pmc.ncbi.nlm.nih.gov/articles/PMC2951120). Below it none found: drawn thinner toward the apex, 1.0 in front and 0.7 behind; the back wall 1.0, less where it is slender; the coccyx 0.7. The card says approximate",
+   "disc_remains": "S1-S2: none in 30 of 100, a small one in 42, over the whole depth in 16 (O'Driscoll 1996); found in 61 % of 56 pelvises, most often at S1-S2 (JCCA 2016). Gray's figure 99: the bodies are joined at their edges, with gaps in the middle that fibrocartilage filled. Drawn as lenses that get smaller downward (spine_cut.REMAINS); the card says approximate",
+   "auricular_cartilage": "1.8 on the sacrum (McLauchlan and Gardner 2002; Kampen and Tillmann 1998)",
+   "cut_across": "square to the bone at 0.355 of the length of its front in the midline: there the model's first pair of foramina is open to the front, to the back and to the canal on both sides (sacrum_cut.FORAMINA)",
+   "inside": "\"spongy bone inside a thin layer of compact bone\": only Gray says so of the sacrum directly, so no card states it. Nothing found on the inside of the coccyx: drawn like the small bones"
+  },
+  "atlas_axis": {
+   "pieces": "median half, cut across at y 1.5415 (both arches, transverse processes, dens, transverse ligament), frontal cut at z -0.0095 (dens, apical and alar ligaments, both pairs of lateral joints), the middle of the cut across 2.5 times enlarged (atlas_cut.py)",
+   "dens_wall": "tip 2.61, base 1.79, body 0.78 (28 axes, https://pmc.ncbi.nlm.nih.gov/articles/PMC10106346): spine_cut.DENS_WALL",
+   "atlas_wall": "no published thickness found for the atlas nor for the occipital condyles: drawn 0.9 to 1.3, the skull 1.1. The card says approximate",
+   "dens_joint": "joint surface on the atlas 46.5 mm2, on the front of the dens 49.3 mm2, 12.2 long (8.6-14.5) (Fahr, thesis Wuerzburg, https://opus.bibliothek.uni-wuerzburg.de/files/1563/Fahr.pdf): the ovals spine_cut.DENS; the source marks a band all round the dens and nothing on the atlas",
+   "cartilage": "0.9 a side between atlas and axis (Yoganandan 2003); none found between skull and atlas: the same. The card says approximate",
+   "ligaments": "transverse ligament 2.0 thick in the middle (https://pubmed.ncbi.nlm.nih.gov/8586911/); tectorial membrane 1.0, apical ligament thin and absent in up to 20 % (https://pmc.ncbi.nlm.nih.gov/articles/PMC8035576, https://pmc.ncbi.nlm.nih.gov/articles/PMC5265194). The membranes are drawn 0.8: no measure found, the cards say approximate",
+   "vein": "the basivertebral foramen of the axis at 30-44 % of its height (https://pubmed.ncbi.nlm.nih.gov/27591099/)",
+   "spongy_bone": "share of bone 0.60 at the tip of the dens to 0.45 at its base (Wang 2018, https://pmc.ncbi.nlm.nih.gov/articles/PMC7054950); least of all just below the dens (Heggeness 1993, Gebauer 2006): there two or three meshes are drawn as one (atlas_cut.LOOSE)",
+   "room": "the models' joints between skull, atlas and axis stand too close or run into each other (at most 1.5 mm a bone): both give way by half (spine_cut.joint_room)",
+   "posterior_membrane": "the model has it as the uppermost piece of the yellow ligaments; the app's card of these says \"from the axis down\", and textbooks give it its own name"
+  },
+  "joint_capsule": {
+   "mean": "cervical 0.42 with sd 0.07, lumbar 2.65 with sd 0.30 (Claeson and Barocas 2017, table 1 of https://pmc.ncbi.nlm.nih.gov/articles/PMC5473938/); other papers give the lumbar one about 1 to 2. Drawn: these two, eased from one into the other through the thoracic spine (spine_cut.CAPSULE), where no source measures it; the cards call the thickness approximate"
+  }
+ }
+}

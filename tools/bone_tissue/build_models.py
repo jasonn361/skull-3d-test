@@ -9,12 +9,18 @@
 #      lamellae, osteocytes in their lacunae, periosteum with Sharpey's fibres, endosteum, trabeculae.
 #   3. a slice of the skull vault, a flat bone (spec model 3): outer table, diploe (red marrow in its spaces),
 #      inner table, periosteum (pericranium).
-# Run: python3 tools/bone_tissue/build_models.py   (needs numpy, shapely, mapbox_earcut). Deterministic (seeded).
+# Run: python3 tools/bone_tissue/build_models.py   (needs numpy, shapely, mapbox_earcut; node with meshoptimizer for
+# pack.mjs, which packs each file to about a fifth: npm i --prefix /tmp/gt meshoptimizer). Deterministic (seeded).
 # Writes the three files and tools/bone_tissue/models_report.json (triangles, bbox per part and level).
 import json
 import math
 import os
+import subprocess
 import sys
+
+os.environ.setdefault('OMP_NUM_THREADS', '1')          # four regions are built at once: numpy must not split each further
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from shapely.affinity import rotate as s_rotate, translate as s_translate, scale as s_scale
@@ -22,20 +28,57 @@ from shapely.geometry import Polygon, Point, LineString, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(__file__))
+from atlas_cut import TIMES, atlas_view
 from femur_cut import femur_cut, trabecular_holes
-from long_cut import SPECS, long_bone_cut
+from long_cut import SPECS, long_bone_cut, ray_cut
 from parietal_cut import BLOCK_K, parietal_block, parietal_cut
-from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, scale, translate, tube, write_glb)
+from patella_cut import patella_view
+from sacrum_cut import sacrum_view
+from spine_cut import COLUMN, disc_box, layout, spine_view
+from bone_cut import MADE as BONES, View, view as bone_view
+import wrist_cut, foot_cut, skull_cut  # noqa: F401, E401 (add the views of the wrist, of the foot and of the skull to bone_cut.MADE)
+from rib_cut import RIBS, pieces as rib_pieces, rib, rib_view
+from thorax_cut import CARTILAGE, PIECES as STERNUM_PIECES, STERNUM, TIMES as THORAX_TIMES, sternum_view
+from tooth_cut import CUTS as TEETH, tooth_view
+from limb_cut import DETAIL as LIMB_DETAIL, TIMES as LIMB_TIMES, VIEWS as LIMBS, limb_view, order as limb_order, spots as limb_spots, cuts as limb_cuts, pale as limb_pale, marks as limb_marks, heads as limb_heads, areas as limb_areas
+from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LEVELS = {
     # turn segments, profile step (m), spongy hole spacing (m), hole sides, tube sides
     # tol: polygons simplified to this (m); inner: turn segments of parts hidden inside the bone
+    # round: the small bones' facets longer than this are split and rounded (m, at their drawn size)
+    # seam: the longest side of a triangle across the border of the joint cartilage (m, at the drawn size)
     # trab, strut: spongy bone's spaces (Voronoi seed spacing) and strut width, m
-    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005, trab=0.0058, strut=0.0019, trab_sp=0.0036, trab_st=0.0008, lamellae=6, canaliculi=False, cell=(4, 2)),
-    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003, trab=0.0048, strut=0.0016, trab_sp=0.0031, trab_st=0.0007, lamellae=8, canaliculi=False, cell=(5, 3)),
-    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018, trab=0.0040, strut=0.0014, trab_sp=0.0027, trab_st=0.0006, lamellae=11, canaliculi=True, cell=(6, 3)),
+    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005, round=0.012, seam=0.005, trab=0.0058, strut=0.0019, trab_sp=0.0036, trab_st=0.0008, lamellae=6, canaliculi=False, cell=(4, 2)),
+    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003, round=0.009, seam=0.0035, trab=0.0048, strut=0.0016, trab_sp=0.0031, trab_st=0.0007, lamellae=8, canaliculi=False, cell=(5, 3)),
+    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018, round=0.006, seam=0.0025, trab=0.0040, strut=0.0014, trab_sp=0.0027, trab_st=0.0006, lamellae=11, canaliculi=True, cell=(6, 3)),
 }
+# the spine's views (spine_cut.py): h: the vertebrae's facets longer than this are split and rounded (m); seam and tol as
+# above; sp, st: distance and width of the struts of the spongy bone (m, in a lumbar vertebra)
+LEVELS['low']['spine'] = dict(tsides=4, h=0.0075, seam=0.0034, tol=0.00025, sp=0.0021, st=0.0005)
+LEVELS['medium']['spine'] = dict(tsides=5, h=0.0045, seam=0.0020, tol=0.00016, sp=0.0017, st=0.00042)
+LEVELS['full']['spine'] = dict(tsides=6, h=0.0030, seam=0.0012, tol=0.0001, sp=0.0014, st=0.00036)
+# the kneecap's view (patella_cut.py), as in the spine's
+LEVELS['low']['patella'] = dict(tsides=4, h=0.0040, seam=0.0024, tol=0.0002, sp=0.0016, st=0.00046)
+LEVELS['medium']['patella'] = dict(tsides=5, h=0.0024, seam=0.0016, tol=0.00013, sp=0.0013, st=0.0004)
+LEVELS['full']['patella'] = dict(tsides=6, h=0.0014, seam=0.0010, tol=0.00008, sp=0.0011, st=0.00034)
+# the views of the chest's bones (thorax_cut.py), as in the spine's; astray: how far a surface may go astray where triangles are
+# left out (m)
+LEVELS['low']['thorax'] = dict(tsides=4, h=0.0075, astray=0.0002, seam=0.0040, tol=0.00025, sp=0.0026, st=0.00056)
+LEVELS['medium']['thorax'] = dict(tsides=5, h=0.0045, astray=0.0001, seam=0.0028, tol=0.00016, sp=0.0022, st=0.00048)
+LEVELS['full']['thorax'] = dict(tsides=6, h=0.0030, astray=0.00004, seam=0.0020, tol=0.0001, sp=0.0019, st=0.00043)
+# the skull's views (skull_cut.py), as in the chest's; blur, least: how far the picture of the spaces is blurred (in its steps of
+# 0.12 mm) and how large the smallest of them is (mm2)
+LEVELS['low']['skull'] = dict(tsides=4, h=0.0090, astray=0.0004, seam=0.0040, tol=0.00025, sp=0.0026, st=0.00056, blur=2.2, least=1.2)
+LEVELS['medium']['skull'] = dict(tsides=5, h=0.0060, astray=0.0002, seam=0.0028, tol=0.00014, sp=0.0022, st=0.00048, blur=1.3, least=0.5)
+LEVELS['full']['skull'] = dict(tsides=6, h=0.0045, astray=0.0001, seam=0.0020, tol=0.00008, sp=0.0019, st=0.00043, blur=0.7, least=0.16)
+# the teeth's views (tooth_cut.py), all in millimetres of the real tooth: h: the tooth's facets longer than this are split and
+# rounded; step, pulp: how fine the bone and the gum, and the pulp, are worked out; astray: how far a surface may go astray where
+# triangles are left out; tol, sp, st as above
+LEVELS['low']['tooth'] = dict(tsides=4, h=1.6, step=0.5, pulp=(0.20, 0.50, 0.20), astray=0.050, tol=0.050, sp=1.10, st=0.26)
+LEVELS['medium']['tooth'] = dict(tsides=5, h=1.0, step=0.35, pulp=(0.15, 0.40, 0.15), astray=0.025, tol=0.030, sp=0.95, st=0.23)
+LEVELS['full']['tooth'] = dict(tsides=6, h=0.6, step=0.22, pulp=(0.10, 0.28, 0.12), astray=0.012, tol=0.012, sp=0.85, st=0.20)
 
 # ------------------------------------------------------------------ 1. long bone (y up, cut face in z = 0, facing +z)
 L = 0.40          # length (m)
@@ -492,12 +535,70 @@ for _bone, _spec in SPECS.items():
     _glb = ARM_GLB if _spec['limb'] == 'upper' else GLB
     PLACE[_bone] = translate(0.0, 0.0, 0.0)
     PLACE[_bone + '_front'] = translate(_spec['gap'], 0.0, 0.0)
+    if _spec.get('lying'):       # the clavicle lies as in the body, sternal end on the right: its lower half below, front edge down, and the upper half opened up above it, as if hinged at the back
+        PLACE[_bone] = rot_z(-math.pi / 2)
+        PLACE[_bone + '_front'] = rot_z(-math.pi / 2) @ translate(-_spec['gap'], 0.0, 0.0)
     REGIONS['cut_' + _bone] = [
         (_bone, lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s), 23),
         (_bone + '_front', lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s, half='front'), 23)]
     if _spec.get('window'):      # a thin bone: one end of the same cut enlarged beside the halves
         PLACE[_bone + '_piece'] = translate(_spec['piece_x'], 0.0, 0.0)
         REGIONS['cut_' + _bone].append((_bone + '_piece', lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s, window=s['window']), 23))
+# the rays of the hand and foot (a metacarpal or metatarsal with its finger's or toe's bones): cut_hand_1..5, cut_foot_1..5
+for _limb, _g, _foot in (('hand', ARM_GLB, False), ('foot', GLB, True)):
+    for _n in range(1, 6):
+        _k = f'{_limb}_{_n}'
+        PLACE[_k], PLACE[_k + '_front'] = translate(0.0, 0.0, 0.0), translate(0.11, 0.0, 0.0)
+        REGIONS['cut_' + _k] = [(_k, lambda lv, rng, g=_g, n=_n, f=_foot: ray_cut(lv, rng, g, n, f), 29),
+                                (_k + '_front', lambda lv, rng, g=_g, n=_n, f=_foot: ray_cut(lv, rng, g, n, f, 'front'), 29)]
+# the spine: two neighbouring vertebrae with their disc, cut lengthwise in the middle and across through the disc, and the
+# disc's rings enlarged (tools/bone_tissue/spine_cut.py): region cut_spine_<upper>_<lower>; its pieces come already in place
+SPINE = [(_a, _b) for _a, _b in zip(COLUMN, COLUMN[1:]) if _a != 'c1']
+SPINE_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_basivertebral_vein', 'bc_sacral_disc_remains', 'bc_vertebral_canal', 'bc_sacral_canal',
+               'bc_anterior_sacral_foramina', 'bc_posterior_sacral_foramina', 'bc_sacral_hiatus',
+               'bc_anulus_fibrosus', 'bc_nucleus_pulposus', 'bc_cartilage_end_plate', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal',
+               'lig.tectorial', 'lig.apical_dens', 'lig.alar', 'lig.transverse_atlas', 'lig.cruciform_longitudinal', 'lig.anterior_atlanto_occipital', 'lig.posterior_atlanto_occipital',
+               'lig.lateral_atlanto_occipital', 'lig.atlanto_occipital_capsule', 'lig.anterior_atlantoaxial', 'lig.posterior_atlantoaxial', 'lig.lateral_atlantoaxial_capsule',
+               'bc_articular_cartilage', 'lig.zygapophysial_capsules', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal',
+               'lig.sacrococcygeal', 'lig.anterior_sacrococcygeal', 'lig.deep_posterior_sacrococcygeal', 'lig.superficial_posterior_sacrococcygeal']
+for _a, _b in SPINE:
+    REGIONS[f'cut_spine_{_a}_{_b}'] = [(_p, lambda lv, rng, a=_a, b=_b, p=_p: spine_view(lv['spine'], rng, a, b, p), 31 + _i)
+                                       for _i, _p in enumerate(('half', 'across', 'rings'))]
+# the atlas and the axis under the skull's rim: cut lengthwise in the middle, across and from side to side through the dens, and
+# the joint of the dens enlarged (atlas_cut.py)
+REGIONS['cut_spine_c1_c2'] = [(_p, lambda lv, rng, p=_p: atlas_view(lv['spine'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across', 'frontal', 'joint'))]
+# the sacrum with the coccyx: cut lengthwise in the middle, and across through its first foramina (sacrum_cut.py)
+REGIONS['cut_sacrum'] = [(_p, lambda lv, rng, p=_p: sacrum_view(lv['spine'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across'))]
+# the kneecap: cut lengthwise beside its ridge, with the ends of the quadriceps tendon and the patellar ligament, and cut across
+# at half its height (patella_cut.py)
+REGIONS['cut_patella'] = [(_p, lambda lv, rng, p=_p: patella_view(lv['patella'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across'))]
+# the breastbone: cut from side to side with the ends of its costal cartilages, cut lengthwise in the middle, and enlarged the
+# joint of the second costal cartilage and a slice across the body (thorax_cut.py)
+REGIONS['cut_sternum'] = [(_p, lambda lv, rng, p=_p: sternum_view(lv['thorax'], rng, p), 31 + _i) for _i, _p in enumerate(STERNUM_PIECES)]
+# the ribs, each with its costal cartilage: cut lengthwise along its curve, and enlarged the joint with the cartilage and a slice
+# across the shaft (rib_cut.py), made from the right rib
+for _n in RIBS:
+    REGIONS[f'cut_rib_{_n}'] = [(_p, lambda lv, rng, n=_n, p=_p: rib_view(lv['thorax'], rng, n, p), 31 + _i) for _i, _p in enumerate(rib_pieces(_n))]
+# single bones cut open (bone_cut.py): two cuts and a slice of one of them, enlarged
+for _k in BONES:
+    REGIONS[_k] = [(_p, lambda lv, rng, k=_k, p=_p: bone_view(k).piece(lv['skull' if k in skull_cut.VIEWS else 'thorax'], rng, p), 31 + _i) for _i, _p in enumerate(View.PIECES)]
+RIB_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_costal_groove', 'vein.intercostal', 'artery.intercostal', *(f'nerve.intercostal_{_n}' for _n in RIBS),
+             *(CARTILAGE % _n for _n in RIBS), 'bc_perichondrium', 'cart.heads_of_ribs', 'cart.tubercles_of_ribs']
+# the teeth: each kind cut in its socket, and the edge of its gum enlarged (tooth_cut.py), made from the right tooth
+for _n in TEETH:
+    REGIONS['cut_tooth_' + _n] = [(_p, lambda lv, rng, n=_n, p=_p: tooth_view(lv['tooth'], rng, n, p), 31 + _i) for _i, _p in enumerate(('whole', 'edge'))]
+TOOTH_ORDER = ['bc_enamel', 'bc_dentine', 'bc_dental_pulp', 'bc_pulp_chamber', 'bc_root_canal', 'bc_apical_foramen', 'bc_cementum', 'lig.periodontal', 'bc_gingiva', 'bc_gingival_sulcus',
+               'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'space.mandibular_canal', 'space.maxillary_sinus',
+               *(f'{_k}.{_q}' for _k in ('nerve', 'artery', 'vein') for _q in ('inferior_alveolar', 'incisive', 'posterior_superior_alveolar', 'middle_superior_alveolar', 'anterior_superior_alveolar')), 'bc_superior_alveolar_veins']
+# the limbs cut across (limb_cut.py): the slice with every layer of the limb at that level, and a piece of muscle enlarged
+for _lv in LEVELS:
+    LEVELS[_lv]['limb'] = LIMB_DETAIL[_lv]
+for _k in LIMBS:
+    REGIONS[_k] = [(_p, lambda lv, rng, k=_k, p=_p: limb_view(lv['limb'], rng, k, p), 31 + _i) for _i, _p in enumerate(('slice', 'piece'))]
+SPINAL = ('cut_spine', 'cut_sacrum')
+BOXED = (*SPINAL, 'cut_patella', 'cut_sternum', 'cut_rib', 'cut_tooth', *LIMBS, *BONES)          # (their pieces come already in place; parts can be framed on one of them)
+for _p in ('half', 'across', 'rings', 'frontal', 'joint', 'whole', 'edge', 'slice', 'piece'):
+    PLACE[_p] = translate(0.0, 0.0, 0.0)
 PIECE_OF = {}
 PIECE_BOX = {}
 
@@ -510,9 +611,10 @@ def build(level, region):
         for pid, m in fn(lv, rng).items():
             m = m.transformed(PLACE[piece])
             key = JOIN.get(pid, pid)
-            if piece.endswith('_piece'):      # the enlarged piece's box: fine parts are framed on it (build_content.py)
-                bx = PIECE_BOX.setdefault((level, region), [m.pos.min(0), m.pos.max(0)])
-                bx[0], bx[1] = np.minimum(bx[0], m.pos.min(0)), np.maximum(bx[1], m.pos.max(0))
+            if piece.endswith('_piece') or region.startswith(BOXED):      # a piece's box: parts can be framed on it (build_content.py)
+                lo, hi = m.box()
+                bx = PIECE_BOX.setdefault((level, region, piece), [lo, hi])
+                bx[0], bx[1] = np.minimum(bx[0], lo), np.maximum(bx[1], hi)
             PIECE_OF.setdefault((region, key), set()).add(piece)
             out[key] = out[key].add(m) if key in out else m
     return out
@@ -532,36 +634,89 @@ ORDER = {
     ],
     # flat bone (its periosteum and red marrow are the same parts as the long bone's)
     'cut_flat_bone': ['bc_periosteum', 'bc_outer_table', 'bc_diploe', 'bc_red_marrow', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater'],
+    'cut_patella': ['bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'cart.patella', 'muscle.quadriceps_tendon', 'lig.patellar'],
+    'cut_scapula': ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'cart.glenoid_cavity', 'lig.glenoid_labrum'],
+    'cut_hip_bone': ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'cart.acetabulum', 'lig.acetabular_labrum', 'lig.transverse_acetabular'],
+    'cut_wrist': ['radius', 'ulna', 'scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate', *('metacarpal_%d' % i for i in range(1, 6)), 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow',
+                  'bc_articular_cartilage', 'bc_radiocarpal_cavity', 'bc_midcarpal_cavity', 'bc_carpometacarpal_cavity', 'bc_thumb_carpometacarpal_cavity', 'bc_distal_radioulnar_cavity', 'bc_pisiform_cavity', 'bc_joint_capsules',
+                  'lig.distal_radioulnar_disc', 'lig.interosseous_intercarpal', 'lig.interosseous_metacarpal', 'lig.radial_collateral_wrist', 'lig.ulnar_collateral_wrist'],
+    'cut_ankle': ['tibia', 'fibula', 'talus', 'calcaneus', 'navicular', 'cuboid', 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'bc_articular_cartilage',
+                  'bc_talocrural_cavity', 'bc_talocalcaneal_cavity', 'bc_talocalcaneonavicular_cavity', 'bc_calcaneocuboid_cavity', 'bc_joint_capsules', 'bc_interosseous_tibiofibular_ligament',
+                  'lig.posterior_tibiofibular', 'lig.deltoid', 'lig.interosseous_talocalcaneal', 'lig.lateral_talocalcaneal', 'lig.talonavicular', 'lig.plantar_calcaneocuboid', 'lig.long_plantar'],
+    'cut_midfoot': ['talus', 'calcaneus', 'navicular', 'cuboid', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform', *('metatarsal_%d' % i for i in range(1, 6)), 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow',
+                    'bc_articular_cartilage', 'bc_talocalcaneonavicular_cavity', 'bc_calcaneocuboid_cavity', 'bc_cuneonavicular_cavity', 'bc_first_tarsometatarsal_cavity', 'bc_lateral_tarsometatarsal_cavity', 'bc_joint_capsules',
+                    'lig.dorsal_intercuneiform', 'lig.plantar_intercuneiform', 'lig.interosseous_intercuneiform', 'lig.dorsal_cuneocuboid', 'lig.plantar_cuneocuboid', 'lig.interosseous_cuneocuboid',
+                    'lig.interosseous_cuneometatarsal', 'lig.interosseous_metatarsal'],
+    'cut_skull': [*skull_cut.ORDER, 'teeth_upper', 'frontal_bone.frontal_sinus', 'sphenoid_bone.sphenoidal_sinus', 'ethmoid_bone.ethmoidal_cells', 'bc_outer_table', 'bc_diploe', 'bc_inner_table', 'bc_compact_bone', 'bc_red_marrow'],
+    'cut_sternum': [*STERNUM, 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_manubriosternal_fibrocartilage', 'bc_articular_cartilage', 'bc_xiphisternal_cartilage',
+                    *(CARTILAGE % _n for _n in range(1, 8)), 'cart.costal_notches', 'bc_sternocostal_cavity', 'bc_sternocostal_capsule', 'lig.intra_articular_sternocostal',
+                    'cart.clavicular_notch'],
 }
+
+
+def build_level(job):
+    """One level of detail of a region: its file, not packed yet, and its report."""
+    region, level = job
+    out_dir = os.path.join(ROOT, 'models', region)
+    os.makedirs(out_dir, exist_ok=True)
+    parts = build(level, region)
+    order = ORDER.get(region) or (limb_order(region, parts) if region in LIMBS else [p for p in (SPINE_ORDER if region.startswith(SPINAL) else TOOTH_ORDER if region.startswith('cut_tooth') else RIB_ORDER if region.startswith('cut_rib') else LONG_ORDER) if p in parts])
+    missing = set(order) ^ set(parts)
+    assert not missing, (region, missing)
+    rows = [(pid, parts[pid]) for pid in order]
+    path = os.path.join(out_dir, f'{region}_{level}.glb')
+    write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
+    rep = {'bytes': 0, 'parts': {}}
+    for pid, m in rows:
+        rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
+                             'bbox': {k: [round(float(v), 6) for v in q] for k, q in zip(('min', 'max'), m.box())},
+                             'pieces': sorted(PIECE_OF.get((region, pid), []))}
+    box_of = {k[2]: [round(float(v), 4) for v in np.concatenate(b)] for k, b in PIECE_BOX.items() if k[:2] == (level, region)}
+    if region.startswith(BOXED):
+        rep['boxes'] = box_of
+        if region == 'cut_spine_c1_c2':
+            rep['times'] = TIMES
+        elif region.startswith('cut_spine'):
+            rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
+        elif region in BONES:
+            rep['times'] = BONES[region][1]
+        elif region.startswith(('cut_sternum', 'cut_rib')):
+            rep['times'] = THORAX_TIMES
+            if region.startswith('cut_rib'):
+                rep['looks'] = rib(int(region.split('_')[2])).looks()
+        elif region in LIMBS:
+            rep['times'], rep['spots'], rep['cuts'] = LIMB_TIMES, limb_spots(region), limb_cuts(region)
+            rep['pale'], rep['marks'], rep['heads'], rep['areas'] = limb_pale(region), limb_marks(region), limb_heads(region), limb_areas(region)
+    elif box_of:
+        rep['piece_box'] = next(iter(box_of.values()))
+    rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
+    return rep
+
+
+def pack(region):
+    """Packs a region's files; their sizes."""
+    paths = [os.path.join(ROOT, 'models', region, f'{region}_{level}.glb') for level in LEVELS]
+    subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack.mjs'), *paths], check=True, stdout=subprocess.DEVNULL)
+    return [os.path.getsize(path) for path in paths]
 
 
 def main():
     rp = os.path.join(os.path.dirname(__file__), 'models_report.json')
     only = sys.argv[1:]          # region ids to rebuild; none = all
     report = json.load(open(rp)) if only else {}
-    for region in (only or REGIONS):
-        out_dir = os.path.join(ROOT, 'models', region)
-        os.makedirs(out_dir, exist_ok=True)
-        report[region] = {}
-        for level in LEVELS:
-            parts = build(level, region)
-            order = ORDER.get(region) or [p for p in LONG_ORDER if p in parts]
-            missing = set(order) ^ set(parts)
-            assert not missing, (region, missing)
-            rows = [(pid, parts[pid]) for pid in order]
-            path = os.path.join(out_dir, f'{region}_{level}.glb')
-            size = write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
-            rep = report[region][level] = {'bytes': size, 'parts': {}}
-            for pid, m in rows:
-                rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
-                                     'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
-                                     'pieces': sorted(PIECE_OF.get((region, pid), []))}
-            if (level, region) in PIECE_BOX:
-                rep['piece_box'] = [round(float(v), 4) for v in np.concatenate(PIECE_BOX[(level, region)])]
-            rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
-            print(region, level, rep['triangles'], 'triangles', size, 'bytes')
-    with open(rp, 'w') as f:
-        json.dump(report, f, indent=1)
+    ids = only or list(REGIONS)
+    try:
+        with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:      # each level of a region is built on its own
+            built = pool.map(build_level, [(region, level) for region in ids for level in LEVELS])
+            for region in ids:
+                rep_all = {level: next(built) for level in LEVELS}
+                for level, size in zip(LEVELS, pack(region)):
+                    rep_all[level]['bytes'] = size
+                    print(region, level, rep_all[level]['triangles'], 'triangles', size, 'bytes')
+                report[region] = rep_all
+    finally:                 # (the regions that were finished before one failed keep their entry)
+        with open(rp, 'w') as f:
+            json.dump(report, f, indent=1)
 
 
 if __name__ == '__main__':

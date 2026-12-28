@@ -336,15 +336,6 @@
    "lang": "vi"
   },
   {
-   "id": "bt-hmu-gp-xuong",
-   "title": "Đại cương về hệ xương - Giải phẫu Y Hà Nội (testyhoc.vn)",
-   "publisher": "hmu-giai-phau",
-   "url": "https://testyhoc.vn/dai-cuong-ve-he-xuong-giai-phau-y-ha-noi",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
-  },
-  {
    "id": "bt-hmu-mohoc",
    "title": "[Mô Phôi 2] Mô liên kết - chép lại từ sách Mô - Phôi, phần Mô học (Trịnh Bình chủ biên, NXB Y học 2007; sách của Đại học Y Hà Nội)",
    "publisher": "hmu-mo-hoc",
@@ -480,15 +471,6 @@
    "lang": "vi"
   },
   {
-   "id": "bt-ntp-ct",
-   "title": "Chẩn đoán cắt lớp vi tính trong chấn thương sọ não - Bệnh viện Nguyễn Tri Phương",
-   "publisher": "bv-nguyen-tri-phuong",
-   "url": "https://bvnguyentriphuong.com.vn/ngoai-than-kinh/chan-doan-cat-lop-vi-tinh-trong-chan-thuong-so-nao",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
-  },
-  {
    "id": "bt-ntt-mohoc",
    "title": "Tóm tắt lý thuyết Mô học cơ bản - Đại học Nguyễn Tất Thành (studocu)",
    "publisher": "nguyen-tat-thanh",
@@ -505,15 +487,6 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
-  },
-  {
-   "id": "bt-rh-ct",
-   "title": "CLVT sọ não: chấn thương sọ não - radiologyhanoi.com (slideshare)",
-   "publisher": "radiologyhanoi",
-   "url": "https://www.slideshare.net/NguyenThaiBinh4/radiologyhanoicom-clvt-so-nao-chn-thng-so-nao",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
   },
   {
    "id": "bt-seer-class",
@@ -579,15 +552,6 @@
    "lang": "en"
   },
   {
-   "id": "bt-tltv-moxuong",
-   "title": "Đề tài Mô xương và quá trình tạo xương (tailieu.tv; tiểu luận, dẫn Trịnh Bình 2004)",
-   "publisher": "tailieu-tv",
-   "url": "https://tailieu.tv/tai-lieu/de-tai-mo-xuong-va-qua-trinh-tao-xuong-26318/",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
-  },
-  {
    "id": "bt-tma-bone",
    "title": "Ultrastructure of Bone - TeachMeAnatomy",
    "publisher": "teachmeanatomy",
@@ -604,24 +568,6 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
-  },
-  {
-   "id": "bt-tma-venous",
-   "title": "The Venous Drainage of the Central Nervous System - TeachMeAnatomy",
-   "publisher": "teachmeanatomy",
-   "url": "https://teachmeanatomy.info/neuro/vessels/venous-drainage/",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "bt-tn-giaiphau",
-   "title": "Bài giảng Giải phẫu học tập 1 - Đại học Y khoa Thái Nguyên (slideshare)",
-   "publisher": "thai-nguyen",
-   "url": "https://www.slideshare.net/slideshow/ebook-bi-ging-gii-phu-hc-tp-1-h-y-khoa-thi-nguyn/55492414",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
   },
   {
    "id": "bt-tn-mophoi",
@@ -901,15 +847,6 @@
    "licence": "CC BY-SA 4.0; read and cite",
    "use": "cite",
    "lang": "en"
-  },
-  {
-   "id": "bt-yct-mangnao",
-   "title": "Màng não tuỷ - Y Cần Thơ",
-   "publisher": "y-can-tho",
-   "url": "https://ycantho.com/content/2/2/1815/7/mang-nao-tuy.html",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "vi"
   },
   {
    "id": "cc-ischial-bursitis",
@@ -16581,6 +16518,2202 @@
    "publisher": "wikipedia",
    "url": "https://en.wikipedia.org/wiki/Body_of_femur",
    "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dartmouth-bha-ch39",
+   "title": "Basic Human Anatomy (O'Rahilly et al.), Chapter 39: The vertebral column",
+   "publisher": "dartmouth",
+   "url": "https://humananatomy.host.dartmouth.edu/BHA/public_html/part_7/chapter_39.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "david-1998-craniovertebral",
+   "title": "David et al. 1998: Cartilaginous development of the human craniovertebral junction (Journal of Anatomy 192:269-277)",
+   "publisher": "journal of anatomy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1467760",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-metacarpal",
+   "title": "Metacarpal",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/metacarpal",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-metatarsal",
+   "title": "Metatarsal",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/metatarsal",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-phalanges-hand",
+   "title": "Phalanges of the hands",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/phalanges-of-the-hands",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-phalanges-hand",
+   "title": "The phalanges of the hand (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_phalanges_of_the_hand.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-phalanges-foot",
+   "title": "The phalanges of the foot (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_phalanges_of_the_foot.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-phalanges-foot",
+   "title": "Phalanges of the feet",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/phalanges-of-the-feet",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-clavicle",
+   "title": "The clavicle (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_clavicle.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-clavicle",
+   "title": "Clavicle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Clavicle",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-sternoclavicular",
+   "title": "Sternoclavicular joint",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sternoclavicular_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tma-sternoclavicular",
+   "title": "The sternoclavicular joint",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/joints/sternoclavicular/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tma-acromioclavicular",
+   "title": "The acromioclavicular joint",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/joints/acromioclavicular/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tma-synovial-joint",
+   "title": "Synovial joint",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/the-basics/joints-basic/synovial-joint/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tyh-khop",
+   "title": "Đại cương về hệ khớp - Giải phẫu Y Hà Nội",
+   "publisher": "testyhoc",
+   "url": "https://testyhoc.vn/dai-cuong-ve-he-khop-giai-phau-y-ha-noi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "bt-radiopaedia-acromioclavicular",
+   "title": "Acromioclavicular joint",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/acromioclavicular-joint-1",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-clavicle",
+   "title": "Clavicle",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/clavicle",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-hwang-2007",
+   "title": "Magnetic resonance imaging of bone marrow in oncology, Part 1. Skeletal Radiology 2007",
+   "publisher": "skeletal-radiology",
+   "url": "https://link.springer.com/article/10.1007/s00256-007-0309-3",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-clavicle-physis-2020",
+   "title": "Hughes JL et al. The Clavicle Continues to Grow During Adolescence and Early Adulthood. HSS Journal 2020",
+   "publisher": "hss-journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7749897/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-clavicle-morphometry-2016",
+   "title": "Qiu X et al. Anatomical Study of the Clavicles in a Chinese Population. BioMed Research International 2016",
+   "publisher": "biomed-research-international",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4819086/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-clavicle-distal-2019",
+   "title": "Chen RE et al. What Regions of the Distal Clavicle Have the Greatest Bone Mineral Density and Cortical Thickness? A Cadaveric Study. Clinical Orthopaedics and Related Research 2019",
+   "publisher": "clinical-orthopaedics-and-related-research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6907295/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-clavicle-foramen-2021",
+   "title": "Variations in nutrient foramina of clavicle: a descriptive study. National Journal of Clinical Anatomy 2021",
+   "publisher": "national-journal-of-clinical-anatomy",
+   "url": "https://doaj.org/article/21c87dec4bec44bb852baa23a45d6fe2",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-clavicle-foramen-2024",
+   "title": "Morphological and topographical anatomy of the nutrient foramen in the clavicle. International Journal of Anatomy, Radiology and Surgery 2024",
+   "publisher": "ijars",
+   "url": "https://doaj.org/article/4ff12fb464f44e3da31fc0bd286f4369",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-vertebra",
+   "title": "General characteristics of a vertebra (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/general_characteristics_of_a_vertebra.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-column-joints",
+   "title": "Articulations of the vertebral column (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/articulations_of_the_vertebral_column.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-bogduk-lumbar",
+   "title": "The lumbar vertebrae (Bogduk, Clinical and Radiological Anatomy of the Lumbar Spine)",
+   "publisher": "bogduk",
+   "url": "https://clinicalgate.com/the-lumbar-vertebrae/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-anatomynote-lumbar",
+   "title": "Lumbar vertebra: sagittal section, trabeculae",
+   "publisher": "anatomynote",
+   "url": "https://www.anatomynote.com/lumbar-vertebra-sagittal-section-trabeculae/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ritzel-1998",
+   "title": "Quantitative morphology of the vertebral body cortex (Radiologe 1998;38:315-320)",
+   "publisher": "radiologe",
+   "url": "https://link.springer.com/article/10.1007/s001170050360",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-silva-1994",
+   "title": "Direct and computed tomography thickness measurements of the human, lumbar vertebral shell and endplate (Bone 1994;15:409-414)",
+   "publisher": "bone (journal)",
+   "url": "https://profiles.wustl.edu/en/publications/direct-and-computed-tomography-thickness-measurements-of-the-huma/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-edwards-2001",
+   "title": "Structural features and thickness of the vertebral cortex in the thoracolumbar spine (Spine 2001;26:218-225)",
+   "publisher": "spine (journal)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11154545",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-w-basivertebral",
+   "title": "Basivertebral veins",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Basivertebral_veins",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-spine-veins",
+   "title": "Veins of the vertebral column",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/veins-of-the-vertebral-column",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-discs",
+   "title": "Intervertebral discs",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/the-intervertebral-discs",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wheeless-discs",
+   "title": "Lumbar intervertebral discs: anatomy (ISSLS, Wheeless' Textbook of Orthopaedics)",
+   "publisher": "wheeless",
+   "url": "https://www.wheelessonline.com/issls/lumbar-intervertebral-discs-anatomy/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-disc",
+   "title": "Intervertebral disc",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/intervertebral-disc",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ta-disc",
+   "title": "Đĩa đệm",
+   "publisher": "tamanh",
+   "url": "https://tamanhhospital.vn/co-the-nguoi/dia-dem/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "bt-vm-disc",
+   "title": "Chức năng của đĩa đệm",
+   "publisher": "vinmec",
+   "url": "https://www.vinmec.com/vie/co-the-nguoi/dia-dem-105",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "bt-w-herniation",
+   "title": "Disc herniation",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Disc_herniation",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-w-flava",
+   "title": "Ligamenta flava",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ligamenta_flava",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-facet-joints",
+   "title": "Zygapophyseal joints",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/zygapophyseal-joints",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-longchau-facet-joints",
+   "title": "Giải phẫu khớp liên mấu là gì?",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/giai-phau-khop-lien-mau-la-gi.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "bt-gray-thoracic",
+   "title": "The thoracic vertebrae (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://theodora.com/anatomy/the_thoracic_vertebrae.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-sacrum",
+   "title": "The sacral and coccygeal vertebrae (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_sacral_and_coccygeal_vertebrae.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-statpearls-sacrum",
+   "title": "Anatomy, back, sacral vertebrae",
+   "publisher": "statpearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK551653/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-jcca-sacral-discs",
+   "title": "High incidence of persistence of sacral and coccygeal intervertebral discs in South Indians: a cadaveric study (2016)",
+   "publisher": "jcca",
+   "url": "https://researcher.manipal.edu/en/publications/high-incidence-of-persistence-of-sacral-and-coccygeal-interverteb/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-odriscoll-1996",
+   "title": "Variations in morphology of the lumbosacral junction on sagittal MRI: correlation with plain radiography (1996)",
+   "publisher": "skeletal radiology",
+   "url": "https://link.springer.com/article/10.1007/s002560050069",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wsu-vertebral",
+   "title": "The vertebral column (gross anatomy textbook)",
+   "publisher": "washington state university",
+   "url": "https://learning.medicine.wsu.edu/gross-anatomy/textbook/5-vertebral",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-caudal-anaesthesia",
+   "title": "Caudal anaesthesia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Caudal_anaesthesia",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-atlantoaxial",
+   "title": "Atlantoaxial joint",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-atlanto-occipital",
+   "title": "Atlantooccipital joint",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlanto-occipital-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-anatomyapp-atlantoaxial",
+   "title": "Atlanto-axial joint",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/atlanto-axial-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-atlas",
+   "title": "Atlas (C1)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/atlas-c1",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-statpearls-atlantoaxial",
+   "title": "Anatomy, head and neck: atlantoaxial joint",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/17949",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-median-joint",
+   "title": "Median atlantoaxial joint (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/median-atlantoaxial-joint/20308",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-atlas-axis",
+   "title": "Articulation of the atlas with the epistropheus or axis (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://theodora.com/anatomy/articulation_of_the_atlas_with_the_epistropheus_or_axis.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-heggeness-1993",
+   "title": "Heggeness and Doherty 1993: The trabecular anatomy of the axis (Spine 18:1945)",
+   "publisher": "spine (journal)",
+   "url": "https://doi.org/10.1097/00007632-199310001-00003",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gebauer-2006",
+   "title": "Gebauer et al. 2006: Subdental synchondrosis and anatomy of the axis in aging (European Spine Journal 15:292)",
+   "publisher": "european spine journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3489288",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-obrien-2015",
+   "title": "O'Brien et al. 2015: The dens: normal development, developmental variants and anomalies, and traumatic injuries (Journal of Clinical Imaging Science 5:38)",
+   "publisher": "journal of clinical imaging science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4498315",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-clin-orthop-2004-axis",
+   "title": "Structural properties of the axis studied in cadaveric specimens (Clinical Orthopaedics and Related Research, 2004)",
+   "publisher": "clinical orthopaedics (journal)",
+   "url": "https://ir.lib.uth.gr/xmlui/handle/11615/29657?show=full",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-calcif-2023-axis",
+   "title": "Analysis of three-dimensional bone microarchitecture of the axis exposes pronounced regional heterogeneity associated with clinical fracture patterns (Calcified Tissue International, 2023)",
+   "publisher": "calcified tissue international",
+   "url": "https://link.springer.com/article/10.1007/s00223-023-01070-7",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-patella",
+   "title": "The patella (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_patella.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-cazenave-patella",
+   "title": "Cazenave M, Radovčić D. The Neanderthal patellae from Krapina (Croatia): a comparative investigation of their endostructural conformation and distinctive features compared to the extant human condition. American Journal of Biological Anthropology 2023;181(1):118-129",
+   "publisher": "american-journal-of-biological-anthropology",
+   "url": "https://repository.up.ac.za/server/api/core/bitstreams/1c86949a-b87b-4872-90c7-0ba2b5b42945/content",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tanpowpong-patella",
+   "title": "Tanpowpong T et al. A cadaveric study of the location and morphology of the central patellar ridge for bone-patellar tendon-bone graft. Journal of Orthopaedic Surgery and Research 2021;16:92",
+   "publisher": "journal-of-orthopaedic-surgery-and-research",
+   "url": "https://josr-online.biomedcentral.com/articles/10.1186/s13018-021-02244-5",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-hoechel-patella",
+   "title": "Hoechel S, Wirz D, Müller-Gerbl M. Density and strength distribution in the human subchondral bone plate of the patella. International Orthopaedics 2012;36:1827-1834",
+   "publisher": "international-orthopaedics",
+   "url": "https://core.ac.uk/download/159152828.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-fukuzawa-patella",
+   "title": "Fukuzawa K. A study on patellar trabeculae. Journal of The Showa Medical Association 1983;43(4):459-470",
+   "publisher": "showa-university",
+   "url": "https://www.jstage.jst.go.jp/article/jsma1939/43/4/43_4_459/_article/-char/en",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-takechi-knee",
+   "title": "Takechi H. Trabecular architecture of the knee joint. Acta Orthopaedica Scandinavica 1977;48:673-681",
+   "publisher": "acta-orthopaedica",
+   "url": "https://actaorthop.org/actao/article/download/29313/34193/82781",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-marrow",
+   "title": "Bone marrow (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/bone-marrow",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-malkiewicz-marrow",
+   "title": "Małkiewicz A, Dziedzic M. Bone marrow reconversion – imaging of physiological changes in bone marrow. Polish Journal of Radiology 2012;77(4):45-50",
+   "publisher": "polish-journal-of-radiology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529711",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-eckstein-patella",
+   "title": "Eckstein F, Müller-Gerbl M, Putz R. Distribution of subchondral bone density and cartilage thickness in the human patella. Journal of Anatomy 1992;180:425-433",
+   "publisher": "journal of anatomy",
+   "url": "https://epub.ub.uni-muenchen.de/7845/1/Putz_Reinhard_7845.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-els-quadriceps-tendon",
+   "title": "Tendon of quadriceps femoris muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/tendon-of-quadriceps-femoris-muscle/19818",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-waligora-quadriceps",
+   "title": "Waligora AC, Johanson NA, Hirsch BE. Clinical anatomy of the quadriceps femoris and extensor apparatus of the knee. Clinical Orthopaedics and Related Research 2009;467(12):3297-3306",
+   "publisher": "clinical-orthopaedics-and-related-research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2772911",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-orban-enamel",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 3: Enamel",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_3",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-orban-dentin",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 4: The dentin",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_4",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-orban-pulp",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 5: Pulp",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_5",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-orban-cementum",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 6: Cementum",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_6",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-orban-periodontal-membrane",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 7: Periodontal membrane",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_7",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-orban-jaws",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 8: Maxilla and mandible (alveolar process)",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_8",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-orban-gingiva",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 9: The oral mucous membrane",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_9",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-statpearls-histology-tooth",
+   "title": "Histology, Tooth (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://statpearls.com/point-of-care/131375",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-statpearls-periodontium",
+   "title": "Histology, Periodontium (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://statpearls.com/point-of-care/131376",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-libretexts-sheldahl-teeth",
+   "title": "Sheldahl L. Histology and Embryology for Dental Hygiene, 1.4: Histology of the teeth and periodontal tissue (LibreTexts)",
+   "publisher": "libretexts",
+   "url": "https://med.libretexts.org/Bookshelves/Allied_Health/Histology_and_Embryology_for_Dental_Hygiene_(Sheldahl)/01%3A_Chapters/1.04%3A_histology_of_the_teeth_and_periodontal_tissue",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-essentials-cementum",
+   "title": "Chiego DJ. Essentials of Oral Histology and Embryology: A Clinical Approach, chapter 10: Cementum",
+   "publisher": "essentials-of-oral-histology",
+   "url": "https://dentistry.tiu.edu.iq/wp-content/uploads/2019/10/Cementum.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-dh-tooth",
+   "title": "Tooth, advanced (Digital Histology)",
+   "publisher": "digital-histology",
+   "url": "https://digitalhistology.org/organs-systems/digestive/oral-cavity/tooth/advanced/advanced-tooth/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rvc-periodontium",
+   "title": "Periodontal tissues: the periodontium (Royal Veterinary College, dentistry review)",
+   "publisher": "rvc",
+   "url": "https://www.rvc.ac.uk/Review/Dentistry/Periodontal/perTissues/periodontium.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-enamel",
+   "title": "Enamel (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/enamel-tissue/enamel/15283",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-enamel-prisms",
+   "title": "Enamel prisms (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/enamel-tissue/enamel-prisms/15168",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-dentin",
+   "title": "Dentin (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/micro-anatomy/dentin/15558",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-dental-pulp",
+   "title": "Dental pulp (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/dental-pulp-tissue/dental-pulp/16123",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-alveolar-process",
+   "title": "Alveolar process of mandible (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/micro-anatomy/alveolar-process-of-mandible/16319",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-oblique-fibers",
+   "title": "Oblique fibers (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/gingiva/oblique-fibers/15463",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-gingival-epithelium",
+   "title": "Gingival epithelium (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/gingiva/gingival-epithelium/15550",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-inferior-alveolar-vein",
+   "title": "Inferior alveolar vein (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/inferior-alveolar-vein/16718",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-posterior-superior-alveolar-vein",
+   "title": "Posterior superior alveolar vein (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/posterior-superior-alveolar-vein-left/16529",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-anterior-superior-alveolar-vein",
+   "title": "Anterior superior alveolar vein (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/anterior-superior-alveolar-vein-left/20670",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-periodontium",
+   "title": "Periodontium",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Periodontium",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-periodontal-ligament",
+   "title": "Periodontal ligament",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Periodontal_ligament",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-gingival-sulcus",
+   "title": "Gingival sulcus",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gingival_sulcus",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-cementum",
+   "title": "Cementum",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cementum",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-tooth-enamel",
+   "title": "Tooth enamel",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tooth_enamel",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-dentin",
+   "title": "Dentin",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dentin",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-pulp-tooth",
+   "title": "Pulp (tooth)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pulp_(tooth)",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-gums",
+   "title": "Gums",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gums",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-alveolar-process",
+   "title": "Alveolar process",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alveolar_process",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-baghdad-alveolar-bone",
+   "title": "Al-Ghaban N. Alveolar bone (process). Lecture, College of Dentistry, University of Baghdad, 2021",
+   "publisher": "university-of-baghdad",
+   "url": "https://codental.uobaghdad.edu.iq/wp-content/uploads/sites/14/2021/03/Alveolar-boneprocess-Dr.-Nada-AL-Ghaban2021.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-sekiya-2012",
+   "title": "Sekiya K, Sakai O, Watanabe M, et al. Age-related changes of bone marrow in the mandible with quantitative MRI. ISMRM 2012, abstract 3693",
+   "publisher": "ismrm",
+   "url": "https://archive.ismrm.org/2012/3693.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-healthline-gingival-sulcus",
+   "title": "What is the gingival sulcus? (Healthline)",
+   "publisher": "healthline",
+   "url": "https://www.healthline.com/health/gingival-sulcus",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-colgate-gingival-sulcus",
+   "title": "What is the gingival sulcus? (Colgate)",
+   "publisher": "colgate",
+   "url": "https://colgate.com/en-us/oral-health/mouth-and-teeth-anatomy/what-is-the-gingival-sulcus",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-dentalcare-enamel-formation",
+   "title": "Enamel formation (dentalcare.com, continuing education course 714)",
+   "publisher": "dentalcare",
+   "url": "https://www.dentalcare.com/en-us/ce-courses/ce714/enamel-formation",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-razumova-2018",
+   "title": "Razumova S, Brago A, Khaskhanova L, Howijieh A, Barakat H, Manvelyan A. A cone-beam computed tomography scanning of the root canal system of permanent teeth among the Moscow population. International Journal of Dentistry 2018;2018:2615746",
+   "publisher": "international-journal-of-dentistry",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6176338/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-iqbal-2022",
+   "title": "Iqbal A, Karobari MI, Alam MK, et al. Evaluation of root canal morphology in permanent maxillary and mandibular anterior teeth in Saudi subpopulation using two classification systems: a CBCT study. BMC Oral Health 2022;22:171",
+   "publisher": "bmc-oral-health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092761",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-mirhosseini-2019",
+   "title": "Mirhosseini F, Tabrizizadeh M, Nateghi N, et al. Evaluation of root canal anatomy in mandibular incisors using CBCT imaging technique in an Iranian population. Journal of Dentistry (Shiraz) 2019;20(1):24-29",
+   "publisher": "journal-of-dentistry-shiraz",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6421322",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kolarkodi-2023",
+   "title": "Kolarkodi SH. The importance of cone-beam computed tomography in endodontic therapy: a review. The Saudi Dental Journal 2023;35(7):780-784",
+   "publisher": "saudi-dental-journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10658366",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-valencia-2010",
+   "title": "de Pablo OV, Estevez R, Peix Sanchez M, Heilborn C, Cohenca N. Root anatomy and canal configuration of the permanent mandibular first molar: a systematic review. Journal of Endodontics 2010;36(12):1919-1931",
+   "publisher": "journal-of-endodontics",
+   "url": "https://abacus.universidadeuropea.com/entities/publication/89291884-5b4e-4f7c-888f-e865414c3673",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-akhlaghi-2017",
+   "title": "Akhlaghi NM, Khalilak Z, Vatanpour M, et al. Root canal anatomy and morphology of mandibular first molars in a selected Iranian population: an in vitro study. Iranian Endodontic Journal 2017 (doi 10.22037/iej.2017.18)",
+   "publisher": "iranian-endodontic-journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5282387",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-manva-2020",
+   "title": "Manva MZ, Sheereen S, Hans MK, Alroomy R, Mallineni SK. Morphometric analysis of the apical foramina in extracted human teeth. Folia Morphologica 2020 (doi 10.5603/FM.a2020.0143)",
+   "publisher": "folia-morphologica",
+   "url": "https://core.ac.uk/download/357190822.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wolf-2017",
+   "title": "Wolf TG, Paque F, Patyna MS, Willershausen B, Briseno-Marroquin B. Three-dimensional analysis of the physiological foramen geometry of maxillary and mandibular molars by means of micro-CT. International Journal of Oral Science 2017;9(3):151-157",
+   "publisher": "international-journal-of-oral-science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5709546",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-deep-fascia-of-leg",
+   "title": "Deep fascia of leg",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_fascia_of_leg",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-fascial-compartments-of-leg",
+   "title": "Fascial compartments of leg",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fascial_compartments_of_leg",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-anterior-intermuscular-septum-of-leg",
+   "title": "Anterior intermuscular septum of leg",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_intermuscular_septum_of_leg",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-deep-transverse-fascia",
+   "title": "Deep transverse fascia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_transverse_fascia",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-dartmouth-bha-ch16",
+   "title": "O'Rahilly R et al. Basic Human Anatomy, chapter 16: The leg",
+   "publisher": "dartmouth",
+   "url": "https://humananatomy.host.dartmouth.edu/BHA/public_html/part_3/chapter_16.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-fascias-leg-foot",
+   "title": "Fascias of the leg and foot (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/fascias-of-the-leg-and-foot",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wsu-posterior-leg",
+   "title": "Gross Anatomy textbook, chapter 27: Posterior leg (Washington State University, Elson S. Floyd College of Medicine)",
+   "publisher": "wsu",
+   "url": "https://learning.medicine.wsu.edu/gross-anatomy/textbook/27-posterior-leg",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-openstax-ap2e-skeletal-muscle",
+   "title": "Anatomy and Physiology 2e, 10.2 Skeletal muscle (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-openstax-ap2e-layers-of-the-skin",
+   "title": "Anatomy and Physiology 2e, 5.1 Layers of the skin (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-openstax-ap2e-connective-tissue",
+   "title": "Anatomy and Physiology 2e, 4.3 Connective tissue supports and protects (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-seer-muscle-structure",
+   "title": "Structure of skeletal muscle (SEER Training Modules, National Cancer Institute)",
+   "publisher": "seer",
+   "url": "https://www.training.seer.cancer.gov/anatomy/muscular/structure.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-epimysium",
+   "title": "Epimysium",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Epimysium",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-perimysium",
+   "title": "Perimysium",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Perimysium",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-endomysium",
+   "title": "Endomysium",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Endomysium",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-muscle-fascicle",
+   "title": "Muscle fascicle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Muscle_fascicle",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-skeletal-muscle",
+   "title": "Skeletal muscle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Skeletal_muscle",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-subcutaneous-tissue",
+   "title": "Subcutaneous tissue",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Subcutaneous_tissue",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-loose-connective-tissue",
+   "title": "Loose connective tissue",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Loose_connective_tissue",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-human-skin",
+   "title": "Human skin",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Human_skin",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tamanh-mo-duoi-da",
+   "title": "Mô dưới da (Bệnh viện Đa khoa Tâm Anh)",
+   "publisher": "tamanh",
+   "url": "https://tamanhhospital.vn/mo-duoi-da/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "bt-wp-fascia-lata",
+   "title": "Fascia lata",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fascia_lata",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-fascial-compartments-of-thigh",
+   "title": "Fascial compartments of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fascial_compartments_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-lateral-intermuscular-septum-of-thigh",
+   "title": "Lateral intermuscular septum of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_intermuscular_septum_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-medial-intermuscular-septum-of-thigh",
+   "title": "Medial intermuscular septum of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_intermuscular_septum_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-adductor-canal",
+   "title": "Adductor canal",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Adductor_canal",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-anterior-compartment-of-thigh",
+   "title": "Anterior compartment of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_compartment_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-medial-compartment-of-thigh",
+   "title": "Medial compartment of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_compartment_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-posterior-compartment-of-thigh",
+   "title": "Posterior compartment of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_compartment_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-femoral-triangle",
+   "title": "Femoral triangle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Femoral_triangle",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-obturator-nerve",
+   "title": "Obturator nerve",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Obturator_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tma-obturator-nerve",
+   "title": "The Obturator Nerve",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/nerves/obturator-nerve/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-els-gluteal-fascia",
+   "title": "Gluteal fascia (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/gluteal-fascia-right/17710",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-els-medial-sural-cutaneous-nerve",
+   "title": "Medial sural cutaneous nerve (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/medial-sural-cutaneous-nerve-left/22522",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-els-lateral-sural-cutaneous-nerve",
+   "title": "Lateral sural cutaneous nerve (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/lateral-sural-cutaneous-nerve/22388",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tma-superficial-fibular-nerve",
+   "title": "The superficial fibular nerve (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/nerves/superficial-fibular-nerve/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-els-saphenous-nerve",
+   "title": "Saphenous nerve (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/saphenous-nerve/20692",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-els-sural-nerve",
+   "title": "Sural nerve (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/sural-nerve/20288",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-achilles-tendon",
+   "title": "Achilles tendon (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Achilles_tendon",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-manubriosternal",
+   "title": "Manubriosternal joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/50776",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-openstax-cartilaginous-joints",
+   "title": "Anatomy and Physiology, 9.3 Cartilaginous joints (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-3-cartilaginous-joints",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-xiphisternal",
+   "title": "Xiphisternal joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/xiphisternal-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-xiphisternal",
+   "title": "Xiphisternal joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xiphisternal_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-sternoclavicular",
+   "title": "Sternoclavicular joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/sternoclavicular-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-sternoclavicular",
+   "title": "Sternoclavicular joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/sternoclavicular-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-sternum",
+   "title": "The sternum (Gray's Anatomy 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_sternum.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rmm-sternal-marrow",
+   "title": "Haematological procedures: bone marrow (The Royal Marsden Manual)",
+   "publisher": "royal marsden",
+   "url": "https://rmmonline.co.uk/manual/c21-sec-0011",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-emedicine-marrow",
+   "title": "Bone marrow aspiration and biopsy (Medscape)",
+   "publisher": "medscape",
+   "url": "https://www.emedicine.com/med/topic2971.htm",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wikilectures-sternal-puncture",
+   "title": "Sternal puncture (WikiLectures)",
+   "publisher": "wikilectures",
+   "url": "https://www.wikilectures.eu/w/Sternal_puncture_(pediatrics)",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-medlineplus-flat-bones",
+   "title": "Flat bones (MedlinePlus, A.D.A.M.)",
+   "publisher": "medlineplus",
+   "url": "https://medlineplus.gov/ency/article/002366.htm",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-opentextbc-bone",
+   "title": "Concepts of Biology, 1st Canadian edition, 19.2 Bone (BCcampus OpenEd)",
+   "publisher": "bccampus",
+   "url": "https://opentextbc.ca/biology/chapter/19-2-bone/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-pearson-bone-structure",
+   "title": "Bone structure and function: anatomy and physiology study guide (Pearson)",
+   "publisher": "pearson",
+   "url": "https://www.pearson.com/channels/anp/study-guides/bone-structure-and-function-anatomy-and-4",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-ribs",
+   "title": "The ribs (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_ribs.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-rib",
+   "title": "Rib (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/rib?lang=us",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-holcombe-2019",
+   "title": "Holcombe SA, Kang YS, Derstine BA, Wang SC, Agnew AM. Regional maps of rib cortical bone thickness and cross-sectional geometry. J Anat 2019;235:883-891",
+   "publisher": "journal of anatomy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31225915/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-hostetler-2019",
+   "title": "Hostetler ZS, Stitzel JD, Weaver AA. Comparing rib cortical bone thickness measurements from computed tomography (CT) and micro-CT. Comput Biol Med 2019;111:103330",
+   "publisher": "computers in biology and medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6785990",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-basel-rib-cartilage",
+   "title": "Hyaline cartilage (rib) - University of Basel histology course",
+   "publisher": "university-of-basel",
+   "url": "https://tales.nmc.unibas.ch/en/histology-12/knorpel-allgemeine-histologie-41/hyaline-cartilage-rib-241",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-hyaline-histology",
+   "title": "Hyaline cartilage: histology (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/histology-of-hyaline-cartilage",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-leeds-cartilage",
+   "title": "Cartilage and Bone: Cartilage - University of Leeds Histology Guide",
+   "publisher": "university-of-leeds",
+   "url": "https://www.histology.leeds.ac.uk/bone/cartilage.php",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gpnotebook-costochondral",
+   "title": "Costochondral joint (GPnotebook)",
+   "publisher": "gpnotebook",
+   "url": "https://gpnotebook.com/pages/surgery/costochondral-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-intercostal-vessels",
+   "title": "Intercostal arteries and veins (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/intercostal-arteries-and-veins",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tma-thorax-vessels",
+   "title": "Thoracic wall vessels (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/vasculature/overview/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-posterior-intercostal-veins",
+   "title": "Posterior intercostal veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_intercostal_veins",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-costovertebral",
+   "title": "Costovertebral joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/50870",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-msd-thoracentesis",
+   "title": "How to do thoracentesis (MSD Manual, professional version)",
+   "publisher": "msd manual",
+   "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/how-to-do-pulmonary-procedures/how-to-do-thoracentesis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-lsu-thoracentesis",
+   "title": "Thoracentesis, procedure manual (LSU Health New Orleans)",
+   "publisher": "lsu health",
+   "url": "https://www.medschool.lsuhsc.edu/medical_education/Undergraduate/csi/Procedure%20Manual/thoracentesis.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-mcmaster-thoracentesis",
+   "title": "Thoracentesis (McMaster Textbook of Internal Medicine)",
+   "publisher": "mcmaster textbook",
+   "url": "https://empendium.com/mcmtextbook/chapter/B31.IV.24.7.",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-burke-2006-scapular-thickness",
+   "title": "Burke CS et al. Scapular thickness: implications for fracture fixation. J Shoulder Elbow Surg 2006;15:645-648 (abstract)",
+   "publisher": "jses",
+   "url": "https://www.qxmd.com/r/16979064",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-yoo-2012-scapular-thickness",
+   "title": "Yoo JH et al. Geometric assessment of scapular thickness by computed tomography. Clinics in Shoulder and Elbow 2012;15:73-78",
+   "publisher": "cise",
+   "url": "https://koreascience.kr/article/JAKO201212049742666.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-powell-2013-scapular-flap",
+   "title": "Powell DK et al. Scapular free flap harvest site: recognising the spectrum of radiographic post-operative appearance. Br J Radiol 2013;86:20120574",
+   "publisher": "bjr",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3608062",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-shoulderdoc-scapula-fractures",
+   "title": "Scapula fractures (ShoulderDoc)",
+   "publisher": "shoulderdoc",
+   "url": "https://www.shoulderdoc.co.uk/article/639",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-scapula",
+   "title": "Gray H. Anatomy of the Human Body, 1918: The scapula (shoulder blade)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/the_scapula_shoulder_blade.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ehrlich-2022-scapula-trabecular",
+   "title": "Ehrlich JH et al. Trabecular bone density distribution in the scapula of patients undergoing reverse shoulder arthroplasty. JSES International 2022;6:32-39",
+   "publisher": "jses-international",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/180610/1/PIIS2666638321002267.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-zumstein-2014-shoulder-cartilage",
+   "title": "Zumstein V et al. Thickness distribution of the glenohumeral joint cartilage: a quantitative study using computed tomography. Surg Radiol Anat 2014;36:327-331",
+   "publisher": "surg-radiol-anat",
+   "url": "https://doc.rero.ch/record/324836/files/276_2013_Article_1221.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-cartilage-2023-shoulder-thickness",
+   "title": "Glenohumeral cartilage thickness: implications in prosthetic design and osteochondral allograft transplantation. Cartilage 2023;14:278-284 (abstract)",
+   "publisher": "cartilage-journal",
+   "url": "https://researchconnect.buffalo.edu/en/publications/glenohumeral-cartilage-thickness-implications-in-prosthetic-desig/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-glenoid-bare-spot",
+   "title": "Glenoid bare spot (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://www.radiopaedia.org/articles/glenoid-bare-spot?lang=us",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-hip-bone",
+   "title": "Gray H. Anatomy of the Human Body, 1918: The hip bone",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_hip_bone.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wang-2023-iliac-dysmorphism",
+   "title": "Wang M et al. Iliac dysmorphism: defining radiographic characteristics and association with pelvic osseous corridor size. Arch Orthop Trauma Surg 2023;143:1841-1847",
+   "publisher": "aots",
+   "url": "https://link.springer.com/article/10.1007/s00402-022-04376-7",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-werner-2011-medial-acetabulum",
+   "title": "Werner CML et al. Relationship between Wiberg's lateral center edge angle, Lequesne's acetabular index, and medial acetabular bone stock. Skeletal Radiol 2011;40:1435-1439",
+   "publisher": "skeletal-radiology",
+   "url": "https://doc.rero.ch/record/310359/files/256_2011_Article_1141.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-dalstra-1995-pelvic-bone",
+   "title": "Dalstra M et al. Development and validation of a three-dimensional finite element model of the pelvic bone. J Biomech Eng 1995;117:272-278",
+   "publisher": "j-biomech-eng",
+   "url": "https://pure.tue.nl/ws/files/2025259/585383.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-inagaki-2022-pelvic-hounsfield",
+   "title": "Inagaki N et al. Distribution of hounsfield unit values in the pelvic bones. BMC Musculoskelet Disord 2022;23:305",
+   "publisher": "bmc-msk",
+   "url": "https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-022-05263-3",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wyler-2007-hip-cartilage",
+   "title": "Wyler A et al. Hyaline cartilage thickness in radiographically normal cadaveric hips. Radiology 2007;242:441-449",
+   "publisher": "radiology",
+   "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2422051393",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ashwell-2016-hip-cartilage",
+   "title": "Ashwell ZR et al. Lateral acetabular coverage as a predictor of femoroacetabular cartilage thickness. J Hip Preserv Surg 2016;3:262-269",
+   "publisher": "jhps",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5883176",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-statpearls-marrow-biopsy",
+   "title": "Bone Marrow Aspiration and Biopsy (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559232/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-mayo-marrow-biopsy",
+   "title": "Bone marrow biopsy and aspiration (Mayo Clinic)",
+   "publisher": "mayo-clinic",
+   "url": "https://www.mayoclinic.org/tests-procedures/bone-marrow-biopsy/about/pac-20393117",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-carpus",
+   "title": "Gray H. Anatomy of the Human Body, 1918: The carpus",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_carpus.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-intercarpal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intercarpal articulations",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/intercarpal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-carpometacarpal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Carpometacarpal articulations",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/carpometacarpal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-intermetacarpal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intermetacarpal articulations",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intermetacarpal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-msk-key-scaphoid-microarchitecture",
+   "title": "Morphometry and Microarchitecture of the Human Scaphoid (Musculoskeletal Key)",
+   "publisher": "musculoskeletalkey",
+   "url": "https://musculoskeletalkey.com/2-morphometry-and-microarchitecture-of-the-human-scaphoid/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-lee-2012-scaphoid",
+   "title": "Lee SB et al. Osseous microarchitecture of the scaphoid: Cadaveric study of regional variations and clinical implications. Clin Anat 2012;25(2):203-211",
+   "publisher": "clinical anatomy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21547958",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-miyamura-2020-distal-radius",
+   "title": "Miyamura S et al. Cartilage and subchondral bone distributions of the distal radius: a 3-dimensional analysis using cadavers. Osteoarthritis Cartilage 2020;28(12):1572-1580",
+   "publisher": "osteoarthritis and cartilage",
+   "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_2438678262",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-podolsky-2019-hamate",
+   "title": "Podolsky DJ et al. Suitability of Using the Hamate for Reconstruction of the Finger Middle Phalanx Base: An Assessment of Cartilage Thickness. Plast Surg (Oakv) 2019;27(3):211-216",
+   "publisher": "plastic surgery",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6696865",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-midcarpal-joint",
+   "title": "Midcarpal joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/midcarpal-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-carpometacarpal",
+   "title": "Carpometacarpal joints (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/83565",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-anatomyatlases-wrist-cavities",
+   "title": "Synovial cavities of the wrist and hand (Illustrated Encyclopedia of Human Anatomic Variation)",
+   "publisher": "anatomyatlases",
+   "url": "https://anatomyatlases.org/AnatomicVariants/SkeletalSystem/Images/72.shtml",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wheeless-wrist-arthrography",
+   "title": "Wrist Arthrography (Wheeless' Textbook of Orthopaedics)",
+   "publisher": "wheeless",
+   "url": "https://www.wheelessonline.com/joints/wrist-arthrography/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-openstax-synovial-joints",
+   "title": "OpenStax Anatomy and Physiology 2e, 9.4 Synovial Joints",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-intertarsal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intertarsal articulations",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intertarsal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-intermetatarsal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intermetatarsal articulations (with the synovial membranes of the tarsus and metatarsus)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intermetatarsal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ufhealth-short-bones",
+   "title": "Short bones (UF Health)",
+   "publisher": "ufhealth",
+   "url": "https://ufhealth.org/conditions-and-treatments/short-bones",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-short-bone",
+   "title": "Short bone (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Short_bone",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-desilva-devlin-2012",
+   "title": "DeSilva JM, Devlin MJ. A comparative study of the trabecular bony architecture of the talus in humans, non-human primates, and Australopithecus. Journal of Human Evolution 2012;63:536-551",
+   "publisher": "journal of human evolution",
+   "url": "https://sites.dartmouth.edu/desilva/files/2018/12/DeSilvaDevlinmCT2012JHE-2h2w1ax.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-tanta-2000-talus",
+   "title": "Study of the lamellae of 42 dry tali. Tanta Medical Journal 2000;28(1):959-976",
+   "publisher": "tanta medical journal",
+   "url": "https://search.bvsalud.org/gim/resource/es/emr-55908",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ebraheim-1999-talus",
+   "title": "Ebraheim NA, Sabry FF, Nadim Y. Internal architecture of the talus: implication for talar fracture. Foot & Ankle International 1999;20(12):794-796",
+   "publisher": "foot and ankle international",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10609708/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-weger-2013-calcaneus",
+   "title": "Weger C et al. Osteolytic lesions of the calcaneus: results from a multicentre study. International Orthopaedics 2013;37(9):1851-1856",
+   "publisher": "international orthopaedics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3764280/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-yu-2022-calcaneus",
+   "title": "Yu Q et al. Calcaneal fracture maps and their determinants. Journal of Orthopaedic Surgery and Research 2022;17:39",
+   "publisher": "journal-of-orthopaedic-surgery-and-research",
+   "url": "https://doi.org/10.1186/s13018-022-02930-y",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-sabry-2000-calcaneus",
+   "title": "Sabry FF et al. Internal architecture of the calcaneus: implications for calcaneus fractures. Foot & Ankle International 2000;21(2):114-118",
+   "publisher": "foot and ankle international",
+   "url": "https://doi.org/10.1177/107110070002100204",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-millington-2007-ankle",
+   "title": "Millington SA et al. Quantification of ankle articular cartilage topography and thickness using a high resolution stereophotography system. Osteoarthritis and Cartilage 2007;15(2):205-211",
+   "publisher": "osteoarthritis and cartilage",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16949841/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-al-ali-2002-hindfoot",
+   "title": "Al-Ali D et al. Quantitative cartilage imaging of the human hind foot: precision and inter-subject variability. Journal of Orthopaedic Research 2002;20(2):249-256",
+   "publisher": "journal of orthopaedic research",
+   "url": "https://searchworks.jioinstitute.edu.in/articles/cmedm__11918304",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-hermans-2010-syndesmosis",
+   "title": "Hermans JJ et al. Anatomy of the distal tibiofibular syndesmosis in adults: a pictorial essay with a multimodality approach. Journal of Anatomy 2010;217(6):633-645",
+   "publisher": "journal of anatomy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3039176/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kim-2007-recess",
+   "title": "Kim S et al. Chronic tibiofibular syndesmosis injury of ankle: evaluation with contrast-enhanced fat-suppressed 3D fast spoiled gradient-recalled acquisition in the steady state MR imaging. Radiology 2007;242(1):225-235",
+   "publisher": "radiology",
+   "url": "https://pubs.rsna.org/doi/abs/10.1148/radiol.2421051369",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-sp-tibiofibular-syndesmosis",
+   "title": "Anatomy, Bony Pelvis and Lower Limb: Distal Tibiofibular Joint (Tibiofibular Syndesmosis) (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://statpearls.com/sp/al/13/32256/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-linklater-2009-subtalar",
+   "title": "Linklater J et al. Anatomy of the subtalar joint and imaging of talo-calcaneal coalition. Skeletal Radiology 2009;38:437-449",
+   "publisher": "skeletal radiology",
+   "url": "https://link.springer.com/article/10.1007/s00256-008-0615-4",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radshare-subtalar",
+   "title": "Subtalar joint: anatomy reference (RadShare)",
+   "publisher": "radshare",
+   "url": "https://radshare.net/topics/subtalar-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-talocalcaneal-joint",
+   "title": "Talocalcaneal joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/talocalcaneal-joint?lang=gb",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-talocalcaneonavicular-joint",
+   "title": "Talocalcaneonavicular joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/talocalcaneonavicular-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-transverse-tarsal-joint",
+   "title": "Transverse tarsal joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/transverse-tarsal-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-hansford-2019-midfoot",
+   "title": "Hansford BG et al. Naviculocuneiform and second and third tarsometatarsal articulations: underappreciated normal anatomy. American Journal of Roentgenology 2019;213(4):874-882",
+   "publisher": "american journal of roentgenology",
+   "url": "https://ohsu.elsevierpure.com/en/publications/naviculocuneiform-and-second-and-third-tarsometatarsal-articulati",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-siddiqui-2014-tarsometatarsal",
+   "title": "Siddiqui NA et al. Evaluation of the tarsometatarsal joint using conventional radiography, CT, and MR imaging. RadioGraphics 2014;34(2)",
+   "publisher": "radiographics",
+   "url": "https://pubs.rsna.org/doi/10.1148/rg.342125215",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-cleveland-paranasal-sinuses",
+   "title": "Paranasal sinuses (Cleveland Clinic)",
+   "publisher": "cleveland-clinic",
+   "url": "https://my.clevelandclinic.org/health/body/paranasal-sinuses",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-els-frontal-sinus",
+   "title": "Frontal sinus (Elsevier, Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/respiratory-system/upper-respiratory-system/frontal-sinus/16471",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-verma-2015-frontal-sinus",
+   "title": "Verma P et al. Combined use of frontal sinus and nasal septum patterns as an aid in forensics: a digital radiographic study. North American Journal of Medical Sciences 2015;7(2):47-52",
+   "publisher": "north-american-journal-of-medical-sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4358048",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ao-frontal-sinus",
+   "title": "Frontal sinus, anterior table: definition (AO Surgery Reference)",
+   "publisher": "ao-foundation",
+   "url": "https://surgeryreference.aofoundation.org/cmf/trauma/skull-base-cranial-vault/frontal-sinus-anterior-table/definition",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-arnold-2019-frontal-sinus",
+   "title": "Arnold MA, Tatum SA. Frontal sinus fractures: evolving clinical considerations and surgical approaches. Craniomaxillofacial Trauma & Reconstruction 2019;12(2):85-94",
+   "publisher": "craniomaxillofacial-trauma-reconstruction",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6506255",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-eyewiki-sinus",
+   "title": "Intranasal and sinus anatomy (EyeWiki, American Academy of Ophthalmology)",
+   "publisher": "eyewiki",
+   "url": "https://eyewiki.aao.org/Intranasal_and_Sinus_Anatomy",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-fovea-ethmoidalis",
+   "title": "Fovea ethmoidalis (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://www.radiopaedia.org/articles/fovea-ethmoidalis?lang=us",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-francies-2018-skull-base",
+   "title": "Francies O et al. Imaging review of the anterior skull base. Acta Radiologica Open 2018;7(5):2058460118776487",
+   "publisher": "acta-radiologica-open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5977432",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-som-2008-intersinus-septum",
+   "title": "Som PM, Lawson W. The frontal intersinus septal air cell: a new hypothesis of its origin. AJNR American Journal of Neuroradiology 2008;29(6):1215-1217",
+   "publisher": "ajnr",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8118814",
+   "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
   }

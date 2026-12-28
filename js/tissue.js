@@ -5,9 +5,15 @@
 // (tools/ligaments/tones.py). Change the colour here, once.
 export const CARTILAGE_COLOUR = '#87C7E0';
 
+// In a cut ("See inside") the two kinds of cartilage lie side by side: a labrum on the cartilage of its socket, the rings of a
+// disc on its end plates. Fibrocartilage is paler there, as in life: the same blue, half white.
+export const FIBROCARTILAGE_COLOUR = '#BFDDE4';
+
 // d: a part of a model list. Its layer says so (cartilage that is shown with the bones), or its class (cartilage that is
-// shown with the ligaments: joint_cartilage, fibrocartilage); a cut view's parts are all of the class bone.
-export const isCartilage = ( d ) => d?.layer === 'cartilage' || /cartilage$/.test( d?.class || '' ) || d?.id === 'bc_articular_cartilage';
+// shown with the ligaments: joint_cartilage, fibrocartilage); a cut view's parts are classed by the joint or the compartment
+// that they belong to: there the part says it itself (tissue: cartilage, fibrocartilage).
+export const isCartilage = ( d ) => d?.layer === 'cartilage' || /cartilage$/.test( d?.class || '' ) || /cartilage$/.test( d?.tissue || '' );
+export const cartilageColour = ( d ) => ( d.tissue === 'fibrocartilage' ? FIBROCARTILAGE_COLOUR : CARTILAGE_COLOUR );
 
 // Landmarks on cartilage: blue and teal paint is hard to see on the blue. Such a landmark takes a colour of the palette
 // that its part does not have yet. records: the landmarks of one part, each with its colour.

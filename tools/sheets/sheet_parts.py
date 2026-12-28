@@ -22,8 +22,8 @@ VTT = 'vtt-bai-giang-giai-phau-2026'
 HAN_HAND, HAN_FOOT = 'tyh-co-cang-tay-ban-tay', 'tyh-co-cang-chan-ban-chan'     # the Hanoi textbook
 
 HOLDS = ('name',
-         'Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.',
-         'Retinaculum comes from the Latin retinere, to hold back.',
+         'Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.',
+         'The name retinaculum is derived from the Latin retinere, to hold back.',
          'Mạc giữ các gân nằm sát xương khi khớp cử động.', 'The band holds the tendons against the bones while the joint moves.',
          ['merriam-webster-retinaculum', 'wp-fibular-retinacula'])
 
@@ -45,7 +45,7 @@ ARM = {
              'Attachments: from the tendon of biceps brachii in front of the elbow, downwards and medially into the fascia of the forearm.',
              [VTT, 'wp-bicipital-aponeurosis', 'els-bicipital-aponeurosis']),
             ('function', 'function',
-             'Chức năng: che chở cho động mạch cánh tay và thần kinh giữa ở hố khuỷu.',
+             'Chức năng: che phủ và bảo vệ động mạch cánh tay và thần kinh giữa ở hố khuỷu.',
              'Function: covers and protects the brachial artery and the median nerve in the cubital fossa.',
              ['wp-bicipital-aponeurosis', 'kh-bicipital-aponeurosis', 'els-bicipital-aponeurosis'])],
         more=[
@@ -60,7 +60,7 @@ ARM = {
                     'Radial Nerve (thần kinh quay), Biceps Tendon (gân cơ nhị đầu cánh tay), Brachial Artery (động mạch cánh tay), Median Nerve (thần kinh giữa)',
                     'Radial Nerve, Biceps Tendon, Brachial Artery, Median Nerve',
                     'Trẽ cân tách ra từ gân và phủ lên hai thành phần cuối: động mạch cánh tay và thần kinh giữa.',
-                    'The aponeurosis leaves the tendon and covers the last two: the artery and the median nerve.',
+                    'The aponeurosis arises from the tendon and covers the last two: the brachial artery and the median nerve.',
                     ['tma-cubital-fossa', 'osmosis-cubital-fossa'])]),
     'palmar_aponeurosis': dict(
         vi='cân gan tay', en='palmar aponeurosis', vtt=92, alt=[], alt_en=[],
@@ -71,7 +71,7 @@ ARM = {
              'Attachments: the apex joins the flexor retinaculum and the tendon of palmaris longus; the base divides into four bands, one to each finger (not the thumb), which end in the fibrous sheaths of the flexor tendons.',
              ['tma-hand-fascia', 'wp-palmar-aponeurosis', HAN_HAND]),
             ('function', 'function',
-             'Chức năng: giúp bàn tay cầm nắm chắc và che chở cho các gân gấp nằm bên dưới.',
+             'Chức năng: giúp bàn tay cầm nắm chắc và bảo vệ các gân gấp nằm bên dưới.',
              'Function: improves the grip of the hand and protects the flexor tendons beneath it.',
              ['kh-palmar-aponeurosis', 'tma-hand-fascia'])],
         more=[
@@ -82,8 +82,8 @@ ARM = {
         joins=[('attaches_to', 'muscle.flexor_retinaculum_hand', 'attachments')],
         under=['muscle.flexor_digitorum_superficialis', 'muscle.flexor_digitorum_profundus'], under_line='function',
         tips=[('name',
-               'Tên “aponeurosis” đến từ tiếng Hy Lạp, chỉ phần của cơ chuyển thành gân; tiếng Việt gọi là “cân”.',
-               'Aponeurosis comes from the Greek for the part of a muscle that becomes a tendon.',
+               'Tên “aponeurosis” bắt nguồn từ tiếng Hy Lạp, chỉ phần của cơ chuyển thành gân; tiếng Việt gọi là “cân”.',
+               'The name aponeurosis is derived from the Greek for the part of a muscle that becomes a tendon.',
                'Gân cơ gan tay dài tỏa rộng ra thành cân gan tay.', 'The tendon of palmaris longus spreads out into the palmar aponeurosis.',
                ['merriam-webster-aponeurosis', 'dictionary-aponeurosis'])]),
     'flexor_retinaculum_hand': dict(
@@ -100,7 +100,7 @@ ARM = {
              ['tma-carpal-tunnel', 'wp-carpal-tunnel', 'kh-carpal-tunnel']),
             ('function', 'function',
              'Chức năng: cùng các xương cổ tay tạo thành ống cổ tay; giữ các gân gấp không bật ra ngoài khi gấp cổ tay.',
-             'Function: forms the carpal tunnel with the carpal bones and keeps the flexor tendons from springing away when the wrist flexes.',
+             'Function: forms the carpal tunnel with the carpal bones and prevents the flexor tendons from bowstringing when the wrist is flexed.',
              [VTT, 'tma-hand-fascia'])],
         more=[
             ('carpal_tunnel_syndrome', 'clinical',
@@ -128,12 +128,12 @@ ARM = {
              ['tma-extensor-compartments-wrist', 'wp-extensor-compartments-wrist', 'epomedicine-wrist-extensor-compartments']),
             ('function', 'function',
              'Chức năng: giữ các gân duỗi sát cổ tay, không bật lên khi duỗi cổ tay.',
-             'Function: holds the extensor tendons against the wrist and keeps them from bowstringing when it extends.',
+             'Function: holds the extensor tendons against the wrist and prevents them from bowstringing when the wrist is extended.',
              ['tma-hand-fascia', 'els-extensor-retinaculum-wrist'])],
         more=[
             ('de_quervain', 'clinical',
              'Viêm bao gân de Quervain: viêm các gân trong ngăn thứ nhất, gây đau và sưng ở cổ tay phía ngón cái.',
-             "De Quervain's tenosynovitis: inflammation of the tendons in the first compartment, with pain and swelling on the thumb side of the wrist.",
+             "De Quervain's tenosynovitis: inflammation of the tendons in the first compartment, with pain and swelling on the radial side of the wrist.",
              ['tma-extensor-compartments-wrist', 'wp-extensor-compartments-wrist'])],
         joins=[('attaches_to', 'radius', 'attachments'), ('attaches_to', 'triquetrum', 'attachments'), ('attaches_to', 'pisiform', 'attachments')],
         under=[('muscle.abductor_pollicis_longus', 1), ('muscle.extensor_pollicis_brevis', 1), ('muscle.extensor_carpi_radialis_longus', 2), ('muscle.extensor_carpi_radialis_brevis', 2),
@@ -154,7 +154,7 @@ LEG = {
         lines=[
             ('o', 'attachment',
              'Nguyên ủy: gân chung của cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong và cơ rộng giữa.',
-             'Origin: the joined tendons of rectus femoris, vastus lateralis, vastus medialis and vastus intermedius.',
+             'Origin: the united tendons of rectus femoris, vastus lateralis, vastus medialis and vastus intermedius.',
              [VTT, 'tma-anterior-thigh', 'wp-quadriceps-tendon']),
             ('i', 'attachment',
              'Bám tận: nền xương bánh chè.',
@@ -162,7 +162,7 @@ LEG = {
              ['tma-patella', 'kh-patella', 'wp-patella', 'wp-quadriceps-tendon']),
             ('a', 'function',
              'Chức năng: truyền lực kéo của cơ tứ đầu đùi tới xương bánh chè, làm duỗi cẳng chân tại khớp gối.',
-             'Function: carries the pull of the quadriceps to the patella, extending the knee.',
+             'Function: transmits the pull of quadriceps femoris to the patella, extending the knee.',
              [VTT, 'tma-anterior-thigh', 'wp-quadriceps-tendon']),
             ('continues', 'course',
              'Dưới xương bánh chè, gân tiếp tục thành dây chằng bánh chè, tới lồi củ chày.',
@@ -171,7 +171,7 @@ LEG = {
         more=[
             ('layers', 'structure',
              'Gân có thể chia làm ba lớp: lớp nông là gân cơ thẳng đùi, lớp giữa là gân cơ rộng trong và cơ rộng ngoài, lớp sâu là gân cơ rộng giữa.',
-             'It can be divided into three layers: rectus femoris in front, vastus medialis and vastus lateralis in the middle, vastus intermedius at the back.',
+             'It can be divided into three layers: a superficial layer from rectus femoris, a middle layer from vastus medialis and vastus lateralis, and a deep layer from vastus intermedius.',
              [VTT, 'fsm-knee-extensor-mechanism', 'waligora-2009-quadriceps-tendon']),
             ('sides', 'course',
              'Một số sợi của cơ rộng trong và cơ rộng ngoài đi dọc hai bờ xương bánh chè, tạo thành mạc giữ bánh chè trong và ngoài.',
@@ -195,7 +195,7 @@ LEG = {
         lines=[
             ('attachments', 'attachment',
              'Chỗ bám: bắc ngang từ bờ trước xương mác sang bờ trước xương chày, ở đầu dưới hai xương, ngay trên khớp cổ chân.',
-             'Attachments: stretches from the front border of the fibula to the front border of the tibia at their lower ends, just above the ankle joint.',
+             'Attachments: extends from the anterior border of the fibula to the anterior border of the tibia at their lower ends, just above the ankle joint.',
              [HAN_FOOT, 'kh-fascias-leg-foot', 'els-superior-extensor-retinaculum']),
             ('beneath', 'course',
              'Đi dưới mạc, từ trong ra ngoài: gân cơ chày trước, gân cơ duỗi ngón chân cái dài, bó mạch chày trước, thần kinh mác sâu, gân cơ duỗi các ngón chân dài và cơ mác ba.',
@@ -225,7 +225,7 @@ LEG = {
         lines=[
             ('attachments', 'attachment',
              'Chỗ bám: hình chữ Y. Cuống bám ở phía ngoài vào mặt trên xương gót; nhánh trên bám vào mắt cá trong; nhánh dưới đi tới cân gan chân ở bờ trong bàn chân.',
-             'Attachments: Y-shaped. The stem is fixed laterally to the upper surface of the calcaneus; the upper limb is fixed to the medial malleolus; the lower limb runs to the plantar aponeurosis at the medial border of the foot.',
+             'Attachments: Y-shaped. The stem is attached laterally to the superior surface of the calcaneus; the upper limb is attached to the medial malleolus; the lower limb passes to the plantar aponeurosis at the medial border of the foot.',
              [HAN_FOOT, 'wp-inferior-extensor-retinaculum', 'els-inferior-extensor-retinaculum']),
             ('beneath', 'course',
              'Đi dưới mạc: gân cơ chày trước, gân cơ duỗi ngón chân cái dài, gân cơ duỗi các ngón chân dài, gân cơ mác ba và thần kinh mác sâu.',
@@ -254,7 +254,7 @@ LEG = {
             ('beneath', 'course', *BOTH_FIBULAR, [VTT, 'wp-fibular-retinacula', 'els-superior-fibular-retinaculum']),
             ('function', 'function',
              'Chức năng: giữ hai gân cơ mác sát mặt ngoài cổ chân, ở phía sau mắt cá ngoài.',
-             'Function: holds the two fibular tendons against the outer side of the ankle, behind the lateral malleolus.',
+             'Function: holds the two fibular tendons against the lateral side of the ankle, behind the lateral malleolus.',
              [HAN_FOOT, 'wp-fibular-retinacula', 'els-superior-fibular-retinaculum'])],
         more=[],
         joins=[('attaches_to', 'fibula.lateral_malleolus', 'attachments'), ('attaches_to', 'calcaneus', 'attachments')],
@@ -266,7 +266,7 @@ LEG = {
         lines=[
             ('attachments', 'attachment',
              'Chỗ bám: phía trước nối tiếp mạc giữ gân duỗi dưới; phía sau bám vào mặt ngoài xương gót.',
-             'Attachments: in front it continues the inferior extensor retinaculum; behind it is fixed to the lateral surface of the calcaneus.',
+             'Attachments: in front it is continuous with the inferior extensor retinaculum; behind it is attached to the lateral surface of the calcaneus.',
              ['wp-fibular-retinacula', 'els-inferior-fibular-retinaculum']),
             ('beneath', 'course', *BOTH_FIBULAR, [VTT, 'wp-fibular-retinacula', 'els-inferior-fibular-retinaculum']),
             ('function', 'function',
@@ -276,7 +276,7 @@ LEG = {
         more=[
             ('trochlea', 'attachment',
              'Một số sợi bám vào ròng rọc mác, ngăn cách gân cơ mác ngắn ở trên với gân cơ mác dài ở dưới.',
-             'Some of its fibres are fixed to the fibular trochlea and separate the tendon of fibularis brevis above from that of fibularis longus below.',
+             'Some of its fibres are attached to the fibular trochlea and separate the tendon of fibularis brevis above from that of fibularis longus below.',
              ['wp-fibular-retinacula', 'els-inferior-fibular-retinaculum', HAN_FOOT])],
         joins=[('attaches_to', 'muscle.inferior_extensor_retinaculum', 'attachments'), ('attaches_to', 'calcaneus', 'attachments'), ('attaches_to', 'calcaneus.fibular_trochlea', 'trochlea', 'extra')],
         under=['muscle.fibularis_longus', 'muscle.fibularis_brevis'],
@@ -390,17 +390,17 @@ MARKS = {
     'superior_extensor_retinaculum': ['tibia', 'fibula'],
     'inferior_extensor_retinaculum': [
         dict(key='stem', vi='cuống mạc giữ gân duỗi dưới', en='stem of the inferior extensor retinaculum', line='attachments',
-             text=('Cuống bám ở phía ngoài vào mặt trên xương gót.', 'The stem is fixed laterally to the upper surface of the calcaneus.')),
+             text=('Cuống bám ở phía ngoài vào mặt trên xương gót.', 'The stem is attached laterally to the superior surface of the calcaneus.')),
         dict(key='upper_limb', vi='nhánh trên mạc giữ gân duỗi dưới', en='upper limb of the inferior extensor retinaculum', line='attachments',
-             text=('Nhánh trên bám vào mắt cá trong.', 'The upper limb is fixed to the medial malleolus.')),
+             text=('Nhánh trên bám vào mắt cá trong.', 'The upper limb is attached to the medial malleolus.')),
         dict(key='lower_limb', vi='nhánh dưới mạc giữ gân duỗi dưới', en='lower limb of the inferior extensor retinaculum', line='attachments',
-             text=('Nhánh dưới đi tới cân gan chân ở bờ trong bàn chân.', 'The lower limb runs to the plantar aponeurosis at the medial border of the foot.')),
+             text=('Nhánh dưới đi tới cân gan chân ở bờ trong bàn chân.', 'The lower limb passes to the plantar aponeurosis at the medial border of the foot.')),
         'calcaneus', 'tibia'],
     'superior_fibular_retinaculum': ['fibula', 'calcaneus'],
     'inferior_fibular_retinaculum': [
         dict(key='attachment_inferior_extensor_retinaculum', vi='chỗ bám mạc giữ các cơ mác dưới vào mạc giữ gân duỗi dưới',
              en='attachment of the inferior fibular retinaculum to the inferior extensor retinaculum', line='attachments',
-             text=('Phía trước, mạc này nối tiếp mạc giữ gân duỗi dưới.', 'In front it continues the inferior extensor retinaculum.')),
+             text=('Phía trước, mạc này nối tiếp mạc giữ gân duỗi dưới.', 'In front it is continuous with the inferior extensor retinaculum.')),
         'calcaneus'],
     'flexor_retinaculum_foot': ['tibia', 'calcaneus'],
     'quadriceps_tendon': [
@@ -408,7 +408,7 @@ MARKS = {
              text=('Tại đây cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong và cơ rộng giữa tận hết thành gân chung.',
                    'Here rectus femoris, vastus lateralis, vastus medialis and vastus intermedius pass into their common tendon.')),
         dict(key='insertion', vi='bám tận gân cơ tứ đầu đùi', en='insertion of the quadriceps tendon', line='i',
-             text=('Gân bám vào nền xương bánh chè.', 'The tendon ends on the base of the patella.')),
+             text=('Gân bám vào nền xương bánh chè.', 'The tendon is attached to the base of the patella.')),
         dict(key='superficial_layer', vi='lớp nông gân cơ tứ đầu đùi', en='superficial layer of the quadriceps tendon', line='layers', depth='extra',
              text=('Lớp nông là gân cơ thẳng đùi.', 'The superficial layer is the tendon of rectus femoris.')),
         dict(key='middle_layer', vi='lớp giữa gân cơ tứ đầu đùi', en='middle layer of the quadriceps tendon', line='layers', depth='extra',

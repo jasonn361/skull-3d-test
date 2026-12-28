@@ -1,7 +1,7 @@
 // Start-up and wiring between the 3D view and the page controls.
 import './page_lang.js'; // (window.PageLang; as a rule the page's head has loaded it already)
 import { Viewer, THREE, partLayer } from './viewer.js';
-import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
+import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill, listOf } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
@@ -21,7 +21,7 @@ import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
 import { NextView } from './next_view.js';
 import { nextTurn, byHand, afterPaint } from './turns.js';
-import { CARTILAGE_COLOUR, isCartilage } from './tissue.js';
+import { cartilageColour, isCartilage } from './tissue.js';
 import { Themes } from './themes.js';
 import { Home, partPicture } from './home.js';
 
@@ -62,7 +62,7 @@ function readSettings() {
   catch ( e ) { return {}; }
 }
 function applyPalette( manifest ) {
-  for ( const p of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) if ( isCartilage( p ) ) p.color = p.natural = CARTILAGE_COLOUR;
+  for ( const p of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) if ( isCartilage( p ) ) p.color = p.natural = cartilageColour( p );
   if ( ! section.toothPalette ) return;
   for ( const p of manifest.parts ) {
     if ( p.fdi ) {
@@ -294,7 +294,7 @@ function showSkipped() {
     const lang = getLang() === 'en' ? 'en' : 'vi';
     const names = [ ...new Set( [ ...skippedLayers ].map( ( id ) => ( REGISTRY.regions || [] ).find( ( r ) => r.id === id )?.layers?.[ 0 ] ) ) ]
       .map( ( l ) => SKIP_NAMES[ l ]?.[ lang ] ).filter( Boolean );
-    return names.length ? t( 'layer_skipped' ).replace( '{layers}', names.join( ', ' ) ) : t( 'layer_skipped_any' );
+    return names.length ? t( names.length > 1 ? 'layer_skipped_many' : 'layer_skipped' ).replace( '{layers}', listOf( names, lang ) ) : t( 'layer_skipped_any' );
   };
   ui.notice( text, 0, { label: () => t( 'retry' ), fn: () => location.reload() } );
 }
@@ -991,7 +991,10 @@ const cutOf = ( partId ) => ( partId && ! section.cutOf && ( REGISTRY.regions ||
 function wireCutViews() {
   $( 'btn-inside' ).addEventListener( 'click', () => {
     const part = viewer?.selected, region = cutOf( part ), entry = region && sectionById( region.id );
-    if ( entry ) switchSection( entry, null, { from: section.id, fsel: part } );
+    // (opened from a part that the view shows among its neighbours, a muscle of a limb cut across, it opens with that part
+    // picked: "cut_pick", those parts)
+    const there = part?.replace( /_[rl]$/, '' );
+    if ( entry ) switchSection( entry, region.cut_pick?.includes( there ) ? there : null, { from: section.id, fsel: part } );
   } );
   const bar = $( 'cut-bar' );
   bar.hidden = ! section.cutOf;
@@ -1930,7 +1933,8 @@ function buildTree( data ) {
   }
   // (a view that goes on with a layer or a region more or less: the groups that were open there)
   const saved = ( ! SELFTEST && carriedView()?.list?.open ) || state.open[ checked.section ];
-  tree.build( checked, Array.isArray( saved ) ? saved.slice() : [] );
+  // (a cut view has one heading over all: it starts open, so that those under it are seen at once)
+  tree.build( checked, Array.isArray( saved ) ? saved.slice() : section.cutOf ? checked.nodes.map( ( n ) => n.id ) : [] );
   treeBuilds ++;
   // the layer headings' names: asked for only when a region shows two layers or more
   if ( treeLayers === null && [ ...tree.groups.values() ].some( ( g ) => g.node.kind === 'layer' ) ) loadLayers();

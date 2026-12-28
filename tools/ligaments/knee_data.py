@@ -36,20 +36,20 @@ NEW = {
 # added to the knee joint's group in the Parts tree, in this order
 KNEE = ['patellar', 'anterior_meniscofemoral', 'posterior_meniscofemoral', 'medial_patellar_retinaculum', 'lateral_patellar_retinaculum']
 
-_MF_A = ('helps hold the lateral meniscus in place; not present in every knee',
+_MF_A = ('helps to hold the lateral meniscus in place; not present in every knee',
          'giúp giữ sụn chêm ngoài tại chỗ; không phải gối nào cũng có')
 INFO = {
     'patellar': {
         'o': ('the apex of the patella to the tibial tuberosity', 'đỉnh xương bánh chè tới lồi củ chày', ['wp-patellar-tendon', KK, 'yhn-lower-limb-joints']),
-        'a': ('the lower continuation of the quadriceps femoris tendon, from the patella to the tibia', 'phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày',
+        'a': ('the downward continuation of the tendon of quadriceps femoris, from the patella to the tibia', 'phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày',
               ['wp-patellar-tendon', KK])},
     'anterior_meniscofemoral': {
-        'o': ('the posterior horn of the lateral meniscus, up and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
+        'o': ('the posterior horn of the lateral meniscus, upwards and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
               'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
               ['wp-anterior-meniscofemoral', 'els-anterior-meniscofemoral', KK, 'yhn-lower-limb-joints']),
         'a': (_MF_A[0], _MF_A[1], ['wp-anterior-meniscofemoral', 'els-anterior-meniscofemoral', KK])},
     'posterior_meniscofemoral': {
-        'o': ('the posterior horn of the lateral meniscus, up and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
+        'o': ('the posterior horn of the lateral meniscus, upwards and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
               'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
               ['wp-posterior-meniscofemoral', 'els-posterior-meniscofemoral', KK, 'yhn-lower-limb-joints']),
         'a': (_MF_A[0], _MF_A[1], ['wp-anterior-meniscofemoral', 'els-posterior-meniscofemoral', KK])},
@@ -57,13 +57,13 @@ INFO = {
         'o': ('from the tendon of vastus medialis to the medial border of the patella and the patellar ligament, and back to the medial condyle of the tibia',
               'từ gân cơ rộng trong tới bờ trong xương bánh chè và dây chằng bánh chè, rồi ra sau tới lồi cầu trong xương chày',
               ['rp-medial-patellar-retinaculum', 'els-medial-patellar-retinaculum']),
-        'a': ('holds the patella in place and resists its sliding laterally', 'giữ xương bánh chè tại chỗ, chống trượt xương bánh chè ra ngoài',
+        'a': ('holds the patella in place and resists its lateral displacement', 'giữ xương bánh chè tại chỗ, chống trượt xương bánh chè ra ngoài',
               ['rp-medial-patellar-retinaculum', 'els-medial-patellar-retinaculum'])},
     'lateral_patellar_retinaculum': {
-        'o': ('from the vastus lateralis and the iliotibial tract to the lateral border of the patella and the patellar ligament, and back to the lateral condyle of the tibia',
+        'o': ('from vastus lateralis and the iliotibial tract to the lateral border of the patella and the patellar ligament, and back to the lateral condyle of the tibia',
               'từ cơ rộng ngoài và dải chậu chày tới bờ ngoài xương bánh chè và dây chằng bánh chè, rồi ra sau tới lồi cầu ngoài xương chày',
               ['rp-lateral-patellar-retinaculum', 'els-lateral-patellar-retinaculum']),
-        'a': ('holds the patella in place and resists its shifting or tilting medially', 'giữ xương bánh chè tại chỗ, chống xương bánh chè lệch hoặc nghiêng vào trong',
+        'a': ('holds the patella in place and resists its medial displacement or tilting', 'giữ xương bánh chè tại chỗ, chống xương bánh chè lệch hoặc nghiêng vào trong',
               ['els-lateral-patellar-retinaculum', 'aoj-patellar-retinacula'])},
 }
 TIPS_SEARCHED = ['wp-posterior-meniscofemoral', 'wp-anterior-meniscofemoral', KK, 'rp-medial-patellar-retinaculum']

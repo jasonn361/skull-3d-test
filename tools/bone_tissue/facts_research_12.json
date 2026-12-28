@@ -1,0 +1,142 @@
+{
+ "about": "The lower third of the leg cut across (region cut_leg_lower, y 0.18 m of the model; tools/bone_tissue/limb_cut.py): what this view adds to the leg's facts (facts_research_8.json), and two facts on what runs together under the skin that hold for the other levels of the leg too. Two publishers or more each; a source with = in front is one the app already has. Read 2026-12-23.",
+ "sources": [
+  {
+   "id": "tma-superficial-fibular-nerve",
+   "title": "The superficial fibular nerve (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/nerves/superficial-fibular-nerve/",
+   "lang": "en"
+  },
+  {
+   "id": "els-saphenous-nerve",
+   "title": "Saphenous nerve (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/saphenous-nerve/20692",
+   "lang": "en"
+  },
+  {
+   "id": "els-sural-nerve",
+   "title": "Sural nerve (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/sural-nerve/20288",
+   "lang": "en"
+  },
+  {
+   "id": "wp-achilles-tendon",
+   "title": "Achilles tendon (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Achilles_tendon",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_limb_skin.superficial_fibular",
+   "about": "bc_limb_skin",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_leg_lower"
+   ],
+   "text": {
+    "vi": "Thần kinh mác nông xuyên qua mạc nông cẳng chân ở 1/3 dưới cẳng chân để ra dưới da.",
+    "en": "The superficial fibular nerve pierces the deep fascia of the leg in the lower third of the leg and becomes superficial."
+   },
+   "sources": [
+    "=wp-superficial-fibular-nerve",
+    "tma-superficial-fibular-nerve"
+   ]
+  },
+  {
+   "id": "f.bc_limb_skin.saphenous_pair",
+   "about": "bc_limb_skin",
+   "kind": "relation",
+   "depth": "extra",
+   "where": [
+    "cut_leg_upper",
+    "cut_leg_mid",
+    "cut_leg_lower"
+   ],
+   "text": {
+    "vi": "Thần kinh hiển đi xuống dọc mặt trong cẳng chân cùng với tĩnh mạch hiển lớn.",
+    "en": "The saphenous nerve descends along the medial side of the leg with the great saphenous vein."
+   },
+   "sources": [
+    "=wp-saphenous-nerve",
+    "els-saphenous-nerve"
+   ]
+  },
+  {
+   "id": "f.bc_limb_skin.sural_pair",
+   "about": "bc_limb_skin",
+   "kind": "relation",
+   "depth": "extra",
+   "where": [
+    "cut_leg_mid",
+    "cut_leg_lower"
+   ],
+   "text": {
+    "vi": "Thần kinh bắp chân đi cùng tĩnh mạch hiển bé ở mặt sau cẳng chân.",
+    "en": "The sural nerve accompanies the small saphenous vein on the posterior aspect of the leg."
+   },
+   "sources": [
+    "=wp-small-saphenous-vein",
+    "els-sural-nerve",
+    "=wp-sural-nerve"
+   ]
+  },
+  {
+   "id": "f.bc_leg_posterior_superficial.calcaneal_tendon",
+   "about": "bc_leg_posterior_superficial",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_lower"
+   ],
+   "text": {
+    "vi": "Gân của cơ bụng chân và cơ dép hợp lại thành gân gót, bám tận vào xương gót.",
+    "en": "The tendons of gastrocnemius and soleus unite to form the calcaneal tendon, which is inserted into the calcaneus."
+   },
+   "sources": [
+    "=tma-posterior-compartment-leg",
+    "wp-achilles-tendon"
+   ]
+  },
+  {
+   "id": "f.bc_leg_posterior_superficial.plantaris_tendon",
+   "about": "bc_leg_posterior_superficial",
+   "kind": "relation",
+   "depth": "extra",
+   "where": [
+    "cut_leg_upper",
+    "cut_leg_mid",
+    "cut_leg_lower"
+   ],
+   "text": {
+    "vi": "Gân cơ gan chân đi xuống giữa cơ bụng chân và cơ dép rồi hòa vào gân gót.",
+    "en": "The tendon of plantaris descends between gastrocnemius and soleus and blends with the calcaneal tendon."
+   },
+   "sources": [
+    "=tma-posterior-compartment-leg",
+    "=wp-plantaris"
+   ]
+  }
+ ],
+ "not_in": {},
+ "notes": [
+  "The level. y 0.18 m of the model: 0.29 of the tibia's length, in the lower third of the leg and in the shafts of both bones as their own views draw them (the tibia's marrow cavity begins at 0.17 of its length, y 0.136, its end ragged by up to 6 mm; the fibula's at 0.13, y 0.102). The level that the atlases often show, 6 to 7 cm above the tip of the medial malleolus (y 0.135 to 0.145), was measured and not taken: there the model's soleus is ending (it ends at y 0.134; its tendon mark is 0.3 to 0.5 from y 0.14 to 0.165, so its face would be pale, though in life soleus is fleshy far lower), extensor hallucis longus is marked as tendon (0.4), the calcaneal tendon's model has a second strip in front of soleus (y 0.143 to 0.147), and the fibular artery's model has a thin branch (0.3 to 1.0 mm2) that winds round the outer side of the fibula from y 0.175 down to 0.14, in the lateral group's room. At y 0.18 every muscle that is fleshy in life is marked fleshy (the least: soleus 0.60, fibularis longus 0.69, extensor hallucis longus 0.75), the calcaneal tendon is one band behind soleus, and the fibular artery is one trunk. The soft tissue thread's release of the tendon sheets changes nothing between y 0.135 and 0.3705, so this level needs no second cut after it.",
+  "What the level does not show. Fibularis tertius: its model lies from y 0.032 to 0.155 and is 3 to 12 mm2 at its top; it gets its view with the ankle levels, after the soft tissue release (superior extensor retinaculum at y 0.100 to 0.125). Gastrocnemius ends above (the calcaneal tendon's model begins at y 0.245), popliteus far above. The cards of the three groups say so.",
+  "The superficial fibular nerve. Wikipedia: it 'reaches the anterior border of the fibularis brevis to enter the groove between the fibularis brevis and the extensor digitorum longus under the deep fascia of leg. It becomes superficial at the junction of upper two-thirds and lower one-thirds of the leg by piercing the deep fascia.' TeachMeAnatomy: 'When the superficial fibular nerve reaches the lower third of the leg, it pierces the deep crural fascia and terminates by dividing into the medial and intermedial dorsal cutaneous nerves.' Both: through the fascia where the lower third begins; stated as 'in the lower third'. The model has the nerve at this level in that very groove, 2.9 mm under where the fascia is drawn. Drawn: under the skin, moved outward by those 2.9 mm (the limit is 3 mm), named among the skin's nerves and not in the lateral group; its card says that its place relative to the fascia is approximate.",
+  "A nerve beside its vein. The model has the saphenous nerve 0.2 mm from the great saphenous vein; moved outward from under the fascia it came to lie in the vein's wall. Rule for all limb sections from here on (limb_cut.py, apart): two veins or nerves of the skin that the model has against each other lie side by side with 0.4 mm of the tissue between them; the smaller is moved along the fascia. Here the nerve is moved 1.0 mm outward and 1.5 mm along the fascia (2.5 mm in all, limit 3 mm). The four levels built before have no such pair: this rule alone leaves their models byte for byte the same. Sources for the two together: Wikipedia (after Gray 1918): the saphenous nerve 'passes along the tibial side of the leg, accompanied by the great saphenous vein'; Elsevier Complete Anatomy: it 'descends along the medial side of the leg, along with the great saphenous vein'. Sural nerve and small saphenous vein: Wikipedia, Small saphenous vein: it 'runs along the posterior aspect of the leg (with the sural nerve)'; Elsevier: the sural nerve runs 'lateral to the calcaneal tendon and near the small saphenous vein'.",
+  "The calcaneal tendon and soleus. The muscle layer has the calcaneal tendon as a part of its own (y 0.025 to 0.245), marked tendon all through, so its face is pale and has no bundles; its note is its own and does not say 'the tendon of the muscle'. Where the two models overlap the cut settles it as between two muscles. TeachMeAnatomy: gastrocnemius 'converges with the soleus muscle to form the calcaneal tendon. This inserts onto the calcaneus'; plantaris: 'The fibres condense into a tendon which travels down the leg, between the gastrocnemius and soleus muscles. It blends with the calcaneal tendon and inserts onto the calcaneus.' Wikipedia, Achilles tendon: it 'connects the gastrocnemius and soleus muscles to the calcaneal tuberosity on the calcaneus'; Plantaris muscle: it 'becomes tendinous distally to insert into the Achilles tendon', figure captions: 'Plantaris tendon runs between soleus and gastrocnemius'. On which side of the calcaneal tendon the plantaris tendon lies only Wikipedia says (medial): not stated. In the model the calcaneal tendon covers the inner two thirds of the back of soleus at this level; no card states its breadth.",
+  "The deep transverse fascia on the inner side. The deep muscles reach past the medial border of the tibia here, so the sheet between the two layers is drawn from the posterior septum to the deep fascia of the leg behind flexor digitorum longus; its note at this level says so. (Wikipedia, after Gray 1918: 'At the sides it is connected to the margins of the tibia and fibula'; lower down 'it is thickened and continuous with the laciniate ligament'.)",
+  "No hair-thin slits. Between two muscles, and between a muscle and a wall, the cut faces left slits of less than 0.2 mm (178 pieces at this level, 0.008 mm wide on average). They were filled with loose connective tissue, which showed as stray blue dashes along the muscles when that part was picked. Rule for all limb sections from here on (limb_cut.py, SLIT): room narrower than 0.2 mm goes to the muscle or the wall beside it that it touches along the longest line; what is left of the loose tissue is the room round the vessels and nerves and the real gaps between muscles (pieces now: 5 here, 6 in the middle of the leg, 8 in the upper leg, 13 in the middle of the thigh, 17 in the upper thigh). All five levels are built with it; no part, no vessel and no card is different."
+ ],
+ "measures": {
+  "about": "What the drawing of the lower leg follows beyond facts_research_8.json, 'measures' (tools/bone_tissue/limb_cut.py); real mm.",
+  "from_the_models": "As in the middle of the leg. Moved out from under the fascia: the superficial fibular nerve 2.9, the saphenous nerve 1.0 and then 1.5 along the fascia, away from its vein (the limit is 3 mm).",
+  "drawn_round_them": "As in the middle of the leg: fascia 1.0 mm, septa and the deep transverse fascia 0.5 mm. Between a nerve and a vein of the skin that run together: 0.4 mm.",
+  "bones": "Compact bone as in the bones' own views: tibia 4.8 mm, fibula 3.0 mm."
+ }
+}

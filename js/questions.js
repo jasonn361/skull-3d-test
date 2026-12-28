@@ -126,9 +126,10 @@ export function treeForEngine( tree ) {
 // partKindsOf makes it from the manifest. Without it a bone card is a bone, as before.
 export function makeEngine( from ) { return allNow( engineSteps( from ) ); }
 // the same in steps (js/turns.js): the questions of the whole body take the page 70 ms
-export function * engineSteps( { tree, cards, facts, questions, partNames, partKinds, derive } ) {
+export function * engineSteps( { tree, cards, facts, questions, partNames, partKinds, derive, otherNames } ) {
   const e = new Engine();
   yield * e._build( treeForEngine( tree ), cards, facts, questions, partNames, partKinds );
+  if ( typeof otherNames === 'function' ) e.otherNames = otherNames;
   if ( derive ) yield * e._derive();
   return e;
 }
@@ -665,11 +666,12 @@ export class Engine {
   }
   // A typed answer is right when it is a name of one of the keys or one of the question's
   // accept_text forms (the short name of B4, the Arabic and ordinal forms of B6), compared
-  // folded, or folded without a leading "the" on both sides.
+  // folded, or folded without a leading "the" on both sides. The names the card shows as "còn gọi" /
+  // "also called" are right too (otherNames: id -> [ names ], from the page).
   _typedRight( q, raw, keys ) {
     const typed = fold( raw ), b = bare( raw );
     const forms = Array.isArray( q.accept_text ) ? q.accept_text.slice() : [];
-    for ( const key of keys ) forms.push( ...this._forms( key ) );
+    for ( const key of keys ) forms.push( ...this._forms( key ), ...( this.otherNames ? this.otherNames( key ) : [] ) );
     return forms.some( ( x ) => typeof x === 'string' && ( fold( x ) === typed || ( !! bare( x ) && bare( x ) === b ) ) );
   }
 

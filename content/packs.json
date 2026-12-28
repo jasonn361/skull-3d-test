@@ -167,6 +167,306 @@
    "url": "content/cut_ulna/pack.json"
   },
   {
+   "id": "cut_hand_1",
+   "url": "content/cut_hand_1/pack.json"
+  },
+  {
+   "id": "cut_hand_3",
+   "url": "content/cut_hand_3/pack.json"
+  },
+  {
+   "id": "cut_foot_1",
+   "url": "content/cut_foot_1/pack.json"
+  },
+  {
+   "id": "cut_foot_3",
+   "url": "content/cut_foot_3/pack.json"
+  },
+  {
+   "id": "cut_hand_2",
+   "url": "content/cut_hand_2/pack.json"
+  },
+  {
+   "id": "cut_hand_4",
+   "url": "content/cut_hand_4/pack.json"
+  },
+  {
+   "id": "cut_hand_5",
+   "url": "content/cut_hand_5/pack.json"
+  },
+  {
+   "id": "cut_foot_2",
+   "url": "content/cut_foot_2/pack.json"
+  },
+  {
+   "id": "cut_foot_4",
+   "url": "content/cut_foot_4/pack.json"
+  },
+  {
+   "id": "cut_foot_5",
+   "url": "content/cut_foot_5/pack.json"
+  },
+  {
+   "id": "cut_clavicle",
+   "url": "content/cut_clavicle/pack.json"
+  },
+  {
+   "id": "cut_spine_l3_l4",
+   "url": "content/cut_spine_l3_l4/pack.json"
+  },
+  {
+   "id": "cut_spine_c2_c3",
+   "url": "content/cut_spine_c2_c3/pack.json"
+  },
+  {
+   "id": "cut_spine_c3_c4",
+   "url": "content/cut_spine_c3_c4/pack.json"
+  },
+  {
+   "id": "cut_spine_c4_c5",
+   "url": "content/cut_spine_c4_c5/pack.json"
+  },
+  {
+   "id": "cut_spine_c5_c6",
+   "url": "content/cut_spine_c5_c6/pack.json"
+  },
+  {
+   "id": "cut_spine_c6_c7",
+   "url": "content/cut_spine_c6_c7/pack.json"
+  },
+  {
+   "id": "cut_spine_c7_t1",
+   "url": "content/cut_spine_c7_t1/pack.json"
+  },
+  {
+   "id": "cut_spine_t1_t2",
+   "url": "content/cut_spine_t1_t2/pack.json"
+  },
+  {
+   "id": "cut_spine_t2_t3",
+   "url": "content/cut_spine_t2_t3/pack.json"
+  },
+  {
+   "id": "cut_spine_t3_t4",
+   "url": "content/cut_spine_t3_t4/pack.json"
+  },
+  {
+   "id": "cut_spine_t4_t5",
+   "url": "content/cut_spine_t4_t5/pack.json"
+  },
+  {
+   "id": "cut_spine_t5_t6",
+   "url": "content/cut_spine_t5_t6/pack.json"
+  },
+  {
+   "id": "cut_spine_t6_t7",
+   "url": "content/cut_spine_t6_t7/pack.json"
+  },
+  {
+   "id": "cut_spine_t7_t8",
+   "url": "content/cut_spine_t7_t8/pack.json"
+  },
+  {
+   "id": "cut_spine_t8_t9",
+   "url": "content/cut_spine_t8_t9/pack.json"
+  },
+  {
+   "id": "cut_spine_t9_t10",
+   "url": "content/cut_spine_t9_t10/pack.json"
+  },
+  {
+   "id": "cut_spine_t10_t11",
+   "url": "content/cut_spine_t10_t11/pack.json"
+  },
+  {
+   "id": "cut_spine_t11_t12",
+   "url": "content/cut_spine_t11_t12/pack.json"
+  },
+  {
+   "id": "cut_spine_t12_l1",
+   "url": "content/cut_spine_t12_l1/pack.json"
+  },
+  {
+   "id": "cut_spine_l1_l2",
+   "url": "content/cut_spine_l1_l2/pack.json"
+  },
+  {
+   "id": "cut_spine_l2_l3",
+   "url": "content/cut_spine_l2_l3/pack.json"
+  },
+  {
+   "id": "cut_spine_l4_l5",
+   "url": "content/cut_spine_l4_l5/pack.json"
+  },
+  {
+   "id": "cut_spine_l5_s1",
+   "url": "content/cut_spine_l5_s1/pack.json"
+  },
+  {
+   "id": "cut_sacrum",
+   "url": "content/cut_sacrum/pack.json"
+  },
+  {
+   "id": "cut_spine_c1_c2",
+   "url": "content/cut_spine_c1_c2/pack.json"
+  },
+  {
+   "id": "cut_patella",
+   "url": "content/cut_patella/pack.json"
+  },
+  {
+   "id": "cut_tooth_11",
+   "url": "content/cut_tooth_11/pack.json"
+  },
+  {
+   "id": "cut_tooth_16",
+   "url": "content/cut_tooth_16/pack.json"
+  },
+  {
+   "id": "cut_tooth_46",
+   "url": "content/cut_tooth_46/pack.json"
+  },
+  {
+   "id": "cut_tooth_47",
+   "url": "content/cut_tooth_47/pack.json"
+  },
+  {
+   "id": "cut_tooth_12",
+   "url": "content/cut_tooth_12/pack.json"
+  },
+  {
+   "id": "cut_tooth_13",
+   "url": "content/cut_tooth_13/pack.json"
+  },
+  {
+   "id": "cut_tooth_14",
+   "url": "content/cut_tooth_14/pack.json"
+  },
+  {
+   "id": "cut_tooth_15",
+   "url": "content/cut_tooth_15/pack.json"
+  },
+  {
+   "id": "cut_tooth_17",
+   "url": "content/cut_tooth_17/pack.json"
+  },
+  {
+   "id": "cut_tooth_41",
+   "url": "content/cut_tooth_41/pack.json"
+  },
+  {
+   "id": "cut_tooth_42",
+   "url": "content/cut_tooth_42/pack.json"
+  },
+  {
+   "id": "cut_tooth_43",
+   "url": "content/cut_tooth_43/pack.json"
+  },
+  {
+   "id": "cut_tooth_44",
+   "url": "content/cut_tooth_44/pack.json"
+  },
+  {
+   "id": "cut_tooth_45",
+   "url": "content/cut_tooth_45/pack.json"
+  },
+  {
+   "id": "cut_leg_mid",
+   "url": "content/cut_leg_mid/pack.json"
+  },
+  {
+   "id": "cut_thigh_mid",
+   "url": "content/cut_thigh_mid/pack.json"
+  },
+  {
+   "id": "cut_thigh_upper",
+   "url": "content/cut_thigh_upper/pack.json"
+  },
+  {
+   "id": "cut_leg_upper",
+   "url": "content/cut_leg_upper/pack.json"
+  },
+  {
+   "id": "cut_leg_lower",
+   "url": "content/cut_leg_lower/pack.json"
+  },
+  {
+   "id": "cut_sternum",
+   "url": "content/cut_sternum/pack.json"
+  },
+  {
+   "id": "cut_rib_6",
+   "url": "content/cut_rib_6/pack.json"
+  },
+  {
+   "id": "cut_rib_1",
+   "url": "content/cut_rib_1/pack.json"
+  },
+  {
+   "id": "cut_rib_2",
+   "url": "content/cut_rib_2/pack.json"
+  },
+  {
+   "id": "cut_rib_3",
+   "url": "content/cut_rib_3/pack.json"
+  },
+  {
+   "id": "cut_rib_4",
+   "url": "content/cut_rib_4/pack.json"
+  },
+  {
+   "id": "cut_rib_5",
+   "url": "content/cut_rib_5/pack.json"
+  },
+  {
+   "id": "cut_rib_7",
+   "url": "content/cut_rib_7/pack.json"
+  },
+  {
+   "id": "cut_rib_8",
+   "url": "content/cut_rib_8/pack.json"
+  },
+  {
+   "id": "cut_rib_9",
+   "url": "content/cut_rib_9/pack.json"
+  },
+  {
+   "id": "cut_rib_10",
+   "url": "content/cut_rib_10/pack.json"
+  },
+  {
+   "id": "cut_rib_11",
+   "url": "content/cut_rib_11/pack.json"
+  },
+  {
+   "id": "cut_rib_12",
+   "url": "content/cut_rib_12/pack.json"
+  },
+  {
+   "id": "cut_scapula",
+   "url": "content/cut_scapula/pack.json"
+  },
+  {
+   "id": "cut_hip_bone",
+   "url": "content/cut_hip_bone/pack.json"
+  },
+  {
+   "id": "cut_wrist",
+   "url": "content/cut_wrist/pack.json"
+  },
+  {
+   "id": "cut_ankle",
+   "url": "content/cut_ankle/pack.json"
+  },
+  {
+   "id": "cut_midfoot",
+   "url": "content/cut_midfoot/pack.json"
+  },
+  {
+   "id": "cut_skull",
+   "url": "content/cut_skull/pack.json"
+  },
+  {
    "id": "upper_limb_vessels",
    "url": "content/upper_limb_vessels/pack.json"
   },

@@ -1,0 +1,849 @@
+{
+ "about": "The limbs cut across (regions cut_leg_*, later cut_thigh_*, cut_arm_*, cut_forearm_*; tools/bone_tissue/limb_cut.py): facts of their own (two publishers or more each; a source with = in front is one the app already has), and what the drawing follows (2026-12-22). The muscles, vessels, nerves, bones and the membrane keep the cards of their own layers.",
+ "sources": [
+  {
+   "id": "wp-deep-fascia-of-leg",
+   "title": "Deep fascia of leg",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_fascia_of_leg",
+   "lang": "en"
+  },
+  {
+   "id": "wp-fascial-compartments-of-leg",
+   "title": "Fascial compartments of leg",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fascial_compartments_of_leg",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-intermuscular-septum-of-leg",
+   "title": "Anterior intermuscular septum of leg",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_intermuscular_septum_of_leg",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-transverse-fascia",
+   "title": "Deep transverse fascia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_transverse_fascia",
+   "lang": "en"
+  },
+  {
+   "id": "dartmouth-bha-ch16",
+   "title": "O'Rahilly R et al. Basic Human Anatomy, chapter 16: The leg",
+   "publisher": "dartmouth",
+   "url": "https://humananatomy.host.dartmouth.edu/BHA/public_html/part_3/chapter_16.html",
+   "lang": "en"
+  },
+  {
+   "id": "kh-fascias-leg-foot",
+   "title": "Fascias of the leg and foot (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/fascias-of-the-leg-and-foot",
+   "lang": "en"
+  },
+  {
+   "id": "wsu-posterior-leg",
+   "title": "Gross Anatomy textbook, chapter 27: Posterior leg (Washington State University, Elson S. Floyd College of Medicine)",
+   "publisher": "wsu",
+   "url": "https://learning.medicine.wsu.edu/gross-anatomy/textbook/27-posterior-leg",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-skeletal-muscle",
+   "title": "Anatomy and Physiology 2e, 10.2 Skeletal muscle (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-layers-of-the-skin",
+   "title": "Anatomy and Physiology 2e, 5.1 Layers of the skin (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-connective-tissue",
+   "title": "Anatomy and Physiology 2e, 4.3 Connective tissue supports and protects (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects",
+   "lang": "en"
+  },
+  {
+   "id": "seer-muscle-structure",
+   "title": "Structure of skeletal muscle (SEER Training Modules, National Cancer Institute)",
+   "publisher": "seer",
+   "url": "https://www.training.seer.cancer.gov/anatomy/muscular/structure.html",
+   "lang": "en"
+  },
+  {
+   "id": "wp-epimysium",
+   "title": "Epimysium",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Epimysium",
+   "lang": "en"
+  },
+  {
+   "id": "wp-perimysium",
+   "title": "Perimysium",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Perimysium",
+   "lang": "en"
+  },
+  {
+   "id": "wp-endomysium",
+   "title": "Endomysium",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Endomysium",
+   "lang": "en"
+  },
+  {
+   "id": "wp-muscle-fascicle",
+   "title": "Muscle fascicle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Muscle_fascicle",
+   "lang": "en"
+  },
+  {
+   "id": "wp-skeletal-muscle",
+   "title": "Skeletal muscle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Skeletal_muscle",
+   "lang": "en"
+  },
+  {
+   "id": "wp-subcutaneous-tissue",
+   "title": "Subcutaneous tissue",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Subcutaneous_tissue",
+   "lang": "en"
+  },
+  {
+   "id": "wp-loose-connective-tissue",
+   "title": "Loose connective tissue",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Loose_connective_tissue",
+   "lang": "en"
+  },
+  {
+   "id": "wp-human-skin",
+   "title": "Human skin",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Human_skin",
+   "lang": "en"
+  },
+  {
+   "id": "tamanh-mo-duoi-da",
+   "title": "Mô dưới da (Bệnh viện Đa khoa Tâm Anh)",
+   "publisher": "tamanh",
+   "url": "https://tamanhhospital.vn/mo-duoi-da/",
+   "lang": "vi"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_crural_fascia.identity",
+   "about": "bc_crural_fascia",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Mạc nông cẳng chân là lớp mạc bọc quanh các cơ của cẳng chân.",
+    "en": "The deep fascia of the leg is the layer of fascia that invests the muscles of the leg."
+   },
+   "sources": [
+    "wp-deep-fascia-of-leg",
+    "kh-fascias-leg-foot",
+    "=tyh-co-cang-chan-ban-chan"
+   ]
+  },
+  {
+   "id": "f.bc_crural_fascia.bone",
+   "about": "bc_crural_fascia",
+   "kind": "attachment",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Ở những chỗ xương nằm ngay dưới da, mạc này dính vào màng xương.",
+    "en": "Where bone lies immediately beneath the skin, this fascia is attached to the periosteum."
+   },
+   "sources": [
+    "wp-deep-fascia-of-leg",
+    "kh-fascias-leg-foot"
+   ]
+  },
+  {
+   "id": "f.bc_crural_fascia.septa",
+   "about": "bc_crural_fascia",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Từ mặt sâu của mạc tách ra hai vách gian cơ, vách trước và vách sau, đi vào trong và bám vào xương mác.",
+    "en": "From its deep surface two intermuscular septa, an anterior and a posterior, pass inwards to the fibula."
+   },
+   "sources": [
+    "wp-deep-fascia-of-leg",
+    "=tyh-co-cang-chan-ban-chan",
+    "dartmouth-bha-ch16",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_crural_fascia.muscles",
+   "about": "bc_crural_fascia",
+   "kind": "attachment",
+   "depth": "extra",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Mặt sâu của mạc còn là chỗ bám của cơ chày trước và cơ duỗi các ngón chân dài.",
+    "en": "Its deep surface also gives attachment to tibialis anterior and extensor digitorum longus."
+   },
+   "sources": [
+    "wp-deep-fascia-of-leg",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_anterior_intermuscular_septum_leg.course",
+   "about": "bc_anterior_intermuscular_septum_leg",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Vách gian cơ trước cẳng chân đi từ bờ trước xương mác đến mạc nông cẳng chân.",
+    "en": "The anterior intermuscular septum of the leg runs from the anterior border of the fibula to the deep fascia of the leg."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=wp-fibula",
+    "wp-deep-fascia-of-leg"
+   ]
+  },
+  {
+   "id": "f.bc_anterior_intermuscular_septum_leg.separates",
+   "about": "bc_anterior_intermuscular_septum_leg",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Vách này ngăn cách khu cẳng chân trước với khu cẳng chân ngoài.",
+    "en": "It separates the anterior compartment of the leg from the lateral compartment."
+   },
+   "sources": [
+    "wp-anterior-intermuscular-septum-of-leg",
+    "=tyh-co-cang-chan-ban-chan",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_posterior_intermuscular_septum_leg.course",
+   "about": "bc_posterior_intermuscular_septum_leg",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Vách gian cơ sau cẳng chân đi từ bờ sau xương mác đến mạc nông cẳng chân.",
+    "en": "The posterior intermuscular septum of the leg runs from the posterior border of the fibula to the deep fascia of the leg."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=wp-fibula",
+    "wp-deep-fascia-of-leg"
+   ]
+  },
+  {
+   "id": "f.bc_posterior_intermuscular_septum_leg.separates",
+   "about": "bc_posterior_intermuscular_septum_leg",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Vách này ngăn cách khu cẳng chân ngoài với vùng cẳng chân sau.",
+    "en": "It separates the lateral compartment of the leg from the posterior compartment."
+   },
+   "sources": [
+    "wp-deep-fascia-of-leg",
+    "=tyh-co-cang-chan-ban-chan",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_transverse_intermuscular_septum_leg.separates",
+   "about": "bc_transverse_intermuscular_septum_leg",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Mạc cẳng chân sâu chia các cơ vùng cẳng chân sau thành hai lớp: lớp nông và lớp sâu.",
+    "en": "The deep transverse fascia of the leg divides the muscles of the posterior compartment into two layers, a superficial and a deep one."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "wp-deep-transverse-fascia",
+    "=tyh-co-cang-chan-ban-chan",
+    "dartmouth-bha-ch16"
+   ]
+  },
+  {
+   "id": "f.bc_transverse_intermuscular_septum_leg.attachment",
+   "about": "bc_transverse_intermuscular_septum_leg",
+   "kind": "attachment",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Ở hai bên, mạc này bám vào bờ của xương chày và của xương mác.",
+    "en": "At its sides it is attached to the borders of the tibia and of the fibula."
+   },
+   "sources": [
+    "wp-deep-transverse-fascia",
+    "dartmouth-bha-ch16"
+   ]
+  },
+  {
+   "id": "f.bc_skin.identity",
+   "about": "bc_skin",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Da là lớp phủ ngoài của cơ thể và bảo vệ cơ thể.",
+    "en": "The skin is the external covering of the body and protects it."
+   },
+   "sources": [
+    "wp-human-skin",
+    "openstax-ap2e-layers-of-the-skin"
+   ]
+  },
+  {
+   "id": "f.bc_subcutaneous_tissue.identity",
+   "about": "bc_subcutaneous_tissue",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Mô dưới da nằm ngay dưới da và nối da với lớp mạc bên dưới.",
+    "en": "The subcutaneous tissue lies directly beneath the skin and connects it to the underlying fascia."
+   },
+   "sources": [
+    "openstax-ap2e-layers-of-the-skin",
+    "wp-subcutaneous-tissue"
+   ]
+  },
+  {
+   "id": "f.bc_subcutaneous_tissue.composition",
+   "about": "bc_subcutaneous_tissue",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Mô này gồm mô liên kết thưa và mô mỡ; đây là một nơi dự trữ mỡ của cơ thể.",
+    "en": "It consists of loose connective tissue and adipose tissue and is one of the sites where the body stores fat."
+   },
+   "sources": [
+    "openstax-ap2e-layers-of-the-skin",
+    "wp-subcutaneous-tissue"
+   ]
+  },
+  {
+   "id": "f.bc_subcutaneous_tissue.veins",
+   "about": "bc_subcutaneous_tissue",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Các tĩnh mạch nông của chi dưới chạy trong mô dưới da.",
+    "en": "The superficial veins of the lower limb run in the subcutaneous tissue."
+   },
+   "sources": [
+    "=tyh-mach-mau-chi",
+    "=tma-lower-limb-veins"
+   ]
+  },
+  {
+   "id": "f.bc_subcutaneous_tissue.nerves",
+   "about": "bc_subcutaneous_tissue",
+   "kind": "relation",
+   "depth": "extra",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Trong mô dưới da có các mạch máu và thần kinh.",
+    "en": "Blood vessels and nerves run in the subcutaneous tissue."
+   },
+   "sources": [
+    "wp-subcutaneous-tissue",
+    "tamanh-mo-duoi-da"
+   ]
+  },
+  {
+   "id": "f.bc_loose_connective_tissue.identity",
+   "about": "bc_loose_connective_tissue",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Mô liên kết thưa bao quanh các mạch máu và lấp các khe nhỏ trong cơ.",
+    "en": "Loose connective tissue surrounds blood vessels and fills the small spaces within muscle."
+   },
+   "sources": [
+    "wp-loose-connective-tissue",
+    "openstax-ap2e-connective-tissue"
+   ]
+  },
+  {
+   "id": "f.bc_epimysium.identity",
+   "about": "bc_epimysium",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Màng ngoài cơ là lớp mô liên kết bọc quanh cả một cơ.",
+    "en": "The epimysium is the sheath of connective tissue that invests a whole muscle."
+   },
+   "sources": [
+    "openstax-ap2e-skeletal-muscle",
+    "seer-muscle-structure",
+    "wp-epimysium"
+   ]
+  },
+  {
+   "id": "f.bc_perimysium.identity",
+   "about": "bc_perimysium",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Màng bao cơ là lớp mô liên kết bọc quanh từng bó cơ.",
+    "en": "The perimysium is the sheath of connective tissue around each fascicle of muscle fibres."
+   },
+   "sources": [
+    "openstax-ap2e-skeletal-muscle",
+    "seer-muscle-structure",
+    "wp-perimysium"
+   ]
+  },
+  {
+   "id": "f.bc_muscle_fascicle.identity",
+   "about": "bc_muscle_fascicle",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Bó cơ là một bó gồm nhiều sợi cơ, được màng bao cơ bọc quanh.",
+    "en": "A muscle fascicle is a bundle of muscle fibres enclosed by perimysium."
+   },
+   "sources": [
+    "wp-muscle-fascicle",
+    "seer-muscle-structure",
+    "openstax-ap2e-skeletal-muscle"
+   ]
+  },
+  {
+   "id": "f.bc_muscle_fibre.identity",
+   "about": "bc_muscle_fibre",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Mỗi sợi cơ là một tế bào cơ dài.",
+    "en": "Each muscle fibre is a single elongated muscle cell."
+   },
+   "sources": [
+    "openstax-ap2e-skeletal-muscle",
+    "seer-muscle-structure",
+    "wp-skeletal-muscle"
+   ]
+  },
+  {
+   "id": "f.bc_muscle_fibre.size",
+   "about": "bc_muscle_fibre",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Sợi cơ có thể dày tới khoảng 0,1 mm.",
+    "en": "A muscle fibre may be up to about 0.1 mm thick."
+   },
+   "sources": [
+    "openstax-ap2e-skeletal-muscle",
+    "wp-skeletal-muscle"
+   ]
+  },
+  {
+   "id": "f.bc_endomysium.identity",
+   "about": "bc_endomysium",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Màng nội cơ là lớp mô liên kết mỏng bọc quanh từng sợi cơ.",
+    "en": "The endomysium is the thin layer of connective tissue around each muscle fibre."
+   },
+   "sources": [
+    "openstax-ap2e-skeletal-muscle",
+    "seer-muscle-structure",
+    "wp-endomysium"
+   ]
+  },
+  {
+   "id": "f.bc_muscle_tissue.layers",
+   "about": "bc_muscle_tissue",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Mô liên kết bọc cơ ở ba mức: màng ngoài cơ bọc cả cơ, màng bao cơ bọc từng bó cơ, màng nội cơ bọc từng sợi cơ.",
+    "en": "Connective tissue invests a muscle at three levels: the epimysium around the whole muscle, the perimysium around each fascicle and the endomysium around each fibre."
+   },
+   "sources": [
+    "openstax-ap2e-skeletal-muscle",
+    "seer-muscle-structure",
+    "wp-epimysium"
+   ]
+  },
+  {
+   "id": "f.bc_leg_anterior_compartment.muscles",
+   "about": "bc_leg_anterior_compartment",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Khu cẳng chân trước có bốn cơ: cơ chày trước, cơ duỗi các ngón chân dài, cơ duỗi ngón chân cái dài và cơ mác ba.",
+    "en": "The anterior compartment of the leg contains four muscles: tibialis anterior, extensor digitorum longus, extensor hallucis longus and fibularis tertius."
+   },
+   "sources": [
+    "=tma-anterior-compartment-leg",
+    "wp-fascial-compartments-of-leg",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_leg_anterior_compartment.supply",
+   "about": "bc_leg_anterior_compartment",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Các cơ này do thần kinh mác sâu chi phối; khu này do động mạch chày trước cấp máu.",
+    "en": "These muscles are supplied by the deep fibular nerve, and the compartment receives its blood supply from the anterior tibial artery."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-anterior-compartment-leg",
+    "dartmouth-bha-ch16"
+   ]
+  },
+  {
+   "id": "f.bc_leg_lateral_compartment.muscles",
+   "about": "bc_leg_lateral_compartment",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Khu cẳng chân ngoài có hai cơ: cơ mác dài và cơ mác ngắn; cả hai do thần kinh mác nông chi phối.",
+    "en": "The lateral compartment of the leg contains two muscles, fibularis longus and fibularis brevis; both are supplied by the superficial fibular nerve."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-lateral-compartment-leg",
+    "dartmouth-bha-ch16",
+    "wp-fascial-compartments-of-leg"
+   ]
+  },
+  {
+   "id": "f.bc_leg_posterior_superficial.muscles",
+   "about": "bc_leg_posterior_superficial",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Lớp nông của vùng cẳng chân sau gồm cơ bụng chân, cơ dép và cơ gan chân.",
+    "en": "The superficial layer of the posterior compartment contains gastrocnemius, soleus and plantaris."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-posterior-compartment-leg",
+    "wp-fascial-compartments-of-leg"
+   ]
+  },
+  {
+   "id": "f.bc_leg_posterior_superficial.nerve",
+   "about": "bc_leg_posterior_superficial",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Các cơ này do thần kinh chày chi phối.",
+    "en": "These muscles are supplied by the tibial nerve."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-posterior-compartment-leg",
+    "dartmouth-bha-ch16"
+   ]
+  },
+  {
+   "id": "f.bc_leg_posterior_deep.muscles",
+   "about": "bc_leg_posterior_deep",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Lớp sâu của vùng cẳng chân sau gồm cơ khoeo, cơ gấp ngón chân cái dài, cơ chày sau và cơ gấp các ngón chân dài.",
+    "en": "The deep layer of the posterior compartment contains popliteus, flexor hallucis longus, tibialis posterior and flexor digitorum longus."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-posterior-compartment-leg",
+    "wp-fascial-compartments-of-leg"
+   ]
+  },
+  {
+   "id": "f.bc_leg_posterior_deep.nerve",
+   "about": "bc_leg_posterior_deep",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Các cơ này do thần kinh chày chi phối.",
+    "en": "These muscles are supplied by the tibial nerve."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-posterior-compartment-leg",
+    "dartmouth-bha-ch16"
+   ]
+  },
+  {
+   "id": "f.bc_leg_posterior_deep.bundle",
+   "about": "bc_leg_posterior_deep",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Thần kinh chày và động mạch chày sau đi xuống giữa hai lớp cơ, trên mặt các cơ lớp sâu.",
+    "en": "The tibial nerve and the posterior tibial artery descend between the two layers of muscles, on the surface of the deep muscles."
+   },
+   "sources": [
+    "dartmouth-bha-ch16",
+    "=vtt-bai-giang-giai-phau-2026",
+    "wsu-posterior-leg"
+   ]
+  },
+  {
+   "id": "f.bc_leg_bones.bones",
+   "about": "bc_leg_bones",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Cẳng chân có hai xương: xương chày ở phía trong và xương mác ở phía ngoài.",
+    "en": "The leg has two bones: the tibia medially and the fibula laterally."
+   },
+   "sources": [
+    "=wp-tibia",
+    "=tyh-xuong-khop-chi-duoi",
+    "=kh-tibia",
+    "=kh-fibula",
+    "=tma-fibula"
+   ]
+  },
+  {
+   "id": "f.bc_leg_bones.membrane",
+   "about": "bc_leg_bones",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Màng gian cốt nối bờ gian cốt của hai xương này với nhau.",
+    "en": "The interosseous membrane connects the interosseous borders of the two bones."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "dartmouth-bha-ch16",
+    "=kh-tibiofibular-joints",
+    "=wp-interosseous-membrane-leg"
+   ]
+  },
+  {
+   "id": "f.bc_leg_fascia.compartments",
+   "about": "bc_leg_fascia",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Màng gian cốt cùng với hai vách gian cơ trước và sau chia cẳng chân thành ba khu: trước, ngoài và sau.",
+    "en": "The interosseous membrane and the anterior and posterior intermuscular septa divide the leg into three compartments: anterior, lateral and posterior."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tyh-co-cang-chan-ban-chan",
+    "dartmouth-bha-ch16",
+    "kh-fascias-leg-foot"
+   ]
+  },
+  {
+   "id": "f.bc_leg_fascia.posterior",
+   "about": "bc_leg_fascia",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_leg_*"
+   ],
+   "text": {
+    "vi": "Mạc cẳng chân sâu lại chia vùng cẳng chân sau thành lớp nông và lớp sâu.",
+    "en": "The deep transverse fascia of the leg in turn divides the posterior compartment into a superficial and a deep layer."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tyh-co-cang-chan-ban-chan",
+    "dartmouth-bha-ch16",
+    "wp-deep-transverse-fascia"
+   ]
+  },
+  {
+   "id": "f.bc_limb_skin.layers",
+   "about": "bc_limb_skin",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_leg_*",
+    "cut_thigh_*",
+    "cut_arm_*",
+    "cut_forearm_*"
+   ],
+   "text": {
+    "vi": "Da và mô dưới da phủ ngoài lớp mạc bọc các cơ.",
+    "en": "The skin and the subcutaneous tissue cover the fascia that invests the muscles."
+   },
+   "sources": [
+    "openstax-ap2e-layers-of-the-skin",
+    "wp-subcutaneous-tissue"
+   ]
+  }
+ ],
+ "not_in": {},
+ "notes": [
+  "Names. The Võ Trường Toản book (pages 122 to 126, figures 5.11 and 13.21) decides: its text calls the fascia that wraps the leg 'mạc nông cẳng chân' and the sheet between the two layers of the calf 'mạc cẳng chân sâu'. Y Hà Nội calls the first 'mạc cẳng chân' and the second 'vách gian cơ ngang cẳng chân (mạc ngang sâu cẳng chân)': these are the other names. 'Mạc sâu cẳng chân' is NOT listed on either card: Y Hà Nội uses it for the fascia that wraps the leg ('mạc (mạc sâu) của cẳng chân'), the book's figure 13.21 for the sheet between the two layers, and its figure 5.11 labels the wrapping fascia 'mạc sâu'.",
+  "The book has no names for the sheaths of a muscle. 'Màng ngoài cơ', 'màng bao cơ', 'màng nội cơ' (Long Châu, nhathuoclongchau.com.vn/bai-viet/co-van-la-gi-chuc-nang-cua-co-van-la-gi.html, and Catapult's Vietnamese page) are two publishers that agree. Other pages each use their own words (ykhoa.net: 'mô quanh cơ', 'mô trong cơ', 'màng ngoài lớp cơ'; trilieugiabao.com: 'màng bó cơ', 'màng sợi cơ', 'màng chùm cơ'); 'màng sợi cơ' is also the usual word for the fibre's own cell membrane, so none of these is listed. 'Mô liên kết thưa': a university text of Nông Lâm TP.HCM and several health sites. 'Mô dưới da': the app's vessel cards (Y Hà Nội) and Tâm Anh.",
+  "Latin lines (TA98, read at ifaa.unifr.ch; added by hand to tools/latin_names/manual.json and content/latin_names.json, because the TA98 database that build.py needs is not at hand in the cloud): A04.7.03.021 Fascia cruris, A04.7.03.022 Septum intermusculare cruris anterius, A04.7.03.023 Septum intermusculare cruris posterius, A04.0.00.041 Epimysium, A04.0.00.042 Perimysium, A04.0.00.043 Endomysium, A16.0.00.002 Cutis, A16.0.03.001 Tela subcutanea (synonym Hypodermis), A16.0.03.006 Textus connectivus laxus. The groups: A04.7.01.005 Compartimentum cruris anterius, A04.7.01.009 Compartimentum cruris laterale, and of A04.7.01.006 Compartimentum cruris posterius its A04.7.01.007 Pars superficialis and A04.7.01.008 Pars profunda. TA98 has no term for the deep transverse fascia, for a bundle of muscle fibres or for a muscle fibre: no line there.",
+  "The borders of the fibula: the book says 'bờ trước' and 'bờ sau'; the Wikipedia article keeps the 1918 names 'antero-lateral' and 'postero-lateral' for the same two borders (between the surface of the extensors and that of the fibular muscles, and between that and the surface of the flexors).",
+  "Blood supply of the lateral compartment: the book gives branches of the anterior tibial artery, the app's vessel cards (TeachMeAnatomy, Y Hà Nội) the fibular artery. No card of these views states it.",
+  "Which borders the deep transverse fascia is attached to: Basic Human Anatomy gives the medial border of the tibia and the posterior border of the fibula; Wikipedia says only 'the margins of the tibia and fibula'. The card names no border. The drawing follows Basic Human Anatomy at the tibia; on the side of the fibula the app's models have flexor hallucis longus lying against the fibular muscles for about 10 mm behind the bone, so the fascia is drawn joining the posterior septum there, and the card's note says so.",
+  "Not stated for want of a second source: that the fascia is thicker in front and above than behind (Wikipedia only); what the endomysium holds (capillaries are not drawn); the layers of the skin (not drawn in these views)."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows (tools/bone_tissue/limb_cut.py); real mm unless stated. No card states these unless a fact above does. The slice is real size, 8 mm thick; the enlarged piece is drawn 25 times larger.",
+  "from_the_models": "Bones, muscles, vessels, nerves and the interosseous membrane are the app's own models (the right limb) cut at the view's level. Where two of them run into each other the cut settles it: bone over everything, a vessel or nerve over muscle, two muscles meet in the middle. A vessel or nerve is drawn as an oval of the same area; one that the model has inside a bone or the membrane is moved off it, one of the skin that the model has in or under the fascia is moved outward by at most 2.5 mm.",
+  "drawn_round_them": "Not in any model, drawn round what the models give: the deep fascia (1.0 mm, on the smoothed outline of the muscles), the walls between the groups and the membrane (0.5 mm, along the borders of the groups that the book names), a sheath round each muscle (0.2 mm), loose tissue round the deep vessels and nerves (0.8 mm) and in what the muscles leave free, the tissue under the skin (4 mm at least, 2 mm where bone lies under the fascia, 1.2 mm at least over a vein or nerve), the skin (1.6 mm), the wall of an artery (0.35 mm), of a vein (0.18 mm), the sheath of a nerve (0.15 mm). No two sources were looked for that measure these in the leg: every card of such a part says that the thickness or the position is approximate.",
+  "bones": "Thickness of the compact bone at the level: tools/bone_tissue/long_cut.py (tibia 4.8 mm, fibula 3.0 mm, measured for the bones' own views).",
+  "muscle_tissue": "Bundles on the slice: 1.3 mm across at the finest level of detail (2 and 3 mm at the lighter ones), fat lobules 3.2 mm. In the enlarged piece the same bundles, each split into small bundles of about 0.42 mm with fibres of about 0.055 mm (sources give 0.01 to 0.1 mm for a fibre). No measured sizes of bundles were found: the cards say that their size and shape are approximate."
+ }
+}

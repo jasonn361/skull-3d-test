@@ -21,6 +21,7 @@ const EXTRA = {
   load_error: { en: 'Could not load the model.', vi: 'Không tải được mô hình.' },
   retry: { en: 'Try again', vi: 'Thử lại' },
   layer_skipped: { en: 'The {layers} layer did not load this time. Everything else works as usual.', vi: 'Lớp {layers} chưa tải được lần này. Các phần khác vẫn dùng bình thường.' },
+  layer_skipped_many: { en: 'The {layers} layers did not load this time. Everything else works as usual.', vi: 'Các lớp {layers} chưa tải được lần này. Các phần khác vẫn dùng bình thường.' },
   layer_skipped_any: { en: 'Part of the model did not load this time. Everything else works as usual.', vi: 'Một phần của mô hình chưa tải được lần này. Các phần khác vẫn dùng bình thường.' },
   fallback_note: { en: 'Simple shading (fallback)', vi: 'Tô bóng đơn giản (dự phòng)' },
   // the line under the name card's buttons ({isolate} and {parts} are the real button labels)
@@ -269,7 +270,7 @@ const SECTION_TEXT = {
   lmgroup_spaces: {"vi": "Khoang tiếp cận và góc", "en": "Embrasures and angles"},
   landmark_onmodel_later: {"vi": "Mốc này chưa được tô màu trên mô hình.", "en": "This landmark is not coloured on the model yet."},
   landmark_onmodel_absent: {"vi": "Mô hình này không thể hiện chi tiết này.", "en": "This model does not show this detail."},
-  landmark_onmodel_placed: {"vi": "Mô hình không tạc rõ chi tiết này; vùng tô màu chỉ đánh dấu vị trí của nó.", "en": "The model does not sculpt this detail clearly; the coloured area only marks its place."},
+  landmark_onmodel_placed: {"vi": "Mô hình không thể hiện rõ chi tiết này; vùng tô màu chỉ đánh dấu vị trí của chi tiết.", "en": "The model does not show this detail clearly; the coloured area only marks its position."},
   show_landmarks: {"vi": "Hiện mốc", "en": "Show landmarks"},
   landmark_alone_tooth: {"vi": "Răng hoặc xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring tooth or bone covers this landmark, so {name} is shown alone."},
   landmark_none_tooth: {"vi": "Răng này chưa có mốc nào được đặt tên.", "en": "This tooth has no named landmarks yet."},
@@ -348,7 +349,7 @@ const SECTION_TEXT = {
   station_row: {"vi": "Trạm thực hành", "en": "Practice stations"},
   q_timer: {"vi": "Bấm giờ", "en": "Timer"},
   q_touched: {"vi": "Vừa chạm vào: {name}", "en": "You touched: {name}"},
-  q_orientation: {"vi": "Định hướng xương này thế nào? Đây là xương bên nào?", "en": "How do you hold this bone the right way up, and which side is it?"},
+  q_orientation: {"vi": "Định hướng xương này thế nào? Đây là xương bên nào?", "en": "How is this bone oriented, and which side does it belong to?"},
   orientation_label: {"vi": "Định hướng", "en": "How to hold it"},
   back_to_review: {"vi": "‹ Ôn tập", "en": "‹ Review"},
   // true/false and "choose all" (2026-12-15): the vi texts are drafts for the Vietnamese reader (brief 13)
@@ -591,7 +592,7 @@ const SECTION_TEXT = {
   // brief 04 Part B (2026-12-14): the guide and the hint; the vi texts are drafts for the Vietnamese reader (brief 13)
   guide_one_place: {"vi": "Lưu ý: trên iPad, biểu tượng trên Màn hình chính và tab Safari giữ tiến độ học RIÊNG, không chia sẻ cho nhau. Hãy chọn một nơi và chỉ học ở đó.", "en": "Please note: on the iPad, the Home Screen icon and a Safari tab keep SEPARATE progress; they do not share it. Choose one and study only there."},
   // where her notes are kept (2026-12-15, his ask): the vi text is a draft for the Vietnamese reader (brief 13)
-  guide_data_kept: {"vi": "Ghi chú và tiến độ học chỉ được lưu trên thiết bị này, không lưu trên trang web. Các bản cập nhật của ứng dụng không bao giờ xóa chúng. Chúng sẽ bị xóa nếu xóa lịch sử và dữ liệu trang web của Safari, hoặc nếu xóa biểu tượng trên Màn hình chính. Safari cũng có thể tự xóa dữ liệu của một trang lâu không được mở; mở ứng dụng từ biểu tượng trên Màn hình chính sẽ tránh được điều này. Để giữ một bản sao, thỉnh thoảng hãy chạm Hiển thị > Lưu tiến độ và ghi chú ra tệp.", "en": "Your notes and progress are saved only on this device, not on the website. Updates to the app never erase them. They are erased if Safari's history and website data are cleared, or if the Home Screen icon is deleted. Safari may also delete the data of a site that has not been opened for a while; opening the app from the Home Screen icon avoids this. To keep a copy, now and then tap Display > Save progress and notes to a file."},
+  guide_data_kept: {"vi": "Ghi chú và tiến độ học chỉ được lưu trên thiết bị này, không lưu trên trang web. Các bản cập nhật của ứng dụng không bao giờ xóa ghi chú và tiến độ học. Dữ liệu này sẽ bị xóa nếu xóa lịch sử và dữ liệu trang web của Safari, hoặc nếu xóa biểu tượng trên Màn hình chính. Safari cũng có thể tự xóa dữ liệu của một trang lâu không được mở; mở ứng dụng từ biểu tượng trên Màn hình chính sẽ tránh được điều này. Để giữ một bản sao, thỉnh thoảng hãy chạm Hiển thị > Lưu tiến độ và ghi chú ra tệp.", "en": "Your notes and progress are saved only on this device, not on the website. Updates to the app never erase them. They are erased if Safari's history and website data are cleared, or if the Home Screen icon is deleted. Safari may also delete the data of a site that has not been opened for a while; opening the app from the Home Screen icon avoids this. To keep a copy, now and then tap Display > Save progress and notes to a file."},
   guide_move_head: {"vi": "Chuyển tiến độ từ tab Safari sang biểu tượng (chỉ khi cần)", "en": "Moving progress from a Safari tab to the icon (only if needed)"},
   guide_move_steps: {"vi": "Trên iPad, tab Safari và biểu tượng giữ tiến độ riêng. Nếu đã học trong tab Safari: trong tab đó, chạm Hiển thị > Lưu tiến độ và ghi chú ra tệp và lưu vào ứng dụng Tệp. Rồi mở ứng dụng từ biểu tượng, chạm Hiển thị > Mở tệp tiến độ và ghi chú và chọn tệp vừa lưu. Tiến độ được gộp lại, không mất gì.", "en": "On the iPad, a Safari tab and the icon keep separate progress. If there is progress in a Safari tab: in that tab, tap Display > Save progress and notes to a file and save it in the Files app. Then open the app from the icon, tap Display > Open a progress and notes file and choose that file. The progress is merged; nothing is lost."},
   guide_back: {"vi": "← Quay lại ứng dụng", "en": "← Back to the app"},
@@ -705,7 +706,7 @@ const SECTION_TEXT = {
   np_restore_erased: {"vi": "Khôi phục nét đã tẩy", "en": "Restore erased strokes"},
   help_pencil: {"vi": "Khi iPad đã nhận ra Apple Pencil, chỉ Pencil mới vẽ được. Dùng hai ngón tay để di chuyển và phóng to, thu nhỏ trang. Bật “Vẽ bằng ngón tay” nếu muốn vẽ bằng ngón tay. Nếu thỉnh thoảng bị mất vài nét ngắn, có thể tắt tính năng Viết tay: Cài đặt > Apple Pencil > Viết tay: tắt", "en": "Once the iPad has seen your Pencil, only the Pencil draws. Two fingers move and zoom the page. The switch Draw with finger lets a finger draw. If some short strokes go missing, Scribble can be turned off in Settings > Apple Pencil > Scribble: off."},
   np_model_updated: {"vi": "Mô hình đã được cập nhật sau khi vẽ trang này", "en": "Model updated since this drawing"},
-  page_full_soon: {"vi": "Trang này sắp đầy; sang trang mới để vẽ vẫn nhanh, mượt.", "en": "This page is nearly full; a new page keeps drawing fast."},
+  page_full_soon: {"vi": "Trang này sắp đầy; hãy sang trang mới để nét vẽ vẫn nhanh và mượt.", "en": "This page is nearly full; start a new page to keep drawing fast."},
   page_full: {"vi": "Trang này đã đầy. Hãy tạo trang mới để vẽ tiếp.", "en": "This page is full. Start a new page to draw more."},
   tool_pen: {"vi": "Bút", "en": "Pen"},
   tool_highlighter: {"vi": "Bút đánh dấu", "en": "Highlighter"},
@@ -1067,6 +1068,13 @@ export function inSentence( value, before ) {
   return v.charAt( 0 ).toLocaleLowerCase( lang ) + v.slice( 1 );
 }
 export function fill( text, values ) { return text.replace( /\{(\w+)\}/g, ( m, k, at ) => ( k in values ? inSentence( values[ k ], text.slice( 0, at ) ) : m ) ); }
+// Names that stand as a list inside a sentence: "the upper limb and the lower limb", "a, b and c"; "chi trên và chi dưới",
+// "a, b và c". A list after a label ("Kinds: a, b, c") stays a plain comma list and is not made here.
+export function listOf( names, l = lang ) {
+  const all = names.filter( Boolean );
+  if ( all.length < 2 ) return all.join( '' );
+  return all.slice( 0, -1 ).join( ', ' ) + ( l === 'en' ? ' and ' : ' và ' ) + all[ all.length - 1 ];
+}
 
 // Fill every [data-t] element; [data-t-aria] sets aria-label / title.
 export function applyText( root = document ) {

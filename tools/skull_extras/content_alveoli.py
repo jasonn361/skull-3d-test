@@ -6,7 +6,7 @@ SOURCES = [
 ]
 
 _FACT = ('identity', 'Huyệt răng là các hốc trong mỏm huyệt răng (phần huyệt răng ở xương hàm dưới) chứa chân răng; dây chằng quanh răng nối chân răng với thành huyệt.',
-         'The dental alveoli are the sockets in the alveolar process (the alveolar part of the mandible) that hold the roots of the teeth; the periodontal ligament joins each root to the wall of its socket.',
+         'The dental alveoli are the sockets in the alveolar process (the alveolar part of the mandible) that lodge the roots of the teeth; the periodontal ligament attaches each root to the wall of its socket.',
          ['wp-dental-alveolus', 'kh-periodontal-ligament'])
 ITEMS = {
     'maxilla.dental_alveoli': ('core',

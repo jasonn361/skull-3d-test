@@ -92,6 +92,7 @@ const SEL_XRAY_ALPHA = 0.28;
 const SEL_XRAY_FOCUS_ALPHA = 0.12; // selectFocus sections: the rest is greyed, so a fainter see-through layer
 const ASKED_XRAY_ALPHA = 0.45; // the parts a question asks about: nothing else says which part is meant
 const ASKED_TENDON = 0.4;      // how pale a tendon or an aponeurosis of an asked part stays under its tint (0: as blue as the belly)
+const DIM_TENDON = 0.2;        // and of a part that steps back behind the picked one (selectFocus)
 const SEL_PULSE_MS = 650;
 const SEL_PULSE_PX = 1.5;
 
@@ -140,6 +141,8 @@ function fadeMaterial( hex, front = false ) {   // (front: all but the tendon, s
   fadeMats.set( key, m );
   return m;
 }
+
+const isRed = ( hex ) => { const c = new THREE.Color( hex ).getHSL( {} ); return c.s > 0.4 && ( c.h < 0.04 || c.h > 0.94 ); };
 
 function naturalTones( material ) {
   if ( material === 'tooth' ) {
@@ -664,10 +667,11 @@ export class Viewer {
     for ( const def of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
-      // every layer is shaded smoothly (person, 2026-12-22); the cut views of "See inside" stay flat, as textbook
-      // diagrams of a cut are drawn. ?smooth=none shows the flat look (a look check, not a setting)
-      const flatLook = this.section.cutOf || new URLSearchParams( location.search ).get( 'smooth' ) === 'none';
-      mat.uniforms.uSmooth.value = flatLook ? 0 : 1;
+      // every layer is shaded smoothly (person, 2026-12-22). ?smooth=none shows the flat look (a look check, not a setting)
+      mat.uniforms.uSmooth.value = new URLSearchParams( location.search ).get( 'smooth' ) === 'none' ? 0 : 1;
+      // the cut views of "See inside": the cut's own faces keep the plain tones of a textbook's diagram, and the fibres
+      // drawn on a disc's rings their crisp lines
+      if ( this.section.cutOf ) { mat.uniforms.uCutView.value = 1; mat.uniforms.uHollowSoft.value = 0.02; }
       if ( def.material !== 'muscle' ) {
         // (all but muscles: a softer light, and the shade in the part's own warm tone)
         mat.uniforms.uSmoothAB.value.set( 0.30, 0.85 );
@@ -689,7 +693,9 @@ export class Viewer {
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
       // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
-      const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY } ) : naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
+      // (the arteries and the red marrow of a cut view stay red in the shade: the usual step towards a cool shade makes it purple)
+      const red = this.section.cutOf && def.natural && isRed( def.natural );
+      const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY, ...( red ? { shadeHue: 4 } : {} ) } ) : naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
       const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
       this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: false } );
     }
@@ -1396,9 +1402,10 @@ export class Viewer {
         u.uMottleScale.value = mo.scale;
       }
       const asked = this._through && this._tints.has( id );
-      // a tendon or an aponeurosis stays pale in a tint, but one that a question asks about has to show its colour
+      // a tendon or an aponeurosis stays pale in a tint, but one that a question asks about has to show its colour; the
+      // pale layers of a part (a disc's rings) step back with it where parts lie inside one another
       p.tendonPale ??= u.uTendonK.value;
-      u.uTendonK.value = asked ? ASKED_TENDON : p.tendonPale;
+      u.uTendonK.value = asked ? ASKED_TENDON : src === this._dim ? DIM_TENDON : p.tendonPale;
       p.mat.stencilRef = sel || asked ? 1 : 0;
       // its own outline as every part's (the blue one is selLine, drawn round it)
       const hu = p.hullMat.uniforms;
@@ -3691,7 +3698,8 @@ export class Viewer {
       const dir = ( one ? new THREE.Vector3( ...p.def.center ).applyMatrix4( this.root.matrixWorld ) : pc.clone() ).sub( center );
       if ( usual ) { /* (as given) */ }
       else if ( fixed || dir.length() < 0.018 ) {
-        const view = this.section.views[ fixed || 'front' ];
+        // (a region names one of the six views or gives its own angles: a cut view's part on the slant of its back)
+        const view = fixed && typeof fixed === 'object' ? fixed : this.section.views[ fixed || 'front' ];
         theta = this._viewTheta( view );
         phi = view.phi;
       } else {

@@ -7,7 +7,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh khứu giác bắt đầu ở niêm mạc phần trên ổ mũi và đi lên qua mảnh sàng của xương sàng tới hành khứu.",
-    "en": "The olfactory nerve starts in the mucosa of the upper nasal cavity and passes up through the cribriform plate of the ethmoid bone to the olfactory bulb."
+    "en": "The olfactory nerve arises in the mucosa of the upper part of the nasal cavity and passes upwards through the cribriform plate of the ethmoid bone to the olfactory bulb."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -110,8 +110,8 @@
    "about": "nerve.oculomotor",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh vận nhãn vận động cơ nâng mi trên, cơ thẳng trên, thẳng dưới, thẳng trong và cơ chéo dưới; các sợi tự chủ của nó tới cơ thể mi và cơ thắt đồng tử.",
-    "en": "The oculomotor nerve supplies levator palpebrae superioris and the superior, inferior and medial recti and the inferior oblique; its autonomic fibres reach the ciliary muscle and the sphincter of the pupil."
+    "vi": "Thần kinh vận nhãn vận động cơ nâng mi trên, cơ thẳng trên, thẳng dưới, thẳng trong và cơ chéo dưới; các sợi tự chủ của thần kinh này tới cơ thể mi và cơ thắt đồng tử.",
+    "en": "The oculomotor nerve supplies levator palpebrae superioris, the superior, inferior and medial recti and inferior oblique; its autonomic fibres pass to the ciliary muscle and the sphincter of the pupil."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -152,7 +152,7 @@
    "kind": "function",
    "text": {
     "vi": "Thần kinh ròng rọc vận động cơ chéo trên.",
-    "en": "The trochlear nerve supplies the superior oblique."
+    "en": "The trochlear nerve supplies superior oblique."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -171,7 +171,7 @@
    "kind": "origin",
    "text": {
     "vi": "Thần kinh sinh ba (thần kinh sọ V) đi ra ở mặt trước – bên cầu não, bằng một rễ cảm giác lớn và một rễ vận động nhỏ; rễ cảm giác có hạch sinh ba.",
-    "en": "The trigeminal nerve (cranial nerve V) leaves the side of the pons as a large sensory root and a small motor root; the sensory root carries the trigeminal ganglion."
+    "en": "The trigeminal nerve (cranial nerve V) emerges from the anterolateral surface of the pons as a large sensory root and a small motor root; the sensory root bears the trigeminal ganglion."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -233,7 +233,7 @@
    "about": "nerve.ophthalmic",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh mắt cảm giác cho nhãn cầu, mí trên, da trán và một phần niêm mạc mũi.",
+    "vi": "Thần kinh mắt chi phối cảm giác cho nhãn cầu, mi trên, da trán và một phần niêm mạc mũi.",
     "en": "The ophthalmic nerve carries sensation from the eyeball, the upper eyelid, the skin of the forehead and part of the nasal mucosa."
    },
    "depth": "core",
@@ -274,7 +274,7 @@
    "about": "nerve.maxillary",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh hàm trên cảm giác cho răng và lợi hàm trên, mí dưới, má, môi trên, ổ mũi và vòm miệng.",
+    "vi": "Thần kinh hàm trên chi phối cảm giác cho răng và lợi hàm trên, mi dưới, má, môi trên, ổ mũi và khẩu cái.",
     "en": "The maxillary nerve carries sensation from the upper teeth and gums, the lower eyelid, the cheek, the upper lip, the nasal cavity and the palate."
    },
    "depth": "core",
@@ -315,7 +315,7 @@
    "about": "nerve.mandibular",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh hàm dưới vận động các cơ nhai và cảm giác cho răng và lợi hàm dưới, môi dưới và cằm.",
+    "vi": "Thần kinh hàm dưới vận động các cơ nhai và chi phối cảm giác cho răng và lợi hàm dưới, môi dưới và cằm.",
     "en": "The mandibular nerve supplies the muscles of mastication and carries sensation from the lower teeth and gums, the lower lip and the chin."
    },
    "depth": "core",
@@ -357,7 +357,7 @@
    "kind": "function",
    "text": {
     "vi": "Thần kinh vận nhãn ngoài vận động cơ thẳng ngoài.",
-    "en": "The abducens nerve supplies the lateral rectus."
+    "en": "The abducens nerve supplies lateral rectus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -397,8 +397,8 @@
    "about": "nerve.facial",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh mặt vận động các cơ bám da mặt, cảm giác vị giác cho hai phần ba trước lưỡi và vận động tiết dịch cho tuyến lệ, tuyến dưới hàm và tuyến dưới lưỡi.",
-    "en": "The facial nerve supplies the muscles of facial expression, carries taste from the front two-thirds of the tongue and drives the lacrimal, submandibular and sublingual glands."
+    "vi": "Thần kinh mặt vận động các cơ bám da mặt, chi phối vị giác cho hai phần ba trước lưỡi và chi phối tiết dịch cho tuyến lệ, tuyến dưới hàm và tuyến dưới lưỡi.",
+    "en": "The facial nerve supplies the muscles of facial expression, carries taste from the anterior two thirds of the tongue and supplies secretomotor fibres to the lacrimal, submandibular and sublingual glands."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -416,8 +416,8 @@
    "about": "nerve.vestibulocochlear",
    "kind": "origin",
    "text": {
-    "vi": "Thần kinh tiền đình – ốc tai (thần kinh sọ VIII) đi vào ống tai trong; nó không ra khỏi sọ.",
-    "en": "The vestibulocochlear nerve (cranial nerve VIII) runs into the internal acoustic meatus; it does not leave the skull."
+    "vi": "Thần kinh tiền đình – ốc tai (thần kinh sọ VIII) đi vào ống tai trong; thần kinh này không ra khỏi sọ.",
+    "en": "The vestibulocochlear nerve (cranial nerve VIII) enters the internal acoustic meatus; it does not leave the skull."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -476,8 +476,8 @@
    "about": "nerve.glossopharyngeal",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh lưỡi – hầu vận động cơ trâm hầu, cảm giác (cả vị giác) cho một phần ba sau lưỡi và hầu, và vận động tiết dịch cho tuyến mang tai.",
-    "en": "The glossopharyngeal nerve supplies stylopharyngeus, carries sensation (taste too) from the back third of the tongue and the pharynx, and drives the parotid gland."
+    "vi": "Thần kinh lưỡi – hầu vận động cơ trâm hầu, chi phối cảm giác (cả vị giác) cho một phần ba sau lưỡi và hầu, và chi phối tiết dịch cho tuyến mang tai.",
+    "en": "The glossopharyngeal nerve supplies stylopharyngeus, carries sensation (including taste) from the posterior third of the tongue and the pharynx, and supplies secretomotor fibres to the parotid gland."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -618,8 +618,8 @@
    "about": "nerve.mandibular.lingual_nerve",
    "kind": "branch",
    "text": {
-    "vi": "Thần kinh lưỡi mang cảm giác chung cho hai phần ba trước lưỡi; các sợi vị giác của thừng nhĩ đi cùng nó.",
-    "en": "The lingual nerve carries general sensation from the front two-thirds of the tongue; the taste fibres of the chorda tympani travel with it."
+    "vi": "Thần kinh lưỡi mang cảm giác chung cho hai phần ba trước lưỡi; các sợi vị giác của thừng nhĩ đi cùng thần kinh lưỡi.",
+    "en": "The lingual nerve carries general sensation from the anterior two thirds of the tongue; the taste fibres of the chorda tympani travel with it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -656,7 +656,7 @@
    "about": "nerve.mandibular.nerve_to_mylohyoid",
    "kind": "branch",
    "text": {
-    "vi": "Thần kinh cơ hàm móng tách từ thần kinh huyệt răng dưới trước khi nó vào lỗ hàm dưới, và vận động cơ hàm móng và bụng trước cơ nhị thân.",
+    "vi": "Thần kinh cơ hàm móng tách từ thần kinh huyệt răng dưới trước khi thần kinh huyệt răng dưới đi vào lỗ hàm dưới, rồi vận động cơ hàm móng và bụng trước cơ nhị thân.",
     "en": "The nerve to mylohyoid leaves the inferior alveolar nerve before it enters the mandibular foramen and supplies mylohyoid and the anterior belly of digastric."
    },
    "depth": "core",
@@ -675,7 +675,7 @@
    "about": "nerve.mandibular.mental_nerve",
    "kind": "branch",
    "text": {
-    "vi": "Thần kinh cằm cảm giác cho da cằm và môi dưới.",
+    "vi": "Thần kinh cằm chi phối cảm giác cho da cằm và môi dưới.",
     "en": "The mental nerve carries sensation from the skin of the chin and the lower lip."
    },
    "depth": "core",
@@ -694,7 +694,7 @@
    "about": "nerve.mandibular.buccal_nerve",
    "kind": "branch",
    "text": {
-    "vi": "Thần kinh má cảm giác cho da và niêm mạc má.",
+    "vi": "Thần kinh má chi phối cảm giác cho da và niêm mạc má.",
     "en": "The buccal nerve carries sensation from the skin and mucosa of the cheek."
    },
    "depth": "core",
@@ -714,7 +714,7 @@
    "kind": "branch",
    "text": {
     "vi": "Thừng nhĩ tách từ thần kinh mặt trong xương thái dương, đi theo thần kinh lưỡi và mang vị giác hai phần ba trước lưỡi cùng các sợi tới tuyến dưới hàm và dưới lưỡi.",
-    "en": "The chorda tympani leaves the facial nerve inside the temporal bone, joins the lingual nerve and carries taste from the front two-thirds of the tongue and fibres to the submandibular and sublingual glands."
+    "en": "The chorda tympani leaves the facial nerve inside the temporal bone, joins the lingual nerve and carries taste from the anterior two thirds of the tongue and fibres to the submandibular and sublingual glands."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -846,7 +846,7 @@
    "about": "n_cranial_nerves",
    "kind": "origin",
    "text": {
-    "vi": "Có 12 đôi thần kinh sọ, đánh số từ I đến XII theo thứ tự chúng đi ra khỏi não từ trước ra sau.",
+    "vi": "Có 12 đôi thần kinh sọ, được đánh số từ I đến XII theo thứ tự thoát ra khỏi não, từ trước ra sau.",
     "en": "There are 12 pairs of cranial nerves, numbered I to XII in the order they leave the brain, from front to back."
    },
    "depth": "core",

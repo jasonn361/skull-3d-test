@@ -4,7 +4,7 @@
 // place and opens its checked sentence with its memory tip; the arrow jumps to the other part.
 // The content is a pack's entities.json and relations.json (js/content.js, RelationIndex); a
 // section gets the tab when content/packs.json lists it, with no code of its own.
-import { fill, getLang, t, textIn } from './i18n.js';
+import { fill, getLang, listOf, t, textIn } from './i18n.js';
 import { $, cardScroll, scrollCard } from './ui.js';
 import { RELATION_GROUPS, contentPartId, modelPartId } from './content.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
@@ -283,7 +283,7 @@ class RelationsFeature {
       const names = view.others.filter( ( id ) => ! placed.has( id ) ).map( ( id ) => this.boneLabel( id, lang ) );
       if ( ! names.length && joint.paired ) names.push( fill( textOf( 'rel_other_side', lang ), { name: this.entityName( this.index.boneOf( rel.a ), lang ) } ) );
       // (a joint between the bones of a group, on the group's own card: its name says it)
-      return names.length ? fill( text, { others: names.join( ', ' ) } ).trim() : '';
+      return names.length ? fill( text, { others: listOf( names, lang ) } ).trim() : '';
     }
     if ( rel.action?.[ lang ] ) text = fill( text, { action: rel.action[ lang ] } );
     // the far end is the row's own title: its slot is left out of the phrase

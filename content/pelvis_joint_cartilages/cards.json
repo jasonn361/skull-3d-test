@@ -16,14 +16,14 @@
     "core": [
      {
       "vi": "Che phủ: diện nhĩ xương cùng, nơi xương cùng tiếp khớp với xương chậu.",
-      "en": "Covers: the auricular surface of the sacrum, where it meets the hip bone.",
+      "en": "Covers: the auricular surface of the sacrum, where it articulates with the hip bone.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_sacrum.o"
       ]
      },
      {
       "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát trong những cử động trượt và xoay rất nhỏ của khớp cùng chậu.",
-      "en": "Function: makes the surface smooth and cuts friction in the very small gliding and turning movements of the sacroiliac joint.",
+      "en": "Function: keeps the surface smooth and reduces friction during the very slight gliding and rotatory movements of the sacroiliac joint.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_sacrum.a"
       ]
@@ -39,7 +39,7 @@
      },
      {
       "vi": "Ở khớp cùng chậu, lớp sụn trên xương cùng dày hơn lớp sụn trên xương chậu.",
-      "en": "At the sacroiliac joint the layer on the sacrum is thicker than the layer on the hip bone.",
+      "en": "At the sacroiliac joint the cartilage on the sacrum is thicker than that on the hip bone.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_sacrum.thicker_sacrum"
       ]
@@ -68,14 +68,14 @@
     "core": [
      {
       "vi": "Che phủ: diện nhĩ xương chậu, nơi xương chậu tiếp khớp với xương cùng.",
-      "en": "Covers: the auricular surface of the hip bone, where it meets the sacrum.",
+      "en": "Covers: the auricular surface of the hip bone, where it articulates with the sacrum.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_hip_bone.o"
       ]
      },
      {
       "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát trong những cử động trượt và xoay rất nhỏ của khớp cùng chậu.",
-      "en": "Function: makes the surface smooth and cuts friction in the very small gliding and turning movements of the sacroiliac joint.",
+      "en": "Function: keeps the surface smooth and reduces friction during the very slight gliding and rotatory movements of the sacroiliac joint.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_hip_bone.a"
       ]
@@ -84,7 +84,7 @@
     "extra": [
      {
       "vi": "Ở khớp cùng chậu, lớp sụn trên xương cùng dày hơn lớp sụn trên xương chậu.",
-      "en": "At the sacroiliac joint the layer on the sacrum is thicker than the layer on the hip bone.",
+      "en": "At the sacroiliac joint the cartilage on the sacrum is thicker than that on the hip bone.",
       "facts_in_text": [
        "f.cart.auricular_surface_of_hip_bone.thicker_sacrum"
       ]
@@ -119,7 +119,7 @@
      },
      {
       "vi": "Chức năng: gắn đĩa gian mu vào xương mu.",
-      "en": "Function: joins the interpubic disc to the pubic bone.",
+      "en": "Function: attaches the interpubic disc to the pubic bone.",
       "facts_in_text": [
        "f.cart.symphysial_surface.a"
       ]

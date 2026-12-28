@@ -91,7 +91,8 @@ uniform float uSmoothN;    // smooth shading: share of the ordinary normal (the 
 uniform float uSutN;       // smooth shading: 1 = the shape normal alone beside a suture (the bones of the vault)
 uniform float uSmoothWarm; // smooth shading: 1 = shade towards the part's own shade tone (all but muscles)
 uniform float uHollowSoft; // smooth shading: half width of the soft edge of the hollow tone (in the hollow measure)
-uniform float uSmooth;     // 1 = smooth light and shade (every layer), 0 = the flat cel tones (cut views)
+uniform float uSmooth;     // 1 = smooth light and shade (every layer), 0 = the flat cel tones (?smooth=none)
+uniform float uCutView;    // smooth shading: 1 = a cut view ("See inside"): the cut's own faces show plain tones
 uniform float uBackLit;    // smooth shading: 1 = the inner face of a surface is lit like its outer face (soft tissue)
 uniform vec3 uMid;         // style c: flat mid-tone on the side away from the light
 uniform vec3 uShade;
@@ -290,11 +291,16 @@ void main() {
   vec3 gs = normalize( mix( vN, vG, ns ) ) * ( gl_FrontFacing ? 1.0 : - 1.0 );
   float dl = dot( gs, uLightDir );
   float sh = mix( 1.0, uSmoothAB.x + uSmoothAB.y * max( dl, 0.0 ) + 0.10 * max( - dl, 0.0 ), uSmooth );
-  float gl2 = pow( max( dot( gs, normalize( uLightDir + v ) ), 0.0 ), 24.0 ) * 0.10 * uSmooth;
+  // the faces of a cut (they look exactly along the model's z axis) keep the plain tones of a textbook's diagram as long as
+  // one looks at them square on, and have no gloss: so the cut stands out from what lies behind it, in light and shade
+  float cutFace = uCutView * step( length( vSn.xy ), 0.002 ) * step( 0.0, vSn.z );
+  float gl2 = pow( max( dot( gs, normalize( uLightDir + v ) ), 0.0 ), 24.0 ) * 0.10 * uSmooth * ( 1.0 - cutFace );
   // (bones, teeth, ligaments, nerves: from the part's own warm shade tone to its base tone, so that the side away
   // from the light keeps the colour of the part and does not go grey)
-  float lw = pow( max( dl, 0.0 ), 0.8 );
-  vec3 sm = mix( uBase * sh, mix( uShade * 0.86, uBase * 1.05, lw ), uSmoothWarm ) + gl2;
+  // (in a cut view what lies behind the cut never gets as light as the cut's faces: where the two meet in one part, the edge
+  // of the cut shows, and with it how thick a layer is)
+  float lw = min( pow( max( dl, 0.0 ) / mix( 1.0, uLightDir.z, cutFace ), 0.8 ), 1.0 - 0.3 * uCutView * ( 1.0 - cutFace ) ), full = mix( 1.05, 1.0, cutFace );
+  vec3 sm = mix( uBase * sh, mix( uShade * 0.86, uBase * full, lw ), uSmoothWarm ) + gl2;
   // hollows (eye sockets, nose): a clear step darker, still under the light
   // (a soft edge on bones: the flat look's hard edge of the hollow tone reads as a flat patch under smooth light)
   float hs = mix( hollow, ( 1.0 - smoothstep( uHollowT - uHollowSoft, uHollowT + uHollowSoft, y ) ) * ( 1.0 - uIso ) * uCavK, uSmoothWarm );
@@ -304,13 +310,16 @@ void main() {
   col = mix( col, sm, uSmooth );
   // a tissue's mottle (marrow: islands of fat in red marrow, a little unevenness in yellow marrow)
   if ( uMottle > 0.0 ) {
-    vec3 q = vMPos * uMottleScale;
+    // (the noise is turned out of the level of the cut and bent a little, so that its blotches show no squares or rows)
+    vec3 q = mat3( 0.0, 0.8, 0.6, - 0.8, 0.36, - 0.48, - 0.6, - 0.48, 0.64 ) * vMPos * uMottleScale;
+    q += 0.8 * vec3( vnoise( q * 1.6 + 5.0 ), vnoise( q * 1.6 + 23.0 ), vnoise( q * 1.6 + 47.0 ) );
     float m = vnoise( q ) * 0.65 + vnoise( q * 2.7 + 11.0 ) * 0.35;
     col = mix( col, col * uMottleTint, smoothstep( 0.45, 0.75, m ) * uMottle );
   }
   // tendons and aponeuroses of a muscle: pale, as textbook figures draw them (person 2026-12-21); the pale tone
   // is mixed over the part's own tones, so a tinted, greyed or highlighted muscle keeps its tint on the tendon
-  col = mix( col, mix( uTendonShade, uTendonCol, lit ) * sh + gl2, uTendonK * aaStep( 0.5, vTendon ) );
+  // (in a cut view the pale rings of a disc, under the same light as its other rings)
+  col = mix( col, mix( mix( uTendonShade, uTendonCol, lit ) * sh, mix( uTendonShade * 0.86, uTendonCol * full, lw ), uCutView * uSmooth ) + gl2, uTendonK * aaStep( 0.5, vTendon ) );
   // looking into a part from the inside (through an opening): deep; a lighter deep when
   // the part is shown alone, the shade on teeth
   // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
@@ -468,6 +477,7 @@ export function makeCelMaterial( isTooth, style, debug ) {
       uTendonShade: { value: new THREE.Color( '#CFC5B6' ) },
       uTendonK: { value: 0.86 },
       uSmooth: { value: 0 },
+      uCutView: { value: 0 },
       uHollowSoft: { value: 0.18 },
       uSmoothWarm: { value: 0 },
       uSmoothN: { value: 1 },

@@ -180,18 +180,18 @@ OWN = {'palmaris_brevis': [
      ['uams-upper-limb-muscles', 'pmc-5696130', 'tma-hand-muscles', 'wp-palmaris-brevis']),
     ('nerve', 'innervation', None, 'core', 'Cơ gan tay ngắn do nhánh nông thần kinh trụ chi phối.', 'Palmaris brevis is supplied by the superficial branch of the ulnar nerve.',
      ['uams-upper-limb-muscles', 'kh-palmaris-brevis-muscle', 'elsevier-palmaris-brevis', 'wp-palmaris-brevis']),
-    ('blood', 'blood_supply', None, 'extra', 'Cơ gan tay ngắn được cấp máu bởi cung động mạch gan tay nông.', 'Palmaris brevis is supplied with blood by the superficial palmar arch.',
+    ('blood', 'blood_supply', None, 'extra', 'Cơ gan tay ngắn do cung động mạch gan tay nông cấp máu.', 'Palmaris brevis receives its blood supply from the superficial palmar arch.',
      ['kh-palmaris-brevis-muscle', 'elsevier-palmaris-brevis', 'tma-palmaris-brevis']),
-    ('structure', 'structure', None, 'extra', 'Cơ nằm ngay dưới da, trước động mạch trụ và thần kinh trụ ở gan tay.', 'It lies just under the skin, in front of the ulnar artery and the ulnar nerve in the palm.',
+    ('structure', 'structure', None, 'extra', 'Cơ nằm ngay dưới da, trước động mạch trụ và thần kinh trụ ở gan tay.', 'It lies immediately beneath the skin, in front of the ulnar artery and the ulnar nerve in the palm.',
      ['kh-palmaris-brevis-muscle', 'pmc-5696130']),
-    ('variant', 'variant', None, 'extra', 'Cơ này hiếm khi không có: chỉ ở khoảng 2–3% số người.', 'It is rarely absent: in only about 2 to 3% of people.',
+    ('variant', 'variant', None, 'extra', 'Hiếm khi thiếu cơ này: chỉ gặp ở khoảng 2–3% số người.', 'It is rarely absent: in only about 2 to 3% of people.',
      ['anatomyatlases-palmaris-brevis', 'pmc-5696130'])]}
 OWN_NAMES = {'palmaris_brevis': ('cơ gan tay ngắn', ['cơ gan tay bì'], 'palmaris brevis')}   # (its other name: YHN, "Giải phẫu chức năng hệ vận động", p. 95; the plates of the arm's muscles)
 # a tip: the meaning of the name; why it fits
 OWN_TIPS = {'palmaris_brevis': [
-    ('name', 'Tên “palmaris brevis” trong tiếng Latin nghĩa là “cơ ngắn của gan tay” (palma: gan tay, brevis: ngắn); tên tiếng Việt “cơ gan tay ngắn” dịch đúng nghĩa đó.',
+    ('name', 'Tên “palmaris brevis” trong tiếng Latin có nghĩa là “cơ ngắn của gan tay” (palma: gan tay, brevis: ngắn); tên tiếng Việt “cơ gan tay ngắn” dịch đúng nghĩa đó.',
      'Palmaris brevis is Latin for “the short one of the palm”: palma, the palm; brevis, short.',
-     'Cơ chỉ nằm gọn trong gan tay, còn cơ gan tay dài đi từ khuỷu tay xuống cân gan tay.', 'It lies within the palm; its long namesake, palmaris longus, runs down to the palm from the elbow.',
+     'Cơ này chỉ nằm gọn trong gan tay, còn cơ gan tay dài đi từ khuỷu tay xuống cân gan tay.', 'It lies within the palm; its long namesake, palmaris longus, runs down to the palm from the elbow.',
      ['anatomyatlases-muscle-terminology', 'etymonline-palmar', 'wp-brevis-muscle'])]}
 _read = lambda i, title, publisher, url, licence='not stated; read and cite only': {'id': i, 'title': title, 'publisher': publisher, 'url': url, 'licence': licence, 'use': 'cite', 'lang': 'en'}
 OWN_SOURCES = [

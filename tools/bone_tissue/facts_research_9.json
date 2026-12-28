@@ -1,0 +1,472 @@
+{
+ "about": "The thigh cut across (regions cut_thigh_*; tools/bone_tissue/limb_cut.py): the facts of the parts that these views add to the limbs' sections (facts_research_8.json holds what all limb sections share). Two publishers or more each; a source with = in front is one the app already has. Read 2026-12-23.",
+ "sources": [
+  {
+   "id": "wp-fascia-lata",
+   "title": "Fascia lata",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fascia_lata",
+   "lang": "en"
+  },
+  {
+   "id": "wp-fascial-compartments-of-thigh",
+   "title": "Fascial compartments of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fascial_compartments_of_thigh",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-intermuscular-septum-of-thigh",
+   "title": "Lateral intermuscular septum of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_intermuscular_septum_of_thigh",
+   "lang": "en"
+  },
+  {
+   "id": "wp-medial-intermuscular-septum-of-thigh",
+   "title": "Medial intermuscular septum of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_intermuscular_septum_of_thigh",
+   "lang": "en"
+  },
+  {
+   "id": "wp-adductor-canal",
+   "title": "Adductor canal",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Adductor_canal",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-compartment-of-thigh",
+   "title": "Anterior compartment of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_compartment_of_thigh",
+   "lang": "en"
+  },
+  {
+   "id": "wp-medial-compartment-of-thigh",
+   "title": "Medial compartment of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_compartment_of_thigh",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-compartment-of-thigh",
+   "title": "Posterior compartment of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_compartment_of_thigh",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_fascia_lata.identity",
+   "about": "bc_fascia_lata",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Mạc đùi là lớp mạc sâu của đùi, bọc quanh các cơ đùi.",
+    "en": "The fascia lata is the deep fascia of the thigh; it invests the muscles of the thigh."
+   },
+   "sources": [
+    "wp-fascia-lata",
+    "=tma-fascia-lata",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_fascia_lata.tract",
+   "about": "bc_fascia_lata",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Ở mặt ngoài đùi, mạc đùi dày lên thành dải chậu chày.",
+    "en": "On the lateral side of the thigh it is thickened to form the iliotibial tract."
+   },
+   "sources": [
+    "wp-fascia-lata",
+    "=tma-fascia-lata",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_fascia_lata.septa",
+   "about": "bc_fascia_lata",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Từ mặt sâu của mạc đùi, các vách gian cơ đi vào trong và bám vào đường ráp của xương đùi.",
+    "en": "From its deep surface intermuscular septa pass inwards and are attached to the linea aspera of the femur."
+   },
+   "sources": [
+    "wp-fascia-lata",
+    "=tma-fascia-lata",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_fascia_lata.thin",
+   "about": "bc_fascia_lata",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Mạc đùi mỏng ở phía trong đùi, nơi mạc phủ các cơ khép.",
+    "en": "It is thin on the medial side of the thigh, where it covers the adductor muscles."
+   },
+   "sources": [
+    "wp-fascia-lata",
+    "=tma-fascia-lata"
+   ]
+  },
+  {
+   "id": "f.bc_lateral_intermuscular_septum_thigh.course",
+   "about": "bc_lateral_intermuscular_septum_thigh",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Vách gian cơ đùi ngoài đi từ mặt sâu của mạc đùi tới đường ráp của xương đùi.",
+    "en": "The lateral intermuscular septum of the thigh runs from the deep surface of the fascia lata to the linea aspera of the femur."
+   },
+   "sources": [
+    "wp-fascia-lata",
+    "=tma-fascia-lata",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_lateral_intermuscular_septum_thigh.separates",
+   "about": "bc_lateral_intermuscular_septum_thigh",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Vách này ngăn cách khu đùi trước với vùng đùi sau và nằm sau cơ rộng ngoài.",
+    "en": "It separates the anterior compartment of the thigh from the posterior compartment and lies behind vastus lateralis."
+   },
+   "sources": [
+    "wp-lateral-intermuscular-septum-of-thigh",
+    "=tma-fascia-lata",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_lateral_intermuscular_septum_thigh.strongest",
+   "about": "bc_lateral_intermuscular_septum_thigh",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Đây là vách chắc nhất trong các vách gian cơ của đùi.",
+    "en": "It is the strongest of the intermuscular septa of the thigh."
+   },
+   "sources": [
+    "wp-fascia-lata",
+    "=tma-fascia-lata"
+   ]
+  },
+  {
+   "id": "f.bc_medial_intermuscular_septum_thigh.course",
+   "about": "bc_medial_intermuscular_septum_thigh",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Vách gian cơ đùi trong đi từ mặt sâu của mạc đùi tới đường ráp của xương đùi.",
+    "en": "The medial intermuscular septum of the thigh runs from the deep surface of the fascia lata to the linea aspera of the femur."
+   },
+   "sources": [
+    "wp-fascia-lata",
+    "=tma-fascia-lata",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_medial_intermuscular_septum_thigh.separates",
+   "about": "bc_medial_intermuscular_septum_thigh",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Vách này ngăn cách khu đùi trước với khu đùi trong và nằm sau cơ rộng trong.",
+    "en": "It separates the anterior compartment of the thigh from the medial compartment and lies behind vastus medialis."
+   },
+   "sources": [
+    "wp-medial-intermuscular-septum-of-thigh",
+    "=tma-fascia-lata",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_posterior_intermuscular_septum_thigh.separates",
+   "about": "bc_posterior_intermuscular_septum_thigh",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Vách gian cơ đùi sau ngăn cách khu đùi trong với vùng đùi sau.",
+    "en": "The posterior intermuscular septum of the thigh separates the medial compartment of the thigh from the posterior compartment."
+   },
+   "sources": [
+    "=tma-fascia-lata",
+    "=vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "f.bc_anteromedial_intermuscular_septum.identity",
+   "about": "bc_anteromedial_intermuscular_septum",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Vách gian cơ trước trong là lá mạc phủ mặt sâu của cơ may; vách này tạo nên thành trước trong của ống cơ khép.",
+    "en": "The anteromedial intermuscular septum is the sheet of fascia on the deep surface of sartorius; it forms the anteromedial wall of the adductor canal."
+   },
+   "sources": [
+    "wp-adductor-canal",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_adductor_canal.identity",
+   "about": "bc_adductor_canal",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Ống cơ khép là một khe giữa các cơ ở mặt trong của 1/3 giữa đùi.",
+    "en": "The adductor canal is a passage between the muscles on the medial side of the middle third of the thigh."
+   },
+   "sources": [
+    "wp-adductor-canal",
+    "=tyh-co-mong-dui",
+    "=tma-adductor-canal"
+   ]
+  },
+  {
+   "id": "f.bc_adductor_canal.walls",
+   "about": "bc_adductor_canal",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Ống nằm giữa cơ rộng trong, cơ may và các cơ khép; cơ khép dài và cơ khép lớn tạo nên thành sau của ống.",
+    "en": "It lies between vastus medialis, sartorius and the adductors; adductor longus and adductor magnus form its posterior wall."
+   },
+   "sources": [
+    "wp-adductor-canal",
+    "=tyh-co-mong-dui",
+    "=tma-adductor-canal"
+   ]
+  },
+  {
+   "id": "f.bc_adductor_canal.contents",
+   "about": "bc_adductor_canal",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Trong ống có động mạch đùi, tĩnh mạch đùi, thần kinh hiển và nhánh của thần kinh đùi tới cơ rộng trong.",
+    "en": "It contains the femoral artery, the femoral vein, the saphenous nerve and the branch of the femoral nerve to vastus medialis."
+   },
+   "sources": [
+    "wp-adductor-canal",
+    "=tyh-co-mong-dui",
+    "=tma-adductor-canal"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_bone.femur",
+   "about": "bc_thigh_bone",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Xương đùi là xương duy nhất của đùi.",
+    "en": "The femur is the only bone of the thigh."
+   },
+   "sources": [
+    "=tma-femur",
+    "=wp-femur"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_anterior_compartment.muscles",
+   "about": "bc_thigh_anterior_compartment",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Cơ tứ đầu đùi (cơ thẳng đùi và ba cơ rộng) và cơ may nằm trong khu đùi trước.",
+    "en": "Quadriceps femoris (rectus femoris and the three vasti) and sartorius lie in the anterior compartment of the thigh."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-thigh-anterior",
+    "wp-fascial-compartments-of-thigh",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_anterior_compartment.nerve",
+   "about": "bc_thigh_anterior_compartment",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Các cơ này do thần kinh đùi chi phối.",
+    "en": "These muscles are supplied by the femoral nerve."
+   },
+   "sources": [
+    "=tma-thigh-anterior",
+    "wp-anterior-compartment-of-thigh"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_medial_compartment.muscles",
+   "about": "bc_thigh_medial_compartment",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Các cơ khép (dài, ngắn và lớn) và cơ thon nằm trong khu đùi trong.",
+    "en": "The adductors (longus, brevis and magnus) and gracilis lie in the medial compartment of the thigh."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-thigh-medial",
+    "wp-fascial-compartments-of-thigh",
+    "=tyh-co-mong-dui"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_medial_compartment.nerve",
+   "about": "bc_thigh_medial_compartment",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Thần kinh bịt là thần kinh chính của khu này.",
+    "en": "The obturator nerve is the main nerve of this compartment."
+   },
+   "sources": [
+    "wp-medial-compartment-of-thigh",
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-thigh-medial"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_posterior_compartment.muscles",
+   "about": "bc_thigh_posterior_compartment",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Cơ nhị đầu đùi, cơ bán gân và cơ bán màng nằm ở vùng đùi sau.",
+    "en": "Biceps femoris, semitendinosus and semimembranosus lie in the posterior compartment of the thigh."
+   },
+   "sources": [
+    "=vtt-bai-giang-giai-phau-2026",
+    "=tma-hamstrings",
+    "=tyh-co-mong-dui",
+    "wp-fascial-compartments-of-thigh"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_posterior_compartment.nerve",
+   "about": "bc_thigh_posterior_compartment",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Các cơ này do thần kinh ngồi chi phối.",
+    "en": "These muscles are supplied by the sciatic nerve."
+   },
+   "sources": [
+    "=tma-hamstrings",
+    "=tyh-co-mong-dui",
+    "wp-posterior-compartment-of-thigh"
+   ]
+  },
+  {
+   "id": "f.bc_thigh_fascia.compartments",
+   "about": "bc_thigh_fascia",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_thigh_*"
+   ],
+   "text": {
+    "vi": "Mạc đùi và các vách gian cơ chia các cơ đùi thành ba khu: trước, trong và sau.",
+    "en": "The fascia lata and the intermuscular septa divide the muscles of the thigh into three compartments: anterior, medial and posterior."
+   },
+   "sources": [
+    "wp-fascial-compartments-of-thigh",
+    "=tma-fascia-lata",
+    "=tyh-co-mong-dui"
+   ]
+  }
+ ],
+ "not_in": {},
+ "notes": [
+  "Names. The Võ Trường Toản book (pages 112 to 121, figures 5.5 and 5.7) decides: 'mạc đùi', 'vách gian cơ đùi ngoài', 'vách gian cơ đùi trong' (also 'vách gian cơ trong'), 'ống cơ khép', and for the groups 'khu đùi trước' and 'khu đùi trong' (its headings 'các cơ khu đùi trước', 'các cơ khu đùi trong'; both lie in its 'vùng đùi trước') and 'vùng đùi sau'. Its figures label the same three 'khoang đùi trước', 'khoang đùi trong', 'khoang đùi sau'; Y Hà Nội says 'ngăn trước', 'ngăn trong', 'ngăn sau'.",
+  "The sheet behind adductor magnus: the book describes it without a name ('một màng xơ rất mỏng sau cơ khép lớn' between the two regions of the thigh), TeachMeAnatomy calls it the posterior intermuscular septum. No Vietnamese source was found that names it, so 'vách gian cơ đùi sau' is formed like the book's two other names and marked as a draft name; it has no Latin line (Terminologia Anatomica 1998 has no such term).",
+  "The sheet under sartorius: Y Hà Nội alone names it, 'vách gian cơ trước trong (hay mạc dưới cơ may)': the first is the name, the second the other name, marked as a name from one source. Terminologia Anatomica 1998: A04.7.03.007 Septum intermusculare vastoadductorium, English 'anteromedial intermuscular septum; subsartorial fascia'. No Vietnamese source was found for 'ống Hunter', so the canal has no Vietnamese other name.",
+  "How many septa: the books count them differently. Wikipedia (after Gray 1918) has two, a lateral and a medial; TeachMeAnatomy three (medial, lateral, posterior); Y Hà Nội three (lateral, medial, anteromedial or subsartorial). No card states a number. The drawing has the lateral and the medial one, the sheet between the medial and the posterior group (the book's thin sheet behind adductor magnus), and the sheet under sartorius over the canal.",
+  "Not stated because the sources differ: to which group pectineus belongs (the book, Y Hà Nội and Wikipedia: the medial one; TeachMeAnatomy: the anterior one) and whether iliopsoas counts with the anterior group; on which side of the adductor canal vastus medialis and sartorius lie (TeachMeAnatomy and Y Hà Nội: vastus medialis laterally, sartorius anteromedially; Wikipedia: vastus medialis in front, sartorius medially). The cards name the muscles round the canal and only its posterior wall, on which all three agree. Not stated for want of a second source: that the femoral vein lies behind the artery in the canal (TeachMeAnatomy), that the sheet under sartorius stretches from vastus medialis to the adductors (Wikipedia), that the end of the obturator nerve runs in the canal (Y Hà Nội), that the medial septum is the thinner one (Wikipedia).",
+  "Latin lines (TA98, read at ifaa.unifr.ch on 2026-12-23; added by hand as for the leg): A04.7.03.002 Fascia lata, A04.7.03.004 Septum intermusculare femoris laterale, A04.7.03.005 Septum intermusculare femoris mediale, A04.7.03.006 Canalis adductorius, A04.7.03.007 Septum intermusculare vastoadductorium; the groups A04.7.01.002 Compartimentum femoris anterius, A04.7.01.003 Compartimentum femoris posterius, A04.7.01.004 Compartimentum femoris mediale.",
+  "The models at this level (y 0.657 m), told to the coordinator on 2026-12-23: the model of vastus medialis lies against the femur only on its front inner side; the inner and back inner surface of the shaft is touched by the models of adductor longus and adductor magnus, which in life reach only the linea aspera. The cut shows the models as they are, so the medial septum meets the bone about a quarter turn further forward than the linea aspera; its card says that its position is approximate. To be cut again when the muscle models are corrected."
+ ],
+ "measures": {
+  "about": "What the drawing of the thigh follows beyond facts_research_8.json, 'measures' (tools/bone_tissue/limb_cut.py); real mm.",
+  "from_the_models": "As in the leg. The iliotibial tract is a part of the muscle layer: its own outline, joined to the fascia lata where it lies and drawn pale like a tendon. The femoral nerve and the lateral femoral cutaneous nerve are met in several places, each a branch: a branch lies among the muscles or under the skin where the model has it.",
+  "drawn_round_them": "The fascia lata 1.0 mm; the three septa 0.5 mm along the borders between the groups; the adductor canal is the pocket of loose tissue (0.8 mm) round the femoral artery, the femoral vein and the saphenous nerve; the sheet under sartorius 0.5 mm, lining the face of sartorius that lies on the canal. Every card of these says that the thickness, the position or the shape is approximate.",
+  "bone": "Compact bone of the femur's shaft as in the femur's own view (tools/bone_tissue/femur_cut.py): 7.0 mm on the inner and 6.5 mm on the outer side of the middle of the shaft, going evenly from the one to the other round the bone."
+ }
+}

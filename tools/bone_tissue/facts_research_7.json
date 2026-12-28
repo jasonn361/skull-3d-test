@@ -1,0 +1,1452 @@
+{
+ "about": "The teeth's views (regions cut_tooth_11 to cut_tooth_17 and cut_tooth_41 to cut_tooth_47, tools/bone_tissue/tooth_cut.py): facts of their own (two publishers or more each; a source with = in front is one the app already has), shared facts that they leave out, and what the drawing is measured from (2026-12-22).",
+ "facts": [
+  {
+   "id": "f.bc_tooth_model.layers",
+   "about": "bc_tooth_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Men răng phủ thân răng, chất xương răng phủ chân răng; bên dưới là ngà răng bao quanh tủy răng.",
+    "en": "Enamel covers the crown and cementum the root; beneath both lies the dentine, which surrounds the pulp."
+   },
+   "sources": [
+    "=kh-anatomy-of-the-tooth",
+    "=tyh-mieng-thuc-quan",
+    "=msd-giai-phau-rang"
+   ]
+  },
+  {
+   "id": "f.bc_periodontium.identity",
+   "about": "bc_periodontium",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Mô nha chu gồm các mô bao quanh và nâng đỡ răng: lợi, dây chằng quanh răng, chất xương răng và xương quanh huyệt răng.",
+    "en": "The periodontium comprises the tissues that surround and support the tooth: the gingiva, the periodontal ligament, the cementum and the bone around the socket."
+   },
+   "sources": [
+    "rvc-periodontium",
+    "wp-periodontium"
+   ]
+  },
+  {
+   "id": "f.bc_tooth_jaw.identity",
+   "about": "bc_tooth_jaw",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Mỗi răng cắm trong một huyệt răng của xương hàm.",
+    "en": "Each tooth is implanted in a socket of the jaw."
+   },
+   "sources": [
+    "=kh-anatomy-of-the-tooth",
+    "=tyh-mieng-thuc-quan"
+   ]
+  },
+  {
+   "id": "f.bc_tooth_supply.identity",
+   "about": "bc_tooth_supply",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Mạch máu và thần kinh đi vào tủy răng qua lỗ đỉnh chân răng.",
+    "en": "Vessels and nerves enter the pulp through the apical foramen."
+   },
+   "sources": [
+    "=dartmouth-bha-mouth",
+    "orban-pulp",
+    "statpearls-histology-tooth",
+    "elsevier-dental-pulp"
+   ]
+  },
+  {
+   "id": "f.bc_enamel.identity",
+   "about": "bc_enamel",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Men răng phủ thân răng; đây là mô cứng nhất của cơ thể.",
+    "en": "Enamel covers the crown of the tooth; it is the hardest tissue of the body."
+   },
+   "sources": [
+    "=kh-anatomy-of-the-tooth",
+    "orban-enamel",
+    "elsevier-enamel"
+   ]
+  },
+  {
+   "id": "f.bc_enamel.thickness",
+   "about": "bc_enamel",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Men răng dày nhất ở các múi răng và rìa cắn, mỏng dần về phía cổ răng.",
+    "en": "Enamel is thickest over the cusps and the incisal edge and becomes thinner towards the neck of the tooth."
+   },
+   "sources": [
+    "statpearls-histology-tooth",
+    "orban-enamel",
+    "elsevier-enamel"
+   ]
+  },
+  {
+   "id": "f.bc_enamel.mineral",
+   "about": "bc_enamel",
+   "kind": "composition",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Khoảng 96% men răng là chất khoáng.",
+    "en": "About 96% of enamel is mineral."
+   },
+   "sources": [
+    "orban-enamel",
+    "libretexts-sheldahl-teeth",
+    "elsevier-enamel"
+   ]
+  },
+  {
+   "id": "f.bc_enamel.no_renewal",
+   "about": "bc_enamel",
+   "kind": "composition",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Men răng đã hình thành không còn tế bào và không thể tự tái tạo.",
+    "en": "Mature enamel contains no cells and cannot be renewed."
+   },
+   "sources": [
+    "statpearls-histology-tooth",
+    "libretexts-sheldahl-teeth",
+    "wp-tooth-enamel",
+    "elsevier-enamel",
+    "dentalcare-enamel-formation"
+   ]
+  },
+  {
+   "id": "f.bc_enamel.rods",
+   "about": "bc_enamel",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Men răng gồm các trụ men chạy từ ngà răng ra phía bề mặt răng.",
+    "en": "Enamel consists of rods that run outwards from the dentine towards the surface of the tooth."
+   },
+   "sources": [
+    "orban-enamel",
+    "elsevier-enamel-prisms",
+    "statpearls-histology-tooth",
+    "libretexts-sheldahl-teeth"
+   ]
+  },
+  {
+   "id": "f.bc_dentine.identity",
+   "about": "bc_dentine",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Ngà răng tạo nên phần lớn của răng, nằm dưới men răng và chất xương răng, bao quanh tủy răng.",
+    "en": "Dentine forms the bulk of the tooth; it lies beneath the enamel and the cementum and surrounds the pulp."
+   },
+   "sources": [
+    "orban-dentin",
+    "elsevier-dentin",
+    "=tyh-mieng-thuc-quan"
+   ]
+  },
+  {
+   "id": "f.bc_dentine.hardness",
+   "about": "bc_dentine",
+   "kind": "composition",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Ngà răng cứng hơn xương nhưng mềm hơn men răng.",
+    "en": "Dentine is harder than bone but softer than enamel."
+   },
+   "sources": [
+    "orban-dentin",
+    "statpearls-histology-tooth",
+    "elsevier-dentin"
+   ]
+  },
+  {
+   "id": "f.bc_dentine.tubules",
+   "about": "bc_dentine",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Ngà răng có vô số ống ngà rất nhỏ, tỏa từ tủy răng ra phía ngoài.",
+    "en": "Dentine is traversed by countless minute tubules that radiate outwards from the pulp."
+   },
+   "sources": [
+    "wp-dentin",
+    "elsevier-dentin",
+    "orban-dentin",
+    "=kh-anatomy-of-the-tooth"
+   ]
+  },
+  {
+   "id": "f.bc_dentine.mineral",
+   "about": "bc_dentine",
+   "kind": "composition",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Khoảng 70% ngà răng là chất khoáng.",
+    "en": "About 70% of dentine is mineral."
+   },
+   "sources": [
+    "statpearls-histology-tooth",
+    "orban-dentin",
+    "libretexts-sheldahl-teeth",
+    "elsevier-dentin"
+   ]
+  },
+  {
+   "id": "f.bc_dentine.sensitivity",
+   "about": "bc_dentine",
+   "kind": "function",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Ngà răng nhạy cảm với tiếp xúc và nhiệt độ.",
+    "en": "Dentine is sensitive to touch and to temperature."
+   },
+   "sources": [
+    "=msd-giai-phau-rang",
+    "wp-dentin"
+   ]
+  },
+  {
+   "id": "f.bc_cementum.identity",
+   "about": "bc_cementum",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Chất xương răng là một lớp mỏng giống xương, phủ ngà răng ở chân răng; các sợi của dây chằng quanh răng bám vào lớp này.",
+    "en": "Cementum is a thin, bone-like layer that covers the dentine of the root; the fibres of the periodontal ligament are anchored in it."
+   },
+   "sources": [
+    "libretexts-sheldahl-teeth",
+    "statpearls-histology-tooth",
+    "orban-cementum",
+    "essentials-cementum"
+   ]
+  },
+  {
+   "id": "f.bc_cementum.thickness",
+   "about": "bc_cementum",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Chất xương răng mỏng nhất ở cổ răng và dày nhất ở gần đỉnh chân răng, khoảng 0,15–0,2 mm.",
+    "en": "Cementum is thinnest at the neck of the tooth and thickest near the apex of the root, where it is about 0.15–0.2 mm thick."
+   },
+   "sources": [
+    "orban-cementum",
+    "essentials-cementum"
+   ]
+  },
+  {
+   "id": "f.bc_cementum.avascular",
+   "about": "bc_cementum",
+   "kind": "composition",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Chất xương răng không có mạch máu.",
+    "en": "Cementum contains no blood vessels."
+   },
+   "sources": [
+    "libretexts-sheldahl-teeth",
+    "wp-cementum",
+    "essentials-cementum"
+   ]
+  },
+  {
+   "id": "f.bc_dental_pulp.identity",
+   "about": "bc_dental_pulp",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Tủy răng là mô liên kết mềm nằm giữa răng, có nhiều mạch máu và thần kinh.",
+    "en": "The pulp is the soft connective tissue in the centre of the tooth, rich in blood vessels and nerves."
+   },
+   "sources": [
+    "statpearls-histology-tooth",
+    "=kh-anatomy-of-the-tooth",
+    "elsevier-dental-pulp",
+    "orban-pulp"
+   ]
+  },
+  {
+   "id": "f.bc_dental_pulp.horns",
+   "about": "bc_dental_pulp",
+   "kind": "shape",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_13",
+    "cut_tooth_14",
+    "cut_tooth_15",
+    "cut_tooth_16",
+    "cut_tooth_17",
+    "cut_tooth_43",
+    "cut_tooth_44",
+    "cut_tooth_45",
+    "cut_tooth_46",
+    "cut_tooth_47"
+   ],
+   "text": {
+    "vi": "Dưới mỗi múi răng, tủy răng nhô lên thành một sừng tủy.",
+    "en": "Beneath each cusp the pulp projects as a pulp horn."
+   },
+   "sources": [
+    "orban-pulp",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_pulp_chamber.identity",
+   "about": "bc_pulp_chamber",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Buồng tủy là phần rộng của ổ tủy, nằm trong thân răng.",
+    "en": "The pulp chamber is the wide part of the pulp cavity, within the crown."
+   },
+   "sources": [
+    "=tyh-mieng-thuc-quan",
+    "=dartmouth-bha-mouth",
+    "=kh-anatomy-of-the-tooth"
+   ]
+  },
+  {
+   "id": "f.bc_pulp_chamber.age",
+   "about": "bc_pulp_chamber",
+   "kind": "development",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Buồng tủy hẹp dần theo tuổi.",
+    "en": "The pulp chamber becomes smaller with age."
+   },
+   "sources": [
+    "orban-pulp",
+    "wp-pulp-tooth",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.identity",
+   "about": "bc_root_canal",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Ống tủy chân răng là phần hẹp của ổ tủy, chạy trong chân răng, từ buồng tủy tới lỗ đỉnh chân răng.",
+    "en": "The root canal is the narrow part of the pulp cavity; it runs through the root from the pulp chamber to the apical foramen."
+   },
+   "sources": [
+    "=tyh-mieng-thuc-quan",
+    "=kh-anatomy-of-the-tooth",
+    "=dartmouth-bha-mouth"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_11",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_11"
+   ],
+   "text": {
+    "vi": "Chân răng này hầu như luôn chỉ có một ống tủy.",
+    "en": "This root nearly always contains a single canal."
+   },
+   "sources": [
+    "razumova-2018",
+    "iqbal-2022",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_12",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_12"
+   ],
+   "text": {
+    "vi": "Chân răng này hầu như luôn chỉ có một ống tủy.",
+    "en": "This root nearly always contains a single canal."
+   },
+   "sources": [
+    "razumova-2018",
+    "iqbal-2022",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_13",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_13"
+   ],
+   "text": {
+    "vi": "Chân răng này hầu như luôn chỉ có một ống tủy.",
+    "en": "This root nearly always contains a single canal."
+   },
+   "sources": [
+    "razumova-2018",
+    "iqbal-2022",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_14",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_14"
+   ],
+   "text": {
+    "vi": "Răng này thường có hai ống tủy: một ở phía má và một ở phía khẩu cái.",
+    "en": "This tooth usually has two canals, one on the buccal side and one on the palatal side."
+   },
+   "sources": [
+    "razumova-2018",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_15",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_15"
+   ],
+   "text": {
+    "vi": "Răng này có một hoặc hai ống tủy.",
+    "en": "This tooth has one or two canals."
+   },
+   "sources": [
+    "razumova-2018",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_16",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_16"
+   ],
+   "text": {
+    "vi": "Răng này có ba hoặc bốn ống tủy; chân ngoài gần thường có hai ống.",
+    "en": "This tooth has three or four canals; the mesiobuccal root usually contains two."
+   },
+   "sources": [
+    "razumova-2018",
+    "=wp-maxillary-first-molar",
+    "=dove-mb2-locating",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_17",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_17"
+   ],
+   "text": {
+    "vi": "Răng này có ba hoặc bốn ống tủy; ống thứ tư, nếu có, nằm ở chân ngoài gần.",
+    "en": "This tooth has three or four canals; the fourth, when present, lies in the mesiobuccal root."
+   },
+   "sources": [
+    "razumova-2018",
+    "=tamanh-rang-so-7",
+    "=dove-mb2-locating"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_41",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_41"
+   ],
+   "text": {
+    "vi": "Chân răng này thường có một ống tủy, nhưng một số răng có hai.",
+    "en": "This root usually contains one canal, but some teeth have two."
+   },
+   "sources": [
+    "iqbal-2022",
+    "mirhosseini-2019",
+    "razumova-2018",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_42",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_42"
+   ],
+   "text": {
+    "vi": "Chân răng này thường có một ống tủy, nhưng một số răng có hai.",
+    "en": "This root usually contains one canal, but some teeth have two."
+   },
+   "sources": [
+    "iqbal-2022",
+    "mirhosseini-2019",
+    "razumova-2018",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_43",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_43"
+   ],
+   "text": {
+    "vi": "Chân răng này thường chỉ có một ống tủy.",
+    "en": "This root usually contains a single canal."
+   },
+   "sources": [
+    "razumova-2018",
+    "iqbal-2022",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_44",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_44"
+   ],
+   "text": {
+    "vi": "Chân răng này thường có một ống tủy, nhưng một số răng có hai.",
+    "en": "This root usually contains one canal, but some teeth have two."
+   },
+   "sources": [
+    "razumova-2018",
+    "kolarkodi-2023",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_45",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_45"
+   ],
+   "text": {
+    "vi": "Chân răng này thường có một ống tủy, nhưng một số răng có hai.",
+    "en": "This root usually contains one canal, but some teeth have two."
+   },
+   "sources": [
+    "razumova-2018",
+    "kolarkodi-2023",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_46",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_46"
+   ],
+   "text": {
+    "vi": "Răng này thường có ba ống tủy: hai ở chân gần và một ở chân xa.",
+    "en": "This tooth usually has three canals: two in the mesial root and one in the distal root."
+   },
+   "sources": [
+    "valencia-2010",
+    "akhlaghi-2017",
+    "razumova-2018",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy"
+   ]
+  },
+  {
+   "id": "f.bc_root_canal.count_47",
+   "about": "bc_root_canal",
+   "kind": "number",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_47"
+   ],
+   "text": {
+    "vi": "Răng này thường có ba ống tủy: hai ở chân gần và một ở chân xa.",
+    "en": "This tooth usually has three canals: two in the mesial root and one in the distal root."
+   },
+   "sources": [
+    "=tamanh-rang-so-7",
+    "=s2-pocketdentistry-ed-to-endodontic-and-restorative-therapy",
+    "razumova-2018"
+   ]
+  },
+  {
+   "id": "f.bc_apical_foramen.identity",
+   "about": "bc_apical_foramen",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Lỗ đỉnh chân răng là lỗ mở của ống tủy ở đỉnh chân răng; mạch máu và thần kinh của tủy răng đi qua lỗ này.",
+    "en": "The apical foramen is the opening of the root canal at the apex of the root; the vessels and nerves of the pulp pass through it."
+   },
+   "sources": [
+    "=tyh-mieng-thuc-quan",
+    "=kh-anatomy-of-the-tooth",
+    "=dartmouth-bha-mouth",
+    "statpearls-histology-tooth"
+   ]
+  },
+  {
+   "id": "f.bc_apical_foramen.beside",
+   "about": "bc_apical_foramen",
+   "kind": "position",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Lỗ này thường không nằm đúng ở đỉnh chân răng mà hơi lệch sang một bên.",
+    "en": "The foramen often lies not at the very apex of the root but slightly to one side."
+   },
+   "sources": [
+    "manva-2020",
+    "wolf-2017",
+    "orban-pulp"
+   ]
+  },
+  {
+   "id": "f.bc_gingiva.identity",
+   "about": "bc_gingiva",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Lợi là phần niêm mạc miệng bao quanh cổ răng và phủ lên xương quanh các huyệt răng.",
+    "en": "The gingiva is the part of the oral mucosa that surrounds the necks of the teeth and covers the bone around the sockets."
+   },
+   "sources": [
+    "orban-gingiva",
+    "wp-gums",
+    "=tyh-mieng-thuc-quan",
+    "=msd-giai-phau-rang",
+    "=dartmouth-bha-mouth"
+   ]
+  },
+  {
+   "id": "f.bc_gingiva.attached",
+   "about": "bc_gingiva",
+   "kind": "attachment",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Phần lớn lợi dính chặt vào xương bên dưới; chỉ có bờ lợi sát răng là tự do.",
+    "en": "Most of the gingiva is firmly bound to the underlying bone; only its margin next to the tooth is free."
+   },
+   "sources": [
+    "orban-gingiva",
+    "wp-gums"
+   ]
+  },
+  {
+   "id": "f.bc_gingiva.keratin",
+   "about": "bc_gingiva",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Mặt ngoài của lợi có biểu mô sừng hóa bao phủ; trong rãnh lợi, biểu mô không sừng hóa.",
+    "en": "The external surface of the gingiva is covered by keratinised epithelium; within the sulcus the epithelium is not keratinised."
+   },
+   "sources": [
+    "orban-gingiva",
+    "statpearls-periodontium",
+    "elsevier-gingival-epithelium"
+   ]
+  },
+  {
+   "id": "f.bc_gingival_sulcus.identity",
+   "about": "bc_gingival_sulcus",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Rãnh lợi là khe hẹp giữa mặt răng và bờ lợi tự do.",
+    "en": "The gingival sulcus is the narrow groove between the surface of the tooth and the free margin of the gingiva."
+   },
+   "sources": [
+    "orban-gingiva",
+    "wp-gingival-sulcus"
+   ]
+  },
+  {
+   "id": "f.bc_gingival_sulcus.depth",
+   "about": "bc_gingival_sulcus",
+   "kind": "clinical",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Ở lợi khỏe mạnh, rãnh lợi sâu không quá khoảng 3 mm.",
+    "en": "In healthy gingiva the sulcus is no more than about 3 mm deep."
+   },
+   "sources": [
+    "wp-gingival-sulcus",
+    "healthline-gingival-sulcus",
+    "colgate-gingival-sulcus"
+   ]
+  },
+  {
+   "id": "f.lig.periodontal.identity",
+   "about": "lig.periodontal",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Dây chằng quanh răng gồm các bó sợi nối chất xương răng với thành huyệt răng và giữ răng trong huyệt.",
+    "en": "The periodontal ligament consists of bundles of fibres that attach the cementum to the wall of the socket and hold the tooth in it."
+   },
+   "sources": [
+    "libretexts-sheldahl-teeth",
+    "=wp-periodontal-fiber",
+    "elsevier-oblique-fibers",
+    "=kh-periodontal-ligament"
+   ]
+  },
+  {
+   "id": "f.lig.periodontal.oblique",
+   "about": "lig.periodontal",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Phần lớn các bó sợi chạy chếch từ thành huyệt răng tới chất xương răng, hướng về phía đỉnh chân răng; các bó này chịu phần lớn lực nhai.",
+    "en": "Most of its bundles run obliquely from the wall of the socket to the cementum, inclined towards the apex of the root; they bear most of the force of mastication."
+   },
+   "sources": [
+    "dh-tooth",
+    "orban-periodontal-membrane",
+    "elsevier-oblique-fibers"
+   ]
+  },
+  {
+   "id": "f.lig.periodontal.thickness",
+   "about": "lig.periodontal",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Dây chằng dày khoảng 0,15–0,38 mm, mỏng nhất ở khoảng giữa chân răng.",
+    "en": "The ligament is about 0.15–0.38 mm thick and is thinnest near the middle of the root."
+   },
+   "sources": [
+    "orban-periodontal-membrane",
+    "wp-periodontal-ligament"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.tooth",
+   "about": "bc_compact_bone",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Thành huyệt răng là một lá xương đặc mỏng; mặt ngoài và mặt trong của xương hàm cũng là các bản xương đặc.",
+    "en": "The wall of the socket is a thin layer of compact bone; the external and internal surfaces of the jaw are also formed by plates of compact bone."
+   },
+   "sources": [
+    "orban-jaws",
+    "wp-alveolar-process",
+    "elsevier-alveolar-process",
+    "baghdad-alveolar-bone"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.tooth",
+   "about": "bc_spongy_bone",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_tooth_*"
+   ],
+   "text": {
+    "vi": "Xương xốp nằm giữa thành huyệt răng và các bản xương đặc ở mặt ngoài và mặt trong của xương hàm.",
+    "en": "Spongy bone lies between the wall of the socket and the plates of compact bone on the external and internal surfaces of the jaw."
+   },
+   "sources": [
+    "orban-jaws",
+    "wp-alveolar-process",
+    "elsevier-alveolar-process",
+    "baghdad-alveolar-bone"
+   ]
+  },
+  {
+   "id": "f.bc_yellow_marrow.jaw",
+   "about": "bc_yellow_marrow",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_tooth_4*"
+   ],
+   "text": {
+    "vi": "Ở người trưởng thành, tủy trong xương hàm dưới quanh răng thường là tủy vàng.",
+    "en": "In the adult the marrow of the mandible around the teeth is usually yellow marrow."
+   },
+   "sources": [
+    "orban-jaws",
+    "sekiya-2012"
+   ]
+  },
+  {
+   "id": "f.nerve.inferior_alveolar.teeth",
+   "about": "nerve.inferior_alveolar",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_45",
+    "cut_tooth_46",
+    "cut_tooth_47"
+   ],
+   "text": {
+    "vi": "Các răng cối lớn và răng cối nhỏ thứ hai hàm dưới nhận sợi thần kinh trực tiếp từ thần kinh huyệt răng dưới trong ống hàm dưới.",
+    "en": "The lower molars and second premolar receive their nerve fibres directly from the inferior alveolar nerve in the mandibular canal."
+   },
+   "sources": [
+    "=wp-inferior-alveolar-nerve",
+    "=kh-teeth-innervation"
+   ]
+  },
+  {
+   "id": "f.nerve.incisive.teeth",
+   "about": "nerve.incisive",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_41",
+    "cut_tooth_42",
+    "cut_tooth_43",
+    "cut_tooth_44"
+   ],
+   "text": {
+    "vi": "Nhánh răng cửa của thần kinh huyệt răng dưới chi phối cảm giác cho răng cửa, răng nanh và răng cối nhỏ thứ nhất hàm dưới.",
+    "en": "The incisive branch of the inferior alveolar nerve supplies the lower incisors, canine and first premolar."
+   },
+   "sources": [
+    "=wp-inferior-alveolar-nerve",
+    "=kh-teeth-innervation"
+   ]
+  },
+  {
+   "id": "f.nerve.anterior_superior_alveolar.teeth",
+   "about": "nerve.anterior_superior_alveolar",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_11",
+    "cut_tooth_12",
+    "cut_tooth_13"
+   ],
+   "text": {
+    "vi": "Thần kinh huyệt răng trên – trước chi phối cảm giác cho răng cửa và răng nanh hàm trên.",
+    "en": "The anterior superior alveolar nerve supplies the upper incisors and canine."
+   },
+   "sources": [
+    "=wp-anterior-superior-alveolar-nerve",
+    "=kh-teeth-innervation"
+   ]
+  },
+  {
+   "id": "f.nerve.middle_superior_alveolar.teeth",
+   "about": "nerve.middle_superior_alveolar",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_14",
+    "cut_tooth_15"
+   ],
+   "text": {
+    "vi": "Thần kinh huyệt răng trên – giữa chi phối cảm giác cho các răng cối nhỏ hàm trên.",
+    "en": "The middle superior alveolar nerve supplies the upper premolars."
+   },
+   "sources": [
+    "=wp-middle-superior-alveolar-nerve",
+    "=kh-teeth-innervation"
+   ]
+  },
+  {
+   "id": "f.nerve.posterior_superior_alveolar.teeth",
+   "about": "nerve.posterior_superior_alveolar",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_16",
+    "cut_tooth_17"
+   ],
+   "text": {
+    "vi": "Thần kinh huyệt răng trên – sau chi phối cảm giác cho các răng cối lớn hàm trên.",
+    "en": "The posterior superior alveolar nerve supplies the upper molars."
+   },
+   "sources": [
+    "=wp-posterior-superior-alveolar-nerve",
+    "=kh-teeth-innervation"
+   ]
+  },
+  {
+   "id": "f.artery.inferior_alveolar.teeth",
+   "about": "artery.inferior_alveolar",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_4*"
+   ],
+   "text": {
+    "vi": "Động mạch huyệt răng dưới chạy cùng thần kinh trong ống hàm dưới và cấp máu cho các răng hàm dưới.",
+    "en": "The inferior alveolar artery runs with the nerve in the mandibular canal and supplies the lower teeth."
+   },
+   "sources": [
+    "=wp-inferior-alveolar-artery",
+    "=kh-teeth-innervation"
+   ]
+  },
+  {
+   "id": "f.artery.anterior_superior_alveolar.teeth",
+   "about": "artery.anterior_superior_alveolar",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_11",
+    "cut_tooth_12",
+    "cut_tooth_13"
+   ],
+   "text": {
+    "vi": "Các động mạch huyệt răng trên – trước cấp máu cho răng cửa và răng nanh hàm trên.",
+    "en": "The anterior superior alveolar arteries supply the upper incisors and canine."
+   },
+   "sources": [
+    "=wp-infraorbital-artery",
+    "=kh-teeth-innervation"
+   ]
+  },
+  {
+   "id": "f.artery.posterior_superior_alveolar.teeth",
+   "about": "artery.posterior_superior_alveolar",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_14",
+    "cut_tooth_15",
+    "cut_tooth_16",
+    "cut_tooth_17"
+   ],
+   "text": {
+    "vi": "Động mạch huyệt răng trên – sau, nhánh của động mạch hàm, cấp máu cho các răng cối lớn và răng cối nhỏ hàm trên.",
+    "en": "The posterior superior alveolar artery, a branch of the maxillary artery, supplies the upper molars and premolars."
+   },
+   "sources": [
+    "=wp-posterior-superior-alveolar-artery",
+    "=kh-teeth-innervation"
+   ]
+  },
+  {
+   "id": "f.vein.inferior_alveolar.teeth",
+   "about": "vein.inferior_alveolar",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_4*"
+   ],
+   "text": {
+    "vi": "Tĩnh mạch huyệt răng dưới nhận máu từ các răng hàm dưới và xương hàm dưới.",
+    "en": "The inferior alveolar vein drains the lower teeth and the mandible."
+   },
+   "sources": [
+    "=kh-teeth-innervation",
+    "elsevier-inferior-alveolar-vein"
+   ]
+  },
+  {
+   "id": "f.bc_superior_alveolar_veins.teeth",
+   "about": "bc_superior_alveolar_veins",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_tooth_1*"
+   ],
+   "text": {
+    "vi": "Các tĩnh mạch huyệt răng trên nhận máu từ các răng hàm trên.",
+    "en": "The superior alveolar veins drain the upper teeth."
+   },
+   "sources": [
+    "=kh-teeth-innervation",
+    "elsevier-posterior-superior-alveolar-vein",
+    "elsevier-anterior-superior-alveolar-vein"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_tooth_*"
+   ],
+   "why": "osteons are not drawn in these views"
+  },
+  "f.bc_spongy_bone.location": {
+   "views": [
+    "cut_tooth_*"
+   ],
+   "why": "it is about the long bones; the views have their own fact"
+  },
+  "f.bc_yellow_marrow.location": {
+   "views": [
+    "cut_tooth_*"
+   ],
+   "why": "it is about the marrow cavity of the long bones; the lower teeth have their own fact"
+  }
+ },
+ "sources": [
+  {
+   "id": "orban-enamel",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 3: Enamel",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_3",
+   "lang": "en"
+  },
+  {
+   "id": "orban-dentin",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 4: The dentin",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_4",
+   "lang": "en"
+  },
+  {
+   "id": "orban-pulp",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 5: Pulp",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_5",
+   "lang": "en"
+  },
+  {
+   "id": "orban-cementum",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 6: Cementum",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_6",
+   "lang": "en"
+  },
+  {
+   "id": "orban-periodontal-membrane",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 7: Periodontal membrane",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_7",
+   "lang": "en"
+  },
+  {
+   "id": "orban-jaws",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 8: Maxilla and mandible (alveolar process)",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_8",
+   "lang": "en"
+  },
+  {
+   "id": "orban-gingiva",
+   "title": "Orban BJ (ed.). Oral Histology and Embryology (1944), chapter 9: The oral mucous membrane",
+   "publisher": "orban-1944",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Book_-_Oral_Histology_and_Embryology_(1944)_9",
+   "lang": "en"
+  },
+  {
+   "id": "statpearls-histology-tooth",
+   "title": "Histology, Tooth (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://statpearls.com/point-of-care/131375",
+   "lang": "en"
+  },
+  {
+   "id": "statpearls-periodontium",
+   "title": "Histology, Periodontium (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://statpearls.com/point-of-care/131376",
+   "lang": "en"
+  },
+  {
+   "id": "libretexts-sheldahl-teeth",
+   "title": "Sheldahl L. Histology and Embryology for Dental Hygiene, 1.4: Histology of the teeth and periodontal tissue (LibreTexts)",
+   "publisher": "libretexts",
+   "url": "https://med.libretexts.org/Bookshelves/Allied_Health/Histology_and_Embryology_for_Dental_Hygiene_(Sheldahl)/01%3A_Chapters/1.04%3A_histology_of_the_teeth_and_periodontal_tissue",
+   "lang": "en"
+  },
+  {
+   "id": "essentials-cementum",
+   "title": "Chiego DJ. Essentials of Oral Histology and Embryology: A Clinical Approach, chapter 10: Cementum",
+   "publisher": "essentials-of-oral-histology",
+   "url": "https://dentistry.tiu.edu.iq/wp-content/uploads/2019/10/Cementum.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "dh-tooth",
+   "title": "Tooth, advanced (Digital Histology)",
+   "publisher": "digital-histology",
+   "url": "https://digitalhistology.org/organs-systems/digestive/oral-cavity/tooth/advanced/advanced-tooth/",
+   "lang": "en"
+  },
+  {
+   "id": "rvc-periodontium",
+   "title": "Periodontal tissues: the periodontium (Royal Veterinary College, dentistry review)",
+   "publisher": "rvc",
+   "url": "https://www.rvc.ac.uk/Review/Dentistry/Periodontal/perTissues/periodontium.html",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-enamel",
+   "title": "Enamel (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/enamel-tissue/enamel/15283",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-enamel-prisms",
+   "title": "Enamel prisms (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/enamel-tissue/enamel-prisms/15168",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-dentin",
+   "title": "Dentin (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/micro-anatomy/dentin/15558",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-dental-pulp",
+   "title": "Dental pulp (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/dental-pulp-tissue/dental-pulp/16123",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-alveolar-process",
+   "title": "Alveolar process of mandible (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/micro-anatomy/alveolar-process-of-mandible/16319",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-oblique-fibers",
+   "title": "Oblique fibers (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/gingiva/oblique-fibers/15463",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-gingival-epithelium",
+   "title": "Gingival epithelium (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/tooth-mandibular-first-molar/gingiva/gingival-epithelium/15550",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-inferior-alveolar-vein",
+   "title": "Inferior alveolar vein (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/inferior-alveolar-vein/16718",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-posterior-superior-alveolar-vein",
+   "title": "Posterior superior alveolar vein (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/posterior-superior-alveolar-vein-left/16529",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-anterior-superior-alveolar-vein",
+   "title": "Anterior superior alveolar vein (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/anterior-superior-alveolar-vein-left/20670",
+   "lang": "en"
+  },
+  {
+   "id": "wp-periodontium",
+   "title": "Periodontium",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Periodontium",
+   "lang": "en"
+  },
+  {
+   "id": "wp-periodontal-ligament",
+   "title": "Periodontal ligament",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Periodontal_ligament",
+   "lang": "en"
+  },
+  {
+   "id": "wp-gingival-sulcus",
+   "title": "Gingival sulcus",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gingival_sulcus",
+   "lang": "en"
+  },
+  {
+   "id": "wp-cementum",
+   "title": "Cementum",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cementum",
+   "lang": "en"
+  },
+  {
+   "id": "wp-tooth-enamel",
+   "title": "Tooth enamel",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tooth_enamel",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dentin",
+   "title": "Dentin",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dentin",
+   "lang": "en"
+  },
+  {
+   "id": "wp-pulp-tooth",
+   "title": "Pulp (tooth)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pulp_(tooth)",
+   "lang": "en"
+  },
+  {
+   "id": "wp-gums",
+   "title": "Gums",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gums",
+   "lang": "en"
+  },
+  {
+   "id": "wp-alveolar-process",
+   "title": "Alveolar process",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alveolar_process",
+   "lang": "en"
+  },
+  {
+   "id": "baghdad-alveolar-bone",
+   "title": "Al-Ghaban N. Alveolar bone (process). Lecture, College of Dentistry, University of Baghdad, 2021",
+   "publisher": "university-of-baghdad",
+   "url": "https://codental.uobaghdad.edu.iq/wp-content/uploads/sites/14/2021/03/Alveolar-boneprocess-Dr.-Nada-AL-Ghaban2021.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "sekiya-2012",
+   "title": "Sekiya K, Sakai O, Watanabe M, et al. Age-related changes of bone marrow in the mandible with quantitative MRI. ISMRM 2012, abstract 3693",
+   "publisher": "ismrm",
+   "url": "https://archive.ismrm.org/2012/3693.html",
+   "lang": "en"
+  },
+  {
+   "id": "healthline-gingival-sulcus",
+   "title": "What is the gingival sulcus? (Healthline)",
+   "publisher": "healthline",
+   "url": "https://www.healthline.com/health/gingival-sulcus",
+   "lang": "en"
+  },
+  {
+   "id": "colgate-gingival-sulcus",
+   "title": "What is the gingival sulcus? (Colgate)",
+   "publisher": "colgate",
+   "url": "https://colgate.com/en-us/oral-health/mouth-and-teeth-anatomy/what-is-the-gingival-sulcus",
+   "lang": "en"
+  },
+  {
+   "id": "dentalcare-enamel-formation",
+   "title": "Enamel formation (dentalcare.com, continuing education course 714)",
+   "publisher": "dentalcare",
+   "url": "https://www.dentalcare.com/en-us/ce-courses/ce714/enamel-formation",
+   "lang": "en"
+  },
+  {
+   "id": "razumova-2018",
+   "title": "Razumova S, Brago A, Khaskhanova L, Howijieh A, Barakat H, Manvelyan A. A cone-beam computed tomography scanning of the root canal system of permanent teeth among the Moscow population. International Journal of Dentistry 2018;2018:2615746",
+   "publisher": "international-journal-of-dentistry",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6176338/",
+   "lang": "en"
+  },
+  {
+   "id": "iqbal-2022",
+   "title": "Iqbal A, Karobari MI, Alam MK, et al. Evaluation of root canal morphology in permanent maxillary and mandibular anterior teeth in Saudi subpopulation using two classification systems: a CBCT study. BMC Oral Health 2022;22:171",
+   "publisher": "bmc-oral-health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092761",
+   "lang": "en"
+  },
+  {
+   "id": "mirhosseini-2019",
+   "title": "Mirhosseini F, Tabrizizadeh M, Nateghi N, et al. Evaluation of root canal anatomy in mandibular incisors using CBCT imaging technique in an Iranian population. Journal of Dentistry (Shiraz) 2019;20(1):24-29",
+   "publisher": "journal-of-dentistry-shiraz",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6421322",
+   "lang": "en"
+  },
+  {
+   "id": "kolarkodi-2023",
+   "title": "Kolarkodi SH. The importance of cone-beam computed tomography in endodontic therapy: a review. The Saudi Dental Journal 2023;35(7):780-784",
+   "publisher": "saudi-dental-journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10658366",
+   "lang": "en"
+  },
+  {
+   "id": "valencia-2010",
+   "title": "de Pablo OV, Estevez R, Peix Sanchez M, Heilborn C, Cohenca N. Root anatomy and canal configuration of the permanent mandibular first molar: a systematic review. Journal of Endodontics 2010;36(12):1919-1931",
+   "publisher": "journal-of-endodontics",
+   "url": "https://abacus.universidadeuropea.com/entities/publication/89291884-5b4e-4f7c-888f-e865414c3673",
+   "lang": "en"
+  },
+  {
+   "id": "akhlaghi-2017",
+   "title": "Akhlaghi NM, Khalilak Z, Vatanpour M, et al. Root canal anatomy and morphology of mandibular first molars in a selected Iranian population: an in vitro study. Iranian Endodontic Journal 2017 (doi 10.22037/iej.2017.18)",
+   "publisher": "iranian-endodontic-journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5282387",
+   "lang": "en"
+  },
+  {
+   "id": "manva-2020",
+   "title": "Manva MZ, Sheereen S, Hans MK, Alroomy R, Mallineni SK. Morphometric analysis of the apical foramina in extracted human teeth. Folia Morphologica 2020 (doi 10.5603/FM.a2020.0143)",
+   "publisher": "folia-morphologica",
+   "url": "https://core.ac.uk/download/357190822.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "wolf-2017",
+   "title": "Wolf TG, Paque F, Patyna MS, Willershausen B, Briseno-Marroquin B. Three-dimensional analysis of the physiological foramen geometry of maxillary and mandibular molars by means of micro-CT. International Journal of Oral Science 2017;9(3):151-157",
+   "publisher": "international-journal-of-oral-science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5709546",
+   "lang": "en"
+  }
+ ],
+ "notes": [
+  "Depth of the gingival sulcus: Orban 1944 gives 0 to 6 mm for teeth of all kinds; Wikipedia, Healthline and Colgate give up to 3 mm (1 to 3 mm) for healthy gums; Gargiulo 1961 measured 0.69 mm on average (as quoted by Dimensions of Dental Hygiene). The card gives only the limit for healthy gums. Drawn: 0.7 to 1.0 mm.",
+  "Where the veins of the teeth end: Kenhub leads the superior alveolar veins and the inferior alveolar vein to the pterygoid plexus; Complete Anatomy (Elsevier) leads the posterior superior and the inferior alveolar vein to the maxillary vein and the anterior superior one to the infraorbital vein. The sources differ, so no card says where they end.",
+  "Number of roots of the upper first premolar: the skull's own card holds this fact back, because the sources differ; these views say nothing about it. The app's tooth has two roots, and the cut goes through both.",
+  "Canals of the upper second premolar: two canals in 82% (Razumova 2018), 'one or two' (Wheeler's, as Pocket Dentistry gives it). The card says only 'one or two'. The app's tooth has two roots; drawn with one canal in each.",
+  "Canals of the upper molars: the first one has four canals in 59.8% (Razumova 2018), its mesiobuccal root a second canal in 50 to 90% (Wikipedia, Coelho 2018) or 68.2% (Barbhai 2022, review of 25 CBCT studies, https://pmc.ncbi.nlm.nih.gov/articles/PMC9408299/). The same review finds one canal the commonest single form of that root (Vertucci type I 33.3%, type II 27.2%, type IV 26.4%); the sources differ on how two canals run. Drawn with one canal in this root in both upper molars, and every card of the root canal says so. For the second molar the sources differ on whether three canals or four are commoner (Tam Anh hospital: usually three; Razumova 2018: four in 51.5%; Wheeler's: four): the card says 'three or four'.",
+  "Canals of the lower first molar: the skull's own card holds its count back (one source there). Here: three canals in 61.3% and two canals in the mesial root in 94.4% (de Pablo 2010, review), three in 78.6% (Razumova 2018), mesial root two canals in 100% (Akhlaghi 2017), three with two in the mesial root (Wheeler's).",
+  "The nerve of the lower first premolar: by the skull's own card (Wikipedia, Kenhub) the incisive branch supplies it; Radiopaedia names only the canine and the incisors for that branch. In the app's jaw the mental foramen lies 2.6 mm behind the plane of this tooth's cut and 5.4 mm in front of the second premolar's; in front of it only a thin canal goes on in the model (0.9 mm wide under the first premolar, 0.6 to 1.0 mm under the canine). So the mandibular canal is drawn under the second premolar and the molars, and the incisive branch without a canal in the four teeth in front of them.",
+  "Which nerve supplies the mesiobuccal root of the upper first molar (the middle or the posterior superior alveolar nerve) is not stated: the skull's cards name the posterior one for the molars, and so does this view.",
+  "Marrow of the upper jaw: only Orban 1944 was found ('the marrow of the jaws is usually fatty'); the MRI studies are of the mandible (Sekiya 2012; Nakashima 1999, J Kyushu Dental Society 53(4):514, finds mixed signal in many mandibles of all ages). The fact about yellow marrow is shown with the lower teeth only; with the upper teeth the card says that the kind of marrow drawn is approximate.",
+  "Enamel rods: Orban 1944 lets them run to the surface, Complete Anatomy to within 20 micrometres of it. The card says 'toward the surface'.",
+  "Why the pulp chamber gets smaller with age (dentine goes on forming on its walls) is in Orban 1944; the other two sources were not read for the cause, so the card states only the change.",
+  "Latin names (Terminologia Anatomica 1998, as listed in Tandlaegebladet 2002;106(4):298, https://tandlaegebladet.dk/media/5nsda02u/tb-2002-04-298-1.pdf): enamelum, dentinum, cementum, pulpa dentis, cavitas coronae, canalis radicis dentis, foramen apicis dentis, gingiva, sulcus gingivalis. The periodontal ligament keeps the name the app has (periodontium, TA98: periodontium; periodontal membrane)."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows (tools/bone_tissue/tooth_cut.py); real mm unless stated. No card states these unless a fact above does. The whole tooth is drawn 4 times larger than real, the piece of the gum's edge 16 times.",
+  "tooth_and_jaw": "The outer shapes are the app's own: tooth and jaw from models/skull_full.glb, the neck line and the cusps from the painted landmarks. The app's teeth are up to 1.26 times larger than average ones; lengths measured in average teeth grow with the height of the crown.",
+  "enamel": "By tooth and by place (contact areas, facial and lingual side, cusps or edge, grooves): 0.6 to 1.6; the table ENAMEL in tooth_cut.py. Read from: Kent Academic Repository 10803 (https://kar.kent.ac.uk/10803/); a paper of the National Museum of Nature and Science, Tokyo (kahaku.go.jp, file 18078.pdf); Dental Press Journal of Orthodontics (https://www.scielo.br/j/dpjo/a/rYQSxpYGDR3RTwfMSSFDC8v); https://pmc.ncbi.nlm.nih.gov/articles/PMC10229113; Diagnostics 2024;14(22):2518 (https://www.mdpi.com/2075-4418/14/22/2518); BMC Oral Health 2023;23:971; https://pmc.ncbi.nlm.nih.gov/articles/PMC4283744. Up to 2 to 2.5 on the cusps (Orban 1944, Complete Anatomy), about 1.5 (Hanoi textbook). The card calls the thickness approximate.",
+  "pulp_chamber_of_molars": "Cusp tip to the chamber's roof 6.3; height of the chamber 1.5 to 2.0; floor to the place where the roots part 3.0; roof at the level of the neck line in 98% (Deutsch and Musikant, as given by dentistrytoday.com). Khojastepour 2008 (https://pmc.ncbi.nlm.nih.gov/articles/PMC3834639), bitewing radiographs of first molars, lower: 4.44/3.74, 4.10/3.61, 3.90/3.50, 5.10/5.65, 5.41/5.64, 2.32/1.65, 2.89/3.31, 5.22/4.78, 10.41/10.45; upper: 3.88/3.00, 3.29/2.79, 2.79/2.65, 5.45/6.19, 5.90/6.46, 3.19/2.11, 2.86/3.51, 6.02/5.92, 11.54/11.94 (its nine landmarks, two age groups). Drawn: the tables PULP, WALL, FLOOR, TALL, DENT. The card calls the pulp's shape approximate.",
+  "canals_and_openings": "Openings (narrow/wide diameter): upper first molar mesiobuccal 0.24/0.33, distobuccal 0.22/0.31, palatal 0.33/0.42; upper second molar 0.24/0.41, 0.22/0.33, 0.33/0.44; lower first molar mesial 0.24/0.39, distal 0.30/0.46; lower second molar mesial 0.25/0.47, distal 0.31/0.47; 0.4 to 1.05 from the root's tip (Wolf 2017, https://pmc.ncbi.nlm.nih.gov/articles/PMC5709546). Diameters higher up: Scientific Reports 2023 (https://www.nature.com/articles/s41598-023-41967-9). Dentine wall round the canals: https://pmc.ncbi.nlm.nih.gov/articles/PMC7006201, https://pmc.ncbi.nlm.nih.gov/articles/PMC4739359. Drawn: the table CANAL; each opening 0.55 above the tip, a little to one side.",
+  "cementum": "20 to 50 micrometres at the neck, 150 to 200 at the tip (Orban 1944); 30 to 60 and 150 to 200 (Chiego). Drawn in the whole tooth 0.10 to 0.22 (thicker than real: the card says so), in the enlarged piece 0.05 to 0.18.",
+  "ligament": "0.15 to 0.38; at the bone's edge, the middle of the root and the tip: incisors 0.33/0.25/0.28, molars 0.22/0.15/0.26 (Orban 1944, after Coolidge); about 0.2 (Hanoi textbook). Drawn: 0.30/0.20/0.28.",
+  "bone": "Socket wall (alveolar bone proper) thin compact bone: drawn 0.28. Outer plates 1.5 to 3 at the back teeth, thinner in the upper jaw and at the front teeth (Wikipedia, Orban 1944, Baghdad lecture): the table PLATES. The bone's edge lies 1 to 2 below the neck line: drawn 1.0 to 1.55 in all 14 teeth. The card calls the thickness of the compact bone approximate; the trabeculae are drawn thicker and further apart than real.",
+  "gum": "Sulcus 0.69, epithelium on the tooth 0.97, fibres on the root 1.07 (Gargiulo 1961, as given by https://dimensionsofdentalhygiene.com/the-concept-of-biologic-width/); the groove on the outside 0.5 to 1.5 from the gum's margin (Orban 1944). Drawn: the margin 0.8 to 1.2 above the neck line in all 14 teeth, 1.0 thick over the bone, the gum going on 4 below the neck line (the lining of the mouth beyond it is not drawn).",
+  "canal_of_the_jaw": "In the model the hollow is about 1.2 wide under the second premolar; a real one is 2 to 3.4 wide: drawn 2.5 wide, kept 0.9 clear of the roots (in the model it touches the root of the second premolar). The card calls its position approximate.",
+  "nerves_and_vessels": "Drawn thicker than real so that they can be seen (the card says so); where they run in the bone outside the canals is not measured."
+ }
+}

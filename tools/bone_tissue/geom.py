@@ -18,17 +18,28 @@ from shapely.geometry.polygon import orient
 
 
 class Mesh:
-    def __init__(self, pos=None, nrm=None, tri=None):
+    def __init__(self, pos=None, nrm=None, tri=None, pale=False, line=0.0):
         self.pos = np.zeros((0, 3)) if pos is None else np.asarray(pos, float)
         self.nrm = np.zeros((0, 3)) if nrm is None else np.asarray(nrm, float)
         self.tri = np.zeros((0, 3), np.int64) if tri is None else np.asarray(tri, np.int64)
+        # which corners the app draws in its pale tone (js/cel-material.js: tendon, COLOR_0 alpha 0): every other ring of a disc
+        self.pale = np.broadcast_to(np.asarray(pale, bool), (len(self.pos),)).copy()
+        # drawn lines (a ring's fibres), one tone darker than the part whatever the light: 1 on a line, 0 halfway to the next one
+        self.line = np.broadcast_to(np.asarray(line, float), (len(self.pos),)).copy()
 
     def add(self, other):
         n = len(self.pos)
         self.pos = np.vstack([self.pos, other.pos])
         self.nrm = np.vstack([self.nrm, other.nrm])
         self.tri = np.vstack([self.tri, other.tri + n])
+        self.pale = np.concatenate([self.pale, other.pale])
+        self.line = np.concatenate([self.line, other.line])
         return self
+
+    def box(self):
+        """The two corners of the box round it (round its triangles: what was cut away leaves points behind)."""
+        p = self.pos[np.unique(self.tri)]
+        return p.min(0), p.max(0)
 
     def transformed(self, m4):
         m4 = np.asarray(m4, float)
@@ -36,7 +47,7 @@ class Mesh:
         nm = np.linalg.inv(m4[:3, :3]).T
         n = self.nrm @ nm.T
         n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-        out = Mesh(p, n, self.tri.copy())
+        out = Mesh(p, n, self.tri.copy(), self.pale, self.line)
         if np.linalg.det(m4[:3, :3]) < 0:
             out.tri = out.tri[:, [0, 2, 1]]
         return out
@@ -84,6 +95,13 @@ def rot_x(a):
     return m
 
 
+def rot_z(a):
+    c, s = math.cos(a), math.sin(a)
+    m = np.eye(4)
+    m[0, 0], m[0, 1], m[1, 0], m[1, 1] = c, -s, s, c
+    return m
+
+
 def scale(k):
     m = np.eye(4)
     m[0, 0] = m[1, 1] = m[2, 2] = k
@@ -128,8 +146,9 @@ def _ring_normals(ring, smooth_deg):
     return en, start, end
 
 
-def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls=True):
-    """shape: shapely (Multi)Polygon in the (u, v) plane; the solid runs from w = z0 to w = z1.
+def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls=True, outer=True):
+    """shape: shapely (Multi)Polygon in the (u, v) plane; the solid runs from w = z0 to w = z1 (outer False: without the
+    walls along its outer edge, which another surface closes).
     frame: 4x4 mapping (u, v, w) to model space (default: u = x, v = y, w = z)."""
     out = Mesh()
     for poly in polys_of(shape):
@@ -143,11 +162,26 @@ def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls
             p = np.column_stack([verts, np.full(nv, z0)])
             out.add(Mesh(p, np.tile([0, 0, -1.0], (nv, 1)), tris[:, [0, 2, 1]]))
         if walls:
-            rings = [np.asarray(poly.exterior.coords)[:-1]] + [np.asarray(r.coords)[:-1] for r in poly.interiors]
-            for ring in rings:
+            rings = [np.asarray(poly.exterior.coords)[:-1]] if outer else []
+            for ring in rings + [np.asarray(r.coords)[:-1] for r in poly.interiors]:
                 out.add(_wall(ring, z0, z1, smooth_deg))
     if frame is not None:
         out = out.transformed(frame)
+    return out.oriented()
+
+
+def plate(shape, z, thick):
+    """shape as in prism: a field at the height z that is seen from both sides, its back so much lower. The normals of the back
+    point outward along the field: the app draws the outline of a picked part by pushing its back faces out along their normals,
+    so the line goes all round the field."""
+    out = Mesh()
+    for poly in polys_of(shape):
+        poly = orient(poly, 1.0)
+        verts, tris = triangulate(poly)
+        out.add(Mesh(np.column_stack([verts, np.full(len(verts), z)]), np.tile([0, 0, 1.0], (len(verts), 1)), tris))
+        n = np.vstack([_ring_normals(np.asarray(r.coords)[:-1], 180)[1] for r in (poly.exterior, *poly.interiors)])
+        n = np.column_stack([n, np.full(len(n), -0.3)])
+        out.add(Mesh(np.column_stack([verts, np.full(len(verts), z - thick)]), n / np.linalg.norm(n, axis=1, keepdims=True), tris[:, [0, 2, 1]]))
     return out.oriented()
 
 
@@ -290,14 +324,19 @@ def weld(m, tol=1e-7):
     used = np.unique(m.tri.reshape(-1))
     remap = np.full(len(m.pos), -1)
     remap[used] = np.arange(len(used))
-    m = Mesh(m.pos[used], m.nrm[used], remap[m.tri])
-    key = np.round(np.hstack([m.pos / tol, m.nrm * 1000]))
+    m = Mesh(m.pos[used], m.nrm[used], remap[m.tri], m.pale[used], m.line[used])
+    key = np.round(np.hstack([m.pos / tol, m.nrm * 1000] + ([m.pale[:, None], m.line[:, None]] if m.pale.any() or m.line.any() else [])))
     _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
     inv = inv.reshape(-1)
-    return Mesh(m.pos[first], m.nrm[first], inv[m.tri])
+    return Mesh(m.pos[first], m.nrm[first], inv[m.tri], m.pale[first], m.line[first])
 
 
 # ------------------------------------------------------------------ file
+# what a drawn line writes: the app draws pale where COLOR_0's alpha is under 0.5 and one tone darker where _AUX's y is under
+# 0.72 (a hollow), so with these two a line is as broad in both: a good fifth of the way to the middle between two lines
+LINE_ALPHA, LINE_AUX = 0.64, 0.64
+
+
 def write_glb(path, parts, copyright_text):
     """parts: list of (id, Mesh). Writes one node per part with extras.part_id and the region attributes."""
     blobs = []
@@ -335,20 +374,16 @@ def write_glb(path, parts, copyright_text):
         views[v]['byteStride'] = 12
         accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC3'})
         attrs['NORMAL'] = len(accessors) - 1
-        col = np.full((n, 4), 65535, np.uint16)
-        v = view(col.tobytes(), 34962)
-        views[v]['byteStride'] = 8
-        accessors.append({'bufferView': v, 'componentType': 5123, 'count': n, 'type': 'VEC4', 'normalized': True})
-        attrs['COLOR_0'] = len(accessors) - 1
-        v = view(nrm.tobytes(), 34962)
-        views[v]['byteStride'] = 12
-        accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC3'})
-        attrs['_SNORMAL'] = len(accessors) - 1
-        aux = np.ones((n, 4), np.float32)
-        v = view(aux.tobytes(), 34962)
-        views[v]['byteStride'] = 16
-        accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC4'})
-        attrs['_AUX'] = len(accessors) - 1
+        attrs['_SNORMAL'] = attrs['NORMAL']        # the shape normal is the surface normal here: stored once
+        # COLOR_0 and _AUX are 1 everywhere in a code-made piece: one 8-bit accessor serves both (but for pale corners and lines)
+        tone, dark = np.full((n, 4), 255, np.uint8), np.full((n, 4), 255, np.uint8)
+        tone[m.pale, 3] = np.round(255 * LINE_ALPHA * m.line[m.pale])
+        dark[:, 1] = np.round(255 * (1 - (1 - LINE_AUX) * m.line))
+        for names, c in ((('COLOR_0',), tone), (('_AUX',), dark)) if m.pale.any() or m.line.any() else ((('COLOR_0', '_AUX'), tone),):
+            v = view(c.tobytes(), 34962)
+            views[v]['byteStride'] = 4
+            accessors.append({'bufferView': v, 'componentType': 5121, 'count': n, 'type': 'VEC4', 'normalized': True})
+            attrs.update({k: len(accessors) - 1 for k in names})
         idx = m.tri.reshape(-1)
         if n < 65536:
             data, ct = idx.astype(np.uint16).tobytes(), 5123
