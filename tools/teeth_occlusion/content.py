@@ -56,7 +56,7 @@ FACTS = [
       "For example, the upper right first molar is 16 in FDI, 3 in Universal and 6┘ in Palmer.", [HAJTO, "wp-dental-notation", "wp-universal-numbering"]),
     # occlusion
     F("f.occlusion.identity", "occlusion", "identity",
-      "Khớp cắn là sự tiếp xúc giữa các răng hàm trên và các răng hàm dưới.",
+      "Khớp cắn là sự tiếp xúc giữa các răng của hàm trên và các răng của hàm dưới.",
       "Occlusion is the contact between the upper and the lower teeth.", ["ontario-dentitions", "usnavy-dt1-31", "wp-occlusion-dentistry"]),
     F("f.occlusion.curves", "occlusion", "shape",
       "Đường cong Spee (theo chiều trước – sau) và đường cong Wilson (theo chiều ngang, từ bên này sang bên kia) cùng tạo nên độ cong của mặt phẳng nhai.",

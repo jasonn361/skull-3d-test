@@ -72,6 +72,8 @@ reading of every sentence that no sample had held.
 | `mỏm gai đốt sống ngực II đến V`, `xương sườn 1 đến 4` | several of a kind take `các` and Roman numerals: `mỏm gai các đốt sống ngực II đến V`, `các xương sườn I đến IV`, `các đốt ngón tay II đến V`; the codes stay (`C5`, `L1–L4`) (full reading) |
 | `gập khuỷu`, `đối chiếu ngón cái`, `khớp bàn ngón` | `gấp khuỷu`, `đối ngón cái`, `khớp bàn – đốt` (`gập góc`, `gập lại` for a bend or a fold are right) (full reading) |
 | `Động tác:` in front of a part that does not contract (a raphe, a common tendon, an aponeurosis) | `Chức năng:` (`Function:` in English) (full reading) |
+| `răng hàm trên`, `răng hàm dưới` for all the teeth of a jaw (`răng hàm` alone is a molar) | `răng của hàm trên`, `răng của hàm dưới`; the names `huyệt răng hàm trên`, `cung răng hàm trên` stay (readings of the inside views and the chest organs) |
+| `cổ chân phải được cắt` (reads as "must be cut") | `cổ chân bên phải được cắt` (the same readings) |
 | `'…'` or `"…"` around a quoted word | `“…”` in both languages (full reading) |
 
 - How to hold a bone starts with `Đặt …`, as the VTT book writes it.

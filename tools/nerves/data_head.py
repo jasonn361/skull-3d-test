@@ -156,7 +156,7 @@ BRANCH_FACTS = {
     ('mandibular', 'lingual_nerve'): ('Thần kinh lưỡi mang cảm giác chung cho hai phần ba trước lưỡi; các sợi vị giác của thừng nhĩ đi cùng thần kinh lưỡi.',
                                       'The lingual nerve carries general sensation from the anterior two thirds of the tongue; the taste fibres of the chorda tympani travel with it.',
                                       [YH, 'wp-lingual-nerve']),
-    ('mandibular', 'inferior_alveolar_nerve'): ('Thần kinh huyệt răng dưới đi vào lỗ hàm dưới, chạy trong ống hàm dưới, cho các nhánh tới răng hàm dưới và tận cùng ở lỗ cằm.',
+    ('mandibular', 'inferior_alveolar_nerve'): ('Thần kinh huyệt răng dưới đi vào lỗ hàm dưới, chạy trong ống hàm dưới, cho các nhánh tới răng của hàm dưới và tận cùng ở lỗ cằm.',
                                                 'The inferior alveolar nerve enters the mandibular foramen, runs in the mandibular canal giving branches to the lower teeth and ends at the mental foramen.',
                                                 [YH, 'wp-inferior-alveolar-nerve']),
     ('mandibular', 'nerve_to_mylohyoid'): ('Thần kinh cơ hàm móng tách từ thần kinh huyệt răng dưới trước khi thần kinh huyệt răng dưới đi vào lỗ hàm dưới, rồi vận động cơ hàm móng và bụng trước cơ nhị thân.',

@@ -51,6 +51,8 @@ SWAPS = {
     'vi': [
         # one label for one line: the card's own word for a muscle's vessels is "Mạch máu" (fact_blood in js/i18n.js)
         (r'^Cấp máu: ', 'Mạch máu: '),
+        # all the teeth of a jaw: "răng hàm" alone is a molar. Not in the names "huyệt răng hàm trên", "cung răng hàm trên"
+        (r'(?<!uyệt )(?<!ổ )(?<!ung )\b([Rr]ăng) hàm (trên|dưới)\b', r'\1 của hàm \2'),
     ],
     'en': [
         # one label for one line: the card's own word for a muscle's nerve is "Nerve" (fact_nerve in js/i18n.js)

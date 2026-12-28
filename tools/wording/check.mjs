@@ -66,6 +66,8 @@ const FAULTS = [
   // (full reading: every sentence that no sample had held)
   [ 'vi', TEXT, vi( '<<gập (khuỷu|gối|cổ|hông|thân|cột sống|các ngón|ngón|cẳng|đùi|cánh tay|bàn|đầu)>>' ), 'the movement of a joint is "gấp" ("gập góc", "gập lại" are right for a bend or a fold)' ],
   [ 'vi', TEXT, vi( '<<khớp bàn ngón>>' ), 'write "khớp bàn – đốt" (one short name for the joints at the base of the fingers and toes)' ],
+  [ 'vi', TEXT, /(?<!huyệt )(?<!ổ )(?<!cung )răng hàm (trên|dưới)(?![\p{L}])/iu, '"răng hàm" alone is a molar: for all the teeth of a jaw write "răng của hàm trên / dưới" (tools/wording/fix.py does it)' ],
+  [ 'vi', TEXT, /(?<!bên )phải được(?![\p{L}])/iu, '"cổ chân phải được cắt" reads as "must be cut": write "cổ chân bên phải được cắt"' ],
   [ 'vi', TEXT, vi( '<<(xương sườn|đốt sống( (cổ|ngực|thắt lưng|cùng|cụt))?|xương bàn tay|xương đốt bàn chân) \\d' ), 'vertebrae, ribs and the bones of hand and foot are counted in Roman numerals: "xương sườn IV", "đốt sống ngực V" (a code stays: T5)' ],
   [ 'vi', TEXT, vi( '<<bám (gốc )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …"; its insertion: "bám tận vào …"' ],
   [ 'vi', TEXT, vi( '<<nguyên ủy (một phần )?từ>>' ), 'a muscle\'s origin: "có nguyên ủy ở …" ("nguyên ủy" is a noun, not a verb)' ],
