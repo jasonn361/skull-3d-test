@@ -11,8 +11,8 @@ ROUTES: "<Z-Anatomy object>#<line>" -> {'way': [...], 'on': {...}, 'r': ...}
 THROUGH: "<object>" or "<object>#<line>" -> muscles (or a joint capsule) it may run inside, because the books have it enter
    or pierce them, or '*' for all; (muscle, height, height) = only there. Every other one is kept clear.
 ORDER: "<object>" or "<object>#<line>" -> {'skin': the direction to the skin ('bone' = away from the nearest bone, or a
-   vector), 'over': muscles it runs on the skin side of ('*' = all), 'under': muscles it runs on the bone side of, 'y':
-   the heights this holds for}. A tendon counts as its muscle.
+   vector), 'over': muscles it runs on the skin side of ('*' = all), 'under': muscles it runs on the bone side of, 'but':
+   muscles that '*' does not mean, 'y': the heights this holds for}. A tendon counts as its muscle.
 BESIDE: textbook relations the check measures on the finished vessels:
    (vessel, (height, height), vessel / bone / muscle / ligament / nerve, at most this many mm from centre line to centre
    line or to the surface, the relation)
@@ -31,6 +31,10 @@ ROUTES = {
     # up under the skin from the groin to the navel in one gentle line
     'Superficial epigastric vein.r#0': {'way': [(-.0268, .9640, .1058), (-.0290, .9500, .1030), (-.0332, .9370, .0980), (-.0378, .9245, .0910), (-.0410, .9113, .0849)]},
     # ---------------------------------------------------------------- thigh
+    # past the cord, a hand's breadth below the groin: its own course in the source, on adductor longus. (The rule that lays
+    # a vein of the skin on every muscle had drawn it 12 mm forward there, onto the cord; ORDER leaves the cord out now.)
+    'Great saphenous vein.r#0': {'way': [(-.0367, .7035, .0333), (-.0364, .7120, .0345), (-.0362, .7218, .0360), (-.0361, .7304, .0373), (-.0359, .7390, .0387),
+                                         (-.0355, .7487, .0401), (-.0347, .7607, .0418)]},
     # through the opening in adductor magnus, between its two parts, to the back of the femur; then close to the bone,
     # the capsule and popliteus: "ở trước, từ trên xuống dưới: diện khoeo xương đùi, bao khớp gối và cơ khoeo" (Y Hà Nội)
     # In the groin it lies in front of pectineus with the deep femoral vein in between (Gray's: "in front of the pectineus,
@@ -171,11 +175,51 @@ ROUTES = {
         (-.0661, .0317, .0150), (-.0670, .0340, .0100), (-.0665, .0358, .0045), (-.0655, .0366, -.0020), (-.0651, .0362, -.0085),
         (-.0652, .0355, -.0145), (-.0652, .0348, -.0220), (-.0640, .0342, -.0290), (-.0622, .0337, -.0360),
         (-.0608, .0332, -.0435), (-.0598, .0355, -.0528), (-.0592, .0405, -.0592), 'end']},
-    # on the sole side of its artery, outside the outer edge of the oblique head of adductor hallucis; the second one
-    # straight to the deep arch
-    'Plantar metatarsal veins.r#1': {'way': [(-.0958, .0372, .0253), (-.0956, .0377, .0208), (-.0949, .0383, .0165), (-.0936, .0388, .0125), 'end']},
-    'Plantar metatarsal veins.r#2': {'way': [
-        (-.1065, .0257, .0322), (-.1053, .0267, .0265), (-.1040, .0277, .0205), (-.1021, .0287, .0150), (-.1002, .0297, .0105), (-.0983, .0312, .0070), 'end']},
+    # The deep arch of the sole. Z-Anatomy has it across the bases of the metatarsals, where the long plantar ligament ends on
+    # them and the oblique head of adductor hallucis arises: there is no way between the two. Measured on 20 feet it crosses
+    # the fourth metatarsal 18.6 +- 4.1 mm in front of its joint with the tarsus, the third 21.0 +- 3.3 mm, the second 23.0 +-
+    # 3.4 mm, and lies 2.8, 2.2 and 0.5 mm beneath their lower surface (J Foot Ankle Res 2018; 11: 57, doi
+    # 10.1186/s13047-018-0300-3); "in the middle third of the foot in all specimens" (Clin Anat 2005; 18: 434, doi
+    # 10.1002/ca.20126). From the end of the lateral plantar artery it runs forward beneath the base of the fifth metatarsal,
+    # turns inwards across the fourth, third and second metatarsal, on the interossei and above the oblique head of adductor
+    # hallucis, and meets the deep plantar artery at the hind end of the first space, close under the second metatarsal
+    # (check() below measures it against those numbers). From there Z-Anatomy's line goes on to the medial plantar artery:
+    # back along the base of the first metatarsal, beneath the tendon of fibularis longus, to where it ran.
+    'Plantar arch.r#0': {'way': [
+        (-.1022, .0221, -.0071), (-.1023, .0228, -.0028), (-.1029, .0249, .0027), (-.1046, .0246, .0060), (-.1062, .0245, .0090), (-.1070, .0245, .0110),
+        (-.1073, .0256, .0160), (-.1067, .0271, .0210), (-.1043, .0301, .0271), (-.1012, .0344, .0327), (-.0962, .0379, .0341), (-.0912, .0430, .0359),
+        (-.0872, .0444, .0356), (-.0852, .0448, .0334), (-.0838, .0432, .0306), (-.0828, .0412, .0275), (-.0822, .0394, .0248), (-.0818, .0383, .0225),
+        (-.0806, .0360, .0175), (-.0790, .0357, .0123)]},
+    # the deep plantar artery comes down through the hind end of the first space and meets the arch beneath it
+    'Deep plantar artery.r#0': {'way': ['start', (-.0872, .0444, .0356), (-.0854, .0466, .0346), (-.0836, .0494, .0326), (-.0827, .0517, .0331)]},
+    # the four plantar metatarsal arteries leave the arch where it now crosses their spaces, and three of their branches
+    # that go up between the bones leave it at the hind end of their space
+    'Plantar metatarsal arteries.r#0': {'way': ['start', (-.0872, .0444, .0356), (-.0860, .0412, .0386), (-.0846, .0366, .0425)]},
+    'Plantar metatarsal arteries.r#1': {'way': ['start', (-.1012, .0344, .0327), (-.0995, .0329, .0419)]},
+    'Plantar metatarsal arteries.r#2': {'way': ['start', (-.1067, .0271, .0210), (-.1066, .0280, .0310)]},
+    'Plantar metatarsal arteries.r#3': {'way': ['start', (-.1070, .0245, .0110), (-.1102, .0230, .0198)]},
+    'Perforating branches of plantar metatarsal arteries.r#4': {'way': ['start', (-.1043, .0301, .0271), (-.1045, .0376, .0297)]},
+    'Perforating branches of plantar metatarsal arteries.r#2': {'way': ['start', (-.0962, .0379, .0341), (-.0974, .0396, .0388)]},
+    'Perforating branches of plantar metatarsal arteries.r#6': {'way': ['start', (-.1046, .0246, .0060), (-.1061, .0265, .0117)]},
+    # The venous arch runs with the arterial one ("các tĩnh mạch sâu chạy kèm theo các ĐM cùng tên", VTT), on its sole side:
+    # there is room for it there all along, and the plantar metatarsal veins, which come from the front and from below, end in
+    # it beneath the places where their arteries leave the arch. Behind the first space it lies on the inner side of the
+    # artery, as it did, and goes on to the medial plantar veins.
+    'Plantar venous arch.r#0': {'way': [
+        (-.0797, .0357, .0053), (-.0788, .0364, .0160), (-.0798, .0370, .0210), (-.0816, .0374, .0248), (-.0829, .0388, .0276), (-.0839, .0408, .0306),
+        (-.0853, .0424, .0333), (-.0872, .0420, .0355), (-.0912, .0406, .0358), (-.0962, .0355, .0340), (-.1012, .0320, .0325), (-.1043, .0277, .0270),
+        (-.1066, .0248, .0210), (-.1071, .0233, .0160), (-.1068, .0222, .0110), (-.1045, .0223, .0060), (-.1029, .0225, .0027), (-.1025, .0205, -.0028),
+        (-.1024, .0194, -.0071), (-.10232, .01797, -.01111), 'end']},
+    'Plantar metatarsal veins.r#0': {'way': [(-.0831, .0361, .0425), (-.0844, .0386, .0390), (-.0859, .0406, .0368), (-.0872, .0420, .0355), 'end']},
+    'Plantar metatarsal veins.r#1': {'way': [(-.0992, .0303, .0396), (-.1000, .0313, .0356), (-.1012, .0320, .0325), 'end']},
+    'Plantar metatarsal veins.r#2': {'way': [(-.1059, .0263, .0294), (-.1062, .0256, .0250), (-.1066, .0248, .0210), 'end']},
+    'Plantar metatarsal veins.r#3': {'way': [(-.1102, .0207, .0220), (-.1088, .0214, .0165), (-.1068, .0222, .0110), 'end']},
+    # three veins that go up between the bones with those branches (the source has them among the intercapitular veins)
+    # left the plantar metatarsal veins where these ended in the arch: they leave the arch now, and pass the artery in front
+    # of it (the last one on its inner side)
+    'Intercapitular veins of foot.r#4': {'way': ['start', (-.0962, .0355, .0340), (-.0973, .0365, .0367)]},
+    'Intercapitular veins of foot.r#6': {'way': ['start', (-.1043, .0277, .0270), (-.1046, .0315, .0296), (-.1047, .0359, .0308)]},
+    'Intercapitular veins of foot.r#7': {'way': ['start', (-.1045, .0223, .0060), (-.1030, .0248, .0072), (-.1024, .0276, .0086), (-.1057, .0290, .0134)]},
     # ---------------------------------------------------------------- buttock
     # "đi qua khuyết ngồi lớn tới vùng mông" below piriformis; "đi xuống giữa mấu chuyển lớn và củ ngồi cùng với các thần kinh
     # ngồi và bì đùi sau, ở trước cơ mông lớn, tới tận phần trên của đùi" (Y Hà Nội), medial to the sciatic nerve
@@ -234,7 +278,7 @@ FLEXORS = ['flexor_digitorum_longus', 'flexor_digitorum_brevis', 'quadratus_plan
 
 ORDER = {
     # under the skin, so on everything: "các tĩnh mạch nông: nằm trong lớp mỡ dưới da" (VTT, Y Hà Nội)
-    'Great saphenous vein.r': {'skin': 'bone', 'over': '*'},
+    'Great saphenous vein.r': {'skin': 'bone', 'over': '*', 'but': ['cremaster']},     # (the cord hangs down in front of the thigh, 6 to 12 mm from the vein: no muscle it runs on)
     'Small saphenous vein.r': {'skin': 'bone', 'over': '*', 'y': (0.0, .400)},     # (then it goes in between the heads of gastrocnemius)
     'Dorsal venous arch of foot.r': {'skin': BACK, 'over': '*'},
     'Dorsal metatarsal veins.r': {'skin': BACK, 'over': '*'},
@@ -277,6 +321,8 @@ OUT, IN, AHEAD = (-1, 0, 0), (1, 0, 0), (0, 0, 1)
 # where a vessel turns sharply by nature
 BENDS = [
     ('Genicular veins.r#1', (-.0674, .4089, -.0616), 12, 55, 'down behind the inner condyle of the tibia, then forward below it'),
+    ('Plantar arch.r#0', (-.0872, .0444, .0356), 9, 110, 'the arch ends at the hind end of the first space, in the deep plantar artery; the line turns back there'),
+    ('Plantar venous arch.r#0', (-.0872, .0420, .0355), 9, 110, 'it turns with the artery'),
 ]
 
 ROWS = [
@@ -298,9 +344,7 @@ ROWS = [
     (('y', .085), AHEAD, ['tibia', 'vein.great_saphenous'], 'the great saphenous vein ascends in front of the medial malleolus'),
 ]
 
-EXCEPT = [
-    ('vein.great_saphenous', 'cremaster'),      # the cord hangs down in front of the thigh and beside the vein, it is no muscle the vein runs on
-]
+EXCEPT = []
 
 
 # They lie on the ligaments and joint capsules, not in them. In the sole the vessels pass the ligament between the heads of
@@ -308,3 +352,38 @@ EXCEPT = [
 # its vein go beneath the fibular collateral ligament.
 BANDS = {'deep_transverse_metatarsal': SOLE, 'long_plantar': SOLE, 'plantar_metatarsal': SOLE, 'plantar_tarsometatarsal': SOLE,
          ('Inferior lateral genicular artery.r#0', 'fibular_collateral'): IN}
+
+
+# The deep plantar arch against the bones (J Foot Ankle Res 2018; 11: 57, 20 feet): for the second, third and fourth
+# metatarsal, how far in front of the bone's joint with the tarsus the arch crosses it (mm, mean and standard deviation), and
+# how far beneath the bone's lower surface it lies there
+ARCH = {2: (23.0, 3.4, 0.5, 0.7), 3: (21.0, 3.3, 2.2, 1.5), 4: (18.6, 4.1, 2.8, 1.8)}
+
+
+def check(world, lines):
+    """What planes.py does not see: the deep plantar arch crosses the metatarsals where it was measured (within one standard
+    deviation), and no further beneath them than two."""
+    import numpy as np
+    bad = []
+    _, P, R, _ = lines['artery.deep_plantar_arch_r'][0]
+    for k, (far, sd, deep, spread) in ARCH.items():
+        name = f'metatarsal_{k}_r'
+        mesh = world.bones.m.mesh(name)
+        V = np.asarray(mesh.vertices)
+        c = V.mean(0)
+        u = np.linalg.svd(V - c, full_matrices=False)[2][0]
+        u = u if u[2] > 0 else -u                                              # (along the bone, towards the toe)
+        h = (V - c) @ u
+        back = np.where(h < h.min() + 0.0035)[0]
+        joint = h[back[np.asarray(mesh.vertex_normals)[back] @ u < -0.5]].mean()   # (its face for the tarsus looks back along it)
+        side = np.cross(u, (0, 1, 0))
+        along = (P - c) @ u
+        on = np.where((along > joint - 0.005) & (along < h.max()))[0]
+        i = on[np.abs((P[on] - c) @ side).argmin()]                            # (seen from the sole: where the arch passes the bone's middle line)
+        d = (along[i] - joint) * 1000
+        gap = (world.bones.m(name).closest(P[i:i + 1])[1][0] - R[i]) * 1000
+        if abs(d - far) > sd:
+            bad.append(f'artery.deep_plantar_arch crosses metatarsal {k} {d:.1f} mm in front of its joint with the tarsus (measured {far} +- {sd})')
+        if gap > deep + 2 * spread:
+            bad.append(f'artery.deep_plantar_arch lies {gap:.1f} mm beneath metatarsal {k} (measured {deep} +- {spread})')
+    return bad
