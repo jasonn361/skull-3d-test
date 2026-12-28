@@ -1342,6 +1342,50 @@
      "kind": "rule",
      "rating": "clean",
      "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.tensor_tympani.action"
+      ],
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tyh-tai"
+       },
+       {
+        "ref": "huettenbrink-1989"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ nói việc nó làm: cơ căng màng nhĩ kéo cán xương búa vào trong và làm căng màng nhĩ.",
+      "en": "The name gives its action: tensor tympani draws the handle of the malleus inwards and tenses the eardrum."
+     },
+     "why": {
+      "vi": "Cơ còn lại của tai giữa mang tên xương nó bám vào: cơ bàn đạp.",
+      "en": "The other muscle of the middle ear is named after the bone it inserts on: stapedius."
+     },
+     "id": "muscle.tensor_tympani.t1",
+     "subject": "muscle.tensor_tympani",
+     "refers_to": [
+      "muscle.tensor_tympani"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
       "en"
      ],
      "origin": {
@@ -1368,7 +1412,7 @@
       "vi": "Cơ căng màng nhĩ bám vào xương búa, cơ bàn đạp bám vào xương bàn đạp.",
       "en": "Tensor tympani inserts on the malleus, stapedius on the stapes."
      },
-     "id": "muscle.tensor_tympani.t1",
+     "id": "muscle.tensor_tympani.t2",
      "subject": "muscle.tensor_tympani",
      "refers_to": [
       "muscle.tensor_tympani",

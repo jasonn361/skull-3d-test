@@ -49,12 +49,10 @@ def tips_of(name, m, facts):
     row = lambda kind, langs, vi, en, why, told, origin: {  # noqa: E731
         'kind': kind, 'rating': 'clean', 'langs': langs, 'origin': origin, 'text': {'vi': vi, 'en': en}, 'why': {'vi': why[0], 'en': why[1]}, 'id': f'{eid}.t{len(out) + 1}', 'subject': eid,
         'refers_to': told, 'checked': {'vi_reader': None, 'status': 'checked'}}
-    if m['tip']:
-        told = [f for f in facts if f['id'] in ((does,) if m['group'] == 'hn_auricular' else (f'f.{eid}.identity', f'f.{eid}.insertion'))]
-        why = (('Ba cơ tai đều được đặt tên như vậy: trước, sau và trên.', 'All three auricular muscles are named this way: anterior, posterior and superior.') if m['group'] == 'hn_auricular'
-               else ('Xương bàn đạp là xương nhỏ nhất của cơ thể.', 'The stapes is the smallest bone of the body.'))
-        out.append(row('rule', ['vi', 'en'], *m['tip'], why, [eid], {'type': 'from-facts', 'label': 'Mẹo nhớ', 'facts': [f['id'] for f in told],
-                       'sources': list({s['ref']: s for f in told for s in f['sources']}.values()), 'wording_copied': False}))
+    told = [f for f in facts if f['id'] in {f'f.{eid}.{k}' for k in m.get('told', ('action',))}]
+    why = m.get('why', ('Ba cơ tai đều được đặt tên như vậy: trước, sau và trên.', 'All three auricular muscles are named this way: anterior, posterior and superior.'))
+    out.append(row('rule', ['vi', 'en'], *m['tip'], why, [eid], {'type': 'from-facts', 'label': 'Mẹo nhớ', 'facts': [f['id'] for f in told],
+                   'sources': list({s['ref']: s for f in told for s in f['sources']}.values()), 'wording_copied': False}))
     if m['group'] == 'hn_ossicular':
         vi, en, why_vi, why_en, sources = W.ST
         out.append(row('rule', ['en'], vi, en, (why_vi, why_en), [eid, f'f.{eid}.nerve'], {'type': 'circulating-en', 'label': 'Mẹo nhớ quốc tế', 'sources': refs(sources), 'wording_copied': False}))

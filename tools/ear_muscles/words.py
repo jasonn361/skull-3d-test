@@ -78,7 +78,9 @@ MUSCLES = {
         action=('kéo cán xương búa vào trong, làm căng màng nhĩ và ấn xương bàn đạp vào cửa sổ bầu dục', 'draws the handle of the malleus inwards, which tenses the eardrum and presses the stapes into the oval window', [VTT, HN_EAR, HUT]),
         nerve=('một nhánh của thần kinh hàm dưới (V3)', 'a branch of the mandibular nerve (V3)', [HN_EAR, GRAY, KT, RT]),
         blood=('động mạch nhĩ trên, nhánh của động mạch màng não giữa', 'the superior tympanic artery, a branch of the middle meningeal artery', [KT, ET, WT]),
-        more=[], tip=None, play=True,
+        more=[], play=True,
+        tip=('Tên cơ nói việc nó làm: cơ căng màng nhĩ kéo cán xương búa vào trong và làm căng màng nhĩ.', 'The name gives its action: tensor tympani draws the handle of the malleus inwards and tenses the eardrum.'),
+        why=('Cơ còn lại của tai giữa mang tên xương nó bám vào: cơ bàn đạp.', 'The other muscle of the middle ear is named after the bone it inserts on: stapedius.'), told=('action',),
         role=('Stiffens the chain of ear bones, so that loud sounds are damped before they reach the inner ear.', 'Làm chuỗi xương con cứng lại, nhờ đó tiếng to yếu bớt trước khi vào tai trong.', [WT, RT], [['damp', 'reduc', 'loud'], ['sound', 'noise']])),
     'stapedius': dict(
         names=('cơ bàn đạp', 'stapedius'), group='hn_ossicular', home='ear',
@@ -91,6 +93,7 @@ MUSCLES = {
         more=[('identity', 'Đây là cơ vân nhỏ nhất của cơ thể, bám vào xương nhỏ nhất.', 'It is the smallest skeletal muscle of the body, and it pulls on the smallest bone.', [WS, RM, 'wp-stapes']),
               ('clinical', 'Khi cơ bị liệt, ví dụ trong liệt mặt, tiếng bình thường nghe quá to (tăng thính).', 'When it is paralysed, for example in a facial palsy, ordinary sounds seem too loud (hyperacusis).', [HN_EAR, WS])],
         tip=('Cơ nhỏ nhất bám vào xương nhỏ nhất: cơ bàn đạp và xương bàn đạp mang cùng một tên.', 'The smallest muscle pulls on the smallest bone, and the two share a name: stapedius and stapes.'), play=True,
+        why=('Xương bàn đạp là xương nhỏ nhất của cơ thể.', 'The stapes is the smallest bone of the body.'), told=('identity', 'insertion'),
         role=('Protects the inner ear from loud sounds by holding the stapes back.', 'Bảo vệ tai trong khỏi tiếng quá to bằng cách giữ xương bàn đạp lại.', [WS, KS], [['damp', 'loud'], ['stapes']])),
 }
 # the three that have no Play say why (VTT, p. 30)

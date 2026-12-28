@@ -937,6 +937,9 @@ LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.trapezius.inser
         'muscle.masseter.superficial_part': (-1.0, 0.0, 0.25), 'muscle.masseter.deep_part': (-1.0, 0.1, -0.2),
         'muscle.lateral_pterygoid.superior_head': (-1.0, 0.2, 0.1), 'muscle.lateral_pterygoid.inferior_head': (-1.0, -0.1, 0.2),
         'muscle.gastrocnemius.medial_head': (0.0, 0.0, -1.0), 'muscle.gastrocnemius.lateral_head': (0.0, 0.0, -1.0),
+        # the muscles of the ear: from where the page looks at them when they are picked, from the side and above, so that both ends bear their names
+        **{f'muscle.{m}.{e}': (-0.8, 0.58, -0.15) for m in ('tensor_tympani', 'stapedius') for e in ('origin', 'insertion')}, 'muscle.auricularis_superior.origin': (-0.8, 0.58, -0.1), 'muscle.auricularis_superior.insertion': (-0.8, 0.58, -0.1),
+        'muscle.auricularis_anterior.origin': (-0.8, 0.3, 0.4), 'muscle.auricularis_anterior.insertion': (-0.8, 0.3, 0.4), 'muscle.auricularis_posterior.origin': (-0.8, 0.4, -0.4), 'muscle.auricularis_posterior.insertion': (-0.8, 0.4, -0.4),
         **{f'muscle.{m}_hallucis{h}': (0.0, -1.0, 0.0) for m, h in (('flexor', '_brevis.medial_head'), ('flexor', '_brevis.lateral_head'), ('adductor', '.oblique_head'), ('adductor', '.transverse_head'))}}
 
 
