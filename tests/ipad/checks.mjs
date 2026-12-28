@@ -615,6 +615,18 @@ export const CHECKS = [
         const at = await does( playSame );
         t.ok( same( at ), 'the slider pulled to ' + x + ', between two places: the same picture (' + says( at ) + ')', JSON.stringify( at ) );
       }
+      // away from a place where it stood, and back there while that other place is still being worked out (11.9.0 to 11.9.3: a page error, and a picture or two left out)
+      const back = await does( async () => {
+        const v = window.skullApp.viewer, r = document.getElementById( 'motion-range' ), poses = v.motionAhead.m.poses;
+        const until = async ( f ) => { for ( let i = 0; i < 1000 && ! f(); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 5 ) ); return f(); };
+        const to = ( x ) => { r.value = String( x ); r.dispatchEvent( new Event( 'input' ) ); };
+        to( 1 ); if ( ! await until( () => poses.holds( 1, 1 ) ) ) return 'it never stood at the end';
+        to( 0.3 ); if ( ! await until( () => poses.job ) ) return 'the other place was not worked out';
+        to( 1 ); await until( () => ! poses.job );
+        try { v.renderNow(); return 'drawn'; } catch ( e ) { return e.message; }
+      } );
+      const again = back === 'drawn' ? await does( playSame ) : null;
+      t.ok( same( again ), 'the slider pulled from the end and back at once: every picture is drawn, and the same one (' + back + '; ' + says( again ) + ')', JSON.stringify( again ) );
       await does( () => window.skullApp.viewer.setTheme( window.skullApp.viewer.theme === 'light' ? 'dark' : 'light' ) ); await still();
       const other = await does( playSame );
       t.ok( same( other ), 'in the other theme too (' + says( other ) + ')', JSON.stringify( other ) );
@@ -1241,6 +1253,13 @@ export const CHECKS = [
   {
     id: 'card', title: 'Tap a part: its card opens, every tab opens, card closes',
     async run( t ) {
+      // The data first (tools/sources/check.mjs): the lists that the cards are read from name every id once, and every
+      // source that a card cites is listed. (Of two sources with one id the app shows the later one and says nothing:
+      // since 11.8.0 18 sources stood in the list twice, two of them under two titles.)
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const listed = spawnSync( process.execPath, [ path.join( repo, 'tools', 'sources', 'check.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( listed.status === 0, 'data: every source, card and fact is listed once, and every source that a card cites is listed (tools/sources/check.mjs)',
+        ( listed.stdout || listed.stderr || '' ).trim().split( '\n' ).slice( 0, 8 ).join( ' | ' ) );
       const p = t.page;
       if ( ! await tapBone( t ) ) return;
       await L.dismissHints( p );

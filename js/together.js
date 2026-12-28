@@ -434,7 +434,7 @@ export class Together {
 
   // which of a posed row's layouts this picture is drawn from: the four poses round the moment, or where the movement stands
   _frameOf( L, at ) {
-    if ( at !== L.poses.held ) { L.geometry = L.frames[ at.k ]; return; }
+    if ( ! at.parts ) { L.geometry = L.frames[ at.k ]; return; }
     if ( L.shown !== at ) {
       if ( ! L.held ) {   // (one more layout, for the place where the movement stands still)
         this._buffer( L, [ 'heldP', 'FLOAT', 3, 4, false, true ] ); this._buffer( L, [ 'heldN', 'FLOAT', 3, 4, false, true ] );
