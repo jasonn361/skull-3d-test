@@ -6,16 +6,17 @@
 // at the begin of a Play. After a pause of half a second the same turn began without a stop. And a single triangle out of
 // each of those buffers, drawn as the finger landed or now and then while nothing happened, did as well as a whole picture.
 //
-// So the moment a finger lands, and for some seconds after a picture, a picture of a movement is gone through with one
+// So the moment a finger lands, and for a minute after a picture, a picture of a movement is gone through with one
 // triangle of each of its lists. It is drawn into the picture's own memory and never put onto the canvas: nobody sees
-// anything of it, the chip has next to nothing to do, the page about a millisecond. After those seconds the device may rest:
+// anything of it, the chip has next to nothing to do, the page about a millisecond. After that minute the device may rest:
 // nothing at all is done until a finger lands again.
+// (And what the chip builds at the first use, a program for the very memory it draws into, is built by then: js/once.js.)
 //
 // awake=0 in the address: none of this (to compare).
 import * as THREE from 'three';
 
 const OFTEN_MS = 450;    // no longer than this without being used (after a second the chip has put it aside)
-const FOR_MS = 12000;    // for so long after a picture, or after a finger
+const FOR_MS = 60000;    // for so long after a picture, or after a finger (as long as one reads a card)
 const CONTROL = 'button,input,summary,a,label,[role]'; // a finger on one of these may bring a picture; one that scrolls a text does not
 
 const now = () => performance.now();
@@ -54,9 +55,9 @@ export class Awake {
     G.onTheMove = G.sparing = true;
     try {
       v.setRatioNow( v.forcedRatio || v._lowAt( v.moveSize.turn.step ) );   // (the next movement's memory)
-      P.begin();
+      this._played = false;
       v._draw();
-      this._play( G.table.posed );
+      if ( ! this._played ) this.play();
       P.gl.flush();
     } catch ( e ) {
       if ( ++ this.fails >= 3 ) { this.off = true; this.why = String( e?.message || e ); console.warn( 'the model is not kept at hand: ' + this.why ); }
@@ -69,21 +70,24 @@ export class Awake {
     return true;
   }
 
-  // The Play that is ready (js/together.js pose): its points at every pose, four of them in each draw
-  _play( row ) {
-    if ( ! row?.frames || this.v._motionPoses ) return;
+  // The Play that is ready (js/together.js pose): its points at every pose, four of them in each draw. once: along with the outlines' map
+  // (js/once.js), if the chip can do that already
+  play( once = null ) {
+    const G = this.v.together, row = G.table.posed, s = row?.list[ 0 ], look = s && G.table.slots.get( s.id )?.look;
+    if ( ! row?.frames || ! look || this.v._motionPoses || once !== null && ! once.knows( look, row ) ) return;
+    this._played = true;
     if ( this._of !== row ) {
-      const G = this.v.together, s = row.list[ 0 ], look = G.table.slots.get( s.id )?.look;
-      if ( ! look ) return;
       this._of = row;
       this._stage = new THREE.Scene(); this._stage.matrixWorldAutoUpdate = false;
       for ( let k = 0; k < row.frames.length + 3; k += 4 ) {
         const d = G.asOwn( row, G.posedOf( look, s.p.mat ) );
+        d.usual = d.material;
         d.geometry = row.frames[ Math.min( k, row.frames.length - 1 ) ];
         d._multiDrawStarts[ 0 ] = 0; d._multiDrawCounts[ 0 ] = 3; d._multiDrawCount = 1;
         this._stage.add( d );
       }
     }
+    for ( const d of this._stage.children ) d.material = once !== null ? once.lookOf( look, row ) : d.usual;
     this.v.renderer.render( this._stage, this.v.camera );
   }
 

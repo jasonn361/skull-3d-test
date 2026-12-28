@@ -18,12 +18,15 @@
 //   samples, depth or stencil of its own then.
 // - Depth and stencil are given up before the picture is put onto the canvas: a chip that draws in tiles, as every iPad's,
 //   then need not write them out at the end of every frame.
+// - A picture of a movement in which every part is drawn once (js/once.js) goes into a memory of another kind: one sample a
+//   pixel, and the outlines' map beside it (both).
 //
 // own=0 in the address: the browser's own memory, as before (to compare).
 
 const SAMPLES = 4;        // a pixel, for the smooth edges: what the browsers take themselves
 const KEEP_MS = 10000;    // memory that the next movement does not need is given back when nothing was drawn into it for so long
 const AHEAD_MS = 400;     // the next movement's memory is made in a quiet moment, this long after a frame at rest
+const NOTHING = [ 0, 0, 0, 0 ], NO_PART = [ 1, 1, 1, 1 ];   // an empty picture, and an empty map (js/edge-ink.js: the background)
 const ATTRIBUTES = { alpha: true, depth: false, stencil: false, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: false,
   powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false };
 
@@ -74,12 +77,12 @@ export class Picture {
     // Tried once at the very start, on a few points: every device with WebGL 2 has to be able to do it, and one that cannot
     // must not show an empty view.
     for ( let i = 0; i < 9 && gl.getError(); i ++ );
-    let s = this._make( 8, 8 );
+    let s = this._make( 8, 8, this.samples );
     this._bind( gl.FRAMEBUFFER, s.all );
     if ( this.samples && gl.checkFramebufferStatus( gl.FRAMEBUFFER ) !== gl.FRAMEBUFFER_COMPLETE ) { // (then without the smooth edges)
       this._free( s );
       this.samples = 0;
-      s = this._make( 8, 8 );
+      s = this._make( 8, 8, 0 );
     }
     this.straight = this._arrives( s, s.all );
     if ( ! this.straight && ! this._arrives( s, s.flat() ) ) console.warn( 'the picture may not reach the canvas on this device: own=0 in the address leaves it to the browser' );
@@ -111,8 +114,9 @@ export class Picture {
 
   // ---- memory ---------------------------------------------------------
 
-  _make( w, h ) {
-    const gl = this.gl, s = { w, h, at: performance.now(), all: gl.createFramebuffer(), one: null, held: [] };
+  // two: the outlines' map is drawn along with the picture
+  _make( w, h, samples, two = false ) {
+    const gl = this.gl, s = { w, h, two, at: performance.now(), all: gl.createFramebuffer(), one: null, both: null, map: null, held: [] };
     const hold = ( format, at, samples ) => {
       const b = gl.createRenderbuffer();
       gl.bindRenderbuffer( gl.RENDERBUFFER, b );
@@ -122,11 +126,17 @@ export class Picture {
       s.held.push( b );
     };
     this._bind( gl.FRAMEBUFFER, s.all );
-    hold( gl.RGBA8, gl.COLOR_ATTACHMENT0, this.samples );
-    hold( gl.DEPTH24_STENCIL8, gl.DEPTH_STENCIL_ATTACHMENT, this.samples );
+    hold( gl.RGBA8, gl.COLOR_ATTACHMENT0, samples );
+    hold( gl.DEPTH24_STENCIL8, gl.DEPTH_STENCIL_ATTACHMENT, samples );
+    if ( two ) {   // (the same colours and depth, and a place for the map: _beside)
+      this._bind( gl.FRAMEBUFFER, s.both = gl.createFramebuffer() );
+      gl.framebufferRenderbuffer( gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, s.held[ 0 ] );
+      gl.framebufferRenderbuffer( gl.FRAMEBUFFER, gl.DEPTH_STENCIL_ATTACHMENT, gl.RENDERBUFFER, s.held[ 1 ] );
+      gl.drawBuffers( [ gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1 ] );
+    }
     // the finished picture, one sample a pixel, before it is stretched
     s.flat = () => {
-      if ( ! this.samples ) return s.all;
+      if ( ! samples ) return s.all;
       if ( ! s.one ) { s.one = gl.createFramebuffer(); this._bind( gl.FRAMEBUFFER, s.one ); hold( gl.RGBA8, gl.COLOR_ATTACHMENT0, 0 ); gl.bindRenderbuffer( gl.RENDERBUFFER, null ); }
       return s.one;
     };
@@ -137,34 +147,58 @@ export class Picture {
     const gl = this.gl;
     gl.deleteFramebuffer( s.all );
     if ( s.one ) gl.deleteFramebuffer( s.one );
+    if ( s.both ) gl.deleteFramebuffer( s.both );
     for ( const b of s.held ) gl.deleteRenderbuffer( b );
   }
   // The memory of a picture this large: there already, or made. Two are kept. What goes for a third is the picture of a
   // movement (a device that is finding its size goes through several), the one drawn into longest ago; the one as large as
   // the canvas stays for the end of the movement.
-  _set( w, h ) {
-    let s = this.sets.find( ( x ) => x.w === w && x.h === h );
+  _set( w, h, two = false ) {
+    let s = this.sets.find( ( x ) => x.w === w && x.h === h && x.two === two );
     if ( s ) return s;
-    const full = ( x ) => x.w === this.canvas.width && x.h === this.canvas.height;
+    const full = ( x ) => x.w === this.canvas.width && x.h === this.canvas.height && ! x.two;
     this.sets.sort( ( a, b ) => full( a ) - full( b ) || a.at - b.at );
     while ( this.sets.length > 1 ) this._free( this.sets.shift() );
-    s = this._make( w, h );
+    s = this._make( w, h, two ? 0 : this.samples, two );
     this.sets.push( s );
     return s;
+  }
+  // the outlines' map (a texture of the chip's) as the second picture of this memory
+  _beside( s, map ) {
+    if ( s.map === map ) return;
+    const gl = this.gl;
+    this._bind( gl.FRAMEBUFFER, s.both );
+    gl.framebufferTexture2D( gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, s.map = map, 0 );
+    if ( gl.checkFramebufferStatus( gl.FRAMEBUFFER ) !== gl.FRAMEBUFFER_COMPLETE ) throw new Error( 'the picture and the map do not go into one memory here' );
   }
 
   // ---- a frame --------------------------------------------------------
 
-  // From here on the canvas means the picture's own memory ...
-  begin() {
+  // From here on the canvas means the picture's own memory; map: the one that takes the outlines' map (that texture) along, both
+  // wiped, and until only() everything goes into the two of them ...
+  begin( map = null ) {
     const gl = this.gl;
     if ( ! gl || gl.isContextLost() ) return;
     const state = this.v.renderer.state;
     if ( this._fresh ) { this._fresh = false; this._bind( gl.FRAMEBUFFER, null ); state.drawBuffers( null, null ); } // (said once, to the canvas itself)
-    const s = this.now = this._set( this.w, this.h );
+    const s = this.now = this._set( this.w, this.h, map !== null );
     s.at = performance.now();
-    this._to = s.all;
+    if ( map !== null ) this._beside( s, map );
+    this._to = map !== null ? s.both : s.all;
     state.bindFramebuffer( gl.FRAMEBUFFER, null ); // (three.js may have it down as bound: then nothing is said to the chip)
+    this._bind( gl.FRAMEBUFFER, this._to );
+    if ( map === null ) return;
+    const { color, depth, stencil } = state.buffers;
+    color.setMask( true ); depth.setMask( true ); stencil.setMask( 0xffffffff );
+    gl.clearBufferfv( gl.COLOR, 0, NOTHING );
+    gl.clearBufferfv( gl.COLOR, 1, NO_PART );
+    gl.clearBufferfi( gl.DEPTH_STENCIL, 0, 1, 0 );
+  }
+  // ... from here on the picture alone. deep: false when what is still to come lies in front of everything
+  only( deep ) {
+    const s = this.now, gl = this.gl;
+    if ( ! deep ) gl.invalidateFramebuffer( gl.FRAMEBUFFER, this._deep );
+    this._to = s.all;
     this._bind( gl.FRAMEBUFFER, s.all );
   }
   // ... and here the finished picture goes onto the canvas itself.
@@ -187,8 +221,8 @@ export class Picture {
     const s = this.now, gl = this.gl;
     if ( ! s ) return;
     this.now = this._to = null;
-    this._bind( gl.FRAMEBUFFER, s.all );
-    gl.invalidateFramebuffer( gl.FRAMEBUFFER, [ gl.COLOR_ATTACHMENT0, ...this._deep ] );
+    this._bind( gl.FRAMEBUFFER, s.both || s.all );
+    gl.invalidateFramebuffer( gl.FRAMEBUFFER, [ gl.COLOR_ATTACHMENT0, ...s.both ? [ gl.COLOR_ATTACHMENT1 ] : [], ...this._deep ] );
     this._bind( gl.FRAMEBUFFER, null );
   }
   // From one to the other (null: the canvas). Cleared first: a browser shows a canvas anew only when something was drawn or
@@ -226,12 +260,12 @@ export class Picture {
     if ( ! this.gl || this._ahead ) return;
     this._ahead = setTimeout( () => {
       this._ahead = 0;
-      const v = this.v, gl = this.gl, m = this._moving();
-      if ( ! m || v.moving || gl.isContextLost() || m[ 0 ] === this.w && m[ 1 ] === this.h ) return; // (as large as the one at rest: there is nothing to make)
+      const v = this.v, gl = this.gl, m = this._moving(), two = !! v.once?.next();
+      if ( ! m || v.moving || gl.isContextLost() || ! two && m[ 0 ] === this.w && m[ 1 ] === this.h ) return; // (as large as the one at rest: there is nothing to make)
       v.ink?.sized( m[ 0 ], m[ 1 ] );
-      if ( this.sets.some( ( s ) => s.w === m[ 0 ] && s.h === m[ 1 ] ) ) return;
+      if ( this.sets.some( ( s ) => s.w === m[ 0 ] && s.h === m[ 1 ] && s.two === two ) ) return;
       v.renderer.state.bindFramebuffer( gl.FRAMEBUFFER, null );
-      const s = this._set( ...m );
+      const s = this._set( ...m, two );
       s.flat();
       this._bind( gl.FRAMEBUFFER, null );
       if ( ! this._later ) this._later = setTimeout( this._tidy, KEEP_MS );
