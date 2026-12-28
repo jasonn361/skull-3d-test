@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 15326,
-   "vertices": 7925,
-   "bytes": 742464,
+   "triangles": 15328,
+   "vertices": 7926,
+   "bytes": 742544,
    "bbox": {
     "min": [
      -0.147718,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
-   "triangles": 29704,
-   "vertices": 15112,
-   "bytes": 1317892,
+   "triangles": 29696,
+   "vertices": 15108,
+   "bytes": 1317572,
    "bbox": {
     "min": [
      -0.147718,
@@ -774,12 +774,12 @@
     "Medial patellar retinaculum (built).r"
    ],
    "triangles": {
-    "low": 320,
+    "low": 322,
     "medium": 672,
     "full": 1052
    },
    "vertices": {
-    "low": 162,
+    "low": 163,
     "medium": 338,
     "full": 528
    },
@@ -808,12 +808,12 @@
    ],
    "triangles": {
     "low": 260,
-    "medium": 624,
+    "medium": 616,
     "full": 1056
    },
    "vertices": {
     "low": 132,
-    "medium": 314,
+    "medium": 310,
     "full": 530
    },
    "bbox": {

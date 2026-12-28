@@ -176,7 +176,7 @@ const LEG = laid( LEG_LAID, LEG_ANEW );
 // <step 5> written by tools/places/step.py
 const HIP_LAID = {
 };
-const HIP_ANEW = ["artery.medial_circumflex_femoral_r", "lig.hip_capsule_r", "lig.ischiofemoral_r", "lig.lateral_patellar_retinaculum_r", "lig.medial_patellar_retinaculum_r", "vein.medial_circumflex_femoral_r"];
+const HIP_ANEW = ["artery.medial_circumflex_femoral_r", "lig.hip_capsule_r", "lig.ischiofemoral_r", "lig.knee_capsule_r", "lig.lateral_patellar_retinaculum_r", "lig.medial_patellar_retinaculum_r", "vein.medial_circumflex_femoral_r"];
 // </step 5>
 const HIP = laid( HIP_LAID, HIP_ANEW );
 

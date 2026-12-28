@@ -7,8 +7,9 @@ taken for another fold of the wall. Not touched: the border, and edges under ano
 A ligament that lies on a capsule gets points the same way: the capsule under it counts as what lies below, and only a ligament over it hides it. The sheets beside the kneecap are pulled tight in the bent
 knee, and the capsule came through their flat triangles (34 mm2 in one view on the medium model, 229 on the low one). Such a sheet lies only tenths of a millimetre over the capsule, so finer measures count
 for it (SHEET instead of WALL).
-Points are only added, at the end of the list; the old ones stay as they are. The painted ends of the part on this level go along: the number at a new point is the mean of the two ends of its edge. Then the
-models again, and the landmark tools as after every change of a ligament (tools/landmark_levels: levels.py lays an end again where that is not good enough, curves.py draws the borders).
+Points are only added, at the end of the list; the old ones stay as they are. The painted ends of the part on this level go along: the number at a new point is the mean of the two ends of its edge. The model's
+light and shade does the same: REGION.npz gets a list LEVEL/PART__e, each new point's two ends and in its last row the number of points and triangles, and tools/muscles/bake.py bakes the part without the new
+points and gives them the mean of their ends. (Baked like any other point each of them stood out as a darker spot in the stretched wall: at rest it lies in a fold.) Then the models again, and the landmark tools as after every change of a ligament (tools/landmark_levels: levels.py lays an end again where that is not good enough, curves.py draws the borders).
 DRY=1 only says what it would do. SHAPES=<folder>: takes and writes the two shape files there, for a try."""
 
 import os
@@ -115,14 +116,14 @@ def once(region, part, lv, finer, poses):
             M = o.get(b, np.eye(4))
             sol += [(np.asarray(x[0], float) @ M[:3, :3].T + M[:3, 3], np.asarray(x[1], np.int64)) for x in [B[b], *C.get(b, [])]]
         solid, lig = Solid(sol), [(posed(w, Z, bs), g) for w, g, _, bs, Z in on]
-        caps = [(posed(w, Z, bs), g[t_[g].all(1)]) for w, g, t_, bs, Z in lies]
+        caps = [(posed(w, Z, bs), g) for w, g, _, bs, Z in lies]
 
         def under(q, n):
-            """how deep places lie in bone or cartilage, or below the outer face of the capsule the ligament lies on (n: the way out)"""
-            d = -solid.sd(q)[0]
+            """how deep places lie in bone or cartilage, or below the top of the capsule the ligament lies on (n: the way out). Its inner face counts too: where the wall folds over it lies on top"""
+            d, n = -solid.sd(q)[0], n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
             for a, g in caps:
-                h = over(a, g, q, n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None], 0.0)
-                d = np.maximum(d, np.where(h < L.TALL, h, -np.inf))
+                h = L.TALL - over(a, g, q + L.TALL * n, -n, 0.0)  # (looked for from above)
+                d = np.maximum(d, np.where(h > 0, h, -np.inf))
             return d
 
         # the long edges that dip into bone, cartilage or that capsule
@@ -210,6 +211,9 @@ if __name__ == "__main__":
         ends += new
     now = L.S[f"{lv}/{part}__f"].astype(np.int64)
     print(f"{lv} {part[4:]}: {len(was)} > {len(now)} triangles, points added in each round: {rounds}")
+    if ends:
+        k = f"{lv}/{part}__e"
+        L.S[k] = np.array([*(L.S[k][:-1].tolist() if k in L.S else []), *ends, (len(L.S[f"{lv}/{part}__v"]), len(now))], np.uint16)
     if not os.environ.get("DRY"):
         [np.savez_compressed(p, **x) for p, x in zip(files, (L.S, L.N))]
         if ends and "SHAPES" not in os.environ:

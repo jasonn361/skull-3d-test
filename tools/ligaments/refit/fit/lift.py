@@ -5,7 +5,7 @@ such a spot its points are raised at rest, both faces alike, by what is missing 
 What lies on the capsule (ligaments within NEAR of its outer face) is raised with it, and its underside stays inside the capsule (under.py), no further than MOST from where it was.
 For a PART that is no capsule but a ligament lying on one, the capsule counts as what lies below, like bone and cartilage: it may not come through its ligament either (the sheets beside the kneecap in the
 bent knee, 78 mm2 in one view on the full model and 34 on the medium one).
-Points only move, their number and order stay. So the shares still count: the points in shapes/follow_REGION.npz move along, as after crumbs.py. Then build the models again. DRY=1 only says what it would do, JOBS = how many at a time, MOST = the highest raise (mm) if not 2, POSES=1 lists what shows through pose by pose as it is before the raise. SHAPES=<folder>: takes and
+Points only move, their number and order stay. So the shares still count: the points in shapes/follow_REGION.npz move along, as after crumbs.py. Then build the models again. DRY=1 only says what it would do, JOBS = how many at a time, MOST = the highest raise (mm) if not 2, ROUND = x,y,z,WIDE (mm): only round there, POSES=1 lists what shows through pose by pose as it is before the raise. SHAPES=<folder>: takes and
 writes the two shape files there, for a try."""
 
 import sys, os, json
@@ -24,6 +24,7 @@ from paths import REPO
 PX, LEAST, OVER, MOST, SOFT, NEAR, ROUNDS = 0.1, 0.4, 0.12, 2.0, 0.3, (1.0, 2.5), 12  # mm a pixel (more for a large part); mm2 of a spot that counts; mm; mm; mm less for each mm to the side; what is as near as the
 # first (mm) goes along with it, what is further than the second does not; tries
 MOST = float(os.environ.get("MOST", MOST))  # (MOST=0.45: a part with no place further than half a millimetre from its old surface is not drawn anew for the notes pinned on it, tools/places/step.py)
+ROUND = [float(x) for x in os.environ.get("ROUND", "").split(",") if x]  # x,y,z,WIDE (mm, at rest): only what shows this far round a place counts, and only there points rise; both end at 1.5 times WIDE
 TALL, FURTHER, WORTH = 3.0, 0.8, 2.0  # what stands higher over a ligament (mm) is a fold beside it; how far a ligament on the capsule goes further than the capsule at most, and from what area in one pose on (mm2)
 OPEN = {"lig.knee_capsule": ("patella",)}  # a bone that lies in an opening of its capsule: seen there it does not come through it
 EDGE = {"lig.knee_capsule": ("lig.medial_meniscus", "lig.lateral_meniscus")}  # what shows in a gap of the capsule: beside it (up to 3 mm) the capsule stays, or the gap loses its even border
@@ -201,6 +202,8 @@ def lift(job):
         d = Solid([(S[q + "v"].astype(float) * 1000, S[q + "f"].astype(np.int64))]).sd(v0)[0]
         most = np.minimum(most, MOST * F.ss((np.minimum(d, d[mate]) - 0.8) / 2.2))
     most = np.minimum(most, headroom(region, lv, v0, fo)[mate])  # (nor may it come out of the muscle or tendon that lies on it)
+    if ROUND:  # (only round one place)
+        most *= F.ss(3 - 2 * np.linalg.norm(v0[mate] - ROUND[:3], axis=1) / ROUND[3])
     out = np.nonzero(top)[0]
     apart = beside(v0[out], np.searchsorted(out, fo))
 
@@ -216,7 +219,7 @@ def lift(job):
                 M = o.get(b, np.eye(4))
                 sh += [(np.asarray(x[0], float) @ M[:3, :3].T + M[:3, 3], x[1]) for x in [B[b], *C.get(b, [])]]
             posed = {k: F.pose(w, Y, np.array([F.dq(o.get(b, np.eye(4))) for b in bs])) for k, (w, _, _, bs, Y) in other.items()}
-            sh += [(posed[k], other[k][1][other[k][2][other[k][1]].all(1)]) for k in below]
+            sh += [(posed[k], other[k][1]) for k in below]
             own = [np.full(len(g), i) for i, (_, g) in enumerate(sh)]
             for k in [k for k in other if k not in below]:
                 sh.append((posed[k], other[k][1]))
@@ -240,6 +243,8 @@ def lift(job):
             np.maximum.at(high, one, h)
             alone = np.array([x[4] or gristle[x[2]] for x in z])  # (a bone may stand out between the capsule and a ligament on it, cartilage may not)
             through = (np.bincount(one, q) > np.bincount(one) / 2) & (alone | (high < 0.5))
+            if ROUND:
+                through &= np.array([np.linalg.norm(v0[fo[J[one == k]]].mean((0, 1)) - ROUND[:3]) < 1.5 * ROUND[3] for k in range(len(z))])
             sizes += [(x[0], f"{m} {t}") for x, y in zip(z, through) if y]
             more += [(m, t, x[3]) for x, y in zip(z, through) if y]
             q &= through[one]

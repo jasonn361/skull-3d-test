@@ -1,9 +1,10 @@
-"""turn.py level BONE KEEP PART.. | firm BONE PART X,Y,Z SHARE WIDE | lend REGION PART HOME FROM[+FROM] TO [RIDER ..] | even REGION LEVEL X,Y,Z SMOOTH WIDE PART.. : last touches to how ligaments go along with their bones. Only shares change (shapes/follow_REGION.npz; level and firm: the arm), no shape
+"""turn.py level BONE KEEP PART.. | firm BONE PART X,Y,Z SHARE WIDE | lend REGION PART HOME FROM[+FROM] TO [RIDER ..] | even REGION LEVEL X,Y,Z SMOOTH WIDE PART.. | both REGION LEVEL PART.. : last touches to how ligaments go along with their bones. Only shares change (shapes/follow_REGION.npz; level and firm: the arm), no shape
 
     turn.py level radius_r annular_radius_r elbow_capsule_r radial_collateral_elbow_r
     turn.py firm ulna_r elbow_capsule_r -219.3,1096,-19 0.3 8
     turn.py lend lower_limb knee_capsule_r femur_r tibia_r+fibula_r patella_r oblique_popliteal_r arcuate_popliteal_r
     turn.py even lower_limb full -106,440,-6 9 15 lateral_patellar_retinaculum_r knee_capsule_r
+    turn.py both lower_limb medium knee_capsule_r
 
 level: how far the light models of a part turn with BONE is taken from the full model. The shares are worked out on every level for itself, and with the few points of a light model a wall can come out
 going along with a turning bone far more than on the full one: the front of the elbow's capsule went a third of the way with the radius, sank into the joint when the forearm turned, and let the cartilage
@@ -26,7 +27,11 @@ Measured at the knee, what shows through from 26 sides in all poses, live > now:
 even: round a place (mm, at rest) the shares of a sheet and of the wall under it are evened over SMOOTH mm, less with the distance (a bell, WIDE mm), not where they lie on bone (HELD). Beside the outer
 edge of the kneecap the shares went up and down from point to point. In the bent knee, where the kneecap comes down beside the condyle, wall and sheet were pushed into small folds there, and a fold of
 the wall came through the sheet as a long strip (78 mm2 in one view, evened 18, after the raise by lift.py 3).
-Both faces of a wall go alike in all four. SHAPES=<folder>: takes and writes the shape files there, for a try."""
+both: each point of the inner face takes the shares of the outer point across the wall from it (the two faces are the same net, 0.3 mm apart). The shares are worked out for each point by itself, and where
+they change fast along the wall the faces came out with other ones: up to 0.5 apart on the medium knee capsule. In the bent knee the inner face stood out of the outer one there, and at the kneecap's inner
+edge even out of the sheet on it (4 mm2 in one view). What one saw of it from outside at the full bend, all sides together: 4543 > 1041 mm2 on the medium model, 3496 > 1349 on the low one (that is what
+one sees over the wall's edge). Points that denser.py added to the outer face alone have no partner and need none. On the full model the faces differ by 0.08 at most: left as it is.
+Both faces of a wall go alike in the other four. SHAPES=<folder>: takes and writes the shape files there, for a try."""
 import json, os, sys
 import numpy as np
 import trimesh
@@ -226,8 +231,28 @@ def even(lv, place, smooth, wide, *parts):
         write(lv, part, v, was, x / x.sum(1)[:, None])
 
 
+def both(lv, *parts):
+    from scipy.spatial import cKDTree
+
+    for part in ("lig." + p for p in parts):
+        v, _, _, was = read(lv, part)
+        f, o = S[f"{lv}/{part}__f"].astype(np.int64), S[f"{lv}/{part}__o"] == 1
+        i, j, inner = np.nonzero(~o)[0], np.nonzero(o)[0], f[(~o[f]).all(1)]
+        near = j[cKDTree(v[j]).query(v[i], k=4)[1]]  # the wall's two faces are the same net: every inner point has one outer point across from it
+        net, pair = {tuple(t) for t in np.sort(f[o[f].all(1)], axis=1).tolist()}, np.full(len(v), -1)
+        pair[i] = near[:, 0]
+        for _ in range(3):  # (where the wall lies in a fold the nearest point can belong to the next layer: the one that gives the same triangles)
+            for a in np.nonzero(np.bincount(near[:, 0], minlength=len(v))[pair[i]] > 1)[0]:
+                fan = inner[(inner == i[a]).any(1)]
+                same = [sum(tuple(sorted(c if x == i[a] else pair[x] for x in t)) in net for t in fan.tolist()) for c in near[a]]
+                pair[i[a]] = near[a][int(np.argmax(same))]
+        x = was.copy()
+        x[i] = was[pair[i]]
+        write(lv, part, v, was, x)
+
+
 if __name__ == "__main__":
-    own = sys.argv[1] in ("lend", "even")  # (these two name the region)
+    own = sys.argv[1] in ("lend", "even", "both")  # (these name the region)
     to = use(sys.argv[2] if own else "upper_limb")
-    {"level": level, "firm": firm, "lend": lend, "even": even}[sys.argv[1]](*sys.argv[3 if own else 2 :])
+    {"level": level, "firm": firm, "lend": lend, "even": even, "both": both}[sys.argv[1]](*sys.argv[3 if own else 2 :])
     np.savez_compressed(to, **N)

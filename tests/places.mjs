@@ -106,11 +106,12 @@ const ANEW = [
     'artery.plantar_metatarsal_r': [ [ - 0.090412, 0.040264, 0.015423 ], [ - 0.089549, 0.043616, 0.022967 ] ],
   }, false, 30 ],
   // the back of the hip's capsule raised over the head of the femur, the small vessels on it laid on top again; the
-  // retinacula beside the kneecap raised over the knee's capsule
+  // retinacula beside the kneecap raised over the knee's capsule, and that raised above the kneecap
   [ 4, 'models/lower_limb_ligaments/ligaments_full.glb', {
     'lig.hip_capsule_r': [ [ - 0.096406, 0.864633, - 0.025244 ], [ - 0.103253, 0.873396, - 0.011532 ] ],
     'lig.ischiofemoral_r': [ [ - 0.100092, 0.861065, - 0.023403 ], [ - 0.092350, 0.861399, - 0.028668 ] ],
-    'lig.lateral_patellar_retinaculum_r': [ [ - 0.105901, 0.435609, - 0.017960 ], [ - 0.106065, 0.441843, - 0.004960 ] ],
+    'lig.knee_capsule_r': [ [ - 0.083557, 0.473009, 0.007769 ], [ - 0.103093, 0.458429, 0.005537 ] ],
+    'lig.lateral_patellar_retinaculum_r': [ [ - 0.102408, 0.462663, 0.006002 ], [ - 0.106212, 0.434126, - 0.017740 ] ],
     'lig.medial_patellar_retinaculum_r': [ [ - 0.052166, 0.434559, - 0.008548 ] ],
   } ],
   [ 4, 'models/lower_limb_vessels/vessels_full.glb', {
