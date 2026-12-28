@@ -1563,7 +1563,10 @@ function syncControls() {
   ui.setPressed( 'ghost-side-seg', 'ghostSide', state.ghostSide );
   ui.setPressed( 'depth-seg', 'depth', state.depth );
   $( 'btn-crude' ).setAttribute( 'aria-pressed', String( state.crude ) );
-  $( 'section-btn' ).querySelector( '.section-name' ).textContent = t( section.titleKey || section.labelKey );
+  const title = t( section.titleKey || section.labelKey ), several = window.SkullMix?.selectionOf( REGISTRY, section.id ).regions || [];
+  $( 'section-btn' ).querySelector( '.section-name' ).textContent = title;
+  // (several regions stand there as their number: which ones they are is read out, and shown at a mouse's rest)
+  if ( several.length > 1 ) { const all = title + ': ' + nameOf( window.SkullMix.listOf( REGISTRY, several ) ); $( 'section-btn' ).setAttribute( 'aria-label', all ); $( 'section-btn' ).title = all; }
   S.titleReady = true;
   fitTitle();
   // developer read-out (dev=1): version · auto or pinned · level · triangles · moving picture size

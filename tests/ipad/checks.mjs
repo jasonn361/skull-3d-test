@@ -2590,9 +2590,13 @@ export const CHECKS = [
       const ids = await p.evaluate( () => { const M = window.SkullMix, R = window.__skull.registry; return { tp: M.resolve( R, [ 'thorax', 'pelvis' ], [ 'bone' ] ), pu: M.resolve( R, [ 'upper_limb', 'pelvis' ], [ 'bone' ] ) }; } );
       t.ok( ids.tp === 'mix-pelvis-thorax--bone' && ids.pu === 'mix-pelvis-upper_limb--bone', 'combined views keep their old ids', JSON.stringify( ids ) );
       const { ctx, page } = await t.open( '?section=mix-pelvis-thorax--bone&lang=en' );
-      const got = await page.evaluate( () => ( { section: window.__skull?.section, title: document.getElementById( 'section-btn' )?.textContent.trim() } ) );
+      const got = await page.evaluate( () => ( { section: window.__skull?.section, title: document.getElementById( 'section-btn' )?.textContent.trim(), said: document.getElementById( 'section-btn' )?.getAttribute( 'aria-label' ), tab: document.title } ) );
       t.ok( got.section === 'mix-pelvis-thorax--bone' && !! await L.bonePoint( page ), 'an old combined-view link opens with its model (' + got.title + ')', JSON.stringify( got ) );
-      t.ok( /^Thorax \+ pelvis/.test( got.title || '' ), 'its name reads head to toe', got.title );
+      // (person, 2026-12-28: several regions are counted, not joined with "+"; which ones is read out, head to toe. Every
+      // choice of regions and layers by the same rule: tests/region_names.mjs)
+      t.ok( got.title === '2 regions' && got.tab === '2 regions' && got.said === '2 regions: thorax, pelvis', 'its name is their number, and a screen reader hears them head to toe', JSON.stringify( got ) );
+      const names = spawnSync( process.execPath, [ path.join( path.dirname( fileURLToPath( import.meta.url ) ), '..', 'region_names.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( names.status === 0, 'every choice of regions and layers has its short name (tests/region_names.mjs)', ( names.stdout || names.stderr || '' ).split( '\n' ).filter( ( x ) => /FAIL/.test( x ) ).join( ' | ' ) );
       t.ok( ! page.problems.length, 'no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
       await ctx.close();
     },
@@ -5004,6 +5008,10 @@ export const CHECKS = [
       alone( await press( '#rest-pale' ), 'the switch off: the muscle and nothing else' );
       await does( () => window.skullApp.pickFromList( 'femur_r' ) ); await calm();
       const two = await now(); t.ok( two.drawn === 2 && two.shown === 2, 'a second part taken from the list stands beside it, nothing else', JSON.stringify( two ) );
+      // how it looked, as a picture on a note page keeps it (js/still.js): there again when that picture is opened or drawn anew
+      const view = await does( async () => { window.__view = ( await import( './js/still.js' ) ).currentView( window.skullApp ); window.skullApp.viewer.showAll(); return window.__view.only; } );
+      await does( async () => { ( await import( './js/still.js' ) ).showView( window.skullApp, JSON.parse( JSON.stringify( window.__view ) ) ); } ); await calm();
+      const back = await now(); t.ok( view?.ids.length === 2 && ! view.pale && back.drawn === 2 && back.shown === 2 && back.sw === 'false', 'a stored view of it comes back as it was', JSON.stringify( [ view, back ] ) );
       await does( () => { const v = window.skullApp.viewer; v.showAll(); v.isolate( 'muscle.rectus_femoris_r' ); v.setLayerOff( 'muscle', true ); } ); await p.waitForTimeout( 400 );
       const off = await now(); t.ok( off.drawn > 20 && ! off.pale && off.sw === null, 'the layer of the only part turned off: the layers still on are back, not an empty stage', JSON.stringify( off ) );
     },
