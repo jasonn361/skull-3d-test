@@ -179,16 +179,21 @@ What holds a ligament (`holders` in `follow.py`):
   capsule from 26 sides in every pose that bends it and raises its points at rest by what is missing there, 2 mm at most; shapes and shares get the moved points, then the models are built again. Its rules:
   - Its border stays where it is, all round and round every window in it. It never comes out of a muscle or tendon that lies on it (`headroom()`).
   - A raise has no steps: from point to point it changes by `STEEP` at most, and neighbours rise side by side (`even()`). Otherwise the light models get dents (the back of the shoulder did).
+  - Once found it is drawn out to the sides (`sweep()`: it falls by `GENTLE` for each mm, smoothed over `BROAD`), if that lets no more through. Only the points that need it go up at first, and at the back of the
+    hip, 1.2 mm high, that left a bump at each of them: creases between neighbouring triangles of 8.4 degrees in the middle instead of 4.3. Drawn out they are 4.8.
   - What lies on the capsule goes up with it (`along()`), except where it is attached to a bone: there the capsule under it stays. What lies inside the joint (`INNER` in `follow.py`: discs, menisci, cruciates) stays.
   - Then every ligament that went along is looked at in all poses (`over()`): where the capsule stands over it by more than it did in the same pose before the raise, it goes a little further, 0.8 mm at most.
     Where that is not enough at rest, or the capsule comes out of a muscle, the capsule goes back there (`lower()`), and all starts again from the shapes before the raise.
+  - Whether a place comes out of a muscle is looked for along the way it goes, not straight above it. Looked for above it (as it was until December 2026), a place beside the edge of a muscle that goes a little
+    sideways "came out" although it had passed through nothing. At the hip 37, 24 and 34 points (full, medium, low) went back for that, and 173, 477 and 680 mm2 of 2648, 2715 and 2045 (all poses together)
+    stayed open whatever the raise.
   - Bone seen beside the capsule's border, through its open end (the toes) or between the capsule and a ligament on it is no finding; cartilage always is.
   - `OPEN`: a bone that lies in an opening of the capsule (the kneecap). `EDGE`: beside what shows in a gap of the capsule (the menisci) it stays, or the gap loses its even border.
-  - Used on the facet joints and the neck, the toes, the knee, the fingers, the shoulder, the elbow (light models), the outer end of the collarbone (lightest model) and the hip (with `MOST`, below). Not at the
+  - Used on the facet joints and the neck, the toes, the knee, the fingers, the shoulder, the elbow (light models), the outer end of the collarbone (lightest model) and the hip. Not at the
     wrist and the thumb's saddle joint: short ligaments lie side by side there, and what a raise closes on the capsule it opens on them. Nothing to do at the jaw and between shin bone and fibula.
   - `MOST=<mm>` is the highest raise, 2 if it is not given. With `MOST=0.45` no place of a part ends further than half a millimetre from its old surface, so notes pinned on it need no step in `js/places.js`
-    (`tools/places/step.py` calls a part drawn anew from 0.5 mm on). So it was used at the hip, whose back wall lets the head's cartilage through when the thigh bends: the largest patch in one view went from
-    185 to 103 mm2 on the full model, from 223 to 59 on the medium and from 181 to 121 on the low one. What is left there needs a higher raise, and with it a step for the notes.
+    (`tools/places/step.py` calls a part drawn anew from 0.5 mm on). At the hip that was not enough. Its back wall let the head's cartilage through when the thigh bends, 185 mm2 in one view on the full model,
+    223 on the medium and 181 on the low one; with 0.45 mm 103, 59 and 121 were left, with 1.2 to 1.5 mm nothing is (0.1 to 0.2 mm2). So the hip has its step.
   - The undersides of the ligaments that went along still end inside the capsule (`under.py`): with the bones hidden they would show through its inner face. They too go no further than `MOST` from where
     they were.
   - `DRY=1` only says what it would do. `RAISED=<file.npz>` keeps what the slow first step found, to try the rest again. Put the shapes back from git before a second run on the same part: each run raises what
@@ -217,8 +222,11 @@ What holds a ligament (`holders` in `follow.py`):
     with the shin turned 2764 > 25 and 1674 > 7. The bend itself stays as it was (the largest patch at the full bend 52.5 > 53.0 mm2); on the low model the front wall at the full bend stays, too (464 mm2).
 - `fit/sink.py <region> <part> <over>`: where PART runs under OVER (the tip of one band under the band that crosses it) less than 0.45 mm under OVER's outer face, its points go deeper. Otherwise its edge
   shows as a ringed mark on OVER as soon as the joint moves (the arcuate popliteal ligament under the oblique one). `DRY=1` only says what it would do.
-- The leg's capsules were done in this order, from the shapes and shares of 11.9.3: `turn.py lend ..` as above, `MOST=0.45 lift.py lower_limb hip_capsule_r`,
+- The leg's capsules were done in this order, from the shapes and shares of 11.9.3: `turn.py lend ..` as above, `lift.py lower_limb hip_capsule_r`,
   `sink.py lower_limb arcuate_popliteal_r oblique_popliteal_r`, then the models and `tools/ligaments/tones.py`. Checks afterwards: `check_levels.py`, `check_hold.py` and `check_inside.py` on the three levels.
+- Vessels and nerves that lie on a raised ligament stand in it then. `tools/vessels/planes.py` of their build says which (`artery.` and `vein.medial_circumflex_femoral_r` at the hip): lay these, and only these, on top
+  again with `tools/vessels/off_ligaments.py .. --again` and `relay.py`, then work out how they move (`tools/follow`: stations, `record.mjs`, `shares.py --only`). A step in `js/places.js` for both layers
+  (`tools/places/step.py`), and the attachment areas of the raised ligaments painted again (`tools/landmark_levels`, `curves.py` last).
 
 **After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.
 For a single part: `follow_region.py ... tag=_x redo=<part with its side>`, then `TAG=_x ONLY=<part> follow_collect.py <region>`: it takes the place of the part's old rows and leaves all others alone,

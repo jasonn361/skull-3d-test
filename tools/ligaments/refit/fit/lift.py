@@ -27,6 +27,7 @@ EDGE = {"lig.knee_capsule": ("lig.medial_meniscus", "lig.lateral_meniscus")}  # 
 HIGH, OVERLAID = 6.0, {}  # mm: a muscle further away is no limit; the muscles of a region on a level, once they are read
 COVER, INSIDE = -2, -1
 STEEP, WIDE = 0.35, 2.5  # mm for each mm to the side: from point to point a raise changes by no more, or the face gets folds; mm: the breadth over which points rise side by side
+GENTLE, BROAD = 0.1, 6.0  # a raise that is found is drawn out to the sides: it falls by about so much for each mm (where there is room), smoothed over so many mm
 
 
 def spots(T, own, c, r, sides):
@@ -146,6 +147,20 @@ def even(by, d, most=None):
     return way / np.maximum(np.linalg.norm(way, axis=1), 1e-9)[:, None] * m[:, None]
 
 
+def sweep(by, d, n):
+    """the same raise or a little more, drawn out to the sides, so that the face rises in one sweep and not with a bump at each point that needed it (by, d: as in even(); n: the way out at each point)"""
+    m, g = np.linalg.norm(by, axis=1), np.exp(-((d / BROAD) ** 2))
+    g /= g.sum(1)[:, None]
+    high = (m[None] - GENTLE * d).max(1)
+    for _ in range(12):  # (smoothing takes the tops down: from a little higher, until each point has what it needs)
+        less = m - g @ high
+        if less.max() < 0.02:
+            break
+        high += np.maximum((less[None] - GENTLE * d).max(1), 0)
+    way = g @ by + 0.05 * n
+    return way / np.linalg.norm(way, axis=1)[:, None] * np.maximum(g @ high, 0)[:, None]
+
+
 def lift(job):
     """one body of a part on one level > how far each of its points goes (mm), and what to say"""
     region, part, lv, ix = job
@@ -183,11 +198,11 @@ def lift(job):
     most = np.minimum(most, headroom(region, lv, v0, fo)[mate])  # (nor may it come out of the muscle or tendon that lies on it)
     out = np.nonzero(top)[0]
     apart = beside(v0[out], np.searchsorted(out, fo))
-    by, cap, first, best, todo = np.zeros((len(v0), 3)), np.zeros(len(v0)), None, None, None
-    for i in range(ROUNDS + 1):
+
+    def look(by, todo=None):
+        """what shows through with this raise, from all sides in all poses or only in these: how much each point lacks (mm), its way out, the spots, where they were seen"""
         v, need, way, sizes, more = v0 + by[mate], np.zeros(len(v0)), np.zeros((len(v0), 3)), [], []
-        whole = todo is None  # (from all sides in all poses at first and at the end, in between only where something showed)
-        for m, t in poses if whole else dict.fromkeys(x[:2] for x in todo):
+        for m, t in poses if todo is None else dict.fromkeys(x[:2] for x in todo):
             o = mv.bones(m, t)
             Q = np.array([F.dq(o.get(b, np.eye(4))) for b in names])
             p = F.pose(v, X, Q)
@@ -199,7 +214,7 @@ def lift(job):
             for k, (w, g, _, bs, Y) in other.items():
                 sh.append((F.pose(w, Y, np.array([F.dq(o.get(b, np.eye(4))) for b in bs])), g))
                 own.append(np.full(len(g), kind[k]))
-            sides = range(len(DIR)) if whole else sorted({x[2] for x in todo if x[:2] == (m, t)})
+            sides = range(len(DIR)) if todo is None else sorted({x[2] for x in todo if x[:2] == (m, t)})
             z = spots(np.vstack([a[g] for a, g in sh]), np.concatenate(own), p.mean(0), r, sides)
             z = [x for x in z if F.cid(who[x[2]]) not in OPEN.get(F.cid(part), ())]
             if not z:
@@ -227,6 +242,12 @@ def lift(job):
             q = here > need  # (the way out in the pose, turned back to where the point is at rest)
             turn = np.stack([F.pose(v + e, X, Q) - p for e in np.eye(3)], 2)
             need[q], way[q] = here[q], np.einsum("nji,nj->ni", turn, vnormals(p, fo))[q]
+        return need, way, sizes, more
+
+    by, cap, first, best, todo = np.zeros((len(v0), 3)), np.zeros(len(v0)), None, None, None
+    for i in range(ROUNDS + 1):
+        whole = todo is None  # (from all sides in all poses at first and at the end, in between only where something showed)
+        need, way, sizes, more = look(by, todo)
         worst = max(sizes, default=(0, ""))
         if whole:
             now = (sum(a for a, _ in sizes), by.copy(), worst, sizes)
@@ -243,6 +264,12 @@ def lift(job):
         cap = np.maximum(cap, (1.5 * need[None] * (need > 0) - SOFT * side).max(1))  # (beside a held place the others would go on rising)
         by *= np.minimum(1, np.minimum(most, cap) / np.maximum(np.linalg.norm(by, axis=1), 1e-9))[:, None]
         by[out] = even(by[out], apart, most[out])
+    if best[1].any():
+        by = best[1].copy()
+        by[out] = even(sweep(by[out], apart, vnormals(v0, fo)[out]), apart, most[out])
+        sizes = look(by)[2]
+        if max(sizes, default=(0, ""))[0] <= best[2][0] + LEAST and sum(a for a, _ in sizes) <= 1.1 * best[0] + 2:
+            best = sum(a for a, _ in sizes), by, max(sizes, default=(0, "")), sizes
     say = f"{lv} {part[4:]} at {c0.round().astype(int).tolist()}: shows through {first[0]:.1f} mm2 (the largest {first[2][0]:.1f}, {first[2][1]}) > {best[0]:.1f} ({best[2][0]:.1f} {best[2][1]}), "
     far = np.linalg.norm(best[1], axis=1)
     if os.environ.get("POSES"):  # (the sum over all poses can hide one pose that got worse)
@@ -382,15 +409,16 @@ def lower(region, lv, part, riders, was):
         so = (["still"], np.ones((len(w), 1)))
         on.append((w, so, g, at, higher(was[k], so, g, at, [(was[part], f, top, so[0], one)], {})[0]))
     own = places(v, fo)[1]
+    at_rest = (was[part][fo[own[0]]] * own[1][..., None]).sum(1)
 
-    def under(w):  # (which places of its outer face lie under a muscle)
-        n = (vnormals(w, fo)[fo[own[0]]] * own[1][..., None]).sum(1)
-        return room(region, lv, (w[fo[own[0]]] * own[1][..., None]).sum(1), n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None])
+    def out_of(w):  # (which places of its outer face come out of a muscle. Looked for along the way each place goes, not above it: beside the edge of a muscle a place that goes a little sideways is not under it any more and still came out of nothing)
+        d = (w[fo[own[0]]] * own[1][..., None]).sum(1) - at_rest
+        far = np.linalg.norm(d, axis=1)
+        return far > np.maximum(room(region, lv, at_rest, d / np.maximum(far, 1e-9)[:, None]), 0.02)
 
-    hidden = under(was[part]) < HIGH
     for _ in range(ROUNDS):
         need = np.zeros(len(v))
-        q = hidden & (under(v - up * (back / np.maximum(far, 1e-9))[:, None]) >= HIGH)
+        q = out_of(v - up * (back / np.maximum(far, 1e-9))[:, None])
         [np.maximum.at(need, fo[own[0][q], c], (far - back)[fo[own[0][q], c]] / 2 + 0.02) for c in range(3)]
         for w, so, g, at, free in on:
             h, _, _, hit = higher(w, so, g, at, [(v - up * (back / np.maximum(far, 1e-9))[:, None], f, top, so[0], one)], {})

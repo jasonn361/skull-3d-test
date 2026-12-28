@@ -6,6 +6,8 @@
 //   1  2026-12-23  the wrist and the hand set right on the forearm (tools/wrist)
 //   2  2026-12-28  nerves of the arm brought out of its ligaments, joint capsules raised off the bone (tools/places)
 //   3  2026-12-28  muscles of the leg and the arm that stood in one another laid side by side (tools/muscles/apart.py)
+//   4  2026-12-28  nerves and vessels of the leg brought out of its ligaments and joint capsules (tools/vessels/off_ligaments.py)
+//   5  2026-12-28  the capsule of the hip raised where the head of the femur came through it (tools/ligaments/refit/fit/lift.py)
 import * as THREE from 'three';
 const { smoothstep } = THREE.MathUtils;
 
@@ -168,6 +170,15 @@ const LEG_ANEW = ["artery.anterior_lateral_malleolar_r", "artery.arcuate_r", "ar
 // </step 4>
 const LEG = laid( LEG_LAID, LEG_ANEW );
 
+// ---- step 5, the back of the hip's capsule and the ligaments on it, raised over the head of the femur; the small artery
+// and vein that lie on them, laid on top again
+// <step 5> written by tools/places/step.py
+const HIP_LAID = {
+};
+const HIP_ANEW = ["artery.medial_circumflex_femoral_r", "lig.hip_capsule_r", "lig.ischiofemoral_r", "vein.medial_circumflex_femoral_r"];
+// </step 5>
+const HIP = laid( HIP_LAID, HIP_ANEW );
+
 // The steps. Each says of a part (id: a right one or one of the middle) and a spot p of it as it was before:
 //   spot( id, p, app )   how it went (Matrix4; HOME: not at all); back( id, p, app ): the same for a spot after the step
 //   whole( id, app )     how the part went as a whole, or null: it did not, or it bent. (Left out: no part did)
@@ -175,7 +186,7 @@ const LEG = laid( LEG_LAID, LEG_ANEW );
 //   tries( id )          ways a spot of it may have gone, to begin with when a tap on an older picture is looked up
 //   view                 how a picture of several parts goes along (left out: as its first part)
 //   alike                what was drawn anew looks from outside as it did: a page's picture of it can be drawn again
-const STEPS = [ WRIST, ARM, MUSCLES, LEG ];
+const STEPS = [ WRIST, ARM, MUSCLES, LEG, HIP ];
 export const PLACES = STEPS.length;
 
 const since = ( x ) => x.places || 0, after = ( step ) => STEPS.slice( step );
