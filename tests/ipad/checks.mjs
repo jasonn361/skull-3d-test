@@ -13,6 +13,7 @@ import { blueEdge } from './edge_fn.mjs';
 import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
+import { firstUse } from './first_fn.mjs';
 import { oneLayerAsked, spreadMeasured } from './spread_fn.mjs';
 import { playSame, playRuns, playTapped } from './playchip_fn.mjs';
 import fs from 'node:fs';
@@ -494,6 +495,43 @@ export const CHECKS = [
       const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 4000 );
       const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
       t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 4 s)' );
+    },
+  },
+  {
+    // (2026-12-28: the first landmark whose place varies, and the end of the first Play, each made the page wait on an iPad for a program the chip did not have yet)
+    id: 'firstuse', title: 'After the opening no tap makes the graphics chip build something new', orientations: [ 'portrait' ],
+    query: '?section=mix-pelvis-lower_limb--bone-muscle-ligament-nerve-vessel&selftime=0',
+    setup: ( page ) => page.addInitScript( firstUse ),
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a ), hand = noteHand( p );
+      await L.dismissHints( p );
+      const still = () => does( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 150 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v.moving && ! v.tween && ! v._ap?.anim && ! v._planJob && ! v._pulse ? n + 1 : 0; } } );
+      await p.waitForFunction( () => { const v = window.skullApp.viewer; return v.treesReady && ! v.ahead.left.length; }, null, { timeout: 90000, polling: 500 } ).catch( () => {} );
+      await still(); await p.waitForTimeout( 1500 );
+      const made = await does( () => window.__first.length );
+      t.ok( made > 12, 'all that is known to be needed is made while the page rests after opening (' + made + ')' );
+      const pick = ( id ) => does( ( id ) => window.skullApp.pickFromList( id ), id ), tap = async ( sel, ms = 1000 ) => { const b = await L.visible( p, sel ); if ( ! b ) throw new Error( 'not there: ' + sel ); await b.tap(); await p.waitForTimeout( ms ); };
+      const menu = async ( sel ) => { if ( ! await L.visible( p, '#display-menu' ) ) await tap( '#btn-display', 600 ); await tap( sel ); };
+      const steps = {
+        'the thigh bone picked': () => pick( 'femur_r' ),
+        'all its landmarks': () => tap( '#landmark-depth button:nth-child(2)' ),
+        'Only this, Show all': async () => { await tap( '#btn-isolate' ); await tap( '#btn-showall' ); },
+        'put back and spread again': async () => { await pick( 'femur_r' ); await still(); await tap( '#btn-apart', 1500 ); await tap( '#btn-apart', 1500 ); },
+        'a muscle\'s Play, stopped': async () => { await pick( 'muscle.gluteus_maximus_r' ); await still(); await p.waitForTimeout( 1000 ); await tap( '#motion-play', 1800 ); await tap( '#motion-play' ); },
+        'the Play of a deep muscle, back to rest': async () => { await pick( 'muscle.piriformis_r' ); await still(); await p.waitForTimeout( 1000 ); await tap( '#motion-play', 1800 ); await tap( '#motion-play' ); await does( () => window.skullApp.viewer.select( null ) ); },
+        'a nerve, a vessel, a ligament': async () => { for ( const of of [ '^nerve\\.', '^artery\\.', '^ligament\\.' ] ) { await pick( await does( ( of ) => [ ...window.skullApp.viewer.parts.keys() ].find( ( id ) => new RegExp( of ).test( id ) ), of ) ); await still(); } },
+        'outlines, colours, dark or light': async () => { await menu( '#btn-outlines' ); await menu( '#btn-outlines' ); await menu( '#look-seg button:nth-child(2)' ); await menu( '#look-seg button:nth-child(1)' ); await p.keyboard.press( 'Escape' ); await tap( '#mode-toggle' ); await tap( '#mode-toggle' ); },
+        'the 3D window of a note page': async () => {
+          await pick( 'femur_r' ); await still(); await p.waitForTimeout( 600 ); await L.openCardTab( p, 'notes' ); await tap( '#note-page-add' );
+          await p.locator( '.note-bg-row', { hasText: /kẻ dòng|lined/i } ).first().tap(); await p.waitForTimeout( 2000 ); await hand.mode( 'mini' );
+        },
+      };
+      for ( const [ name, go ] of Object.entries( steps ) ) {
+        const from = await does( ( name ) => { window.__step = name; return window.__first.length; }, name );
+        await go(); await still(); await p.waitForTimeout( 400 );
+        const news = await does( ( from ) => window.__first.slice( from ), from );
+        t.ok( ! news.length, name + ': nothing new for the chip', news.map( ( x ) => x.name + ': ' + x.fresh.map( ( k ) => ( k === 'program' ? 'the program' : 'other ' + k + ' ' + ( x.now[ k ] || '' ) ) ).join( ', ' ) ).join( ' | ' ) );
+      }
     },
   },
   {
