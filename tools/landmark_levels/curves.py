@@ -53,9 +53,11 @@ N = 6               # so many steps along each side of a triangle tell which way
 GRID = np.array([(1 - (i + j) / N, i / N, j / N) for i in range(N + 1) for j in range(N + 1 - i)])
 _no = {(round(b * N), round(c * N)): k for k, (_, b, c) in enumerate(GRID)}
 SMALL = np.array([[_no[p] for p in t] for i in range(N) for j in range(N - i) for t in ([(i, j), (i + 1, j), (i, j + 1)], [(i + 1, j), (i + 1, j + 1), (i, j + 1)])[:1 + (i + j < N - 1)]])
+FINE = 0.0005       # m: turns to the left and to the right that follow each other closer than this are none
 REACH = 0.008       # m: how much a border turns is told over about this far along it (or as far as its triangles are wide)
 CLEAN = (1.0, 1.4)  # where the curve turns so many times as much as the straight border, that one is the cleaner (below the first number: the curve)
-MORE = 1.1          # a border that then turns so many times as much as the straight one in all is let be
+MORE = 1.1          # a border that then turns so many times as much as the straight one in all (and a radian more) is let be
+SURE, LESS = (0.7, 0.9), 0.9    # both for an area of a bone that has no rule (most places on the teeth): its straight border is all that is known of it, so the curve has to be much the cleaner
 
 
 def basis(w):
@@ -145,38 +147,71 @@ def fit(bone, far, boxes, step=P.STEP):
     return take, g[node], float(a[inside != (d < 0)].sum()), float(a[d < 0].sum() + size[whole & (own[node] < 0).all(1)].sum())
 
 
-def packed(bone, mark, take, g, mine):
-    """A level's straight area with the curved border beside it. mine: the triangles of the bodies that border runs over."""
-    f, n = bone['f'], len(bone['v']); old = P.stored(mark, f) / 127; deep = (g[:, :3] < -DEEP) & (old[take] < 0); scale = float(np.median(-g[:, :3][deep] / -old[take][deep])) if deep.any() else 0.001
-    g = cleaner(bone, take, g, scale * np.column_stack([old[take], (old[take] + np.roll(old[take], -1, 1)) / 2]))
-    if g is None:
+def weighed(bone, marks, some, known):
+    """The numbers of every triangle of a model for areas that are asked together (None: the straight borders are the cleaner ones).
+    some: for each the triangles near its border, their numbers and all triangles of the bodies it runs over (None: it runs over none)."""
+    old = [P.stored(m, bone['f']) / 127 for m in marks]; deep = [(x[1][:, :3] < -DEEP) & (o[x[0]] < 0) for x, o in zip(some, old) if x]
+    ratio = np.concatenate([x[1][:, :3][d] / o[x[0]][d] for (x, o), d in zip([(x, o) for x, o in zip(some, old) if x], deep)]); scale = float(np.median(ratio)) if len(ratio) else 0.001
+    straight = [scale * np.column_stack([o, (o + np.roll(o, -1, 1)) / 2]) for o in old]; new = cleaner(bone, [(x[0], x[1], s[x[0]]) for x, s in zip(some, straight) if x], known)
+    if new is None:
         return None
-    at = g @ basis(GRID).T < 0; some, all_ = at.any(1), at.all(1); straight = (old < 0).all(1); rest = straight & mine; rest[take] = False
-    t = np.sort(np.concatenate([take[some & ~all_ | all_ & ~straight[take] | ~some & straight[take]], np.flatnonzero(rest)])); six = np.ones((len(f), 6)); six[take] = g
+    new, out, near = iter(new), [], np.zeros((len(some), len(old[0])), bool)
+    for i, x in enumerate(some):
+        if x:
+            near[i, x[0]] = True
+    for x, s in zip(some, straight):                    # (a body the border does not run over keeps its straight edge)
+        s[near.any(0) if len(some) > 1 else x[2]] = scale
+        if x:
+            s[x[0]] = next(new)
+        out.append(s)
+    return shared(bone, out, near) if len(out) > 1 else out
+
+
+def shared(bone, sixes, sure):
+    """The numbers of the heads of a muscle, so that every place belongs to one of them and to one alone: at each corner and middle the
+    lowest one and the next say how far the border between these two is. sure: the triangles whose numbers count, for each head."""
+    f, n = bone['f'], len(bone['v']); node = np.column_stack([f, n + np.unique(sides(f, n), return_inverse=True)[1].reshape(-1, 3)]).ravel(); z = []
+    for six, on in zip(sixes, sure):
+        w = np.repeat(np.where(on, 1.0, 1e-6), 6); z.append(np.bincount(node, w * six.ravel()) / np.maximum(np.bincount(node, w), 1e-30))
+    z = np.array(z); first = z.argmin(0); low = np.sort(z, 0)[:2]; z = (z - np.where(first == np.arange(len(z))[:, None], low[1], low[0])) / 2; return list(z[:, node].reshape(len(z), -1, 6))
+
+
+def packed(bone, mark, six, most):
+    """A level's straight area with the border of these numbers beside it. most: the largest one of any triangle that a border runs
+    through (the same for areas that are asked together, so that both sides of a border are rounded alike)."""
+    f, n = bone['f'], len(bone['v']); old = P.stored(mark, f) / 127; at = six @ basis(GRID).T < 0; some, all_, straight = at.any(1), at.all(1), (old < 0).all(1)
+    t = np.flatnonzero(some & ~all_ | all_ & ~straight | ~some & straight)
     if not len(t) or not some.any():
         return None
     corner, i = np.unique(f[t], return_index=True); side, j = np.unique(sides(f[t], n), return_index=True); q = np.concatenate([six[t][:, :3].ravel()[i], six[t][:, 3:].ravel()[j]])
-    root = np.round(np.sqrt(np.abs(q) / np.abs(q).max()) * 127); deep = (g[:, :3] < -DEEP) & (old[take] < 0); q, most = np.where(q < 0, -np.maximum(root, 1), root).astype(np.int8), np.abs(q).max()
-    return {'t': mark['t'], 'g': mark['g'], 'b': encode_runs(t.tolist()), 'q': base64.b64encode(q.tobytes()).decode(), 'r': max(0.001, round(float(np.median(g[:, :3][deep] / most / old[take][deep])), 3)) if deep.any() else 1}
+    root = np.round(np.sqrt(np.minimum(np.abs(q) / most, 1)) * 127); deep = (six[:, :3] < -DEEP) & (old < 0); q = np.where(q < 0, -np.maximum(root, 1), root).astype(np.int8)
+    return {'t': mark['t'], 'g': mark['g'], 'b': encode_runs(t.tolist()), 'q': base64.b64encode(q.tobytes()).decode(), 'r': max(0.001, round(float(np.median(six[:, :3][deep] / most / old[deep])), 3)) if deep.any() else 1}
 
 
 def course(bone, t, six):
     """The border that runs through these triangles, as short straight pieces: its points, the two points and the length of each piece,
-    and how much it turns at every point (along the skin, so a fold of the part is no turn)."""
+    and how much it turns at every point, to the left or to the right (along the skin, so a fold of the part is no turn)."""
     X = (GRID @ bone['v'][bone['f'][t]]).reshape(-1, 3); z = (six @ basis(GRID).T).ravel(); f = (SMALL + len(GRID) * np.arange(len(t))[:, None, None]).reshape(-1, 3); n = (z[f] < 0).sum(1); some = (n == 1) | (n == 2); f, n = f[some], n[some]
-    who = np.unique(np.round(X, 7), axis=0, return_inverse=True)[1].reshape(-1); m = np.arange(len(f)); out = z[f] < 0; one = np.where(n == 1, out.argmax(1), (~out).argmax(1)); a = f[m, one]; at, key = [], []
+    who = np.unique(np.round(X, 7), axis=0, return_inverse=True)[1].reshape(-1); m = np.arange(len(f)); on = n == 1; out = z[f] < 0; one = np.where(on, out.argmax(1), (~out).argmax(1)); a = f[m, one]; at, key = [], []
     for k in (1, 2):
         b = f[m, (one + k) % 3]; at.append(X[a] + (X[b] - X[a]) * np.clip(z[a] / (z[a] - z[b] + 1e-30), 0, 1)[:, None]); key.append(np.minimum(who[a], who[b]).astype(np.int64) * len(X) + np.maximum(who[a], who[b]))
-    point, first, end = np.unique(np.concatenate(key), return_index=True, return_inverse=True); end = end.reshape(2, -1); long = np.linalg.norm(at[1] - at[0], axis=1); way = (at[1] - at[0]) * np.where(n == 1, 1, -1)[:, None] / (long[:, None] + 1e-30)
-    order = np.argsort(end.ravel(), kind='stable'); p = end.ravel()[order]; pair = np.flatnonzero((p[1:] == p[:-1]) & (np.bincount(p)[p[1:]] == 2)); r, s = (np.tile(m, 2)[order[pair + i]] for i in (0, 1)); pair = pair[ok := (long[r] > 2e-6) & (long[s] > 2e-6)]; r, s = r[ok], s[ok]
-    where = np.empty((len(X), 3)); where[who] = X; low, high = np.divmod(point[p[pair]], len(X)); side = where[high] - where[low]; side /= np.linalg.norm(side, axis=1)[:, None] + 1e-30; lean = [np.arccos(np.clip((way[x] * side).sum(1), -1, 1)) for x in (r, s)]
-    turn = np.zeros(len(point)); turn[p[pair]] = np.abs(lean[0] - lean[1]); return np.concatenate(at)[first], end, long, turn
+    point, first, end = np.unique(np.concatenate(key), return_index=True, return_inverse=True); end = end.reshape(2, -1); long = np.linalg.norm(at[1] - at[0], axis=1); way = (at[1] - at[0]) * np.where(on, 1, -1)[:, None] / (long[:, None] + 1e-30)
+    where, z_of = np.empty((len(X), 3)), np.empty(len(X)); where[who], z_of[who] = X, z; low, high = np.divmod(point, len(X)); inward = (where[high] - where[low]) * np.where(z_of[high] < z_of[low], 1, -1)[:, None]; inward /= np.linalg.norm(inward, axis=1)[:, None] + 1e-30
+    turn, met = np.zeros(len(point)), np.zeros((2, len(point)), int); ok = long > 2e-6     # (each piece has the area on its left: what it leans to the way into the area tells how it runs)
+    for i, (p, sign) in enumerate(((np.where(on, end[1], end[0]), 1), (np.where(on, end[0], end[1]), -1))):
+        np.add.at(turn, p[ok], sign * np.arccos(np.clip((way * inward[p]).sum(1), -1, 1))[ok]); np.add.at(met[i], p[ok], 1)
+    turn[(met != 1).any(0)] = 0; return np.concatenate(at)[first], end, long, turn
 
 
-def turning(ends, long, turn, reach):
-    """How much a border turns about each of its points (radians per m): what it turns at all of them, those further along it counting less."""
+def spread(ends, long, turn, reach):
+    """What a border turns, told over about this far along it, at each of its points (radians per m), and how much of it each point stands for (m)."""
     n, long = len(turn), np.maximum(long, 1e-6); i, j = ends; k = reach ** 2 / long
-    A = coo_matrix((np.concatenate([long / 2 + k, long / 2 + k, -k, -k]), (np.r_[i, j, i, j], np.r_[i, j, j, i])), shape=(n, n)).tocsc(); return spsolve(A, turn)
+    A = coo_matrix((np.concatenate([long / 2 + k, long / 2 + k, -k, -k]), (np.r_[i, j, i, j], np.r_[i, j, j, i])), shape=(n, n)).tocsc(); return spsolve(A, turn), np.bincount(np.r_[i, j], np.r_[long, long] / 2, n)
+
+
+def turning(ends, long, turn):
+    """How much a border turns to either side at each of its points (radians). A wobble finer than FINE, too fine to be seen, is none."""
+    u, own = spread(ends, long, turn, FINE); return np.abs(u) * own
 
 
 def crossed(six):
@@ -184,30 +219,44 @@ def crossed(six):
     at = six @ basis(GRID).T < 0; return np.flatnonzero(at.any(1) & ~at.all(1))
 
 
+def whole(bone, t, six):
+    """How long the border that runs through these triangles is (m), and how much it turns in all (radians)."""
+    _, ends, long, turn = course(bone, t, six) if len(t) else (0, 0, np.zeros(1), None); return long.sum(), turning(ends, long, turn).sum() if len(t) else 0.0
+
+
 def measured(bone, mark):
-    """How long the border of a stored area is (m), and how much it turns in all (radians)."""
-    six = values(mark, bone['f'], len(bone['v'])); t = crossed(six); _, _, long, turn = course(bone, t, six[t]) if len(t) else (0, 0, np.zeros(1), np.zeros(1)); return long.sum(), turn.sum()
+    """The same of the border of a stored area."""
+    six = values(mark, bone['f'], len(bone['v'])); t = crossed(six); return whole(bone, t, six[t])
 
 
-def worth(bone, curve, straight):
-    """Whether a curve shows anything new, and turns no more in all than the straight border."""
-    (long, turn), bent = measured(bone, straight), measured(bone, curve)[1]; return apart(bone, curve, straight) >= LITTLE * long and bent < MORE * turn + 1
+def worth(bone, curves, straight, known):
+    """Whether the curves of areas that are asked together show anything new, and turn no more in all than their straight borders (less, if
+    these are all that is known of them)."""
+    old, new = (np.sum([measured(bone, m) for m in some], 0) for some in (straight, curves)); return sum(apart(bone, *x) for x in zip(curves, straight)) >= LITTLE * old[0] and new[1] < (MORE * old[1] + 1 if known else LESS * old[1])
 
 
-def cleaner(bone, take, g, straight):
-    """The numbers of a curved border, but those of the straight one wherever that runs on with less turning (it is a clean cut there,
-    or the triangles are finer than what a curve evens out), one passing into the other; None: that is so everywhere."""
-    v, f = bone['v'], bone['f'][take]; lines = []
-    for six in (g, straight):
-        t = crossed(six)
-        if not len(t):
-            return g
-        side = float(np.median(np.linalg.norm(v[f[t]] - np.roll(v[f[t]], -1, 1), axis=2))); at, ends, long, turn = course(bone, take[t], six[t]); lines.append((cKDTree(at), turning(ends, long, turn, max(REACH, side))))
-    T = v[f]; X = np.concatenate([T, (T + np.roll(T, -1, 1)) / 2], 1); near = np.unique(np.concatenate([crossed(g), crossed(straight)])); two = []
-    for tree, turn in lines:
-        two.append(turn[tree.query(X[near].reshape(-1, 3))[1]].reshape(-1, 6))
-    low, high = CLEAN; share = np.ones(X.shape[:2]); share[near] = np.clip((high - two[0] / np.maximum(two[1], 1.0)) / (high - low), 0, 1)
-    return share * g + (1 - share) * straight if (share[near] > 0).any() else None
+def cleaner(bone, some, known=True):
+    """The numbers of the curved borders of areas that are asked together, but those of the straight ones wherever these run on with
+    less turning (it is a clean cut there, or the triangles are finer than what a curve evens out), one passing into the other, unless
+    the curves as a whole turn less than such mixed borders; None: the straight ones are the cleaner everywhere. It is told for all of
+    them at once, so that two heads of a muscle that meet keep one border. some: for each the triangles, the curve's numbers, the
+    straight border's. known: whether they have a rule, or lie on a soft part, whose heads and ends are drawn no finer than this."""
+    v, f, lines, mixed, curved = bone['v'], bone['f'], [], [], False
+    for which in (1, 2):
+        at, dense = [], []
+        for one in some:
+            take, six = one[0], one[which]; t = crossed(six)
+            if len(t):
+                T = v[f[take[t]]]; side = float(np.median(np.linalg.norm(T - np.roll(T, -1, 1), axis=2))); x, ends, long, turn = course(bone, take[t], six[t]); at.append(x); dense.append(spread(ends, long, turning(ends, long, turn), max(REACH, side))[0])
+        if not at:
+            return [g for _, g, _ in some]
+        lines.append((cKDTree(np.concatenate(at)), np.concatenate(dense)))
+    for take, g, straight in some:
+        T = v[f[take]]; X = np.concatenate([T, (T + np.roll(T, -1, 1)) / 2], 1); near = np.unique(np.concatenate([crossed(g), crossed(straight)])); two = [turn[tree.query(X[near].reshape(-1, 3))[1]].reshape(-1, 6) for tree, turn in lines]
+        low, high = CLEAN if known else SURE; share = np.ones(X.shape[:2]); share[near] = np.clip((high - two[0] / np.maximum(two[1], 1.0)) / (high - low), 0, 1); curved |= bool((share[near] > 0).any()); mixed.append(share * g + (1 - share) * straight)
+    if not curved:
+        return None
+    curves = [g for _, g, _ in some]; turns = [sum(whole(bone, take[t := crossed(six)], six[t])[1] for (take, *_), six in zip(some, sixes)) for sixes in (curves, mixed)]; return curves if known and turns[0] < turns[1] else mixed
 
 
 def apart(bone, one, two):
@@ -344,9 +393,10 @@ class Part:
         """The triangles of one of its bodies (None: all of them), and the model of these alone, so many times larger."""
         own = np.flatnonzero((self.body[lv] == b) | (b is None)); return own, {**self.on[lv], 'v': self.on[lv]['v'] * by, 'f': self.on[lv]['f'][own]}
 
-    def laid(self, lv, mark, pieces, by, whole):
-        """One level of an area with its border as a curve (None: it keeps the straight one), how much of it is painted wrong and how
-        large it ought to be (m2, of the model so many times larger). whole: how large it is on the detailed model, body by body."""
+    def fitted(self, lv, pieces, by, whole):
+        """One level of an area with its border as a curve: the triangles near it, their numbers and all triangles of the bodies it runs over
+        (None: nothing of it is to be a curve; False: too little of it is there), how much of it is painted wrong and how large it ought
+        to be (m2, of the model so many times larger). whole: how large it is on the detailed model, body by body."""
         takes, gs, wrong, size, mine = [], [], 0.0, 0.0, np.zeros(len(self.on[lv]['f']), bool)
         for b, boxes, far in pieces:
             own, bone = self.piece(lv, b, by); boxes, far = scaled(boxes, far, by)
@@ -359,31 +409,38 @@ class Part:
                 if got[3] < 0.6 * whole[b]:             # (it has the place at another slant, or closed)
                     got = min(got, fit(bone, next(light), near), key=lambda x: abs(x[3] - whole[b]))
             takes.append(own[got[0]]); gs.append(got[1]); wrong += got[2]; size += got[3]; mine[own] = True
-        bone = self.piece(lv, None, by)[1]
-        return bone, packed(bone, mark, np.concatenate(takes), np.vstack(gs), mine) if takes and size > LEAST * sum(whole.values()) else None, wrong, size
+        return (None if not takes else (np.concatenate(takes), np.vstack(gs), mine) if size > LEAST * sum(whole.values()) else False), wrong, size
+
+    def laid(self, lv, marks, pieces, by, whole, known):
+        """One level of the areas that are asked together: the model, and for each its mark with the border as a curve (None: the straight one
+        stays), how much of it is painted wrong, how large it ought to be."""
+        bone, rows = self.piece(lv, None, by)[1], [self.fitted(lv, p, by, w) for p, w in zip(pieces, whole)]; new = [None] * len(marks)
+        if any(r[0] for r in rows) and not any(r[0] is False for r in rows) and (sixes := weighed(bone, marks, [r[0] for r in rows], known)):
+            most = max((np.abs(six[t]).max() for six in sixes if len(t := crossed(six))), default=0.0); new = [packed(bone, m, six, most) if most else None for m, six in zip(marks, sixes)]
+            if not worth(bone, [n or m for n, m in zip(new, marks)], marks, known):
+                new = [None] * len(marks)
+        return bone, [(n, *r[1:]) for n, r in zip(new, rows)]
 
 
 def job(arg):
     """All areas of one part: for each its levels with curved borders, and how much of it (share) is painted wrong now and then."""
-    rid, model, part, ids, marks, heads = arg; soft = rid.endswith(tidy.SOFT); it = Part(model, part, soft); full, body = it.on['full'], it.body['full']; found, own, out = asked(rid, model, part, ids, marks, body), {}, []
-    for k in ids:
-        mark, row, these = dict(marks[k]), [], heads if k in heads else [k]; by = max(larger(full, marks[h]['full']) for h in these); straight = {lv: {i: mark[lv][i] for i in 'tg'} for lv in it.on if 't' in mark.get(lv, {})}; new, whole = {}, {}
-        if k in found:
-            new['full'] = it.laid('full', mark['full'], found[k], by, whole)
-            if soft and new['full'][1] and measured(new['full'][0], new['full'][1])[0] > LONGER * measured(new['full'][0], straight['full'])[0]:
-                del found[k], new['full']; whole.clear()
-        if k not in found and k not in own:
-            own.update(itself(full, body, marks, these, by, soft))
-        for lv in straight:
-            bone, got, wrong, size = new[lv] = new.get(lv) or it.laid(lv, mark[lv], found.get(k) or own.get(k, []), by, whole); old = mark[lv]
-            if got and not worth(bone, got, straight[lv]):
-                got = None
-            if got and ('b' not in old or apart(bone, got, old) > SAME * size):
-                row.append((lv, wrong / size, size / by ** 2, apart(bone, got, straight[lv]) / size)); mark[lv] = got
-            elif not got and 'b' in old:                # (its border was a curve, and is to be none)
-                row.append((lv, 0.0, 0.0, 0.0)); mark[lv] = straight[lv]
-        if row:
-            out.append((k, mark, row))
+    rid, model, part, ids, marks, heads = arg; soft = rid.endswith(tidy.SOFT); it = Part(model, part, soft); full, body = it.on['full'], it.body['full']; found, out = asked(rid, model, part, ids, marks, body), []
+    together = [k for k in ids if k in heads and not any(h in found for h in heads)]
+    for these in [together] * bool(together) + [[k] for k in ids if k not in together]:
+        new, whole, rows, k = {k: dict(marks[k]) for k in these}, [{} for _ in these], {k: [] for k in these}, these[0]; by = max(larger(full, marks[h]['full']) for h in these); pieces = [found[k]] if k in found else None; known = soft or k in found
+        for lv in it.on:
+            some = [h for h in these if 't' in marks[h].get(lv, {})]; old = [marks[h][lv] for h in some]; straight = [{i: m[i] for i in 'tg'} for m in old]; mine = [these.index(h) for h in some]
+            if not some:
+                continue
+            got = it.laid(lv, straight, [pieces[i] for i in mine], by, [whole[i] for i in mine], known) if pieces else None
+            if lv == 'full' and (got is None or soft and got[1][0][0] and measured(got[0], got[1][0][0])[0] > LONGER * measured(got[0], straight[0])[0]):       # (it has no rule, or one that is not evened out)
+                whole = [{} for _ in these]; pieces = list(itself(full, body, marks, these, by, soft).values()); got = it.laid(lv, straight, pieces, by, whole, known)
+            bone, got = got; far = [apart(bone, g or s, m) if g or 'b' in m else 0.0 for (g, *_), s, m in zip(got, straight, old)]
+            if any(bool(g) != ('b' in m) or (x > SAME * size if len(these) == 1 else g and g != m) for (g, _, size), m, x in zip(got, old, far)):       # (both sides of a shared border at once)
+                for h, (g, wrong, size), s, m in zip(some, got, straight, old):
+                    if g or 'b' in m:                   # (its border is a curve now, or was one and is to be none)
+                        new[h][lv] = g or s; rows[h].append((lv, wrong / size, size / by ** 2, apart(bone, g, s) / size) if g else (lv, 0.0, 0.0, 0.0))
+        out += [(h, new[h], rows[h]) for h in these if rows[h]]
     return out
 
 
@@ -398,7 +455,8 @@ def main(check=False, only=('',)):
         for part, ids in parts.items():
             model = rid if part in B.meshes(rid, 'full') else B.bone_home(part)
             if model:
-                pages[rid] = page; heads = head_borders.heads_of(page, part) if rid.endswith('_muscles') else []; jobs += [(rid, model, part, ids[i:i + shapes.ATONCE], page.marks, heads) for i in range(0, len(ids), shapes.ATONCE)]
+                pages[rid] = page; heads = head_borders.heads_of(page, part) if rid.endswith('_muscles') else []; one = heads if any(k in heads for k in ids) else []; rest = [k for k in ids if k not in one]      # (all heads or none)
+                jobs += [(rid, model, part, some, page.marks, heads) for some in [one] * bool(one) + [rest[i:i + shapes.ATONCE] for i in range(0, len(rest), shapes.ATONCE)]]
     new, rows = {}, []
     for (rid, *_), found in P.shared_out(job, jobs):
         for k, mark, row in found:
