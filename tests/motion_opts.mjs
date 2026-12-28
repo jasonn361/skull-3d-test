@@ -11,5 +11,20 @@ if ( ! ( at > 0 && at <= 1 ) ) throw new Error( 'AT must lie between 0 and 1, no
 export const part = [ k, n ];
 // They read where each point is as the engine (js/muscle_motion.js) puts it, so the engine has to do every frame: in the app the
 // graphics chip puts a Play together from places worked out ahead (js/play_ahead.js; iPad check "playchip" holds it to the engine's).
-export const byEngine = ( url ) => { const u = new URL( url ); if ( ! u.searchParams.has( 'poses' ) ) u.searchParams.set( 'poses', '0' ); return u.href; };
+export const byEngine = ( url ) => { const u = new URL( url ); if ( ! u.searchParams.has( 'poses' ) ) u.searchParams.set( 'poses', process.env.POSES ? '1' : '0' ); return u.href; };
+// POSES=1: the points as the graphics chip shows them instead, out of the poses round this moment. To be asked once the movement stands where
+// it is wanted: it waits until its poses are worked out, puts it there again from them, and brings the points to the page. How many
+// parts it has bent so, 0: the engine did it. (motion: the one that plays, js/muscle_motion.js)
+export const POSES = !! process.env.POSES;
+export const fromPoses = ( p ) => POSES ? p.evaluate( async () => {
+  const v = window.skullApp.viewer, a = v.motionAhead, t0 = performance.now();
+  if ( ! a.m && window.__mm?.plan.size ) a.take( 'held', window.__mm );   // (a joint's movement held by the test itself, js/joint_motion.js hold; __mm: the motion set last)
+  while ( a.m && ! a.done && performance.now() - t0 < 60000 ) await new Promise( ( ok ) => setTimeout( ok, 20 ) );
+  const m = a.m;
+  if ( ! m?.poses?.ready ) return 0;
+  clearTimeout( a._stand ); m.poses.held = null;   // (else, standing still, its very own place is shown a moment later: here it is the poses' place that counts)
+  m.set( m.t );
+  v._motionFresh?.();
+  return m.keys ? m.poses.bending().length : 0;
+} ) : null;
 export const share = ( ids ) => ids.filter( ( id, i ) => i % n === k - 1 );

@@ -7,9 +7,11 @@
 //   MOST=2.5  FAIL from this many square centimetres on, of one muscle through another, seen from one side
 //   OFF=trapezius,deltoid  the picture without these muscles: does what lies under them hold, too, when one has taken them off?
 //   PART=1/3  every third of them, starting with the first: three can run at once
+//   POSES=1   as the graphics chip puts the pictures together, out of the poses worked out ahead (js/play_poses.js), not as the engine does
+//   AT=0.94   at this place on the way instead of at the end (between two of the poses: 0.94, 0.31)
 // Last lines: the sum over all of them, to hold against the live site's, and "MOTION THROUGH: PASS|FAIL".
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
-import { noDraw, share, byEngine } from './motion_opts.mjs';
+import { noDraw, share, byEngine, at, POSES, fromPoses } from './motion_opts.mjs';
 const url = new URL(process.argv[2]), only = process.argv.slice(3), MOST = +(process.env.MOST || 2.5), JOINTS = !!process.env.JOINTS, OFF = (process.env.OFF || '').split(',').filter(Boolean);
 url.searchParams.set('level', 'full');
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
@@ -46,13 +48,13 @@ const all = await p.evaluate(async ([JOINTS, OFF]) => {
   // what is seen through a muscle's own gaps at rest, from whichever of 26 sides the most: a foot that is only carried along shows the short
   // extensor of the toes between the tendons of the long one from another side than before
   let rest = null; const atRest = () => { if (rest) return; rest = new Map(); for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) for (const [k, c] of spots([x || 0.01, y, z || 0.01])) rest.set(k, Math.max(c, rest.get(k) || 0)); };
-  window.__go = async (id, end) => {
-    if (JOINTS) { app.joints.stop(); await wait(50); atRest(); app.joints.hold([id], end); }
+  window.__go = async (id, end, place) => {
+    if (JOINTS) { app.joints.stop(); await wait(50); atRest(); app.joints.hold([id], place); }
     else {
       if (!end && !window.__mm?.motions.some(m => m.from)) return null;   // (most Plays start at rest)
       if (end) { app.pickFromList(id); await wait(700); } const bar = document.getElementById('motion-range'); if (!bar) return null;
       if (v.apartPending) v.cancelApartSoon(); if (v.apart?.on) v.setApart(false, 0); await wait(100); atRest();
-      bar.value = String(end); bar.dispatchEvent(new Event('input')); }
+      bar.value = String(place); bar.dispatchEvent(new Event('input')); }
     return true; };
   window.__through = () => {
     const list = [];
@@ -63,20 +65,21 @@ const all = await p.evaluate(async ([JOINTS, OFF]) => {
   const d = app.joints.data, ids = []; for (const j of Object.values(d.joints)) if ((j.moving || []).some(x => v.parts.get(x)?.mesh) && j.bones.some(x => v.parts.get(x)?.mesh && !v.parts.get(x).aux)) for (const m of j.motions || []) if (!['follow', 'posture'].includes(d.motions[m].kind)) ids.push(m); return ids;
 }, [JOINTS, OFF]);
 await noDraw(p);
-let fails = 0, n = 0, sum = 0;
+let fails = 0, n = 0, sum = 0, chip = 0;
 for (const id of share(only.length ? only : all)) {
   // (each of the two ends that is not the rest position: a shoulder is drawn back from in front)
   const ends = JOINTS ? await p.evaluate((id) => { const m = window.skullApp.joints.data.motions[id]; return [0, 1].filter((t) => m[t ? 'to' : 'from']); }, id) : [1, 0];
   let bad = 0, done = 0;
   for (const end of ends) {
-    if (!await p.evaluate(([id, end]) => window.__go(id, end), [id, end])) continue;
+    if (!await p.evaluate((a) => window.__go(...a), [id, end, end ? at : 1 - at])) continue;
     await p.waitForTimeout(JOINTS ? 60 : 400); while (shapes > 0) { await p.waitForTimeout(100); if (!shapes) await p.waitForTimeout(400); }
+    if (POSES && await fromPoses(p)) chip++;
     const r = await p.evaluate(() => window.__through()), worst = r.filter(x => x[3] >= MOST).length;
     done = 1; bad += worst; for (const x of r) sum += x[3];
     if (r.length) console.log(`${worst ? 'FAIL ' : ''}${id}${end ? '' : ' (its start)'}: ${r.slice(0, 4).map(([a, o, side, c]) => `${a} through ${o}, ${side}, ${c} cm2`).join('; ')}`);
   }
   n += done; if (bad) fails++;
 }
-console.log(`sum of ${n} motions: ${sum.toFixed(1)} cm2 of muscles showing through others, from six sides`);
+console.log(`sum of ${n} motions: ${sum.toFixed(1)} cm2 of muscles showing through others, from six sides${POSES ? `, ${chip} pictures from the graphics chip's poses` : ''}`);
 console.log(`MOTION THROUGH: ${fails || errs || !n ? `FAIL (${fails} of ${n} motions${errs ? ', ' + errs + ' errors' : ''})` : `PASS (${n} motions)`}`);
 await b.close(); process.exit(fails || errs || !n ? 1 : 0);
