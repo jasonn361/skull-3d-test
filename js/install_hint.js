@@ -201,9 +201,9 @@ html.np-open #install-hint { display: none; }
 /* a phone has no room for it beside the card, the list, My notes or the review (its first line stood past the edge of the
    screen): it waits while one of them is open and is there on the model and on the Study page */
 @media (max-width: 599px), (max-height: 480px) {
-  html:not([data-page="home"]) body:is(.list-open, .reviewing, .my-notes-open) #install-hint, html:not([data-page="home"]) #card:not([hidden]) ~ #install-hint { display: none; }
+  html:not([data-page="home"]) body:is(.list-open, .reviewing, .my-notes-open) #install-hint, html:not([data-page="home"]) #install-hint.card-open { display: none; }
 }
-#install-hint:has(~ #notice:not([hidden])), #notice:not([hidden]) ~ #install-hint { display: none; }
+.notice-on > #install-hint { display: none; }
 @media (forced-colors: active) { #install-hint .ih-ok, #install-hint .ih-pic { border: 1px solid ButtonText; } }
 `;
 
@@ -254,6 +254,7 @@ export function showHint( { win = window, storage = win.localStorage, found, pro
   const notice = doc.getElementById( 'notice' );
   // (it stands where the notices do: main.js placeToasts)
   for ( const name of [ '--toast-x', '--toast-w', '--toast-b' ] ) if ( notice?.style.getPropertyValue( name ) ) card.style.setProperty( name, notice.style.getPropertyValue( name ) );
+  card.classList.toggle( 'card-open', doc.getElementById( 'card' )?.hidden === false ); // (main.js updateInsets from here on)
   ( notice?.parentNode || doc.body ).insertBefore( card, notice || null );
   return card;
 }

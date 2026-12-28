@@ -1,8 +1,8 @@
 /* The Relations tab ("Liên quan"): js/feat_relations.js. Loaded with the feature. */
 .tab-count { font-size: 12px; opacity: 0.75; margin-left: 2px; font-variant-numeric: tabular-nums; }
-.card-head:has(#card-back:not([hidden])) { row-gap: 4px; }
+.card-head.has-back { row-gap: 4px; }
 .card-back-row { flex: 0 0 100%; }
-.card-back-row:has(#card-back[hidden]), #card.folded .card-back-row, #card.peek .card-back-row { display: none; }
+#card.folded .card-back-row, #card.peek .card-back-row { display: none; }
 #card-back {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 40px; padding: 0 12px 0 10px; margin: 0 0 0 -2px;

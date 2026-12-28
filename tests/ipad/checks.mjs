@@ -216,7 +216,7 @@ export const CHECKS = [
       await L.dismissHints( p );
       // (these tests run in Chrome's engine: what only Safari's is slow at is looked for in the style files themselves)
       const rules = spawnSync( process.execPath, [ fileURLToPath( new URL( '../style_rules.mjs', import.meta.url ) ) ], { encoding: 'utf8' } );
-      t.ok( rules.status === 0, 'data: no style rule asks with :has( ... ) and goes on to another element, which sends Safari through the whole page at every change (tests/style_rules.mjs)', ( rules.stdout || rules.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
+      t.ok( rules.status === 0, 'data: no style rule asks with :has( ... ) and goes on to another element, or asks whether another element is hidden: Safari goes through the whole page for it at every change (tests/style_rules.mjs)', ( rules.stdout || rules.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
       const cdp = L.inSafari( p ) ? null : await p.context().newCDPSession( p );
       await cdp?.send( 'Performance.enable' );
       const busy = async () => cdp ? ( await cdp.send( 'Performance.getMetrics' ) ).metrics.find( ( m ) => m.name === 'TaskDuration' ).value : 0;

@@ -137,9 +137,22 @@ export function renderCard( manifest, part, side = part?.side ) {
     const pair = document.createElement( 'div' ); pair.append( dt, dd );
     dl.append( pair );
   }
+  markFacts();
   // the memory tip is drawn by the section card (js/tips_view.js); #card-tip only keeps the bulb
   $( 'card-tip' ).hidden = true;
   card.hidden = false;
+}
+
+// The dot between the way to the part and its facts, which stand in one line: only where both are there (css/app.css .and-facts)
+export function markFacts() { $( 'card-path' ).classList.toggle( 'and-facts', [ ...$( 'card-facts' ).children ].some( ( x ) => ! x.hidden ) ); }
+
+// One of the card's buttons comes or goes. They stand two in a row: the last one alone takes the row. (A class: a style
+// rule that counts the shown ones is asked again at every shown or hidden thing of the whole page.)
+export function showAction( b, on ) {
+  if ( b.hidden === ! on ) return;
+  b.hidden = ! on;
+  const all = [ ...b.parentElement.children ], shown = all.filter( ( x ) => ! x.hidden );
+  for ( const x of all ) x.classList.toggle( 'alone', shown.length % 2 === 1 && x === shown[ shown.length - 1 ] );
 }
 
 export function renderFacts( el, rows ) {
@@ -202,13 +215,15 @@ function noticeDraw( n, text, action ) {
 }
 export function notice( text, ms = 3500, action = null ) {
   const n = $( 'notice' );
+  // (.notice-on: the hint stands above it, the install card waits for it)
+  const up = ( on ) => { n.hidden = ! on; n.parentElement.classList.toggle( 'notice-on', on ); };
   noticeNow = typeof text === 'function' || typeof action?.label === 'function' ? { text, action } : null;
   text = noticeDraw( n, text, action );
   n.classList.toggle( 'has-action', !! action );
-  n.hidden = ! text;
+  up( !! text );
   n.classList.remove( 'fade' );
   clearTimeout( toastTimer );
-  if ( ms && text ) toastTimer = setTimeout( () => { n.classList.add( 'fade' ); setTimeout( () => { n.hidden = true; }, 320 ); }, ms );
+  if ( ms && text ) toastTimer = setTimeout( () => { n.classList.add( 'fade' ); setTimeout( () => up( false ), 320 ); }, ms );
 }
 // The language changed: a notice that is up is written again (its time on screen is not changed)
 export function refreshNotice() {

@@ -878,7 +878,7 @@ export class PartsTree {
   // (tallied: refresh has just counted them)
   _counts( tallied = false ) {
     const v = this.o.viewer();
-    if ( this.o.allOff ) this.o.allOff.hidden = !! this.filter || ! this.off.size || this.off.size < this.rows.size;
+    if ( this.o.allOff ) { const on = ! this.filter && this.off.size > 0 && this.off.size >= this.rows.size; this.o.allOff.hidden = ! on; this.root.classList.toggle( 'all-off', on ); }
     for ( const g of this.groups.values() ) {
       let text;
       if ( this.filter ) text = String( g.parts.filter( ( id ) => this.rows.get( id ).fits ).length );
@@ -1110,8 +1110,26 @@ export class PartsTree {
       if ( want !== units ) this.moved = true;
       const all = [ ...head, ...want.flat() ], now = [ ...box.children ];
       // (a box that holds something else than what was built is left alone)
-      if ( now.length === all.length && all.some( ( e, i ) => now[ i ] !== e ) ) box.append( ...all );
+      if ( now.length === all.length && all.some( ( e, i ) => now[ i ] !== e ) ) this._arrange( box, now, all );
     }
+  }
+
+  // Puts a box's rows into another order. The heaviest run of them that stands right among itself already stays, the
+  // others are moved past it: put in anew one and all, the whole body's list held the page for 30 ms at one letter.
+  _arrange( box, now, all ) {
+    const to = new Map( all.map( ( e, i ) => [ e, i ] ) ), at = now.map( ( e ) => to.get( e ) );
+    const sum = [], from = []; // of the heaviest run that ends with this row: its weight (parts), the row before it
+    let end = 0;
+    now.forEach( ( e, i ) => {
+      let b = -1;
+      for ( let j = 0; j < i; j ++ ) if ( at[ j ] < at[ i ] && ( b < 0 || sum[ j ] > sum[ b ] ) ) b = j;
+      from[ i ] = b;
+      sum[ i ] = ( b < 0 ? 0 : sum[ b ] ) + ( this.of.get( e )?.parts?.length || 1 );
+      if ( sum[ i ] > sum[ end ] ) end = i;
+    } );
+    const stays = new Set();
+    for ( let i = end; i >= 0; i = from[ i ] ) stays.add( now[ i ] );
+    for ( let i = all.length - 1; i >= 0; i -- ) if ( ! stays.has( all[ i ] ) ) box.insertBefore( all[ i ], all[ i + 1 ] || null );
   }
 
   // the row on screen (its rows above open, not filtered out)
