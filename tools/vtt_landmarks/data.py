@@ -198,7 +198,7 @@ LANDMARKS.update({
                    'The frontal angle lies at bregma, where the sagittal and coronal sutures meet; in an infant the anterior fontanelle lies here.', ['kh-parietal-bone', 'wp-parietal-bone', 'wp-fontanelle'])], 'first': 2, 'more': []},
     'parietal_bone.occipital_angle': {
         'names': ('góc chẩm xương đỉnh', 'occipital angle of parietal bone', 'angulus occipitalis', []), 'kind': 'point', 'pin': ((-6.0, 1656.4, -94.1), (-0.13, 0.353, -0.927)), 'depth': 'all', 'after': 'frontal_angle',
-        'facts': [('identity', 'identity', 'Góc chẩm là góc tròn ở phía sau trên của xương đỉnh, nơi bờ dọc giữa và bờ chẩm gặp nhau.',
+        'facts': [('identity', 'identity', 'Góc chẩm có dạng tròn, là góc sau trên của xương đỉnh, nơi bờ dọc giữa và bờ chẩm gặp nhau.',
                    'The occipital angle is the rounded posterosuperior angle of the parietal bone, where its sagittal and occipital borders meet.', ['kh-parietal-bone', 'elsevier-occipital-angle-of-parietal-bone', 'wp-parietal-bone']),
                   ('lambda', 'relation', 'Góc chẩm nằm ở điểm lambda, nơi đường khớp dọc và đường khớp lambda gặp nhau; ở trẻ nhỏ, thóp sau nằm tại đây.',
                    'The occipital angle lies at lambda, where the sagittal and lambdoid sutures meet; in an infant the posterior fontanelle lies here.', ['kh-parietal-bone', 'wp-parietal-bone', 'wp-fontanelle'])], 'first': 2, 'more': []},
@@ -206,15 +206,15 @@ LANDMARKS.update({
         'names': ('rãnh xoang tĩnh mạch dọc trên', 'groove for superior sagittal sinus', 'sulcus sinus sagittalis superioris', []), 'kind': 'line', 'depth': 'core', 'after': 'parietal_foramen',
         'bones': ('parietal_bone_r', 'parietal_bone_l', 'frontal_bone', 'occipital_bone'), 'others': ['temporal_bone.groove_sigmoid_sinus', 'occipital_bone.groove_transverse_sinus', 'grooves_middle_meningeal_artery'],
         'facts': [('identity', 'identity', 'Rãnh xoang tĩnh mạch dọc trên là rãnh nông ở mặt trong vòm sọ, chạy theo đường giữa từ xương trán, qua bờ dọc giữa của hai xương đỉnh, đến xương chẩm.',
-                   'The groove for the superior sagittal sinus is a shallow groove on the internal surface of the calvaria that runs along the midline from the frontal bone, over the sagittal borders of the two parietal bones, to the occipital bone.',
+                   'The groove for the superior sagittal sinus is a shallow groove on the internal surface of the calvaria that runs in the midline from the frontal bone, along the sagittal borders of the two parietal bones, to the occipital bone.',
                    ['elsevier-groove-for-superior-sagittal-sinus-frontal-part', 'kh-calvaria', 'wp-superior-sagittal-sinus', VTT]),
                   ('contents', 'relation', 'Rãnh này chứa xoang tĩnh mạch dọc trên; hai mép rãnh là chỗ bám của liềm đại não.', 'The groove lodges the superior sagittal sinus; its margins give attachment to the falx cerebri.',
                    ['elsevier-groove-for-superior-sagittal-sinus-frontal-part', 'kh-superior-sagittal-sinus', 'wp-superior-sagittal-sinus']),
                   ('wider', 'shape', 'Xoang tĩnh mạch dọc trên hẹp ở phía trước và rộng dần ra phía sau.', 'The superior sagittal sinus is narrow in front and widens as it runs backwards.', ['wp-superior-sagittal-sinus', 'kh-superior-sagittal-sinus'])], 'first': 2, 'more': []},
     'parietal_bone.granular_foveolae': {
         'names': ('hố nhỏ của hạt màng não', 'granular foveolae', 'foveolae granulares', ['lõm hạt']), 'kind': 'point', 'pin': ((-11.8, 1701.4, -7.1), (0.5, -0.85, -0.17)), 'depth': 'core', 'after': 'groove_superior_sagittal_sinus',
-        'facts': [('identity', 'identity', 'Hố nhỏ của hạt màng não nằm ở mặt trong xương đỉnh, gần bờ dọc giữa, dọc hai bên rãnh xoang tĩnh mạch dọc trên.',
-                   'The granular foveolae are small pits on the internal surface of the parietal bone, near its sagittal border, on each side of the groove for the superior sagittal sinus.', [VTT, 'kh-parietal-bone', 'kh-calvaria', 'wp-parietal-bone']),
+        'facts': [('identity', 'identity', 'Hố nhỏ của hạt màng não là những chỗ lõm nhỏ ở mặt trong xương đỉnh, gần bờ dọc giữa, dọc theo rãnh xoang tĩnh mạch dọc trên.',
+                   'The granular foveolae are small pits on the internal surface of the parietal bone, near its sagittal border, alongside the groove for the superior sagittal sinus.', [VTT, 'kh-parietal-bone', 'kh-calvaria', 'wp-parietal-bone']),
                   ('contents', 'relation', 'Các hố nhỏ này chứa hạt màng não (còn gọi là hạt màng nhện), những nhú của màng nhện nhô vào xoang tĩnh mạch màng cứng.',
                    'The granular foveolae lodge the arachnoid granulations, outgrowths of the arachnoid mater that project into the dural venous sinuses.', ['kh-parietal-bone', 'wp-arachnoid-granulation', 'pmc-granular-foveolae-2023']),
                   ('age', 'development', 'Các hố nhỏ này rõ hơn ở người lớn tuổi.', 'The granular foveolae are more marked in older people.', ['wp-parietal-bone', 'radiopaedia-arachnoid-granulation'])], 'first': 2, 'more': []},
@@ -229,7 +229,7 @@ LANDMARKS.update({
         'facts': [('identity', 'identity', 'Lỗ gò má – ổ mắt là một lỗ nhỏ ở mặt ổ mắt của xương gò má, dẫn vào các ống xương đi tới lỗ gò má – mặt và lỗ gò má – thái dương.',
                    'The zygomatico-orbital foramen is a small opening on the orbital surface of the zygomatic bone that leads into the canals to the zygomaticofacial and zygomaticotemporal foramina.', ['kh-zygomatic-bone', 'radiopaedia-zygoma', VTT]),
                   ('contents', 'relation', 'Thần kinh gò má, hoặc hai nhánh gò má – mặt và gò má – thái dương của thần kinh này, đi từ ổ mắt vào xương qua lỗ này.',
-                   'The zygomatic nerve, or its zygomaticofacial and zygomaticotemporal branches, pass from the orbit into the bone through this foramen.', ['wp-zygomatic-bone', 'wp-zygomatic-nerve'])], 'first': 2, 'more': []},
+                   'The foramen transmits the zygomatic nerve, or its zygomaticofacial and zygomaticotemporal branches, from the orbit into the bone.', ['wp-zygomatic-bone', 'wp-zygomatic-nerve'])], 'first': 2, 'more': []},
     'occipital_bone.lateral_part': {
         'names': ('phần bên xương chẩm', 'lateral part of occipital bone', 'pars lateralis', []), 'kind': 'area', 'pin': ((-28.1, 1556.1, -24.0), (-0.12, -0.95, -0.29)), 'depth': 'core', 'after': 'squamous_part', 'wash': True,
         'facts': [('identity', 'identity', 'Phần bên là phần của xương chẩm ở mỗi bên lỗ lớn xương chẩm, nằm giữa phần nền ở phía trước và phần trai ở phía sau.',
@@ -246,7 +246,7 @@ LANDMARKS.update({
         'names': ('mặt sau xương đá', 'posterior surface of petrous part', 'facies posterior partis petrosae', ['mặt sau phần đá']), 'kind': 'area', 'depth': 'core', 'after': 'anterior_surface_of_petrous_part', 'wash': True,
         'facts': [('identity', 'identity', 'Mặt sau xương đá hướng về hố sọ sau và tạo nên phần trước của hố này.', 'The posterior surface of the petrous part faces the posterior cranial fossa and forms its anterior part.', ['kh-temporal-bone', 'radiopaedia-petrous-part', 'wp-petrous-part']),
                   ('meatus', 'relation', 'Gần giữa mặt sau xương đá có lỗ ống tai trong, nơi thần kinh mặt và thần kinh tiền đình – ốc tai đi qua.',
-                   'Near the centre of the posterior surface is the opening of the internal acoustic meatus, which transmits the facial and vestibulocochlear nerves.', [VTT, 'kh-temporal-bone', 'radiopaedia-petrous-part'])], 'first': 2, 'more': []},
+                   'Near the centre of the posterior surface of the petrous part is the opening of the internal acoustic meatus, which transmits the facial and vestibulocochlear nerves.', [VTT, 'kh-temporal-bone', 'radiopaedia-petrous-part'])], 'first': 2, 'more': []},
 })
 # Their names in Terminologia Anatomica (1998), each read on its page there (ifaa.unifr.ch, 2026-12-28; the code stands behind it); None:
 # it has no term. tools/latin_names/manual.json gets them; its build.py holds them against the whole of TA98 when it runs again.
