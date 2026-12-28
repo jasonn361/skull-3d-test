@@ -124,7 +124,7 @@ PARTS = {
     'bc_cartilage_end_plate': ('mâm sụn', 'cartilage end plate', ['tấm sụn tận cùng'], ['cartilaginous end plate'], CARTILAGE, CARTILAGE, 'spine', False),
     'bc_enamel': ('men răng', 'enamel', [], ['tooth enamel'], '#F6F5EF', '#BBD7F2', 'tooth', False),
     'bc_dentine': ('ngà răng', 'dentine', [], ['dentin'], '#EED9A6', '#F5D6A8', 'tooth', False),
-    'bc_cementum': ('chất xương răng', 'cementum', ['xê măng', 'chất xi măng'], ['cement'], '#C9A56C', '#C9B676', 'tooth', False),
+    'bc_cementum': ('xê măng', 'cementum', ['chất xương răng', 'chất xi măng'], ['cement'], '#C9A56C', '#C9B676', 'tooth', False),
     'bc_dental_pulp': ('tủy răng', 'dental pulp', [], ['tooth pulp'], '#CB6A66', '#E58FB8', 'tooth', False),
     'bc_pulp_chamber': ('buồng tủy', 'pulp chamber', [], [], '#3E9C74', '#3E9C74', 'tooth', False),
     'bc_root_canal': ('ống tủy chân răng', 'root canal', ['ống tủy', 'ống chân răng'], [], '#6F6BC8', '#9C92E0', 'tooth', False),
@@ -192,10 +192,10 @@ MOTTLE = {'bc_red_marrow': {'color': '#C68A5A', 'k': 0.5, 'scale': 500},
           'bc_yellow_marrow': {'color': '#CFA764', 'k': 0.35, 'scale': 350}}
 MOTTLE_SPINE = {'bc_red_marrow': {'color': '#C68A5A', 'k': 0.35, 'scale': 1300}}        # (finer than the meshes of the spongy bone: no mesh looks brown as a whole)
 GROUPS = [
-    ('long', 'bc_long_bone_model', ('Xương dài cắt dọc', 'Long bone cut lengthwise'), ('xương dài (cắt dọc)', 'long bone (cut lengthwise)')),
+    ('long', 'bc_long_bone_model', ('Xương dài cắt dọc', 'Long bone in longitudinal section'), ('xương dài (cắt dọc)', 'long bone (longitudinal section)')),
     ('compact', 'bc_compact_bone_model', ('Xương đặc phóng to', 'Compact bone, enlarged'), ('xương đặc và xương xốp', 'compact and spongy bone')),
     ('flat', 'bc_flat_bone_model', ('Xương dẹt: vòm sọ', 'Flat bone: skull vault'), ('xương dẹt (vòm sọ)', 'flat bone (skull vault)')),
-    ('patella', 'bc_patella_model', ('Xương bánh chè', 'Patella'), ('xương bánh chè (cắt dọc và cắt ngang)', 'patella (cut lengthwise and across)')),
+    ('patella', 'bc_patella_model', ('Xương bánh chè', 'Patella'), ('xương bánh chè (cắt dọc và cắt ngang)', 'patella (longitudinal and transverse sections)')),
 ]
 # The cut views (person, 2026-12-18 and 2026-12-21: no "inside bone" page; every part carries its own textbook cut,
 # opened from its card with "See inside"). Each view is a small region hidden from the region picker ("cut_of": the
@@ -220,12 +220,12 @@ for _b, (_vi, _en, _home) in LONG.items():
 # each of those bones (names as the hand and foot regions have them)
 _ROM = ['', 'I', 'II', 'III', 'IV', 'V']
 for _limb, _meta, _ph, _home, _vd, _em, _ed in (
-        ('hand', 'metacarpal', 'phalanx_hand', 'upper_limb', 'ngón tay', 'metacarpal', ['', 'thumb', '2nd finger', '3rd finger', '4th finger', '5th finger']),
-        ('foot', 'metatarsal', 'phalanx', 'lower_limb', 'ngón chân', 'metatarsal', ['', '1st toe', '2nd toe', '3rd toe', '4th toe', '5th toe'])):
+        ('hand', 'metacarpal', 'phalanx_hand', 'upper_limb', 'xương bàn tay và ngón tay', 'metacarpal', ['', 'thumb', 'index finger', 'middle finger', 'ring finger', 'little finger']),
+        ('foot', 'metatarsal', 'phalanx', 'lower_limb', 'xương đốt bàn chân và ngón chân', 'metatarsal', ['', '1st toe', '2nd toe', '3rd toe', '4th toe', '5th toe'])):
     for _n in range(1, 6):
         if os.path.exists(J('models', f'cut_{_limb}_{_n}')):
             _ids = [f'{_meta}_{_n}'] + [f'{_r}_{_ph}_{_n}' for _r in ('proximal', 'middle', 'distal') if not (_n == 1 and _r == 'middle')]
-            REGIONS.append({'sec': f'cut_{_limb}_{_n}', 'label': {'vi': f'Bên trong đốt bàn và {_vd} {_ROM[_n]}', 'en': f'Inside the {_ed[_n]} and its {_em}'},      # (short: two lines on the title button in portrait)
+            REGIONS.append({'sec': f'cut_{_limb}_{_n}', 'label': {'vi': f'Bên trong {_vd} {_ROM[_n]}', 'en': f'Inside the {_ed[_n]} and its {_em}'},      # (short: two lines on the title button in portrait)
                             'groups': [], 'shared': True, 'ray': True, 'card': 'bc_long_bone_model',
                             'cut_of': [f'{i}_{sd}' for i in _ids for sd in 'rl'], 'home': _home, 'group': 'limbs', 'find': []})
 # the spine (tools/bone_tissue/spine_cut.py): two neighbouring vertebrae with their disc in one view, opened from the card of
@@ -543,8 +543,8 @@ KIND = {'origin': 'structure'}
 WIDE = {'vi': 'Trên xương đùi, phần này được vẽ dày hơn thực tế để dễ nhìn.',
         'en': 'On the femur this is drawn thicker than in life so that it can be seen.'}
 WIDE_HERE = {'vi': 'Phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'This is drawn thicker than in life so that it can be seen.'}
-PIECE_NOTE = {'vi': 'Mẩu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn gấp khoảng 10 lần kích thước thật.',
-              'en': 'The piece beside the halves is part of this same cut, drawn at about 10 times life size.'}
+PIECE_NOTE = {'vi': 'Hình bên cạnh là một mẩu xương của chính mặt cắt này, được vẽ lớn gấp khoảng 10 lần kích thước thật.',
+              'en': 'Beside the halves, a piece from this same cut is drawn at about 10 times life size.'}
 SPONGY_HERE = {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế khoảng 3 lần để dễ nhìn.',
                'en': 'The trabeculae are drawn about 3 times thicker and more widely spaced than in life so that they can be seen.'}
 # the finger and toe bones are themselves drawn 3 times larger, so their trabeculae come out about as thick as real ones
@@ -553,8 +553,8 @@ SPONGY_RAY = {'vi': 'Các bè xương được vẽ thưa hơn thực tế kho�
               'en': 'The trabeculae are drawn about 3 times more widely spaced than in life so that they can be seen.'}
 RAY_NOTE = {'vi': 'Các xương trong hình được vẽ lớn gấp khoảng 3 lần kích thước thật và tách rời nhau.',
             'en': 'The bones in this view are drawn at about 3 times life size and set apart from one another.'}
-END_NOTE = {'vi': 'Đầu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn gấp khoảng 3 lần kích thước thật.',
-            'en': 'The end of the bone beside the halves is part of this same cut, drawn at about 3 times life size.'}
+END_NOTE = {'vi': 'Hình bên cạnh là một đầu xương của chính mặt cắt này, được vẽ lớn gấp khoảng 3 lần kích thước thật.',
+            'en': 'Beside the halves, one end of the bone from this same cut is drawn at about 3 times life size.'}
 # the clavicle is cut in the plane of its S-curve, unlike the other long bones: every card says which half is which
 HALVES_NOTE = {'vi': 'Xương đòn được cắt dọc theo chiều cong hình chữ S của xương: nửa trên của xương nằm ở phía trên hình, nửa dưới nằm ở phía dưới.',
                'en': 'The clavicle is cut longitudinally along its S-shaped curve: the upper half of the bone is at the top of the picture, the lower half at the bottom.'}
@@ -613,7 +613,7 @@ def spine_note(cid, cfg, times):
         'bc_basivertebral_vein': {'vi': 'Trong hình, đường đi của các nhánh tĩnh mạch chỉ là gần đúng.', 'en': 'In this view, the course of the branches of the veins is approximate.'},
         'bc_vertebral_canal': marked('ống sống', 'the canal is'), 'bc_sacral_canal': marked('ống cùng', 'the canal is'), 'bc_sacral_hiatus': marked('lỗ cùng', 'the hiatus is'),
         'bc_anterior_sacral_foramina': marked('mỗi lỗ', 'each opening is'), 'bc_posterior_sacral_foramina': marked('mỗi lỗ', 'each opening is'),
-        'bc_sacral_disc_remains': {'vi': 'Phần còn lại nhiều hay ít tùy từng người; trong hình, kích thước của phần này chỉ là gần đúng.', 'en': 'The extent of the remnant varies between individuals; in this view its size is approximate.'},
+        'bc_sacral_disc_remains': {'vi': 'Phần đĩa gian đốt sống còn lại nhiều hay ít tùy từng người; trong hình, kích thước của phần này chỉ là gần đúng.', 'en': 'The extent of the remnant varies between individuals; in this view its size is approximate.'},
         'bc_anulus_fibrosus': {'vi': 'Các lá sợi được vẽ dày hơn và ít hơn thực tế để dễ nhìn.', 'en': 'The lamellae are drawn thicker and fewer than in life so that they can be seen.'},
         'bc_articular_cartilage': CART_APPROX,
         'lig.anterior_longitudinal': rough, 'lig.posterior_longitudinal': rough, 'lig.interspinous': rough, 'lig.nuchal': rough,
@@ -645,25 +645,25 @@ def patella_note(cid):
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc ở nền, ở đỉnh và ở hai bờ xương chỉ là gần đúng.',
                             'en': 'In this view, the thickness of the compact bone at the base, at the apex and at the two borders is approximate.'},
         'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and more widely spaced than in life so that they can be seen.'},
-        'muscle.quadriceps_tendon': {'vi': 'Hình chỉ có phần cuối của gân; độ dày của lớp sợi ở mặt trước xương chỉ là gần đúng.',
+        'muscle.quadriceps_tendon': {'vi': 'Trong hình chỉ có phần cuối của gân; độ dày của lớp sợi ở mặt trước xương chỉ là gần đúng.',
                                      'en': 'Only the terminal part of the tendon is shown; the thickness of the layer of fibres on the anterior surface of the bone is approximate.'},
-        'lig.patellar': {'vi': 'Hình chỉ có phần trên của dây chằng.', 'en': 'Only the upper part of the ligament is shown.'},
+        'lig.patellar': {'vi': 'Trong hình chỉ có phần trên của dây chằng.', 'en': 'Only the upper part of the ligament is shown.'},
     }
     where = {'vi': 'Bên trái: cắt dọc, mặt trước của xương ở bên trái. Bên phải: cắt ngang ở khoảng giữa chiều cao, nhìn từ trên xuống, mặt trước của xương ở phía trên.',
-             'en': 'Left: a longitudinal section, with the anterior surface of the bone on the left. Right: a transverse section at about the middle of its height, seen from above, with the anterior surface of the bone at the top.'}
+             'en': 'Left: a longitudinal section, with the anterior surface of the bone on the left. Right: a transverse section at about mid-height, seen from above, with the anterior surface of the bone at the top.'}
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
 def sternum_note(cid, times):
     marked = lambda nvi, nen: {'vi': f'Trong hình, {nvi} được đánh dấu bằng đường kẻ có vạch ở hai đầu, bên cạnh hình ở giữa.', 'en': f'In this view {nen} is marked by a line with a bar at each end, beside the picture in the middle.'}
-    end = {'vi': 'Hình chỉ có đoạn sụn sườn gần xương ức.', 'en': 'Only the part of the cartilage next to the sternum is shown.'}
+    end = {'vi': 'Trong hình chỉ có đoạn sụn sườn gần xương ức.', 'en': 'Only the part of the cartilage next to the sternum is shown.'}
     own = {
         'manubrium': marked('cán ức', 'the manubrium'), 'sternum_body': marked('thân ức', 'the body'), 'xiphoid_process': marked('mỏm mũi kiếm', 'the xiphoid process'),
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
         'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and more widely spaced than in life so that they can be seen.'},
         'bc_manubriosternal_fibrocartilage': CART_APPROX, 'bc_articular_cartilage': CART_APPROX, 'bc_xiphisternal_cartilage': CART_APPROX, 'cart.costal_notches': CART_APPROX,
-        'cart.clavicular_notch': {'vi': CART_APPROX['vi'] + ' Xương đòn không có trong hình. Khi chọn phần này, hình xoay ra mặt sau; nhìn từ phía trước, các hình là:',
-                                  'en': CART_APPROX['en'] + ' The clavicle is not shown. When this part is selected, the view turns to the posterior surface; seen from the front, the pictures are:'},
+        'cart.clavicular_notch': {'vi': CART_APPROX['vi'] + ' Xương đòn không có trong hình. Khi chọn phần này, hình xoay ra mặt sau. Nhìn từ phía trước, các hình như sau.',
+                                  'en': CART_APPROX['en'] + ' The clavicle is not shown. When this part is selected, the view turns to the posterior surface. Seen from the front, the pictures are as follows.'},
         'bc_sternocostal_cavity': {'vi': 'Trong hình, ổ khớp được vẽ rộng hơn thực tế để dễ nhìn.', 'en': 'In this view the cavity is drawn wider than in life so that it can be seen.'},
         'bc_sternocostal_capsule': {'vi': 'Trong hình, độ dày và chỗ bám của bao khớp chỉ là gần đúng.', 'en': 'In this view, the thickness of the capsule and its lines of attachment are approximate.'},
         'lig.intra_articular_sternocostal': {'vi': 'Trong hình, độ dày của dây chằng chỉ là gần đúng.', 'en': 'In this view, the thickness of the ligament is approximate.'},
@@ -742,12 +742,14 @@ TOOTH_BOTH = {'bc_enamel', 'bc_dentine', 'bc_cementum', 'lig.periodontal', 'bc_g
 def tooth_note(cid, n, ids):
     upper, side = n[0] == '1', ('môi', 'labial') if n[1] in '123' else ('má', 'buccal')
     far = ('khẩu cái', 'palatal') if upper else ('lưỡi', 'lingual')
-    thick = {'vi': 'Trong hình, phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'In this view it is drawn thicker than in life so that it can be seen.'}
+    def thick(kind):
+        what, they = ('the veins are', 'they') if kind == 'veins' else (f'the {kind} is', 'it')
+        return {'vi': 'Trong hình, phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': f'In this view {what} drawn thicker than in life so that {they} can be seen.'}
     line = lambda nvi, nen: {'vi': f'Trong hình, {nvi} được đánh dấu bằng một đường viền.', 'en': f'In this view {nen} marked by an outline.'}
     own = {
-        'bc_enamel': {'vi': 'Trong hình, độ dày của men răng chỉ là gần đúng. Ở mẩu phóng to, các đường mảnh cho thấy hướng của các trụ men; trụ men thật nhỏ hơn và nhiều hơn rất nhiều.',
+        'bc_enamel': {'vi': 'Trong hình, độ dày của men răng chỉ là gần đúng. Ở mẩu phóng to, các đường mảnh cho thấy hướng của các trụ men; trên thực tế, các trụ men nhỏ hơn và nhiều hơn rất nhiều.',
                       'en': 'In this view, the thickness of the enamel is approximate. In the enlarged piece the fine lines show the direction of the enamel rods; in life the rods are far finer and far more numerous.'},
-        'bc_dentine': {'vi': 'Ở mẩu phóng to, các đường mảnh cho thấy hướng của các ống ngà; ống ngà thật nhỏ hơn và nhiều hơn rất nhiều.',
+        'bc_dentine': {'vi': 'Ở mẩu phóng to, các đường mảnh cho thấy hướng của các ống ngà; trên thực tế, các ống ngà nhỏ hơn và nhiều hơn rất nhiều.',
                        'en': 'In the enlarged piece the fine lines show the direction of the dentinal tubules; in life the tubules are far finer and far more numerous.'},
         'lig.periodontal': {'vi': 'Ở mẩu phóng to, các đường mảnh cho thấy hướng của các bó sợi.', 'en': 'In the enlarged piece the fine lines show the direction of the fibre bundles.'},
         'bc_gingiva': {'vi': 'Ở mẩu phóng to, dải nhạt ở mặt ngoài của lợi là lớp biểu mô; các đường mảnh cho thấy hướng của các bó sợi, các chấm là những bó sợi bị cắt ngang.',
@@ -761,17 +763,17 @@ def tooth_note(cid, n, ids):
         'space.mandibular_canal': {'vi': 'Trong hình, thành ống được đánh dấu bằng đường kẻ; vị trí của ống chỉ là gần đúng.', 'en': 'In this view the walls of the canal are marked by lines; its position is approximate.'},
         'space.maxillary_sinus': {'vi': 'Trong hình, sàn xoang được đánh dấu bằng một đường kẻ.', 'en': 'In this view the floor of the sinus is marked by a line.'},
         'bc_gingival_sulcus': line('rãnh lợi', 'the sulcus is'),
-        **{k: thick for k in NAMED if k != 'lig.periodontal'}, 'bc_superior_alveolar_veins': thick,
+        **{k: thick(k.split('.')[0]) for k in NAMED if k != 'lig.periodontal'}, 'bc_superior_alveolar_veins': thick('veins'),
     }
     # what the cut shows of the canals where a root has two (facts_research_7.json, notes), and what no two sources state for the upper jaw
     if n in ('16', '17'):
         own['bc_root_canal'] = {'vi': own['bc_root_canal']['vi'] + ' Mặt cắt đi qua chân ngoài gần và chân trong; trong hình, chân ngoài gần chỉ có một ống tủy.',
-                                'en': own['bc_root_canal']['en'] + ' The cut passes through the mesiobuccal root and the palatal root; in this view the mesiobuccal root has one canal.'}
+                                'en': own['bc_root_canal']['en'] + ' The cut passes through the mesiobuccal root and the palatal root; in this view the mesiobuccal root has only one canal.'}
     elif n in ('46', '47'):
         own['bc_root_canal'] = {'vi': own['bc_root_canal']['vi'] + ' Mặt cắt chỉ đi qua một trong hai ống tủy của chân gần.',
                                 'en': own['bc_root_canal']['en'] + ' The cut passes through only one of the two canals of the mesial root.'}
     if upper:
-        own['bc_yellow_marrow'] = {'vi': 'Trong hình, loại tủy xương được vẽ ở đây chỉ là gần đúng.', 'en': 'In this view, the kind of marrow drawn here is approximate.'}
+        own['bc_yellow_marrow'] = {'vi': 'Trong hình, tủy xương ở đây được vẽ là tủy vàng; chi tiết này chỉ là gần đúng.', 'en': 'In this view the marrow is drawn as yellow marrow; this detail is approximate.'}
     if n in ('46', '47'):
         where = {'vi': 'Bên trái: răng được cắt dọc theo chiều gần – xa, nhìn từ phía má, phía gần ở bên phải, được vẽ lớn gấp khoảng 4 lần kích thước thật. Bên phải: bờ lợi ở phía má, cắt từ phía má sang phía lưỡi qua chân răng gần, được vẽ lớn gấp khoảng 16 lần kích thước thật.',
                  'en': 'Left: the tooth cut longitudinally in the mesiodistal plane, seen from the buccal side, with the mesial side on the right, drawn at about 4 times life size. Right: the gingival margin on the buccal side, cut from the buccal to the lingual side through the mesial root, drawn at about 16 times life size.'}
@@ -779,6 +781,14 @@ def tooth_note(cid, n, ids):
         where = {'vi': f'Bên trái: răng được cắt dọc từ phía {side[0]} (bên trái) sang phía {far[0]} (bên phải), được vẽ lớn gấp khoảng 4 lần kích thước thật. Bên phải: bờ lợi ở phía {side[0]} của chính mặt cắt này, được vẽ lớn gấp khoảng 16 lần kích thước thật.',
                  'en': f'Left: the tooth cut longitudinally from the {side[1]} side (left) to the {far[1]} side (right), drawn at about 4 times life size. Right: the gingival margin on the {side[1]} side of this same cut, drawn at about 16 times life size.'}
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
+
+
+def once(note):
+    """A note put together from two says "in this view" once: the sentence after it goes without."""
+    first, *more = re.split('(?<=[.] )(?:Trong hình, |In this view,? )', note)
+    if not re.match('Trong hình, |In this view', first):
+        return note
+    return first + ''.join(t[0].upper() + t[1:] for t in more)
 
 
 # the limbs cut across: what is drawn round the models or only approximately (facts_research_8.json, "measures"), and on every
@@ -797,16 +807,16 @@ def limb_note(cid, cfg, times, cuts, pale, marks, heads):
               'en': 'In this view the areas outlined on the cut surface are the fascicles of the muscle, and the pale rim around the muscle is its epimysium; the size and shape of the fascicles are approximate.'}
     tendon = {'vi': 'Ở mức này lát cắt chỉ đi qua gân của cơ, nên mặt cắt có màu nhạt.', 'en': 'At this level the section passes only through the tendon of the muscle, so the cut surface is pale.'}
     # (near an end of the muscle, where the model goes over from tendon to belly along a few centimetres: no source measures where)
-    ramp = {'vi': 'Trong hình, mặt cắt của cơ có màu nhạt như gân, vì lát cắt đi qua gần đầu cơ, nơi cơ chuyển thành gân; vị trí của chỗ chuyển tiếp này chỉ là gần đúng.',
+    ramp = {'vi': 'Trong hình, mặt cắt của cơ có màu nhạt như gân, vì lát cắt đi qua gần đầu mút của cơ, nơi cơ chuyển thành gân; vị trí của chỗ chuyển tiếp này chỉ là gần đúng.',
             'en': "In this view the cut surface of the muscle is pale like a tendon, because the section passes close to the end of the muscle, where it becomes tendinous; the position of this transition is approximate."}
-    bone = {'vi': 'Trong hình, vòng xương là lớp xương đặc của thân xương, cắt ngang.', 'en': 'In this view the ring of bone is the compact bone of the shaft, cut transversely.'}
+    bone = {'vi': 'Vòng xương trong hình là lớp xương đặc của thân xương được cắt ngang.', 'en': 'In this view the ring of bone is the compact bone of the shaft, cut transversely.'}
     own = {
         'bc_crural_fascia': thick('mạc', 'the fascia'),
         'bc_anterior_intermuscular_septum_leg': septum, 'bc_posterior_intermuscular_septum_leg': septum,
         'bc_transverse_intermuscular_septum_leg': {'vi': 'Trong hình, vị trí và độ dày của mạc này chỉ là gần đúng; ở phía xương mác, mạc được vẽ nối vào vách gian cơ sau cẳng chân.',
                                                    'en': 'In this view, the position and the thickness of this fascia are approximate; on the fibular side it is drawn joining the posterior intermuscular septum.'},
         'bc_loose_connective_tissue': {'vi': 'Trong hình, mô này lấp chỗ trống giữa các cơ và quanh các mạch máu, thần kinh nằm sâu; hình dạng của mô này chỉ là gần đúng.',
-                                       'en': 'In this view it fills the space between the muscles and around the deep vessels and nerves; its shape is approximate.'},
+                                       'en': 'In this view this tissue fills the space between the muscles and around the deep vessels and nerves; its shape is approximate.'},
         'bc_subcutaneous_tissue': {'vi': 'Trong hình, độ dày của lớp này chỉ là gần đúng; các ô trên mặt cắt là các tiểu thùy mỡ, kích thước và hình dạng của các tiểu thùy này cũng chỉ là gần đúng.',
                                    'en': 'In this view, the thickness of this layer is approximate; the areas outlined on the cut surface are fat lobules, whose size and shape are also approximate.'},
         'bc_skin': thick('da', 'the skin'),
@@ -815,18 +825,18 @@ def limb_note(cid, cfg, times, cuts, pale, marks, heads):
                           'en': 'In this view, the thickness of the sheath is approximate. Around the fascicle that is drawn pulled out of the cut surface it forms a sleeve.'},
         'bc_muscle_fascicle': {'vi': 'Trong hình, kích thước và hình dạng của các bó cơ chỉ là gần đúng. Một bó cơ được vẽ kéo ra khỏi mặt cắt để thấy các sợi cơ của bó này.',
                                'en': 'In this view, the size and shape of the fascicles are approximate. One fascicle is drawn pulled out of the cut surface so that its fibres can be seen.'},
-        'bc_muscle_fibre': {'vi': 'Hình cho thấy các sợi cơ của bó cơ được kéo ra; một sợi được vẽ kéo ra thêm. Hình dạng của các sợi cơ chỉ là gần đúng.',
+        'bc_muscle_fibre': {'vi': 'Hình cho thấy các sợi cơ trong bó cơ được vẽ kéo ra khỏi mặt cắt; một sợi được vẽ kéo ra xa hơn. Hình dạng của các sợi cơ chỉ là gần đúng.',
                             'en': 'The view shows the fibres of the fascicle that is pulled out; one fibre is drawn pulled out further. The shape of the fibres is approximate.'},
-        'bc_endomysium': {'vi': 'Trong hình, màng này được tô ở bó cơ được kéo ra và quanh sợi cơ được kéo ra thêm; độ dày của màng chỉ là gần đúng.',
-                          'en': 'In this view it is shown in the fascicle that is pulled out and around the fibre that is pulled out further; its thickness is approximate.'},
+        'bc_endomysium': {'vi': 'Trong hình, màng này được vẽ ở bó cơ kéo ra khỏi mặt cắt và quanh sợi cơ kéo ra xa hơn; độ dày của màng chỉ là gần đúng.',
+                          'en': 'In this view the endomysium is shown in the fascicle that is pulled out and around the fibre that is pulled out further; its thickness is approximate.'},
         'lig.interosseous_membrane_leg': thick('màng', 'the membrane'), 'tibia': bone, 'fibula': bone, 'femur': bone,
         'bc_fascia_lata': thick('mạc', 'the fascia'),
         'bc_lateral_intermuscular_septum_thigh': septum, 'bc_medial_intermuscular_septum_thigh': septum, 'bc_posterior_intermuscular_septum_thigh': septum,
         'bc_anteromedial_intermuscular_septum': {'vi': 'Trong hình, vách này được vẽ lót mặt sâu của cơ may, che ống cơ khép; vị trí và độ dày của vách chỉ là gần đúng.',
-                                                 'en': 'In this view it is drawn lining the deep surface of sartorius, over the adductor canal; its position and thickness are approximate.'},
+                                                 'en': 'In this view this septum is drawn lining the deep surface of sartorius, over the adductor canal; its position and thickness are approximate.'},
         'bc_adductor_canal': {'vi': 'Trong hình, ống cơ khép là khoảng mô liên kết thưa quanh động mạch đùi, tĩnh mạch đùi và thần kinh hiển, nằm giữa cơ rộng trong, cơ may và các cơ khép; hình dạng của ống chỉ là gần đúng.',
                               'en': 'In this view the adductor canal is the space of loose connective tissue around the femoral artery, the femoral vein and the saphenous nerve, between vastus medialis, sartorius and the adductors; its shape is approximate.'},
-        'muscle.iliotibial_tract': {'vi': 'Trong hình, dải chậu chày là phần dày lên ở mặt ngoài của mạc đùi, liền với mạc; mặt cắt của dải có màu nhạt như gân.',
+        'muscle.iliotibial_tract': {'vi': 'Trong hình, dải chậu chày là phần dày lên ở phía ngoài của mạc đùi, liền với mạc; mặt cắt của dải có màu nhạt như gân.',
                                     'en': 'In this view the iliotibial tract is the thickened lateral part of the fascia lata, continuous with it; its cut surface is pale like a tendon.'},
         **v.get('missed', {}), **v.get('notes', {}),
     }
@@ -845,7 +855,7 @@ def limb_note(cid, cfg, times, cuts, pale, marks, heads):
     if cid in v.get('more', {}):
         note = {q: v['more'][cid][q] + (' ' + note[q] if note else '') for q in ('vi', 'en')}
     where = {q: v['where'][q] % f'{times:g}'.replace('.', ',' if q == 'vi' else '.') for q in ('vi', 'en')}
-    return {q: (note[q] + ' ' if note else '') + where[q] for q in ('vi', 'en')}
+    return {q: (once(note[q]) + ' ' if note else '') + where[q] for q in ('vi', 'en')}
 
 
 # parts best seen on the block's top face (the cross-section of the osteons)

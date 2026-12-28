@@ -87,7 +87,7 @@
    ],
    "text": {
     "vi": "Ở mặt ngoài đùi, mạc đùi dày lên thành dải chậu chày.",
-    "en": "On the lateral side of the thigh it is thickened to form the iliotibial tract."
+    "en": "On the lateral side of the thigh the fascia lata is thickened to form the iliotibial tract."
    },
    "sources": [
     "wp-fascia-lata",
@@ -104,8 +104,8 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Từ mặt sâu của mạc đùi, các vách gian cơ đi vào trong và bám vào đường ráp của xương đùi.",
-    "en": "From its deep surface intermuscular septa pass inwards and are attached to the linea aspera of the femur."
+    "vi": "Từ mặt sâu của mạc đùi, các vách gian cơ đi vào sâu và bám vào đường ráp của xương đùi.",
+    "en": "From the deep surface of the fascia lata intermuscular septa pass inwards and are attached to the linea aspera of the femur."
    },
    "sources": [
     "wp-fascia-lata",
@@ -123,7 +123,7 @@
    ],
    "text": {
     "vi": "Mạc đùi mỏng ở phía trong đùi, nơi mạc phủ các cơ khép.",
-    "en": "It is thin on the medial side of the thigh, where it covers the adductor muscles."
+    "en": "The fascia lata is thin on the medial side of the thigh, where it covers the adductor muscles."
    },
    "sources": [
     "wp-fascia-lata",
@@ -158,7 +158,7 @@
    ],
    "text": {
     "vi": "Vách này ngăn cách khu đùi trước với vùng đùi sau và nằm sau cơ rộng ngoài.",
-    "en": "It separates the anterior compartment of the thigh from the posterior compartment and lies behind vastus lateralis."
+    "en": "This septum separates the anterior compartment of the thigh from the posterior compartment and lies behind vastus lateralis."
    },
    "sources": [
     "wp-lateral-intermuscular-septum-of-thigh",
@@ -176,7 +176,7 @@
    ],
    "text": {
     "vi": "Đây là vách chắc nhất trong các vách gian cơ của đùi.",
-    "en": "It is the strongest of the intermuscular septa of the thigh."
+    "en": "This septum is the strongest of the intermuscular septa of the thigh."
    },
    "sources": [
     "wp-fascia-lata",
@@ -211,7 +211,7 @@
    ],
    "text": {
     "vi": "Vách này ngăn cách khu đùi trước với khu đùi trong và nằm sau cơ rộng trong.",
-    "en": "It separates the anterior compartment of the thigh from the medial compartment and lies behind vastus medialis."
+    "en": "This septum separates the anterior compartment of the thigh from the medial compartment and lies behind vastus medialis."
    },
    "sources": [
     "wp-medial-intermuscular-septum-of-thigh",
@@ -280,8 +280,8 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Ống nằm giữa cơ rộng trong, cơ may và các cơ khép; cơ khép dài và cơ khép lớn tạo nên thành sau của ống.",
-    "en": "It lies between vastus medialis, sartorius and the adductors; adductor longus and adductor magnus form its posterior wall."
+    "vi": "Ống cơ khép nằm giữa cơ rộng trong, cơ may và các cơ khép; cơ khép dài và cơ khép lớn tạo nên thành sau của ống.",
+    "en": "The adductor canal lies between vastus medialis, sartorius and the adductors; adductor longus and adductor magnus form its posterior wall."
    },
    "sources": [
     "wp-adductor-canal",
@@ -298,8 +298,8 @@
     "cut_thigh_*"
    ],
    "text": {
-    "vi": "Trong ống có động mạch đùi, tĩnh mạch đùi, thần kinh hiển và nhánh của thần kinh đùi tới cơ rộng trong.",
-    "en": "It contains the femoral artery, the femoral vein, the saphenous nerve and the branch of the femoral nerve to vastus medialis."
+    "vi": "Trong ống cơ khép có động mạch đùi, tĩnh mạch đùi, thần kinh hiển và nhánh của thần kinh đùi tới cơ rộng trong.",
+    "en": "The adductor canal contains the femoral artery, the femoral vein, the saphenous nerve and the branch of the femoral nerve to vastus medialis."
    },
    "sources": [
     "wp-adductor-canal",

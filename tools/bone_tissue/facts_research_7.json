@@ -10,7 +10,7 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Men răng phủ thân răng, chất xương răng phủ chân răng; bên dưới là ngà răng bao quanh tủy răng.",
+    "vi": "Men răng phủ thân răng, xê măng phủ chân răng; bên dưới là ngà răng bao quanh tủy răng.",
     "en": "Enamel covers the crown and cementum the root; beneath both lies the dentine, which surrounds the pulp."
    },
    "sources": [
@@ -28,7 +28,7 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Mô nha chu gồm các mô bao quanh và nâng đỡ răng: lợi, dây chằng quanh răng, chất xương răng và xương quanh huyệt răng.",
+    "vi": "Mô nha chu gồm các mô bao quanh và nâng đỡ răng: lợi, dây chằng quanh răng, xê măng và xương quanh huyệt răng.",
     "en": "The periodontium comprises the tissues that surround and support the tooth: the gingiva, the periodontal ligament, the cementum and the bone around the socket."
    },
    "sources": [
@@ -174,7 +174,7 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Ngà răng tạo nên phần lớn của răng, nằm dưới men răng và chất xương răng, bao quanh tủy răng.",
+    "vi": "Ngà răng tạo nên phần lớn của răng, nằm dưới men răng và xê măng, bao quanh tủy răng.",
     "en": "Dentine forms the bulk of the tooth; it lies beneath the enamel and the cementum and surrounds the pulp."
    },
    "sources": [
@@ -265,7 +265,7 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Chất xương răng là một lớp mỏng giống xương, phủ ngà răng ở chân răng; các sợi của dây chằng quanh răng bám vào lớp này.",
+    "vi": "Xê măng là một lớp mỏng giống xương, phủ ngà răng ở chân răng; các sợi của dây chằng quanh răng bám vào lớp này.",
     "en": "Cementum is a thin, bone-like layer that covers the dentine of the root; the fibres of the periodontal ligament are anchored in it."
    },
    "sources": [
@@ -284,7 +284,7 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Chất xương răng mỏng nhất ở cổ răng và dày nhất ở gần đỉnh chân răng, khoảng 0,15–0,2 mm.",
+    "vi": "Xê măng mỏng nhất ở cổ răng và dày nhất ở gần đỉnh chân răng, khoảng 0,15–0,2 mm.",
     "en": "Cementum is thinnest at the neck of the tooth and thickest near the apex of the root, where it is about 0.15–0.2 mm thick."
    },
    "sources": [
@@ -301,7 +301,7 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Chất xương răng không có mạch máu.",
+    "vi": "Xê măng không có mạch máu.",
     "en": "Cementum contains no blood vessels."
    },
    "sources": [
@@ -319,7 +319,7 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Tủy răng là mô liên kết mềm nằm giữa răng, có nhiều mạch máu và thần kinh.",
+    "vi": "Tủy răng là mô liên kết mềm ở trung tâm của răng, có nhiều mạch máu và thần kinh.",
     "en": "The pulp is the soft connective tissue in the centre of the tooth, rich in blood vessels and nerves."
    },
    "sources": [
@@ -799,7 +799,7 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Dây chằng quanh răng gồm các bó sợi nối chất xương răng với thành huyệt răng và giữ răng trong huyệt.",
+    "vi": "Dây chằng quanh răng gồm các bó sợi nối xê măng với thành huyệt răng và giữ răng trong huyệt.",
     "en": "The periodontal ligament consists of bundles of fibres that attach the cementum to the wall of the socket and hold the tooth in it."
    },
    "sources": [
@@ -818,8 +818,8 @@
     "cut_tooth_*"
    ],
    "text": {
-    "vi": "Phần lớn các bó sợi chạy chếch từ thành huyệt răng tới chất xương răng, hướng về phía đỉnh chân răng; các bó này chịu phần lớn lực nhai.",
-    "en": "Most of its bundles run obliquely from the wall of the socket to the cementum, inclined towards the apex of the root; they bear most of the force of mastication."
+    "vi": "Phần lớn các bó sợi chạy chếch từ thành huyệt răng tới xê măng, hướng về phía đỉnh chân răng; các bó này chịu phần lớn lực nhai.",
+    "en": "Most of the bundles of fibres run obliquely from the wall of the socket to the cementum, inclined towards the apex of the root; they bear most of the force of mastication."
    },
    "sources": [
     "dh-tooth",
@@ -1058,7 +1058,7 @@
     "cut_tooth_4*"
    ],
    "text": {
-    "vi": "Tĩnh mạch huyệt răng dưới nhận máu từ các răng hàm dưới và xương hàm dưới.",
+    "vi": "Tĩnh mạch huyệt răng dưới nhận máu từ các răng của hàm dưới và xương hàm dưới.",
     "en": "The inferior alveolar vein drains the lower teeth and the mandible."
    },
    "sources": [
@@ -1075,7 +1075,7 @@
     "cut_tooth_1*"
    ],
    "text": {
-    "vi": "Các tĩnh mạch huyệt răng trên nhận máu từ các răng hàm trên.",
+    "vi": "Các tĩnh mạch huyệt răng trên nhận máu từ các răng của hàm trên.",
     "en": "The superior alveolar veins drain the upper teeth."
    },
    "sources": [

@@ -97,7 +97,7 @@ VIEWS['cut_wrist'] = {
     'own': {**{k: said(APPROX, STRUTS) for k in (*WRIST, *ARM, *HAND)}, 'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_articular_cartilage': CARTILAGE,
             **{k: CAVITY for k in CAVITIES}, 'bc_joint_capsules': CAPSULE, **{k: LIGAMENT for k in TIES}},
     'pictures': {
-        'vi': 'Bên trái: cổ tay phải được cắt dọc từ bên này sang bên kia, nửa sau nhìn từ phía gan tay, ngón cái ở bên trái; mặt cắt uốn theo chỗ lõm của cổ tay. '
+        'vi': 'Bên trái: cổ tay bên phải được cắt dọc theo mặt phẳng đứng ngang, nửa phía mu tay nhìn từ phía gan tay, ngón cái ở bên trái; mặt cắt uốn theo chỗ lõm của cổ tay. '
               'Phía trên bên phải: cắt ngang qua xương đậu, phần phía cẳng tay nhìn từ phía các ngón tay, gan tay ở phía trên, ngón cái ở bên trái. '
               'Phía dưới bên phải: vùng giữa xương quay, xương thuyền, xương nguyệt và xương cả trong mặt cắt thứ nhất, được vẽ lớn gấp khoảng {times} lần kích thước thật.',
         'en': 'Left: the right wrist cut longitudinally in the frontal plane, the dorsal half seen from the palmar side, with the thumb on the left; the cut follows the concavity of the wrist. '
@@ -140,8 +140,8 @@ VIEWS['cut_ankle'] = {
     'own': {**{k: said(APPROX, STRUTS) for k in (*HINDFOOT, *LEG)}, 'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_articular_cartilage': CARTILAGE, **{k: CAVITY for k in CLEFTS}, 'bc_joint_capsules': CAPSULE,
             **{k: LIGAMENT for k in (*ANKLE_TIES, 'bc_interosseous_tibiofibular_ligament')}, 'lig.interosseous_talocalcaneal': said(LIGAMENT, SINUS), 'lig.long_plantar': said(LIGAMENT, SOLE)},
     'pictures': {
-        'vi': 'Bên trái: cổ chân phải được cắt dọc, nửa ngoài nhìn từ phía trong, các ngón chân ở bên trái, gót chân ở bên phải; mặt cắt uốn theo các xương. '
-              'Phía trên bên phải: cắt từ bên này sang bên kia qua hai mắt cá, phần sau nhìn từ phía trước, mắt cá ngoài ở bên trái. '
+        'vi': 'Bên trái: cổ chân bên phải được cắt dọc, nửa ngoài nhìn từ phía trong, các ngón chân ở bên trái, gót chân ở bên phải; mặt cắt uốn theo các xương. '
+              'Phía trên bên phải: cắt theo mặt phẳng đứng ngang qua hai mắt cá, phần sau nhìn từ phía trước, mắt cá ngoài ở bên trái. '
               'Phía dưới bên phải: vùng tiếp giáp giữa xương chày, xương mác và xương sên trong mặt cắt thứ hai, được vẽ lớn gấp khoảng {times} lần kích thước thật.',
         'en': 'Left: the right ankle cut longitudinally, the lateral half seen from the medial side, with the toes on the left and the heel on the right; the cut follows the bones. '
               'Top right: a cut in the frontal plane through both malleoli, the posterior part seen from the front, with the lateral malleolus on the left. '
@@ -184,7 +184,7 @@ VIEWS['cut_midfoot'] = {
     'own': {**{k: said(APPROX, STRUTS) for k in (*HINDFOOT, *WEDGES, *META)}, 'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_articular_cartilage': CARTILAGE, **{k: CAVITY for k in ROOMS},
             ROOMS[2]: said(CAVITY, APART), 'bc_joint_capsules': CAPSULE, **{k: LIGAMENT for k in TIED}},
     'pictures': {
-        'vi': 'Bên trái: phần giữa bàn chân phải được cắt chếch qua các khớp, phần phía gan chân nhìn từ trên xuống, các ngón chân ở phía trên, ngón cái ở bên trái; mặt cắt uốn theo các khớp. '
+        'vi': 'Bên trái: phần giữa bàn chân bên phải được cắt chếch qua các khớp, phần phía gan chân nhìn từ trên xuống, các ngón chân ở phía trên, ngón cái ở bên trái; mặt cắt uốn theo các khớp. '
               'Phía trên bên phải: cắt ngang qua ba xương chêm và xương hộp, phần sau nhìn từ phía trước, bờ trong bàn chân ở bên phải. '
               'Phía dưới bên phải: chỗ xương chêm trong và xương chêm giữa tiếp khớp với xương đốt bàn chân II trong mặt cắt thứ nhất, được vẽ lớn gấp khoảng {times} lần kích thước thật.',
         'en': 'Left: the middle of the right foot cut obliquely through its joints, the plantar part seen from above, with the toes at the top and the great toe on the left; the cut follows the joints. '

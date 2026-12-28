@@ -13,7 +13,7 @@
     "cut_hand_5"
    ],
    "text": {
-    "vi": "Các xương bàn tay II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón tay cũng chỉ có một, ở phía nền.",
+    "vi": "Các xương bàn tay II đến V đều chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón tay cũng chỉ có một, ở phía nền.",
     "en": "Each of the second to fifth metacarpals has a single epiphysis, at its head; each phalanx of the fingers also has a single epiphysis, at its base."
    },
    "sources": [
@@ -52,7 +52,7 @@
     "cut_hand_1"
    ],
    "text": {
-    "vi": "Xương bàn tay I và các đốt ngón tay cái chỉ có một đầu xương phát triển riêng, ở phía nền.",
+    "vi": "Xương bàn tay I và các đốt ngón tay cái đều chỉ có một đầu xương phát triển riêng, ở phía nền.",
     "en": "The first metacarpal and the phalanges of the thumb each have a single epiphysis, at the base."
    },
    "sources": [
@@ -90,7 +90,7 @@
     "cut_foot_4"
    ],
    "text": {
-    "vi": "Các xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón chân cũng chỉ có một, ở phía nền.",
+    "vi": "Các xương đốt bàn chân II đến V đều chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón chân cũng chỉ có một, ở phía nền.",
     "en": "Each of the second to fifth metatarsals has a single epiphysis, at its head; each phalanx of the toes also has a single epiphysis, at its base."
    },
    "sources": [
@@ -128,7 +128,7 @@
     "cut_foot_1"
    ],
    "text": {
-    "vi": "Xương đốt bàn chân I và các đốt ngón chân cái chỉ có một đầu xương phát triển riêng, ở phía nền.",
+    "vi": "Xương đốt bàn chân I và các đốt ngón chân cái đều chỉ có một đầu xương phát triển riêng, ở phía nền.",
     "en": "The first metatarsal and the phalanges of the great toe each have a single epiphysis, at the base."
    },
    "sources": [
@@ -164,7 +164,7 @@
     "cut_foot_5"
    ],
    "text": {
-    "vi": "Các xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm.",
+    "vi": "Các xương đốt bàn chân II đến V đều chỉ có một đầu xương phát triển riêng, ở phía chỏm.",
     "en": "Each of the second to fifth metatarsals has a single epiphysis, at its head."
    },
    "sources": [
@@ -305,7 +305,7 @@
     "cut_clavicle"
    ],
    "text": {
-    "vi": "Trên xương đòn, lỗ nuôi xương hay gặp nhất ở mặt sau, đoạn giữa xương; ống nuôi xương chạy chếch về phía đầu cùng vai.",
+    "vi": "Trên xương đòn, lỗ nuôi xương hay gặp nhất ở mặt sau, ở 1/3 giữa của xương; ống nuôi xương chạy chếch về phía đầu cùng vai.",
     "en": "On the clavicle the nutrient foramen is most often on the posterior surface, in the middle third of the bone; the nutrient canal is directed obliquely towards the acromial end."
    },
    "sources": [

@@ -124,7 +124,7 @@
    "about": "frontal_bone.frontal_sinus",
    "kind": "structure",
    "text": {
-    "vi": "Thành trước của xoang trán dày; thành sau, về phía trong hộp sọ, mỏng.",
+    "vi": "Thành trước của xoang trán dày; thành sau, ở phía khoang sọ, mỏng.",
     "en": "The anterior wall of the frontal sinus is thick; the posterior wall, towards the cranial cavity, is thin."
    },
    "depth": "core",
@@ -159,7 +159,7 @@
    "kind": "structure",
    "text": {
     "vi": "Các xoang bướm nằm ngay dưới hố tuyến yên.",
-    "en": "The sphenoidal sinuses lie just below the sella turcica."
+    "en": "The sphenoidal sinuses lie just below the hypophysial fossa."
    },
    "depth": "core",
    "where": [

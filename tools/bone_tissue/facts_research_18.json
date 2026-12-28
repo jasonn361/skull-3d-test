@@ -285,7 +285,7 @@
    "about": "bc_talocalcaneonavicular_cavity",
    "kind": "structure",
    "text": {
-    "vi": "Chỏm sên nằm trong một ổ do xương ghe, phần trước mặt trên xương gót và dây chằng gót ghe gan chân tạo thành.",
+    "vi": "Chỏm sên nằm trong một ổ được tạo nên bởi xương ghe, phần trước mặt trên xương gót và dây chằng gót ghe gan chân.",
     "en": "The head of the talus lies in a socket formed by the navicular, the anterior part of the superior surface of the calcaneus and the plantar calcaneonavicular ligament."
    },
    "depth": "core",
@@ -374,7 +374,7 @@
    "about": "bc_interosseous_tibiofibular_ligament",
    "kind": "function",
    "text": {
-    "vi": "Chức năng: giữ đầu dưới xương chày và xương mác không tách rời nhau.",
+    "vi": "Chức năng: giữ cho đầu dưới xương chày và đầu dưới xương mác không tách rời nhau.",
     "en": "Function: keeps the lower ends of the tibia and the fibula from being forced apart."
    },
    "depth": "core",
@@ -391,7 +391,7 @@
    "about": "bc_cuneonavicular_cavity",
    "kind": "structure",
    "text": {
-    "vi": "Ổ khớp này chung cho nhiều khớp: từ khớp chêm – ghe, ổ khớp len vào giữa các xương chêm, ra tới nền xương đốt bàn chân II và III.",
+    "vi": "Ổ khớp này chung cho nhiều khớp: từ khớp chêm – ghe, ổ khớp len vào giữa các xương chêm, ra tới nền các xương đốt bàn chân II và III.",
     "en": "Several joints share this cavity: from the cuneonavicular joint it extends forwards between the cuneiforms to the bases of the second and third metatarsals."
    },
    "depth": "core",
@@ -425,7 +425,7 @@
    "about": "bc_lateral_tarsometatarsal_cavity",
    "kind": "structure",
    "text": {
-    "vi": "Khớp giữa xương hộp với xương đốt bàn chân IV và V có ổ khớp riêng.",
+    "vi": "Khớp giữa xương hộp với các xương đốt bàn chân IV và V có ổ khớp riêng.",
     "en": "The joint of the cuboid with the fourth and fifth metatarsals has a cavity of its own."
    },
    "depth": "core",

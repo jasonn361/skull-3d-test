@@ -314,6 +314,20 @@
    "publisher": "vinmec",
    "url": "https://www.vinmec.com/vie/bai-viet/hieu-biet-co-ban-ve-he-xuong-vi",
    "lang": "vi"
+  },
+  {
+   "id": "physeal-injuries-2018",
+   "title": "Shaw N et al. Regenerative Medicine Approaches for the Treatment of Pediatric Physeal Injuries. Tissue Engineering Part B: Reviews 2018;24(2):85-97",
+   "publisher": "tissue-engineering-part-b",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5905866/",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-physis",
+   "title": "Physis (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/physis",
+   "lang": "en"
   }
  ],
  "facts": [
@@ -460,20 +474,26 @@
    "kind": "function",
    "depth": "core",
    "text": {
-    "vi": "Ở trẻ em, hành xương là nơi có sụn đầu xương, nhờ đó xương phát triển về chiều dài.",
-    "en": "In children the metaphysis contains the growth plate, at which the bone grows in length."
+    "vi": "Ở trẻ em, sụn đầu xương nằm ở chỗ hành xương tiếp giáp với đầu xương; tại đây xương phát triển về chiều dài.",
+    "en": "In children the epiphyseal plate lies where the metaphysis meets the epiphysis; at this plate the bone grows in length."
    },
    "sources": [
+    "physeal-injuries-2018",
+    "radiopaedia-physis",
     "w-metaphysis",
     "pp-bone",
     "kh-bones"
    ],
    "publishers": [
+    "tissue-engineering-part-b",
+    "radiopaedia",
     "wikipedia",
     "physiopedia",
     "kenhub"
    ],
    "evidence": [
+    "\"The physis is a complex cartilaginous structure composed of peaks and valleys that lies between the epiphysis and metaphysis\"; \"Longitudinal growth occurs in the physis through endochondral ossification\"",
+    "\"The physis appears as a radiolucent line in skeletally-immature patients located between the metaphysis and epiphysis.\"",
     "\"During childhood, the growth plate contains the connecting cartilage enabling the bone to grow.\"",
     "\"This zone contains the epiphyseal plate in children.\"",
     "Paraphrase: the metaphysis is the growth site during development."
@@ -1043,7 +1063,7 @@
    "depth": "core",
    "text": {
     "vi": "Đường đầu xương là dấu vết còn lại của sụn đầu xương sau khi xương ngừng phát triển về chiều dài.",
-    "en": "The epiphyseal line is the remnant of the growth plate after the bone has ceased to grow in length."
+    "en": "The epiphyseal line is the remnant of the epiphyseal plate after the bone has ceased to grow in length."
    },
    "sources": [
     "w-epiplate",
@@ -1156,7 +1176,7 @@
    "depth": "core",
    "text": {
     "vi": "Mỗi hệ thống Havers gồm các lá xương đồng tâm xếp quanh một ống Havers ở giữa.",
-    "en": "Each osteon consists of concentric lamellae arranged around a central Haversian canal."
+    "en": "Each osteon consists of concentric lamellae arranged around a central canal."
    },
    "sources": [
     "w-osteon",
@@ -1205,7 +1225,7 @@
    "depth": "core",
    "text": {
     "vi": "Lá xương đồng tâm là các lớp chất nền xương xếp thành những vòng quanh ống Havers.",
-    "en": "Concentric lamellae are layers of bone matrix arranged in rings around the Haversian canal."
+    "en": "Concentric lamellae are layers of bone matrix arranged in rings around the central canal."
    },
    "sources": [
     "seer-tissue",
@@ -1252,7 +1272,7 @@
    "depth": "core",
    "text": {
     "vi": "Ống Havers là ống nằm ở trung tâm của mỗi hệ thống Havers.",
-    "en": "The Haversian canal is the canal at the centre of each osteon."
+    "en": "The central canal is the canal at the centre of each osteon."
    },
    "sources": [
     "w-osteon",
@@ -1277,7 +1297,7 @@
    "depth": "core",
    "text": {
     "vi": "Ống Havers chứa mạch máu và thần kinh.",
-    "en": "The Haversian canal contains blood vessels and nerves."
+    "en": "The central canal contains blood vessels and nerves."
    },
    "sources": [
     "w-haversian",
@@ -1302,7 +1322,7 @@
    "depth": "extra",
    "text": {
     "vi": "Ống Havers chạy dọc theo trục dài của xương.",
-    "en": "Haversian canals run longitudinally, parallel to the long axis of the bone."
+    "en": "The central canals run longitudinally, parallel to the long axis of the bone."
    },
    "sources": [
     "w-haversian",
@@ -1327,7 +1347,7 @@
    "depth": "core",
    "text": {
     "vi": "Ống Volkmann là những ống nối các ống Havers với nhau.",
-    "en": "Volkmann's (perforating) canals are canals that connect the Haversian canals with one another."
+    "en": "Perforating canals are canals that connect the central canals with one another."
    },
    "sources": [
     "w-volkmann",
@@ -1349,7 +1369,7 @@
    "depth": "core",
    "text": {
     "vi": "Ống Volkmann đưa mạch máu từ màng xương vào trong xương, nối với mạch máu trong ống Havers.",
-    "en": "Volkmann's canals transmit blood vessels from the periosteum into the bone, where they join the vessels in the Haversian canals."
+    "en": "Perforating canals transmit blood vessels from the periosteum into the bone, where they join the vessels in the central canals."
    },
    "sources": [
     "w-volkmann",
@@ -1640,7 +1660,7 @@
    "depth": "extra",
    "text": {
     "vi": "Bè xương thường không có ống Havers.",
-    "en": "Trabeculae usually have no Haversian canals."
+    "en": "Trabeculae usually have no central canals."
    },
    "sources": [
     "seer-tissue",

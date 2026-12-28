@@ -137,7 +137,7 @@
     "cut_spine_l5_s1"
    ],
    "text": {
-    "vi": "Tủy sống thường tận cùng quanh mức L1–L2; bên dưới, ống sống chứa chùm rễ thần kinh gọi là đuôi ngựa.",
+    "vi": "Tủy sống thường tận cùng ở khoảng ngang mức L1–L2; bên dưới, ống sống chứa chùm rễ thần kinh gọi là đuôi ngựa.",
     "en": "The spinal cord usually ends at about the level of L1 to L2; below this the vertebral canal contains a bundle of nerve roots, the cauda equina."
    },
    "sources": [
@@ -174,7 +174,7 @@
    ],
    "text": {
     "vi": "Vòng sợi gồm nhiều lá sợi xếp đồng tâm. Trong mỗi lá, các sợi collagen chạy chếch và song song với nhau; ở hai lá kề nhau, các sợi chếch ngược chiều nên bắt chéo nhau.",
-    "en": "It consists of many concentric layers (lamellae). Within each lamella the collagen fibres run obliquely, parallel to one another; in adjacent lamellae they slope in opposite directions and therefore cross one another."
+    "en": "The anulus fibrosus consists of many concentric layers (lamellae). Within each lamella the collagen fibres run obliquely, parallel to one another; in adjacent lamellae they slope in opposite directions and therefore cross one another."
    },
    "sources": [
     "kh-discs",
@@ -210,7 +210,7 @@
    ],
    "text": {
     "vi": "Nhân tủy chứa nhiều nước, nhờ vậy chịu được lực nén khi cột sống mang trọng lượng cơ thể.",
-    "en": "It has a high water content, which enables it to resist compression when the vertebral column bears the weight of the body."
+    "en": "The nucleus pulposus has a high water content, which enables it to resist compression when the vertebral column bears the weight of the body."
    },
    "sources": [
     "=openstax-ap2e-vertebral-column",
@@ -300,7 +300,7 @@
    ],
    "text": {
     "vi": "Ở cột sống, sụn khớp phủ mặt khớp của các mỏm khớp, nơi hai đốt sống kề nhau khớp với nhau ở phía sau.",
-    "en": "In the vertebral column it covers the articular surfaces of the articular processes, where adjacent vertebrae articulate posteriorly."
+    "en": "In the vertebral column the articular cartilage covers the articular surfaces of the articular processes, where adjacent vertebrae articulate posteriorly."
    },
    "sources": [
     "kh-facet-joints",
@@ -318,7 +318,7 @@
    ],
    "text": {
     "vi": "Ở các đốt sống ngực, sụn khớp còn phủ các hố sườn ở hai bên thân đốt sống, nơi tiếp khớp với các đầu sườn.",
-    "en": "In the thoracic vertebrae it also covers the costal facets on the sides of the bodies, which articulate with the heads of the ribs."
+    "en": "In the thoracic vertebrae the articular cartilage also covers the costal facets on the sides of the bodies, which articulate with the heads of the ribs."
    },
    "sources": [
     "gray-thoracic",
@@ -335,7 +335,7 @@
    ],
    "text": {
     "vi": "Dây chằng này có màu vàng vì chứa rất nhiều sợi đàn hồi.",
-    "en": "It is yellow because it is rich in elastic fibres."
+    "en": "This ligament is yellow because it is rich in elastic fibres."
    },
    "sources": [
     "gray-column-joints",
@@ -388,7 +388,7 @@
     "cut_sacrum"
    ],
    "text": {
-    "vi": "Phần còn lại thường chỉ nằm ở giữa; xung quanh, các thân đốt sống dính liền nhau bằng xương.",
+    "vi": "Phần đĩa còn lại thường chỉ nằm ở giữa; xung quanh, các thân đốt sống dính liền nhau bằng xương.",
     "en": "The remnant usually lies only in the centre; around it the bodies are united by bone."
    },
    "sources": [
@@ -426,7 +426,7 @@
    ],
    "text": {
     "vi": "Ống cùng không chứa tủy sống mà chứa đuôi ngựa và dây tận cùng.",
-    "en": "It does not contain the spinal cord; it contains the cauda equina and the filum terminale."
+    "en": "The sacral canal does not contain the spinal cord; it contains the cauda equina and the filum terminale."
    },
    "sources": [
     "=kh-sacrum",
@@ -478,7 +478,7 @@
    ],
    "text": {
     "vi": "Ở hai bên, ống cùng thông với các lỗ cùng chậu hông và lỗ cùng lưng; các dây thần kinh cùng ra khỏi ống qua những lỗ này.",
-    "en": "On each side it communicates with the anterior and the posterior sacral foramina, through which the sacral nerves leave the canal."
+    "en": "On each side the sacral canal communicates with the anterior and the posterior sacral foramina, through which the sacral nerves leave the canal."
    },
    "sources": [
     "=vtt-bai-giang-giai-phau-2026",
@@ -515,7 +515,7 @@
    ],
    "text": {
     "vi": "Nhánh trước của bốn dây thần kinh cùng đầu tiên đi qua các lỗ này.",
-    "en": "The anterior rami of the first four sacral nerves pass through them."
+    "en": "The anterior rami of the first four sacral nerves pass through these foramina."
    },
    "sources": [
     "=kh-sacrum",
@@ -551,7 +551,7 @@
    ],
    "text": {
     "vi": "Nhánh sau của bốn dây thần kinh cùng đầu tiên đi qua các lỗ này.",
-    "en": "The posterior rami of the first four sacral nerves pass through them."
+    "en": "The posterior rami of the first four sacral nerves pass through these foramina."
    },
    "sources": [
     "=wp-sacrum",
@@ -585,7 +585,7 @@
    ],
    "text": {
     "vi": "Dây thần kinh cùng thứ năm (S5) ra khỏi ống cùng qua lỗ này.",
-    "en": "The fifth sacral nerve (S5) leaves the canal through it."
+    "en": "The fifth sacral nerve (S5) leaves the sacral canal through the sacral hiatus."
    },
    "sources": [
     "statpearls-sacrum",
@@ -638,7 +638,7 @@
    ],
    "text": {
     "vi": "Ở hai bên xương cùng, sụn khớp còn phủ diện tai, nơi xương cùng tiếp khớp với xương chậu.",
-    "en": "On each side of the sacrum it also covers the auricular surface, where the sacrum articulates with the hip bone."
+    "en": "On each side of the sacrum the articular cartilage also covers the auricular surface, where the sacrum articulates with the hip bone."
    },
    "sources": [
     "=kh-sacroiliac-joint",
@@ -758,7 +758,7 @@
    ],
    "text": {
     "vi": "Dây chằng ngang chia lỗ đốt sống của đốt đội thành hai phần: phần trước chứa răng đốt trục, phần sau chứa tủy sống.",
-    "en": "The transverse ligament of the atlas divides the vertebral foramen of the atlas: the anterior part contains the dens, the posterior part the spinal cord."
+    "en": "The transverse ligament of the atlas divides the vertebral foramen of the atlas into two parts: the anterior part contains the dens, the posterior part the spinal cord."
    },
    "sources": [
     "=wp-atlas",
@@ -775,7 +775,7 @@
    ],
    "text": {
     "vi": "Ở đây, sụn khớp phủ các mặt khớp giữa xương chẩm và đốt đội, và giữa đốt đội và đốt trục, kể cả các mặt khớp của răng đốt trục.",
-    "en": "Here it covers the articular surfaces between the occipital bone and the atlas, and between the atlas and the axis, including those of the dens."
+    "en": "Here the articular cartilage covers the articular surfaces between the occipital bone and the atlas, and between the atlas and the axis, including those of the dens."
    },
    "sources": [
     "kh-atlanto-occipital",
@@ -829,7 +829,7 @@
     "cut_spine_c1_c2"
    ],
    "text": {
-    "vi": "Hai lồi cầu của xương chẩm tiếp khớp với hai hố khớp trên đốt đội; khớp này cho phép động tác gật đầu.",
+    "vi": "Hai lồi cầu của xương chẩm tiếp khớp với hai hố khớp trên của đốt đội; khớp này cho phép động tác gật đầu.",
     "en": "The two condyles of the occipital bone articulate with the superior articular surfaces of the atlas; this joint allows nodding of the head."
    },
    "sources": [
