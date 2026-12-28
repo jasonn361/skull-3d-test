@@ -1153,8 +1153,13 @@ export const CHECKS = [
           const b = shape.boundingBox;
           for ( const e of ends ) if ( e.getX( i ) < b.min.x - near || e.getX( i ) > b.max.x + near || e.getY( i ) < b.min.y - near || e.getY( i ) > b.max.y + near || e.getZ( i ) < b.min.z - near || e.getZ( i ) > b.max.z + near ) off.add( id );
         }
-        return { shown: I.mesh.visible, parts: I.ids.length, seen: seen.size, late: [ ...seen ].filter( ( id ) => I.slot.get( id ) > 255 ).length, off: [ ...off ].slice( 0, 6 ) };
+        // (2026-12-28) from as far off as the whole body stands the fine lines go (js/far.js, check farlines): none is drawn
+        // here, and all are when they are asked for as in a figure
+        const nearer = I.material.uniforms.uNearer, drawn = ( x ) => { const was = nearer.value; nearer.value = x; v.renderNow(); nearer.value = was; return I.mesh.visible; };
+        const shown = drawn( 1e6 ), far = drawn( 1 );
+        return { shown, far, parts: I.ids.length, seen: seen.size, late: [ ...seen ].filter( ( id ) => I.slot.get( id ) > 255 ).length, off: [ ...off ].slice( 0, 6 ) };
       } );
+      t.ok( ! own.far, 'with the whole body in view no fine line is drawn: from far off they go' );
       t.ok( own.shown && own.late > 20 && own.off.length === 0, 'the fine lines of ' + own.seen + ' of the ' + own.parts + ' parts lie on their own part (' + own.late + ' of them after the 256th)', JSON.stringify( own ) );
       // (person, 2026-12-19: "when selecting a part with a lot of layer on, the spread ... lags and freezes for 10s+";
       // it was 30 to 67 s here.) Picking a bone and a muscle: the pick itself is quick, the page never stops for
