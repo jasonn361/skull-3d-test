@@ -738,6 +738,7 @@ function wireDetail() {
   } );
   viewer.together.seen.also = () => mayLookClose() && viewer.someClose;
   viewer.on( 'looked', () => lookCloseSoon() ); // (it is known which parts are seen: js/seen.js)
+  viewer.on( 'motion', () => lookCloseSoon() ); // (a card with a movement: js/play_ahead.js)
   viewer.on( 'rest', () => {
     // the picture is at rest: the first second and a half of the next movement is left out too
     // (after a rest the device may be slower, clocked down, or faster, cooler, for a second or two;
@@ -916,7 +917,7 @@ const CLOSE = params.get( 'near' ) !== '0'; // (near=0: never)
 let closeTimer = 0, closeTries = 0, closePaint = false;
 // (not in the middle of a judgement, whose stages would hold different things; and a movement that stands would have to be worked out anew)
 const mayLookClose = () => CLOSE && auto && governor?.mode === 'normal' && governor.L > 0 && !! viewer?.level && viewer.level !== 'full' && ! guard.isOff( 'full' ) && ! navigator.connection?.saveData
-  && ! speedRunning && ! notePageOpen && ! document.hidden && ! pageIs( 'home' ) && ! viewer.moving && ! viewer.suspended && ! viewer.lent && viewer.stressCount === 1 && ! viewer._motionParts?.size
+  && ! speedRunning && ! notePageOpen && ! document.hidden && ! pageIs( 'home' ) && ! viewer.moving && ! viewer.suspended && ! viewer.lent && viewer.stressCount === 1 && ! viewer._motionParts?.size && ! viewer.motionAhead?.asked
   && governor.wanted( viewer.shownTriangles() ) === viewer.level;
 function lookCloseSoon( ms = CLOSE_MS ) { if ( ! CLOSE ) return; clearTimeout( closeTimer ); closeTimer = setTimeout( lookClose, ms ); }
 function lookClose() {

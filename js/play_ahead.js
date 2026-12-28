@@ -4,6 +4,7 @@
 // Plays (js/motion_ui.js) and the joints' movements (js/joint_motion.js).
 // Asked for before that is done, a Play waits for it: a moment later and even is better than at once and by fits and starts.
 import { PlayPoses } from './play_poses.js';
+import { forgetShapes } from './muscle_motion.js';
 
 const REST_MS = 6;       // of work at a time while nothing is drawn; ASKED_MS: while someone waits for it, too
 const ASKED_MS = 12;
@@ -27,7 +28,8 @@ class MotionAhead {
     viewer.on( 'lines', () => this.soon( 60 ) );   // (other lines have come on screen: js/inner-lines.js)
     // another level of detail came on screen, the parts have other shapes now: what was found out about them goes. One that plays or
     // stands goes on, on the new shapes
-    viewer.on( 'level', () => { if ( this.m ) { this.m.relevel(); this.done = false; this.soon( 60 ); } } );
+    viewer.on( 'level', () => { if ( this.m ) { this.m.relevel(); this.done = false; this.soon( 60 ); } else forgetShapes( viewer ); } );
+    viewer.on( 'rest', () => { if ( this.m && ! this.done ) this.soon( 60 ); } );   // (it may have waited for how close the view comes)
   }
 
   // this movement from now on. after: not before that is there
@@ -35,6 +37,7 @@ class MotionAhead {
     if ( this.off || this.m === m ) return;
     this.drop();
     this.key = key; this.m = m;
+    this.v.emit( 'motion', key );   // (js/main.js lookClose: what it reckons with in full detail, when it is looked at closely)
     if ( after ) after.then( () => { if ( this.m === m ) this.soon( 60 ); } ); else this.soon( 60 );
   }
   of( key ) { return key !== null && this.key === key ? this.m : null; }
@@ -50,7 +53,7 @@ class MotionAhead {
   }
 
   // it is to play, and goes on until stands() or drop()
-  play() { if ( ! this.m ) return; clearTimeout( this._stand ); this.also( null ); this.asked = performance.now(); this.soon( 0 ); }
+  play() { if ( ! this.m ) return; clearTimeout( this._stand ); this.also( null ); this.asked = performance.now(); this.v.begins( this.m ); this.soon( 0 ); }
   // must it wait a little still?
   get waits() { return !! this.asked && ! this.done && performance.now() - this.asked < WAIT_MS; }
 
@@ -81,6 +84,8 @@ class MotionAhead {
     if ( ! m ) return;
     if ( v.together?._bend || v._focusWait?.steps ) { this.soon( 10 ); return; }   // (its bent parts are on their way to the chip; or where the camera goes is being looked for: one after the other)
     if ( this._busy() ) { this.soon( v.suspended ? 400 : 80 ); return; }   // (a note or the review over the model: looked at now and then only)
+    // (some of what it reckons with is in full detail, some not: js/viewer.js even. The rest is on its way, 'level' comes with it; from far off none is needed)
+    if ( ! v.even( m ) ) { if ( asked || ! v.someClose ) v.unlay(); return; }
     const ms = v._raf ? v._spareMs() || ( asked ? BUSY_MS : 0 ) : asked ? ASKED_MS : REST_MS;
     try {
       const poses = m.poses ||= new PlayPoses( m );

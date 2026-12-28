@@ -73,6 +73,11 @@ const _hit = {}, _near = new THREE.Vector3(), _t1 = new THREE.Vector3(), _t2 = n
 
 const STERNUM = [ 'manubrium', 'sternum_body', 'xiphoid_process' ];
 
+// What is found out about the parts' shapes stays on the parts, for the next movement. It goes when other shapes come (another level of detail)
+export function forgetShapes( viewer ) {
+  for ( const part of viewer.parts.values() ) part._skinBones = part._endBones = part._round = part._freeW = part._touch = part._near = part._ixs = part._others = part._roomW = part._hard = part._beneath = part._over = part._rideHash = part._middle = part._slit = null;
+}
+
 export class MuscleMotion {
   // viewer: the Viewer; data: motions.json; muscleIds: the acting part; group: what a group's card plays (data.plays), or none
   constructor( viewer, data, muscleIds, group = null ) {
@@ -924,7 +929,7 @@ export class MuscleMotion {
     const g = part.mesh.geometry, q = this.parts.get( bone ), b = q.mesh.geometry, old = part._over, by = rides?.on || null;
     if ( old?.g === g && old.b === b && old.bones === bones && old.by === by ) return old;
     const rest = this._restOf( part ), nrm = this._restNormals( part ), R0 = new THREE.Vector3(), n = new THREE.Vector3(), nodes = [], me = bones.findIndex( ( o ) => o.id === bone );
-    const wide = { medium: 1.5, low: 2 }[ this.v.level ] || 1, apart = 0.004 * wide;
+    const wide = { medium: 1.5, low: 2 }[ this.v.levelOf?.( part.def.id ) || this.v.level ] || 1, apart = 0.004 * wide;   // (the part's own level: viewer.lay)
     const on = { g, b, bones, by, nodes, wide, _hard: [ { lo: q.def.bbox.min, hi: q.def.bbox.max, tree: b.boundsTree || ( b._hardTree ||= new MeshBVH( b, { indirect: true } ) ), N: b.getAttribute( 'normal' ).array, P: this._restOf( q ), T: b.index.array } ] };
     for ( let i = 0; i < rest.length; i += 3 ) {
       if ( i % 192 === 0 ) { if ( i ) yield; this._vx = null; }
@@ -2041,6 +2046,7 @@ export class MuscleMotion {
     this.keys = this.poses?.at( t, this.lead ) ? this.poses : null;
     if ( this.keys && this._light( t ) ) return;
     if ( this.light ) this._notLight();
+    if ( ! this.plan.size ) v.begins?.( this );   // (on shapes of one level)
     this.drape?.pose( this.lead < 1 ? this.lead - 1 : t );
     const plan = this._plan( t );
     for ( const id of this.plan.keys() ) if ( ! plan.has( id ) ) this._reset( id );
@@ -2378,8 +2384,8 @@ export class MuscleMotion {
     for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
     this._linesBack();
     this.poses = this.keys = this.kept = this.lineKept = null;
-    for ( const id of on ? this.plan.keys() : this.v.parts.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._endBones = part._round = part._freeW = part._touch = part._near = part._ixs = part._others = part._roomW = part._hard = part._beneath = part._over = part._rideHash = null; }
-    this._full = this._glides = this._glideMap = this._cartPts = this._known = this._finding = null;
+    forgetShapes( this.v );
+    this._full = this._glides = this._glideMap = this._cartPts = this._known = this._finding = this._holds = null;
     this.plan = new Map();
     if ( on ) this.set( this.t );
   }
