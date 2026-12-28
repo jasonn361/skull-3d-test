@@ -71,6 +71,12 @@ No question is answered by "Remembered" or "Not yet": every question in the revi
   empty space changes nothing.
 - **Address options:** `drawer=1` (or `panel=parts`), `menu=1`, `sheet=peek|half|tall`,
   `apart=1` with `select=PART`.
+- **Language at the start** (`js/page_lang.js`, one rule for `index.html`, `cai-dat.html`, `credits.html` and `test.html`):
+  `lang=vi` or `lang=en` in the address, for that visit; else the language kept on the device; else English on a new
+  device, and Vietnamese on one that already holds something of the app's (everyone who used it before new readers
+  started in English). The answer is kept at once. The icon on an iPad's Home Screen has a storage of its own: added from
+  a page in Vietnamese it starts in Vietnamese (`manifest.vi.webmanifest`, the same as `manifest.webmanifest` but for
+  `start=vi`: change both). The English of the words in view before the code has loaded stands at the end of `index.html`.
 - **Stored on the device:** language, colouring, light, dark or auto (`theme`, `themeMode`), outlines,
   whether the parts list is folded, the memory tip left
   open and the open groups of the parts tree (`skull.settings`, key `open` for the groups),

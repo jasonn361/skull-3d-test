@@ -6,7 +6,6 @@
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,6 +18,7 @@
 html:not(.en-only) [lang="en"] { display: none; }
 html.en-only [lang="vi"] { display: none; }
 </style>
+<script src="js/page_lang.js"></script>
 <script>
 (function () {
   var root = document.documentElement, titles = {"vi": "Cách cài ứng dụng Giải phẫu 3D", "en": "How to install Giải phẫu 3D"}, labels = {"vi": "Ngôn ngữ", "en": "Language"};
@@ -37,15 +37,20 @@ html.en-only [lang="vi"] { display: none; }
     try { s = JSON.parse(localStorage.getItem('skull.settings') || '{}') || {}; } catch (e) {}
     var th = q.get('bg') || s.themeMode || (s.theme === 'light' ? 'light' : ''); // the choice made in the app (index.html); else as the device
     if (th === 'light' || th === 'dark') root.setAttribute('data-theme', th);
-    var lang = (q.get('lang') || s.lang) === 'en' ? 'en' : 'vi';
+    // the language of the app (js/page_lang.js), from the first paint on
+    var lang = window.PageLang ? PageLang.now : 'vi';
+    set(lang);
+    if (window.PageLang) PageLang.icon(lang);
     document.addEventListener('DOMContentLoaded', function () {
-      set(lang);
+      set(lang); // (the switch's buttons are there now)
       var b = document.querySelectorAll('.lang button');
       for (var i = 0; i < b.length; i++) b[i].addEventListener('click', function () { set(this.getAttribute('data-lang')); });
     });
   } catch (e) {}
 })();
 </script>
+<!-- below the script above, which puts the manifest of a page in Vietnamese before it (js/page_lang.js, icon) -->
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <main>

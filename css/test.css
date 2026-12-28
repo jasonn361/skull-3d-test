@@ -31,6 +31,8 @@ body {
   background: var(--bg-spot) fixed, linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%) fixed;
 }
 [hidden] { display: none !important; }
+/* the English page before its words are filled (test.html) */
+html.t-wait [data-t], html.t-wait #lang-seg { visibility: hidden; }
 .muted { color: var(--muted); }
 .small { font-size: 13.5px; }
 .tiny { font-size: 13px; }
