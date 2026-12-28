@@ -4442,6 +4442,7 @@ export class Viewer {
     const info = this.renderer.info.render;
     // (the off-screen picture of the ink outlines counts: it is drawn for every frame)
     this.lastInfo = { calls: info.calls + ( inkOn ? ink.lastCalls : 0 ), triangles: info.triangles + ( inkOn ? ink.lastTriangles : 0 ) };
+    this.together.seen.goesOn();
     this.frameCount ++;
     this.emit( 'frame' );
     if ( ! this.firstFrameAt ) {

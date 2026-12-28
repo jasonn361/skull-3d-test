@@ -22,6 +22,7 @@ const OFF_PX = 0.5;      // so many pixels of the picture a surface may be off w
 const OFF_FAST = 1.5;    // ... while it moves fast
 const SLOW = 2, FAST = 12; // what is slow and fast: pixels from one frame to the next
 const STRAND = 2;        // nerves and vessels, thin as they are: half as many
+const HID = 0.0016, HID_STRAND = 0.0008; // the shape of a part that lies hidden (js/seen.js) may be so far off
 const SEND = 131072;     // corners sent to the chip at a time
 const AHEAD = 3;         // parts the worker has at a time
 const SLICE_MS = 4;      // work on the page at a time
@@ -161,7 +162,11 @@ export class Lighter {
     T.buffers.set( 'index', all );
     T.geometry.setIndex( all );
     gl.deleteBuffer( old.buffer );
-    T.list.forEach( ( s, n ) => { s.lighter = B.lists[ n ].length ? B.lists[ n ] : null; s.off = /^(nerve|vessel)$/.test( s.p.def.layer || '' ) ? STRAND : 1; } );
+    T.list.forEach( ( s, n ) => {
+      const strand = /^(nerve|vessel)$/.test( s.p.def.layer || '' );
+      s.lighter = B.lists[ n ].length ? B.lists[ n ] : null; s.off = strand ? STRAND : 1;
+      s.least = B.lists[ n ].filter( ( x ) => x.off <= ( strand ? HID_STRAND : HID ) ).at( - 1 ) || null;
+    } );
     T.light = { corners: B.corners - T.corners };
     B.buffer = null;
     this.stop();

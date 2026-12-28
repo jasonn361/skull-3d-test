@@ -13,6 +13,7 @@ import { blueEdge } from './edge_fn.mjs';
 import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
+import { hiddenTurn } from './hidden_fn.mjs';
 import { firstUse } from './first_fn.mjs';
 import { oneLayerAsked, spreadMeasured } from './spread_fn.mjs';
 import { playSame, playRuns, playTapped } from './playchip_fn.mjs';
@@ -588,6 +589,53 @@ export const CHECKS = [
       await does( () => window.skullApp.setLevel( 'full' ) ); await still();
       const pinned = await facts();
       t.ok( pinned.level === 'full' && ! pinned.files && pinned.full > pinned.shown * 0.99 && ! pinned.none, '"Full" chosen by hand: every part of it (' + pinned.full + ' of ' + pinned.shown + ' have the triangles that the list of parts says)', JSON.stringify( pinned ) );
+    },
+  },
+  {
+    // (2026-12-28) With the whole body on, two thirds of the parts in the view lie hidden behind others, and every picture was made of all their triangles, twice
+    // over. While the model moves they are drawn light now (js/seen.js): fewer triangles, and nothing of it to be seen
+    id: 'hidden', title: 'What lies hidden behind other parts is drawn light while the model moves, and nobody sees a difference', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&selftime=0&level=medium&near=0',
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      // a look at rest, once, a moment after the last picture; then nothing more is done
+      const ready = () => does( async () => {
+        const v = window.skullApp.viewer, G = v.together, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        for ( let i = 0; i < 1500 && ! ( v.treesReady && ! v.moving && ! v._solidsBusy && G.table?.light && G.seen.dots && ! v.ahead.left.length ) && ! G.seen.off; i ++ ) await wait( 100 );
+        const f0 = v.frameCount, l0 = G.seen.looks; await wait( 1500 );
+        return { ...G.facts().seen, drawn: v.frameCount - f0, more: G.seen.looks - l0, inView: G.last.parts };
+      } );
+      const rest = await ready();
+      t.ok( rest.on && rest.known && rest.hidden > 300 && rest.hidden < rest.inView, 'at rest the app knows which parts lie hidden: ' + rest.hidden + ' of ' + rest.inView, JSON.stringify( rest ) );
+      t.ok( ! rest.drawn && ! rest.more, 'and then nothing is drawn any more', JSON.stringify( rest ) );
+      const sees = ( await does( togetherSame ) );
+      t.ok( togetherFine( sees ), 'the finished picture is the same as with every part drawn on its own (' + togetherSaid( sees ) + ')', JSON.stringify( sees ) );
+      const said = ( r ) => { const s = ( a ) => a.reduce( ( x, y ) => x + y, 0 ); return { fewer: Math.round( 100 - 100 * s( r.light ) / s( r.all ) ), most: Math.max( ...r.part ) }; };
+      const slow = await does( hiddenTurn, [ 0.3, 12 ] ), a = said( slow );
+      t.ok( a.fewer >= 15 && a.most <= 0.6, 'a slow turn: ' + a.fewer + ' % fewer triangles, and ' + a.most + ' % of the model\'s dots differ at the most', JSON.stringify( slow ) );
+      t.ok( slow.looks >= 1 && slow.pieces >= 2, 'the app goes on looking as it turns, a piece with each picture (' + slow.looks + ' looks, ' + slow.pieces + ' pictures with a piece)', JSON.stringify( slow ) );
+      // the back from close by, a faster turn
+      await does( () => { const v = window.skullApp.viewer, c = v.camera, at = v.controls.target, b = v.parts.get( 'vertebra_l1' )?.def.bbox || v.parts.get( [ ...v.parts.keys() ].find( ( x ) => /l1$/.test( x ) ) ).def.bbox;
+        v.root.updateWorldMatrix( true, false ); at.set( ...[ 0, 1, 2 ].map( ( k ) => ( b.min[ k ] + b.max[ k ] ) / 2 ) ).applyMatrix4( v.root.matrixWorld ); c.position.set( at.x + 0.24, at.y + 0.08, at.z - 0.76 ); c.up.set( 0, 1, 0 ); c.lookAt( at ); v.controls.update(); v.requestRender(); } );
+      await p.waitForTimeout( 1500 ); const back = await ready(), fast = await does( hiddenTurn, [ 1.5, 14 ] ), b = said( fast );
+      t.ok( back.known && b.fewer >= 40 && b.most <= 0.3, 'the back from close by, turned fast: ' + b.fewer + ' % fewer triangles, ' + b.most + ' % of the dots differ at the most', JSON.stringify( [ back, fast ] ) );
+      // a part taken away: what lay behind it is not taken for hidden any more
+      const gone = await does( async () => {
+        const v = window.skullApp.viewer, S = v.together.seen, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), big = [ ...S.dots.of ].map( ( n, i ) => [ n, i ] ).sort( ( x, y ) => y[ 0 ] - x[ 0 ] )[ 0 ][ 1 ], id = [ ...v._slots ].find( ( [ , n ] ) => n === big )[ 0 ];
+        const before = S.dots; v.setHidden( [ id ], true ); v.renderNow(); const after = S.known; for ( let i = 0; i < 300 && ( ! S.dots || S.dots === before ); i ++ ) await wait( 50 );
+        const n = S.facts().hidden; v.setHidden( [ id ], false ); return { id, after, again: S.known, n };
+      } );
+      t.ok( gone.after === false && gone.again && gone.n < back.hidden, 'the part that covers most (' + gone.id + ') is hidden: at once every part counts as seen, and a moment later fewer are known to lie hidden', JSON.stringify( [ gone, back ] ) );
+      // a device that cannot tell: as before, and no error
+      const off = await does( async () => {
+        const v = window.skullApp.viewer, S = v.together.seen, R = v.renderer, reads = R.readRenderTargetPixelsAsync, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        R.readRenderTargetPixelsAsync = () => Promise.reject( new Error( 'not on this device' ) );
+        for ( let i = 0; i < 4; i ++ ) { S.forget(); S.atRest(); await wait( 60 ); }
+        R.readRenderTargetPixelsAsync = reads; v.renderNow();
+        return { off: S.off, why: S.why, hides: S.hidden( v.camera ) };
+      } );
+      t.ok( off.off && off.hides === null, 'a device that cannot say what is seen draws every part as before', JSON.stringify( off ) );
     },
   },
   {

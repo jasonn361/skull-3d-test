@@ -40,7 +40,7 @@ import * as THREE from 'three';
 import { celTogether, fadeTogether, TONE_NAMES, shared } from './cel-material.js';
 import { ID_LAYER } from './edge-ink.js';
 import { Lighter, lighterOf, nearestOf } from './lighter.js';
-import { Seen, hides } from './seen.js';
+import { Seen } from './seen.js';
 
 const ROOM = 65536;      // points that are sent to the chip at a time
 const BLOCK = 131072;    // corners: no run reaches over the end of such a block. The browser looks through a run's corners when it is first drawn, so what comes and goes at the picture's edge must change short runs only
@@ -666,13 +666,21 @@ export class Together {
     // (a picture of a movement: each part from the lightest list that shows no difference; 0: the full lists)
     const may = this.onTheMove && T.light ? this.lighter.offPerMetre( cam, this._ps, v.picture.tall ) : 0, S = this.seen;
     if ( ! may ) { this.lighter.rested(); S.rested(); }
-    // (which parts are shown at all, and which of them see-through: the looks at what is seen hold for that)
+    // (which parts are shown at all, which of them see-through, and where they stand, but for those that a Play moves: the looks at what is seen hold for that)
     let shown = 17, n = 0;
-    for ( const p of v.parts.values() ) { const m = p.mesh; if ( m?.visible ) shown = Math.imul( shown, 31 ) + n * 2 + ( m.material !== p.mat && m.material.userData.away ? 1 : 0 ) | 0; n ++; }
+    for ( const [ id, p ] of v.parts ) {
+      const m = p.mesh;
+      n ++;
+      if ( ! m?.visible ) continue;
+      shown = Math.imul( shown, 31 ) + n * 2 + ( m.material !== p.mat && m.material.userData.away ? 1 : 0 ) | 0;
+      if ( v._motionParts?.has( id ) ) continue;
+      const w = m.matrixWorld.elements;
+      shown = Math.imul( shown, 31 ) + ( w[ 12 ] * 1e5 + w[ 13 ] * 3e6 + w[ 14 ] * 9e7 | 0 ) | 0;
+    }
     S.begins( shown );
     if ( v._ap.anim ) S.forget();   // (a spread opens or closes)
     const none = hulls ? null : S.hidden( cam );
-    let out = 0;
+    let out = 0, saved = 0;
     const perMm = F ? v.closeUpTo( FINE_TO ) : 0;
     if ( ! this._named ) {
       this._named = changed = true;
@@ -694,7 +702,7 @@ export class Together {
       // (what is looked at closely: from the finer level's row. In the shape of the whole level: a see-through part, for those go from the back to the front,
       // one that lies hidden or so far off that nobody sees the difference, and every one while the model moves if this device is too slow for more)
       const f = F?.slots.get( id ), own = !! f?.look && f.g === m.geometry, rests = own && f.rest && whole.rest && ! f.g.userData.bent && ! whole.g.userData.bent;
-      const hid = !! none && ! pale && !! whole && hides( none, whole.n );
+      const hid = !! none && ! pale && !! whole && none[ whole.n ] >= S.misses;
       const plain = rests && ( pale || ( hid || this.onTheMove && ! this.fineMoving || this._farther( whole.g, m, cam, perMm * v.closeMm( p ) ) ) && m.material === p.mat && ! m.children.some( ( c ) => c.visible ) );
       const s = own && ! plain ? f : whole;
       let row = s === f ? F : T, r = s;   // the row it is drawn from, and its place there
@@ -726,14 +734,16 @@ export class Together {
       // its place, as three.js works it out: the rows of the matrix
       mv.multiplyMatrices( cam.matrixWorldInverse, m.matrixWorld );
       const at = r.n * 16;
-      let list = r, back = 1;
+      let list = r, back = 1, off = 0;
       if ( may && ! alone && ( row === T || row === F && rests ) ) {
-        const light = lighterOf( whole, e, hid ? Infinity : may );   // (far enough off while the model moves: the finer shape is not needed either)
+        let light = lighterOf( whole, e, may );   // (far enough off while the model moves: the finer shape is not needed either)
+        if ( hid && whole.least && whole.least.count < light.count ) { saved += light.count - whole.least.count; light = whole.least; }
         if ( light !== whole ) { list = light; row = T; } else if ( row === T ) list = s;
         if ( hid ) {
           // (further back, along the line from the eye: by as much as its own surface and that over it may be off)
           const near = nearestOf( whole, e ), b = whole.g.boundingSphere;
-          back = 1 + ( ( light.off || 0 ) + may * Math.max( 0, near ) ) / Math.max( near, ( near + b.radius ) / 2, 0.05 );
+          off = light === whole ? 0 : light.off;
+          back = 1 + ( off + may * Math.max( 0, near ) ) / Math.max( near, ( near + b.radius ) / 2, 0.05 );
           for ( let i = 0; i < 15; i ++ ) if ( ( i & 3 ) !== 3 ) e[ i ] *= back;
           out ++;
         }
@@ -746,9 +756,10 @@ export class Together {
         else this._add( this._draw( row, s.look, p.mat ), list );
       }
       if ( row === F ) fine ++;
-      if ( inMap ) S.draws( r.n );
+      if ( inMap ) S.draws( r.n, off );
       if ( inMap ) this._add( row.mapDraw ||= this._runs( row, v.ink.togetherMaterial( this._tablePlaces(), !! row.poses ), ID_LAYER ), list );
     }
+    if ( may && none ) S.saves( saved * 2, this.last.drawn );
     if ( T.live && T.live.to ) this._sendLive( T.live );
     if ( curved.length >= LIVE_FROM && ! this._bend && ! curved.every( ( id ) => T.live?.slots.has( id ) ) ) this.bend( curved );
     if ( pales.length ) this._fromBehind( T, pales, between );
@@ -810,6 +821,12 @@ export class Together {
     return d;
   }
   _runs( T, material, layer, order ) { const d = new Runs( T, material, layer, order ); T.group.add( d ); return d; }
+  // a row drawn by somebody else, with lists of runs of its own (js/seen.js)
+  asOwn( row, material ) {
+    const d = new Runs( row, material, 0 );
+    d.starts = d._multiDrawStarts; d.counts = d._multiDrawCounts; d.visible = true;
+    return d;
+  }
 
   // draw() with three.js walking only through what is not drawn together
   forMap( draw ) { this._with( this.walkMap, draw ); }
