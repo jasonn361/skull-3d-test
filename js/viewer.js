@@ -19,7 +19,7 @@ import { restOf } from './follow.js';
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
 import { DrawnAhead } from './ahead.js'; // the chip's programs, made before the first tap
 import { Together } from './together.js'; // the parts that look alike, drawn in one go
-import { MoveSize, moveText } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
+import { MoveSize, moveText, SLOW } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
 import { Picture } from './picture.js'; // the memory the picture is drawn into
 import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
@@ -164,6 +164,8 @@ const GHOST_OPACITY = 0.25;
 // region's own description (setSpreadData); nothing in this file knows which region it shows.
 const APART_MS = 280;
 const SPREAD_OPEN = 0.07; // how far the parts around the selected one open up at most (SpreadWorld rule frontOpen; 0: only what is in the way moves)
+const CLOSE_MM = 0.45; // (closeFiles) so little of the model in a dot of the picture is close by: a limb that fills the screen, as in a view of its own
+const CLOSE_SHARE = 0.01; // and its parts' boxes fill so much of the picture
 const TAP_MOST = 280; // ms: how long the spread of the part under a resting finger is worked out ahead (tapAhead), and the longest turn of that work
 const TAP_SLICE_MS = 8;
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
@@ -818,8 +820,21 @@ export class Viewer {
   }
   // one moving frame drawn dt ms after the one before it: the moving picture's step (see lowRatio)
   _dynFrame( dt ) {
+    if ( this.near && ! this._finePace( dt ) ) return;
     if ( this.forcedRatio || this.moveScale < 1 || this.highRatio <= Math.min( window.devicePixelRatio || 1, 1 ) ) return;
     this.moveSize[ this._dynKind ].frame( dt, this.fpsMeter.refresh || 16.7, performance.now() );
+  }
+  // The finer shapes of what is looked at closely (lay) are drawn while the model moves, too, as long as the frames come in time with them. If
+  // they come late, that is what goes first, before the picture gets smaller: the moving picture is of the whole level's shapes then, for
+  // ten minutes. False: late, and not to be put down to the picture's size
+  _finePace( dt ) {
+    const T = this.together, F = this._pace ||= { ema: 0, n: 0, until: 0 }, t = performance.now(), R = this.fpsMeter.refresh || 16.7;
+    if ( ! T.fineMoving ) { if ( t < F.until ) return true; T.fineMoving = true; F.n = 0; }
+    if ( ! T.last.fine ) { F.n = 0; return true; }
+    F.ema = F.n ++ ? F.ema * 0.75 + Math.min( dt, 250 ) * 0.25 : Math.min( dt, 250 );
+    if ( F.ema <= R * SLOW ) return true;
+    if ( F.n >= 8 ) { T.fineMoving = false; F.until = t + 10 * 60 * 1000; this.fpsMeter.drop(); }
+    return false;
   }
   // what the two ladders learned, as text for the device's store (js/main.js keeps it per view)
   moveMemory() { return moveText( this.moveSize.turn, this.moveSize.play ); }
@@ -1029,13 +1044,14 @@ export class Viewer {
 
   // Parse a downloaded level and keep it in memory WITHOUT showing it (nothing on screen
   // changes); its bounds trees are built later, while nothing moves. Does nothing when the level
-  // is already loaded. Returns true when it was parsed. most: of a level of which only some files are there, so many triangles are kept
-  async prepare( name, dl, most = Infinity ) {
-    if ( this.loaded( name ) ) return false;
+  // is already loaded. Returns true when it was parsed. most: of a level of which only some files are there, so many triangles are kept.
+  // needs: the files it is loaded for, if that is not what is shown (closeFiles)
+  async prepare( name, dl, most = Infinity, needs = undefined ) {
+    if ( needs ? this.holds( name, needs ) : this.loaded( name ) ) return false;
     // (a little at a time: the whole body's full detail held the page for 200 to 300 ms)
     const set = await this._parse( name, dl, rests( SIDE_SLICE_MS ) );
     if ( this.whole( name ) ) { this._disposeSet( set ); return false; }
-    if ( dl.only ) this._some( set, dl.only, most );
+    if ( dl.only ) this._some( set, dl.only, most, needs );
     this._keep( name, set );
     this._keptTreesSoon();
     this.together.ahead( set );
@@ -1062,7 +1078,7 @@ export class Viewer {
   // Free a kept level that is not on screen (memory; a test hook). False when there was none.
   forget( name ) {
     const set = this.kept.get( name );
-    if ( ! set || name === this.level || set === this._set?.under ) return false;
+    if ( ! set || name === this.level || this._holds( set ) ) return false;
     this.kept.delete( name );
     this._disposeSet( set );
     return true;
@@ -1114,26 +1130,34 @@ export class Viewer {
     for ( const [ id, p ] of this.parts ) if ( this._shows( p ) && this._files.of.has( id ) && ! this._filesFor( id, p ).every( ( i ) => set.files.has( i ) ) ) return false;
     return true;
   }
-  // does the part have this level's own shape now, or that of the level under it?
-  ownShape( id ) { return ! this._set?.files || this._set.geoms.has( id ); }
-  levelOf( id ) { return this.ownShape( id ) ? this.level : this._set.under.name; }
+  // the level that the part's shape is of now: this one, that of the level under it, or (looked at closely) a finer one
+  levelOf( id ) {
+    const S = this._set;
+    if ( S?.near ) return S.near.geoms.has( id ) && S.geoms.get( id ) === S.near.geoms.get( id ) ? S.near.name : this.level;
+    return ! S?.files || S.geoms.has( id ) ? this.level : S.under.name;
+  }
+  ownShape( id ) { return this.levelOf( id ) === this.level; }
+  // is the set on screen, or does it give a part there its shape?
+  _holds( set ) { const S = this._set; return !! S && ( S === set || S.under === set || S.near === set || S.base === set ); }
+  // the shapes on screen in a word, for whoever keeps something that hangs on them
+  get shapes() { return this._set?.near ? this.level + '+' + [ ...this._set.laid ].join( '.' ) : this.level; }
 
   // These parts are drawn or measured next, whatever is hidden (a figure of the notes; none named: every part). A level that lacks one gives way
   cover( ids = this.parts.keys() ) {
     if ( this._set?.files ) for ( const id of ids ) if ( this.parts.has( id ) && ! this.ownShape( id ) ) { this._put( this._set.under, false ); return; }
   }
 
-  // The files to load for what is shown now in this level; null: all of it
-  missingFiles( name ) {
+  // The files to load for what is shown now in this level (or those of these that are not there yet); null: all of it
+  missingFiles( name, of = null ) {
     const files = this.manifest.levels[ name ].files, had = this.kept.get( name )?.files;
     if ( ! this.opts.keepLevels || ! Array.isArray( files ) || files.length < 2 ) return null;
-    const need = [ ...this._filesShown() ].filter( ( i ) => ! had?.has( i ) );
+    const need = [ ...( of || this._filesShown() ) ].filter( ( i ) => ! had?.has( i ) );
     return need.length && need.length < files.length ? new Set( need ) : null;
   }
 
   // a set made of these files alone, with what was loaded of the level before as long as there is room (most: triangles)
-  _some( set, only, most ) {
-    const was = this.kept.get( set.name ), F = this._files, now = this._filesShown(), size = new Map(), count = ( g ) => ( g.index ? g.index.count : g.getAttribute( 'position' ).count ) / 3;
+  _some( set, only, most, now = this._filesShown() ) {
+    const was = this.kept.get( set.name ), F = this._files, size = new Map(), count = ( g ) => ( g.index ? g.index.count : g.getAttribute( 'position' ).count ) / 3;
     let all = set.load.triangles;
     set.files = new Set( only );
     if ( was ) {
@@ -1157,17 +1181,115 @@ export class Viewer {
     if ( ! was ) return;
     const has = new Set( [ ...set.geoms.values(), ...set.play.values() ] );
     was.gone = [ ...was.geoms.values(), ...was.play.values() ].filter( ( g ) => ! has.has( g ) );
-    if ( was !== this._set ) this._drop( was );
+    if ( ! this._holds( was ) ) this._drop( was );
   }
   _drop( set ) {
     this.together.forget( set );
-    for ( const g of set.gone ) { if ( g.boundsTree ) g.disposeBoundsTree(); g.dispose(); }
+    this._unmix( set );
+    // (what a set on screen, itself no longer kept, still has goes with that one)
+    const on = this._set?.near || this._set, still = on?.gone ? new Set( [ ...on.geoms.values(), ...on.play.values() ] ) : null;
+    for ( const g of set.gone ) if ( still?.has( g ) ) on.gone.push( g ); else { if ( g.boundsTree ) g.disposeBoundsTree(); g.dispose(); }
     set.gone = [];
     set.empty?.dispose();
   }
 
+  // ---- full detail for what is looked at closely
+  // (2026-12-28) With the whole body on, a tablet cannot hold the full detail of everything, so all of it was drawn on the medium level, close
+  // up too: a tendon without its ridges, a muscle without its fibres. (Person, 2026-12-17: light models are only for far away; 2026-12-22:
+  // "better lods", what is not in view in lower quality.) Now the parts in view from close by have their full detail: closeFiles says in
+  // which files they are, js/main.js loads those while the page rests, lay() puts them on. The set on screen is a mixed one then: it goes by
+  // the name of the whole level (base), which gives every part its shape that is not in the files (laid) of the finer one (near).
+
+  get near() { return this._set?.near || null; }
+  // so far away (metres) a dot of the picture at rest covers that much of the model (mm)
+  closeUpTo( mm ) { return mm / 2000 * this.camera.projectionMatrix.elements[ 5 ] * this.height * this.highRatio; }
+
+  // The files of that level with what is seen from close by, a picture dot being less than CLOSE_MM of it: what fills most of the picture
+  // first, as many as so many triangles allow. With those that a picked muscle's Play reckons with. null: nothing is so close
+  closeFiles( name, most = Infinity ) {
+    const files = this.manifest.levels[ name ]?.files, F = this._files;
+    if ( ! this.opts.keepLevels || ! Array.isArray( files ) || files.length < 2 || ! this.level ) return null;
+    const cam = this.camera, root = this.root, far = this.closeUpTo( CLOSE_MM );
+    root.updateWorldMatrix( true, false ); cam.updateMatrixWorld();
+    const see = _m4.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse ).multiply( root.matrixWorld ), cone = new THREE.Frustum().setFromProjectionMatrix( see );
+    const eye = root.worldToLocal( new THREE.Vector3().setFromMatrixPosition( cam.matrixWorld ) ), box = new THREE.Box3(), way = new THREE.Vector3(), at = new THREE.Vector3();
+    const fills = new Map();
+    for ( const [ id, p ] of this.parts ) {
+      if ( ! p.mesh?.visible || p.missing || p.away || p.aux || ! F.of.has( id ) || ! p.def.bbox ) continue;
+      way.setFromMatrixPosition( p.mesh.matrix );
+      box.min.fromArray( p.def.bbox.min ).add( way ); box.max.fromArray( p.def.bbox.max ).add( way );
+      if ( box.distanceToPoint( eye ) > far || ! cone.intersectsBox( box ) ) continue;
+      // (how much of the picture its box fills)
+      let x0 = 1, x1 = - 1, y0 = 1, y1 = - 1;
+      for ( let i = 0; i < 8; i ++ ) {
+        at.set( ( i & 1 ? box.max : box.min ).x, ( i & 2 ? box.max : box.min ).y, ( i & 4 ? box.max : box.min ).z );
+        const w = see.elements[ 3 ] * at.x + see.elements[ 7 ] * at.y + see.elements[ 11 ] * at.z + see.elements[ 15 ];
+        if ( w <= 0 ) { x0 = y0 = - 1; x1 = y1 = 1; break; } // (a corner behind the eye)
+        at.applyMatrix4( see );
+        x0 = Math.min( x0, at.x ); x1 = Math.max( x1, at.x ); y0 = Math.min( y0, at.y ); y1 = Math.max( y1, at.y );
+      }
+      const share = Math.max( 0, Math.min( 1, x1 ) - Math.max( - 1, x0 ) ) * Math.max( 0, Math.min( 1, y1 ) - Math.max( - 1, y0 ) ) / 4;
+      fills.set( F.of.get( id ), ( fills.get( F.of.get( id ) ) || 0 ) + share );
+    }
+    const picked = this.parts.get( this.selected ), own = F.of.get( this.selected ), out = new Set();
+    let sum = 0;
+    const take = ( i ) => { if ( ! out.has( i ) ) { out.add( i ); sum += this._sizeOf( i, name ); } };
+    if ( fills.has( own ) ) for ( const i of this._filesFor( this.selected, picked ) ) take( i );
+    for ( const [ i, share ] of [ ...fills ].sort( ( a, b ) => b[ 1 ] - a[ 1 ] ) ) if ( share > CLOSE_SHARE && ( out.has( i ) || sum + this._sizeOf( i, name ) <= most ) ) take( i );
+    return out.size && sum <= most ? out : null;
+  }
+  // the triangles of a file at a level
+  _sizeOf( i, name ) {
+    const F = this._files, key = name + i;
+    if ( ! F.size ) F.size = new Map();
+    if ( ! F.size.has( key ) ) { let n = 0; for ( const [ id, k ] of F.of ) if ( k === i ) n += this.parts.get( id )?.def.triangles?.[ name ] || 0; F.size.set( key, n ); }
+    return F.size.get( key );
+  }
+
+  // are these files of a level in memory?
+  holds( name, files ) { const set = this.kept.get( name ); return !! set && ( ! set.files || [ ...files ].every( ( i ) => set.files.has( i ) ) ); }
+  // are the parts of these files on screen in that level's detail?
+  shows( name, files ) { const S = this._set; return this.level === name ? ! S.files || [ ...files ].every( ( i ) => S.files.has( i ) ) : S?.near?.name === name && [ ...files ].every( ( i ) => S.laid.has( i ) ); }
+
+  // These files of a finer level in memory over the whole one, as a set. One is kept, for its lines (js/inner-lines.js) and for the way back. null: not possible
+  _mixed( name, files ) {
+    const near = this.kept.get( name ), base = this.near ? this._set.base : this._set, F = this._files, had = this._mix;
+    if ( ! near || ! base || base.files || base === near || ! this.holds( name, files ) ) return null;
+    const laid = near.files || files;
+    if ( had && had.near === near && had.base === base && had.laid.size === laid.size && [ ...laid ].every( ( i ) => had.laid.has( i ) ) ) return had;
+    const geoms = new Map( base.geoms ), play = new Map( base.play );
+    for ( const [ to, from ] of [ [ geoms, near.geoms ], [ play, near.play ] ] ) for ( const [ id, g ] of from ) if ( laid.has( F.of.get( id ) ) ) to.set( id, g );
+    this._mix = { name: base.name, geoms, play, load: base.load, empty: base.empty, base, near, laid, lines: null };
+    this._unlined( had );
+    return this._mix;
+  }
+  // (a mixed set that is neither on screen nor the one kept: its lines go)
+  _unlined( set ) { if ( set?.lines && set !== this._set && set !== this._mix ) { set.lines.geom.dispose(); set.lines = null; } }
+
+  // Everything that laying them on takes, made ahead a little at a time while the page rests. False: not all of it is there yet
+  layReady( name, files ) {
+    const set = this._mixed( name, files );
+    if ( ! set || ! this.together.rowReady( set.near, null ) ) return false;
+    for ( const g of set.near.geoms.values() ) if ( ! g.boundsTree ) { this._keptTreesSoon(); return false; }
+    return this.innerLines.ready( set );
+  }
+
+  // They come on screen, in one go. False: nothing changed
+  lay( name, files ) {
+    const set = this._mixed( name, files );
+    if ( ! set || set === this._set ) return false;
+    this._put( set, false );
+    return true;
+  }
+  // everything of the whole level again
+  unlay() { if ( ! this.near ) return false; this._put( this._set.base, false ); return true; }
+
+  // (a set that goes: the mixed one kept with it goes too, unless it is on screen)
+  _unmix( set ) { const M = this._mix; if ( M && ( M.near === set || M.base === set ) ) { this._mix = null; this._unlined( M ); } }
+
   _disposeSet( set ) {
     this.together.forget( set );
+    this._unmix( set );
     for ( const g of set.geoms.values() ) {
       if ( g.boundsTree ) g.disposeBoundsTree();
       g.dispose();
@@ -1242,7 +1364,7 @@ export class Viewer {
   // level and its tuning, visibility, colours, the x-ray's geometry, the stress copies, the
   // fit-points cache and treesReady. dispose: free the geometry it replaces (without keepLevels).
   _put( set, dispose ) {
-    const name = set.name, before = this._set, under = set.files ? before?.files ? before.under : before : null;
+    const name = set.name, before = this._set, under = set.files ? before?.files ? before.under : before?.base || before : null;
     set.under = under; // (only some files of it are there: the other parts, none of them shown, keep the shapes of the level under it)
     const paused = this.suspended;
     this.suspended = this._putting = true;
@@ -1301,7 +1423,8 @@ export class Viewer {
       const geos = [ ...this.parts.values() ].filter( ( p ) => p.mesh && ! p.missing ).map( ( p ) => p.mesh.geometry );
       if ( ! dispose && geos.every( ( g ) => g.boundsTree ) ) this.treesReady = true;
       else this._needTrees = true;
-      if ( before?.gone && before !== set ) this._drop( before );
+      for ( const left of [ before, before?.near ] ) if ( left?.gone && ! this._holds( left ) ) this._drop( left );
+      this._unlined( before );
     } finally {
       this._putting = false;
       this.suspended = paused;

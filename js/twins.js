@@ -88,7 +88,7 @@ export function installTwins( feature ) {
   };
 
   const paintCurve = ( twin, mesh, given = null ) => {
-    const lines = twin.curve[ viewer.level ] || twin.curve.full;
+    const lines = twin.curve[ viewer.levelOf( twin.part ) ] || twin.curve.full;
     const colour = new THREE.Color( given || regions.colourOf( twin.id ) || '#cccccc' ).lerp( new THREE.Color( 1, 1, 1 ), 0.1 );
     const mat = new THREE.MeshBasicMaterial( { toneMapped: false, color: colour } );
     const ink = new THREE.MeshBasicMaterial( { toneMapped: false, depthWrite: false, color: new THREE.Color( 0.015, 0.012, 0.02 ) } );
@@ -114,7 +114,7 @@ export function installTwins( feature ) {
     const on = !! ( display && display.part && display.ids?.length );
     const sel = on ? display.selected : null;
     const given = ( id ) => display.colours?.get( id ) || null;
-    const key = on ? display.part + '|' + display.ids.join() + '|' + sel + '|' + viewer.level + '|' + ( display.colours ? display.ids.map( given ).join() : '' ) : null;
+    const key = on ? display.part + '|' + display.ids.join() + '|' + sel + '|' + viewer.shapes + '|' + ( display.colours ? display.ids.map( given ).join() : '' ) : null;
     if ( key === current ) return;
     clear();
     current = key;

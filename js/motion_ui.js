@@ -175,7 +175,7 @@ export function mountMotion( viewer, card, url ) {
     const acting = [ ...m.acting ];
     let all = null;
     const solid = { has: ( id ) => ( all ||= new Set( [ ...keep, ...m.affected, ...acting.flatMap( ( a ) => data.fastened?.[ a ] || [] ) ] ) ).has( id ) };
-    const of = [ viewer.level, key, ...drawn ].join();
+    const of = [ viewer.shapes, key, ...drawn ].join();
     if ( sights?.of !== of ) sights = Object.assign( new Sights( viewer, acting, drawnWith( aux, drawn ), solid ), { of } );
     const S = sights;
     if ( ! ready ) under = { ids: acting, aux, solid, eye: [ 0, 0, 0 ], at: performance.now() };   // (should a hand on the model call this look off)

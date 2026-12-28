@@ -1620,14 +1620,14 @@ class ReviewFeature {
   // a bone just selected flies to its own framing first; the turn to the landmark comes after it, or that flight
   // would replace it
   turnTo( view, fresh, still = null ) {
-    if ( fresh || ! this.app.landmarks.regions.loaded.has( this.viewer.level ) ) this.flyAfterSelect( view, still );
+    if ( fresh || ! this.app.landmarks.regions.isRead( this.viewer.selected ) ) this.flyAfterSelect( view, still );
     else this.paint( view, { fly: true } );
   }
-  // the turn to the landmark: after the flight of a bone just selected, and once this detail level's paint is read (what
+  // the turn to the landmark: after the flight of a bone just selected, and once the paint of its shape is read (what
   // covers the place, and which side shows it, are told by the paint)
   flyAfterSelect( view, still = null ) {
     const token = this.flyToken = ( this.flyToken || 0 ) + 1;
-    const begun = performance.now(), regions = this.app.landmarks.regions;
+    const begun = performance.now(), regions = this.app.landmarks.regions, read = () => regions.isRead( this.viewer.selected );
     const mine = () => {
       if ( token !== this.flyToken || ! this.painted ) return false;
       const seq = this.open ? this.seq : this.tabSeq;
@@ -1636,10 +1636,10 @@ class ReviewFeature {
     const turn = () => this.viewer.inSteps( this.turnSteps( view ), mine );
     const step = () => {
       if ( ! mine() ) return;
-      const waited = performance.now() - begun, level = this.viewer.level;
-      if ( ( this.viewer.tween || waited < 120 || ! regions.loaded.has( level ) ) && waited < 2000 ) { requestAnimationFrame( step ); return; }
+      const waited = performance.now() - begun;
+      if ( ( this.viewer.tween || waited < 120 || ! read() ) && waited < 2000 ) { requestAnimationFrame( step ); return; }
       turn();
-      if ( ! regions.loaded.has( level ) ) regions.loadLevel( level ).then( () => { if ( mine() ) turn(); }, () => {} );   // (a slow network)
+      if ( ! read() ) regions.readFor( [ this.viewer.selected ] ).then( () => { if ( mine() ) turn(); }, () => {} );   // (a slow network)
     };
     requestAnimationFrame( step );
   }

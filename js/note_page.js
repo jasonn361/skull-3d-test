@@ -359,7 +359,7 @@ const LABEL_SAMPLES = 360;    // the most pieces of one region looked at
 function labelSamples( app, id, c ) {
   // c.meshOf (a group's label page, label_group.js): each landmark on its own part's mesh
   const lm = app.landmarks, regions = lm.regions, curves = lm.curves, mesh = ( c.meshOf && c.meshOf( id ) ) || c.mesh;
-  const level = app.viewer.level || 'full';
+  const level = app.viewer.level || 'full', own = app.viewer.level ? app.viewer.levelOf( mesh.userData.partId ) : level;
   const inCrop = ( q ) => q && q.u >= c.crop.u0 && q.u <= c.crop.u1 && q.v >= c.crop.v0 && q.v <= c.crop.v1;
   const blocked = ( p ) => { try { return !! lm.pins._blocked( c.eye, p, c.meshes ); } catch ( e ) { return false; } };
   const px = ( q ) => [ q.u * c.w, q.v * c.h ];
@@ -369,7 +369,7 @@ function labelSamples( app, id, c ) {
   // a drawn line: points along it (of the temporal and nuchal lines lifted off the bone already; of a band along an edge
   // or a groove lifted here; a tooth's ridges are finer than LABEL_BAND, no line can point at them)
   const band = cut && cut.line && cut.line.w >= LABEL_BAND && cut.line.ways[ 0 ].length > 1;
-  const ways = line && line.curve ? line.curve[ level ] || line.curve.full || []
+  const ways = line && line.curve ? line.curve[ own ] || line.curve.full || []
     : band ? cut.line.ways.map( ( way ) => way.map( ( q ) => q.at.clone().addScaledVector( q.n, LABEL_LIFT ).toArray() ) ) : null;
   if ( ways ) {
     let best = null;
@@ -1350,8 +1350,8 @@ class NotePage {
       const paper = lookDefault().paper;
       this.newLook = style || paper !== 'white' ? { style: style || ( kind === 'plain' ? 'blank' : kind ), paper } : null;
       if ( kind === 'label' ) {
-        // the patches of this level must be in before the picture is drawn (they are read once per level)
-        try { await app.landmarks?.regions?.loadLevel?.( app.viewer.level ); } catch ( e ) { /* drawn without them */ }
+        // the patches of these shapes must be in before the picture is drawn (they are read once per level)
+        try { await app.landmarks?.regions?.readFor?.( o.group?.parts || [ this.part.id ] ); } catch ( e ) { /* drawn without them */ }
         // a label page of several parts (the label chooser's group): label_group.js plans and draws it
         const plan = async ( i ) => {
           const label = o.group ? await planGroup( app, o.group, sheet, i ) : planFigures( app, this.part, sheet, i );

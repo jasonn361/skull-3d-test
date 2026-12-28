@@ -304,7 +304,7 @@ export class ReviewModel {
     const eyeOf = ( pose ) => v._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
     // the side found once is kept (the rays are the costly part on an old iPad), for the level and the number of parts shown
     if ( ! this.seenCache ) this.seenCache = new Map();
-    const key = [ ids, v.level, v.pickables().length ].join( '|' );
+    const key = [ ids, v.shapes, v.pickables().length ].join( '|' );
     let best = this.seenCache.get( key );
     if ( ! best ) {
       const from = far( usual ), open = this.openTo( ids ), meshes = ids.map( ( id ) => v.parts.get( id ).mesh );
@@ -438,7 +438,7 @@ export class ReviewModel {
     if ( ! this.closeSet( parts[ 0 ], among ) ) yield* this.frameSteps( [ parts[ 0 ] ] );
     // the regions of this detail level, for the tap on an area landmark
     const r = this.app.landmarks?.regions;
-    if ( r && v.level && ! r.loaded.has( v.level ) && r.load ) r.loadLevel( v.level ).catch( () => {} );
+    if ( r && v.level ) r.readFor( parts ).catch( () => {} );
   }
   // "Tap the malleus": no tap reaches an ear bone through the bone round it, so the small bones of its side (manifest
   // "close") are shown without the rest until the question ends, and framed together. "Tap the neck of the malleus"

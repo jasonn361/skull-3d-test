@@ -105,6 +105,10 @@ export async function openApp( browser, base, query, orient, setup, wait = waitR
   return { ctx, page };
 }
 
+// (setup of a check) a device with little memory, as an iPad: the page then keeps no more than a million fine triangles (js/main.js smallMemory). Chrome
+// says how much there is, Safari does not
+export const smallMemory = ( page ) => page.addInitScript( () => { if ( 'deviceMemory' in Navigator.prototype ) Object.defineProperty( Navigator.prototype, 'deviceMemory', { get: () => 4, configurable: true } ); } );
+
 export async function waitReady( page ) {
   await page.waitForFunction( () => { const l = document.getElementById( 'loading' ); return l && l.hidden; }, null, { timeout: 120000 } );
   await page.waitForFunction( () => ! window.__skull || ! window.__skull.failed, null, { timeout: 5000 } ).catch( () => {} );

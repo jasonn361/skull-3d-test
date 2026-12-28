@@ -343,7 +343,7 @@ function toPages( tier, figs, perPage ) {
 const planCache = new Map(); // group key + depth + level -> its pages (the next page is planned once)
 async function groupSheets( app, group ) {
   app.viewer.cover( group.parts );
-  const key = group.key + '|' + group.depth + '|' + app.viewer.level + '|' + group.parts.join();
+  const key = group.key + '|' + group.depth + '|' + app.viewer.shapes + '|' + group.parts.join();
   if ( planCache.has( key ) ) return planCache.get( key );
   const v = app.viewer, lm = app.landmarks, data = await treeData( app );
   const parts = group.parts.filter( ( id ) => usable( app, id ) );

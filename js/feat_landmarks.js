@@ -439,9 +439,9 @@ class LandmarkFeature {
     if ( whole ) viewer.flyTo( pose, ms );
     else ( this.seer ||= new ReviewModel( this.app, this.host ) ).showLandmark( entry, { ms, both: true, way: viewer.wayLeft( entry.part ) } );
     const placed = viewer.placed = { part: entry.part, whole, at: this.restOf( entry ), again: ( ms2 ) => this.lookAgain( id, placed, ms2 ),
-      follow: ( ms2, bars = false ) => ( whole ? false : this.lookAgain( id, placed, ms2, bars ) ) }, level = viewer.level;
+      follow: ( ms2, bars = false ) => ( whole ? false : this.lookAgain( id, placed, ms2, bars ) ) };
     // (the paint of this level of detail is not read yet, and how much of the place shows is measured on it: once more then)
-    if ( this.regions.load && ! this.regions.loaded.has( level ) ) this.regions.loadLevel( level ).then( () => { if ( viewer.placed === placed && viewer.level === level ) this.look( id, ms, whole ); }, () => {} );
+    if ( ! this.regions.isRead( entry.part ) ) this.regions.readFor( [ entry.part ] ).then( () => { if ( viewer.placed === placed && this.regions.isRead( entry.part ) ) this.look( id, ms, whole ); }, () => {} );
     return true;
   }
 

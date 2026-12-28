@@ -315,8 +315,8 @@ export class InnerLines {
 
   // the part geometries of a level (slot -> geometry, null where the part is not in it)
   _src( level ) {
-    const v = this.viewer, kept = v.kept?.get( level );
-    return this.ids.map( ( id ) => ( level === v.level ? this._shape( id ) : kept ? kept.geoms.get( id ) || null : null ) );
+    const v = this.viewer, set = level !== v.level ? v.kept?.get( level ) : v.near ? v._set.base : null;
+    return this.ids.map( ( id ) => ( set ? set.geoms.get( id ) || null : level === v.level ? this._shape( id ) : null ) );
   }
   // a part's shape in the level on screen
   _shape( id ) { const v = this.viewer, p = v.parts.get( id ); return p.mesh && ! p.missing && v.ownShape( id ) ? p.mesh.geometry : null; }
@@ -355,13 +355,15 @@ export class InnerLines {
     if ( ! this._job ) {
       const names = [ v.level, ...( v.kept ? v.kept.keys() : [] ) ].filter( Boolean );
       const level = names.find( ( name ) => ! this._ready( name, this._src( name ) ) );
-      if ( ! level ) return;
+      if ( ! level ) { if ( v.near && ! this._mix( v._set ) ) this._schedule( 400 ); return; }
       this._job = { level, src: this._src( level ), i: 0, found: [], ms: 0, raw: false };
     }
-    const job = this._job, t0 = performance.now();
+    const job = this._job, t0 = performance.now(), had = this.levels.get( job.level );
     const [ deg, cos ] = [ this.deg, ( x ) => Math.cos( x * Math.PI / 180 ) ];
     while ( job.i < this.ids.length && performance.now() - t0 < SLICE_MS ) {
       let g = job.src[ job.i ];
+      // (some more files of a level: the lines that were found on the others stay)
+      if ( g && had && ! had.raw && had.src[ job.i ] === g && ! this._bent() ) { job.found.push( [ job.i, linesOf( had, job.i ) ] ); job.i ++; continue; }
       // (2026-12-18) a muscle the motion has bent: its lines are found on its resting shape (js/muscle_motion.js
       // keeps it), else they were bent a second time and ink marks stayed behind
       const rest = g && v._motionRest?.get( g );
@@ -411,6 +413,31 @@ export class InnerLines {
     this._schedule( 0 );
   }
 
+  // (lines on screen stand bent now: a Play, or a sheet of cartilage apart with its bones)
+  _bent() { const v = this.viewer; return !! ( v._motionParts?.size || v._motionLines || v.riders?.bent.size ); }
+
+  // The lines of a mixed set (viewer.lay: some parts in the shapes of a finer level), in one list as a level's: each part's from the level
+  // that its shape is of. They stay with the set (lines). False: not yet
+  _mix( set ) {
+    if ( set.lines ) return true;
+    const src = this.ids.map( ( id ) => set.geoms.get( id ) || null );
+    const [ fine, whole ] = [ set.near, set.base ].map( ( s ) => { const L = this.levels.get( s.name ); return L && ! L.raw && s.geoms.size && this.ids.every( ( id, i ) => L.src[ i ] === ( s.geoms.get( id ) || null ) ) ? L : null; } );
+    if ( ! fine || ! whole || this._bent() ) { this._schedule( 0 ); return false; }
+    const t0 = performance.now(), geom = merge( src.map( ( g, i ) => [ i, g ? linesOf( g === fine.src[ i ] ? fine : whole, i ) : NO_LINES ] ) );
+    set.lines = { geom, src, raw: false };
+    this.facts.mixed = { edges: geom.instanceCount, ms: Math.round( performance.now() - t0 ), bytes: geom.instanceCount * BYTES_PER_EDGE };
+    if ( this.viewer._set === set ) this.viewer.requestRender();
+    return true;
+  }
+  // All lines of a set that comes on screen next, made ahead. False: not yet
+  ready( set ) {
+    if ( ! this._mix( set ) ) return false;
+    if ( ! this.named || this._namedOn( this.namedFor, set.geoms ) || this._namedOn( this._namedNext?.src, set.geoms ) ) return true;
+    this._namedNext?.geom.dispose();
+    this._namedNext = this._laid( set.geoms );
+    return !! this._namedNext;
+  }
+
   // Lay the named lines on the surfaces of the level on screen: every 2.5 mm a point, moved to the
   // nearest point of the part's surface (its search tree), with that face's normal (a line is
   // drawn only where the surface under it turns to the camera). Waits for the trees.
@@ -419,13 +446,26 @@ export class InnerLines {
     if ( ! this.named ) return;
     const later = () => { if ( ! this._namedTimer ) this._namedTimer = setTimeout( () => { this._namedTimer = 0; this._layNamed(); }, 400 ); };
     if ( v.moving || v.suspended || v._motionParts ) { later(); return; } // (not on a bent muscle)
-    const src = [], found = [];
+    const t0 = performance.now(), L = this._laid();
+    if ( ! L ) { later(); return; } // not yet: the trees are built after the first frames
+    this._showNamed( L, Math.round( performance.now() - t0 ) );
+    v.requestRender();
+  }
+  _showNamed( { geom, src, edges }, ms = 0 ) {
+    if ( this._namedNext?.geom !== this.namedMesh.geometry ) this.namedMesh.geometry.dispose();
+    this.namedMesh.geometry = geom;
+    this.namedFor = src;
+    this.namedFacts = { level: this.viewer.level, edges, ms };
+  }
+  // the named lines on these shapes (none given: on those on screen); null: a search tree is missing
+  _laid( geoms = null ) {
+    const v = this.viewer, src = [], found = [];
     for ( const [ id ] of this.named ) {
-      const p = v.parts.get( id ), g = p && p.mesh && ! p.missing ? p.mesh.geometry : null;
-      if ( g && ! g.boundsTree ) { later(); return; } // not yet: the trees are built after the first frames
+      const p = v.parts.get( id ), g = geoms ? geoms.get( id ) || null : p && p.mesh && ! p.missing ? p.mesh.geometry : null;
+      if ( g && ! g.boundsTree ) return null;
       src.push( g );
     }
-    const t0 = performance.now(), STEP = 0.0025, FAR = 0.004;
+    const STEP = 0.0025, FAR = 0.004;
     const q = new THREE.Vector3(), hit = { point: new THREE.Vector3(), distance: 0, faceIndex: - 1 };
     const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
     let k = 0, edges = 0;
@@ -454,27 +494,35 @@ export class InnerLines {
       edges += m;
       found.push( [ this.slot.get( id ), { n: m, a: A, b: B, n1: N1, n2: N2 } ] );
     }
-    this.namedMesh.geometry.dispose();
-    this.namedMesh.geometry = merge( found );
-    this.namedFor = src;
-    this.namedFacts = { level: v.level, edges, ms: Math.round( performance.now() - t0 ) };
-    v.requestRender();
+    return { geom: merge( found ), src, edges };
   }
 
-  _namedReady() {
-    if ( ! this.named || ! this.namedFor ) return false;
+  // (src: the shapes that named lines were laid on) are those the shapes on screen, or the ones given?
+  _namedOn( src, geoms = null ) {
+    if ( ! this.named || ! src ) return false;
     let k = 0;
     for ( const [ id ] of this.named ) {
-      const p = this.viewer.parts.get( id ), g = p && p.mesh && ! p.missing ? p.mesh.geometry : null;
-      if ( this.namedFor[ k ++ ] !== g ) return false;
+      const p = this.viewer.parts.get( id ), g = geoms ? geoms.get( id ) || null : p && p.mesh && ! p.missing ? p.mesh.geometry : null;
+      if ( src[ k ++ ] !== g ) return false;
     }
+    return true;
+  }
+  _namedReady() {
+    if ( this._namedOn( this.namedFor ) ) return true;
+    // (laid ahead, or on screen before: a finer level's shapes come and go)
+    const next = this._namedNext;
+    if ( ! next || ! this._namedOn( next.src ) ) return false;
+    this._namedNext = this.namedFor && this.viewer.opts.keepLevels ? { geom: this.namedMesh.geometry, src: this.namedFor, edges: this.namedFacts?.edges } : null;
+    this._showNamed( next );
     return true;
   }
 
   // forget every level's lines (after a change of the crease angles); they are found again
   rebuild() {
-    for ( const L of this.levels.values() ) L.geom.dispose();
+    const S = this.viewer._set;
+    for ( const L of [ ...this.levels.values(), ...( S?.lines ? [ S.lines ] : [] ) ] ) L.geom.dispose();
     this.levels.clear();
+    if ( S ) S.lines = null;
     this._job = null;
     this.viewer.requestRender();
   }
@@ -487,11 +535,9 @@ export class InnerLines {
     // a level newly kept in memory: its lines are found while nothing moves, before it is shown
     const keptN = v.keptCount || 0;
     if ( keptN !== this._keptN ) { this._keptN = keptN; this._schedule( 0 ); }
-    const L = v.level && this.levels.get( v.level );
+    const near = v.near, L = near ? v._set.lines : v.level && this.levels.get( v.level );
     let ready = !! L;
-    for ( let i = 0; ready && i < this.ids.length; i ++ ) {
-      ready = L.src[ i ] === this._shape( this.ids[ i ] );
-    }
+    if ( ! near ) for ( let i = 0; ready && i < this.ids.length; i ++ ) ready = L.src[ i ] === this._shape( this.ids[ i ] );
     // the named lines: laid again when the level on screen changed (not while anything moves)
     const namedOk = this._namedReady();
     if ( this.named && ! namedOk && ! this._namedTimer ) this._namedTimer = setTimeout( () => { this._namedTimer = 0; this._layNamed(); }, 60 );
@@ -616,6 +662,19 @@ function layBaked( baked, g, near ) {
 // a, b: 12 bytes each; the two face normals: 3 bytes each; the part: 2 bytes
 const BYTES_PER_EDGE = 32;
 
+// the lines of one part out of a level's list (packed: the normals are bytes already)
+function linesOf( L, slot ) {
+  if ( ! L.at ) {
+    L.at = new Map();
+    const S = L.geom.getAttribute( 'aPart' ).array;
+    for ( let i = 0; i < S.length; ) { let k = i; while ( k < S.length && S[ k ] === S[ i ] ) k ++; L.at.set( S[ i ], [ i, k ] ); i = k; }
+  }
+  const run = L.at.get( slot );
+  if ( ! run ) return NO_LINES;
+  const cut = ( name ) => L.geom.getAttribute( name ).array.subarray( run[ 0 ] * 3, run[ 1 ] * 3 );
+  return { n: run[ 1 ] - run[ 0 ], a: cut( 'aA' ), b: cut( 'aB' ), n1: cut( 'aN1' ), n2: cut( 'aN2' ), packed: true };
+}
+
 // one instanced geometry from the crease edges of every part ([ slot, creases ] pairs)
 // (a part's number takes two bytes. 2026-12-22: in one byte, from the 257th part on a line followed the switch,
 // the offset and the motion of another part: in the skull with its nerves and in the whole body the lines of hidden
@@ -626,7 +685,8 @@ function merge( found ) {
   let at = 0;
   for ( const [ s, c ] of found ) {
     A.set( c.a, at * 3 ); B.set( c.b, at * 3 );
-    for ( let i = 0; i < c.n * 3; i ++ ) { N1[ at * 3 + i ] = Math.round( c.n1[ i ] * 127 ); N2[ at * 3 + i ] = Math.round( c.n2[ i ] * 127 ); }
+    if ( c.packed ) { N1.set( c.n1, at * 3 ); N2.set( c.n2, at * 3 ); }
+    else for ( let i = 0; i < c.n * 3; i ++ ) { N1[ at * 3 + i ] = Math.round( c.n1[ i ] * 127 ); N2[ at * 3 + i ] = Math.round( c.n2[ i ] * 127 ); }
     S.fill( s, at, at + c.n );
     at += c.n;
   }

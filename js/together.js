@@ -20,6 +20,8 @@
 // second row, with their points at every pose (posed): the chip puts each picture together from four of those, and nothing
 // is sent to it while the Play runs. Any other movement has a small row (live) whose places and normals are sent anew in
 // one go each time, instead of a hundred times a little. Until it is made they are drawn on their own.
+// What is looked at closely has the shapes of a finer level (viewer.lay): it is drawn from that level's row (fine), all the rest
+// from the whole level's, and while the model moves, seen from further off, from its lighter lists as ever.
 // The parts' meshes stay where they are in the scene (picking, marks, spreads and Plays use them as ever); only
 // three.js' walk through the scene leaves out, for the length of a draw, those that are drawn together.
 //
@@ -51,6 +53,7 @@ const SLICE_MS = 5;      // work ahead, at a time
 // what a row holds of each point, a buffer for each, and one for the corners: name, kind of number, how many, bytes of each, read as shares of 1, whether it is written often
 const HOLDS = [ [ 'position', 'FLOAT', 3, 4, false ], [ 'normal', 'FLOAT', 3, 4, false ], [ 'snormal', 'FLOAT', 3, 4, false ], [ 'aux', 'FLOAT', 4, 4, false ], [ 'color', 'UNSIGNED_SHORT', 4, 2, true ], [ 'index', 'UNSIGNED_INT', 1, 4, false ] ];
 const LIVE_FROM = 4;     // so many bent parts are worth a row of their own
+const FINE_MM = 0.9;     // a part of which a dot of the finished picture covers more than that everywhere: the finer shape cannot be told from the whole level's
 const POSED_ROOM = 8192; // points of a row of poses that are sent at a time: each of them has all its poses
 const POSED_MOST = 2700000; // points of such a row times its poses: 20 bytes each, on the chip
 
@@ -96,6 +99,9 @@ export class Together {
     this.why = off ? 'switched off' : ''; // why the parts are drawn one by one, if they are
     this.tables = new Map();    // a level's shapes (viewer._put's set) -> their row on the chip { list, slots, geometry, ... }
     this.table = null;          // the one on screen
+    this.fine = null;           // and that of a finer level, some of whose shapes lie over it (viewer.lay)
+    this._set = null;           // the shapes on screen, as show() got them
+    this.fineMoving = true;     // false: while the model moves everything is drawn in the shape of the whole level (js/main.js: a device that is too slow for more)
     this.stale = true;          // the parts' looks have to be sorted again (their colours or settings changed)
     this._sorted = null;        // the row they were last sorted for
     this._lookAt = 0;
@@ -114,7 +120,7 @@ export class Together {
     this._home = new Map();
     this._named = false;        // the parts' numbers for the outlines' map stand in the table of places
     this.inMap = new Set();     // the parts whose face in the outlines' map is drawn together this frame
-    this._ps = new THREE.Matrix4(); this._mv = new THREE.Matrix4(); this._fr = new THREE.Frustum(); this._v4 = new THREE.Vector4();
+    this._ps = new THREE.Matrix4(); this._mv = new THREE.Matrix4(); this._fr = new THREE.Frustum(); this._v4 = new THREE.Vector4(); this._v3 = new THREE.Vector3();
     this._soon = 0;
     for ( const what of [ 'childadded', 'childremoved' ] ) viewer.root.addEventListener( what, () => { this._others = null; } );
   }
@@ -125,9 +131,23 @@ export class Together {
   show( set ) {
     this.stale = true;
     this._named = false;
-    this.table = null;
+    this.table = this.fine = null;
+    this._set = set;
     if ( this.off ) return;
-    try { this.table = this._made( set ); this.lighter.want( this.table ); } catch ( e ) { this.fail( e ); }
+    try {
+      const T = this._made( set.base || set );
+      if ( set.near || T.fined ) { if ( this._bend?.T === T ) this._dropBend(); this._freeRow( T, 'live' ); this._freeRow( T, 'posed' ); }   // (made of the shapes that were on screen)
+      T.fined = !! set.near;
+      this.fine = set.near ? this._made( set.near ) : null;
+      this.table = T;
+      this.lighter.want( this.table );
+    } catch ( e ) { this.fail( e ); }
+  }
+
+  // where a part's shape lies that it has now: its place in the finer row, or in the whole level's
+  _slot( T, id ) {
+    const f = this.table === T ? this.fine?.slots.get( id ) : null;
+    return f && f.g === f.p.mesh?.geometry ? f : T.slots.get( id );
   }
 
   // a level that has been loaded and is not on screen yet: its row a little at a time, while nothing moves
@@ -151,7 +171,7 @@ export class Together {
   rowReady( set, then ) {
     const T = this.tables.get( set );
     if ( this.off || ( T?.done && T.context === this.v.contextRestored ) ) return true;
-    this._then = then;
+    if ( then ) this._then = then;
     this.ahead( set );
     return false;
   }
@@ -163,7 +183,8 @@ export class Together {
     if ( this._next === set ) this._next = null;
     if ( ! T ) return;
     this.tables.delete( set );
-    if ( this.table === T ) this.table = null;
+    if ( this.table === T ) this.table = this.fine = null;
+    if ( this.fine === T ) this.fine = null;
     this._free( T );
   }
 
@@ -333,13 +354,13 @@ export class Together {
       const v = this.v, gl = v.renderer.getContext(), t0 = now();
       if ( this.off || this.table !== T || v.contextLost > v.contextRestored ) return;
       let left = false;
-      for ( const s of T.slots.values() ) {
+      for ( const R of this.fine ? [ T, this.fine ] : [ T ] ) for ( const s of R.slots.values() ) {
         if ( s.posAt === s.pos.version && s.norAt === s.nor.version ) continue;
         const seen = s.pos.version + s.nor.version;
         if ( s.seen !== seen ) { s.seen = seen; s.seenAt = t0; }
         if ( v.moving || t0 - s.seenAt < STILL_MS || now() - t0 > SLICE_MS ) { left = true; continue; }
-        gl.bindBuffer( gl.ARRAY_BUFFER, T.buffers.get( 'position' ).buffer ); gl.bufferSubData( gl.ARRAY_BUFFER, s.point * 12, s.pos.array );
-        gl.bindBuffer( gl.ARRAY_BUFFER, T.buffers.get( 'normal' ).buffer ); gl.bufferSubData( gl.ARRAY_BUFFER, s.point * 12, s.nor.array );
+        gl.bindBuffer( gl.ARRAY_BUFFER, R.buffers.get( 'position' ).buffer ); gl.bufferSubData( gl.ARRAY_BUFFER, s.point * 12, s.pos.array );
+        gl.bindBuffer( gl.ARRAY_BUFFER, R.buffers.get( 'normal' ).buffer ); gl.bufferSubData( gl.ARRAY_BUFFER, s.point * 12, s.nor.array );
         gl.bindBuffer( gl.ARRAY_BUFFER, null );
         s.posAt = s.pos.version; s.norAt = s.nor.version; s.rest = ! s.g.userData.bent;
       }
@@ -405,8 +426,9 @@ export class Together {
 
   _planLive( T, ids, poses = null ) {
     const L = { list: [], slots: new Map(), points: 0, corners: 0, at: 0, geometry: null, holds: null, buffers: new Map(), draws: new Map(), mapDraw: null, group: T.group, P: null, N: null, from: Infinity, to: 0, poses, shown: null };
-    for ( const s of T.list ) {   // (in the order of the big row: parts of one look stay side by side)
-      if ( ! ids.has( s.id ) || poses && ( poses.parts.get( s.id ).g !== s.g || ! poses.parts.get( s.id ).s.nrm ) ) continue;
+    for ( const { id } of T.list ) {   // (in the order of the big row: parts of one look stay side by side)
+      const s = this._slot( T, id );
+      if ( ! ids.has( id ) || poses && ( poses.parts.get( s.id ).g !== s.g || ! poses.parts.get( s.id ).s.nrm ) ) continue;
       const l = { ...s, point: L.points, start: L.corners, first: false, posAt: - 1, norAt: - 1 };
       L.points += s.pos.count; L.corners += s.count;
       L.list.push( l ); L.slots.set( s.id, l );
@@ -605,16 +627,20 @@ export class Together {
 
   _begin( T, cam, hulls ) {
     const v = this.v, root = v.root;
-    if ( T.context !== v.contextRestored ) { // (the chip has lost the row: made again)
-      const set = [ ...this.tables ].find( ( [ , t ] ) => t === T )?.[ 0 ];
-      this.table = null;
+    if ( T.context !== v.contextRestored || this.fine && this.fine.context !== v.contextRestored ) { // (the chip has lost the row: made again)
+      const set = this._set;
+      this.table = this.fine = null;
       for ( const [ s, t ] of [ ...this.tables ] ) if ( t.context !== v.contextRestored ) { this._free( t ); this.tables.delete( s ); }
       if ( ! set ) return false;
       this.show( set );
       if ( ! this.table ) return false;
       T = this.table;
     }
-    if ( this.stale || this._changed( T ) ) this._sortLooks( T );
+    const F = this.fine;
+    if ( this.stale || this._changed( T ) ) {
+      this._sortLooks( T );
+      if ( F ) for ( const f of F.list ) f.look = T.slots.get( f.id )?.look || null;
+    }
     v.scene.updateMatrixWorld(); // (all parts: three.js' own walk will not come by those drawn together)
     cam.updateMatrixWorld();
     const places = this._tablePlaces().value, table = places.image.data, mv = this._mv, e = mv.elements;
@@ -631,10 +657,11 @@ export class Together {
     // a Play that the chip puts together (js/muscle_motion.js _light): what bends is drawn from its row of poses
     const keys = v._motionPoses, play = keys && ! hulls && this.shows( keys ) ? T.posed : null;
     if ( play ) this._frameOf( play, keys.now ); else v._motionFresh?.();
-    let changed = false, bent = false, parts = 0, posed = 0;
+    let changed = false, bent = false, parts = 0, posed = 0, fine = 0;
     // (a picture of a movement: each part from the lightest list that shows no difference; 0: the full lists)
     const may = this.onTheMove && T.light ? this.lighter.offPerMetre( cam, this._ps, v.picture.tall ) : 0;
     if ( ! may ) this.lighter.rested();
+    const reach = F ? v.closeUpTo( FINE_MM ) : 0;
     if ( ! this._named ) {
       this._named = changed = true;
       for ( const s of T.list ) { const u = s.p.mesh?.userData.idMat?.uniforms; if ( u ) { table[ s.n * 16 + 12 ] = u.uId.value; table[ s.n * 16 + 13 ] = u.uNum ? u.uNum.value : 0; } }
@@ -643,6 +670,7 @@ export class Together {
     const map = this.walkMap, main = this.walkMain, pales = this._paleNow, between = this._between, curved = this._curved;
     map.length = main.length = pales.length = between.length = curved.length = 0;
     map.push( T.group ); main.push( T.group );
+    if ( F ) { map.push( F.group ); main.push( F.group ); }
     for ( const o of this._others ) { map.push( o ); main.push( o ); }
     this.inMap.clear();
     for ( const [ id, p ] of v.parts ) {
@@ -650,11 +678,16 @@ export class Together {
       if ( ! m ) continue;
       if ( hulls && p.hullMesh.visible ) main.push( p.hullMesh );
       if ( ! m.visible ) continue;
-      const s = T.slots.get( id ), pale = m.material !== p.mat && !! m.material.userData.away, q = play?.slots.get( id );
-      let row = T, r = s;   // the row it is drawn from, and its place there
+      const pale = m.material !== p.mat && !! m.material.userData.away, q = play?.slots.get( id ), whole = T.slots.get( id );
+      // (what is looked at closely: from the finer level's row. In the shape of the whole level: a see-through part, for those go from the back to the front,
+      // one so far off that nobody sees the difference, and every one while the model moves if this device is too slow for more)
+      const f = F?.slots.get( id ), own = !! f?.look && f.g === m.geometry, rests = own && f.rest && whole.rest && ! f.g.userData.bent && ! whole.g.userData.bent;
+      const plain = rests && ( pale || ( this.onTheMove && ! this.fineMoving || this._farther( whole.g, m, cam, reach ) ) && m.material === p.mat && ! m.children.some( ( c ) => c.visible ) );
+      const s = own && ! plain ? f : whole;
+      let row = s === f ? F : T, r = s;   // the row it is drawn from, and its place there
       if ( q && q.g === m.geometry ) { posed ++; row = play; r = q; }
       else {
-        const same = !! s && s.g === m.geometry && s.pos === s.g.attributes.position;
+        const same = plain || !! s && s.g === m.geometry && s.pos === s.g.attributes.position;
         if ( same && s.rest && ! s.g.userData.bent ) { s.posAt = s.pos.version; s.norAt = s.nor.version; }   // (bent, and put back since: the row holds that very shape)
         const still = same && s.posAt === s.pos.version && s.norAt === s.nor.version;
         if ( ! still ) {
@@ -682,12 +715,17 @@ export class Together {
       const at = r.n * 16;
       if ( ! changed ) for ( let i = 0; i < 12; i ++ ) if ( table[ at + i ] !== Math.fround( e[ ( i & 3 ) * 4 + ( i >> 2 ) ] ) ) { changed = true; break; }
       if ( changed ) for ( let i = 0; i < 12; i ++ ) table[ at + i ] = e[ ( i & 3 ) * 4 + ( i >> 2 ) ];
-      const list = may && ! alone && row === T ? lighterOf( s, e, may ) : r;
+      let list = r;
+      if ( may && ! alone && ( row === T || row === F && rests ) ) {
+        const light = lighterOf( whole, e, may );   // (far enough off while the model moves: the finer shape is not needed either)
+        if ( light !== whole ) { list = light; row = T; } else if ( row === T ) list = s;
+      }
       if ( ! alone ) {
         parts ++;
         if ( pale ) { if ( table[ at + 14 ] !== hue ) { table[ at + 14 ] = hue; changed = true; } s.z = this._depth( m ); s.now = list; pales.push( s ); }
         else this._add( this._draw( row, s.look, p.mat ), list );
       }
+      if ( row === F ) fine ++;
       if ( inMap ) this._add( row.mapDraw ||= this._runs( row, v.ink.togetherMaterial( this._tablePlaces(), !! row.poses ), ID_LAYER ), list );
     }
     if ( T.live && T.live.to ) this._sendLive( T.live );
@@ -699,10 +737,16 @@ export class Together {
     r.initTexture( places );
     if ( this.tones ) r.initTexture( this.tones.value );
     if ( bent ) this._resend( T );
-    this.last.parts = parts; this.last.alone = main.length - 1 - this._others.length; this.last.bent = curved.length + posed; this.last.posed = posed;
+    this.last.parts = parts; this.last.alone = main.length - ( F ? 2 : 1 ) - this._others.length; this.last.bent = curved.length + posed; this.last.posed = posed; this.last.fine = fine;
     this.last.draws = this.last.runs = 0;
     for ( const d of this.open ) if ( d.layers.mask === 1 ) { this.last.draws ++; this.last.runs += d._multiDrawCount; }
     return true;
+  }
+
+  // is all of a part further away than that?
+  _farther( g, m, cam, reach ) {
+    const b = g.boundingSphere;
+    return !! b && - this._v3.copy( b.center ).applyMatrix4( m.matrixWorld ).applyMatrix4( cam.matrixWorldInverse ).z - b.radius > reach;
   }
 
   // the see-through parts, the furthest first: the very order three.js puts them in (WebGLRenderLists). What it draws among
@@ -750,9 +794,10 @@ export class Together {
   forMap( draw ) { this._with( this.walkMap, draw ); }
   forPicture( draw ) { this._with( this.walkMain, draw ); }
   _with( list, draw ) {
-    const root = this.v.root, all = root.children, group = this.table.group;
-    root.children = list; group.visible = true;
-    try { draw(); } finally { root.children = all; group.visible = false; }
+    const root = this.v.root, all = root.children, groups = [ this.table.group, this.fine?.group ];
+    const show = ( on ) => { for ( const g of groups ) if ( g ) g.visible = on; };
+    root.children = list; show( true );
+    try { draw(); } finally { root.children = all; show( false ); }
   }
 
   // every part on its own from now on, and why (js/selftime.js: this device is slower at drawing them together)

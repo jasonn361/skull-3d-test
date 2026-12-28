@@ -733,6 +733,7 @@ function wireDetail() {
     syncControls();
     refreshSpeedFacts();
     syncGuard();
+    if ( ! viewer.near ) lookCloseSoon();
   } );
   viewer.on( 'rest', () => {
     // the picture is at rest: the first second and a half of the next movement is left out too
@@ -744,6 +745,8 @@ function wireDetail() {
     while ( restWaiters.length ) restWaiters.shift()();
     if ( ! preloaded && timings.firstFrame && performance.now() - timings.firstFrame >= 2000 ) preloadFull();
     applyDetail( 'rest' );
+    closeTries = 0;
+    lookCloseSoon();
     saveMove();
     stageTimer?.poke();
   } );
@@ -780,8 +783,9 @@ function syncGuard() {
   if ( ! guard.on || ! viewer ) return;
   const lv = viewer.level || null;
   const total = lv ? manifest.levels[ lv ]?.triangles : 0;
-  const drawn = viewer.contextLost <= viewer.contextRestored;
-  guard.screen( lv, total && drawn ? viewer.shownTriangles()[ lv ] / total : 0, ! document.hidden && ! pageGone && ! notePageOpen && ! pageIs( 'home' ) );
+  const drawn = viewer.contextLost <= viewer.contextRestored, near = viewer.near;
+  // (some parts in the shapes of a finer level: that one is what may be too much now, and so few of its parts prove nothing)
+  guard.screen( near ? near.name : lv, total && drawn && ! near ? viewer.shownTriangles()[ lv ] / total : 0, ! document.hidden && ! pageGone && ! notePageOpen && ! pageIs( 'home' ) );
 }
 // For tests: the state ({ ok, bad, risk, ... }), the proving time, the first model the page would
 // choose for given stored texts (the inline script's own choice is window.__skull.guard.pick),
@@ -840,6 +844,7 @@ function onShownChanged() {
   governor.shownChanged( performance.now() );
   saveDetail();
   applyDetail( 'visibility' );
+  lookCloseSoon();
 }
 
 // The governor's state and the counts of its marks, saved when they changed and the governor is
@@ -900,16 +905,43 @@ function applyDetail( reason ) {
   detailLog( 'shows ' + want + ' (was ' + from + ', ' + reason + ')' );
 }
 
+// Full detail for what is looked at closely (js/viewer.js closeFiles, lay): with much of the body on, everything is drawn on a lighter level, close
+// up too. Once the page has stood still for a moment, the files with what is seen from close by are loaded; when all that drawing them takes
+// is ready they come on screen in one go. They stay on when the view moves on, for the next look.
+const CLOSE_MS = 700;
+const CLOSE = params.get( 'near' ) !== '0'; // (near=0: never)
+let closeTimer = 0, closeTries = 0, closePaint = false;
+function lookCloseSoon( ms = CLOSE_MS ) { if ( ! CLOSE ) return; clearTimeout( closeTimer ); closeTimer = setTimeout( lookClose, ms ); }
+function lookClose() {
+  closeTimer = 0;
+  // (not in the middle of a judgement, whose stages would hold different things; and a movement that stands would have to be worked out anew)
+  if ( ! auto || ! governor || governor.mode !== 'normal' || governor.L < 1 || ! viewer?.level || viewer.level === 'full' || guard.isOff( 'full' ) || navigator.connection?.saveData ) return;
+  if ( speedRunning || notePageOpen || document.hidden || pageIs( 'home' ) || viewer.moving || viewer.suspended || viewer.lent || viewer.stressCount !== 1 || viewer._motionParts?.size || governor.wanted( viewer.shownTriangles() ) !== viewer.level ) return;
+  const left = lastTouch + CLOSE_MS - performance.now();
+  if ( left > 0 ) { lookCloseSoon( left ); return; }
+  const files = viewer.closeFiles( 'full', smallMemory ? TRY_MOST : Infinity );
+  if ( ! files || viewer.shows( 'full', files ) ) return;
+  if ( ! viewer.holds( 'full', files ) ) { loadInBackground( 'full', files ); return; }
+  // (a landmark's paint lies on the triangles of one level: read before the shapes change under it)
+  const paint = app.landmarks?.regions;
+  if ( paint?.load && ! paint.loaded.has( 'full' ) && ! closePaint ) { closePaint = true; paint.loadLevel( 'full' ).catch( () => {} ).then( () => lookCloseSoon( 0 ) ); return; }
+  if ( ! viewer.layReady( 'full', files ) ) { if ( closeTries ++ < 200 ) lookCloseSoon( 150 ); return; }
+  closeTries = 0;
+  if ( viewer.lay( 'full', files ) ) detailLog( 'full detail close by, files ' + [ ...viewer._set.laid ].join() );
+}
+
 // Download and parse a level without a word on screen. One load per level at a time; a failure
 // is tried again after 5 s, 20 s and 60 s; after the third the governor no longer wants it.
-function loadInBackground( name ) {
+// files: only these, for what is looked at closely
+function loadInBackground( name, files = null ) {
   // a level the crash guard does not allow in this visit is never downloaded
   if ( guard.isOff( name ) ) return;
   const L = loads[ name ] ||= { busy: false, fails: 0, timer: 0, unavailable: false };
-  if ( L.busy || L.timer || viewer.loaded( name ) ) return;
+  const there = () => ( files ? viewer.holds( name, files ) : viewer.loaded( name ) );
+  if ( L.busy || L.timer || there() ) return;
   L.busy = true;
   // (a large view: only the files that hold what is shown now)
-  const only = ( manifest.levels[ name ]?.triangles || 0 ) > FULL_PRELOAD_MAX ? viewer.missingFiles( name ) : null;
+  const only = files ? viewer.missingFiles( name, files ) : ( manifest.levels[ name ]?.triangles || 0 ) > FULL_PRELOAD_MAX ? viewer.missingFiles( name ) : null;
   detailLog( 'loading ' + name + ' in the background' + ( only ? ', files ' + [ ...only ].join() : '' ) );
   // kept, so that a pinned load of the same level (loadLevel) waits for it instead of downloading
   // the file a second time
@@ -918,9 +950,9 @@ function loadInBackground( name ) {
     await atRest();
     // the parse counts for the crash guard (the preload of Full included): marked while it runs,
     // and for 2 s after it while the level is not on screen
-    if ( viewer.loaded( name ) ) return;
+    if ( there() ) return;
     guard.parsing( name );
-    try { await viewer.prepare( name, dl, smallMemory ? TRY_MOST : Infinity ); } finally { guard.parsed( name ); }
+    try { await viewer.prepare( name, dl, smallMemory ? TRY_MOST : Infinity, files || undefined ); } finally { guard.parsed( name ); }
   } )();
   L.p.then( () => {
     L.busy = false;
@@ -929,6 +961,7 @@ function loadInBackground( name ) {
     if ( L.unavailable ) { L.unavailable = false; governor.setAvailable( name, true, performance.now() ); }
     detailLog( name + ' loaded' );
     applyDetail( 'loaded' );
+    lookCloseSoon( 0 );
   }, ( e ) => {
     L.busy = false;
     L.fails ++;
@@ -939,7 +972,7 @@ function loadInBackground( name ) {
       saveDetail();
     }
     const wait = [ 5000, 20000, 60000 ][ L.fails - 1 ];
-    if ( wait ) L.timer = setTimeout( () => { L.timer = 0; loadInBackground( name ); }, wait );
+    if ( wait ) L.timer = setTimeout( () => { L.timer = 0; if ( files ) lookClose(); else loadInBackground( name ); }, wait );
   } );
 }
 

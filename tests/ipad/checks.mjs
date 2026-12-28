@@ -591,6 +591,62 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-28) With much of the body on, everything was drawn on the medium level, close up too. Now what is looked at from close by gets its
+    // full detail: only the files that hold it are loaded, while the page rests, and they come on in one go (js/main.js lookClose, js/viewer.js lay)
+    id: 'closeup', title: 'With everything on, what is looked at from close by stands there in full detail, and only that', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&selftime=0', setup: L.smallMemory,
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a ); let asked = [];
+      p.on( 'request', ( q ) => { const f = /models\/([^?]+)_full\.(mo\.)?glb/.exec( q.url() ); if ( f ) asked.push( f[ 1 ].split( '/' )[ 0 ] ); } );
+      await L.dismissHints( p );
+      const still = () => does( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0, f = - 1; i < 600 && n < 12; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && v.frameCount === f ? n + 1 : 0; f = v.frameCount; } } );
+      // the camera so close to that part, or further off; then until the full detail that it asks for is there
+      const go = ( id, dist ) => does( async ( [ id, dist ] ) => {
+        const v = window.skullApp.viewer, c = v.camera, b = v.parts.get( id ).def.bbox, at = v.controls.target;
+        v.root.updateWorldMatrix( true, false );
+        at.set( ...[ 0, 1, 2 ].map( ( k ) => ( b.min[ k ] + b.max[ k ] ) / 2 ) ).applyMatrix4( v.root.matrixWorld );
+        c.position.set( at.x - dist * 0.35, at.y + dist * 0.1, at.z + dist * 0.93 ); c.up.set( 0, 1, 0 ); c.lookAt( at ); v.controls.update(); v.requestRender();
+        for ( let i = 0; i < 900; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); const f = v.closeFiles( 'full', 1e6 ); if ( ! v.moving && ( ! f || v.shows( 'full', f ) ) ) return true; }
+        return false;
+      }, [ id, dist ] );
+      const facts = () => does( () => {
+        const v = window.skullApp.viewer, count = ( q ) => q.mesh.geometry.index.count / 3, all = [ ...v.parts.entries() ].filter( ( [ , q ] ) => ! q.hidden && ! q.missing );
+        const fine = all.filter( ( [ id, q ] ) => v.levelOf( id ) === 'full' && count( q ) === q.def.triangles.full ).map( ( [ id ] ) => id );
+        return { level: v.level, shown: all.length, none: all.filter( ( [ , q ] ) => ! q.mesh?.geometry ).length, fine, wrong: all.filter( ( [ id, q ] ) => count( q ) !== q.def.triangles[ v.levelOf( id ) ] ).length, drawnFine: v.together.last.fine, triangles: v.lastInfo.triangles };
+      } );
+      await still(); await p.waitForTimeout( 1500 );
+      const whole = await facts();
+      t.ok( whole.level === 'medium' && ! whole.fine.length && ! asked.length, 'the whole body in view: on the medium level, and no file of the full one is asked for', JSON.stringify( [ whole.level, whole.fine.length, asked ] ) );
+      const came = await go( 'patella_r', 0.3 ); await still();
+      const knee = await facts(), files = [ ...new Set( asked ) ].sort();
+      t.ok( came && knee.level === 'medium' && [ 'patella_r', 'femur_r', 'tibia_r' ].every( ( id ) => knee.fine.includes( id ) ) && ! knee.fine.includes( 'mandible' ), 'close to the knee: its bones stand there in full detail (' + knee.fine.length + ' of ' + knee.shown + ' parts), the jaw does not', JSON.stringify( { came, ...knee, fine: knee.fine.length } ) );
+      t.ok( files.length && files.every( ( f ) => /lower_limb|leg|pelvi/.test( f ) ), 'only files of the leg were loaded for it (' + files.join( ', ' ) + ')' );
+      t.ok( ! knee.none && ! knee.wrong && knee.drawnFine > 10, 'every part has all the triangles that the list of parts says for its level (' + knee.drawnFine + ' drawn from the full one)', JSON.stringify( { ...knee, fine: 0 } ) );
+      const same = await does( togetherSame );
+      t.ok( togetherFine( same ) && same.drawn > 500, 'the picture is the same as with every part drawn on its own (' + togetherSaid( same ) + ')', JSON.stringify( same ) );
+      const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2500 );
+      t.ok( await does( () => window.skullApp.viewer.frameCount ) === f0, 'left alone, nothing is drawn' );
+      // a tap finds what is seen, and its landmarks lie on it
+      const box = await does( () => { const v = window.skullApp.viewer, i = v.insets, b = v.canvas.getBoundingClientRect(); return { x: b.left + ( i.left + v.width - i.right ) / 2, y: b.top + ( i.top + v.height - i.bottom ) / 2 }; } );
+      const under = await does( ( { x, y } ) => window.skullApp.viewer.pick?.( x, y )?.id ?? null, box );
+      await p.touchscreen.tap( box.x, box.y ); await still();
+      const tapped = await does( () => { const v = window.skullApp.viewer, id = v.selected; return { id, level: id && v.levelOf( id ) }; } );
+      t.ok( tapped.id && ( ! under || under === tapped.id ) && tapped.level === 'full', 'a tap picks the part under the finger (' + tapped.id + '), in full detail', JSON.stringify( [ under, tapped ] ) );
+      const paint = () => does( async () => { const app = window.skullApp; await app.featuresReady; app.viewer.select( 'femur_r' ); const R = app.landmarks.regions; await R.readFor( [ 'femur_r' ] ); return ( R.byPart.get( 'femur_r' ) || [] ).map( ( { id } ) => Math.round( [ ...( R.facesOf( id )?.values() || [] ) ].reduce( ( a, b ) => a + b, 0 ) ) ).filter( Boolean ); } );
+      const areas = await paint();
+      t.ok( areas.length > 5, 'the landmarks of the thigh bone are painted on that shape (' + areas.length + ' with an area)', areas.join() );
+      // far away again: drawn as before, from the whole level's shapes, and nothing is loaded
+      asked = [];
+      await does( () => window.skullApp.viewer.select( null ) ); await go( 'sacrum', 2.4 ); await still();
+      const far = await facts(), sameFar = await does( togetherSame );
+      t.ok( far.drawnFine === 0 && Math.abs( far.triangles / whole.triangles - 1 ) < 0.1 && ! asked.length, 'seen from far off it is drawn with the medium level\'s triangles again', JSON.stringify( { ...far, fine: far.fine.length, before: whole.triangles, asked } ) );
+      // and back: at once, from memory
+      await go( 'patella_r', 0.3 ); await still();
+      const back = await facts();
+      t.ok( back.drawnFine === knee.drawnFine && ! asked.length, 'close to the knee again: in full detail, nothing loaded for it', JSON.stringify( { ...back, fine: back.fine.length, asked } ) );
+    },
+  },
+  {
     // (2026-12-23) Seen whole, most of the body's triangles are smaller than a pixel. While the model moves each part is
     // drawn from a lighter list of corners that is off by less than half a pixel (js/lighter.js); at rest from its full one.
     id: 'lighter', title: 'A model that moves is drawn with fewer triangles, the finished picture with all of them', orientations: [ 'portrait' ],

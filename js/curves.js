@@ -63,7 +63,7 @@ export class LandmarkCurves {
     const { part, ids } = this.display;
     const mesh = part && this.viewer.parts.get( part )?.mesh;
     if ( ! mesh || ! ids.length ) { this.viewer.requestRender?.(); return; }
-    const level = this.viewer.level || 'full';
+    const level = this.viewer.level ? this.viewer.levelOf( part ) : 'full';
     for ( const id of ids ) {
       const record = this.byId.get( id );
       if ( ! record ) continue;

@@ -401,6 +401,11 @@ export class LandmarkRegions {
   // kept per level and not read yet)
   _level() { this._drop(); this._build(); this._labelsSoon(); }
 
+  // Is the paint read that lies on the shape the part has now?
+  isRead( part ) { return ! this.load || this.loaded.has( this.viewer.levelOf( part ) ); }
+  // read what these parts' shapes need
+  readFor( parts ) { return Promise.all( [ ...new Set( parts.map( ( id ) => this.viewer.levelOf( id ) ) ) ].map( ( level ) => this.loadLevel( level ) ) ); }
+
   // read one level's region values (once; a second call waits for the first)
   loadLevel( level ) {
     if ( this.loaded.has( level ) || ! this.load ) return Promise.resolve();
@@ -464,7 +469,7 @@ export class LandmarkRegions {
   // The values of one region at the corners of its triangles, read against this level's own index.
   // kept per geometry, region and level: a bone's regions are cut once, not at every repaint
   _cut( record, level, geometry ) {
-    if ( level === this.viewer.level ) level = this.viewer.levelOf( record.part );   // (a part that is hidden may have another level's shape)
+    if ( level === this.viewer.level ) level = this.viewer.levelOf( record.part );   // (a part may have another level's shape)
     if ( ! this._cuts ) this._cuts = new WeakMap();
     let m = this._cuts.get( geometry );
     if ( ! m ) { m = new Map(); this._cuts.set( geometry, m ); }
@@ -480,7 +485,7 @@ export class LandmarkRegions {
   // The bone's triangles that a landmark's paint lies on, on the level shown: Map triangle -> its area (mm2). null: this
   // level's paint is not loaded, or the landmark is drawn as a line or a tube of its own.
   facesOf( id ) {
-    const record = this.byId.get( id ), level = this.viewer.level;
+    const record = this.byId.get( id ), level = this.viewer.level && record && this.viewer.levelOf( record.part );
     const geometry = record && level && this.viewer.parts.get( record.part )?.mesh?.geometry;
     const cut = geometry && this._cut( record, level, geometry );
     if ( ! cut?.tris?.length ) return null;
@@ -499,7 +504,7 @@ export class LandmarkRegions {
   // (mm2) that each stands for, in the bone's own frame on its resting shape. null: this level's paint is not loaded, or
   // the landmark is a canal drawn through the bone (seen from every side).
   paintOf( id ) {
-    const record = this.byId.get( id ), level = this.viewer.level;
+    const record = this.byId.get( id ), level = this.viewer.level && record && this.viewer.levelOf( record.part );
     const geometry = record && level && this.viewer.parts.get( record.part )?.mesh?.geometry;
     const cut = geometry && this._cut( record, level, geometry );
     if ( ! cut ) return null;
@@ -565,10 +570,10 @@ export class LandmarkRegions {
   _build() {
     const { part, ids } = this.display;
     const viewer = this.viewer;
-    if ( part && ids.length && this.load && viewer.level && ! this.loaded.has( viewer.level ) ) {
-      const level = viewer.level;
+    const level = viewer.level && part ? viewer.levelOf( part ) : viewer.level;
+    if ( part && ids.length && this.load && level && ! this.loaded.has( level ) ) {
       this.loadLevel( level ).then( () => {
-        if ( viewer.level !== level || this.overlay || ! this.display.part ) return;
+        if ( this.display.part !== part || viewer.levelOf( part ) !== level || this.overlay ) return;
         this._build();
         this._labelsSoon();
         viewer.requestRender();
@@ -585,7 +590,7 @@ export class LandmarkRegions {
     const cuts = new Map(), scraps = new Map();
     let total = 0;
     for ( const record of shown ) {
-      const cut = this._cut( record, viewer.level, geometry );
+      const cut = this._cut( record, level, geometry );
       if ( ! cut || ! ( cut.tris.length || cut.ribbon?.count || cut.tube ) ) continue;
       cuts.set( record.id, cut );
       total += cut.ribbon ? cut.ribbon.count : cut.corners.length;
@@ -656,7 +661,7 @@ export class LandmarkRegions {
     const paint = new THREE.Mesh( overlay, [ this.material ] );   // groups, so the selected region can be drawn last (see _order)
     paint.renderOrder = 6;
     paint.raycast = noRaycast;
-    paint.userData = { landmarkRegions: part, level: viewer.level };
+    paint.userData = { landmarkRegions: part, level };
     // the overlay follows the part's own points when they move (a muscle's motion bends its mesh in place, and the spread
     // moves a sheet of cartilage with its bones: one picked there glides home)
     const follow = followPaint( paint, mesh, SRC );
@@ -667,12 +672,12 @@ export class LandmarkRegions {
     const soft = [];
     for ( const record of shown ) {
       if ( ! record.soft || ! cuts.has( record.id ) ) continue;
-      const geometry = this._softGeometry( record, viewer.level );
+      const geometry = this._softGeometry( record, level );
       const material = softMaterial( this.display.colours?.get( record.id ) || record.colour, geometry.userData.a );
       const patch = new THREE.Mesh( geometry, material );
       patch.renderOrder = SOFT_RENDER_ORDER;
       patch.raycast = noRaycast;
-      patch.userData = { typicalArea: record.id, level: viewer.level };
+      patch.userData = { typicalArea: record.id, level };
       patch.onBeforeRender = ( renderer ) => { material.uniforms.uPx.value = renderer.getPixelRatio(); };
       mesh.add( patch );
       soft.push( { id: record.id, mesh: patch, material } );
@@ -695,13 +700,13 @@ export class LandmarkRegions {
         const pipe = new THREE.Mesh( geometry, material );
         pipe.renderOrder = hidden ? SOFT_RENDER_ORDER + 1 : 6;
         pipe.raycast = noRaycast;
-        pipe.userData = { innerCanal: record.id, level: viewer.level, seeThrough: hidden };
+        pipe.userData = { innerCanal: record.id, level, seeThrough: hidden };
         mesh.add( pipe );
         soft.push( { id: record.id, mesh: pipe, material, tube: true } );
       }
       }
     }
-    this.overlay = { mesh: paint, part, level: viewer.level, shown: shown.filter( ( record ) => cuts.has( record.id ) ), index, starts, cuts, scraps, soft };
+    this.overlay = { mesh: paint, part, level, shown: shown.filter( ( record ) => cuts.has( record.id ) ), index, starts, cuts, scraps, soft };
     this.builds ++;
     this._showOverlay();
     this._buildLabels();
