@@ -106,6 +106,7 @@ reading of every sentence that no sample had held.
 | Command | What it does |
 | --- | --- |
 | `node tools/wording/check.mjs` | Reads every sentence of the app (content, landmarks, the page's own words in `js/*.js`, the pages) and fails on a text that breaks a rule above, or when an old sentence is back. Part of the iPad check `names`, so of the release gate. |
+| `python3 tools/wording/join.py` | In the middle of `git merge --no-commit --no-ff origin/main`: joins the data files that both sides changed, card by card and sentence by sentence, so that neither the new cards nor the wording is lost. It puts a changed name into the reworded sentence and lists every place that both sides changed: read each. |
 | `node tools/wording/pass.mjs` | Fails while a text of the app has not been through the wording pass: a sentence, a memory tip, a practice question, a name, a button or a line of a page that no reading in `read/` holds. Part of the iPad check `names` too. `sheet` and `record`: see "A new or changed text". |
 | `python3 tools/wording/fix.py` | Puts the new wording into the data files. Run it after any build tool that writes content. It can run any number of times. `--check` changes nothing. `--sources` also corrects the sentences kept inside the build tools. |
 | `python3 tools/wording/review.py list <pack>` | Lists the sentences of a pack that nobody has read yet, Vietnamese over English, each with an id. |
@@ -149,9 +150,13 @@ release check `node tools/wording/pass.mjs` (part of the iPad check `names`) fai
    afterwards is asked for again: make a new, short sheet.
 
 Nobody writes into `read/` by hand, and nothing is entered that was not read. Two branches never touch the same file
-there, so they join without a clash. After a join run `node tools/wording/pass.mjs` again: a name that one branch changed
-inside the other's sentences makes new sentences. `read/waiting.txt` lists the texts of the inside views (`bone_tissue`,
-`cut_*`), which their own release writes anew and reads; like `known.json` it only gets shorter.
+there, so they join without a clash. `read/waiting.txt` lists the texts of the inside views (`bone_tissue`, `cut_*`), which
+their own release writes anew and reads; like `known.json` it only gets shorter.
+
+**Joining main** when both branches changed the same packs: `git merge --no-commit --no-ff origin/main`, then
+`python3 tools/wording/join.py` (never one side whole: that loses the other's cards or its sentences), then `fix.py`,
+`vtt_names.py` and `across.mjs` as in step 1, then `node tools/wording/pass.mjs` again: a name that one branch changed
+inside the other's sentences makes new sentences.
 
 `known.json` `old` lists the cards, facts and questions (`file#id#language`) whose texts broke a rule on the day
 the check was written and still wait for their turn. The rewording goes pack by pack, and `node tools/wording/check.mjs --known` drops what is done. The list
