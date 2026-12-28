@@ -761,13 +761,13 @@ export class MuscleMotion {
   }
   _knowsBeneath( part ) { const old = part._beneath; return old?.g === part.mesh.geometry && old.src.every( ( o ) => o.q.mesh?.geometry === o.g ); }
   * _lookBeneath( part ) {
-    const g = part.mesh.geometry, rest = this._restOf( part ), nrm = this.saved.get( part.def.id )?.nrm || g.getAttribute( 'normal' ).array, b = part.def.bbox, pad = 0.018, STEP = 0.003;
+    const g = part.mesh.geometry, rest = this._restOf( part ), nrm = this._restNormals( part ), b = part.def.bbox, pad = 0.018, STEP = 0.003;
     const src = [], pts = [], up = [], H = 0.006, hash = new Map(), key = ( x, y, z ) => ( Math.floor( x / H ) + 512 ) * 1048576 + ( Math.floor( y / H ) + 512 ) * 1024 + Math.floor( z / H ) + 512;
     const out = ( x, y, z ) => x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad;
     for ( const [ id, q ] of this.parts ) {
       if ( q === part || ! q.mesh || ! q.def.bbox || this.data.sheets[ id ] || ! ( isBone( q ) || q.def.layer === 'muscle' ) ) continue;
       if ( [ 0, 1, 2 ].some( ( k ) => q.def.bbox.min[ k ] > b.max[ k ] + pad || q.def.bbox.max[ k ] < b.min[ k ] - pad ) ) continue;
-      const a = this._restOf( q ), nq = this.saved.get( id )?.nrm || q.mesh.geometry.getAttribute( 'normal' ).array, ix = q.mesh.geometry.index?.array, at = [], from = pts.length / 3;
+      const a = this._restOf( q ), nq = this._restNormals( q ), ix = q.mesh.geometry.index?.array, at = [], from = pts.length / 3;
       const put = ( i, j, u ) => {   // (the place u of the way from point i to point j)
         const x = a[ i ] + ( a[ j ] - a[ i ] ) * u, y = a[ i + 1 ] + ( a[ j + 1 ] - a[ i + 1 ] ) * u, z = a[ i + 2 ] + ( a[ j + 2 ] - a[ i + 2 ] ) * u;
         if ( out( x, y, z ) ) return;
@@ -914,7 +914,7 @@ export class MuscleMotion {
   * _under( part, bone, bones, rides = null ) {
     const g = part.mesh.geometry, q = this.parts.get( bone ), b = q.mesh.geometry, old = part._over, by = rides?.on || null;
     if ( old?.g === g && old.b === b && old.bones === bones && old.by === by ) return old;
-    const rest = this._restOf( part ), nrm = this.saved.get( part.def.id )?.nrm || g.getAttribute( 'normal' ).array, R0 = new THREE.Vector3(), n = new THREE.Vector3(), nodes = [], me = bones.findIndex( ( o ) => o.id === bone );
+    const rest = this._restOf( part ), nrm = this._restNormals( part ), R0 = new THREE.Vector3(), n = new THREE.Vector3(), nodes = [], me = bones.findIndex( ( o ) => o.id === bone );
     const wide = { medium: 1.5, low: 2 }[ this.v.level ] || 1, apart = 0.004 * wide;
     const on = { g, b, bones, by, nodes, wide, _hard: [ { lo: q.def.bbox.min, hi: q.def.bbox.max, tree: b.boundsTree || ( b._hardTree ||= new MeshBVH( b, { indirect: true } ) ), N: b.getAttribute( 'normal' ).array, P: this._restOf( q ), T: b.index.array } ] };
     for ( let i = 0; i < rest.length; i += 3 ) {
@@ -1344,7 +1344,7 @@ export class MuscleMotion {
       const twin = part.def.id.replace( /_([rl])$/, ( m, x ) => ( x === 'r' ? '_l' : '_r' ) ), mine = new Set( this.chain.flatMap( ( j ) => j.parts.map( ( [ p ] ) => p ) ) );
       for ( const [ id, q ] of this.parts ) {
         if ( ! q.mesh || ! q.def.bbox || q.aux || mine.has( id ) || ( q.def.layer === 'muscle' && ( ! over || q === part || id === twin ) ) || carried( q ) ) continue;
-        const c = q.def.bbox, g = q.mesh.geometry, N = g.getAttribute( 'normal' )?.array;
+        const c = q.def.bbox, g = q.mesh.geometry, N = this._restNormals( q );
         if ( ! N || ! g.index || [ 0, 1, 2 ].some( ( k ) => c.min[ k ] > b.max[ k ] + 0.03 || c.max[ k ] < b.min[ k ] - 0.03 ) ) continue;
         list.push( { lo: c.min, hi: c.max, tree: g.boundsTree || ( g._hardTree ||= new MeshBVH( g, { indirect: true } ) ), N, P: this._restOf( q ), T: g.index.array } );
       }
@@ -1568,7 +1568,7 @@ export class MuscleMotion {
     if ( part._touch ) return part._touch;
     const sheet = this.data.sheets?.[ id ];   // (a sheet: the bones that hold its ends)
     if ( sheet?.ends ) return ( part._touch = new Set( sheet.ends.map( ( q ) => q.on ).filter( Boolean ) ) );
-    const out = new Set(), rest = this.saved.get( id )?.pos || part.mesh?.geometry.getAttribute( 'position' )?.array;
+    const out = new Set(), rest = part.mesh?.geometry.getAttribute( 'position' ) && this._restOf( part );
     if ( ! rest ) return out;
     const b = part.def.bbox, R = 0.0055, lo = b.min.map( ( x ) => x - R ), hi = b.max.map( ( x ) => x + R ), near = part._near = new Set();
     for ( const [ bid, q ] of this.parts ) {
@@ -1619,9 +1619,9 @@ export class MuscleMotion {
       if ( x < lo[ 0 ] || x > hi[ 0 ] || y < lo[ 1 ] || y > hi[ 1 ] || z < lo[ 2 ] || z > hi[ 2 ] ) continue;
       use( ( ( Math.floor( x / H ) - c[ 0 ] ) * n[ 1 ] + Math.floor( y / H ) - c[ 1 ] ) * n[ 2 ] + Math.floor( z / H ) - c[ 2 ], arr, nrm, i );
     } };
-    for ( const [ id, q ] of this.parts ) {
+    for ( const q of this.parts.values() ) {
       if ( q === part || q.def.layer !== 'muscle' || ! q.mesh || ! q.def.bbox || apart( q.def.bbox, b, 0.04 ) ) continue;
-      const was = this.saved.get( id ), g = q.mesh.geometry, arr = was?.pos || g.getAttribute( 'position' )?.array, nrm = was?.nrm || g.getAttribute( 'normal' )?.array;
+      const arr = q.mesh.geometry.getAttribute( 'position' ) && this._restOf( q ), nrm = this._restNormals( q );
       if ( arr && nrm ) near.push( [ arr, nrm ] );
     }
     each( ( cell ) => { at[ cell + 1 ] ++; } );
@@ -1783,11 +1783,12 @@ export class MuscleMotion {
     return out;
   }
 
-  // a part's points at rest (a bent mesh keeps them aside)
+  // a part's points at rest (a bent mesh keeps them aside), and its normals. Nobody writes into these rows (_rest)
   _restOf( q ) {
-    const g = q.mesh.geometry;
-    return g.userData.bent && g.userData.restPos ? g.userData.restPos : g.getAttribute( 'position' ).array;
+    const g = q.mesh.geometry, u = g.userData;
+    return u.bent && u.restPos || u.atRest?.pos || g.getAttribute( 'position' ).array;
   }
+  _restNormals( q ) { const g = q.mesh.geometry; return g.userData.atRest?.nrm || g.getAttribute( 'normal' )?.array; }
 
   // a costal cartilage's own bones: its rib, the sternum (ribs 1-7) and, from the 6th, the cartilage above, which it
   // meets at an interchondral joint (Wikipedia "Costal cartilage", interchondral articulations, from Gray's Anatomy:
@@ -2203,13 +2204,23 @@ export class MuscleMotion {
     part.mesh.frustumCulled = false;
   }
 
-  // a copy of a part's shape at rest, kept from one Play of this motion to the next
+  // a part's shape at rest, kept from one Play of this motion to the next.
+  // (2026-12-28) The rows of numbers it came with stay as they are from now on, and the part gets a copy of them to be bent: what is
+  // being found out about a shape a little at a time (js/play_poses.js) holds on to its rows. Play tapped in the middle of looking what
+  // lies under a strap bent them meanwhile, and the biceps' aponeurosis lay 5 mm off or nowhere
   _rest( id, g ) {
     const bent = this.saved.get( id );
     if ( bent?.g === g ) return bent;
     const kept = ( this.kept ||= new Map() ).get( id );
     if ( kept?.g === g ) return kept;
-    const s = { g, pos: g.getAttribute( 'position' ).array.slice(), nrm: g.getAttribute( 'normal' )?.array.slice() };
+    const u = g.userData;
+    if ( ! u.atRest ) {
+      const pos = g.getAttribute( 'position' ), nrm = g.getAttribute( 'normal' ), apart = u.bent && u.restPos;   // (apart: a sheet of cartilage that stands apart with its bones: js/riders.js has the shape at rest)
+      u.atRest = { pos: apart || pos.array, nrm: nrm?.array };
+      if ( ! apart ) pos.array = pos.array.slice();
+      if ( nrm ) nrm.array = nrm.array.slice();
+    }
+    const s = { g, ...u.atRest };
     this.kept.set( id, s );
     return s;
   }
