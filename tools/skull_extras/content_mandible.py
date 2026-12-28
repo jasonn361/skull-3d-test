@@ -64,7 +64,7 @@ ITEMS = {
     'mandible.pterygoid_tuberosity': ('extra',
         {'vi': 'lồi củ cơ chân bướm', 'vi_alt': [], 'en': 'pterygoid tuberosity', 'la': 'tuberositas pterygoidea', 'vi_draft': False},
         [('identity', 'Lồi củ cơ chân bướm là vùng xương gồ ghề ở mặt trong góc hàm, nơi cơ chân bướm trong bám tận.',
-          'The pterygoid tuberosity is the rough area on the medial surface of the angle of the mandible, into which the medial pterygoid is inserted.',
+          'The pterygoid tuberosity is the rough area on the medial surface of the angle of the mandible, into which medial pterygoid is inserted.',
           ['kh-the-mandible', 'wp-medial-pterygoid'])]),
 }
 REGION = {'mandible': 'facial_skeleton'}

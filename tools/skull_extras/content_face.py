@@ -45,7 +45,7 @@ ITEMS = {
           'The canine fossa is a depression on the anterior surface of the maxilla, lateral to the canine eminence and below the infraorbital foramen.',
           ['wp-canine-fossa', 'elsevier-canine-fossa']),
          ('attachment', 'Cơ nâng góc miệng có nguyên ủy ở hố nanh.',
-          'The levator anguli oris arises from the canine fossa.',
+          'Levator anguli oris arises from the canine fossa.',
           ['wp-canine-fossa', 'elsevier-canine-fossa'])]),
     'temporal_bone.mastoid_notch': ('core',
         {'vi': 'khuyết chũm', 'vi_alt': [], 'en': 'mastoid notch', 'la': 'incisura mastoidea', 'vi_draft': False},
