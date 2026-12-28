@@ -337,7 +337,7 @@
    "kind": "identity",
    "depth": "core",
    "text": {
-    "vi": "Thân xương là phần giữa, hình ống của xương dài.",
+    "vi": "Thân xương là phần giữa có hình ống của xương dài.",
     "en": "The diaphysis is the tubular middle part (shaft) of a long bone."
    },
    "sources": [
@@ -505,7 +505,7 @@
    "kind": "identity",
    "depth": "core",
    "text": {
-    "vi": "Sụn khớp là lớp sụn trong phủ mặt khớp của xương.",
+    "vi": "Sụn khớp là sụn trong, tạo thành một lớp phủ mặt khớp của xương.",
     "en": "Articular cartilage is the layer of hyaline cartilage covering the articular surface of a bone."
    },
    "sources": [
@@ -699,7 +699,7 @@
    "kind": "composition",
    "depth": "core",
    "text": {
-    "vi": "Xương đặc được cấu tạo bởi nhiều hệ thống Havers xếp sát nhau.",
+    "vi": "Xương đặc gồm nhiều hệ thống Havers xếp sát nhau.",
     "en": "Compact bone consists of many closely packed osteons (Haversian systems)."
    },
    "sources": [
@@ -824,7 +824,7 @@
    "kind": "location",
    "depth": "core",
    "text": {
-    "vi": "Ở người trưởng thành, tuỷ đỏ chủ yếu nằm ở xương ức, xương sườn, đốt sống, xương chậu, xương sọ và xương vai.",
+    "vi": "Ở người trưởng thành, tủy đỏ chủ yếu nằm ở xương ức, xương sườn, đốt sống, khung chậu, xương sọ và xương vai.",
     "en": "In adults, red marrow is found mainly in the sternum, ribs, vertebrae, pelvis, skull and scapulae."
    },
    "sources": [
@@ -846,7 +846,7 @@
    "kind": "location",
    "depth": "extra",
    "text": {
-    "vi": "Ở người trưởng thành, tuỷ đỏ còn có thể gặp ở đầu trên xương đùi và xương cánh tay.",
+    "vi": "Ở người trưởng thành, còn có thể gặp tủy đỏ ở đầu trên của xương đùi và của xương cánh tay.",
     "en": "In adults, red marrow may also be found in the proximal ends of the femur and humerus."
    },
    "sources": [
@@ -1321,7 +1321,7 @@
    "kind": "structure",
    "depth": "extra",
    "text": {
-    "vi": "Ống Havers chạy dọc theo trục dài của xương.",
+    "vi": "Ống Havers chạy song song với trục dọc của xương.",
     "en": "The central canals run longitudinally, parallel to the long axis of the bone."
    },
    "sources": [
@@ -1368,7 +1368,7 @@
    "kind": "function",
    "depth": "core",
    "text": {
-    "vi": "Ống Volkmann đưa mạch máu từ màng xương vào trong xương, nối với mạch máu trong ống Havers.",
+    "vi": "Mạch máu từ màng xương đi qua ống Volkmann vào trong xương và nối với mạch máu trong ống Havers.",
     "en": "Perforating canals transmit blood vessels from the periosteum into the bone, where they join the vessels in the central canals."
    },
    "sources": [
@@ -1415,7 +1415,7 @@
    "kind": "structure",
    "depth": "core",
    "text": {
-    "vi": "Lá xương kẽ là phần còn sót lại của những hệ thống Havers cũ sau quá trình sửa sang xương.",
+    "vi": "Lá xương kẽ là phần còn sót lại của những hệ thống Havers cũ sau quá trình tái cấu trúc xương.",
     "en": "Interstitial lamellae are the remains of older osteons left after bone remodelling."
    },
    "sources": [
@@ -1537,7 +1537,7 @@
    "kind": "location",
    "depth": "core",
    "text": {
-    "vi": "Thân tế bào xương nằm trong các ổ xương.",
+    "vi": "Thân của tế bào xương nằm trong một khoang nhỏ gọi là ổ xương.",
     "en": "The cell body of an osteocyte lies in a small space called a lacuna."
    },
    "sources": [
@@ -1562,7 +1562,7 @@
    "kind": "structure",
    "depth": "core",
    "text": {
-    "vi": "Các nhánh của tế bào xương nằm trong tiểu quản xương, là những ống nhỏ nối các ổ xương với nhau.",
+    "vi": "Các nhánh của tế bào xương nằm trong vi quản xương, tức những ống rất nhỏ nối các ổ xương với nhau.",
     "en": "The processes of osteocytes lie in canaliculi, tiny channels that connect the lacunae with one another."
    },
    "sources": [

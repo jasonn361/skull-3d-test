@@ -320,7 +320,7 @@
    "kind": "function",
    "depth": "core",
    "text": {
-    "vi": "Mạch máu trong ống Volkmann đưa máu từ bề mặt xương vào nối với mạch máu trong ống Havers.",
+    "vi": "Mạch máu trong ống Volkmann dẫn máu từ bề mặt xương vào mạch máu trong ống Havers.",
     "en": "The vessels in the perforating canals convey blood from the surface of the bone to the vessels of the central canals."
    },
    "sources": [
@@ -501,8 +501,8 @@
    "kind": "identity",
    "depth": "core",
    "text": {
-    "vi": "Lớp trong của màng xương nằm sát mặt xương và chứa các tế bào tiền thân có thể biệt hóa thành tạo cốt bào.",
-    "en": "The inner layer of the periosteum lies against the bone and contains progenitor cells that can become osteoblasts."
+    "vi": "Lớp trong của màng xương nằm sát bề mặt xương và chứa các tế bào tiền thân có thể biệt hóa thành tạo cốt bào.",
+    "en": "The inner layer of the periosteum lies against the bone and contains progenitor cells that can differentiate into osteoblasts."
    },
    "sources": [
     "umich-bone",
@@ -648,8 +648,8 @@
    "kind": "composition",
    "depth": "core",
    "text": {
-    "vi": "Ở sọ, lớp ngoài của màng não cứng dính vào mặt trong xương sọ và đóng vai trò màng xương (cốt mạc nội sọ) của các xương này.",
-    "en": "In the skull, the outer layer of the dura mater adheres to the internal surface of the bones and serves as their periosteum."
+    "vi": "Ở sọ, lớp ngoài của màng não cứng dính vào mặt trong các xương sọ và đóng vai trò là màng xương của các xương này (cốt mạc nội sọ).",
+    "en": "In the skull, the outer layer of the dura mater adheres to the internal surface of the bones and serves as their periosteum (endocranium)."
    },
    "sources": [
     "tma-meninges",
