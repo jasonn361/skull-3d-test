@@ -61,8 +61,8 @@
     "en": "iliofemoral ligament"
    },
    "text": {
-    "vi": "Chỗ bám: gai chậu trước dưới (và vành ổ cối) tới đường gian mấu.",
-    "en": "Attachments: the anterior inferior iliac spine (and the acetabular rim) to the intertrochanteric line."
+    "vi": "Chỗ bám: từ gai chậu trước dưới (và vành ổ cối) tới đường gian mấu.",
+    "en": "Attachments: from the anterior inferior iliac spine (and the acetabular rim) to the intertrochanteric line."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -117,8 +117,8 @@
     "en": "pubofemoral ligament"
    },
    "text": {
-    "vi": "Chỗ bám: ngành trên xương mu tới phần dưới đường gian mấu.",
-    "en": "Attachments: the superior pubic ramus to the lower part of the intertrochanteric line."
+    "vi": "Chỗ bám: từ ngành trên xương mu tới phần dưới đường gian mấu.",
+    "en": "Attachments: from the superior pubic ramus to the lower part of the intertrochanteric line."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -173,8 +173,8 @@
     "en": "ischiofemoral ligament"
    },
    "text": {
-    "vi": "Chỗ bám: xương ngồi ở sau dưới ổ cối, cuốn quanh cổ xương đùi tới vùng mấu chuyển lớn.",
-    "en": "Attachments: the ischium behind and below the acetabulum, winding around the neck of the femur to the region of the greater trochanter."
+    "vi": "Chỗ bám: từ xương ngồi ở sau dưới ổ cối, cuốn quanh cổ xương đùi tới vùng mấu chuyển lớn.",
+    "en": "Attachments: from the ischium behind and below the acetabulum, winding around the neck of the femur to the region of the greater trochanter."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -327,7 +327,7 @@
    },
    "text": {
     "vi": "Chỗ bám: bắc ngang khuyết ổ cối.",
-    "en": "Attachments: bridges the acetabular notch."
+    "en": "Attachments: the ligament bridges the acetabular notch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -376,8 +376,8 @@
     "en": "ligament of the head of the femur"
    },
    "text": {
-    "vi": "Chỗ bám: hố chỏm xương đùi tới khuyết ổ cối và dây chằng ngang ổ cối.",
-    "en": "Attachments: the fovea of the femoral head to the acetabular notch and the transverse acetabular ligament."
+    "vi": "Chỗ bám: từ hố chỏm xương đùi tới khuyết ổ cối và dây chằng ngang ổ cối.",
+    "en": "Attachments: from the fovea of the femoral head to the acetabular notch and the transverse acetabular ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -479,8 +479,8 @@
     "en": "tibial collateral ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mỏm trên lồi cầu trong xương đùi tới lồi cầu trong và phần trên mặt trong xương chày.",
-    "en": "Attachments: the medial epicondyle of the femur to the medial condyle and the upper part of the medial surface of the tibia."
+    "vi": "Chỗ bám: từ mỏm trên lồi cầu trong xương đùi tới lồi cầu trong và phần trên mặt trong xương chày.",
+    "en": "Attachments: from the medial epicondyle of the femur to the medial condyle and the upper part of the medial surface of the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -532,8 +532,8 @@
     "en": "fibular collateral ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mỏm trên lồi cầu ngoài xương đùi tới chỏm xương mác.",
-    "en": "Attachments: the lateral femoral epicondyle to the head of the fibula."
+    "vi": "Chỗ bám: từ mỏm trên lồi cầu ngoài xương đùi tới chỏm xương mác.",
+    "en": "Attachments: from the lateral femoral epicondyle to the head of the fibula."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -585,8 +585,8 @@
     "en": "anterior cruciate ligament"
    },
    "text": {
-    "vi": "Chỗ bám: diện gian lồi cầu trước xương chày tới mặt trong lồi cầu ngoài xương đùi.",
-    "en": "Attachments: the anterior intercondylar area of the tibia to the medial surface of the lateral condyle of the femur."
+    "vi": "Chỗ bám: từ diện gian lồi cầu trước xương chày tới mặt trong lồi cầu ngoài xương đùi.",
+    "en": "Attachments: from the anterior intercondylar area of the tibia to the medial surface of the lateral condyle of the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -641,8 +641,8 @@
     "en": "posterior cruciate ligament"
    },
    "text": {
-    "vi": "Chỗ bám: diện gian lồi cầu sau xương chày tới lồi cầu trong xương đùi.",
-    "en": "Attachments: the posterior intercondylar area of the tibia to the medial femoral condyle."
+    "vi": "Chỗ bám: từ diện gian lồi cầu sau xương chày tới lồi cầu trong xương đùi.",
+    "en": "Attachments: from the posterior intercondylar area of the tibia to the medial femoral condyle."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -754,7 +754,7 @@
    },
    "text": {
     "vi": "Chỗ bám: hai sừng bám vào diện gian lồi cầu xương chày.",
-    "en": "Attachments: both horns to the intercondylar area of the tibia."
+    "en": "Attachments: both horns are attached to the intercondylar area of the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -856,8 +856,8 @@
     "en": "oblique popliteal ligament"
    },
    "text": {
-    "vi": "Chỗ bám: một trẽ của gân cơ bán màng tới lồi cầu ngoài xương đùi.",
-    "en": "Attachments: an expansion of the tendon of semimembranosus to the lateral condyle of the femur."
+    "vi": "Chỗ bám: một trẽ của gân cơ bán màng, đi tới lồi cầu ngoài xương đùi.",
+    "en": "Attachments: an expansion of the tendon of semimembranosus that passes to the lateral condyle of the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -906,8 +906,8 @@
     "en": "arcuate popliteal ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mặt sau chỏm xương mác, uốn cong trên gân cơ khoeo tới mặt sau bao khớp.",
-    "en": "Attachments: the posterior surface of the head of the fibula, arching over the tendon of popliteus to the posterior part of the capsule."
+    "vi": "Chỗ bám: từ mặt sau chỏm xương mác, uốn cong trên gân cơ khoeo tới mặt sau bao khớp.",
+    "en": "Attachments: from the posterior surface of the head of the fibula, arching over the tendon of popliteus to the posterior part of the capsule."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -956,8 +956,8 @@
     "en": "patellar ligament"
    },
    "text": {
-    "vi": "Chỗ bám: đỉnh xương bánh chè tới lồi củ chày.",
-    "en": "Attachments: the apex of the patella to the tibial tuberosity."
+    "vi": "Chỗ bám: từ đỉnh xương bánh chè tới lồi củ chày.",
+    "en": "Attachments: from the apex of the patella to the tibial tuberosity."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -985,7 +985,7 @@
    },
    "text": {
     "vi": "Chức năng: phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày.",
-    "en": "Function: the downward continuation of the tendon of quadriceps femoris, from the patella to the tibia."
+    "en": "Function: it continues the tendon of quadriceps femoris from the patella to the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1009,8 +1009,8 @@
     "en": "anterior meniscofemoral ligament"
    },
    "text": {
-    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
-    "en": "Attachments: the posterior horn of the lateral meniscus, upwards and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
+    "vi": "Chỗ bám: từ sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
+    "en": "Attachments: from the posterior horn of the lateral meniscus, upwards and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1068,8 +1068,8 @@
     "en": "posterior meniscofemoral ligament"
    },
    "text": {
-    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
-    "en": "Attachments: the posterior horn of the lateral meniscus, upwards and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
+    "vi": "Chỗ bám: từ sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
+    "en": "Attachments: from the posterior horn of the lateral meniscus, upwards and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1277,8 +1277,8 @@
     "en": "anterior ligament of the fibular head"
    },
    "text": {
-    "vi": "Chỗ bám: mặt trước chỏm xương mác tới mặt trước lồi cầu ngoài xương chày.",
-    "en": "Attachments: the anterior surface of the head of the fibula to the anterior surface of the lateral condyle of the tibia."
+    "vi": "Chỗ bám: từ mặt trước chỏm xương mác tới mặt trước lồi cầu ngoài xương chày.",
+    "en": "Attachments: from the anterior surface of the head of the fibula to the anterior surface of the lateral condyle of the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1327,8 +1327,8 @@
     "en": "posterior ligament of the fibular head"
    },
    "text": {
-    "vi": "Chỗ bám: mặt sau chỏm xương mác tới mặt sau lồi cầu ngoài xương chày.",
-    "en": "Attachments: the posterior surface of the head of the fibula to the posterior surface of the lateral condyle of the tibia."
+    "vi": "Chỗ bám: từ mặt sau chỏm xương mác tới mặt sau lồi cầu ngoài xương chày.",
+    "en": "Attachments: from the posterior surface of the head of the fibula to the posterior surface of the lateral condyle of the tibia."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1427,8 +1427,8 @@
     "en": "anterior tibiofibular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mặt trước đầu dưới xương chày tới mặt trước mắt cá ngoài.",
-    "en": "Attachments: the anterior surface of the lower end of the tibia to the anterior surface of the lateral malleolus."
+    "vi": "Chỗ bám: từ mặt trước đầu dưới xương chày tới mặt trước mắt cá ngoài.",
+    "en": "Attachments: from the anterior surface of the lower end of the tibia to the anterior surface of the lateral malleolus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1477,8 +1477,8 @@
     "en": "posterior tibiofibular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mặt sau đầu dưới xương chày tới mặt sau mắt cá ngoài.",
-    "en": "Attachments: the posterior surface of the lower end of the tibia to the posterior surface of the lateral malleolus."
+    "vi": "Chỗ bám: từ mặt sau đầu dưới xương chày tới mặt sau mắt cá ngoài.",
+    "en": "Attachments: from the posterior surface of the lower end of the tibia to the posterior surface of the lateral malleolus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1527,8 +1527,8 @@
     "en": "deltoid (medial) ligament of the ankle"
    },
    "text": {
-    "vi": "Chỗ bám: mắt cá trong, tỏa xuống xương ghe, xương sên và mỏm đỡ xương sên của xương gót.",
-    "en": "Attachments: the medial malleolus, fanning out to the navicular, the talus and the sustentaculum tali of the calcaneus."
+    "vi": "Chỗ bám: từ mắt cá trong, tỏa xuống xương ghe, xương sên và mỏm đỡ xương sên của xương gót.",
+    "en": "Attachments: from the medial malleolus, fanning out to the navicular, the talus and the sustentaculum tali of the calcaneus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1583,8 +1583,8 @@
     "en": "anterior talofibular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mắt cá ngoài tới cổ xương sên.",
-    "en": "Attachments: the lateral malleolus to the neck of the talus."
+    "vi": "Chỗ bám: từ mắt cá ngoài tới cổ xương sên.",
+    "en": "Attachments: from the lateral malleolus to the neck of the talus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1639,8 +1639,8 @@
     "en": "calcaneofibular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: đỉnh mắt cá ngoài tới mặt ngoài xương gót.",
-    "en": "Attachments: the tip of the lateral malleolus to the lateral surface of the calcaneus."
+    "vi": "Chỗ bám: từ đỉnh mắt cá ngoài tới mặt ngoài xương gót.",
+    "en": "Attachments: from the tip of the lateral malleolus to the lateral surface of the calcaneus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1695,8 +1695,8 @@
     "en": "posterior talofibular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: hố mắt cá ngoài tới củ ngoài xương sên.",
-    "en": "Attachments: the malleolar fossa of the lateral malleolus to the lateral tubercle of the talus."
+    "vi": "Chỗ bám: từ hố mắt cá ngoài tới củ ngoài xương sên.",
+    "en": "Attachments: from the malleolar fossa of the lateral malleolus to the lateral tubercle of the talus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1748,8 +1748,8 @@
     "en": "interosseous talocalcaneal ligament"
    },
    "text": {
-    "vi": "Chỗ bám: rãnh sên tới rãnh gót, trong xoang cổ chân.",
-    "en": "Attachments: the sulcus tali to the calcaneal sulcus, in the tarsal sinus."
+    "vi": "Chỗ bám: từ rãnh sên tới rãnh gót, trong xoang cổ chân.",
+    "en": "Attachments: from the sulcus tali to the calcaneal sulcus, in the tarsal sinus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1798,8 +1798,8 @@
     "en": "lateral talocalcaneal ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mặt ngoài xương sên (mỏm ngoài) tới mặt ngoài xương gót.",
-    "en": "Attachments: the lateral surface of the talus (its lateral process) to the lateral surface of the calcaneus."
+    "vi": "Chỗ bám: từ mặt ngoài xương sên (mỏm ngoài) tới mặt ngoài xương gót.",
+    "en": "Attachments: from the lateral surface of the talus (its lateral process) to the lateral surface of the calcaneus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1848,8 +1848,8 @@
     "en": "medial talocalcaneal ligament"
    },
    "text": {
-    "vi": "Chỗ bám: củ trong xương sên tới mỏm đỡ sên của xương gót.",
-    "en": "Attachments: the medial tubercle of the talus to the sustentaculum tali of the calcaneus."
+    "vi": "Chỗ bám: từ củ trong xương sên tới mỏm đỡ xương sên của xương gót.",
+    "en": "Attachments: from the medial tubercle of the talus to the sustentaculum tali of the calcaneus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1898,8 +1898,8 @@
     "en": "posterior talocalcaneal ligament"
    },
    "text": {
-    "vi": "Chỗ bám: củ ngoài xương sên tới phần trên trong xương gót.",
-    "en": "Attachments: the lateral tubercle of the talus to the upper, medial part of the calcaneus."
+    "vi": "Chỗ bám: từ củ ngoài xương sên tới phần trên trong xương gót.",
+    "en": "Attachments: from the lateral tubercle of the talus to the upper, medial part of the calcaneus."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1948,8 +1948,8 @@
     "en": "talonavicular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: cổ xương sên tới mặt mu xương ghe.",
-    "en": "Attachments: the neck of the talus to the dorsal surface of the navicular."
+    "vi": "Chỗ bám: từ cổ xương sên tới mặt mu xương ghe.",
+    "en": "Attachments: from the neck of the talus to the dorsal surface of the navicular."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1998,8 +1998,8 @@
     "en": "plantar calcaneonavicular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: bờ trước mỏm đỡ sên của xương gót tới mặt gan chân xương ghe.",
-    "en": "Attachments: the anterior margin of the sustentaculum tali of the calcaneus to the plantar surface of the navicular."
+    "vi": "Chỗ bám: từ bờ trước mỏm đỡ xương sên của xương gót tới mặt gan chân xương ghe.",
+    "en": "Attachments: from the anterior margin of the sustentaculum tali of the calcaneus to the plantar surface of the navicular."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2051,8 +2051,8 @@
     "en": "bifurcate ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mặt trên phần trước xương gót, chia đôi hình chữ Y ở trước thành một phần tới xương hộp và một phần tới xương ghe.",
-    "en": "Attachments: the superior surface of the anterior part of the calcaneus, dividing anteriorly in the shape of a Y into a part to the cuboid and a part to the navicular."
+    "vi": "Chỗ bám: từ mặt trên phần trước xương gót, chia đôi hình chữ Y ở trước thành một phần tới xương hộp và một phần tới xương ghe.",
+    "en": "Attachments: from the superior surface of the anterior part of the calcaneus, dividing anteriorly in the shape of a Y into a part to the cuboid and a part to the navicular."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2101,8 +2101,8 @@
     "en": "dorsal calcaneocuboid ligament"
    },
    "text": {
-    "vi": "Chỗ bám: xương gót tới xương hộp, ở mặt mu của khớp gót – hộp.",
-    "en": "Attachments: the calcaneus to the cuboid, on the dorsal surface of the calcaneocuboid joint."
+    "vi": "Chỗ bám: từ xương gót tới xương hộp, ở mặt mu của khớp gót – hộp.",
+    "en": "Attachments: from the calcaneus to the cuboid, on the dorsal surface of the calcaneocuboid joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2151,8 +2151,8 @@
     "en": "plantar calcaneocuboid ligament"
    },
    "text": {
-    "vi": "Chỗ bám: củ trước ở mặt gan chân xương gót tới mặt gan chân xương hộp.",
-    "en": "Attachments: the anterior tubercle on the plantar surface of the calcaneus to the plantar surface of the cuboid."
+    "vi": "Chỗ bám: từ củ trước ở mặt gan chân xương gót tới mặt gan chân xương hộp.",
+    "en": "Attachments: from the anterior tubercle on the plantar surface of the calcaneus to the plantar surface of the cuboid."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2201,8 +2201,8 @@
     "en": "long plantar ligament"
    },
    "text": {
-    "vi": "Chỗ bám: mặt gan chân xương gót tới lồi củ xương hộp, các thớ nông đi tiếp tới nền các xương đốt bàn chân.",
-    "en": "Attachments: the plantar surface of the calcaneus to the tuberosity of the cuboid, its superficial fibres continuing to the bases of the metatarsals."
+    "vi": "Chỗ bám: từ mặt gan chân xương gót tới lồi củ xương hộp; các thớ nông đi tiếp tới nền các xương đốt bàn chân.",
+    "en": "Attachments: from the plantar surface of the calcaneus to the tuberosity of the cuboid, its superficial fibres continuing to the bases of the metatarsals."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2254,8 +2254,8 @@
     "en": "dorsal cuboideonavicular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: xương ghe tới xương hộp, ở mặt mu.",
-    "en": "Attachments: the navicular to the cuboid, on their dorsal surfaces."
+    "vi": "Chỗ bám: từ xương ghe tới xương hộp, ở mặt mu.",
+    "en": "Attachments: from the navicular to the cuboid, on their dorsal surfaces."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2304,8 +2304,8 @@
     "en": "plantar cuboideonavicular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: xương ghe tới xương hộp, ở mặt gan chân.",
-    "en": "Attachments: the navicular to the cuboid, on their plantar surfaces."
+    "vi": "Chỗ bám: từ xương ghe tới xương hộp, ở mặt gan chân.",
+    "en": "Attachments: from the navicular to the cuboid, on their plantar surfaces."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2354,8 +2354,8 @@
     "en": "dorsal cuneonavicular ligaments"
    },
    "text": {
-    "vi": "Chỗ bám: xương ghe tới từng xương chêm, ở mặt mu.",
-    "en": "Attachments: the navicular to each of the three cuneiforms, on the dorsal side."
+    "vi": "Chỗ bám: từ xương ghe tới từng xương chêm, ở mặt mu.",
+    "en": "Attachments: from the navicular to each of the three cuneiforms, on the dorsal side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2404,8 +2404,8 @@
     "en": "plantar cuneonavicular ligaments"
    },
    "text": {
-    "vi": "Chỗ bám: xương ghe tới các xương chêm, ở mặt gan chân, sắp xếp như các dây chằng mu chân.",
-    "en": "Attachments: the navicular to the cuneiforms, on the plantar side, arranged like the dorsal ones."
+    "vi": "Chỗ bám: từ xương ghe tới các xương chêm, ở mặt gan chân, sắp xếp như các dây chằng mu chân.",
+    "en": "Attachments: from the navicular to the cuneiforms, on the plantar side, arranged like the dorsal ones."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2604,8 +2604,8 @@
     "en": "dorsal cuneocuboid ligament"
    },
    "text": {
-    "vi": "Chỗ bám: xương chêm ngoài tới xương hộp, ở mặt mu.",
-    "en": "Attachments: the lateral cuneiform to the cuboid, on the dorsal side."
+    "vi": "Chỗ bám: từ xương chêm ngoài tới xương hộp, ở mặt mu.",
+    "en": "Attachments: from the lateral cuneiform to the cuboid, on the dorsal side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2654,8 +2654,8 @@
     "en": "plantar cuneocuboid ligament"
    },
    "text": {
-    "vi": "Chỗ bám: xương chêm ngoài tới xương hộp, ở mặt gan chân.",
-    "en": "Attachments: the lateral cuneiform to the cuboid, on the plantar side."
+    "vi": "Chỗ bám: từ xương chêm ngoài tới xương hộp, ở mặt gan chân.",
+    "en": "Attachments: from the lateral cuneiform to the cuboid, on the plantar side."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3279,7 +3279,7 @@
     "en": "articular capsules of the interphalangeal joints of the foot"
    },
    "text": {
-    "vi": "Chức năng: bao các khớp gian đốt ngón chân bọc quanh các khớp này (khớp bản lề); mỗi khớp được một dây chằng gan chân và hai dây chằng bên tăng cường.",
+    "vi": "Chức năng: bao khớp bọc quanh các khớp gian đốt ngón chân (khớp bản lề); mỗi khớp được một dây chằng gan chân và hai dây chằng bên tăng cường.",
     "en": "Function: enclose the interphalangeal (hinge) joints; one plantar and two collateral ligaments strengthen each."
    },
    "depth": "core",

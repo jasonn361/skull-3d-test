@@ -4658,7 +4658,7 @@
     "en": "fibularis longus"
    },
    "text": {
-    "vi": "Bám tận: xương chêm trong và nền xương đốt bàn chân I, sau khi bắt chéo qua gan chân.",
+    "vi": "Bám tận: xương chêm trong và nền xương đốt bàn chân I, sau khi chạy qua gan chân.",
     "en": "Insertion: the medial cuneiform and the base of the first metatarsal, after crossing the sole of the foot."
    },
    "depth": "core",
@@ -6871,8 +6871,8 @@
     "en": "lumbricals"
    },
    "text": {
-    "vi": "Thần kinh: cơ thứ nhất: thần kinh gan chân trong; ba cơ ngoài: thần kinh gan chân ngoài.",
-    "en": "Nerve: first: medial plantar nerve; lateral three: lateral plantar nerve."
+    "vi": "Thần kinh: thần kinh gan chân trong cho cơ thứ nhất; thần kinh gan chân ngoài cho ba cơ ngoài.",
+    "en": "Nerve: the medial plantar nerve to the first; the lateral plantar nerve to the lateral three."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -7046,8 +7046,8 @@
     "en": "adductor hallucis"
    },
    "text": {
-    "vi": "Nguyên ủy: đầu chéo: xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang: các khớp đốt bàn chân – đốt ngón chân III đến V.",
-    "en": "Origin: oblique head: the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; transverse head: the metatarsophalangeal joints of toes 3 to 5."
+    "vi": "Nguyên ủy: đầu chéo ở xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang ở các khớp đốt bàn chân – đốt ngón chân III đến V.",
+    "en": "Origin: the oblique head arises from the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; the transverse head from the metatarsophalangeal joints of toes 3 to 5."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -7727,7 +7727,7 @@
     "en": "quadriceps tendon"
    },
    "text": {
-    "vi": "Đứt hoàn toàn gân cơ tứ đầu đùi: không duỗi được khớp gối; hay gặp hơn sau 40 tuổi.",
+    "vi": "Khi đứt hoàn toàn gân cơ tứ đầu đùi, người bệnh không duỗi được khớp gối; tổn thương này hay gặp hơn sau 40 tuổi.",
     "en": "Complete rupture of the quadriceps tendon: the knee cannot be extended; more common after the age of 40."
    },
    "depth": "extra",

@@ -94,7 +94,7 @@ GROUPS = [
 
 # the group cards: what the textbook says under the heading (two sources)
 GROUP_FACTS = {
-    'v_ul_arteries': ({'vi': 'Chi trên do động mạch nách, động mạch cánh tay, động mạch quay, động mạch trụ và các nhánh của những động mạch này cấp máu.',
+    'v_ul_arteries': ({'vi': 'Chi trên được cấp máu bởi động mạch nách, động mạch cánh tay, động mạch quay, động mạch trụ và các nhánh của những động mạch này.',
                        'en': 'The upper limb is supplied by the axillary, brachial, radial and ulnar arteries and their branches.'}, [V, TA]),
     'v_ul_axillary': ({'vi': 'Động mạch nách có sáu nhánh: động mạch ngực trên, động mạch cùng vai ngực, động mạch ngực ngoài, động mạch dưới vai, động mạch mũ cánh tay trước và động mạch mũ cánh tay sau.',
                        'en': 'The axillary artery has six branches: the superior thoracic, thoracoacromial, lateral thoracic, subscapular, anterior circumflex humeral and posterior circumflex humeral arteries.'}, [V, Y, UA]),
@@ -274,7 +274,7 @@ LINKS = [
 
 # origin facts (an artery: what it comes from; a vein: what forms it and what it drains into): (vi, en, sources)
 ORIGIN = {
-    'artery.axillary': ('Động mạch nách chạy tiếp theo động mạch dưới đòn, bắt đầu ở bờ ngoài xương sườn I, sau điểm giữa xương đòn.',
+    'artery.axillary': ('Động mạch nách tiếp theo động mạch dưới đòn, bắt đầu ở bờ ngoài xương sườn I, sau điểm giữa xương đòn.',
                         'The axillary artery is the continuation of the subclavian artery, beginning at the lateral border of the first rib, behind the midpoint of the clavicle.', [V, Y, TA, 'wp-axillary-artery']),
     'artery.superior_thoracic': ('Động mạch ngực trên là nhánh đầu tiên của động mạch nách, tách ra ở phía trên cơ ngực bé.',
                                  'The superior thoracic artery is the first branch of the axillary artery, arising above pectoralis minor.', [Y, UA, 'wp-axillary-artery']),
@@ -292,7 +292,7 @@ ORIGIN = {
                                            'The anterior circumflex humeral artery arises from the part of the axillary artery below pectoralis minor.', [Y, UA, 'els-anterior-circumflex-humeral-artery']),
     'artery.posterior_circumflex_humeral': ('Động mạch mũ cánh tay sau tách từ đoạn động mạch nách ở phía dưới cơ ngực bé.',
                                             'The posterior circumflex humeral artery arises from the part of the axillary artery below pectoralis minor.', [Y, UA, 'wp-posterior-humeral-circumflex-artery']),
-    'artery.brachial': ('Động mạch cánh tay chạy tiếp theo động mạch nách, bắt đầu ở giới hạn dưới của hố nách: bờ dưới cơ ngực lớn ở phía trước, bờ dưới cơ tròn lớn ở phía sau.',
+    'artery.brachial': ('Động mạch cánh tay tiếp theo động mạch nách, bắt đầu ở giới hạn dưới của hố nách: bờ dưới cơ ngực lớn ở phía trước, bờ dưới cơ tròn lớn ở phía sau.',
                         'The brachial artery is the continuation of the axillary artery, beginning at the lower limit of the axilla: the lower border of pectoralis major in front, that of teres major behind.', [V, Y, TA, 'wp-brachial-artery']),
     'artery.deep_brachial': ('Động mạch cánh tay sâu là nhánh đầu tiên của động mạch cánh tay, tách ra ngay dưới bờ dưới cơ tròn lớn.',
                              'The deep artery of arm is the first branch of the brachial artery, arising just below the lower border of teres major.', [Y, TA, 'wp-deep-artery-of-arm']),

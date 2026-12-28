@@ -72,8 +72,8 @@ FACTS = {
         sources=[VTT, 'wp-flexor-hallucis-brevis']),
     # adductor hallucis, p. 131
     ('lower_limb_muscles', 'f.m.adductor_hallucis.o'): dict(
-        vi='Nguyên ủy: đầu chéo: xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang: các khớp đốt bàn chân – đốt ngón chân III đến V.',
-        en='Origin: oblique head: the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; transverse head: the metatarsophalangeal joints of toes 3 to 5.',
+        vi='Nguyên ủy: đầu chéo ở xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang ở các khớp đốt bàn chân – đốt ngón chân III đến V.',
+        en='Origin: the oblique head arises from the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; the transverse head from the metatarsophalangeal joints of toes 3 to 5.',
         sources=[VTT, YHN_FOOT]),
     # flexor digiti minimi brevis of the foot, p. 132
     ('lower_limb_muscles', 'f.m.flexor_digiti_minimi_brevis.o'): dict(

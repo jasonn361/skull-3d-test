@@ -178,7 +178,7 @@ LEG = {
              'Some fibres of vastus medialis and vastus lateralis run down beside the patella and form the medial and lateral patellar retinacula.',
              [VTT, 'wp-patellar-tendon']),
             ('rupture', 'clinical',
-             'Đứt hoàn toàn gân cơ tứ đầu đùi: không duỗi được khớp gối; hay gặp hơn sau 40 tuổi.',
+             'Khi đứt hoàn toàn gân cơ tứ đầu đùi, người bệnh không duỗi được khớp gối; tổn thương này hay gặp hơn sau 40 tuổi.',
              'Complete rupture of the quadriceps tendon: the knee cannot be extended; more common after the age of 40.',
              ['sp-quadriceps-tendon-rupture', 'fsm-knee-extensor-mechanism'])],
         joins=[*(('origin', f'muscle.{m}', 'o') for m in ('rectus_femoris', 'vastus_lateralis', 'vastus_medialis', 'vastus_intermedius')), ('insertion', 'patella.base', 'i')],

@@ -63,7 +63,7 @@
    "about": "nerve.ilioinguinal",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh chậu bẹn vận động cơ chéo bụng trong và cơ ngang bụng, đồng thời chi phối cảm giác cho da phía trên mặt trong đùi và da vùng sinh dục ngoài phía trước.",
+    "vi": "Thần kinh chậu bẹn vận động cơ chéo bụng trong và cơ ngang bụng, đồng thời chi phối cảm giác cho da phần trên của mặt trong đùi và da phần trước của vùng sinh dục ngoài.",
     "en": "The ilio-inguinal nerve supplies internal oblique and transversus abdominis, and the skin of the upper medial part of the thigh and of the anterior part of the external genitalia."
    },
    "depth": "core",
@@ -101,7 +101,7 @@
    "about": "nerve.genitofemoral",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh sinh dục đùi vận động cơ bìu (nhánh sinh dục), đồng thời chi phối cảm giác cho da bìu phía trước và da phía trên mặt trước đùi (nhánh đùi).",
+    "vi": "Thần kinh sinh dục đùi vận động cơ bìu (nhánh sinh dục), đồng thời chi phối cảm giác cho da phần trước của bìu và da phần trên của mặt trước đùi (nhánh đùi).",
     "en": "The genitofemoral nerve supplies cremaster (genital branch), and the skin of the anterior part of the scrotum and of the upper anterior part of the thigh (femoral branch)."
    },
    "depth": "core",
@@ -2015,7 +2015,7 @@
    "about": "n_sacral_plexus",
    "kind": "origin",
    "text": {
-    "vi": "Đám rối cùng do thân thắt lưng cùng (L4–L5) và ngành trước của các thần kinh gai sống cùng 1 đến 4 (S1–S4) tạo nên.",
+    "vi": "Đám rối cùng được tạo nên bởi thân thắt lưng cùng (L4–L5) và ngành trước của các thần kinh gai sống cùng 1 đến 4 (S1–S4).",
     "en": "The sacral plexus is formed by the lumbosacral trunk (L4–L5) and the anterior rami of the first to fourth sacral spinal nerves (S1–S4)."
    },
    "depth": "core",

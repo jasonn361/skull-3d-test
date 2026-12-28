@@ -173,7 +173,7 @@ CARDS = {
                  [TYH_G, TMA_SYN, TMA_EL, TMA_RU]),
             NATURE,
             ('bare_strip', 'shape', 'extra',
-             'Ở phần lớn mọi người, một dải xương hẹp không có sụn chạy ngang qua giữa khuyết ròng rọc, ngăn cách sụn của mỏm khuỷu với sụn của mỏm vẹt.',
+             'Ở đa số người, một dải xương hẹp không có sụn chạy ngang qua giữa khuyết ròng rọc, ngăn cách sụn của mỏm khuỷu với sụn của mỏm vẹt.',
              'In most people a narrow strip of bare bone crosses the middle of the trochlear notch and separates the cartilage of the olecranon from that of the coronoid process.',
              [FOR, MOR, ISL, TOT, AO])],
     },

@@ -403,7 +403,7 @@
    "kind": "attachment",
    "text": {
     "vi": "Che phủ: mặt khớp ở mặt sau xương bánh chè.",
-    "en": "Covers: the articular surface on the posterior surface of the patella."
+    "en": "Covers: the articular surface of the patella, on its posterior aspect."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -892,7 +892,7 @@
    "about": "cart.trochlea_of_talus",
    "kind": "attachment",
    "text": {
-    "vi": "Che phủ: ròng rọc xương sên: mặt trên, mặt mắt cá trong và mặt mắt cá ngoài.",
+    "vi": "Che phủ: ròng rọc xương sên, gồm mặt trên, mặt mắt cá trong và mặt mắt cá ngoài.",
     "en": "Covers: the trochlea of the talus, namely its superior surface and its medial and lateral malleolar surfaces."
    },
    "depth": "core",

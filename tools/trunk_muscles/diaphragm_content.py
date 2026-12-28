@@ -58,7 +58,7 @@ PLACES = {
         ('passes', 'Đi qua lỗ này có động mạch chủ và ống ngực.', 'The aorta and the thoracic duct pass through it.', (VTT, YHN, TMA))]),
     'central_tendon': (('trung tâm gân của cơ hoành', ['gân trung tâm của cơ hoành'], 'central tendon of the diaphragm', []), 'centrum tendineum', [
         ('identity', 'Trung tâm gân là tấm gân hình ba lá nằm gần giữa cơ hoành, hơi lệch ra trước; các sợi cơ từ mọi phía bám tận vào đây.',
-         'The central tendon is a thin aponeurosis with three leaves, lying near the centre of the diaphragm but slightly nearer the front; the muscle fibres from all sides are inserted into it.', (YHN, WP, RP)),
+         'The central tendon is an aponeurosis with three leaves, lying near the centre of the diaphragm but slightly nearer the front; the muscle fibres from all sides are inserted into it.', (YHN, WP, RP)),
         ('pericardium', 'Mặt trên của trung tâm gân dính vào ngoại tâm mạc sợi.', 'Its upper surface is fused to the fibrous pericardium.', (TMA, RP, WP))]),
     'right_crus': (('cột trụ phải của cơ hoành', ['trụ phải của cơ hoành'], 'right crus of the diaphragm', []), 'crus dextrum', [
         ('identity', 'Cột trụ phải bám vào mặt trước của thân ba đốt sống thắt lưng trên (I đến III) và các đĩa gian đốt sống ở giữa; cột trụ này to và dài hơn cột trụ trái.',
@@ -68,7 +68,7 @@ PLACES = {
         ('identity', 'Cột trụ trái bám vào mặt trước của thân hai đốt sống thắt lưng trên (I và II) và đĩa gian đốt sống ở giữa; cột trụ này ngắn hơn cột trụ phải.',
          'The left crus arises from the anterior surfaces of the bodies of the upper two lumbar vertebrae (L1 and L2) and the intervertebral disc between them; it is shorter than the right crus.', (YHN, CRUS, TMA))]),
     'median_arcuate_ligament': (('dây chằng cung giữa', [], 'median arcuate ligament', []), 'lig. arcuatum medianum', [
-        ('identity', 'Dây chằng cung giữa là cung gân do bờ trong của hai cột trụ hợp lại ở đường giữa tạo nên; cung này bắt ngang qua phía trước động mạch chủ.',
+        ('identity', 'Dây chằng cung giữa là cung gân do bờ trong của hai cột trụ hợp lại ở đường giữa tạo nên; cung này bắc ngang qua phía trước động mạch chủ.',
          'The median arcuate ligament is the tendinous arch formed where the medial borders of the two crura unite in the midline; it crosses in front of the aorta.', (YHN, RP, CRUS))]),
     'medial_arcuate_ligament': (('dây chằng cung trong', [], 'medial arcuate ligament', ['medial lumbocostal arch']), 'lig. arcuatum mediale', [
         ('identity', 'Dây chằng cung trong là chỗ dày lên của mạc phủ phần trên cơ thắt lưng lớn, đi từ thân các đốt sống thắt lưng I và II đến mỏm ngang đốt sống thắt lưng I.',

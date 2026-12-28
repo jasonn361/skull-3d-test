@@ -15,7 +15,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch đùi chạy tiếp theo động mạch chậu ngoài, bắt đầu từ sau dây chằng bẹn.",
+      "vi": "Động mạch đùi tiếp theo động mạch chậu ngoài, bắt đầu từ sau dây chằng bẹn.",
       "en": "The femoral artery is the continuation of the external iliac artery, beginning behind the inguinal ligament.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_femoral.origin"
@@ -364,7 +364,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch khoeo chạy tiếp theo động mạch đùi, bắt đầu từ vòng gân cơ khép.",
+      "vi": "Động mạch khoeo tiếp theo động mạch đùi, bắt đầu từ vòng gân cơ khép.",
       "en": "The popliteal artery is the continuation of the femoral artery, beginning at the adductor hiatus.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_popliteal.origin"
@@ -608,7 +608,7 @@
    "text": {
     "core": [
      {
-      "vi": "Mạng mạch khớp gối do các động mạch gối trên và dưới của động mạch khoeo tiếp nối với các nhánh của động mạch đùi và động mạch chày trước tạo nên.",
+      "vi": "Mạng mạch khớp gối được tạo nên bởi các động mạch gối trên và dưới của động mạch khoeo tiếp nối với các nhánh của động mạch đùi và động mạch chày trước.",
       "en": "The genicular anastomosis is formed by the superior and inferior genicular arteries of the popliteal artery, which anastomose with branches of the femoral and anterior tibial arteries.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_genicular_anastomosis.origin"
@@ -805,7 +805,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch mu chân chạy tiếp theo động mạch chày trước sau khi động mạch này đi qua cổ chân.",
+      "vi": "Động mạch mu chân tiếp theo động mạch chày trước, sau khi động mạch này đi qua cổ chân.",
       "en": "The dorsalis pedis artery is the continuation of the anterior tibial artery beyond the ankle.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_dorsalis_pedis.origin"
@@ -1361,7 +1361,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch mông trên chạy tiếp theo thân sau động mạch chậu trong.",
+      "vi": "Động mạch mông trên tiếp theo thân sau động mạch chậu trong.",
       "en": "The superior gluteal artery is the continuation of the posterior trunk of the internal iliac artery.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_superior_gluteal.origin"
@@ -1492,7 +1492,7 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
+      "vi": "Tĩnh mạch đùi tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
       "en": "The femoral vein is the continuation of the popliteal vein from the adductor hiatus; behind the inguinal ligament it becomes the external iliac vein.",
       "facts_in_text": [
        "f.lower_limb_vessels.vein_femoral.origin"
@@ -2548,7 +2548,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch đùi chạy tiếp theo động mạch chậu ngoài, bắt đầu từ sau dây chằng bẹn.",
+      "vi": "Động mạch đùi tiếp theo động mạch chậu ngoài, bắt đầu từ sau dây chằng bẹn.",
       "en": "The femoral artery is the continuation of the external iliac artery, beginning behind the inguinal ligament.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_femoral.origin"
@@ -2972,7 +2972,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch khoeo chạy tiếp theo động mạch đùi, bắt đầu từ vòng gân cơ khép.",
+      "vi": "Động mạch khoeo tiếp theo động mạch đùi, bắt đầu từ vòng gân cơ khép.",
       "en": "The popliteal artery is the continuation of the femoral artery, beginning at the adductor hiatus.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_popliteal.origin"
@@ -3196,7 +3196,7 @@
    "text": {
     "core": [
      {
-      "vi": "Mạng mạch khớp gối do các động mạch gối trên và dưới của động mạch khoeo tiếp nối với các nhánh của động mạch đùi và động mạch chày trước tạo nên.",
+      "vi": "Mạng mạch khớp gối được tạo nên bởi các động mạch gối trên và dưới của động mạch khoeo tiếp nối với các nhánh của động mạch đùi và động mạch chày trước.",
       "en": "The genicular anastomosis is formed by the superior and inferior genicular arteries of the popliteal artery, which anastomose with branches of the femoral and anterior tibial arteries.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_genicular_anastomosis.origin"
@@ -3420,7 +3420,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch mu chân chạy tiếp theo động mạch chày trước sau khi động mạch này đi qua cổ chân.",
+      "vi": "Động mạch mu chân tiếp theo động mạch chày trước, sau khi động mạch này đi qua cổ chân.",
       "en": "The dorsalis pedis artery is the continuation of the anterior tibial artery beyond the ankle.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_dorsalis_pedis.origin"
@@ -4196,7 +4196,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch mông trên chạy tiếp theo thân sau động mạch chậu trong.",
+      "vi": "Động mạch mông trên tiếp theo thân sau động mạch chậu trong.",
       "en": "The superior gluteal artery is the continuation of the posterior trunk of the internal iliac artery.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_superior_gluteal.origin"
@@ -4396,7 +4396,7 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
+      "vi": "Tĩnh mạch đùi tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
       "en": "The femoral vein is the continuation of the popliteal vein from the adductor hiatus; behind the inguinal ligament it becomes the external iliac vein.",
       "facts_in_text": [
        "f.lower_limb_vessels.vein_femoral.origin"
@@ -4428,7 +4428,7 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
+      "vi": "Tĩnh mạch đùi tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
       "en": "The femoral vein is the continuation of the popliteal vein from the adductor hiatus; behind the inguinal ligament it becomes the external iliac vein.",
       "facts_in_text": [
        "f.lower_limb_vessels.vein_femoral.origin"

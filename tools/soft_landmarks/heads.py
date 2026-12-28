@@ -105,7 +105,7 @@ HEADS = {
                  'Semispinalis cervicis runs from the transverse processes of T1 to T6 up to the spinous processes of C2 to C5.', (KH_BACK, W_SEMI))]),
             'capitis': (None, 'm. semispinalis capitis', [
                 (IS, 'Cơ bán gai đầu đi từ các đốt sống cổ IV đến ngực VI lên xương chẩm, giữa đường gáy trên và đường gáy dưới.',
-                 'Semispinalis capitis runs from the vertebrae C4 to T6 up to the occipital bone, between the superior and the inferior nuchal line.', (KH_BACK, W_SEMI, 'uams-back-muscles'))])},
+                 'Semispinalis capitis runs from vertebrae C4 to T6 up to the occipital bone, between the superior and inferior nuchal lines.', (KH_BACK, W_SEMI, 'uams-back-muscles'))])},
         'multifidus': {
             'lumborum': (None, 'm. multifidus lumborum', [
                 (IS, 'Phần thắt lưng đi từ xương cùng và mỏm núm vú các đốt sống thắt lưng chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.',

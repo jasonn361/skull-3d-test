@@ -186,7 +186,7 @@ LANDMARKS = {
 # memory tips: from the checked facts (the names say where each one is); no circulating mnemonic was found in the sources
 TIPS = {
     'nose.septal_cartilage': {
-        'vi': 'Tên đã nói chỗ: “vách” là bức vách ngăn. Sụn vách mũi là phần sụn, ở phía trước, của vách ngăn hai ổ mũi; phần xương (mảnh thẳng đứng xương sàng, xương lá mía) ở phía sau.',
+        'vi': 'Tên đã cho biết vị trí: “vách” là vách ngăn. Sụn vách mũi là phần sụn ở phía trước của vách ngăn hai ổ mũi; phần xương (mảnh thẳng đứng xương sàng, xương lá mía) ở phía sau.',
         'en': 'The name gives the place: septal means “of the partition”. It is the cartilage in the anterior part of the wall between the two nasal cavities; the bone (perpendicular plate of the ethmoid, vomer) lies behind.',
         'why_vi': 'Từ trước ra sau, vách mũi là sụn rồi mới đến xương.',
         'why_en': 'From front to back the septum is cartilage first, then bone.',

@@ -40,17 +40,17 @@ _MF_A = ('helps to hold the lateral meniscus in place; not present in every knee
          'giúp giữ sụn chêm ngoài tại chỗ; không phải gối nào cũng có')
 INFO = {
     'patellar': {
-        'o': ('the apex of the patella to the tibial tuberosity', 'đỉnh xương bánh chè tới lồi củ chày', ['wp-patellar-tendon', KK, 'yhn-lower-limb-joints']),
-        'a': ('the downward continuation of the tendon of quadriceps femoris, from the patella to the tibia', 'phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày',
+        'o': ('from the apex of the patella to the tibial tuberosity', 'từ đỉnh xương bánh chè tới lồi củ chày', ['wp-patellar-tendon', KK, 'yhn-lower-limb-joints']),
+        'a': ('it continues the tendon of quadriceps femoris from the patella to the tibia', 'phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày',
               ['wp-patellar-tendon', KK])},
     'anterior_meniscofemoral': {
-        'o': ('the posterior horn of the lateral meniscus, upwards and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
-              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
+        'o': ('from the posterior horn of the lateral meniscus, upwards and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
+              'từ sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
               ['wp-anterior-meniscofemoral', 'els-anterior-meniscofemoral', KK, 'yhn-lower-limb-joints']),
         'a': (_MF_A[0], _MF_A[1], ['wp-anterior-meniscofemoral', 'els-anterior-meniscofemoral', KK])},
     'posterior_meniscofemoral': {
-        'o': ('the posterior horn of the lateral meniscus, upwards and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
-              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
+        'o': ('from the posterior horn of the lateral meniscus, upwards and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
+              'từ sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
               ['wp-posterior-meniscofemoral', 'els-posterior-meniscofemoral', KK, 'yhn-lower-limb-joints']),
         'a': (_MF_A[0], _MF_A[1], ['wp-anterior-meniscofemoral', 'els-posterior-meniscofemoral', KK])},
     'medial_patellar_retinaculum': {

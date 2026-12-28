@@ -32,7 +32,7 @@ L.update({
         A=('The thyrohyoid membrane runs from the upper border of the thyroid cartilage to the hyoid bone (the upper margin of the posterior surface of its body and its greater horns).',
            'Màng giáp móng đi từ bờ trên sụn giáp tới xương móng (bờ trên mặt sau thân và sừng lớn).',
            ['wp-thyrohyoid-membrane', TMA_LX, YK], [THY, HYO + '.body', HYO + '.greater_horn']),
-        F=('Its thinner side parts are pierced by the superior laryngeal vessels and the internal branch of the superior laryngeal nerve.',
+        F=('Its thinner lateral parts transmit the superior laryngeal vessels and the internal branch of the superior laryngeal nerve.',
            'Phần bên mỏng của màng có bó mạch thanh quản trên và nhánh trong thần kinh thanh quản trên xuyên qua.',
            ['wp-thyrohyoid-membrane', TMA_LX, WSU])),
     'median_thyrohyoid': dict(
@@ -66,7 +66,7 @@ L.update({
     'quadrangular_membrane': dict(
         vi='màng tứ giác', en='quadrangular membrane', la='membrana quadrangularis', draft=True, src=[YK], bones=[EPI, ARY, THY],
         A=('The quadrangular membrane extends between the lateral margin of the epiglottis (and the angle of the thyroid cartilage) in front and the arytenoid cartilage behind.',
-           'Màng tứ giác căng giữa bờ bên sụn nắp thanh môn (và góc sụn giáp) ở phía trước với sụn phễu ở phía sau.',
+           'Màng tứ giác căng từ bờ bên sụn nắp thanh môn (và góc sụn giáp) ở phía trước đến sụn phễu ở phía sau.',
            ['wp-quadrangular-membrane', TMA_LX, YK], [EPI, ARY, THY]),
         F=('Its free lower edge is thickened to form the vestibular ligament.', 'Bờ dưới tự do của màng dày lên tạo thành dây chằng tiền đình.',
            ['wp-quadrangular-membrane', TMA_LX, WSU])),

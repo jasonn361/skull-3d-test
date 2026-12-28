@@ -142,7 +142,7 @@ FUNCTION = {
                [YH, KC]),
     'vestibulocochlear': ('Thần kinh tiền đình – ốc tai là thần kinh cảm giác của thính giác (phần ốc tai) và thăng bằng (phần tiền đình).',
                           'The vestibulocochlear nerve is the sensory nerve of hearing (its cochlear part) and balance (its vestibular part).', [YH, KC]),
-    'glossopharyngeal': ('Thần kinh lưỡi – hầu vận động cơ trâm hầu, chi phối cảm giác (cả vị giác) cho một phần ba sau lưỡi và hầu, và chi phối tiết dịch cho tuyến mang tai.',
+    'glossopharyngeal': ('Thần kinh lưỡi – hầu vận động cơ trâm hầu, chi phối cảm giác (kể cả vị giác) cho một phần ba sau lưỡi và hầu, và chi phối sự tiết dịch của tuyến mang tai.',
                          'The glossopharyngeal nerve supplies stylopharyngeus, carries sensation (including taste) from the posterior third of the tongue and the pharynx, and supplies secretomotor fibres to the parotid gland.',
                          [YH, KC]),
     'vagus': ('Thần kinh lang thang vận động các cơ của hầu và thanh quản và mang các sợi đối giao cảm tới các tạng ngực và bụng.',

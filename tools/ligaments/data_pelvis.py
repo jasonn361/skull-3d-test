@@ -56,7 +56,7 @@ L = {
            'Dây chằng cùng ụ ngồi đi từ phía sau xương chậu, bờ bên xương cùng và xương cụt tới ụ ngồi.',
            ['kh-joints-ligaments-vertebral-column', 'wp-sacrotuberous-ligament'], ['hip_bone.ischial_tuberosity', 'sacrum.dorsal_surface']),
         F=('With the sacrospinous ligament it converts the sciatic notches into the greater and lesser sciatic foramina.',
-           'Cùng dây chằng cùng gai ngồi, dây chằng biến các khuyết ngồi thành lỗ ngồi lớn và lỗ ngồi bé.',
+           'Cùng với dây chằng cùng gai ngồi, dây chằng này biến các khuyết ngồi thành lỗ ngồi lớn và lỗ ngồi bé.',
            ['wp-greater-sciatic-foramen', 'tma-hip-bone', 'wp-lesser-sciatic-foramen'])),
     'sacrospinous': dict(
         known=True, la='lig. sacrospinale', bones=['sacrum', 'coccyx', 'hip_bone'],
@@ -64,7 +64,7 @@ L = {
            'Dây chằng cùng gai ngồi đi từ bờ bên phần dưới xương cùng và xương cụt tới gai ngồi.',
            ['kh-joints-ligaments-vertebral-column', 'wp-sacrospinous-ligament'], ['hip_bone.ischial_spine']),
         F=('It converts the greater sciatic notch into the greater sciatic foramen and, with the sacrotuberous ligament, the lesser notch into the lesser sciatic foramen.',
-           'Dây chằng biến khuyết ngồi lớn thành lỗ ngồi lớn và, cùng dây chằng cùng ụ ngồi, biến khuyết ngồi bé thành lỗ ngồi bé.',
+           'Dây chằng biến khuyết ngồi lớn thành lỗ ngồi lớn và, cùng với dây chằng cùng ụ ngồi, biến khuyết ngồi bé thành lỗ ngồi bé.',
            ['wp-sacrospinous-ligament', 'wp-greater-sciatic-foramen', 'tma-hip-bone'])),
     'iliolumbar': dict(
         vi='dây chằng chậu thắt lưng', en='iliolumbar ligament', la='lig. iliolumbale', draft=True, bones=['vertebra_l5', 'vertebra_l4', 'hip_bone'],
@@ -78,7 +78,7 @@ L = {
         A=('The obturator membrane is attached to the margin of the obturator foramen and almost closes it, leaving the obturator canal superiorly.',
            'Màng bịt bám vào bờ lỗ bịt và đóng gần kín lỗ này, chỉ chừa lại ống bịt ở phía trên.',
            ['wp-obturator-membrane', 'els-obturator-membrane', 'wp-obturator-foramen'], ['hip_bone.obturator_foramen']),
-        F=('It provides a wide surface for the attachment of obturator internus and obturator externus.',
+        F=('It provides a large surface for the attachment of obturator internus and obturator externus.',
            'Màng là chỗ bám rộng cho cơ bịt trong và cơ bịt ngoài.', ['els-obturator-membrane', 'wp-obturator-membrane'])),
     'interpubic_disc': dict(
         vi='đĩa gian mu', en='interpubic disc', la='discus interpubicus', draft=True, bones=['hip_bone'],
@@ -145,7 +145,7 @@ L = {
            'Dây chằng cùng – cụt bên đi từ góc dưới ngoài xương cùng tới mỏm ngang xương cụt, mỗi bên có một dây chằng.',
            ['wp-lateral-sacrococcygeal-ligament', 'kh-sacrococcygeal-joint', 'els-lateral-sacrococcygeal'], ['sacrum', 'coccyx']),
         F=('With the other sacrococcygeal ligaments it stabilises the joint; with the sacrum and the coccyx it bounds a foramen for the anterior ramus of the fifth sacral nerve.',
-           'Cùng các dây chằng cùng – cụt khác, dây chằng giữ vững khớp; cùng với xương cùng và xương cụt, dây chằng giới hạn một lỗ cho nhánh trước của dây thần kinh cùng thứ năm đi qua.',
+           'Cùng với các dây chằng cùng – cụt khác, dây chằng này giữ vững khớp; cùng với xương cùng và xương cụt, dây chằng giới hạn một lỗ cho nhánh trước của dây thần kinh cùng thứ năm đi qua.',
            ['wp-lateral-sacrococcygeal-ligament', 'rp-coccyx', 'imaios-lateral-sacrococcygeal', 'kh-sacrococcygeal-joint'])),
 }
 

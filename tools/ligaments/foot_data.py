@@ -108,43 +108,43 @@ TREE_FOOT = [
 # name -> {'o': (en, vi, [sources]) attachments, 'a': (en, vi, [sources]) function}; every line two sources that agree
 INFO = {
     'lateral_talocalcaneal': {
-        'o': ('the lateral surface of the talus (its lateral process) to the lateral surface of the calcaneus', 'mặt ngoài xương sên (mỏm ngoài) tới mặt ngoài xương gót', ['wp-lateral-talocalcaneal', KS]),
+        'o': ('from the lateral surface of the talus (its lateral process) to the lateral surface of the calcaneus', 'từ mặt ngoài xương sên (mỏm ngoài) tới mặt ngoài xương gót', ['wp-lateral-talocalcaneal', KS]),
         'a': ('strengthens the capsule of the subtalar joint', 'tăng cường bao khớp dưới sên', [TS, KS])},
     'medial_talocalcaneal': {
-        'o': ('the medial tubercle of the talus to the sustentaculum tali of the calcaneus', 'củ trong xương sên tới mỏm đỡ sên của xương gót', ['wp-medial-talocalcaneal', KS]),
+        'o': ('from the medial tubercle of the talus to the sustentaculum tali of the calcaneus', 'từ củ trong xương sên tới mỏm đỡ xương sên của xương gót', ['wp-medial-talocalcaneal', KS]),
         'a': ('strengthens the capsule of the subtalar joint', 'tăng cường bao khớp dưới sên', [TS, KS])},
     'posterior_talocalcaneal': {
-        'o': ('the lateral tubercle of the talus to the upper, medial part of the calcaneus', 'củ ngoài xương sên tới phần trên trong xương gót', ['wp-posterior-talocalcaneal', KS]),
+        'o': ('from the lateral tubercle of the talus to the upper, medial part of the calcaneus', 'từ củ ngoài xương sên tới phần trên trong xương gót', ['wp-posterior-talocalcaneal', KS]),
         'a': ('strengthens the capsule of the subtalar joint', 'tăng cường bao khớp dưới sên', [TS, KS])},
     'talonavicular': {
-        'o': ('the neck of the talus to the dorsal surface of the navicular', 'cổ xương sên tới mặt mu xương ghe', ['wp-talonavicular', KF]),
+        'o': ('from the neck of the talus to the dorsal surface of the navicular', 'từ cổ xương sên tới mặt mu xương ghe', ['wp-talonavicular', KF]),
         'a': ('strengthens the talocalcaneonavicular joint on its dorsal side', 'tăng cường khớp sên – gót – ghe ở mặt mu', ['wp-talocalcaneonavicular', KF])},
     'plantar_calcaneonavicular': {
-        'o': ('the anterior margin of the sustentaculum tali of the calcaneus to the plantar surface of the navicular', 'bờ trước mỏm đỡ sên của xương gót tới mặt gan chân xương ghe', ['wp-spring-ligament', 'wp-talocalcaneonavicular', KF]),
+        'o': ('from the anterior margin of the sustentaculum tali of the calcaneus to the plantar surface of the navicular', 'từ bờ trước mỏm đỡ xương sên của xương gót tới mặt gan chân xương ghe', ['wp-spring-ligament', 'wp-talocalcaneonavicular', KF]),
         'a': ('supports the head of the talus as part of its socket and helps to maintain the medial longitudinal arch of the foot', 'đỡ chỏm xương sên như một phần ổ khớp và giúp giữ vòm dọc trong của bàn chân', ['wp-talocalcaneonavicular', 'els-spring-ligament'])},
     'bifurcate': {
-        'o': ('the superior surface of the anterior part of the calcaneus, dividing anteriorly in the shape of a Y into a part to the cuboid and a part to the navicular', 'mặt trên phần trước xương gót, chia đôi hình chữ Y ở trước thành một phần tới xương hộp và một phần tới xương ghe', ['wp-bifurcate', KF]),
+        'o': ('from the superior surface of the anterior part of the calcaneus, dividing anteriorly in the shape of a Y into a part to the cuboid and a part to the navicular', 'từ mặt trên phần trước xương gót, chia đôi hình chữ Y ở trước thành một phần tới xương hộp và một phần tới xương ghe', ['wp-bifurcate', KF]),
         'a': ('strengthens the talocalcaneonavicular joint on its lateral side', 'tăng cường khớp sên – gót – ghe ở phía ngoài', ['wp-talocalcaneonavicular', KF])},
     'dorsal_calcaneocuboid': {
-        'o': ('the calcaneus to the cuboid, on the dorsal surface of the calcaneocuboid joint', 'xương gót tới xương hộp, ở mặt mu của khớp gót – hộp', ['wp-dorsal-calcaneocuboid', 'els-dorsal-calcaneocuboid']),
+        'o': ('from the calcaneus to the cuboid, on the dorsal surface of the calcaneocuboid joint', 'từ xương gót tới xương hộp, ở mặt mu của khớp gót – hộp', ['wp-dorsal-calcaneocuboid', 'els-dorsal-calcaneocuboid']),
         'a': ('strengthens the capsule of the calcaneocuboid joint', 'tăng cường bao khớp gót – hộp', ['wp-calcaneocuboid-joint', 'els-dorsal-calcaneocuboid'])},
     'plantar_calcaneocuboid': {
-        'o': ('the anterior tubercle on the plantar surface of the calcaneus to the plantar surface of the cuboid', 'củ trước ở mặt gan chân xương gót tới mặt gan chân xương hộp', ['wp-short-plantar', KF]),
+        'o': ('from the anterior tubercle on the plantar surface of the calcaneus to the plantar surface of the cuboid', 'từ củ trước ở mặt gan chân xương gót tới mặt gan chân xương hộp', ['wp-short-plantar', KF]),
         'a': ('lies deep to the long plantar ligament and connects the calcaneus to the cuboid on the plantar aspect', 'nằm sâu dưới dây chằng gan chân dài, nối xương gót với xương hộp ở gan chân', ['wp-short-plantar', 'els-short-plantar'])},
     'long_plantar': {
-        'o': ('the plantar surface of the calcaneus to the tuberosity of the cuboid, its superficial fibres continuing to the bases of the metatarsals', 'mặt gan chân xương gót tới lồi củ xương hộp, các thớ nông đi tiếp tới nền các xương đốt bàn chân', ['wp-long-plantar', KF, 'els-long-plantar']),
+        'o': ('from the plantar surface of the calcaneus to the tuberosity of the cuboid, its superficial fibres continuing to the bases of the metatarsals', 'từ mặt gan chân xương gót tới lồi củ xương hộp; các thớ nông đi tiếp tới nền các xương đốt bàn chân', ['wp-long-plantar', KF, 'els-long-plantar']),
         'a': ('the longest ligament of the foot; it converts the groove on the inferior surface of the cuboid into a tunnel for the tendon of fibularis longus', 'dây chằng dài nhất của bàn chân; biến rãnh dưới xương hộp thành đường hầm cho gân cơ mác dài', ['wp-long-plantar', 'els-long-plantar'])},
     'dorsal_cuboideonavicular': {
-        'o': ('the navicular to the cuboid, on their dorsal surfaces', 'xương ghe tới xương hộp, ở mặt mu', ['wp-cuboideonavicular-joint', KF]),
+        'o': ('from the navicular to the cuboid, on their dorsal surfaces', 'từ xương ghe tới xương hộp, ở mặt mu', ['wp-cuboideonavicular-joint', KF]),
         'a': ('stabilises the cuboideonavicular joint', 'giữ vững khớp hộp – ghe', ['wp-cuboideonavicular-joint', KF])},
     'plantar_cuboideonavicular': {
-        'o': ('the navicular to the cuboid, on their plantar surfaces', 'xương ghe tới xương hộp, ở mặt gan chân', ['wp-cuboideonavicular-joint', KF]),
+        'o': ('from the navicular to the cuboid, on their plantar surfaces', 'từ xương ghe tới xương hộp, ở mặt gan chân', ['wp-cuboideonavicular-joint', KF]),
         'a': ('stabilises the cuboideonavicular joint', 'giữ vững khớp hộp – ghe', ['wp-cuboideonavicular-joint', KF])},
     'dorsal_cuneonavicular': {
-        'o': ('the navicular to each of the three cuneiforms, on the dorsal side', 'xương ghe tới từng xương chêm, ở mặt mu', ['wp-cuneonavicular-joint', KF]),
+        'o': ('from the navicular to each of the three cuneiforms, on the dorsal side', 'từ xương ghe tới từng xương chêm, ở mặt mu', ['wp-cuneonavicular-joint', KF]),
         'a': ('stabilise the cuneonavicular joint', 'giữ vững khớp chêm – ghe', ['wp-cuneonavicular-joint', KF])},
     'plantar_cuneonavicular': {
-        'o': ('the navicular to the cuneiforms, on the plantar side, arranged like the dorsal ones', 'xương ghe tới các xương chêm, ở mặt gan chân, sắp xếp như các dây chằng mu chân', ['wp-cuneonavicular-joint', KF]),
+        'o': ('from the navicular to the cuneiforms, on the plantar side, arranged like the dorsal ones', 'từ xương ghe tới các xương chêm, ở mặt gan chân, sắp xếp như các dây chằng mu chân', ['wp-cuneonavicular-joint', KF]),
         'a': ('stabilise the cuneonavicular joint', 'giữ vững khớp chêm – ghe', ['wp-cuneonavicular-joint', KF])},
     'dorsal_intercuneiform': {
         'o': ('transverse bands between the dorsal surfaces of adjacent cuneiforms', 'các dải ngang nối mặt mu các xương chêm kề nhau', ['wp-intercuneiform-joints', KF]),
@@ -156,10 +156,10 @@ INFO = {
         'o': ('between the facing, non-articular surfaces of the cuneiforms', 'giữa các mặt không tiếp khớp đối diện nhau của các xương chêm', ['wp-intercuneiform-joints', KF]),
         'a': ('stabilise the intercuneiform joints', 'giữ vững các khớp gian chêm', ['wp-intercuneiform-joints', KF])},
     'dorsal_cuneocuboid': {
-        'o': ('the lateral cuneiform to the cuboid, on the dorsal side', 'xương chêm ngoài tới xương hộp, ở mặt mu', ['wp-intercuneiform-joints', KF]),
+        'o': ('from the lateral cuneiform to the cuboid, on the dorsal side', 'từ xương chêm ngoài tới xương hộp, ở mặt mu', ['wp-intercuneiform-joints', KF]),
         'a': ('stabilises the cuneocuboid joint', 'giữ vững khớp chêm – hộp', ['wp-intercuneiform-joints', KF])},
     'plantar_cuneocuboid': {
-        'o': ('the lateral cuneiform to the cuboid, on the plantar side', 'xương chêm ngoài tới xương hộp, ở mặt gan chân', ['wp-intercuneiform-joints', KF]),
+        'o': ('from the lateral cuneiform to the cuboid, on the plantar side', 'từ xương chêm ngoài tới xương hộp, ở mặt gan chân', ['wp-intercuneiform-joints', KF]),
         'a': ('stabilises the cuneocuboid joint', 'giữ vững khớp chêm – hộp', ['wp-intercuneiform-joints', KF])},
     'interosseous_cuneocuboid': {
         'o': ('between the facing, non-articular surfaces of the lateral cuneiform and the cuboid', 'giữa các mặt không tiếp khớp đối diện của xương chêm ngoài và xương hộp', ['wp-intercuneiform-joints', KF]),
@@ -196,7 +196,7 @@ INFO = {
         'a': ('holds the heads of the metatarsals together', 'giữ chỏm các xương đốt bàn chân với nhau', ['wp-deep-transverse-metatarsal', 'els-deep-transverse-metatarsal'])},
     'ip_capsules_foot': {
         'o': ('around each interphalangeal joint of the toes', 'bao quanh mỗi khớp gian đốt ngón chân', ['wp-ip-joints-foot', KF]),
-        'a': ('enclose the interphalangeal (hinge) joints; one plantar and two collateral ligaments strengthen each', 'bao các khớp gian đốt ngón chân bọc quanh các khớp này (khớp bản lề); mỗi khớp được một dây chằng gan chân và hai dây chằng bên tăng cường', ['wp-ip-joints-foot', 'els-ip-joints-foot'])},
+        'a': ('enclose the interphalangeal (hinge) joints; one plantar and two collateral ligaments strengthen each', 'bao khớp bọc quanh các khớp gian đốt ngón chân (khớp bản lề); mỗi khớp được một dây chằng gan chân và hai dây chằng bên tăng cường', ['wp-ip-joints-foot', 'els-ip-joints-foot'])},
     'ip_collateral_foot': {
         'o': ('two at each interphalangeal joint of the toes, one on each side', 'hai dây ở mỗi khớp gian đốt ngón chân, mỗi bên một dây', ['wp-ip-joints-foot', KF]),
         'a': ('strengthen the capsule of the interphalangeal joints on each side', 'tăng cường hai bên bao khớp gian đốt ngón chân', [KF, 'els-ip-joints-foot'])},

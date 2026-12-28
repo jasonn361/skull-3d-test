@@ -27,21 +27,43 @@ left out. Names are not this folder's business: they follow the VTT book and Ter
 - A list of names inside a sentence has `and` / `và` before its last name: "a, b and c", "a, b và c". The page's
   code makes such a list with `listOf()` of `js/i18n.js`, never with `.join( ', ' )`. A list after a label
   ("Kinds: a, b, c") stays a comma list.
+- Rewording adds nothing and loses nothing. Every word of quantity or frequency ("only", "mostly", "in some
+  people", "chỉ", "phần lớn"), every region word ("of the wrist") and every limit of the old sentence stands in
+  the new one, and no new one comes in, however true it is.
+- A label is followed by one colon only. Two ends: `Attachments: from A to B`, `Chỗ bám: từ A tới B`. Two
+  parts: `Origin: the anterior belly arises from …; the posterior belly from …`, `Nguyên ủy: bụng trước ở …;
+  bụng sau ở …`.
+- A sentence that the app shows never says that the sources differ on a fact: a disputed fact is not shown at
+  all, so the disputed part is left out and what all sources agree on stays. (A row of a card is hidden while
+  one of its facts is not cross-checked: `sentences()` in `js/content.js`. A text stored with a disputed fact
+  may say "Textbooks differ", "Các sách ghi khác nhau": nobody sees it until the fact is settled.)
+- The question "X: what is notable?" / "X: có đặc điểm gì?" stays as the build tools write it.
+
+A second reader who had not written the sentences read a random sample on 2026-12-28. The rules marked
+"second reading" below were too strict before it, or were missing.
 
 ### Vietnamese
 
 | Not | But |
 | --- | --- |
-| `nó`, `chúng`, `của nó` for a bone, a muscle or any part | name the part again, or `xương này`, `cơ này`, `hai xương này`, `mặt khớp này`; or carry on without a subject (`Phía trên là …`) |
+| `nó`, `của nó` for a bone, a muscle or any part; `chúng` with no plural named before it | name the part again, or `xương này`, `cơ này`, `hai xương này`, `mặt khớp này`; or carry on without a subject (`Phía trên là …`). `chúng`, `của chúng` are right after a plural just named in the same sentence: `liên kết các xương cổ tay với nhau và giữ vững chúng` (second reading) |
 | `bám từ`, `bám gốc từ`, `bắt nguồn từ` for a muscle | origin: `có nguyên ủy ở …`; insertion: `bám tận vào …`; any attachment: `bám vào …`, `là chỗ bám của …` |
-| `được cấp máu bởi …`, `được chi phối bởi …` | `do động mạch … cấp máu`, `do thần kinh … chi phối` |
-| bones that `gặp nhau`; a surface that `khớp với` | `khớp với nhau`, `tiếp khớp với …`, `tại khớp gối` |
+| `được cấp máu bởi …`, `được chi phối bởi …`, `được tạo bởi …` with a short agent | `do động mạch … cấp máu`, `do thần kinh … chi phối`, `do … tạo nên` |
+| `do … cấp máu`, `do … tạo nên` with a long agent (a list, from about 12 words or 60 letters): the verb comes too late | `được cấp máu bởi a, b, c và d`, `được tạo nên bởi …`, `được chi phối bởi …`, or the sentence turned round with `gồm` (second reading) |
+| two bones or two articular surfaces at a joint that `gặp nhau` | `khớp với nhau`, `khớp với …`, `tiếp khớp với …`, `tại khớp gối` (`khớp với` and `tiếp khớp với` are both right) |
+| two rami, borders, lines, lips, curves or sutures that `khớp với nhau` | only bones and articular surfaces `khớp`: `hai ngành này gặp nhau ở khớp mu`; also `hợp lại ở đường giữa`, `liên tiếp với`, `tiếp giáp` (second reading) |
 | `Tên … đến từ chữ Latin …, nghĩa là …` | `Tên … bắt nguồn từ tiếng Latin …, có nghĩa là …`; `từ Latin …` (a word, not a letter) |
 | `u nhỏ`, `cục xương` | `củ`, `mấu`, `chỗ xương nhô lên` |
 | `sần sùi` | `gồ ghề` |
 | `chĩa xuống`, `chúc xuống` | `hướng xuống dưới` |
 | `cái gờ`, `cái nêm`, `xòe ra như cái quạt` | `gờ xương`, `hình nêm`, `tỏa ra hình quạt` |
-| `băng chéo`, `băng qua` | `bắt chéo` |
+| `băng chéo` | `bắt chéo`, only for crossing at an angle |
+| `bắt ngang`, `vắt ngang` | `bắc ngang (qua)` for a part that lies across another; `chạy qua`, `đi qua` for a plain course (`chạy qua gan chân`) (second reading) |
+| `chạy tiếp theo …`, `là sự tiếp tục của …` (a vessel) | `Động mạch khoeo tiếp theo động mạch đùi` (second reading) |
+| `trên mặt lưng`, `trên mặt ngoài`, `trên bờ dưới` after a landmark's name (reads as "upper") | `ở mặt lưng`, `ở mặt ngoài`, `thuộc bờ dưới` (second reading) |
+| `cùng xương cùng`, `gần nằm ngang`, `gần phẳng` | `cùng với xương cùng`, `gần như nằm ngang`, `gần như phẳng` (second reading) |
+| `“cằm” là cằm (gai cằm)` (a name's part explained by itself) | `“cằm” chỉ gai cằm` (second reading) |
+| `giữ các xương cổ tay với nhau` (word for word from "holds together") | `liên kết các xương cổ tay với nhau` (second reading) |
 | `máu nuôi kém` | `được cấp máu kém` |
 | `hai chân` (the limbs), `phụ duỗi`, `dựng nên`, `tả` | `hai chi dưới`, `hỗ trợ duỗi`, `tạo nên`, `mô tả` |
 | `Sách khác nhau`, `Sách Việt`, `mỗi nguồn ghi một khác` | `Các sách ghi khác nhau`, `Sách giải phẫu Việt Nam`, `khác nhau tùy tài liệu` |
@@ -58,7 +80,11 @@ left out. Names are not this folder's business: they follow the VTT book and Ter
 | --- | --- |
 | `you can feel it`, `Hold it …`, `Doctors use …` | `is subcutaneous and can be palpated`, `The bone is placed …`, `is used clinically to …` |
 | `inner / outer side`, `the front / back of the tibia`, `top`, `underside` | `medial / lateral`, `anterior / posterior surface (aspect, part)`, `superior`, `inferior surface`; `internal / external` for the skull and for hollow parts |
-| bones that `meet` at a joint or a suture | `articulates with … at the …`; two sutures or two borders may meet |
+| bones or articular surfaces that `meet` at a joint or a suture | `articulates with … at the …`; two sutures, borders, rami, lines or lips meet (`the ischiopubic rami of the two sides, which meet at the pubic symphysis`) (second reading) |
+| `the head of femur`, `the neck of talus` inside a sentence | `the head of the femur`: a bone's name takes `the` in a sentence; a muscle's name takes none (second reading) |
+| `Acting together: extends …` for a muscle of both sides | `Acting alone, rotates …; acting together, the two muscles extend …` (second reading) |
+| `On the third rib, a typical rib: …` | `The third rib is a typical rib; …` (second reading) |
+| `flexes … to the side` in a card's action line | `flexes … laterally` (the Play row labels keep their plain words) |
 | `bump`, `knob`, `bony block` | the kind of projection: `tubercle`, `tuberosity`, `process`, `prominence`, `eminence` |
 | `sits`, `makes / is made by`, `holds` (a cavity), `breaks` | `lies`, `forms / is formed by`, `contains`, `may fracture` |
 | `the X tendon`, `receives X` | `the tendon of X`, `gives insertion to X`, `gives attachment to X` |

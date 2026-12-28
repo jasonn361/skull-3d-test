@@ -545,7 +545,7 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ cằm lưỡi cho biết chỗ bám của cơ này: “cằm” là cằm (gai cằm), “lưỡi” là lưỡi.",
+      "vi": "Tên cơ cằm lưỡi cho biết chỗ bám của cơ này: “cằm” chỉ gai cằm, “lưỡi” chỉ lưỡi.",
       "en": "The name genioglossus spells out its attachments: genio- = chin, glossus- = tongue."
      },
      "why": {
@@ -602,7 +602,7 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ móng lưỡi cho biết chỗ bám của cơ này: “móng” là xương móng, “lưỡi” là lưỡi.",
+      "vi": "Tên cơ móng lưỡi cho biết chỗ bám của cơ này: “móng” chỉ xương móng, “lưỡi” chỉ lưỡi.",
       "en": "The name hyoglossus spells out its attachments: hyoid- = hyoid bone, glossus- = tongue."
      },
      "why": {
@@ -843,7 +843,7 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ trâm móng cho biết chỗ bám của cơ này: “trâm” là mỏm trâm, “móng” là xương móng.",
+      "vi": "Tên cơ trâm móng cho biết chỗ bám của cơ này: “trâm” chỉ mỏm trâm, “móng” chỉ xương móng.",
       "en": "The name stylohyoid spells out its attachments: stylo- = styloid process, hyoid- = hyoid bone."
      },
      "why": {
@@ -987,7 +987,7 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ hàm móng cho biết chỗ bám của cơ này: “hàm” là xương hàm dưới, “móng” là xương móng.",
+      "vi": "Tên cơ hàm móng cho biết chỗ bám của cơ này: “hàm” chỉ xương hàm dưới, “móng” chỉ xương móng.",
       "en": "The name mylohyoid spells out its attachments: mylo- = mandible, hyoid- = hyoid bone."
      },
      "why": {
@@ -1131,7 +1131,7 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "Tên cơ cằm móng cho biết chỗ bám của cơ này: “cằm” là cằm (gai cằm), “móng” là xương móng.",
+      "vi": "Tên cơ cằm móng cho biết chỗ bám của cơ này: “cằm” chỉ gai cằm, “móng” chỉ xương móng.",
       "en": "The name geniohyoid spells out its attachments: genio- = chin, hyoid- = hyoid bone."
      },
      "why": {
