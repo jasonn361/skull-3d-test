@@ -55,6 +55,71 @@
     return out;
   };
 
+  // ---- looking inside
+  // Every call to the chip, and with methods every function of the app's own objects: how often, and how long by itself (without what it calls).
+  // each: after every drawing and every upload the page waits until the browser's other side has taken it (in Safari the chip is served by a process of its
+  // own), so that a program that is built at its first drawing shows up there. end( n ): ms a picture, over n pictures; the longest calls to the chip.
+  const spy = ( { each = false, methods = false } = {} ) => {
+    const v = V(), gl = v.renderer.getContext(), rows = new Map(), calls = [], undo = [], stack = [], names = new Map(), places = new Map( [ [ null, 'canvas' ] ] ), t0 = now(), ask = gl.getError.bind( gl );
+    let prog = '-', place = 'canvas';
+    const nameOf = ( x ) => { if ( ! names.has( x ) ) names.set( x, ( v.renderer.info.programs.find( ( q ) => q.program === x )?.name || 'program' ) + '#' + names.size ); return names.get( x ); };
+    const note = ( label, own, all ) => { let r = rows.get( label ); if ( ! r ) rows.set( label, r = { n: 0, own: 0, most: 0 } ); r.n ++; r.own += own; if ( all > r.most ) r.most = all; };
+    const put = ( o, k, f ) => { const had = Object.getOwnPropertyDescriptor( o, k ); try { Object.defineProperty( o, k, { value: f, configurable: true, writable: true, enumerable: !! had?.enumerable } ); undo.push( () => ( had ? Object.defineProperty( o, k, had ) : delete o[ k ] ) ); } catch ( e ) { /* not to be had */ } };
+    const timed = ( f, label, chip = '' ) => function () {
+      if ( chip === 'useProgram' ) prog = arguments[ 0 ]; else if ( chip === 'bindFramebuffer' ) place = arguments[ 1 ];
+      const a = now(); stack.push( 0 );
+      try { return f.apply( this, arguments ); } finally {
+        if ( each && /^(draw|multiDraw|clear$|blit|buffer|tex|copy|generate|framebuffer|renderbuffer|link)/.test( chip ) ) ask();
+        const ms = now() - a, inner = stack.pop();
+        if ( stack.length ) stack[ stack.length - 1 ] += ms;
+        note( label, ms - inner, ms );
+        if ( chip && ms > 1.5 ) { if ( ! places.has( place ) ) places.set( place, 'memory' + places.size ); calls.push( [ r1( a - t0 ), chip, /^(draw|multi)/.test( chip ) ? nameOf( prog ) : '', places.get( place ), r1( ms ) ] ); }
+      }
+    };
+    for ( const k in gl ) if ( typeof gl[ k ] === 'function' ) put( gl, k, timed( gl[ k ], 'gl.' + k, k ) );
+    const ext = gl.getExtension( 'WEBGL_multi_draw' );
+    if ( ext ) for ( const k in ext ) if ( typeof ext[ k ] === 'function' ) put( ext, k, timed( ext[ k ], 'gl.' + k, k ) );
+    if ( methods ) {
+      const own = ( o ) => o && typeof o === 'object' && ! o.isObject3D && ! o.isMaterial && ! o.isTexture && ! o.isBufferGeometry && ! o.isVector3 && ! ( o instanceof Node ) && ! ArrayBuffer.isView( o ) && ! ( 'length' in o )
+        && ! [ 'Object', 'Map', 'Set', 'WeakMap', 'Promise', 'Worker', 'Matrix4', 'Vector2', 'Vector4', 'Color', 'Quaternion', 'Box3', 'Sphere', 'Raycaster', 'WebGL2RenderingContext', 'ResizeObserver' ].includes( o.constructor?.name || 'Object' );
+      const objects = new Set( [ v, v.renderer ] );
+      for ( const o of [ v, v.together, v.controls ] ) if ( o ) for ( const k of Object.keys( o ) ) { let x = null; try { x = o[ k ]; } catch ( e ) { /* none */ } if ( own( x ) ) objects.add( x ); }
+      for ( const o of objects ) {
+        const word = o.constructor?.name || '?', done = new Set( [ 'constructor' ] );
+        for ( let q = o; q && q !== Object.prototype; q = Object.getPrototypeOf( q ) ) for ( const k of Object.getOwnPropertyNames( q ) ) {
+          const d = Object.getOwnPropertyDescriptor( q, k );
+          if ( done.has( k ) || typeof d.value !== 'function' || /^class/.test( Function.prototype.toString.call( d.value ).slice( 0, 6 ) ) || d.value.constructor !== Function || k === 'getContext' || k === 'renderNow' && o === v ) continue;
+          done.add( k ); put( o, k, timed( d.value, word + '.' + k ) );
+        }
+      }
+      for ( const [ k, l ] of Object.entries( v.listeners || {} ) ) l.forEach( ( f, i ) => put( l, i, timed( f, 'told ' + k + ' ' + i ) ) );
+    }
+    return { end( n = 1, most = 24 ) {
+      for ( const f of undo.reverse() ) f();
+      const all = [ ...rows ].map( ( [ k, r ] ) => [ k, r2( r.n / n ), r2( r.own / n ), r1( r.most ) ] ).sort( ( a, b ) => b[ 2 ] - a[ 2 ] ), sum = ( chip ) => r2( all.reduce( ( t, r ) => t + ( r[ 0 ].startsWith( 'gl.' ) === chip ? r[ 2 ] : 0 ), 0 ) );
+      return { pictures: n, chip: sum( true ), page: sum( false ), rows: all.slice( 0, most ), long: calls.sort( ( a, b ) => b[ 4 ] - a[ 4 ] ).slice( 0, 14 ) };
+    } };
+  };
+
+  // What a picture costs when they are made one after the other as fast as they come: ms = until the chip is through with all of them, js = until the page is. how: full = the finished
+  // picture, move = one of a movement (the model turned by deg between two of them)
+  const cost = async ( ratio, how, deg, about = 1200 ) => {
+    const v = V(), gl = v.renderer.getContext(), G = v.together, one = new Uint8Array( 4 ), done = () => gl.readPixels( 0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one );
+    for ( let i = 0; i < 200 && v._raf; i ++ ) await wait( 10 );
+    v.forcedRatio = ratio; v.setRatioNow( ratio );
+    let n = 4, a = 0, b = 0, c = 0;
+    const turn = ( back ) => { v.controls._rotateLeft( ( back ? - 1 : 1 ) * deg * Math.PI / 180 ); v.controls.update(); if ( G ) G.onTheMove = how === 'move'; v.renderNow(); if ( G ) G.onTheMove = false; };
+    for ( const most of [ 4, 24 ] ) {   // (the first few warm the chip up, and tell how many are to be had in that time)
+      n = most === 4 ? 4 : Math.max( 6, Math.min( 24, Math.round( about / Math.max( 1, ( c - a ) / n ) ) ) );
+      done();
+      a = now(); for ( let i = 0; i < n; i ++ ) turn( i % 12 >= 6 ); b = now(); done(); c = now();
+      await wait( 60 );
+    }
+    return { ms: r2( ( c - a ) / n ), js: r2( ( b - a ) / n ), n, k: Math.round( ( v.lastInfo?.triangles || 0 ) / 1000 ), calls: v.lastInfo?.calls };
+  };
+  // (nothing else draws meanwhile)
+  const alone = async ( f ) => { const v = V(), had = v.forcedRatio, ask = v.requestRender; v.requestRender = () => {}; try { return await f(); } finally { v.requestRender = ask; v.forcedRatio = had; v.controls.update(); v.requestRender(); await quiet( 20000 ); } };
+
   const DO = {
     async facts() {
       const v = V(), gl = v.renderer.getContext(), ext = gl.getSupportedExtensions() || [];
@@ -73,33 +138,62 @@
       }
       return out;
     },
-    // What a picture costs when they are made one after the other as fast as they come: ms = until the chip is through with all of them, js = until the page
-    // is. ratio: dots a point; how: full = the finished picture, move = one of a movement (the model turned by deg between two of them); all: every part taken for seen
+    // the picture at rest and on the move, at several sizes (ratio: dots a point); all: every part taken for seen
     async chip() {
-      const v = V(), gl = v.renderer.getContext(), G = v.together, one = new Uint8Array( 4 ), out = {}, had = v.forcedRatio, ask = v.requestRender;
-      const done = () => gl.readPixels( 0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one );
-      const list = [ [ 'rest', 2, 'full', 0.3 ], [ 'rest15', 1.5, 'full', 0.3 ], [ 'rest1', 1, 'full', 0.3 ], [ 'rest01', 0.1, 'full', 0.3 ] ];
+      const G = V().together, out = {}, list = [ [ 'rest', 2, 'full', 0.3 ], [ 'rest15', 1.5, 'full', 0.3 ], [ 'rest1', 1, 'full', 0.3 ], [ 'rest01', 0.1, 'full', 0.3 ] ];
       if ( G ) list.push( [ 'slow', 2, 'move', 0.3 ], [ 'slow1', 1, 'move', 0.3 ], [ 'slow01', 0.1, 'move', 0.3 ], [ 'fast', 2, 'move', 4 ], [ 'fast1', 1, 'move', 4 ], [ 'fast01', 0.1, 'move', 4 ] );
       if ( G?.seen && ! G.seen.off ) list.push( [ 'slowall', 2, 'move', 0.3, true ], [ 'slowall01', 0.1, 'move', 0.3, true ] );
-      v.requestRender = () => {};
-      try {
-        for ( const [ name, ratio, how, deg, all ] of list ) {
-          for ( let i = 0; i < 200 && v._raf; i ++ ) await wait( 10 );
-          v.forcedRatio = ratio; v.setRatioNow( ratio );
-          if ( all ) { G.seen.hidden = () => null; G.seen.moving = G.seen.goesOn = () => {}; }
-          let n = 4, a = 0, b = 0, c = 0;
-          const turn = ( back ) => { v.controls._rotateLeft( ( back ? - 1 : 1 ) * deg * Math.PI / 180 ); v.controls.update(); if ( G ) G.onTheMove = how === 'move'; v.renderNow(); if ( G ) G.onTheMove = false; };
-          for ( const most of [ 4, 24 ] ) {   // (the first few warm the chip up, and tell how many are to be had in a second)
-            n = most === 4 ? 4 : Math.max( 6, Math.min( 24, Math.round( 1200 / Math.max( 1, ( c - a ) / n ) ) ) );
-            done();
-            a = now(); for ( let i = 0; i < n; i ++ ) turn( i % 12 >= 6 ); b = now(); done(); c = now();
-            await wait( 60 );
-          }
-          out[ name ] = { ms: r2( ( c - a ) / n ), js: r2( ( b - a ) / n ), n, k: Math.round( ( v.lastInfo?.triangles || 0 ) / 1000 ), calls: v.lastInfo?.calls };
-          if ( all ) { delete G.seen.hidden; delete G.seen.moving; delete G.seen.goesOn; }
-        }
-      } finally { v.requestRender = ask; v.forcedRatio = had; v.controls.update(); v.requestRender(); }
+      await alone( async () => { for ( const [ name, ratio, how, deg, all ] of list ) {
+        if ( all ) { G.seen.hidden = () => null; G.seen.moving = G.seen.goesOn = () => {}; }
+        out[ name ] = await cost( ratio, how, deg );
+        if ( all ) { delete G.seen.hidden; delete G.seen.moving; delete G.seen.goesOn; }
+      } } );
+      return out;
+    },
+    // What takes the chip how long: the same picture without its fine lines, without the pass that draws the outlines, without that and the map it goes by, without the parts, without the
+    // smooth edges. The least of three rounds
+    async passes() {
+      const v = V(), P = v.picture, had = P.samples, without = ( name, on ) => {
+        const mask = ( kind, keep ) => v.scene.traverse( ( o ) => { const m = [ o.material ].flat()[ 0 ]; if ( m?.name === kind ) if ( on ) { o.__mask = o.layers.mask; o.layers.mask &= keep; } else if ( o.__mask !== undefined ) { o.layers.mask = o.__mask; delete o.__mask; } } );
+        if ( name === 'lines' ) mask( 'innerlines', 0 );
+        if ( name === 'pass' || name === 'map' ) v._noInkPass = on;
+        if ( name === 'map' ) if ( on ) v.ink.prepass = () => {}; else delete v.ink.prepass;
+        if ( name === 'parts' ) mask( 'cel', ~ 1 );
+        if ( name === 'smooth' ) { P.sets.splice( 0 ).forEach( ( q ) => P._free( q ) ); P.samples = on ? 0 : had; }
+      }, out = {};
+      await alone( async () => { for ( let round = 0; round < 3; round ++ ) for ( const [ word, how ] of [ [ 'rest', 'full' ], [ 'slow', 'move' ] ] ) for ( const name of [ 'all', 'lines', 'pass', 'map', 'parts', 'smooth' ] ) {
+        without( name, true );
+        let c; try { c = await cost( 2, how, 0.3, 200 ); } finally { without( name, false ); }
+        const o = ( out[ word ] ||= {} )[ name ];
+        out[ word ][ name ] = o && o.ms < c.ms ? o : c;
+      } } );
+      return out;
+    },
+    // where a picture's time goes on the page's side while the model turns; at taps; in a Play (there: ms altogether)
+    async where() {
+      const out = {};
+      for ( const [ name, speed ] of [ [ 'slow', 60 ], [ 'brisk', 270 ] ] ) {
+        await quiet( 20000 );
+        const s = spy( { methods: true } ), n = work.length;
+        await drag( 2500, speed );
+        await say( 'where ' + name, s.end( work.length - n, 34 ) );
+      }
       await quiet( 20000 );
+      const n = work.length, s = spy( { methods: true } );
+      for ( let i = 0; i < 3; i ++ ) { const here = spots( 60 ).filter( ( [ id ] ) => id !== V().selected ), [ , [ x, y ] ] = here[ Math.floor( ( i + 0.5 ) / 3 * here.length ) ]; send( 'pointerdown', x, y ); await wait( 70 ); send( 'pointerup', x, y ); await wait( 1500 ); await quiet( 20000 ); }
+      await say( 'where taps', { drawn: work.length - n, ...s.end( 3, 40 ) } );
+      return out;
+    },
+    // The first turn of a visit, the first tap, the first pictures of a Play: which calls hold the chip's side up?
+    async firsts() {
+      const out = {}, part = async ( name, f ) => { await quiet( 20000 ); const a = now(), n = work.length, s = spy( { each: true } ); await f(); const r = s.end( 1, 8 ); out[ name ] = { ...frames( a, now() ), drawn: work.length - n, chip: r.chip, rows: r.rows, long: r.long }; };
+      await part( 'turn', () => drag( 700, 270 ) );
+      await part( 'again', () => drag( 700, 270 ) );
+      await part( 'tap', async () => { const here = spots( 60 ), [ , [ x, y ] ] = here[ here.length >> 1 ]; send( 'pointerdown', x, y ); await wait( 70 ); send( 'pointerup', x, y ); await wait( 1200 ); } );
+      V().select( null ); await quiet( 20000 );
+      window.skullApp.pickFromList( 'muscle.biceps_brachii_r' ); await quiet( 40000, 2500 );
+      await part( 'play', async () => { document.getElementById( 'motion-play' )?.click(); await wait( 1500 ); } );
+      V().select( null );
       return out;
     },
     // taps on parts, one after the other: held = how long the page's own work at the lift takes, first = until a picture was drawn, and the frames of the 1.5 s after it
