@@ -1476,9 +1476,10 @@ export class Viewer {
 
   // The parts that go see-through because they hide a deep muscle that plays (a Set of ids), or null when the Play is over:
   // their red does, their tendons and their outline stay as they are (person, 2026-12-22: "Some of the tendons disappear when
-  // the animation play"). Nothing is hidden by it, and no choice of the person is changed.
+  // the animation play"). Nothing is hidden by it, and no choice of the person is changed. (parts.whole: tendons and outline
+  // go as well: what lies before a muscle inside a bone)
   setSeeThrough( parts ) {
-    const next = parts?.size ? parts : null, key = ( ids ) => ( ids ? [ ...ids ].sort().join() : '' );
+    const next = parts?.size ? parts : null, key = ( ids ) => ( ids ? [ !! ids.whole, ...ids ].sort().join() : '' );
     if ( key( next ) === key( this.seeThrough ) ) return;
     this.seeThrough = next;
     this.applyVisibility();
@@ -1517,15 +1518,15 @@ export class Viewer {
       // or what lies in front of a deep muscle while its Play runs (js/play_view.js; it counts as shown)
       const front = show && ! asked && ! away && ! this.fallback && !! this.seeThrough?.has( p.def.id );
       p.mesh.visible = show; p.away = away;
-      const as = away ? 'away' : front ? 'front' : null;
+      const glass = away || ( front && !! this.seeThrough.whole ), as = glass ? 'away' : front ? 'front' : null;
       if ( as !== ( p.fadedAs ?? null ) ) {
         p.fadedAs = as; p.faded = away || front;
         // (front: the part's own mesh goes on drawing the tendon, a second one draws the red over it)
-        p.mesh.material = away ? fadeMaterial( fadeColour( p.def ) ) : front ? p.tendonMat ||= tendonOnly( p.mat ) : this.fallback && p.toonMat ? p.toonMat : p.mat;
-        if ( front && ! p.redMesh ) p.redMesh = this._redMesh( p );
-        if ( p.redMesh ) p.redMesh.visible = front;
-        if ( away ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
-        p.mesh.renderOrder = away ? 2 : 0;
+        p.mesh.material = glass ? fadeMaterial( fadeColour( p.def ) ) : front ? p.tendonMat ||= tendonOnly( p.mat ) : this.fallback && p.toonMat ? p.toonMat : p.mat;
+        if ( as === 'front' && ! p.redMesh ) p.redMesh = this._redMesh( p );
+        if ( p.redMesh ) p.redMesh.visible = as === 'front';
+        if ( glass ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
+        p.mesh.renderOrder = glass ? 2 : 0;
       }
       if ( show && ! away && ! p.aux ) shown ++;
       if ( show && ! away ) sig = ( Math.imul( sig, 31 ) + at ) | 0;

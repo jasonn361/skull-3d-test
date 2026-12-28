@@ -7,7 +7,9 @@
 // the painted landmarks alike.
 // File (content/drape/<muscle>.json): { steps: [from rest to the start, from the start to the end], back: true when the
 // Play ends at rest (it goes back the same way), parts: { part id: { n: frames, p: their resting points, f: every
-// step's matrices and points } } }, p and f as base64 of 16-bit whole numbers (POS and MAT to the unit).
+// step's matrices and points } } }, p and f as base64 of 16-bit whole numbers (POS and MAT to the unit). (2026-12-28) For what is
+// only millimetres long (the muscles of the ear bones) the file names a finer unit of its own (`unit` to the metre) and the
+// point its places are counted from (`at`).
 const POS = 10000, MAT = 8192, NEAR = 4;
 
 const ints = ( b64 ) => {
@@ -22,17 +24,18 @@ export class MuscleDrape {
     this.toStart = data.steps[ 0 ]; this.toEnd = data.steps[ 1 ]; this.back = !! data.back;
     this.parts = new Map();
     this.u = null;
+    const POS_ = data.unit || POS, at = data.at || [ 0, 0, 0 ];
     for ( const [ id, d ] of Object.entries( data.parts ) ) {
       const n = d.n, p0 = ints( d.p ), f0 = ints( d.f ), steps = f0.length / ( n * 12 ), s = left ? - 1 : 1;
       const p = new Float32Array( n * 3 );
-      for ( let i = 0; i < n * 3; i ++ ) p[ i ] = p0[ i ] / POS * ( i % 3 ? 1 : s );
+      for ( let i = 0; i < n * 3; i ++ ) p[ i ] = ( p0[ i ] / POS_ + at[ i % 3 ] ) * ( i % 3 ? 1 : s );
       // frames as [matrix | shift] so that a point goes to M x + t; step 0 is rest
       const f = new Float32Array( ( steps + 1 ) * n * 12 );
       for ( let i = 0; i < n; i ++ ) f[ i * 12 ] = f[ i * 12 + 4 ] = f[ i * 12 + 8 ] = 1;
       for ( let k = 0; k < steps; k ++ ) for ( let i = 0; i < n; i ++ ) {
         const a = ( k * n + i ) * 12, o = ( ( k + 1 ) * n + i ) * 12;
         for ( let r = 0; r < 3; r ++ ) {
-          let t = f0[ a + 9 + r ] / POS * ( r ? 1 : s );
+          let t = ( f0[ a + 9 + r ] / POS_ + at[ r ] ) * ( r ? 1 : s );
           for ( let c = 0; c < 3; c ++ ) {
             const m = f0[ a + r * 3 + c ] / MAT * ( ( r === 0 ) !== ( c === 0 ) ? s : 1 );
             f[ o + r * 3 + c ] = m; t -= m * p[ i * 3 + c ];

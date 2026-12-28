@@ -31,6 +31,8 @@ const NAMED = 3;      // the side the data names stands, unless the muscles are 
 const SEEN = 0.055, SIZE = 0.15; // it can be followed when the movement's way takes up this much of the free screen's shorter side, and the muscle this much ...
 const CLOSER = 0.45;  // ... but the view never moves in further than until muscle and movement fill this much of it
 const SWEEP = 0.4;    // (metres) a limb that goes this far stays in the picture on all its way, however small the muscle is
+const WITHIN = 0.8;   // a muscle of a few millimetres inside a bone (see inBone) and the bones it moves fill this much of it ...
+const BEFORE = 0.02;  // ... and whatever alone hides this share of them goes see-through, all of it
 const SMALL = 0.15;   // (metres) what moves has to be seen too when it is no larger than this (toes, fingers, the hyoid bone, the voice box's cartilages); a limb is seen by the muscles it carries
 
 // a part's resting points (bent by a Play: js/muscle_motion.js keeps them aside)
@@ -124,6 +126,10 @@ export function look( viewer, ids, dir, drawn, cells = CELLS ) {
   return { cell, n, free, hides, red, over };
 }
 
+// The muscles of the ear bones (tensor tympani, stapedius): a few millimetres long and inside a solid bone, as are the bones they
+// move (the manifest marks such parts with "close")
+const inBone = ( viewer, ids ) => ids.length > 0 && ids.every( ( id ) => viewer.parts.get( id )?.def.close );
+
 // What an eye in the direction dir sees of the muscles ids (square metres). own: all of their picture; shown: what of it
 // nothing hides; hidden: that is less than HIDDEN of it; through: the parts that go see-through for it then, a Set (none for
 // muscles that can be seen; solid: the parts that never do): their red does, their tendon stays (js/viewer.js setSeeThrough);
@@ -131,6 +137,13 @@ export function look( viewer, ids, dir, drawn, cells = CELLS ) {
 // a third ..., and through what stays as it is, where only the blue layer over the selected part tells where they are, a fifth
 // of that.
 export function sight( viewer, ids, dir, drawn, solid, cells = CELLS ) {
+  // (inside a bone nothing shows from any side: all that lies before the muscle and the small bones it moves goes, tendons too)
+  if ( inBone( viewer, ids ) ) {
+    const tiny = ( id ) => !! viewer.parts.get( id )?.def.close, l = look( viewer, [ ...solid ].filter( tiny ), dir, drawn, cells ), own = l.n * l.cell ** 2;
+    const through = new Set( [ ...l.hides.keys() ].filter( ( id ) => ! tiny( id ) && l.hides.get( id ).length >= BEFORE * l.n ) );
+    through.whole = true;
+    return { own, shown: l.free * l.cell ** 2, clear: own / 2, hidden: true, through };
+  }
   const l = look( viewer, ids, dir, drawn, cells ), a = l.cell ** 2, hidden = l.free < HIDDEN * l.n, left = l.over.slice();
   const through = new Set( hidden ? [ ...l.red.keys() ].filter( ( id ) => ! solid.has( id ) && l.red.get( id ).length >= HIDES * l.n ) : [] );
   let seen = l.free;   // (left: in how many parts that stay as they are each cell stands; seen: the cells that stand in none)
@@ -245,7 +258,7 @@ export function playView( viewer, ids, to, aux = new Set(), keep = new Set(), so
   let near = null;
   const close = Math.min( way ? distanceFor( viewer, way.length() * scale, SEEN ) : 0, farthest );
   if ( close < radius * 0.9 ) {
-    near = frame( dir, CLOSER );
+    near = frame( dir, inBone( viewer, ids ) ? WITHIN : CLOSER );
     near.radius = Math.max( near.radius, close );
     if ( near.radius > radius * 0.9 ) near = null;
   }
