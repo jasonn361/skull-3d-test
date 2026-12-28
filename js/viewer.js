@@ -1229,7 +1229,7 @@ export class Viewer {
   // or what the view shows is not known yet (js/seen.js)
   closeFiles( name, most = Infinity ) {
     const files = this.manifest.levels[ name ]?.files, F = this._files, seen = this.together.seen;
-    if ( ! Array.isArray( files ) || files.length < 2 || ! seen.dots ) return null;
+    if ( ! Array.isArray( files ) || files.length < 2 || ! seen.fresh ) return null;
     const fills = new Map(), out = new Set();
     let sum = 0, own = false;
     for ( const id of this._closeBy() ) {

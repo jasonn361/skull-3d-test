@@ -654,7 +654,11 @@ export const CHECKS = [
         v.root.updateWorldMatrix( true, false );
         at.set( ...[ 0, 1, 2 ].map( ( k ) => ( b.min[ k ] + b.max[ k ] ) / 2 ) ).applyMatrix4( v.root.matrixWorld );
         c.position.set( at.x - dist * 0.35, at.y + dist * 0.1, at.z + dist * 0.93 ); c.up.set( 0, 1, 0 ); c.lookAt( at ); v.controls.update(); v.requestRender();
-        for ( let i = 0; i < 900; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); const f = v.closeFiles( 'full', 1e6 ); if ( ! v.moving && ( ! f || v.shows( 'full', f ) ) ) return true; }
+        for ( let i = 0; i < 900; i ++ ) {   // (first it must be known what is seen from there)
+          await new Promise( ( ok ) => setTimeout( ok, 100 ) );
+          if ( v.moving || ! v.together.seen.fresh ) continue;
+          const f = v.closeFiles( 'full', 1e6 ); if ( ! f || v.shows( 'full', f ) ) return true;
+        }
         return false;
       }, [ id, dist ] );
       const facts = () => does( () => {

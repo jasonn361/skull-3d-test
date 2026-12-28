@@ -173,7 +173,7 @@ export class Seen {
     if ( ! this.ready || ! tog.table?.done || this._asked ) { if ( this._tries ++ < TRIES ) this.restSoon( AGAIN_MS ); return; }
     if ( tog.last.drawn < WORTH * 3 && ! this.also?.() ) return;
     if ( ! tog.begin( cam, ! v.ink.active ) ) return;   // (sorted as for a finished picture)
-    const key = [ ...cam.matrixWorldInverse.elements, ...cam.projectionMatrix.elements ].map( Math.fround ).join() + '|' + this.of + '|' + v.shapes;
+    const key = this._keyOf( cam );
     if ( this._key === key ) return;
     this._uAhead.value.identity();
     this._take( tog, cam, { rest: true, key, reach: HOLDS }, 1 );
@@ -268,6 +268,11 @@ export class Seen {
     if ( came && v.together.fine && ! v.moving ) v.requestRender();   // (the finished picture shows it in the lighter shape still)
     v.emit( 'looked' );
   }
+
+  // (a view, what is shown in it and in which shapes)
+  _keyOf( cam ) { return [ ...cam.matrixWorldInverse.elements, ...cam.projectionMatrix.elements ].map( Math.fround ).join() + '|' + this.of + '|' + this.v.shapes; }
+  // is the last look at rest of the view as it stands?
+  get fresh() { return !! this.dots && this._key === this._keyOf( this.v.camera ); }
 
   // how much of the picture a part fills, as the last look at rest found it (0 to 1); null: not known
   share( id ) { const d = this.dots; return d ? d.of[ this.v._slots.get( id ) ] / ( d.w * d.h ) : null; }
