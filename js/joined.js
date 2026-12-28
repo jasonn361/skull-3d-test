@@ -87,17 +87,58 @@ export async function joinSoon( list ) {
 
 export const isJoined = ( url ) => Array.isArray( url );
 
-// One JSON file, or the join of a list of them (null when any of them cannot be read: a part of a
+// The files of one address or of a list of them, each as it stands (it fails when any of them cannot be read: a part of a
 // region is never shown as if it were the whole). init: fetch options.
-export async function readJson( url, init = { cache: 'no-cache' } ) {
-  if ( ! url ) return null;
-  const one = async ( u ) => {
+export async function readFiles( url, init = { cache: 'no-cache' } ) {
+  return Promise.all( allUrls( url ).map( async ( u ) => {
     const r = await fetchRetry( u, init );
     if ( ! r.ok ) throw new Error( u + ': HTTP ' + r.status );
     return r.json();
+  } ) );
+}
+
+// One JSON file, or the join of a list of them
+export async function readJson( url, init ) {
+  if ( ! url ) return null;
+  const files = await readFiles( url, init );
+  return isJoined( url ) ? joinSoon( files ) : files[ 0 ];
+}
+
+// (2026-12-28) A parts list may differ by language where the textbooks divide the body differently: the duodenum stands
+// with the pancreas in the Vietnamese book, with the small intestine in the English ones. A heading of a list's file
+// (content/<pack>/tree.json), or a part written as { "part": id }, may carry "langs": [ "vi" ] or [ "en" ]: it stands in the
+// list of that language alone. No "langs": in both. A part, or a heading with one id (its notes and its open or closed state
+// hang on the id, so both lists share them), may stand twice in a file where the two places have no language in common.
+//
+// treeIn: the list of one language. The other language's rows are out, and so is a heading that is left with none. It comes
+// before several files are joined (the join goes by id) and before anything reads the list.
+export const hasLangs = ( n ) => !! n && typeof n === 'object' && ( !! n.langs || ( n.children || n.nodes || [] ).some( hasLangs ) );
+
+export function treeIn( tree, lang ) {
+  if ( ! hasLangs( tree ) ) return tree;
+  const one = ( n ) => {
+    if ( ! n || typeof n !== 'object' ) return n;
+    if ( n.langs && ! n.langs.includes( lang ) ) return null;
+    if ( ! Array.isArray( n.children ) ) return n;
+    const children = n.children.map( one ).filter( ( c ) => c !== null );
+    return children.length ? { ...n, children } : null;
   };
-  if ( ! Array.isArray( url ) ) return one( url );
-  return joinSoon( await Promise.all( url.map( one ) ) );
+  return { ...tree, nodes: tree.nodes.map( one ).filter( ( n ) => n !== null ) };
+}
+
+// The list of a view in one language, from its files (readFiles)
+export const listIn = ( files, lang ) => joinJson( files.map( ( f ) => treeIn( f, lang ) ) );
+
+// The headings of a file that the list of this language does not have, from the top down
+export function otherHeadings( tree, lang ) {
+  if ( ! hasLangs( tree ) ) return [];
+  const all = ( l ) => {
+    const out = [], walk = ( n ) => { if ( Array.isArray( n?.children ) ) { if ( n.kind !== 'layer' ) out.push( n ); n.children.forEach( walk ); } };
+    treeIn( tree, l ).nodes.forEach( walk );
+    return out;
+  };
+  const here = new Set( all( lang ).map( ( n ) => n.id ) );
+  return all( lang === 'vi' ? 'en' : 'vi' ).filter( ( n ) => ! here.has( n.id ) );
 }
 
 // the file beside each address of a list (a landmark file's areas)
