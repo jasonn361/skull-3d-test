@@ -63,6 +63,12 @@ def shared(p):
     return data, put
 
 
+def as_ta(la):
+    """a Latin name as Terminologia Anatomica writes it: a first word that is an abbreviation (Lig., Mm.) in small letters. Only so does
+    tools/latin_names/build.py find it there and spell it out on the cards"""
+    return la[0].lower() + la[1:] if la and re.match(r'(Ligg|Lig|Mm|M|Aa|A|Vv|V|Nn|N|Rr|R)\. ', la) else la
+
+
 def write_manual(p, data):
     """tools/latin_names/manual.json: one key per line."""
     rows = [f'{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}' for k, v in data.items()]
@@ -353,11 +359,11 @@ def build(MID):
     put(A)
     man_la = read('tools/latin_names/manual.json')
     for eid, (vi, alt, en, alt_en, la) in names.items():
-        man_la[eid] = la
+        man_la[eid] = as_ta(la)
     for gid, gvi, gen, gla, members in groups.values():
-        man_la[gid] = gla
+        man_la[gid] = as_ta(gla)
     for row in rows:
-        man_la[row[0]] = row[6]
+        man_la[row[0]] = as_ta(row[6])
     write_manual('tools/latin_names/manual.json', dict(sorted(man_la.items())))
     print(MID, 'parts', len(parts), '| facts', len(facts), '| relations', len(relations), '| cards', len(cards))
     return problems
