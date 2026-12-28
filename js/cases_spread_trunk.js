@@ -37,8 +37,9 @@ export async function runCases( app, { check, stage, out } ) {
   const kept = viewer._spreadData?.solids?.parts || {}, noShape = ids.filter( ( id ) => ! kept[ id ] );
   check( SP + 'every part of both members has its stored shape (the two spread files joined)', ! noShape.length && viewer._spreadData.views.length === 1, JSON.stringify( { noShape, views: viewer._spreadData?.views } ) );
   // every selection moves something, by at least the smallest gap
-  const still = ids.filter( ( id ) => { const p = plans.get( id ); return ! [ ...p.to.values() ].some( ( v ) => Math.hypot( ...v ) >= R.gapMin - 1e-6 ); } );
-  check( SP + 'selecting any part moves its neighbours by a visible gap', ! still.length, JSON.stringify( still ) );
+  // (the coccyx touches no other bone and stands free of the sacrum already: nothing has to make room for it)
+  const still = ids.filter( ( id ) => { const p = plans.get( id ); return W.near( id ).length && ! [ ...p.to.values() ].some( ( v ) => Math.hypot( ...v ) >= R.gapMin - 1e-6 ); } );
+  check( SP + 'selecting any part that touches others moves them by a visible gap', ! still.length, JSON.stringify( still ) );
   check( SP + 'the region gives its own lengths', R.railMax >= 0.06 && R.gapMin >= 0.006, JSON.stringify( { railMax: R.railMax, gapMin: R.gapMin } ) );
   const short = ids.filter( ( id ) => {
     const p = plans.get( id ), L = Math.min( R.railMax, Math.max( R.railMin, R.railK * W.parts.get( id ).R ) );
