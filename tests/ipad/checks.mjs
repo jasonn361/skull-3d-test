@@ -3590,6 +3590,21 @@ export const CHECKS = [
       t.ok( r.teeth > 0 && ! r.socket.length, 'a tooth comes out of its jaw along its root (' + r.teeth + ' teeth)', r.socket.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.left.length, 'no two parts are left inside each other', r.left.slice( 0, 6 ).join( ', ' ) );
       t.ok( r.farthest <= 350, 'no part flies off (the farthest goes ' + r.farthest.toFixed( 0 ) + ' mm, at most 350)', r.worst.join( ', ' ) );
+      // (found by picking every part from six sides, 2026-12-28: a hip bone that made way for a ligament at the tailbone stood in
+      // the thigh bone that went with it; the sphenoid and the occipital bone were drawn out through the rest of the skull
+      // for a ligament under it; for the deltoid ribs ended in ribs and vertebrae in vertebrae)
+      const met = await p.evaluate( () => {
+        const W = window.skullApp.viewer._world(), keep = W.eye, bones = [ ...W.parts.keys() ].filter( ( k ) => ! W.soft.has( k ) ), front = [ -0.6289, 0.2096, 0.7487 ], out = {};
+        for ( const [ sel, eye ] of [ [ 'lig.sacrospinous_r', front ], [ 'lig.apical_dens', front ], [ 'muscle.deltoid_r', [ 1, 0, 0 ] ] ] ) {
+          if ( ! W.parts.has( sel ) ) continue;
+          W.look( eye );
+          const to = W.planned( sel ).to, at = ( k ) => to.get( k ) || [ 0, 0, 0 ]; out[ sel ] = [];
+          bones.forEach( ( a, i ) => { for ( const b of bones.slice( i + 1 ) ) { const n = W.inside( a, at( a ), b, at( b ) ); if ( n >= 100 ) out[ sel ].push( a + ' / ' + b + ' ' + n ); } } );
+        }
+        if ( keep ) W.look( keep );
+        return out;
+      } );
+      t.ok( Object.keys( met ).length >= 2 && ! Object.values( met ).flat().length, 'a region goes as one with the bone of it that makes way, not through itself nor into the bone it hangs on (' + Object.keys( met ).join( ', ' ) + ')', JSON.stringify( met ) );
       // real picks, as drawn (the drawing itself left out: a frame of this view takes about a second in the cloud)
       const picks = await p.evaluate( async () => {
         const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), render = v.renderer.render, out = [];
