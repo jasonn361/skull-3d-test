@@ -11,7 +11,8 @@
 // picture at that aspect is the stored still.
 import * as THREE from 'three';
 import { shared } from './cel-material.js';
-import { canTakeStill, currentView, showView, freeViewer } from './still.js';
+import { canTakeStill, currentView, showView, freeViewer, showAlone, noPale } from './still.js';
+import { KEEP } from './far.js';
 import { okPicView as okMeta } from './notes_store.js';
 import { PLACES, castThen } from './places.js';
 import { nowId } from './content.js';
@@ -118,19 +119,18 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   // part picture is drawn (note_page.js withFigure); lm: { id, colour }: that landmark's region painted
   // on it in that colour, with no name
   const solo = [];
-  let soloWas = null;
+  let soloWas = null, alone = null, pale = null;
   if ( meta.solo && v.parts.has( meta.solo ) ) {
     soloWas = { ghost: v.ghostOn, iso: shared.uIso.value, viewName: v._viewName };
     const keepIds = new Set( Array.isArray( meta.soloParts ) ? meta.soloParts : [ meta.solo ] );
     v.cover( keepIds );
-    for ( const [ id, p ] of v.parts ) {
+    pale = noPale( v );
+    for ( const p of v.parts.values() ) {
       if ( ! p.mesh ) continue;
       solo.push( [ p.mesh, p.mesh.visible ] );
       if ( p.hullMesh ) solo.push( [ p.hullMesh, p.hullMesh.visible ] );
-      if ( ! keepIds.has( id ) ) p.mesh.visible = false;
-      else if ( keepIds.size > 1 ) p.mesh.visible = true;
-      if ( p.hullMesh && ( ! keepIds.has( id ) || ! v.outlines ) ) p.hullMesh.visible = false;
     }
+    alone = () => showAlone( v, keepIds );
     for ( const m of v.marks ) { solo.push( [ m, m.visible ] ); m.visible = false; }
     v.ghostOn = false; shared.uIso.value = 1; v._viewName = null;
   }
@@ -141,7 +141,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   if ( lmPart && regions && typeof regions.setDisplay === 'function' ) {
     lmWas = regions.display;
     try {
-      regions.setDisplay( { part: lmPart, ids: [ lmId ], selected: null, lang: lmWas && lmWas.lang, names: false,
+      regions.setDisplay( { part: lmPart, ids: [ lmId ], selected: null, lang: lmWas && lmWas.lang, names: false, lines: true,
         colours: new Map( [ [ lmId, meta.lm.colour || '#d1343a' ] ] ) } );
     } catch ( e ) { lmWas = null; }
   }
@@ -169,6 +169,14 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   const ctx = canvas.getContext( '2d' );
   const lent = lend( v, canvas );
   let raf = 0, closed = false, frames = 0, named = false;
+  // One picture, high CSS px high. The window beside a page is a view like the main one: its lines go from far off. A part's picture
+  // that is turned keeps them, as when it was taken; a picture of the view has those the main view shows from there (js/far.js)
+  const lines = meta.keep ? 1 : meta.kind === 'part' ? KEEP : ( was.h > 100 ? was.h : 800 ) * Math.tan( meta.cam.fov * Math.PI / 360 ) / ( ch * Math.tan( was.fov * Math.PI / 360 ) );
+  const render = ( high = ch ) => {
+    if ( alone ) alone(); // (what is painted or loaded meanwhile sets every part's visibility again)
+    shared.uNearer.value = lines * ch / high;
+    try { v.renderNow(); } finally { shared.uNearer.value = 1; }
+  };
   const place = ( w, h, k ) => {
     r.setPixelRatio( k );
     r.setSize( w, h, false );
@@ -218,7 +226,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       if ( s.x !== cw || s.y !== ch || r.getPixelRatio() !== ratio ) place( cw, ch, ratio );
       aim( cw / ch );
       lent.follow();
-      v.renderNow();
+      render();
       if ( named ) ctx.clearRect( 0, 0, canvas.width, canvas.height );
       if ( opts.names ) named = names();
       frames ++;
@@ -604,7 +612,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
         if ( m ) Object.assign( st, { p: new THREE.Vector3().fromArray( m.p ), t: new THREE.Vector3().fromArray( m.t ), up: new THREE.Vector3().fromArray( m.up ).normalize(), fov: m.fov } );
         place( w, h, k );
         aim( w / h );
-        v.renderNow();
+        render( h );
         out.width = Math.round( w * k ); out.height = Math.round( h * k );
         const x = out.getContext( '2d' );
         paint( x, out.width, out.height );
@@ -621,7 +629,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       if ( keep ) {
         try {
           aim( cw / ch );
-          v.renderNow();
+          render();
           full(); paint( ctx, canvas.width, canvas.height );
           ctx.drawImage( v.canvas, 0, 0, canvas.width, canvas.height );
           if ( opts.names ) names();
@@ -633,6 +641,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       lookWatch.disconnect();
       if ( lmWas ) { try { regions.setDisplay( lmWas ); } catch ( e ) { /* the next sync puts it right */ } }
       for ( let i = solo.length - 1; i >= 0; i -- ) solo[ i ][ 0 ].visible = solo[ i ][ 1 ];
+      pale?.();
       if ( soloWas ) { v.ghostOn = soloWas.ghost; shared.uIso.value = soloWas.iso; v._viewName = soloWas.viewName; }
       for ( const [ n, f ] of ons ) canvas.removeEventListener( n, f, { passive: false } );
       try {

@@ -301,7 +301,7 @@ class LandmarkFeature {
     this.curves.setQuiet( quiet );
     // (free: the review's "tap it" candidates, painted on a bone that is not selected, without names)
     if ( paint && ( paint.part === part || paint.free ) ) {
-      this.regions.setDisplay( { part: paint.part, ids: paint.ids, selected: paint.selected, lang: getLang(), colours: paint.colours, names: paint.names !== false } );
+      this.regions.setDisplay( { part: paint.part, ids: paint.ids, selected: paint.selected, lang: getLang(), colours: paint.colours, names: paint.names !== false, lines: !! paint.lines } );
       return;
     }
     const own = part && this.byPart.get( part ) || [];
