@@ -488,8 +488,12 @@ export class Viewer {
     const logged = ( n, k, get ) => {
       const f = controls[ n ].bind( controls );
       controls[ n ] = ( ...a ) => {
+        const v = get( ...a );
+        // (a finger still on the model as a page of notes comes over it: measured on a canvas without a height, the shortest way is
+        // endless. The camera went with it and the model was gone until the app was loaded again)
+        if ( ! canvas.clientHeight || ! [ v ].flat().every( Number.isFinite ) ) return;
         if ( controls._pointers.length && ! this._ownUpdate ) {
-          const v = get( ...a ), F = this._flick, t = performance.now();
+          const F = this._flick, t = performance.now();
           F.log.push( { t, n: controls._pointers.length, k, v } );
           F.dist += Math.abs( this._glidePx( k, v ) );
           while ( F.log.length > 64 ) F.log.shift();

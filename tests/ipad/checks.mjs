@@ -5929,6 +5929,56 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-28, found by a hand that does anything at any moment) A page of notes takes the model's canvas its size. A finger
+    // that still turned the model then moved the camera endlessly far: the model was gone, also after the page was closed, until the
+    // app was loaded again, and the app went on drawing nothing. Two fingers on one spot did the same to a pinch.
+    id: 'stillheld', title: 'A finger still on the model as a note page opens: the model is there afterwards', orientations: [ 'portrait' ],
+    async run( t ) {
+      const { page: p } = await t.open( '?section=skull&level=low' );
+      await L.dismissHints( p );
+      await p.evaluate( () => { const a = window.skullApp; a.pickFromList( [ ...a.viewer.parts.keys() ][ 0 ] ); } );
+      await p.waitForTimeout( 1200 ); await L.openCardTab( p, 'notes' ); await L.atRest( p );
+      const look = () => p.evaluate( () => { const v = window.skullApp.viewer, e = v.camera.position, a = v.controls.target; return { eye: e.toArray(), whole: [ ...e.toArray(), ...a.toArray(), ...v.camera.quaternion.toArray() ].every( Number.isFinite ), away: e.distanceTo( a ), high: v.canvas.clientHeight }; } );
+      const spot = await p.evaluate( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), i = v.insets; return { x: r.left + ( i.left + v.width - i.right ) / 2, y: r.top + ( i.top + v.height - i.bottom ) / 2 }; } );
+      const touch = await L.finger( p ), at = ( ...l ) => l.map( ( [ x, y ], i ) => ( { x: spot.x + x, y: spot.y + y, id: i + 1, radiusX: 6, radiusY: 6, force: 1 } ) );
+      const before = await look();
+      await touch( 'touchStart', at( [ 0, 0 ] ) );
+      for ( let i = 1; i <= 6; i ++ ) { await touch( 'touchMove', at( [ 9 * i, 0 ] ) ); await p.waitForTimeout( 20 ); }
+      const turned = await look();
+      // (the other hand's tap on "a new page" and on its kind; the finger stays where it is and goes on)
+      await p.evaluate( () => document.querySelector( '#note-page-add' ).click() ); await p.waitForTimeout( 400 );
+      await p.evaluate( () => document.querySelector( '.note-bg-row' ).click() );
+      await p.waitForFunction( () => ! window.skullApp.viewer.canvas.clientHeight, null, { timeout: 15000 } ).catch( () => {} );
+      const covered = await look();
+      for ( let i = 1; i <= 6; i ++ ) { await touch( 'touchMove', at( [ 54 + 9 * i, 5 * i ] ) ); await p.waitForTimeout( 20 ); }
+      await touch( 'touchEnd', [] ); await p.waitForTimeout( 300 );
+      const moved = await look();
+      t.ok( before.whole && turned.eye[ 0 ] !== before.eye[ 0 ] && covered.high === 0, 'a finger turns the model, and a note page opens over it while the finger is still down', JSON.stringify( [ before, turned, covered ] ) );
+      t.ok( moved.whole && Math.abs( moved.away / before.away - 1 ) < 0.01, 'what the finger does over the open page leaves the camera whole', JSON.stringify( moved ) );
+      await p.evaluate( async () => ( await import( './js/note_page.js' ) ).openPage()?.close() );
+      await p.waitForFunction( () => window.skullApp.viewer.canvas.clientHeight > 0, null, { timeout: 15000 } ).catch( () => {} );
+      await L.atRest( p );
+      const seen = () => p.evaluate( async () => {
+        const v = window.skullApp.viewer; v.renderNow();
+        const im = new Image(); im.src = v.canvas.toDataURL(); await im.decode();
+        const c = document.createElement( 'canvas' ); c.width = 200; c.height = 260; const x = c.getContext( '2d' ); x.drawImage( im, 0, 0, 200, 260 );
+        const d = x.getImageData( 0, 0, 200, 260 ).data; let n = 0; for ( let i = 3; i < d.length; i += 4 ) if ( d[ i ] > 200 ) n ++; return n;
+      } );
+      const there = await look(), dots = await seen();
+      t.ok( there.whole && dots > 1000, 'the page closed: the model is there', JSON.stringify( [ there, dots ] ) );
+      // two fingers that end on one spot, and part again
+      await touch( 'touchStart', at( [ - 60, 0 ], [ 60, 0 ] ) );
+      for ( const d of [ 40, 20, 0, 0, 20, 40, 60 ] ) { await touch( 'touchMove', at( [ - d, 0 ], [ d, 0 ] ) ); await p.waitForTimeout( 25 ); }
+      await touch( 'touchEnd', [] ); await p.waitForTimeout( 300 ); await L.atRest( p );
+      const pinched = await look();
+      t.ok( pinched.whole, 'two fingers that meet on one spot: the camera is whole', JSON.stringify( pinched ) );
+      const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2000 );
+      const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
+      t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 2 s)' );
+      await t.shot( 'still-held', p );
+    },
+  },
+  {
     // (person 2026-12-18: "some buttons make the view switch angles too much like show all") The view is turned by hand,
     // then the card's buttons are tapped: they may move nearer or further, but look from the same side.
     id: 'keepangle', title: "The card's buttons keep the angle of view", orientations: [ 'portrait' ],
