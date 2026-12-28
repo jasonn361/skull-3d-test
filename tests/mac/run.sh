@@ -36,6 +36,10 @@ if [ "$kind" = ipad ]; then
   t0=$(date +%s); xcrun simctl bootstatus "$id" -b > "$pics/boot.txt" 2>&1; echo "$(( $(date +%s) - t0 )) s" | note booted
   sleep 20
 fi
+# (a Mac that has just started is busy with itself)
+sudo -n mdutil -a -i off > /dev/null 2>&1
+for ((i = 0; i < 40; i++)); do load=$(sysctl -n vm.loadavg | awk '{ print $2 }'); [ "$(node -p "$load < 2 ? 1 : 0")" = 1 ] && break; sleep 3; done
+echo "$load after $((i * 3)) s" | note load
 n=0
 while read -r name steps section more <&3; do [ -z "$name" ] && continue
   n=$((n + 1)) tag="$n-$name" url="/$name/index.html?section=$section&tag=$n-$name&bench=$steps$more"
