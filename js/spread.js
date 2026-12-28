@@ -2842,8 +2842,11 @@ export class SpreadWorld {
       // (a bone goes into no other bone for it)
       const free = ( o ) => U.every( ( x ) => { const p = plus3( at( x ), o ); return ! this.hits( x, p, sel, rest ) && ! stay.some( ( b ) => this.hits( x, p, b, at( b ) ) ) && ! kin.some( ( b ) => this.hits( x, p, b, at( b ) ) )
         && ( this.soft.has( x ) || ! bones.some( ( b ) => ! U.includes( b ) && this.hits( x, p, b, at( b ) ) && ! this.hits( x, at( x ), b, at( b ) ) ) ); } );
-      const look = ( dirs, most ) => { for ( let t = on; t <= most + 1e-9; t += on ) { const o = dirs.map( ( d ) => mul( d, t ) ).find( ( q ) => ! this.crosses( U, plus3( at( k ), q ) ) && free( q ) ); if ( o ) return o; } return null; };
-      const to = look( lines, this.R.frontOn ) || ( U.some( ( x ) => ! this.soft.has( x ) ) ? look( DIRS, 1.25 * this.R.frontOn ) : null );
+      // (nor does it come to stand before sel, as long as there is a way on which it does not)
+      const hides = ( o ) => this.covered( sel, this.eye || this.eyes[ 0 ] || [ 0, 0, 1 ], new Map( [ [ sel, rest ], ...U.map( ( x ) => [ x, plus3( at( x ), o ) ] ) ] ), ( x ) => ! U.includes( x ) || ! here( x ) ), most0 = Math.max( hides( zero ), this.R.frontVeilLeft ), clear = ( o ) => hides( o ) <= most0;
+      const look = ( dirs, most ) => { let any = null; for ( let t = on; t <= most + 1e-9; t += on ) for ( const d of dirs ) { const o = mul( d, t ); if ( this.crosses( U, plus3( at( k ), o ) ) || ! free( o ) ) continue; if ( clear( o ) ) return o; any ||= o; } return any; };
+      let to = look( lines, this.R.frontOn );
+      if ( ( ! to || ! clear( to ) ) && U.some( ( x ) => ! this.soft.has( x ) ) ) { const o = look( DIRS, 1.25 * this.R.frontOn ); if ( o && ( ! to || clear( o ) ) ) to = o; }
       if ( to ) for ( const x of U ) v.set( x, plus3( at( x ), to ) ); else left.push( [ k, h ] );
     }
     // the rails, from where sel stands: the plan's own, else the longest free way; and one straight back home. (own goes along)
