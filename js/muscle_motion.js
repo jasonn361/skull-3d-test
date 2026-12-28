@@ -450,7 +450,9 @@ export class MuscleMotion {
   }
   // rows of resting points (and their normals, square to the raised surface) raised, in rows kept for the next picture
   _raised( lifts, pos, nrm ) {
-    const kept = ( this._ups ||= new WeakMap() ), up = kept.get( pos ) || kept.set( pos, { pos: pos.slice(), nrm: nrm?.slice() } ).get( pos );
+    const kept = ( this._ups ||= new WeakMap() ), up = kept.get( pos ) || kept.set( pos, { pos: pos.slice(), nrm: nrm?.slice(), by: null } ).get( pos );
+    if ( up.by === lifts ) return up;   // (the same plan still: a pose that is worked out ahead asks for some points at a time)
+    up.by = lifts;
     up.pos.set( pos );
     if ( nrm ) up.nrm.set( nrm );
     for ( const { l: { at, by, reach }, k } of lifts ) for ( let i = 0; i < pos.length; i += 3 ) {
