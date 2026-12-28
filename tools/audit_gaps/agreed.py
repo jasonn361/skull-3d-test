@@ -16,9 +16,9 @@ AGREED = {
     'f.point.gnathion.identity': {'vi': 'Gnathion là điểm ở cằm nằm giữa pogonion và menton.',
                                   'en': 'Gnathion is the point on the chin between pogonion and menton.'},
     # (whether there is always a joint facet)
-    'f.navicular.cuboid': {'vi': 'Phía ngoài, xương ghe giáp xương hộp.', 'en': 'On its outer side, the navicular meets the cuboid.'},
+    'f.navicular.cuboid': {'vi': 'Phía ngoài, xương ghe tiếp giáp với xương hộp.', 'en': 'Laterally, the navicular is in contact with the cuboid.'},
     # (how often: from 2 to 14 %)
-    'f.navicular.accessory': {'vi': 'Một số người có thêm một xương ghe phụ.', 'en': 'Some people have an extra accessory navicular.'},
+    'f.navicular.accessory': {'vi': 'Một số người có thêm xương ghe phụ.', 'en': 'Some people have an accessory navicular.'},
 }
 DIFFER = {
     'f.tarsals.rows': 'two rows (the navicular in front) in Vietnamese books, three rows (the navicular alone in the middle) in some English ones',
