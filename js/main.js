@@ -917,7 +917,7 @@ function applyDetail( reason ) {
 // is ready they come on screen in one go. They stay on when the view moves on, for the next look.
 const CLOSE_MS = 700;
 const CLOSE = params.get( 'near' ) !== '0'; // (near=0: never)
-let closeTimer = 0, closeTries = 0, closePaint = false;
+let closeTimer = 0, closeTries = 0, closePaint = null;   // (closePaint: true once the landmarks' paint is there, or will not come)
 // (not in the middle of a judgement, whose stages would hold different things; and a movement that stands would have to be worked out anew)
 const mayLookClose = () => CLOSE && auto && governor?.mode === 'normal' && governor.L > 0 && !! viewer?.level && viewer.level !== 'full' && ! guard.isOff( 'full' ) && ! navigator.connection?.saveData
   && ! speedRunning && ! notePageOpen && ! document.hidden && ! pageIs( 'home' ) && ! viewer.moving && ! viewer.suspended && ! viewer.lent && viewer.stressCount === 1 && ! viewer._motionParts?.size && ! viewer.motionAhead?.asked
@@ -931,9 +931,10 @@ function lookClose() {
   const files = viewer.closeFiles( 'full', smallMemory ? TRY_MOST : Infinity );
   if ( ! files || viewer.shows( 'full', files ) ) return;
   if ( ! viewer.holds( 'full', files ) ) { loadInBackground( 'full', files ); return; }
-  // (a landmark's paint lies on the triangles of one level: read before the shapes change under it)
-  const paint = app.landmarks?.regions;
-  if ( paint?.load && ! paint.loaded.has( 'full' ) && ! closePaint ) { closePaint = true; paint.loadLevel( 'full' ).catch( () => {} ).then( () => lookCloseSoon( 0 ) ); return; }
+  // (a landmark's paint lies on the triangles of one level: read before the shapes change under it. At the opening the landmarks themselves come first)
+  const study = window.skullApp;
+  closePaint ||= Promise.resolve( study.featuresReady ).then( () => study.landmarks?.regions.loadLevel( 'full' ) ).catch( () => {} ).then( () => { closePaint = true; lookCloseSoon( 0 ); } );
+  if ( closePaint !== true ) return;
   if ( ! viewer.layReady( 'full', files ) ) { if ( closeTries ++ < 200 ) lookCloseSoon( 150 ); return; }
   closeTries = 0;
   if ( viewer.lay( 'full', files ) ) detailLog( 'full detail close by, files ' + [ ...viewer._set.laid ].join() );

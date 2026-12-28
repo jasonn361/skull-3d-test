@@ -120,6 +120,9 @@ export function installTwins( feature ) {
     }
     stepBack();
     viewer.requestRender?.();
+    // (a finer level's paint may still be on its way: once it is read they are painted, as the picked side's are)
+    const late = [ ...new Set( display.ids.flatMap( painted ) ) ].filter( ( part ) => part && ! regions.isRead( part ) );
+    if ( late.length ) regions.readFor( late ).then( () => { if ( current === key ) { current = null; update( last ); } }, () => {} );
   };
   // (they step back with the picked side's colours while the muscle plays in red: js/feat_landmarks.js)
   const stepBack = () => { for ( const item of shown ) item.mesh.visible = ! regions.quiet; };

@@ -3025,6 +3025,7 @@ export const CHECKS = [
           await app.featuresReady;
           const f = app.landmarks, v = app.viewer;
           if ( ! f ) return { none: true };
+          await f.regions.readFor( [ ...v.parts.keys() ] );   // (what is looked at from close by stands there in full detail, with that level's paint)
           const other = ( part ) => { const m = /_(r|l)$/.exec( part || '' ); return m ? part.slice( 0, -1 ) + ( m[ 1 ] === 'r' ? 'l' : 'r' ) : null; };
           const xsOf = ( e ) => {
             const rec = f.regions.byId.get( e.id ), mesh = v.parts.get( e.part )?.mesh, xs = [];
@@ -3039,7 +3040,7 @@ export const CHECKS = [
               } );
               else if ( cut?.ribbon ) for ( let i = 0; i < cut.ribbon.count; i ++ ) if ( cut.ribbon.G[ i ] < 0 ) xs.push( cut.ribbon.P[ i * 3 ] );
             }
-            if ( ! xs.length && e.curve ) for ( const line of e.curve[ v.level ] || e.curve.full || [] ) for ( const q of line ) xs.push( q[ 0 ] );
+            if ( ! xs.length && e.curve ) for ( const line of e.curve[ v.levelOf( e.part ) ] || e.curve.full || [] ) for ( const q of line ) xs.push( q[ 0 ] );
             if ( ! xs.length && e.p ) xs.push( e.p[ 0 ] );
             return xs;
           };
