@@ -54,6 +54,7 @@ export function installTwins( feature ) {
     buffers.lay( cut, new THREE.Color( given || record.colour ), index, record.zone ? 2 : 0 );   // region 0 with uSel 0: drawn as the selected one
     const geometry = buffers.geometry();
     const material = regions.material.clone();
+    material.uniforms.uViewport = regions.material.uniforms.uViewport;
     material.uniforms.uSel.value = sel;
     const paint = new THREE.Mesh( geometry, material );
     paint.renderOrder = record.zone ? 5 : 6;

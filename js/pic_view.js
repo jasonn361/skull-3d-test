@@ -77,7 +77,7 @@ export function partMeta( app, ids ) {
   const p = sphere.center.clone().add( dir.multiplyScalar( dist ) );
   const cv = currentView( app );
   const r5 = ( a ) => a.toArray().map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
-  return { v: 1, kind: 'part', section: app.section.id, part: list[ 0 ], selected: cv.selected || null, hidden: cv.hidden || [],
+  return { v: 1, kind: 'part', section: app.section.id, part: list[ 0 ], selected: cv.selected || null, hidden: cv.hidden || [], ...( cv.only ? { only: cv.only } : {} ),
     apart: cv.apart, look: cv.look || null, solo: list[ 0 ], ...( list.length > 1 ? { soloParts: list } : {} ), keep: true, places: PLACES,
     cam: { p: r5( p ), t: r5( sphere.center ), up: r5( cam.up ), fov, aspect: 1 } };
 }
@@ -105,7 +105,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   v.spreadOnSelect = false;
   try {
     // keep: the scene as it is now (a landmark of a label page shown in place)
-    if ( ! meta.keep ) showView( app, { section: meta.section, hidden: Array.isArray( meta.hidden ) ? meta.hidden : [], selected: meta.selected || null,
+    if ( ! meta.keep ) showView( app, { section: meta.section, hidden: Array.isArray( meta.hidden ) ? meta.hidden : [], only: meta.only, selected: meta.selected || null,
       apart: meta.apart || { on: false }, look: null } );
     finish();
     const look = meta.look || {};

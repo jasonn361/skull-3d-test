@@ -54,6 +54,7 @@
     "./js/riders.js": "./js/riders.js?v=11.9.6",
     "./js/side.js": "./js/side.js?v=11.9.6",
     "./js/rays.js": "./js/rays.js?v=11.9.6",
+    "./js/far.js": "./js/far.js?v=11.9.6",
     "./js/turns.js": "./js/turns.js?v=11.9.6",
     "./js/tissue.js": "./js/tissue.js?v=11.9.6",
     "./js/twins.js": "./js/twins.js?v=11.9.6",
@@ -769,8 +770,9 @@
     <button type="button" id="keep-hint"></button>
   </section>
 
-  <!-- the stage's foot: the spread's slider while spread, the six views and Reset -->
+  <!-- the stage's foot: the switch of "Only this" while it is on, the spread's slider while spread, the six views and Reset -->
   <div id="stage-foot">
+    <button type="button" id="rest-pale" role="switch" aria-checked="false" hidden><span data-t="rest_pale">Hiện mờ các lớp khác</span><span class="switch" aria-hidden="true"></span></button>
     <label id="spread-amount" hidden><span class="spread-amount-word" data-t="spread_amount">Độ tách</span><input type="range" id="spread-range" data-t-aria="spread_amount" min="0.5" max="3" step="0.25" value="1"><output id="spread-value">×1</output></label>
     <nav id="views" data-t-aria="views">
       <div class="views-six">

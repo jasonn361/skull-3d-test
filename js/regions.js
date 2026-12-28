@@ -11,6 +11,8 @@ import * as THREE from 'three';
 import { followLocal, followPaint, restOf } from './follow.js';
 import { clearOfBlue, isCartilage } from './tissue.js';
 import { between, meets } from './rays.js';
+import { shared } from './cel-material.js';
+import { NEARNESS } from './far.js';
 
 export const REGION_OFFSET = - 1;
 export const LABEL_GAP = 7;       // CSS px between a region's centre mark and its name
@@ -34,6 +36,7 @@ attribute vec2 place;
 attribute vec2 mark;
 attribute vec3 tint;
 attribute float deep;
+uniform vec2 uViewport;
 varying float vG;
 varying vec3 vBow;
 varying vec2 vPlace;
@@ -42,6 +45,8 @@ varying vec2 vMark;
 varying vec3 vTint;
 varying vec3 vN;
 varying vec3 vP;
+varying float vNear;
+${ NEARNESS }
 void main() {
   vG = g;
   vBow = bow.xyz;
@@ -55,6 +60,7 @@ void main() {
   // offset alone: on a flat face that looks straight at the viewer the rounding of other steps hid the paint
   vec4 mv = modelViewMatrix * vec4( position, 1.0 );
   gl_Position = projectionMatrix * mv;
+  vNear = nearness( gl_Position.w );
 }`;
 
 const FRAGMENT = /* glsl */ `
@@ -70,6 +76,7 @@ varying vec2 vMark;
 varying vec3 vTint;
 varying vec3 vN;
 varying vec3 vP;
+varying float vNear;                         // 1 close by, 0 from far off: the lines go (js/far.js), not the picked landmark's
 void main() {
   float a = 1.0 - vPlace.x - vPlace.y;       // (as valueAt)
   float g = vG + ${ BOW_ROOM.toFixed( 1 ) } * 4.0 * ( a * vPlace.x * vBow.x + vPlace.x * vPlace.y * vBow.y + vPlace.y * a * vBow.z );
@@ -79,6 +86,8 @@ void main() {
   if ( alpha <= 0.0 ) discard;
   bool sel = abs( vMark.x - uSel ) < 0.5;
   float kind = vMark.y;                      // 1: an extra landmark, 2: a zone under the others
+  float near = sel ? 1.0 : vNear;
+  if ( kind > 31.5 ) { kind -= 32.0; alpha *= near; }   // 32: the landmark is a line itself
   if ( kind > 7.5 ) {                        // 8: where others lie on a zone: drawn while it is picked; 16: what they leave of
     if ( kind > 15.5 ? sel : ! sel ) discard;       // it there: drawn at any other time
     kind = mod( kind, 8.0 );
@@ -97,7 +106,7 @@ void main() {
   float lw = min( ( sel ? 2.0 : 1.1 ) * uPx, 0.35 * vDeep / w );   // (a thin line from far off keeps its colour: not all ink)
   float ink = 1.0 - smoothstep( lw - 0.5, lw + 0.5, px );
   vec3 inkColour = sel ? vec3( 0.015, 0.012, 0.02 ) : vTint * 0.5;
-  c = mix( c, inkColour, ink * ( sel ? 1.0 : ( uSel >= 0.0 ? 0.35 : 0.8 ) ) );
+  c = mix( c, inkColour, ink * near * ( sel ? 1.0 : ( uSel >= 0.0 ? 0.35 : 0.8 ) ) );
   // a zone (a whole part of the bone) is a wash the bone's own shading shows through
   gl_FragColor = vec4( c, alpha * ( zone && ! sel ? 0.5 : 1.0 ) );
   #include <colorspace_fragment>
@@ -108,12 +117,16 @@ void main() {
 const SOFT_VERTEX = /* glsl */ `
 attribute float r;
 attribute vec2 tp;
+uniform vec2 uViewport;
 varying float vR;
 varying vec2 vT;
+varying float vNear;
+${ NEARNESS }
 void main() {
   vR = r;
   vT = tp;
   gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+  vNear = nearness( gl_Position.w );
 }`;
 
 const SOFT_FRAGMENT = /* glsl */ `
@@ -123,6 +136,7 @@ uniform float uPx;
 uniform vec2 uAB;                            // half sizes (mm)
 varying float vR;
 varying vec2 vT;
+varying float vNear;
 void main() {
   float px = ( 1.0 - vR ) / max( fwidth( vR ), 1e-6 );   // device pixels inside the outline
   float alpha = clamp( px + 0.5, 0.0, 1.0 );
@@ -134,7 +148,7 @@ void main() {
   float lw = ( sel ? 2.0 : 1.5 ) * uPx;
   float band = 1.0 - smoothstep( lw - 0.5, lw + 0.5, px );
   float turn = atan( vT.y / uAB.y, vT.x / uAB.x ) / 6.2831853;
-  float dash = step( 0.42, fract( turn * 22.0 ) );
+  float dash = step( 0.42, fract( turn * 22.0 ) ) * ( sel ? 1.0 : vNear );
   vec3 ink = sel ? vec3( 0.015, 0.012, 0.02 ) : uTint * 0.5;
   c = mix( c, ink, band * dash );
   a = mix( a, dim ? 0.45 : 1.0, band * dash );
@@ -156,7 +170,7 @@ const softMaterial = ( colour, a ) => new THREE.ShaderMaterial( {
   name: 'typical area',
   uniforms: {
     uTint: { value: new THREE.Color( colour ) }, uState: { value: 0 }, uPx: { value: 1 },
-    uAB: { value: new THREE.Vector2( a[ 0 ] * 1000, a[ 1 ] * 1000 ) },
+    uAB: { value: new THREE.Vector2( a[ 0 ] * 1000, a[ 1 ] * 1000 ) }, uViewport: shared.uViewport,
   },
   vertexShader: SOFT_VERTEX, fragmentShader: SOFT_FRAGMENT,
   transparent: true, depthTest: true, depthWrite: false, side: THREE.DoubleSide,
@@ -458,13 +472,14 @@ export class Paint {
     this.at = to;
     return from;
   }
-  // a region: its triangles of the part, or a drawn landmark's own ones (a ribbon on the surface). bare: only its name shows and
+  // a region: its triangles of the part, or a drawn landmark's own ones (a ribbon on the surface; 32: a line, which goes
+  // from far off). bare: only its name shows and
   // it takes taps, nothing of it is painted; under: what others lie on is drawn while the region is picked (8)
   lay( cut, colour, number, kind, { bare = false, under = null } = {} ) {
     const { ribbon, corners, g, bow } = cut, { P, N, G, mark, place, src, rest, normal } = this, from = this._same( ribbon ? ribbon.count : corners.length, cut, colour, number );
     if ( ribbon ) {
       P.set( ribbon.P, from * 3 ); G.set( ribbon.G, from );
-      for ( let i = 0, o = from; i < ribbon.count; i ++, o ++ ) { for ( let k = 0; k < 3; k ++ ) N[ o * 4 + k ] = Math.round( ribbon.N[ i * 3 + k ] * 32767 ); mark[ o * 2 + 1 ] = kind % 2; }
+      for ( let i = 0, o = from; i < ribbon.count; i ++, o ++ ) { for ( let k = 0; k < 3; k ++ ) N[ o * 4 + k ] = Math.round( ribbon.N[ i * 3 + k ] * 32767 ); mark[ o * 2 + 1 ] = kind % 2 + ( cut.drawn ? 32 : 0 ); }
       return;
     }
     for ( let i = 0, o = from; i < corners.length; i ++, o ++ ) {
@@ -553,7 +568,7 @@ export class LandmarkRegions {
       uniforms: {
         uSel: { value: - 1 }, uPx: { value: 1 },
         uLight: { value: new THREE.Vector3( - 0.55, 0.62, 0.56 ).normalize() },
-        uPale: { value: new THREE.Color( PALE ) },
+        uPale: { value: new THREE.Color( PALE ) }, uViewport: shared.uViewport,
       },
       vertexShader: VERTEX, fragmentShader: FRAGMENT,
       transparent: true, depthTest: true, depthWrite: false,
@@ -727,7 +742,7 @@ export class LandmarkRegions {
   _cutNow( record, level, geometry ) {
     const packed = record.mark[ level ];
     if ( ! packed ) return null;
-    if ( packed.l || packed.d ) return { tris: new Int32Array( 0 ), corners: new Int32Array( 0 ), g: new Float32Array( 0 ), at: new Map(), ribbon: ribbonOf( packed ), line: placesOf( packed ) };
+    if ( packed.l || packed.d ) return { tris: new Int32Array( 0 ), corners: new Int32Array( 0 ), g: new Float32Array( 0 ), at: new Map(), ribbon: ribbonOf( packed ), line: placesOf( packed ), drawn: !! packed.l };
     // a canal inside the bone (tube: its true course, x y z per point; r: radius mm): drawn as a tube seen through the bone
     if ( packed.tube && ! packed.t ) return { tris: new Int32Array( 0 ), corners: new Int32Array( 0 ), g: new Float32Array( 0 ), at: new Map(), tube: packed };
     const index = geometry.index;

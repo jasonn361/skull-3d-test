@@ -71,6 +71,7 @@ const EXTRA = {
   apart: { en: 'Spread apart', vi: 'Tách ra' },
   together: { en: 'Put back', vi: 'Ghép lại' },
   spread_amount: { en: 'Spread distance', vi: 'Độ tách' },
+  rest_pale: { en: 'Show other layers faded', vi: 'Hiện mờ các lớp khác' }, // the switch beside "Only this"
   joint_moves: { en: 'Movements', vi: 'Cử động' },
   joint_kind: { en: 'Kind of joint', vi: 'Loại khớp' },
   joint_about: { en: 'about', vi: 'khoảng' },

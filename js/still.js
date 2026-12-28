@@ -28,10 +28,15 @@ export function modelVersion( app ) {
 export function currentView( app ) {
   const v = app.viewer, s = app.state;
   const round = ( a ) => a.map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
+  // (only: "Only this" is on, since 2026-12-28: the parts it keeps, the layer it hides, whether the others stand pale round
+  // them. hidden is what it always was, the parts of that layer and what was hidden before: with every part of the whole
+  // body in it a picture's view would be too long to be kept, PIC_VIEW_MAX in js/notes_store.js)
+  const parts = [ ...v.parts ].filter( ( [ , p ] ) => ! p.aux ), only = v.keeping && v._rest;
   return {
     cam: round( v.camera.position.toArray() ), target: round( v.controls.target.toArray() ), fov: v.camera.fov,
     w: v.width, h: v.height, ratio: v.highRatio, section: app.section.id, level: v.level,
-    hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ), keeping: v.keeping || null,
+    hidden: parts.filter( ( [ , p ] ) => p.hidden && ! v.isRest( p, true ) ).map( ( [ id ] ) => id ), keeping: v.keeping || null,
+    ...( only ? { only: { ids: parts.filter( ( [ , p ] ) => ! p.hidden ).map( ( [ id ] ) => id ), kind: only.kind, pale: v.restPale } } : {} ),
     selected: v.selected || null, apart: { on: !! v.apart.on, id: v.apart.id || null, ...( v.spreadThen ? {} : { way: SPREAD_WAY } ) },
     look: { mode: s.look, theme: s.theme, outlines: !! s.outlines },
     pins: { on: s.landmarks === true, open: ( app.landmarks && app.landmarks.active ) || null },
@@ -127,7 +132,10 @@ export function showView( app, view ) {
   freeViewer( app );
   if ( ! view || view.section !== app.section.id ) return false;
   const v = app.viewer;
-  if ( Array.isArray( view.hidden ) ) v.setHidden( view.hidden.filter( ( id ) => v.parts.has( id ) ) );
+  const hidden = Array.isArray( view.hidden ) && view.hidden.filter( ( id ) => v.parts.has( id ) ), only = view.only;
+  if ( hidden ) v.setHidden( hidden );
+  if ( hidden && only && Array.isArray( only.ids ) ) v.keepOnly( only.ids, only.kind, hidden.filter( ( id ) => v._spreadKind( id ) !== only.kind ) );
+  v.setRestPale( only ? only.pale : app.state.restPale );
   const sel = view.selected && v.parts.has( view.selected ) ? view.selected : null;
   if ( sel !== ( v.selected || null ) ) v.select( sel );
   // (a view from before one layer alone opened up as well: spread the way it was, see SPREAD_WAY)
