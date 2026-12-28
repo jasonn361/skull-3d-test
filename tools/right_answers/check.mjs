@@ -31,6 +31,7 @@ for ( const id of views ) {
       const named = ( v ) => new Map( v.options.map( ( o ) => [ o.key, o.names?.[ lang ] || '' ] ) );
       const right = ( x ) => { const n = named( engine.view( x ) ); return [ ...n ].filter( ( [ key ] ) => engine.judge( x, { pick: key } ).ok ).map( ( [ , name ] ) => name ); };
       if ( view.options ) for ( const [ key, name ] of named( view ) ) if ( ! name ) say( 'the option ' + key + ' has no name' );
+      if ( view.options && named( view ).size < view.options.length ) say( 'an option stands there twice' );
       let want = [], verdict = null;
       if ( q.kind === 'mcq' || ( q.kind === 'name_it' && view.options ) ) {
         want = right( q );

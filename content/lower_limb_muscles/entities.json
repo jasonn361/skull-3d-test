@@ -808,7 +808,7 @@
    "external": true,
    "part": "calcaneus",
    "names": {
-    "vi": "ụ gót",
+    "vi": "củ gót",
     "en": "calcaneal tuberosity"
    },
    "vi_status": "checked"
@@ -1361,7 +1361,7 @@
    "external": true,
    "part": "calcaneus",
    "names": {
-    "vi": "mỏm trong ụ gót",
+    "vi": "mỏm trong củ gót",
     "en": "medial process of the calcaneal tuberosity"
    },
    "vi_status": "checked"
@@ -1382,7 +1382,7 @@
    "external": true,
    "part": "hip_bone",
    "names": {
-    "vi": "đường lược xương mu",
+    "vi": "mào lược xương mu",
     "en": "pecten pubis"
    },
    "vi_status": "checked"
@@ -1435,7 +1435,7 @@
    "external": true,
    "part": "cuboid",
    "names": {
-    "vi": "lồi củ xương hộp",
+    "vi": "lồi xương hộp",
     "en": "tuberosity of cuboid"
    },
    "vi_status": "checked"

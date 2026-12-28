@@ -77,7 +77,7 @@ FACTS = {
         sources=[VTT, YHN_FOOT]),
     # flexor digiti minimi brevis of the foot, p. 132
     ('lower_limb_muscles', 'f.m.flexor_digiti_minimi_brevis.o'): dict(
-        vi='Nguyên ủy: lồi củ xương hộp và nền xương đốt bàn chân V.', en='Origin: the tuberosity of the cuboid and the base of the fifth metatarsal.',
+        vi='Nguyên ủy: lồi xương hộp và nền xương đốt bàn chân V.', en='Origin: the tuberosity of the cuboid and the base of the fifth metatarsal.',
         sources=[VTT, YHN_FOOT]),
     # flexor pollicis brevis, p. 93
     ('upper_limb_muscles', 'f.upper_limb_muscles.flexor_pollicis_brevis.origin.1'): dict(

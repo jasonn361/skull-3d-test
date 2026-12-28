@@ -62,7 +62,7 @@ SMOOTH_SI = does('làm mặt khớp trơn nhẵn, giảm ma sát trong những c
 CARDS = {
     'cart.auricular_surface_of_sacrum': {
         'facts': [
-            covers('diện nhĩ xương cùng, nơi xương cùng tiếp khớp với xương chậu.',
+            covers('diện tai xương cùng, nơi xương cùng tiếp khớp với xương chậu.',
                    'the auricular surface of the sacrum, where it articulates with the hip bone.', [KH_SI, TMA_SI, WP_SI]),
             SMOOTH_SI,
             ('hyaline', 'composition', 'extra', 'Đây là sụn trong.', 'It is hyaline cartilage.', [KH_SI, TMA_SI, WP_SI, KAM]),
@@ -70,13 +70,13 @@ CARDS = {
     },
     'cart.auricular_surface_of_hip_bone': {
         'facts': [
-            covers('diện nhĩ xương chậu, nơi xương chậu tiếp khớp với xương cùng.',
+            covers('diện tai xương chậu, nơi xương chậu tiếp khớp với xương cùng.',
                    'the auricular surface of the hip bone, where it articulates with the sacrum.', [KH_SI, TMA_SI, WP_SI]),
             SMOOTH_SI, THICKER],
     },
     'cart.symphysial_surface': {
         'facts': [
-            covers('mặt khớp mu của xương mu; đĩa gian mu nằm giữa hai lớp sụn của hai bên.',
+            covers('diện mu của xương mu; đĩa gian mu nằm giữa hai lớp sụn của hai bên.',
                    'the symphysial surface of the pubic bone; the interpubic disc lies between the layers of the two sides.', [WP_PS, BEC]),
             does('gắn đĩa gian mu vào xương mu.', 'attaches the interpubic disc to the pubic bone.', [WP_PS, BEC]),
             ('hyaline', 'composition', 'extra', 'Đây là một lớp sụn trong mỏng.', 'It is a thin layer of hyaline cartilage.', [WP_PS, BEC])],

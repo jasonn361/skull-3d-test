@@ -366,6 +366,7 @@ async function start() {
       section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ),
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       inkMask: params.get( 'inkmask' ) !== '0', // (inkmask=0: the ink pass on the whole screen, to compare)
+      ownPicture: params.get( 'own' ) !== '0', // (own=0: drawn straight into the browser's canvas, as before: js/picture.js)
       // (together=0: every part drawn on its own, to compare: js/together.js. So does a device that turned out to be faster that way)
       lighter: params.get( 'lighter' ) !== '0', // (js/lighter.js: 0 = every moving picture from the full lists)
       together: params.has( 'together' ) ? params.get( 'together' ) !== '0' : ! fasterApart( storageOf( 'localStorage' ), VERSION ),
@@ -501,7 +502,7 @@ async function start() {
   updateInsets( false );
   booting = false;
   // the web font arrives after the first layout: the widths it changes are measured again
-  document.fonts?.ready?.then( () => { viewsWidth.clear(); fitTitle(); updateInsets( false, false ); }, () => {} );
+  document.fonts?.ready?.then( () => { viewsWidth.clear(); fitTitle(); updateInsets( false, false ); restOfFonts(); }, () => {} );
 
   lock( true );
   try {
@@ -587,7 +588,7 @@ async function start() {
 
   // the Study page's numbers: once the review has read the answers, or when it will not come
   // (the marks of the parts list come a step later, with progressChanged: readProgress)
-  const reviewIn = () => { readHomeData( true ); if ( ! app.review?.runner ) { marksIn = true; refreshTree(); notComing( 'btn-review' ); $( 'card-review-part' ).hidden = true; } };
+  const reviewIn = () => { readHomeData( true ); if ( ! app.review?.runner ) { marksIn = true; refreshTree(); notComing( 'btn-review' ); ui.showAction( $( 'card-review-part' ), false ); } };
   Promise.resolve( app.featuresReady ).then( () => { sectionCard?.settle( 'landmarks' ); return app.review?.ready; } ).then( reviewIn, reviewIn );
   app.relationsReady.then( ( feature ) => { if ( ! feature ) sectionCard?.settle( 'relations' ); } );
   app.notesReady.then( ( feature ) => { if ( ! feature ) { notesGone = true; refreshTree(); notComing( 'my-notes-quick' ); sectionCard?.settle( 'notes' ); } } );
@@ -628,13 +629,13 @@ async function loadLevel( level, early ) {
   // the background load of the same level is still busy: wait for it (one download, one parse)
   if ( loads[ level ]?.busy ) await loads[ level ].p.catch( () => {} );
   // a level kept in memory comes back at once: no download, no parsing, no progress bar
-  if ( viewer.show( level ) ) { state.level = level; syncControls(); refreshSpeedFacts(); return; }
+  if ( viewer.whole( level ) && viewer.show( level ) ) { state.level = level; syncControls(); refreshSpeedFacts(); return; }
   ui.setProgress( 0.02 );
   try {
     const dl = await viewer.download( level, ( f ) => ui.setProgress( 0.02 + f * 0.93 ), early );
     // the crash guard's marker is set just before a parse (install parses unless the level is in
     // memory) and follows what is on screen afterwards
-    const parses = ! viewer.loaded( level );
+    const parses = ! viewer.whole( level );
     if ( parses ) guard.parsing( level );
     let info;
     try { info = await viewer.install( level, dl ); } finally { if ( parses ) guard.parsed( level ); }
@@ -864,6 +865,11 @@ function saveMove() {
   try { localStorage.setItem( MOVE_KEY, text ); } catch ( e ) { /* private mode */ }
 }
 
+// (2026-12-28) A movement that stands still (a Play that is paused, or held by its slider) has to be worked out anew on a finer level, at
+// once: 0.3 to 0.8 s with the whole body on, and it came just when she had tapped Pause. So it comes when the page has not been touched for so long.
+const STOOD_MS = 4000;
+let stoodTimer = 0;
+
 // Shows what the governor decided: the moving picture size, and the level wanted for the parts
 // shown (from memory; a level not yet loaded is loaded in the background first).
 function applyDetail( reason ) {
@@ -883,6 +889,12 @@ function applyDetail( reason ) {
   const poorer = LEVELS.indexOf( want ) < LEVELS.indexOf( viewer.level );
   if ( ! poorer && reason !== 'visibility' && viewer.moving ) return; // the next 'rest' comes back here
   if ( ! poorer && ! viewer.rowReady( want, () => applyDetail( 'ready' ) ) ) return;
+  if ( ! poorer && viewer._motionParts?.size ) {
+    if ( viewer.moving ) return; // (it plays: 'rest' comes back here)
+    clearTimeout( stoodTimer );
+    const left = lastTouch + STOOD_MS - performance.now();
+    if ( left > 0 ) { stoodTimer = setTimeout( () => applyDetail( 'stood' ), left ); return; }
+  }
   const from = viewer.level;
   viewer.show( want );
   detailLog( 'shows ' + want + ' (was ' + from + ', ' + reason + ')' );
@@ -896,17 +908,19 @@ function loadInBackground( name ) {
   const L = loads[ name ] ||= { busy: false, fails: 0, timer: 0, unavailable: false };
   if ( L.busy || L.timer || viewer.loaded( name ) ) return;
   L.busy = true;
-  detailLog( 'loading ' + name + ' in the background' );
+  // (a large view: only the files that hold what is shown now)
+  const only = ( manifest.levels[ name ]?.triangles || 0 ) > FULL_PRELOAD_MAX ? viewer.missingFiles( name ) : null;
+  detailLog( 'loading ' + name + ' in the background' + ( only ? ', files ' + [ ...only ].join() : '' ) );
   // kept, so that a pinned load of the same level (loadLevel) waits for it instead of downloading
   // the file a second time
   L.p = ( async () => {
-    const dl = await viewer.download( name );
+    const dl = await viewer.download( name, null, null, false, only );
     await atRest();
     // the parse counts for the crash guard (the preload of Full included): marked while it runs,
     // and for 2 s after it while the level is not on screen
     if ( viewer.loaded( name ) ) return;
     guard.parsing( name );
-    try { await viewer.prepare( name, dl ); } finally { guard.parsed( name ); }
+    try { await viewer.prepare( name, dl, smallMemory ? TRY_MOST : Infinity ); } finally { guard.parsed( name ); }
   } )();
   L.p.then( () => {
     L.busy = false;
@@ -1021,7 +1035,7 @@ function wireSectionControls() {
   picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, extra: { colour: layerColour, short: layerShort }, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
     onPick: pickRegion, onClose: () => sectionMenu.close() } );
   // a view with no questions: its cards have no "Review this part" to wait for
-  if ( ! section.questionsUrl ) $( 'card-review-part' ).hidden = true;
+  if ( ! section.questionsUrl ) ui.showAction( $( 'card-review-part' ), false );
   // the Study page: the same choice as cards, with today's review, the part last studied and the numbers
   home = new Home( { box: $( 'home' ), registry: REGISTRY, current: section.id, hasReview: !! section.questionsUrl,
     sectionName: () => t( section.labelKey ), layerName, layerShort, layerColour, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
@@ -1051,6 +1065,25 @@ function wireSectionControls() {
     if ( label ) { label.dataset.t = nb ? 'ghost_neighbours' : 'mirror'; label.textContent = t( label.dataset.t ); } }
   $( 'crude-row' ).hidden = $( 'depth-row' ).hidden = ! section.cardsUrl;
   // the reload button and row are wired in wireControls (07.14's own, kept at the merge)
+}
+
+// The cuts of the web font that no text on the page has yet (37 KB) are read now, while the model is on its way. The bold one of the card's
+// name and the slanted one of the Latin name came with the first tap: they stood in another typeface for a moment, and at each file that comes
+// Safari works out the style of the whole page again.
+// Then the card is laid out once, unseen: the first card of a visit took 15 to 25 ms longer than any other, right after the first tap.
+function restOfFonts() {
+  const tryCard = () => {
+    const card = $( 'card' ), name = $( 'card-name' );
+    if ( ! card.hidden || name.textContent || viewer.moving ) return;
+    card.style.visibility = 'hidden';
+    name.textContent = nameOf( section );
+    card.hidden = false;
+    void card.offsetHeight;
+    card.hidden = true;
+    name.textContent = '';
+    card.style.visibility = '';
+  };
+  Promise.all( [ ...document.fonts ].map( ( face ) => ( face.status === 'unloaded' ? face.load().catch( () => {} ) : null ) ) ).then( tryCard );
 }
 
 // The region's name at the head of the parts list: one line, or as many as it needs (several regions in view);
@@ -2147,6 +2180,7 @@ function syncStep( fit = true ) {
   // (the kind of part, first of the facts that stand next in the line, is not said again after a way that names it)
   const kind = $( 'card-facts' ).firstElementChild;
   if ( kind ) kind.hidden = way.includes( kind.querySelector( 'dt.quiet + dd' )?.textContent );
+  ui.markFacts();
   way.forEach( ( name, i ) => {
     if ( i ) { const sep = document.createElement( 'span' ); sep.className = 'sep'; sep.setAttribute( 'aria-hidden', 'true' ); sep.textContent = '›'; path.append( sep ); }
     path.append( name );
@@ -2156,6 +2190,7 @@ function syncStep( fit = true ) {
   const next = row ? stepFrom( id, 1, order ) : null, prev = row ? stepFrom( id, - 1, order ) : null;
   const was = box.hidden;
   box.hidden = ! next;
+  box.parentElement.classList.toggle( 'no-step', ! next );
   if ( next ) {
     // counted inside the part's own group (the whole list for a part that stands in none)
     const mates = row.parent ? row.parent.parts.filter( ( k ) => order.includes( k ) ) : order;
@@ -2244,7 +2279,8 @@ function goBack() {
 function syncBack( layout = true ) {
   let back = $( 'card-back' );
   const step = navStack[ navStack.length - 1 ];
-  if ( ! step ) { if ( back && ! back.hidden ) { back.hidden = true; if ( layout ) updateInsets(); } return; }
+  const show = ( on ) => { back.hidden = back.parentElement.hidden = ! on; back.closest( '.card-head' ).classList.toggle( 'has-back', on ); };
+  if ( ! step ) { if ( back && ! back.hidden ) { show( false ); if ( layout ) updateInsets(); } return; }
   if ( ! back ) {
     back = document.createElement( 'button' );
     back.type = 'button';
@@ -2255,11 +2291,12 @@ function syncBack( layout = true ) {
     row.className = 'card-back-row';
     row.append( back );
     $( 'card' ).querySelector( '.card-head' ).prepend( row );
+    show( true );
   }
   const text = fill( t( 'rel_back' ), { name: nameCap( viewer.parts.get( step.part )?.def ) } );
   if ( back.textContent !== text ) back.textContent = text;
   back.dataset.to = step.part;
-  if ( back.hidden ) { back.hidden = false; if ( layout ) updateInsets(); }
+  if ( back.hidden ) { show( true ); if ( layout ) updateInsets(); }
 }
 
 // the card of a region or a group (the intro line of the Parts panel); names: the row's own
@@ -2318,7 +2355,7 @@ function onSelect( id, quiet, moving = false ) {
     if ( id ) cardSelected( false );
     rememberPart( id );
   }
-  syncKeep();
+  syncKeep( false );
   // the groups above a newly selected row open (not remembered); in view when the drawer is
   // open. A quiet refresh (the language, the tips arriving) opens nothing: a group the user
   // closed stays closed.
@@ -2327,8 +2364,9 @@ function onSelect( id, quiet, moving = false ) {
   if ( ! moving ) list();
   fitStep();
   if ( fresh ) ui.scrollCard();
+  if ( moving ) window.skullApp?.landmarks?.soon();
   updateInsets();
-  // (right after a tap the model still moves: the card has its turn now, the list the one after the next frame)
+  // (right after a tap the model still moves: the card has its turn now, the landmarks and the list theirs after the next frame)
   if ( ! moving ) inView(); else viewer._afterDrawn( () => { if ( viewer.selected === ( id || null ) ) { list(); inView(); } } );
   if ( fresh ) hideHint();
   // the card closed with the focus in it: the focus goes to the row of the part that was
@@ -2342,19 +2380,20 @@ function onSelect( id, quiet, moving = false ) {
 // The card's line under the buttons follows what is shown; "Hide" is off while the selected part
 // is the only one shown (the screen must never become empty that way).
 // True when the line changed its form (see ui.renderKeepHint).
-function syncKeep() {
+// place: false: the caller lays the page out itself, right after.
+function syncKeep( place = true ) {
   if ( ! viewer ) return false;
   const formChanged = ui.renderKeepHint( manifest, viewer );
   const sel = viewer.selected;
   $( 'btn-hide' ).disabled = !! sel && ui.shownParts( manifest, viewer ) === 1 && ! viewer.parts.get( sel )?.hidden;
-  $( 'btn-inside' ).hidden = ! cutOf( sel );
-  syncApart();
+  ui.showAction( $( 'btn-inside' ), !! cutOf( sel ) );
+  syncApart( place );
   return formChanged;
 }
 
 // ---- "Spread apart": the card's third button follows the viewer (the event 'apart'), whatever
 // changed it: "Put back" and pressed while spread; greyed while fewer than two parts are shown ----
-function syncApart() {
+function syncApart( place = true ) {
   const b = $( 'btn-apart' );
   if ( ! b || ! viewer ) return;
   // a region with no spread (the inside of bone): no button
@@ -2379,7 +2418,7 @@ function syncApart() {
     // (measured only when the slider comes or goes: in the middle of a click a measurement costs a forced layout)
     if ( turns ) { placeFootBoxes(); placeToasts(); if ( ! $( 'hint' ).hidden ) placeHint( $( 'hint' ) ); }
   }
-  placePutBack();
+  if ( place ) placePutBack();
 }
 
 // The floating "Put back" (owner, 2026-12-07): shown while any part is off its home and the card
@@ -2735,7 +2774,7 @@ function wireCard() {
   // stay on top at their own heights, read here
   if ( window.ResizeObserver ) {
     const rows = [ [ '--sh-handle', handle ], [ '--sh-head', head ], [ '--sh-tabs', $( 'card-tabs' ) ] ].filter( ( [ , x ] ) => x );
-    const ro = new ResizeObserver( () => { for ( const [ name, x ] of rows ) el.style.setProperty( name, x.offsetHeight + 'px' ); } );
+    const ro = new ResizeObserver( () => { for ( const [ name, x ] of rows ) setLength( el, name, x.offsetHeight ); } );
     for ( const [ , x ] of rows ) ro.observe( x );
   }
   // the card's own Put back can scroll out of sight: the floating one stands in (placePutBack)
@@ -3048,6 +3087,7 @@ function updateInsets( animate = true, framing = true, app = $( 'app' ).getBound
   if ( ! phone ) placePanels( { app, H, wide, sheet } );
   // (a phone's tall sheet is for reading: the views and the spread's slider wait under it)
   document.body.classList.toggle( 'sheet-tall', phone && ! frame && ! $( 'card' ).hidden && cardState.sheet === 'tall' );
+  $( 'install-hint' )?.classList.toggle( 'card-open', ! $( 'card' ).hidden ); // (a phone has no room for both: js/install_hint.js)
   if ( ! viewer ) return;
   // the window's resize event comes before the canvas' own resize observer: take the new canvas
   // size first, so a turned iPad is framed for its new shape (returns at once when unchanged)

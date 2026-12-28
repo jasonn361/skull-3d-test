@@ -1,7 +1,7 @@
 """The joint-surface (articular) cartilage of the pelvis: member region pelvis_joint_cartilages, shown with the ligament
 layer, listed in the joints' own groups of the ligament tree (Khớp cùng chậu, Khớp mu). The VTT book names both joints
 (book page 56) and lists no surfaces for them; the surfaces are the ones the source marks, in the words of the app's
-own landmarks (diện nhĩ, mặt khớp mu). "sụn khớp ..." is a pattern name, so vi_draft."""
+own landmarks (diện tai, diện mu). "sụn khớp ..." is a pattern name, so vi_draft."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from surface_rules import against, comp, drop  # noqa: E402
@@ -39,11 +39,11 @@ PARTS = []
 for _s, _o in (('r', 'l'), ('l', 'r')):
     PARTS += [
         {'id': f'cart.auricular_surface_of_sacrum_{_s}', 'group': 'lgg_sacroiliac', 't': 1.8, 'pieces': [comp('sacrum', f'hip_bone_{_s}')],
-         'vi': 'sụn khớp diện nhĩ xương cùng', 'en': 'articular cartilage of the auricular surface of the sacrum'},
+         'vi': 'sụn khớp diện tai xương cùng', 'en': 'articular cartilage of the auricular surface of the sacrum'},
         {'id': f'cart.auricular_surface_of_hip_bone_{_s}', 'group': 'lgg_sacroiliac', 't': 0.8, 'pieces': [comp(f'hip_bone_{_s}', 'sacrum')],
-         'vi': 'sụn khớp diện nhĩ xương chậu', 'en': 'articular cartilage of the auricular surface of the hip bone'},
+         'vi': 'sụn khớp diện tai xương chậu', 'en': 'articular cartilage of the auricular surface of the hip bone'},
         {'id': f'cart.symphysial_surface_{_s}', 'group': 'lgg_pubic_symphysis', 't': 1.0, 'pieces': [comp(f'hip_bone_{_s}', f'hip_bone_{_o}')],
-         'vi': 'sụn mặt khớp mu', 'en': 'cartilage of the symphysial surface'},
+         'vi': 'sụn diện mu', 'en': 'cartilage of the symphysial surface'},
     ]
 
 # joint surfaces of these bones that belong to another member (each with the reason)

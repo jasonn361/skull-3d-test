@@ -1,14 +1,24 @@
-"""Two landmarks that touch have different colours.
+"""Two landmarks that lie side by side have colours that the eye tells apart.
 
 The tools that make landmarks hand out the colours of the palette in turn ("c" in landmark_regions*.json), the same one on
-every part that a card shows on. So now and then two that lie side by side came out alike and look like one place. This step
-gives one of the two another colour, the one that differs most from all that it touches (and, if it can be, from what else
-the part has); the others keep theirs. A landmark that shows nowhere until it is picked ("under", order.py) counts for
-nothing here, and the teeth are let be: they have more places on one ground than there are colours.
+every part that a card shows on. So now and then two that lie side by side came out alike, or as orange beside yellow, and
+look like one place. This step gives some of them another colour: always the change that helps most, as long as one helps more
+than it costs.
+
+What counts is what one sees (js/regions.js): of two landmarks on the same ground the upper one, and where that is a wash (a
+whole part of a bone, k 0 or less) its colour mixed with the one that shines through it or with the part's own. Two that lie
+side by side should be GOOD apart, with all landmarks shown and with the core ones alone; what they fall short of that counts,
+the more the longer their border is, and twice where the core ones alone show it. A wash and the landmark that shines through
+it should not mix to a dull brown or gray, and two cards on the same part should not have the same colour, if it can be. A card
+that takes another colour than it had costs STAY, so that most keep theirs. On cartilage, which is blue, no landmark is blue.
+
+A landmark has the same colour on both sides of the body, and on every page that has its bone, if they agreed before. The
+teeth are let be: they have more places on one ground than there are colours. Nerves and vessels are lines, not areas (NOT),
+and a typical area is drawn pale, over all the others.
 
 Run after order.py, on all pages or on those named; a second run changes nothing:
     /tmp/bvenv/bin/python tools/landmark_levels/colours.py [--check] ["upper_limb "]     (--check: writes nothing)"""
-import os, sys
+import colorsys, os, sys
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 
@@ -18,64 +28,161 @@ import levels, order  # noqa: E402
 from levels import B, P, np  # noqa: E402
 from solid import Solid  # noqa: E402
 
-TOUCH = 0.0015      # m: two landmarks this close to each other touch
-APART = 0.15        # two on the same part that do not touch count as this much less alike than they are
+NOT = ('_nerves', '_vessels')
+TOUCH = 0.0015      # m: two landmarks this close to each other lie side by side
+LONG = 0.01         # m: a border this long or longer counts in full
+GOOD, FAR = 0.16, 0.05      # so far apart (seen()) should be what one sees of two landmarks side by side, and the colours of two cards on one part
+VIVID, WIDE = 0.12, 0.0001  # a wash and what shines through it should mix to a colour at least so far from gray; m2: a place this large or larger counts in full
+BESIDE, ALIKE = 10, 20      # what a border between two of one colour counts beside two cards of one colour that do not touch, and what it counts besides
+STAY = 1.0          # what it costs that a card gets another colour
+OWN = 12            # the palette has twelve colours; what the skull's has beyond them are blues for the joints and sutures
+MOST = 16           # no palette has more
+GROUND = {'bone': '#F0E4CB', 'cartilage': '#87C7E0'}     # what shines through a wash where nothing else does (js/viewer.js, js/tissue.js)
 
 
-def seen(colour):
-    """A colour as the eye takes it (OKLab, Ottosson 2020): two that look alike lie close together."""
-    c = np.array([int(colour[i:i + 2], 16) for i in (1, 3, 5)]) / 255; c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
-    lms = np.cbrt(np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]]) @ c)
-    return np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099], [0.0259040371, 0.7827717662, -0.8086757660]]) @ lms
+def rgb(colour):
+    return np.array([int(colour[i:i + 2], 16) for i in (1, 3, 5)]) / 255
+
+
+def seen(c):
+    """Colours (red, green, blue) as the eye takes them (OKLab, Ottosson 2020): two that look alike lie close together."""
+    c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    lms = np.cbrt(c @ np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]]).T)
+    return lms @ np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099], [0.0259040371, 0.7827717662, -0.8086757660]]).T
+
+
+def blue(colour):
+    """A colour that cannot be seen well on cartilage (js/tissue.js, clearOfBlue)."""
+    return 165 <= colorsys.rgb_to_hsv(*rgb(colour))[0] * 360 <= 220
+
+
+def is_cartilage(d):
+    """(js/tissue.js, isCartilage)"""
+    return d.get('layer') == 'cartilage' or d.get('class', '').endswith('cartilage')
 
 
 def job(arg):
-    """The cards that a part shows, two by two, and whether they touch."""
-    model, part, marks = arg; s = Solid.of(model, part); on = {}
-    for k, mark in marks.items():
-        x = order.ground(s, mark); on[k.split('@')[0]] = on.get(k.split('@')[0], False) | x
-    wide = {k: s.near(s.p[x], TOUCH) if x.any() else x for k, x in on.items()}
-    return [(a, b, bool((wide[a] & on[b]).any())) for a in on for b in on if a < b]
+    """What one sees side by side on a part: {(upper, lower, upper, lower of the other): how much it counts}, the lower one None
+    unless the upper one is a wash (then what shines through it, or the ground), and both None: a wash over a landmark as it
+    is; and the landmarks there."""
+    model, part, marks, core, ground = arg; s = Solid.of(model, part); names = sorted(marks, key=lambda k: marks[k]['z']); on = [order.ground(s, marks[k]) for k in names]; out = {}
+    lower = [None, ground, *names]; n = len(lower)
+    wash = np.array([marks[k].get('k', 1) <= 0 for k in names]); drawn = [i for i, k in enumerate(names) if 'line' not in marks[k]]
+    stripes = lambda a, b: 1 if core[a] == core[b] else 0.5      # (one of two that differ in their stripes is told apart by them)
+    for some, much in ((drawn, 1), ([i for i in drawn if core[names[i]]], 2)):
+        top, low = np.full((2, len(s.p)), -1)
+        for i in some:
+            top[on[i]] = i
+            if not wash[i]:
+                low[on[i]] = i
+        low[(top >= 0) & ~wash[top]] = -2; what = np.where(top < 0, -1, top * n + low + 2); tell = lambda c: (names[c // n], lower[c % n])
+        for c in np.unique(what[top >= 0]):
+            if c % n > 1:
+                out[(*tell(c), None, None)] = max(out.get((*tell(c), None, None), 0), much * min(1, s.a[what == c].sum() / WIDE))
+            x = s.near(s.p[what == c], TOUCH) & (top >= 0) & (top != c // n)
+            for d in np.unique(what[x]):
+                if c < d:
+                    pair = (*tell(c), *tell(d)); out[pair] = max(out.get(pair, 0), much * stripes(pair[0], pair[2]) * max(0.1, min(1, s.a[x & (what == d)].sum() / TOUCH / LONG)))
+        for i in (i for i, k in enumerate(names) if 'line' in marks[k] and (core[k] or much == 1)):      # (a line over all the others)
+            for d in np.unique(what[on[i] & (top >= 0)]):
+                pair = (names[i], None, *tell(d)); out[pair] = max(out.get(pair, 0), much / 2)
+    return out, names
 
 
-def other(alike, beside, colour, look):
-    """Of two cards of one colour that touch the one that changes, and its new colour: (how much it then differs from the
-    others, how few of them it touches, card, colour), the best one. None: every colour is taken by what they touch.
-    beside: {card: {another one on its parts: they touch}}."""
-    return max(((round(min(np.linalg.norm(look[q] - look[colour[b]]) + (0 if touch else APART) for b, touch in beside[k].items()), 4), -sum(beside[k].values()), k, q)
-                for k in alike for q in range(len(look)) if q not in {colour[b] for b, touch in beside[k].items() if touch}), default=None)
+def suits(k, look, clear):
+    """The colours of a palette that a card may have. clear: it lies on cartilage."""
+    few = range(len(look)) if len(look) <= OWN else range(OWN, len(look)) if k.split()[-1].startswith('joint.') else range(OWN)
+    return [q for q in few if not (clear and blue(look[q]))] or list(few)
+
+
+class Choice:
+    """What one sees with each colour, alone, over another one or over the ground, and how much two of them side by side count."""
+
+    def __init__(self, palette):
+        own = np.array([rgb(c) for c in palette] + [rgb(palette[0])] * (MOST - len(palette))); under = np.vstack([own, [rgb(c) for c in GROUND.values()]]); self.wide = len(under)
+        shown = seen(np.vstack([own, (own[:, None] / 2 + under[None] / 2).reshape(-1, 3)])); self.far = np.linalg.norm(shown[:, None] - shown[None], axis=2); dull = np.maximum(0, 1 - np.hypot(*shown[:, 1:].T) / VIVID) ** 2
+        self.price = BESIDE * np.pad(np.maximum(0, 1 - self.far / GOOD) ** 2 + ALIKE / BESIDE * (self.far < 0.02), (0, 1)); self.price[-1, :-1] = self.price[:-1, -1] = BESIDE * dull
+        self.far = np.pad(self.far, (0, 1), constant_values=9); self.same = np.maximum(0, 1 - self.far[:MOST, :MOST] / FAR) ** 2
+
+    def shown(self, upper, lower, now, k=None, q=None):
+        """The number of what one sees where a card is the upper one (None: the last one, for a mixed colour as it is); of card k
+        with the colours q."""
+        if upper is None:
+            return -1
+        c = q if upper == k else now[upper]
+        return c if lower is None else MOST + c * self.wide + (MOST + list(GROUND).index(lower) if lower in GROUND else q if lower == k else now[lower])
+
+
+def chosen(cards, sides, mates, colour, look, clear, choice):
+    """New colours for some of the cards. sides: {what one sees side by side (as job() tells it): how much it counts}; mates:
+    {card: the others on its parts}; clear: those on cartilage."""
+    now, best, mine = dict(colour), {}, {}
+    for side in sides:
+        for k in {*side} & {*cards}:
+            mine.setdefault(k, []).append(side)
+
+    def weigh(k):
+        may = np.array(suits(k, look[k], k in clear)); q = np.append(may, now[k]); cost = STAY * (q != colour[k]) + choice.same[q][:, [now[b] for b in mates[k]]].sum(1)
+        for a, b, c, d in mine.get(k, ()):
+            cost = cost + sides[a, b, c, d] * choice.price[choice.shown(a, b, now, k, q), choice.shown(c, d, now, k, q)]
+        i = int(cost[:-1].argmin()); best[k] = (round(cost[-1] - cost[i] + 1000 * (now[k] not in may), 6), int(may[i]))
+    for k in cards:
+        weigh(k)
+    while best and best[k := max(cards, key=lambda k: (best[k][0], k))][0] > 0:
+        now[k] = best[k][1]
+        for b in {k, *mates[k]} & best.keys():
+            weigh(b)
+    return now
 
 
 def main(check=False, only=('',)):
-    pages, jobs, n = {}, [], 0
-    for rid, landmarks, _ in levels.pages():
-        if not any(f'{rid} '.startswith(o) for o in only):
-            continue
-        page = pages[rid] = P.Page(rid); parts = {}
-        for l in landmarks:
-            mark = page.marks.get(l['id'], {}); full = mark.get('full', {}); model = rid if l['part'] in B.meshes(rid, 'full') else B.bone_home(l['part'])
-            if model and not l['part'].startswith('tooth') and not {'under', 'typical_area'} & set(mark) and 'tube' not in full and {'t', 'l', 'd'} & set(full):
-                parts.setdefault((model, l['part']), {})[l['id']] = mark
-        jobs += [(rid, model, part, marks) for (model, part), marks in parts.items() if len(marks) > 1]
-    beside = {rid: {} for rid in pages}
-    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count()), mp_context=get_context('fork')) as pool:
-        for (rid, *_), pairs in zip(jobs, pool.map(job, [j[1:] for j in jobs], chunksize=1)):
-            for a, b, touch in pairs:
-                for x, y in ((a, b), (b, a)):
-                    near = beside[rid].setdefault(x, {}); near[y] = near.get(y, False) or touch
+    pages = {rid: P.Page(rid) for rid, *_ in levels.pages() if not rid.endswith(NOT)}; card = lambda k: k.split('@')[0]; was, on, jobs = {}, {}, []
     for rid, page in pages.items():
-        near = beside[rid]; colour = {k.split('@')[0]: m['c'] for k, m in page.marks.items()}; was = dict(colour); look = [seen(c) for c in next(iter(page.R.values()))['palette']]
-        while alike := sorted((a, b) for a in near for b in near[a] if a < b and near[a][b] and colour[a] == colour[b]):
-            better = [x for pair in alike if (x := other(pair, near, colour, look))]
-            if not better:
-                print(f'{rid}: no colour left for {alike}'); break
-            far, _, k, q = max(better)
-            print(f'{rid} {k}: touches {", ".join(b for b in sorted(near[k]) if near[k][b] and colour[b] == colour[k])}, both had colour {colour[k]}, it gets {q} ({far:.2f} from the others)'); colour[k] = q
-        new = {k: (page.by[k], {**m, 'c': colour[k.split('@')[0]]}) for k, m in page.marks.items() if colour[k.split('@')[0]] != was[k.split('@')[0]]}; n += sum(colour[k] != was[k] for k in colour)
+        for k in sorted(page.marks, key=lambda k: '@' in k):    # (the right one of a pair, which has the plain name, comes first)
+            was.setdefault((rid, card(k)), page.marks[k]['c'])
+    for rid, k in was:
+        on.setdefault(k, []).append(rid)
+    # a card has one colour, on both sides of the body and on all pages that agree on it
+    name = lambda rid, k: k if k is None or k in GROUND or len({was[r, k] for r in on[k]}) == 1 else f'{rid} {k}'; colour = {name(*at): c for at, c in was.items()}
+    look, clear, sides, mates = {}, set(), {}, {}; defs = {}
+    for rid, page in pages.items():
+        parts = {}; palette = next(iter(page.R.values()))['palette']; first = {c['id'] for c in B.read(f'content/{rid}/cards.json')['cards'] if c.get('depth') != 'all'}
+        for l in page.L['landmarks']:
+            mark = page.marks.get(l['id'], {}); full = mark.get('full', {}); model = rid if l['part'] in B.meshes(rid, 'full') else B.bone_home(l['part'])
+            if not mark:
+                continue
+            k = name(rid, card(l['id'])); look[k] = palette
+            if model and model not in defs:
+                m = B.read(B.REG[model].get('manifest') or f'models/{model}/manifest.json'); defs[model] = {d['id']: d for d in m['parts'] + m.get('auxParts', [])}
+            blue_ground = model and is_cartilage(defs[model].get(l['part'], {}))
+            if blue_ground:
+                clear.add(k)
+            if model and not l['part'].startswith('tooth') and 'typical_area' not in mark and 'tube' not in full and {'t', 'l', 'd'} & set(full):
+                marks, core, _ = parts.setdefault((model, l['part']), ({}, {}, 'cartilage' if blue_ground else 'bone')); marks[l['id']] = {**mark, **({'line': 1} if 'curve' in l else {})}; core[l['id']] = l.get('card', card(l['id'])) in first
+        jobs += [(rid, model, part, *x) for (model, part), x in parts.items() if len(x[0]) > 1]
+    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count()), mp_context=get_context('fork')) as pool:
+        for (rid, *_), (seen_there, names) in zip(jobs, pool.map(job, [j[1:] for j in jobs], chunksize=1)):
+            at = {k: name(rid, card(k)) for k in names}
+            for k in at.values():
+                mates.setdefault(k, set()).update({*at.values()} - {k})
+            for side, much in seen_there.items():
+                side = tuple(at.get(x, x) for x in side)
+                if side[0] != side[2]:
+                    side = min(side, side[2:] + side[:2], key=str); sides[side] = max(sides.get(side, 0), much)
+    asked = {name(rid, k) for rid, k in was if any(f'{rid} '.startswith(o) for o in only)}; choice = Choice(max(look.values(), key=len)); new = chosen(sorted(asked & set(mates)), sides, mates, colour, look, clear, choice)
+    apart = lambda side, of: choice.far[choice.shown(*side[:2], of), choice.shown(*side[2:], of)]; count = lambda of: ', '.join(str(sum(apart(x, of) < d for x in sides)) for d in (0.05, 0.1, 0.15)); dull = lambda of: sum(choice.price[choice.shown(*x[:2], of), choice.shown(*x[2:], of)] > 1 for x in sides if None in x[::2])
+    for k in sorted(k for k in colour if new[k] != colour[k]):
+        near = min((x for x in sides if k in x), key=lambda x: apart(x, colour), default=None)
+        print(f'{k}: {colour[k]} > {new[k]}' + (f', was {apart(near, colour):.2f} from {" on ".join(x for x in (near[2:] if k in near[:2] else near[:2]) if x)}, now {min(apart(x, new) for x in sides if k in x):.2f} from the nearest' if near else ''))
+    print(f'side by side and closer than 0.05, 0.1, 0.15: {count(colour)} and now {count(new)} of {sum(None not in x[::2] for x in sides)}; dull: {dull(colour)} and now {dull(new)}'); colour = new
+    n, both = 0, 0
+    for rid, page in pages.items():
+        new = {k: (page.by[k], {**m, 'c': c}) for k, m in page.marks.items() if (c := colour[name(rid, card(k))]) != m['c'] and name(rid, card(k)) in asked}
+        cards = {card(k) for k in new}; n += sum(colour[name(rid, k)] != was[rid, k] for k in cards); both += sum(colour[name(rid, k)] == was[rid, k] for k in cards)
         if new and not check:
             page.write(new)
-    print(f'{n} cards ' + ('would get another colour' if check else 'got another colour'))
-    return n
+    print(f'{n} cards ' + ('would get another colour' if check else 'got another colour') + f', {both} the same one on both sides')
+    return n + both
 
 
 if __name__ == '__main__':

@@ -46,6 +46,7 @@ LINE = 0.00015      # m: the points along the sheets' borders
 ROUND = 0.004       # m: the bone's triangles are looked at this far round an area
 NEAR = 0.0015       # m: a point this far from the border counts for little when the line is laid
 HOLD = 1e-3         # how much each corner's own distance counts beside the points
+FAST = 1e3          # and where it is to stay
 WRONG = 0.0001      # m: from this depth on a point on the wrong side counts in full
 WORSE = 0.001       # m: one that lies so far on the wrong side of the sheet's border counts twice (one 3 mm off ten times)
 SPECK = 5e-8        # m2: a spot of the area away from its place that is smaller than this is let be
@@ -242,18 +243,19 @@ def carried(bone, far, boxes):
     return there
 
 
-def lay(M, d, a, own):
+def lay(M, d, a, own, tight):
     """The numbers at the corners. M: what each point takes from them, d: how far it really is from the border, a: its weight,
-    own: the corners' own distances. First the line that comes nearest to the border (least squares), then from there the
-    least of what lies on the wrong side, by its depth: the sum of log(1 + exp(-depth on the right side / WRONG)), step by
-    step from the parabola that lies on it from above (so every step comes nearer) or, where it does, the one that touches it."""
-    near = a * np.exp(-(d / NEAR) ** 2); hold = diags(np.full(len(own), HOLD))
-    g = spsolve((M.T @ diags(near) @ M + hold).tocsc(), M.T @ (near * d) + HOLD * own)
-    near, hold, h = near * (0.2 / NEAR) ** 2, hold * (0.2 / NEAR) ** 2, HOLD * (0.2 / NEAR) ** 2; side = np.where(d < 0, -1.0, 1.0)
+    own: the corners' own distances, tight: how much each of these counts. First the line that comes nearest to the border
+    (least squares), then from there the least of what lies on the wrong side, by its depth: the sum of
+    log(1 + exp(-depth on the right side / WRONG)), step by step from the parabola that lies on it from above (so every step
+    comes nearer) or, where it does, the one that touches it."""
+    near = a * np.exp(-(d / NEAR) ** 2)
+    g = spsolve((M.T @ diags(near) @ M + diags(tight)).tocsc(), M.T @ (near * d) + tight * own)
+    near, h = near * (0.2 / NEAR) ** 2, tight * (0.2 / NEAR) ** 2; hold = diags(h); side = np.where(d < 0, -1.0, 1.0)
 
     def price(g):
         m = M @ g
-        return (a * np.logaddexp(0, -side * m / WRONG)).sum() + ((near * (m - d) ** 2).sum() + h * ((g - own) ** 2).sum()) / 2
+        return (a * np.logaddexp(0, -side * m / WRONG)).sum() + ((near * (m - d) ** 2).sum() + (h * (g - own) ** 2).sum()) / 2
     now = price(g)
     for _ in range(40):
         m = M @ g; z = side * m / WRONG; q = 1 / (1 + np.exp(np.clip(z, -40, 40)))
@@ -291,19 +293,28 @@ def fit(bone, far, boxes, step=STEP, clean=0.0):
     used, c = np.unique(f[take], return_inverse=True); c = c.reshape(-1, 3)
     at, one = np.unique(np.round(v[used], 6), axis=0, return_inverse=True); one = one.ravel()
     face = np.zeros_like(at); np.add.at(face, one, bone['n'][used]); face /= np.linalg.norm(face, axis=1)[:, None] + 1e-30
-    own = np.clip(far(at, face), -0.05, 0.05)
+    # (a corner lies no deeper and no further out than the points round it: at a sharp edge it faces neither the one way nor the
+    # other, and may find an area that is not its own)
+    own, low, high, round_it = np.clip(far(at, face), -0.05, 0.05), np.full(len(at), np.inf), np.full(len(at), -np.inf), one[c[tri]]
+    np.minimum.at(low, round_it, d[:, None]); np.maximum.at(high, round_it, d[:, None]); own = np.where(low <= high, np.minimum(np.maximum(own, low), high), own)
     M = coo_matrix((w.ravel(), (np.repeat(np.arange(len(p)), 3), one[c[tri]].ravel())), shape=(len(p), len(at))).tocsr()
-    # only the triangles close to the border and their neighbours are in question; of the points far from it one in four is asked
-    far_off = np.abs(d) > 2 * NEAR; some = np.zeros(len(at), bool); some[one[c[tri[~far_off]]]] = True; asked = some[one[c]].any(1)[tri]
-    share = np.where(far_off, np.where(np.arange(len(d)) % 4, 0, 4), 1); k = np.where(asked & (share > 0))[0]; free = np.unique(one[c[tri[k]]])
+    # only the triangles close to the border and their neighbours are in question, and those round a corner with both sides of it
+    # round itself (where an area ends at a sharp edge no point need lie close to its border); of the other points one in four is asked
+    both = (low < 0) & (high > 0); some = both.copy(); some[one[c[tri[np.abs(d) < 2 * NEAR]]]] = True; asked = some[one[c]].any(1)
+    share = np.where((np.abs(d) < 2 * NEAR) | both[one[c]].any(1)[tri], 1, np.where(np.arange(len(d)) % 4, 0, 4)); k = np.where(asked[tri] & (share > 0))[0]; free = np.unique(one[c[tri[k]]])
     g = own.copy()
     if len(k):
-        weight = np.minimum(1 + (d / WORSE) ** 2, 10) * a * share / a.max(); g[free] = lay(M[k][:, free], d[k], weight[k], own[free])
+        weight = np.minimum(1 + (d / WORSE) ** 2, 10) * a * share / a.max(); tight = np.full(len(at), HOLD)
+        for _ in range(3):
+            g[free] = lay(M[k][:, free], d[k], weight[k], own[free], tight[free]); odd = free[((g < 0) & (low > 0) | (g > 0) & (high < 0))[free] & (tight[free] == HOLD)]
+            if not len(odd):
+                break
+            tight[odd] = FAST                           # (inside, with nothing but outside round it, or the other way round: a speck. It keeps its own distance)
         for much in (10, 100, 1000) if clean else ():     # (a corner drawn far below nought for the border's sake shows again on the triangles behind it)
             stray = np.where((M @ g < 0) & (d > clean))[0]
             if a[stray].sum() < SPECK:
                 break
-            k = np.union1d(k, stray); free = np.unique(one[c[tri[k]]]); weight[stray] = much * a[stray] / a.max(); g[free] = lay(M[k][:, free], d[k], weight[k], own[free])
+            k = np.union1d(k, stray); free = np.unique(one[c[tri[k]]]); weight[stray] = much * a[stray] / a.max(); g[free] = lay(M[k][:, free], d[k], weight[k], own[free], tight[free])
     inside = M @ g < 0
     out = np.full(len(v), np.abs(own).max()); out[used] = g[one]
     return out, float(a[inside].sum()), float(a[inside != (d < 0)].sum()), float(a[d < 0].sum())
@@ -373,17 +384,23 @@ def renew(where, l, old, model, bone, got, asked=B.LEVELS, same=SAME, clean=0.0)
 
 def pin(l, area, model, part):
     """A landmark's pin put on the middle of its area (its piece nearest to where the pin is)."""
-    l['p'], l['n'] = area.middle(l['p']); l.pop('raw_gap_mm', None)     # (how far the source's own name spot lies from the bone: it is not at this place)
+    l['p'], l['n'] = area.middle(l['p']); pinned(l, model, part)
+
+
+def pinned(l, model, part):
+    """What a landmark's record says of its pin, after it was put at another place."""
+    l.pop('raw_gap_mm', None)       # (how far the source's own name spot lies from the bone: it is not at this place)
     l['lod_gap_mm'] = {lv: round(float(trimesh.proximity.closest_point(B.meshes(model, lv)[part]['mesh'], [l['p']])[1][0]) * 1000, 2) for lv in ('medium', 'low')}
 
 
 def job(arg):
     """All landmarks of one bone on one page (model: the page whose model has the bone. The ribs' page colours their joints
     on the vertebrae too)."""
+    sys.path.insert(0, os.path.join(HERE, '..', 'landmark_levels')); import tidy          # noqa: E401, E702 (here: it builds on this file)
     rid, model, bone, ids, L, marks = arg; out = []
     for at in ids:
         base = at.split('@')[0]; rule = J.CARDS.get(base) or J.LANDMARKS[base]; got = area(SHEETS, rule, bone, B.meshes(model, 'full'))
-        out.append((at, *renew(f'{rid} {at}', L[at], marks[at], model, bone, got)) if got else (at, None, None, f'{rid} {at}: no such cartilage on it, let be'))
+        out.append((at, *tidy.painted(f'{rid} {at}', L[at], marks[at], model, bone, got, asked=B.LEVELS)) if got else (at, None, None, f'{rid} {at}: no such cartilage on it, let be'))
     return out
 
 
