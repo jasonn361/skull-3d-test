@@ -560,7 +560,7 @@ export class LandmarkRegions {
       polygonOffset: true, polygonOffsetFactor: REGION_OFFSET, polygonOffsetUnits: REGION_OFFSET,
       toneMapped: false,
     } );
-    viewer.ahead?.add( this.material, { normal: 3, tint: 3, g: 1, bow: 4, place: 2, mark: 2, deep: 1 } ); // (the first pick finds it ready)
+    viewer.ahead?.add( this.material, { normal: [ Int16Array, 4, true ], tint: [ Uint16Array, 4, true ], g: 1, bow: [ Int16Array, 4, true ], place: [ Uint16Array, 2, true ], mark: 2, deep: 1 } ); // (the first pick finds it ready: its points as Paint lays them)
     if ( [ ...this.byId.values() ].some( ( record ) => record.soft ) ) this._keepProgram( softMaterial( PALE, [ 0.01, 0.01 ] ), { tp: 2, r: 1 }, true );
     this.display = { part: null, ids: [], selected: null, lang: null };
     this.overlay = null;   // { mesh, part, level, shown: [ record ], index: Map id -> n, cuts: Map id -> { tris: Map, g } }
