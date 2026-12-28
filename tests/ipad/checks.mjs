@@ -13,7 +13,7 @@ import { blueEdge } from './edge_fn.mjs';
 import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
-import { playSame, playRuns } from './playchip_fn.mjs';
+import { playSame, playRuns, playTapped } from './playchip_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -535,7 +535,7 @@ export const CHECKS = [
       const runs = does( playRuns, 2500 ); await p.waitForTimeout( 50 );
       await does( () => document.getElementById( 'motion-play' ).click() );
       const r = await runs;
-      t.ok( r.chip > 3 && r.chip >= r.pictures - 2, 'every picture of the Play comes from the graphics chip (' + r.chip + ' of ' + r.pictures + ')', JSON.stringify( r ) );
+      t.ok( r.chip > 3 && r.chip === r.pictures, 'every picture of the Play comes from the graphics chip (' + r.chip + ' of ' + r.pictures + ')', JSON.stringify( r ) );
       t.ok( r.sent < 60e3 && r.most < 600e3 && r.calls <= 40, 'a picture takes ' + Math.round( r.sent / 1024 ) + ' kB sent to it (the largest ' + Math.round( r.most / 1024 ) + ') and ' + r.calls + ' draws at most', JSON.stringify( r ) );
       t.ok( r.programs === 0, 'and none of its programs had to be made meanwhile (' + r.programs + ')' );
       await does( () => document.getElementById( 'motion-play' ).click() );
@@ -558,6 +558,17 @@ export const CHECKS = [
       t.ok( await shapes() === was, 'every part lies exactly as before' );
       const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2000 );
       t.ok( await does( () => window.skullApp.viewer.frameCount ) === f0, 'left alone, nothing is drawn' );
+      // a muscle of the fingers: while its movement is worked out its bones stand apart, and the sheets of cartilage of their joints with them
+      await does( () => window.skullApp.pickFromList( 'muscle.flexor_digitorum_profundus_r' ) ); await still();
+      const sheets = await does( async () => { const v = window.skullApp.viewer, a = v.motionAhead, t0 = performance.now(); while ( ! a.done && performance.now() - t0 < 30000 ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); return { done: a.done, apart: [ ...v.riders.bent.keys() ].length }; } );
+      await slide( 0.5 ); await still();
+      await does( () => window.skullApp.viewer.select( null ) ); await still(); await p.waitForTimeout( 1200 ); await still();
+      t.ok( sheets.done && sheets.apart > 0 && await shapes() === was, 'and so after a muscle of the fingers, whose joints\' cartilage stood apart with the bones while its movement was made ready (' + sheets.apart + ' sheets)', JSON.stringify( sheets ) );
+      // the slider pulled while the movement is still being worked out
+      await does( ( id ) => window.skullApp.pickFromList( id ), id ); await still();
+      await does( async () => { const a = window.skullApp.viewer.motionAhead, t0 = performance.now(); while ( ! a.done && performance.now() - t0 < 30000 ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); } );
+      const tapped = await does( playTapped, [ id, 15 ] );
+      t.ok( tapped.off < 0.001, 'pulled at 15 moments while it is still being worked out, the slider changes nothing in it (' + ( tapped.off ? tapped.off.toFixed( 3 ) + ' mm' : 'the same' ) + ')', JSON.stringify( tapped ) );
     },
   },
   {

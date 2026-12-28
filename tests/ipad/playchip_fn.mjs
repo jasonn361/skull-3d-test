@@ -34,9 +34,9 @@ export const playSame = () => {
   } finally { delete T.shows; m.poses = poses; m.set( m.t ); v.requestRender = ask; v.requestRender(); }
 };
 
-// The next ms of a running Play, picture by picture: which of them the chip made, how much was sent to it in one (sent: the middle one,
-// most: the largest; the first pictures bring a line or two of their own), in how many draws, and how many of its programs were made
-// meanwhile
+// The next ms, in which a Play is started: its pictures one by one (one from before it moves is not counted), which of them the chip made,
+// how much was sent to it in one (sent: the middle one, most: the largest; the first pictures bring a line or two of their own), in how
+// many draws, and how many of its programs were made meanwhile
 export const playRuns = async ( ms ) => {
   const v = window.skullApp.viewer, gl = v.renderer.getContext(), own = v.renderNow, sub = gl.bufferSubData, dat = gl.bufferData;
   const last = () => Math.max( ...v.renderer.info.programs.map( ( q ) => q.id ) ), made = last();
@@ -46,6 +46,7 @@ export const playRuns = async ( ms ) => {
   gl.bufferData = function ( to, d ) { sent += d?.byteLength ?? d ?? 0; return dat.apply( this, arguments ); };
   v.renderNow = function () {
     own.call( this );
+    if ( ! v._motionParts ) { sent = 0; return; }
     out.pictures ++;
     if ( v._motionPoses ) { out.chip ++; if ( out.chip > 1 ) { each.push( sent ); out.calls = Math.max( out.calls, v.lastInfo.calls ); } }
     sent = 0;
@@ -53,5 +54,34 @@ export const playRuns = async ( ms ) => {
   try { await new Promise( ( ok ) => setTimeout( ok, ms ) ); } finally { v.renderNow = own; gl.bufferSubData = sub; gl.bufferData = dat; }
   each.sort( ( a, b ) => a - b ); out.sent = each[ each.length >> 1 ] || 0; out.most = each.at( - 1 ) || 0;
   out.programs = last() - made;
+  return out;
+};
+
+// The movement of the card that is open, worked out ahead anew with nothing known of its parts, and the slider pulled once in the middle of that,
+// at `times` moments of it one after the other: how far the poses are then from those worked out undisturbed (mm at most; a point that is
+// no number: 1000), at which moment and which part
+export const playTapped = ( [ id, times ] ) => {
+  const v = window.skullApp.viewer, own = v.motionAhead.m, Poses = own.poses.constructor, make = () => new own.constructor( v, own.data, [ id ], own.data.plays?.[ id ] );
+  const forget = () => { for ( const q of v.parts.values() ) for ( const k of [ '_skinBones', '_endBones', '_round', '_freeW', '_touch', '_near', '_ixs', '_others', '_roomW', '_hard', '_beneath', '_over', '_rideHash' ] ) q[ k ] = null; };
+  const all = ( tapAt ) => {
+    forget();
+    const m = make(), poses = new Poses( m );
+    m.highlight = false;
+    let n = 0;
+    for ( let done = false; ! done; ) { done = poses.go( 0 ); if ( ++ n === tapAt ) m.set( 0.31 ); }
+    m.stop();
+    return { n, parts: new Map( [ ...poses.parts ].map( ( [ q, K ] ) => [ q, K.P.map( ( P ) => P.slice() ) ] ) ) };
+  };
+  const want = all( 0 ), out = { steps: want.n, off: 0, at: null };
+  for ( let i = 0; i < times; i ++ ) {
+    const at = Math.round( want.n * ( i + 0.5 ) / times ), is = all( at );
+    for ( const [ q, W ] of want.parts ) W.forEach( ( P, k ) => {
+      const X = is.parts.get( q )?.[ k ];
+      let d = 0;
+      for ( let j = 0; j < P.length; j ++ ) { const x = X ? Math.abs( X[ j ] - P[ j ] ) * 1000 : 1000; if ( ! ( x <= d ) ) d = x === x ? x : 1000; }
+      if ( d > out.off ) { out.off = d; out.at = [ at, q, k ]; }
+    } );
+  }
+  v.requestRender();
   return out;
 };

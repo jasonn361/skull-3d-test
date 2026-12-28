@@ -282,7 +282,8 @@ export class MuscleMotion {
     if ( known && known.shapes === shapes && known.drape === this.drape ) return false;
     let f = this._finding;
     if ( ! f || f.shapes !== shapes || f.drape !== this.drape ) f = this._finding = { shapes, drape: this.drape, steps: this._findSteps( shapes ) };
-    for ( let i = 0; i < 8; i ++ ) if ( f.steps.next().done ) { this._finding = null; return false; }
+    const t0 = performance.now();
+    do { if ( f.steps.next().done ) { this._finding = null; return false; } } while ( performance.now() - t0 < 1 );
     return true;
   }
   * _findSteps( shapes ) {
@@ -323,7 +324,7 @@ export class MuscleMotion {
         const { lo, hi } = this._span( part, j );
         // (2026-12-18) which side of the joint's plane decides only for a muscle that touches no bone on the other
         // side: a short hip rotator lies wholly below the hip's centre yet starts on the pelvis, so it bends too
-        const touch = this._touching( id, part );
+        const touch = yield* this._touchingSteps( id, part );
         // (2026-12-22: a bone up to 5.5 mm away that stays still holds the muscle too. The adductor brevis lies 5 mm off the
         // pubis it starts on: it turned with the thigh as one stiff piece, into the hip bone)
         const onMoving = [ ...touch ].some( ( b ) => goes.has( b ) ), onStill = [ ...part._near || touch ].some( ( b ) => ! moving.includes( b ) );
@@ -372,7 +373,9 @@ export class MuscleMotion {
       if ( ! e.bends.length ) continue;
       const own = ownShares( this.parts.get( id ) );
       if ( own ) { Object.assign( e, ownTurns( own, turn ) ); if ( ! e.own ) e.bends = []; continue; }
-      const part = this.parts.get( id ), bones = part && this._carriers( part );
+      const part = this.parts.get( id );
+      if ( part && ! part._skinBones && ! part._endBones ) yield;   // (they have to be looked for)
+      const bones = part && this._carriers( part );
       if ( ! bones?.length ) continue;
       e.skin = { bones, M: new Map() };
       e.M = null; // (the bones' own turns carry it)
@@ -414,7 +417,7 @@ export class MuscleMotion {
       e.M = null;
       for ( const b of ids ) e.skin.M.set( b, plan.get( b )?.M || null );
     }
-    if ( this.chain.length ) this._pull( plan, t, get );
+    if ( this.chain.length ) yield* this._pull( plan, t, get );
     const u = this.motions.length || this.contracts.length ? t : 0;
     for ( const id of this.shortening ) get( id ).k = THICKEN * u;
     for ( const id of this.stretched ) get( id ).k = - THIN * u;
@@ -1037,9 +1040,9 @@ export class MuscleMotion {
   get far() { const c = this.contracts[ 0 ]; return c && Math.abs( c.from ?? 0 ) > Math.abs( c.to ?? 1 ) ? 0 : 1; }
 
   // The joins at t: how far each place goes, and what each part there still lacks to go as far.
-  _pull( plan, t, get ) {
+  * _pull( plan, t, get ) {
     const was = this.plan;
-    this.plan = plan;   // (a point on a bent cartilage asks for the cartilage's own plan)
+    this.plan = plan;   // (a point on a bent cartilage asks for the cartilage's own plan; so again after every rest)
     // where a part, moved as the plan has it so far, takes a point of the place
     const own = ( id, J ) => { const e = plan.get( id ), P = new THREE.Vector3().copy( J ); if ( ! e ) return P; this._bendOwn( this.parts.get( id ), e, J, P ); if ( e.pull ) this._pulls( this.parts.get( id ), e, J, P ); return e.M ? P.applyMatrix4( e.M ) : P; };
     for ( const j of this.chain ) for ( const [ id, o ] of j.parts ) {
@@ -1048,6 +1051,7 @@ export class MuscleMotion {
     }
     const ring = ( id ) => this.acting.has( id ) && !! plan.get( id )?.contract?.c.slit;
     for ( const j of this.chain ) {
+      yield; this.plan = plan;
       const mid = j.at[ j.at.length >> 1 ];
       // each point of the place goes with those who pull; two that pull together do not add up past the stronger one.
       // With nobody pulling, it settles between its parts (each an equal spring)
@@ -1077,6 +1081,7 @@ export class MuscleMotion {
       for ( const [ id, o ] of j.parts ) {
         if ( o.reach === 0 ) continue;   // (it pulls here, but is not pulled along)
         if ( ring( id ) && j.lead.length && j.lead.every( ring ) ) continue;   // (each half of the lips closes by itself: pulled by the other half too, the middle went twice as far)
+        yield; this.plan = plan;
         const e = plan.get( id ), back = e?.M ? e.M.clone().invert() : null;
         const by = j.at.map( ( J, i ) => { const at = own( id, J ), T = to[ i ].clone().sub( at ); return back ? T.transformDirection( back ).multiplyScalar( to[ i ].distanceTo( at ) ) : T; } );
         if ( by.every( ( d ) => d.length() < 1e-6 ) ) continue;
@@ -1564,15 +1569,17 @@ export class MuscleMotion {
   }
 
   // the bones a muscle lies on at rest: one of its points within 4 mm of the bone's surface (part._near: within 5.5 mm)
-  _touching( id, part ) {
+  _touching( id, part ) { return part._touch || atOnce( this._touchingSteps( id, part ) ); }
+  * _touchingSteps( id, part ) {
     if ( part._touch ) return part._touch;
     const sheet = this.data.sheets?.[ id ];   // (a sheet: the bones that hold its ends)
     if ( sheet?.ends ) return ( part._touch = new Set( sheet.ends.map( ( q ) => q.on ).filter( Boolean ) ) );
     const out = new Set(), rest = part.mesh?.geometry.getAttribute( 'position' ) && this._restOf( part );
     if ( ! rest ) return out;
-    const b = part.def.bbox, R = 0.0055, lo = b.min.map( ( x ) => x - R ), hi = b.max.map( ( x ) => x + R ), near = part._near = new Set();
+    const b = part.def.bbox, R = 0.0055, lo = b.min.map( ( x ) => x - R ), hi = b.max.map( ( x ) => x + R ), near = new Set();
     for ( const [ bid, q ] of this.parts ) {
       if ( ! this._mayTouch( id, part, bid, q ) ) continue;
+      yield;
       const tree = this._tree( q );
       let m = R * R;
       for ( let i = 0; i < rest.length && Math.sqrt( m ) >= 0.004; i += 3 ) m = tree.nearIn( rest[ i ], rest[ i + 1 ], rest[ i + 2 ], m, lo, hi );
@@ -1585,7 +1592,8 @@ export class MuscleMotion {
       if ( ! this._beside( id, bid ) ) for ( let i = 0; i < rest.length && m === 0.008 * 0.008; i += 3 ) m = tree.near( rest[ i ], rest[ i + 1 ], rest[ i + 2 ], m );
       if ( m < 0.008 * 0.008 ) near.add( bid );
     }
-    for ( const s of this.data.onto?.[ id ] || [] ) { const q = this.parts.get( s ); if ( q ) for ( const x of this._touching( s, q ) ) { out.add( x ); near.add( x ); } }
+    for ( const s of this.data.onto?.[ id ] || [] ) { const q = this.parts.get( s ); if ( q ) for ( const x of yield* this._touchingSteps( s, q ) ) { out.add( x ); near.add( x ); } }
+    part._near = near;
     return ( part._touch = out );
   }
   // (a bone whose box lies by the muscle's; one that carries no part of it: _beside)
@@ -1600,7 +1608,7 @@ export class MuscleMotion {
     // (perf) a point of the bent mesh is cached by its index, like _free; other points by their place
     const vx = this._vx, ix = vx && this._ix( part, vx );
     if ( ix && ix.r[ vx.i ] >= 0 ) return ix.r[ vx.i ];
-    if ( ! part._others ) { part._others = this._othersBy( part ); part._roomW = new Map(); }
+    if ( ! part._others ) atOnce( this._othersBy( part ) );
     const place = ix ? null : R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
     let r = place && part._roomW.get( place );
     if ( r != null ) return r;
@@ -1611,10 +1619,11 @@ export class MuscleMotion {
 
   // the other muscles' points (and normals) within 3 cm of a muscle's box, in cells of 1 cm: those of a cell side by side, in the
   // order of the parts (at[ cell ] to at[ cell + 1 ])
-  _othersBy( part ) {
+  * _othersBy( part ) {
     const b = part.def.bbox, H = ROOM_CELL, lo = b.min.map( ( x ) => x - 0.03 ), hi = b.max.map( ( x ) => x + 0.03 );
     const c = lo.map( ( x ) => Math.floor( x / H ) ), n = hi.map( ( x, k ) => Math.floor( x / H ) - c[ k ] + 1 ), at = new Int32Array( n[ 0 ] * n[ 1 ] * n[ 2 ] + 1 ), near = [];
-    const each = ( use ) => { for ( const [ arr, nrm ] of near ) for ( let i = 0; i < arr.length; i += 3 ) {
+    const each = function* ( use ) { for ( const [ arr, nrm ] of near ) for ( let i = 0; i < arr.length; i += 3 ) {
+      if ( i % 24000 === 0 ) yield;
       const x = arr[ i ], y = arr[ i + 1 ], z = arr[ i + 2 ];
       if ( x < lo[ 0 ] || x > hi[ 0 ] || y < lo[ 1 ] || y > hi[ 1 ] || z < lo[ 2 ] || z > hi[ 2 ] ) continue;
       use( ( ( Math.floor( x / H ) - c[ 0 ] ) * n[ 1 ] + Math.floor( y / H ) - c[ 1 ] ) * n[ 2 ] + Math.floor( z / H ) - c[ 2 ], arr, nrm, i );
@@ -1624,11 +1633,11 @@ export class MuscleMotion {
       const arr = q.mesh.geometry.getAttribute( 'position' ) && this._restOf( q ), nrm = this._restNormals( q );
       if ( arr && nrm ) near.push( [ arr, nrm ] );
     }
-    each( ( cell ) => { at[ cell + 1 ] ++; } );
+    yield* each( ( cell ) => { at[ cell + 1 ] ++; } );
     for ( let i = 1; i < at.length; i ++ ) at[ i ] += at[ i - 1 ];
     const next = at.slice(), P = new Float32Array( at[ at.length - 1 ] * 6 );
-    each( ( cell, arr, nrm, i ) => { const o = next[ cell ] ++ * 6; P[ o ] = arr[ i ]; P[ o + 1 ] = arr[ i + 1 ]; P[ o + 2 ] = arr[ i + 2 ]; P[ o + 3 ] = nrm[ i ]; P[ o + 4 ] = nrm[ i + 1 ]; P[ o + 5 ] = nrm[ i + 2 ]; } );
-    return { c, n, at, P };
+    yield* each( ( cell, arr, nrm, i ) => { const o = next[ cell ] ++ * 6; P[ o ] = arr[ i ]; P[ o + 1 ] = arr[ i + 1 ]; P[ o + 2 ] = arr[ i + 2 ]; P[ o + 3 ] = nrm[ i ]; P[ o + 4 ] = nrm[ i + 1 ]; P[ o + 5 ] = nrm[ i + 2 ]; } );
+    part._others = { c, n, at, P }; part._roomW = new Map();
   }
   // how far a place is from the surface at the nearest of those points, 30 mm at most
   _roomAt( { c, n, at, P }, x, y, z ) {
@@ -2227,6 +2236,7 @@ export class MuscleMotion {
 
   // what is found out once for a whole part of this plan, before its points are asked for (in steps)
   * _ahead( part, e ) {
+    if ( e.k > 0 && ! part._others ) yield* this._othersBy( part );   // (it swells as far as there is room)
     if ( e.sheet && ! this._knowsBeneath( part ) ) yield* this._lookBeneath( part );
     if ( ! e.glide ) return;
     const full = this._full.get( part.def.id );

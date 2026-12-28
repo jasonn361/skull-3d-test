@@ -26,7 +26,7 @@ const LEAD_DEG = 12;    // on the way to a start away from rest: a pose after so
 // How many points are done at a time: as many as take about a millisecond (one that slides over the muscles under it is looked at
 // for longer than a hundred others)
 class Some {
-  constructor() { this.n = 32; this.t = 0; }
+  constructor() { this.n = 8; this.t = 0; }
   begin() { this.t = performance.now(); return this.n; }
   end() { const ms = performance.now() - this.t; if ( ms > 1.5 ) this.n = Math.max( 4, this.n >> 1 ); else if ( ms < 0.6 && this.n < 512 ) this.n *= 2; }
 }
