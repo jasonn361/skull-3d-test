@@ -365,6 +365,17 @@
     "en": "angle of the sixth rib"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.crest_of_neck",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "mào cổ sườn VI",
+    "en": "crest of the neck of the sixth rib"
+   },
+   "vi_status": "checked"
   }
  ]
 }

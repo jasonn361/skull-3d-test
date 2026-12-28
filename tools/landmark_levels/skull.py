@@ -210,7 +210,7 @@ SPINE = -31         # mm (x)
 # ---------------------------------------------------------------- occipital bone
 O = 'occipital_bone'
 TRANSVERSE = [(-4, 1586.5, -79.5), (-20, 1587.5, -79.5), (-34, 1590, -74.5), (-43.5, 1591.1, -66.9), (-52.8, 1592.8, -59)]
-CREST = np.array([(0, 1578, -74.2), (0, 1576.8, -73.3), (0, 1571.8, -69.9), (0, 1567.2, -65.8), (0, 1563.7, -60.9), (0, 1556.5, -51)]) / 1000
+CREST = np.array([(0, 1578, -74.2), (0, 1576.8, -73.3), (0, 1571.8, -69.9), (0, 1567.2, -65.8), (0, 1563.7, -60.9), (0, 1560.9, -55), (0, 1560.4, -51.6)]) / 1000
 CROSS = np.array([0, 1.582, -0.077])
 
 
@@ -588,6 +588,11 @@ def rim(name, line, side=0.006, reach=0.004):
     V = bone(name); return V.ridge(V.onto(along(np.array(line) / 1000, 0.001)), side=side, reach=reach, step=0.002, rounds=4), None
 
 
+def eye_ring(name, line, *how):
+    """A bone's part of the ring round the opening of the orbit: the edge, and on both of its faces what lies close to it."""
+    V = bone(name); on = V.near(along(rim(name, line, *how)[0], 0.0003), 0.0022); return both(V, on) if name == F else on, 0.001
+
+
 # ---------------------------------------------------------------- zygomatic bone
 Z, C = 'zygomatic_bone_r', 'inferior_nasal_concha_r'
 CHEEK = [(-47.6, 1604, 64.5), (-49.4, 1597, 61.4), (-49.4, 1590, 60), (-48.8, 1583.5, 60.4), (-47, 1579.3, 62), (-43.6, 1575.8, 65.4), (-39, 1572.6, 68.4), (-34, 1570.4, 70.6)]    # mm: the edge of the orbit on the cheekbone
@@ -729,6 +734,16 @@ def jaw_line(which):
     V = bone(M); line = V.traced('outside', SULCUS) if which == 'oblique' else V.traced('inside', MYLO, eye=-0.004); return [line, line * MIRROR], None
 
 
+def jaw_notch(at, over, places):
+    """The hollow edge between the two processes of a branch, and the one in front below the process for the temporal muscle: in
+    slices across the branch its edge (the highest, or the foremost place), and on both of its faces what lies close to that. (Drawn as
+    a flat band, as they were, a thin edge shows it from one side only.)"""
+    V = bone(M); q = V.p * 1000; right = q[:, 0] < -30; edge = []
+    for a in places:
+        s = np.flatnonzero(right & (np.abs(q[:, at] - a) < 0.5)); edge.append(V.p[s[q[s, over] > q[s, over].max() - 0.5]].mean(0))
+    return half(M, V.near(along(calmed(np.array(edge), 2), 0.0003), 0.002)), 0.001
+
+
 def jaw_face(view, outline, turn=0.1):
     """An outline (mm) on a view of the right half of the lower jaw; from the inside its other half is looked past."""
     V = bone(M); on = V.framed(view, outline, turn, seen=view not in ('inside', 'behind')); return half(M, on), 0.0012
@@ -775,7 +790,7 @@ RULES = {
     r'frontal_bone\.supraorbital_foramen': lambda: (both(bone(F), bone(F).near(np.array([[-0.0258, 1.6135, 0.0785]]), 0.0034)), 0.0008),
     r'frontal_bone\.lacrimal_gland_fossa': lambda: (both(bone(F), bone(F).framed('below', ellipse((-39.6, 65), 8.5, 5.5, (-0.75, -0.66)), None) & orbit_roof()), 0.0015),
     r'calvaria@frontal_bone': vault_f,
-    r'(?:orbital_margin@frontal_bone|frontal_bone\.supraorbital_margin)': lambda: ([line := rim(F, BROW, 0.005, 0.0025)[0], line * MIRROR], None),
+    r'orbital_margin@frontal_bone': lambda: eye_ring(F, BROW, 0.005, 0.0025), r'frontal_bone\.supraorbital_margin': lambda: ([line := rim(F, BROW, 0.005, 0.0025)[0], line * MIRROR], None),
     r'frontal_bone\.foramen_caecum': lambda: (bone(F).near(bone(F).onto([[0, 1.6035, 0.0705]]), 0.0028) & (bone(F).n[:, 2] < 0.3), 0.0008),
     r'joint\.(sphenoparietal|sphenofrontal|sphenosquamous|spheno_occipital|sphenozygomatic|sphenoethmoidal)(?:_suture|)@sphenoid_bone': sphenoid_seam, r'sphenoid_bone\.(greater_wing|lesser_wing|pterygoid_process|body)': sphenoid_part,
     r'sphenoid_bone\.(lateral|medial)_pterygoid_plate': plate, r'space\.(anterior|middle)_cranial_fossa@sphenoid_bone': fossa_s, r'cranial_base@sphenoid_bone': lambda: (inside(S), 0.0015), r'clivus@sphenoid_bone': lambda: (bone(S).tidy(behind_dorsum(), largest=True), 0.001),
@@ -795,13 +810,13 @@ RULES = {
     r'inferior_orbital_fissure@maxilla_r': lambda: (bone(X).ridge(bone(X).traced('above', LOW), side=0.005, reach=0.003, step=0.002, rounds=3), None),
     r'hard_palate@maxilla_r': lambda: (bone(X).tidy(maxilla()['palatine'] & (bone(X).p[:, 1] < 1.5515) & (bone(X).n[:, 1] < 0.2) & ~((bone(X).p[:, 0] > -0.0009) & (bone(X).n[:, 0] > 0.6)), largest=True), 0.0012),
     r'maxilla\.canine_fossa@maxilla_r': lambda: (bone(X).framed('front', ellipse((-26, 1558.3), 5.8, 4.8, (0, 1)), 0), 0.0012), r'maxilla\.canine_eminence@maxilla_r': eminence,
-    r'maxilla\.infraorbital_margin@maxilla_r': lambda: rim(X, RIM[:5]), r'orbital_margin@maxilla_r': lambda: rim(X, RIM),
+    r'maxilla\.infraorbital_margin@maxilla_r': lambda: rim(X, RIM[:5]), r'orbital_margin@maxilla_r': lambda: eye_ring(X, RIM),
     r'point\.orbitale@maxilla_r': lambda: (bone(X).near(min(rim(X, RIM)[0], key=lambda q: q[1])[None], 0.003), 0.0007),
     r'temporal_bone\.mastoid_foramen@temporal_bone_r': lambda: ((np.array([-0.0551, 1.5701, -0.0411]), np.array([0.13, -0.88, 0.46]), 0.006, 0.0035), 'usual'),
     r'parietal_bone\.parietal_foramen(?:@(parietal_bone_l))?': lambda name: ((np.array([-0.0067, 1.6878, -0.0708]), np.array([0, 1, 0.7]), 0.006, 0.003), 'usual'),
     r'zygomatic_bone\.zygomaticofacial_foramen@zygomatic_bone_r': lambda: ((np.array([-0.0502, 1.5747, 0.0598]), np.array([0, 1, 0]), 0.0035, 0.0025), 'usual'),
     r'zygomatic_bone\.(temporal|frontal|maxillary)_process@zygomatic_bone_r': zygomatic_part, r'zygomatic_bone\.(orbital)_surface@zygomatic_bone_r': zygomatic_part, r'zygomatic_arch@zygomatic_bone_r': lambda: zygomatic_part('temporal'),
-    r'joint\.(zygomaticomaxillary|frontozygomatic|temporozygomatic|sphenozygomatic)_suture@zygomatic_bone_r': zygomatic_seam, r'orbital_margin@zygomatic_bone_r': lambda: rim(Z, CHEEK),
+    r'joint\.(zygomaticomaxillary|frontozygomatic|temporozygomatic|sphenozygomatic)_suture@zygomatic_bone_r': zygomatic_seam, r'orbital_margin@zygomatic_bone_r': lambda: eye_ring(Z, CHEEK),
     r'inferior_orbital_fissure@zygomatic_bone_r': lambda: (bone(Z).onto(along(np.array([(-33.4, 1582.4, 46.8), (-34.4, 1580.8, 48), (-36.6, 1580, 51), (-38.6, 1577.4, 53.6)]) / 1000, 0.0003)), None),
     r'palatine_bone\.(horizontal_plate|perpendicular_plate|pyramidal_process|orbital_process)@palatine_bone_r': palatine_part, r'joint\.(median_palatine|transverse_palatine|palatoethmoidal)_suture@palatine_bone_r': palatine_seam,
     r'joint\.(concha_palatine)@palatine_bone_r': palatine_seam, r'joint\.vomer_maxilla_palatine@palatine_bone_r': nasal_crest, r'space\.pterygopalatine_fossa@palatine_bone_r': pterygopalatine_l,
@@ -816,6 +831,7 @@ RULES = {
     r'joint\.(concha_maxilla|concha_palatine|concha_lacrimal|concha_ethmoid)@inferior_nasal_concha_r': lambda which: small_seam(C, which), r'inferior_nasal_concha\.(lacrimal_process)@inferior_nasal_concha_r': tear_process, r'nasolacrimal_(canal)@inferior_nasal_concha_r': tear_process,
     r'joint\.(vomer_ethmoid|vomer_maxilla_palatine|vomer_sphenoid)@vomer': vomer, r'(choanae|bony_nasal_septum)@vomer': vomer, r'vomer\.(ala)': vomer,
     r'mandible\.(body|ramus|alveolar_part|coronoid_process|condylar_process)': jaw_part, r'mandible\.(head|neck)': jaw_knob, r'mandible\.(oblique|mylohyoid)_line': jaw_line, r'(?:mandible\.dental_alveoli|joint\.dentoalveolar@mandible)': lambda: (sockets(M), 0.0008),
+    r'mandible\.mandibular_notch': lambda: jaw_notch(2, 1, np.arange(16.5, 42)), r'mandible\.coronoid_notch': lambda: jaw_notch(1, 2, np.arange(1534, 1555.5)),
     r'mandible\.angle': lambda: (half(M, np.hypot(bone(M).p[:, 1] - 1.5245, bone(M).p[:, 2] - 0.0135) < 0.0105), 0.0015),
     r'mandible\.mandibular_foramen': lambda: jaw_face('inside', ellipse((22.1, 1542.4), 4.3, 2.9, (-0.25, 1)), -0.6), r'mandible\.mental_foramen': lambda: jaw_face('outside', ellipse((68.5, 1510.4), 2.7, 2.7), None),
     r'mandible\.lingula': lambda: (half(M, bone(M).near(bone(M).traced('inside', [(24.7, 1540.8), (24.7, 1544), (24.4, 1547)], eye=-0.004), 0.0014)), 0.0005),
@@ -831,7 +847,7 @@ RULES = {
 
 
 SIDES_TOO = {'palatine_bone.posterior_nasal_spine@palatine_bone_l': ('palatine_bone.posterior_nasal_spine', 'palatine_bone_l')}    # landmarks that only the right bone had
-WIDTHS = {'orbital_margin': 2.2, 'frontal_bone.supraorbital_margin': 1.1, 'maxilla.infraorbital_margin': 1.1}     # mm: half the width of a line. (The two margins are parts of the ring: both show)
+WIDTHS = {'frontal_bone.supraorbital_margin': 1.1, 'maxilla.infraorbital_margin': 1.1}     # mm: half the width of a line. (The two margins are parts of the ring, half as wide: both show)
 
 
 def right(at):

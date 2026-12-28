@@ -9,7 +9,7 @@
 // level's values when the page changes level, and the overlay is built once they are in.
 import * as THREE from 'three';
 import { followLocal, followPaint, restOf } from './follow.js';
-import { clearOfBlue, isCartilage } from './tissue.js';
+import { clearOfCartilage, isCartilage } from './tissue.js';
 import { between, meets } from './rays.js';
 import { shared } from './cel-material.js';
 import { NEARNESS } from './far.js';
@@ -560,7 +560,7 @@ export class LandmarkRegions {
     }
     for ( const [ part, list ] of this.byPart ) {
       list.sort( ( a, b ) => a.z - b.z );
-      if ( isCartilage( viewer.parts.get( part ).def ) ) clearOfBlue( list, this.palette );
+      if ( isCartilage( viewer.parts.get( part ).def ) ) clearOfCartilage( list, this.palette );
     }
 
     this.material = new THREE.ShaderMaterial( {

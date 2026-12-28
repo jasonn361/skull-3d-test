@@ -10,7 +10,7 @@ They need Python with numpy, scipy, trimesh, embreex, shapely and networkx.
 2. `python3 tools/cartilage/repaint.py` the joint surfaces, from the cartilage that lies on them
 3. `python3 tools/landmark_levels/one_card.py` one place, one card: a landmark whose card went (`content/renames.json`) is taken out of every file
 4. `python3 tools/landmark_levels/shapes.py [--check] [--afresh] ["page landmark"]` the rules (list below); `--afresh` with one landmark's name after its rule was changed a little
-5. `python3 tools/landmark_levels/head_borders.py [--check]` the heads of a muscle meet along one clean line; then `python3 tools/landmark_levels/tidy.py [--check] [page ...]`: no loose specks of paint, no pinholes, and on soft parts no border like a saw
+5. `python3 tools/landmark_levels/head_borders.py [--check]` the heads of a muscle meet along one clean line; then `python3 tools/landmark_levels/tidy.py [--check] [page ...]`: no loose specks of paint, no pinholes, on soft parts no border like a saw, and no narrow band that dips into the bone (teeth too)
 6. `python3 tools/landmark_levels/levels.py [--check] [page ...]` the medium and the light model after the detailed one, then `python3 tools/landmark_levels/pins.py [--check] [page ...]`: a pin or a name that lies beside its own area (where a part was moved and its landmarks were carried along) goes back on it, and the left one of a pair has its pin where the right one has it
 7. where the names stand, so that they can be read from as many sides as can be: `python3 tools/landmark_levels/labels.py [--check] [page ...]` for muscles, ligaments and cartilages, `python3 tools/landmark_levels/order.py [--check]` for the bones, which also says which of two landmarks on the same ground lies on top; then `python3 tools/landmark_levels/colours.py [--check] [page ...]`: two landmarks that lie side by side get colours that the eye tells apart (what one sees counts, also where a wash lies over another landmark), one landmark the same on both sides of the body
 8. `python3 tools/landmark_levels/choices.py [--check]` practice questions: no wrong choice may lie where the right one lies, or belong to a card that went; then `one_card.py --check`
@@ -42,7 +42,7 @@ A rule is a function of the part (`solid.py`: points spread over the detailed mo
 
 Both sides of a pair are painted by the same rule.
 
-Left to others: the joint surfaces (`tools/cartilage/joint_areas.py`), the holes in the sacrum and the transverse processes (`tools/bone_tissue`; `THEIRS` in `levels.py`), and the ends of the muscles of back and chest wall and of the pectoralis major (`tools/soft_landmarks/build.py --only`).
+Left to others: the joint surfaces (`tools/cartilage/joint_areas.py`), the holes in the transverse processes (`tools/bone_tissue`; `THEIRS` in `levels.py`), and the ends of the muscles of back and chest wall and of the pectoralis major (`tools/soft_landmarks/build.py --only`).
 
 ## Two cards for one place
 

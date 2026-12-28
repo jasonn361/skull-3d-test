@@ -171,7 +171,7 @@ function runDisplayCases( app, id, verify ) {
   viewer.select( id );
   verify( 'section selection keeps part colours and adds the blue outline', same( [ ...viewer.parts.values() ].map( colour ), before )
     && ( viewer.fallback || ( viewer.selLine.visible && viewer.selLine.geometry === part.mesh.geometry
-      && viewer.selLine.material.uniforms.uColor.value.getHexString() === '6ec1ff' ) ) );
+      && viewer.selLine.material.uniforms.uColor.value.equals( viewer.highlight.color ) ) ) );
   const u = part.mat.uniforms;
   verify( "section shading retains the owner's settings", u.uCavShow.value === 0 && u.uAoShow.value === 0 && u.uSutRise.value === 0.6 );
   $( 'btn-isolate' ).click();

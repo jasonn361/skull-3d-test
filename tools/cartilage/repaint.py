@@ -376,7 +376,7 @@ def renew(where, l, old, model, bone, got, asked=B.LEVELS, same=SAME, clean=0.0)
         s = s if now.holds(s[:3]) else sum(now.middle(s[:3]), [])
         if s not in spots:
             spots.append(s)
-    mark['a'] = spots
+    mark['a'] = spots; l.pop('region', None)              # (what was a line drawn over the bone is an area on it now)
     if not now.holds(l['p']):
         pin(l, now, model, bone)
     return l, mark, text

@@ -80,17 +80,18 @@ const MIN_DISTANCE = 0.12; // metres: how close the camera may come to the point
 // "Colour by bone" palette, chosen in OKLCH: one lightness for the bones (L 0.80; the
 // frontal, a butter yellow, L 0.855, because a yellow of the same L looks duller) and a
 // moderate chroma (0.085), so no bone shouts louder than another; bones that touch are at
-// least about 50 degrees apart in hue (sphenoid and parietal 70, most 90 or more); no hue
-// between 168 and 272 degrees (clear of the old selection cyan; the selection is now an blue
-// outline, chroma 0.17, twice that of any colour here, see viewer.js SEL_COLOR). Teeth: four
+// least about 50 degrees apart in hue (sphenoid and parietal 70, most 90 or more; the frontal
+// and its two yellow-green neighbours 30). No hue between 130 and 272 degrees: green is
+// cartilage (js/tissue.js; occipital, zygomatic and vomer were green until 2026-12-28), blue is
+// the selection (viewer.js SEL_COLOR), chroma 0.17, twice that of any colour here. Teeth: four
 // soft colours, lighter (L 0.89; incisors near-white ivory, L 0.935), none shared with the
 // bone they sit in. Shade and line tones are derived from each colour; the cavity tone is
 // one shared neutral (see viewer.js).
 const PALETTE = {
-  frontal_bone: '#E6CD8A', parietal_bone: '#BEB4F1', occipital_bone: '#96CEA1', temporal_bone: '#EBAE8D',
-  sphenoid_bone: '#EDA7B9', ethmoid_bone: '#B6C688', zygomatic_bone: '#8DCFAB', maxilla: '#BEB4F1',
+  frontal_bone: '#E6CD8A', parietal_bone: '#BEB4F1', occipital_bone: '#A9BB71', temporal_bone: '#EBAE8D',
+  sphenoid_bone: '#EDA7B9', ethmoid_bone: '#A9BB71', zygomatic_bone: '#A9BB71', maxilla: '#BEB4F1',
   nasal_bone: '#E6A8CA', lacrimal_bone: '#EEAC94', palatine_bone: '#E7B186', inferior_nasal_concha: '#E8A8C5',
-  vomer: '#96CEA1', mandible: '#E1A9D4', hyoid_bone: '#E7B186',
+  vomer: '#F1E6C9', mandible: '#E1A9D4', hyoid_bone: '#E7B186',
   malleus: '#BEB4F1', incus: '#E6CD8A', stapes: '#E6A8CA', // (inside the temporal bone, beside no other)
 };
 const TOOTH_PALETTE = { incisor: '#F0EAD4', canine: '#FFCEAC', premolar: '#BDE8C4', molar: '#DDDFAA' };

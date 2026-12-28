@@ -1,6 +1,7 @@
-"""The colours of the ligament layer: nothing in it is blue but what is cartilage (the person, 2026-12-23: "Make ligament
-and cartilage different colors"). As the textbook's figures have it: every cartilage and every disc light blue (VTT p. 27
-jaw joint, p. 52 rib cage and spine, p. 195 windpipe), ligaments and membranes white (p. 191, 195).
+"""The colours of the ligament layer: nothing in it is green but what is cartilage (the person, 2026-12-23: "Make ligament
+and cartilage different colors"). The textbook's figures draw ligaments and membranes white (VTT p. 191, 195) and every
+cartilage and every disc in one colour of its own (p. 27 jaw joint, p. 52 rib cage and spine, p. 195 windpipe). There it
+is light blue, and so it was here until 2026-12-28: beside the blue highlight it looked like a picked part.
 
 - CARTILAGE: the menisci, the labra of shoulder and hip socket and the discs are cartilage that lies among the ligaments.
   Their class says so, they have the colour of every other cartilage (js/tissue.js), in "Colour by bone" too, and their
@@ -10,6 +11,8 @@ jaw joint, p. 52 rib cage and spine, p. 195 windpipe), ligaments and membranes w
 - CAPSULE: a joint capsule is a bag round the whole joint and most of a joint's ligaments lie on it: in one tone the two
   run together into one shape (the person, 2026-12-22: "a gray blob in the hands"). A gray without a tint, so that what
   lies on it stands out.
+- In "Colour by bone" each ligament has a white of its own (SHADES), so that two that lie side by side are told apart, and
+  a capsule its gray. They had six greens there until cartilage became green (js/tissue.js).
 
 The builders ask dress() for each part. For lists that are there already (after joining a branch, or with other colours):
     python3 tools/ligaments/tones.py [--check]
@@ -17,9 +20,11 @@ tests/tissue_colours.mjs checks that cartilage, ligaments, capsules and bone sta
 import glob, json, os, re, sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-CARTILAGE = re.search(r"CARTILAGE_COLOUR = '(#\w{6})'", open(os.path.join(ROOT, 'js', 'tissue.js'), encoding='utf-8').read()).group(1)   # (one place for the blue of all cartilage)
+CARTILAGE = re.search(r"CARTILAGE_COLOUR = '(#\w{6})'", open(os.path.join(ROOT, 'js', 'tissue.js'), encoding='utf-8').read()).group(1)   # (one place for the colour of all cartilage)
 LIGAMENT = '#EDEBE7'
 CAPSULE = '#A8A49E'
+SHADES = ['#F3F1ED', '#D2CDC4', '#E8E5DF', '#C8C2B8', '#DDD9D1', '#EDEBE7']     # (one after the other: neighbours differ by more than a shade)
+GREENS = ['#5FA88A', '#4E9A7C', '#73B79A', '#3F8C70', '#86C2A8', '#2F7F62']     # (what they were: a list with them gets the whites in their place)
 IS_CARTILAGE = re.compile(r'meniscus|labrum|_disc(_|$)|^lig\.sacrococcygeal$')   # (the last one is the disc between sacrum and coccyx)
 
 
@@ -29,11 +34,16 @@ def tone(key):
 
 
 def dress(part):
-    """A part of a model list with its colours, and a cartilage with its class"""
+    """A part of a model list with its colours, and a cartilage with its class. color: its white in "Colour by bone" (or, in a
+    list from before 2026-12-28, its green)."""
     out = {k: v for k, v in part.items()}
     out['natural'] = tone(part['id'])
     if IS_CARTILAGE.search(part['id']):
         out['class'], out['color'] = 'fibrocartilage', CARTILAGE
+    elif out['natural'] == CAPSULE:
+        out['color'] = CAPSULE
+    elif part['color'] not in SHADES:
+        out['color'] = SHADES[GREENS.index(part['color'])] if part['color'] in GREENS else LIGAMENT
     return out
 
 
