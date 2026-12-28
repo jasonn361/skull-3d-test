@@ -14,6 +14,7 @@ import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
 import { hiddenTurn } from './hidden_fn.mjs';
+import { goClose, goesBy } from './close_fn.mjs';
 import { firstUse } from './first_fn.mjs';
 import { oneLayerAsked, spreadMeasured } from './spread_fn.mjs';
 import { playSame, playRuns, playTapped } from './playchip_fn.mjs';
@@ -648,19 +649,7 @@ export const CHECKS = [
       p.on( 'request', ( q ) => { const f = /models\/([^?]+)_full\.(mo\.)?glb/.exec( q.url() ); if ( f ) asked.push( f[ 1 ].split( '/' )[ 0 ] ); } );
       await L.dismissHints( p );
       const still = () => does( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0, f = - 1; i < 600 && n < 12; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && v.frameCount === f ? n + 1 : 0; f = v.frameCount; } } );
-      // the camera so close to that part, or further off; then until the full detail that it asks for is there
-      const go = ( id, dist ) => does( async ( [ id, dist ] ) => {
-        const v = window.skullApp.viewer, c = v.camera, b = v.parts.get( id ).def.bbox, at = v.controls.target;
-        v.root.updateWorldMatrix( true, false );
-        at.set( ...[ 0, 1, 2 ].map( ( k ) => ( b.min[ k ] + b.max[ k ] ) / 2 ) ).applyMatrix4( v.root.matrixWorld );
-        c.position.set( at.x - dist * 0.35, at.y + dist * 0.1, at.z + dist * 0.93 ); c.up.set( 0, 1, 0 ); c.lookAt( at ); v.controls.update(); v.requestRender();
-        for ( let i = 0; i < 900; i ++ ) {   // (first it must be known what is seen from there)
-          await new Promise( ( ok ) => setTimeout( ok, 100 ) );
-          if ( v.moving || ! v.together.seen.fresh ) continue;
-          const f = v.closeFiles( 'full', 1e6 ); if ( ! f || v.shows( 'full', f ) ) return true;
-        }
-        return false;
-      }, [ id, dist ] );
+      const go = ( id, dist ) => does( goClose, [ id, dist ] );
       const facts = () => does( () => {
         const v = window.skullApp.viewer, count = ( q ) => q.mesh.geometry.index.count / 3, all = [ ...v.parts.entries() ].filter( ( [ , q ] ) => ! q.hidden && ! q.missing );
         const fine = all.filter( ( [ id, q ] ) => v.levelOf( id ) === 'full' && count( q ) === q.def.triangles.full ).map( ( [ id ] ) => id );
@@ -965,6 +954,57 @@ export const CHECKS = [
       await does( () => { window.__off = false; const v = window.skullApp.viewer; v.select( null ); v.setHidden( [] ); } ); await still();
       const left = await does( () => { const v = window.skullApp.viewer; return { through: v.seeThrough?.size || 0, wait: !! v._focusWait, bent: !! v._motionParts }; } );
       t.ok( ! left.through && ! left.wait && ! left.bent, 'with the card closed nothing of it is left', JSON.stringify( left ) );
+    },
+  },
+  {
+    // (2026-12-28) A movement bends the muscles by what lies round them. With some of that in full detail and some of it medium, points went up to 13 mm astray:
+    // so it is made ready, and begins, on shapes of one level only (js/viewer.js even)
+    id: 'evenplay', title: 'A movement looked at from close by goes by shapes of one level of detail, asked for at once or later', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&selftime=0', setup: L.smallMemory,
+    async run( t ) {
+      const p = t.page, id = 'muscle.biceps_brachii_r', does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      const until = ( f, ms = 60000 ) => p.waitForFunction( f, null, { timeout: ms, polling: 100 } ).then( () => true, () => false );
+      const rest = () => until( () => { const v = window.skullApp.viewer; return v.treesReady && ! v._solidsBusy && ! v.moving && ! v.tween && ! v._focusWait; } );
+      const tap = async ( sel ) => { const b = await L.visible( p, sel ); await b.tap(); }, says = ( r ) => r && r.moves + ' muscles and bones move, ' + ( r.levels || 'none' ) + ', ' + r.fine + ' of ' + r.files + ' files in full';
+      const moves = async () => { await until( () => window.skullApp.viewer._motionParts?.size > 20 && window.skullApp.viewer.motionAhead.m.t > 0.05 ); return does( goesBy ); };
+      await rest(); await does( goClose, [ id, 0.3 ] );
+      // picked, and Play tapped before the rest of the full detail can be there
+      await does( ( id ) => window.skullApp.pickFromList( id ), id );
+      const first = await does( goesBy );
+      t.ok( first && ! first.even && first.fine > 0 && ! first.ready, 'close to the arm the biceps is picked: only part of what its Play goes by is there in full detail, and it is not made ready on that', JSON.stringify( first ) );
+      await tap( '#motion-play' );
+      const early = await moves();
+      t.ok( early.levels === 'medium' && early.moves > 20, 'Play, tapped at once: ' + says( early ), JSON.stringify( early ) );
+      await does( () => window.skullApp.viewer.select( null ) ); await rest();
+      // the view stays close: the rest comes, then it is made ready, on that
+      await does( ( id ) => window.skullApp.pickFromList( id ), id ); await rest(); await does( goClose, [ id, 0.3 ] );
+      await until( () => window.skullApp.viewer.motionAhead.done );
+      const later = await does( goesBy );
+      t.ok( later.even && later.ready && later.fine === later.files, 'left alone, all of it comes in full detail (' + later.fine + ' files), and the Play is made ready on that', JSON.stringify( later ) );
+      await tap( '#motion-play' );
+      const full = await moves();
+      t.ok( full.levels === 'full' && full.moves === early.moves, 'Play then: ' + says( full ), JSON.stringify( full ) );
+      await does( () => window.skullApp.viewer.select( null ) ); await rest();
+      // a joint's movement: the bones that it turns, and the muscles at them
+      await does( goClose, [ 'patella_r', 0.3 ] );
+      const joint = await does( async () => {
+        const app = window.skullApp, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        await app.featuresReady; app.joints.load();
+        for ( let i = 0; i < 100 && ! app.joints.data?.muscles; i ++ ) await wait( 100 );
+        const e = [ ...app.landmarks.byId.values() ].find( ( e ) => ( e.card?.id || e.id ) === app.joints.data.joints.knee_r.card && e.part === 'tibia_r' );
+        if ( ! e ) return null;
+        app.pickFromList( e.part ); await wait( 600 ); app.landmarks.select( e.id );
+        for ( let i = 0; i < 50 && ! document.querySelector( '#joint-moves .joint-move' ); i ++ ) await wait( 100 );
+        return e.id;
+      } );
+      await rest(); await does( goClose, [ 'patella_r', 0.3 ] ); await until( () => window.skullApp.viewer.motionAhead?.done );
+      const knee = await does( goesBy );
+      t.ok( joint && knee?.even && knee.ready && knee.fine === knee.files, 'the card of the knee\'s joint: all that its movement goes by comes in full detail (' + knee?.fine + ' files), and it is made ready on that', JSON.stringify( [ joint, knee ] ) );
+      await tap( '#joint-moves .joint-move' );
+      const bends = await moves();
+      t.ok( bends.levels === 'full' && bends.moves > 20, 'its movement: ' + says( bends ), JSON.stringify( bends ) );
+      await does( () => window.skullApp.viewer.select( null ) ); await rest();
     },
   },
   {
