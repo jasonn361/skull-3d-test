@@ -111,12 +111,33 @@ const ANEW = [
     'muscle.levatores_costarum_r': [ [ - 0.041318, 1.167152, - 0.066345 ], [ - 0.043680, 1.165471, - 0.067996 ] ],
   } ],
   [ 4, 'models/pelvic_muscles/muscles_full.glb', { 'muscle.coccygeus_r': [ [ - 0.045261, 0.871196, - 0.051052 ], [ - 0.011346, 0.849326, - 0.071477 ] ] } ],
-  [ 4, 'models/lower_limb_muscles/muscles_full.glb', { 'muscle.piriformis_r': [ [ - 0.043366, 0.882703, - 0.060140 ], [ - 0.035772, 0.884552, - 0.063254 ] ] } ],
+  [ 4, 'models/lower_limb_muscles/muscles_full.glb', { 'muscle.piriformis_r': [ [ - 0.043366, 0.882703, - 0.060140 ], [ - 0.035772, 0.884552, - 0.063254 ], [ - 0.043698, 0.895409, - 0.062745 ], [ - 0.052651, 0.875452, - 0.050391 ] ] } ],
   [ 4, 'models/thorax_nerves/nerves_full.glb', {
     'nerve.subcostal_r': [ [ - 0.044767, 1.114018, - 0.055923 ], [ - 0.039441, 1.118758, - 0.051535 ] ],
     'nerve.subcostal_l': [ [ 0.049699, 1.107879, - 0.056953 ] ],
   } ],
   [ 4, 'models/lower_limb_nerves/nerves_full.glb', { 'nerve.iliohypogastric_r': [ [ - 0.072358, 1.073646, - 0.042889 ], [ - 0.068127, 1.077947, - 0.042774 ] ] } ],
+  // nerves and vessels laid anew beside pronator teres and round piriformis, where they leave the pelvis
+  [ 4, 'models/upper_limb_nerves/nerves_full.glb', {
+    'nerve.radial_r': [ [ - 0.248691, 1.045793, - 0.010838 ], [ - 0.256595, 1.032062, - 0.008002 ], [ - 0.245642, 1.057423, - 0.011688 ] ],
+  }, false, 30 ],
+  [ 4, 'models/upper_limb_vessels/vessels_full.glb', {
+    'artery.radial_r': [ [ - 0.241862, 1.053037, - 0.010209 ] ],
+    'vein.radial_r': [ [ - 0.229287, 1.063551, - 0.016197 ], [ - 0.236837, 1.056676, - 0.009553 ] ],
+    'vein.brachial_r': [ [ - 0.230496, 1.064475, - 0.013088 ] ],
+  }, false, 30 ],
+  [ 4, 'models/lower_limb_nerves/nerves_full.glb', {
+    'nerve.pudendal_r': [ [ - 0.040862, 0.873318, - 0.057748 ] ],
+    'nerve.inferior_gluteal_r': [ [ - 0.040909, 0.879097, - 0.052173 ] ],
+    'nerve.posterior_femoral_cutaneous_r': [ [ - 0.044192, 0.877266, - 0.053407 ], [ - 0.0434, 0.885724, - 0.044405 ] ],
+    'nerve.superior_gluteal_r': [ [ - 0.042064, 0.929105, - 0.026251 ], [ - 0.049439, 0.916493, - 0.027967 ], [ - 0.037981, 0.939908, - 0.022892 ] ],
+    'nerve.to_obturator_internus_r': [ [ - 0.047816, 0.863277, - 0.055468 ] ],
+  }, false, 30 ],
+  [ 4, 'models/lower_limb_vessels/vessels_full.glb', {
+    'vein.inferior_gluteal_r': [ [ - 0.039304, 0.875459, - 0.050558 ] ],
+    'artery.inferior_gluteal_r': [ [ - 0.043486, 0.888133, - 0.039348 ] ],
+    'vein.plantar_digital_r': [ [ - 0.125065, 0.010663, 0.062988 ], [ - 0.127075, 0.008344, 0.074868 ] ],
+  }, false, 30 ],
 ];
 
 // muscles that were drawn in another place: spots of the old one, each with the spot of the new one that it stands for. Quadratus
