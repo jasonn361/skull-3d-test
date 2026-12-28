@@ -429,7 +429,9 @@ export class InnerLines {
     const src = this.ids.map( ( id ) => set.geoms.get( id ) || null );
     const [ fine, whole ] = [ set.near, set.base ].map( ( s ) => { const L = this.levels.get( s.name ); return L && ! L.raw && s.geoms.size && this.ids.every( ( id, i ) => L.src[ i ] === ( s.geoms.get( id ) || null ) ) ? L : null; } );
     if ( ! fine || ! whole || this._played() ) { this._schedule( 0 ); return false; }
-    const t0 = performance.now(), geom = merge( src.map( ( g, i ) => [ i, g ? this._linesOf( g === fine.src[ i ] ? fine : whole, i ) : NO_LINES ] ) );
+    // (a tooth's grooves: on the detailed level the screen pass draws them, edge-ink.js, and that goes by the level's name; here they are the baked ones, as on the light levels)
+    const grooves = ( id ) => this.viewer.parts.get( id ).def.material === 'tooth' && this.baked?.get( id ) || null;
+    const t0 = performance.now(), geom = merge( src.map( ( g, i ) => [ i, ! g ? NO_LINES : g !== fine.src[ i ] ? this._linesOf( whole, i ) : grooves( this.ids[ i ] ) || this._linesOf( fine, i ) ] ) );
     set.lines = { geom, src, raw: false };
     this.facts.mixed = { edges: geom.instanceCount, ms: Math.round( performance.now() - t0 ), bytes: geom.instanceCount * BYTES_PER_EDGE };
     if ( this.viewer._set === set ) this.viewer.requestRender();
