@@ -2598,9 +2598,13 @@ export const CHECKS = [
       const ids = await p.evaluate( () => { const M = window.SkullMix, R = window.__skull.registry; return { tp: M.resolve( R, [ 'thorax', 'pelvis' ], [ 'bone' ] ), pu: M.resolve( R, [ 'upper_limb', 'pelvis' ], [ 'bone' ] ) }; } );
       t.ok( ids.tp === 'mix-pelvis-thorax--bone' && ids.pu === 'mix-pelvis-upper_limb--bone', 'combined views keep their old ids', JSON.stringify( ids ) );
       const { ctx, page } = await t.open( '?section=mix-pelvis-thorax--bone&lang=en' );
-      const got = await page.evaluate( () => ( { section: window.__skull?.section, title: document.getElementById( 'section-btn' )?.textContent.trim() } ) );
+      const got = await page.evaluate( () => ( { section: window.__skull?.section, title: document.getElementById( 'section-btn' )?.textContent.trim(), said: document.getElementById( 'section-btn' )?.getAttribute( 'aria-label' ), tab: document.title } ) );
       t.ok( got.section === 'mix-pelvis-thorax--bone' && !! await L.bonePoint( page ), 'an old combined-view link opens with its model (' + got.title + ')', JSON.stringify( got ) );
-      t.ok( /^Thorax \+ pelvis/.test( got.title || '' ), 'its name reads head to toe', got.title );
+      // (person, 2026-12-28: several regions are counted, not joined with "+"; which ones is read out, head to toe. Every
+      // choice of regions and layers by the same rule: tests/region_names.mjs)
+      t.ok( got.title === '2 regions' && got.tab === '2 regions' && got.said === '2 regions: thorax, pelvis', 'its name is their number, and a screen reader hears them head to toe', JSON.stringify( got ) );
+      const names = spawnSync( process.execPath, [ path.join( path.dirname( fileURLToPath( import.meta.url ) ), '..', 'region_names.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( names.status === 0, 'every choice of regions and layers has its short name (tests/region_names.mjs)', ( names.stdout || names.stderr || '' ).split( '\n' ).filter( ( x ) => /FAIL/.test( x ) ).join( ' | ' ) );
       t.ok( ! page.problems.length, 'no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
       await ctx.close();
     },
