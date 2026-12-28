@@ -32,6 +32,7 @@
 import * as THREE from 'three';
 import { celTogether, fadeTogether, TONE_NAMES, shared } from './cel-material.js';
 import { ID_LAYER } from './edge-ink.js';
+import { Lighter, lighterOf } from './lighter.js';
 
 const ROOM = 65536;      // points that are sent to the chip at a time
 const BLOCK = 131072;    // corners: no run reaches over the end of such a block. The browser looks through a run's corners when it is first drawn, so what comes and goes at the picture's edge must change short runs only
@@ -43,6 +44,8 @@ const LOOK_EVERY = 16;   // a turning model: one part in so many is looked at a 
 const PALES = 8;         // colours of the pale see-through parts
 const STILL_MS = 400;    // a bent shape has stood still for so long: into the row again
 const SLICE_MS = 5;      // work ahead, at a time
+// what the row holds of each point, a buffer for each (and one more for the corners): name, kind of number, how many, bytes of each, read as shares of 1
+const HOLDS = [ [ 'position', 'FLOAT', 3, 4, false ], [ 'normal', 'FLOAT', 3, 4, false ], [ 'snormal', 'FLOAT', 3, 4, false ], [ 'aux', 'FLOAT', 4, 4, false ], [ 'color', 'UNSIGNED_SHORT', 4, 2, true ] ];
 
 const KNOWN = new Set( [ 'position', 'normal', 'snormal', 'aux', 'color' ] ); // what a part's points carry
 
@@ -77,8 +80,10 @@ const isPlain = ( a, Kind, n, normalized ) => !! a && ! a.isInterleavedBufferAtt
 
 export class Together {
 
-  constructor( viewer, { off = false } = {} ) {
+  constructor( viewer, { off = false, lighter = true } = {} ) {
     this.v = viewer;
+    this.lighter = new Lighter( viewer, { off: ! lighter } ); // lighter corner lists for a model that moves
+    this.onTheMove = false;     // the next picture is one of a movement (viewer._frame)
     this.off = off;
     this.why = off ? 'switched off' : ''; // why the parts are drawn one by one, if they are
     this.tables = new Map();    // a level's shapes (viewer._put's set) -> their row on the chip { list, slots, geometry, ... }
@@ -94,7 +99,7 @@ export class Together {
     this.walkMap = [];          // what is left for three.js to walk through: for the outlines' map, and for the picture
     this.walkMain = [];
     this.places = null; this.tones = null;
-    this.last = { parts: 0, alone: 0, draws: 0, runs: 0 };
+    this.last = { parts: 0, alone: 0, draws: 0, runs: 0, drawn: 0 };
     this._others = null;
     this._home = new Map();
     this._named = false;        // the parts' numbers for the outlines' map stand in the table of places
@@ -112,7 +117,7 @@ export class Together {
     this._named = false;
     this.table = null;
     if ( this.off ) return;
-    try { this.table = this._made( set ); } catch ( e ) { this.fail( e ); }
+    try { this.table = this._made( set ); this.lighter.want( this.table ); } catch ( e ) { this.fail( e ); }
   }
 
   // a level that has been loaded and is not on screen yet: its row a little at a time, while nothing moves
@@ -123,13 +128,24 @@ export class Together {
     const step = () => {
       this._soon = 0;
       const next = this._next, v = this.v;
-      if ( this.off || ! next || ! v.level ) return;
+      if ( this.off || ! next || ! v.level ) { this._tell(); return; }
       if ( v.moving || v.suspended || v.contextLost > v.contextRestored ) { this._soon = setTimeout( step, 300 ); return; }
-      try { if ( this._make( next, SLICE_MS ).done ) { this._next = null; return; } } catch ( e ) { this.fail( e ); return; }
+      try { if ( this._make( next, SLICE_MS ).done ) { this._next = null; this._tell(); return; } } catch ( e ) { this.fail( e ); this._tell(); return; }
       this._soon = setTimeout( step, 16 );
     };
     this._soon = setTimeout( step, 60 );
   }
+
+  // Is the row of a loaded level there? If not it is made as above, and `then` is told when it is (or cannot be). In one go it
+  // held the page for 80 to 130 ms, just when she had a part shown alone
+  rowReady( set, then ) {
+    const T = this.tables.get( set );
+    if ( this.off || ( T?.done && T.context === this.v.contextRestored ) ) return true;
+    this._then = then;
+    this.ahead( set );
+    return false;
+  }
+  _tell() { const f = this._then; this._then = null; f?.(); }
 
   // a level that is not needed any more
   forget( set ) {
@@ -142,11 +158,12 @@ export class Together {
   }
 
   _free( T ) {
+    this.lighter.forget( T );
     T.group.removeFromParent();
     if ( T.context !== this.v.contextRestored || this.v.contextLost > this.v.contextRestored ) return; // (deleting what a lost context had only draws warnings)
     const gl = this.v.renderer.getContext();
     T.geometry?.dispose();
-    for ( const b of T.buffers || [] ) gl.deleteBuffer( b );
+    for ( const b of T.buffers ) gl.deleteBuffer( b );
   }
 
   _made( set ) { return this._make( set, Infinity ); }
@@ -158,7 +175,7 @@ export class Together {
     if ( T && T.context !== v.contextRestored ) { this._free( T ); this.tables.delete( set ); T = null; } // (the chip has lost it)
     if ( ! T ) { T = this._plan( set ); this.tables.set( set, T ); }
     while ( T.at < T.list.length ) {
-      this._fill( T );
+      if ( T.buffers.length <= HOLDS.length ) this._empty( T ); else this._fill( T );
       if ( now() - t0 >= ms ) break;
     }
     T.done = T.at >= T.list.length;
@@ -169,7 +186,7 @@ export class Together {
 
   // where each part goes in the row: the parts of one look side by side, in the order they are drawn in
   _plan( set ) {
-    const v = this.v, list = [], T = { list, slots: new Map(), points: 0, corners: 0, at: 0, geometry: null, buffers: null, draws: new Map(), pales: [], mapDraw: null, done: false, ms: 0, context: v.contextRestored, group: new THREE.Group() };
+    const v = this.v, list = [], T = { list, slots: new Map(), points: 0, corners: 0, at: 0, geometry: null, buffers: [], draws: new Map(), pales: [], mapDraw: null, done: false, ms: 0, context: v.contextRestored, group: new THREE.Group() };
     let n = - 1;
     for ( const [ id, p ] of v.parts ) {
       n ++;
@@ -210,20 +227,24 @@ export class Together {
     return key;
   }
 
-  // the room in the chip's memory for a whole row, still empty
+  // the room in the chip's memory for a whole row, still empty: the next of its six buffers (one at a time: each is wiped
+  // when it is first written to, 45 ms for all of the whole body's)
   _empty( T ) {
-    const gl = this.v.renderer.getContext(), g = T.geometry = new THREE.BufferGeometry();
-    const make = ( target, bytes ) => { const b = gl.createBuffer(); gl.bindBuffer( target, b ); gl.bufferData( target, bytes, gl.STATIC_DRAW ); return b; };
-    const put = ( name, type, n, bytes, normalized = false ) => {
-      const b = make( gl.ARRAY_BUFFER, T.points * n * bytes );
-      g.setAttribute( name, new THREE.GLBufferAttribute( b, type, n, bytes, T.points, normalized ) );
-      return b;
-    };
-    T.buffers = [ put( 'position', gl.FLOAT, 3, 4 ), put( 'normal', gl.FLOAT, 3, 4 ), put( 'snormal', gl.FLOAT, 3, 4 ), put( 'aux', gl.FLOAT, 4, 4 ), put( 'color', gl.UNSIGNED_SHORT, 4, 2, true ) ];
-    const ib = make( gl.ELEMENT_ARRAY_BUFFER, T.corners * 4 );
-    T.buffers.push( ib );
-    g.setIndex( new THREE.GLBufferAttribute( ib, gl.UNSIGNED_INT, 1, 4, T.corners ) );
-    g.boundingSphere = new THREE.Sphere(); // (three.js reads its middle to put things in order; one row, one middle)
+    const gl = this.v.renderer.getContext(), g = T.geometry ||= new THREE.BufferGeometry(), i = T.buffers.length, corners = i === HOLDS.length;
+    const target = corners ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER, b = gl.createBuffer();
+    const [ name, type, n, bytes, normalized ] = corners ? [ '', 'UNSIGNED_INT', 1, 4, false ] : HOLDS[ i ], count = corners ? T.corners : T.points;
+    // (the corners' buffer belongs to whatever layout of points is bound: none of three.js' while it is made and filled)
+    const bound = gl.getParameter( gl.VERTEX_ARRAY_BINDING );
+    gl.bindVertexArray( null );
+    gl.bindBuffer( target, b );
+    gl.bufferData( target, count * n * bytes, gl.STATIC_DRAW );
+    gl.bufferSubData( target, 0, new Uint8Array( 8 ) );
+    gl.bindBuffer( target, null );
+    gl.bindVertexArray( bound );
+    T.buffers.push( b );
+    const a = new THREE.GLBufferAttribute( b, gl[ type ], n, bytes, count, normalized );
+    if ( corners ) g.setIndex( a ); else g.setAttribute( name, a );
+    g.boundingSphere ||= new THREE.Sphere(); // (three.js reads its middle to put things in order; one row, one middle)
   }
 
   // the points and corners of the next parts of a row, to the chip
@@ -244,10 +265,8 @@ export class Together {
       for ( let k = 0, i = s.start - corner0, end = ix.length; k < end; k ++, i ++ ) I[ i ] = ix[ k ] + up;
       s.posAt = a.position.version; s.norAt = a.normal.version;
     }
-    // (the corners' buffer belongs to whatever layout of points is bound: none of three.js' while it is made and filled)
-    const bound = gl.getParameter( gl.VERTEX_ARRAY_BINDING );
+    const bound = gl.getParameter( gl.VERTEX_ARRAY_BINDING ); // (as in _empty)
     gl.bindVertexArray( null );
-    if ( ! T.buffers ) this._empty( T );
     const send = ( target, i, n, bytes, array, at, count ) => { gl.bindBuffer( target, T.buffers[ i ] ); gl.bufferSubData( target, at * n * bytes, array, 0, count * n ); gl.bindBuffer( target, null ); };
     send( gl.ARRAY_BUFFER, 0, 3, 4, P, point0, points );
     send( gl.ARRAY_BUFFER, 1, 3, 4, N, point0, points );
@@ -458,10 +477,14 @@ export class Together {
       this._others = root.children.filter( ( o ) => ! own.has( o ) && ! groups.has( o ) );
     }
     let changed = false, bent = false, parts = 0;
+    // (a picture of a movement: each part from the lightest list that shows no difference; 0: the full lists)
+    const may = this.onTheMove && T.light ? this.lighter.offPerMetre( cam, this._ps, v.renderer.domElement.height ) : 0;
+    if ( ! may ) this.lighter.rested();
     if ( ! this._named ) {
       this._named = changed = true;
       for ( const s of T.list ) { const u = s.p.mesh?.userData.idMat?.uniforms; if ( u ) { table[ s.n * 16 + 12 ] = u.uId.value; table[ s.n * 16 + 13 ] = u.uNum ? u.uNum.value : 0; } }
     }
+    this.last.drawn = 0;
     const map = this.walkMap, main = this.walkMain, pales = this._paleNow, between = this._between;
     map.length = main.length = pales.length = between.length = 0;
     map.push( T.group ); main.push( T.group );
@@ -488,12 +511,13 @@ export class Together {
       const at = s.n * 16;
       if ( ! changed ) for ( let i = 0; i < 12; i ++ ) if ( table[ at + i ] !== Math.fround( e[ ( i & 3 ) * 4 + ( i >> 2 ) ] ) ) { changed = true; break; }
       if ( changed ) for ( let i = 0; i < 12; i ++ ) table[ at + i ] = e[ ( i & 3 ) * 4 + ( i >> 2 ) ];
+      const r = may && ! alone ? lighterOf( s, e, may ) : s;
       if ( ! alone ) {
         parts ++;
-        if ( pale ) { if ( table[ at + 14 ] !== hue ) { table[ at + 14 ] = hue; changed = true; } s.z = this._depth( m ); pales.push( s ); }
-        else this._add( this._draw( T, s.look ), s );
+        if ( pale ) { if ( table[ at + 14 ] !== hue ) { table[ at + 14 ] = hue; changed = true; } s.z = this._depth( m ); s.now = r; pales.push( s ); }
+        else this._add( this._draw( T, s.look ), r );
       }
-      if ( inMap ) this._add( T.mapDraw ||= this._runs( T, this.v.ink.togetherMaterial( this._tablePlaces() ), ID_LAYER ), s );
+      if ( inMap ) this._add( T.mapDraw ||= this._runs( T, this.v.ink.togetherMaterial( this._tablePlaces() ), ID_LAYER ), r );
     }
     if ( pales.length ) this._fromBehind( T, pales, between );
     if ( changed ) places.needsUpdate = true;
@@ -523,7 +547,7 @@ export class Together {
         // (where it stands in the order: its first part's middle)
         ( d.boundingSphere ||= new THREE.Sphere() ).center.copy( s.g.boundingSphere.center ).applyMatrix4( s.p.mesh.matrixWorld );
       }
-      this._add( d, s );
+      this._add( d, s.now );
     }
   }
   _depth( m ) {
@@ -531,8 +555,10 @@ export class Together {
     return this._v4.copy( m.geometry.boundingSphere.center ).applyMatrix4( m.matrixWorld ).applyMatrix4( this._ps ).z;
   }
 
+  // (s: a part, or one of its lighter lists)
   _add( d, s ) {
     const n = d._multiDrawCount;
+    this.last.drawn += s.count;
     if ( n && d.upTo === s.start && ! s.first ) d._multiDrawCounts[ n - 1 ] += s.count;
     else { d._multiDrawStarts[ n ] = s.start * 4; d._multiDrawCounts[ n ] = s.count; d._multiDrawCount = n + 1; }
     d.upTo = s.start + s.count;
@@ -560,6 +586,7 @@ export class Together {
     if ( this.off ) return;
     this.off = true; this.why = why;
     this.table = null;
+    this.lighter.stop();
     setTimeout( () => { for ( const set of [ ...this.tables.keys() ] ) this.forget( set ); this.v.requestRender(); }, 0 ); // (not in the middle of a picture)
   }
   // it does not work here
@@ -570,5 +597,5 @@ export class Together {
     console.error( 'parts drawn together failed, drawing them one by one: ' + why );
   }
 
-  facts() { return { on: ! this.off && !! this.table, why: this.why, ...this.last, corners: this.table ? this.table.corners : 0, looks: this.lookCount, ms: this.table ? Math.round( this.table.ms ) : 0 }; }
+  facts() { return { on: ! this.off && !! this.table, why: this.why, ...this.last, corners: this.table ? this.table.corners : 0, looks: this.lookCount, ms: this.table ? Math.round( this.table.ms ) : 0, lighter: this.lighter.facts() }; }
 }

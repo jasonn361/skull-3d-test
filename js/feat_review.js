@@ -10,6 +10,7 @@ import { loadRenames, nowId } from './content.js';
 import { ASK_KINDS, makeReview } from './progress.js';
 import { btn, dashBack, doneLine, el, questionView, startPage, storageLine, studyBlock, sureTap } from './review_ui.js';
 import { ReviewModel } from './review_model.js';
+import { FRESH, afterPaint, allNow, byHand } from './turns.js';
 import { Sequence } from './questions.js';
 import { schedule } from './review.js';
 import { EXAM_COUNTS, SECONDS_PER_QUESTION, clock, examBlock, examHead, examResult, pickExam } from './exam.js';
@@ -223,7 +224,8 @@ class ReviewFeature {
     this.viewer.on( 'select', ( part ) => this.picked( part ) );
     // (no Questions tab on the part card since 2026-12-16, his word: questions are asked only in the
     // Review panel, where the model is locked; renderTab/drawTab are kept unused for now)
-    document.addEventListener( 'visibilitychange', () => { if ( document.visibilityState === 'visible' ) this.refreshDot(); } );
+    // (put away in the middle of a round: the page may not come back, and the Study page keeps the numbers)
+    document.addEventListener( 'visibilitychange', () => { if ( document.visibilityState === 'visible' ) this.refreshDot(); else if ( this.seq && this.runner ) this.tellProgress( true ); } );
     // the model keeps the free 2/3 beside (or above) the panel: its size and place set the insets
     if ( typeof ResizeObserver === 'function' ) {
       let last = '';
@@ -505,7 +507,7 @@ class ReviewFeature {
     this.body.scrollTop = 0;
     this.body.onscroll?.();
     this.refreshDot();
-    this.store.flush().then( () => { if ( this.open && ! this.seq && ! this.result && ! this.areview && this.body.querySelector( '.rv-start' ) ) this.renderStart(); }, () => {} );
+    this.store.flush().then( () => { if ( this.open && ! this.seq && ! this.result && ! this.areview && this.body.querySelector( '.rv-start' ) ) this.startAgain(); }, () => {} );
   }
   reviewPart() {
     const f = this.cardFocus();
@@ -567,6 +569,7 @@ class ReviewFeature {
       section: this.section, store, now, zone: null, mode: this.saved.mode, typeName: this.saved.typeName, askKinds: ASK_KINDS, landmarks: this.landmarks() } );
     this.engine = r.engine;
     this.runner = r.runner;
+    this.engines = ( this.engines || 0 ) + 1;
     this.dropped = r.dropped;
     this.count = r.count;
     this.seq = null;
@@ -581,18 +584,36 @@ class ReviewFeature {
   status() { return this.store ? this.store.status() : { notSaved: false }; }
 
   // the dot: items due today (new items alone light nothing). The store is flushed first (note 2).
+  // (A round fills the screen: neither the dot nor the parts list is to be seen, so they follow when it ends. After every
+  // answer they held the page for 20 to 30 ms)
   async refreshDot() {
     if ( ! this.runner ) return;
     const has = () => { try { return this.runner.hasWork(); } catch ( e ) { return false; } };
-    this.dot.hidden = ! has();
+    const away = () => !! this.seq && document.body.classList.contains( 'rv-focus' ), before = this.startKey();
+    if ( ! away() ) this.dot.hidden = ! has();
     try { await this.store.flush(); } catch ( e ) { /* the store retries by itself */ }
-    this.dot.hidden = ! has();
-    // (redesign) the marks of the parts list follow the answers
-    try { this.host.progressChanged?.(); } catch ( e ) { /* the list as it is */ }
+    if ( away() ) return;
+    if ( ! before || before !== this.startKey() ) this.dot.hidden = ! has();
+    await this.tellProgress();
     // another tab's answers are read by the flush: the start page shows the plan as it is now
     // (only on the start page: the end page and the exam's result stay)
-    if ( this.open && ! this.seq && ! this.result && this.body.querySelector( '.rv-start' ) ) this.renderStart();
+    if ( this.open && ! this.seq && ! this.result && this.body.querySelector( '.rv-start' ) ) this.startAgain();
     this.button.setAttribute( 'aria-label', ( this.dot.hidden ? t( 'review_button' ) : t( 'review_due' ) ) );
+  }
+  // (redesign) the marks of the parts list and the numbers of the Study page follow the answers
+  async tellProgress( now = false ) {
+    const says = this.startKey();
+    if ( says && says === this.told ) return;
+    this.told = says;
+    try { await this.host.progressChanged?.( now ); } catch ( e ) { /* the list as it is */ }
+  }
+  // What the dashboard is drawn from: the questions, the day and the answers ('' where a store cannot say).
+  startKey() { return this.store?.mark ? this.engines + '|' + this.runner.today() + '|' + this.store.mark() : ''; }
+  // The dashboard once more after the answers were read again: only when they are others than those it shows (it was
+  // drawn three times at every opening, 40 ms each).
+  startAgain() {
+    const says = this.startKey();
+    if ( says && says === this.drawnOf ) this.syncStorageLine(); else this.renderStart();
   }
 
   afterLoad() {
@@ -623,7 +644,7 @@ class ReviewFeature {
     this.model.standWhole();
     // kept events are written and another tab's answers read; the page never waits for it (note 6)
     // (only while the dashboard is what shows: a round's last page stays)
-    this.store.flush().then( () => { if ( this.open && ! this.top ) this.renderStart(); this.refreshDot(); }, () => {} );
+    this.store.flush().then( () => { if ( this.open && ! this.top ) this.startAgain(); this.refreshDot(); }, () => {} );
   }
 
   close() {
@@ -798,6 +819,7 @@ class ReviewFeature {
   // weak spots), Practice (scope, filters, tools), Mock exam, Progress (regions, bones, landmarks,
   // the last 14 days, her last tests). Every control keeps its old id.
   renderStart() {
+    this.drawnOf = this.startKey();
     this.result = null;
     this.areview = null;
     this.unmark();
@@ -1169,13 +1191,13 @@ class ReviewFeature {
     if ( timed ) this.exam.timer = setInterval( () => this.tickExam(), 1000 );
     this.showCurrent();
   }
-  showResult() {
-    const r = this.result;
+  showResult( soon = byHand() ) {
+    const r = this.result, model = this.wholeSteps();
     document.body.classList.remove( 'rv-asking' );
-    this.unmark();
-    this.setCentre( null );
+    this.unclaim();
+    if ( ! soon ) model.next();
     this.setRound( { title: r.label }, 'result' );
-    this.wholeRegion();
+    this.onModel( soon, model );
     swap( this.body, examResult( {
       engine: this.engine, rows: r.rows, timeUp: r.timeUp, took: r.took, limit: r.limit, over: r.over,
       onAgain: () => { this.result = null; const [ n, f, o ] = r.again || [ this.saved.examCount, this.examFocus || null, {} ]; this.beginExam( n, f, o ); },
@@ -1234,7 +1256,6 @@ class ReviewFeature {
     rows.sort( ( a, b ) => a.index - b.index );
     this.stopExam();
     this.seq = null;
-    this.unmark();
     // her time is kept, also past the limit (his word, 2026-12-16)
     const now = Date.now(), took = Math.max( 0, now - x.started );
     // the time past the limit: from the moment the limit fell (ends), not from took - limit
@@ -1281,9 +1302,7 @@ class ReviewFeature {
     this.setRound( { title: a.title || t( 'dash_review_answers' ), back: a.leave, ...( at == null ? {} : { at: at + 1, of: a.rows.length, count: fill( t( 'dash_q_of' ), { i: at + 1, n: a.rows.length } ) } ) }, 'answers' );
     swap( this.body, node );
     this.body.scrollTop = 0;
-    const row = a.rows[ at ];
-    if ( row ) this.showOnModel( row.view ); else this.unmark();
-    this.setCentre( row ? this.viewer.selected : null );
+    this.showOnModel( a.rows[ at ]?.view, true );
     this.syncStorageLine();
   }
   // a test from her list: its rows drawn again from the questions (a question gone since is left out; what a
@@ -1302,28 +1321,35 @@ class ReviewFeature {
     if ( ! rows.length ) return;
     this.openReview( rows, x.label || t( 'dash_test_' + x.kind ), () => this.renderStart(), false );
   }
-  // the model during answer review and from the dashboard's lists: the item shown, painted, framed
-  showOnModel( view ) {
-    const again = this.shownView === view; // drawn again (another language): the view stays as she has it
-    this.unmark( true );
+  // the model during answer review (a round: it has a part that the others may spread from) and from the dashboard's lists:
+  // the item shown, painted, framed. No view: nothing is asked about
+  showOnModel( view, round = false, soon = byHand() ) {
+    const again = !! view && this.shownView === view; // drawn again (another language): the view stays as she has it
+    this.unclaim();
+    this.onModel( soon, this.showSteps( view, again, round ) );
+  }
+  * showSteps( view, again, round ) {
+    this.unshow( true );
     const m = view && view.mark;
     const parts = ( ( m && m.parts ) || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
-    if ( ! parts.length ) { if ( this.stalePaint ) this.clearPaint(); this.stalePaint = false; return; }
-    this.model.showParts( parts );
-    const fresh = this.viewer.selected !== parts[ 0 ];
-    if ( fresh ) this.host.selectPart( parts[ 0 ] );
-    if ( m.type === 'landmark' ) {
-      if ( this.paint( view, { fly: false } ) ) {
-        this.alone( view );
+    if ( parts.length ) {
+      yield FRESH;
+      this.model.showParts( parts );
+      const fresh = this.viewer.selected !== parts[ 0 ];
+      if ( fresh ) { yield FRESH; this.host.selectPart( parts[ 0 ] ); }
+      yield FRESH;
+      if ( m.type !== 'landmark' ) {
+        this.model.paintAsked( parts, ASKED_COLOUR );
+        if ( fresh || ! again ) yield* this.model.frameSteps( parts, { closer: true } );
+      } else if ( this.paint( view, { fly: false } ) ) {
+        yield* this.aloneSteps( view );
+        yield FRESH;
         this.turnTo( view, fresh, () => this.shownView === view );
       }
-    } else {
-      this.model.paintAsked( parts, ASKED_COLOUR );
-      if ( fresh || ! again ) this.model.frameSeen( parts, { closer: true } );
+      this.shownView = view;
     }
-    if ( this.stalePaint && ! this.painted ) this.clearPaint();
-    this.stalePaint = false;
-    this.shownView = view;
+    this.paintedOver();
+    if ( round ) this.setCentre( view ? this.viewer.selected : null );
   }
   // an item of the dashboard's lists on the model (in the panel's free 2/3)
   showItem( id ) {
@@ -1342,11 +1368,13 @@ class ReviewFeature {
     this.showCurrent();
   }
 
-  showCurrent() {
+  // soon: the question is on the screen first; what it shows on the model is worked out after that, a little at a time (a
+  // tap on "Next" held the page for up to 170 ms, half of it the search for a side from which the place can be seen)
+  showCurrent( soon = byHand() ) {
     const seq = this.seq;
     const view = seq && seq.current();
     const exam = this.exam && seq && seq.src === 'exam' ? this.exam : null;
-    if ( ! view ) { if ( exam ) this.finishExam( false ); else this.end(); return; }
+    if ( ! view ) { if ( exam ) this.finishExam( false ); else this.end( soon ); return; }
     const node = questionView( view, {
       engine: this.engine,
       titleOf: ( v ) => this.content.cards.get( v.item )?.names || null,
@@ -1369,32 +1397,63 @@ class ReviewFeature {
       },
       onRight: () => this.showRight( view ),
     } );
-    // between two questions the old paint is not rebuilt away first (a whole bone's regions, the
-    // most costly step on an old iPad): the next question paints over it, or it is cleared after
-    this.unmark( true );
+    const model = this.askSteps( view );
+    this.unclaim();
+    if ( ! soon ) model.next();
     document.body.classList.add( 'rv-asking' );
-    this.setCentre( null );
     this.setRound( { title: this.askTitle( exam, exam ? exam.focus : seq.src === 'study' ? seq.focus : null ), exam,
       at: view.index + 1, of: view.total, count: fill( t( 'dash_q_of' ), { i: view.index + 1, n: view.total } ) }, view.kind === 'choose_all' ? 'ask-many' : 'ask' );
     swap( this.body, node );
     if ( exam ) { this.tickExam(); this.showOverNotice(); }
     this.body.scrollTop = 0;
-    this.mark( view );
-    this.syncApart();
-    if ( this.stalePaint && ! this.painted ) this.clearPaint();
-    this.stalePaint = false;
+    this.onModel( soon, model, () => this.seq === seq && seq.current() === view );
     this.waitTap( node );
     this.syncStorageLine();
   }
-
-  end() {
-    document.body.classList.remove( 'rv-asking' );
-    const study = this.seq && this.seq.src === 'study' ? this.seq : null;
-    this.seq = null;
-    this.unmark();
+  // From one question to the next on the model. (Between the two the old paint is not rebuilt away first, a whole bone's
+  // regions, the most costly step on an old iPad: the next question paints over it, or it is cleared after)
+  * askSteps( view ) {
+    this.unshow( true );
     this.setCentre( null );
-    this.setRound( { title: study ? this.focusLabel( study.focus ) : t( 'dash_daily' ) }, 'end' );
+    yield FRESH;
+    yield* this.markSteps( view );
+    yield FRESH;
+    this.syncApart();
+    this.paintedOver();
+  }
+  paintedOver() {
+    if ( this.stalePaint && ! this.painted ) this.clearPaint();
+    this.stalePaint = false;
+  }
+  // What a page of the panel shows on the model: at once, or (soon) after the page itself is on the screen, a little at a
+  // time. Until all is there the model's own picture stands still. She has left the page before that (unclaim), or `still`
+  // says so: the rest is called off; the next page takes from the model whatever is on it.
+  onModel( soon, steps, still = () => true ) {
+    this.marking = null;
+    if ( ! soon ) { allNow( steps ); return; }
+    const mine = this.marking = {}, waits = () => this.marking === mine && this.open && still();
+    afterPaint( () => {
+      if ( ! waits() ) return;
+      const end = this.viewer.holdPicture();
+      this.viewer.inSteps( steps, waits ).then( ( done ) => { if ( done && this.marking === mine ) this.marking = null; } ).finally( end );
+    } );
+  }
+  // The last page of a round: no question left on the model
+  * wholeSteps() {
+    this.unshow();
+    this.setCentre( null );
+    yield FRESH;
     this.wholeRegion();
+  }
+
+  end( soon = byHand() ) {
+    document.body.classList.remove( 'rv-asking' );
+    const study = this.seq && this.seq.src === 'study' ? this.seq : null, model = this.wholeSteps();
+    this.seq = null;
+    this.unclaim();
+    if ( ! soon ) model.next();
+    this.setRound( { title: study ? this.focusLabel( study.focus ) : t( 'dash_daily' ) }, 'end' );
+    this.onModel( soon, model );
     if ( study ) {
       // the end of one part: its score, then study it again or go back
       const box = el( 'div', 'rv-end' );
@@ -1489,7 +1548,8 @@ class ReviewFeature {
     document.body.classList.toggle( 'rv-hide-names', !! view && ( view.kind === 'mcq' || view.kind === 'fill' || view.kind === 'name_it' || view.kind === 'point_it' || view.kind === 'true_false' || view.kind === 'choose_all' ) );
   }
 
-  mark( view ) {
+  mark( view ) { const late = this.marking; this.marking = null; allNow( late ? this.askSteps( view ) : this.markSteps( view ) ); }
+  * markSteps( view ) {
     const m = view && view.mark;
     if ( ! m ) return;
     const again = this.marked === view.item; // two questions about one thing in a row
@@ -1505,35 +1565,45 @@ class ReviewFeature {
     // (a "tap it" question on a whole part offers no spread: the part that stays in its place would be the answer)
     this.centre = view.kind === 'point_it' && m.type !== 'landmark' ? null : parts[ 0 ];
     // pass 4: a "tap it" question shows the part bare; a highlighted part, or a group, is tinted
-    if ( view.kind === 'point_it' ) { this.model.bare( parts, m.type !== 'landmark' ); if ( m.type === 'landmark' ) { this.alone( view ); this.paintCandidates( view ); } return; }
+    if ( view.kind === 'point_it' ) {
+      yield* this.model.bareSteps( parts, m.type !== 'landmark' );
+      if ( m.type !== 'landmark' ) return;
+      yield* this.aloneSteps( view );
+      yield FRESH;
+      this.paintCandidates( view );
+      return;
+    }
     if ( m.type !== 'landmark' ) {
-      if ( view.onModel || parts.length > 1 ) this.model.tintParts( parts );
-      else this.markPart( parts[ 0 ], again );
+      if ( view.onModel || parts.length > 1 ) yield* this.model.tintSteps( parts );
+      else yield* this.markPart( parts[ 0 ], again );
       return;
     }
     this.model.showParts( parts );
     const fresh = this.viewer.selected !== parts[ 0 ];
-    if ( fresh ) this.host.selectPart( parts[ 0 ] );
+    if ( fresh ) { yield FRESH; this.host.selectPart( parts[ 0 ] ); }
+    yield FRESH;
     if ( this.paint( view, { fly: false } ) ) {
       // any question on a landmark another bone covers (a lower molar's cusp under the upper
       // teeth, 2026-12-17) shows its bone alone, or the painted spot is not seen
-      this.alone( view );
+      yield* this.aloneSteps( view );
+      yield FRESH;
       this.turnTo( view, fresh );
       return;
     }
-    this.unmark();
+    this.unshow();
   }
   // A question that names its part (which bone a muscle arises from): the part is selected, drawn even while its layer
   // is off, and framed from the side where it shows, as a highlighted one is (2026-12-22: the view stayed where the
   // question before had left it, a muscle's ends out of sight or the muscle on the far side). Asked again about the
   // same part, the view stays as she has it.
-  markPart( part, again ) {
+  * markPart( part, again ) {
     const kept = again && this.viewer.selected === part;
     this.model.clearTints();
     this.model.showParts( [ part ] );
     if ( kept ) return;
-    if ( this.viewer.selected !== part ) this.host.selectPart( part );
-    this.model.frameSeen( [ part ], { closer: true } );
+    if ( this.viewer.selected !== part ) { yield FRESH; this.host.selectPart( part ); }
+    yield FRESH;
+    yield* this.model.frameSteps( [ part ], { closer: true } );
   }
   // a bone just selected flies to its own framing first; the turn to the landmark comes after it, or that flight
   // would replace it
@@ -1551,7 +1621,7 @@ class ReviewFeature {
       const seq = this.open ? this.seq : this.tabSeq;
       return still ? still() : !! seq && seq.current() === view;
     };
-    const turn = () => { this.alone( view ); this.paint( view, { fly: true } ); };
+    const turn = () => this.viewer.inSteps( this.turnSteps( view ), mine );
     const step = () => {
       if ( ! mine() ) return;
       const waited = performance.now() - begun, level = this.viewer.level;
@@ -1561,6 +1631,11 @@ class ReviewFeature {
     };
     requestAnimationFrame( step );
   }
+  * turnSteps( view ) {
+    yield* this.aloneSteps( view );
+    yield FRESH;
+    this.paint( view, { fly: true } );
+  }
   // a "tap it" question waits for a tap on the model (the view gives its answer function)
   waitTap( node ) {
     // after the answer the claim stays (a tap does nothing) until the next question: a quick second
@@ -1569,10 +1644,10 @@ class ReviewFeature {
     this.claimTaps( !! this.pendingTap );
   }
   // a landmark others cover: its bone alone for this question
-  alone( view ) {
+  * aloneSteps( view ) {
     const lm = this.app.landmarks;
     const entry = lm && ! this.model.alone && this.lmEntry( view.item );
-    if ( entry ) this.model.aloneIfCovered( entry, view.kind !== 'point_it' );
+    if ( entry ) yield* this.model.aloneSteps( entry, view.kind !== 'point_it' );
   }
   // after a "tap it" answer: the right place shown (in the panel; the tab's card stays as it is)
   showRight( view ) {
@@ -1608,9 +1683,16 @@ class ReviewFeature {
   }
   // keep: another question follows at once (showCurrent clears the paint itself if it paints none)
   unmark( keep = false ) {
+    this.unclaim();
+    this.unshow( keep );
+  }
+  unclaim() {
+    this.marking = null;
     this.shownView = null;
     this.pendingTap = null;
     this.claimTaps( false );
+  }
+  unshow( keep = false ) {
     this.model.endQuestion();
     this.model.clearTints();
     document.body.classList.remove( 'rv-hide-names' );

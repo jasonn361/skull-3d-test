@@ -74,6 +74,7 @@ body {
   touch-action: none; outline: none; cursor: grab;
 }
 #view:active { cursor: grabbing; }
+#view-still { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* keyboard users see where focus is (a tap or click draws no ring) */
 #view:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 .muted { color: var(--muted); }
@@ -303,6 +304,9 @@ body.list-open #parts-tab, body.list-open #stage-search { display: none; }
 .layer-bar-chip .name { opacity: 0.8; }
 .layer-bar-chip.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 11%, var(--panel-solid)); color: var(--text); }
 .layer-bar-chip.on .name { opacity: 1; }
+/* its files are on their way (js/next_view.js): the button fills up from the left; its size stays */
+.layer-bar-chip.coming { border-color: var(--hl); background: linear-gradient(90deg, color-mix(in srgb, var(--hl) 26%, var(--panel-solid)) var(--come, 0%), var(--panel-solid) 0); }
+.layer-bar-chip.coming .name { opacity: 1; }
 /* a layer's mark on its button (here, on the Study page, in the region picker): a dot in the layer's colour, and while
    the layer is on a larger one with a tick. Its box is the same either way and so is the name's weight: a button never
    changes its size, so none moves to another row under the finger. */

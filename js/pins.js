@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { followLocal } from './follow.js';
+import { between, meets } from './rays.js';
+import { allNow } from './turns.js';
 
 // The landmark points themselves (no drawing: the regions of js/regions.js show them). Kept for
 // the camera pose that looks at a landmark and for the test whether another bone covers it.
@@ -68,16 +70,17 @@ export class LandmarkPins {
     this.ray.set( origin, direction );
     this.ray.near = cameraFront ? this.viewer.camera.near / direction.dot( cameraFront ) : 0;
     this.ray.far = length - OCCLUSION_MARGIN;
-    return this.ray.intersectObjects( meshes, false ).length > 0;
+    return meets( this.ray, meshes ) >= 0;
   }
 
   // The view that shows a landmark: from the way it faces, its bone framed. When its own bone hides nearly all of its
   // paint from there (the internal acoustic meatus opens on the far side of the temporal bone, the obturator foramen's
   // rim faces away from its pin), from the nearest way that shows it. asked: for a question about it, also when it is
   // small from there and lies on edge (the shoulder blade's medial border). way: looked at from this way instead.
-  focusPose( id, { asked = false, way = null } = {} ) {
+  focusPose( ...a ) { return allNow( this.focusSteps( ...a ) ); }
+  * focusSteps( id, { asked = false, way = null } = {} ) {
     const pin = this.byId.get( id ), pose = pin && this._poseFrom( id, way || pin.normal );
-    const better = pose && ! way && this._betterWays( id, pose )[ asked ? 'asked' : 'card' ];
+    const better = pose && ! way && ( yield* this._betterWays( id, pose ) )[ asked ? 'asked' : 'card' ];
     return better && this._poseFrom( id, better ) || pose || null;
   }
 
@@ -86,42 +89,48 @@ export class LandmarkPins {
     return this.viewer._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
   }
 
-  // How much of a landmark's paint shows from a point, in CSS px2 on the screen: what of it faces the point and none of
-  // these meshes hides (seen aslant it counts less). null when there is no paint to look at. into: the points that show
-  // are added to this list (the bone's own frame). step: only every so many of its points are looked at.
-  _shows( id, eye, meshes, own = null, into = null, step = 1 ) {
-    const paint = this.regions?.paintOf( id ), mesh = paint && this.viewer.parts.get( this.byId.get( id ).record.part )?.mesh;
-    if ( ! mesh ) return null;
+  // How much of a landmark's paint shows from a point, in CSS px2 on the screen: what of it faces the point and nothing
+  // hides (seen aslant it counts less). own: with only its own bone (mesh) in the way; all: with these other parts in the
+  // way too; points, free: the points that show then (the bone's own frame). null when there is no paint to look at.
+  // step: only every so many of its points are looked at.
+  _seen( id, eye, mesh, others = [], step = 1 ) {
+    const paint = mesh && this.regions?.paintOf( id );
+    if ( ! paint ) return null;
     mesh.updateWorldMatrix( true, false );
-    const turn = new THREE.Matrix3().getNormalMatrix( mesh.matrixWorld ), at = new THREE.Vector3(), way = new THREE.Vector3(), n = new THREE.Vector3();
+    const turn = new THREE.Matrix3().getNormalMatrix( mesh.matrixWorld ), way = new THREE.Vector3(), n = new THREE.Vector3(), ray = this.ray, bone = [ mesh ];
     const px = this.viewer.height / ( 2 * Math.tan( THREE.MathUtils.degToRad( this.viewer.camera.fov ) / 2 ) );
-    let sum = 0;
+    const out = { own: 0, all: 0, points: [], free: [] }, front = [];
+    ray.near = 0;
     for ( let i = 0; i < paint.points.length; i += step ) {
-      const q = paint.points[ i ];
-      at.copy( q.at ).applyMatrix4( mesh.matrixWorld );
-      way.subVectors( at, eye );
-      const far = way.length(), faces = - n.copy( q.normal ).applyMatrix3( turn ).normalize().dot( way ) / far;
-      if ( faces <= 0 ) continue;
-      this.ray.set( eye, way.divideScalar( far ) );
-      this.ray.near = 0;
-      if ( own ) { this.ray.far = far - OWN_MARGIN; if ( this.ray.intersectObject( own, false ).length ) continue; }
-      if ( meshes.length ) { this.ray.far = far - OCCLUSION_MARGIN; if ( this.ray.intersectObjects( meshes, false ).length ) continue; }
-      sum += paint.area * step * faces * ( px / far / 1000 ) ** 2;
-      into?.push( q.at );
+      const q = paint.points[ i ], at = q.at.clone().applyMatrix4( mesh.matrixWorld ), far = way.subVectors( at, eye ).length();
+      const faces = - n.copy( q.normal ).applyMatrix3( turn ).normalize().dot( way ) / far;
+      if ( faces > 0 ) front.push( { q, at, far, worth: paint.area * step * faces * ( px / far / 1000 ) ** 2 } );
     }
-    return sum;
+    // (the paint is a small place: most of the 900 parts of a whole body are nowhere near the lines to it)
+    const beside = others.length && front.length ? between( others, eye, front.map( ( f ) => f.at ) ) : [];
+    for ( const { q, at, far, worth } of front ) {
+      ray.set( eye, way.subVectors( at, eye ).divideScalar( far ) );
+      ray.far = far - OWN_MARGIN;
+      if ( meets( ray, bone ) >= 0 ) continue;
+      out.own += worth;
+      out.points.push( q.at );
+      ray.far = far - OCCLUSION_MARGIN;
+      const hid = meets( ray, beside );
+      if ( hid < 0 ) { out.all += worth; out.free.push( q.at ); }
+      else if ( hid ) beside.unshift( ...beside.splice( hid, 1 ) ); // (mostly it hides the next point too: asked first)
+    }
+    return out;
   }
 
   // What shows of a landmark from a pose: own, with only its own bone in the way; all, with these parts in the way too
   // (every part drawn now; null while their search trees are being built); ball, round what shows of it, world space (of
   // a landmark on both sides of a bone, the jaw's lingulae, the side that shows more; both: of both).
   shown( id, pose, others = null, both = false ) {
-    const mesh = pose && this._boneOf( id ), eye = mesh && this.eyeOf( pose ), points = [], free = [];
-    const own = mesh ? this._shows( id, eye, [], mesh, points ) : null;
-    if ( own === null ) return null;
-    const meshes = ( others || this.viewer.pickables() ).filter( ( m ) => m !== mesh );
-    const all = ! meshes.length ? own : this.viewer.treesReady ? this._shows( id, eye, meshes, mesh, free ) : null;
-    return { own, all, ball: this._ballOf( free.length ? free : points, mesh, both ) };
+    const mesh = pose && this._boneOf( id ), ready = this.viewer.treesReady;
+    const meshes = mesh ? ( others || this.viewer.pickables() ).filter( ( m ) => m !== mesh ) : [];
+    const seen = mesh && this._seen( id, this.eyeOf( pose ), mesh, ready ? meshes : [] );
+    if ( ! seen ) return null;
+    return { own: seen.own, all: ready || ! meshes.length ? seen.all : null, ball: this._ballOf( seen.free.length ? seen.free : seen.points, mesh, both ) };
   }
 
   // the same for an item over several bones, all of its pieces together: the share of what its own bones leave in sight
@@ -132,9 +141,9 @@ export class LandmarkPins {
     const eye = this.eyeOf( pose );
     let own = 0, all = 0;
     for ( const id of ids ) {
-      const mesh = this._boneOf( id );
-      own += mesh && this._shows( id, eye, [], mesh, null, PIECE_STEP ) || 0;
-      all += mesh && this._shows( id, eye, meshes, mesh, null, PIECE_STEP ) || 0;
+      const seen = this._seen( id, eye, this._boneOf( id ), meshes, PIECE_STEP );
+      own += seen?.own || 0;
+      all += seen?.all || 0;
     }
     if ( own ) return all / own;
     const at = ids.map( ( id ) => this.worldPoint( id ) ).filter( Boolean );
@@ -178,14 +187,14 @@ export class LandmarkPins {
   // foramen of the front is not looked at from behind). card: its normal shows (almost) none, this one enough and at
   // least a quarter of what the best one does. asked: also when its normal shows too little and this one twice as much.
   // null: its normal does. Found once for each landmark.
-  _betterWays( id, pose ) {
+  * _betterWays( id, pose ) {
     this._ways ||= new Map();
     if ( ! this._ways.has( id ) ) {
       const none = { card: null, asked: null };
       if ( ! this.regions?.paintOf( id ) ) return none;   // (its paint is not read yet)
-      const now = this._shows( id, this.eyeOf( pose ), [], this._boneOf( id ) );
+      const now = this._seen( id, this.eyeOf( pose ), this._boneOf( id ) )?.own ?? 0;
       if ( now < PLENTY ) {
-        const all = this._fromAll( id ), most = Math.max( ...all.map( ( a ) => a.seen ) );
+        const all = yield* this._fromAll( id ), most = Math.max( ...all.map( ( a ) => a.seen ) );
         const nearest = ( least ) => all.find( ( a ) => a.seen >= least )?.way || null;
         if ( most > BETTER * now ) none.card = nearest( Math.max( BETTER * now, most / 4, Math.min( most, LANDMARK_ENOUGH / 2 ) ) );
         none.asked = none.card || ( now < LANDMARK_ENOUGH ? nearest( Math.max( 2 * now, LANDMARK_ENOUGH ) ) || nearest( 2 * now ) : null );
@@ -197,24 +206,38 @@ export class LandmarkPins {
 
   // what shows of a landmark from each of WAYS, with these parts in the way too, the way nearest its normal first:
   // [ { way, pose, seen, points } ]. near: no closer than this.
-  _fromAll( id, meshes = [], near = 0 ) {
-    const mesh = this._boneOf( id ), normal = this.byId.get( id ).normal;
-    return WAYS.slice().sort( ( a, b ) => b.dot( normal ) - a.dot( normal ) ).map( ( way ) => {
-      const pose = this._poseFrom( id, way ), points = [];
+  * _fromAll( id, meshes = [], near = 0 ) {
+    const mesh = this._boneOf( id ), normal = this.byId.get( id ).normal, out = [];
+    // (the views themselves are the costly part, and a question asks for them twice within one picture: with only its own
+    // bone in the way, then past the others)
+    const now = [ id, this.viewer.frameCount, ...mesh.matrixWorld.elements ].join();
+    if ( this._views?.now !== now ) this._views = { now, poses: new Map(), points: this._outlineOf( id ) };
+    const { poses, points } = this._views;
+    for ( const way of WAYS.slice().sort( ( a, b ) => b.dot( normal ) - a.dot( normal ) ) ) {
+      yield;
+      if ( ! poses.has( way ) ) poses.set( way, this._poseFrom( id, way, points ) );
+      const pose = poses.get( way ) && { ...poses.get( way ) };
       if ( pose ) pose.radius = Math.max( pose.radius, near );
-      return { way, pose, points, seen: pose ? this._shows( id, this.eyeOf( pose ), meshes, mesh, points, 3 ) : 0 };
-    } );
+      const seen = pose && this._seen( id, this.eyeOf( pose ), mesh, meshes, 3 );
+      out.push( { way, pose, points: seen?.free || [], seen: seen?.all || 0 } );
+    }
+    return out;
   }
 
   // The way to look at a landmark past these parts: of the ways that leave at least half as much of it in sight as its own
   // bone alone does from this pose, enough of it (least, CSS px2) once come closer to (closest( radius ): how near), and
   // not through a gap, the nearest to its normal that shows about as much as the best of them. near: framed no closer
   // than this. null: there is none.
-  wayPast( id, pose, meshes, { near = 0, closest, least = LANDMARK_ENOUGH / 2 } ) {
+  wayPast( ...a ) { return allNow( this.wayPastSteps( ...a ) ); }
+  * wayPastSteps( id, pose, meshes, { near = 0, closest, least = LANDMARK_ENOUGH / 2 } ) {
     if ( ! this.regions?.paintOf( id ) || ! this.viewer.treesReady ) return null;
-    const mesh = this._boneOf( id ), own = this._shows( id, this.eyeOf( { ...pose, radius: Math.max( pose.radius, near ) } ), [], mesh ), all = meshes.concat( mesh );
-    const good = this._fromAll( id, meshes, near )
-      .filter( ( a ) => a.seen > 0 && a.seen >= own / 2 && a.seen * ( a.pose.radius / closest( a.pose.radius ) ) ** 2 >= least && ! this._throughGap( this._middleOf( a.points, mesh ), this.eyeOf( a.pose ), all ) );
+    const mesh = this._boneOf( id ), own = this._seen( id, this.eyeOf( { ...pose, radius: Math.max( pose.radius, near ) } ), mesh )?.own, all = meshes.concat( mesh );
+    const good = [];
+    for ( const a of yield* this._fromAll( id, meshes, near ) ) {
+      if ( ! ( a.seen > 0 && a.seen >= own / 2 && a.seen * ( a.pose.radius / closest( a.pose.radius ) ) ** 2 >= least ) ) continue;
+      if ( ! this._throughGap( this._middleOf( a.points, mesh ), this.eyeOf( a.pose ), all ) ) good.push( a );
+      yield;
+    }
     const most = Math.max( ...good.map( ( a ) => a.seen ) );
     return good.find( ( a ) => a.seen >= 0.6 * most )?.way || null;
   }
@@ -230,24 +253,16 @@ export class LandmarkPins {
       const far = way.length();
       this.ray.set( eye, way.divideScalar( far ) );
       this.ray.near = 0; this.ray.far = far - GAP_DEPTH;
-      if ( this.ray.intersectObjects( meshes, false ).length ) hid ++;
+      if ( meets( this.ray, meshes ) >= 0 ) hid ++;
     }
     return hid > 0.45 * GAP_RAYS;
   }
 
-  _poseFrom( id, normal ) {
-    const pin = this.byId.get( id );
-    const viewer = this.viewer;
-    const part = pin && viewer.parts.get( pin.record.part );
-    const mesh = part?.mesh;
-    const vertices = mesh?.geometry.getAttribute( 'position' );
+  // the points its bone is framed by, as it stands now, and the landmark's own, model space (Viewer.fitOutline)
+  _outlineOf( id ) {
+    const pin = this.byId.get( id ), mesh = pin && this.viewer.parts.get( pin.record.part )?.mesh, vertices = mesh?.geometry.getAttribute( 'position' );
     if ( ! vertices?.count ) return null;
     mesh.updateWorldMatrix( true, false );
-
-    const normalMatrix = new THREE.Matrix3().getNormalMatrix( mesh.matrixWorld );
-    const facing = normal.clone().applyNormalMatrix( normalMatrix ).applyQuaternion( viewer.frameQ );
-    const theta = Math.atan2( facing.x, facing.z );
-    const phi = THREE.MathUtils.clamp( Math.acos( THREE.MathUtils.clamp( facing.y, - 1, 1 ) ), LANDMARK_POLE, Math.PI - LANDMARK_POLE );
     const stride = Math.max( 1, Math.ceil( vertices.count / 3000 ) );
     const points = new Float32Array( ( Math.ceil( vertices.count / stride ) + 1 ) * 3 );
     const sample = new THREE.Vector3();
@@ -256,8 +271,21 @@ export class LandmarkPins {
       sample.fromBufferAttribute( vertices, i ).applyMatrix4( mesh.matrix ).toArray( points, offset );
       offset += 3;
     }
-    // fitOutline expects model-space points. Use current spread and slide matrices of the bone.
     followLocal( mesh, pin.local, this._follow ||= new Map(), sample ).applyMatrix4( mesh.matrix ).toArray( points, offset );
+    return points;
+  }
+
+  _poseFrom( id, normal, points = this._outlineOf( id ) ) {
+    const pin = this.byId.get( id );
+    const viewer = this.viewer;
+    const part = pin && viewer.parts.get( pin.record.part );
+    const mesh = part?.mesh;
+    if ( ! points ) return null;
+
+    const normalMatrix = new THREE.Matrix3().getNormalMatrix( mesh.matrixWorld );
+    const facing = normal.clone().applyNormalMatrix( normalMatrix ).applyQuaternion( viewer.frameQ );
+    const theta = Math.atan2( facing.x, facing.z );
+    const phi = THREE.MathUtils.clamp( Math.acos( THREE.MathUtils.clamp( facing.y, - 1, 1 ) ), LANDMARK_POLE, Math.PI - LANDMARK_POLE );
     // A section that frames a part by its bounding sphere (the lower limb) frames the landmark's
     // bone the same way, so the margin and the rail arrows stay as for a plain selection.
     const sphere = viewer.section.focusFit === 'sphere' && viewer.stressCount === 1 ? viewer.fitSphere( pin.record.part ) : null;
