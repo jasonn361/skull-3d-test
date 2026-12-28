@@ -252,8 +252,13 @@ def palmar(part, lv):
     on one side and the scaphoid and trapezium tubercles on the other."""
     m = part_mesh(part, lv)
     f = np.where(m['n'][:, 2] > 0.35, -0.001, OUT)
-    # not where the bone meets its neighbours
+    # not where the bone meets its neighbours (the triquetrum carries the pisiform on its front: only the facet itself
+    # is left out there, the rim round it is the tunnel's wall)
     others = [q for q in CARPALS if q != part]
+    if part == 'triquetrum_r':
+        others.remove('pisiform_r')
+        c, _ = contact_field(part, ['pisiform_r'], lv, extra=0.0005)
+        f[c < 0] = OUT
     c, _ = contact_field(part, others, lv, extra=0.002)
     f[c < 0] = OUT
     return f

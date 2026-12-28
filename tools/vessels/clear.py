@@ -102,7 +102,7 @@ def objects_of(parts):
                 continue
             for s in piece.replace('<', '+').replace('>', '+').split('+'):
                 obj = s.partition('#')[0]
-                if obj not in out:
+                if obj not in out and not obj.startswith('@'):
                     out.append(obj)
     return out
 

@@ -4,7 +4,7 @@
  "up": "Y",
  "section": "upper_limb_joint_cartilages",
  "body": "m",
- "data_version": "2026-12-21.1",
+ "data_version": "2026-12-23.1",
  "orientation": {
   "anterior": "+Z",
   "superior": "+Y",
@@ -13,68 +13,68 @@
  },
  "bbox": {
   "min": [
-   -0.329256,
-   0.707026,
+   -0.334556,
+   0.705426,
    -0.052725
   ],
   "max": [
    -0.010813,
    1.420723,
-   0.083517
+   0.086617
   ]
  },
  "levels": {
   "low": {
    "file": "models/upper_limb_joint_cartilages/cartilages_low.glb",
-   "triangles": 7312,
-   "vertices": 3778,
-   "bytes": 291972,
+   "triangles": 7294,
+   "vertices": 3769,
+   "bytes": 291320,
    "bbox": {
     "min": [
-     -0.329346,
-     0.706988,
+     -0.334646,
+     0.705388,
      -0.052742
     ],
     "max": [
      -0.011076,
      1.420747,
-     0.083517
+     0.086617
     ]
    }
   },
   "medium": {
    "file": "models/upper_limb_joint_cartilages/cartilages_medium.glb",
-   "triangles": 21282,
-   "vertices": 10773,
-   "bytes": 795624,
+   "triangles": 20802,
+   "vertices": 10535,
+   "bytes": 778460,
    "bbox": {
     "min": [
-     -0.329346,
-     0.707026,
+     -0.334646,
+     0.705426,
      -0.052725
     ],
     "max": [
      -0.011007,
      1.420725,
-     0.083517
+     0.086617
     ]
    }
   },
   "full": {
    "file": "models/upper_limb_joint_cartilages/cartilages_full.glb",
-   "triangles": 33326,
-   "vertices": 16793,
-   "bytes": 1229128,
+   "triangles": 32840,
+   "vertices": 16552,
+   "bytes": 1211752,
    "bbox": {
     "min": [
-     -0.329256,
-     0.707026,
+     -0.334556,
+     0.705426,
      -0.052725
     ],
     "max": [
      -0.010813,
      1.420723,
-     0.083517
+     0.086617
     ]
    }
   }
@@ -385,8 +385,8 @@
    "source_object": "ulna_r",
    "triangles": {
     "low": 146,
-    "medium": 618,
-    "full": 840
+    "medium": 386,
+    "full": 628
    },
    "bbox": {
     "min": [
@@ -397,13 +397,13 @@
     "max": [
      -0.240334,
      0.880279,
-     0.023383
+     0.02382
     ]
    },
    "center": [
     -0.248214,
     0.869901,
-    0.015357
+    0.015575
    ],
    "on": "ulna_r"
   },
@@ -419,26 +419,26 @@
    "material": "ligament",
    "source_object": "radius_r",
    "triangles": {
-    "low": 90,
+    "low": 88,
     "medium": 228,
-    "full": 308
+    "full": 316
    },
    "bbox": {
     "min": [
-     -0.258766,
-     0.861598,
+     -0.259162,
+     0.860101,
      0.006863
     ],
     "max": [
-     -0.254381,
+     -0.25425,
      0.874151,
-     0.023492
+     0.02384
     ]
    },
    "center": [
-    -0.256573,
-    0.867874,
-    0.015177
+    -0.256706,
+    0.867126,
+    0.015351
    ],
    "on": "radius_r"
   },
@@ -454,26 +454,26 @@
    "material": "ligament",
    "source_object": "radius_r",
    "triangles": {
-    "low": 98,
-    "medium": 554,
-    "full": 862
+    "low": 104,
+    "medium": 592,
+    "full": 870
    },
    "bbox": {
     "min": [
      -0.282881,
      0.857826,
-     0.007364
+     0.007547
     ],
     "max": [
-     -0.254997,
-     0.86814,
-     0.026408
+     -0.255225,
+     0.867937,
+     0.026452
     ]
    },
    "center": [
-    -0.268939,
-    0.862983,
-    0.016886
+    -0.269053,
+    0.862881,
+    0.016999
    ],
    "on": "radius_r"
   },
@@ -489,79 +489,79 @@
    "material": "ligament",
    "source_object": "lunate_r, scaphoid_r, triquetrum_r",
    "triangles": {
-    "low": 530,
-    "medium": 1364,
-    "full": 1906
+    "low": 510,
+    "medium": 1422,
+    "full": 2166
    },
    "bbox": {
     "min": [
-     -0.281074,
-     0.849745,
-     0.009363
+     -0.283044,
+     0.849812,
+     0.010316
     ],
     "max": [
-     -0.242241,
-     0.863042,
-     0.025121
+     -0.24932,
+     0.863795,
+     0.027797
     ]
    },
    "center": [
-    -0.261658,
-    0.856394,
-    0.017242
+    -0.266182,
+    0.856803,
+    0.019056
    ],
    "on": {
     "low": [
      [
       "scaphoid_r",
-      64
+      45
      ],
      [
       "lunate_r",
-      205
+      214
      ]
     ],
     "medium": [
      [
       "scaphoid_r",
-      165
+      143
      ],
      [
       "lunate_r",
-      489
+      480
      ],
      [
       "triquetrum_r",
-      34
+      94
      ]
     ],
     "full": [
      [
       "scaphoid_r",
-      244
+      237
      ],
      [
       "lunate_r",
-      659
+      656
      ],
      [
       "triquetrum_r",
-      56
+      196
      ]
     ]
    },
    "on_lines": [
     [
      "scaphoid_r",
-     113
+     104
     ],
     [
      "lunate_r",
-     199
+     198
     ],
     [
      "triquetrum_r",
-     41
+     53
     ]
    ]
   },
@@ -577,40 +577,40 @@
    "material": "ligament",
    "source_object": "capitate_r, hamate_r, lunate_r, pisiform_r, scaphoid_r, trapezium_r, trapezoid_r, triquetrum_r",
    "triangles": {
-    "low": 1628,
-    "medium": 5108,
-    "full": 7844
+    "low": 1624,
+    "medium": 4752,
+    "full": 7362
    },
    "bbox": {
     "min": [
-     -0.282682,
-     0.83198,
-     0.009426
+     -0.287982,
+     0.83038,
+     0.011341
     ],
     "max": [
-     -0.240323,
-     0.86092,
-     0.030135
+     -0.248164,
+     0.861178,
+     0.034987
     ]
    },
    "center": [
-    -0.261502,
-    0.84645,
-    0.01978
+    -0.268073,
+    0.845779,
+    0.023164
    ],
    "on": {
     "low": [
      [
       "scaphoid_r",
-      80
+      70
      ],
      [
       "lunate_r",
-      300
+      293
      ],
      [
       "triquetrum_r",
-      74
+      89
      ],
      [
       "pisiform_r",
@@ -636,88 +636,88 @@
     "medium": [
      [
       "scaphoid_r",
-      318
+      234
      ],
      [
       "lunate_r",
-      751
+      718
      ],
      [
       "triquetrum_r",
-      243
+      265
      ],
      [
       "pisiform_r",
-      93
+      81
      ],
      [
       "trapezium_r",
-      127
+      131
      ],
      [
       "trapezoid_r",
-      270
+      249
      ],
      [
       "capitate_r",
-      511
+      474
      ],
      [
       "hamate_r",
-      257
+      242
      ]
     ],
     "full": [
      [
       "scaphoid_r",
-      521
+      418
      ],
      [
       "lunate_r",
-      1146
+      1093
      ],
      [
       "triquetrum_r",
-      334
+      376
      ],
      [
       "pisiform_r",
-      111
+      91
      ],
      [
       "trapezium_r",
-      257
+      253
      ],
      [
       "trapezoid_r",
-      456
+      425
      ],
      [
       "capitate_r",
-      672
+      618
      ],
      [
       "hamate_r",
-      441
+      425
      ]
     ]
    },
    "on_lines": [
     [
      "scaphoid_r",
-     152
+     143
     ],
     [
      "lunate_r",
-     260
+     237
     ],
     [
      "triquetrum_r",
-     113
+     115
     ],
     [
      "pisiform_r",
-     29
+     27
     ],
     [
      "trapezium_r",
@@ -725,7 +725,7 @@
     ],
     [
      "trapezoid_r",
-     130
+     129
     ],
     [
      "capitate_r",
@@ -733,7 +733,7 @@
     ],
     [
      "hamate_r",
-     85
+     83
     ]
    ]
   },
@@ -750,25 +750,25 @@
    "source_object": "capitate_r, hamate_r, lunate_r, metacarpal_1_r, metacarpal_2_r, metacarpal_3_r, metacarpal_4_r, metacarpal_5_r, pisiform_r, scaphoid_r, trapezium_r, trapezoid_r, triquetrum_r",
    "triangles": {
     "low": 854,
-    "medium": 2580,
-    "full": 4090
+    "medium": 2616,
+    "full": 4038
    },
    "bbox": {
     "min": [
-     -0.291819,
-     0.829229,
-     0.01079
+     -0.297119,
+     0.827629,
+     0.01389
     ],
     "max": [
-     -0.244264,
-     0.849075,
-     0.035815
+     -0.249564,
+     0.847475,
+     0.038915
     ]
    },
    "center": [
-    -0.268042,
-    0.839152,
-    0.023302
+    -0.273342,
+    0.837552,
+    0.026402
    ],
    "on": {
     "low": [
@@ -828,7 +828,7 @@
      ],
      [
       "metacarpal_1_r",
-      134
+      154
      ],
      [
       "metacarpal_2_r",
@@ -836,7 +836,7 @@
      ],
      [
       "metacarpal_3_r",
-      155
+      153
      ],
      [
       "metacarpal_4_r",
@@ -866,7 +866,7 @@
      ],
      [
       "metacarpal_1_r",
-      204
+      208
      ],
      [
       "metacarpal_2_r",
@@ -874,7 +874,7 @@
      ],
      [
       "metacarpal_3_r",
-      214
+      212
      ],
      [
       "metacarpal_4_r",
@@ -882,7 +882,7 @@
      ],
      [
       "metacarpal_5_r",
-      192
+      164
      ]
     ]
    },
@@ -921,7 +921,7 @@
     ],
     [
      "metacarpal_5_r",
-     71
+     69
     ]
    ]
   },
@@ -939,24 +939,24 @@
    "triangles": {
     "low": 54,
     "medium": 960,
-    "full": 1412
+    "full": 1408
    },
    "bbox": {
     "min": [
-     -0.275999,
-     0.825846,
-     0.013503
+     -0.281299,
+     0.824246,
+     0.016603
     ],
     "max": [
-     -0.248804,
-     0.835325,
-     0.028693
+     -0.254105,
+     0.833726,
+     0.031793
     ]
    },
    "center": [
-    -0.262401,
-    0.830585,
-    0.021098
+    -0.267702,
+    0.828986,
+    0.024198
    ],
    "on": {
     "low": [
@@ -990,7 +990,7 @@
      ],
      [
       "metacarpal_3_r",
-      301
+      299
      ],
      [
       "metacarpal_4_r",
@@ -1033,26 +1033,26 @@
    "material": "ligament",
    "source_object": "metacarpal_1_r, metacarpal_2_r, metacarpal_3_r, metacarpal_4_r, metacarpal_5_r, proximal_phalanx_hand_1_r, proximal_phalanx_hand_2_r, proximal_phalanx_hand_3_r, proximal_phalanx_hand_4_r, proximal_phalanx_hand_5_r",
    "triangles": {
-    "low": 854,
-    "medium": 2214,
-    "full": 3618
+    "low": 850,
+    "medium": 2194,
+    "full": 3602
    },
    "bbox": {
     "min": [
-     -0.320201,
-     0.765646,
-     0.030173
+     -0.325504,
+     0.764045,
+     0.033272
     ],
     "max": [
-     -0.2324,
-     0.820639,
-     0.054908
+     -0.237713,
+     0.819039,
+     0.057983
     ]
    },
    "center": [
-    -0.2763,
-    0.793142,
-    0.04254
+    -0.281609,
+    0.791542,
+    0.045628
    ],
    "on": {
     "low": [
@@ -1066,7 +1066,7 @@
      ],
      [
       "metacarpal_3_r",
-      64
+      62
      ],
      [
       "metacarpal_4_r",
@@ -1100,19 +1100,19 @@
     "medium": [
      [
       "metacarpal_1_r",
-      241
+      249
      ],
      [
       "metacarpal_2_r",
-      166
+      160
      ],
      [
       "metacarpal_3_r",
-      201
+      199
      ],
      [
       "metacarpal_4_r",
-      140
+      136
      ],
      [
       "metacarpal_5_r",
@@ -1128,11 +1128,11 @@
      ],
      [
       "proximal_phalanx_hand_3_r",
-      65
+      63
      ],
      [
       "proximal_phalanx_hand_4_r",
-      39
+      35
      ],
      [
       "proximal_phalanx_hand_5_r",
@@ -1142,11 +1142,11 @@
     "full": [
      [
       "metacarpal_1_r",
-      372
+      374
      ],
      [
       "metacarpal_2_r",
-      282
+      276
      ],
      [
       "metacarpal_3_r",
@@ -1158,7 +1158,7 @@
      ],
      [
       "metacarpal_5_r",
-      185
+      181
      ],
      [
       "proximal_phalanx_hand_1_r",
@@ -1237,26 +1237,26 @@
    "material": "ligament",
    "source_object": "distal_phalanx_hand_1_r, distal_phalanx_hand_2_r, distal_phalanx_hand_3_r, distal_phalanx_hand_4_r, distal_phalanx_hand_5_r, middle_phalanx_hand_2_r, middle_phalanx_hand_3_r, middle_phalanx_hand_4_r, middle_phalanx_hand_5_r, proximal_phalanx_hand_1_r, proximal_phalanx_hand_2_r, proximal_phalanx_hand_3_r, proximal_phalanx_hand_4_r, proximal_phalanx_hand_5_r",
    "triangles": {
-    "low": 1222,
-    "medium": 2634,
-    "full": 4160
+    "low": 1228,
+    "medium": 2630,
+    "full": 4164
    },
    "bbox": {
     "min": [
-     -0.329256,
-     0.707026,
-     0.050912
+     -0.334556,
+     0.705426,
+     0.054012
     ],
     "max": [
-     -0.225788,
-     0.794584,
-     0.083517
+     -0.231088,
+     0.792984,
+     0.086617
     ]
    },
    "center": [
-    -0.277522,
-    0.750805,
-    0.067215
+    -0.282822,
+    0.749205,
+    0.070315
    ],
    "on": {
     "low": [
@@ -1294,7 +1294,7 @@
      ],
      [
       "middle_phalanx_hand_5_r",
-      54
+      57
      ],
      [
       "distal_phalanx_hand_1_r",
@@ -1344,7 +1344,7 @@
      ],
      [
       "middle_phalanx_hand_3_r",
-      148
+      146
      ],
      [
       "middle_phalanx_hand_4_r",
@@ -1390,7 +1390,7 @@
      ],
      [
       "proximal_phalanx_hand_4_r",
-      172
+      174
      ],
      [
       "proximal_phalanx_hand_5_r",
