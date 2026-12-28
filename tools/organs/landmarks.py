@@ -61,8 +61,8 @@ def log(*a):
 class Part:
     """A part at its detailed level; its fields live on the welded points (v, n), `corner` leads back to the model's"""
 
-    def __init__(self, pid, shape=None):
-        self.packed = shape is None; self.rid, self.id = MEMBER[pid], pid
+    def __init__(self, pid, shape=None, rid=None):
+        self.packed = shape is None; self.rid, self.id = rid or MEMBER[pid], pid          # (rid: another region that shows the part, a cut view: tools/organ_cuts/marks.py)
         m = SL.meshes(self.rid, 'full')[pid] if shape is None else dict(zip('vf', shape))
         _, first, self.corner = np.unique(m['v'].round(6), axis=0, return_index=True, return_inverse=True)
         self.corner = self.corner.reshape(-1)
@@ -1167,24 +1167,55 @@ def fields(R, place, only=None, trial=False):
     return out
 
 
-APART = 25 * MM
+APART, NEAR = 25 * MM, 14 * MM
 
 
-def colours(found):
-    """a colour number for every area. The page has twelve colours, a lobe of the lung has up to eighteen areas: two areas of one part
-    nearer than APART never share one (the apex and the groove for the brachiocephalic vein below it were one colour)"""
-    out, given, k = [], {}, 0
-    for row, p, f in found:
-        pts, mine = p.v[f < 0], given.setdefault(p.id, [])
-        tree = cKDTree(pts)
-        near = [min([tree.query(q)[0].min() for q, c in mine if c == n], default=np.inf) for n in range(12)]
-        ring = [(k + 5 * i) % 12 for i in range(12)]
-        k += 5
-        c = next((n for n in ring if near[n] > APART), None)
-        if c is None:
-            c = int(np.argmax(near))
-        mine.append((pts, c)); out.append(c)
-    return out
+def lab(rgb):
+    """red, green, blue (0 to 255) as Lab numbers, whose distances follow the eye"""
+    x = np.atleast_2d(np.asarray(rgb, float)) / 255
+    x = np.where(x > 0.04045, ((x + 0.055) / 1.055) ** 2.4, x / 12.92)
+    x = x @ np.array([[0.4124, 0.2126, 0.0193], [0.3576, 0.7152, 0.1192], [0.1805, 0.0722, 0.9505]]) / (0.9505, 1, 1.089)
+    f = np.where(x > 0.008856, np.cbrt(x), 7.787 * x + 16 / 116)
+    return np.stack([116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])], 1)
+
+
+def colours(found, palette, own):
+    """a colour number for every area. An item that lies on several parts has one colour on them all, as everywhere in the app (the joints
+    on the bones). Areas within NEAR of each other differ as clearly as can be, none is much like its part's own colour (own: {part:
+    '#rrggbb'}), and one colour comes twice on a part only when there are not enough, and then more than APART away (the page has twelve
+    colours, a lobe of the lung up to eighteen areas)"""
+    tone = lambda c: lab([int(c[i:i + 2], 16) for i in (1, 3, 5)])               # noqa: E731
+    P = np.vstack([tone(c) for c in palette]); m = len(P); unlike = np.linalg.norm(P[:, None] - P[None], axis=2)
+    like = np.maximum(0, 75 - unlike) + np.where(unlike == 0, 60, 0)
+    cards = list(dict.fromkeys(row[0] for row, *_ in found)); whose = [cards.index(row[0]) for row, *_ in found]; n = len(cards)
+    alone, W = np.zeros((n, m)), np.zeros((n, n, m, m)); trees = [cKDTree(p.v[f < 0]) for _, p, f in found]
+    for i, (_, p, _) in enumerate(found):
+        wall = np.linalg.norm(P - tone(own[p.id]), axis=1); alone[whose[i]] += np.where(wall < 32, 500, np.maximum(0, 60 - wall))
+        for j in range(i):
+            a, b = whose[i], whose[j]
+            if a == b:
+                continue
+            d = trees[j].query(trees[i].data[::max(len(trees[i].data) // 400, 1)])[0].min(); same = p.id == found[j][1].id
+            w = like * max(0, 1 - d / NEAR) + np.eye(m) * ((270 if d < APART else 70 * APART / d) if same else 3); W[a, b] += w; W[b, a] += w.T
+    best, rng, e = None, np.random.default_rng(3), np.arange(n)
+    for _ in range(40):                                                          # (single changes and swaps until nothing gets better, from 40 beginnings)
+        c = rng.integers(0, m, n)
+        while True:
+            S = alone + W[e[:, None], e[None], :, c[None]].sum(1)                 # (what each colour would cost each card, the others as they are)
+            now = S[e, c]; one = S - now[:, None]; i, k = np.unravel_index(one.argmin(), one.shape)
+            ci, cj = c[:, None], c[None]; ei, ej = e[:, None], e[None]
+            two = S[ei, cj] + S[ej, ci] - W[ei, ej, cj, cj] - W[ei, ej, ci, ci] + W[ei, ej, cj, ci] - now[:, None] - now[None] + W[ei, ej, ci, cj]; np.fill_diagonal(two, 0)
+            a, b = np.unravel_index(two.argmin(), two.shape)
+            if min(one[i, k], two[a, b]) > -1e-6:
+                break
+            if one[i, k] <= two[a, b]:
+                c[i] = k
+            else:
+                c[a], c[b] = c[b], c[a]
+        cost = alone[e, c].sum() + W[e[:, None], e[None], c[:, None], c[None]].sum() / 2
+        if best is None or cost < best[0] - 1e-6:
+            best = cost, c.copy()
+    return [int(best[1][k]) for k in whose]
 
 
 # What stands round a landmark when it is looked at: the rest of its organ (the page takes the other organs away when they lie
@@ -1237,10 +1268,12 @@ def main(place, only=None, dump=None):
     R = Round()
     found = fields(R, place, only, trial=bool(only or dump))
     if dump:
-        np.savez_compressed(dump, **{f'{row[0]}@{p.id}': f[p.corner].astype(np.float32) for row, p, f in found})
+        rings = {f'{row[0]}@{p.id}@{lv}': on_rings(R, p, row[8], lv).astype(np.float32) for row, p, f in found if row[8] in ON_RINGS and p.packed for lv in SL.LEVELS}      # (these on every level, as they are)
+        np.savez_compressed(dump, **{f'{row[0]}@{p.id}': f[p.corner].astype(np.float32) for row, p, f in found}, **rings)
     if only or dump:
         return
-    found = [(*x, colour) for x, colour in zip(found, colours(found))]
+    own = {q['id']: q['natural'] for rid in members_at(place) for q in SL.read(SL.REG[rid]['manifest'])['parts'] if q.get('natural')}
+    found = [(*x, colour) for x, colour in zip(found, colours(found, SL.read('models/thorax/landmark_regions.json')['palette'], own))]
     for row, *_ in found:                                                        # (a landmark is one member's own)
         if len({MEMBER[q] for q in ([row[1]] if isinstance(row[1], str) else row[1])}) != 1:
             raise SystemExit(f'{row[0]}: its parts belong to several body systems')
