@@ -59,7 +59,7 @@ ITEMS = {
     'mandible.masseteric_tuberosity': ('extra',
         {'vi': 'lồi củ cơ cắn', 'vi_alt': [], 'en': 'masseteric tuberosity', 'la': 'tuberositas masseterica', 'vi_draft': False},
         [('identity', 'Lồi củ cơ cắn là vùng xương gồ ghề ở mặt ngoài góc hàm, nơi cơ cắn bám tận.',
-          'The masseteric tuberosity is the rough area on the lateral surface of the angle of the mandible, into which the masseter is inserted.',
+          'The masseteric tuberosity is the rough area on the lateral surface of the angle of the mandible, into which masseter is inserted.',
           ['kh-the-mandible', 'wp-masseter'])]),
     'mandible.pterygoid_tuberosity': ('extra',
         {'vi': 'lồi củ cơ chân bướm', 'vi_alt': [], 'en': 'pterygoid tuberosity', 'la': 'tuberositas pterygoidea', 'vi_draft': False},
