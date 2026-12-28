@@ -11,7 +11,7 @@
 //   AT=0.94   at this place on the way instead of at the end (between two of the poses: 0.94, 0.31)
 // Last lines: the sum over all of them, to hold against the live site's, and "MOTION THROUGH: PASS|FAIL".
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
-import { noDraw, share, byEngine, at, POSES, fromPoses } from './motion_opts.mjs';
+import { noDraw, share, byEngine, at, POSES, posesIn, fromPoses } from './motion_opts.mjs';
 const url = new URL(process.argv[2]), only = process.argv.slice(3), MOST = +(process.env.MOST || 2.5), JOINTS = !!process.env.JOINTS, OFF = (process.env.OFF || '').split(',').filter(Boolean);
 url.searchParams.set('level', 'full');
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
@@ -64,7 +64,7 @@ const all = await p.evaluate(async ([JOINTS, OFF]) => {
   app.joints.load(); for (let i = 0; i < 300 && !app.joints.data; i++) await wait(100);
   const d = app.joints.data, ids = []; for (const j of Object.values(d.joints)) if ((j.moving || []).some(x => v.parts.get(x)?.mesh) && j.bones.some(x => v.parts.get(x)?.mesh && !v.parts.get(x).aux)) for (const m of j.motions || []) if (!['follow', 'posture'].includes(d.motions[m].kind)) ids.push(m); return ids;
 }, [JOINTS, OFF]);
-await noDraw(p);
+await noDraw(p); await posesIn(p);
 let fails = 0, n = 0, sum = 0, chip = 0;
 for (const id of share(only.length ? only : all)) {
   // (each of the two ends that is not the rest position: a shoulder is drawn back from in front)

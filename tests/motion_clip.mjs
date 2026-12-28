@@ -9,19 +9,20 @@
 // clip; deep turns at the shoulder and the spine still leave pockets), or when the page throws.
 // Last lines: the view's sum in square centimetres, to hold against the live site's (it must not grow), and
 // "MOTION CLIP: PASS|FAIL".
+// AT=0.94: looked at at this place on the way instead of at the end; POSES=1: as the graphics chip puts it together (motion_opts.mjs)
 // (2026-12-22: everything at the finest level of detail, LEVEL=low|medium for another. At whatever level had arrived
 // the same overlap counted 5 points or 83)
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
-import { noDraw, share, byEngine } from './motion_opts.mjs';
+import { noDraw, share, byEngine, at, POSES, posesIn } from './motion_opts.mjs';
 const url = new URL(byEngine(process.argv[2])), only = process.argv.slice(3), MAX_SHARE = +(process.env.MAX_SHARE || 20);
 url.searchParams.set('level', process.env.LEVEL || 'full');
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 await p.addInitScript(() => localStorage.setItem('install_hint', JSON.stringify({ ok: true })));
 let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); });
 await p.goto(url.href); await p.waitForFunction(() => window.skullApp?.viewer?.level && [...window.skullApp.viewer.parts.keys()].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
-await p.waitForTimeout(1500); await noDraw(p);
+await p.waitForTimeout(1500); await noDraw(p); await posesIn(p);
 const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.'))));
-await p.evaluate(() => {
+await p.evaluate((AT) => {
   const S = 3, H = 0.006, v = window.skullApp.viewer, key = (x, y, z) => (x + 2048) * 16777216 + (y + 2048) * 4096 + z + 2048;
   const mus = [...v.parts].filter(([, q]) => q.def.layer === 'muscle' && q.mesh);
   // every S-th point of a muscle as drawn, with the surface's own direction there (worked out from the surface, not the
@@ -69,18 +70,19 @@ await p.evaluate(() => {
       const unrelated = moved.filter(([mi]) => { const k = mus[mi][0]; return !aff.has(k) && k !== id && !mm.plan.get(k)?.pull && ![...mm._touching(k, v.parts.get(k))].some(b => bones.has(b)); }).map(([mi, m]) => [mus[mi][0].replace('muscle.', ''), +(m * 1000).toFixed(0)]);
       return { t, moved: moved.length, clip_cm2: +all.toFixed(1), clip_mm: +(deep * 1000).toFixed(1), share: per[0]?.[1] || 0, top: per.slice(0, 4), unrelated: unrelated.slice(0, 8), n_unrelated: unrelated.length };
     };
-    const at = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await wait(150); }, list = [];
+    const at = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await wait(150); chip = Math.max(chip, await window.__fromPoses()); }, list = []; let chip = 0;
     await at(0); if (window.__mm.motions.some(m => m.from)) list.push(look(0));
-    await at(1); list.push(look(1));
-    return { id, cm2: Math.max(...list.map(x => x.clip_cm2)), ...list.sort((x, y) => (y.n_unrelated > 0) - (x.n_unrelated > 0) || y.share - x.share)[0] };
+    await at(AT); list.push(look(AT));
+    return { id, chip, cm2: Math.max(...list.map(x => x.clip_cm2)), ...list.sort((x, y) => (y.n_unrelated > 0) - (x.n_unrelated > 0) || y.share - x.share)[0] };
   };
-});
+}, at);
 let hooked = false, fails = 0; const rows = [];
 for (const id of ids) {
   // (the running motion, to ask it who it acts on: its set() is listened to)
   if (!hooked) hooked = await p.evaluate(async (id) => { window.skullApp.pickFromList(id); await new Promise(r => setTimeout(r, 1500)); const src = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('muscle_motion.js')); if (!src) return false;
     const C = (await import(src)).MuscleMotion, o = C.prototype.set; C.prototype.set = function () { window.__mm = this; return o.apply(this, arguments); }; return true; }, id);
   const r = await p.evaluate((id) => window.__clip(id), id);
+  if (!POSES) delete r.chip;
   const bad = !r.norow && (r.share > MAX_SHARE || r.n_unrelated > 0);
   if (bad) fails++; rows.push(r); console.log((bad ? 'FAIL ' : '') + JSON.stringify(r));
 }
