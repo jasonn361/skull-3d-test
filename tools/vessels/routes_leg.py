@@ -212,7 +212,7 @@ THROUGH = {
     'built:perforating_arteries': '*',                                            # they pierce the adductors at the linea aspera
     'built:perforating_veins': '*',
     'Middle genicular artery.r': ['gastrocnemius', 'plantaris'],                  # (the sural arteries: they end in these muscles)
-    'built:middle_genicular_artery': ['knee_capsule'],                            # it pierces the capsule to the cruciate ligaments
+    'built:middle_genicular_artery': ['knee_capsule', 'oblique_popliteal', 'posterior_cruciate'],   # it pierces both to the cruciate ligaments
     'Fibular artery.r#3': '*', 'Fibular artery.r#4': '*',                         # muscular branches
     'Superior gluteal artery.r': ['gluteus_medius', 'gluteus_maximus', 'gluteus_minimus'],
     'Superior gluteal veins.r': ['gluteus_medius', 'gluteus_maximus', 'gluteus_minimus'],
@@ -301,3 +301,10 @@ ROWS = [
 EXCEPT = [
     ('vein.great_saphenous', 'cremaster'),      # the cord hangs down in front of the thigh and beside the vein, it is no muscle the vein runs on
 ]
+
+
+# They lie on the ligaments and joint capsules, not in them. In the sole the vessels pass the ligament between the heads of
+# the metatarsals and the ends of the long plantar ligament on their lower side; the inferior lateral genicular artery and
+# its vein go beneath the fibular collateral ligament.
+BANDS = {'deep_transverse_metatarsal': SOLE, 'long_plantar': SOLE, 'plantar_metatarsal': SOLE, 'plantar_tarsometatarsal': SOLE,
+         ('Inferior lateral genicular artery.r#0', 'fibular_collateral'): IN}
