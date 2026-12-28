@@ -566,6 +566,9 @@ export class RelationIndex {
     }
     out.delete( 'beneath' ); // (most muscles run beneath no strap: nothing "comes later" there)
     const has = this.counts( id, 'all' );
+    // Only a muscle or a ligament has the heading of its attachments. The cartilages of the nose and the ear are bones
+    // to this list and are attached to others, which put an empty "Attachments, coming later" on every bone's card.
+    if ( layer !== 'muscle' && layer !== 'ligament' ) out.delete( 'attachments' );
     return RELATION_GROUPS.filter( ( group ) => ! out.size || out.has( group ) || has[ group ] );
   }
 

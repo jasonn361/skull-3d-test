@@ -297,6 +297,14 @@ function textWidth( text, font ) {
   try { measureCtx = measureCtx || document.createElement( 'canvas' ).getContext( '2d' ); measureCtx.font = font; return measureCtx.measureText( String( text || '' ) ).width; }
   catch ( e ) { return String( text || '' ).length * 7; }
 }
+// Where an answer's Latin name stands: after the answer on its line, else on a line of its own under it. It is never
+// cut (bug sweep 2026-12-26: "Linea supracondylaris me…", and a long answer had no Latin name at all).
+// font: the family the words are drawn in (the page's own on the screen, the system's in a picture of the page)
+function latinSpot( r, name, latin, font ) {
+  const after = textWidth( name, '400 13px ' + font ) + 10, room = r.w - 30;
+  const fits = after + textWidth( latin, 'italic 400 11.5px ' + font ) + 2 <= room;
+  return fits ? { x: r.x + 30 + after, y: r.y + 20, w: room - after } : { x: r.x + 30, y: r.y + 34, w: room };
+}
 export function labelRows( sheet, n, below, top ) {
   const rows = [];
   if ( ! below ) {
@@ -845,7 +853,7 @@ function figSheets( app, part ) {
 }
 // one page laid out: the figures on top (side by side or one above the other, whichever shows them
 // larger), the numbered lines below in two columns
-const FIG_TOP = 112, FIG_CAP = 26, ROW_STEP = 58, ROW_STEP_TIGHT = 46;
+const FIG_TOP = 112, FIG_CAP = 26, ROW_STEP = 58, ROW_STEP_TIGHT = 52;
 // the bearings inset sits OUTSIDE its figure, right of the right tag column (owner 2026-12-16: an inset
 // in a corner covered what she was labelling): each figure's box keeps INSET_ROOM on its right for it
 const INSET_S = 88, INSET_ROOM = INSET_S + 8;
@@ -1864,14 +1872,12 @@ class NotePage {
       a.style.color = labelInk( i );
       a.style.left = ( r.x + 30 ) + 'px'; a.style.top = ( r.y + 19 ) + 'px'; a.style.width = ( r.w - 30 ) + 'px';
       box.append( a );
-      // the official Latin name after the answer, on the same line (a line of its
-      // own would sit beside the next row's number)
+      // the official Latin name after the answer, or under it where the line has no room for both
       const la = latinOf( this.label.pins[ i ]?.id );
-      const nw = la ? textWidth( names[ i ], '400 13px ' + LABEL_FONT ) + 10 : 0;
-      if ( la && nw < r.w - 90 ) {
-        const l = el( 'span', 'np-label-latin', la );
+      if ( la ) {
+        const l = el( 'span', 'np-label-latin', la ), at = latinSpot( r, names[ i ], la, getComputedStyle( document.body ).fontFamily );
         l.lang = 'la';
-        l.style.left = ( r.x + 30 + nw ) + 'px'; l.style.top = ( r.y + 20 ) + 'px'; l.style.width = ( r.w - 30 - nw ) + 'px';
+        l.style.left = at.x + 'px'; l.style.top = at.y + 'px'; l.style.width = at.w + 'px';
         box.append( l );
       }
     } );
@@ -1927,11 +1933,11 @@ class NotePage {
     const names = this.answerNames();
     L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
       c.fillStyle = labelInk( i ); c.font = '400 13px ' + font; c.fillText( names[ i ], r.x + 30, r.y + 33 );
-      const la = latinOf( L.pins[ i ]?.id ), nw = la ? c.measureText( names[ i ] ).width + 10 : 0;
-      if ( la && nw < r.w - 90 ) {
+      const la = latinOf( L.pins[ i ]?.id );
+      if ( la ) {
+        const at = latinSpot( r, names[ i ], la, font );
         c.fillStyle = '#5b6b82'; c.font = 'italic 400 11.5px ' + font;
-        let s = la; while ( s.length > 3 && c.measureText( s ).width > r.w - 30 - nw ) s = s.slice( 0, -2 );
-        c.fillText( s === la ? la : s + '…', r.x + 30 + nw, r.y + 33 );
+        c.fillText( la, at.x, at.y + 13 );
       }
     } );
   }
@@ -3996,7 +4002,7 @@ class NotePage {
       out.push( [ f.pic.x - TAG_GUTTER, f.pic.y - FIG_CAP, f.pic.x + f.pic.w + TAG_GUTTER, f.pic.y + f.pic.h ] );
       if ( f.inset ) out.push( [ f.inset.x, f.inset.y, f.inset.x + f.inset.s, f.inset.y + f.inset.s ] );
     }
-    for ( const r of L.rows ) out.push( [ r.x, r.y, r.x + r.w, r.y + 40 ] );
+    for ( const r of L.rows ) out.push( [ r.x, r.y, r.x + r.w, r.y + 50 ] );
     return out;
   }
   // why the page takes no new picture of this shape (one of the page's words), or null

@@ -1286,6 +1286,14 @@ export const CHECKS = [
         // (2026-12-22: all but the first were painted white)
         const faint = await L.faintLines( p );
         t.ok( ! faint.length, 'every numbered line to write on can be seen', 'not seen: ' + faint.join( ', ' ) );
+        // (2026-12-26: "Linea supracondylaris me…"; a long answer had no Latin name at all)
+        const words = await p.evaluate( async () => {
+          const { latinOf } = await import( './js/content.js' ), pins = ( await import( './js/note_page.js' ) ).openPage().label.pins;
+          const all = ( sel ) => [ ...document.querySelectorAll( '.np-label.answers ' + sel ) ];
+          return { want: pins.map( ( q ) => latinOf( q.id ) ).filter( Boolean ), latin: all( '.np-label-latin' ).map( ( e ) => e.textContent ),
+            cut: [ ...all( '.np-label-answer' ), ...all( '.np-label-latin' ) ].filter( ( e ) => e.scrollWidth > e.clientWidth ).map( ( e ) => e.textContent ) };
+        } );
+        t.ok( words.want.length > 0 && words.want.join() === words.latin.join() && ! words.cut.length, 'every answer has its whole Latin name, none cut', JSON.stringify( words ) );
         await t.shot( 'label-answers' );
       }
     },
@@ -2776,6 +2784,7 @@ export const CHECKS = [
           for ( const row of await open( p, group.id ) ) { seen ++; if ( ! row.go || row.no3d ) bare.push( group.id + ' ' + row.other ); }
         }
         t.ok( seen > 25 && ! bare.length, 'femur, only bones loaded: every row leads to its part, also to muscles and ligaments that are not in the view', JSON.stringify( { seen, bare } ) );
+        t.ok( ! ( await groups( p ) ).some( ( g ) => g.id === 'attachments' ), 'a bone\'s card has no empty "Attachments, coming later"' );
         await t.shot( 'relations-femur' );
         // 2. to another bone of the model, and back
         await open( p, 'joints' );

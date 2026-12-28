@@ -263,11 +263,11 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'relations: the groups stand in one order, and only the ones this kind of card can never have rows in are left out', order.join() === index.groupsFor( top.id ).join()
       && RELATION_GROUPS.every( ( group ) => order.includes( group ) || ! index.counts( top.id, 'all' )[ group ] ), order );
     // "Attachments" stands on the card of a muscle or a ligament alone: a bone, a nerve or a vessel is attached
-    // nowhere (coordinator, 2026-12-22), and no group with rows is ever left out
+    // nowhere (coordinator, 2026-12-22), but for a cartilage that has such rows; no group with rows is ever left out
     const kinds = new Map(), groupBad = [];
     for ( const card of cards ) {
       const layer = index.entity( card.id )?.layer, drawn = index.groupsFor( card.id );
-      if ( drawn.includes( 'attachments' ) !== ( layer === 'muscle' || layer === 'ligament' ) || card.views.some( ( view ) => ! drawn.includes( view.group ) ) ) groupBad.push( card.id );
+      if ( drawn.includes( 'attachments' ) !== ( layer === 'muscle' || layer === 'ligament' || card.views.some( ( view ) => view.group === 'attachments' ) ) || card.views.some( ( view ) => ! drawn.includes( view.group ) ) ) groupBad.push( card.id );
       if ( ! kinds.has( layer ) ) kinds.set( layer, card );
     }
     for ( const [ layer, card ] of kinds ) {
