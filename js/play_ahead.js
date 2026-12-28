@@ -66,7 +66,7 @@ class MotionAhead {
     if ( ! m ) return;
     // (first what someone waits for: a finger, the spread's plan, another movement's end)
     if ( v.together?._bend ) { this.soon( 10 ); return; }
-    if ( v.suspended || ! v.level || ! v.treesReady || v._fingers.size && ! asked || v._planJob || v._turn || v.apartPending || v._motionParts && ! m.plan.size ) { this.soon( 80 ); return; }
+    if ( v.suspended || ! v.level || ! v.treesReady || v._fingers.size && ! asked || v._planJob || v._turn || v.apartPending || v._motionParts && ! m.plan.size ) { this.soon( v.suspended ? 400 : 80 ); return; }   // (a note or the review over the model: looked at now and then only)
     const ms = v._raf ? v._spareMs() || ( asked ? BUSY_MS : 0 ) : asked ? ASKED_MS : REST_MS;
     try {
       const poses = m.poses ||= new PlayPoses( m );
