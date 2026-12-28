@@ -1,11 +1,13 @@
 """Writes a step of js/places.js: which parts a release drew anew, and where it laid the middle lines of its nerves, so that notes
 pinned on them before stay on them.
 
-    python tools/places/step.py STEP REV FOLDER ... [--lines FOLDER=OLD.json,NEW.json] [--check]
+    python tools/places/step.py STEP REV FOLDER ... [--lines FOLDER=OLD.json,NEW.json] [--nearest FOLDER] [--check]
     python tools/places/step.py 2 fdad0d72 upper_limb_nerves upper_limb_ligaments upper_limb_muscles
 STEP: its number in js/places.js (the block between "// <step 2>" and "// </step 2>"). REV: the version before the release (git).
 FOLDER: the models that changed, in models/. Nerves and vessels have their middle lines in tools/follow/lines; --lines names the
-files where they are kept elsewhere (the head's: WORK/lines.json of its two builds).
+files where they are kept elsewhere (the head's: WORK/lines.json of its two builds). A line is compared with the one that has its
+name and number in the new models. --nearest: the nerves of this folder were drawn anew altogether, with other lines in another
+order; a place goes on to the nearest one of its nerve then.
 Bones that only moved, as a whole, get a step of their own kind (tools/wrist/places.py).
 
 ANEW: every part with a place that lies more than MOVED from its old surface. LAID: the stretches of a line that moved, right side:
@@ -35,6 +37,8 @@ STILL = 0.0001   # ... and the stretch ends where it is nearer than this
 FINE = 0.0005    # lines are looked at this finely
 ROW = 0.003      # a row at most this often
 EXACT = 0.0003   # ... and only where the rows beside it would be off by more
+ROUGH = 0.0015   # ... for lines drawn anew altogether (js/places.js puts the spot on the surface in any case)
+LEAP = 0.003     # there two places side by side can go to two branches: no row lies between them
 
 
 def then(rev, path):
@@ -92,6 +96,42 @@ def even(P, step=FINE):
     return np.stack([np.interp(t, s, P[:, c]) for c in range(3)], 1)
 
 
+def thin(R, exact):
+    """rows that the ones beside them say as well are left out"""
+    keep = sorted({0, len(R) - 1, *range(0, len(R), max(1, round(ROW / FINE)))})
+    while True:
+        worst = None
+        for j in range(1, len(keep) - 1):
+            u, v = keep[j - 1], keep[j + 1]
+            w = np.linspace(0, 1, v - u + 1)[:, None]
+            e = np.abs(R[u:v + 1] - (R[u] * (1 - w) + R[v] * w)).max()
+            if e < exact and (worst is None or e < worst[0]):
+                worst = (e, j)
+        if not worst:
+            return [[int(round(x * 1e4)) for x in R[j]] for j in keep]
+        del keep[worst[1]]
+
+
+def rows_near(old, news):
+    """the same for a line whose nerve was drawn anew altogether (news: all its lines now)"""
+    O, N = even(old), np.vstack([even(n) for n in news])
+    d, at = cKDTree(N).query(O)
+    G = N[at] - O
+    gone = d > OFF
+    out, i = [], 0
+    while i < len(O):
+        if not gone[i]:
+            i += 1
+            continue
+        b = i
+        while b < len(O) - 1 and gone[b + 1] and np.linalg.norm(G[b + 1] - G[b]) < LEAP:
+            b += 1
+        if b > i:
+            out.append(thin(np.hstack([O[i:b + 1], G[i:b + 1]]), ROUGH))
+        i = b + 1
+    return out
+
+
 def rows(old, new):
     """the stretches of one line that moved: [[x, y, z, dx, dy, dz], ...] each"""
     O, N = even(old), even(new)
@@ -110,20 +150,7 @@ def rows(old, new):
         ends = [0 if a == 0 else at[a], len(N) - 1 if b == len(O) - 1 else at[b]]
         t = np.linspace(ends[0], ends[1], b - a + 1)
         G = np.stack([np.interp(t, np.arange(len(N)), N[:, c]) for c in range(3)], 1) - O[a:b + 1]
-        R = np.hstack([O[a:b + 1], G])
-        keep = sorted({0, len(R) - 1, *range(0, len(R), max(1, round(ROW / FINE)))})
-        while True:          # (rows that the ones beside them say as well)
-            worst = None
-            for j in range(1, len(keep) - 1):
-                u, v = keep[j - 1], keep[j + 1]
-                w = np.linspace(0, 1, v - u + 1)[:, None]
-                e = np.abs(R[u:v + 1] - (R[u] * (1 - w) + R[v] * w)).max()
-                if e < EXACT and (worst is None or e < worst[0]):
-                    worst = (e, j)
-            if not worst:
-                break
-            del keep[worst[1]]
-        out.append([[int(round(x * 1e4)) for x in R[j]] for j in keep])
+        out.append(thin(np.hstack([O[a:b + 1], G]), EXACT))
         i = b + 1
     return out
 
@@ -140,10 +167,15 @@ def block(step, name, a, given):
         else:
             continue
         for key, line in old.items():
-            if key in new:
+            if folder in a.nearest:
+                news = [n for k, n in new.items() if k[0] == key[0]]
+                got = rows_near(line, news) if news else []
+            elif key in new:
                 got = rows(line, new[key])
-                if got:
-                    laid.setdefault(key[0], []).extend(got)
+            else:
+                got = []
+            if got:
+                laid.setdefault(key[0], []).extend(got)
     short = lambda x: json.dumps(x, separators=(',', ':'))
     print(f'step {step}: {len(laid)} nerves or vessels laid anew ({sum(len(r) for v in laid.values() for r in v)} rows), {len(anew)} parts drawn anew')
     return '\n'.join([f'const {name}_LAID = {{', *(f"  {json.dumps(k)}: {short(v)}," for k, v in sorted(laid.items())), '};', f'const {name}_ANEW = {json.dumps(sorted(anew))};'])
@@ -155,6 +187,7 @@ def main():
     p.add_argument('rev')
     p.add_argument('folders', nargs='+')
     p.add_argument('--lines', action='append', default=[])
+    p.add_argument('--nearest', action='append', default=[])
     p.add_argument('--check', action='store_true')
     a = p.parse_args()
     t = open(PLACES, encoding='utf-8').read()
