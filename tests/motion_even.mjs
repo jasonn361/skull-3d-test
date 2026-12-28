@@ -10,11 +10,11 @@
 // usage: NODE_PATH=$(npm root -g) node tests/motion_even.mjs "URL?section=ID" [movement or muscle ids]  -> "MOTION EVEN: PASS|FAIL"
 //        (a view with the bones, the muscles and the nerves or vessels; PART=1/3: every third movement)
 import { createRequire } from 'node:module'; const { chromium } = createRequire( import.meta.url )( 'playwright' );
-import { noDraw, part } from './motion_opts.mjs';
+import { noDraw, part, byEngine } from './motion_opts.mjs';
 const [ url, ...only ] = process.argv.slice( 2 );
 const b = await chromium.launch(); const p = await b.newPage( { viewport: { width: 810, height: 1080 } } );
 const errs = []; p.on( 'pageerror', ( e ) => errs.push( e.message ) );
-await p.goto( url );
+await p.goto( byEngine( url ) );
 await p.waitForFunction( () => { const v = window.skullApp?.viewer; return v?.level && window.skullApp.joints && [ ...v.parts.values() ].every( ( x ) => x.mesh || x.missing || x.aux ); }, null, { timeout: 240000 } );
 await p.waitForTimeout( 1500 ); await noDraw( p );
 const out = await p.evaluate( async ( [ only, [ part, parts ] ] ) => {

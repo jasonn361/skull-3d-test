@@ -6,6 +6,9 @@ import { PLACES } from './places.js';
 
 export const STILL_LONG = 2048; // the longest side of a still, in pixels
 export const STILL_QUALITY = 0.85;
+// How the parts are spread in a stored view (apart.way): 2 since 2026-12-28, when a view with only one layer on opens up
+// around the picked part like the others. Views without it are older: one of one layer is spread as it was then.
+const SPREAD_WAY = 2;
 
 // false while the 3D view cannot draw: no model yet, the WebGL context lost, or the fallback shader
 export function canTakeStill( app ) {
@@ -29,7 +32,7 @@ export function currentView( app ) {
     cam: round( v.camera.position.toArray() ), target: round( v.controls.target.toArray() ), fov: v.camera.fov,
     w: v.width, h: v.height, ratio: v.highRatio, section: app.section.id, level: v.level,
     hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ), keeping: v.keeping || null,
-    selected: v.selected || null, apart: { on: !! v.apart.on, id: v.apart.id || null },
+    selected: v.selected || null, apart: { on: !! v.apart.on, id: v.apart.id || null, ...( v.spreadThen ? {} : { way: SPREAD_WAY } ) },
     look: { mode: s.look, theme: s.theme, outlines: !! s.outlines },
     pins: { on: s.landmarks === true, open: ( app.landmarks && app.landmarks.active ) || null },
     ghost: s.ghost === 'faint' ? 'faint' : 'off', places: PLACES,
@@ -127,7 +130,13 @@ export function showView( app, view ) {
   if ( Array.isArray( view.hidden ) ) v.setHidden( view.hidden.filter( ( id ) => v.parts.has( id ) ) );
   const sel = view.selected && v.parts.has( view.selected ) ? view.selected : null;
   if ( sel !== ( v.selected || null ) ) v.select( sel );
-  if ( view.apart && !! view.apart.on !== !! v.apart.on ) v.setApart( !! view.apart.on, 0 );
+  // (a view from before one layer alone opened up as well: spread the way it was, see SPREAD_WAY)
+  const then = !! view.apart?.on && ! ( view.apart.way >= SPREAD_WAY );
+  if ( v.apart.on && then !== v.spreadThen ) v.setApart( false, 0 );
+  if ( ! v.apart.on ) v.spreadThen = then;
+  // (the caller may draw the picture in this very task: the parts have to stand in their places now)
+  v.planNow = true;
+  try { if ( view.apart && !! view.apart.on !== !! v.apart.on ) v.setApart( !! view.apart.on, 0 ); } finally { v.planNow = false; }
   if ( view.look ) {
     if ( view.look.mode && view.look.mode !== app.state.look ) app.setLook( view.look.mode );
     if ( typeof view.look.outlines === 'boolean' && view.look.outlines !== !! app.state.outlines ) app.setOutlines( view.look.outlines );

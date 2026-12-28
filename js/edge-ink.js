@@ -34,7 +34,7 @@
 // Cost: the parts are drawn once more with a trivial shader (the hulls, which this replaces,
 // cost the same), plus one full-screen pass of 8 to 16 texture reads per pixel.
 import * as THREE from 'three';
-import { shared, PLACE_GLSL } from './cel-material.js';
+import { shared, PLACE_GLSL, posed, POSE } from './cel-material.js';
 import { InkMask } from './ink-mask.js';
 
 export const HULL_LAYER = 1; // the hull outlines: drawn only while the ink pass is off
@@ -614,10 +614,17 @@ export class EdgeInk {
     } );
   }
 
-  // what the parts drawn together are drawn with into the off-screen picture (js/together.js); places: their table
-  togetherMaterial( places ) {
+  // what the parts drawn together are drawn with into the off-screen picture (js/together.js); places: their table;
+  // inPoses: those that a Play bends, whose points come in poses (js/play_poses.js)
+  togetherMaterial( places, inPoses = false ) {
+    if ( inPoses && ! this._posedMat ) {
+      const m = this._posedMat = this.togetherMaterial( places ).clone();
+      m.name = 'partid-together-posed';
+      m.vertexShader = posed( m.vertexShader );
+      m.uniforms = { ...this._togetherMat.uniforms, uPose: POSE };
+    }
     if ( ! this._togetherMat ) {
-      const strands = STRANDS && ID_VERT_TOGETHER_STRAND && [ ...this.viewer.parts.values() ].some( ( p ) => p.mesh?.userData.idMat.uniforms.uNum );
+      const strands = STRANDS && ID_VERT_TOGETHER_STRAND && [ ...this.viewer.parts.values() ].some( ( p ) => p.def.layer === 'nerve' || p.def.layer === 'vessel' );   // (asked for before any part is there)
       this._togetherMat = new THREE.ShaderMaterial( {
         name: 'partid-together',
         vertexShader: strands ? ID_VERT_TOGETHER_STRAND : ID_VERT_TOGETHER,
@@ -626,7 +633,7 @@ export class EdgeInk {
         uniforms: { uFar: this.far, uPlaces: places },
       } );
     }
-    return this._togetherMat;
+    return inPoses ? this._posedMat : this._togetherMat;
   }
 
   // the parts as one batch (a copy of their shapes), made when there are many of them
@@ -829,8 +836,9 @@ export class EdgeInk {
     // (most parts stand where the model stands: projection x view x that place is worked out again
     // only for a part that stands elsewhere than the one before it)
     let at = null, e = null;
+    const poses = this.viewer._motionPoses;   // (a Play put together on the graphics chip: the page has the bent parts' boxes only)
     for ( const mesh of live ) {
-      const b = this._boxOf( mesh.geometry );
+      const b = poses?.box( mesh.userData.partId ) || this._boxOf( mesh.geometry );
       if ( b === null ) continue;
       const q = mesh.matrixWorld.elements;
       if ( at === null || ! sameNumbers( q, at ) ) { at = q; e = K.m.multiplyMatrices( K.ps, mesh.matrixWorld ).elements; }
