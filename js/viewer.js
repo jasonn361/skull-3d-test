@@ -522,7 +522,7 @@ export class Viewer {
         if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
         if ( this._maxAt && this._maxAt.distanceToSquared( controls.target ) > 1e-10 ) this._updateMaxDistance(); // (moved sideways: see there)
       }
-      this.requestRender( true );
+      this.requestRender( true, true );
     } );
     controls.addEventListener( 'start', () => {
       gesture = true;
@@ -539,7 +539,7 @@ export class Viewer {
     controls.addEventListener( 'end', () => {
       gesture = false;
       this._glide = this._flickOf();
-      if ( this._glide ) this.requestRender( true );
+      if ( this._glide ) this.requestRender( true, true );
       if ( this._held ) this._held.end = performance.now();
       // she moved the view sideways (the target moved): the view stays where she put it, the
       // pivot no longer pulls it back to the selected part (until another part is selected)
@@ -4329,7 +4329,9 @@ export class Viewer {
     return L.ms > 0;
   }
 
-  requestRender( moving = false ) {
+  // view: nothing but the view has changed (js/together.js then need not ask every part anew)
+  requestRender( moving = false, view = false ) {
+    if ( ! view && this.together ) this.together.news = true;
     if ( moving ) this._moving = true;
     if ( this.testing || this._raf ) return;
     this._askedAt = performance.now();
@@ -4382,7 +4384,7 @@ export class Viewer {
     }
     if ( ! this.tween && this._stepPivot( dt ) ) { again = true; moving = true; }
     if ( this._stepOffset( now ) ) { again = true; moving = true; }
-    if ( this._ap.anim ) { again = this._stepApart( now ) || again; moving = true; }
+    if ( this._ap.anim ) { again = this._stepApart( now ) || again; moving = this.together.news = true; }
     // the selection's pulse: drawn sharp (not a movement)
     const pulsing = !! this._pulse && this._stepPulse( now );
     if ( moving ) {
@@ -4405,7 +4407,7 @@ export class Viewer {
     if ( moving || this._restTimer || pulsing || this._fingers.size ) this.renderNow();
     else this.ahead.drawWith( () => this.renderNow() );
     this.together.onTheMove = false;
-    if ( again ) this.requestRender( true );
+    if ( again ) this.requestRender( true, true );
     else if ( pulsing ) this.requestRender();
     this._wasMoving = moving;
     this._endAt = performance.now();
@@ -4464,6 +4466,13 @@ export class Viewer {
     return true;
   }
 
+  // (those of a picture; the ones of the picture before when only the view has changed since)
+  _meshes( together ) {
+    const order = this._order = together ? together.order : null;
+    if ( ! order || order !== this._meshesOf ) { this._meshesOf = order; this._meshesNow = this._surfaces(); }
+    return this._meshesNow;
+  }
+
   // every surface mesh drawn: the parts', and their copies (see setStress)
   _surfaces() {
     const out = [];
@@ -4490,7 +4499,7 @@ export class Viewer {
     const t0 = performance.now(), ink = this.ink;
     let inkOn = false;
     this.picture.begin();
-    try { inkOn = this._draw(); } finally { this.picture.end(); }
+    try { inkOn = this._draw(); } finally { this.picture.end(); this._order = null; }
     this.lastRenderMs = performance.now() - t0;
     const info = this.renderer.info.render;
     // (the off-screen picture of the ink outlines counts: it is drawn for every frame)
@@ -4523,7 +4532,7 @@ export class Viewer {
     let inkOn = ink.active;
     let together = this._begin( ! inkOn );
     if ( inkOn ) {
-      try { ink.prepass( this._surfaces(), together ); }
+      try { ink.prepass( this._meshes( together ), together ); }
       catch ( e ) {
         ink.failed = true; inkOn = false; console.error( 'ink outlines failed, using the hull outlines: ' + ( e && e.message ) );
         together = this._begin( true );

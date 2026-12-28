@@ -196,18 +196,11 @@ export class Lighter {
   facts() { return { on: ! this.off, why: this.why, corners: this.v.together.table?.light?.corners || 0, busy: !! this.T, ms: Math.round( this.ms ), took: Math.round( this.took ) }; }
 }
 
-// How far away the nearest point of a part is, the model-view matrix being e
-export function nearestOf( s, e ) {
-  const { center: c, radius } = s.g.boundingSphere;
-  return - ( e[ 2 ] * c.x + e[ 6 ] * c.y + e[ 10 ] * c.z + e[ 14 ] ) - radius;
-}
-
-// The list of a part's corners to draw, the model-view matrix being e: the lightest that is off by less than most for each
-// metre of distance, measured at the part's nearest point. The part itself: the full list.
-export function lighterOf( s, e, most ) {
+// The list of a part's corners to draw, its nearest point being so far away: the lightest that is off by less than most for each
+// metre of distance. The part itself: the full list.
+export function lighterOf( s, near, most ) {
   if ( ! s.lighter ) return s;
-  if ( ! s.g.boundingSphere ) return s;
-  const may = most * nearestOf( s, e ) / s.off;
+  const may = most * near / s.off;
   let r = s;
   for ( const x of s.lighter ) { if ( ! ( x.off <= may ) ) break; r = x; }
   return r;

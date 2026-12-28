@@ -21,6 +21,12 @@ export function nearness( camera, point, high, radius = 0 ) {
   return e[ 15 ] ? 1 : w <= 0 ? 1 : THREE.MathUtils.smoothstep( e[ 5 ] * high * 0.5 / w, GONE, WHOLE );
 }
 
+// how far from the camera (metres into the picture) the last bit of a line shows
+export function reach( camera, high ) {
+  const e = camera.projectionMatrix.elements;
+  return e[ 15 ] ? Infinity : e[ 5 ] * high * 0.5 / GONE;
+}
+
 // A material that fades among the solid ones: drawn in their turn (not after them, with the see-through ones), and to the
 // dot as before where its alpha is 1
 export const FADES = { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor };

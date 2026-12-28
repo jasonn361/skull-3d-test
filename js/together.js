@@ -23,6 +23,9 @@
 // What is looked at closely has the shapes of a finer level (viewer.lay): what is seen of it is drawn from that level's row (fine), all the
 // rest from the whole level's, and while the model moves, seen from further off, from its lighter lists as ever.
 // A part that lies hidden behind others (js/seen.js) is drawn from its lightest list while the model moves.
+// Sorting the parts for a picture has two halves. What a part is (shown, in which look, standing where, drawn from which row) is asked of
+// every part (_ask), and does not change while only the view turns: the answers stand (an order) until something about the parts has changed.
+// How it is seen (in the picture at all, how far away, from which list) is worked out for every picture (_see), from numbers side by side.
 // The parts' meshes stay where they are in the scene (picking, marks, spreads and Plays use them as ever); only
 // three.js' walk through the scene leaves out, for the length of a draw, those that are drawn together.
 //
@@ -39,7 +42,7 @@
 import * as THREE from 'three';
 import { celTogether, fadeTogether, TONE_NAMES, shared } from './cel-material.js';
 import { ID_LAYER } from './edge-ink.js';
-import { Lighter, lighterOf, nearestOf } from './lighter.js';
+import { Lighter, lighterOf } from './lighter.js';
 import { Seen } from './seen.js';
 
 const ROOM = 65536;      // points that are sent to the chip at a time
@@ -49,6 +52,7 @@ const TONE_ROW = 32;     // parts in a row of the table of tones (eight texels a
 const MANY = 48;         // more looks than this: the tones from the table
 const KEPT = 160;        // looks kept for when they come back
 const LOOK_EVERY = 16;   // a turning model: one part in so many is looked at a frame for a colour that changed without a word
+const ASK_EVERY = 32;    // and one in so many for anything else about it that changed without a word
 const PALES = 8;         // colours of the pale see-through parts
 const STILL_MS = 400;    // a bent shape has stood still for so long: into the row again
 const SLICE_MS = 5;      // work ahead, at a time
@@ -63,6 +67,12 @@ const KNOWN = new Set( [ 'position', 'normal', 'snormal', 'aux', 'color' ] ); //
 
 const noRaycast = () => {};
 const now = () => performance.now();
+const UNIT = new THREE.Matrix4().elements;
+const sameNumbers = ( a, b ) => { for ( let i = 0; i < 16; i ++ ) if ( a[ i ] !== b[ i ] ) return false; return true; };
+const hangs = ( m ) => { for ( const c of m.children ) if ( c.visible ) return true; return false; };   // is something drawn along with a part?
+const ballOf = ( g ) => g.boundingSphere || ( g.computeBoundingSphere(), g.boundingSphere );
+// does a ball lie outside one of the six sides P? (r: its radius, less than 0)
+const beside = ( P, x, y, z, r ) => { for ( let i = 0; i < 24; i += 4 ) if ( P[ i ] * x + P[ i + 1 ] * y + P[ i + 2 ] * z + P[ i + 3 ] < r ) return true; return false; };
 
 // A mesh that draws some runs of its corners in one call, most of them at most. (three.js draws that way for what it
 // takes for a BatchedMesh: these are the fields its renderer reads of one. The tables are our own, in the material.)
@@ -89,6 +99,33 @@ class Runs extends THREE.Mesh {
   }
 }
 
+// What is known of a part from the last time that it was asked (Together._ask)
+class Known {
+  constructor( n, id, p ) {
+    this.n = n; this.id = id; this.p = p;              // its number
+    this.m = null; this.g = null; this.material = null; this.shown = false; this.hung = false; this.order = 0; this.stencil = 0; // as it was then (_other)
+    this.whole = null; this.s = null;                  // its places in the rows of the levels: in the whole one, and where its shape of now lies
+    this.row = null; this.r = null;                    // the row that it is drawn from, and its place there
+    this.free = false;                                 // it may be drawn from the finer row or from the whole level's
+    this.plain = false;                                // (nothing speaks against the whole level's shape)
+    this.light = false;                                // a lighter list may do while the model moves
+    this.pale = false; this.hue = 0; this.alone = false; this.inMap = false; this.culled = true;
+    this.at = 0;                                       // where it stands: a number in the order's places
+    this.x = 0; this.y = 0; this.z = 0; this.rad = 0;  // the ball round its shape, and the one round the whole level's
+    this.X = 0; this.Y = 0; this.Z = 0; this.RAD = 0;
+    this.mm = 0;                                       // (viewer.closeMm)
+    this.inRow = null; this.inT = null;                // the draws that it belongs to
+  }
+}
+
+// Those meshes that something is true of in this picture: emptied at once, for every one of a turn's pictures has 1,100 of them
+class Now {
+  constructor() { this.no = 0; }
+  clear() { this.no ++; }
+  add( m ) { m.userData.inMapNo = this.no; }
+  has( m ) { return m.userData.inMapNo === this.no; }
+}
+
 const isPlain = ( a, Kind, n, normalized ) => !! a && ! a.isInterleavedBufferAttribute && a.array instanceof Kind && a.itemSize === n && a.normalized === normalized;
 
 export class Together {
@@ -106,6 +143,10 @@ export class Together {
     this._set = null;           // the shapes on screen, as show() got them
     this.fineMoving = true;     // false: while the model moves everything is drawn in the shape of the whole level (js/main.js: a device that is too slow for more)
     this.stale = true;          // the parts' looks have to be sorted again (their colours or settings changed)
+    this.news = true;           // something about the parts may have changed since the last picture (viewer.requestRender)
+    this.order = null;          // what they were when they were last asked (_ask): the same one as long as only the view changes
+    this.hides = null;          // by the part's number, for the picture that was sorted last: seen.misses or more, it lies hidden (null: not known, or not asked)
+    this._known = null; this._askAt = 0; this._V = this._V32 = null; this._sides = new Float64Array( 24 );
     this._sorted = null;        // the row they were last sorted for
     this._lookAt = 0;
     this.looks = new Map();     // hash -> [ look ]
@@ -122,8 +163,8 @@ export class Together {
     this._others = null;
     this._home = new Map();
     this._named = false;        // the parts' numbers for the outlines' map stand in the table of places
-    this.inMap = new Set();     // the parts whose face in the outlines' map is drawn together this frame
-    this._ps = new THREE.Matrix4(); this._mv = new THREE.Matrix4(); this._fr = new THREE.Frustum(); this._v4 = new THREE.Vector4(); this._v3 = new THREE.Vector3();
+    this.inMap = new Now();     // the parts whose face in the outlines' map is drawn together this frame
+    this._ps = new THREE.Matrix4(); this._fr = new THREE.Frustum(); this._v4 = new THREE.Vector4();
     this._soon = 0;
     for ( const what of [ 'childadded', 'childremoved' ] ) viewer.root.addEventListener( what, () => { this._others = null; } );
   }
@@ -205,6 +246,7 @@ export class Together {
   _freeRow( T, what ) {
     const L = T[ what ];
     T[ what ] = null;
+    this.news = true;
     if ( ! L ) return;
     for ( const d of [ ...L.draws.values(), L.mapDraw ] ) d?.removeFromParent();
     this.open = this.open.filter( ( d ) => d.row !== L );
@@ -366,6 +408,7 @@ export class Together {
         gl.bindBuffer( gl.ARRAY_BUFFER, R.buffers.get( 'normal' ).buffer ); gl.bufferSubData( gl.ARRAY_BUFFER, s.point * 12, s.nor.array );
         gl.bindBuffer( gl.ARRAY_BUFFER, null );
         s.posAt = s.pos.version; s.norAt = s.nor.version; s.rest = ! s.g.userData.bent;
+        this.news = true;
       }
       if ( left ) this._resend( T );
     }, STILL_MS / 2 );
@@ -421,6 +464,7 @@ export class Together {
         this._bend = this._room = null;
         this._freeRow( T, what );
         T[ what ] = L;
+        this.news = true;   // (from now on they are drawn from it)
         if ( L.poses ) this._freeRow( T, 'live' );
       } catch ( e ) { this.fail( e ); }
     };
@@ -642,73 +686,85 @@ export class Together {
       T = this.table;
     }
     const F = this.fine;
+    if ( ! this.order || ! this._holds( this.order, T, F, hulls ) ) this.order = this._ask( T, F, hulls );
+    this._see( this.order, T, F, cam );
+    return true;
+  }
+
+  // Has only the view changed since the parts were asked? Whoever changes something about them asks for a picture (viewer.requestRender), and
+  // that is news. (Asked for every picture of a turn: nothing here goes through all the parts)
+  _holds( O, T, F, hulls ) {
+    const v = this.v;
+    if ( ! this.onTheMove || this.news || this.stale || O.T !== T || O.F !== F || O.hulls !== hulls || ! this._others || v._motionParts || v._motionPoses || v._motionFresh || v._ap.anim ) return false;
+    if ( this._changed( T ) ) { this.stale = true; return false; }
+    // (what changed without a word is found all the same, within half a second)
+    const all = this._known;
+    this._askAt = ( this._askAt + 1 ) % ASK_EVERY;
+    for ( let i = this._askAt; i < all.length; i += ASK_EVERY ) if ( this._other( all[ i ], O ) ) return false;
+    return true;
+  }
+  // is this part another than when it was asked?
+  _other( q, O ) {
+    const m = q.p.mesh || null;
+    if ( q.m !== m || m && q.shown !== m.visible ) return true;
+    if ( ! m || ! m.visible ) return false;
+    return q.g !== m.geometry || q.material !== m.material || q.order !== m.renderOrder || q.stencil !== q.p.mat.stencilRef || q.hung !== hangs( m ) || O.stands && ! sameNumbers( m.matrix.elements, m.matrixWorld.elements );
+  }
+
+  // Every part asked: what is it now? The answer is a new order
+  _ask( T, F, hulls ) {
+    const v = this.v, root = v.root;
+    this.news = false;
     if ( this.stale || this._changed( T ) ) {
       this._sortLooks( T );
       if ( F ) for ( const f of F.list ) f.look = T.slots.get( f.id )?.look || null;
     }
-    v.scene.updateMatrixWorld(); // (all parts: three.js' own walk will not come by those drawn together)
-    cam.updateMatrixWorld();
-    const places = this._tablePlaces().value, table = places.image.data, mv = this._mv, e = mv.elements;
-    this._ps.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse );
-    this._fr.setFromProjectionMatrix( this._ps, cam.coordinateSystem, cam.reversedDepth );
-    for ( const d of this.open ) { d._multiDrawCount = 0; d.visible = false; }
-    this.open.length = 0;
     if ( ! this._others ) {
       const own = new Set();
       for ( const p of v.parts.values() ) if ( p.mesh ) { own.add( p.mesh ); own.add( p.hullMesh ); }
       const groups = new Set( [ ...this.tables.values() ].map( ( t ) => t.group ) );
       this._others = root.children.filter( ( o ) => ! own.has( o ) && ! groups.has( o ) );
     }
+    const stands = this._stand();
     // a Play that the chip puts together (js/muscle_motion.js _light): what bends is drawn from its row of poses
     const keys = v._motionPoses, play = keys && ! hulls && this.shows( keys ) ? T.posed : null;
     if ( play ) this._frameOf( play, keys.now ); else v._motionFresh?.();
-    let changed = false, bent = false, parts = 0, posed = 0, fine = 0;
-    // (a picture of a movement: each part from the lightest list that shows no difference; 0: the full lists)
-    const may = this.onTheMove && T.light ? this.lighter.offPerMetre( cam, this._ps, v.picture.tall ) : 0, S = this.seen;
-    if ( ! may ) { this.lighter.rested(); S.rested(); }
-    // (which parts are shown at all, which of them see-through, and where they stand, but for those that a Play moves: the looks at what is seen hold for that)
-    let shown = 17, n = 0;
-    for ( const [ id, p ] of v.parts ) {
-      const m = p.mesh;
-      n ++;
-      if ( ! m?.visible ) continue;
-      shown = Math.imul( shown, 31 ) + n * 2 + ( m.material !== p.mat && m.material.userData.away ? 1 : 0 ) | 0;
-      if ( v._motionParts?.has( id ) ) continue;
-      const w = m.matrixWorld.elements;
-      shown = Math.imul( shown, 31 ) + ( w[ 12 ] * 1e5 + w[ 13 ] * 3e6 + w[ 14 ] * 9e7 | 0 ) | 0;
-    }
-    S.begins( shown );
-    if ( v._ap.anim ) S.forget();   // (a spread opens or closes)
-    const none = may && ! hulls ? S.hidden( cam ) : null;   // (the finished picture does not go by it: thin things that no dot of a look met can be seen in it)
-    let out = 0, saved = 0;
-    const perMm = F ? v.closeUpTo( FINE_TO ) : 0;
     if ( ! this._named ) {
-      this._named = changed = true;
+      this._named = this._write = true;
+      const table = this._tablePlaces().value.image.data;
       for ( const s of T.list ) { const u = s.p.mesh?.userData.idMat?.uniforms; if ( u ) { table[ s.n * 16 + 12 ] = u.uId.value; table[ s.n * 16 + 13 ] = u.uNum ? u.uNum.value : 0; } }
     }
-    this.last.drawn = 0;
-    const map = this.walkMap, main = this.walkMain, pales = this._paleNow, between = this._between, curved = this._curved;
-    map.length = main.length = pales.length = between.length = curved.length = 0;
+    let all = this._known;
+    if ( all?.length !== v.parts.size ) { all = this._known = []; for ( const [ id, p ] of v.parts ) all.push( new Known( all.length, id, p ) ); }
+    // list: what is drawn from a row, or named in the outlines' map from one; at: the places that they stand in (most stand where the one before stands)
+    const O = { T, F, hulls, stands, list: [], at: [], shown: 17, posed: 0, bent: 0, alone: 0 }, at = O.at;
+    const map = this.walkMap, main = this.walkMain, between = this._between, curved = this._curved;
+    map.length = main.length = between.length = curved.length = 0;
     map.push( T.group ); main.push( T.group );
     if ( F ) { map.push( F.group ); main.push( F.group ); }
     for ( const o of this._others ) { map.push( o ); main.push( o ); }
     this.inMap.clear();
-    for ( const [ id, p ] of v.parts ) {
-      const m = p.mesh;
+    let bent = false, shown = 17;
+    for ( const q of all ) {
+      const { id, p } = q, m = q.m = p.mesh || null;
       if ( ! m ) continue;
       if ( hulls && p.hullMesh.visible ) main.push( p.hullMesh );
+      q.shown = m.visible;
       if ( ! m.visible ) continue;
-      const pale = m.material !== p.mat && !! m.material.userData.away, q = play?.slots.get( id ), whole = T.slots.get( id );
-      // (what is looked at closely: from the finer level's row. In the shape of the whole level: a see-through part, for those go from the back to the front,
-      // one that lies hidden or so far off that nobody sees the difference, and every one while the model moves if this device is too slow for more)
-      const f = F?.slots.get( id ), own = !! f?.look && f.g === m.geometry, rests = own && f.rest && whole.rest && ! f.g.userData.bent && ! whole.g.userData.bent;
-      const hid = !! none && ! pale && !! whole && none[ whole.n ] >= S.misses;
-      const plain = rests && ( pale || ( hid || this.onTheMove && ! this.fineMoving || this._farther( whole.g, m, cam, perMm * v.closeMm( p ) ) ) && m.material === p.mat && ! m.children.some( ( c ) => c.visible ) );
-      const s = own && ! plain ? f : whole;
-      let row = s === f ? F : T, r = s;   // the row it is drawn from, and its place there
-      if ( q && q.g === m.geometry ) { posed ++; row = play; r = q; }
+      const g = q.g = m.geometry, w = m.matrixWorld.elements, pale = m.material !== p.mat && !! m.material.userData.away, hung = hangs( m );
+      q.material = m.material; q.order = m.renderOrder; q.stencil = p.mat.stencilRef; q.hung = hung;
+      // (which parts are shown at all, which of them see-through, and where they stand, but for those that a Play moves: the looks at what is seen hold for that)
+      shown = Math.imul( shown, 31 ) + q.n * 2 + ( pale ? 1 : 0 ) | 0;
+      if ( ! v._motionParts?.has( id ) ) shown = Math.imul( shown, 31 ) + ( w[ 12 ] * 1e5 + w[ 13 ] * 3e6 + w[ 14 ] * 9e7 | 0 ) | 0;
+      // What is looked at closely: from the finer level's row. In the shape of the whole level: a see-through part, for those go from the back to the
+      // front; and in _see one that lies hidden or so far off that nobody sees the difference, and every one while the model moves if this device is too slow for more
+      const whole = T.slots.get( id ) || null, f = F?.slots.get( id ), own = !! f?.look && f.g === g, rests = own && f.rest && !! whole?.rest && ! f.g.userData.bent && ! whole.g.userData.bent;
+      const s = own && ! ( rests && pale ) ? f : whole, posed = play?.slots.get( id );
+      let row = s === f ? F : T, r = s;
+      if ( posed && posed.g === g ) { O.posed ++; row = play; r = posed; }
       else {
-        const same = plain || !! s && s.g === m.geometry && s.pos === s.g.attributes.position;
+        const same = rests || !! s && s.g === g && s.pos === g.attributes.position;
+        if ( rests ) { whole.posAt = whole.pos.version; whole.norAt = whole.nor.version; }
         if ( same && s.rest && ! s.g.userData.bent ) { s.posAt = s.pos.version; s.norAt = s.nor.version; }   // (bent, and put back since: the row holds that very shape)
         const still = same && s.posAt === s.pos.version && s.norAt === s.nor.version;
         if ( ! still ) {
@@ -722,63 +778,115 @@ export class Together {
       }
       // (its face in the outlines' map is the same whatever it is drawn with; a see-through one is not in it)
       const inMap = m.layers.isEnabled( ID_LAYER ), hue = ! pale ? 0 : row === T ? this._paleOf( m.material ) : - 1;
-      let hung = false; // something is drawn along with it
-      for ( const c of m.children ) if ( c.visible ) { hung = true; if ( c.material?.transparent && c.renderOrder === 2 ) between.push( c ); }
+      if ( hung ) for ( const c of m.children ) if ( c.visible && c.material?.transparent && c.renderOrder === 2 ) between.push( c ); // (drawn along with it)
       const alone = hung || ( pale ? hue < 0 || m.renderOrder !== 2 : m.material !== p.mat || p.mat.stencilRef !== 0 || m.renderOrder !== 0 );
       if ( inMap ) this.inMap.add( m );
       if ( alone ) {
-        if ( row === play ) m.geometry.userData.fresh?.();   // (three.js draws its own points)
+        if ( row === play ) g.userData.fresh?.();   // (three.js draws its own points)
         main.push( m ); if ( pale ) between.push( m ); if ( ! inMap ) continue;
       }
-      if ( m.frustumCulled && ! this._fr.intersectsObject( m ) ) { if ( ! alone ) parts ++; continue; }
-      // its place, as three.js works it out: the rows of the matrix
-      mv.multiplyMatrices( cam.matrixWorldInverse, m.matrixWorld );
-      const at = r.n * 16;
-      let list = r, back = 1, off = 0;
-      if ( may && ! alone && ( row === T || row === F && rests ) ) {
-        let light = lighterOf( whole, e, may );   // (far enough off while the model moves: the finer shape is not needed either)
+      q.whole = whole; q.s = s; q.row = row; q.r = r; q.pale = pale; q.hue = hue; q.alone = alone; q.inMap = inMap; q.culled = m.frustumCulled;
+      q.free = row === F && rests; q.plain = m.material === p.mat && ! hung; q.light = ! alone && whole !== null && ( row === T || q.free );
+      q.inRow = q.inT = null;
+      if ( ! at.length || w !== at[ at.length - 1 ] && ! sameNumbers( w, at[ at.length - 1 ] ) ) at.push( w );
+      q.at = at.length - 1;
+      const b = ballOf( g ), B = whole ? ballOf( whole.g ) : b;
+      q.x = b.center.x; q.y = b.center.y; q.z = b.center.z; q.rad = b.radius * ( stands ? 1.000001 : m.matrixWorld.getMaxScaleOnAxis() );
+      q.X = B.center.x; q.Y = B.center.y; q.Z = B.center.z; q.RAD = B.radius;
+      if ( F ) q.mm = v.closeMm( p );
+      O.list.push( q );
+    }
+    O.shown = shown; O.bent = curved.length + O.posed; O.alone = main.length - ( F ? 2 : 1 ) - this._others.length;
+    if ( T.live && T.live.to ) this._sendLive( T.live );
+    if ( curved.length >= LIVE_FROM && ! this._bend && ! curved.every( ( id ) => T.live?.slots.has( id ) ) ) this.bend( curved );
+    if ( bent ) this._resend( T );
+    return O;
+  }
+
+  // The parts of an order as the camera sees them: which are in the picture, and which list each is drawn from
+  _see( O, T, F, cam ) {
+    const v = this.v, S = this.seen, places = this._tablePlaces().value, table = places.image.data, P = this._sides, a = cam.matrixWorldInverse.elements;
+    cam.updateMatrixWorld();
+    this._ps.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse );
+    this._fr.setFromProjectionMatrix( cam.projectionMatrix, cam.coordinateSystem, cam.reversedDepth );   // (the sides of the picture, as the camera sees them)
+    this._fr.planes.forEach( ( { normal: n, constant }, i ) => { P[ i * 4 ] = n.x; P[ i * 4 + 1 ] = n.y; P[ i * 4 + 2 ] = n.z; P[ i * 4 + 3 ] = constant; } );
+    for ( const d of this.open ) { d._multiDrawCount = 0; d.visible = false; }
+    this.open.length = 0;
+    // The places as three.js works them out: the rows of the model-view matrix
+    const n = O.at.length * 12;
+    if ( ! this._V || this._V.length < n ) { this._V = new Float64Array( n ); this._V32 = new Float32Array( n ); }
+    const V = this._V, V32 = this._V32;
+    for ( let k = 0, j = 0; k < O.at.length; k ++ ) {
+      const w = O.at[ k ];
+      for ( let r = 0; r < 3; r ++ ) for ( let c = 0; c < 16; c += 4, j ++ ) V32[ j ] = V[ j ] = a[ r ] * w[ c ] + a[ r + 4 ] * w[ c + 1 ] + a[ r + 8 ] * w[ c + 2 ] + a[ r + 12 ] * w[ c + 3 ];
+    }
+    // (a picture of a movement: each part from the lightest list that shows no difference; 0: the full lists)
+    const may = this.onTheMove && T.light ? this.lighter.offPerMetre( cam, this._ps, v.picture.tall ) : 0;
+    if ( ! may ) { this.lighter.rested(); S.rested(); }
+    S.begins( O.shown );
+    if ( v._ap.anim ) S.forget();   // (a spread opens or closes)
+    const none = this.hides = may && ! O.hulls ? S.hidden( cam ) : null, misses = S.misses;   // (the finished picture does not go by it: thin things that no dot of a look met can be seen in it)
+    const reach = F ? v.closeUpTo( FINE_TO ) : 0, coarse = this.onTheMove && ! this.fineMoving, pales = this._paleNow;
+    let changed = this._write, parts = 0, fine = 0, out = 0, saved = 0;
+    this._write = false;
+    pales.length = 0;
+    this.last.drawn = 0;
+    for ( const q of O.list ) {
+      const k = q.at * 12, whole = q.whole, x = V[ k ] * q.x + V[ k + 1 ] * q.y + V[ k + 2 ] * q.z + V[ k + 3 ], y = V[ k + 4 ] * q.x + V[ k + 5 ] * q.y + V[ k + 6 ] * q.z + V[ k + 7 ], z = V[ k + 8 ] * q.x + V[ k + 9 ] * q.y + V[ k + 10 ] * q.z + V[ k + 11 ];
+      if ( q.culled && beside( P, x, y, z, - q.rad ) ) { if ( ! q.alone ) parts ++; continue; }
+      const near = - ( V[ k + 8 ] * q.X + V[ k + 9 ] * q.Y + V[ k + 10 ] * q.Z + V[ k + 11 ] ) - q.RAD, hid = none !== null && whole !== null && ! q.pale && none[ q.n ] >= misses;
+      let row = q.row, list = q.r;
+      if ( q.free && q.plain && ( hid || coarse || near > reach * q.mm ) ) { row = T; list = whole; }
+      const at = q.n * 16;
+      let back = 1, off = 0;
+      if ( may && q.light ) {
+        let light = lighterOf( whole, near, may );   // (far enough off while the model moves: the finer shape is not needed either)
         if ( hid && whole.least && whole.least.count < light.count ) { saved += light.count - whole.least.count; light = whole.least; }
-        if ( light !== whole ) { list = light; row = T; } else if ( row === T ) list = s;
+        if ( light !== whole ) { list = light; row = T; }
         if ( hid ) {
           // (further back, along the line from the eye: by as much as its own surface and that over it may be off)
-          const near = nearestOf( whole, e ), b = whole.g.boundingSphere;
           off = light === whole ? 0 : light.off;
-          back = 1 + ( off + may * Math.max( 0, near ) ) / Math.max( near, ( near + b.radius ) / 2, 0.05 );
-          for ( let i = 0; i < 15; i ++ ) if ( ( i & 3 ) !== 3 ) e[ i ] *= back;
+          back = 1 + ( off + may * Math.max( 0, near ) ) / Math.max( near, ( near + q.RAD ) / 2, 0.05 );
           out ++;
         }
       }
-      if ( ! changed ) { if ( table[ at + 15 ] !== Math.fround( 1 / back ) ) changed = true; else for ( let i = 0; i < 12; i ++ ) if ( table[ at + i ] !== Math.fround( e[ ( i & 3 ) * 4 + ( i >> 2 ) ] ) ) { changed = true; break; } }
-      if ( changed ) { for ( let i = 0; i < 12; i ++ ) table[ at + i ] = e[ ( i & 3 ) * 4 + ( i >> 2 ) ]; table[ at + 15 ] = 1 / back; }
-      if ( ! alone ) {
+      const by = back === 1 ? 1 : Math.fround( 1 / back );
+      if ( ! changed ) { if ( table[ at + 15 ] !== by || back !== 1 ) changed = true; else for ( let i = 0; i < 12; i ++ ) if ( table[ at + i ] !== V32[ k + i ] ) { changed = true; break; } }
+      if ( changed ) { if ( back === 1 ) for ( let i = 0; i < 12; i ++ ) table[ at + i ] = V32[ k + i ]; else for ( let i = 0; i < 12; i ++ ) table[ at + i ] = V[ k + i ] * back; table[ at + 15 ] = by; }
+      if ( ! q.alone ) {
         parts ++;
-        if ( pale ) { if ( table[ at + 14 ] !== hue ) { table[ at + 14 ] = hue; changed = true; } s.z = this._depth( m ); s.now = list; pales.push( s ); }
-        else this._add( this._draw( row, s.look, p.mat ), list );
+        if ( q.pale ) { if ( table[ at + 14 ] !== q.hue ) { table[ at + 14 ] = q.hue; changed = true; } const s = q.s; s.z = this._depth( q.m ); s.now = list; pales.push( s ); }
+        else this._add( row === T ? q.inT ||= this._draw( T, whole.look, q.p.mat ) : q.inRow ||= this._draw( row, q.s.look, q.p.mat ), list );
       }
       if ( row === F ) fine ++;
-      if ( inMap ) S.draws( r.n, off );
-      if ( inMap ) this._add( row.mapDraw ||= this._runs( row, v.ink.togetherMaterial( this._tablePlaces(), !! row.poses ), ID_LAYER ), list );
+      if ( q.inMap ) { S.draws( q.n, off ); this._add( row.mapDraw ||= this._runs( row, v.ink.togetherMaterial( this._tablePlaces(), !! row.poses ), ID_LAYER ), list ); }
     }
     if ( may && none ) S.saves( saved * 2, this.last.drawn );
-    if ( T.live && T.live.to ) this._sendLive( T.live );
-    if ( curved.length >= LIVE_FROM && ! this._bend && ! curved.every( ( id ) => T.live?.slots.has( id ) ) ) this.bend( curved );
-    if ( pales.length ) this._fromBehind( T, pales, between );
+    if ( pales.length ) this._fromBehind( T, pales, this._between );
     if ( changed ) places.needsUpdate = true;
     // (sent before the first draw: in the middle of a picture it would cut the chip's work in two)
     const r = v.renderer;
     r.initTexture( places );
     if ( this.tones ) r.initTexture( this.tones.value );
-    if ( bent ) this._resend( T );
-    this.last.parts = parts; this.last.alone = main.length - ( F ? 2 : 1 ) - this._others.length; this.last.bent = curved.length + posed; this.last.posed = posed; this.last.fine = fine; this.last.out = out;
+    this.last.parts = parts; this.last.alone = O.alone; this.last.bent = O.bent; this.last.posed = O.posed; this.last.fine = fine; this.last.out = out;
     this.last.draws = this.last.runs = 0;
     for ( const d of this.open ) if ( d.layers.mask === 1 ) { this.last.draws ++; this.last.runs += d._multiDrawCount; }
-    return true;
   }
 
-  // is all of a part further away than that?
-  _farther( g, m, cam, reach ) {
-    const b = g.boundingSphere;
-    return !! b && - this._v3.copy( b.center ).applyMatrix4( m.matrixWorld ).applyMatrix4( cam.matrixWorldInverse ).z - b.radius > reach;
+  // Every part's place in the world. What turns is the camera; the model stands still, and of its parts only those have moved that a spread or a
+  // movement moves. (three.js works all of them out for every picture, 2,200 objects.) False: the model itself stands somewhere else (js/speedtest.js)
+  _stand() {
+    const { root, scene, parts } = this.v;
+    root.updateWorldMatrix( true, false );
+    if ( ! sameNumbers( root.matrixWorld.elements, UNIT ) ) { scene.updateMatrixWorld(); return false; }
+    for ( const p of parts.values() ) {
+      const m = p.mesh;
+      if ( ! m ) continue;
+      const moved = ! sameNumbers( m.matrix.elements, m.matrixWorld.elements );
+      if ( moved ) m.matrixWorld.copy( m.matrix );
+      if ( m.children.length ) for ( const c of m.children ) c.updateMatrixWorld( moved );
+    }
+    return true;
   }
 
   // the see-through parts, the furthest first: the very order three.js puts them in (WebGLRenderLists). What it draws among
