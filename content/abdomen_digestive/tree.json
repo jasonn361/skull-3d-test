@@ -1,0 +1,119 @@
+{
+ "version": 2,
+ "section": {
+  "id": "abdomen_digestive"
+ },
+ "label": {
+  "vi": "Hệ tiêu hóa ở bụng",
+  "en": "Digestive system of the abdomen"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "o_abdomen",
+   "label": {
+    "vi": "Bụng",
+    "en": "Abdomen"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "digestive",
+     "children": [
+      "organ.oesophagus_abdominal",
+      {
+       "kind": "group",
+       "id": "o_peritoneum",
+       "label": {
+        "vi": "Phúc mạc",
+        "en": "Peritoneum"
+       },
+       "children": [
+        "organ.lesser_omentum",
+        "organ.greater_omentum",
+        "organ.transverse_mesocolon",
+        "organ.parietal_peritoneum"
+       ]
+      },
+      "organ.stomach",
+      {
+       "kind": "group",
+       "id": "o_small_intestine",
+       "label": {
+        "vi": "Ruột non",
+        "en": "Small intestine"
+       },
+       "children": [
+        {
+         "part": "organ.duodenum",
+         "langs": [
+          "en"
+         ]
+        },
+        "organ.jejunum",
+        "organ.ileum",
+        "organ.mesentery"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "o_large_intestine",
+       "label": {
+        "vi": "Ruột già",
+        "en": "Large intestine"
+       },
+       "children": [
+        "organ.caecum",
+        "organ.appendix",
+        "organ.ascending_colon",
+        "organ.transverse_colon",
+        "organ.descending_colon"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "o_duodenum_pancreas",
+       "label": {
+        "vi": "Khối tá tụy",
+        "en": "Duodenum and pancreas"
+       },
+       "langs": [
+        "vi"
+       ],
+       "children": [
+        "organ.duodenum",
+        "organ.pancreas"
+       ]
+      },
+      {
+       "part": "organ.pancreas",
+       "langs": [
+        "en"
+       ]
+      },
+      "organ.spleen",
+      {
+       "kind": "group",
+       "id": "o_liver_biliary",
+       "label": {
+        "vi": "Gan và đường mật",
+        "en": "Liver and biliary tract"
+       },
+       "children": [
+        "organ.liver",
+        "organ.falciform_ligament",
+        "organ.coronary_ligament",
+        "organ.right_hepatic_duct",
+        "organ.left_hepatic_duct",
+        "organ.common_hepatic_duct",
+        "organ.gallbladder",
+        "organ.cystic_duct",
+        "organ.bile_duct"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

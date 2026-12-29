@@ -1,5 +1,7 @@
 """The chest organs: everything the page needs besides the GLBs (built by tools/organs and
 LAYER=organ REGION=thorax|neck sh tools/muscles/run_all.sh).   python3 tools/organs/build_content.py [member ...]
+Another set of organs has its own data.py, landmark_data.py, landmark_facts.py, english.py and pieces.py in a folder of its
+own: ORGANS=belly python3 tools/organs/build_content.py [member ...]   (tools/organs/belly).
 
 Writes, for each member (data.py MEMBERS: the organs of one body system in one region, a layer of that region with a
 switch of its own; never a region of its own in the picker)
@@ -19,6 +21,8 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
+if os.environ.get('ORGANS'):
+    sys.path.insert(0, os.path.join(HERE, os.environ['ORGANS']))
 import data as D  # noqa: E402
 import landmark_data as LD  # noqa: E402
 import landmark_facts as LF  # noqa: E402
@@ -122,7 +126,17 @@ ORGAN_TYPES = {
     'continuation_of': {'a': ['vessel', 'organ'], 'b': ['vessel', 'organ'], 'phrase_a': {'vi': 'chạy tiếp theo {b}', 'en': 'continuation of {b}'},
                         'phrase_b': {'vi': 'tiếp tục thành {a}', 'en': 'continues as {a}'}},
 }
+LOOK.update(getattr(D, 'LOOK', {}))
+ORGAN_TYPES.update(getattr(D, 'TYPES', {}))
 LAYERS = {l['id']: l for l in read('content/layers.json')['layers']}
+# each language with sentences and sources of its own (belly/data.py LOCALIZED): the language of every source
+LOCALIZED = getattr(D, 'LOCALIZED', False)
+LANG = {s['id']: s.get('lang', 'en') for s in [*read('content/sources.json')['sources'], *D.SOURCES]}
+# rows of the parts list that one language alone has: (heading or member, row): its languages (js/joined.js treeIn)
+LISTED = getattr(D, 'LISTED', {})
+LICENCE = getattr(D, 'LICENCE', 'Models derived from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). '
+                                'Modified; the pericardium and the pleura are built on them. Shared under CC BY-SA 4.0 '
+                                '(https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html')
 
 
 def build(MID):
@@ -136,15 +150,17 @@ def build(MID):
     facts, cards, entities, relations, problems = [], [], [], [], []
 
     def fact(fid, about, kind, vi, en, sources, depth='core', **extra):
+        text = {lang: t for lang, t in (('vi', vi), ('en', en)) if t}            # (None: a language whose books do not teach it)
         if len(set(sources)) < 2:
             problems.append(f'{fid}: fewer than two sources')
-        f = {'id': fid, 'about': about, 'kind': kind, 'text': {'vi': vi, 'en': en}, 'depth': depth, 'status': 'cross_checked',
-             'sources': [{'ref': s} for s in sources], **extra}
+        problems.extend(f'{fid}: fewer than two sources in {lang}' for lang in text if LOCALIZED and len({s for s in sources if LANG.get(s) == lang}) < 2)
+        f = {'id': fid, 'about': about, 'kind': kind, 'text': text, 'depth': depth, 'status': 'cross_checked',
+             'sources': [{'ref': s} for s in sources], **({'langs': list(text)} if len(text) == 1 else {}), **extra}
         facts.append(f)
         return f
 
     def line(f):
-        return {'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]}
+        return {**f['text'], 'facts_in_text': [f['id']], **({'langs': f['langs']} if 'langs' in f else {})}
 
     # ---------------------------------------------------------------- parts, cards, facts
     parts, seen = [], set()
@@ -224,6 +240,11 @@ def build(MID):
         for i, (vi_, en_, src, depth) in enumerate(LF.LINES.get(row[0], [])):
             fact(f'f.{row[0]}.{"identity" if not i else "more" if i == 1 else f"more{i}"}', row[0], 'relation' if i else 'identity', vi_, en_, src, depth)
 
+    only = {f['id']: f['langs'] for f in facts if 'langs' in f}
+    for r in relations:                                                          # (what one language alone says is a row of that language)
+        if r['fact'] in only:
+            r['langs'] = only[r['fact']]
+
     # ---------------------------------------------------------------- models
     lv = report['levels']
     manifest = {
@@ -232,9 +253,7 @@ def build(MID):
         'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
         'classes': {layer + '_system': system},
         'parts': parts, 'vertex_data': report.get('vertex_data'),
-        'licence': 'Models derived from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). '
-                   'Modified; the pericardium and the pleura are built on them. Shared under CC BY-SA 4.0 '
-                   '(https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html',
+        'licence': LICENCE,
         'source': report.get('source'),
         'landmarks': {'file': f'models/{MID}/landmarks.json', 'count': 0},
     }
@@ -251,18 +270,23 @@ def build(MID):
             write(f'models/{MID}/{fn}', empty, True)
 
     # ---------------------------------------------------------------- tree, pack, registry
-    def node(x):
+    def node(x, under):
+        langs = LISTED.get((under, x))
         if x not in groups:
-            return x
+            return {'part': x, 'langs': langs} if langs else x
         g = groups[x]
-        return {'kind': 'group', 'id': x, 'label': {'vi': cap(g[1]), 'en': cap(g[2])}, 'children': [node(c) for c in g[4]]}
-    placed = [e for x in D.TOP[MID] for e in leaves(x)]
-    for eid in seen:
-        if placed.count(eid) != 1:
-            problems.append(f'{eid}: listed {placed.count(eid)} times in the tree')
+        return {'kind': 'group', 'id': x, 'label': {'vi': cap(g[1]), 'en': cap(g[2])}, **({'langs': langs} if langs else {}), 'children': [node(c, x) for c in g[4]]}
+
+    def listed(x, under, lang):
+        if lang not in LISTED.get((under, x), ('vi', 'en')):
+            return []
+        return [x] if x not in every else [e for c in every[x][4] for e in listed(c, x, lang)]
+    for lang in ('vi', 'en'):
+        placed = [e for x in D.TOP[MID] for e in listed(x, MID, lang)]
+        problems += [f'{eid}: listed {placed.count(eid)} times in the tree ({lang})' for eid in seen if placed.count(eid) != 1]
     tree = {'version': 2, 'section': {'id': MID}, 'label': M['label'],
             'nodes': [{'kind': 'region', 'id': P['region_node'][0], 'label': P['region_node'][1],
-                       'children': [{'kind': 'layer', 'layer': layer, 'children': [node(x) for x in D.TOP[MID]]}]}]}
+                       'children': [{'kind': 'layer', 'layer': layer, 'children': [node(x, MID) for x in D.TOP[MID]]}]}]}
     C = f'content/{MID}/'
     old_cards = read(C + 'cards.json')['cards'] if exists(C + 'cards.json') else []
     keep = [c for c in old_cards if c.get('source') and c['id'] not in {x['id'] for x in cards}]   # landmark cards from the landmark tool
@@ -314,7 +338,7 @@ def build(MID):
             continue
         regions = [r for r in reg['regions'] if r['id'] != MID]
         before = [m for m in PLACE if PLACE[m] == PLACE[MID]]
-        before = before[:before.index(MID)] + (['heart_vessels'] if MID != 'thorax_heart' else [])      # (in the order of the layers)
+        before = before[:before.index(MID)] + getattr(D, 'BEFORE', ['heart_vessels'] if MID != 'thorax_heart' else [])      # (in the order of the layers)
         after = [i for i, r in enumerate(regions) if r['id'] in (*P['after'], *before)]
         at = max(after) + 1
         reg['regions'] = regions[:at] + [member] + regions[at:]
@@ -334,7 +358,7 @@ def build(MID):
     for s in D.SOURCES + LF.SOURCES + EN.SOURCES:
         if s['id'] in used and s['id'] not in have:
             S['sources'].append({'id': s['id'], 'title': s['title'], 'publisher': s['publisher'], 'url': s['url'],
-                                 'licence': 'CC BY-SA 4.0' if s['publisher'] == 'wikipedia' else 'not stated; read and cite only',
+                                 'licence': s.get('licence') or ('CC BY-SA 4.0' if s['publisher'] == 'wikipedia' else 'not stated; read and cite only'),
                                  'use': 'cite', 'lang': s.get('lang', 'en')})
     missing = sorted(used - {x['id'] for x in S['sources']})
     if missing:

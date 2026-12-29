@@ -1,0 +1,283 @@
+{
+ "version": 1,
+ "pack": "abdomen_digestive",
+ "about": "The digestive system of the abdomen (tools/organs/build_content.py abdomen_digestive).",
+ "entities": [
+  {
+   "id": "organ.oesophagus_abdominal",
+   "layer": "organ",
+   "names": {
+    "vi": "phần bụng của thực quản",
+    "en": "abdominal part of the oesophagus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.lesser_omentum",
+   "layer": "organ",
+   "names": {
+    "vi": "mạc nối nhỏ",
+    "en": "lesser omentum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.greater_omentum",
+   "layer": "organ",
+   "names": {
+    "vi": "mạc nối lớn",
+    "en": "greater omentum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.transverse_mesocolon",
+   "layer": "organ",
+   "names": {
+    "vi": "mạc treo kết tràng ngang",
+    "en": "transverse mesocolon",
+    "vi_alt": [
+     "mạc treo đại tràng ngang"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.parietal_peritoneum",
+   "layer": "organ",
+   "names": {
+    "vi": "phúc mạc thành",
+    "en": "parietal peritoneum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.stomach",
+   "layer": "organ",
+   "names": {
+    "vi": "dạ dày",
+    "en": "stomach",
+    "vi_alt": [
+     "vị"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.jejunum",
+   "layer": "organ",
+   "names": {
+    "vi": "hỗng tràng",
+    "en": "jejunum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.ileum",
+   "layer": "organ",
+   "names": {
+    "vi": "hồi tràng",
+    "en": "ileum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.mesentery",
+   "layer": "organ",
+   "names": {
+    "vi": "mạc treo ruột non",
+    "en": "mesentery",
+    "vi_alt": [
+     "mạc treo tiểu tràng"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.caecum",
+   "layer": "organ",
+   "names": {
+    "vi": "manh tràng",
+    "en": "caecum",
+    "vi_alt": [
+     "ruột tịt"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.appendix",
+   "layer": "organ",
+   "names": {
+    "vi": "ruột thừa",
+    "en": "appendix",
+    "vi_alt": [
+     "trùng tràng"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.ascending_colon",
+   "layer": "organ",
+   "names": {
+    "vi": "kết tràng lên",
+    "en": "ascending colon",
+    "vi_alt": [
+     "đại tràng lên"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.transverse_colon",
+   "layer": "organ",
+   "names": {
+    "vi": "kết tràng ngang",
+    "en": "transverse colon",
+    "vi_alt": [
+     "đại tràng ngang"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.descending_colon",
+   "layer": "organ",
+   "names": {
+    "vi": "kết tràng xuống",
+    "en": "descending colon",
+    "vi_alt": [
+     "đại tràng xuống"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.duodenum",
+   "layer": "organ",
+   "names": {
+    "vi": "tá tràng",
+    "en": "duodenum",
+    "vi_alt": [
+     "ruột tá"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.pancreas",
+   "layer": "organ",
+   "names": {
+    "vi": "tụy",
+    "en": "pancreas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.spleen",
+   "layer": "organ",
+   "names": {
+    "vi": "lách",
+    "en": "spleen",
+    "vi_alt": [
+     "tỳ"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.liver",
+   "layer": "organ",
+   "names": {
+    "vi": "gan",
+    "en": "liver"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.falciform_ligament",
+   "layer": "organ",
+   "names": {
+    "vi": "dây chằng liềm",
+    "en": "falciform ligament",
+    "vi_alt": [
+     "mạc chằng liềm"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.coronary_ligament",
+   "layer": "organ",
+   "names": {
+    "vi": "dây chằng vành",
+    "en": "coronary ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_hepatic_duct",
+   "layer": "organ",
+   "names": {
+    "vi": "ống gan phải",
+    "en": "right hepatic duct"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.left_hepatic_duct",
+   "layer": "organ",
+   "names": {
+    "vi": "ống gan trái",
+    "en": "left hepatic duct"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.common_hepatic_duct",
+   "layer": "organ",
+   "names": {
+    "vi": "ống gan chung",
+    "en": "common hepatic duct"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.gallbladder",
+   "layer": "organ",
+   "names": {
+    "vi": "túi mật",
+    "en": "gallbladder"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.cystic_duct",
+   "layer": "organ",
+   "names": {
+    "vi": "ống túi mật",
+    "en": "cystic duct"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.bile_duct",
+   "layer": "organ",
+   "names": {
+    "vi": "ống mật chủ",
+    "en": "bile duct"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.oesophagus_thoracic",
+   "layer": "organ",
+   "names": {
+    "vi": "phần ngực của thực quản",
+    "en": "thoracic part of the oesophagus"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

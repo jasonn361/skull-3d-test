@@ -1,0 +1,472 @@
+{
+ "version": 1,
+ "pack": "abdomen_digestive",
+ "about": "organ -> organ, bone or muscle (branch_of, ventilates: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; opens_into, covers, passes_through, borders); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.organ.stomach.borders.organ.liver",
+   "type": "borders",
+   "a": "organ.stomach",
+   "b": "organ.liver",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_stomach.next_to_liver"
+  },
+  {
+   "id": "r.organ.stomach.borders.muscle.diaphragm",
+   "type": "borders",
+   "a": "organ.stomach",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_stomach.next_to_diaphragm"
+  },
+  {
+   "id": "r.organ.stomach.borders.organ.pancreas",
+   "type": "borders",
+   "a": "organ.stomach",
+   "b": "organ.pancreas",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_stomach.next_to_pancreas"
+  },
+  {
+   "id": "r.organ.stomach.borders.organ.spleen",
+   "type": "borders",
+   "a": "organ.stomach",
+   "b": "organ.spleen",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_stomach.next_to_spleen"
+  },
+  {
+   "id": "r.organ.stomach.borders.organ.transverse_colon",
+   "type": "borders",
+   "a": "organ.stomach",
+   "b": "organ.transverse_colon",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_stomach.next_to_transverse_colon"
+  },
+  {
+   "id": "r.organ.duodenum.borders.organ.gallbladder",
+   "type": "borders",
+   "a": "organ.duodenum",
+   "b": "organ.gallbladder",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_duodenum.next_to_gallbladder"
+  },
+  {
+   "id": "r.organ.duodenum.borders.organ.transverse_colon",
+   "type": "borders",
+   "a": "organ.duodenum",
+   "b": "organ.transverse_colon",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_duodenum.next_to_transverse_colon"
+  },
+  {
+   "id": "r.organ.pancreas.borders.organ.spleen",
+   "type": "borders",
+   "a": "organ.pancreas",
+   "b": "organ.spleen",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_pancreas.next_to_spleen"
+  },
+  {
+   "id": "r.organ.pancreas.borders.organ.bile_duct",
+   "type": "borders",
+   "a": "organ.pancreas",
+   "b": "organ.bile_duct",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_pancreas.next_to_bile_duct"
+  },
+  {
+   "id": "r.organ.spleen.borders.muscle.diaphragm",
+   "type": "borders",
+   "a": "organ.spleen",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_spleen.next_to_diaphragm"
+  },
+  {
+   "id": "r.organ.oesophagus_abdominal.continuation_of.organ.oesophagus_thoracic",
+   "type": "continuation_of",
+   "a": "organ.oesophagus_abdominal",
+   "b": "organ.oesophagus_thoracic",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_oesophagus_abdominal.function"
+  },
+  {
+   "id": "r.organ.oesophagus_abdominal.opens_into.organ.stomach",
+   "type": "opens_into",
+   "a": "organ.oesophagus_abdominal",
+   "b": "organ.stomach",
+   "depth": "core",
+   "fact": "f.organ.stomach.cardiac_orifice.identity"
+  },
+  {
+   "id": "r.organ.lesser_omentum.attaches_to.organ.liver",
+   "type": "attaches_to",
+   "a": "organ.lesser_omentum",
+   "b": "organ.liver",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_lesser_omentum.function"
+  },
+  {
+   "id": "r.organ.lesser_omentum.attaches_to.organ.stomach",
+   "type": "attaches_to",
+   "a": "organ.lesser_omentum",
+   "b": "organ.stomach",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_lesser_omentum.function"
+  },
+  {
+   "id": "r.organ.lesser_omentum.attaches_to.organ.duodenum",
+   "type": "attaches_to",
+   "a": "organ.lesser_omentum",
+   "b": "organ.duodenum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_lesser_omentum.function"
+  },
+  {
+   "id": "r.organ.greater_omentum.attaches_to.organ.stomach",
+   "type": "attaches_to",
+   "a": "organ.greater_omentum",
+   "b": "organ.stomach",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_greater_omentum.function"
+  },
+  {
+   "id": "r.organ.greater_omentum.attaches_to.organ.transverse_colon",
+   "type": "attaches_to",
+   "a": "organ.greater_omentum",
+   "b": "organ.transverse_colon",
+   "depth": "core",
+   "fact": "f.organ.greater_omentum.gastrocolic_ligament.identity"
+  },
+  {
+   "id": "r.organ.greater_omentum.attaches_to.organ.spleen",
+   "type": "attaches_to",
+   "a": "organ.greater_omentum",
+   "b": "organ.spleen",
+   "depth": "core",
+   "fact": "f.organ.greater_omentum.gastrosplenic_ligament.identity"
+  },
+  {
+   "id": "r.organ.greater_omentum.attaches_to.muscle.diaphragm",
+   "type": "attaches_to",
+   "a": "organ.greater_omentum",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.organ.greater_omentum.gastrophrenic_ligament.identity"
+  },
+  {
+   "id": "r.organ.greater_omentum.borders.organ.jejunum",
+   "type": "borders",
+   "a": "organ.greater_omentum",
+   "b": "organ.jejunum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_greater_omentum.function"
+  },
+  {
+   "id": "r.organ.greater_omentum.borders.organ.ileum",
+   "type": "borders",
+   "a": "organ.greater_omentum",
+   "b": "organ.ileum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_greater_omentum.function"
+  },
+  {
+   "id": "r.organ.transverse_mesocolon.suspends.organ.transverse_colon",
+   "type": "suspends",
+   "a": "organ.transverse_mesocolon",
+   "b": "organ.transverse_colon",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_transverse_mesocolon.function"
+  },
+  {
+   "id": "r.organ.transverse_mesocolon.attaches_to.organ.pancreas",
+   "type": "attaches_to",
+   "a": "organ.transverse_mesocolon",
+   "b": "organ.pancreas",
+   "depth": "core",
+   "fact": "f.organ.transverse_mesocolon.root.identity"
+  },
+  {
+   "id": "r.organ.parietal_peritoneum.borders.organ.ascending_colon",
+   "type": "borders",
+   "a": "organ.parietal_peritoneum",
+   "b": "organ.ascending_colon",
+   "depth": "core",
+   "fact": "f.organ.parietal_peritoneum.right_paracolic_gutter.identity"
+  },
+  {
+   "id": "r.organ.parietal_peritoneum.borders.organ.descending_colon",
+   "type": "borders",
+   "a": "organ.parietal_peritoneum",
+   "b": "organ.descending_colon",
+   "depth": "core",
+   "fact": "f.organ.parietal_peritoneum.left_paracolic_gutter.identity"
+  },
+  {
+   "id": "r.organ.mesentery.suspends.organ.jejunum",
+   "type": "suspends",
+   "a": "organ.mesentery",
+   "b": "organ.jejunum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_mesentery.function"
+  },
+  {
+   "id": "r.organ.mesentery.suspends.organ.ileum",
+   "type": "suspends",
+   "a": "organ.mesentery",
+   "b": "organ.ileum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_mesentery.function"
+  },
+  {
+   "id": "r.organ.mesentery.borders.organ.duodenum",
+   "type": "borders",
+   "a": "organ.mesentery",
+   "b": "organ.duodenum",
+   "depth": "core",
+   "fact": "f.organ.mesentery.root.more"
+  },
+  {
+   "id": "r.organ.mesentery.borders.muscle.psoas_major",
+   "type": "borders",
+   "a": "organ.mesentery",
+   "b": "muscle.psoas_major",
+   "depth": "core",
+   "fact": "f.organ.mesentery.root.more"
+  },
+  {
+   "id": "r.organ.stomach.opens_into.organ.duodenum",
+   "type": "opens_into",
+   "a": "organ.stomach",
+   "b": "organ.duodenum",
+   "depth": "core",
+   "fact": "f.organ.stomach.pylorus.identity"
+  },
+  {
+   "id": "r.organ.jejunum.continuation_of.organ.duodenum",
+   "type": "continuation_of",
+   "a": "organ.jejunum",
+   "b": "organ.duodenum",
+   "depth": "core",
+   "fact": "f.organ.duodenum.duodenojejunal_flexure.identity"
+  },
+  {
+   "id": "r.organ.ileum.continuation_of.organ.jejunum",
+   "type": "continuation_of",
+   "a": "organ.ileum",
+   "b": "organ.jejunum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_jejunum.compare"
+  },
+  {
+   "id": "r.organ.ileum.opens_into.organ.caecum",
+   "type": "opens_into",
+   "a": "organ.ileum",
+   "b": "organ.caecum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_caecum.function"
+  },
+  {
+   "id": "r.organ.duodenum.borders.organ.pancreas",
+   "type": "borders",
+   "a": "organ.duodenum",
+   "b": "organ.pancreas",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_duodenum.shape"
+  },
+  {
+   "id": "r.organ.caecum.borders.muscle.iliacus",
+   "type": "borders",
+   "a": "organ.caecum",
+   "b": "muscle.iliacus",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_caecum.position"
+  },
+  {
+   "id": "r.organ.caecum.borders.muscle.psoas_major",
+   "type": "borders",
+   "a": "organ.caecum",
+   "b": "muscle.psoas_major",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_caecum.position"
+  },
+  {
+   "id": "r.organ.appendix.attaches_to.organ.caecum",
+   "type": "attaches_to",
+   "a": "organ.appendix",
+   "b": "organ.caecum",
+   "depth": "core",
+   "fact": "f.organ.appendix.base.identity"
+  },
+  {
+   "id": "r.organ.ascending_colon.continuation_of.organ.caecum",
+   "type": "continuation_of",
+   "a": "organ.ascending_colon",
+   "b": "organ.caecum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_ascending_colon.function"
+  },
+  {
+   "id": "r.organ.ascending_colon.borders.organ.liver",
+   "type": "borders",
+   "a": "organ.ascending_colon",
+   "b": "organ.liver",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_ascending_colon.function"
+  },
+  {
+   "id": "r.organ.transverse_colon.continuation_of.organ.ascending_colon",
+   "type": "continuation_of",
+   "a": "organ.transverse_colon",
+   "b": "organ.ascending_colon",
+   "depth": "core",
+   "fact": "f.organ.colon.right_flexure.identity"
+  },
+  {
+   "id": "r.organ.descending_colon.continuation_of.organ.transverse_colon",
+   "type": "continuation_of",
+   "a": "organ.descending_colon",
+   "b": "organ.transverse_colon",
+   "depth": "core",
+   "fact": "f.organ.colon.left_flexure.identity"
+  },
+  {
+   "id": "r.organ.spleen.borders.organ.transverse_colon",
+   "type": "borders",
+   "a": "organ.spleen",
+   "b": "organ.transverse_colon",
+   "depth": "core",
+   "fact": "f.organ.spleen.colic_surface.identity"
+  },
+  {
+   "id": "r.organ.spleen.borders.organ.descending_colon",
+   "type": "borders",
+   "a": "organ.spleen",
+   "b": "organ.descending_colon",
+   "depth": "core",
+   "fact": "f.organ.spleen.colic_surface.identity"
+  },
+  {
+   "id": "r.organ.pancreas.opens_into.organ.duodenum",
+   "type": "opens_into",
+   "a": "organ.pancreas",
+   "b": "organ.duodenum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_pancreas.function"
+  },
+  {
+   "id": "r.organ.liver.borders.muscle.diaphragm",
+   "type": "borders",
+   "a": "organ.liver",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_liver.bare"
+  },
+  {
+   "id": "r.organ.liver.borders.organ.duodenum",
+   "type": "borders",
+   "a": "organ.liver",
+   "b": "organ.duodenum",
+   "depth": "core",
+   "fact": "f.organ.liver.duodenal_impression.identity"
+  },
+  {
+   "id": "r.organ.liver.borders.organ.gallbladder",
+   "type": "borders",
+   "a": "organ.liver",
+   "b": "organ.gallbladder",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_gallbladder.shape"
+  },
+  {
+   "id": "r.organ.falciform_ligament.attaches_to.organ.liver",
+   "type": "attaches_to",
+   "a": "organ.falciform_ligament",
+   "b": "organ.liver",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_falciform_ligament.function"
+  },
+  {
+   "id": "r.organ.falciform_ligament.attaches_to.muscle.diaphragm",
+   "type": "attaches_to",
+   "a": "organ.falciform_ligament",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_falciform_ligament.function"
+  },
+  {
+   "id": "r.organ.coronary_ligament.attaches_to.organ.liver",
+   "type": "attaches_to",
+   "a": "organ.coronary_ligament",
+   "b": "organ.liver",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_coronary_ligament.function"
+  },
+  {
+   "id": "r.organ.coronary_ligament.attaches_to.muscle.diaphragm",
+   "type": "attaches_to",
+   "a": "organ.coronary_ligament",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_coronary_ligament.function"
+  },
+  {
+   "id": "r.organ.falciform_ligament.borders.organ.coronary_ligament",
+   "type": "borders",
+   "a": "organ.falciform_ligament",
+   "b": "organ.coronary_ligament",
+   "depth": "core",
+   "fact": "f.organ.coronary_ligament.anterior_layer.identity"
+  },
+  {
+   "id": "r.organ.right_hepatic_duct.forms.organ.common_hepatic_duct",
+   "type": "forms",
+   "a": "organ.right_hepatic_duct",
+   "b": "organ.common_hepatic_duct",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_right_hepatic_duct.function"
+  },
+  {
+   "id": "r.organ.left_hepatic_duct.forms.organ.common_hepatic_duct",
+   "type": "forms",
+   "a": "organ.left_hepatic_duct",
+   "b": "organ.common_hepatic_duct",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_left_hepatic_duct.function"
+  },
+  {
+   "id": "r.organ.gallbladder.opens_into.organ.cystic_duct",
+   "type": "opens_into",
+   "a": "organ.gallbladder",
+   "b": "organ.cystic_duct",
+   "depth": "core",
+   "fact": "f.organ.gallbladder.neck.identity"
+  },
+  {
+   "id": "r.organ.common_hepatic_duct.forms.organ.bile_duct",
+   "type": "forms",
+   "a": "organ.common_hepatic_duct",
+   "b": "organ.bile_duct",
+   "depth": "core",
+   "fact": "f.organ.bile_ducts.cystic_union.identity"
+  },
+  {
+   "id": "r.organ.cystic_duct.forms.organ.bile_duct",
+   "type": "forms",
+   "a": "organ.cystic_duct",
+   "b": "organ.bile_duct",
+   "depth": "core",
+   "fact": "f.organ.bile_ducts.cystic_union.identity"
+  },
+  {
+   "id": "r.organ.bile_duct.opens_into.organ.duodenum",
+   "type": "opens_into",
+   "a": "organ.bile_duct",
+   "b": "organ.duodenum",
+   "depth": "core",
+   "fact": "f.abdomen_digestive.organ_bile_duct.ampulla"
+  }
+ ],
+ "notes": []
+}

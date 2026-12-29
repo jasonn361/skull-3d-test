@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "organ.sigmoid_colon",
+   "type": "organ",
+   "names": {
+    "vi": "kết tràng xích ma",
+    "vi_alt": [
+     "kết tràng chậu hông",
+     "kết tràng sigma",
+     "đại tràng xích ma",
+     "đại tràng sigma"
+    ],
+    "en": "sigmoid colon",
+    "vi_draft": false
+   },
+   "home": "o_pelvis",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Kết tràng xích ma nối kết tràng xuống với trực tràng; đoạn này dài khoảng 40 cm, rất di động và tận cùng ngang mức đốt sống cùng III.",
+      "en": "The sigmoid colon is the S-shaped last part of the colon; it leads from the descending colon to the rectum, which begins at the level of the third sacral vertebra.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_sigmoid_colon.function"
+      ]
+     },
+     {
+      "en": "It is about 40 cm long.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_sigmoid_colon.length"
+      ],
+      "langs": [
+       "en"
+      ]
+     },
+     {
+      "vi": "Kết tràng xích ma được treo vào thành chậu bởi mạc treo kết tràng xích ma; rễ của mạc treo này có hình chữ V ngược.",
+      "en": "The sigmoid mesocolon attaches it to the pelvic wall; the root of this fold has the shape of an inverted V.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_sigmoid_colon.mesocolon"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.rectum",
+   "type": "organ",
+   "names": {
+    "vi": "trực tràng",
+    "vi_alt": [],
+    "en": "rectum",
+    "vi_draft": false
+   },
+   "home": "o_pelvis",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Trực tràng nối kết tràng xích ma với ống hậu môn, dài khoảng 12 cm; đoạn này giữ phân cho đến khi phân được thải ra ngoài.",
+      "en": "The rectum extends from the sigmoid colon to the anal canal; it stores faeces until defecation.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_rectum.function"
+      ]
+     },
+     {
+      "vi": "Trực tràng không có túi thừa mạc nối; ba dải cơ dọc tỏa đều quanh trực tràng.",
+      "en": "Unlike the colon, it has no taeniae, haustra or omental appendices.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_rectum.no_bands"
+      ]
+     },
+     {
+      "en": "It begins at the level of the third sacral vertebra and follows the curve of the sacrum and the coccyx.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_rectum.level"
+      ],
+      "langs": [
+       "en"
+      ]
+     },
+     {
+      "vi": "Mặt trong trực tràng có ba nếp ngang.",
+      "en": "Its lining forms three transverse folds.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_rectum.folds"
+      ]
+     },
+     {
+      "vi": "Ở nam, trực tràng nằm sau bàng quang và hai túi tinh; ở nữ, trực tràng nằm sau tử cung và âm đạo.",
+      "en": "In the male it lies behind the bladder, the seminal vesicles and the prostate, in the female behind the uterus and the vagina.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_rectum.front"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Trực tràng nằm trước xương cùng và xương cụt.",
+      "en": "The rectum lies in front of the sacrum and the coccyx.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_rectum.next_to_sacrum"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "organ.anal_canal",
+   "type": "organ",
+   "names": {
+    "vi": "ống hậu môn",
+    "vi_alt": [],
+    "en": "anal canal",
+    "vi_draft": false
+   },
+   "home": "o_pelvis",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ống hậu môn là đoạn cuối của ống tiêu hóa, đi xuống dưới và ra sau, xuyên qua hoành chậu hông và tận cùng ở hậu môn; các cơ thắt hậu môn giữ cho ống này đóng kín, trừ khi đại tiện.",
+      "en": "The anal canal is the last part of the digestive tract; its internal and external sphincters keep it closed except during defecation.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_anal_canal.function"
+      ]
+     },
+     {
+      "en": "The internal sphincter is smooth muscle and involuntary; the external sphincter is skeletal muscle and under voluntary control.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_anal_canal.sphincters"
+      ],
+      "langs": [
+       "en"
+      ]
+     },
+     {
+      "vi": "Niêm mạc ống hậu môn có các cột hậu môn; chân các cột nối với nhau bởi các van hậu môn, tạo nên đường lược.",
+      "en": "Its upper part has longitudinal folds, the anal columns, joined at their lower ends by the anal valves, which together form the pectinate line.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_anal_canal.lining"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ thắt ngoài hậu môn bao quanh ống hậu môn.",
+      "en": "The external anal sphincter surrounds the anal canal.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_anal_canal.next_to_external_sphincter"
+      ]
+     },
+     {
+      "vi": "Ống hậu môn đi xuyên qua hoành chậu hông, do cơ nâng hậu môn và cơ ngồi cụt tạo nên.",
+      "en": "The puborectalis, part of the levator ani, forms a sling around the junction of the rectum with the anal canal.",
+      "facts_in_text": [
+       "f.pelvis_digestive.organ_anal_canal.next_to_levator_ani"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "o_large_intestine_pelvis",
+   "type": "group",
+   "names": {
+    "vi": "Ruột già",
+    "vi_alt": [],
+    "en": "Large intestine",
+    "vi_draft": false
+   },
+   "home": "o_pelvis",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ruột già dài khoảng 1,5 m, xếp thành hình chữ U ngược quanh các quai ruột non; ruột già hấp thu nước và tạo thành phân.",
+      "en": "The large intestine is about 1.5 m long and frames the small intestine; it absorbs water and salts and forms faeces.",
+      "facts_in_text": [
+       "f.pelvis_digestive.o_large_intestine_pelvis"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  }
+ ]
+}

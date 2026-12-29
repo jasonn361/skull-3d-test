@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "abdomen_digestive",
+ "section": "abdomen_digestive",
+ "label": {
+  "vi": "Hệ tiêu hóa ở bụng",
+  "en": "Digestive system of the abdomen"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/abdomen_digestive/manifest.json",
+  "landmarks": "models/abdomen_digestive/landmarks.json",
+  "regions": "models/abdomen_digestive/landmark_regions.json"
+ },
+ "vi_draft": false
+}

@@ -1,0 +1,992 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "abdomen_digestive",
+ "body": "m",
+ "data_version": "2026-12-22.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.11914,
+   0.871911,
+   -0.065604
+  ],
+  "max": [
+   0.117798,
+   1.255995,
+   0.104374
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/abdomen_digestive/organs_low.glb",
+   "triangles": 35344,
+   "vertices": 17284,
+   "bytes": 1283504,
+   "bbox": {
+    "min": [
+     -0.119173,
+     0.871911,
+     -0.065461
+    ],
+    "max": [
+     0.117707,
+     1.256066,
+     0.104503
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/abdomen_digestive/organs_medium.glb",
+   "triangles": 88400,
+   "vertices": 43812,
+   "bytes": 3193692,
+   "bbox": {
+    "min": [
+     -0.11914,
+     0.871911,
+     -0.065604
+    ],
+    "max": [
+     0.117798,
+     1.255995,
+     0.104374
+    ]
+   }
+  },
+  "full": {
+   "file": "models/abdomen_digestive/organs_full.glb",
+   "triangles": 196472,
+   "vertices": 97848,
+   "bytes": 7084408,
+   "bbox": {
+    "min": [
+     -0.11914,
+     0.871911,
+     -0.065604
+    ],
+    "max": [
+     0.117798,
+     1.255995,
+     0.104374
+    ]
+   }
+  }
+ },
+ "classes": {
+  "digestive_system": {
+   "en": "Digestive system",
+   "vi": "Hệ tiêu hóa"
+  }
+ },
+ "parts": [
+  {
+   "id": "organ.oesophagus_abdominal",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Abdominal part of the oesophagus",
+   "vi": "Phần bụng của thực quản",
+   "color": "#B08968",
+   "natural": "#C98B79",
+   "material": "organ",
+   "source_object": "oesophagus_abdominal (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 204,
+    "medium": 522,
+    "full": 1400
+   },
+   "bbox": {
+    "min": [
+     -0.003995,
+     1.2142,
+     -0.001549
+    ],
+    "max": [
+     0.011823,
+     1.236002,
+     0.012757
+    ]
+   },
+   "center": [
+    0.003914,
+    1.225101,
+    0.005604
+   ]
+  },
+  {
+   "id": "organ.lesser_omentum",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "sac": true,
+   "en": "Lesser omentum",
+   "vi": "Mạc nối nhỏ",
+   "color": "#DAD7CD",
+   "natural": "#E6DABB",
+   "material": "organ",
+   "source_object": "lesser_omentum (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))",
+   "triangles": {
+    "low": 648,
+    "medium": 1658,
+    "full": 4500
+   },
+   "bbox": {
+    "min": [
+     -0.034698,
+     1.142976,
+     0.015208
+    ],
+    "max": [
+     0.031012,
+     1.210764,
+     0.070491
+    ]
+   },
+   "center": [
+    -0.001843,
+    1.17687,
+    0.042849
+   ]
+  },
+  {
+   "id": "organ.greater_omentum",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "sac": true,
+   "en": "Greater omentum",
+   "vi": "Mạc nối lớn",
+   "color": "#E9D8A6",
+   "natural": "#E8D29A",
+   "material": "organ",
+   "source_object": "greater_omentum (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))",
+   "triangles": {
+    "low": 2908,
+    "medium": 7428,
+    "full": 13000
+   },
+   "bbox": {
+    "min": [
+     -0.095344,
+     0.902683,
+     -0.009509
+    ],
+    "max": [
+     0.103748,
+     1.236923,
+     0.094253
+    ]
+   },
+   "center": [
+    0.004202,
+    1.069803,
+    0.042372
+   ]
+  },
+  {
+   "id": "organ.transverse_mesocolon",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "sac": true,
+   "en": "Transverse mesocolon",
+   "vi": "Mạc treo kết tràng ngang",
+   "color": "#D6CCC2",
+   "natural": "#E4D2A6",
+   "material": "organ",
+   "source_object": "transverse_mesocolon (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))",
+   "triangles": {
+    "low": 796,
+    "medium": 2034,
+    "full": 7496
+   },
+   "bbox": {
+    "min": [
+     -0.066961,
+     1.095592,
+     -0.004687
+    ],
+    "max": [
+     0.078072,
+     1.134321,
+     0.071438
+    ]
+   },
+   "center": [
+    0.005556,
+    1.114956,
+    0.033375
+   ]
+  },
+  {
+   "id": "organ.parietal_peritoneum",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "sac": true,
+   "en": "Parietal peritoneum",
+   "vi": "Phúc mạc thành",
+   "color": "#CED4DA",
+   "natural": "#D5D3CB",
+   "material": "organ",
+   "source_object": "parietal (built on this body's belly wall and organs (tools/organs/belly/lining.py))",
+   "triangles": {
+    "low": 6166,
+    "medium": 14000,
+    "full": 14000
+   },
+   "bbox": {
+    "min": [
+     -0.11914,
+     0.871911,
+     -0.065604
+    ],
+    "max": [
+     0.117798,
+     1.255995,
+     0.104374
+    ]
+   },
+   "center": [
+    -0.000671,
+    1.063953,
+    0.019385
+   ]
+  },
+  {
+   "id": "organ.stomach",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Stomach",
+   "vi": "Dạ dày",
+   "color": "#E07A5F",
+   "natural": "#D8A093",
+   "material": "organ",
+   "source_object": "stomach (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 2042,
+    "medium": 5216,
+    "full": 9000
+   },
+   "bbox": {
+    "min": [
+     -0.026771,
+     1.111336,
+     -0.01776
+    ],
+    "max": [
+     0.114241,
+     1.231904,
+     0.098724
+    ]
+   },
+   "center": [
+    0.043735,
+    1.17162,
+    0.040482
+   ]
+  },
+  {
+   "id": "organ.jejunum",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Jejunum",
+   "vi": "Hỗng tràng",
+   "color": "#E9B872",
+   "natural": "#DB9C8B",
+   "material": "organ",
+   "source_object": "jejunum (grown in the room this belly leaves, along the textbook's root, its length shortened (tools/organs/belly/fan.py))",
+   "triangles": {
+    "low": 2914,
+    "medium": 7444,
+    "full": 15000
+   },
+   "bbox": {
+    "min": [
+     -0.064347,
+     0.974739,
+     0.005815
+    ],
+    "max": [
+     0.105071,
+     1.107201,
+     0.086007
+    ]
+   },
+   "center": [
+    0.020362,
+    1.04097,
+    0.045911
+   ]
+  },
+  {
+   "id": "organ.ileum",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Ileum",
+   "vi": "Hồi tràng",
+   "color": "#F4D58D",
+   "natural": "#E2AE9C",
+   "material": "organ",
+   "source_object": "ileum (grown in the room this belly leaves, along the textbook's root, its length shortened (tools/organs/belly/fan.py))",
+   "triangles": {
+    "low": 3102,
+    "medium": 7920,
+    "full": 17980
+   },
+   "bbox": {
+    "min": [
+     -0.096296,
+     0.895093,
+     0.003057
+    ],
+    "max": [
+     0.069026,
+     1.076242,
+     0.084822
+    ]
+   },
+   "center": [
+    -0.013635,
+    0.985667,
+    0.043939
+   ]
+  },
+  {
+   "id": "organ.mesentery",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "sac": true,
+   "en": "Mesentery",
+   "vi": "Mạc treo ruột non",
+   "color": "#EDE0A8",
+   "natural": "#E7D3A2",
+   "material": "organ",
+   "source_object": "mesentery (grown in the room this belly leaves, along the textbook's root, its length shortened (tools/organs/belly/fan.py))",
+   "triangles": {
+    "low": 2294,
+    "medium": 5860,
+    "full": 15000
+   },
+   "bbox": {
+    "min": [
+     -0.077244,
+     0.917381,
+     0.000614
+    ],
+    "max": [
+     0.081384,
+     1.086675,
+     0.066175
+    ]
+   },
+   "center": [
+    0.00207,
+    1.002028,
+    0.033395
+   ]
+  },
+  {
+   "id": "organ.caecum",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "R",
+   "en": "Caecum",
+   "vi": "Manh tràng",
+   "color": "#A98467",
+   "natural": "#CFA08C",
+   "material": "organ",
+   "source_object": "caecum (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 674,
+    "medium": 1724,
+    "full": 4500
+   },
+   "bbox": {
+    "min": [
+     -0.109291,
+     0.943657,
+     0.001933
+    ],
+    "max": [
+     -0.057039,
+     0.977865,
+     0.051293
+    ]
+   },
+   "center": [
+    -0.083165,
+    0.960761,
+    0.026613
+   ]
+  },
+  {
+   "id": "organ.appendix",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "R",
+   "en": "Appendix",
+   "vi": "Ruột thừa",
+   "color": "#7F5539",
+   "natural": "#D9A795",
+   "material": "organ",
+   "source_object": "appendix+mesoappendix (BodyParts3D appendix with its mesentery built beside it (tools/organs/belly/gut.py, sheets.py))",
+   "triangles": {
+    "low": 422,
+    "medium": 1082,
+    "full": 5000
+   },
+   "bbox": {
+    "min": [
+     -0.089115,
+     0.929278,
+     0.010524
+    ],
+    "max": [
+     -0.027451,
+     0.966249,
+     0.039125
+    ]
+   },
+   "center": [
+    -0.058283,
+    0.947763,
+    0.024825
+   ]
+  },
+  {
+   "id": "organ.ascending_colon",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "R",
+   "en": "Ascending colon",
+   "vi": "Kết tràng lên",
+   "color": "#B5838D",
+   "natural": "#CFA08C",
+   "material": "organ",
+   "source_object": "ascending_colon (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 1376,
+    "medium": 3516,
+    "full": 10500
+   },
+   "bbox": {
+    "min": [
+     -0.111585,
+     0.977863,
+     -0.01177
+    ],
+    "max": [
+     -0.058092,
+     1.117095,
+     0.0477
+    ]
+   },
+   "center": [
+    -0.084839,
+    1.047479,
+    0.017965
+   ]
+  },
+  {
+   "id": "organ.transverse_colon",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Transverse colon",
+   "vi": "Kết tràng ngang",
+   "color": "#D4A5A5",
+   "natural": "#D3A592",
+   "material": "organ",
+   "source_object": "transverse_colon (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 1694,
+    "medium": 4326,
+    "full": 14500
+   },
+   "bbox": {
+    "min": [
+     -0.083319,
+     1.066422,
+     0.005221
+    ],
+    "max": [
+     0.114564,
+     1.135285,
+     0.091688
+    ]
+   },
+   "center": [
+    0.015623,
+    1.100854,
+    0.048454
+   ]
+  },
+  {
+   "id": "organ.descending_colon",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "L",
+   "en": "Descending colon",
+   "vi": "Kết tràng xuống",
+   "color": "#9D6B73",
+   "natural": "#CB9B88",
+   "material": "organ",
+   "source_object": "descending_colon (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 1332,
+    "medium": 3404,
+    "full": 9000
+   },
+   "bbox": {
+    "min": [
+     0.052525,
+     0.951199,
+     -0.024857
+    ],
+    "max": [
+     0.114573,
+     1.122839,
+     0.047971
+    ]
+   },
+   "center": [
+    0.083549,
+    1.037019,
+    0.011557
+   ]
+  },
+  {
+   "id": "organ.duodenum",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Duodenum",
+   "vi": "Tá tràng",
+   "color": "#F2A65A",
+   "natural": "#D2937F",
+   "material": "organ",
+   "source_object": "duodenum (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 1232,
+    "medium": 3150,
+    "full": 7000
+   },
+   "bbox": {
+    "min": [
+     -0.064708,
+     1.050208,
+     0.007348
+    ],
+    "max": [
+     0.046933,
+     1.15038,
+     0.064554
+    ]
+   },
+   "center": [
+    -0.008887,
+    1.100294,
+    0.035951
+   ]
+  },
+  {
+   "id": "organ.pancreas",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Pancreas",
+   "vi": "Tụy",
+   "color": "#F6BD60",
+   "natural": "#E0C08E",
+   "material": "organ",
+   "source_object": "pancreas (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 936,
+    "medium": 2392,
+    "full": 10000
+   },
+   "bbox": {
+    "min": [
+     -0.050943,
+     1.07088,
+     0.012898
+    ],
+    "max": [
+     0.063137,
+     1.143391,
+     0.053039
+    ]
+   },
+   "center": [
+    0.006097,
+    1.107136,
+    0.032968
+   ]
+  },
+  {
+   "id": "organ.spleen",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "L",
+   "en": "Spleen",
+   "vi": "Lách",
+   "color": "#84446B",
+   "natural": "#7B3F4F",
+   "material": "organ",
+   "source_object": "spleen (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 1336,
+    "medium": 3414,
+    "full": 5000
+   },
+   "bbox": {
+    "min": [
+     0.044654,
+     1.120528,
+     -0.050882
+    ],
+    "max": [
+     0.117153,
+     1.205449,
+     0.050387
+    ]
+   },
+   "center": [
+    0.080903,
+    1.162988,
+    -0.000247
+   ]
+  },
+  {
+   "id": "organ.liver",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Liver",
+   "vi": "Gan",
+   "color": "#9E2A2B",
+   "natural": "#8F4236",
+   "material": "organ",
+   "source_object": "liver (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 3230,
+    "medium": 8250,
+    "full": 15000
+   },
+   "bbox": {
+    "min": [
+     -0.118152,
+     1.082705,
+     -0.056359
+    ],
+    "max": [
+     0.08391,
+     1.255449,
+     0.097536
+    ]
+   },
+   "center": [
+    -0.017121,
+    1.169077,
+    0.020589
+   ]
+  },
+  {
+   "id": "organ.falciform_ligament",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Falciform ligament",
+   "vi": "Dây chằng liềm",
+   "color": "#E3D5CA",
+   "natural": "#E3DACA",
+   "material": "organ",
+   "source_object": "falciform (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))",
+   "triangles": {
+    "low": 480,
+    "medium": 1226,
+    "full": 3996
+   },
+   "bbox": {
+    "min": [
+     -0.010057,
+     1.015469,
+     0.032629
+    ],
+    "max": [
+     0.00223,
+     1.247295,
+     0.10124
+    ]
+   },
+   "center": [
+    -0.003913,
+    1.131382,
+    0.066935
+   ]
+  },
+  {
+   "id": "organ.coronary_ligament",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Coronary ligament",
+   "vi": "Dây chằng vành",
+   "color": "#D5BDAF",
+   "natural": "#DCD2C0",
+   "material": "organ",
+   "source_object": "coronary (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))",
+   "triangles": {
+    "low": 360,
+    "medium": 918,
+    "full": 4500
+   },
+   "bbox": {
+    "min": [
+     -0.116123,
+     1.176545,
+     -0.059773
+    ],
+    "max": [
+     0.063829,
+     1.251263,
+     0.038838
+    ]
+   },
+   "center": [
+    -0.026147,
+    1.213904,
+    -0.010467
+   ]
+  },
+  {
+   "id": "organ.right_hepatic_duct",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Right hepatic duct",
+   "vi": "Ống gan phải",
+   "color": "#A7B356",
+   "natural": "#8FA05C",
+   "material": "organ",
+   "source_object": "right_hepatic_duct (built along the textbook's path (tools/organs/belly/ducts.py))",
+   "triangles": {
+    "low": 120,
+    "medium": 228,
+    "full": 900
+   },
+   "bbox": {
+    "min": [
+     -0.031001,
+     1.166865,
+     0.036503
+    ],
+    "max": [
+     -0.01462,
+     1.175472,
+     0.042077
+    ]
+   },
+   "center": [
+    -0.02281,
+    1.171169,
+    0.03929
+   ]
+  },
+  {
+   "id": "organ.left_hepatic_duct",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Left hepatic duct",
+   "vi": "Ống gan trái",
+   "color": "#A7B356",
+   "natural": "#8FA05C",
+   "material": "organ",
+   "source_object": "left_hepatic_duct (built along the textbook's path (tools/organs/belly/ducts.py))",
+   "triangles": {
+    "low": 120,
+    "medium": 300,
+    "full": 1200
+   },
+   "bbox": {
+    "min": [
+     -0.013625,
+     1.166827,
+     0.03552
+    ],
+    "max": [
+     0.010995,
+     1.181488,
+     0.042097
+    ]
+   },
+   "center": [
+    -0.001315,
+    1.174157,
+    0.038809
+   ]
+  },
+  {
+   "id": "organ.common_hepatic_duct",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Common hepatic duct",
+   "vi": "Ống gan chung",
+   "color": "#8A9A3B",
+   "natural": "#87985A",
+   "material": "organ",
+   "source_object": "common_hepatic_duct (built along the textbook's path (tools/organs/belly/ducts.py))",
+   "triangles": {
+    "low": 120,
+    "medium": 296,
+    "full": 1200
+   },
+   "bbox": {
+    "min": [
+     -0.019554,
+     1.150773,
+     0.033941
+    ],
+    "max": [
+     -0.011418,
+     1.171261,
+     0.042613
+    ]
+   },
+   "center": [
+    -0.015486,
+    1.161017,
+    0.038277
+   ]
+  },
+  {
+   "id": "organ.gallbladder",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "R",
+   "en": "Gallbladder",
+   "vi": "Túi mật",
+   "color": "#606C38",
+   "natural": "#71864A",
+   "material": "organ",
+   "source_object": "gallbladder (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours (tools/organs/belly/gut.py))",
+   "triangles": {
+    "low": 474,
+    "medium": 1210,
+    "full": 3000
+   },
+   "bbox": {
+    "min": [
+     -0.07362,
+     1.10718,
+     0.033796
+    ],
+    "max": [
+     -0.038163,
+     1.154167,
+     0.077192
+    ]
+   },
+   "center": [
+    -0.055891,
+    1.130673,
+    0.055494
+   ]
+  },
+  {
+   "id": "organ.cystic_duct",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Cystic duct",
+   "vi": "Ống túi mật",
+   "color": "#BCC26A",
+   "natural": "#9CAB66",
+   "material": "organ",
+   "source_object": "cystic_duct (built along the textbook's path (tools/organs/belly/ducts.py))",
+   "triangles": {
+    "low": 120,
+    "medium": 256,
+    "full": 1600
+   },
+   "bbox": {
+    "min": [
+     -0.045183,
+     1.149073,
+     0.035063
+    ],
+    "max": [
+     -0.01852,
+     1.154289,
+     0.040695
+    ]
+   },
+   "center": [
+    -0.031851,
+    1.151681,
+    0.037879
+   ]
+  },
+  {
+   "id": "organ.bile_duct",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "side": "none",
+   "en": "Bile duct",
+   "vi": "Ống mật chủ",
+   "color": "#6F7D2C",
+   "natural": "#7F9250",
+   "material": "organ",
+   "source_object": "bile_duct (built along the textbook's path (tools/organs/belly/ducts.py))",
+   "triangles": {
+    "low": 244,
+    "medium": 626,
+    "full": 2200
+   },
+   "bbox": {
+    "min": [
+     -0.047366,
+     1.093577,
+     0.023093
+    ],
+    "max": [
+     -0.010895,
+     1.15242,
+     0.039609
+    ]
+   },
+   "center": [
+    -0.029131,
+    1.122999,
+    0.031351
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified; the jejunum, the ileum, the peritoneum and the bile ducts are built to fit. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "BodyParts3D (CC BY-SA 2.1 Japan): oesophagus, stomach, duodenum, large intestine, appendix, liver, gallbladder, pancreas, spleen. Small intestine, bile ducts, omenta, mesenteries, ligaments of the liver and parietal peritoneum built on these (tools/organs/belly).",
+ "landmarks": {
+  "file": "models/abdomen_digestive/landmarks.json",
+  "count": 0
+ }
+}

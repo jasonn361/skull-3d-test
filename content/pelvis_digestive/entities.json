@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "pack": "pelvis_digestive",
+ "about": "The digestive system of the pelvis (tools/organs/build_content.py pelvis_digestive).",
+ "entities": [
+  {
+   "id": "organ.sigmoid_colon",
+   "layer": "organ",
+   "names": {
+    "vi": "kết tràng xích ma",
+    "en": "sigmoid colon",
+    "vi_alt": [
+     "kết tràng chậu hông",
+     "kết tràng sigma",
+     "đại tràng xích ma",
+     "đại tràng sigma"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.rectum",
+   "layer": "organ",
+   "names": {
+    "vi": "trực tràng",
+    "en": "rectum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.anal_canal",
+   "layer": "organ",
+   "names": {
+    "vi": "ống hậu môn",
+    "en": "anal canal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.descending_colon",
+   "layer": "organ",
+   "names": {
+    "vi": "kết tràng xuống",
+    "en": "descending colon"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

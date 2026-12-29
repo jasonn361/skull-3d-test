@@ -1,0 +1,214 @@
+{
+ "version": 1,
+ "about": "Memory tips for the digestive system of the pelvis. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {
+  "organ.sigmoid_colon": {
+   "names": {
+    "vi": "kết tràng xích ma",
+    "vi_alt": [
+     "kết tràng chậu hông",
+     "kết tràng sigma",
+     "đại tràng xích ma",
+     "đại tràng sigma"
+    ],
+    "en": "sigmoid colon"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.sigmoid_colon.vi1",
+     "subject": "organ.sigmoid_colon",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "tamanh-ung-thu-dai-trang-sigma"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Xích ma là tên một chữ cái Hy Lạp, tương ứng với chữ S: kết tràng xích ma uốn cong như chữ S."
+     },
+     "why": {
+      "vi": "Đoạn ruột này uốn cong trong chậu hông trước khi tiếp nối với trực tràng."
+     },
+     "refers_to": [
+      "organ.sigmoid_colon"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.sigmoid_colon.en1",
+     "subject": "organ.sigmoid_colon",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "wp-sigmoid-colon"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "Sigmoid means shaped like sigma, the Greek letter S."
+     },
+     "why": {
+      "en": "This part of the colon bends in an S before it becomes the rectum."
+     },
+     "refers_to": [
+      "organ.sigmoid_colon"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.rectum": {
+   "names": {
+    "vi": "trực tràng",
+    "vi_alt": [],
+    "en": "rectum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.rectum.vi1",
+     "subject": "organ.rectum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "thivien-truc"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Trực” là thẳng, nhưng trực tràng lại cong theo xương cùng và xương cụt."
+     },
+     "why": {
+      "vi": "Trực tràng nằm sát mặt trước của hai xương này nên có góc cùng."
+     },
+     "refers_to": [
+      "organ.rectum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.rectum.en1",
+     "subject": "organ.rectum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "ecampusontario-polyglot-anatomy"
+       },
+       {
+        "ref": "tma-rectum"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "Rectum comes from the Latin for straight, but the human rectum follows the curve of the sacrum."
+     },
+     "why": {
+      "en": "The rectum lies directly in front of the sacrum and the coccyx."
+     },
+     "refers_to": [
+      "organ.rectum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.rectum.en2",
+     "subject": "organ.rectum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "tma-peritoneum"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "SAD PUCKER: the retroperitoneal organs. Suprarenal glands, Aorta (with the inferior vena cava), Duodenum (except its first part), Pancreas (except its tail), Ureters, Colon (ascending and descending), Kidneys, (O)Esophagus, Rectum."
+     },
+     "why": {
+      "en": "These organs lie behind the peritoneum, which covers only their front."
+     },
+     "refers_to": [
+      "organ.rectum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "organ.anal_canal": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-ruot-gia",
+   "tma-anal-canal",
+   "ttuhsc-rectum",
+   "openstax-ap2e-23-5",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ]
+ }
+}

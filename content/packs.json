@@ -197,6 +197,14 @@
   {
    "id": "neck_digestive",
    "url": "content/neck_digestive/pack.json"
+  },
+  {
+   "id": "abdomen_digestive",
+   "url": "content/abdomen_digestive/pack.json"
+  },
+  {
+   "id": "pelvis_digestive",
+   "url": "content/pelvis_digestive/pack.json"
   }
  ]
 }

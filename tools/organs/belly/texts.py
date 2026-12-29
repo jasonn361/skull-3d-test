@@ -183,7 +183,6 @@ MORE = {
                     'V Yd', 'T:small G:small')),
         ('fixed', F('Hành tá tràng di động; phần còn lại của tá tràng dính vào thành bụng sau.',
                     'Apart from its beginning, it is retroperitoneal and fixed to the posterior abdominal wall.', 'V Yd', 'T:small U:bowel G:small')),
-        ('name', F(None, 'Its name comes from the Latin for twelve: it is about as long as the breadth of twelve fingers.', '', 'T:small G:small', 'all')),
     ],
     'organ.jejunum': [
         ('compare', F('Hỗng tràng có đường kính lớn hơn và nhiều nếp vòng hơn hồi tràng; giữa hai đoạn không có ranh giới rõ rệt.',

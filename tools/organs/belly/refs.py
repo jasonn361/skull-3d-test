@@ -10,6 +10,7 @@ _TMA = 'https://teachmeanatomy.info/abdomen/'
 _GRAY = 'https://theodora.com/anatomy/'
 _OX = 'https://openstax.org/books/anatomy-and-physiology-2e/pages/'
 _TT = 'https://anatomy.ttuhscep.edu/'
+_HV = 'https://hvdic.thivien.net/whv/'
 _PD, _CC, _RC = 'public domain text; read and cite', 'CC BY 4.0', 'not stated; read and cite only'
 
 
@@ -122,6 +123,29 @@ _ROWS = [
     _s('Ta', 'ta98-liver', 'Terminologia Anatomica (1998): liver (A05.8.01), IFAA', 'fipat',
        'https://ifaa.unifr.ch/Public/EntryPage/TA98%20Tree/TA98%20EN/05.8.01%20TA98%20EN.htm'),
     _s('Wl', 'wp-lobes-of-liver', 'Lobes of liver (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Lobes_of_liver', licence='CC BY-SA 4.0'),
+    # ---------------------------------------------------------------- memory tips: where a name comes from, and rules students pass on
+    _s('Hm', 'thivien-manh', 'Chữ “manh” (Từ điển Hán Nôm, thivien.net)', 'thivien', _HV + '%E7%9B%B2', 'vi'),
+    _s('Hv', 'thivien-vi-da-day', 'Chữ “vị” (Từ điển Hán Nôm, thivien.net)', 'thivien', _HV + '%E8%83%83', 'vi'),
+    _s('Ho', 'thivien-mon', 'Chữ “môn” (Từ điển Hán Nôm, thivien.net)', 'thivien', _HV + '%E9%96%80', 'vi'),
+    _s('Ht', 'thivien-tam', 'Chữ “tâm” (Từ điển Hán Nôm, thivien.net)', 'thivien', _HV + '%E5%BF%83', 'vi'),
+    _s('Hh', 'thivien-hoi', 'Chữ “hồi” (Từ điển Hán Nôm, thivien.net)', 'thivien', _HV + '%E8%BF%B4', 'vi'),
+    _s('Hr', 'thivien-truc', 'Chữ “trực” (Từ điển Hán Nôm, thivien.net)', 'thivien', _HV + '%E7%9B%B4', 'vi'),
+    _s('Ha', 'thivien-ta', 'Chữ “tá” (Từ điển Hán Nôm, thivien.net)', 'thivien', _HV + '%E6%89%93', 'vi'),
+    _s('Hu', 'thivien-trung', 'Chữ “trùng” (Từ điển Hán Nôm, thivien.net)', 'thivien', _HV + '%E8%9F%B2', 'vi'),
+    _s('Lt', 'longchau-ta-trang', 'Tìm hiểu về tá tràng: vị trí, vai trò và các bệnh thường gặp (Long Châu)', 'longchau',
+       'https://nhathuoclongchau.com.vn/bai-viet/tim-hieu-ve-ta-trang-vi-tri-vai-tro-va-cac-benh-thuong-gap.html', 'vi'),
+    _s('Tm', 'tamanh-manh-trang', 'Manh tràng (Bệnh viện Tâm Anh, Cơ thể người)', 'tamanh', 'https://tamanhhospital.vn/co-the-nguoi/manh-trang/', 'vi'),
+    _s('Tx', 'tamanh-ung-thu-dai-trang-sigma', 'Ung thư đại tràng sigma (Bệnh viện Tâm Anh)', 'tamanh', 'https://tamanhhospital.vn/ung-thu-dai-trang-sigma/', 'vi'),
+    _s('Dn', 'dartmouth-etymology-abdominal-viscera', 'Etymology of abdominal visceral terms (Dartmouth)', 'dartmouth',
+       'https://humananatomy.host.dartmouth.edu/BHA/public_html/resources/etymology/Abdominal_viscera.htm'),
+    _s('Eg', 'ecampusontario-polyglot-anatomy', 'A polyglot guide to human anatomy (Greek and Latin Roots II, eCampusOntario)', 'ecampusontario',
+       'https://ecampusontario.pressbooks.pub/greeklatinroots2/chapter/%C2%A7140-a-polyglot-guide-to-human-anatomy/', licence='CC BY 4.0'),
+    _s('Mc', 'merriam-webster-cardia', 'Cardia (Merriam-Webster)', 'merriam-webster', 'https://merriam-webster.com/dictionary/-cardia'),
+    _s('Pd', 'radiopaedia-porta-hepatis-mnemonic', 'Order of structures in the porta hepatis, mnemonic (Radiopaedia)', 'radiopaedia',
+       'https://radiopaedia.org/articles/order-of-structures-in-the-porta-hepatis-mnemonic'),
+    _s('Aq', 'anatomyapp-spleen', 'Spleen (anatomy.app)', 'anatomy.app', 'https://anatomy.app/article/spleen'),
+    _s('Ws', 'wp-sigmoid-colon', 'Sigmoid colon (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Sigmoid_colon', licence='CC BY-SA 4.0'),
+    ('Wm', 'wp-anatomy-mnemonics'), ('Km', 'kh-mnemonics'),      # (in the app already)
 ]
 KEY = {k: (r if isinstance(r, str) else r['id']) for k, r in _ROWS}
 SOURCES = [r for _, r in _ROWS if not isinstance(r, str)]

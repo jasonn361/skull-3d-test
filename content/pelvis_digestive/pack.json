@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "pelvis_digestive",
+ "section": "pelvis_digestive",
+ "label": {
+  "vi": "Hệ tiêu hóa ở chậu hông",
+  "en": "Digestive system of the pelvis"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/pelvis_digestive/manifest.json",
+  "landmarks": "models/pelvis_digestive/landmarks.json",
+  "regions": "models/pelvis_digestive/landmark_regions.json"
+ },
+ "vi_draft": false
+}

@@ -918,6 +918,49 @@
    "parts": [
     "organ.oesophagus_cervical"
    ]
+  },
+  "abdomen_digestive": {
+   "region": "thorax",
+   "layer": "digestive",
+   "textbook": "VTT chương IX: 9.2.5 (phần bụng của thực quản), phúc mạc, dạ dày, ruột non, ruột già, khối tá tụy, lách, gan và đường mật (p. 218-280)",
+   "parts": [
+    "organ.appendix",
+    "organ.ascending_colon",
+    "organ.bile_duct",
+    "organ.caecum",
+    "organ.common_hepatic_duct",
+    "organ.coronary_ligament",
+    "organ.cystic_duct",
+    "organ.descending_colon",
+    "organ.duodenum",
+    "organ.falciform_ligament",
+    "organ.gallbladder",
+    "organ.greater_omentum",
+    "organ.ileum",
+    "organ.jejunum",
+    "organ.left_hepatic_duct",
+    "organ.lesser_omentum",
+    "organ.liver",
+    "organ.mesentery",
+    "organ.oesophagus_abdominal",
+    "organ.pancreas",
+    "organ.parietal_peritoneum",
+    "organ.right_hepatic_duct",
+    "organ.spleen",
+    "organ.stomach",
+    "organ.transverse_colon",
+    "organ.transverse_mesocolon"
+   ]
+  },
+  "pelvis_digestive": {
+   "region": "pelvis",
+   "layer": "digestive",
+   "textbook": "VTT chương IX, ruột già: kết tràng xích ma, trực tràng, ống hậu môn (p. 243-250)",
+   "parts": [
+    "organ.anal_canal",
+    "organ.rectum",
+    "organ.sigmoid_colon"
+   ]
   }
  }
 }

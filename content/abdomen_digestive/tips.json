@@ -1,0 +1,936 @@
+{
+ "version": 1,
+ "about": "Memory tips for the digestive system of the abdomen. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {
+  "organ.lesser_omentum": {
+   "names": {
+    "vi": "mạc nối nhỏ",
+    "vi_alt": [],
+    "en": "lesser omentum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.lesser_omentum.en1",
+     "subject": "organ.lesser_omentum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "radiopaedia-porta-hepatis-mnemonic"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "DAVE: what lies at the porta hepatis from front to back. Ducts, Arteries, Vein, Epiploic (omental) foramen."
+     },
+     "why": {
+      "en": "These structures reach the liver in the free border of the lesser omentum, and the foramen lies behind that border."
+     },
+     "refers_to": [
+      "organ.lesser_omentum",
+      "organ.liver"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.greater_omentum": {
+   "names": {
+    "vi": "mạc nối lớn",
+    "vi_alt": [],
+    "en": "greater omentum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.greater_omentum.en1",
+     "subject": "organ.greater_omentum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "tma-peritoneum"
+       },
+       {
+        "ref": "dartmouth-bha-ch26"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "The greater omentum is called the policeman of the abdomen."
+     },
+     "why": {
+      "en": "It moves to an inflamed organ and wraps around it, which limits the spread of infection."
+     },
+     "refers_to": [
+      "organ.greater_omentum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.stomach": {
+   "names": {
+    "vi": "dạ dày",
+    "vi_alt": [
+     "vị"
+    ],
+    "en": "stomach"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.stomach.vi1",
+     "subject": "organ.stomach",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "thivien-vi-da-day"
+       },
+       {
+        "ref": "thivien-tam"
+       },
+       {
+        "ref": "thivien-mon"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Vị” là dạ dày, “tâm” là tim, “môn” là cửa: tâm vị là phần dạ dày ở gần tim, môn vị là cửa từ dạ dày sang tá tràng."
+     },
+     "why": {
+      "vi": "Tâm vị nằm ngay dưới cơ hoành, gần tim; môn vị có cơ thắt đóng mở như một cánh cửa."
+     },
+     "refers_to": [
+      "organ.stomach"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.stomach.en1",
+     "subject": "organ.stomach",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "merriam-webster-cardia"
+       },
+       {
+        "ref": "dartmouth-etymology-abdominal-viscera"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "Cardia comes from the Greek kardia, heart; pylorus is the Greek word for gatekeeper."
+     },
+     "why": {
+      "en": "The cardia is the part of the stomach nearest to the heart; the pylorus controls what passes into the duodenum."
+     },
+     "refers_to": [
+      "organ.stomach"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.jejunum": {
+   "names": {
+    "vi": "hỗng tràng",
+    "vi_alt": [],
+    "en": "jejunum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.jejunum.en1",
+     "subject": "organ.jejunum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "dartmouth-etymology-abdominal-viscera"
+       },
+       {
+        "ref": "openstax-ap2e-23-5"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "Jejunum comes from the Latin jejunus, empty or fasting."
+     },
+     "why": {
+      "en": "It was usually found empty after death."
+     },
+     "refers_to": [
+      "organ.jejunum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.ileum": {
+   "names": {
+    "vi": "hồi tràng",
+    "vi_alt": [],
+    "en": "ileum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.ileum.vi1",
+     "subject": "organ.ileum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "thivien-hoi"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Hồi” là quanh co: hồi tràng uốn lượn thành nhiều quai."
+     },
+     "why": {
+      "vi": "Mỗi quai ruột có hình chữ U."
+     },
+     "refers_to": [
+      "organ.ileum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.ileum.en1",
+     "subject": "organ.ileum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "dartmouth-etymology-abdominal-viscera"
+       },
+       {
+        "ref": "gray-small-intestine"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "Ileum comes from the Greek eilos, twisted."
+     },
+     "why": {
+      "en": "The ileum lies in many twisted coils."
+     },
+     "refers_to": [
+      "organ.ileum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.caecum": {
+   "names": {
+    "vi": "manh tràng",
+    "vi_alt": [
+     "ruột tịt"
+    ],
+    "en": "caecum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.caecum.vi1",
+     "subject": "organ.caecum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "thivien-manh"
+       },
+       {
+        "ref": "tamanh-manh-trang"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Manh” là mù: manh tràng là đoạn ruột có một đầu bịt kín, nên còn gọi là ruột tịt."
+     },
+     "why": {
+      "vi": "Đầu dưới của manh tràng bịt kín, đầu trên liên tiếp với kết tràng lên."
+     },
+     "refers_to": [
+      "organ.caecum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.caecum.en1",
+     "subject": "organ.caecum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "dartmouth-etymology-abdominal-viscera"
+       },
+       {
+        "ref": "tma-cecum"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "Caecum comes from the Latin caecus, blind."
+     },
+     "why": {
+      "en": "Its lower end is closed, like a blind alley."
+     },
+     "refers_to": [
+      "organ.caecum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.appendix": {
+   "names": {
+    "vi": "ruột thừa",
+    "vi_alt": [
+     "trùng tràng"
+    ],
+    "en": "appendix"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.appendix.vi1",
+     "subject": "organ.appendix",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "thivien-trung"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Trùng” là loài sâu bọ: ruột thừa còn gọi là trùng tràng vì hẹp và dài như con giun."
+     },
+     "why": {
+      "vi": "Hình con giun giúp phân biệt ruột thừa với manh tràng có hình túi."
+     },
+     "refers_to": [
+      "organ.appendix",
+      "organ.caecum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.appendix.en1",
+     "subject": "organ.appendix",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "dartmouth-etymology-abdominal-viscera"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "Vermiform means worm-shaped, from the Latin vermis, worm."
+     },
+     "why": {
+      "en": "The appendix is a narrow tube that hangs from the caecum."
+     },
+     "refers_to": [
+      "organ.appendix"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.ascending_colon": {
+   "names": {
+    "vi": "kết tràng lên",
+    "vi_alt": [
+     "đại tràng lên"
+    ],
+    "en": "ascending colon"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.ascending_colon.en1",
+     "subject": "organ.ascending_colon",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "tma-peritoneum"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "SAD PUCKER: the retroperitoneal organs. Suprarenal glands, Aorta (with the inferior vena cava), Duodenum (except its first part), Pancreas (except its tail), Ureters, Colon (ascending and descending), Kidneys, (O)Esophagus, Rectum."
+     },
+     "why": {
+      "en": "These organs lie behind the peritoneum, which covers only their front."
+     },
+     "refers_to": [
+      "organ.ascending_colon"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.descending_colon": {
+   "names": {
+    "vi": "kết tràng xuống",
+    "vi_alt": [
+     "đại tràng xuống"
+    ],
+    "en": "descending colon"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.descending_colon.en1",
+     "subject": "organ.descending_colon",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "tma-peritoneum"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "SAD PUCKER: the retroperitoneal organs. Suprarenal glands, Aorta (with the inferior vena cava), Duodenum (except its first part), Pancreas (except its tail), Ureters, Colon (ascending and descending), Kidneys, (O)Esophagus, Rectum."
+     },
+     "why": {
+      "en": "These organs lie behind the peritoneum, which covers only their front."
+     },
+     "refers_to": [
+      "organ.descending_colon"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.duodenum": {
+   "names": {
+    "vi": "tá tràng",
+    "vi_alt": [
+     "ruột tá"
+    ],
+    "en": "duodenum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.duodenum.vi1",
+     "subject": "organ.duodenum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "thivien-ta"
+       },
+       {
+        "ref": "longchau-ta-trang"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Một tá là mười hai: tá tràng dài bằng khoảng mười hai ngón tay xếp cạnh nhau."
+     },
+     "why": {
+      "vi": "Mười hai ngón tay xếp cạnh nhau rộng khoảng 25 cm, bằng chiều dài của tá tràng."
+     },
+     "refers_to": [
+      "organ.duodenum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.duodenum.en1",
+     "subject": "organ.duodenum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "dartmouth-etymology-abdominal-viscera"
+       },
+       {
+        "ref": "tma-small-intestine"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "Duodenum comes from the Latin for twelve: it is about as long as twelve fingers are broad."
+     },
+     "why": {
+      "en": "Twelve fingers side by side measure about 25 cm."
+     },
+     "refers_to": [
+      "organ.duodenum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.duodenum.en2",
+     "subject": "organ.duodenum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "tma-peritoneum"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "SAD PUCKER: the retroperitoneal organs. Suprarenal glands, Aorta (with the inferior vena cava), Duodenum (except its first part), Pancreas (except its tail), Ureters, Colon (ascending and descending), Kidneys, (O)Esophagus, Rectum."
+     },
+     "why": {
+      "en": "These organs lie behind the peritoneum, which covers only their front."
+     },
+     "refers_to": [
+      "organ.duodenum"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.pancreas": {
+   "names": {
+    "vi": "tụy",
+    "vi_alt": [],
+    "en": "pancreas"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.pancreas.en1",
+     "subject": "organ.pancreas",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "dartmouth-etymology-abdominal-viscera"
+       },
+       {
+        "ref": "ecampusontario-polyglot-anatomy"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "Pancreas comes from the Greek pan, all, and kreas, flesh."
+     },
+     "why": {
+      "en": "The gland is soft throughout."
+     },
+     "refers_to": [
+      "organ.pancreas"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.pancreas.en2",
+     "subject": "organ.pancreas",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "tma-peritoneum"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "SAD PUCKER: the retroperitoneal organs. Suprarenal glands, Aorta (with the inferior vena cava), Duodenum (except its first part), Pancreas (except its tail), Ureters, Colon (ascending and descending), Kidneys, (O)Esophagus, Rectum."
+     },
+     "why": {
+      "en": "These organs lie behind the peritoneum, which covers only their front."
+     },
+     "refers_to": [
+      "organ.pancreas"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.spleen": {
+   "names": {
+    "vi": "lách",
+    "vi_alt": [
+     "tỳ"
+    ],
+    "en": "spleen"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.spleen.en1",
+     "subject": "organ.spleen",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "anatomyapp-spleen"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "en": "1, 3, 5, 7, 9, 11: the spleen is about 1 inch thick, 3 inches wide and 5 inches long, weighs about 7 ounces and lies between the 9th and 11th ribs."
+     },
+     "why": {
+      "en": "The odd numbers give its size, its weight and its position in order."
+     },
+     "refers_to": [
+      "organ.spleen"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "organ.oesophagus_abdominal": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-mieng-thuc-quan",
+   "tma-oesophagus",
+   "gray-oesophagus",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.transverse_mesocolon": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-o-bung-phuc-mac",
+   "tamanh-mac-treo-dai-trang-ngang",
+   "gray-abdomen",
+   "ttuhsc-peritoneum-intestines",
+   "tma-peritoneal-cavity",
+   "wsu-peritoneal-cavity",
+   "wsu-lab-23-peritoneal-cavity",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.parietal_peritoneum": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-o-bung-phuc-mac",
+   "openstax-ap2e-23-1",
+   "tma-peritoneal-cavity",
+   "gray-abdomen",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.mesentery": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-da-day-ruot-non-tuy",
+   "gray-abdomen",
+   "tma-small-intestine",
+   "tma-peritoneum",
+   "dartmouth-bha-ch26",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.transverse_colon": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-ruot-gia",
+   "gray-large-intestine",
+   "tma-colon",
+   "dartmouth-bha-ch27",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.liver": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-gan-duong-mat",
+   "openstax-ap2e-23-6",
+   "tma-liver",
+   "gray-liver",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.falciform_ligament": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-gan-duong-mat",
+   "openstax-ap2e-23-1",
+   "gray-liver",
+   "tma-liver",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.coronary_ligament": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-gan-duong-mat",
+   "tma-liver",
+   "gray-liver",
+   "ttuhsc-viscera-abdomen",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.right_hepatic_duct": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-gan-duong-mat",
+   "tma-gallbladder",
+   "gray-liver",
+   "openstax-ap2e-23-6",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.left_hepatic_duct": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-gan-duong-mat",
+   "tma-gallbladder",
+   "gray-liver",
+   "openstax-ap2e-23-6",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.common_hepatic_duct": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-gan-duong-mat",
+   "tma-gallbladder",
+   "openstax-ap2e-23-6",
+   "gray-liver",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.gallbladder": [
+   "vinmec-tui-mat",
+   "tamanh-tui-mat",
+   "tma-gallbladder",
+   "openstax-ap2e-23-6",
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-gan-duong-mat",
+   "gray-liver",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.cystic_duct": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-gan-duong-mat",
+   "tma-gallbladder",
+   "els-cystic-duct",
+   "gray-liver",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.bile_duct": [
+   "vtt-bai-giang-giai-phau-2026",
+   "yhn-gan-duong-mat",
+   "tma-gallbladder",
+   "openstax-ap2e-23-6",
+   "gray-liver",
+   "tma-peritoneum",
+   "dartmouth-bha-ch28",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ]
+ }
+}

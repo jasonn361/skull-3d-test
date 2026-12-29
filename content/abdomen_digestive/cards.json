@@ -1,0 +1,1158 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "organ.oesophagus_abdominal",
+   "type": "organ",
+   "names": {
+    "vi": "phần bụng của thực quản",
+    "vi_alt": [],
+    "en": "abdominal part of the oesophagus",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Thực quản là ống cơ nối hầu với dạ dày; phần bụng của thực quản đi từ lỗ thực quản của cơ hoành đến lỗ tâm vị của dạ dày.",
+      "en": "The oesophagus carries food from the pharynx to the stomach; its abdominal part is the short segment between the oesophageal hiatus of the diaphragm and the stomach.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_oesophagus_abdominal.function"
+      ]
+     },
+     {
+      "en": "The abdominal part is only about 1.25 cm long.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_oesophagus_abdominal.length"
+      ],
+      "langs": [
+       "en"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.lesser_omentum",
+   "type": "organ",
+   "names": {
+    "vi": "mạc nối nhỏ",
+    "vi_alt": [],
+    "en": "lesser omentum",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Mạc nối nhỏ là nếp phúc mạc gồm hai lá, nối gan với bờ cong vị nhỏ của dạ dày và đoạn đầu của tá tràng.",
+      "en": "The lesser omentum is a double layer of peritoneum that connects the liver with the lesser curvature of the stomach and the first part of the duodenum.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_lesser_omentum.function"
+      ]
+     },
+     {
+      "vi": "Ở bờ phải, hai lá của mạc nối nhỏ liên tiếp với nhau thành một bờ tự do; bờ này bao bọc cuống gan và nằm ở phía trước lỗ mạc nối.",
+      "en": "The free right edge encloses the portal triad (hepatic portal vein, hepatic artery proper and bile duct) and forms the anterior boundary of the omental foramen.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_lesser_omentum.border"
+      ]
+     },
+     {
+      "en": "It consists of two parts: the hepatogastric ligament, a broad thin sheet, and the hepatoduodenal ligament, its thicker free edge.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_lesser_omentum.parts"
+      ],
+      "langs": [
+       "en"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.greater_omentum",
+   "type": "organ",
+   "names": {
+    "vi": "mạc nối lớn",
+    "vi_alt": [],
+    "en": "greater omentum",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Mạc nối lớn đi từ bờ cong vị lớn của dạ dày xuống phủ trước các quai ruột non như một tạp dề; mạc này chứa mỡ và góp phần hạn chế nhiễm trùng trong ổ bụng.",
+      "en": "The greater omentum hangs from the greater curvature of the stomach over the front of the small intestine like an apron; it stores fat and can wrap around an inflamed organ, which limits the spread of infection.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_greater_omentum.function"
+      ]
+     },
+     {
+      "vi": "Mạc nối lớn gồm bốn lá phúc mạc: hai lá trước đi xuống rồi quặt ngược lên thành hai lá sau, đến dính vào kết tràng ngang và mạc treo kết tràng ngang.",
+      "en": "It consists of four layers: a double sheet of peritoneum descends from the stomach, folds back on itself and ascends to the transverse colon.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_greater_omentum.layers"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.transverse_mesocolon",
+   "type": "organ",
+   "names": {
+    "vi": "mạc treo kết tràng ngang",
+    "vi_alt": [
+     "mạc treo đại tràng ngang"
+    ],
+    "en": "transverse mesocolon",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Mạc treo kết tràng ngang nối kết tràng ngang với thành bụng sau; các mạch máu của kết tràng ngang đi giữa hai lá của mạc treo này.",
+      "en": "The transverse mesocolon connects the transverse colon to the posterior abdominal wall; the vessels of the transverse colon run between its two layers.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_transverse_mesocolon.function"
+      ]
+     },
+     {
+      "vi": "Mạc treo kết tràng ngang chia ổ phúc mạc thành hai tầng: tầng trên chứa dạ dày, gan và lách; tầng dưới chứa hỗng tràng và hồi tràng.",
+      "en": "It divides the greater sac into a supracolic compartment, which contains the stomach, liver and spleen, and an infracolic compartment, which contains the small intestine.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_transverse_mesocolon.levels"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.parietal_peritoneum",
+   "type": "organ",
+   "names": {
+    "vi": "phúc mạc thành",
+    "vi_alt": [],
+    "en": "parietal peritoneum",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Phúc mạc thành lót mặt trong thành bụng; nhờ bề mặt trơn láng và luôn ẩm ướt của phúc mạc, các tạng trượt lên nhau dễ dàng.",
+      "en": "The parietal peritoneum lines the walls of the abdomen and pelvis; a thin film of serous fluid allows the organs to glide over one another.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_parietal_peritoneum.function"
+      ]
+     },
+     {
+      "vi": "Ổ phúc mạc là khoang giữa phúc mạc thành và phúc mạc tạng; ổ này kín ở nam, còn ở nữ thì thông với bên ngoài qua các vòi tử cung.",
+      "en": "The peritoneal cavity lies between the parietal and visceral layers; it is a closed sac in the male, whereas in the female the uterine tubes open into it.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_parietal_peritoneum.cavity"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.stomach",
+   "type": "organ",
+   "names": {
+    "vi": "dạ dày",
+    "vi_alt": [
+     "vị"
+    ],
+    "en": "stomach",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dạ dày nhận thức ăn từ thực quản, nghiền và trộn thức ăn với dịch vị rồi đẩy xuống tá tràng.",
+      "en": "The stomach receives food from the oesophagus, mixes it with gastric juice to form chyme and releases the chyme gradually into the duodenum.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.function"
+      ]
+     },
+     {
+      "vi": "Dạ dày là đoạn giãn to nhất của ống tiêu hóa; khi rỗng, dạ dày có hình chữ J, với hai thành (trước, sau) và hai bờ cong (nhỏ, lớn).",
+      "en": "It is J-shaped and has two surfaces, anterior and posterior, and two curvatures, lesser and greater.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.shape"
+      ]
+     },
+     {
+      "vi": "Các phần của dạ dày từ trên xuống là tâm vị, đáy vị, thân vị và phần môn vị.",
+      "en": "It has four parts: the cardia, the fundus, the body and the pylorus.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.parts"
+      ]
+     },
+     {
+      "vi": "Dạ dày nằm dưới vòm hoành trái, ở vùng thượng vị và vùng hạ sườn trái.",
+      "en": "It lies mainly in the epigastric and left hypochondriac regions.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.position"
+      ]
+     },
+     {
+      "vi": "Lớp cơ của dạ dày gồm thớ dọc ở nông, thớ vòng ở giữa và thớ chéo ở trong; thớ vòng dày lên ở môn vị thành cơ thắt môn vị.",
+      "en": "Its muscular coat has three layers, longitudinal, circular and oblique; the circular layer thickens at the pylorus to form the pyloric sphincter.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.muscle"
+      ]
+     },
+     {
+      "vi": "Khi dạ dày rỗng, niêm mạc gấp thành nhiều nếp dọc (nếp vị).",
+      "en": "When the stomach is empty, its lining forms folds (rugae), which flatten as it fills.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.folds"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thùy trái của gan nằm phía trước dạ dày.",
+      "en": "The left lobe of the liver lies in front of the stomach.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.next_to_liver"
+      ]
+     },
+     {
+      "vi": "Đáy vị nằm dưới vòm hoành trái; cơ hoành ngăn cách dạ dày với phổi trái và màng phổi trái.",
+      "en": "The fundus lies under the left dome of the diaphragm, which separates the stomach from the left lung and pleura.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.next_to_diaphragm"
+      ]
+     },
+     {
+      "vi": "Tụy nằm sau dạ dày và được ngăn cách với dạ dày bởi túi mạc nối.",
+      "en": "The pancreas lies behind the stomach, separated from it by the omental bursa (lesser sac).",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.next_to_pancreas"
+      ]
+     },
+     {
+      "vi": "Lách nằm ở bên trái dạ dày, với mặt dạ dày áp vào đáy vị.",
+      "en": "The spleen lies behind and to the left of the stomach, with its gastric surface against it.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.next_to_spleen"
+      ]
+     },
+     {
+      "vi": "Kết tràng ngang nằm dọc phía dưới bờ cong vị lớn; dây chằng vị kết tràng nối hai tạng này với nhau.",
+      "en": "The transverse colon lies below the greater curvature; the gastrocolic ligament connects the two.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_stomach.next_to_transverse_colon"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "organ.jejunum",
+   "type": "organ",
+   "names": {
+    "vi": "hỗng tràng",
+    "vi_alt": [],
+    "en": "jejunum",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Hỗng tràng tiếp theo tá tràng từ góc tá hỗng tràng; các nếp vòng và nhung mao ở đây làm tăng diện tích hấp thu các chất dinh dưỡng.",
+      "en": "The jejunum is the part of the small intestine that follows the duodenum; its circular folds and villi provide a large surface for the absorption of nutrients.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_jejunum.function"
+      ]
+     },
+     {
+      "vi": "Hỗng tràng có đường kính lớn hơn và nhiều nếp vòng hơn hồi tràng; giữa hai đoạn không có ranh giới rõ rệt.",
+      "en": "Compared with the ileum, the jejunum has a thicker, redder wall and more prominent circular folds; there is no sharp boundary between the two.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_jejunum.compare"
+      ]
+     },
+     {
+      "vi": "Các quai hỗng tràng nằm ở phía trên các quai hồi tràng.",
+      "en": "The coils of the jejunum lie mainly above and to the left of those of the ileum.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_jejunum.position"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.ileum",
+   "type": "organ",
+   "names": {
+    "vi": "hồi tràng",
+    "vi_alt": [],
+    "en": "ileum",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Hồi tràng là đoạn cuối của ruột non, đi từ hỗng tràng đến góc hồi manh tràng; đoạn này tiếp tục hấp thu các chất dinh dưỡng rồi đổ vào ruột già.",
+      "en": "The ileum is the last part of the small intestine; it opens into the large intestine at the ileocaecal valve, which controls the flow of chyme and prevents reflux.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_ileum.function"
+      ]
+     },
+     {
+      "vi": "Thành hồi tràng có nhiều nang bạch huyết tập trung thành mảng (mảng Peyer).",
+      "en": "Its wall contains many aggregated lymphoid nodules (Peyer’s patches).",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_ileum.lymph"
+      ]
+     },
+     {
+      "vi": "Ở một số ít người, hồi tràng có túi thừa Meckel ở bờ tự do; túi thừa này là di tích của ống noãn hoàng.",
+      "en": "In about 2% of people the ileum has a Meckel’s diverticulum, a small pouch on its antimesenteric border that remains from the vitelline duct.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_ileum.meckel"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.mesentery",
+   "type": "organ",
+   "names": {
+    "vi": "mạc treo ruột non",
+    "vi_alt": [
+     "mạc treo tiểu tràng"
+    ],
+    "en": "mesentery",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Mạc treo ruột non treo hỗng tràng và hồi tràng vào thành bụng sau; giữa hai lá của mạc treo có các nhánh của động mạch và tĩnh mạch mạc treo tràng trên, thần kinh, mạch bạch huyết và hạch bạch huyết.",
+      "en": "The mesentery suspends the jejunum and the ileum from the posterior abdominal wall; the branches of the superior mesenteric vessels, nerves and lymphatics run between its two layers.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_mesentery.function"
+      ]
+     },
+     {
+      "vi": "Mạc treo ruột non có hình quạt gấp nếp: rễ mạc treo dài khoảng 15 cm, còn bờ ruột dài bằng hỗng tràng và hồi tràng.",
+      "en": "It is shaped like a folded fan: its root is only about 15 cm long, whereas its intestinal border is about 6 m long.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_mesentery.shape"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.caecum",
+   "type": "organ",
+   "names": {
+    "vi": "manh tràng",
+    "vi_alt": [
+     "ruột tịt"
+    ],
+    "en": "caecum",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Manh tràng là đoạn đầu của ruột già, có hình túi, nhận các chất từ hồi tràng qua van hồi manh tràng.",
+      "en": "The caecum is the blind pouch at the beginning of the large intestine; it receives the contents of the ileum through the ileocaecal valve.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_caecum.function"
+      ]
+     },
+     {
+      "vi": "Manh tràng nằm trong hố chậu phải, tựa lên cơ chậu và cơ thắt lưng lớn, phía trước áp vào thành bụng trước.",
+      "en": "It lies in the right iliac fossa, on the iliacus and the psoas major.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_caecum.position"
+      ]
+     },
+     {
+      "vi": "Manh tràng cao khoảng 6 cm.",
+      "en": "It is about 6 cm long.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_caecum.size"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.appendix",
+   "type": "organ",
+   "names": {
+    "vi": "ruột thừa",
+    "vi_alt": [
+     "trùng tràng"
+    ],
+    "en": "appendix",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ruột thừa là một ống hẹp hình con giun, thông với manh tràng; thành ruột thừa có nhiều nang bạch huyết.",
+      "en": "The appendix is a narrow, blind-ended tube attached to the caecum; its wall contains a large amount of lymphoid tissue.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_appendix.function"
+      ]
+     },
+     {
+      "vi": "Mạc treo ruột thừa có hình tam giác; động mạch ruột thừa đi trong bờ tự do của mạc treo này.",
+      "en": "A small fold of peritoneum, the mesoappendix, suspends it from the terminal ileum and carries the appendicular artery.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_appendix.mesoappendix"
+      ]
+     },
+     {
+      "vi": "Ruột thừa dài từ 2 đến 20 cm.",
+      "en": "It is about 8 cm long on average.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_appendix.length"
+      ]
+     },
+     {
+      "vi": "Trên thành bụng trước, gốc ruột thừa ứng với điểm Mc Burney, ở chỗ nối một phần ba ngoài và hai phần ba trong của đường nối gai chậu trước trên phải với rốn.",
+      "en": "On the abdominal wall, McBurney’s point marks the usual position of its base: one third of the way from the right anterior superior iliac spine to the umbilicus.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_appendix.mcburney"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.ascending_colon",
+   "type": "organ",
+   "names": {
+    "vi": "kết tràng lên",
+    "vi_alt": [
+     "đại tràng lên"
+    ],
+    "en": "ascending colon",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Kết tràng lên nhận các chất từ manh tràng và hấp thu nước; đoạn này đi dọc bên phải ổ bụng lên đến mặt tạng của gan.",
+      "en": "The ascending colon passes upwards from the caecum to the right lobe of the liver, where it turns at the right colic flexure; like the rest of the colon, it absorbs water and salts from the intestinal contents.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_ascending_colon.function"
+      ]
+     },
+     {
+      "vi": "Kết tràng lên dính vào thành bụng sau và nằm trước thận phải.",
+      "en": "It is retroperitoneal, so it is fixed to the posterior abdominal wall.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_ascending_colon.fixed"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.transverse_colon",
+   "type": "organ",
+   "names": {
+    "vi": "kết tràng ngang",
+    "vi_alt": [
+     "đại tràng ngang"
+    ],
+    "en": "transverse colon",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Kết tràng ngang nối góc kết tràng phải với góc kết tràng trái; đoạn này dài khoảng 50 cm và di động vì được treo bởi mạc treo kết tràng ngang.",
+      "en": "The transverse colon runs across the abdomen from the right to the left colic flexure; it is the longest and most mobile part of the colon.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_transverse_colon.function"
+      ]
+     },
+     {
+      "en": "It is intraperitoneal: the transverse mesocolon suspends it from the posterior abdominal wall, so that it can hang down as far as the pelvis.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_transverse_colon.mesentery"
+      ],
+      "langs": [
+       "en"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.descending_colon",
+   "type": "organ",
+   "names": {
+    "vi": "kết tràng xuống",
+    "vi_alt": [
+     "đại tràng xuống"
+    ],
+    "en": "descending colon",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Kết tràng xuống đi từ góc kết tràng trái, dọc bên trái ổ bụng, đến kết tràng xích ma; đoạn này dài khoảng 25 cm.",
+      "en": "The descending colon passes down the left side of the abdomen, from the left colic flexure to the sigmoid colon.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_descending_colon.function"
+      ]
+     },
+     {
+      "vi": "Kết tràng xuống có đường kính nhỏ hơn và nằm sâu hơn kết tràng lên.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_descending_colon.narrower"
+      ],
+      "langs": [
+       "vi"
+      ]
+     },
+     {
+      "en": "It is retroperitoneal and passes over the lateral border of the left kidney.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_descending_colon.fixed"
+      ],
+      "langs": [
+       "en"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.duodenum",
+   "type": "organ",
+   "names": {
+    "vi": "tá tràng",
+    "vi_alt": [
+     "ruột tá"
+    ],
+    "en": "duodenum",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tá tràng là đoạn đầu của ruột non, nơi mật và dịch tụy đổ vào ống tiêu hóa qua nhú tá lớn.",
+      "en": "The duodenum is the first part of the small intestine; it receives chyme from the stomach, and bile and pancreatic juice through the major duodenal papilla.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_duodenum.function"
+      ]
+     },
+     {
+      "vi": "Tá tràng dài khoảng 25 cm, uốn cong hình chữ C ôm quanh đầu tụy và gồm bốn phần: phần trên, phần xuống, phần ngang và phần lên.",
+      "en": "It is about 25 cm long, curves in a C around the head of the pancreas and has four parts: superior, descending, horizontal and ascending.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_duodenum.shape"
+      ]
+     },
+     {
+      "vi": "Hành tá tràng di động; phần còn lại của tá tràng dính vào thành bụng sau.",
+      "en": "Apart from its beginning, it is retroperitoneal and fixed to the posterior abdominal wall.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_duodenum.fixed"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Phần trên của tá tràng nằm dưới gan và túi mật.",
+      "en": "The gallbladder lies in front of the first part of the duodenum.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_duodenum.next_to_gallbladder"
+      ]
+     },
+     {
+      "vi": "Kết tràng ngang bắt chéo phía trước phần xuống của tá tràng.",
+      "en": "The transverse colon crosses in front of the descending part of the duodenum.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_duodenum.next_to_transverse_colon"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "organ.pancreas",
+   "type": "organ",
+   "names": {
+    "vi": "tụy",
+    "vi_alt": [],
+    "en": "pancreas",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tụy là một tuyến vừa ngoại tiết vừa nội tiết: tuyến này tiết dịch tụy vào tá tràng để tiêu hóa thức ăn, tiết insulin và glucagon vào máu để điều hòa đường huyết.",
+      "en": "The pancreas is both an exocrine and an endocrine gland: it secretes digestive juice into the duodenum, and insulin and glucagon into the blood.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_pancreas.function"
+      ]
+     },
+     {
+      "vi": "Tụy nằm vắt ngang trước cột sống thắt lưng, ở sau dạ dày, đi từ phần xuống của tá tràng đến gần rốn lách.",
+      "en": "It lies behind the stomach on the posterior abdominal wall and is retroperitoneal, apart from its tail.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_pancreas.position"
+      ]
+     },
+     {
+      "vi": "Đầu tụy nằm trong vòng cung của tá tràng, thân tụy chạy chếch lên trên và sang trái, đuôi tụy hướng về rốn lách.",
+      "en": "From right to left it consists of the head, with the uncinate process, the neck, the body and the tail.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_pancreas.parts"
+      ]
+     },
+     {
+      "vi": "Ống tụy chính chạy theo trục của tụy từ đuôi đến đầu, cùng ống mật chủ đổ vào nhú tá lớn; ống tụy phụ đổ vào nhú tá bé.",
+      "en": "The main pancreatic duct runs the length of the gland and joins the bile duct at the hepatopancreatic ampulla; an accessory duct may open separately at the minor duodenal papilla.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_pancreas.ducts"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đuôi tụy đi trong dây chằng hoành lách đến gần rốn lách.",
+      "en": "The tail of the pancreas reaches towards the hilum of the spleen within the splenorenal ligament.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_pancreas.next_to_spleen"
+      ]
+     },
+     {
+      "vi": "Ống mật chủ chạy trong một rãnh ở mặt sau đầu tụy.",
+      "en": "The bile duct descends behind the head of the pancreas, often in a groove on its surface.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_pancreas.next_to_bile_duct"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "organ.spleen",
+   "type": "organ",
+   "names": {
+    "vi": "lách",
+    "vi_alt": [
+     "tỳ"
+    ],
+    "en": "spleen",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Lách là cơ quan bạch huyết nằm trên đường tuần hoàn máu; tạng này giữ lại và loại bỏ các hồng cầu già.",
+      "en": "The spleen is a lymphoid organ: it filters the blood, removes old red blood cells and takes part in immune responses.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_spleen.function"
+      ]
+     },
+     {
+      "vi": "Lách nằm sâu dưới vòm hoành trái, ở bên trái dạ dày và ngay trên góc kết tràng trái.",
+      "en": "It lies in the left upper part of the abdomen, under the diaphragm and the lower ribs, and normally cannot be felt.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_spleen.position"
+      ]
+     },
+     {
+      "vi": "Lách nặng khoảng 200 g, có màu đỏ sẫm, xốp và dễ vỡ.",
+      "en": "It is soft and has only a thin capsule, so it ruptures easily.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_spleen.soft"
+      ]
+     },
+     {
+      "vi": "Dây chằng vị lách nối rốn lách với dạ dày, còn dây chằng hoành lách nối rốn lách với đuôi tụy.",
+      "en": "The gastrosplenic ligament connects it to the stomach, and the splenorenal ligament connects it to the left kidney.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_spleen.ligaments"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Lách nằm trong ô dưới hoành trái, mặt hoành của lách áp vào cơ hoành.",
+      "en": "Its diaphragmatic surface lies against the diaphragm, which separates it from the left lung and the ninth to eleventh ribs.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_spleen.next_to_diaphragm"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "organ.liver",
+   "type": "organ",
+   "names": {
+    "vi": "gan",
+    "vi_alt": [],
+    "en": "liver",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Gan là tạng lớn nhất cơ thể, chiếm khoảng 2% trọng lượng cơ thể ở người lớn; gan tiết mật và tham gia nhiều hoạt động chuyển hóa.",
+      "en": "The liver is the largest gland in the body; it produces bile, processes the nutrients absorbed from the intestine and removes toxins from the blood.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_liver.function"
+      ]
+     },
+     {
+      "vi": "Gan chiếm hầu hết vùng hạ sườn phải, vùng thượng vị và lấn sang vùng hạ sườn trái; giới hạn trên của gan ở khoang gian sườn IV bên phải.",
+      "en": "It occupies the right hypochondrium and the epigastrium and extends into the left hypochondrium, directly beneath the diaphragm.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_liver.position"
+      ]
+     },
+     {
+      "vi": "Gan có hai mặt: mặt hoành lồi, áp sát vào cơ hoành, và mặt tạng phẳng, hướng xuống dưới và ra sau.",
+      "en": "It has a smooth, convex diaphragmatic surface and an irregular visceral surface, moulded by the neighbouring organs.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_liver.surfaces"
+      ]
+     },
+     {
+      "vi": "Dây chằng liềm chia mặt hoành của gan thành thùy phải và thùy trái; ở mặt tạng còn có thêm thùy vuông và thùy đuôi.",
+      "en": "It has a large right lobe and a smaller left lobe; the quadrate and caudate lobes lie on the visceral surface, separated by the porta hepatis.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_liver.lobes"
+      ]
+     },
+     {
+      "vi": "Gan được phúc mạc che phủ, trừ vùng trần ở phần sau của mặt hoành, nơi gan dính vào cơ hoành.",
+      "en": "It is covered by peritoneum, except mainly on the bare area, where it is in direct contact with the diaphragm.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_liver.bare"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.falciform_ligament",
+   "type": "organ",
+   "names": {
+    "vi": "dây chằng liềm",
+    "vi_alt": [
+     "mạc chằng liềm"
+    ],
+    "en": "falciform ligament",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dây chằng liềm là nếp phúc mạc hình liềm, nối mặt hoành của gan với cơ hoành và phần thành bụng trước ở trên rốn.",
+      "en": "The falciform ligament is a sickle-shaped fold of peritoneum that attaches the liver to the anterior abdominal wall and the diaphragm.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_falciform_ligament.function"
+      ]
+     },
+     {
+      "vi": "Bờ tự do của dây chằng liềm đi từ rốn đến bờ dưới của gan và chứa dây chằng tròn của gan, di tích của tĩnh mạch rốn.",
+      "en": "Its free edge contains the round ligament of the liver, the remnant of the umbilical vein.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_falciform_ligament.border"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.coronary_ligament",
+   "type": "organ",
+   "names": {
+    "vi": "dây chằng vành",
+    "vi_alt": [],
+    "en": "coronary ligament",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dây chằng vành nối phần sau mặt hoành của gan với cơ hoành, ở nơi phúc mạc lật từ gan lên cơ hoành.",
+      "en": "The coronary ligament attaches the liver to the diaphragm; its anterior and posterior layers enclose the bare area of the liver.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_coronary_ligament.function"
+      ]
+     },
+     {
+      "vi": "Hai lá của dây chằng vành giới hạn vùng trần của gan và gặp nhau ở hai đầu gan, tạo nên dây chằng tam giác phải và dây chằng tam giác trái.",
+      "en": "At the right and left ends its two layers meet and form the right and left triangular ligaments.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_coronary_ligament.triangular"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.right_hepatic_duct",
+   "type": "organ",
+   "names": {
+    "vi": "ống gan phải",
+    "vi_alt": [],
+    "en": "right hepatic duct",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ống gan phải dẫn mật từ gan phải; tại cửa gan, ống này hợp với ống gan trái thành ống gan chung.",
+      "en": "The right hepatic duct drains bile from the right lobe of the liver and unites with the left hepatic duct to form the common hepatic duct.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_right_hepatic_duct.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.left_hepatic_duct",
+   "type": "organ",
+   "names": {
+    "vi": "ống gan trái",
+    "vi_alt": [],
+    "en": "left hepatic duct",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ống gan trái dẫn mật từ gan trái; tại cửa gan, ống này hợp với ống gan phải thành ống gan chung.",
+      "en": "The left hepatic duct drains bile from the left lobe of the liver and unites with the right hepatic duct to form the common hepatic duct.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_left_hepatic_duct.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.common_hepatic_duct",
+   "type": "organ",
+   "names": {
+    "vi": "ống gan chung",
+    "vi_alt": [],
+    "en": "common hepatic duct",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ống gan chung do ống gan phải và ống gan trái hợp thành ở cửa gan; ống này dài khoảng 3 cm, dẫn mật đến chỗ hợp với ống túi mật.",
+      "en": "The common hepatic duct carries bile away from the liver; it is formed by the right and left hepatic ducts and joins the cystic duct to form the bile duct.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_common_hepatic_duct.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.gallbladder",
+   "type": "organ",
+   "names": {
+    "vi": "túi mật",
+    "vi_alt": [],
+    "en": "gallbladder",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Túi mật dự trữ và cô đặc mật do gan tiết ra.",
+      "en": "The gallbladder stores and concentrates the bile produced by the liver and releases it when food reaches the small intestine.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_gallbladder.function"
+      ]
+     },
+     {
+      "vi": "Túi mật có hình quả lê, dài khoảng 8 cm, nằm trong hố túi mật ở mặt tạng của gan và gồm ba phần: đáy, thân và cổ.",
+      "en": "It is a pear-shaped sac with a fundus, a body and a neck, and lies in a fossa on the visceral surface of the liver, between the right and quadrate lobes.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_gallbladder.shape"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.cystic_duct",
+   "type": "organ",
+   "names": {
+    "vi": "ống túi mật",
+    "vi_alt": [],
+    "en": "cystic duct",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ống túi mật dẫn mật từ túi mật đến chỗ hợp với ống gan chung, nơi bắt đầu của ống mật chủ; ống này dài 3 đến 4 cm.",
+      "en": "The cystic duct connects the neck of the gallbladder with the common hepatic duct; bile enters and leaves the gallbladder through it.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_cystic_duct.function"
+      ]
+     },
+     {
+      "vi": "Niêm mạc của ống túi mật tạo thành nếp xoắn.",
+      "en": "Its lining is raised into a spiral fold.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_cystic_duct.folds"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "organ.bile_duct",
+   "type": "organ",
+   "names": {
+    "vi": "ống mật chủ",
+    "vi_alt": [],
+    "en": "bile duct",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ống mật chủ do ống gan chung và ống túi mật hợp thành; ống này dẫn mật xuống tá tràng, đổ vào nhú tá lớn.",
+      "en": "The bile duct carries bile to the duodenum; it is formed by the union of the common hepatic duct and the cystic duct.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_bile_duct.function"
+      ]
+     },
+     {
+      "vi": "Ống mật chủ đi xuống trong bờ tự do của mạc nối nhỏ, ở sau phần trên của tá tràng, rồi trong một rãnh ở mặt sau đầu tụy trước khi vào thành tá tràng.",
+      "en": "It descends in the free border of the lesser omentum, behind the first part of the duodenum and then behind the head of the pancreas.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_bile_duct.course"
+      ]
+     },
+     {
+      "vi": "Trong thành tá tràng, ống mật chủ thường hợp với ống tụy chính thành bóng gan tụy, mở vào tá tràng ở nhú tá lớn.",
+      "en": "In the wall of the duodenum it joins the main pancreatic duct at the hepatopancreatic ampulla, which opens at the major duodenal papilla.",
+      "facts_in_text": [
+       "f.abdomen_digestive.organ_bile_duct.ampulla"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "o_peritoneum",
+   "type": "group",
+   "names": {
+    "vi": "Phúc mạc",
+    "vi_alt": [],
+    "en": "Peritoneum",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Phúc mạc là màng thanh mạc gồm phúc mạc thành lót mặt trong thành bụng, phúc mạc tạng bọc các tạng, và các nếp nối hai phần này: mạc treo, mạc nối và dây chằng.",
+      "en": "The peritoneum is a serous membrane: its parietal layer lines the abdominal wall, its visceral layer covers the organs, and mesenteries, omenta and ligaments connect the two.",
+      "facts_in_text": [
+       "f.abdomen_digestive.o_peritoneum"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "o_small_intestine",
+   "type": "group",
+   "names": {
+    "vi": "Ruột non",
+    "vi_alt": [],
+    "en": "Small intestine",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ruột non dài khoảng 6 đến 7 m, đi từ môn vị đến góc hồi manh tràng và gồm ba đoạn: tá tràng, hỗng tràng và hồi tràng.",
+      "en": "The small intestine extends from the pylorus to the ileocaecal junction and has three parts, the duodenum, the jejunum and the ileum; most digestion and absorption take place in it.",
+      "facts_in_text": [
+       "f.abdomen_digestive.o_small_intestine"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "o_large_intestine",
+   "type": "group",
+   "names": {
+    "vi": "Ruột già",
+    "vi_alt": [],
+    "en": "Large intestine",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Ruột già dài khoảng 1,5 m, xếp thành hình chữ U ngược quanh các quai ruột non; ruột già hấp thu nước và tạo thành phân.",
+      "en": "The large intestine is about 1.5 m long and frames the small intestine; it absorbs water and salts and forms faeces.",
+      "facts_in_text": [
+       "f.abdomen_digestive.o_large_intestine"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "o_duodenum_pancreas",
+   "type": "group",
+   "names": {
+    "vi": "Khối tá tụy",
+    "vi_alt": [],
+    "en": "Duodenum and pancreas",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tá tràng ôm quanh đầu tụy và nhận các ống tiết của tụy; vì có liên hệ chặt chẽ với nhau, hai tạng được gọi chung là khối tá tụy.",
+      "facts_in_text": [
+       "f.abdomen_digestive.o_duodenum_pancreas"
+      ],
+      "langs": [
+       "vi"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "o_liver_biliary",
+   "type": "group",
+   "names": {
+    "vi": "Gan và đường mật",
+    "vi_alt": [],
+    "en": "Liver and biliary tract",
+    "vi_draft": false
+   },
+   "home": "o_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Gan tiết mật; mật theo ống gan và ống mật chủ (đường mật chính) xuống tá tràng, còn túi mật và ống túi mật là đường mật phụ.",
+      "en": "The liver produces bile; the hepatic ducts, the cystic duct and the bile duct carry it to the gallbladder and the duodenum.",
+      "facts_in_text": [
+       "f.abdomen_digestive.o_liver_biliary"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  }
+ ]
+}

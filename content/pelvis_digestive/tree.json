@@ -1,0 +1,41 @@
+{
+ "version": 2,
+ "section": {
+  "id": "pelvis_digestive"
+ },
+ "label": {
+  "vi": "Hệ tiêu hóa ở chậu hông",
+  "en": "Digestive system of the pelvis"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "o_pelvis",
+   "label": {
+    "vi": "Khung chậu",
+    "en": "Pelvis"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "digestive",
+     "children": [
+      {
+       "kind": "group",
+       "id": "o_large_intestine_pelvis",
+       "label": {
+        "vi": "Ruột già",
+        "en": "Large intestine"
+       },
+       "children": [
+        "organ.sigmoid_colon",
+        "organ.rectum",
+        "organ.anal_canal"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

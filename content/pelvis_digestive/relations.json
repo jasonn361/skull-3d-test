@@ -1,0 +1,64 @@
+{
+ "version": 1,
+ "pack": "pelvis_digestive",
+ "about": "organ -> organ, bone or muscle (branch_of, ventilates: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; opens_into, covers, passes_through, borders); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.organ.rectum.borders.sacrum",
+   "type": "borders",
+   "a": "organ.rectum",
+   "b": "sacrum",
+   "depth": "core",
+   "fact": "f.pelvis_digestive.organ_rectum.next_to_sacrum"
+  },
+  {
+   "id": "r.organ.anal_canal.borders.muscle.external_anal_sphincter",
+   "type": "borders",
+   "a": "organ.anal_canal",
+   "b": "muscle.external_anal_sphincter",
+   "depth": "core",
+   "fact": "f.pelvis_digestive.organ_anal_canal.next_to_external_sphincter"
+  },
+  {
+   "id": "r.organ.anal_canal.borders.muscle.levator_ani",
+   "type": "borders",
+   "a": "organ.anal_canal",
+   "b": "muscle.levator_ani",
+   "depth": "core",
+   "fact": "f.pelvis_digestive.organ_anal_canal.next_to_levator_ani"
+  },
+  {
+   "id": "r.organ.sigmoid_colon.continuation_of.organ.descending_colon",
+   "type": "continuation_of",
+   "a": "organ.sigmoid_colon",
+   "b": "organ.descending_colon",
+   "depth": "core",
+   "fact": "f.pelvis_digestive.organ_sigmoid_colon.function"
+  },
+  {
+   "id": "r.organ.rectum.continuation_of.organ.sigmoid_colon",
+   "type": "continuation_of",
+   "a": "organ.rectum",
+   "b": "organ.sigmoid_colon",
+   "depth": "core",
+   "fact": "f.pelvis_digestive.organ_rectum.function"
+  },
+  {
+   "id": "r.organ.rectum.borders.coccyx",
+   "type": "borders",
+   "a": "organ.rectum",
+   "b": "coccyx",
+   "depth": "core",
+   "fact": "f.pelvis_digestive.organ_rectum.next_to_sacrum"
+  },
+  {
+   "id": "r.organ.anal_canal.continuation_of.organ.rectum",
+   "type": "continuation_of",
+   "a": "organ.anal_canal",
+   "b": "organ.rectum",
+   "depth": "core",
+   "fact": "f.organ.anal_canal.anorectal_junction.identity"
+  }
+ ],
+ "notes": []
+}
