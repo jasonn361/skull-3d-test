@@ -23,6 +23,7 @@ export async function everyPlay( tendonsOf = {} ) {
     const w = g.drawingBufferWidth, h = g.drawingBufferHeight, shot = () => { if ( v.together ) v.together.stale = true; v.renderNow(); const a = new Uint8Array( w * h * 4 ); g.readPixels( 0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, a ); return a; };   // (stale: the colours are changed here behind the page's back)
     const a = shot(); for ( const [ u ] of tones ) u.value.set( '#00c000' );
     const b = shot(); for ( const [ u, was ] of tones ) u.value.setHex( was );
+    if ( v.together ) v.together.stale = true;
     r.setPixelRatio( ratio );
     const on = new Uint8Array( w * h ); for ( let i = 0; i < on.length; i ++ ) on[ i ] = Math.abs( a[ 4 * i ] - b[ 4 * i ] ) + Math.abs( a[ 4 * i + 1 ] - b[ 4 * i + 1 ] ) + Math.abs( a[ 4 * i + 2 ] - b[ 4 * i + 2 ] ) > 60;
     return on;
@@ -66,15 +67,21 @@ export async function everyPlay( tendonsOf = {} ) {
 
 // How well a tendon is seen at rest and during a Play, from the same place: how much the picture changes (all its points added
 // up) when the tendon's own pale colour is turned green. id: the muscle whose Play it is; tendons: the parts looked at; from:
-// the side they are looked at from, one of the view buttons (none: as the Play opens).
-export async function tendonsSeen( { id, tendons, from } ) {
+// the side they are looked at from, one of the view buttons (none: as the Play opens). off: the tendons are taken off as soon as it
+// plays, to see that this is noticed. null: the muscle has no Play, or it did not start.
+export async function tendonsSeen( { id, tendons, from, off = false } ) {
   const app = window.skullApp, v = app.viewer, r = v.renderer, g = r.getContext(), wait = ( ms ) => new Promise( ( f ) => setTimeout( f, ms ) );
   const set = async ( t ) => { const e = document.getElementById( 'motion-range' ); e.value = String( t ); e.dispatchEvent( new Event( 'input' ) ); await wait( 60 ); };
   const still = async () => { for ( let i = 0, n = 0; i < 100 && n < 3; i ++ ) { await wait( 100 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v._turn && ! v.apartPending && ! v._pulse ? n + 1 : 0; } };
   app.pickFromList( id ); await still();
   const button = () => document.getElementById( 'motion-play' );
   if ( ! button() ) return null;
-  button().click(); await wait( 700 ); button().click(); await still();
+  // (stopped once it runs: the spread goes home and the movement is made ready first, how long that takes is up to the machine)
+  const bar = () => Number( document.getElementById( 'motion-range' )?.value );
+  button().click();
+  for ( let i = 0; i < 300 && ! bar(); i ++ ) await wait( 50 );
+  if ( ! bar() ) return null;
+  button().click(); await still();
   if ( from ) { document.querySelector( '#views [data-view="' + from + '"]' ).click(); await wait( 300 ); await still(); }
   const ratio = r.getPixelRatio(); r.setPixelRatio( 1 );   // (a point of the picture to a CSS pixel)
   const w = g.drawingBufferWidth, h = g.drawingBufferHeight;
@@ -83,6 +90,9 @@ export async function tendonsSeen( { id, tendons, from } ) {
     const u = v.parts.get( k ).mat.uniforms, pale = [ u.uTendonCol, u.uTendonShade ], was = pale.map( ( x ) => x.value.getHex() ), a = shot();
     for ( const x of pale ) x.value.set( '#00c000' );
     const b = shot(); pale.forEach( ( x, i ) => x.value.setHex( was[ i ] ) );
+    // (said, as every change of a colour is in the app. Left unsaid, a picture that the page drew by itself just then kept the pale
+    // colour for the green one, and all that was measured after it was 0: 2026-12-28, on a busy machine, now and then)
+    if ( v.together ) v.together.stale = true;
     let n = 0; for ( let i = 0; i < a.length; i ++ ) n += Math.abs( a[ i ] - b[ i ] );
     return Math.round( n / 100 );
   };
@@ -90,7 +100,9 @@ export async function tendonsSeen( { id, tendons, from } ) {
   v.setSeeThrough( null ); await set( 0 ); v.setSeeThrough( null );
   for ( const k of tendons ) out[ k ] = { rest: weight( k ), play: [] };
   v.setSeeThrough( through );
+  if ( off ) v.setPartsHidden( tendons, true );
   for ( const t of [ 0, 0.5, 1 ] ) { await set( t ); for ( const k of tendons ) out[ k ].play.push( weight( k ) ); }
+  if ( off ) v.setPartsHidden( tendons, false );
   r.setPixelRatio( ratio ); await set( 0.5 ); v.requestRender();
   return { through: [ ...through || [] ], tendons: out };
 }

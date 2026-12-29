@@ -78,7 +78,7 @@ L = {
         vi='đĩa khớp ức đòn', en='articular disc of the sternoclavicular joint', la='discus articularis', alt=['đĩa sụn khớp ức đòn'], src=['vn-tam-anh-khop-uc-don'],
         bones=['clavicle', 'manubrium', 'cartilage.costal_1'],
         A=('The articular disc lies between the clavicle and the manubrium and divides the sternoclavicular joint into two compartments.',
-           'Đĩa khớp nằm giữa xương đòn và cán ức, chia khớp ức đòn thành hai ổ khớp.', ['tma-sternoclavicular-joint', 'vn-tam-anh-khop-uc-don'],
+           'Đĩa khớp nằm giữa xương đòn và cán ức, chia khớp ức – đòn thành hai ổ khớp.', ['tma-sternoclavicular-joint', 'vn-tam-anh-khop-uc-don'],
            ['clavicle.sternal_end', 'manubrium.clavicular_notch']),
         F=('The disc allows the clavicle and the manubrium to glide on each other and helps to absorb forces transmitted from the clavicle to the sternum.',
            'Đĩa khớp giúp xương đòn và cán ức trượt lên nhau và góp phần hấp thụ lực truyền từ xương đòn xuống xương ức.', ['tma-sternoclavicular-joint', 'wp-sternoclavicular-joint'])),
@@ -112,7 +112,7 @@ L = {
            'Dây chằng sườn đòn nối xương sườn I và sụn sườn I với mặt dưới xương đòn, gần đầu ức.', ['tma-sternoclavicular-joint', 'vn-tam-anh-khop-uc-don'],
            ['clavicle.costal_tuberosity', 'rib_1']),
         F=('The costoclavicular ligament is the main stabiliser of the sternoclavicular joint; it limits elevation of the shoulder girdle.',
-           'Dây chằng sườn đòn là cấu trúc giữ vững chính của khớp ức đòn; dây chằng này hạn chế động tác nâng đai vai.', ['tma-sternoclavicular-joint', 'wp-costoclavicular-ligament'])),
+           'Dây chằng sườn đòn là cấu trúc giữ vững chính của khớp ức – đòn; dây chằng này hạn chế động tác nâng đai vai.', ['tma-sternoclavicular-joint', 'wp-costoclavicular-ligament'])),
     # ---------------- acromioclavicular joint (+ coracoclavicular)
     'acromioclavicular_capsule': dict(
         vi='bao khớp cùng vai đòn', en='articular capsule of the acromioclavicular joint', la='capsula articularis', src=['vn-vinmec-khop-cung-don'],
@@ -128,7 +128,7 @@ L = {
         A=('a wedge of fibrocartilage is suspended from the upper part of the capsule of the acromioclavicular joint, between the acromion and the clavicle.',
            'Một nêm sụn sợi treo từ phần trên bao khớp cùng vai đòn, nằm giữa mỏm cùng vai và xương đòn.', ['tma-acromioclavicular-joint', 'wp-acromioclavicular-joint'],
            ['clavicle.acromial_facet', 'scapula.clavicular_facet']),
-        F=('The disc incompletely divides the cavity of the acromioclavicular joint.', 'Đĩa khớp chia không hoàn toàn ổ khớp cùng vai đòn.',
+        F=('The disc incompletely divides the cavity of the acromioclavicular joint.', 'Đĩa khớp chia không hoàn toàn ổ khớp cùng vai – đòn.',
            ['tma-acromioclavicular-joint', 'wp-acromioclavicular-joint'])),
     'acromioclavicular': dict(
         vi='dây chằng cùng đòn', en='acromioclavicular ligament', la='lig. acromioclaviculare', alt=['dây chằng cùng vai đòn'], src=['vn-vinmec-khop-cung-don'],
@@ -137,7 +137,7 @@ L = {
            'Dây chằng cùng đòn chạy ngang từ mỏm cùng vai tới đầu ngoài xương đòn, phủ phía trên khớp.', ['tma-acromioclavicular-joint', 'wp-acromioclavicular-ligament'],
            ['scapula.acromion', 'clavicle.acromial_end']),
         F=('It reinforces the capsule superiorly; its upper part is the main stabiliser of the acromioclavicular joint against anteroposterior movement.',
-           'Dây chằng tăng cường phía trên bao khớp; phần trên của dây chằng là cấu trúc chính giữ vững khớp cùng vai đòn theo chiều trước – sau.', ['tma-acromioclavicular-joint', 'vn-vinmec-khop-cung-don'])),
+           'Dây chằng tăng cường phía trên bao khớp; phần trên của dây chằng là cấu trúc chính giữ vững khớp cùng vai – đòn theo chiều trước – sau.', ['tma-acromioclavicular-joint', 'vn-vinmec-khop-cung-don'])),
     'conoid': dict(
         known=True, bones=['clavicle', 'scapula'],
         A=('The conoid ligament runs vertically from the coracoid process of the scapula up to the conoid tubercle of the clavicle.',
@@ -219,7 +219,7 @@ L = {
         vi='bao khớp khuỷu', en='articular capsule of the elbow joint', la='capsula articularis', src=['vn-dai-cuong-he-van-dong'],
         bones=['humerus', 'ulna', 'radius'],
         A=('A single capsule encloses both parts of the elbow joint and the proximal radio-ulnar joint, between the lower end of the humerus and the upper ends of the ulna and radius.',
-           'Một bao khớp chung bọc cả hai phần của khớp khuỷu và khớp quay trụ trên, giữa đầu dưới xương cánh tay và đầu trên xương trụ, xương quay.',
+           'Một bao khớp chung bọc cả hai phần của khớp khuỷu và khớp quay – trụ trên, giữa đầu dưới xương cánh tay và đầu trên xương trụ, xương quay.',
            ['tma-elbow-joint', 'tma-radioulnar-joints'], ['humerus.condyle', 'ulna.trochlear_notch', 'radius.neck']),
         F=('The capsule is thickened on its two sides to form the collateral ligaments, which stabilise the joint during flexion and extension.',
            'Bao khớp dày lên ở hai bên tạo thành các dây chằng bên, giữ vững khớp khi gấp và duỗi.', ['tma-elbow-joint', 'wp-elbow'])),
@@ -282,16 +282,16 @@ L = {
         vi='dây chằng quay trụ sau', en='dorsal radio-ulnar ligament', la=None, src=['vn-dai-cuong-he-van-dong'],
         bones=['radius', 'ulna'],
         A=('The dorsal radio-ulnar ligament crosses the posterior surface of the distal radio-ulnar joint, from the margin of the ulnar notch of the radius to the head of the ulna.',
-           'Dây chằng quay trụ sau bắc ngang mặt sau khớp quay trụ dưới, từ bờ khuyết trụ xương quay tới chỏm xương trụ.', ['wp-distal-radioulnar-articulation', 'tma-radioulnar-joints'],
+           'Dây chằng quay trụ sau bắc ngang mặt sau khớp quay – trụ dưới, từ bờ khuyết trụ xương quay tới chỏm xương trụ.', ['wp-distal-radioulnar-articulation', 'tma-radioulnar-joints'],
            ['radius.ulnar_notch', 'ulna.head']),
-        F=('It reinforces the distal radio-ulnar joint posteriorly.', 'Dây chằng tăng cường mặt sau khớp quay trụ dưới.', ['tma-radioulnar-joints', 'wp-distal-radioulnar-articulation'])),
+        F=('It reinforces the distal radio-ulnar joint posteriorly.', 'Dây chằng tăng cường mặt sau khớp quay – trụ dưới.', ['tma-radioulnar-joints', 'wp-distal-radioulnar-articulation'])),
     'palmar_radioulnar': dict(
         vi='dây chằng quay trụ trước', en='palmar radio-ulnar ligament', la=None, src=['vn-dai-cuong-he-van-dong'],
         bones=['radius', 'ulna'],
         A=('The palmar radio-ulnar ligament crosses the anterior surface of the distal radio-ulnar joint, from the margin of the ulnar notch of the radius to the head of the ulna.',
-           'Dây chằng quay trụ trước bắc ngang mặt trước khớp quay trụ dưới, từ bờ khuyết trụ xương quay tới chỏm xương trụ.', ['wp-distal-radioulnar-articulation', 'tma-radioulnar-joints'],
+           'Dây chằng quay trụ trước bắc ngang mặt trước khớp quay – trụ dưới, từ bờ khuyết trụ xương quay tới chỏm xương trụ.', ['wp-distal-radioulnar-articulation', 'tma-radioulnar-joints'],
            ['radius.ulnar_notch', 'ulna.head']),
-        F=('It reinforces the distal radio-ulnar joint anteriorly.', 'Dây chằng tăng cường mặt trước khớp quay trụ dưới.', ['tma-radioulnar-joints', 'wp-distal-radioulnar-articulation'])),
+        F=('It reinforces the distal radio-ulnar joint anteriorly.', 'Dây chằng tăng cường mặt trước khớp quay – trụ dưới.', ['tma-radioulnar-joints', 'wp-distal-radioulnar-articulation'])),
     # ---------------- wrist (radiocarpal) joint
     'wrist_capsule': dict(
         vi='bao khớp quay cổ tay', en='articular capsule of the wrist joint', la='capsula articularis', src=['vn-dai-cuong-he-van-dong'],
@@ -378,7 +378,7 @@ L = {
         A=('The interosseous intercarpal ligaments connect the facing surfaces of adjacent carpal bones in each row, such as the scaphoid and lunate, and the capitate and hamate.',
            'Dây chằng gian cổ tay gian cốt nối các mặt kề nhau của những xương cổ tay cạnh nhau trong cùng một hàng, như xương thuyền với xương nguyệt, xương cả với xương móc.',
            ['kh-intercarpal-joints', 'vn-davis-applied-anatomy'], ['scaphoid', 'lunate', 'capitate', 'hamate']),
-        F=('In the proximal row they separate the cavity of the midcarpal joint from that of the wrist joint.', 'ở hàng trên, các dây chằng này ngăn cách ổ khớp giữa cổ tay với ổ khớp quay cổ tay.',
+        F=('In the proximal row they separate the cavity of the midcarpal joint from that of the wrist joint.', 'ở hàng trên, các dây chằng này ngăn cách ổ khớp giữa cổ tay với ổ khớp quay – cổ tay.',
            ['kh-intercarpal-joints', 'kh-wrist-joint'])),
     'pisohamate': dict(
         vi='dây chằng đậu móc', en='pisohamate ligament', la='lig. pisohamatum', draft=True,

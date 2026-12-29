@@ -17,7 +17,7 @@ export const blueEdge = ( t ) => {
     const w = g.drawingBufferWidth, h = g.drawingBufferHeight;
     const shot = () => { v.renderNow(); const a = new Uint8Array( w * h * 4 ); g.readPixels( 0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, a ); return new Uint32Array( a.buffer ); };
     const a = shot(), black = [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length, ink = v.ink.mesh.visible || v.innerLines.mesh.visible;
-    const lines = v._marks.flatMap( ( s ) => [ s.rim, s.line ] ), was = lines.map( ( m ) => m.visible );
+    const lines = v._marks.flatMap( ( s ) => [ s.rim, s.line, ...s.glow ] ), was = lines.map( ( m ) => m.visible );
     for ( const m of lines ) m.visible = false;
     const b = shot(); lines.forEach( ( m, i ) => { m.visible = was[ i ]; } ); r.setPixelRatio( ratio ); v.requestRender();
     let edge = 0; for ( let i = 0; i < a.length; i ++ ) if ( a[ i ] !== b[ i ] ) edge ++;

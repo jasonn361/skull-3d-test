@@ -1,0 +1,3 @@
+# The 29 landmarks, four more: read by the coordinator
+# 4 texts, 0 corrected by the reader, 0 kept as they were after a question
+5049ec67c6 66f9aa5d5c 8bf26971f7 f50f6d739f

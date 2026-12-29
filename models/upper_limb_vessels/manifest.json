@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_vessels/vessels_low.glb",
-   "triangles": 21944,
-   "vertices": 11234,
-   "bytes": 1041264,
+   "triangles": 22002,
+   "vertices": 11263,
+   "bytes": 1043568,
    "bbox": {
     "min": [
      -0.339736,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/upper_limb_vessels/vessels_medium.glb",
-   "triangles": 59974,
-   "vertices": 30249,
-   "bytes": 2554172,
+   "triangles": 60166,
+   "vertices": 30345,
+   "bytes": 2561844,
    "bbox": {
     "min": [
      -0.339764,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/upper_limb_vessels/vessels_full.glb",
-   "triangles": 82920,
-   "vertices": 41722,
-   "bytes": 3560200,
+   "triangles": 83112,
+   "vertices": 41818,
+   "bytes": 3568184,
    "bbox": {
     "min": [
      -0.339768,
@@ -918,26 +918,26 @@
    "material": "vessel",
    "source_object": "Radial artery.r, Deep palmar arch.r, Palmar carpal branch of radial artery.r, Superficial palmar arch.r, Dorsal carpal anastomosis.r",
    "triangles": {
-    "low": 726,
-    "medium": 2368,
-    "full": 2368
+    "low": 730,
+    "medium": 2392,
+    "full": 2392
    },
    "bbox": {
     "min": [
-     -0.295898,
+     -0.295869,
      0.818151,
-     -0.019436
+     -0.01944
     ],
     "max": [
-     -0.223501,
-     1.077709,
+     -0.223589,
+     1.077705,
      0.046504
     ]
    },
    "center": [
-    -0.2597,
-    0.94793,
-    0.013534
+    -0.259729,
+    0.947928,
+    0.013532
    ]
   },
   {
@@ -1496,26 +1496,26 @@
    "material": "vessel",
    "source_object": "Brachial veins.r",
    "triangles": {
-    "low": 770,
-    "medium": 1104,
-    "full": 1104
+    "low": 718,
+    "medium": 960,
+    "full": 960
    },
    "bbox": {
     "min": [
-     -0.231452,
-     1.064315,
-     -0.023887
+     -0.225205,
+     1.09059,
+     -0.023891
     ],
     "max": [
-     -0.152364,
-     1.291353,
-     -0.009306
+     -0.152348,
+     1.291362,
+     -0.009324
     ]
    },
    "center": [
-    -0.191908,
-    1.177834,
-    -0.016596
+    -0.188776,
+    1.190976,
+    -0.016608
    ]
   },
   {
@@ -1564,26 +1564,26 @@
    "material": "vessel",
    "source_object": "Radial veins.r",
    "triangles": {
-    "low": 564,
-    "medium": 1608,
-    "full": 1608
+    "low": 614,
+    "medium": 1752,
+    "full": 1752
    },
    "bbox": {
     "min": [
-     -0.298565,
-     0.829276,
-     -0.0164
+     -0.298524,
+     0.829271,
+     -0.015427
     ],
     "max": [
-     -0.227737,
-     1.066407,
-     0.030836
+     -0.222161,
+     1.093077,
+     0.030838
     ]
    },
    "center": [
-    -0.263151,
-    0.947842,
-    0.007218
+    -0.260343,
+    0.961174,
+    0.007706
    ]
   },
   {
@@ -1598,9 +1598,9 @@
    "material": "vessel",
    "source_object": "Ulnar veins.r",
    "triangles": {
-    "low": 594,
-    "medium": 1344,
-    "full": 1344
+    "low": 650,
+    "medium": 1512,
+    "full": 1512
    },
    "bbox": {
     "min": [
@@ -1610,13 +1610,13 @@
     ],
     "max": [
      -0.213396,
-     1.066096,
+     1.091919,
      0.044818
     ]
    },
    "center": [
     -0.236432,
-    0.952171,
+    0.965083,
     0.012052
    ]
   },

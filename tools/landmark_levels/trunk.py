@@ -49,7 +49,7 @@ Sacrum
                     what lies on these end faces (GA, KH, VTT).
 The two hip bones are mirror images: the left one takes what the right one has."""
 import os, sys
-from functools import cached_property
+from functools import cached_property, lru_cache
 import numpy as np
 import shapely
 from scipy import ndimage
@@ -66,6 +66,7 @@ LINE = 0.002        # m: half the width of a painted edge
 EDGE, JOINT = 0.003, 0.0012        # m: the end of a bone is painted so far round its edge, a joint on it so far
 WIDTHS = {f'hip_bone.{k}': 1.6 for k in ('iliac_crest_outer_lip', 'iliac_crest_inner_lip', 'anterior_gluteal_line', 'posterior_gluteal_line', 'inferior_gluteal_line')}      # mm: half the width of a fine line
 INSIDE = np.array([0, 0.862, -0.005])       # a place in the middle of the lesser pelvis
+BACK_EDGE = 10, 96  # degrees: where the middle of the obturator foramen's back edge and its upper end lie, seen from the middle of the foramen
 
 
 def ligament(page, name):
@@ -121,6 +122,20 @@ class Hip:
     def lesser(self):
         V = self.V; above, _ = self.over; bar = (self.reach < 0.045) & (V.n @ self.axis > 0.2) & (self.angle < -20) & (self.outward < 0)
         return V.tidy((V.seen(INSIDE) | bar) & ~above & ~self.have('auricular_surface', 'symphysial_surface'), hole=2e-4, largest=True), 0.002
+
+    def quadrilateral(self):
+        """What lies behind the socket on the inner side, between these edges as the pelvis' middle sees them: the brim from the
+        iliopubic eminence back to above the greater sciatic notch, the notch down to the ischial spine, from there straight to
+        the middle of the obturator foramen's back edge, this edge up and on to the eminence."""
+        V = self.V; brim, i = self.brim; edge = self.notch; k = cKDTree(brim).query(edge)[0].argmin(); j = cKDTree(brim).query(edge[k])[1]
+        rim = [V.p[q[self.reach[q] < self.reach[q].min() + 0.0006]].mean(0) for a in np.arange(*BACK_EDGE, 5.0) if len(q := np.where(np.abs(self.angle - a) < 2)[0])]
+        line = np.vstack([brim[j:i + 1][::-1], edge[k:], rim]); floor = self.lesser()[0]; way = unit((V.n * V.a[:, None])[floor & V.near(line, 0.02)].sum(0)); x = unit(np.cross([0, 1.0, 0], way)); flat = lambda q: np.column_stack([q @ x, q @ np.cross(way, x)])        # noqa: E731
+        return V.tidy(floor & shapely.contains_xy(shapely.Polygon(flat(line)).buffer(0), flat(V.p)), hole=1e-4, largest=True), 0.002
+
+    def gluteal_surface(self):
+        """The outer face of the wing, from the crest to the rim of the socket."""
+        V = self.V; seen = np.any([V.seen(np.array(o)) for o in ((-0.4, 0.95, 0), (-0.3, 0.97, 0.3), (-0.25, 0.95, -0.35), (-0.35, 0.75, 0))], axis=0)
+        return V.tidy(seen & self.zones['ilium'] & (V.n @ unit(np.array([0.75, 0.25, 0.6])) < 0.35) & ~self.crest()[0] & ~self.socket[0] & ~self.have('auricular_surface') & ~self.tuberosity()[0] & ~self.fossa()[0], hole=3e-4, largest=True), 0.002
 
     # ------------------------------------------------------------ the crest
     @cached_property
@@ -328,6 +343,7 @@ HIP = {'hip_bone.iliac_crest': Hip.crest, 'hip_bone.iliac_crest_outer_lip': lamb
        'hip_bone.arcuate_line': lambda H: (H.V.strip(H.brim[0][:H.brim[1] + 1], LINE), 0.001), 'hip_bone.pecten_pubis': lambda H: (H.V.strip(H.brim[0][H.brim[1]:], LINE) & ~H.have('pubic_tubercle'), 0.001),
        'pelvis.linea_terminalis': lambda H: (H.whole_brim, None), 'pelvis.pelvic_inlet': lambda H: (H.V.strip(H.whole_brim, LINE), 0.001),
        'hip_bone.iliac_fossa': Hip.fossa, 'pelvis.greater_pelvis': Hip.fossa, 'hip_bone.iliac_tuberosity': Hip.tuberosity, 'pelvis.lesser_pelvis': Hip.lesser, 'pelvis.pelvic_cavity': Hip.lesser,
+       'hip_bone.gluteal_surface': Hip.gluteal_surface, 'hip_bone.quadrilateral_surface': Hip.quadrilateral,
        'hip_bone.greater_sciatic_notch': Hip.greater_notch, 'space.greater_sciatic_foramen': Hip.greater_notch, 'hip_bone.lesser_sciatic_notch': Hip.lesser_notch, 'space.lesser_sciatic_foramen': Hip.lesser_notch,
        'hip_bone.obturator_foramen': Hip.foramen, 'hip_bone.body_of_pubis': Hip.pubic_body, 'hip_bone.superior_pubic_ramus': Hip.superior_ramus, 'hip_bone.inferior_pubic_ramus': Hip.inferior_ramus,
        'hip_bone.ramus_of_ischium': Hip.ischial_ramus, 'hip_bone.ischiopubic_ramus': Hip.ischiopubic, 'pelvis.pubic_arch': Hip.arch, 'pelvis.subpubic_angle': Hip.subpubic_angle, 'pelvis.pelvic_outlet': Hip.outlet,
@@ -419,6 +435,28 @@ class Sacrum:
         V = self.V; low = V.p[self.have('auricular_surface')]; low = low[low[:, 2] < np.percentile(low[:, 2], 3)][:, 1].mean(); m = (np.abs(V.p[:, 0]) > self.crests + 0.003) & (V.p[:, 1] > low) & (V.n[:, 2] < 0.3)
         return V.tidy(m & ~self.have('auricular_surface') & ~self.upper, piece=2e-4, hole=1e-4), 0.0015
 
+    @lru_cache(None)
+    def holes(self, front):
+        """The four pairs of foramina as one sees them from the pelvis, or from behind: for every point how far beside the nearest one's
+        opening it lies and how deep below the ground round it (m); and the outer edges of these openings, from below upward."""
+        V = self.V; way = unit(np.array([0, -0.35, 1] if front else [0, 0.15, -1])); up = unit(np.array([0, 1, 0]) - way[1] * way); o = np.array([0, 0.905, -0.05 if front else -0.09]); d = 0.0005; x, y = np.arange(-0.045, 0.0451, d), np.arange(-0.055, 0.0551, d)
+        at = o + x[None, :, None] * [1, 0, 0] + y[:, None, None] * up; t = V.cast((at + way * 0.15).reshape(-1, 3), np.tile(-way, (at.size // 3, 1)))[0]; z = np.where(np.isfinite(t), 0.15 - t, -0.06).reshape(len(y), len(x))
+        ground = ndimage.median_filter(z, 41); deep = ground - z; names, _ = ndimage.label(ndimage.binary_opening((deep > 0.003) & (np.abs(x) > 0.005) & (np.abs(x) < 0.036))); real = [i for i, k in enumerate(ndimage.find_objects(names), 1) if (names == i).sum() > 30 and deep[names == i].max() > 0.02]
+        open_ = np.isin(names, real); beside = ndimage.distance_transform_edt(~open_) * d; q = V.p - o; i, j = (np.clip(np.round((q @ w - k[0]) / d).astype(int), 0, len(k) - 1) for w, k in ((up, y), (np.array([1.0, 0, 0]), x)))
+        edges = np.array(sorted((float((o + y[r].mean() * up)[1]), float(np.abs(x[c]).max())) for r, c in (ndimage.find_objects(names)[k - 1] for k in real)))
+        return beside[i, j], ground[i, j] - q @ way, edges[::2] / 2 + edges[1::2] / 2
+
+    def foramina(self, front):
+        """Their rims, with the walls just inside."""
+        beside, deep, _ = self.holes(front); return self.V.tidy((beside < 0.0018) & (deep < 0.006) & (deep > -0.004), piece=5e-6, hole=5e-6), 0.0008
+
+    def lateral_part(self):
+        """What lies outward of the foramina, in front, behind and at the side, with the wing above: in front the line through their
+        outer edges goes on to where the wing meets the body."""
+        V = self.V; q = V.p[self.upper & V.near(V.p[self.face], 0.003)]; q = q[q[:, 2] > np.percentile(q[:, 2], 90)]; corner = [q[:, 1].mean(), np.abs(q[:, 0]).mean()]
+        out = [np.abs(V.p[:, 0]) - np.interp(V.p[:, 1], *np.vstack([self.holes(f)[2], *([corner] if f else [])]).T) for f in (True, False)]; m = np.where(V.n[:, 2] > 0, *out) > 0
+        return V.tidy((m | self.upper) & ~self.face & ~self.processes()[0], piece=2e-4, hole=2e-4), 0.002
+
     def dorsal(self):
         V = self.V; m = np.any([V.seen(np.array(o)) for o in ((0, 0.92, -0.35), (0.12, 0.92, -0.32), (-0.12, 0.92, -0.32), (0, 1.08, -0.28), (0, 0.8, -0.25))], axis=0) & (np.abs(V.p[:, 0]) < self.crests + 0.003)
         return V.tidy(m & (V.n[:, 2] < 0.3) & ~self.upper & ~self.face & ~self.have('auricular_surface'), piece=2e-4, hole=1e-4), 0.0015
@@ -450,7 +488,7 @@ class Coccyx:
 
 
 COCCYX = {'coccyx.base': tail(EDGE), 'joint.sacrococcygeal': tail(JOINT)}
-SACRUM = {'sacrum.apex': tail(EDGE), 'joint.sacrococcygeal': tail(JOINT), 'sacrum.superior_articular_process': Sacrum.processes, 'sacrum.base': Sacrum.base, 'joint.intervertebral': lambda S: (S.face, 0.0015), 'sacrum.ala': Sacrum.wings, 'pelvis.linea_terminalis': lambda S: (S.brim, None), 'pelvis.pelvic_inlet': Sacrum.edge, 'sacrum.transverse_ridges': Sacrum.ridges,
+SACRUM = {'sacrum.lateral_part': Sacrum.lateral_part, 'sacrum.anterior_sacral_foramina': lambda S: S.foramina(True), 'sacrum.posterior_sacral_foramina': lambda S: S.foramina(False), 'sacrum.apex': tail(EDGE), 'joint.sacrococcygeal': tail(JOINT), 'sacrum.superior_articular_process': Sacrum.processes, 'sacrum.base': Sacrum.base, 'joint.intervertebral': lambda S: (S.face, 0.0015), 'sacrum.ala': Sacrum.wings, 'pelvis.linea_terminalis': lambda S: (S.brim, None), 'pelvis.pelvic_inlet': Sacrum.edge, 'sacrum.transverse_ridges': Sacrum.ridges,
           'sacrum.sacral_tuberosity': Sacrum.tuberosity, 'sacrum.dorsal_surface': Sacrum.dorsal, 'sacrum.pelvic_surface': Sacrum.pelvic, 'pelvis.lesser_pelvis': Sacrum.pelvic, 'pelvis.pelvic_cavity': Sacrum.pelvic}
 
 
