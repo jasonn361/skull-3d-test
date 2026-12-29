@@ -272,8 +272,11 @@ export class Engine {
   // ---- no landmark's name is typed (person, 2026-12-28: landmarks overlap, so a typed name may mean the one beside it)
 
   // Whether an answer may be asked for in writing: a whole part (a bone, a muscle, a nerve ...) or a main part of one
-  // (js/main_parts.js). Any other landmark is picked from choices.
-  inWriting( key ) { return ( this.cards.get( key ) || {} ).type !== 'landmark' || MAIN_PARTS.has( key ); }
+  // (js/main_parts.js). Any other landmark is picked from choices, and so is a layer, zone or canal of an inside view (inner).
+  inWriting( key ) {
+    const c = this.cards.get( key ) || {};
+    return ( c.type !== 'landmark' && ! c.inner ) || MAIN_PARTS.has( key );
+  }
   // The questions that would have a landmark's name typed: a fill becomes a multiple choice question with the same id,
   // sentence and slot, so whatever was answered before still counts and nothing in the schedule moves; a "name it" shows
   // its choices whatever she set (view). One without choices is left out and named in problems.
