@@ -1,21 +1,165 @@
 {
- "about": "Part 1 (2026-12-28). The 14 facts read by 'Set up automatic bug testing' on Wikipedia and TeachMeAnatomy; the leg's arteries and veins read against Gray's 1918 by the wording thread.",
+ "about": "Part 1, corrected (2026-12-29). Wikipedia pages that carry Gray's text do not count beside Gray's: those facts now have Elsevier, Kenhub or OpenStax as well. Replaces e461d27.",
  "sources": [
   {
-   "id": "gray1918-lower-limb-arteries",
-   "title": "Gray's Anatomy (1918): The Arteries of the Lower Extremity (theodora.com)",
-   "publisher": "gray",
-   "url": "https://theodora.com/anatomy/the_arteries_of_the_lower_extremity.html",
-   "licence": "public domain text",
+   "id": "els-anterior-medial-malleolar-artery",
+   "title": "Anterior medial malleolar artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/anterior-medial-malleolar-artery-right/24881",
+   "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
   },
   {
-   "id": "gray1918-popliteal-artery",
-   "title": "Gray's Anatomy (1918): The Popliteal Artery (theodora.com)",
-   "publisher": "gray",
-   "url": "https://theodora.com/anatomy/the_popliteal_artery.html",
-   "licence": "public domain text",
+   "id": "els-arcuate-artery-of-foot",
+   "title": "Arcuate artery of foot - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/arcuate-artery-of-foot/19502",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-descending-branch-of-lateral-circumflex-femoral-artery",
+   "title": "Descending branch of lateral circumflex femoral artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/descending-branch-of-lateral-circumflex-femoral-artery/19222",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-descending-genicular-artery",
+   "title": "Descending genicular artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/descending-genicular-artery/18952",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-dorsal-digital-arteries-of-foot",
+   "title": "Dorsal digital arteries of foot - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/dorsal-digital-arteries-of-foot-left/22157",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-dorsalis-pedis-artery",
+   "title": "Dorsalis pedis artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/dorsalis-pedis-artery/18596",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-inferior-lateral-genicular-artery",
+   "title": "Inferior lateral genicular artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/inferior-lateral-genicular-artery-left/23308",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-inferior-medial-genicular-artery",
+   "title": "Inferior medial genicular artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/inferior-medial-genicular-artery-left/21165",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-plantar-artery",
+   "title": "Lateral plantar artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/lateral-plantar-artery/24818",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-plantar-artery",
+   "title": "Medial plantar artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/medial-plantar-artery/20374",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-perforating-branch-of-fibular-artery",
+   "title": "Perforating branch of fibular artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/perforating-branch-of-fibular-artery-left/24164",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-tibial-recurrent-artery",
+   "title": "Posterior tibial recurrent artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/posterior-tibial-recurrent-artery-left/20136",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-proximal-part-of-tibia",
+   "title": "Proximal part of tibia - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/proximal-part-of-tibia/17629",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-branch-of-medial-plantar-artery",
+   "title": "Superficial branch of medial plantar artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superficial-branch-of-medial-plantar-artery/21860",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-circumflex-iliac-artery",
+   "title": "Superficial circumflex iliac artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superficial-circumflex-iliac-artery/20188",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-epigastric-artery",
+   "title": "Superficial epigastric artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superficial-epigastric-artery/18764",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-lateral-genicular-artery",
+   "title": "Superior lateral genicular artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superior-lateral-genicular-artery/16873",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-medial-genicular-artery",
+   "title": "Superior medial genicular artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superior-medial-genicular-artery/16480",
+   "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
   },
@@ -38,10 +182,10 @@
    "lang": "en"
   },
   {
-   "id": "gray1918-posterior-tibial-artery",
-   "title": "Gray's Anatomy (1918): The Posterior Tibial Artery (theodora.com)",
+   "id": "gray1918-lower-limb-arteries",
+   "title": "Gray's Anatomy (1918): The Arteries of the Lower Extremity (theodora.com)",
    "publisher": "gray",
-   "url": "https://theodora.com/anatomy/the_posterior_tibial_artery.html",
+   "url": "https://theodora.com/anatomy/the_arteries_of_the_lower_extremity.html",
    "licence": "public domain text",
    "use": "cite",
    "lang": "en"
@@ -56,12 +200,48 @@
    "lang": "en"
   },
   {
+   "id": "gray1918-popliteal-artery",
+   "title": "Gray's Anatomy (1918): The Popliteal Artery (theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_popliteal_artery.html",
+   "licence": "public domain text",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray1918-posterior-tibial-artery",
+   "title": "Gray's Anatomy (1918): The Posterior Tibial Artery (theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_posterior_tibial_artery.html",
+   "licence": "public domain text",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-23-3-the-mouth-pharynx-and-esophagus",
+   "title": "Anatomy and Physiology 2e, 23.3 the mouth pharynx and esophagus (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus",
+   "licence": "CC BY 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "wp-deciduous-teeth",
    "title": "Deciduous teeth",
    "publisher": "wikipedia",
    "url": "https://en.wikipedia.org/wiki/Deciduous_teeth",
    "licence": "CC BY-SA 4.0",
    "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-upper-extremity-of-tibia",
+   "title": "Upper extremity of tibia - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Upper_extremity_of_tibia",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
    "lang": "en"
   }
  ],
@@ -85,11 +265,20 @@
   "f.tibia.lower_end_smaller": [
    {
     "ref": "wp-tibia"
+   },
+   {
+    "ref": "wp-upper-extremity-of-tibia"
+   },
+   {
+    "ref": "els-proximal-part-of-tibia"
    }
   ],
   "f.teeth.deciduous_timing": [
    {
     "ref": "wp-deciduous-teeth"
+   },
+   {
+    "ref": "openstax-ap2e-23-3-the-mouth-pharynx-and-esophagus"
    }
   ],
   "f.hip_bone.anterior_inferior_iliac_spine.iliofemoral": [
@@ -150,6 +339,9 @@
   "f.lower_limb_vessels.artery_descending_genicular.function": [
    {
     "ref": "gray1918-lower-limb-arteries"
+   },
+   {
+    "ref": "els-descending-genicular-artery"
    }
   ],
   "f.lower_limb_vessels.artery_femoral.function": [
@@ -175,11 +367,17 @@
   "f.lower_limb_vessels.artery_lateral_circumflex_femoral.descending_branch": [
    {
     "ref": "gray1918-lower-limb-arteries"
+   },
+   {
+    "ref": "els-descending-branch-of-lateral-circumflex-femoral-artery"
    }
   ],
   "f.lower_limb_vessels.artery_perforating.function": [
    {
     "ref": "gray1918-lower-limb-arteries"
+   },
+   {
+    "ref": "els-perforating-femoral-arteries"
    }
   ],
   "f.lower_limb_vessels.artery_perforating.origin": [
@@ -190,16 +388,25 @@
   "f.lower_limb_vessels.artery_superficial_circumflex_iliac.origin": [
    {
     "ref": "gray1918-lower-limb-arteries"
+   },
+   {
+    "ref": "els-superficial-circumflex-iliac-artery"
    }
   ],
   "f.lower_limb_vessels.artery_superficial_epigastric.function": [
    {
     "ref": "gray1918-lower-limb-arteries"
+   },
+   {
+    "ref": "els-superficial-epigastric-artery"
    }
   ],
   "f.lower_limb_vessels.artery_superficial_epigastric.origin": [
    {
     "ref": "gray1918-lower-limb-arteries"
+   },
+   {
+    "ref": "els-superficial-epigastric-artery"
    }
   ],
   "f.lower_limb_vessels.artery_superficial_external_pudendal.origin": [
@@ -215,11 +422,17 @@
   "f.lower_limb_vessels.artery_genicular_anastomosis.origin": [
    {
     "ref": "gray1918-popliteal-artery"
+   },
+   {
+    "ref": "kh-popliteal-fossa"
    }
   ],
   "f.lower_limb_vessels.artery_inferior_lateral_genicular.function": [
    {
     "ref": "gray1918-popliteal-artery"
+   },
+   {
+    "ref": "els-inferior-lateral-genicular-artery"
    }
   ],
   "f.lower_limb_vessels.artery_inferior_lateral_genicular.origin": [
@@ -230,6 +443,9 @@
   "f.lower_limb_vessels.artery_inferior_medial_genicular.function": [
    {
     "ref": "gray1918-popliteal-artery"
+   },
+   {
+    "ref": "els-inferior-medial-genicular-artery"
    }
   ],
   "f.lower_limb_vessels.artery_inferior_medial_genicular.origin": [
@@ -240,6 +456,9 @@
   "f.lower_limb_vessels.artery_middle_genicular.origin": [
    {
     "ref": "gray1918-popliteal-artery"
+   },
+   {
+    "ref": "kh-popliteal-fossa"
    }
   ],
   "f.lower_limb_vessels.artery_popliteal.function": [
@@ -255,6 +474,9 @@
   "f.lower_limb_vessels.artery_superior_lateral_genicular.function": [
    {
     "ref": "gray1918-popliteal-artery"
+   },
+   {
+    "ref": "els-superior-lateral-genicular-artery"
    }
   ],
   "f.lower_limb_vessels.artery_superior_lateral_genicular.origin": [
@@ -265,6 +487,9 @@
   "f.lower_limb_vessels.artery_superior_medial_genicular.function": [
    {
     "ref": "gray1918-popliteal-artery"
+   },
+   {
+    "ref": "els-superior-medial-genicular-artery"
    }
   ],
   "f.lower_limb_vessels.artery_superior_medial_genicular.origin": [
@@ -275,6 +500,9 @@
   "f.lower_limb_vessels.artery_sural.origin": [
    {
     "ref": "gray1918-popliteal-artery"
+   },
+   {
+    "ref": "kh-gastrocnemius-muscle"
    }
   ],
   "f.lower_limb_vessels.v_ll_popliteal": [
@@ -285,11 +513,17 @@
   "f.lower_limb_vessels.artery_anterior_medial_malleolar.function": [
    {
     "ref": "gray1918-anterior-tibial-artery"
+   },
+   {
+    "ref": "els-anterior-medial-malleolar-artery"
    }
   ],
   "f.lower_limb_vessels.artery_anterior_medial_malleolar.origin": [
    {
     "ref": "gray1918-anterior-tibial-artery"
+   },
+   {
+    "ref": "els-anterior-medial-malleolar-artery"
    }
   ],
   "f.lower_limb_vessels.artery_anterior_tibial.origin": [
@@ -297,14 +531,12 @@
     "ref": "gray1918-anterior-tibial-artery"
    }
   ],
-  "f.lower_limb_vessels.artery_anterior_tibial_recurrent.origin": [
-   {
-    "ref": "gray1918-anterior-tibial-artery"
-   }
-  ],
   "f.lower_limb_vessels.artery_posterior_tibial_recurrent.origin": [
    {
     "ref": "gray1918-anterior-tibial-artery"
+   },
+   {
+    "ref": "els-posterior-tibial-recurrent-artery"
    }
   ],
   "f.lower_limb_vessels.v_ll_anterior_tibial": [
@@ -315,6 +547,9 @@
   "f.lower_limb_vessels.artery_arcuate.function": [
    {
     "ref": "gray1918-dorsalis-pedis"
+   },
+   {
+    "ref": "els-arcuate-artery-of-foot"
    }
   ],
   "f.lower_limb_vessels.artery_arcuate.origin": [
@@ -325,6 +560,9 @@
   "f.lower_limb_vessels.artery_deep_plantar.function": [
    {
     "ref": "gray1918-dorsalis-pedis"
+   },
+   {
+    "ref": "els-dorsalis-pedis-artery"
    }
   ],
   "f.lower_limb_vessels.artery_deep_plantar.origin": [
@@ -335,6 +573,9 @@
   "f.lower_limb_vessels.artery_dorsal_digital_foot.origin": [
    {
     "ref": "gray1918-dorsalis-pedis"
+   },
+   {
+    "ref": "els-dorsal-digital-arteries-of-foot"
    }
   ],
   "f.lower_limb_vessels.artery_dorsal_metatarsal.origin": [
@@ -375,6 +616,9 @@
   "f.lower_limb_vessels.artery_deep_plantar_arch.origin": [
    {
     "ref": "gray1918-posterior-tibial-artery"
+   },
+   {
+    "ref": "kh-interphalangeal-joints-foot"
    }
   ],
   "f.lower_limb_vessels.artery_fibular.function": [
@@ -395,26 +639,41 @@
   "f.lower_limb_vessels.artery_fibular.perforating_branch": [
    {
     "ref": "gray1918-posterior-tibial-artery"
+   },
+   {
+    "ref": "els-perforating-branch-of-fibular-artery"
    }
   ],
   "f.lower_limb_vessels.artery_lateral_plantar.function": [
    {
     "ref": "gray1918-posterior-tibial-artery"
+   },
+   {
+    "ref": "els-lateral-plantar-artery"
    }
   ],
   "f.lower_limb_vessels.artery_lateral_plantar.origin": [
    {
     "ref": "gray1918-posterior-tibial-artery"
+   },
+   {
+    "ref": "els-lateral-plantar-artery"
    }
   ],
   "f.lower_limb_vessels.artery_medial_plantar.origin": [
    {
     "ref": "gray1918-posterior-tibial-artery"
+   },
+   {
+    "ref": "els-medial-plantar-artery"
    }
   ],
   "f.lower_limb_vessels.artery_medial_plantar.superficial_branch": [
    {
     "ref": "gray1918-posterior-tibial-artery"
+   },
+   {
+    "ref": "els-superficial-branch-of-medial-plantar-artery"
    }
   ],
   "f.lower_limb_vessels.artery_plantar_metatarsal.origin": [
@@ -474,6 +733,6 @@
   ]
  },
  "rows": {},
- "hide": {},
+ "hide": [],
  "differs": {}
 }

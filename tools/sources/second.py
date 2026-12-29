@@ -1,7 +1,7 @@
 """Puts the second sources of tools/sources/second/NN.json into content/: "sources" into sources.json, "facts" into every pack's
 facts.json that holds the fact, "rows" into the relations that carry their own sources. "hide" (the English page only: langs vi;
 "disputed: ..." both pages) goes in with --hide. "differs" is for a reader, nothing is written. No sentence is touched; it can run
-any number of times.   python3 tools/sources/second.py [--hide]"""
+any number of times. Afterwards: node tools/relations/across.mjs (relations_across.json is built).   python3 tools/sources/second.py [--hide]"""
 import glob, json, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 
@@ -30,7 +30,7 @@ def main():
     if missing: sys.exit(f'no such source: {sorted(missing)}')
     done = 0
     for name, table, key in (('facts.json', add, 'facts'), ('relations.json', rows, 'relations')):
-        for f in glob.glob(os.path.join(ROOT, 'content/*', name)) + ([os.path.join(ROOT, 'content/relations_across.json')] if key == 'relations' else []):
+        for f in glob.glob(os.path.join(ROOT, 'content/*', name)):
             old = open(f, encoding='utf-8').read(); d = json.loads(old)
             for x in d[key]:
                 refs = {s['ref'] for s in x.get('sources', [])}
