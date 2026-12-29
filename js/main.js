@@ -457,6 +457,7 @@ async function start() {
   viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(), switched = syncRest(); onShownChanged(); if ( formChanged || switched ) updateInsets(); syncGuard(); } );
   // the marked view button (aria-pressed) follows the viewer
   viewer.on( 'viewname', syncViewMark );
+  viewer.on( 'comeback', framingStarts ); // (all that was in the picture is hidden: the view goes to what is left)
   wireDetail();
   let lostTimer = 0;
   viewer.on( 'context', ( c ) => {
@@ -3369,7 +3370,7 @@ function applyViewPresets() {
       // picture) then the new view's own start, not an empty stage
       c.updateMatrixWorld(); const V = new THREE.Vector3();
       const seen = [ ...viewer.parts.values() ].some( ( q ) => { if ( ! q.mesh || q.hidden || q.aux || ! q.def.center ) return false; V.fromArray( q.def.center ).project( c ); return Math.abs( V.x ) < 1 && Math.abs( V.y ) < 1 && V.z > - 1 && V.z < 1; } );
-      if ( ! seen ) {
+      if ( ! seen && ! viewer.anchor.seen().at ) { // (so near a bone that no part's middle is in the picture, but the bone is)
         c.position.fromArray( start.p ); c.up.fromArray( start.up ); viewer.controls.target.fromArray( start.t ); viewer.anchor.near = Infinity; viewer.controls.minDistance = start.min;
         c.zoom = start.zoom; c.updateProjectionMatrix(); c.lookAt( viewer.controls.target ); viewer.controls.update();
         viewer.tween = start.tween; viewer._viewName = start.name;

@@ -37,7 +37,8 @@ async function fingers( p, from, to ) {
   await p.waitForTimeout( 150 ); await touch( 'touchEnd', [] ); await p.waitForTimeout( 60 ); await calm( p );
 }
 const pinch = async ( p, a, b ) => { const [ x, y ] = await place( p ); await fingers( p, [ [ x - a, y ], [ x + a, y ] ], [ [ x - b, y ], [ x + b, y ] ] ); return look( p ); };
-const move = async ( p, dx, dy ) => { const [ x, y ] = await place( p ); await fingers( p, [ [ x - 50, y ], [ x + 50, y ] ], [ [ x - 50 + dx, y + dy ], [ x + 50 + dx, y + dy ] ] ); return look( p ); };
+// (up: one finger above the other)
+const move = async ( p, dx, dy, up = 0 ) => { const [ x, y ] = await place( p ), a = up ? 0 : 50, b = up ? 50 : 0; await fingers( p, [ [ x - a, y - b ], [ x + a, y + b ] ], [ [ x - a + dx, y - b + dy ], [ x + a + dx, y + b + dy ] ] ); return look( p ); };
 // (a busy machine handles the touches late: waited for until the camera has turned)
 const drag = async ( p, dx, dy ) => {
   const [ x, y ] = await place( p ), was = await look( p );
@@ -48,6 +49,10 @@ const drag = async ( p, dx, dy ) => {
 };
 const pick = async ( p, id ) => { await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await p.waitForTimeout( 900 ); await calm( p ); };
 const act = async ( p, f, a ) => { await p.evaluate( f, a ); await p.waitForTimeout( 350 ); await calm( p ); return look( p ); };
+
+// where a part's middle stands from the middle of the picture, px
+const beside = async ( p, id ) => { const c = await place( p ), q = await p.evaluate( ( id ) => { const v = window.skullApp.viewer, q = v.toClient( v.partCenter( id ) ); return [ q.x, q.y ]; }, id ); return [ q[ 0 ] - c[ 0 ], q[ 1 ] - c[ 1 ] ]; };
+const hides = ( p, rx, hidden, but = false ) => act( p, ( [ s, hidden, but ] ) => { const v = window.skullApp.viewer, r = new RegExp( s ); v.setPartsHidden( [ ...v.parts.keys() ].filter( ( id ) => r.test( id ) !== but ), hidden, true ); }, [ rx, hidden, but ] );
 
 export async function anchorCheck( t ) {
   // two turns, sideways and up: the middle of what is shown keeps its place on the screen. A finger that is only laid on the
@@ -60,6 +65,13 @@ export async function anchorCheck( t ) {
     const b = await look( p ), c = await drag( p, 150, 0 ), d = await drag( p, 0, 90 );
     t.ok( turned( b, c ) > 10 && turned( c, d ) > 10 && px( b, c ) <= most && px( c, d ) <= most, what + ': turned sideways and up, its middle keeps its place on the screen (' + px( b, c ).toFixed( 1 ) + ' and ' + px( c, d ).toFixed( 1 ) + ' px)', [ b, c, d ].map( say ).join( ' ' ) + ' ' + turned( b, c ).toFixed( 0 ) + ' and ' + turned( c, d ).toFixed( 0 ) + ' degrees' );
     return d;
+  };
+  // two pinches nearer: what stands in the middle of the picture (nearly: a part's middle) stays there
+  const comes = async ( p, id, what ) => {
+    const a = await beside( p, id ), was = await look( p );
+    await pinch( p, 50, 110 ); const b = await pinch( p, 50, 110 ), c = await beside( p, id ), by = was.away / b.away;
+    t.ok( by > 2.5 && Math.hypot( ...c ) < 1.6 * by * Math.hypot( ...a ) + 15, what + ': two pinches nearer, what was in the middle is still there', JSON.stringify( [ a, c, by ] ) );
+    return b;
   };
   const still = ( a, b, what ) => t.ok( mm( a, b ) < 0.01 && turned( a, b ) < 0.01, what + ': the picture stays as it is', JSON.stringify( [ mm( a, b ), turned( a, b ) ] ) );
   const open = async ( q ) => { const { ctx, page: p } = await t.open( q ); await L.dismissHints( p ); await calm( p ); return { ctx, p }; };
@@ -89,6 +101,11 @@ export async function anchorCheck( t ) {
     const r = await act( p, () => document.querySelector( '#views button.reset' ).click() );
     t.ok( mm( home, r ) < 5 && r.shown === home.shown, 'Reset: as at the opening', [ home, r ].map( say ).join( ' ' ) );
     await round( p, 'the whole body after Reset' );
+    // sideways with two fingers, again and again: it goes along with them every time (the second time it stood still)
+    const steps = [ await look( p ) ];
+    for ( const [ dx, dy, up ] of [ [ 100, 0 ], [ 100, 0 ], [ 0, 90, 1 ], [ - 100, 0 ], [ 0, - 90, 1 ] ] ) { steps.push( await move( p, dx, dy, up ) ); }
+    const went = steps.slice( 1 ).map( ( x, i ) => [ x.mid[ 0 ] - steps[ i ].mid[ 0 ], x.mid[ 1 ] - steps[ i ].mid[ 1 ] ] ), far = [ 100, 100, 90, - 100, - 90 ];
+    t.ok( went.every( ( w, i ) => { const [ along, off ] = i === 2 || i === 4 ? [ w[ 1 ], w[ 0 ] ] : w; return along / far[ i ] > 0.6 && along / far[ i ] < 1.2 && Math.abs( off ) < 12; } ), 'five sideways moves with two fingers: the model goes along with each', JSON.stringify( went ) );
     await done( ctx, p, 'the whole body' );
   }, async () => {
     // a bone of the hand picked, looked at closely, the card closed, the bone hidden, all that is in the picture hidden
@@ -99,17 +116,28 @@ export async function anchorCheck( t ) {
     t.ok( ! b.sel && b.shown === a.shown - 1, 'the picked bone hidden with its card\'s button', say( b ) );
     still( a, b, 'the picked bone hidden' );
     await act( p, () => window.skullApp.viewer.showAll() );
-    await pick( p, 'capitate_r' ); await pinch( p, 60, 120 ); await act( p, () => document.getElementById( 'card-close' ).click() );
-    const c = await look( p ); await drag( p, 150, 0 ); await act( p, ( s ) => { const v = window.skullApp.viewer, r = new RegExp( s ); v.setPartsHidden( [ ...v.parts.keys() ].filter( ( id ) => ! r.test( id ) ), true, true ); }, HAND );
-    const hand = await look( p );
-    t.ok( hand.inside > 0.5, 'the card closed close to the hand, the model turned: the hand is still there', [ c, hand ].map( say ).join( ' ' ) );
+    await pick( p, 'capitate_r' ); await act( p, () => document.getElementById( 'card-close' ).click() );
+    await comes( p, 'capitate_r', 'the card closed close to the hand' );
+    await drag( p, 150, 0 ); const c = await beside( p, 'capitate_r' );
+    t.ok( Math.hypot( ...c ) < 90, 'and turned: the hand is still in the middle', JSON.stringify( c ) );
     await t.shot( 'anchor-hand', p );
-    await act( p, () => window.skullApp.viewer.showAll() ); await pick( p, 'capitate_r' ); await act( p, () => document.getElementById( 'card-close' ).click() ); await pinch( p, 50, 180 );
+    // out again: the whole body stands in the middle
+    for ( let i = 0; i < 4; i ++ ) await pinch( p, 170, 50 );
+    const out = await look( p );
+    t.ok( out.inside === 1 && Math.hypot( out.mid[ 0 ] - out.free[ 0 ], out.mid[ 1 ] - out.free[ 1 ] ) < 25, 'turned close up, then far out: the whole body is in the middle again', say( out ) );
+    await pick( p, 'capitate_r' ); await act( p, () => document.getElementById( 'card-close' ).click() ); await pinch( p, 50, 180 );
+    const near = await look( p );
     const e = await act( p, () => {
       const v = window.skullApp.viewer, q = v.center.clone(), here = [ ...v.parts ].filter( ( [ , x ] ) => { if ( ! x.mesh?.visible ) return false; const a = x.mesh.geometry.getAttribute( 'position' ); for ( let i = 0; i < a.count; i ++ ) { q.fromBufferAttribute( a, i ).applyMatrix4( x.mesh.matrixWorld ).project( v.camera ); if ( q.z < 1 && Math.abs( q.x ) < 1 && Math.abs( q.y ) < 1 ) return true; } return false; } ).map( ( [ id ] ) => id );
-      v.setPartsHidden( here, true, true );
+      v.setPartsHidden( window.__here = here, true, true );
     } );
     t.ok( e.shown > 50 && e.inside > 0.9, 'all that was in the picture hidden: the view goes to what is left, not to an empty picture', say( e ) );
+    still( near, await act( p, () => window.skullApp.viewer.setPartsHidden( window.__here, false, true ) ), 'and shown again: back to where she was' );
+    // Reset while the view still glides after a card was closed
+    await hides( p, HAND, true, true ); await pick( p, 'scaphoid_r' );
+    await p.evaluate( async () => { document.getElementById( 'card-close' ).click(); await new Promise( ( r ) => setTimeout( r, 300 ) ); document.querySelector( '#views button.reset' ).click(); } ); await p.waitForTimeout( 800 ); await calm( p );
+    const again = await look( p );
+    t.ok( again.shown === a.shown && Math.hypot( again.mid[ 0 ] - again.free[ 0 ], again.mid[ 1 ] - again.free[ 1 ] ) < 25, 'the card closed and Reset at once: the whole body in the middle', say( again ) );
     await done( ctx, p, 'the hand' );
   }, async () => {
     // layers switched off and on, "Only this", Show all, the spread
@@ -145,6 +173,15 @@ export async function anchorCheck( t ) {
     if ( a.inside < 0.98 ) await pinch( p, 150, 60 );
     await round( p, 'the leg alone' );
     await t.shot( 'anchor-leg', p );
+    // the end of a long bone: picked, its lower end moved to the middle, two pinches
+    await act( p, () => { const v = window.skullApp.viewer; v.spreadOnSelect = false; document.querySelector( '#views button.reset' ).click(); } );
+    await pick( p, 'femur_r' );
+    for ( let i = 0; i < 3; i ++ ) { const [ x, y ] = await beside( p, 'patella_r' ); if ( Math.hypot( x, y ) > 10 ) await move( p, Math.max( - 200, Math.min( 200, - x ) ), Math.max( - 200, Math.min( 200, - y ) ) ); }
+    await comes( p, 'patella_r', 'the femur picked, its lower end moved to the middle' );
+    // a part a question asks about is not picked: the view goes round it all the same, also after a pinch
+    await act( p, () => { const v = window.skullApp.viewer, M = window.skullApp.review.model; v.select( null ); M.save(); for ( const _ of M.tintSteps( [ 'patella_r' ] ) ); } ); await p.waitForTimeout( 500 ); await calm( p );
+    await pinch( p, 60, 110 ); const q0 = await beside( p, 'patella_r' ); await drag( p, 120, 0 ); await drag( p, 0, 90 ); const q1 = await beside( p, 'patella_r' );
+    t.ok( Math.hypot( q0[ 0 ] - q1[ 0 ], q0[ 1 ] - q1[ 1 ] ) < 8, 'a question about the kneecap: nearer and turned, it stays in its place', JSON.stringify( [ q0, q1 ] ) );
     await done( ctx, p, 'the leg' );
   } ];
   await Promise.all( [ 0, 1 ].map( async () => { while ( parts.length ) await parts.shift()(); } ) );

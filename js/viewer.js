@@ -518,7 +518,7 @@ export class Viewer {
         // start when it drew none), not this moment, which can be a frame or more later; a tap
         // puts it back from where it stood (see tap())
         if ( this.tween ) this.tween.stoppedAt = this.tween.at ?? this.tween.t0;
-        this.tween = null; this.focusId = null; this.framed = false; this.placed = null;
+        this.tween = null; this.focusId = null; this.framed = false; this.placed = null; this._leftView = null;
         // a sideways move by her while a part is selected: the pivot lets the view be at once
         if ( this._sideways() ) { if ( this.selected ) this._pivotHold = this.selected; this.anchor.ask( 'moved' ); }
         if ( this._maxAt && this._maxAt.distanceToSquared( controls.target ) > 1e-10 ) this._updateMaxDistance(); // (moved sideways: see there)
@@ -921,6 +921,7 @@ export class Viewer {
     this.camera.lookAt( controls.target );
     this.camera.updateMatrixWorld();
     this.anchor.leave();
+    this._pivotGoal = this._leftView = null; // (both were on the other side)
     this._markView( this._viewName );
     this.requestRender();
     return true;
@@ -1694,7 +1695,7 @@ export class Viewer {
     // (which parts are drawn changed: a spread of several layers is planned for those, see _world)
     // (the spread that is on was made for those that were drawn: at rest it is looked at again, as after a turn, see _turnSoon.
     // A layer turned on, or "Show all", buried the picked part under what came until the model was turned.)
-    if ( sig !== this._shownSig ) { this.anchor.ask(); this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; if ( this._layered ) this._ap.eye = null; }
+    if ( sig !== this._shownSig ) { this.anchor.changed(); this._pivotGoal = null; this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; if ( this._layered ) this._ap.eye = null; }
     // every part back: nothing is kept any more
     if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._rest = null; }
     this._shownCount = shown;
@@ -1873,10 +1874,28 @@ export class Viewer {
   // The picked part goes with what is hidden: the view stays where it is (it does not glide to the middle of the model as
   // after a tap beside it), and the next turn goes round what is left (js/anchor.js)
   _letGo() { this.select( null ); this._pivotBack = false; }
-  // Something was hidden by hand and nothing of what is left stands in the picture: the view goes to it, from the same side
+  // Something was hidden by hand and nothing of what is left stands in the picture: the view goes to it, from the same side.
+  // Shown again before she has moved the view, it goes back to where it was (_goBack)
   _comeBack() {
     if ( ! this.level || this.testing || this.selected || this.stressCount !== 1 || this.width < 8 || this.height < 8 || ! this.shownCount() || this.anchor.seen().at ) return;
-    this.frameShown();
+    const left = this._leftView || { pos: this.camera.position.clone(), quat: this.camera.quaternion.clone(), target: this.controls.target.clone() };
+    this.emit( 'comeback' ); // (the parts list lies over the model upright: framed beside it, js/main.js)
+    if ( ! this.frameShown() ) return;
+    this.framed = this.keeping; // (nothing is kept: the next change of the free area does not frame it all again)
+    this._leftView = left;
+  }
+  _goBack() {
+    const left = this._leftView, cam = this.camera, c = this.controls;
+    if ( ! left || ! this.level || this.selected || this.stressCount !== 1 || this.width < 8 || this.height < 8 ) return;
+    // does something stand in that picture again?
+    const pos = cam.position.clone(), quat = cam.quaternion.clone();
+    cam.position.copy( left.pos ); cam.quaternion.copy( left.quat );
+    const there = !! this.anchor.seen().at;
+    cam.position.copy( pos ); cam.quaternion.copy( quat ); cam.updateMatrixWorld();
+    if ( ! there ) return;
+    const s = this._toFrame( left.pos.clone().sub( left.target ) );
+    this.focusId = null; this.framed = false;
+    this.flyTo( { theta: s.theta, phi: s.phi, radius: s.radius, target: left.target.clone(), back: true } );
   }
   // The layer toggles (person, 2026-12-17: only they hide a layer, and since 2026-12-28 "Only this"): a layer off is not
   // drawn whatever else shows or hides parts ("Show all" included); a selected part of it is let go. With the layer of the
@@ -1889,6 +1908,7 @@ export class Viewer {
     this.applyVisibility();
     if ( off && this.keeping && ! this.shownCount() ) this.showAll();
     else if ( off ) this._comeBack();
+    else this._goBack();
     this.requestRender();
     this.emit( 'visibility' );
     this.emit( 'layers', [ ...this.layerOff ] );
@@ -2189,6 +2209,7 @@ export class Viewer {
     this.emit( 'visibility' );
     if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
     else if ( byHand && hidden ) this._comeBack();
+    else if ( byHand ) this._goBack();
     return true;
   }
   shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.away ) n ++; return n; }
@@ -3948,7 +3969,7 @@ export class Viewer {
   // point that a finger's goes round, js/anchor.js)
   flyTo( to, ms = 350 ) {
     const c = this.controls;
-    this._focusWait = null;
+    this._focusWait = this._leftView = null;
     this.placed = to.placed || null;
     // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
     // a part shown alone may just have changed: the camera would jump before it flies). The end
@@ -3961,7 +3982,7 @@ export class Viewer {
       this._ownUpdate = false;
       [ c.minDistance, c.maxDistance ] = lim;
     };
-    if ( ! to.round ) { if ( this.anchor.at ) free(); this.anchor.drop( to.whole ); this.anchor.put( to.whole || to.back && ! to.placed ? null : to.target ); }
+    if ( ! to.round ) { this._pivotBack = false; if ( this.anchor.at ) free(); this.anchor.drop( to.whole ); this.anchor.put( to.whole || to.back && ! to.placed ? null : to.target ); }
     if ( to.back ) this.anchor.back( to.radius );
     this._updateMaxDistance( to.target, to.back ? to.radius : undefined ); // (back: a view she had is put back, however far away it was)
     free();

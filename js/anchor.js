@@ -6,18 +6,26 @@
 // on that is its middle; with everything but an arm hidden the arm swung round an empty place, and a zoom went past it.
 // Now the turn goes round what is seen. The picture does not move for it (a view and its angle stay as they are when parts,
 // layers or regions come and go): the point is looked for when the next turn, zoom or key begins, and may lie anywhere in
-// the picture. From then on it keeps its place on the screen while the model turns; a zoom goes towards it, and brings it
-// to the middle on its way.
+// the picture. From then on it keeps its place on the screen while the model turns.
 //
 // Which point (_find):
 //   a part is picked            its own middle, in the middle of the picture (the viewer's pivot, _stepPivot, as before);
-//                               moved sideways by her since: the part's middle where it stands
-//   a landmark is open, a Play  the place that the view was put on (spot), as before; moved sideways since: that place where
-//                               it stands
+//                               moved sideways by her since: the part's middle where it stands, or, so near that the part
+//                               does not fit, what she has put in the middle of the picture
+//   a landmark is open, a Play, the place that the view was put on (spot), as before; moved sideways since: that place where
+//   a question's part           it stands
 //   all that is shown is in     its middle (nothing hidden: the model's own middle, as before)
 //   the picture
-//   only some of it is          the middle of what is in the picture, no deeper in it than the picture is wide: close up on
-//                               a hand the hand, not the belly
+//   only some of it is          what stands in the middle of the picture, or, with nothing there, the middle of what is in the
+//                               picture; no deeper in it than it is thick: close up on a hand the hand, not the belly
+//
+// A zoom goes to the middle of the picture, as it always has: what she has moved there stays there. Two things are added
+// (_pull), and both only as far as she comes nearer or goes further away than she has been in this gesture (the two fingers
+// of a sideways move are told of one after the other, so it is full of tiny zooms, in and out: those may not add up):
+//   coming nearer               with nothing in the middle of the picture, because what stood there is hidden, what is left
+//                               comes to the middle on the way, instead of going out of the picture
+//   going further away          turned close up, the whole model stands beside the middle: it comes back to it on the way out,
+//                               or to where she had moved it (own)
 //
 // When it is looked for (ask): what is shown has changed, she moved the view sideways, or she came nearer or went further
 // away (so near the elbow that the arm's middle is what fills the picture, that point would turn the bone out of it). A flight
@@ -29,7 +37,10 @@ const ALL_IN = 0.98;        // so much of what is shown inside the free area: al
 const FEW = 12;             // points in the picture under which the model is asked by a ray
 const MOST = 4000;          // points looked at, about
 const NEARER = 1.2;         // so many times nearer or further: looked for again
-const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), q1 = new THREE.Quaternion(), m1 = new THREE.Matrix4();
+const MOVED = 30;           // px: moved so far sideways she has put the model where she wants it (two fingers never zoom quite straight)
+const MIDDLE = 0.08;        // so much of the picture's half round its middle must hold something for something to stand there
+const NEAREST = 0.05;       // metres from the surface with nothing picked: nearer it is one patch of colour
+const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), v4 = new THREE.Vector3(), v5 = new THREE.Vector3(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m1 = new THREE.Matrix4();
 
 export class Anchor {
   constructor( viewer ) {
@@ -41,18 +52,31 @@ export class Anchor {
     this.scale = 1;         // see reach()
     this.spot = null;       // { id, off }: the view was put on this place of the picked part (off its pivot), by a flight
     this.turned = new THREE.Vector3(); // how far this gesture's turning round it has moved the target (no sideways move of hers)
+    this.inward = false;    // nothing stands in the middle of the picture: the point comes there as she comes nearer
+    this.home = null;       // { at, far }: what stands in the middle (but for own) when all of it is in the picture, from that far on
+    this.own = new THREE.Vector2();   // how far beside the middle she has moved that herself, metres to the right and up
+    this.panned = new THREE.Vector2(); // and by how many px, since what is shown has changed or the camera went somewhere by itself
+    this.fresh = false;     // what is shown has changed since the point was looked for
+    this.low = this.high = 0; // the nearest and the farthest she has been in this gesture
     this._target = new THREE.Vector3(); // where the target was left: moved by someone else, the point is no longer meant
     const c = viewer.controls, step = c.update.bind( c );
     c.update = ( dt ) => this._step( step, dt );
   }
 
   ask( why = 'shown' ) { if ( this.asked !== 'moved' ) this.asked = why; }
+  // other parts are drawn than before
+  changed() {
+    this.fresh = true;
+    if ( this.spot && ! this.spot.id && ! this.v._asked?.size ) this.spot = null; // (a region framed, then hidden)
+    this.ask();
+  }
+  _forget() { this.at = this.home = null; this.own.set( 0, 0 ); this.panned.set( 0, 0 ); this.inward = false; }
 
   // Another part is picked, or none. The target goes back to the distance it had before the point was looked for: the view goes
   // to a picked part at the distance of the target, and with the point's own, deeper one every pick stood further back
   leave() {
     const v = this.v, c = v.controls, cam = v.camera;
-    this.at = this.spot = null;
+    this._forget(); this.spot = null;
     if ( this.scale !== 1 && ! v.tween ) {
       const to = v1.copy( c.target ).sub( cam.position ).multiplyScalar( this.scale - 1 );
       this.scale = 1;
@@ -62,14 +86,17 @@ export class Anchor {
     }
     this.ask();
   }
-  // a flight puts the view on a place (world), null: not on any
+  // a flight puts the view on a place (world), null: not on any. (With nothing picked: a region from the list, the part a
+  // question asks about)
   put( place ) {
     const v = this.v, id = v.selected;
-    this.spot = place && id && v.parts.get( id )?.mesh ? { id, off: place.clone().sub( v._pivotPoint( id ) ) } : null;
+    if ( ! place ) this.spot = null;
+    else if ( id ) this.spot = v.parts.get( id )?.mesh ? { id, off: place.clone().sub( v._pivotPoint( id ) ) } : null;
+    else this.spot = { id: null, off: place.clone() };
   }
   // the camera goes somewhere by itself. ask: to a view of the whole, where some parts may be hidden
   drop( ask = false ) {
-    this.at = null;
+    this._forget();
     this.asked = ask && ! this._all( true ) ? 'shown' : null;
     this.zoomed = 1;
     if ( this.near < Infinity ) { this.near = Infinity; this.v._zoomLimit(); }
@@ -85,7 +112,9 @@ export class Anchor {
   // view: looked for)
   back( away ) {
     const c = this.v.controls;
-    this.ask();
+    this.panned.set( MOVED + 1, 0 ); // (as she had put it; other parts may be shown than then)
+    this.fresh = true;
+    this.ask( 'moved' );
     if ( ! ( away < c.minDistance ) ) return;
     this.near = away; this.v._zoomLimit();
     c.minDistance = Math.min( c.minDistance, away ); // (at once, also while the parts are on their way apart)
@@ -104,40 +133,84 @@ export class Anchor {
 
   // ---- looked for: at the start of a gesture or a key ----
   settle() {
-    const v = this.v, c = v.controls;
+    const v = this.v, c = v.controls, cam = v.camera;
+    this.low = this.high = cam.position.distanceTo( c.target );
     if ( ! this.asked || v.tween || ! v.level || v.width < 8 || v.height < 8 ) return;
     const at = this._find();
     this.asked = null;
+    this.fresh = false;
     this.at = null;
     this.zoomed = 1;
+    this._target.copy( c.target );
     if ( ! at ) return;
-    const cam = v.camera, depth = v1.copy( at ).sub( cam.position ).dot( cam.getWorldDirection( v2 ) );
+    const depth = v1.copy( at ).sub( cam.position ).dot( cam.getWorldDirection( v2 ) );
     if ( ! ( depth > 0.005 ) ) return;
     // (as near as to a part shown alone, and never further than where the camera stands. Not under 3.4 cm: the near plane would
     // come along, see _zoomLimit)
-    this.near = Math.min( depth, cam.position.distanceTo( c.target ), Math.max( 0.034, this._thick + 0.02 ) );
+    this.near = Math.min( depth, this.low, Math.max( 0.034, this._thick + ( v.selected ? 0.02 : NEAREST ) ) );
     if ( at.distanceTo( c.target ) < NEAR_IT ) { v._zoomLimit(); return; }
     // the target goes to the point's own depth, along the line of sight: nothing moves in the picture, and a sideways move
     // follows the finger there
-    this.scale *= cam.position.distanceTo( c.target ) / depth;
+    this.scale *= this.low / depth;
     c.target.copy( cam.position ).addScaledVector( v2, depth );
     this.at = at;
+    this.low = this.high = depth;
     this._target.copy( c.target );
     c._lastTargetPosition?.copy( c.target ); // (no move that the controls should tell of)
     v._zoomLimit();
   }
 
   _find() {
-    const v = this.v, id = v.selected, p = id && v.parts.get( id );
+    const v = this.v, id = v.selected, p = id && v.parts.get( id ), spot = this.spot?.id === ( id || null ) ? this.spot : null;
     this._thick = 0;
-    if ( v.stressCount !== 1 || ! v.pivotOnSelect || v.placed ) return null;
-    if ( p && p.mesh && p.mesh.visible ) {
-      if ( v._pivotHold !== id || ! this.at && this.asked !== 'moved' ) return null; // (where the view was put for it: by a pick, a Play)
-      const mid = v._pivotPoint( id );
-      if ( this.spot?.id === id ) mid.add( this.spot.off );
-      if ( this._inFree( mid ) ) { this._thick = v.fitSphere( id )?.r || 0; return mid; }
+    this.inward = false;
+    if ( v.stressCount !== 1 || ! v.pivotOnSelect || v.placed ) { this.home = null; return null; }
+    // (a region she has moved aside is looked at like the rest; the part a question asks about stays what it is about)
+    if ( id ? p?.mesh?.visible : spot && ( v._asked?.size || this.panned.length() <= MOVED ) ) {
+      if ( id && v._pivotHold !== id || ! this.at && this.asked !== 'moved' ) { this.home = null; return null; } // (where the view was put for it: by a pick, a Play)
+      const mid = id ? v._pivotPoint( id ) : spot.off.clone();
+      if ( id && spot ) mid.add( spot.off );
+      const near = id && ! this._fitsIn( id, p ) ? this.seen() : null;
+      if ( near?.middle ) return this._goHome( near.at, near.at, 'middle' );
+      if ( this._inFree( mid ) ) { this._thick = id && v.fitSphere( id )?.r || 0; return this._goHome( mid, mid, 'here' ); }
+      if ( near ) return this._goHome( near.at, near.at && this.middle(), 'here' );
     }
-    return this.seen().at;
+    const s = this.seen(), all = s.share >= ALL_IN;
+    if ( ! s.at ) { this.home = null; return null; }
+    // (what she had moved to the middle is hidden: no longer where she wants it)
+    if ( this.fresh && ! s.middle ) { this.panned.set( 0, 0 ); this.own.set( 0, 0 ); }
+    const moved = this.panned.length() > MOVED;
+    this.inward = ! s.middle && ! moved;
+    if ( ! moved ) return this._goHome( s.at, all ? s.at : this.middle() );
+    if ( all ) return this._goHome( s.at, s.at, 'here' );
+    if ( this.asked === 'moved' || this.fresh || ! this.home ) return s.middle ? this._goHome( s.at, s.at, 'middle' ) : this._goHome( s.at, this.middle(), 'here' );
+    return s.at;
+  }
+  // home: what is to be in the middle of the picture from further away. place: 'middle': right there; 'here': where it stands
+  // now, she has put it there; else but for the little that she has moved it
+  _goHome( at, home, place ) {
+    const v = this.v;
+    this.home = home ? { at: home.clone(), far: v.ballDistance( this._radius(), v.section.homeFill ) } : null;
+    if ( home && place === 'here' ) this.own.copy( this._local( home, v1 ) );
+    else if ( place ) this.own.set( 0, 0 );
+    return at;
+  }
+  // a point in the camera's own axes (metres to the right, up, and behind it)
+  _local( point, out ) { const cam = this.v.camera; return out.copy( point ).sub( cam.position ).applyQuaternion( q1.copy( cam.quaternion ).invert() ); }
+  // half the size of all that is shown
+  _radius() {
+    const whole = new THREE.Box3();
+    for ( const [ id, p ] of this._shown() ) whole.union( this._box( id, p ) );
+    return whole.isEmpty() ? 0 : whole.getSize( v1 ).length() / 2;
+  }
+  // is all of a part in the free area (the corners of its box, which stand out a little)?
+  _fitsIn( id, p ) {
+    const v = this.v, f = this._frame(), b = this._box( id, p ), m = v.root.matrixWorld;
+    for ( let i = 0; i < 8; i ++ ) {
+      const q = this._local( v2.set( i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z ).applyMatrix4( m ), v1 ), x = - q.x / q.z * f.k, y = - q.y / q.z * f.k;
+      if ( q.z >= 0 || x < f.x0 * 1.1 || x > f.x1 * 1.1 || y < f.y0 * 1.1 || y > f.y1 * 1.1 ) return false;
+    }
+    return true;
   }
 
   // the free area on the screen (px from the picture's middle, y up) and px to a metre at a metre's distance
@@ -184,7 +257,8 @@ export class Anchor {
     return most < 1.1; // (the corners of the boxes stand out from the parts)
   }
 
-  // What of the shown parts is in the free area: { at: the point (world) or null, share: how much of it all }
+  // What of the shown parts is in the free area: { at: the point (world) or null, share: how much of it all, middle: does
+  // something stand in the middle of the picture }
   seen() {
     const v = this.v, cam = v.camera, m = v.root.matrixWorld, f = this._frame(), list = [], half = Math.min( f.x1 - f.x0, f.y1 - f.y0 ) / 2;
     cam.updateMatrixWorld();
@@ -200,7 +274,7 @@ export class Anchor {
       list.push( [ g.getAttribute( 'position' ).array, n, p.mesh.matrix.elements ] );
       near += n;
     }
-    if ( ! list.length ) return { at: null, share: 0 };
+    if ( ! list.length ) return { at: null, share: 0, middle: false };
     // their points that are in it, and the box round those (model space)
     const every = Math.max( 1, Math.floor( near / MOST ) ), pts = [], box = new THREE.Box3();
     let looked = 0, count = 0;
@@ -217,36 +291,47 @@ export class Anchor {
       box.expandByPoint( v1.set( x, y, z ) );
     }
     const share = count / looked * near / all;
+    // what stands in the middle of the picture, where the camera looks: how deep its surface lies, or null
+    const by = ( x, y, r ) => { const out = []; for ( let i = 0; i < pts.length; i += 3 ) if ( Math.hypot( pts[ i ] - x, pts[ i + 1 ] - y ) < r * half ) out.push( pts[ i + 2 ] ); return out.sort( ( a, b ) => a - b ); };
+    const mid = v.treesReady ? this._front( f, 0, 0, MIDDLE * half ) : by( 0, 0, 1.5 * MIDDLE )[ 0 ] ?? null, middle = mid !== null;
     if ( share >= ALL_IN ) {
-      const at = this.middle(), whole = new THREE.Box3();
-      for ( const [ id, p ] of this._shown() ) whole.union( this._box( id, p ) );
-      this._thick = whole.getSize( v1 ).length() / 2;
-      return { at, share };
+      const at = this.middle();
+      this._thick = this._radius();
+      return { at, share, middle };
     }
-    // close up: along the line of sight through their middle, no deeper behind the surface there than the picture is wide
-    // (the more of the whole is in it, the deeper)
+    // close up: along the line of sight through it, half as deep in it as it is thick there (its points one behind the other,
+    // up to a gap: behind a hand the thigh)
+    if ( middle ) {
+      const wide = half * mid / f.k;
+      let back = mid;
+      for ( const d of by( 0, 0, 0.35 ) ) if ( d > back ) { if ( d - back > 0.25 * wide ) break; back = d; }
+      const deep = Math.min( ( mid + back ) / 2, mid + wide / Math.max( 0.02, 1 - share ) );
+      this._thick = deep - mid;
+      return { at: new THREE.Vector3( 0, 0, - deep ).applyMatrix4( cam.matrixWorld ), share, middle };
+    }
+    // nothing there: along the one through the middle of what is in the picture, no deeper behind the surface there than the
+    // picture is wide (the more of the whole is in it, the deeper)
     const at = count >= FEW ? box.getCenter( new THREE.Vector3() ).applyMatrix4( toCam ) : null;
     const sx = at ? - at.x / at.z * f.k : ( f.x0 + f.x1 ) / 2, sy = at ? - at.y / at.z * f.k : ( f.y0 + f.y1 ) / 2;
-    let front = this._front( f, sx, sy, half );
-    if ( ! front && ! at ) return { at: count ? box.getCenter( new THREE.Vector3() ).applyMatrix4( m ) : null, share };
+    let front = this._front( f, sx, sy, 0.35 * half );
+    if ( ! front && ! at ) return { at: count ? box.getCenter( new THREE.Vector3() ).applyMatrix4( m ) : null, share, middle };
     if ( ! front ) { // (the surface cannot be asked yet: the nearest of those points)
-      const by = [];
-      for ( let i = 0; i < pts.length; i += 3 ) if ( Math.hypot( pts[ i ] - sx, pts[ i + 1 ] - sy ) < 0.4 * half ) by.push( pts[ i + 2 ] );
-      if ( by.length < FEW ) for ( let i = 2; i < pts.length; i += 3 ) by.push( pts[ i ] );
-      front = by.sort( ( a, b ) => a - b )[ Math.floor( by.length * 0.1 ) ];
+      let all = by( sx, sy, 0.4 );
+      if ( all.length < FEW ) all = by( 0, 0, Infinity );
+      front = all[ Math.floor( all.length * 0.1 ) ];
     }
     const deep = Math.min( at ? Math.max( front, - at.z ) : Infinity, front + half * front / f.k / Math.max( 0.02, 1 - share ) );
     this._thick = deep - front;
-    return { at: new THREE.Vector3( sx / f.k * deep, sy / f.k * deep, - deep ).applyMatrix4( cam.matrixWorld ), share };
+    return { at: new THREE.Vector3( sx / f.k * deep, sy / f.k * deep, - deep ).applyMatrix4( cam.matrixWorld ), share, middle };
   }
 
   // How deep the surface lies that is seen round a point of the picture: of nine looks the third nearest (a tendon in front of
   // the foot is what she looks at, not the foot), or null: nothing there, or the parts cannot be asked quickly yet
-  _front( f, sx, sy, half ) {
+  _front( f, sx, sy, round ) {
     const v = this.v, cam = v.camera, depths = [], meshes = v.treesReady ? this._shown().map( ( [ , p ] ) => p.mesh ) : [];
     if ( ! meshes.length ) return null;
     for ( const i of [ 0, - 1, 1 ] ) for ( const j of [ 0, - 1, 1 ] ) {
-      const x = Math.min( f.x1, Math.max( f.x0, sx + i * 0.35 * half ) ), y = Math.min( f.y1, Math.max( f.y0, sy + j * 0.35 * half ) );
+      const x = Math.min( f.x1, Math.max( f.x0, sx + i * round ) ), y = Math.min( f.y1, Math.max( f.y0, sy + j * round ) );
       v2.set( x, y, - f.k ).normalize();
       const along = - v2.z;
       v.raycaster.set( cam.position, v2.applyQuaternion( cam.quaternion ) );
@@ -259,29 +344,34 @@ export class Anchor {
   // ---- held: at every step of the controls ----
   _step( step, dt ) {
     const v = this.v, c = v.controls, cam = v.camera, far = cam.position.distanceTo( c.target );
-    const nearer = () => {
-      const by = cam.position.distanceTo( c.target ) / far;
-      if ( Math.abs( by - 1 ) < 1e-9 || ! ( by > 0 ) || v.tween ) return;
+    if ( ! v.tween && ( this.at || this.home ) && c.target.distanceToSquared( this._target ) > 1e-14 ) this.at = this.home = null; // (the camera was put somewhere else)
+    const held = ! v.tween && ( this.at || this.home ), at = held && this.at, was = at && this._local( at, v3 );
+    const turn = q2.copy( cam.quaternion ), old = v4.copy( c.target );
+    const moved = step( dt ), by = cam.position.distanceTo( c.target ) / far, zoom = Math.abs( by - 1 ) > 1e-9 && by > 0;
+    if ( zoom && ! v.tween ) {
       if ( this.scale !== 1 ) this.scale **= Math.min( by, 1 / by ) ** 2;
       this.came( by );
-    };
-    if ( ! this.at || v.tween || c.target.distanceToSquared( this._target ) > 1e-14 ) {
-      if ( this.at && ! v.tween ) this.at = null; // (the camera was put somewhere else)
-      const moved = step( dt );
-      nearer();
-      return moved;
     }
-    const was = v3.copy( this.at ).sub( cam.position ).applyQuaternion( q1.copy( cam.quaternion ).invert() );
-    const turn = q1.copy( cam.quaternion ), x = c.target.x, y = c.target.y, z = c.target.z;
-    const moved = step( dt ), by = cam.position.distanceTo( c.target ) / far;
-    nearer();
-    if ( ! this.at ) return moved; // (someone who heard of the move sent the camera elsewhere)
-    if ( ! turn.equals( cam.quaternion ) || Math.abs( by - 1 ) > 1e-12 ) {
-      // where the camera has to stand for the point to be where it was in the picture, nearer by the zoom; coming nearer
-      // brings it towards the middle. (What a sideways move did to both stays)
-      this._place( this.at, was, by, cam.quaternion, v2 );
-      v2.x += c.target.x - x; v2.y += c.target.y - y; v2.z += c.target.z - z;
-      v2.sub( cam.position );
+    if ( ! held || v.tween || at !== this.at || ! this.home && ! at ) return moved; // (someone who heard of the move sent the camera elsewhere)
+    // her sideways move: how far the target went
+    const pan = v5.copy( c.target ).sub( old );
+    v2.set( 0, 0, 0 );
+    // the camera goes where the point is seen in the place it had in the picture, nearer by the zoom. (What a sideways move did stays)
+    if ( at && ( zoom || ! turn.equals( cam.quaternion ) ) ) this._place( at, was, by, cam.quaternion, v2 ).add( pan ).sub( cam.position );
+    if ( pan.lengthSq() > 0 ) {
+      pan.applyQuaternion( q1.copy( cam.quaternion ).invert() );
+      this.own.x -= pan.x; this.own.y -= pan.y;
+      const k = this._frame().k / ( far * by );
+      this.panned.x += pan.x * k; this.panned.y += pan.y * k;
+    }
+    if ( zoom ) {
+      cam.position.add( v2 );
+      const to = this._pull( far * by, this.low, this.high, at && this._local( at, v1 ), this.home && this._local( this.home.at, v5 ), this.own, this.home, v3 ).applyQuaternion( cam.quaternion );
+      cam.position.sub( v2 );
+      v2.add( to );
+      this.low = Math.min( this.low, far * by ); this.high = Math.max( this.high, far * by );
+    }
+    if ( v2.lengthSq() > 0 ) {
       cam.position.add( v2 ); c.target.add( v2 );
       this.turned.add( v2 );
       v._maxAt?.add( v2 ); // (nor does the farthest distance change with it)
@@ -290,21 +380,31 @@ export class Anchor {
     this._target.copy( c.target );
     return moved;
   }
-  // where the camera stands with the turn quat, for the point at that was at `was` in its own axes, its distance times `by`
-  _place( at, was, by, quat, out ) {
-    const aside = by < 1 ? by * by : by;
-    return out.set( was.x * aside, was.y * aside, was.z * by ).applyQuaternion( quat ).negate().add( at );
+  // where the camera stands with the turn quat, for the point at that was at `was` in its own axes, its distance times `by`: a
+  // zoom to the middle of the picture
+  _place( at, was, by, quat, out ) { return out.set( was.x, was.y, was.z * by ).applyQuaternion( quat ).negate().add( at ); }
+  // How far the camera goes sideways (its own axes) with a zoom to the distance d, from between low and high, where it does
+  // not. at, home: where those two are seen now, or null
+  _pull( d, low, high, at, home, own, to, out ) {
+    out.set( 0, 0, 0 );
+    if ( d < low && this.inward && at ) { const less = 1 - ( d / low ) ** 2; out.x += at.x * less; out.y += at.y * less; }
+    // (there when all of it is in the picture, but not much faster than the picture gets smaller)
+    if ( d > high && home ) { const less = 1 - Math.max( ( high / d ) ** 4, high < to.far ? ( to.far - d ) / ( to.far - high ) : 0 ); out.x += ( home.x - own.x ) * less; out.y += ( home.y - own.y ) * less; }
+    return out;
   }
 
   // ---- held: during a flight of the keys (viewer.nudge) ----
-  // what the flight needs: { at, was, far } (the point itself too: a pick during the flight ends the anchor's own)
+  // what the flight needs (of its own: a pick during the flight ends the anchor's)
   hold() {
-    const cam = this.v.camera;
-    return this.at && { at: this.at.clone(), was: this.at.clone().sub( cam.position ).applyQuaternion( q1.copy( cam.quaternion ).invert() ), far: cam.position.distanceTo( this.v.controls.target ) };
+    if ( ! this.at && ! this.home ) return null;
+    const cam = this.v.camera, at = ( this.at || this.v.controls.target ).clone();
+    return { at, was: this._local( at, new THREE.Vector3() ), far: cam.position.distanceTo( this.v.controls.target ), home: this.home && this._local( this.home.at, new THREE.Vector3() ), to: this.home, own: this.own.clone() };
   }
   // the target that goes with a turn and a distance on that flight
   target( held, quat, radius ) {
-    return this._place( held.at, held.was, radius / held.far, quat, new THREE.Vector3() ).add( v2.set( 0, 0, - radius ).applyQuaternion( quat ) );
+    const side = this._pull( radius, held.far, held.far, held.was, held.home, held.own, held.to, v1 );
+    side.z -= radius;
+    return this._place( held.at, held.was, radius / held.far, quat, new THREE.Vector3() ).add( side.applyQuaternion( quat ) );
   }
   // the target stands where the flight, or a tap that took back what it had turned, has put it
   keep() { this._target.copy( this.v.controls.target ); }
