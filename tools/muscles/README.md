@@ -37,6 +37,11 @@ or step by step (WORKDIR defaults to `/tmp/muscles_build`, intermediates only):
   `tools/sheets`; its state is kept in `APART.json`). See "Neighbours side by side" below.
 - `piriformis.py`: the piriformis lies in front of the sacrospinous ligament and leaves the pelvis over its upper border (on the
   finished models, after `apart.py`; then the curved borders of its painted ends, `tools/landmark_levels/curves.py`).
+- `fibular_tendons.py`: both fibularis tendons at the ankle: behind the malleolus instead of in it, over the calcaneofibular ligament, the
+  short one above and the long one below the fibular trochlea (on the finished models, before `apart.py`; what comes after it stands in
+  the file: the two straps over the tendons, the nerves and vessels beside them).
+- `torn.py`: two ends that were torn deep (extensor carpi radialis longus, superior gemellus) end in an even band of their own
+  triangles (on the finished models, before `tools/tendons/even.py`).
 - `write_glb.mjs`: one node per part (name and `extras.part_id` = part id), no transforms, material `muscle`,
   `VertexLayout.SEPARATE`, no compression.
 

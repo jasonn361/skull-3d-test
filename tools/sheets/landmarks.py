@@ -92,14 +92,14 @@ class Limb:
         return SL.target_points(f'{bone}_r', mark if '.' in mark else None)
 
     def outer(self, pid, key=None):
-        """the points of a sheet's outer face: they look away from what lies nearest. The quadriceps tendon lies in the flesh: what
-        is seen of it from the front, and of its deep layer the back"""
+        """the points of a sheet's outer face: they look away from what lies nearest, and do not stand in it (a strap's end sits a
+        little in its bone). The quadriceps tendon lies in the flesh: what is seen of it from the front, and of its deep layer the back"""
         me = f'muscle.{pid}_r'; m = self.soft[me]
         if me == quadriceps.TENDON:
             return m['n'][:, 2] < -.8 if key == 'deep_layer' else (m['n'][:, 2] > .2) & (quadriceps.seen(self.P, self.P, m['v'] + m['n'] * .3 * MM, m['n']) > 30 * MM)
         mine = {f'muscle.{p}_r' for p in PARTS}
-        d, i = (t := cKDTree(np.concatenate([v for n, (v, _) in self.P.items() if n not in mine]))).query(m['v']); out = m['v'] - t.data[i]
-        return np.einsum('ij,ij->i', out, m['n']) > .5 * d
+        rest = [x for n, x in {**self.bones, **self.soft}.items() if n not in mine]; t = cKDTree(np.concatenate([x['v'] for x in rest])); d, i = t.query(m['v']); out = m['v'] - t.data[i]
+        return (np.einsum('ij,ij->i', out, m['n']) > .5 * d) & (np.einsum('ij,ij->i', out, np.concatenate([x['n'] for x in rest])[i]) > 0)
 
     def free(self, part, which):
         """of these points of a part, the ones seen from outside: nothing at all stands in front of them (within 30 mm a deep
@@ -233,7 +233,7 @@ def fields(limb, pid):
 def card(pid, key, x):
     q = PARTS[pid]; me = f'muscle.{pid}'
     if isinstance(x, str):
-        (vi, en), depth, line = SL.attach_names.attachment_names(q['vi'], 'the ' + q['en'], *SL.bone_names(x.split('.')[0])), 'core', 'attachments'
+        (vi, en), depth, line = SL.attach_names.attachment_names(q['vi'], q['en'], *SL.bone_names(x.split('.')[0])), 'core', 'attachments'
         text = next((a, b) for k, _, a, b, _ in q['lines'] if k == line)
     else:
         vi, en, depth, line, text = x['vi'], x['en'], x.get('depth', 'core'), x['line'], x['text']

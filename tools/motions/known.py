@@ -175,18 +175,21 @@ PLAYS = {
     'sartorius': (LEG, ['knee_flexion', 'hip_lateral_rotation', 'hip_abduction', 'hip_flexion'], 'gấp, dạng và xoay ngoài đùi, gấp cẳng chân (tư thế ngồi của thợ may)', "flexes, abducts and laterally rotates the thigh and flexes the knee (the tailor's sitting position)"),
     'popliteus': (LEG, ['unlock_turn', 'unlock_bend'], 'gấp và xoay trong cẳng chân', 'flexes the leg and rotates it medially'),
     'tibialis_anterior': (LEG, ['ankle_dorsiflexion'], 'gấp mu chân', 'dorsiflexes the foot'),
-    'fibularis_tertius': (LEG, ['subtalar_eversion', 'ankle_dorsiflexion'], 'gấp mu chân và nghiêng ngoài bàn chân', 'dorsiflexes and everts the foot'),
+    # (2026-12-29, the person's rule: one movement, the primary one. These three showed two; the second is a help now, see HELPS.
+    # Fibularis tertius: the VTT book, p. 124, names dorsiflexion first, Elsevier's Complete Anatomy says "dorsiflexes foot; assists in eversion".
+    # Fibularis brevis: Elsevier "everts foot; assists in plantar flexion", OpenStax, TeachMeAnatomy; VTT, p. 126, names only plantar flexion.
+    # Tibialis posterior: the principal invertor (Baxter's The Foot and Ankle in Sport; Elsevier names inversion first); VTT, p. 129, both)
+    'fibularis_tertius': (LEG, ['ankle_dorsiflexion'], 'gấp mu chân', 'dorsiflexes the foot'),
     'fibularis_longus': (LEG, ['subtalar_eversion'], 'nghiêng ngoài bàn chân', 'everts the foot'),
-    # (the VTT book, p. 126, names only the sole's way for the fibularis brevis, the other sources eversion: both are played)
-    'fibularis_brevis': (LEG, ['subtalar_eversion', 'ankle_plantarflexion'], 'nghiêng ngoài bàn chân và gấp gan chân', 'everts and plantarflexes the foot'),
-    'tibialis_posterior': (LEG, ['subtalar_inversion', 'ankle_plantarflexion'], 'nghiêng trong bàn chân và gấp gan chân', 'inverts and plantarflexes the foot'),
+    'fibularis_brevis': (LEG, ['subtalar_eversion'], 'nghiêng ngoài bàn chân', 'everts the foot'),
+    'tibialis_posterior': (LEG, ['subtalar_inversion'], 'nghiêng trong bàn chân', 'inverts the foot'),
     # the sole's spreaders and closers (p. 130 to 132): the movement they are named for; the bending is their help
-    'abductor_hallucis': (LEG, ['mtp_1_abduction'], 'dạng ngón chân cái', 'abducts the big toe'),
+    'abductor_hallucis': (LEG, ['mtp_1_abduction'], 'dạng ngón chân cái', 'abducts the great toe'),
     'abductor_digiti_minimi': (LEG, ['mtp_5_abduction'], 'dạng ngón chân út', 'abducts the little toe'),
     'dorsal_interossei': (LEG, ['mtp_2_abduction_medial', 'mtp_2_abduction_lateral', 'mtp_3_abduction', 'mtp_4_abduction'], 'dạng các ngón chân II–IV', 'abduct toes II to IV'),
     'plantar_interossei': (LEG, [f'mtp_{i}_adduction' for i in (3, 4, 5)], 'khép các ngón chân III–V về phía ngón II', 'adduct toes III to V towards toe II'),
     # psoas minor (p. 66; its fact: Kenhub, Wikipedia): the lower back bends forwards, as in the Play of rectus abdominis
-    'psoas_minor': (LEG, [f'intervertebral_{x}_flexion' for x in LOWER_BACK[3:]], 'góp phần gấp thân ra trước', 'helps bend the trunk forward'),
+    'psoas_minor': (LEG, [f'intervertebral_{x}_flexion' for x in LOWER_BACK[3:]], 'góp phần gấp thân ra trước', 'helps bend the trunk forwards'),
     'articularis_genus': (LEG, ['knee_extension', 'draw_knee_capsule'], 'kéo túi hoạt dịch trên xương bánh chè lên trên khi duỗi gối', 'pulls the suprapatellar bursa upwards as the knee extends'),
     'subclavius': (ARM, ['sink_hang', 'sink_sc'], None, None),
     'palmaris_brevis': (ARM, ['draw_palm_skin'], 'kéo da bờ trong bàn tay về phía giữa gan tay, làm căng da gan bàn tay', 'draws the skin of the medial border of the hand towards the middle of the palm and tenses it'),
@@ -224,7 +227,7 @@ WORDS = {LEG: {
     **dict.fromkeys(['pectineus', 'adductor_magnus', 'gracilis'], ('khép đùi', 'adducts the thigh')),
     **dict.fromkeys(['biceps_femoris', 'short_head_of_biceps_femoris', 'semitendinosus', 'semimembranosus'], ('gấp cẳng chân tại khớp gối', 'flexes the knee')),
     'gastrocnemius': ('gấp gan chân', 'plantarflexes the foot'), 'plantaris': ('góp phần gấp gan chân', 'helps plantarflex the foot'),
-    'adductor_hallucis': ('khép ngón chân cái', 'adducts the big toe'),
+    'adductor_hallucis': ('khép ngón chân cái', 'adducts the great toe'),
 }, ARM: {
     'anconeus': ('hỗ trợ duỗi cẳng tay', 'helps extend the elbow'), 'subclavius': ('kéo xương đòn xuống', 'pulls the clavicle down'),
     'flexor_digitorum_profundus': ('gấp các ngón tay II đến V, kể cả ở khớp gian đốt xa', 'flexes fingers II to V, including at the distal interphalangeal joints'),
@@ -288,8 +291,11 @@ HELPS = {
     'biceps_femoris': ['hip_extension', 'knee_lateral_rotation'], 'short_head_of_biceps_femoris': ['knee_lateral_rotation'],   # p. 121
     'semitendinosus': ['hip_extension', 'knee_medial_rotation'], 'semimembranosus': ['hip_extension', 'knee_medial_rotation'],   # p. 122
     'tibialis_anterior': ['subtalar_inversion'],                             # p. 123
+    'fibularis_tertius': ['subtalar_eversion'],                              # p. 124
+    'fibularis_longus': ['ankle_plantarflexion'], 'fibularis_brevis': ['ankle_plantarflexion'],   # p. 126
     'gastrocnemius': ['knee_flexion'],                                       # p. 127
     'popliteus': ['knee_flexion', 'knee_medial_rotation'],                   # p. 128
+    'tibialis_posterior': ['ankle_plantarflexion'],                          # p. 129
 }
 # the hand. The interossei bend the knuckles and straighten the fingers together with the lumbricals (p. 96; second: Wikipedia
 # "Palmar interossei muscles"); the short abductor of the thumb helps to oppose it (p. 93; Wikipedia "Abductor pollicis brevis
@@ -354,7 +360,7 @@ def main():
                 if i in OWN: d['motions'][i] = {**copy.deepcopy(OWN[i]), **({'frame': {'from': FROM[i]}} if i in FROM else {})}
                 bring(D, d, i)
             d['motions'].update({i: d['motions'][i] for i in mine})
-            was = [m for m in d['muscles'][pid] + d['helps'].get(pid, []) if not m.startswith(MADE)]
+            was = [m for m in d['muscles'][pid] + d['helps'].get(pid, []) if not m.startswith(MADE) and not m.endswith('__patella')]   # (the kneecap's: patella.py)
             base = [OWN[i]['base_motion'] for i in mine if OWN.get(i, {}).get('base_motion') and i not in CARRIED]
             # (what sternum.py and arm_hang.py worked out for the very same turns still holds)
             old = before[L]; plain = [m for m in old['muscles'][pid] if not m.startswith(MADE)]

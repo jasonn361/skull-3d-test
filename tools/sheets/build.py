@@ -49,6 +49,7 @@ CLEAR = dict(gap=.15 * MM)                      # what crosses a strap runs so f
 RISES = dict(CLEAR, bell=2.6)                   # the ulnar nerve comes up from between the flexors over a good two centimetres, not in a step
 ARISES = dict(gap=-.3 * MM, below=0, deep=0, tube=1.5 * MM, soft=2 * MM)      # what arises from it sits so deep in it
 DEEP = dict(gap=.15 * MM, below=9 * MM)         # the source model has this nerve of the skin under the tendons
+SURAL = dict(RISES, below=6 * MM)              # the source model leads this nerve of the skin under the strap, close to the heel bone
 SKIN = dict(gap=.15 * MM, below=.8 * MM, deep=2 * MM)
 m = lambda how, *names: {'muscle.%s_r' % n: how for n in names}   # noqa: E731
 BACK_VEINS = ('vein.small_saphenous_r', 'vein.great_saphenous_r', 'vein.dorsal_venous_arch_foot_r', 'vein.dorsal_metatarsal_r')      # one net: they move together
@@ -61,7 +62,7 @@ LIES_ON = {
     'muscle.flexor_retinaculum_hand_r': {'nerve.ulnar_r': RISES, 'nerve.median_r': CLEAR, **m(dict(CLEAR, tube=4 * MM), 'palmaris_longus'), **m(ARISES, 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'opponens_pollicis', 'flexor_digiti_minimi_brevis_hand', 'opponens_digiti_minimi')},
     'muscle.superior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': CLEAR, BESIDE: CLEAR},
     'muscle.inferior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': DEEP, 'nerve.sural_r': CLEAR, BESIDE: CLEAR},
-    'muscle.superior_fibular_retinaculum_r': {'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
+    'muscle.superior_fibular_retinaculum_r': {'nerve.sural_r': SURAL, BACK_VEINS: CLEAR},
     'muscle.inferior_fibular_retinaculum_r': {'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
     quadriceps.TENDON: {('artery.genicular_anastomosis_r', 'vein.genicular_r'): dict(CLEAR, below=4 * MM)},      # the arch above the kneecap
 }

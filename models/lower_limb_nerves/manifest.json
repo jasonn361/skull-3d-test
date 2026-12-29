@@ -26,37 +26,37 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_nerves/nerves_low.glb",
-   "triangles": 14192,
-   "vertices": 7296,
-   "bytes": 685072,
+   "triangles": 14202,
+   "vertices": 7301,
+   "bytes": 685412,
    "bbox": {
     "min": [
      -0.158674,
-     0.007013,
+     0.006206,
      -0.107637
     ],
     "max": [
-     -0.007903,
+     -0.00726,
      1.132384,
-     0.130149
+     0.130148
     ]
    }
   },
   "medium": {
    "file": "models/lower_limb_nerves/nerves_medium.glb",
-   "triangles": 40088,
-   "vertices": 20244,
-   "bytes": 1747552,
+   "triangles": 40108,
+   "vertices": 20254,
+   "bytes": 1748272,
    "bbox": {
     "min": [
      -0.158737,
-     0.006851,
+     0.006048,
      -0.107613
     ],
     "max": [
-     -0.007793,
+     -0.00715,
      1.132362,
-     0.130238
+     0.130237
     ]
    }
   },
@@ -64,17 +64,17 @@
    "file": "models/lower_limb_nerves/nerves_full.glb",
    "triangles": 89994,
    "vertices": 45197,
-   "bytes": 3800680,
+   "bytes": 3800640,
    "bbox": {
     "min": [
      -0.158767,
-     0.006878,
+     0.006037,
      -0.107613
     ],
     "max": [
-     -0.007789,
+     -0.007146,
      1.132382,
-     0.130264
+     0.130263
     ]
    }
   }
@@ -744,8 +744,8 @@
    "material": "nerve",
    "source_object": "Sural nerve.r",
    "triangles": {
-    "low": 732,
-    "medium": 1864,
+    "low": 742,
+    "medium": 1884,
     "full": 2260
    },
    "bbox": {

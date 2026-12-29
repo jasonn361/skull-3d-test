@@ -26,13 +26,13 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_vessels/vessels_low.glb",
-   "triangles": 21926,
-   "vertices": 11331,
-   "bytes": 1082152,
+   "triangles": 22040,
+   "vertices": 11388,
+   "bytes": 1086344,
    "bbox": {
     "min": [
      -0.147908,
-     -0.001725,
+     -0.002033,
      -0.106234
     ],
     "max": [
@@ -44,13 +44,13 @@
   },
   "medium": {
    "file": "models/lower_limb_vessels/vessels_medium.glb",
-   "triangles": 59938,
-   "vertices": 30337,
-   "bytes": 2612220,
+   "triangles": 60018,
+   "vertices": 30377,
+   "bytes": 2615112,
    "bbox": {
     "min": [
      -0.14776,
-     -0.002161,
+     -0.002469,
      -0.10616
     ],
     "max": [
@@ -64,11 +64,11 @@
    "file": "models/lower_limb_vessels/vessels_full.glb",
    "triangles": 112760,
    "vertices": 56748,
-   "bytes": 4789192,
+   "bytes": 4789012,
    "bbox": {
     "min": [
      -0.147786,
-     -0.002194,
+     -0.002502,
      -0.10616
     ],
     "max": [
@@ -2081,8 +2081,8 @@
    "bbox": {
     "min": [
      -0.115571,
-     0.043489,
-     -0.030119
+     0.043483,
+     -0.030121
     ],
     "max": [
      -0.066852,
@@ -2092,7 +2092,7 @@
    },
    "center": [
     -0.091212,
-    0.057009,
+    0.057006,
     0.002263
    ]
   },
@@ -2109,7 +2109,7 @@
    "source_object": "Dorsal metatarsal veins.r",
    "triangles": {
     "low": 372,
-    "medium": 1042,
+    "medium": 1044,
     "full": 2608
    },
    "bbox": {
@@ -2210,7 +2210,7 @@
    "material": "vessel",
    "source_object": "Great saphenous vein.r",
    "triangles": {
-    "low": 1056,
+    "low": 1098,
     "medium": 2952,
     "full": 5496
    },
@@ -2346,26 +2346,26 @@
    "material": "vessel",
    "source_object": "Small saphenous vein.r",
    "triangles": {
-    "low": 746,
-    "medium": 2088,
+    "low": 818,
+    "medium": 2166,
     "full": 2712
    },
    "bbox": {
     "min": [
-     -0.110811,
-     0.03267,
+     -0.110829,
+     0.031046,
      -0.10616
     ],
     "max": [
      -0.072909,
      0.49328,
-     -0.028867
+     -0.028869
     ]
    },
    "center": [
-    -0.09186,
-    0.262975,
-    -0.067514
+    -0.091869,
+    0.262163,
+    -0.067515
    ]
   }
  ],

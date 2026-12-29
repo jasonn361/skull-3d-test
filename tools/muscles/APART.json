@@ -8,8 +8,8 @@
    "adductor_magnus x semimembranosus": ["6adbfe5a", "c52aeab3", 0.6],
    "biceps_femoris x gastrocnemius": ["da1c14d0", "568993cf", 0.82],
    "biceps_femoris x gluteus_maximus": ["da1c14d0", "02ddc9f7", 0.65],
-   "extensor_digitorum_longus x fibularis_brevis": ["e0b3f2cb", "077d8336", 0.91],
-   "fibularis_longus x extensor_digitorum_longus": ["5dcbfbc6", "e0b3f2cb", 0.49],
+   "extensor_digitorum_longus x fibularis_brevis": ["e0b3f2cb", "7e60ea61", 0.91],
+   "fibularis_longus x extensor_digitorum_longus": ["04869533", "e0b3f2cb", 0.49],
    "gastrocnemius x popliteus": ["568993cf", "1a318c28", 0.59],
    "gastrocnemius x short_head_of_biceps_femoris": ["568993cf", "7d8934c1", 1.74],
    "gastrocnemius x soleus": ["568993cf", "1f0c3ba4", 0.48],
@@ -23,7 +23,7 @@
    "semimembranosus x biceps_femoris": ["c52aeab3", "da1c14d0", 0.3],
    "short_head_of_biceps_femoris x plantaris": ["7d8934c1", "9f25b3b1", 0.61],
    "short_head_of_biceps_femoris x vastus_lateralis": ["7d8934c1", "c8b487c4", 1.8],
-   "soleus x fibularis_longus": ["1f0c3ba4", "5dcbfbc6", 0.83],
+   "soleus x fibularis_longus": ["1f0c3ba4", "04869533", 0.83],
    "vastus_lateralis x biceps_femoris": ["c8b487c4", "da1c14d0", 0.37]
   },
   "medium": {
@@ -34,8 +34,8 @@
    "adductor_magnus x semimembranosus": ["3718cb89", "c6d89fe6", 0.66],
    "biceps_femoris x gastrocnemius": ["cc3970ab", "d15a02b1", 1.72],
    "biceps_femoris x gluteus_maximus": ["cc3970ab", "cb3ebda2", 1.04],
-   "extensor_digitorum_longus x fibularis_brevis": ["653899a5", "c21c93fe", 1.47],
-   "fibularis_longus x extensor_digitorum_longus": ["f468f8f2", "653899a5", 0.64],
+   "extensor_digitorum_longus x fibularis_brevis": ["653899a5", "29f8bff8", 1.47],
+   "fibularis_longus x extensor_digitorum_longus": ["86214d06", "653899a5", 0.64],
    "gastrocnemius x popliteus": ["d15a02b1", "217a68ee", 0.89],
    "gastrocnemius x short_head_of_biceps_femoris": ["d15a02b1", "56ca8c11", 3.07],
    "gastrocnemius x soleus": ["d15a02b1", "887133a1", 0.76],
@@ -49,7 +49,7 @@
    "semimembranosus x biceps_femoris": ["c6d89fe6", "cc3970ab", 0.58],
    "short_head_of_biceps_femoris x plantaris": ["56ca8c11", "1ba81e5b", 1.4],
    "short_head_of_biceps_femoris x vastus_lateralis": ["56ca8c11", "7134a813", 2.55],
-   "soleus x fibularis_longus": ["887133a1", "f468f8f2", 0.98],
+   "soleus x fibularis_longus": ["887133a1", "86214d06", 0.98],
    "vastus_lateralis x biceps_femoris": ["7134a813", "cc3970ab", 0.78]
   }
  },

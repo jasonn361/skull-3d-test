@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_muscles/muscles_low.glb",
-   "triangles": 18474,
-   "vertices": 9425,
-   "bytes": 762904,
+   "triangles": 19134,
+   "vertices": 9755,
+   "bytes": 786692,
    "bbox": {
     "min": [
      -0.160778,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/lower_limb_muscles/muscles_medium.glb",
-   "triangles": 56864,
-   "vertices": 28784,
-   "bytes": 2155348,
+   "triangles": 58824,
+   "vertices": 29764,
+   "bytes": 2225912,
    "bbox": {
     "min": [
      -0.161016,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/lower_limb_muscles/muscles_full.glb",
-   "triangles": 217979,
-   "vertices": 109633,
-   "bytes": 7973592,
+   "triangles": 222711,
+   "vertices": 111999,
+   "bytes": 8143948,
    "bbox": {
     "min": [
      -0.161011,
@@ -295,9 +295,9 @@
    "material": "muscle",
    "source_object": "Superior gemellus muscle.r",
    "triangles": {
-    "low": 150,
-    "medium": 260,
-    "full": 404
+    "low": 244,
+    "medium": 394,
+    "full": 960
    },
    "bbox": {
     "min": [
@@ -306,13 +306,13 @@
      -0.054036
     ],
     "max": [
-     -0.042887,
+     -0.043777,
      0.87543,
      -0.008313
     ]
    },
    "center": [
-    -0.084643,
+    -0.085088,
     0.861843,
     -0.031175
    ]
@@ -1120,15 +1120,15 @@
    "material": "muscle",
    "source_object": "Fibularis longus muscle.r",
    "triangles": {
-    "low": 216,
-    "medium": 780,
-    "full": 4288
+    "low": 572,
+    "medium": 1832,
+    "full": 6622
    },
    "bbox": {
     "min": [
      -0.135051,
      0.028852,
-     -0.062891
+     -0.066748
     ],
     "max": [
      -0.076294,
@@ -1139,7 +1139,7 @@
    "center": [
     -0.105672,
     0.21843,
-    -0.018494
+    -0.020423
    ]
   },
   {
@@ -1153,9 +1153,9 @@
    "material": "muscle",
    "source_object": "Fibularis brevis muscle.r",
    "triangles": {
-    "low": 152,
-    "medium": 486,
-    "full": 3484
+    "low": 362,
+    "medium": 1260,
+    "full": 5326
    },
    "bbox": {
     "min": [
@@ -1164,13 +1164,13 @@
      -0.065519
     ],
     "max": [
-     -0.091018,
+     -0.091657,
      0.294696,
      -0.01076
     ]
    },
    "center": [
-    -0.10522,
+    -0.10554,
     0.16024,
     -0.03814
    ]
@@ -1951,20 +1951,20 @@
    },
    "bbox": {
     "min": [
-     -0.10863,
-     0.04318,
-     -0.067603
+     -0.108521,
+     0.038238,
+     -0.077196
     ],
     "max": [
-     -0.084836,
-     0.076324,
-     -0.055674
+     -0.083316,
+     0.076323,
+     -0.055686
     ]
    },
    "center": [
-    -0.096733,
-    0.059752,
-    -0.061639
+    -0.095919,
+    0.057281,
+    -0.066441
    ]
   },
   {
@@ -1984,20 +1984,20 @@
    },
    "bbox": {
     "min": [
-     -0.106794,
-     0.029316,
-     -0.052089
+     -0.106803,
+     0.029282,
+     -0.052134
     ],
     "max": [
-     -0.090771,
-     0.048278,
-     -0.028988
+     -0.090766,
+     0.048258,
+     -0.028989
     ]
    },
    "center": [
-    -0.098782,
-    0.038797,
-    -0.040539
+    -0.098785,
+    0.03877,
+    -0.040561
    ]
   },
   {

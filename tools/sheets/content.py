@@ -1,5 +1,5 @@
 """The retinacula and aponeuroses of the arm and the leg: what the page needs besides the models.
-    python3 tools/sheets/content.py
+    python3 tools/sheets/content.py             (--held: only where each sheet is held in the Plays, after build.py has laid one of them anew)
 
 Writes sheet_parts.py into the two packs of the limbs' muscles (cards, facts, entities, rows, memory tips, place in the
 parts tree, "static", "sheets", "onto" and the groups of the Plays, what goes along in "Spread apart") and into the files that every pack shares (index.json,
@@ -11,6 +11,7 @@ packs from their own tables and drop these parts. What comes after it: README.md
 """
 import json
 import os
+import sys
 
 from sheet_parts import CLEAR, ENDS_ON, GOES_WITH, HELD, PACK, PARTS, SOURCES, compartment
 
@@ -150,6 +151,26 @@ def place(tree, pid):
     children.insert([label(c) for c in children].index(after) + 1 if after else 0, me)
 
 
+def held(name):
+    """What the Plays need of the sheets: none has one of its own (like the calcaneal tendon); in the others' their ends go with what they are fixed to"""
+    mine = [pid for pid in PARTS if PACK[pid] == name]
+    data, put = shared(f'content/{name}/motions.json')
+    data['static'] = list(dict.fromkeys(data.get('static', []) + [f'muscle.{pid}_r' for pid in mine]))
+    laid = json.load(open(os.path.join(ROOT, 'tools/sheets/laid.json')))
+    end = lambda pid, sheet, side, bone, over, reach: {'at': laid[pid][sheet][side], **({'on': bone + '_r'} if bone else {}), **({'over': [f'muscle.{m}_r' for m in over]} if over else {}), **({'reach': reach} if reach != 1 else {})}      # noqa: E731
+    data['sheets'] = {f'muscle.{pid}_r': {'ends': [end(pid, *x) for x in HELD[pid]]} for pid in mine if pid in HELD}
+    data['sheets'].update({f'muscle.{pid}_r': {'clear': bone + '_r'} for pid, bone in CLEAR.items() if pid in mine})
+    if onto := {f'muscle.{m}_r': [f'muscle.{pid}_r' for pid in on] for m, on in ENDS_ON.items() if set(on) <= set(mine)}:
+        data.setdefault('onto', {}).update(onto)   # (tools/motions/attached.py adds to it)
+    for pid in mine:
+        node, after = PARTS[pid]['place']
+        if node in data['groups']:
+            members, me = data['groups'][node], f'muscle.{pid}_r'
+            if me not in members:
+                members.insert(members.index(after + '_r') + 1, me)
+    put()
+
+
 def pack(name):
     mine = [pid for pid in PARTS if PACK[pid] == name]
     folder = f'content/{name}/'
@@ -182,22 +203,7 @@ def pack(name):
         for pid in mine:
             place(data, pid)
         put()
-    # none has a Play of its own (like the calcaneal tendon); in the others' their ends go with what they are fixed to
-    data, put = shared(folder + 'motions.json')
-    data['static'] = list(dict.fromkeys(data.get('static', []) + [f'muscle.{pid}_r' for pid in mine]))
-    laid = json.load(open(os.path.join(ROOT, 'tools/sheets/laid.json')))
-    end = lambda pid, sheet, side, bone, over, reach: {'at': laid[pid][sheet][side], **({'on': bone + '_r'} if bone else {}), **({'over': [f'muscle.{m}_r' for m in over]} if over else {}), **({'reach': reach} if reach != 1 else {})}      # noqa: E731
-    data['sheets'] = {f'muscle.{pid}_r': {'ends': [end(pid, *x) for x in HELD[pid]]} for pid in mine if pid in HELD}
-    data['sheets'].update({f'muscle.{pid}_r': {'clear': bone + '_r'} for pid, bone in CLEAR.items() if pid in mine})
-    if onto := {f'muscle.{m}_r': [f'muscle.{pid}_r' for pid in on] for m, on in ENDS_ON.items() if set(on) <= set(mine)}:
-        data.setdefault('onto', {}).update(onto)   # (tools/motions/attached.py adds to it)
-    for pid in mine:
-        node, after = PARTS[pid]['place']
-        if node in data['groups']:
-            members, me = data['groups'][node], f'muscle.{pid}_r'
-            if me not in members:
-                members.insert(members.index(after + '_r') + 1, me)
-    put()
+    held(name)
     # tendon all over (tools/tendons/manual.py WHOLE): tools/motions/attached.py reads it here; build.py marks the models itself
     data, put = shared('tools/tendons/REPORT.json')
     data[name] = dict(sorted({**data[name], **{f'muscle.{pid}_r': {'from': 'whole', 'tendon_share': 1.0} for pid in mine}}.items()))
@@ -275,6 +281,10 @@ def everywhere():
 
 
 if __name__ == '__main__':
+    if '--held' in sys.argv:
+        for limb in LIMBS:
+            held(limb)
+        sys.exit()
     one_thing()
     for limb in LIMBS:
         pack(limb)

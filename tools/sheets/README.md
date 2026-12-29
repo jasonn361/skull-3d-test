@@ -63,6 +63,7 @@ longus made for it, by up to 1.5 mm, and lifts the ulnar nerve further. To chang
 `build.py arm --only bicipital_aponeurosis`; every other part stays as it is, to the last bit. `landmarks.py` has the same
 option, and needs it by now: the ends of the muscles that it paints beside the sheets have been painted again since, by
 `tools/landmark_levels`.
+Its ends have moved then: `content.py --held` writes only where each sheet is held in the Plays.
 
 The vessels are laid by `tools/vessels/planes.py` clear of the sheets that are there (`STRAPS`), so nothing has to be moved
 for them here. What runs beneath a sheet that has to give way (the brachial artery and its veins under the bicipital
