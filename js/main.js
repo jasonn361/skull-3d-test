@@ -3362,6 +3362,7 @@ function applyViewPresets() {
       if ( k.zoom ) { c.zoom = k.zoom; c.updateProjectionMatrix(); }
       viewer._updateMaxDistance?.( viewer.controls.target );   // (nor is it pulled nearer: where the camera stands is allowed)
       c.lookAt( viewer.controls.target ); viewer.controls.update();
+      viewer.anchor.ask();   // (other regions or layers are here now: the next turn goes round what is seen of them)
       viewer.tween = null;   // ("only this" put back above starts a move to frame the part: not wanted here)
       viewer._viewName = null;
       // (the region the camera looked at was taken away, the arm from arm + leg: nothing of what is left is in the

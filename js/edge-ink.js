@@ -928,7 +928,7 @@ export class EdgeInk {
     const u = this.material.uniforms;
     u.uTexel.value.set( 1 / w, 1 / h );
     u.uTanPx.value = 2 / ( cam.projectionMatrix.elements[ 5 ] * h );
-    const px = r.getPixelRatio(), d = cam.position.distanceTo( v.controls.target );
+    const px = r.getPixelRatio(), d = v.anchor.reach();
     u.uReach.value = Math.min( this.R, Math.max( this.minR, this.maxMm * 0.001 / ( d * u.uTanPx.value * px ) ) );
     // the teeth's on-screen creases only on the detailed level (2026-12-17): on a light tooth its
     // facets drew stray strokes; there the teeth's lines are the detailed teeth's, baked (inner-lines.js)

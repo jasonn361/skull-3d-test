@@ -170,7 +170,7 @@ export class Lighter {
   // The next picture is one of a movement, seen with ps (projection and view), so many pixels high. How far may a surface be
   // off, for each metre it is away from the camera?
   offPerMetre( cam, ps, height ) {
-    const c = this.v.controls.target, far = cam.position.distanceTo( c ), size = 1 / cam.projectionMatrix.elements[ 5 ], r = Math.min( far * size, this.v.radius || Infinity );
+    const c = this.v.controls.target, far = this.v.anchor.reach(), size = 1 / cam.projectionMatrix.elements[ 5 ], r = Math.min( far * size, this.v.radius || Infinity );
     // how far the picture has moved: the middle of the view and six points around it, there and now
     let moved = 0;
     if ( this._was ) for ( let i = 0; i < 7; i ++ ) {

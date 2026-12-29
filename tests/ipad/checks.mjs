@@ -15,6 +15,7 @@ import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
 import { firstUse } from './first_fn.mjs';
 import { oneLayerAsked, spreadMeasured } from './spread_fn.mjs';
+import { anchorCheck } from './anchor_fn.mjs';
 import { playSame, playRuns, playTapped } from './playchip_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -5137,6 +5138,8 @@ export const CHECKS = [
       await t.shot( 'onlythis-region-out', r ); await ctx.close();
     },
   },
+  // (person, 2026-12-28) what turning and zooming go round, after every change of what is shown: tests/ipad/anchor_fn.mjs
+  { id: 'anchor', title: 'The model turns round the middle of what is shown of it, and the picture does not move when that changes', orientations: [ 'portrait', 'landscape' ], run: anchorCheck },
   {
     // (person, 2026-12-28: "The landmark lines should disappear when far away or zoomed out")
     id: 'farlines', title: 'The lines on the model go when it is far away and come back close by', orientations: [ 'portrait' ],
