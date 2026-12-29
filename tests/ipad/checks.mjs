@@ -4,6 +4,7 @@ import * as L from './lib.mjs';
 import { carriedCheck, movedCheck } from './layers_fn.mjs';
 import { jointButtons, LIMITS, KNOWN } from './joints_fn.mjs';
 import { LAYOUT_CHECKS } from './checks_layout.mjs';
+import { SIDES_CHECKS } from './checks_sides.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { markNow, markRest } from './mark_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
@@ -6614,5 +6615,6 @@ export const CHECKS = [
       }
     },
   },
+  ...SIDES_CHECKS,
   ...LAYOUT_CHECKS,
 ];
