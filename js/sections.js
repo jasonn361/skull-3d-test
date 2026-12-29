@@ -222,7 +222,7 @@ export function sectionFromRegion( region, regions = REGISTRY.regions, alone = f
   options.caseModules = ( region.cases || [] ).map( ( name ) => CASE_MODULES[ name ] ).filter( Boolean );
   if ( region.review ) options.review = { skip_kinds: [ ...( region.review.skip_kinds || [] ) ], skip_ids: [ ...( region.review.skip_ids || [] ) ] };
   // (the spine: "neighbours" = the ghost file holds the neighbouring bones as they stand, not a mirror of the region)
-  if ( region.ghost ) options.ghost = region.ghost === 'neighbours' ? 'neighbours' : true;
+  if ( region.ghost ) options.ghost = 'neighbours';
   // brief 07: the region's models also come packed (.mo.glb beside each .glb); ?models=plain keeps the plain ones
   if ( region.packed ) {
     options.packed = true;
@@ -293,7 +293,7 @@ function joinedSection( region, regions ) {
   if ( aux.length ) options.auxMembers = aux;
   if ( playBones.length ) options.playBones = playBones;
   // (2026-12-22) registry "bones_mirror": regions modelled on the right side only, whose bones the layer's left muscles
-  // move too (the back's left muscles and the arm): their left twins are made from the right ones (js/joined.js)
+  // move too (the back's left muscles and the arm): their left twins (js/joined.js) have their shapes even while the opposite side is off
   const twins = [ ...new Set( ( plays ? ids : [] ).flatMap( ( id ) => entry( id ).bones_mirror || [] ) ) ].filter( ( id ) => [ ...members, ...aux ].some( ( s ) => s.id === id ) );
   if ( twins.length ) options.auxMirror = twins;
   for ( const key of [ 'treeUrl', 'tipsUrl', 'cardsUrl', 'factsUrl', 'questionsUrl', 'spreadUrl', 'landmarksUrl' ] ) options[ key ] = all( key );

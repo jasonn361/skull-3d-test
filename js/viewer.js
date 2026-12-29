@@ -16,6 +16,7 @@ import { takeShares, mirrorShares } from './follow_shares.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { Riders } from './riders.js'; // the sheets of cartilage go with their bones in the spread
 import { restOf } from './follow.js';
+import { homeId } from './joined.js';
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
 import { DrawnAhead } from './ahead.js'; // the chip's programs, made before the first tap
 import { Together } from './together.js'; // the parts that look alike, drawn in one go
@@ -387,30 +388,12 @@ export class Viewer {
     this.scene.add( this.camera );
     const ghost = section.ghost ? manifest.ghost : null;
     this.ghostModel = ghost?.mirror === 'x' && Number.isFinite( ghost.mirror_x ) ? ghost : null;
-    // a ghost of neighbouring bones (the spine's ribs, hip bones, occipital bone) is drawn as it stands: no side, no mirror
-    this.ghostFixed = !! this.ghostModel && section.ghost === 'neighbours';
-    this.ghostSide = this.ghostModel && ! this.ghostFixed ? 'left' : null;
-    this.studySide = this.ghostModel && ! this.ghostFixed ? 'right' : null;
-    this.studyGroup = this.ghostModel ? new THREE.Group() : this.scene;
-    if ( this.ghostModel ) this.scene.add( this.studyGroup );
     this.root = new THREE.Group();
-    this.studyGroup.add( this.root );
+    this.scene.add( this.root );
 
-    const bb = manifest.bbox;
-    const bmin = new THREE.Vector3().fromArray( bb.min ), bmax = new THREE.Vector3().fromArray( bb.max );
-    this.center = bmin.clone().add( bmax ).multiplyScalar( 0.5 );
-    this.halfWidth = ( bmax.x - bmin.x ) / 2;
-    this.fitFromBounds = section.fitRadius == null || section.fitRadiusH == null;
-    this.fitRadius = section.fitRadius ?? ( bmax.y - bmin.y ) * 0.525;
-    this.fitRadiusH = section.fitRadiusH ?? ( bmax.x - bmin.x ) * 0.525;
-    // (person, 2026-12-22: "if all regions are on i cant zoom out far enough") The skull's profile brings the skull's own
-    // size, and a view of the skull with other regions has that profile (js/sections.js joinedSection): the whole body was
-    // framed as a skull. A model that does not fit into a skull's picture is framed by its own size.
-    if ( ! this.fitFromBounds && ( ( bmax.y - bmin.y ) / 2 * section.fitFill > this.fitRadius || ( bmax.x - bmin.x ) / 2 * section.fitFill > this.fitRadiusH ) ) {
-      this.fitRadius = Math.max( this.fitRadius, ( bmax.y - bmin.y ) * 0.525 );
-      this.fitRadiusH = Math.max( this.fitRadiusH, ( bmax.x - bmin.x ) * 0.525 );
-      this.fitFromBounds = true;
-    }
+    // the opposite arm and leg (js/joined.js addTwins): shown, unless they are switched off (setBothSides)
+    this.bothSides = opts.bothSides !== false;
+    this._setBounds();
     // shading style (a testing option): its defaults first, URL tuning may override them later
     this.style = STYLES[ opts.style ] ? opts.style : DEFAULT_STYLE;
     for ( const [ k, v ] of Object.entries( STYLE_DEFAULTS[ this.style ] ) ) shared[ k ].value = v;
@@ -716,6 +699,10 @@ export class Viewer {
     const auxIds = new Set( ( manifest.auxParts || [] ).map( ( p ) => p.id ) );
     for ( const m of manifest.members || [] ) if ( m.aux ) for ( const id of m.parts ) { const q = this.parts.get( id ); if ( q && auxIds.has( id ) ) q.aux = m.id; }
     this.auxOn = null; // the aux regions shown now (a Set of member ids), or null
+    // the left arm and leg: id -> its part. auxIn: one of a region around, hidden in any case
+    this.twins = new Map( [ ...this.parts ].filter( ( [ , p ] ) => p.def.mirror_of ) );
+    for ( const p of this.twins.values() ) { if ( p.aux ) p.auxIn = p.aux; if ( this._unshaped( p ) ) p.missing = true; }
+    this._sideAux();
     // (2026-12-22) the bones of a view without the bones layer (js/joined.js playParts): only a Play reckons with them
     // (js/muscle_motion.js). They are not among the parts above and have no place in the scene: part id -> { def, aux, mesh: { geometry } }
     this.playParts = manifest.playParts?.length ? new Map( manifest.playParts.map( ( p ) => [ p.def.id, { ...p, mesh: null } ] ) ) : null;
@@ -895,50 +882,124 @@ export class Viewer {
     } );
     pale.onBeforeCompile = ( s ) => { s.vertexShader = s.vertexShader.replace( '#include <project_vertex>', '#include <project_vertex>\n\tgl_Position.z = gl_Position.w;' ); };
     pale.customProgramCacheKey = () => 'comparison';
-    const mirror = new THREE.Group();
-    this._setMirror( mirror, this.ghostSide === 'left' );
-    mirror.add( new THREE.Mesh( geometry, pale ) );
+    // (the arm's file begins with the opposite arm, which is a real one now: only the neighbouring bones after it are drawn)
+    if ( model.extra_triangles && geometry.index ) geometry.setDrawRange( geometry.index.count - 3 * model.extra_triangles, 3 * model.extra_triangles );
     this.ghostScene = new THREE.Scene();
-    this.ghostScene.add( mirror );
+    this.ghostScene.add( new THREE.Mesh( geometry, pale ) );
     if ( this.ghostOn ) this.requestRender();
     return true;
   }
 
-  // Reflect the two assemblies as groups so part IDs, geometry and spread plans stay local.
-  setGhostSide( side ) {
-    if ( ! this.ghostModel || this.ghostFixed || ! [ 'left', 'right' ].includes( side ) || side === this.ghostSide ) return false;
-    this.ghostSide = side;
-    this.studySide = side === 'left' ? 'right' : 'left';
-    this._setMirror( this.studyGroup, this.studySide === 'left' );
-    if ( this.ghostScene ) this._setMirror( this.ghostScene.children[ 0 ], side === 'left' );
+  // ---- the opposite arm and leg (js/joined.js addTwins)
+  // (person, 2026-12-28: "can we have the opposing limbs show now", "allow the option to hide oppsing limbs in settings", "Even in
+  // animations allow singular universal option to show or hide opposing limb") Its parts are parts of the view like any other. Switched
+  // off they stay in the parts' list, so that their number never changes while a view stands, but have no mesh, as a part whose file could
+  // not be had: nothing draws, picks, counts, frames or bends them. Their shapes are the right parts' mirrored, made when they are first shown.
 
-    // Keep the same anatomical view, even if a focus flight is still in progress.
-    const controls = this.controls;
-    const reflect = ( point ) => { point.x = this._mirrorX( point.x ); };
-    reflect( controls.target );
-    reflect( this.camera.position );
-    if ( this.tween ) {
-      for ( const pose of [ this.tween.a, this.tween.b ] ) {
-        pose.theta *= - 1;
-        reflect( pose.target );
+  // of those parts: is this one switched off now? (what lists, counts, leads or stores)
+  sideOff( id ) { return ! this.bothSides && this.twins.has( id ); }
+  // (no shape then; the bones that the trunk's left muscles pull on have theirs all the same, for the reckoning: js/muscle_motion.js)
+  _unshaped( p ) { return ! this.bothSides && !! p.def.mirror_of && ! p.def.play_as && ! p.auxIn; }
+  // (never drawn then, in a Play neither: but for a hip bone that comes with the whole pelvis)
+  _unseen( p ) { return ! this.bothSides && !! p.def.mirror_of && ! p.def.own; }
+  // the same part on the other side of the body: 'femur_r' <-> 'femur_l' (null: it has none here)
+  otherSide( id ) { const p = this.parts.get( id ), o = p?.def.mirror_of || ( /_r$/.test( id ) ? id.replace( /_r$/, '_l' ) : null ); return o && this.parts.has( o ) ? o : null; }
+  // the part whose name everything stored bears: the right one's, but for a left part that has notes of its own (js/joined.js homeId)
+  homeId( id ) { return homeId( this.parts.get( id )?.def, id ); }
+
+  // Shown or hidden, all of them, in every layer and in movements. now: at once (a link or a row leads to one); else their shapes are made a
+  // little at a time and all come on in one go. A promise: true when the picture is right
+  setBothSides( on, { now = false } = {} ) {
+    on = !! on;
+    if ( on === this.bothSides ) return this._sidesDone || Promise.resolve( true );
+    this.bothSides = on;
+    if ( ! this.twins.size ) return Promise.resolve( true );
+    // (as with a layer that is turned off: a picked part of it is let go)
+    if ( ! on && this.twins.has( this.selected ) ) this.select( null );
+    this._sideAux();
+    this._setBounds();
+    const job = this._sidesJob = {}, done = () => {
+      if ( this._sidesJob !== job ) return false;
+      this._sidesJob = this._sidesDone = null;
+      if ( this._set ) this._put( this._set, false );
+      if ( ! on && this.keeping && ! this.shownCount() ) this.showAll();
+      this.requestRender();
+      this.emit( 'sides', on );
+      this.emit( 'visibility' );
+      return true;
+    };
+    if ( ! on || ! this._set ) { done(); return Promise.resolve( true ); }
+    if ( this.near ) this.unlay(); // (the full detail of what is close by comes back while the page rests)
+    if ( now ) { allNow( this._sideSteps( [ this._set, this._set.under ] ) ); done(); this._restOfSides(); return Promise.resolve( true ); }
+    const waits = () => this._sidesJob === job;
+    return this._sidesDone = ( async () => {
+      for ( ;; ) {
+        // A set of its own, whose row for the chip is made too before it comes on (js/together.js): the picture that stands is not held up.
+        const set = this._set, whole = ! set.files && this.kept.get( set.name ) === set, next = whole ? { ...set, geoms: new Map( set.geoms ), play: new Map( set.play ), lines: null } : set;
+        if ( ! await inTurns( this._sideSteps( [ next, next.under ] ), waits, SIDE_SLICE_MS ) || ! waits() ) return false;
+        if ( whole ) await new Promise( ( go ) => { if ( this.together.rowReady( next, go ) ) go(); else setTimeout( go, 2000 ); } );
+        if ( ! waits() ) { if ( whole ) this.together.forget( next ); return false; }
+        if ( this._set !== set ) { if ( whole ) this.together.forget( next ); continue; } // (another level came on meanwhile)
+        if ( whole ) { this.kept.set( set.name, next ); this._unmix( set ); this._put( next, false ); this.together.forget( set ); this._unlined( set ); }
+        done();
+        this._restOfSides();
+        return true;
       }
-    }
-    this._held = null;
-    controls._sphericalDelta?.set( 0, 0, 0 );
-    controls._panOffset?.set( 0, 0, 0 );
-    this.camera.lookAt( controls.target );
-    this.camera.updateMatrixWorld();
-    this._markView( this._viewName );
-    this.requestRender();
-    return true;
+    } )();
   }
+  // the mirrored shapes that these sets lack
+  * _sideSteps( sets ) {
+    for ( const set of new Set( sets.filter( Boolean ) ) ) {
+      let any = false;
+      for ( const what of [ 'geoms', 'play' ] ) for ( const [ id, p ] of what === 'geoms' ? this.twins : this.playParts || [] ) {
+        const from = p.def.mirror_of && ! this._unshaped( p ) && ! set[ what ].has( id ) && set[ what ].get( p.def.mirror_of );
+        if ( ! from ) continue;
+        set[ what ].set( id, mirrorGeometry( from ) );
+        any = true;
+        yield;
+      }
+      if ( any ) this.together.forget( set ); // (its row of shapes was made without them)
+    }
+  }
+  // the other levels in memory, while the page rests
+  async _restOfSides() {
+    for ( const set of [ ...this.kept.values() ] ) if ( set !== this._set && ! await inTurns( this._sideSteps( [ set ] ), () => this.bothSides && set !== this._set, SIDE_SLICE_MS ) && ! this.bothSides ) return;
+    this._keptTreesSoon();
+  }
+  _putSidesSoon() {
+    const job = this._sidesJob = {}, set = this._set;
+    inTurns( this._sideSteps( [ set, set.under ] ), () => this._sidesJob === job, SIDE_SLICE_MS ).then( () => {
+      if ( this._sidesJob !== job ) return;
+      this._sidesJob = null;
+      if ( this._set === set && this.bothSides ) { this._put( set, false ); this.requestRender(); }
+    } );
+  }
+  _lacksSides( set ) { if ( this.bothSides ) for ( const [ id, p ] of this.twins ) if ( ! set.geoms.has( id ) && set.geoms.has( p.def.mirror_of ) ) return true; return false; }
+  // (where the opposite arm is off, those of its bones that the trunk's left muscles need are what they are in a view without the arm: hidden
+  // models of a region around)
+  _sideAux() { for ( const p of this.twins.values() ) if ( ! p.auxIn ) p.aux = ! this.bothSides && p.def.play_as || undefined; }
 
-  _mirrorX( x ) { return 2 * this.ghostModel.mirror_x - x; }
-
-  _setMirror( group, mirrored ) {
-    group.position.x = mirrored ? this._mirrorX( 0 ) : 0;
-    group.scale.x = mirrored ? - 1 : 1;
-    group.updateMatrixWorld( true );
+  // The model's middle and size. limbMid: the middle of the right arm or leg where the view has nothing else (which side of a part is
+  // looked at goes by it: poseOf), else null
+  _setBounds() {
+    const { manifest, section } = this, one = manifest.bbox, bb = this.bothSides && manifest.bboxBoth || one;
+    const bmin = new THREE.Vector3().fromArray( bb.min ), bmax = new THREE.Vector3().fromArray( bb.max );
+    const mid = ( b ) => new THREE.Vector3().fromArray( b.min ).add( _v1.fromArray( b.max ) ).multiplyScalar( 0.5 );
+    this.center = mid( bb );
+    this.halfWidth = ( bmax.x - bmin.x ) / 2;
+    this.limbMid = Math.abs( one.min[ 0 ] + one.max[ 0 ] ) / 2 > ( one.max[ 0 ] - one.min[ 0 ] ) / 4 ? mid( one ) : null;
+    this.fitFromBounds = section.fitRadius == null || section.fitRadiusH == null;
+    this.fitRadius = section.fitRadius ?? ( bmax.y - bmin.y ) * 0.525;
+    this.fitRadiusH = section.fitRadiusH ?? ( bmax.x - bmin.x ) * 0.525;
+    // (person, 2026-12-22: "if all regions are on i cant zoom out far enough") The skull's profile brings the skull's own
+    // size, and a view of the skull with other regions has that profile (js/sections.js joinedSection): the whole body was
+    // framed as a skull. A model that does not fit into a skull's picture is framed by its own size.
+    if ( ! this.fitFromBounds && ( ( bmax.y - bmin.y ) / 2 * section.fitFill > this.fitRadius || ( bmax.x - bmin.x ) / 2 * section.fitFill > this.fitRadiusH ) ) {
+      this.fitRadius = Math.max( this.fitRadius, ( bmax.y - bmin.y ) * 0.525 );
+      this.fitRadiusH = Math.max( this.fitRadiusH, ( bmax.x - bmin.x ) * 0.525 );
+      this.fitFromBounds = true;
+    }
+    this._fitPts = null;
   }
 
   // Downloads a level. `early` may hold a fetch started by the inline script. only: a Set of file numbers, just these (see missingFiles)
@@ -1122,7 +1183,7 @@ export class Viewer {
     return this._fileTable = { of, need: new Map(), go: members.map( ( m, i ) => [ i, ...go( m ) ] ) };
   }
   // (a hidden bone that a movement shows does not count: the model must not turn coarser as the movement begins)
-  _shows( p ) { return ! p.aux && ( ! p.hidden || this.isRest( p ) ); }
+  _shows( p ) { return ! p.aux && ( ! p.hidden || this.isRest( p ) ) && ! this._unshaped( p ); }
   // The files that a shown part needs: its own and those that go with it. A muscle, which may play, is bent by the muscles and bones round it, hidden or
   // not (js/muscle_motion.js reckons with those within 4 cm): beside a coarser latissimus dorsi the biceps had a notch
   _filesFor( id, p ) {
@@ -1377,12 +1438,12 @@ export class Viewer {
     // (the bones that only a Play needs: their points, apart from the view's parts; never drawn, so nothing of them to free)
     const play = new Map();
     for ( const [ id, p ] of this.playParts || [] ) {
-      const own = p.def.mirror_of ? null : found.get( id );
+      const own = found.get( id );
       if ( own ) { prepGeometry( own ); play.set( id, own ); found.delete( id ); }
     }
-    for ( const [ id, p ] of this.playParts || [] ) if ( play.has( p.def.mirror_of ) ) play.set( id, mirrorGeometry( play.get( p.def.mirror_of ) ) );
-    // (js/joined.js: the left twins of bones modelled on the right only)
-    const twins = [ ...this.parts ].filter( ( [ id, p ] ) => p.def.mirror_of && ! found.has( id ) && found.has( p.def.mirror_of ) );
+    for ( const [ id, p ] of this.playParts || [] ) if ( play.has( p.def.mirror_of ) && ! play.has( id ) && ! this._unshaped( p ) ) play.set( id, mirrorGeometry( play.get( p.def.mirror_of ) ) );
+    // (js/joined.js: the left twins of what is modelled on the right only; switched off, they get no shape)
+    const twins = [ ...this.twins ].filter( ( [ id, p ] ) => ! found.has( id ) && found.has( p.def.mirror_of ) && ! this._unshaped( p ) ), copied = new Set( twins.map( ( [ id ] ) => id ) );
     const unknown = [ ...found.keys() ].filter( ( id ) => ! this.parts.has( id ) );
     for ( const id of unknown ) { found.get( id ).dispose(); found.delete( id ); }
     // the baked shading attributes, on every mesh (no per-vertex work here)
@@ -1404,8 +1465,8 @@ export class Viewer {
     const missing = [];
     for ( const id of this.parts.keys() ) {
       const g = found.get( id );
-      if ( ! g ) { if ( ! dl.only || dl.only.has( this._files.of.get( id ) ) ) missing.push( id ); continue; }
-      triangles += g.index ? g.index.count / 3 : g.getAttribute( 'position' ).count / 3;
+      if ( ! g ) { if ( ! this.twins.has( id ) && ( ! dl.only || dl.only.has( this._files.of.get( id ) ) ) ) missing.push( id ); continue; }
+      if ( ! copied.has( id ) ) triangles += g.index ? g.index.count / 3 : g.getAttribute( 'position' ).count / 3; // (as the files have it)
     }
     return { name, geoms: found, play, load: { level: name, downloadMs: dl.downloadMs, parseMs: performance.now() - t0, bytes: dl.bytes, triangles, missing, unknown, attrs } };
   }
@@ -1423,6 +1484,13 @@ export class Viewer {
       this.treesReady = false;
       const old = [];
       for ( const [ id, p ] of this.parts ) {
+        // (the opposite arm or leg, switched off: its meshes are put aside until it is on again)
+        if ( this._unshaped( p ) ) {
+          if ( p.mesh ) { p.stowed = { mesh: p.mesh, hullMesh: p.hullMesh }; this.root.remove( p.mesh, p.hullMesh ); p.mesh = p.hullMesh = null; }
+          p.missing = true;
+          continue;
+        }
+        if ( p.stowed ) { Object.assign( p, p.stowed ); p.stowed = null; this.root.add( p.mesh, p.hullMesh ); }
         const g = set.geoms.get( id ) || under?.geoms.get( id );
         if ( ! g ) {
           if ( p.mesh ) {
@@ -1475,6 +1543,8 @@ export class Viewer {
       else this._needTrees = true;
       for ( const left of [ before, before?.near ] ) if ( left?.gone && ! this._holds( left ) ) this._drop( left );
       this._unlined( before );
+      // (a level that was loaded while the opposite side was off)
+      if ( ! this._sidesJob && this._lacksSides( set ) ) this._putSidesSoon();
     } finally {
       this._putting = false;
       this.suspended = paused;
@@ -1817,7 +1887,7 @@ export class Viewer {
       // ("Only this": nothing but the kept parts, so not the bones that a Play brings along either; rest: the other layers
       // round them, pale, while its switch is on, and those bones with them)
       const rest = p.aux ? this.keeping && this.restPale : this.isRest( p );
-      const show = ( ! p.hidden || rest ) && ! p.missing && ! ( p.aux && ( this.keeping && ! rest || ! this.auxOn?.has( p.aux ) ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
+      const show = ( ! p.hidden || rest ) && ! p.missing && ! ( p.aux && ( this.keeping && ! rest || ! this.auxOn?.has( p.aux ) ) ) && ( asked || ! this._isLayerOff( p ) ) && ! this._unseen( p ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: the rest round what "Only this" keeps, another layer than the whole that is lit (not hidden: only the toggles
       // and "Only this" hide a layer), or a sheet of cartilage on a bone whose landmarks are painted (setBare)
       const away = show && ! asked && ( rest || this._apartAway( p.def.id ) || ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) || !! this._aside?.has( p.def.id ) || !! this._bare?.has( p.def.id ) );
@@ -1945,6 +2015,7 @@ export class Viewer {
   // Everything else is told at once, as whoever asks goes on with the new card. tellNow(): what is owed, now.
   select( id, { soon = false } = {} ) {
     if ( id && ! this.parts.has( id ) ) id = null;
+    if ( id && this.sideOff( id ) ) id = this.parts.get( id ).def.mirror_of; // (the opposite side is switched off)
     if ( id === this.selected ) { if ( ! soon ) this.tellNow(); return; }
     if ( id !== this.focusId ) this.focusId = null;
     this._focusWait = null;
@@ -2013,6 +2084,7 @@ export class Viewer {
   // drawn whatever else shows or hides parts ("Show all" included); a selected part of it is let go. With the layer of the
   // only part kept turned off nothing would be left to look at: "Only this" is over then, and the layers still on are back
   setLayerOff( layer, off ) {
+    if ( layer === 'other_side' ) { this.setBothSides( ! off, { now: true } ); return; } // (layersOffOf)
     if ( off === this.layerOff.has( layer ) ) return;
     if ( off ) this.layerOff.add( layer ); else this.layerOff.delete( layer );
     // (a tooth goes with the bones too)
@@ -2045,8 +2117,9 @@ export class Viewer {
   // the layers turned off that keep a part from being drawn: its own, and for a tooth the bones' (the teeth go
   // with the bones). A part opened from a row of a card turns them on again (js/feat_relations.js jump).
   layersOffOf( id ) {
-    const p = this.parts.get( id ), layer = p ? partLayer( p.def ) : null;
-    return [ layer, layer === 'tooth' ? 'bone' : null ].filter( ( l ) => l && this.layerOff.has( l ) );
+    const p = this.parts.get( id ), layer = p ? partLayer( p.def ) : null, off = [ layer, layer === 'tooth' ? 'bone' : null ].filter( ( l ) => l && this.layerOff.has( l ) );
+    if ( this.sideOff( id ) ) off.push( 'other_side' ); // (not a layer, but turned on again in the same way: setLayerOff)
+    return off;
   }
   // (the teeth go with the bones)
   _isLayerOff( p ) {
@@ -2323,6 +2396,8 @@ export class Viewer {
     const t = { low: 0, medium: 0, full: 0 };
     for ( const p of this.parts.values() ) {
       if ( p.hidden && ! this.isRest( p ) ) continue;
+      // (a left arm or leg beside the right one does not count: the numbers it is held against are those of the files)
+      if ( p.def.mirror_of && ( p.missing || ! this.parts.get( p.def.mirror_of ).hidden ) ) continue;
       const d = p.def.triangles || {};
       for ( const k in t ) t[ k ] += d[ k ] || 0;
     }
@@ -3606,17 +3681,16 @@ export class Viewer {
   }
 
   // The farthest any part reaches from a point (metres; the corners of the parts' boxes, hidden parts too, and a limb's
-  // faint mirror image): the radius of the ball round the point that holds the whole model.
+  // opposite one, unless it is switched off): the radius of the ball round the point that holds the whole model.
   _reachFrom( point ) {
     const at = _v1.copy( point ).applyMatrix4( _m4.copy( this.root.matrixWorld ).invert() ), a = this._ap;
-    const twin = this.ghostModel && ! this.ghostFixed ? 2 * this.ghostModel.mirror_x - at.x : at.x;
     let most = 0;
     for ( const [ id, p ] of this.parts ) {
-      const b = ! p.aux && p.def.bbox;
+      const b = ! p.aux && ! this._unshaped( p ) && p.def.bbox;
       if ( ! b ) continue;
       const o = a?.on && a.to.get( id ), k = o ? this._spreadK( id ) : 0;
       const x = o ? o.x * k : 0, y = o ? o.y * k : 0, z = o ? o.z * k : 0;
-      const dx = Math.max( Math.abs( b.min[ 0 ] + x - at.x ), Math.abs( b.max[ 0 ] + x - at.x ), Math.abs( b.min[ 0 ] + x - twin ), Math.abs( b.max[ 0 ] + x - twin ) );
+      const dx = Math.max( Math.abs( b.min[ 0 ] + x - at.x ), Math.abs( b.max[ 0 ] + x - at.x ) );
       const dy = Math.max( Math.abs( b.min[ 1 ] + y - at.y ), Math.abs( b.max[ 1 ] + y - at.y ) );
       const dz = Math.max( Math.abs( b.min[ 2 ] + z - at.z ), Math.abs( b.max[ 2 ] + z - at.z ) );
       most = Math.max( most, dx * dx + dy * dy + dz * dz );
@@ -3627,7 +3701,7 @@ export class Viewer {
   view( name, ms = 350 ) {
     this._markView( name );
     const v = this.section.views[ name ] || this.section.views.home;
-    const theta = this._viewTheta( v ), phi = v.phi;
+    const { theta, phi } = v;
     this.focusId = null;
     // kept parts, or one part shown on its own: the views frame the parts shown
     if ( ( this.keeping || this._soloPart() ) && this._frameShownFrom( theta, phi, ms ) ) return;
@@ -3644,8 +3718,6 @@ export class Viewer {
     this.flyTo( { theta, phi, radius: this.fitDistance() * grid, target: this.homeTarget() }, ms );
   }
 
-  _viewTheta( view ) { return this.studySide === 'left' ? - view.theta : view.theta; }
-
   // The view whose button is marked ('front', 'back', 'right', 'left', 'top', 'below'), else null.
   // Set by view( name ) for one of those six (the flight it starts counts as being there
   // already); the home view and Reset give null. It goes when the camera's orientation is more
@@ -3659,7 +3731,7 @@ export class Viewer {
     const n = VIEW_NAMES.includes( name ) ? name : null;
     if ( n ) {
       const view = this.section.views[ n ];
-      this._viewQ = this._orientFor( this._viewTheta( view ), view.phi, this._viewQ || new THREE.Quaternion() );
+      this._viewQ = this._orientFor( view.theta, view.phi, this._viewQ || new THREE.Quaternion() );
     }
     this._setViewName( n );
   }
@@ -3701,9 +3773,7 @@ export class Viewer {
   }
 
   homeTarget() {
-    const target = this.center.clone();
-    if ( this.studySide === 'left' ) target.x = this._mirrorX( target.x );
-    return target;
+    return this.center.clone();
   }
 
   // Offset from the target to the camera (world) <-> spherical angles in the Frankfurt frame.
@@ -3981,12 +4051,12 @@ export class Viewer {
     // The camera stands on this part already (the window was turned, a panel opened): it is framed again from the side
     // found for it then, or from the one the view had and kept. What is drawn may have changed since (a layer switched
     // off, the review's own rules), and the view would turn for it.
-    const s = this.focusSide, on = ! side && id === this.focusId, found = on && s && s.id === id && s.study === this.studySide ? s : null;
+    const s = this.focusSide, on = ! side && id === this.focusId, found = on && s && s.id === id ? s : null;
     const now = ! side && this.keepAngle && ( this.spreadOnSelect || on && ! found ) ? had || this._direction() : null, again = now ? null : found;
     this.focusId = id;
     this.framed = false;
     const pose = yield* now && ! on ? this._poseSteps( [ id ], null, { usual: now } ) : this._poseSteps( [ id ], now || side || again );
-    this.focusSide = side || now ? null : { id, theta: pose.theta, phi: pose.phi, study: this.studySide };
+    this.focusSide = side || now ? null : { id, theta: pose.theta, phi: pose.phi };
     this.flyTo( { ...pose, keepRoll: !! now && pose.theta === now.theta && pose.phi === now.phi }, ms );
   }
 
@@ -3997,7 +4067,10 @@ export class Viewer {
   poseOf( ...a ) { return allNow( this._poseSteps( ...a ) ); }
   * _poseSteps( ids, side = null, { open = true, usual = null } = {} ) {
     const id = ids[ 0 ], one = ids.length === 1, p = this.parts.get( id );
-    const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
+    // (an arm or a leg: its own middle, the left one's for a left part)
+    const limb = ! usual && !! this.limbMid, center = ( limb ? this.limbMid : this.center ).clone();
+    if ( limb && p.def.mirror_of ) center.x *= - 1;
+    center.applyMatrix4( this.root.matrixWorld );
     const all = one ? null : this._pointsOf( ids );
     const pc = one ? this.partCenter( id ) : new THREE.Box3().setFromArray( all ).getCenter( new THREE.Vector3() ).applyMatrix4( this.root.matrixWorld );
     let { theta, phi } = side || usual || {};
@@ -4008,8 +4081,7 @@ export class Viewer {
       if ( usual ) { /* (as given) */ }
       else if ( fixed || dir.length() < 0.018 ) {
         const view = this.section.views[ fixed || 'front' ];
-        theta = this._viewTheta( view );
-        phi = view.phi;
+        ( { theta, phi } = view );
       } else {
         dir.normalize().applyQuaternion( this.frameQ );
         theta = Math.atan2( dir.x, dir.z );
@@ -4019,9 +4091,8 @@ export class Viewer {
       // In a view of both halves of the body the way from its middle to the part is the side the part lies on: it is left
       // only where others cover the part from there. In a limb's it says nothing: a kneecap was looked at from behind. There
       // it stays only for a part that cannot be seen from any side.
-      const limb = ! usual && Math.abs( this.center.x ) > this.halfWidth / 2, flip = this.studySide === 'left' ? - 1 : 1; // (the left limb is the right one mirrored)
-      const seen = open && ! fixed && ( yield* sideSteps( this, ids, { theta: flip * theta, phi }, ! limb, !! usual ) );
-      if ( seen ) { theta = flip * seen.theta; phi = seen.phi; }
+      const seen = open && ! fixed && ( yield* sideSteps( this, ids, { theta, phi }, ! limb, !! usual ) );
+      if ( seen ) ( { theta, phi } = seen );
     }
     // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
     // sphere: a set share of the free area, the distance kept within the section's limits, so a
@@ -4197,7 +4268,7 @@ export class Viewer {
   // Draw n skulls in a grid, sharing geometry and materials.
   setStress( n, moveCamera = true ) {
     if ( n > 1 ) this._apartAim( null, 0 ); // the copies share no offsets: a spread goes back at once
-    for ( const g of this.stressGroups ) this.studyGroup.remove( g );
+    for ( const g of this.stressGroups ) this.scene.remove( g );
     this.stressGroups = [];
     this.stressCount = n;
     const cols = n <= 2 ? n : n === 4 ? 2 : 4;
@@ -4224,7 +4295,7 @@ export class Viewer {
         }
       }
       g.position.copy( cell( i ) );
-      this.studyGroup.add( g );
+      this.scene.add( g );
       this.stressGroups.push( g );
     }
     this.scene.updateMatrixWorld( true );
@@ -4716,8 +4787,14 @@ export class Viewer {
 function mirrorGeometry( g ) {
   const o = new THREE.BufferGeometry();
   for ( const k in g.attributes ) {
-    const a = g.attributes[ k ].clone();
-    if ( [ 'position', 'normal', 'snormal' ].includes( k ) ) for ( let i = 0; i < a.count; i ++ ) a.setX( i, - a.getX( i ) );
+    const from = g.attributes[ k ];
+    // (what is the same on both sides, shades and colours, is there once in memory)
+    if ( ! [ 'position', 'normal', 'snormal' ].includes( k ) ) { o.setAttribute( k, from.isInterleavedBufferAttribute ? from.clone() : new THREE.BufferAttribute( from.array, from.itemSize, from.normalized ) ); continue; }
+    const a = from.clone();
+    // (from its shape at rest: a movement or the spread may be bending it just now, js/follow.js)
+    if ( k === 'position' ) a.array.set( restOf( g ) );
+    if ( k === 'normal' && g.userData.bent && g.userData.atRest?.nrm ) a.array.set( g.userData.atRest.nrm );
+    for ( let i = 0; i < a.count; i ++ ) a.setX( i, - a.getX( i ) );
     o.setAttribute( k, a );
   }
   const ix = g.index ? g.index.array.slice() : Uint32Array.from( { length: g.getAttribute( 'position' ).count }, ( _, i ) => i );

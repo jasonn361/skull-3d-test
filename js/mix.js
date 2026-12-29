@@ -218,14 +218,13 @@
     for ( i = 0; i < left.length; i ++ ) { m = byId( reg, left[ i ] ); put( ( m && m.tree ) || 'content/' + left[ i ] + '/tree.json', left[ i ] ); }
     trees.sort( function ( a, b ) { return a.at[ 0 ] - b.at[ 0 ] || a.at[ 1 ] - b.at[ 1 ] || a.at[ 2 ] - b.at[ 2 ]; } );
     region.tree = trees.length === 1 ? trees[ 0 ].file : trees.map( function ( x ) { return x.file; } );
-    // the ghost: the one made for the same bones (a view's), else the region's own mirror
+    // the faint neighbouring bones: those of a view made of the same bones
     var bones = members.filter( function ( x ) { return isBase( byId( reg, x ) ); } );
     for ( i = 0; i < rs.length; i ++ ) {
       r = rs[ i ];
       if ( r.mix || ! r.ghost_model || ! r.members ) continue;
       if ( sameSet( r.members.filter( function ( x ) { return isBase( byId( reg, x ) ); } ), bones ) ) { region.ghost_model = r.ghost_model; break; }
     }
-    if ( ! region.ghost_model && bones.length === 1 && byId( reg, bones[ 0 ] ).ghost === true ) region.ghost_model = { file: 'models/' + bones[ 0 ] + '/' + bones[ 0 ] + '_ghost.glb' };
     // the muscles' actions (played on a muscle's card)
     // (2026-12-18: every member's file; js/motion_ui.js merges them)
     var mot = [];

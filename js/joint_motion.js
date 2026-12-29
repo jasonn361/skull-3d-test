@@ -144,7 +144,7 @@ export function mountJointMotion( viewer, app ) {
       if ( vw && own.length === 1 ) {
         const W = viewer.root.matrixWorld;
         const radius = f.radius * W.getMaxScaleOnAxis(), target = new THREE.Vector3( ...f.target ).applyMatrix4( W );
-        viewer.flyTo( { theta: viewer._viewTheta( vw ), phi: vw.phi, radius, target }, 500 );
+        viewer.flyTo( { theta: vw.theta, phi: vw.phi, radius, target }, 500 );
         viewer._pivotHold = viewer.selected;
       }
     }

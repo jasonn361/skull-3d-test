@@ -14,10 +14,10 @@ export class Riders {
     this.v = viewer;
     this.on = new Map(); // sheet -> the bones of this view it lies on (a view without them: a part like any other)
     for ( const [ id, p ] of viewer.parts ) {
-      const on = p.aux ? null : p.def.on;
+      const hid = ( q ) => q.aux && ! viewer.twins.has( q.def.id ) || q.auxIn, on = hid( p ) ? null : p.def.on; // (hidden models of a region around; the opposite arm and leg may be off just now)
       if ( ! on ) continue;
       const bones = typeof on === 'string' ? [ on ] : [ ...new Set( Object.values( on ).flat().map( ( r ) => r[ 0 ] ) ) ];
-      const here = bones.filter( ( b ) => viewer.parts.has( b ) && ! viewer.parts.get( b ).aux );
+      const here = bones.filter( ( b ) => viewer.parts.has( b ) && ! hid( viewer.parts.get( b ) ) );
       if ( here.length ) this.on.set( id, here );
     }
     this.off = new Map();  // sheet -> how far each of its bones stands from home, as drawn (Vector3, or null: at home)

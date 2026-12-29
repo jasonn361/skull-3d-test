@@ -128,7 +128,7 @@ export class ReviewModel {
   // side it was seen from. (Where the panel covers the whole screen, a phone, nothing moves.)
   standWhole() {
     const s = this.saved, v = this.viewer;
-    if ( s?.whole && v.areaMoved( s.insets ) ) v.frameWhole( s.home ? { theta: v._viewTheta( v.section.views.home ), phi: v.section.views.home.phi } : v._toFrame( s.pos.clone().sub( s.target ) ) );
+    if ( s?.whole && v.areaMoved( s.insets ) ) v.frameWhole( s.home ? { theta: v.section.views.home.theta, phi: v.section.views.home.phi } : v._toFrame( s.pos.clone().sub( s.target ) ) );
   }
 
   // parts shown for one question are hidden again when it ends
@@ -333,7 +333,7 @@ export class ReviewModel {
         if ( best.seen >= 0.5 ) break;
         const view = v.section.views[ name ];
         if ( ! view ) continue;
-        const side = { theta: v._viewTheta( view ), phi: view.phi }, at = look( side, name !== 'top' && name !== 'below' );
+        const side = { theta: view.theta, phi: view.phi }, at = look( side, name !== 'top' && name !== 'below' );
         if ( at.share > best.share + 0.05 ) best = { side, ...at };
       }
       this.seenCache.set( key, best );
@@ -372,7 +372,7 @@ export class ReviewModel {
     for ( const name of best.share < 0.5 ? [ 'front', 'right', 'left', 'back', 'top', 'below' ] : [] ) {
       const view = v.section.views[ name ];
       if ( ! view ) continue;
-      const side = { theta: v._viewTheta( view ), phi: view.phi }, seen = share( side );
+      const side = { theta: view.theta, phi: view.phi }, seen = share( side );
       if ( seen > best.share + 0.05 ) best = { ...side, share: seen };
       if ( best.share >= 0.5 ) break;
     }

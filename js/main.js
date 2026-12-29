@@ -1,7 +1,7 @@
 // Start-up and wiring between the 3D view and the page controls.
 import './page_lang.js'; // (window.PageLang; as a rule the page's head has loaded it already)
 import { Viewer, THREE, partLayer } from './viewer.js';
-import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill, listOf } from './i18n.js';
+import { initText, sidesText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill, listOf } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
@@ -17,7 +17,7 @@ import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './reg
 import { FindIndex, loadShort, found as findLoaded } from './find_index.js';
 import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
-import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
+import { readJson, readSpread, joinManifests, addTwins, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
 import { NextView } from './next_view.js';
 import { nextTurn, byHand, afterPaint } from './turns.js';
@@ -121,7 +121,7 @@ const state = {
   ...prefs,
   section: section.id,
   ghost: studySettings.ghost === 'off' ? 'off' : 'faint',
-  ghostSide: studySettings.ghostSide === 'right' ? 'right' : 'left',
+  bothSides: studySettings.bothSides !== false, // the opposite arm and leg are shown, in every view and in movements
   // every visit opens on Core (the textbook landmarks); All lasts only for the visit it was chosen in
   depth: 'core',
   crude: studySettings.crude !== false,
@@ -138,6 +138,7 @@ const urlOverrides = {
   level: oneOf( params.get( 'level' ), LEVELS ),
   tipOpen: params.has( 'tip' ) ? params.get( 'tip' ) === '1' : null,
   ghost: oneOf( params.get( 'ghost' ), [ 'faint', 'off' ] ),
+  bothSides: params.has( 'both' ) ? params.get( 'both' ) !== '0' : null,
 };
 for ( const [ k, v ] of Object.entries( urlOverrides ) ) if ( v !== null ) state[ k ] = v;
 // (bg= in the address is the look of this visit; else the choice made; else as the device)
@@ -336,9 +337,10 @@ async function start() {
   // (a region made of other regions, brief 64: its members' lists joined)
   if ( ! manifest ) manifest = Array.isArray( section.manifestUrl )
     ? joinManifests( section, memberLists ) : await fetchJson( section.manifestUrl );
+  if ( ! memberLists ) addTwins( section, manifest ); // (the opposite arm or leg; a view of several regions has it already)
   timings.manifest = performance.now();
   applyPalette( manifest );
-  initText( manifest.ui_text, section.modelStrings );
+  initText( manifest.ui_text, section.modelStrings, state.bothSides );
   setLang( state.lang );
   applyTheme();
   // the background picture (Display menu); nothing is stored in the self-test
@@ -365,7 +367,7 @@ async function start() {
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
       section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ),
-      antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
+      bothSides: state.bothSides, antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       inkMask: params.get( 'inkmask' ) !== '0', // (inkmask=0: the ink pass on the whole screen, to compare)
       ownPicture: params.get( 'own' ) !== '0', // (own=0: drawn straight into the browser's canvas, as before: js/picture.js)
       // (together=0: every part drawn on its own, to compare: js/together.js. So does a device that turned out to be faster that way)
@@ -387,7 +389,6 @@ async function start() {
       off: SELFTEST || params.get( 'selftime' ) === '0', force: params.get( 'selftime' ) === '1',
       // (busy: a note page or the new layout's Study page covers the model, or the developer's speed test runs)
       busy: () => notePageOpen || speedRunning || document.documentElement.dataset.page === 'home', onDone: () => refreshSpeedFacts() } );
-    if ( section.ghost && state.ghostSide === 'right' ) viewer.setGhostSide( state.ghostSide );
     // a layer's model file that could not be had (the viewer drew the rest): the same note
     viewer.on( 'skipped', ( ids ) => noteSkipped( ids ) );
     if ( skippedLayers.size ) viewer.on( 'firstframe', () => showSkipped() );
@@ -457,6 +458,7 @@ async function start() {
   for ( const type of [ 'pointerdown', 'keydown' ] ) window.addEventListener( type, () => viewer.tellNow(), true );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout
+  viewer.on( 'sides', sidesChanged );
   viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(), switched = syncRest(); onShownChanged(); if ( formChanged || switched ) updateInsets(); syncGuard(); } );
   // the marked view button (aria-pressed) follows the viewer
   viewer.on( 'viewname', syncViewMark );
@@ -1102,10 +1104,7 @@ function wireSectionControls() {
     notShown: () => ( viewer?.layerOff.size && tree ? { rows: tree.offRows().map( ( x ) => ( { ...x, pack: homeOf( section, x.part, manifest ), layer: partLayer( viewer.parts.get( x.part )?.def ) } ) ) } : null ) } );
   wireLayerChips();
   $( 'ghost-row' ).hidden = ! section.ghost;
-  // the spine's ghost is its neighbouring bones: named so, and no side to choose
-  { const nb = section.ghost === 'neighbours', label = $( 'ghost-row' ).querySelector( '.menu-label' );
-    $( 'ghost-side-seg' ).hidden = nb;
-    if ( label ) { label.dataset.t = nb ? 'ghost_neighbours' : 'mirror'; label.textContent = t( label.dataset.t ); } }
+  $( 'sides-row' ).hidden = ! manifest.parts.some( ( p ) => p.mirror_of );
   $( 'crude-row' ).hidden = $( 'depth-row' ).hidden = ! section.cardsUrl;
   // the reload button and row are wired in wireControls (07.14's own, kept at the merge)
 }
@@ -1223,6 +1222,19 @@ function setRestPale( on ) {
   if ( on !== state.restPale ) { state.restPale = on; save( 'restPale' ); }
   viewer.setRestPale( on );
   syncRest();
+}
+// The one switch of the opposite arm and leg (person, 2026-12-28: "allow the option to hide oppsing limbs in settings", "Even in animations allow
+// singular universal option to show or hide opposing limb"): every region, every layer, every movement; kept on this device
+function setBothSides( on ) {
+  if ( on !== state.bothSides ) { state.bothSides = on; save( 'bothSides' ); }
+  syncControls();
+  viewer?.setBothSides( on );
+}
+// (it also comes on when a link or a row leads to a left arm or leg: for this visit, the setting stays)
+function sidesChanged( on ) {
+  state.bothSides = on;
+  if ( sidesText( on ) ) applyText();
+  syncControls();
 }
 // Reset (person, 2026-12-28: "The viewport reset should reset all views and toggles right now it doesnt reset “only this”"):
 // everything about the view as it was at first: the card closed and nothing picked, a Play at rest, the spread together and
@@ -1582,7 +1594,6 @@ function setStudySetting( key, value ) {
   saveStudySetting( key, value );
   if ( key === 'ghost' ) updateGhost();
   else {
-    if ( key === 'ghostSide' ) viewer.setGhostSide( value );
     onSelect( viewer.selected, true );
   }
 }
@@ -1605,7 +1616,7 @@ function syncControls() {
   $( 'lang-now' ).textContent = state.lang.toUpperCase();
   $( 'mode-note' ).hidden = state.themeMode !== 'auto';
   ui.setPressed( 'ghost-seg', 'ghost', state.ghost );
-  ui.setPressed( 'ghost-side-seg', 'ghostSide', state.ghostSide );
+  $( 'btn-sides' ).setAttribute( 'aria-pressed', String( state.bothSides ) );
   ui.setPressed( 'depth-seg', 'depth', state.depth );
   $( 'btn-crude' ).setAttribute( 'aria-pressed', String( state.crude ) );
   const title = t( section.titleKey || section.labelKey ), several = window.SkullMix?.selectionOf( REGISTRY, section.id ).regions || [];
@@ -1628,10 +1639,11 @@ function syncControls() {
 }
 
 function wireControls() {
-  document.querySelectorAll( '#ghost-seg button, #ghost-side-seg button, #depth-seg button' ).forEach( ( button ) => {
-    const key = button.dataset.ghost !== undefined ? 'ghost' : button.dataset.ghostSide !== undefined ? 'ghostSide' : 'depth';
+  document.querySelectorAll( '#ghost-seg button, #depth-seg button' ).forEach( ( button ) => {
+    const key = button.dataset.ghost !== undefined ? 'ghost' : 'depth';
     button.addEventListener( 'click', () => setStudySetting( key, button.dataset[ key ] ) );
   } );
+  $( 'btn-sides' ).addEventListener( 'click', () => setBothSides( ! state.bothSides ) );
   $( 'btn-crude' ).addEventListener( 'click', () => setStudySetting( 'crude', ! state.crude ) );
   document.querySelectorAll( '#look-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setLook( b.dataset.look ) ) );
   document.querySelectorAll( '#lang-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
@@ -2426,7 +2438,7 @@ function onSelect( id, quiet, moving = false ) {
   const fresh = !! id && ! quiet; // (another part's card starts at its top: see below)
   if ( sectionCard ) {
     if ( ! quiet ) sectionCard.closeGroup();
-    const side = viewer.studySide === 'left' ? 'L' : viewer.studySide === 'right' ? 'R' : part?.side;
+    const side = part?.side;
     sectionCard.render( manifest, part, state, side, { top: fresh } );
   } else ui.renderCard( manifest, part );
   for ( const feature of featureHandles ) feature.afterCard?.( part );

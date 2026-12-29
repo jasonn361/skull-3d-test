@@ -282,7 +282,7 @@ const SECTION_TEXT = {
   landmark_none: {"vi": "Xương này chưa có mốc nào được đặt tên.", "en": "This bone has no named landmarks yet."},
   landmark_none_core: {"vi": "Xương này không có mốc cốt lõi; chọn “Đầy đủ” để xem các mốc mở rộng.", "en": "This bone has no core landmarks; choose “Full detail” to see the extra ones."},
   landmark_no_extra: {"vi": "Xương này không có mốc mở rộng: “Đầy đủ” cũng chính là “Cốt lõi”.", "en": "This bone has no extra landmarks: “Full detail” shows the same as “Core”."},
-  mirror: {"vi": "Đối xứng", "en": "Mirror"},
+  both_sides: {"vi": "Hiện chi đối bên", "en": "Show opposite limbs"},
   mirror_faint: {"vi": "Mờ", "en": "Faint"},
   mirror_off: {"vi": "Tắt", "en": "Off"},
   depth_core: {"vi": "Cốt lõi", "en": "Core"},
@@ -1006,7 +1006,8 @@ const MODEL_TEXT = {
   model_label: {"vi": "Chi dưới 3D. Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ.", "en": "3D lower limb. Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom."},
 };
 
-// the view names of a right limb (camera on its right = its lateral side): the leg's and the arm's
+// the view names of a right limb alone, its opposite one switched off (camera on its right = its lateral side): the leg's and the arm's.
+// With both limbs one button shows the outside of one and the inside of the other: Right and Left, as for the trunk
 // (a region's model_strings: true = these and MODEL_TEXT, "views" = these alone)
 const LIMB_VIEW_TEXT = {
   view_right: {"vi": "Ngoài", "en": "Lateral"},
@@ -1016,11 +1017,15 @@ const LIMB_VIEW_TEXT = {
 };
 
 let lang = 'vi';
-let table = {};
+let table = {}, given = null;
 
-export function initText( uiText, modelStrings = false ) {
-  table = { ...BASE_UI, ...EXTRA, ...SECTION_TEXT, ...uiText, ...( modelStrings === true ? MODEL_TEXT : {} ), ...( modelStrings ? LIMB_VIEW_TEXT : {} ) };
+export function initText( uiText, modelStrings = false, bothSides = true ) {
+  given = { uiText, modelStrings };
+  table = { ...BASE_UI, ...EXTRA, ...SECTION_TEXT, ...uiText, ...( modelStrings === true ? MODEL_TEXT : {} ) };
+  if ( modelStrings ) for ( const k in LIMB_VIEW_TEXT ) table[ k ] = bothSides ? BASE_UI[ k ] || EXTRA[ k ] : LIMB_VIEW_TEXT[ k ];
 }
+// the opposite limbs were switched on or off: true when a view button has another name now
+export function sidesText( bothSides ) { if ( ! given?.modelStrings ) return false; initText( given.uiText, given.modelStrings, bothSides ); return true; }
 // a section's name made in the page (the region and layer picker's choices, js/mix.js): kept with the others
 export function addSectionText( key, entry ) { SECTION_TEXT[ key ] = entry; table[ key ] = entry; }
 export function setLang( l ) { lang = l === 'en' ? 'en' : 'vi'; document.documentElement.lang = lang; }

@@ -163,21 +163,73 @@ export function joinManifests( section, list ) {
     m.auxParts = ( m.parts || [] ).filter( ( p ) => ! base.has( p.id ) );
     m.parts = ( m.parts || [] ).filter( ( p ) => base.has( p.id ) );
   }
-  // (2026-12-22) the left arm's bones, for the Plays of the back's left muscles: only the right arm is modelled, so each
-  // is the mirror image of the right one (its geometry: js/viewer.js mirrorGeometry), hidden like the ones above
+  addTwins( section, m, list.slice( 0, n ) );
+  // (2026-12-22) the left arm's bones, for the Plays of the trunk's left muscles: hidden like the ones above. Where the arm is in
+  // the view itself, it has them already (addTwins), and they are the bones that those muscles need also while the opposite arm is off
   const known = new Set( [ ...( m.parts || [] ), ...( m.auxParts || [] ) ].map( ( p ) => p.id ) ), left = [];
-  for ( const id of section.auxMirror || [] ) for ( const p of list[ all.findIndex( ( s ) => s.id === id ) ]?.parts || [] ) {
-    const twin = p.id.replace( /_r$/, '_l' );
-    if ( twin === p.id || known.has( twin ) || ( p.class !== 'bone' && p.layer !== 'bone' ) ) continue;
-    left.push( { ...p, id: twin, mirror_of: p.id, side: 'L', center: [ - p.center[ 0 ], p.center[ 1 ], p.center[ 2 ] ],
-      bbox: { min: [ - p.bbox.max[ 0 ], p.bbox.min[ 1 ], p.bbox.min[ 2 ] ], max: [ - p.bbox.min[ 0 ], p.bbox.max[ 1 ], p.bbox.max[ 2 ] ] } } );
-  }
+  for ( let i = n; i < list.length; i ++ ) if ( oneSided( list[ i ] ) ) for ( const p of list[ i ].parts )
+    if ( isBone( p ) && ! known.has( leftOf( p.id ) ) ) left.push( twinOf( p ) );
   if ( left.length ) {
     m.auxParts = [ ...( m.auxParts || [] ), ...left ];
-    m.members.push( { id: 'left_twins', parts: left.map( ( p ) => p.id ), aux: true } );
+    m.members.push( { id: LEFT_BONES, parts: left.map( ( p ) => p.id ), aux: true } );
   }
+  for ( const id of section.auxMirror || [] ) for ( const p of m.parts ) if ( p.mirror_of && isBone( p ) && m.members[ all.findIndex( ( s ) => s.id === id ) ]?.parts.includes( p.id ) ) p.play_as = LEFT_BONES;
   if ( section.ghostModel ) m.ghost = { ...section.ghostModel };
   else delete m.ghost;
+  return m;
+}
+
+// ---- the opposite arm and leg (person, 2026-12-28: "can we have the opposing limbs show now since the optimization is in
+// place?"; before, one real limb and a faint mirror image). Arm and leg are modelled on the right side only. Their left ones
+// are parts like any other: the same record under the left id (mirror_of names the right part), with the mirrored middle and
+// bounds, in the same region and layer. No file is loaded for them: js/viewer.js mirrors the right part's shape
+// (mirrorGeometry). They stand after all the other parts, in the order of their originals. One switch shows or hides them all
+// (viewer.setBothSides). What is stored about a part (notes, progress, answers) is the right one's: homeId() below.
+
+export const LEFT_BONES = 'left_twins';
+// (these parts are modelled on the left as well, in another region: there they have notes of their own, so here too)
+const OWN_LEFT = new Set( [ 'hip_bone_l' ] );
+export const homeId = ( def, id = def?.id ) => ( def?.mirror_of && ! OWN_LEFT.has( id ) ? def.mirror_of : id );
+const isRight = ( id ) => /_r$/.test( id ), leftOf = ( id ) => id.replace( /_r$/, '_l' );
+const isBone = ( p ) => p.class === 'bone' || p.layer === 'bone';
+// a region's list with right parts and no left ones: an arm or a leg, or one of their layers
+const oneSided = ( x ) => { const ids = ( x?.parts || [] ).map( ( p ) => p.id ); return ids.some( isRight ) && ! ids.some( ( id ) => /_l$/.test( id ) ); };
+// (the bones a sheet of cartilage lies on: names inside lists)
+const toLeft = ( v ) => ( typeof v === 'string' ? leftOf( v ) : Array.isArray( v ) ? v.map( toLeft ) : v && typeof v === 'object' ? Object.fromEntries( Object.entries( v ).map( ( [ k, x ] ) => [ k, toLeft( x ) ] ) ) : v );
+const mirrored = ( b ) => ( { min: [ - b.max[ 0 ], b.min[ 1 ], b.min[ 2 ] ], max: [ - b.min[ 0 ], b.max[ 1 ], b.max[ 2 ] ] } );
+function twinOf( p ) {
+  const out = { ...p, id: leftOf( p.id ), mirror_of: p.id, side: 'L', center: [ - p.center[ 0 ], p.center[ 1 ], p.center[ 2 ] ], bbox: mirrored( p.bbox ) };
+  for ( const k of [ 'on', 'on_lines' ] ) if ( p[ k ] ) out[ k ] = toLeft( p[ k ] );
+  return out;
+}
+
+// m: a finished models list; lists: those of its regions, in its order (one region opened alone: the list itself)
+export function addTwins( section, m, lists = [ m ] ) {
+  if ( section.cutOf || ! m?.parts ) return m;
+  const had = new Set( m.parts.map( ( p ) => p.id ) ), more = [], sum = {};
+  let bbox = m.bbox;
+  lists.forEach( ( x, i ) => {
+    if ( ! oneSided( x ) ) return;
+    const ids = [];
+    for ( const p of x.parts ) {
+      const id = leftOf( p.id );
+      if ( id === p.id || had.has( id ) ) continue;
+      had.add( id );
+      // (the leg's muscles bring the whole pelvis for their Plays, hidden: its own left hip bone is the leg's then)
+      const own = m.auxParts?.find( ( q ) => q.id === id );
+      if ( own ) m.auxParts = m.auxParts.filter( ( q ) => q !== own );
+      const def = own ? { ...own, mirror_of: p.id, own: true, play_as: m.members?.find( ( q ) => q.aux && q.parts.includes( id ) )?.id } : twinOf( p );
+      more.push( def ); ids.push( id );
+      for ( const [ k, t ] of Object.entries( def.triangles || {} ) ) sum[ k ] = ( sum[ k ] || 0 ) + t;
+      bbox = box( [ bbox, def.bbox ] );
+    }
+    if ( ids.length && m.members?.[ i ] ) m.members[ i ] = { ...m.members[ i ], parts: [ ...m.members[ i ].parts, ...ids ] };
+  } );
+  if ( ! more.length ) return m;
+  m.parts = [ ...m.parts, ...more ];
+  m.bboxBoth = bbox; // (bbox: without them, as the files have it)
+  // (a level's "triangles" stay those of its files)
+  for ( const [ k, level ] of Object.entries( m.levels || {} ) ) m.levels[ k ] = { ...level, twins: sum[ k ] || 0 };
   return m;
 }
 

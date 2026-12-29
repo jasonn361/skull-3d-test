@@ -206,7 +206,7 @@ export class DentalMarks {
     const points = new Float32Array( chunks.reduce( ( n, c ) => n + c.length, 0 ) );
     let at = 0;
     for ( const c of chunks ) { points.set( c, at ); at += c.length; }
-    const theta = v._viewTheta ? v._viewTheta( view ) : view.theta;
+    const theta = view.theta;
     const fit = v.fitOutline( theta, view.phi, v.section.homeFill, points );
     if ( ! fit ) return;
     v.focusId = null;
