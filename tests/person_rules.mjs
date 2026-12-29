@@ -9,13 +9,14 @@
 //  11  a Play shows one movement
 //  12  cartilage is green, and the blue edge of a picked part stands out on the colour of every kind of part
 //  13  no view turns its other parts gray when one is picked
-//  21  a landmark is not asked as a written answer
+//  21  a landmark is not asked as a written answer, only a whole part or a main part (js/main_parts.js)
 // What was already wrong on the day a rule got its check is listed in tests/rules/known.json. A case that is not on the
 // list fails. A case on the list that is right by now fails too, until the list is made shorter:
 //   node tests/person_rules.mjs [site folder] [--trim]     --trim takes out what is right by now; nothing ever adds to the list
 // ( --cases FILE: every case with its text). What needs the screen (13, 15) is the iPad check "rules".
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname( fileURLToPath( import.meta.url ) ), args = process.argv.slice( 2 );
@@ -135,8 +136,20 @@ else for ( const [ c, what ] of colours ) if ( apart( c, BLUE ) < EDGE ) case_( 
 const REG = JSON.parse( /var REG = (\{.*\});/.exec( fs.readFileSync( path.join( root, 'index.html' ), 'utf8' ) )[ 1 ] );
 for ( const r of REG.regions ) if ( r.select_focus ) case_( 13, 'view ' + r.id, 'picking a part turns every other part gray (select_focus)' );
 // ---- 21
-const { KIND_ORDER } = await js( 'review.js' );
-if ( KIND_ORDER.landmark.includes( 'fill' ) ) { case_( 21, 'daily review', 'a landmark may be asked as a written answer (KIND_ORDER of js/review.js)' ); for ( const q of written ) case_( 21, 'question ' + q.id, 'a landmark with a written answer' ); }
+// What may be typed is said by js/main_parts.js and js/questions.js. Their own check builds every question of every view as the
+// page does; a line of it is a case here. A site from before those files has only the order of the kinds to be asked.
+const WRITTEN = path.join( root, 'tools/written_answers/check.mjs' );
+if ( fs.existsSync( path.join( root, 'js/main_parts.js' ) ) ) {
+  const run = fs.existsSync( WRITTEN ) ? spawnSync( process.execPath, [ WRITTEN, root ], { encoding: 'utf8', maxBuffer: 1 << 26 } ) : { status: 1, stdout: '', stderr: 'tools/written_answers/check.mjs is missing' };
+  const lines = run.stdout.trim().split( '\n' ).filter( Boolean );
+  if ( run.status !== 0 || ! /^WRITTEN ANSWERS: PASS/.test( lines.at( -1 ) || '' ) ) {
+    const said = lines.filter( ( l ) => ! /^WRITTEN ANSWERS|^\d+ views: /.test( l ) );
+    for ( const l of said.length ? said : [ 'the check did not run: ' + ( run.stderr || run.error || '' ).toString().trim().split( '\n' ).at( -1 ) ] ) case_( 21, 'written answers: ' + l, l );
+  }
+} else {
+  const { KIND_ORDER } = await js( 'review.js' );
+  if ( KIND_ORDER.landmark.includes( 'fill' ) ) { case_( 21, 'daily review', 'a landmark may be asked as a written answer (KIND_ORDER of js/review.js)' ); for ( const q of written ) case_( 21, 'question ' + q.id, 'a landmark with a written answer' ); }
+}
 
 // ---- against the list
 const list = fs.existsSync( LIST ) ? JSON.parse( fs.readFileSync( LIST, 'utf8' ) ) : { cases: {} };
