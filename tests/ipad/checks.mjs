@@ -2002,7 +2002,7 @@ export const CHECKS = [
         await p.evaluate( () => { document.getElementById( 'dash-filters' ).open = true; document.querySelector( '.dash-fnote' ).scrollIntoView( { block: 'center' } ); } );
         await p.waitForTimeout( 400 );
         const note = await p.innerText( '.dash-fnote' );
-        t.ok( ( lang === 'vi' ? /mốc giải phẫu luôn là chọn đáp án/ : /Landmark questions are always multiple choice/ ).test( note ), lang + ': the filters say so', note );
+        t.ok( ( lang === 'vi' ? /Tên mốc giải phẫu không bao giờ phải gõ/ : /You never have to type a landmark's name/ ).test( note ), lang + ': the filters say so', note );
         await t.shot( 'written-switch-' + lang, p );
         const have = await p.evaluate( ( ids ) => {
           const f = window.skullApp.review, e = f.engine, qs = ids.map( ( id ) => e.question( id ) );
@@ -3007,7 +3007,7 @@ export const CHECKS = [
             const f = window.skullApp.review, e = f?.engine;
             if ( ! e ) return null;
             const KIND = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
-              q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel', q_name_it_part: 'part', q_name_it_parts: 'part' };
+              q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel', q_name_it_part: 'part', q_name_it_parts: 'part', q_name_it_main: 'part' };
             const isA = new Map();
             for ( const part of window.skullApp.manifest.parts ) { const k = part.id.replace( /_[rl]$/, '' ); if ( ! isA.has( k ) ) isA.set( k, part.material === 'tooth' ? 'tooth' : part.class === 'joint_cartilage' ? 'cartilage' : part.layer || 'bone' ); }
             const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );

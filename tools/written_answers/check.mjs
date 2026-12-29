@@ -10,6 +10,9 @@
 //    right one or lies in it by its card. (That they lie apart on the model: tools/landmark_levels/choices.py --check.)
 // 3. A sentence with a blank that is now asked with choices keeps its id, its sentence and its turn in the review.
 // 4. Every main part listed is a landmark of the app.
+// 5. A main part asked in writing is right by its plain word ("head", "shaft", "acromial end"), and the plain word of another
+//    main part of the same bone is wrong.
+// 6. The layers, zones and canals of an inside view (cards bc_...) are marked "inner", so they are picked like landmarks.
 // usage: node tools/written_answers/check.mjs [site folder]     -> "WRITTEN ANSWERS: PASS|FAIL", exit code 0 | 1
 import { loadPage } from '../page_modules.mjs';
 
@@ -21,6 +24,7 @@ const known = new Set(), typed = new Set(), picked = new Set(), turned = new Set
 for ( const id of views ) {
   const v = open( id );
   for ( const c of v.content.cards.values() ) if ( c.type === 'landmark' ) known.add( c.id );
+  for ( const c of v.content.cards.values() ) if ( c.id.startsWith( 'bc_' ) && ! c.inner ) faults.set( c.id, id + ', ' + c.id + ': a layer of an inside view without "inner"' );
   const file = new Map( v.questions.questions.map( ( q ) => [ q.id, q ] ) );
   for ( const lang of [ 'vi', 'en' ] ) {
     const { engine: e } = review( v, lang, { typeName: true } );
@@ -35,6 +39,11 @@ for ( const id of views ) {
       if ( view.typed && all ) {
         if ( ! right.some( ( k ) => MAIN_PARTS.has( k ) ) ) say( 'the name of a landmark has to be typed' );
         else typed.add( q.id );
+        if ( q.template === 'identity' && MAIN_PARTS.has( q.item ) ) {
+          const part = q.item.slice( 0, q.item.lastIndexOf( '.' ) + 1 ), word = ( k ) => k.slice( part.length ).replace( /_/g, ' ' );
+          if ( e.judge( q, { typed: word( q.item ) } ).ok !== true ) say( 'its plain word "' + word( q.item ) + '" is not taken' );
+          for ( const k of MAIN_PARTS ) if ( k !== q.item && k.startsWith( part ) && ! k.slice( part.length ).includes( '.' ) && e.judge( q, { typed: word( k ) } ).ok !== false ) say( 'takes "' + word( k ) + '", which is another main part' );
+        }
       }
       if ( ( q.kind === 'mcq' || q.kind === 'name_it' ) && ! view.typed && landmark( e.answerOf( q ) ) && q.template === 'identity' ) {
         picked.add( q.id );

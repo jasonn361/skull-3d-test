@@ -41,7 +41,10 @@ export function pickExam( engine, n, random = Math.random, only = null, kinds = 
   for ( const q of engine.q.values() ) if ( byKind.has( turn( q ) ) && ( ! only || only.has( q.item ) ) ) byKind.get( turn( q ) ).push( q );
   for ( const list of byKind.values() ) shuffle( list, random );
   const per = new Map(), kindsOf = new Map(), taken = new Set(), out = [];
-  const related = ( q ) => taken.has( q.base ) || [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.base === q.id; } ) ||
+  // two questions on one item with the very same choices are one question asked twice
+  const choices = ( q ) => ( q.kind === 'mcq' ? q.options : q.kind === 'name_it' ? engine.nameOptions( q ) : [] ).slice().sort().join( ' ' );
+  const twin = ( q ) => [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.item === q.item && choices( o ) && choices( o ) === choices( q ); } );
+  const related = ( q ) => taken.has( q.base ) || twin( q ) || [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.base === q.id; } ) ||
     [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.base && o.base === q.base; } );
   for ( const limit of only ? [ 1, 2 ] : [ 1 ] ) {
     // round robin over the kinds: one of each in turn, so the mix stays even

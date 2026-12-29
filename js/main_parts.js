@@ -8,7 +8,7 @@
 // are multiple choice, and each needs choices (tools/written_answers/check.mjs says which have none).
 // Left out on purpose, because they share their ground with a listed part or with each other: the vertebral arch (pedicle and
 // lamina), the condylar process of the mandible (head and neck), the wing of the ilium, the condyle of the humerus, the
-// lateral part of the sacrum (its wing is the top of it).
+// lateral part of the sacrum (its wing is the top of it), the head of a last finger or toe bone (its tuberosity).
 //
 // By part: the last word of the landmark's id ('femur.head'). Sources: the VTT book by its printed page, and Gray's Anatomy
 // with Terminologia Anatomica for the English side.
@@ -34,7 +34,7 @@ const LISTED = {
   ...each( 'metatarsal_', 1, 5, LONG ),
   ...each( 'proximal_phalanx_', 1, 5, LONG ),
   ...each( 'middle_phalanx_', 2, 5, LONG ),
-  ...each( 'distal_phalanx_', 1, 5, LONG ),
+  ...each( 'distal_phalanx_', 1, 5, 'base body' ),
   // ---- trunk (VTT 43 to 53): body, pedicles and laminae of a vertebra; the atlas is two lateral masses and two arches; a rib
   // is a head, a neck and a body (the last two have no neck)
   atlas: 'anterior_arch posterior_arch lateral_mass',

@@ -33,7 +33,22 @@ const NAME_PROMPT = { bone: 'q_name_it_bone', tooth: 'q_name_it_tooth', cartilag
   ligament: 'q_name_it_ligament', nerve: 'q_name_it_nerve', vessel: 'q_name_it_vessel' };
 const GROUP_PROMPT = { bone: 'q_name_it_group', tooth: 'q_name_it_teeth', cartilage: 'q_name_it_cartilages' };
 // every prompt key a "name it" can carry (the self-test checks each one's wording)
-export const NAME_PROMPTS = [ 'q_name_it', 'q_name_it_part', 'q_name_it_parts', ...Object.values( NAME_PROMPT ), ...Object.values( GROUP_PROMPT ) ];
+export const NAME_PROMPTS = [ 'q_name_it', 'q_name_it_main', 'q_name_it_part', 'q_name_it_parts', ...Object.values( NAME_PROMPT ), ...Object.values( GROUP_PROMPT ) ];
+
+// The words of a main part's name that stand before its bone's: "shaft of the femur" > shaft, "chỏm xương đùi" and "chỏm đùi"
+// > chỏm, "mảnh cung đốt sống cổ" > mảnh cung, "mỏm trán (xương hàm trên)" > mỏm trán. A name that does not say its bone
+// ("mỏm chân bướm", "mảnh sàng", "acromial end") has none.
+const ENDS = { head: /^(chỏm|đầu)(?= )/i, neck: /^cổ(?= )/i, body: /^thân(?= )/i, base: /^(nền|đế)(?= )/i };
+function plainWords( name, key ) {
+  if ( typeof name !== 'string' ) return [];
+  const last = key.slice( key.lastIndexOf( '.' ) + 1 ), n = name.replace( /\s*\([^)]*\)/g, '' ).trim(), out = n === name ? [] : [ n ];
+  const at = n.search( / (of|xương|đốt|cơ) / ), w = at > 0 ? n.slice( 0, at ) : /^(head|neck|shaft|body|base)$/.test( n ) ? n : ENDS[ last ] && ( ENDS[ last ].exec( n ) || [] )[ 0 ];
+  if ( w ) out.push( w );
+  // the long part of a long bone is its shaft or its body; so is that of a rib
+  if ( w === 'shaft' ) out.push( 'body' );
+  if ( w === 'body' && /^(clavicle|rib_\d+)\.body$/.test( key ) ) out.push( 'shaft' );
+  return out;
+}
 
 const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
 const str = ( v ) => typeof v === 'string' ? v : '';
@@ -596,6 +611,11 @@ export class Engine {
     else if ( k && Array.isArray( options ) && ! options.some( ( o ) => o !== id && this.kind( o ) === k ) ) k = null;
     return ( this.cards.get( id ) || {} ).type === 'group' ? ( GROUP_PROMPT[ k ] || 'q_name_it_parts' ) : ( NAME_PROMPT[ k ] || 'q_name_it_part' );
   }
+  // The prompt of a "name it" that has a main part's name typed: it says that a main part is meant, not a landmark on it.
+  _mainPrompt( id ) {
+    const c = this.cards.get( id ) || {};
+    return c.home !== 'teeth' && this.kind( str( c.part ) || id.slice( 0, id.lastIndexOf( '.' ) ) ) === 'bone' ? 'q_name_it_main' : 'q_name_it_part';
+  }
   // The names of a card or part that a typed answer may be: vi, en, every vi_alt (as written).
   _forms( key ) {
     const n = this.names( key );
@@ -667,7 +687,7 @@ export class Engine {
       const opts4 = this.nameOptions( q );
       v.typed = opts4.length < 2 || ( !! o.typeName && this.inWriting( q.item ) );
       // by what the item is: a tooth, a cartilage, a muscle... is never called a bone (namePrompt)
-      v.prompt = this.namePrompt( q.item, v.typed ? null : opts4 );
+      v.prompt = v.typed && MAIN_PARTS.has( q.item ) ? this._mainPrompt( q.item ) : this.namePrompt( q.item, v.typed ? null : opts4 );
       if ( ! v.typed ) v.options = shuffled( opts4, random ).map( ( key ) => ( { key, names: this._shown( this._nameSource( q ), key ) } ) );
     } else if ( q.kind === 'mcq' ) {
       // (a fill asked with choices: its sentence, in view.text, is the question)
@@ -710,6 +730,21 @@ export class Engine {
     const o = src && isPlain( src.option_names ) ? src.option_names[ key ] : null;
     return isText( o ) ? o : this.names( key );
   }
+  // A main part by its plain word, which is what a textbook calls it on its own bone: "head", "chỏm", "shaft" or "body" of
+  // the femur; and that word with any name of the bone. Not a word that another landmark of the bone goes by too.
+  _plainForms( key ) {
+    if ( ! MAIN_PARTS.has( key ) ) return [];
+    if ( ! this._plain ) this._plain = new Map();
+    if ( this._plain.has( key ) ) return this._plain.get( key );
+    const part = key.slice( 0, key.lastIndexOf( '.' ) ), bone = this.names( part ) || {}, taken = new Set(), forms = [];
+    for ( const o of this.cards.keys() ) if ( o !== key && o.startsWith( part + '.' ) ) for ( const n of this._forms( o ) ) for ( const w of [ n, ...plainWords( n, o ) ] ) taken.add( fold( w ) );
+    const own = this.names( key ) || {}, free = ( list ) => [ ...new Set( list.flatMap( ( n ) => plainWords( n, key ) ) ) ].filter( ( w ) => ! taken.has( fold( w ) ) );
+    const texts = ( list ) => list.filter( ( n ) => typeof n === 'string' && n );
+    for ( const w of free( [ own.en ] ) ) forms.push( w, ...texts( [ bone.en ] ).flatMap( ( n ) => [ n, n.replace( / bone$/, '' ) ] ).flatMap( ( n ) => [ w + ' of ' + n, n + ' ' + w ] ) );
+    for ( const w of free( [ own.vi ].concat( own.vi_alt || [] ) ) ) forms.push( w, ...texts( [ bone.vi ].concat( bone.vi_alt || [] ) ).flatMap( ( n ) => [ w + ' ' + n, w + ' ' + n.replace( /^xương /, '' ) ] ) );
+    this._plain.set( key, [ ...new Set( forms ) ] );
+    return this._plain.get( key );
+  }
   // A typed answer is right when it is a name of one of the keys or one of the question's
   // accept_text forms (the short name of B4, the Arabic and ordinal forms of B6), with a hyphen inside a word or without it, compared
   // folded, or folded without the articles ("the") on both sides.
@@ -717,6 +752,7 @@ export class Engine {
     const typed = fold( raw ), b = bare( raw );
     const forms = Array.isArray( q.accept_text ) ? q.accept_text.slice() : [];
     for ( const key of keys ) forms.push( ...this._forms( key ) );
+    if ( keys.includes( q.item ) ) forms.push( ...this._plainForms( q.item ) );
     for ( const x of forms.slice() ) if ( typeof x === 'string' && HYPHEN.test( x ) ) forms.push( x.replace( HYPHENS, '$1' ) );
     return forms.some( ( x ) => typeof x === 'string' && ( fold( x ) === typed || ( !! bare( x ) && bare( x ) === b ) ) );
   }

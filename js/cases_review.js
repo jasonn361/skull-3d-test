@@ -435,7 +435,7 @@ async function passExam( app, f, original, { check, stage, out } ) {
     click( startBtn );
     await wait( 50 );
     const kinds = {};
-    for ( const st of f.seq.steps ) kinds[ st.q.kind ] = ( kinds[ st.q.kind ] || 0 ) + 1;
+    for ( const st of f.seq.steps ) { const k = st.q.was || st.q.kind; kinds[ k ] = ( kinds[ k ] || 0 ) + 1; } // (a sentence with a blank asked with choices has the turn of a fill)
     const items = new Set( f.seq.steps.map( ( st ) => st.id ) );
     res.kinds = kinds;
     check( 'exam: 20 questions, all ' + ( RV.kinds ? RV.kinds.length : 'six' ) + ' kinds and no reveal, never two on one item', f.seq.total === 20 && Object.keys( kinds ).length === ( RV.kinds ? RV.kinds.length : 6 ) && ! kinds.reveal && items.size === 20, JSON.stringify( kinds ) );
