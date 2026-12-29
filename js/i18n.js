@@ -501,7 +501,7 @@ const SECTION_TEXT = {
   dash_test_line: {"vi": "Có tính giờ · {scope}", "en": "Timed · {scope}"},
   dash_filters: {"vi": "Bộ lọc câu hỏi", "en": "Question filters"},
   dash_depth: {"vi": "Mức chi tiết", "en": "Detail"},
-  dash_filters_note: {"vi": "Mức chi tiết, mốc và cách gõ tên áp dụng cho mọi phần. Dạng câu hỏi áp dụng cho kiểm tra và thi thử.", "en": "Detail, landmarks and typing names apply everywhere. Question types apply to quizzes, tests and the mock exam."},
+  dash_filters_note: {"vi": "Mức chi tiết, mốc và cách gõ tên áp dụng cho mọi phần. Với mốc, luôn chọn đáp án; chỉ gõ tên các phần chính của xương như chỏm, cổ, thân. Dạng câu hỏi áp dụng cho kiểm tra và thi thử.", "en": "Detail, landmarks and typing names apply everywhere. Landmarks are always picked from choices; only the main parts of a bone, such as the head, neck and shaft, are typed. Question types apply to quizzes, tests and the mock exam."},
   dash_timed: {"vi": "Tính giờ", "en": "Timed"},
   dash_untimed: {"vi": "Không tính giờ", "en": "Untimed"},
   dash_activity: {"vi": "14 ngày qua", "en": "Last 14 days"},
