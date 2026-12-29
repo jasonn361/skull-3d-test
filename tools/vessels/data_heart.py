@@ -289,17 +289,12 @@ LANDMARK_FILES = []
 
 
 # ---------------------------------------------------------------- memory tips
-# Circulating mnemonics as they are read on the page named (the English words are quoted in both views, with their meaning in
-# Vietnamese: the person's exception, 2026-12-16), and rules made of the cards' own checked facts.
-def _pair(tid, subject, srcs, vi, en, why_vi, why_en, refers):
-    en_tip = {'id': tid, 'subject': subject, 'kind': 'rule', 'rating': 'clean', 'langs': ['en'],
-              'origin': {'type': 'circulating-en', 'label': 'Mẹo nhớ quốc tế', 'sources': [{'ref': s} for s in srcs], 'wording_copied': True},
-              'text': {'vi': vi, 'en': en}, 'why': {'vi': why_vi, 'en': why_en}, 'refers_to': refers,
-              'checked': {'vi_reader': None, 'status': 'checked'}}
-    vi_tip = {'id': tid + '.vi', 'subject': subject, 'kind': 'rule', 'rating': 'clean', 'langs': ['vi'],
-              'origin': {'type': 'adapted-vi', 'label': 'Mẹo nhớ', 'adapted_from': tid, 'sources': [{'ref': s} for s in srcs], 'wording_copied': False},
-              'text': {'vi': vi}, 'why': {'vi': why_vi}, 'refers_to': refers, 'checked': {'vi_reader': None, 'status': 'checked'}}
-    return [en_tip, vi_tip]
+# Circulating mnemonics as they are read on the page named (for the page in their own language only: no English mnemonic in
+# Vietnamese, neither quoted nor explained, the person's rule of 2026-12-28), and rules made of the cards' own checked facts.
+def _english(tid, subject, srcs, en, why_en, refers):
+    return [{'id': tid, 'subject': subject, 'kind': 'rule', 'rating': 'clean', 'langs': ['en'],
+             'origin': {'type': 'circulating-en', 'label': 'International mnemonic', 'sources': [{'ref': s} for s in srcs], 'wording_copied': True},
+             'text': {'en': en}, 'why': {'en': why_en}, 'refers_to': refers, 'checked': {'vi_reader': None, 'status': 'checked'}}]
 
 
 def _from_facts(tid, subject, facts, srcs, vi, en, why_vi, why_en, refers):
@@ -310,13 +305,11 @@ def _from_facts(tid, subject, facts, srcs, vi, en, why_vi, why_en, refers):
 
 
 _TRAP = (['epomedicine-coronary-arteries'],
-         '“TRaP Me IN” (giữ nguyên tiếng Anh): các nhánh của động mạch vành phải. Terminal (các nhánh tận), Right atrial (các nhánh tâm nhĩ phải), Posterior interventricular (nhánh gian thất sau), Marginal (nhánh bờ phải), Infundibular (nhánh nón động mạch), Nodal (nhánh nút).',
          'TRaP Me IN: the branches of the right coronary artery. Terminal, Right atrial, Posterior interventricular, Marginal, Infundibular, Nodal.',
-         'Các chữ in hoa là chữ đầu của tên các nhánh.', 'The capital letters are the initials of the branches.')
+         'The capital letters are the initials of the branches.')
 _LATE_PAD = (['epomedicine-coronary-arteries'],
-             '“LaTe PAD” (giữ nguyên tiếng Anh): các nhánh của động mạch vành trái. Left atrial (các nhánh tâm nhĩ trái), Terminal (các nhánh tận), Pulmonary conus (nhánh nón động mạch), Anterior interventricular (nhánh gian thất trước), Diagonal (nhánh chéo).',
              'LaTe PAD: the branches of the left coronary artery. Left atrial, Terminal, Pulmonary conus, Anterior interventricular, Diagonal.',
-             'Các chữ in hoa là chữ đầu của tên các nhánh.', 'The capital letters are the initials of the branches.')
+             'The capital letters are the initials of the branches.')
 
 
 def tips():
@@ -327,8 +320,8 @@ def tips():
         'The courses of the anterior interventricular, posterior interventricular and right marginal branches are also the courses of these three veins.')
     three = [_f(GREAT, 'anterior_interventricular_vein'), _f(MID_, 'origin'), _f(SMALL, 'origin')]
     return {
-        A_R: _pair(A_R + '.r1', A_R, *_TRAP, [A_R]),
-        A_L: _pair(A_L + '.r1', A_L, *_LATE_PAD, [A_L])
+        A_R: _english(A_R + '.r1', A_R, *_TRAP, [A_R]),
+        A_L: _english(A_L + '.r1', A_L, *_LATE_PAD, [A_L])
         + _from_facts(A_L + '.r2', A_L, [_f(A_L, 'anterior_interventricular_branch'), _f(A_L, 'circumflex_branch')], [V, Y, T],
                       'Hai nhánh, hai rãnh: nhánh gian thất trước đi xuống trong rãnh gian thất trước, nhánh mũ đi vòng trong rãnh vành.',
                       'Two branches, two grooves: the anterior interventricular branch descends in the anterior interventricular sulcus, and the circumflex branch curves round in the coronary sulcus.',

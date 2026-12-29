@@ -395,8 +395,8 @@ RELATED = [
 CONTINUES = [('organ.trachea_thoracic', 'organ.trachea_cervical'), ('organ.oesophagus_thoracic', 'organ.oesophagus_cervical')]
 
 # ---------------------------------------------------------------- memory tips
-# A tip rests on a real source: a mnemonic the books and study sites pass on (the English wording, with its Vietnamese
-# twin that spells the meaning out), or a rule that is only the card's own facts said in a way that sticks. A part with
+# A tip rests on a real source: a mnemonic the books and study sites pass on (for the page in its own language only: no English
+# mnemonic in Vietnamese, neither quoted nor explained, the person's rule of 2026-12-28), or a rule that is only the card's own facts said in a way that sticks. A part with
 # neither lists the sources that were searched (build_content.py: the sources of its own facts and TIPS_CHECKED).
 SOURCES += [
     {'id': 'kh-heart-valves', 'title': 'Heart valves (Kenhub)', 'publisher': 'kenhub', 'url': 'https://www.kenhub.com/en/library/anatomy/heart-valves'},
@@ -407,15 +407,10 @@ SOURCES += [
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'kh-mnemonics']
 
 
-def _pair(tid, subject, srcs, vi, en, why_vi, why_en, refers):
-    en_tip = {'id': tid, 'subject': subject, 'kind': 'rule', 'rating': 'clean', 'langs': ['en'],
-              'origin': {'type': 'circulating-en', 'label': 'Mẹo nhớ quốc tế', 'sources': [{'ref': s} for s in srcs], 'wording_copied': True},
-              'text': {'vi': vi, 'en': en}, 'why': {'vi': why_vi, 'en': why_en}, 'refers_to': refers,
-              'checked': {'vi_reader': None, 'status': 'checked'}}
-    vi_tip = {'id': tid + '.vi', 'subject': subject, 'kind': 'rule', 'rating': 'clean', 'langs': ['vi'],
-              'origin': {'type': 'adapted-vi', 'label': 'Mẹo nhớ', 'adapted_from': tid, 'sources': [{'ref': s} for s in srcs], 'wording_copied': False},
-              'text': {'vi': vi}, 'why': {'vi': why_vi}, 'refers_to': refers, 'checked': {'vi_reader': None, 'status': 'checked'}}
-    return [en_tip, vi_tip]
+def _english(tid, subject, srcs, en, why_en, refers):
+    return [{'id': tid, 'subject': subject, 'kind': 'rule', 'rating': 'clean', 'langs': ['en'],
+             'origin': {'type': 'circulating-en', 'label': 'International mnemonic', 'sources': [{'ref': s} for s in srcs], 'wording_copied': True},
+             'text': {'en': en}, 'why': {'en': why_en}, 'refers_to': refers, 'checked': {'vi_reader': None, 'status': 'checked'}}]
 
 
 def _from_facts(tid, subject, facts, srcs, vi, en, why_vi, why_en, refers):
@@ -426,27 +421,20 @@ def _from_facts(tid, subject, facts, srcs, vi, en, why_vi, why_en, refers):
 
 
 _LAB_RAT = (['kh-heart-valves'],
-            '“LAB RAT” (giữ nguyên tiếng Anh): Left Atrium – Bicuspid (nhĩ trái: van hai lá), Right Atrium – Tricuspid (nhĩ phải: van ba lá).',
             'LAB RAT: Left Atrium, Bicuspid (mitral) valve; Right Atrium, Tricuspid valve.',
-            'Chữ cái đầu cho biết van nào nằm dưới tâm nhĩ nào.', 'The initials tell which valve lies below which atrium.')
+            'The initials tell which valve lies below which atrium.')
 _TRY_PULLING = (['kh-heart-valves'],
-                '“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ).',
                 'Try Pulling My Aorta: the order in which blood passes through the valves. Tricuspid, Pulmonary, Mitral, Aortic.',
-                'Trước hết, máu đi qua tim phải (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).',
                 'Blood first passes through the right side of the heart (tricuspid and pulmonary valves), goes to the lungs and then passes through the left side (mitral and aortic valves).')
 _PALM = (['epomedicine-bronchopulmonary-segments'],
-         '“A PALM Seed Makes Another Little Palm” (giữ nguyên tiếng Anh): mười phân thùy của phổi phải từ trên xuống, đúng thứ tự số 1 đến 10. Thùy trên: Apical (đỉnh), Posterior (sau), Anterior (trước). Thùy giữa: Lateral (bên), Medial (giữa). Thùy dưới: Superior (đỉnh của thùy dưới), Medial basal (đáy giữa), Anterior basal (đáy trước), Lateral basal (đáy bên), Posterior basal (đáy sau).',
          'A PALM Seed Makes Another Little Palm: the ten segments of the right lung from top to bottom, in the order of their numbers 1 to 10. Superior lobe: Apical, Posterior, Anterior. Middle lobe: Lateral, Medial. Inferior lobe: Superior, Medial basal, Anterior basal, Lateral basal, Posterior basal.',
-         'Chữ A đầu tiên, bốn chữ cái của PALM và chữ cái đầu của các từ còn lại là chữ cái đầu của tên các phân thùy; các phế quản phân thùy B1 đến B10 đi theo cùng thứ tự.',
          'The first A, the four letters of PALM and the initials of the other words are the initials of the segments; the segmental bronchi B1 to B10 follow the same order.')
 _ABCD = (['tma-oesophagus'],
-         '“ABCD” (giữ nguyên tiếng Anh): những chỗ thực quản bị hẹp. Arch of aorta (cung động mạch chủ), Bronchus (phế quản chính trái), Cricoid cartilage (sụn nhẫn), Diaphragmatic hiatus (lỗ thực quản của cơ hoành).',
          'ABCD: where the oesophagus is narrowed. Arch of the aorta, Bronchus (left main), Cricoid cartilage, Diaphragmatic hiatus.',
-         'Dị vật và thức ăn hay mắc lại ở những chỗ này.', 'Foreign bodies and food tend to lodge at these places.')
+         'Foreign bodies and food tend to lodge at these places.')
 _LETTERS = (['wp-anatomy-mnemonics'],
-            '“Oesophagus” (thực quản) có 10 chữ cái, nên thực quản chui qua cơ hoành ở ngang mức đốt sống ngực X (T10).',
             'The word “oesophagus” has 10 letters: the oesophagus passes through the diaphragm at T10.',
-            'Số chữ cái bằng số thứ tự của đốt sống.', 'The number of letters equals the number of the vertebra.')
+            'The number of letters equals the number of the vertebra.')
 
 
 def tips(member, have):
@@ -455,13 +443,13 @@ def tips(member, have):
     lung = {'organ.right_lung_superior_lobe': 'organ.right_superior_lobar_bronchus', 'organ.right_lung_middle_lobe': 'organ.right_middle_lobar_bronchus',
             'organ.right_lung_inferior_lobe': 'organ.right_inferior_lobar_bronchus'}
     out = {
-        'organ.tricuspid_valve': _pair('organ.tricuspid_valve.r1', 'organ.tricuspid_valve', *_LAB_RAT, ['organ.right_atrium', 'organ.tricuspid_valve']),
-        'organ.mitral_valve': _pair('organ.mitral_valve.r1', 'organ.mitral_valve', *_LAB_RAT, ['organ.left_atrium', 'organ.mitral_valve']),
-        'organ.pulmonary_valve': _pair('organ.pulmonary_valve.r1', 'organ.pulmonary_valve', *_TRY_PULLING, ['organ.pulmonary_valve']),
-        'organ.aortic_valve': _pair('organ.aortic_valve.r1', 'organ.aortic_valve', *_TRY_PULLING, ['organ.aortic_valve']),
-        'organ.oesophagus_thoracic': _pair('organ.oesophagus_thoracic.r1', 'organ.oesophagus_thoracic', *_ABCD, ['organ.oesophagus_thoracic'])
-        + _pair('organ.oesophagus_thoracic.r2', 'organ.oesophagus_thoracic', *_LETTERS, ['organ.oesophagus_thoracic', 'muscle.diaphragm']),
-        'organ.oesophagus_cervical': _pair('organ.oesophagus_cervical.r1', 'organ.oesophagus_cervical', *_ABCD, ['organ.oesophagus_cervical']),
+        'organ.tricuspid_valve': _english('organ.tricuspid_valve.r1', 'organ.tricuspid_valve', *_LAB_RAT, ['organ.right_atrium', 'organ.tricuspid_valve']),
+        'organ.mitral_valve': _english('organ.mitral_valve.r1', 'organ.mitral_valve', *_LAB_RAT, ['organ.left_atrium', 'organ.mitral_valve']),
+        'organ.pulmonary_valve': _english('organ.pulmonary_valve.r1', 'organ.pulmonary_valve', *_TRY_PULLING, ['organ.pulmonary_valve']),
+        'organ.aortic_valve': _english('organ.aortic_valve.r1', 'organ.aortic_valve', *_TRY_PULLING, ['organ.aortic_valve']),
+        'organ.oesophagus_thoracic': _english('organ.oesophagus_thoracic.r1', 'organ.oesophagus_thoracic', *_ABCD, ['organ.oesophagus_thoracic'])
+        + _english('organ.oesophagus_thoracic.r2', 'organ.oesophagus_thoracic', *_LETTERS, ['organ.oesophagus_thoracic', 'muscle.diaphragm']),
+        'organ.oesophagus_cervical': _english('organ.oesophagus_cervical.r1', 'organ.oesophagus_cervical', *_ABCD, ['organ.oesophagus_cervical']),
         'organ.thymus': _from_facts(
             'organ.thymus.r1', 'organ.thymus', [f('organ.thymus')], ['wp-thymus', 'wp-t-cell'],
             'Chữ T trong “lympho T” là chữ đầu của thymus, tên Latin của tuyến ức: tế bào T trưởng thành ở tuyến ức.',
@@ -487,6 +475,6 @@ def tips(member, have):
             ['organ.left_lung_superior_lobe', 'organ.right_lung_middle_lobe']),
     }
     for lobe, bronchus in lung.items():
-        out[lobe] = _pair(lobe + '.r1', lobe, *_PALM, [lobe])
-        out[bronchus] = _pair(bronchus + '.r1', bronchus, *_PALM, [bronchus])
+        out[lobe] = _english(lobe + '.r1', lobe, *_PALM, [lobe])
+        out[bronchus] = _english(bronchus + '.r1', bronchus, *_PALM, [bronchus])
     return out

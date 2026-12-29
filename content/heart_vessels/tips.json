@@ -20,7 +20,7 @@
      ],
      "origin": {
       "type": "circulating-en",
-      "label": "Mẹo nhớ quốc tế",
+      "label": "International mnemonic",
       "sources": [
        {
         "ref": "epomedicine-coronary-arteries"
@@ -29,45 +29,10 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“TRaP Me IN” (giữ nguyên tiếng Anh): các nhánh của động mạch vành phải. Terminal (các nhánh tận), Right atrial (các nhánh tâm nhĩ phải), Posterior interventricular (nhánh gian thất sau), Marginal (nhánh bờ phải), Infundibular (nhánh nón động mạch), Nodal (nhánh nút).",
       "en": "TRaP Me IN: the branches of the right coronary artery. Terminal, Right atrial, Posterior interventricular, Marginal, Infundibular, Nodal."
      },
      "why": {
-      "vi": "Các chữ in hoa là chữ đầu của tên các nhánh.",
       "en": "The capital letters are the initials of the branches."
-     },
-     "refers_to": [
-      "artery.right_coronary"
-     ],
-     "checked": {
-      "vi_reader": null,
-      "status": "checked"
-     }
-    },
-    {
-     "id": "artery.right_coronary.r1.vi",
-     "subject": "artery.right_coronary",
-     "kind": "rule",
-     "rating": "clean",
-     "langs": [
-      "vi"
-     ],
-     "origin": {
-      "type": "adapted-vi",
-      "label": "Mẹo nhớ",
-      "adapted_from": "artery.right_coronary.r1",
-      "sources": [
-       {
-        "ref": "epomedicine-coronary-arteries"
-       }
-      ],
-      "wording_copied": false
-     },
-     "text": {
-      "vi": "“TRaP Me IN” (giữ nguyên tiếng Anh): các nhánh của động mạch vành phải. Terminal (các nhánh tận), Right atrial (các nhánh tâm nhĩ phải), Posterior interventricular (nhánh gian thất sau), Marginal (nhánh bờ phải), Infundibular (nhánh nón động mạch), Nodal (nhánh nút)."
-     },
-     "why": {
-      "vi": "Các chữ in hoa là chữ đầu của tên các nhánh."
      },
      "refers_to": [
       "artery.right_coronary"
@@ -97,7 +62,7 @@
      ],
      "origin": {
       "type": "circulating-en",
-      "label": "Mẹo nhớ quốc tế",
+      "label": "International mnemonic",
       "sources": [
        {
         "ref": "epomedicine-coronary-arteries"
@@ -106,45 +71,10 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“LaTe PAD” (giữ nguyên tiếng Anh): các nhánh của động mạch vành trái. Left atrial (các nhánh tâm nhĩ trái), Terminal (các nhánh tận), Pulmonary conus (nhánh nón động mạch), Anterior interventricular (nhánh gian thất trước), Diagonal (nhánh chéo).",
       "en": "LaTe PAD: the branches of the left coronary artery. Left atrial, Terminal, Pulmonary conus, Anterior interventricular, Diagonal."
      },
      "why": {
-      "vi": "Các chữ in hoa là chữ đầu của tên các nhánh.",
       "en": "The capital letters are the initials of the branches."
-     },
-     "refers_to": [
-      "artery.left_coronary"
-     ],
-     "checked": {
-      "vi_reader": null,
-      "status": "checked"
-     }
-    },
-    {
-     "id": "artery.left_coronary.r1.vi",
-     "subject": "artery.left_coronary",
-     "kind": "rule",
-     "rating": "clean",
-     "langs": [
-      "vi"
-     ],
-     "origin": {
-      "type": "adapted-vi",
-      "label": "Mẹo nhớ",
-      "adapted_from": "artery.left_coronary.r1",
-      "sources": [
-       {
-        "ref": "epomedicine-coronary-arteries"
-       }
-      ],
-      "wording_copied": false
-     },
-     "text": {
-      "vi": "“LaTe PAD” (giữ nguyên tiếng Anh): các nhánh của động mạch vành trái. Left atrial (các nhánh tâm nhĩ trái), Terminal (các nhánh tận), Pulmonary conus (nhánh nón động mạch), Anterior interventricular (nhánh gian thất trước), Diagonal (nhánh chéo)."
-     },
-     "why": {
-      "vi": "Các chữ in hoa là chữ đầu của tên các nhánh."
      },
      "refers_to": [
       "artery.left_coronary"

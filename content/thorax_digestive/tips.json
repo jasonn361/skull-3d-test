@@ -20,7 +20,7 @@
      ],
      "origin": {
       "type": "circulating-en",
-      "label": "Mẹo nhớ quốc tế",
+      "label": "International mnemonic",
       "sources": [
        {
         "ref": "tma-oesophagus"
@@ -29,45 +29,10 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“ABCD” (giữ nguyên tiếng Anh): những chỗ thực quản bị hẹp. Arch of aorta (cung động mạch chủ), Bronchus (phế quản chính trái), Cricoid cartilage (sụn nhẫn), Diaphragmatic hiatus (lỗ thực quản của cơ hoành).",
       "en": "ABCD: where the oesophagus is narrowed. Arch of the aorta, Bronchus (left main), Cricoid cartilage, Diaphragmatic hiatus."
      },
      "why": {
-      "vi": "Dị vật và thức ăn hay mắc lại ở những chỗ này.",
       "en": "Foreign bodies and food tend to lodge at these places."
-     },
-     "refers_to": [
-      "organ.oesophagus_thoracic"
-     ],
-     "checked": {
-      "vi_reader": null,
-      "status": "checked"
-     }
-    },
-    {
-     "id": "organ.oesophagus_thoracic.r1.vi",
-     "subject": "organ.oesophagus_thoracic",
-     "kind": "rule",
-     "rating": "clean",
-     "langs": [
-      "vi"
-     ],
-     "origin": {
-      "type": "adapted-vi",
-      "label": "Mẹo nhớ",
-      "adapted_from": "organ.oesophagus_thoracic.r1",
-      "sources": [
-       {
-        "ref": "tma-oesophagus"
-       }
-      ],
-      "wording_copied": false
-     },
-     "text": {
-      "vi": "“ABCD” (giữ nguyên tiếng Anh): những chỗ thực quản bị hẹp. Arch of aorta (cung động mạch chủ), Bronchus (phế quản chính trái), Cricoid cartilage (sụn nhẫn), Diaphragmatic hiatus (lỗ thực quản của cơ hoành)."
-     },
-     "why": {
-      "vi": "Dị vật và thức ăn hay mắc lại ở những chỗ này."
      },
      "refers_to": [
       "organ.oesophagus_thoracic"
@@ -87,7 +52,7 @@
      ],
      "origin": {
       "type": "circulating-en",
-      "label": "Mẹo nhớ quốc tế",
+      "label": "International mnemonic",
       "sources": [
        {
         "ref": "wp-anatomy-mnemonics"
@@ -96,46 +61,10 @@
       "wording_copied": true
      },
      "text": {
-      "vi": "“Oesophagus” (thực quản) có 10 chữ cái, nên thực quản chui qua cơ hoành ở ngang mức đốt sống ngực X (T10).",
       "en": "The word “oesophagus” has 10 letters: the oesophagus passes through the diaphragm at T10."
      },
      "why": {
-      "vi": "Số chữ cái bằng số thứ tự của đốt sống.",
       "en": "The number of letters equals the number of the vertebra."
-     },
-     "refers_to": [
-      "organ.oesophagus_thoracic",
-      "muscle.diaphragm"
-     ],
-     "checked": {
-      "vi_reader": null,
-      "status": "checked"
-     }
-    },
-    {
-     "id": "organ.oesophagus_thoracic.r2.vi",
-     "subject": "organ.oesophagus_thoracic",
-     "kind": "rule",
-     "rating": "clean",
-     "langs": [
-      "vi"
-     ],
-     "origin": {
-      "type": "adapted-vi",
-      "label": "Mẹo nhớ",
-      "adapted_from": "organ.oesophagus_thoracic.r2",
-      "sources": [
-       {
-        "ref": "wp-anatomy-mnemonics"
-       }
-      ],
-      "wording_copied": false
-     },
-     "text": {
-      "vi": "“Oesophagus” (thực quản) có 10 chữ cái, nên thực quản chui qua cơ hoành ở ngang mức đốt sống ngực X (T10)."
-     },
-     "why": {
-      "vi": "Số chữ cái bằng số thứ tự của đốt sống."
      },
      "refers_to": [
       "organ.oesophagus_thoracic",
