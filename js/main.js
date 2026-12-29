@@ -214,6 +214,8 @@ let treeBuilds = 0; // how many times its rows were built (the self-test reads i
 const results = [];
 const featureHandles = [];
 let busy = false;
+// the files of the parts list and the language it was made in (loadTreeFile, which start() calls before the lines below are read)
+let treeFiles = null, treeLang = null;
 
 // A file that did not arrive (the manifest, a module loaded later) is the connection, not the
 // device: the card of kind 'timeout' ("did not load this time ... reload").
@@ -1970,8 +1972,7 @@ function loadSpreadFile() {
 }
 
 // (the files are kept: a list that differs by language is made from them again, js/joined.js treeIn)
-let treeFiles = null, treeLang = null;
-const ownList = ( d ) => ( d && section.members ? { ...d, section: { id: section.id }, label: section.label || d.label } : d );
+function ownList( d ) { return d && section.members ? { ...d, section: { id: section.id }, label: section.label || d.label } : d; }
 function loadTreeFile() {
   if ( ! section.treeUrl ) return Promise.resolve( null );
   // (a region with members: their trees one after the other, each member a group of its own)
