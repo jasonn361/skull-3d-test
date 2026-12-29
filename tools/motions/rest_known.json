@@ -1,0 +1,23 @@
+{
+ "muscle.plantaris_r in femur_r": 10.4,
+ "muscle.psoas_major_r in femur_r": 9.4,
+ "muscle.triceps_brachii_r in ulna_r": 6.2,
+ "lig.posterior_cruciate_r in tibia_r": 6.0,
+ "muscle.internal_intercostals_r in sternum_body": 5.8,
+ "muscle.obturator_externus_r in femur_r": 5.5,
+ "muscle.triceps_brachii_r in scapula_r": 5.4,
+ "muscle.popliteus_r in tibia_r": 5.0,
+ "muscle.latissimus_dorsi_r in humerus_r": 4.6,
+ "muscle.extensor_hallucis_brevis_r in calcaneus_r": 4.6,
+ "muscle.adductor_magnus_r in femur_r": 4.6,
+ "nerve.mandibular_r in tooth_46": 4.5,
+ "lig.patellar_r in tibia_r": 4.2,
+ "muscle.ischiocavernosus_r in hip_bone_r": 4.1,
+ "muscle.pectoralis_minor_r in scapula_r": 4.1,
+ "muscle.deltoid_r in clavicle_r": 4.0,
+ "nerve.mandibular_r in tooth_47": 3.7,
+ "muscle.levatores_costarum_r in vertebra_t2": 3.6,
+ "muscle.teres_major_r in humerus_r": 3.6,
+ "muscle.semimembranosus_r in tibia_r": 3.5,
+ "lig.anterior_cruciate_r in femur_r": 3.3
+}

@@ -3374,6 +3374,72 @@ export const CHECKS = [
     },
   },
   {
+    // The person's own rules (2026-12-28: "Like i set rules in place and your constantly bypassing it"). First every text, question
+    // and colour (tests/person_rules.mjs), then two that only the screen shows: picking a part changes no other part (13), and the
+    // model turns round the middle of what is visible (15). tests/rules/README.md; what was wrong on the first day is in known.json.
+    id: 'rules', title: 'The person\'s rules: languages apart, tips of their own, two sources, highlight, nothing grayed, turning point', orientations: [ 'portrait' ],
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const r = spawnSync( process.execPath, [ path.join( repo, 'tests', 'person_rules.mjs' ) ], { encoding: 'utf8' } );
+      const lines = ( r.stdout || r.stderr || '' ).trim().split( '\n' );
+      t.ok( r.status === 0, 'data: no text, question or colour breaks a rule of the person (tests/person_rules.mjs)', lines.slice( - 1 ).concat( lines.slice( 0, 8 ) ).join( ' | ' ) );
+      const known = JSON.parse( fs.readFileSync( path.join( repo, 'tests', 'rules', 'known.json' ), 'utf8' ) ).screen;
+      const judge = ( rule, key, ok, what, why ) => {
+        const old = ( known[ rule ] || [] ).includes( key );
+        if ( old && ok ) t.ok( false, what, 'right by now: take "' + key + '" off the list "screen" of tests/rules/known.json' );
+        else t.ok( ok || old, what + ( old ? ' (not yet: tests/rules/known.json)' : '' ), why );
+      };
+      const settle = async ( p ) => { await p.waitForFunction( () => { const v = window.skullApp?.viewer; return v?.level && ! v.tween && ! v._planJob && ! v._ap?.anim && ! v._turn; }, null, { timeout: 120000 } ).catch( () => {} ); await p.waitForTimeout( 1500 ); };
+      // 13: every other part is as it was: shown, in full, in its own colour (the picked bone's own cartilage steps back: "cartfade")
+      const look = ( p ) => p.evaluate( () => { const o = {}; for ( const [ id, q ] of window.skullApp.viewer.parts ) if ( ! q.aux && q.mesh ) o[ id ] = [ q.mesh.visible, q.fadedAs || '', q.mat.uniforms.uBase.value.getHexString() ].join(); return o; } );
+      const cuts = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( x ) => Array.isArray( x.cut_of ) ).map( ( x ) => x.id ) );
+      const VIEWS = [ [ 'mix-lower_limb--bone-muscle-ligament-nerve-vessel', [ 'muscle.gluteus_maximus_r', 'artery.femoral_r' ] ], [ 'mix-skull--bone-muscle-ligament-nerve-vessel', [ 'ethmoid_bone', 'nerve.olfactory_r' ] ], ...cuts.map( ( c ) => [ c, null ] ) ];
+      for ( const [ sec, ids ] of VIEWS ) {
+        const { ctx, page: p } = await t.open( '?section=' + sec + '&level=low' );
+        await L.dismissHints( p ); await settle( p );
+        for ( const id of ids || ( await p.evaluate( () => [ ...window.skullApp.viewer.parts.keys() ].slice( 0, 1 ) ) ) ) {
+          const a = await look( p );
+          await p.evaluate( ( x ) => window.skullApp.pickFromList( x ), id ); await settle( p );
+          const b = await look( p ), off = Object.keys( a ).filter( ( k ) => k !== id && a[ k ] !== b[ k ] );
+          t.ok( await p.evaluate( ( x ) => window.skullApp.viewer.selected === x, id ), sec + ': ' + id + ' is picked' );
+          judge( 13, sec, ! off.length, sec + ': picking ' + id + ' hides, fades or grays no other part', off.length + ' of ' + Object.keys( a ).length + ' changed: ' + off.slice( 0, 4 ).map( ( k ) => k + ' ' + a[ k ] + ' to ' + b[ k ] ).join( '; ' ) );
+          if ( ! ids && sec === cuts[ 0 ] ) await t.shot( 'rules-inside', p );
+          await p.evaluate( () => document.querySelector( '#views .reset' )?.click() ); await settle( p );
+        }
+        await ctx.close();
+      }
+      // 15: tilted by a finger, the middle of what is visible stays where it is on the screen
+      const { ctx, page: p } = await t.open( '?section=mix-upper_limb-lower_limb--bone&level=low' );
+      await L.dismissHints( p ); await settle( p );
+      const middle = () => p.evaluate( () => {
+        const v = window.skullApp.viewer, lo = [ 9, 9, 9 ], hi = [ - 9, - 9, - 9 ];
+        for ( const q of v.parts.values() ) if ( q.mesh?.visible && ! q.away && ! q.aux ) for ( let i = 0; i < 3; i ++ ) { lo[ i ] = Math.min( lo[ i ], q.def.bbox.min[ i ] ); hi[ i ] = Math.max( hi[ i ], q.def.bbox.max[ i ] ); }
+        const m = v.camera.position.clone().fromArray( lo.map( ( x, i ) => ( x + hi[ i ] ) / 2 ) ), size = Math.hypot( ...lo.map( ( x, i ) => hi[ i ] - x ) );
+        const k = v.height / 2 * v.camera.projectionMatrix.elements[ 5 ] / m.distanceTo( v.camera.position ), dir = v.camera.position.clone().sub( v.controls.target ).normalize();
+        m.project( v.camera );
+        return { x: m.x * v.width / 2, y: m.y * v.height / 2, size: size * k, dir: dir.toArray() };
+      } );
+      const turned = async ( key, what ) => {
+        await settle( p );
+        const a = await middle();
+        await L.fingerPath( p, L.line( 420, 330, 420, 520 ), 20, 300 ); await settle( p );
+        const b = await middle(), went = Math.hypot( b.x - a.x, b.y - a.y ) / a.size, by = Math.acos( Math.min( 1, a.dir.reduce( ( s, x, i ) => s + x * b.dir[ i ], 0 ) ) ) * 180 / Math.PI;
+        t.ok( by > 15, what + ': the model was turned', by.toFixed( 0 ) + ' degrees' );
+        judge( 15, key, went < 0.06, what + ': the model turns round the middle of what is visible', 'the middle went ' + ( went * 100 ).toFixed( 0 ) + ' % of the visible size aside' );
+      };
+      await turned( 'whole', 'arm and leg' );
+      await p.evaluate( () => document.querySelector( '#views .reset' )?.click() ); await settle( p );
+      await p.evaluate( () => { const v = window.skullApp.viewer; v.setHidden( [ ...v.parts ].filter( ( [ , q ] ) => q.def.bbox.max[ 1 ] > 0.95 ).map( ( [ k ] ) => k ), true ); } );
+      await turned( 'hidden', 'the upper parts hidden' );
+      await t.shot( 'rules-turned', p );
+      await p.evaluate( () => document.querySelector( '#views .reset' )?.click() ); await settle( p );
+      await L.pickRegions( p, [ 'upper_limb' ] );
+      await p.waitForFunction( () => window.skullApp?.section?.id === 'lower_limb', null, { timeout: 60000 } ).catch( () => {} );
+      await turned( 'region', 'the arm taken away in the picker' );
+      await ctx.close();
+    },
+  },
+  {
     // The rows of the Relations tab (coordinator, 2026-12-22: "Add a check that no Relations row says 'not in 3D'
     // for a part the app has"). First the data of every pack (tools/relations/check.mjs), then one tap on each
     // kind of arrow: to a part of the model, to a place painted on it, to a whole of another view, to a part of a
