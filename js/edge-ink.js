@@ -177,6 +177,26 @@ void main() {
   gl_Position = vec4( position.xy, 0.0, 1.0 );
 }`;
 
+// the eight directions of a ring; the last four are opposite the first four
+const RING = [ [ 1, 0 ], [ 0.7071, 0.7071 ], [ 0, 1 ], [ - 0.7071, 0.7071 ], [ - 1, 0 ], [ - 0.7071, - 0.7071 ], [ 0, - 1 ], [ 0.7071, - 0.7071 ] ];
+
+// What a point of the map says of a strand (ID_FRAG_STRAND)
+const STRAND_READ = /* glsl */`
+bool strand( vec4 s ) { return abs( s.r - 127.0 / 255.0 ) < 0.002; }
+// which part it is: its number, and for a strand (they all share one number) 2 + its own number among them, so a strand is known by 2 and more
+float partOf( vec4 s ) { return strand( s ) ? 2.0 + mod( floor( s.g * 255.0 + 0.5 ), 128.0 ) : s.r; }
+uniform vec4 uStrandW;    // xy: a read at radius r draws the line of a strand from x * r wide (none) to y * r wide (in full); zw: the same for the ink on the strand itself, times the inner radius
+float capOf( float rOut, float rIn ) { return max( uStrandW.y * rOut, uStrandW.w * rIn ); }   // (a width over this one is as good as any)
+`;
+
+// Written so that a phone's or tablet's graphics chip is quick with it (2026-12-29, speed): no lists of its own ("vec4 s[ 8 ]") and none of numbers
+// that never change ("const vec2 D[ 8 ]"), for such a chip may keep them in its slow memory, for every point of the picture anew. The eight reads of a
+// ring stand in two packs of four, a read and the one opposite it in the same place of each; what depends on the ring alone comes from the page (_rings).
+// STRANDS (INK_FRAG_STRAND): while a nerve or a vessel (a strand) is on screen. They are read by their own number and distance (ID_FRAG_STRAND),
+// and their line is weighed by their width (WIDE_FRAG): a strand takes part with a weight that follows its width on screen, the line it draws on what
+// lies behind or beside it by the width of the strand where the read met it; the ink it takes on itself, from what it lies on or in front of, by its
+// own width at the pixel. The line of a nearer part across a strand is drawn in full, as on any part, unless that part is only what the strand lies
+// on, rising on one side of it (a vessel on the slope of a bone).
 const INK_FRAG = /* glsl */`
 // edge-ink
 uniform sampler2D tId;
@@ -185,13 +205,13 @@ uniform float uPx;        // device pixels per CSS pixel
 uniform float uFar;
 uniform float uTanPx;     // size of one device pixel at distance 1
 uniform float uReach;     // reach of a heavy line, CSS pixels (uR, less when zoomed far out)
+uniform vec4 uRing[ 16 ]; // the reads of the outer ring and of the inner one. xy: the step, device pixels, z: its length, w: how heavy a line is towards it
+uniform vec2 uLeast;      // the shortest step of each ring
 uniform float uK;         // strength (alpha) of the ink
 uniform vec3 uInk;
-uniform vec2 uLight2;     // towards the light, on screen (unit length)
 uniform mat4 uProjInv;
 uniform mat4 uCamWorld;
 uniform float uWobble;    // how much a line's weight varies along its length (0 = none)
-uniform float uThin;      // weight of a heavy line on its lit side (1 = the same all round)
 uniform float uCreaseR;   // span over which the bend of a surface is measured, CSS pixels
 uniform vec2 uGroove;     // bend (tangent) from which a groove inside a part takes a line (x: bones, y: teeth)
 uniform vec2 uRidge;      // the same for a ridge
@@ -199,15 +219,11 @@ uniform vec2 uCreaseMm;   // and at most this much of the model, millimetres (x:
 uniform float uCrease;    // strength of those lines (0 = none)
 uniform float uFine;      // how narrow they are (share of the groove's width)
 
-const vec2 D[ 8 ] = vec2[ 8 ]( vec2( 1.0, 0.0 ), vec2( 0.7071, 0.7071 ), vec2( 0.0, 1.0 ), vec2( - 0.7071, 0.7071 ),
-  vec2( - 1.0, 0.0 ), vec2( - 0.7071, - 0.7071 ), vec2( 0.0, - 1.0 ), vec2( 0.7071, - 0.7071 ) );
-
 vec4 tap( vec2 uv ) { return textureLod( tId, uv, 0.0 ); }
+// a read of any part but a strand: how far it is
 float dist( vec4 s ) { return dot( s.gba, vec3( 1.0, 1.0 / 255.0, 1.0 / 65025.0 ) ) * uFar; }
-// a read lands on a whole pixel: the step really taken in direction i at radius r
-vec2 stepOf( int i, float r ) { return floor( D[ i ] * r + 0.5 ); }
-// the shortest of the eight
-float leastStep( float r ) { float q = 0.7071 * r; return min( min( floor( r + 0.5 ), - floor( 0.5 - r ) ), 1.4142 * min( floor( q + 0.5 ), - floor( 0.5 - q ) ) ); }
+float most4( vec4 v ) { return max( max( v.x, v.y ), max( v.z, v.w ) ); }
+float least4( vec4 v ) { return min( min( v.x, v.y ), min( v.z, v.w ) ); }
 
 float hash( vec3 p ) {
   p = fract( p * 0.3183099 + vec3( 0.71, 0.113, 0.419 ) );
@@ -221,227 +237,12 @@ float vnoise( vec3 x ) {
     mix( mix( hash( i + vec3( 0, 0, 1 ) ), hash( i + vec3( 1, 0, 1 ) ), f.x ), mix( hash( i + vec3( 0, 1, 1 ) ), hash( i + vec3( 1, 1, 1 ) ), f.x ), f.y ), f.z );
 }
 
-// One ring of 8 reads at radius r (device pixels) round the pixel uv (part idc, distance zc).
-// x: ink from edges whose near side is elsewhere (this pixel is the farther side, or level with
-// it), each read weighted by w; y: reads that found a farther part (this pixel is the near side);
-// z: 1 when every read is the same part. near: the nearest surface found (xy: its place on
-// screen, z: its distance). z: the distances read.
-vec3 ring( vec2 uv, float idc, float zc, float r, float heavyK, inout vec3 near, out float z[ 8 ] ) {
-  vec4 s[ 8 ];
-  for ( int i = 0; i < 8; i ++ ) { s[ i ] = tap( uv + stepOf( i, r ) * uTexel ); z[ i ] = dist( s[ i ] ); }
-  // (most pixels by far: the same part all round, and nothing of it stands so much as a step before this one)
-  float other = 0.0, front = zc;
-  for ( int i = 0; i < 8; i ++ ) { other = max( other, abs( s[ i ].r - idc ) ); front = min( front, z[ i ] ); }
-  if ( other <= 0.002 && zc - front <= 1.6 * front * uTanPx * leastStep( r ) ) return vec3( 0.0, 0.0, 1.0 );
-  float ink = 0.0, nearSide = 0.0, same = 1.0;
-  for ( int i = 0; i < 8; i ++ ) {
-    float dz = zc - z[ i ];                            // > 0: that surface is nearer than this pixel
-    float foot = min( zc, z[ i ] ) * uTanPx * length( stepOf( i, r ) ); // what the step spans on the model
-    float h = 0.0, heavy = 0.0;
-    if ( abs( s[ i ].r - idc ) > 0.002 ) {
-      same = 0.0;
-      // another part (or the background): the far side takes the line; level with each other
-      // (two parts in contact), both sides take a lighter one
-      float farSide = smoothstep( 0.6 * foot, 1.4 * foot, dz );
-      float level = 1.0 - smoothstep( 0.6 * foot, 1.4 * foot, abs( dz ) );
-      h = max( farSide, 0.62 * level );
-      heavy = farSide * smoothstep( 2.0 * foot, 8.0 * foot, dz );
-      nearSide += smoothstep( 0.6 * foot, 1.4 * foot, - dz );
-    } else {
-      // the same part: a real step (a fold in front of this pixel), not a slope and not a
-      // valley: the surface goes on smoothly on the other side of the pixel
-      int j = i < 4 ? i + 4 : i - 4;
-      float step_ = smoothstep( 1.6 * foot, 3.2 * foot, dz );
-      float goesOn = abs( s[ j ].r - idc ) > 0.002 ? 0.0 : 1.0 - smoothstep( 0.35 * dz, 0.6 * dz, abs( z[ j ] - zc ) );
-      h = step_ * goesOn;
-      heavy = h * smoothstep( 6.0 * foot, 20.0 * foot, dz ) * 0.6;
-    }
-    // heavier on the side away from the light
-    float shadow = smoothstep( - 0.35, 0.65, dot( D[ i ], uLight2 ) );
-    ink += h * mix( 1.0, mix( 0.3, 1.0, heavy ) * mix( uThin, 1.0, shadow ), heavyK );
-    if ( h > 0.01 && z[ i ] < near.z ) near = vec3( uv + stepOf( i, r ) * uTexel, z[ i ] );
-  }
-  return vec3( ink, nearSide, same );
-}
-
-void main() {
-  vec2 uv = gl_FragCoord.xy * uTexel;
-  vec4 c = tap( uv );
-  float idc = c.r, zc = dist( c );
-  float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
-  vec3 near = vec3( uv, zc );
-  float zo[ 8 ], zi[ 8 ];
-  vec3 o = ring( uv, idc, zc, rOut, 1.0, near, zo );
-  // Creases inside the part: how much the surface bends across this pixel, measured over a wider
-  // span (a: its slope towards one read, b: its slope away from the opposite one, as tangents;
-  // t: the tangent of the bend between them, > 0 in a groove, < 0 on a ridge). A flat or evenly
-  // sloping surface does not bend, however steep.
-  float cr[ 4 ], sOut[ 4 ], bend[ 4 ];
-  float crMax = 0.0;
-  bool part = idc < 0.999 && uCrease > 0.0;
-  // (Such lines are off for all but detailed teeth, and then only a wall still takes one: the bottom of a cleft between two of them, or a fold.
-  // Everywhere else these eight reads were in vain, half of what the pass cost on a part that fills the screen: 2 of 10 ms on an M1)
-  if ( part && ( idc > 0.5 ? uGroove.y : uGroove.x ) >= ${ CREASE_OFF.toFixed( 1 ) } ) {
-    float steep = 0.0;
-    for ( int i = 0; i < 8; i ++ ) steep = max( steep, abs( zc - zo[ i ] ) );
-    part = steep > 1.5 * zc * uTanPx * rOut;
-  }
-  if ( part ) {
-    // the span is never more than a few millimetres on the model: seen from far away a small
-    // part bends as a whole across it, and its crease lines fade out (they come back zooming in)
-    float rcCss = min( uCreaseR, ( idc > 0.5 ? uCreaseMm.y : uCreaseMm.x ) * 0.001 / ( zc * uTanPx * uPx ) );
-    float fade = smoothstep( 1.8, 3.6, rcCss );
-    float rc = max( rcCss * uPx, 2.0 );
-    // (teeth, whose models are fine and smooth, take a line from a gentler bend than bones,
-    // whose coarse facets would show)
-    float groove = idc > 0.5 ? uGroove.y : uGroove.x, ridge = idc > 0.5 ? uRidge.y : uRidge.x;
-    vec4 s[ 8 ];
-    for ( int i = 0; i < 8; i ++ ) s[ i ] = tap( uv + stepOf( i, rc ) * uTexel );
-    for ( int k = 0; k < 4; k ++ ) {
-      cr[ k ] = 0.0; sOut[ k ] = 0.0; bend[ k ] = 1.0;
-      if ( abs( s[ k ].r - idc ) > 0.002 || abs( s[ k + 4 ].r - idc ) > 0.002 ) continue;
-      float foot = zc * uTanPx * length( stepOf( k, rc ) );
-      float z1 = dist( s[ k ] ), z2 = dist( s[ k + 4 ] );
-      float a = ( zc - z1 ) / foot, b = ( z2 - zc ) / foot;
-      float t = ( a - b ) / max( 1.0 + a * b, 0.08 );
-      cr[ k ] = fade * max( smoothstep( groove, groove * 1.8, t ), 0.85 * smoothstep( ridge, ridge * 1.8, - t ) );
-      sOut[ k ] = ( z2 - z1 ) / ( 2.0 * foot );
-      bend[ k ] = max( abs( a - b ), 1e-4 );
-      crMax = max( crMax, cr[ k ] );
-    }
-  }
-  if ( o.z > 0.5 && crMax < 0.02 ) discard;            // nothing near: most pixels end here
-  vec3 n = ring( uv, idc, zc, rIn, 0.0, near, zi );
-  // the crease's line is drawn only along its middle: where the surface right at the pixel runs
-  // parallel to the chord of the wide span (the bottom of the groove, the top of the ridge)
-  float crease = 0.0;
-  if ( crMax >= 0.02 && n.z > 0.5 ) {
-    for ( int k = 0; k < 4; k ++ ) {
-      float sIn = ( zi[ k + 4 ] - zi[ k ] ) / ( 2.0 * zc * uTanPx * length( stepOf( k, rIn ) ) );
-      float off = abs( sIn - sOut[ k ] ) / bend[ k ];
-      crease = max( crease, cr[ k ] * ( 1.0 - smoothstep( uFine, 2.0 * uFine, off ) ) );
-    }
-  }
-  // the weight along the line: noise fixed to the model, its grain following the zoom
-  float swell = 1.0;
-  if ( uWobble > 0.0 && near.z < uFar * 0.99 ) {
-    vec4 p = uProjInv * vec4( near.xy * 2.0 - 1.0, - 1.0, 1.0 );
-    vec3 view = p.xyz / p.w;
-    view *= near.z / max( - view.z, 1e-6 );
-    vec3 world = ( uCamWorld * vec4( view, 1.0 ) ).xyz;
-    float lambda = near.z * uTanPx * uPx * 46.0;       // one swell every 46 CSS pixels or so
-    float lv = log2( max( lambda, 1e-6 ) ), lo = exp2( floor( lv ) );
-    float v = mix( vnoise( world / lo ), vnoise( world / ( 2.0 * lo ) ), fract( lv ) );
-    swell = 1.0 + uWobble * ( smoothstep( 0.2, 0.8, v ) * 2.0 - 1.0 );
-  }
-  float far = smoothstep( 0.55, 2.4, n.x + o.x * swell * 0.9 );
-  float nearA = 0.8 * smoothstep( 0.4, 3.4, n.y );
-  float a = max( max( far, nearA ), crease * uCrease * mix( 0.75, 1.0, swell * 0.5 ) ) * uK;
-  if ( a < 0.004 ) discard;
-  vec3 col = linearToOutputTexel( vec4( uInk, 1.0 ) ).rgb;
-  gl_FragColor = vec4( col * a, a );
-}`;
-
-// What a point of the map says of a strand (ID_FRAG_STRAND)
-const STRAND_READ = /* glsl */`
-bool strand( vec4 s ) { return abs( s.r - 127.0 / 255.0 ) < 0.002; }
-// which part it is: its number, and for a strand (they all share one number) 2 + its own number among them, so a strand is known by 2 and more
-float partOf( vec4 s ) { return strand( s ) ? 2.0 + mod( floor( s.g * 255.0 + 0.5 ), 128.0 ) : s.r; }
-uniform vec4 uStrandW;    // xy: a read at radius r draws the line of a strand from x * r wide (none) to y * r wide (in full); zw: the same for the ink on the strand itself, times the inner radius
-float capOf( float rOut, float rIn ) { return max( uStrandW.y * rOut, uStrandW.w * rIn ); }   // (a width over this one is as good as any)
-`;
-
-// How wide each strand is on screen, at every point of it (a share of capOf; no strand: 0): a picture of its own beside the map, drawn on the ink
-// pass's squares before that pass reads it (2026-12-28, speed). The ink pass measured this itself, for every read that met a strand anew: up to a
-// hundred reads and more at a point beside one. On an Apple M1 with the whole body and every layer on that was 4 of the 14.5 ms a picture took, and
-// zoomed in 22 of 34; measured once for every point it was still 2.
-// uFour: in the pictures of a movement four points share a number, and beside it stands which strand's it is. (No line depends on it before a strand
-// is seven points wide, close up on an iPad; the fringe of its line is up to a quarter lighter or darker here and there than in the picture that stays.)
-const WIDE_FRAG = /* glsl */`
-// edge-ink widths
-uniform sampler2D tId;
-uniform vec2 uTexel;
-uniform float uPx;
-uniform float uReach;
-uniform bool uFour;
-${ STRAND_READ }
-const vec2 D[ 8 ] = vec2[ 8 ]( vec2( 1.0, 0.0 ), vec2( 0.7071, 0.7071 ), vec2( 0.0, 1.0 ), vec2( - 0.7071, 0.7071 ),
-  vec2( - 1.0, 0.0 ), vec2( - 0.7071, - 0.7071 ), vec2( 0.0, - 1.0 ), vec2( 0.7071, - 0.7071 ) );
-float tap( vec2 uv ) { return partOf( textureLod( tId, uv, 0.0 ) ); }
-// Read along the eight directions from a point of it, as far as gCap, in steps of half the inner radius and then a whole one.
-float gUnit, gCap, gThin;
-// straight across through uv in direction k and the opposite one (most: no need to read further)
-float across( vec2 uv, float p, int k, float most ) {
-  float len = 1.0;
-  for ( int side = 0; side < 2; side ++ ) {
-    vec2 d = D[ k + 4 * side ], was = vec2( 0.0 );
-    float run = 0.0;
-    for ( int m = 1; m <= 10; m ++ ) {
-      vec2 st = floor( d * gUnit * ( m <= 6 ? 0.5 * float( m ) : float( m ) - 3.0 ) + 0.5 );
-      if ( st == was ) continue;
-      if ( abs( tap( uv + st * uTexel ) - p ) > 0.002 ) break;
-      was = st; run = length( st );
-      if ( len + run >= most ) break;
-    }
-    len += run;
-    if ( len >= most ) break;
-  }
-  return len;
-}
-// The shortest of the four ways across, evened out with the same one a point further along the strand on either side (a strand two points
-// wide is one, two or three wide point by point). Under gThin it takes no line whatever the rest says: no more reads.
-void main() {
-  vec2 at = ( uFour ? 2.0 * floor( gl_FragCoord.xy ) + 0.5 : gl_FragCoord.xy ) * uTexel, uv = at;
-  gl_FragColor = vec4( 0.0 );
-  float p = tap( uv );
-  // (of four: the first that is a strand's)
-  for ( int i = 1; i < 4 && uFour && p < 2.0; i ++ ) { uv = at + vec2( i & 1, i >> 1 ) * uTexel; p = tap( uv ); }
-  if ( p < 2.0 ) return;
-  float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 ), whose = ( p - 2.0 ) / 255.0;
-  gUnit = rIn; gCap = capOf( rOut, rIn ); gThin = min( uStrandW.x, uStrandW.z ) * rIn;
-  // (well inside a wide one: no line reaches here, so nobody asks)
-  bool inside = uFour;
-  for ( int k = 0; k < 8 && inside; k ++ ) inside = abs( tap( uv + floor( D[ k ] * ( rOut + 2.0 ) + 0.5 ) * uTexel ) - p ) <= 0.002;
-  if ( inside ) { gl_FragColor = vec4( 1.0, whose, 0.0, 1.0 ); return; }
-  float w = gCap; int kMin = 0;
-  for ( int k = 0; k < 4; k ++ ) {
-    float len = across( uv, p, k, w );
-    if ( len < w ) { w = len; kMin = k; }
-    if ( w <= gThin ) break;
-  }
-  if ( w > gThin && w < gCap ) {
-    vec2 along = floor( D[ kMin + 2 ] + 0.5 ) * uTexel;
-    float sum = w, n = 1.0;
-    for ( int side = 0; side < 2; side ++ ) {
-      vec2 q = side == 0 ? uv + along : uv - along;
-      if ( abs( tap( q ) - p ) > 0.002 ) continue;
-      sum += across( q, p, kMin, gCap ); n += 1.0;
-    }
-    w = sum / n;
-  }
-  gl_FragColor = vec4( w / gCap, whose, 0.0, 1.0 );
-}`;
-
-// The ink pass while a nerve or a vessel (a strand) is on screen: the pass above, with the strands
-// read by their own number and distance (ID_FRAG_STRAND), and their line weighed by their width (WIDE_FRAG).
-//
-// A strand takes part with a weight that follows its width on screen: the line it draws on what
-// lies behind or beside it by the width of the strand where the read met it; the ink it takes on
-// itself, from what it lies on or in front of, by its own width at the pixel. The line of a
-// nearer part across a strand is drawn in full, as on any part, unless that part is only what
-// the strand lies on, rising on one side of it (a vessel on the slope of a bone).
-const INK_FRAG_STRAND = fit( 'ink', INK_FRAG, [
-  [ `uniform float uFine;      // how narrow they are (share of the groove's width)
-`, `uniform float uFine;      // how narrow they are (share of the groove's width)
+#ifdef STRANDS
 uniform float uStrand;    // 1: the line of a strand follows its width on screen, 0: as any other part's
 uniform sampler2D tWide;  // how wide each strand is on screen (WIDE_FRAG)
 uniform bool uFour;       // a number for every four points of the picture
-` ],
-  [ `float dist( vec4 s ) { return dot( s.gba, vec3( 1.0, 1.0 / 255.0, 1.0 / 65025.0 ) ) * uFar; }
-`, `// a read of any part but a strand: how far it is
-float dist( vec4 s ) { return dot( s.gba, vec3( 1.0, 1.0 / 255.0, 1.0 / 65025.0 ) ) * uFar; }
 ${ STRAND_READ }
-// and of a strand
+// a read of a strand: how far it is
 float distStrand( vec4 s ) {
   vec3 b = floor( s.gba * 255.0 + 0.5 );
   return ${ STRAND_Z0.toFixed( 4 ) } * exp2( ( floor( b.x / 128.0 ) * 65536.0 + b.y * 256.0 + b.z ) * ${ ( STRAND_OCT / 131071 ).toExponential( 9 ) } );
@@ -461,77 +262,259 @@ float wide( vec2 uv, float p ) {
   float w = wideAt( four, p );
   return w > 0.0 ? w : max( max( wideAt( four + ivec2( by.x, 0 ), p ), wideAt( four + ivec2( 0, by.y ), p ) ), wideAt( four + by, p ) );
 }
-` ],
-  [ `  for ( int i = 0; i < 8; i ++ ) { s[ i ] = tap( uv + stepOf( i, r ) * uTexel ); z[ i ] = dist( s[ i ] ); }
-`, `  // (read as any other part first: most pixels have no strand near them)
-  float p[ 8 ];
-  bool met = false;
-  for ( int i = 0; i < 8; i ++ ) { s[ i ] = tap( uv + stepOf( i, r ) * uTexel ); z[ i ] = dist( s[ i ] ); p[ i ] = s[ i ].r; met = met || strand( s[ i ] ); }
-  if ( met ) for ( int i = 0; i < 8; i ++ ) if ( strand( s[ i ] ) ) { p[ i ] = partOf( s[ i ] ); z[ i ] = distStrand( s[ i ] ); }
-` ],
-  [ `other = max( other, abs( s[ i ].r - idc ) );`, `other = max( other, abs( p[ i ] - idc ) );` ],
-  [ `  float ink = 0.0, nearSide = 0.0, same = 1.0;
-`, `  float ink = 0.0, nearSide = 0.0, same = 1.0;
+#endif
+
+// One ring of 8 reads at radius r (device pixels) round the pixel uv (part idc, distance zc); from: where its steps begin in uRing.
+// x: ink from edges whose near side is elsewhere (this pixel is the farther side, or level with
+// it), each read weighted by w; y: reads that found a farther part (this pixel is the near side);
+// z: 1 when every read is the same part. near: the nearest surface found (xy: its place on
+// screen, z: its distance). za, zb: the distances read, the first four and those opposite them.
+vec3 ring( vec2 uv, float idc, float zc, int from, float r, float least, float heavyK, inout vec3 near, out vec4 za, out vec4 zb ) {
+  vec4 s0 = tap( uv + uRing[ from ].xy * uTexel ), s1 = tap( uv + uRing[ from + 1 ].xy * uTexel ), s2 = tap( uv + uRing[ from + 2 ].xy * uTexel ), s3 = tap( uv + uRing[ from + 3 ].xy * uTexel ),
+    s4 = tap( uv + uRing[ from + 4 ].xy * uTexel ), s5 = tap( uv + uRing[ from + 5 ].xy * uTexel ), s6 = tap( uv + uRing[ from + 6 ].xy * uTexel ), s7 = tap( uv + uRing[ from + 7 ].xy * uTexel );
+  vec4 pa = vec4( s0.r, s1.r, s2.r, s3.r ), pb = vec4( s4.r, s5.r, s6.r, s7.r );
+  za = vec4( dist( s0 ), dist( s1 ), dist( s2 ), dist( s3 ) ); zb = vec4( dist( s4 ), dist( s5 ), dist( s6 ), dist( s7 ) );
+#ifdef STRANDS
+  // (read as any other part first: most pixels have no strand near them)
+  vec4 ma = abs( pa - 127.0 / 255.0 ), mb = abs( pb - 127.0 / 255.0 );
+  if ( least4( min( ma, mb ) ) < 0.002 ) {
+    if ( ma.x < 0.002 ) { pa.x = partOf( s0 ); za.x = distStrand( s0 ); }
+    if ( ma.y < 0.002 ) { pa.y = partOf( s1 ); za.y = distStrand( s1 ); }
+    if ( ma.z < 0.002 ) { pa.z = partOf( s2 ); za.z = distStrand( s2 ); }
+    if ( ma.w < 0.002 ) { pa.w = partOf( s3 ); za.w = distStrand( s3 ); }
+    if ( mb.x < 0.002 ) { pb.x = partOf( s4 ); zb.x = distStrand( s4 ); }
+    if ( mb.y < 0.002 ) { pb.y = partOf( s5 ); zb.y = distStrand( s5 ); }
+    if ( mb.z < 0.002 ) { pb.z = partOf( s6 ); zb.z = distStrand( s6 ); }
+    if ( mb.w < 0.002 ) { pb.w = partOf( s7 ); zb.w = distStrand( s7 ); }
+  }
+#endif
+  // (most pixels by far: the same part all round, and nothing of it stands so much as a step before this one)
+  float front = min( zc, least4( min( za, zb ) ) );
+  if ( most4( max( abs( pa - idc ), abs( pb - idc ) ) ) <= 0.002 && zc - front <= 1.6 * front * uTanPx * least ) return vec3( 0.0, 0.0, 1.0 );
+  float ink = 0.0, nearSide = 0.0, same = 1.0;
+#ifdef STRANDS
   bool sc = uStrand > 0.0 && idc >= 2.0;
-` ],
-  [ `    if ( abs( s[ i ].r - idc ) > 0.002 ) {
-`, `    bool st = uStrand > 0.0 && p[ i ] >= 2.0;
+#endif
+  vec4 qa = pa, qb = pb, ya = za, yb = zb;
+  for ( int i = 0; i < 8; i ++ ) {
+    // this read and the one opposite it; then the packs move on by one
+    float p = qa.x, z = ya.x, pj = qb.x, zj = yb.x;
+    qa = vec4( qa.yzw, pj ); qb = vec4( qb.yzw, p ); ya = vec4( ya.yzw, zj ); yb = vec4( yb.yzw, z );
+    vec4 way = uRing[ from + i ];
+    float dz = zc - z;                                 // > 0: that surface is nearer than this pixel
+    float foot = min( zc, z ) * uTanPx * way.z;        // what the step spans on the model
+    float h = 0.0, heavy = 0.0;
+#ifdef STRANDS
+    bool st = uStrand > 0.0 && p >= 2.0;
     float nearK = 1.0;
-    if ( abs( p[ i ] - idc ) > 0.002 ) {
-` ],
-  [ `      h = max( farSide, 0.62 * level );
-`, `      if ( st || sc ) {
+#endif
+    if ( abs( p - idc ) > 0.002 ) {
+      same = 0.0;
+      // another part (or the background): the far side takes the line; level with each other
+      // (two parts in contact), both sides take a lighter one
+      float farSide = smoothstep( 0.6 * foot, 1.4 * foot, dz );
+      float level = 1.0 - smoothstep( 0.6 * foot, 1.4 * foot, abs( dz ) );
+#ifdef STRANDS
+      if ( st || sc ) {
         float kT = 1.0, kC = 1.0;
-        if ( st ) kT = smoothstep( uStrandW.x * r, uStrandW.y * r, wide( uv + stepOf( i, r ) * uTexel, p[ i ] ) );
+        if ( st ) kT = smoothstep( uStrandW.x * r, uStrandW.y * r, wide( uv + way.xy * uTexel, p ) );
         if ( sc && dz < 1.4 * foot ) kC = smoothstep( gInW.x, gInW.y, gWC );   // (level with it or in front of it)
         if ( sc && farSide > 0.0 ) {
           // the edge of something in front of the strand, or only what the strand lies on, rising
           // on this side? The second when the same part shows again right across the strand and
           // the strand is in front of the line between the two
-          vec2 e = stepOf( i, r );
-          vec2 b = floor( - e / length( e ) * ( 1.5 * gWC + 2.0 ) + 0.5 );
+          vec2 b = floor( - way.xy / way.z * ( 1.5 * gWC + 2.0 ) + 0.5 );
           vec4 sb = tap( uv + b * uTexel );
-          if ( abs( partOf( sb ) - p[ i ] ) <= 0.002 ) {
-            float le = length( e ), lb = length( b ), zb = strand( sb ) ? distStrand( sb ) : dist( sb );
-            farSide *= 1.0 - smoothstep( - 0.6 * foot, - 0.2 * foot, ( z[ i ] * lb + zb * le ) / ( le + lb ) - zc );
+          if ( abs( partOf( sb ) - p ) <= 0.002 ) {
+            float lb = length( b ), zb2 = strand( sb ) ? distStrand( sb ) : dist( sb );
+            farSide *= 1.0 - smoothstep( - 0.6 * foot, - 0.2 * foot, ( z * lb + zb2 * way.z ) / ( way.z + lb ) - zc );
           }
         }
         farSide *= kT;
         level *= min( kT, kC );
         nearK = min( kT, kC );
       }
+      nearSide += smoothstep( 0.6 * foot, 1.4 * foot, - dz ) * nearK;
+#else
+      nearSide += smoothstep( 0.6 * foot, 1.4 * foot, - dz );
+#endif
       h = max( farSide, 0.62 * level );
-` ],
-  [ `      nearSide += smoothstep( 0.6 * foot, 1.4 * foot, - dz );
-`, `      nearSide += smoothstep( 0.6 * foot, 1.4 * foot, - dz ) * nearK;
-` ],
-  [ `      float goesOn = abs( s[ j ].r - idc ) > 0.002 ?`, `      float goesOn = abs( p[ j ] - idc ) > 0.002 ?` ],
-  [ `      h = step_ * goesOn;
-`, `      h = step_ * goesOn;
+      heavy = farSide * smoothstep( 2.0 * foot, 8.0 * foot, dz );
+    } else {
+      // the same part: a real step (a fold in front of this pixel), not a slope and not a
+      // valley: the surface goes on smoothly on the other side of the pixel
+      float step_ = smoothstep( 1.6 * foot, 3.2 * foot, dz );
+      float goesOn = abs( pj - idc ) > 0.002 ? 0.0 : 1.0 - smoothstep( 0.35 * dz, 0.6 * dz, abs( zj - zc ) );
+      h = step_ * goesOn;
+#ifdef STRANDS
       // (a strand that passes in front of itself: by the width of the nearer stretch)
-      if ( st && h > 0.0 ) h *= smoothstep( uStrandW.x * r, uStrandW.y * r, wide( uv + stepOf( i, r ) * uTexel, p[ i ] ) );
-` ],
-  [ `  float idc = c.r, zc = dist( c );
+      if ( st && h > 0.0 ) h *= smoothstep( uStrandW.x * r, uStrandW.y * r, wide( uv + way.xy * uTexel, p ) );
+#endif
+      heavy = h * smoothstep( 6.0 * foot, 20.0 * foot, dz ) * 0.6;
+    }
+    // (heavier on the side away from the light)
+    ink += h * mix( 1.0, mix( 0.3, 1.0, heavy ) * way.w, heavyK );
+    if ( h > 0.01 && z < near.z ) near = vec3( uv + way.xy * uTexel, z );
+  }
+  return vec3( ink, nearSide, same );
+}
+
+// How much the surface bends across the pixel along d, from the reads rc away on both sides (a: its slope towards the one, b: its slope away from the
+// other, as tangents; t: the tangent of the bend between them, > 0 in a groove, < 0 on a ridge). A flat or evenly sloping surface does not bend,
+// however steep. x: how much of a line that gives, y: the slope from the one to the other, z: the bend
+vec3 bendAt( vec2 uv, float idc, float zc, vec2 d, float rc, float groove, float ridge ) {
+  vec2 st = floor( d * rc + 0.5 );
+  vec4 s1 = tap( uv + st * uTexel ), s2 = tap( uv + floor( - d * rc + 0.5 ) * uTexel );
+  if ( abs( s1.r - idc ) > 0.002 || abs( s2.r - idc ) > 0.002 ) return vec3( 0.0, 0.0, 1.0 );
+  float foot = zc * uTanPx * length( st ), z1 = dist( s1 ), z2 = dist( s2 );
+  float a = ( zc - z1 ) / foot, b = ( z2 - zc ) / foot, t = ( a - b ) / max( 1.0 + a * b, 0.08 );
+  return vec3( max( smoothstep( groove, groove * 1.8, t ), 0.85 * smoothstep( ridge, ridge * 1.8, - t ) ), ( z2 - z1 ) / ( 2.0 * foot ), max( abs( a - b ), 1e-4 ) );
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy * uTexel;
+  vec4 c = tap( uv );
+  float idc = c.r, zc = dist( c ), pc = idc;           // (pc: the part's number again, but a strand's own)
   float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
-`, `  float idc = c.r, zc = dist( c ), pc = idc;            // (pc: the part's number again, but a strand's own)
-  float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
+#ifdef STRANDS
   gInW = uStrandW.zw * rIn; gCap = capOf( rOut, rIn );
   if ( strand( c ) ) { pc = partOf( c ); zc = distStrand( c ); gWC = wide( uv, pc ); }
-` ],
-  [ `  vec3 o = ring( uv, idc, zc, rOut, 1.0, near, zo );
-`, `  vec3 o = ring( uv, pc, zc, rOut, 1.0, near, zo );
-` ],
-  // (a strand is a smooth tube: no crease lines on it, so the reads of that step are all of the
-  // pixel's own part, which is no strand, and the step stands as it is)
-  [ `  bool part = idc < 0.999 && uCrease > 0.0;
-`, `  bool part = idc < 0.999 && uCrease > 0.0 && pc < 2.0;
-` ],
-  [ `  vec3 n = ring( uv, idc, zc, rIn, 0.0, near, zi );
-`, `  vec3 n = ring( uv, pc, zc, rIn, 0.0, near, zi );
-` ],
-] );
+#endif
+  vec3 near = vec3( uv, zc );
+  vec4 za, zb;
+  vec3 o = ring( uv, pc, zc, 0, rOut, uLeast.x, 1.0, near, za, zb );
+  // Creases inside the part: how much the surface bends across this pixel, measured over a wider span (bendAt).
+  // (A strand is a smooth tube: none on it)
+  vec4 cr = vec4( 0.0 ), sOut = vec4( 0.0 ), bend = vec4( 1.0 );
+  float crMax = 0.0;
+  bool part = idc < 0.999 && uCrease > 0.0 && pc < 2.0;
+  // (Such lines are off for all but detailed teeth, and then only a wall still takes one: the bottom of a cleft between two of them, or a fold.
+  // Everywhere else these eight reads were in vain, half of what the pass cost on a part that fills the screen: 2 of 10 ms on an M1)
+  if ( part && ( idc > 0.5 ? uGroove.y : uGroove.x ) >= ${ CREASE_OFF.toFixed( 1 ) } ) part = most4( max( abs( zc - za ), abs( zc - zb ) ) ) > 1.5 * zc * uTanPx * rOut;
+  if ( part ) {
+    // the span is never more than a few millimetres on the model: seen from far away a small
+    // part bends as a whole across it, and its crease lines fade out (they come back zooming in)
+    float rcCss = min( uCreaseR, ( idc > 0.5 ? uCreaseMm.y : uCreaseMm.x ) * 0.001 / ( zc * uTanPx * uPx ) );
+    float fade = smoothstep( 1.8, 3.6, rcCss );
+    float rc = max( rcCss * uPx, 2.0 );
+    // (teeth, whose models are fine and smooth, take a line from a gentler bend than bones,
+    // whose coarse facets would show)
+    float groove = idc > 0.5 ? uGroove.y : uGroove.x, ridge = idc > 0.5 ? uRidge.y : uRidge.x;
+    vec3 b0 = bendAt( uv, idc, zc, vec2( 1.0, 0.0 ), rc, groove, ridge ), b1 = bendAt( uv, idc, zc, vec2( 0.7071, 0.7071 ), rc, groove, ridge ),
+      b2 = bendAt( uv, idc, zc, vec2( 0.0, 1.0 ), rc, groove, ridge ), b3 = bendAt( uv, idc, zc, vec2( - 0.7071, 0.7071 ), rc, groove, ridge );
+    cr = fade * vec4( b0.x, b1.x, b2.x, b3.x ); sOut = vec4( b0.y, b1.y, b2.y, b3.y ); bend = vec4( b0.z, b1.z, b2.z, b3.z );
+    crMax = most4( cr );
+  }
+  if ( o.z > 0.5 && crMax < 0.02 ) discard;            // nothing near: most pixels end here
+  vec3 n = ring( uv, pc, zc, 8, rIn, uLeast.y, 0.0, near, za, zb );
+  // the crease's line is drawn only along its middle: where the surface right at the pixel runs
+  // parallel to the chord of the wide span (the bottom of the groove, the top of the ridge)
+  float crease = 0.0;
+  if ( crMax >= 0.02 && n.z > 0.5 ) {
+    vec4 sIn = ( zb - za ) / ( 2.0 * zc * uTanPx * vec4( uRing[ 8 ].z, uRing[ 9 ].z, uRing[ 10 ].z, uRing[ 11 ].z ) );
+    crease = max( 0.0, most4( cr * ( 1.0 - smoothstep( uFine, 2.0 * uFine, abs( sIn - sOut ) / bend ) ) ) );
+  }
+  // the weight along the line: noise fixed to the model, its grain following the zoom
+  // (only the farther side of an edge and a crease take ink that goes by it)
+  float swell = 1.0;
+  if ( uWobble > 0.0 && near.z < uFar * 0.99 && ( o.x > 0.0 || crease > 0.0 ) ) {
+    vec4 p = uProjInv * vec4( near.xy * 2.0 - 1.0, - 1.0, 1.0 );
+    vec3 view = p.xyz / p.w;
+    view *= near.z / max( - view.z, 1e-6 );
+    vec3 world = ( uCamWorld * vec4( view, 1.0 ) ).xyz;
+    float lambda = near.z * uTanPx * uPx * 46.0;       // one swell every 46 CSS pixels or so
+    float lv = log2( max( lambda, 1e-6 ) ), lo = exp2( floor( lv ) );
+    float v = mix( vnoise( world / lo ), vnoise( world / ( 2.0 * lo ) ), fract( lv ) );
+    swell = 1.0 + uWobble * ( smoothstep( 0.2, 0.8, v ) * 2.0 - 1.0 );
+  }
+  float far = smoothstep( 0.55, 2.4, n.x + o.x * swell * 0.9 );
+  float nearA = 0.8 * smoothstep( 0.4, 3.4, n.y );
+  float a = max( max( far, nearA ), crease * uCrease * mix( 0.75, 1.0, swell * 0.5 ) ) * uK;
+  if ( a < 0.004 ) discard;
+  vec3 col = linearToOutputTexel( vec4( uInk, 1.0 ) ).rgb;
+  gl_FragColor = vec4( col * a, a );
+}`;
+const INK_FRAG_STRAND = '#define STRANDS\n' + INK_FRAG;
+
+// How wide each strand is on screen, at every point of it (a share of capOf; no strand: 0): a picture of its own beside the map, drawn on the ink
+// pass's squares before that pass reads it (2026-12-28, speed). The ink pass measured this itself, for every read that met a strand anew: up to a
+// hundred reads and more at a point beside one. On an Apple M1 with the whole body and every layer on that was 4 of the 14.5 ms a picture took, and
+// zoomed in 22 of 34; measured once for every point it was still 2.
+// uFour: in the pictures of a movement four points share a number, and beside it stands which strand's it is. (No line depends on it before a strand
+// is seven points wide, close up on an iPad; the fringe of its line is up to a quarter lighter or darker here and there than in the picture that stays.)
+const WIDE_FRAG = /* glsl */`
+// edge-ink widths
+uniform sampler2D tId;
+uniform vec2 uTexel;
+uniform float uPx;
+uniform float uReach;
+uniform bool uFour;
+${ STRAND_READ }
+float tap( vec2 uv ) { return partOf( textureLod( tId, uv, 0.0 ) ); }
+// the four directions to look in (and their opposite ones)
+vec2 way( int k ) { return k == 0 ? vec2( 1.0, 0.0 ) : k == 1 ? vec2( 0.7071, 0.7071 ) : k == 2 ? vec2( 0.0, 1.0 ) : vec2( - 0.7071, 0.7071 ); }
+// Read along the eight directions from a point of it, as far as gCap, in steps of half the inner radius and then a whole one.
+float gUnit, gCap, gThin;
+// how far it goes on from uv in direction d (enough: no need to read further)
+float along( vec2 uv, float p, vec2 d, float enough ) {
+  vec2 was = vec2( 0.0 );
+  float run = 0.0;
+  for ( int m = 1; m <= 10; m ++ ) {
+    vec2 st = floor( d * gUnit * ( m <= 6 ? 0.5 * float( m ) : float( m ) - 3.0 ) + 0.5 );
+    if ( st == was ) continue;
+    if ( abs( tap( uv + st * uTexel ) - p ) > 0.002 ) break;
+    was = st; run = length( st );
+    if ( run >= enough ) break;
+  }
+  return run;
+}
+// straight across through uv in direction d and the opposite one (most: no need to read further)
+float across( vec2 uv, float p, vec2 d, float most ) {
+  float len = 1.0 + along( uv, p, d, most - 1.0 );
+  return len >= most ? len : len + along( uv, p, - d, most - len );
+}
+bool same( vec2 uv, float p, vec2 st ) { return abs( tap( uv + st * uTexel ) - p ) <= 0.002; }
+// The shortest of the four ways across, evened out with the same one a point further along the strand on either side (a strand two points
+// wide is one, two or three wide point by point). Under gThin it takes no line whatever the rest says: no more reads.
+void main() {
+  vec2 at = ( uFour ? 2.0 * floor( gl_FragCoord.xy ) + 0.5 : gl_FragCoord.xy ) * uTexel, uv = at;
+  gl_FragColor = vec4( 0.0 );
+  float p = tap( uv );
+  // (of four: the first that is a strand's)
+  if ( uFour ) {
+    if ( p < 2.0 ) { uv = at + vec2( uTexel.x, 0.0 ); p = tap( uv ); }
+    if ( p < 2.0 ) { uv = at + vec2( 0.0, uTexel.y ); p = tap( uv ); }
+    if ( p < 2.0 ) { uv = at + uTexel; p = tap( uv ); }
+  }
+  if ( p < 2.0 ) return;
+  float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 ), whose = ( p - 2.0 ) / 255.0;
+  gUnit = rIn; gCap = capOf( rOut, rIn ); gThin = min( uStrandW.x, uStrandW.z ) * rIn;
+  // (well inside a wide one: no line reaches here, so nobody asks)
+  if ( uFour ) {
+    float r = rOut + 2.0;
+    vec2 a = floor( vec2( r, - r ) + 0.5 ), b = floor( vec2( 0.7071 * r, - 0.7071 * r ) + 0.5 );
+    if ( same( uv, p, vec2( a.x, 0.0 ) ) && same( uv, p, vec2( a.y, 0.0 ) ) && same( uv, p, vec2( 0.0, a.x ) ) && same( uv, p, vec2( 0.0, a.y ) )
+      && same( uv, p, b.xx ) && same( uv, p, b.yy ) && same( uv, p, b.xy ) && same( uv, p, b.yx ) ) { gl_FragColor = vec4( 1.0, whose, 0.0, 1.0 ); return; }
+  }
+  float w = gCap; vec2 best = way( 0 );
+  for ( int k = 0; k < 4; k ++ ) {
+    vec2 d = way( k );
+    float len = across( uv, p, d, w );
+    if ( len < w ) { w = len; best = d; }
+    if ( w <= gThin ) break;
+  }
+  if ( w > gThin && w < gCap ) {
+    vec2 on = floor( vec2( - best.y, best.x ) + 0.5 );   // (a point further along the strand)
+    float sum = w, n = 1.0;
+    if ( same( uv, p, on ) ) { sum += across( uv + on * uTexel, p, best, gCap ); n += 1.0; }
+    if ( same( uv, p, - on ) ) { sum += across( uv - on * uTexel, p, best, gCap ); n += 1.0; }
+    w = sum / n;
+  }
+  gl_FragColor = vec4( w / gCap, whose, 0.0, 1.0 );
+}`;
+
 // the strands have their own number and line only where all three of their shaders could be made
-const STRANDS = !! ( INK_FRAG_STRAND && ID_VERT_BATCH_STRAND && ID_FRAG_BATCH_STRAND );
+const STRANDS = !! ( ID_VERT_BATCH_STRAND && ID_FRAG_BATCH_STRAND );
 
 // the same sixteen numbers?
 function sameNumbers( a, b ) {
@@ -570,7 +553,8 @@ export class EdgeInk {
       uFar: this.far,
       uTanPx: { value: 0.001 },
       uReach: { value: 2.3 },
-      uThin: { value: 0.25 },
+      uRing: { value: new Float32Array( 64 ) },
+      uLeast: { value: new THREE.Vector2( 1, 1 ) },
       uCreaseR: { value: 5 },
       uGroove: { value: new THREE.Vector2( CREASE_OFF, TOOTH_CREASE[ 0 ] ) },   // bones: off, the model facets drew stray strokes
       uRidge: { value: new THREE.Vector2( CREASE_OFF, TOOTH_CREASE[ 1 ] ) },
@@ -579,7 +563,6 @@ export class EdgeInk {
       uFine: { value: 0.12 },
       uK: { value: 0.96 },
       uInk: { value: new THREE.Color() },
-      uLight2: { value: new THREE.Vector2( - 0.66, 0.75 ) },
       uProjInv: { value: new THREE.Matrix4() },
       uCamWorld: { value: new THREE.Matrix4() },
       uWobble: { value: 0.45 },
@@ -622,6 +605,8 @@ export class EdgeInk {
     // 2026-12-17 (asked: outlines too thick, inner lines lost zoomed out): 2.7 / 2.2 / 1.5 drew a
     // contour so heavy that, zoomed out, it ran over the thin inner lines; now it thins with the zoom (2.0 close up was a bit too thin)
     this.R = 2.4; this.maxMm = 1.2; this.minR = 1.0;
+    this.thin = 0.25;                                // weight of a heavy line on its lit side (1 = the same all round)
+    this._light = new THREE.Vector2( - 0.66, 0.75 ); // towards the light, on screen
     // the line of a nerve or vessel follows its width on screen (false: as any other part's, for the tests)
     this.strandLines = true;
     this.lastCalls = 0;
@@ -633,6 +618,22 @@ export class EdgeInk {
       minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, stencilBuffer: false,
       generateMipmaps: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, colorSpace: THREE.NoColorSpace,
     } );
+  }
+
+  // The reads of the ink pass's two rings (INK_FRAG: uRing), for this picture's size and light. A read lands on a whole pixel
+  _rings() {
+    const u = this.material.uniforms, a = u.uRing.value, f = Math.fround, out = Math.max( f( f( u.uReach.value ) * f( u.uPx.value ) ), 1 );
+    let at = 0;
+    for ( const r of [ out, Math.max( f( out * 0.5 ), 1 ) ] ) {
+      let least = Infinity;
+      for ( const [ x, y ] of RING ) {
+        const sx = Math.floor( f( f( f( x ) * r ) + 0.5 ) ), sy = Math.floor( f( f( f( y ) * r ) + 0.5 ) ), long = Math.hypot( sx, sy );
+        const t = Math.min( 1, Math.max( 0, x * this._light.x + y * this._light.y + 0.35 ) );   // (0: on the lit side, 1: away from the light)
+        a[ at ] = sx; a[ at + 1 ] = sy; a[ at + 2 ] = long; a[ at + 3 ] = this.thin + ( 1 - this.thin ) * t * t * ( 3 - 2 * t );
+        least = Math.min( least, long ); at += 4;
+      }
+      if ( at === 32 ) u.uLeast.value.x = least; else u.uLeast.value.y = least;
+    }
   }
 
   // The off-screen picture in this size. Two are kept, the one at rest and the one of a movement: a change of size makes
@@ -1010,7 +1011,8 @@ export class EdgeInk {
     u.uProjInv.value.copy( cam.projectionMatrixInverse );
     u.uCamWorld.value.copy( cam.matrixWorld );
     const l = shared.uLightDir.value;
-    u.uLight2.value.set( l.x, l.y ).normalize();
+    this._light.set( l.x, l.y ).normalize();
+    this._rings();
     this.far.value = cam.far;
     const swapped = this._swapped;
     swapped.length = 0;
