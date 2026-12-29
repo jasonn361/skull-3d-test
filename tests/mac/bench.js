@@ -345,6 +345,41 @@
       return 'through';
     },
     async short() { return DO.replay( true ); },
+    // What the outlines cost by the way their shaders are written (inks.json: their texts in several stages), and what is left of a picture when less and
+    // less of it is drawn: all on the same picture, one after the other, round by round. Each: the least and the middle round, ms a picture
+    async inks() {
+      const v = V(), I = v.ink, base = I.strandMaterial, wide = I._wide, wideBase = wide.material, texts = { now: {}, ...await ( await fetch( new URL( 'tests/mac/inks.json', location.href ) ) ).json() }, rounds = quick ? 1 : 7;
+      const old = { uThin: { value: 0.25 }, uLight2: { value: I._light } }, wear = ( m, text ) => { if ( ! text ) return m; const c = m.clone(); c.uniforms = { ...m.uniforms, ...old }; c.fragmentShader = text; return c; };
+      const mats = Object.entries( texts ).map( ( [ name, t ] ) => [ name, wear( base, t.ink ), wear( wideBase, t.wide ) ] );
+      const measure = async ( tag, how ) => {
+        const logs = {};
+        try { for ( const [ name, a, b ] of mats ) { I.strandMaterial = a; wide.material = b; logs[ name ] = record( how ); } } finally { I.strandMaterial = base; wide.material = wideBase; }
+        const log = logs.now, without = ( ...not ) => log.filter( ( e ) => ! not.includes( e.kind ) ), bad = v.renderer.getContext().getError();
+        Object.assign( logs, {
+          'no widths': without( 'widths' ), 'no outlines': without( 'widths', 'ink' ), 'no lines': without( 'lines' ), 'no outlines, no lines': without( 'widths', 'ink', 'lines', 'other' ), 'no outlines, no lines, no put': without( 'widths', 'ink', 'lines', 'other', 'put' ),
+        } );
+        for ( const k of [ 'no outlines', 'no outlines, no lines', 'no outlines, no lines, no put' ] ) logs[ 'one triangle each, ' + k ] = small( logs[ k ] );
+        const names = Object.keys( logs ), rows = Object.fromEntries( names.map( ( k ) => [ k, [] ] ) );
+        for ( let round = 0; round < rounds; round ++ ) for ( let i = 0; i < names.length; i ++ ) {
+          const name = names[ ( i + round * 5 ) % names.length ], list = logs[ name ];
+          give( list, quick ? 1 : 3 );
+          let a = now(); give( list, quick ? 1 : 4 ); const n = quick ? 1 : Math.max( 4, Math.min( 40, Math.round( 110 / Math.max( 0.5, ( now() - a ) / 4 ) ) ) );
+          a = now(); give( list, n ); rows[ name ].push( ( now() - a ) / n );
+          await wait( 10 );
+        }
+        await say( 'inks ' + tag, { rows: Object.fromEntries( names.map( ( k ) => { const r = rows[ k ].sort( ( x, y ) => x - y ); return [ k, [ r2( r[ 0 ] ), r2( r[ r.length >> 1 ] ) ] ]; } ) ), once: v.once.why, size: [ v.picture.w, v.picture.h ], squares: I.lastMask?.on ?? null, bad, failed: I.failed } );
+      };
+      const at = ( ratio ) => { v.forcedRatio = ratio; v.setRatioNow( ratio ); };
+      await alone( async () => {
+        at( 2 ); await measure( 'slow', 'move' );
+        const d = v.camera.position.clone().sub( v.controls.target ), was = v.camera.position.clone();
+        v.camera.position.copy( v.controls.target ).addScaledVector( d, 0.35 ); v.controls.update();
+        await measure( 'close, slow', 'move' ); await measure( 'close, rest', 'full' );
+        at( 1 ); await measure( 'close, slow, size 1', 'move' ); at( 2 );
+        v.camera.position.copy( was ); v.controls.update();
+      } );
+      return 'through';
+    },
     // The new way of drawing a movement (js/once.js) beside the old one, dot by dot, on this chip: several moments, and a few pictures of them.
     // (tests/ipad/moving_fn.mjs onceSame draws both; off: dots that differ, plain: by more than 8 of 255)
     async same() {
