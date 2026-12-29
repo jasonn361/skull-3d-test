@@ -56,6 +56,16 @@ export class Anchor {
     if ( this.near < Infinity ) { this.near = Infinity; this.v._zoomLimit(); }
   }
 
+  // A view is put back that was looked at from so near: it may be again. (The point it was turned round is not kept with a
+  // view: looked for)
+  back( away ) {
+    const c = this.v.controls;
+    this.ask();
+    if ( ! ( away < c.minDistance ) ) return;
+    this.near = away; this.v._zoomLimit();
+    c.minDistance = Math.min( c.minDistance, away ); // (at once, also while the parts are on their way apart)
+  }
+
   // How far away what she looks at is, metres: the width of the lines and how fine a moving model is drawn go by it. That is
   // the distance to the target, but the target goes to another depth when the point is looked for, and no line may get
   // thinner in that moment: it stays, and becomes the distance to the target during the next zoom or flight.

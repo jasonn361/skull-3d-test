@@ -178,6 +178,7 @@ export function showView( app, view ) {
     v.camera.position.fromArray( view.cam );
     v.controls.target.fromArray( view.target );
     v._updateMaxDistance(); // (as far away as it was stored)
+    v.anchor.back( v.camera.position.distanceTo( v.controls.target ) ); // (and as near)
     v.controls.update();
   }
   v.requestRender();

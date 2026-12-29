@@ -3941,7 +3941,8 @@ export class Viewer {
       this._ownUpdate = false;
       [ c.minDistance, c.maxDistance ] = lim;
     };
-    if ( ! to.round ) { if ( this.anchor.at ) free(); this.anchor.drop( to.whole || to.back ); }
+    if ( ! to.round ) { if ( this.anchor.at ) free(); this.anchor.drop( to.whole ); }
+    if ( to.back ) this.anchor.back( to.radius );
     this._updateMaxDistance( to.target, to.back ? to.radius : undefined ); // (back: a view she had is put back, however far away it was)
     free();
     const s0 = this._toFrame( this.camera.position.clone().sub( c.target ) );
