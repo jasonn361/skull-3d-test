@@ -1,7 +1,18 @@
 #!/usr/bin/env python3
-"""Muscle ends as the Võ Trường Toản (VTT) lecture has them.
+"""Muscle ends as the books of each language have them: Vietnamese after the Võ Trường Toản (VTT) lecture, English after
+the English books (Terminologia Anatomica, Gray's, Moore, OpenStax).
 
-On 2026-12-22 every origin and insertion line of the 205 muscles was read against the VTT book, and twelve said
+The person, 2026-12-28: "For the English why are we referring to Vietnamese textbooks? There are plenty of English sources.
+Did i not tell you that differs languages should have different versions of information localized specifically for that
+language?!" So `vi` and `en` of a fact here are two texts, each after its own books, and neither is a translation of the
+other. `sources` is one list: the language of each source stands in content/sources.json, and each language has two of its
+own or, in Vietnamese, the book and the texts that name the same places. What the English books say of each end, and where:
+/mnt/project-files/wording/english-sources/muscle-ends.md. Where the two books name other ENDS:
+  - ROWS writes the bones' rows of both languages, each with its "langs" (js/content.js langOk)
+  - TURNED writes the two landmark cards of a muscle whose ends change places (rectus abdominis)
+  - muscle_ends.py has the rows of the muscle's own pack (VI, EN), tools/soft_questions/ends.py the answers (ENDS_EN)
+
+How the Vietnamese ends came about. On 2026-12-22 every origin and insertion line of the 205 muscles was read against the VTT book, and twelve said
 something else than the book. The person: "Follow the vtt book". Ten follow it here. Two are misprints of the book
 and stay as they are: obliquus capitis inferior arises from the axis (p. 36 prints the atlas for both ends), and the
 levatores costarum from C7 (p. 58 prints T7; the book's own nerve line shows it).
@@ -13,7 +24,7 @@ and on the card of the bone. For each end below this tool writes
     the skin below the chin alone), the texts that name the same places. A bone's own sentence on the muscle says
     "attaches to", as the pubic crest's always did: which end it is stands in the row
   - every card line that stands on that fact alone
-  - the rows of the bones' packs that named an end the other way round (rectus abdominis)
+  - the rows of the bones' packs that name an end the other way round in one language (rectus abdominis)
 The rows of the muscles' own packs come from muscle_ends.py (muscles.py), the painted areas from
 tools/soft_landmarks/build.py --only part:end (attach_extra.json for the skin of the platysma), the questions from
 tools/soft_questions (ends.py, then build.py --keep). The builders' own tables say the same lines
@@ -42,22 +53,25 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/
 VTT = 'vtt-bai-giang-giai-phau-2026'
 YHN_TRUNK, YHN_FOOT, YHN_HEAD = 'tyh-co-mac-co-than', 'tyh-co-cang-chan-ban-chan', 'tyh-co-dau'
 RIBS = ['rib_%d_r' % n for n in (1, 2, 3, 4)]
+PUBIC_CREST = dict(vi='Cơ thẳng bụng bám vào mào mu.', en='Rectus abdominis arises from the pubic crest.', relation='insertion', sources=[VTT, 'wp-pubis', 'grays-hip-bone'])
 
-# (pack, fact): what the fact says now. vi and en: its text (left out: the text stays). The page of the book beside each
+# (pack, fact): what the fact says now. vi and en: its text, each after its own books (left out: the text stays). The page of
+# the VTT book beside each; `bones` are those that the model shows
 FACTS = {
-    # rectus abdominis, p. 63: from the xiphoid process and the cartilages down to the pubis
+    # rectus abdominis, p. 63: from the xiphoid process and the cartilages down to the pubis. In every English book it arises from
+    # the pubis and inserts above (Gray's, Moore, OpenStax, Duke, TeachMeAnatomy, Wikipedia)
     ('thorax_muscles', 'f.rectus_abdominis.origin'): dict(
-        vi='Nguyên ủy: mặt trước mỏm mũi kiếm và các sụn sườn V đến VII.', en='Origin: the anterior surface of the xiphoid process and costal cartilages 5 to 7.',
+        vi='Nguyên ủy: mặt trước mỏm mũi kiếm và các sụn sườn V đến VII.', en='Origin: the pubic crest and the pubic symphysis.',
         bones=['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'],
         sources=[VTT, 'duke-abdominal-wall', 'wp-rectus-abdominis']),
     ('thorax_muscles', 'f.rectus_abdominis.insertion'): dict(
-        vi='Bám tận: xương mu, ở mào mu và khớp mu.', en='Insertion: pubis, at the pubic crest and pubic symphysis.',
+        vi='Bám tận: xương mu, ở mào mu và khớp mu.', en='Insertion: the xiphoid process and costal cartilages 5 to 7.',
         bones=['hip_bone.pubic_crest', 'joint.pubic_symphysis'], sources=[VTT, 'duke-abdominal-wall', 'wp-rectus-abdominis']),
     ('thorax', 'f.xiphoid_process.rectus_abdominis'): dict(
-        vi='Cơ thẳng bụng bám vào mặt trước mỏm mũi kiếm.', en='Rectus abdominis attaches to the anterior surface of the xiphoid process.',
+        vi='Cơ thẳng bụng bám vào mặt trước mỏm mũi kiếm.', en='Rectus abdominis inserts on the anterior surface of the xiphoid process.',
         relation='origin', sources=[VTT, 'kh-sternum', 'wp-xiphoid-process']),
-    ('lower_limb', 'f.hip_bone.pubic_crest.rectus_abdominis'): dict(relation='insertion', sources=[VTT, 'wp-pubis', 'grays-hip-bone']),
-    ('pelvis', 'f.hip_bone.pubic_crest.rectus_abdominis'): dict(relation='insertion', sources=[VTT, 'wp-pubis', 'grays-hip-bone']),
+    ('lower_limb', 'f.hip_bone.pubic_crest.rectus_abdominis'): PUBIC_CREST,
+    ('pelvis', 'f.hip_bone.pubic_crest.rectus_abdominis'): PUBIC_CREST,
     # levator labii superioris, p. 32
     ('head_muscles', 'f.muscle.levator_labii_superioris.origin'): dict(
         vi='Nguyên ủy: bờ ngoài ổ mắt và mặt ngoài xương gò má.', en='Origin: the lateral margin of the orbit and the lateral surface of the zygomatic bone.',
@@ -77,21 +91,21 @@ FACTS = {
         sources=[VTT, YHN_FOOT]),
     # flexor digiti minimi brevis of the foot, p. 132
     ('lower_limb_muscles', 'f.m.flexor_digiti_minimi_brevis.o'): dict(
-        vi='Nguyên ủy: lồi xương hộp và nền xương đốt bàn chân V.', en='Origin: the tuberosity of the cuboid and the base of the fifth metatarsal.',
-        sources=[VTT, YHN_FOOT]),
+        vi='Nguyên ủy: lồi xương hộp và nền xương đốt bàn chân V.', en='Origin: the base of the fifth metatarsal.',
+        sources=[VTT, YHN_FOOT, 'tma-foot-muscles', 'openstax-ap2e-lower-limb-muscles']),
     # flexor pollicis brevis, p. 93
     ('upper_limb_muscles', 'f.upper_limb_muscles.flexor_pollicis_brevis.origin.1'): dict(
         vi='Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang (đầu nông), ở xương thê và xương cả (đầu sâu).',
         en='Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium (superficial head), and from the trapezoid and the capitate (deep head).',
-        bones=['trapezium.tubercle', 'trapezoid', 'capitate'], sources=[VTT, 'wp-flexor-pollicis-brevis']),
+        bones=['trapezium.tubercle', 'trapezoid', 'capitate'], sources=[VTT, 'wp-flexor-pollicis-brevis', 'els-flexor-pollicis-brevis']),
     # flexor carpi radialis, p. 88
     ('upper_limb_muscles', 'f.upper_limb_muscles.flexor_carpi_radialis.insertion.2'): dict(
-        vi='Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II.', en='Flexor carpi radialis inserts on the base of the second metacarpal.',
-        bones=['metacarpal_2.base'], sources=[VTT, 'wp-flexor-carpi-radialis']),
+        vi='Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II.', en='Flexor carpi radialis inserts on the bases of the second and third metacarpals.',
+        bones=['metacarpal_2.base'], sources=[VTT, 'tma-anterior-forearm', 'wp-list-skeletal-muscles']),
     # extensor digiti minimi, p. 90
     ('upper_limb_muscles', 'f.upper_limb_muscles.extensor_digiti_minimi.insertion.2'): dict(
-        vi='Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.', en='Extensor digiti minimi inserts on the dorsal surface of the proximal phalanx of the little finger.',
-        bones=['proximal_phalanx_hand_5'], sources=[VTT, 'wp-list-skeletal-muscles']),
+        vi='Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.', en='Extensor digiti minimi inserts on the extensor expansion over the dorsum of the proximal phalanx of the little finger.',
+        bones=['proximal_phalanx_hand_5'], sources=[VTT, 'wp-list-skeletal-muscles', 'gray1918-forearm-muscles']),
     # pectoralis major, p. 83 and 84: "Phần đòn: bám vào 2/3 trong bờ trước xương đòn. Phần ức sườn: bám vào xương ức, sụn sườn I
     # đến 6 và xương sườn 5 đến 6. Phần bụng: bám vào bao cơ thẳng bụng." (in front of the ribs that sheath is the aponeurosis of
     # the external oblique alone, as the other two texts say)
@@ -124,12 +138,16 @@ FACTS = {
         vi='Nâng các xương sườn trên.', en='Elevates the upper ribs.', sources=[VTT, 'tma-back-intermediate', 'wp-serratus-posterior-superior']),
 }
 
-# (pack, row): the row of a bone's pack that named the end the other way round -> (its id now, the end it is)
+# (pack, muscle, place): a bone's rows that name another end in each language. The pack keeps one row for each, with its "langs"
 ROWS = {
-    ('thorax', 'r.muscle.rectus_abdominis.insertion.xiphoid_process'): ('r.muscle.rectus_abdominis.origin.xiphoid_process', 'origin'),
-    ('lower_limb', 'r.muscle.rectus_abdominis.origin.hip_bone.pubic_crest'): ('r.muscle.rectus_abdominis.insertion.hip_bone.pubic_crest', 'insertion'),
-    ('pelvis', 'r.muscle.rectus_abdominis.origin.hip_bone.pubic_crest'): ('r.muscle.rectus_abdominis.insertion.hip_bone.pubic_crest', 'insertion'),
+    ('thorax', 'muscle.rectus_abdominis', 'xiphoid_process'): {'vi': 'origin', 'en': 'insertion'},
+    ('lower_limb', 'muscle.rectus_abdominis', 'hip_bone.pubic_crest'): {'vi': 'insertion', 'en': 'origin'},
+    ('pelvis', 'muscle.rectus_abdominis', 'hip_bone.pubic_crest'): {'vi': 'insertion', 'en': 'origin'},
 }
+
+# (pack, muscle): its landmark cards ".origin" and ".insertion" lie where the Vietnamese book has them; in the English books that
+# place is the other end. The card keeps its id (notes and progress stand on it) and has the English name and line of that end
+TURNED = {('thorax_muscles', 'muscle.rectus_abdominis'): {'origin': 'insertion', 'insertion': 'origin'}}
 
 # (pack, card): the lines that stand together among the core lines of a muscle's own card, in this order
 LINES = {
@@ -138,10 +156,17 @@ LINES = {
         'f.upper_limb_muscles.pectoralis_major.origin.2'],
 }
 
-# a text read for one of the lines above that the app did not name yet
+# texts read for the lines above that the app did not name yet
 SOURCES = [{
     'id': 'wp-flexor-carpi-radialis', 'title': 'Flexor carpi radialis muscle (Wikipedia)', 'publisher': 'wikipedia',
     'url': 'https://en.wikipedia.org/wiki/Flexor_carpi_radialis_muscle', 'licence': 'CC BY-SA 4.0', 'use': 'adapt', 'lang': 'en',
+}, {
+    'id': 'els-flexor-pollicis-brevis', 'title': 'Flexor pollicis brevis (Elsevier Complete Anatomy)', 'publisher': 'elsevier',
+    'url': 'https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/flexor-pollicis-brevis/22001',
+    'licence': 'not stated; read and cite only', 'use': 'cite', 'lang': 'en',
+}, {
+    'id': 'gray1918-forearm-muscles', 'title': "Gray's Anatomy (1918): The Muscles and Fasciae of the Forearm (theodora.com)", 'publisher': 'gray',
+    'url': 'https://theodora.com/anatomy/the_muscles_and_fasciae_of_the_forearm.html', 'licence': 'public domain text', 'use': 'cite', 'lang': 'en',
 }]
 
 LAYOUTS = ({'separators': (',', ':')}, {}, {'indent': 1}, {'indent': 2})
@@ -214,7 +239,7 @@ def main():
             for lines in (card.get('text') or {}).values():
                 for line in lines if isinstance(lines, list) else []:
                     stands = line.get('facts_in_text') if isinstance(line, dict) else None
-                    if stands and len(stands) == 1 and stands[0] in said and (line['vi'], line['en']) != said[stands[0]]:
+                    if stands and len(stands) == 1 and stands[0] in said and not line.get('langs') and (line['vi'], line['en']) != said[stands[0]]:
                         line['vi'], line['en'] = said[stands[0]]
                         changed.append(card['id'])
         for card in doc['cards']:
@@ -232,22 +257,51 @@ def main():
             done.append(path + ': ' + ', '.join(dict.fromkeys(changed)))
             if not check:
                 save(path, doc, layout)
-    for pack in sorted({pack for pack, _ in ROWS}):
+    for pack, muscle in sorted(TURNED):
+        path = 'content/%s/cards.json' % pack
+        doc, layout = load(path)
+        own = {f['relation']: f for f in load('content/%s/facts.json' % pack)[0]['facts'] if f['about'] == muscle and f['kind'] == 'attachment'}
+        cards, changed = {c['id']: c for c in doc['cards']}, []
+        for end, other in TURNED[(pack, muscle)].items():
+            card = cards['%s.%s' % (muscle, end)]
+            was = json.dumps(card, ensure_ascii=False)
+            fact = {lang: (own[one]['id'], (said.get(own[one]['id']) or [own[one]['text'][k] for k in ('vi', 'en')])[lang == 'en']) for lang, one in (('vi', end), ('en', other))}
+            ids = {f['id'] for f in own.values()}
+            card['names']['en'] = '%s of %s' % (other, cards[muscle]['names']['en'])
+            card['text']['core'] = [line for line in card['text']['core'] if not ids & set(line['facts_in_text'])] + [
+                {lang: text, 'facts_in_text': [fid], 'langs': [lang]} for lang, (fid, text) in fact.items()]
+            card['facts'] = [fid for fid in card['facts'] if fid not in ids]   # (a fact named here and in no line would be listed in both languages)
+            if json.dumps(card, ensure_ascii=False) != was:
+                changed.append(card['id'])
+        if changed:
+            done.append(path + ': ' + ', '.join(changed))
+            if not check:
+                save(path, doc, layout)
+    for pack in sorted({pack for pack, *_ in ROWS}):
         path = 'content/%s/relations.json' % pack
         doc, layout = load(path)
-        changed = []
-        for rel in doc['relations']:
-            now = ROWS.get((pack, rel['id']))
-            if now:
-                rel['id'], rel['type'] = now
-                changed.append(now[0])
+        rows, changed = doc['relations'], []
+        for (home, muscle, place), ends in ROWS.items():
+            if home != pack:
+                continue
+            had = [rel for rel in rows if rel['a'] == muscle and rel['b'] == place and rel['type'] in ends.values()]
+            if not had:
+                raise SystemExit('%s: no row of %s on %s' % (path, muscle, place))
+            like = {key: value for key, value in had[0].items() if key not in ('id', 'type', 'a', 'b', 'langs')}
+            want = [{'id': 'r.%s.%s.%s' % (muscle, end, place), 'type': end, 'a': muscle, 'b': place, 'langs': [lang], **like} for lang, end in ends.items()]
+            if had != want:
+                at = rows.index(had[0])
+                rows = [rel for rel in rows if rel not in had]
+                rows[at:at] = want
+                changed += [rel['id'] for rel in want]
         if changed:
+            doc['relations'] = rows
             done.append(path + ': ' + ', '.join(changed))
             if not check:
                 save(path, doc, layout)
     for line in done:
         print(('left to do: ' if check else 'done: ') + line)
-    print('VTT ENDS: %s (%d facts, %d rows)' % ('FAIL' if done and check else 'PASS', len(FACTS), len(ROWS)))
+    print('MUSCLE ENDS: %s (%d facts, %d rows)' % ('FAIL' if done and check else 'PASS', len(FACTS), len(ROWS)))
     sys.exit(1 if done and check else 0)
 
 

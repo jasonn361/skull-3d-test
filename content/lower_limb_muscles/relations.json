@@ -895,6 +895,9 @@
    "type": "origin",
    "a": "muscle.flexor_digiti_minimi_brevis",
    "b": "cuboid.tuberosity",
+   "langs": [
+    "vi"
+   ],
    "depth": "core",
    "fact": "f.m.flexor_digiti_minimi_brevis.o"
   },

@@ -72,7 +72,9 @@ def bone_names(cid, regions):
 
 def attachment_names(mvi, men, bvi, ben):
     """The names of the place where a soft part (mvi, men) is attached to a bone (bvi, ben)."""
-    return f'chỗ bám {lower_first(mvi)}{JOIN["vi"]}{bvi}', f'attachment of {lower_first(men)}{JOIN["en"]}{ben}'
+    # (a disc named by its vertebrae takes no article: "attachment of intervertebral disc C2–C3 to the axis")
+    the = '' if re.match(r'intervertebral disc [CTLS]\d', lower_first(men)) else 'the '
+    return f'chỗ bám {lower_first(mvi)}{JOIN["vi"]}{bvi}', f'attachment of {the}{lower_first(men)}{JOIN["en"]}{ben}'
 
 
 def stale():

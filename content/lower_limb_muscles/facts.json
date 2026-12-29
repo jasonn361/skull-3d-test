@@ -7172,7 +7172,7 @@
    },
    "text": {
     "vi": "Nguyên ủy: lồi xương hộp và nền xương đốt bàn chân V.",
-    "en": "Origin: the tuberosity of the cuboid and the base of the fifth metatarsal."
+    "en": "Origin: the base of the fifth metatarsal."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -7182,6 +7182,12 @@
     },
     {
      "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
     }
    ],
    "neighbours": []

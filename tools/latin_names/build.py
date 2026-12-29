@@ -72,6 +72,8 @@ def rule(k):
         return None
     m = re.fullmatch(r'nerve\.(superior|middle|inferior)_trunk\.(anterior|posterior)_division', k)
     if m: return 'divisio ' + m.group(2), 'divisiones ' + m.group(2) + 'es'
+    m = re.fullmatch(r'foot\.(medial|lateral)_longitudinal_arch', k)
+    if m: return 'arcus pedis longitudinalis, pars ' + m.group(1) + 'is', 'arcus pedis longitudinalis'
     m = re.fullmatch(r'joint\.metatarsophalangeal_\d', k)
     if m: return 'articulatio metatarsophalangea', 'articulationes metatarsophalangeae'
     m = re.fullmatch(r'joint\.(proximal|distal)_interphalangeal_\d', k)

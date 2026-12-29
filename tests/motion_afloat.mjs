@@ -4,23 +4,26 @@
 // Every movement of content/joints.json and every muscle's own Play is held at its end. About every 5 mm along each line, where
 // its model says that it runs on a muscle, a ray goes from the middle of the tube out to the skin: does it start inside a
 // muscle (any that is shown, not only the one it is said to run on), and how far is it to that muscle's face? A place that at
-// rest was not as deep is buried by the difference. In the fold of a joint that is bent all the way flesh closes over flesh:
-// what lies open in the hollow of the knee or in the groin at rest is hidden there then. So a few places may end deep: at most
-// 3 in 100 of a movement's places by more than 3 mm, and of no line (of 5 places or more) more than half of them.
+// rest was not as deep is buried by the difference. Two things can bury it, and they are counted apart (2026-12-28):
+//   - a muscle that it lies on or beside at rest (no further off than 8 mm) has swollen over it. That is the fault this check
+//     is for: at most 1.5 in 100 of a movement's places by more than 3 mm;
+//   - in the fold of a joint that is bent all the way flesh closes over flesh: what lies open in the hollow of the knee or of
+//     the elbow or in the groin at rest is hidden there then, by a muscle of the other side: at most 3 in 100.
+// And of no line (of 5 places or more) more than half its places may end deep, by the one or the other.
 // And a branch goes with its trunk: where the end of one line lies on another line, the two may part by no more than 1 mm.
 // usage: NODE_PATH=$(npm root -g) node tests/motion_afloat.mjs "URL?section=ID" [movement or muscle ids]  -> "MOTION AFLOAT: PASS|FAIL"
 //        (a view with the bones, the muscles and the nerves or vessels; AT=0.5: every movement held halfway instead of at its
 //        end; PART=1/3: every third movement; at the finest level of detail, unless the address names another)
 import { createRequire } from 'node:module'; const { chromium } = createRequire( import.meta.url )( 'playwright' );
 import { noDraw, at, part } from './motion_opts.mjs';
-const SHARE = 0.03;
+const SHARE = 0.015, FOLD = 0.03, BESIDE = 0.008;
 const [ url, ...only ] = process.argv.slice( 2 );
 const b = await chromium.launch(); const p = await b.newPage( { viewport: { width: 810, height: 1080 } } );
 const errs = []; p.on( 'pageerror', ( e ) => errs.push( e.message ) );
 await p.goto( url + ( url.includes( 'level=' ) ? '' : '&level=full' ) );
 await p.waitForFunction( () => { const v = window.skullApp?.viewer; return v?.level && window.skullApp.joints && [ ...v.parts.values() ].every( ( x ) => x.mesh || x.missing || x.aux ); }, null, { timeout: 240000 } );
 await p.waitForTimeout( 1500 ); await noDraw( p );
-const out = await p.evaluate( async ( [ only, at, [ part, parts ] ] ) => {
+const out = await p.evaluate( async ( [ only, at, [ part, parts ], BESIDE ] ) => {
   const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
   app.joints.load( () => {} );
   for ( let i = 0; i < 100 && ! app.joints.data; i ++ ) await wait( 100 );
@@ -53,10 +56,34 @@ const out = await p.evaluate( async ( [ only, at, [ part, parts ] ] ) => {
     for ( let i = 0; i < x.length; i += 3 ) for ( let c = 0; c < 3; c ++ ) x[ i + c ] = M[ c ] * t.x[ i ] + M[ 4 + c ] * t.x[ i + 1 ] + M[ 8 + c ] * t.x[ i + 2 ] + M[ 12 + c ];
     return { x, M };
   };
-  // how deep each place of a line lies in a muscle: the way out to the first face, when that is one the ray leaves through
+  // the muscles that each place lies on or beside at rest, no further off its tube than BESIDE: these can swell over it
+  const apart2 = ( px, py, pz, W, a, b, c ) => {      // (how far a point is from a triangle, squared: from its face, or its nearest edge)
+    const ax = W[ a ], ay = W[ a + 1 ], az = W[ a + 2 ], ux = W[ b ] - ax, uy = W[ b + 1 ] - ay, uz = W[ b + 2 ] - az, vx = W[ c ] - ax, vy = W[ c + 1 ] - ay, vz = W[ c + 2 ] - az, wx = px - ax, wy = py - ay, wz = pz - az;
+    const uu = ux * ux + uy * uy + uz * uz, vv = vx * vx + vy * vy + vz * vz, uv = ux * vx + uy * vy + uz * vz, wu = wx * ux + wy * uy + wz * uz, wv = wx * vx + wy * vy + wz * vz, ww = wx * wx + wy * wy + wz * wz, det = uu * vv - uv * uv || 1e-30;
+    const s = ( vv * wu - uv * wv ) / det, t = ( uu * wv - uv * wu ) / det, from = ( s, t ) => ww - 2 * ( s * wu + t * wv ) + s * s * uu + 2 * s * t * uv + t * t * vv, unit = ( x ) => Math.min( 1, Math.max( 0, x || 0 ) );
+    if ( s >= 0 && t >= 0 && s + t <= 1 ) return from( s, t );
+    const e = unit( ( wv - wu - uv + uu ) / ( uu - 2 * uv + vv ) );
+    return Math.min( from( unit( wu / uu ), 0 ), from( 0, unit( wv / vv ) ), from( 1 - e, e ) );
+  };
+  const still = lines.map( ( l ) => { const { x } = stand( l ); l.near = l.look.map( () => new Set() ); return l.look.map( ( s ) => [ x[ s * 3 ], x[ s * 3 + 1 ], x[ s * 3 + 2 ], BESIDE + l.t.afloat.at[ s * 7 + 3 ] * 0.00005 ] ); } );
+  for ( const { id, g, m } of muscles ) {
+    const e = m.matrix.elements, P = g.getAttribute( 'position' ).array, I = g.index.array, W = new Float32Array( P.length ), L = [ 1e9, 1e9, 1e9 ], H = [ - 1e9, - 1e9, - 1e9 ];
+    for ( let i = 0; i < P.length; i += 3 ) for ( let c = 0; c < 3; c ++ ) { const u = W[ i + c ] = e[ c ] * P[ i ] + e[ 4 + c ] * P[ i + 1 ] + e[ 8 + c ] * P[ i + 2 ] + e[ 12 + c ]; if ( u < L[ c ] ) L[ c ] = u; if ( u > H[ c ] ) H[ c ] = u; }
+    const mine = still.flatMap( ( S, k ) => S.map( ( p, i ) => ( { p, near: lines[ k ].near[ i ] } ) ) ).filter( ( { p } ) => L.every( ( u, c ) => p[ c ] > u - p[ 3 ] && p[ c ] < H[ c ] + p[ 3 ] ) );
+    if ( ! mine.length ) continue;
+    for ( let k = 0; k < I.length; k += 3 ) {
+      const a = I[ k ] * 3, b = I[ k + 1 ] * 3, c = I[ k + 2 ] * 3;
+      for ( const { p: [ x, y, z, r ], near } of mine ) {
+        if ( Math.min( W[ a ], W[ b ], W[ c ] ) > x + r || Math.max( W[ a ], W[ b ], W[ c ] ) < x - r || Math.min( W[ a + 1 ], W[ b + 1 ], W[ c + 1 ] ) > y + r || Math.max( W[ a + 1 ], W[ b + 1 ], W[ c + 1 ] ) < y - r || Math.min( W[ a + 2 ], W[ b + 2 ], W[ c + 2 ] ) > z + r || Math.max( W[ a + 2 ], W[ b + 2 ], W[ c + 2 ] ) < z - r ) continue;
+        if ( ! near.has( id ) && apart2( x, y, z, W, a, b, c ) < r * r ) near.add( id );
+      }
+    }
+  }
+  // how deep each place of a line lies in a muscle: the way out to the first face, when that is one the ray leaves through.
+  // The deepest of the muscles that it lies on or beside at rest, and the deepest of the others
   const LONG = 0.03;
   const depth = ( line, { x, fr, M } ) => {
-    const { look, out } = line, n = look.length, deep = new Float64Array( n ), inside = new Array( n ).fill( '' ), O = new Float64Array( n * 3 ), D = new Float64Array( n * 3 );
+    const { look, out, near } = line, n = look.length, deep = new Float64Array( n ), inside = new Array( n ).fill( '' ), fold = new Float64Array( n ), under = new Array( n ).fill( '' ), O = new Float64Array( n * 3 ), D = new Float64Array( n * 3 );
     const lo = [ 1e9, 1e9, 1e9 ], hi = [ - 1e9, - 1e9, - 1e9 ];
     look.forEach( ( s, i ) => {
       let [ a, b, c ] = [ out[ i * 3 ], out[ i * 3 + 1 ], out[ i * 3 + 2 ] ];
@@ -66,7 +93,7 @@ const out = await p.evaluate( async ( [ only, at, [ part, parts ] ] ) => {
       } else if ( M ) [ a, b, c ] = [ 0, 1, 2 ].map( ( k ) => M[ k ] * a + M[ 4 + k ] * b + M[ 8 + k ] * c );
       [ a, b, c ].forEach( ( d, k ) => { D[ i * 3 + k ] = d; const u = O[ i * 3 + k ] = x[ s * 3 + k ]; lo[ k ] = Math.min( lo[ k ], u - LONG ); hi[ k ] = Math.max( hi[ k ], u + LONG ); } );
     } );
-    if ( ! n ) return { deep, inside };
+    if ( ! n ) return { deep, inside, fold, under };
     for ( const { id, g, m } of muscles ) {
       if ( ! g.userData.box ) { g.computeBoundingBox(); g.userData.box = g.boundingBox.clone().expandByScalar( 0.15 ); }
       const e = m.matrix.elements, P = g.getAttribute( 'position' ).array, I = g.index.array, W = new Float32Array( P.length ), first = new Float64Array( n ).fill( LONG ), leaves = new Uint8Array( n );
@@ -86,29 +113,33 @@ const out = await p.evaluate( async ( [ only, at, [ part, parts ] ] ) => {
           if ( u >= 0 && h >= 0 && u + h <= 1 ) { first[ i ] = l; leaves[ i ] = det > 0; }
         }
       }
-      for ( const i of mine ) if ( leaves[ i ] && first[ i ] < LONG && first[ i ] > deep[ i ] ) { deep[ i ] = first[ i ]; inside[ i ] = id; }
+      for ( const i of mine ) {
+        const [ d, by ] = near[ i ].has( id ) ? [ deep, inside ] : [ fold, under ];
+        if ( leaves[ i ] && first[ i ] < LONG && first[ i ] > d[ i ] ) { d[ i ] = first[ i ]; by[ i ] = id; }
+      }
     }
-    return { deep, inside };
+    return { deep, inside, fold, under };
   };
-  for ( const l of lines ) l.was = depth( l, stand( l ) ).deep;
+  for ( const l of lines ) l.was = depth( l, stand( l ) );
   // where a line's end lies on another line: how far apart the two are
   const by = new Map( lines.map( ( l ) => [ l.id, l ] ) );
   const apart = ( l, [ s, to, p ], at ) => { const o = at( by.get( to || l.id ) ), x = at( l ), k = Math.floor( p ), u = p - k; return Math.hypot( ...[ 0, 1, 2 ].map( ( c ) => x[ s * 3 + c ] - o[ k * 3 + c ] * ( 1 - u ) - ( u && o[ k * 3 + 3 + c ] * u ) ) ); };
   const rows = [], bare = [];
   const look = ( id ) => {
-    const row = { id, places: 0, buried: 0, worst: 0, at: '', under: [], ends: 0, open: 0, off: 0, end: '' };
+    const row = { id, places: 0, buried: 0, worst: 0, at: '', fold: 0, shut: 0, over: '', under: [], ends: 0, open: 0, off: 0, end: '' };
     const spots = new Map( lines.map( ( l ) => [ l, stand( l ) ] ) );
     for ( const l of lines ) {
       if ( ! now?.plan.has( l.id ) ) continue;
-      const { deep, inside } = depth( l, spots.get( l ) );
+      const { deep, inside, fold, under } = depth( l, spots.get( l ) );
       let mine = 0;
       deep.forEach( ( d, i ) => {
-        const by = ( d - l.was[ i ] ) * 1000;
+        const by = ( d - l.was.deep[ i ] ) * 1000, shut = ( fold[ i ] - l.was.fold[ i ] ) * 1000;
         row.places ++;
-        if ( by > 3 ) mine ++;
+        if ( by > 3 ) row.buried ++; else if ( shut > 3 ) row.fold ++;
+        if ( by > 3 || shut > 3 ) mine ++;
         if ( by > row.worst ) { row.worst = by; row.at = `${ l.id } in ${ inside[ i ] }`; }
+        if ( shut > row.shut ) { row.shut = shut; row.over = `${ under[ i ] } over ${ l.id }`; }
       } );
-      row.buried += mine;
       if ( deep.length >= 5 && mine > deep.length / 2 ) row.under.push( `${ l.id } (${ mine } of ${ deep.length } places)` );
       for ( const tie of l.t.afloat.ties ) {
         if ( ! by.has( tie[ 1 ] || l.id ) ) continue;
@@ -142,13 +173,13 @@ const out = await p.evaluate( async ( [ only, at, [ part, parts ] ] ) => {
     play.set( at ); look( id ); play.stop();
   }
   return { rows, lines: lines.length, level: v.level };
-}, [ only, at, part ] );
+}, [ only, at, part, BESIDE ] );
 await b.close();
-const bad = out.rows.filter( ( r ) => r.buried > SHARE * r.places || r.under.length || r.open );
+const bad = out.rows.filter( ( r ) => r.buried > SHARE * r.places || r.fold > FOLD * r.places || r.under.length || r.open );
 const mm = ( x ) => x.toFixed( 1 ), sum = ( k ) => out.rows.reduce( ( s, r ) => s + r[ k ], 0 );
-for ( const r of ( process.env.ALL ? out.rows : bad ) ) console.log( `  ${ r.id }: ${ r.buried } of ${ r.places } places buried by more than 3 mm` + ( r.worst > 0.05 ? `, the deepest by ${ mm( r.worst ) } (${ r.at })` : '' ) + ( r.under.length ? `; under the flesh: ${ r.under.join( ', ' ) }` : '' ) + ( r.off > 0.05 ? `; ${ r.open } of ${ r.ends } branches off their trunks, the furthest by ${ mm( r.off ) } mm (${ r.end })` : '' ) );
+for ( const r of ( process.env.ALL ? out.rows : bad ) ) console.log( `  ${ r.id }: ${ r.buried } of ${ r.places } places buried by more than 3 mm` + ( r.worst > 0.05 ? `, the deepest by ${ mm( r.worst ) } (${ r.at })` : '' ) + ( r.fold ? `; ${ r.fold } shut in a fold, by up to ${ mm( r.shut ) } (${ r.over })` : '' ) + ( r.under.length ? `; under the flesh: ${ r.under.join( ', ' ) }` : '' ) + ( r.off > 0.05 ? `; ${ r.open } of ${ r.ends } branches off their trunks, the furthest by ${ mm( r.off ) } mm (${ r.end })` : '' ) );
 if ( errs.length ) console.log( 'page errors:', errs.slice( 0, 3 ) );
 if ( out.bare ) console.log( out.bare.join() );
 const fail = bad.length || errs.length || ! sum( 'places' ) || out.bare;
-console.log( `MOTION AFLOAT: ${ fail ? 'FAIL' : 'PASS' } (${ bad.length } of ${ out.rows.length } movements and Plays${ at < 1 ? ' at ' + at + ' of the way' : '' } bury a line or part a branch; ${ out.lines } nerves and vessels, ${ sum( 'places' ) } places looked at, ${ sum( 'buried' ) } buried by more than 3 mm, the deepest by ${ mm( Math.max( 0, ...out.rows.map( ( r ) => r.worst ) ) ) }; ${ sum( 'ends' ) } branches, the furthest off by ${ mm( Math.max( 0, ...out.rows.map( ( r ) => r.off ) ) ) } mm; ${ out.level })` );
+console.log( `MOTION AFLOAT: ${ fail ? 'FAIL' : 'PASS' } (${ bad.length } of ${ out.rows.length } movements and Plays${ at < 1 ? ' at ' + at + ' of the way' : '' } bury a line or part a branch; ${ out.lines } nerves and vessels, ${ sum( 'places' ) } places looked at, ${ sum( 'buried' ) } buried by more than 3 mm, the deepest by ${ mm( Math.max( 0, ...out.rows.map( ( r ) => r.worst ) ) ) }, and ${ sum( 'fold' ) } shut in a fold; ${ sum( 'ends' ) } branches, the furthest off by ${ mm( Math.max( 0, ...out.rows.map( ( r ) => r.off ) ) ) } mm; ${ out.level })` );
 process.exit( fail ? 1 : 0 );

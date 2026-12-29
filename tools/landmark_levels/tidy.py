@@ -1,4 +1,4 @@
-"""No landmark has loose specks of paint, pinholes or a ragged border.
+"""No landmark has loose specks of paint, pinholes or a ragged border, and no narrow one dips into the bone.
 
 An area is stored as numbers at the corners of the triangles of a model, and its border runs straight through each of them. At
 a sharp edge, or where the rule or the painter had only a few points to go by, a corner can fall on the wrong side: then a
@@ -12,18 +12,25 @@ The end of a muscle or a ligament, and a place on a cartilage, is mostly painted
 the bone. On a rough surface that gives a border like a saw. Where the same border drawn smooth (head_borders.py does it for the heads
 of a muscle) is so much shorter (ROUGH) and the area keeps its place and size (KEPT), the smooth one is taken, on every level.
 
+A narrow landmark is drawn as a flat band along the bone (js/regions.js, ribbonOf). Where the ground beside its line rises, or
+falls to one side, the band dips into the bone and shows in scraps. Such a band (SUNK) is laid on the ground: at each of its places
+it is tilted and lifted by as little as it takes. Between two places the band is flat, so places that stand far apart (STEP) get
+others between them, and where the ground stands out half way between two of them both are lifted.
+
 What tools/cartilage/repaint.py, shapes.py and levels.py paint goes through here as well, so what is tidy is right for them
 too. Run after head_borders.py and before levels.py, on all pages or on those named; a second run changes nothing:
     /tmp/bvenv/bin/python tools/landmark_levels/tidy.py [--check] ["upper_limb "]"""
 import base64, os, sys
 from functools import lru_cache
 import numpy as np
+import trimesh
+from scipy.interpolate import CubicSpline
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from solid import B, P, Solid  # noqa: E402
+from solid import B, P, Solid, calmed, unit  # noqa: E402
 import head_borders as heads  # noqa: E402
 import levels  # noqa: E402
 
@@ -34,6 +41,10 @@ ALONG = np.linspace(0, 1, 9)    # so many places along an edge tell whether the 
 SOFT = ('_muscles', '_ligaments', '_cartilages')        # pages whose borders are asked
 ROUGH, KEPT = 1.35, 0.85        # so many times as long as the smooth one a ragged border is; so much of both areas has to be the same ground
 BEND = 0.0015                   # m: over about this far a border is drawn smooth (small areas: an eighth of their width)
+ACROSS = np.linspace(-1.1, 1.1, 9)      # so many places across a band, in half widths of it, tell how the ground lies
+OVER = 0.00006                  # m: a band is drawn this much over its places (js/regions.js, RIBBON_LIFT)
+SUNK = 0.004                    # a band of which more than this share lies under the ground is laid on it
+STEP = 0.0011, 1.25             # m, and in half widths of the band: the places of a band laid so stand no farther apart
 
 
 @lru_cache(8)
@@ -151,10 +162,72 @@ def painted(where, l, old, model, part, got, same=P.SAME, asked=('full',), clean
     return new, mark, text
 
 
+def ground(mesh, p, n, w):
+    """How the ground lies across a band at its places (p, and the way each faces): the way across, and how far along it and how high
+    over the band's plane the nearest places of the ground are."""
+    t = np.gradient(p, axis=0) if len(p) > 1 else np.cross(n, [[0.3, 0.5, 0.8]]); t = unit(t - (t * n).sum(1)[:, None] * n); s = np.cross(n, t); q = p[:, None] + s[:, None] * (ACROSS * w)[:, None]
+    c = trimesh.proximity.closest_point(mesh, q.reshape(-1, 3))[0].reshape(q.shape) - p[:, None]; return s, (c * s[:, None]).sum(2), (c * n[:, None]).sum(2)
+
+
+def half_way(p, n):
+    """The places of a band with those half way between them."""
+    q, m = np.repeat(p, 2, axis=0)[:-1], np.repeat(n, 2, axis=0)[:-1]; q[1::2], m[1::2] = (p[:-1] + p[1:]) / 2, unit(n[:-1] + n[1:]); return q, m
+
+
+def under(mesh, lines, w):
+    """The share of a band that lies under the ground, at its places and half way between them."""
+    on = [ground(mesh, *half_way(x[:, :3], unit(x[:, 3:])), w) for x in (np.array(line, float).reshape(-1, 6) for line in lines)]
+    return np.concatenate([(h > OVER + 0.00002)[np.abs(u) < 1.05 * w] for _, u, h in on]).mean()
+
+
+def closer(p, n, w):
+    """The same band with more places, on a smooth line through its own, wherever two of them stand too far apart."""
+    d = np.linalg.norm(np.diff(p, axis=0), axis=1); k = np.maximum(np.ceil(d / min(STEP[0], STEP[1] * w) - 1e-6), 1).astype(int)
+    if len(p) < 4 or k.max() == 1 or not d.all():
+        return p, n
+    at = np.r_[0, np.cumsum(d)]; x = np.concatenate([at[i] + d[i] * np.arange(k[i]) / k[i] for i in range(len(k))] + [at[-1:]])
+    return CubicSpline(at, p)(x), unit(np.column_stack([np.interp(x, at, n[:, i]) for i in range(3)]))
+
+
+def laid(mesh, p, n, w):
+    """A band's places and the way each faces, so that it lies on the ground: at each place the lowest straight line across that has
+    all of the ground below it, as close to the band's own slant as that lets it be. (No place is lifted by more than the half width.)"""
+    p, n = closer(p, unit(n), w)
+    for _ in range(9):
+        s, u, h = ground(mesh, p, n, w); two = u[:, :, None] - u[:, None]; left, right = u <= 1e-6, u >= -1e-6; pair = left[:, :, None] & right[:, None]; two = np.where(np.abs(two) < 1e-7, 1e-7, two)
+        lift = np.where(pair, (h[:, None] * u[:, :, None] - h[:, :, None] * u[:, None]) / two, -np.inf).max((1, 2)); lift = np.clip(np.where(np.isfinite(lift), lift, 0), 0, w); lean = (h - lift[:, None]) / np.where(np.abs(u) < 1e-6, np.inf, u)
+        least, most = np.where(u > 1e-6, lean, -np.inf).max(1), np.where(u < -1e-6, lean, np.inf).min(1); slope = np.clip(np.where(least > most, (least + most) / 2, np.clip(0, least, most)), -1, 1)
+        if len(p) > 4:
+            lift, slope = (calmed(x[:, None], 1)[:, 0] for x in (lift, slope))
+        lift = np.clip(lift + np.maximum((h - lift[:, None] - slope[:, None] * u).max(1), 0), 0, w); p, n = p + n * lift[:, None], unit(n - s * slope[:, None])
+        if len(p) > 1:
+            out = np.clip(ground(mesh, *half_way(p, n), w)[2].max(1)[1::2], 0, w); out = np.maximum(np.r_[out, 0], np.r_[0, out]); p = p + n * out[:, None]; lift = np.maximum(lift, out)
+        if lift.max() < OVER / 2:
+            break
+    return p, n
+
+
+def on_ground(l, mark, model, part):
+    """A landmark drawn as a band, laid on the ground on every level where more than a little of it lies under it, or None."""
+    new = dict(mark); l = dict(l)
+    for lv in B.LEVELS:
+        if 'l' in (mark.get(lv) or ()):
+            mesh, w = B.meshes(model, lv)[part]['mesh'], mark[lv].get('w', 0.3) / 1000
+            if under(mesh, mark[lv]['l'], w) > SUNK:
+                flat = [np.column_stack(laid(mesh, x[:, :3], x[:, 3:], w)) for x in (np.array(line, float).reshape(-1, 6) for line in mark[lv]['l'])]
+                if under(mesh, flat, w) < under(mesh, mark[lv]['l'], w) / 2:
+                    new[lv] = {**mark[lv], 'l': [[y for x in line for y in (*B.r5(x[:3]), *(round(float(c), 3) for c in x[3:]))] for line in flat]}
+    if new == mark:
+        return None
+    x = np.vstack([np.array(line, float).reshape(-1, 6) for line in new['full']['l']]); spot = lambda a: [*B.r5((y := x[np.linalg.norm(x[:, :3] - a[:3], axis=1).argmin()])[:3]), *(round(float(c), 3) for c in y[3:])]
+    new['a'] = [spot(a) for a in mark['a']]; l['p'], l['n'] = (y := spot(l['p']))[:3], y[3:]; return l, new
+
+
 def job(arg):
-    """The areas of one part, on every level: those that lose a speck, a pinhole or a ragged border."""
+    """The areas of one part, on every level: those that lose a speck, a pinhole or a ragged border, and the bands that are laid on the ground."""
     rid, part, _, ids, L, marks, whole = arg; model = rid if part in B.meshes(rid, 'full') else B.bone_home(part)
-    return [(k, *new) for k in (ids if model else ()) if (new := finished(rid, model, part, k, L[k], marks[k], k not in whole))[2].any()]
+    bands = [(k, *got, np.array([0, 0, 0, 1])) for k in (ids if model else ()) if 'l' in marks[k]['full'] and (got := on_ground(L[k], marks[k], model, part))]
+    return bands + [(k, new[0], new[1], np.append(new[2], 0)) for k in (ids if model else ()) if 'l' not in marks[k]['full'] and (new := finished(rid, model, part, k, L[k], marks[k], k not in whole))[2].any()]
 
 
 def main(check=False, only=('',)):
@@ -162,14 +235,14 @@ def main(check=False, only=('',)):
     for rid, landmarks, _ in levels.pages():
         page = pages[rid] = P.Page(rid); parts = {}
         for l in landmarks:
-            if not rid.endswith(NOT) and not l['part'].startswith(LEAVE) and any(o in f'{rid} {l["id"]}' for o in only) and l['id'] in page.marks:
+            if not rid.endswith(NOT) and any(o in f'{rid} {l["id"]}' for o in only) and l['id'] in page.marks and (not l['part'].startswith(LEAVE) or 'l' in page.marks[l['id']]['full']):
                 parts.setdefault(l['part'], []).append(l['id'])
         jobs += [(rid, part, None, ids, page.by, page.marks, set(heads.heads_of(page, part)) if rid.endswith('_muscles') else ()) for part, ids in parts.items()]
     for (rid, *_), found in P.shared_out(job, jobs):
         for k, l, mark, count in found:
             new.setdefault(rid, {})[k] = l, mark; text[rid] = text.get(rid, 0) + count
     for rid, d in new.items():
-        print(f'{rid}: {len(d)} landmarks, {text[rid][0]} specks, {text[rid][1]} pinholes, {text[rid][2]} ragged borders')
+        print(f'{rid}: {len(d)} landmarks, {text[rid][0]} specks, {text[rid][1]} pinholes, {text[rid][2]} ragged borders, {text[rid][3]} bands that dipped into the bone')
         if not check:
             pages[rid].write(d)
     n = sum(map(len, new.values())); print(f'{n} landmarks ' + ('would be' if check else 'were') + ' tidied'); return n

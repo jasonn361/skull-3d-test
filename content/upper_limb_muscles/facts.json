@@ -297,7 +297,7 @@
    },
    "text": {
     "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II.",
-    "en": "Flexor carpi radialis inserts on the base of the second metacarpal."
+    "en": "Flexor carpi radialis inserts on the bases of the second and third metacarpals."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -306,7 +306,10 @@
      "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
-     "ref": "wp-flexor-carpi-radialis"
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
     }
    ],
    "neighbours": [],
@@ -668,7 +671,7 @@
    },
    "text": {
     "vi": "Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.",
-    "en": "Extensor digiti minimi inserts on the dorsal surface of the proximal phalanx of the little finger."
+    "en": "Extensor digiti minimi inserts on the extensor expansion over the dorsum of the proximal phalanx of the little finger."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -678,6 +681,9 @@
     },
     {
      "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "gray1918-forearm-muscles"
     }
    ],
    "neighbours": [],
@@ -987,6 +993,9 @@
     },
     {
      "ref": "wp-flexor-pollicis-brevis"
+    },
+    {
+     "ref": "els-flexor-pollicis-brevis"
     }
    ],
    "neighbours": [],

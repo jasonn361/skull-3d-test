@@ -12,12 +12,15 @@ An end is the id of a part or of a place on it, a run() of neighbours, or an at(
            row stands on their cards too
   depth    "extra": only under "Đầy đủ" on the card of the bone
   but      { a member of the run: the place on it that is made for this muscle }
+  langs    VI or EN: an end that only that language's books teach. The row stands on that language's page alone
 
-Every level was read in the sources named here and held against our own 3D muscle (2026-12-22). VTT goes first: the
-latissimus arises from T6 and from the last four ribs in VTT, and TeachMeAnatomy and Wikipedia agree with it. Ten ends
-follow VTT where the other texts say something else ("Follow the vtt book", 2026-12-22): the list and the facts under
-these rows are in vtt_ends.py. Change an end there and here together.
+Every level was read in the sources named here and held against our own 3D muscle (2026-12-22). Each language follows
+its own books (person, 2026-12-28): the Vietnamese page the VTT book, the English page the English ones (Terminologia
+Anatomica, Gray's, Moore, OpenStax). Where they name the same end, one row serves both; where they do not, the end stands
+here once for each, with langs. The facts under these rows are in vtt_ends.py. Change an end there and here together.
 """
+
+VI, EN = {'langs': ['vi']}, {'langs': ['en']}
 
 
 def run(place, first, last, by=None, **more):
@@ -118,8 +121,12 @@ ENDS = {
     'transversus_thoracis': {'insertion': [run('costal_cartilage', 2, 6)]},
     'diaphragm': {'origin': ['xiphoid_process', run('rib', 7, 12), run('costal_cartilage', 7, 10), run('body', 'L1', 'L3')]},
     # ---- the abdominal wall (the eleventh and twelfth cartilages are no parts of their own in the app)
-    # (VTT p. 63: it arises above and ends on the pubis; the bones' packs say the xiphoid process and the pubic crest)
-    'rectus_abdominis': {'origin': ['xiphoid_process', run('costal_cartilage', 5, 7)], 'insertion': ['hip_bone.pubic_crest', 'joint.pubic_symphysis']},
+    # (VTT p. 63: it arises above and ends on the pubis; every English book has it the other way round. The bones' packs say
+    # the xiphoid process and the pubic crest)
+    'rectus_abdominis': {
+        'origin': [at('xiphoid_process', **VI), run('costal_cartilage', 5, 7, **VI), at('hip_bone.pubic_crest', **EN), at('joint.pubic_symphysis', **EN)],
+        'insertion': [at('hip_bone.pubic_crest', **VI), at('joint.pubic_symphysis', **VI), at('xiphoid_process', **EN), run('costal_cartilage', 5, 7, **EN)],
+    },
     'pyramidalis': {'insertion': ['muscle.linea_alba']},
     'external_oblique': {
         'origin': [run('rib', 5, 12)],
@@ -176,14 +183,14 @@ ENDS = {
     'pectoralis_minor': {'origin': [run('rib', 3, 5)]},
     'serratus_anterior': {'origin': [run('rib', 1, 8, but={'rib_2': 'rib_2.serratus_anterior_tuberosity'})]},
     'brachialis': {'insertion': ['ulna.tuberosity', at('ulna.coronoid_process', by=[VTT, 'wp-brachialis-muscle'])]},
-    'flexor_carpi_radialis': {'insertion': ['metacarpal_2.base']},   # (VTT p. 88: the second metacarpal alone)
+    'flexor_carpi_radialis': {'insertion': ['metacarpal_2.base', at('metacarpal_3.base', **EN)]},   # (VTT p. 88: the second metacarpal alone)
     'flexor_carpi_ulnaris': {
         'origin': [at('humerus.medial_epicondyle', detail=('đầu cánh tay', 'humeral head')), at('ulna.olecranon', detail=('đầu trụ', 'ulnar head')),
                    at('ulna.posterior_border', by=[VTT, 'kh-flexor-carpi-ulnaris'], detail=('đầu trụ', 'ulnar head'))],
     },
     'flexor_digitorum_superficialis': {
-        'origin': [at('humerus.medial_epicondyle', detail=('đầu cánh tay – trụ', 'humeroulnar head')),
-                   at('ulna.coronoid_process', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu cánh tay – trụ', 'humeroulnar head')),
+        'origin': [at('humerus.medial_epicondyle', detail=('đầu cánh tay – trụ', 'humero-ulnar head')),
+                   at('ulna.coronoid_process', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu cánh tay – trụ', 'humero-ulnar head')),
                    at('radius.anterior_border', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu quay', 'radial head'))],
     },
     'flexor_digitorum_profundus': {'origin': ['ulna.medial_surface', 'ulna.anterior_surface', at(BETWEEN, by=[VTT, 'wp-flexor-digitorum-profundus'])]},
@@ -234,7 +241,7 @@ ENDS = {
         'origin': ['muscle.rectus_femoris', 'muscle.vastus_lateralis', 'muscle.vastus_medialis', 'muscle.vastus_intermedius'],
         'insertion': ['patella.base'],
     },
-    'obturator_internus': {'origin': ['hip_bone.obturator_foramen', 'lig.obturator_membrane']},
+    'obturator_internus': {'origin': ['hip_bone.obturator_foramen', 'hip_bone.quadrilateral_surface', 'lig.obturator_membrane']},
     'obturator_externus': {'origin': ['hip_bone.obturator_foramen', 'lig.obturator_membrane']},
     'psoas_major': {'origin': [run('body', 'T12', 'L4', by=PSOAS), run('transverse_process', 'L1', 'L5', by=PSOAS)]},
     'psoas_minor': {'origin': ['vertebra_t12.body', 'vertebra_l1.body', 'lig.intervertebral_disc_t12_l1'], 'insertion': ['hip_bone.pecten_pubis', 'hip_bone.iliopubic_eminence']},
@@ -287,7 +294,9 @@ ENDS = {
         'origin': [*[at(end, detail=OBLIQUE) for end in ('cuboid', 'lateral_cuneiform', 'metatarsal_2.base', 'metatarsal_3.base')], at('lig.mtp_plantar', detail=TRANSVERSE)],
         'insertion': ['proximal_phalanx_1.base'],
     },
-    'flexor_digiti_minimi_brevis': {'origin': ['cuboid.tuberosity', 'metatarsal_5.base'], 'insertion': ['proximal_phalanx_5.base']},   # (VTT p. 132)
+    'flexor_digiti_minimi_brevis': {   # (VTT p. 132 names the cuboid too, the English books the metatarsal alone)
+        'origin': [at('cuboid.tuberosity', **VI), 'metatarsal_5.base'], 'insertion': ['proximal_phalanx_5.base'],
+    },
     'dorsal_interossei': {
         'origin': ['metatarsal_1', 'metatarsal_2', 'metatarsal_3', 'metatarsal_4', 'metatarsal_5'],
         'insertion': ['proximal_phalanx_2', 'proximal_phalanx_3', 'proximal_phalanx_4'],

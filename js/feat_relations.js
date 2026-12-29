@@ -6,7 +6,7 @@
 // section gets the tab when content/packs.json lists it, with no code of its own.
 import { fill, getLang, listOf, t, textIn } from './i18n.js';
 import { $, cardScroll, scrollCard } from './ui.js';
-import { RELATION_GROUPS, contentPartId, modelPartId } from './content.js';
+import { RELATION_GROUPS, contentPartId, langOk, modelPartId } from './content.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 import { BLUE, ReviewModel } from './review_model.js'; // a whole is shown as the review shows a group of parts
 
@@ -613,7 +613,7 @@ class RelationsFeature {
     if ( badge && rel.status === 'disputed' ) first.append( ' ', badge );
     const second = element( 'span', 'rel-row-line' );
     // a clinical row: the start of its notes (one row may hold several notes at one place)
-    if ( rel.type === 'clinical' ) second.append( element( 'span', 'rel-row-phrase rel-clip', ( view.rels || [ rel ] ).map( ( one ) => one.text?.[ lang ] || one.text?.en || '' ).filter( ( text, i, all ) => text && all.indexOf( text ) === i ).join( ' ' ) ) );
+    if ( rel.type === 'clinical' ) second.append( element( 'span', 'rel-row-phrase rel-clip', ( view.rels || [ rel ] ).map( ( one ) => one.text?.[ lang ] || '' ).filter( ( text, i, all ) => text && all.indexOf( text ) === i ).join( ' ' ) ) );
     else {
       const phrase = this.phrase( view );
       const places = view.places || ( view.place ? [ view.place ] : [] );
@@ -712,12 +712,12 @@ class RelationsFeature {
       box.append( this.sentence( fact, id, status, text ) );
     };
     for ( const one of view.rels || [ rel ] ) {
-      say( null, one.fact || null, one.status, one.text?.[ lang ] || one.text?.en || '' );
+      say( null, one.fact || null, one.status, one.text?.[ lang ] || '' );
       for ( const id of one.more_facts || [] ) {
         const fact = this.index.facts.get( id );
-        if ( ! fact || fact.status !== 'cross_checked' ) continue;
+        if ( ! fact || fact.status !== 'cross_checked' || ! langOk( fact, lang ) ) continue;
         if ( this.depth !== 'all' && fact.depth !== 'core' ) continue;
-        say( fact, id, fact.status, fact.text?.[ lang ] || fact.text?.en || '' );
+        say( fact, id, fact.status, fact.text?.[ lang ] || '' );
       }
     }
     const crude = this.app.state.crude;

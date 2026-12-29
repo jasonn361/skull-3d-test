@@ -274,6 +274,20 @@
    "type": "origin",
    "a": "muscle.rectus_abdominis",
    "b": "set.costal_cartilage.5_7",
+   "langs": [
+    "vi"
+   ],
+   "depth": "core",
+   "fact": "f.rectus_abdominis.origin"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.origin.joint.pubic_symphysis",
+   "type": "origin",
+   "a": "muscle.rectus_abdominis",
+   "b": "joint.pubic_symphysis",
+   "langs": [
+    "en"
+   ],
    "depth": "core",
    "fact": "f.rectus_abdominis.origin"
   },
@@ -282,6 +296,20 @@
    "type": "insertion",
    "a": "muscle.rectus_abdominis",
    "b": "joint.pubic_symphysis",
+   "langs": [
+    "vi"
+   ],
+   "depth": "core",
+   "fact": "f.rectus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.insertion.set.costal_cartilage.5_7",
+   "type": "insertion",
+   "a": "muscle.rectus_abdominis",
+   "b": "set.costal_cartilage.5_7",
+   "langs": [
+    "en"
+   ],
    "depth": "core",
    "fact": "f.rectus_abdominis.insertion"
   },

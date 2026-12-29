@@ -54,9 +54,9 @@ BEC = 'becker-2010-pubic-symphysis'       # each oval, slightly convex surface i
 
 THICKER = ('thicker_sacrum', 'shape', 'extra',
            'Ở khớp cùng chậu, lớp sụn trên xương cùng dày hơn lớp sụn trên xương chậu.',
-           'At the sacroiliac joint the cartilage on the sacrum is thicker than that on the hip bone.', [MCL, KAM])
+           'At the sacro-iliac joint the cartilage on the sacrum is thicker than that on the hip bone.', [MCL, KAM])
 SMOOTH_SI = does('làm mặt khớp trơn nhẵn, giảm ma sát trong những cử động trượt và xoay rất nhỏ của khớp cùng chậu.',
-                 'keeps the surface smooth and reduces friction during the very slight gliding and rotatory movements of the sacroiliac joint.',
+                 'keeps the surface smooth and reduces friction during the very slight gliding and rotatory movements of the sacro-iliac joint.',
                  [TYH_G, TMA_SYN, TMA_SI, KH_SI])
 
 CARDS = {

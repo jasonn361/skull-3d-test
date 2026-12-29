@@ -195,7 +195,7 @@ HEADS = {
                 (IS, 'Phần ngoài đi từ mặt trong góc sụn giáp ra sau đến mặt trước – ngoài sụn phễu.', 'The external part passes backwards from the internal surface of the angle of the thyroid cartilage to the anterolateral surface of the arytenoid cartilage.', (VTT, W_THYRO, T_LARYNX))]),
             'thyro_epiglottic_part': (None, 'pars thyroepiglottica', [
                 (IS, 'Cơ giáp nắp gồm các sợi đi từ mặt trong mảnh sụn giáp lên bờ sụn nắp thanh môn và nếp phễu nắp.',
-                 'The thyro-epiglottic part consists of fibres that pass upwards from the internal surface of the thyroid cartilage to the margin of the epiglottis and the aryepiglottic fold.', (VTT, W_THYRO))])},
+                 'The thyro-epiglottic part consists of fibres that pass upwards from the internal surface of the thyroid cartilage to the margin of the epiglottis and the ary-epiglottic fold.', (VTT, W_THYRO))])},
     },
     'lower_limb_muscles': {
         'gastrocnemius': {

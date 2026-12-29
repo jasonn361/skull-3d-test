@@ -7,7 +7,8 @@
 // A new part (an organ, an inside view) that a textbook divides into main parts gets a line here; without one its landmarks
 // are multiple choice, and each needs choices (tools/written_answers/check.mjs says which have none).
 // Left out on purpose, because they share their ground with a listed part or with each other: the vertebral arch (pedicle and
-// lamina), the condylar process of the mandible (head and neck), the wing of the ilium, the condyle of the humerus.
+// lamina), the condylar process of the mandible (head and neck), the wing of the ilium, the condyle of the humerus, the
+// lateral part of the sacrum (its wing is the top of it).
 //
 // By part: the last word of the landmark's id ('femur.head'). Sources: the VTT book by its printed page, and Gray's Anatomy
 // with Terminologia Anatomica for the English side.

@@ -34,6 +34,7 @@
 //   - a card names itself as the far end of one of its rows ("linea alba: insertion of linea alba", which was the
 //     pyramidalis' row: js/content.js relationsFor chose the wrong end where both are parts of one group)
 //   - a card lists the same two things twice, or painted.py --check or names.py --check finds something to write
+//   - any of it in one language only: every card is read in Vietnamese and in English (a row may be there for one of them)
 //   - a card's rows depend on what the view shows (a muscle without its nerve while the nerves are off): read as the
 //     page reads them (js/content.js loadRelations), each view of each region must give a card the rows that the
 //     whole app has for it; content/relations_across.json is what across.mjs makes of the packs
@@ -42,9 +43,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { RelationIndex, contentPartId, loadRelations, loadSectionContent } from '../../js/content.js';
+import { RelationIndex, contentPartId, langOk, loadRelations, loadSectionContent } from '../../js/content.js';
 import { FindIndex } from '../../js/find_index.js';
-import { ROOT, read, has, reg, regionOf, defs, parts, cards, facts, groups, packs, painted, paintedOn, types, index } from './app.mjs';
+import { ROOT, read, has, reg, regionOf, defs, parts, cards, facts, groups, packs, painted, paintedOn, types, index, languages } from './app.mjs';
 import { FILE, across, bases, membersOf, saidWith, textOf } from './across.mjs';
 
 const problems = [];
@@ -108,15 +109,16 @@ for ( const [ id, group ] of groups ) if ( group.parts.size ) for ( const name o
 // ---- every row of every card
 const facing = ( view ) => new Set( view.others.flatMap( ( id ) => wholeParts( id ) ).map( ( id ) => index.boneOf( id ) || id ) );
 const missing = new Map();   // a far end the app does not have in 3D -> the number of rows that say so
-const listedOnce = new Map();
+let listedOnce;   // (of the language that is read)
 let asked = 0, arrows = 0;
-const unlisted = new Map();
-for ( const part of parts.keys() ) {
+const unlisted = new Map(), counted = new Set();   // (a row that both languages have counts once)
+for ( const lang of languages() ) for ( const part of parts.keys() ) {
+  if ( part === parts.keys().next().value ) listedOnce = new Map();
   if ( ! index.entity( part ) ) continue;
   if ( [ 'muscle', 'ligament' ].includes( index.entity( part ).layer ) ) {
     const own = ( view ) => view.group === 'attachments' || ( view.side === 'a' && view.rel.type === 'innervated_by' );
     const at = ( depth ) => index.relationsFor( part, depth ).filter( own ).length;
-    if ( at( 'core' ) !== at( 'all' ) ) bad( 'the card of ' + part + ' shows ' + at( 'core' ) + ' of its ' + at( 'all' ) + ' attachments and nerves before "Đầy đủ" is asked for' );
+    if ( at( 'core' ) !== at( 'all' ) ) bad( lang + ': the card of ' + part + ' shows ' + at( 'core' ) + ' of its ' + at( 'all' ) + ' attachments and nerves before "Đầy đủ" is asked for' );
   }
   for ( const view of index.relationsFor( part, 'all' ) ) {
     if ( view.rel.type === 'clinical' ) continue;
@@ -124,17 +126,19 @@ for ( const part of parts.keys() ) {
       const core = index.relationsFor( part, 'core' ).find( ( one ) => one.rel.type === 'articulates_at' && one.side === 'a' && one.other === view.other );
       const on = ( one ) => new Set( one.others.map( ( id ) => index.boneOf( id ) || id ) );
       const lacks = core ? [ ...on( view ) ].filter( ( id ) => ! on( core ).has( id ) ) : [];
-      if ( lacks.length ) bad( 'the card of ' + part + ': ' + view.other + ' is Core without ' + lacks.join( ', ' ) + ', which only "Đầy đủ" shows: give those rows depth core too' );
+      if ( lacks.length ) bad( lang + ': the card of ' + part + ': ' + view.other + ' is Core without ' + lacks.join( ', ' ) + ', which only "Đầy đủ" shows: give those rows depth core too' );
       // (the bone, or the bones of a whole that the row names: the upper teeth)
       for ( const far of facing( view ) ) {
         if ( far === part || ! parts.has( far ) ) continue;
         const back = index.relationsFor( far, 'all' ).filter( ( one ) => one.rel.type === 'articulates_at' && one.side === 'a' && one.other === view.other );
-        if ( ! back.some( ( one ) => facing( one ).has( part ) ) ) bad( 'the card of ' + part + ' has ' + view.other + ' with ' + far + ', whose own card ' + ( back.length ? 'faces other bones there' : 'has no row for that joint' ) );
+        if ( ! back.some( ( one ) => facing( one ).has( part ) ) ) bad( lang + ': the card of ' + part + ' has ' + view.other + ' with ' + far + ', whose own card ' + ( back.length ? 'faces other bones there' : 'has no row for that joint' ) );
       }
     }
     const same = [ part, view.group, view.rel.type, view.side, view.own, view.other ].join( ' ' );
-    if ( listedOnce.has( same ) ) bad( 'the card of ' + part + ' lists ' + view.other + ' twice (' + view.rel.type + '): ' + listedOnce.get( same ) + ', ' + view.rel.id );
+    if ( listedOnce.has( same ) ) bad( lang + ': the card of ' + part + ' lists ' + view.other + ' twice (' + view.rel.type + '): ' + listedOnce.get( same ) + ', ' + view.rel.id );
     listedOnce.set( same, view.rel.id );
+    if ( counted.has( same + ' ' + view.rel.id ) ) continue;
+    counted.add( same + ' ' + view.rel.id );
     const ends = view.others.length ? view.others : [ view.other ];   // (js/feat_relations.js farEnds)
     asked ++;
     if ( ends.some( inApp ) ) {
@@ -149,7 +153,8 @@ if ( asked < 1000 ) bad( 'only ' + asked + ' rows read (are the packs and their 
 // (the joints painted on the bones)
 for ( const [ joint, bones ] of paintedOn ) {
   if ( ! joint.startsWith( 'joint.' ) || NO_JOINT.has( joint ) ) continue;
-  const off = [ ...bones ].filter( ( bone ) => ! index.relationsFor( bone, 'all' ).some( ( view ) => view.rel.type === 'articulates_at' && view.other === ( CALLED[ joint ]?.[ bone ] || joint ) ) );
+  const off = [];
+  for ( const lang of languages() ) off.push( ...[ ...bones ].filter( ( bone ) => ! index.relationsFor( bone, 'all' ).some( ( view ) => view.rel.type === 'articulates_at' && view.other === ( CALLED[ joint ]?.[ bone ] || joint ) ) ).map( ( bone ) => bone + ' (' + lang + ')' ) );
   if ( off.length ) bad( joint + ' is painted on ' + bones.size + ' bone(s), and it is not on the card of ' + off.join( ', ' ) );
 }
 for ( const joint of [ ...NO_JOINT, ...Object.keys( CALLED ) ] ) if ( ! paintedOn.has( joint ) ) bad( joint + ': listed as painted in this check, and no region paints it any more' );
@@ -248,10 +253,10 @@ for ( const pack of packs ) {
 }
 
 // ---- what the checked facts say has its row, and the questions made of the rows are fair
-for ( const id of index.entities.keys() ) for ( const view of index.relationsFor( id, 'all' ) ) if ( view.other === id ) bad( id + ': its own card names it as the far end of ' + view.rel.id );
+for ( const lang of languages() ) for ( const id of index.entities.keys() ) for ( const view of index.relationsFor( id, 'all' ) ) if ( view.other === id ) bad( lang + ': ' + id + ': its own card names it as the far end of ' + view.rel.id );
 const rowsOn = ( id, type ) => index.relationsFor( id, 'all' ).filter( ( view ) => view.side === 'a' && view.rel.type === type );
 const checked = [ ...facts.values() ].filter( ( fact ) => fact.kind === 'attachment' && fact.status === 'cross_checked' );
-for ( const id of new Set( checked.map( ( fact ) => fact.about ) ) ) {
+for ( const lang of languages() ) for ( const id of new Set( checked.filter( ( fact ) => langOk( fact, lang ) ).map( ( fact ) => fact.about ) ) ) {
   if ( ! id.startsWith( 'lig.' ) || ! parts.has( id ) ) continue;
   const row = rowsOn( id, 'attaches_to' ).length > 0;
   if ( row === NO_END.has( id ) ) bad( id + ( row ? ' has a row now: take it out of NO_END' : ' has a checked attachment and no row that says where it attaches' ) );
@@ -266,14 +271,14 @@ for ( const fact of checked ) {
 let choices = 0;
 for ( const pack of packs ) {
   const file = path.posix.dirname( regionOf( pack.id ).pack ) + '/questions.json';
-  for ( const q of has( file ) ? read( file ).questions : [] ) {
-    if ( q.kind !== 'mcq' || ! q.item.startsWith( 'muscle.' ) || ( q.template !== 'origin' && q.template !== 'insertion' ) ) continue;
+  for ( const lang of languages() ) for ( const q of has( file ) ? read( file ).questions : [] ) {
+    if ( ! langOk( q, lang ) || q.kind !== 'mcq' || ! q.item.startsWith( 'muscle.' ) || ( q.template !== 'origin' && q.template !== 'insertion' ) ) continue;
     // (a costal cartilage counts as its rib)
     const bones = new Set( rowsOn( q.item, q.template ).flatMap( ( view ) => index.membersOf( view.other ) ).map( ( id ) => home( id ).replace( /^cartilage\.costal_/, 'rib_' ) ) );
     const [ right, ...wrong ] = q.options, too = wrong.filter( ( id ) => bones.has( id ) );
-    choices ++;
-    if ( ! bones.has( right ) ) bad( pack.id + ': ' + q.id + ' takes ' + right + ' as the right answer, the rows say ' + [ ...bones ].join( ', ' ) + ' (run tools/soft_questions/build.py)' );
-    if ( too.length ) bad( pack.id + ': ' + q.id + ' has ' + too.join( ', ' ) + ' as a wrong choice, and it is right too (run tools/soft_questions/build.py)' );
+    if ( lang === ( q.langs || [ 'vi' ] )[ 0 ] ) choices ++;
+    if ( ! bones.has( right ) ) bad( lang + ': ' + pack.id + ': ' + q.id + ' takes ' + right + ' as the right answer, the rows say ' + [ ...bones ].join( ', ' ) + ' (run tools/soft_questions/build.py)' );
+    if ( too.length ) bad( lang + ': ' + pack.id + ': ' + q.id + ' has ' + too.join( ', ' ) + ' as a wrong choice, and it is right too (run tools/soft_questions/build.py)' );
   }
 }
 if ( choices < 100 ) bad( 'only ' + choices + ' questions about the bone of a muscle read' );
@@ -288,7 +293,8 @@ const rowsOf = ( from, part ) => from.relationsFor( part, 'all' ).map( ( view ) 
   return [ view.group, view.rel.type, view.side, view.places.length ? '' : view.own, view.other, called( view.other ), faces.map( ( id ) => id + ' ' + called( id ) ).sort(), [ ...view.places ].sort(), view.depth,
     [ ...new Set( saidWith( from, view ).map( ( rel ) => rel.id ) ) ].sort(), from.tipsForView( view, null, true ).map( ( tip ) => tip.id ).sort() ].join( ' | ' );
 } ).sort();
-const whole = new Map( [ ...parts.keys() ].filter( ( part ) => index.entity( part ) ).map( ( part ) => [ part, rowsOf( index, part ) ] ) );
+const whole = {};
+for ( const lang of languages() ) whole[ lang ] = new Map( [ ...parts.keys() ].filter( ( part ) => index.entity( part ) ).map( ( part ) => [ part, rowsOf( index, part ) ] ) );
 globalThis.fetch = async ( url ) => { const there = has( url ); return { ok: there, status: there ? 200 : 404, json: async () => read( url ) }; };
 let views = 0;
 for ( const base of bases ) {
@@ -300,10 +306,10 @@ for ( const base of bases ) {
     const page = await loadRelations( members.length > 1 ? { id: 'view', members: files, label: {} } : { id: members[ 0 ] }, { content, parts: shown, near } );
     const off = [];
     views ++;
-    for ( const part of new Set( shown.map( ( def ) => contentPartId( def.id ) ) ) ) {
-      const here = page ? rowsOf( page, part ) : [], all = whole.get( part ) || [];
+    for ( const lang of languages() ) for ( const part of new Set( shown.map( ( def ) => contentPartId( def.id ) ) ) ) {
+      const here = page ? rowsOf( page, part ) : [], all = whole[ lang ].get( part ) || [];
       const other = [ ...all.filter( ( x ) => ! here.includes( x ) ).map( ( x ) => 'without ' + x ), ...here.filter( ( x ) => ! all.includes( x ) ).map( ( x ) => 'with ' + x ) ];
-      if ( other.length ) off.push( part + ' (' + here.length + ' rows of ' + all.length + ', ' + other[ 0 ] + ')' );
+      if ( other.length ) off.push( lang + ' ' + part + ' (' + here.length + ' rows of ' + all.length + ', ' + other[ 0 ] + ')' );
     }
     if ( off.length ) bad( 'the view of ' + members.join( ' + ' ) + ' gives ' + off.length + ' card(s) other rows than the whole app has: ' + off.slice( 0, 3 ).join( '; ' ) );
   }

@@ -16,7 +16,7 @@ when it would be lost (a hole that the light model has closed, a seam a few mm2 
 elsewhere on the light model (its part was built anew), or next to nothing of it shows, a round patch of its size at the nearest
 corner stands for it, or the little that can be laid, whichever leaves less wrong.
 
-The areas of the joint surfaces (tools/cartilage/joint_areas.py), the holes in the vertebrae and the sacrum
+The areas of the joint surfaces (tools/cartilage/joint_areas.py), the holes in the transverse processes
 (tools/bone_tissue) and the diaphragm (tools/trunk_muscles/diaphragm_places.py) have tools of their own, on all three levels,
 and are let be here too. Lines and dots that are drawn from their own points at every level (the teeth's ridges and pits, the
 lips of the iliac crest) are not looked at, nor are the places that vary from person to person (typical_area): they are drawn
@@ -39,7 +39,7 @@ FINE = 0.10         # an area of which less than this share is wrong is let be
 GAIN = 0.03         # one that would be better by less than this share is let be too
 MANY = 12000        # points on an area at most: on a large one they lie further apart than repaint.py's STEP
 LEAST = 0.25        # an area that shrank below this share of its size on the light model is lost there
-THEIRS = re.compile(r'sacrum\.(an|pos)terior_sacral_foramina|(atlas|axis|vertebra_c\d)\.transverse_foramen|muscle\.diaphragm\.')
+THEIRS = re.compile(r'(atlas|axis|vertebra_c\d)\.transverse_foramen|muscle\.diaphragm\.')
 FACE = (0.003, 0.0007)      # m: points that face opposite ways count as this far apart to either side (the second: for holes
                             # and canals, whose walls the light model has at another slant)
 
