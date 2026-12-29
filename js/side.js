@@ -22,6 +22,8 @@ const OWN = 300;                // the part itself has so many dots, however sma
 const ROUND = 16, STEP = 2 * Math.PI / ROUND;
 const FRONT = 0.25;             // seen about as well from two sides (a lone bone): from the front
 const TIE = 0.03;               // ... and so is one of two sides apart from each other of which the other is better by less than this
+const BEHIND = 0.12;            // sides next to each other that are better or worse by less than this are one stretch: when it goes from behind round to the front,
+const AS_MUCH = 0.93;           // ... and the front really shows at least this share of what the back does, it is the front
 const STRAIGHT = 0.6;           // a part in the body's midline is seen straight from the front, or from behind, when at least this share shows there of what shows from its best side
 const ENOUGH = 0.5;             // the usual side stays when at least this share shows there of what shows from the best one
 const LEAK = 0.4;               // ... and less than this share of what would show with nothing in front may come through the gaps between the dots alone: looked at once more
@@ -161,7 +163,10 @@ export function* sideSteps( viewer, ids, usual = null, lies = true, through = fa
     const tops = ! best ? [] : halves.filter( ( h, k ) => worth[ k ] >= ( 1 - TIE ) * most && worth[ k ] >= worth[ ( k + 1 ) % ROUND ] && worth[ k ] >= worth[ ( k + ROUND - 1 ) % ROUND ] );
     for ( const h of tops ) if ( Math.cos( h.theta ) > Math.cos( best.theta ) ) best = h;
     if ( best && straight ) for ( const k of [ 0, ROUND / 2 ] ) if ( halves[ k ].sum >= STRAIGHT ** 3 * best.sum ) return { theta: k * STEP, phi: halves[ k ].phi };
-    return best && { theta: best.theta, phi: best.phi };
+    // (the end in front of a stretch of sides that show as much of the part and reach round from the best one, which looks from behind)
+    let front = null;
+    if ( best && Math.cos( best.theta ) < 0 ) for ( const way of [ 1, - 1 ] ) for ( let i = 0, k = halves.indexOf( best ); i < ROUND && worth[ k ] >= ( 1 - BEHIND ) * most; i ++, k = ( k + way + ROUND ) % ROUND ) if ( Math.cos( halves[ k ].theta ) >= 0.5 && ! ( worth[ k ] <= front?.worth ) ) front = { theta: halves[ k ].theta, phi: halves[ k ].phi, worth: worth[ k ] };
+    return best && { theta: best.theta, phi: best.phi, front };
   };
   const shows = yield* round( look );
   // (a side once more, triangle by triangle: n cells of its picture show the part, free of them with nothing in front)
@@ -177,7 +182,10 @@ export function* sideSteps( viewer, ids, usual = null, lies = true, through = fa
     here = yield* sure( usual );
     if ( here.n < LEAST || here.free >= OPEN * here.n ) return usual;
   }
-  const side = middle( shows );
+  let side = middle( shows );
+  // (the femur in a leg with its ligaments, on the medium level, shows as much from everywhere between the back and the outer front:
+  // which of these sides the dots called the best changed with every new knee capsule. The triangles themselves say it here)
+  if ( side?.front && ( yield* sure( side.front ) ).free >= AS_MUCH * ( yield* sure( side ) ).free ) side = side.front;
   if ( ! side && ! through ) return null;
   // The usual side is left only for one where the part really shows, and twice as much of it: the dots let a part that
   // lies deep be seen through the gaps between them (a sheet with one dot a cell has holes in a third of its cells; in the
