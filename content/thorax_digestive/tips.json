@@ -74,6 +74,44 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "organ.oesophagus_thoracic.vi1",
+     "subject": "organ.oesophagus_thoracic",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "yhn-mieng-thuc-quan"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Nuốt Cơm Phải Từ từ”: ba chỗ hẹp của thực quản, từ trên xuống. Ngang sụn nhẫn; ngang cung động mạch chủ và phế quản chính trái; chỗ nối với tâm vị."
+     },
+     "why": {
+      "vi": "N – Nuốt: sụn nhẫn\nC – Cơm: cung động mạch chủ\nPh – Phải: phế quản chính trái, cùng một chỗ hẹp với cung động mạch chủ\nT – Từ từ: tâm vị\nThức ăn và dị vật hay mắc lại ở những chỗ này, nên nuốt phải từ từ."
+     },
+     "refers_to": [
+      "organ.oesophagus_thoracic",
+      "organ.oesophagus_cervical.cricoid_constriction",
+      "organ.oesophagus_thoracic.aortic_constriction",
+      "organ.oesophagus_thoracic.diaphragmatic_constriction"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
+      "status": "checked"
+     }
     }
    ]
   }

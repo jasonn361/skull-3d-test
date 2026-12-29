@@ -405,6 +405,7 @@ SOURCES += [
     {'id': 'wp-t-cell', 'title': 'T cell (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/T_cell'},
 ]
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'kh-mnemonics']
+READER = 'Reader of all Vietnamese tips, 2026-12-29'      # (the sheet and the answers: tools/wording, pass "tips-vi")
 
 
 def _english(tid, subject, srcs, en, why_en, refers):
@@ -418,6 +419,13 @@ def _from_facts(tid, subject, facts, srcs, vi, en, why_vi, why_en, refers):
              'origin': {'type': 'from-facts', 'label': 'Mẹo nhớ', 'facts': facts, 'sources': [{'ref': s} for s in srcs], 'wording_copied': False},
              'text': {'vi': vi, 'en': en}, 'why': {'vi': why_vi, 'en': why_en}, 'refers_to': refers,
              'checked': {'vi_reader': None, 'status': 'checked'}}]
+
+
+def _own_vi(tid, subject, srcs, vi, why_vi, refers):
+    """a tip made in Vietnamese for the Vietnamese page alone; read and judged by a fresh reader (READER)"""
+    return [{'id': tid, 'subject': subject, 'kind': 'rule', 'rating': 'clean', 'langs': ['vi'],
+             'origin': {'type': 'adapted-vi', 'label': 'Mẹo của ứng dụng', 'sources': [{'ref': s} for s in srcs], 'wording_copied': False},
+             'text': {'vi': vi}, 'why': {'vi': why_vi}, 'refers_to': refers, 'checked': {'vi_reader': READER, 'status': 'checked'}}]
 
 
 _LAB_RAT = (['kh-heart-valves'],
@@ -436,20 +444,38 @@ _LETTERS = (['wp-anatomy-mnemonics'],
             'The word “oesophagus” has 10 letters: the oesophagus passes through the diaphragm at T10.',
             'The number of letters equals the number of the vertebra.')
 
+# the Vietnamese page's own ones
+_BA_PHAI = ([VTT, 'tma-heart-valves'], 'Nhớ chữ “ba phải”: van ba lá ở bên phải, vậy van hai lá ở bên trái.',
+            'Van ba lá nằm giữa tâm nhĩ phải và tâm thất phải, van hai lá nằm giữa tâm nhĩ trái và tâm thất trái.')
+_HOI_CHU = ([VTT, 'tma-heart-valves'], '“Ba Phải Hỏi Chủ”: bốn van tim theo đường đi của máu. Van ba lá, van thân động mạch phổi, van hai lá, van động mạch chủ.',
+            'B – Ba: van ba lá\nPh – Phải: van thân động mạch phổi\nH – Hỏi: van hai lá\nCh – Chủ: van động mạch chủ\nNgười “ba phải” không tự quyết được việc gì, nên cứ phải hỏi chủ.')
+_NUOT_COM = ([VTT, YO], '“Nuốt Cơm Phải Từ từ”: ba chỗ hẹp của thực quản, từ trên xuống. Ngang sụn nhẫn; ngang cung động mạch chủ và phế quản chính trái; chỗ nối với tâm vị.',
+             'N – Nuốt: sụn nhẫn\nC – Cơm: cung động mạch chủ\nPh – Phải: phế quản chính trái, cùng một chỗ hẹp với cung động mạch chủ\nT – Từ từ: tâm vị\nThức ăn và dị vật hay mắc lại ở những chỗ này, nên nuốt phải từ từ.')
+_DI_SOM = ([VTT, YP], '“Đi Sớm Trời Buốt Giá, Đợi Ghe Trên Bến Sông”: mười phân thùy của phổi phải, từ số 1 đến số 10.',
+           'Đ – Đi: 1 đỉnh\nS – Sớm: 2 sau\nTr – Trời: 3 trước\nB – Buốt: 4 bên\nG – Giá: 5 giữa\nĐ – Đợi: 6 đỉnh của thùy dưới\nG – Ghe: 7 đáy giữa\nTr – Trên: 8 đáy trước\nB – Bến: 9 đáy bên\nS – Sông: 10 đáy sau\n'
+           'Vế đầu là thùy trên (1 đến 3) và thùy giữa (4, 5), vế sau là thùy dưới (6 đến 10).')
+_NARROW = ['organ.oesophagus_cervical.cricoid_constriction', 'organ.oesophagus_thoracic.aortic_constriction', 'organ.oesophagus_thoracic.diaphragmatic_constriction']
+
 
 def tips(member, have):
     """entity: its tips; `have` holds the ids of the member's facts (a rule from facts names them)"""
     f = lambda e, k='function': f'f.{member}.{e.replace(".", "_")}.{k}'      # noqa: E731
+    order = lambda e: _own_vi(e + ('.vi2' if e in ('organ.tricuspid_valve', 'organ.mitral_valve') else '.vi1'), e, *_HOI_CHU,      # noqa: E731
+                              [e] + [x for x in ('organ.tricuspid_valve', 'organ.pulmonary_valve', 'organ.mitral_valve', 'organ.aortic_valve') if x != e])
     lung = {'organ.right_lung_superior_lobe': 'organ.right_superior_lobar_bronchus', 'organ.right_lung_middle_lobe': 'organ.right_middle_lobar_bronchus',
             'organ.right_lung_inferior_lobe': 'organ.right_inferior_lobar_bronchus'}
     out = {
-        'organ.tricuspid_valve': _english('organ.tricuspid_valve.r1', 'organ.tricuspid_valve', *_LAB_RAT, ['organ.right_atrium', 'organ.tricuspid_valve']),
-        'organ.mitral_valve': _english('organ.mitral_valve.r1', 'organ.mitral_valve', *_LAB_RAT, ['organ.left_atrium', 'organ.mitral_valve']),
-        'organ.pulmonary_valve': _english('organ.pulmonary_valve.r1', 'organ.pulmonary_valve', *_TRY_PULLING, ['organ.pulmonary_valve']),
-        'organ.aortic_valve': _english('organ.aortic_valve.r1', 'organ.aortic_valve', *_TRY_PULLING, ['organ.aortic_valve']),
+        'organ.tricuspid_valve': _english('organ.tricuspid_valve.r1', 'organ.tricuspid_valve', *_LAB_RAT, ['organ.right_atrium', 'organ.tricuspid_valve'])
+        + _own_vi('organ.tricuspid_valve.vi1', 'organ.tricuspid_valve', *_BA_PHAI, ['organ.tricuspid_valve', 'organ.mitral_valve']) + order('organ.tricuspid_valve'),
+        'organ.mitral_valve': _english('organ.mitral_valve.r1', 'organ.mitral_valve', *_LAB_RAT, ['organ.left_atrium', 'organ.mitral_valve'])
+        + _own_vi('organ.mitral_valve.vi1', 'organ.mitral_valve', *_BA_PHAI, ['organ.mitral_valve', 'organ.tricuspid_valve']) + order('organ.mitral_valve'),
+        'organ.pulmonary_valve': _english('organ.pulmonary_valve.r1', 'organ.pulmonary_valve', *_TRY_PULLING, ['organ.pulmonary_valve']) + order('organ.pulmonary_valve'),
+        'organ.aortic_valve': _english('organ.aortic_valve.r1', 'organ.aortic_valve', *_TRY_PULLING, ['organ.aortic_valve']) + order('organ.aortic_valve'),
         'organ.oesophagus_thoracic': _english('organ.oesophagus_thoracic.r1', 'organ.oesophagus_thoracic', *_ABCD, ['organ.oesophagus_thoracic'])
-        + _english('organ.oesophagus_thoracic.r2', 'organ.oesophagus_thoracic', *_LETTERS, ['organ.oesophagus_thoracic', 'muscle.diaphragm']),
-        'organ.oesophagus_cervical': _english('organ.oesophagus_cervical.r1', 'organ.oesophagus_cervical', *_ABCD, ['organ.oesophagus_cervical']),
+        + _english('organ.oesophagus_thoracic.r2', 'organ.oesophagus_thoracic', *_LETTERS, ['organ.oesophagus_thoracic', 'muscle.diaphragm'])
+        + _own_vi('organ.oesophagus_thoracic.vi1', 'organ.oesophagus_thoracic', *_NUOT_COM, ['organ.oesophagus_thoracic', *_NARROW]),
+        'organ.oesophagus_cervical': _english('organ.oesophagus_cervical.r1', 'organ.oesophagus_cervical', *_ABCD, ['organ.oesophagus_cervical'])
+        + _own_vi('organ.oesophagus_cervical.vi1', 'organ.oesophagus_cervical', *_NUOT_COM, ['organ.oesophagus_cervical', *_NARROW]),
         'organ.thymus': _from_facts(
             'organ.thymus.r1', 'organ.thymus', [f('organ.thymus')], ['wp-thymus', 'wp-t-cell'],
             'Chữ T trong “lympho T” là chữ đầu của thymus, tên Latin của tuyến ức: tế bào T trưởng thành ở tuyến ức.',
@@ -475,6 +501,6 @@ def tips(member, have):
             ['organ.left_lung_superior_lobe', 'organ.right_lung_middle_lobe']),
     }
     for lobe, bronchus in lung.items():
-        out[lobe] = _english(lobe + '.r1', lobe, *_PALM, [lobe])
+        out[lobe] = _english(lobe + '.r1', lobe, *_PALM, [lobe]) + _own_vi(lobe + '.vi1', lobe, *_DI_SOM, [lobe])
         out[bronchus] = _english(bronchus + '.r1', bronchus, *_PALM, [bronchus])
     return out

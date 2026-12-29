@@ -314,9 +314,9 @@ _LATE_PAD = (['epomedicine-coronary-arteries'],
 
 def tips():
     vein = (
-        'Mỗi tĩnh mạch đi cùng một nhánh động mạch: tĩnh mạch vành lớn trong rãnh gian thất trước, tĩnh mạch tim giữa trong rãnh gian thất sau, tĩnh mạch tim nhỏ dọc bờ phải.',
+        '“Lớn trước, giữa sau, nhỏ bên phải”: tĩnh mạch vành lớn trong rãnh gian thất trước, tĩnh mạch tim giữa trong rãnh gian thất sau, tĩnh mạch tim nhỏ dọc bờ phải.',
         'Each vein runs with a branch of an artery: the great cardiac vein in the anterior interventricular sulcus, the middle cardiac vein in the posterior interventricular sulcus, and the small cardiac vein along the right border.',
-        'Nhớ đường đi của các nhánh gian thất trước, gian thất sau và bờ phải là nhớ luôn được ba tĩnh mạch này.',
+        'Chỗ dễ nhầm là tĩnh mạch tim giữa: tên là “giữa” nhưng nằm ở phía sau. Mỗi tĩnh mạch đi cùng một nhánh động mạch: gian thất trước, gian thất sau và bờ phải.',
         'The courses of the anterior interventricular, posterior interventricular and right marginal branches are also the courses of these three veins.')
     three = [_f(GREAT, 'anterior_interventricular_vein'), _f(MID_, 'origin'), _f(SMALL, 'origin')]
     return {

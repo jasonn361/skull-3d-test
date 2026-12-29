@@ -97,6 +97,80 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "organ.tricuspid_valve.vi1",
+     "subject": "organ.tricuspid_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Nhớ chữ “ba phải”: van ba lá ở bên phải, vậy van hai lá ở bên trái."
+     },
+     "why": {
+      "vi": "Van ba lá nằm giữa tâm nhĩ phải và tâm thất phải, van hai lá nằm giữa tâm nhĩ trái và tâm thất trái."
+     },
+     "refers_to": [
+      "organ.tricuspid_valve",
+      "organ.mitral_valve"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.tricuspid_valve.vi2",
+     "subject": "organ.tricuspid_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ba Phải Hỏi Chủ”: bốn van tim theo đường đi của máu. Van ba lá, van thân động mạch phổi, van hai lá, van động mạch chủ."
+     },
+     "why": {
+      "vi": "B – Ba: van ba lá\nPh – Phải: van thân động mạch phổi\nH – Hỏi: van hai lá\nCh – Chủ: van động mạch chủ\nNgười “ba phải” không tự quyết được việc gì, nên cứ phải hỏi chủ."
+     },
+     "refers_to": [
+      "organ.tricuspid_valve",
+      "organ.pulmonary_valve",
+      "organ.mitral_valve",
+      "organ.aortic_valve"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -140,6 +214,80 @@
      ],
      "checked": {
       "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.mitral_valve.vi1",
+     "subject": "organ.mitral_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Nhớ chữ “ba phải”: van ba lá ở bên phải, vậy van hai lá ở bên trái."
+     },
+     "why": {
+      "vi": "Van ba lá nằm giữa tâm nhĩ phải và tâm thất phải, van hai lá nằm giữa tâm nhĩ trái và tâm thất trái."
+     },
+     "refers_to": [
+      "organ.mitral_valve",
+      "organ.tricuspid_valve"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.mitral_valve.vi2",
+     "subject": "organ.mitral_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ba Phải Hỏi Chủ”: bốn van tim theo đường đi của máu. Van ba lá, van thân động mạch phổi, van hai lá, van động mạch chủ."
+     },
+     "why": {
+      "vi": "B – Ba: van ba lá\nPh – Phải: van thân động mạch phổi\nH – Hỏi: van hai lá\nCh – Chủ: van động mạch chủ\nNgười “ba phải” không tự quyết được việc gì, nên cứ phải hỏi chủ."
+     },
+     "refers_to": [
+      "organ.mitral_valve",
+      "organ.tricuspid_valve",
+      "organ.pulmonary_valve",
+      "organ.aortic_valve"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -186,6 +334,44 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "organ.pulmonary_valve.vi1",
+     "subject": "organ.pulmonary_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ba Phải Hỏi Chủ”: bốn van tim theo đường đi của máu. Van ba lá, van thân động mạch phổi, van hai lá, van động mạch chủ."
+     },
+     "why": {
+      "vi": "B – Ba: van ba lá\nPh – Phải: van thân động mạch phổi\nH – Hỏi: van hai lá\nCh – Chủ: van động mạch chủ\nNgười “ba phải” không tự quyết được việc gì, nên cứ phải hỏi chủ."
+     },
+     "refers_to": [
+      "organ.pulmonary_valve",
+      "organ.tricuspid_valve",
+      "organ.mitral_valve",
+      "organ.aortic_valve"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -226,6 +412,44 @@
      ],
      "checked": {
       "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.aortic_valve.vi1",
+     "subject": "organ.aortic_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ba Phải Hỏi Chủ”: bốn van tim theo đường đi của máu. Van ba lá, van thân động mạch phổi, van hai lá, van động mạch chủ."
+     },
+     "why": {
+      "vi": "B – Ba: van ba lá\nPh – Phải: van thân động mạch phổi\nH – Hỏi: van hai lá\nCh – Chủ: van động mạch chủ\nNgười “ba phải” không tự quyết được việc gì, nên cứ phải hỏi chủ."
+     },
+     "refers_to": [
+      "organ.aortic_valve",
+      "organ.tricuspid_valve",
+      "organ.pulmonary_valve",
+      "organ.mitral_valve"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }

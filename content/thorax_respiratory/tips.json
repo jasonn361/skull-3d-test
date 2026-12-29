@@ -222,6 +222,41 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "organ.right_lung_superior_lobe.vi1",
+     "subject": "organ.right_lung_superior_lobe",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "yhn-phe-quan-phoi"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Đi Sớm Trời Buốt Giá, Đợi Ghe Trên Bến Sông”: mười phân thùy của phổi phải, từ số 1 đến số 10."
+     },
+     "why": {
+      "vi": "Đ – Đi: 1 đỉnh\nS – Sớm: 2 sau\nTr – Trời: 3 trước\nB – Buốt: 4 bên\nG – Giá: 5 giữa\nĐ – Đợi: 6 đỉnh của thùy dưới\nG – Ghe: 7 đáy giữa\nTr – Trên: 8 đáy trước\nB – Bến: 9 đáy bên\nS – Sông: 10 đáy sau\nVế đầu là thùy trên (1 đến 3) và thùy giữa (4, 5), vế sau là thùy dưới (6 đến 10)."
+     },
+     "refers_to": [
+      "organ.right_lung_superior_lobe"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -264,6 +299,41 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "organ.right_lung_middle_lobe.vi1",
+     "subject": "organ.right_lung_middle_lobe",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "yhn-phe-quan-phoi"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Đi Sớm Trời Buốt Giá, Đợi Ghe Trên Bến Sông”: mười phân thùy của phổi phải, từ số 1 đến số 10."
+     },
+     "why": {
+      "vi": "Đ – Đi: 1 đỉnh\nS – Sớm: 2 sau\nTr – Trời: 3 trước\nB – Buốt: 4 bên\nG – Giá: 5 giữa\nĐ – Đợi: 6 đỉnh của thùy dưới\nG – Ghe: 7 đáy giữa\nTr – Trên: 8 đáy trước\nB – Bến: 9 đáy bên\nS – Sông: 10 đáy sau\nVế đầu là thùy trên (1 đến 3) và thùy giữa (4, 5), vế sau là thùy dưới (6 đến 10)."
+     },
+     "refers_to": [
+      "organ.right_lung_middle_lobe"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -304,6 +374,41 @@
      ],
      "checked": {
       "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.right_lung_inferior_lobe.vi1",
+     "subject": "organ.right_lung_inferior_lobe",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "yhn-phe-quan-phoi"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Đi Sớm Trời Buốt Giá, Đợi Ghe Trên Bến Sông”: mười phân thùy của phổi phải, từ số 1 đến số 10."
+     },
+     "why": {
+      "vi": "Đ – Đi: 1 đỉnh\nS – Sớm: 2 sau\nTr – Trời: 3 trước\nB – Buốt: 4 bên\nG – Giá: 5 giữa\nĐ – Đợi: 6 đỉnh của thùy dưới\nG – Ghe: 7 đáy giữa\nTr – Trên: 8 đáy trước\nB – Bến: 9 đáy bên\nS – Sông: 10 đáy sau\nVế đầu là thùy trên (1 đến 3) và thùy giữa (4, 5), vế sau là thùy dưới (6 đến 10)."
+     },
+     "refers_to": [
+      "organ.right_lung_inferior_lobe"
+     ],
+     "checked": {
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
