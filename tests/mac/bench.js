@@ -298,7 +298,7 @@
         all: () => true, 'no put': ( k ) => k !== 'put', 'no widths': ( k ) => k !== 'widths', 'no outlines': ( k ) => k !== 'ink' && k !== 'widths', 'no map': ( k ) => k !== 'map', 'no map, no outlines': ( k ) => k !== 'map' && k !== 'ink' && k !== 'widths', 'no parts': ( k ) => k !== 'parts', 'no lines': ( k ) => k !== 'lines',
         map: ( k ) => k === 'map', parts: ( k ) => k === 'parts' || k === 'wipe', outlines: ( k ) => k === 'ink' || k === 'wipe', lines: ( k ) => k === 'lines' || k === 'wipe', put: ( k ) => k === 'put', nothing: () => false,
       };
-      const few = [ 'all', 'no widths', 'no outlines', 'no map', 'one triangle each' ], all = [ ...Object.keys( steps ), 'one triangle each' ].filter( ( x ) => ! [ 'map', 'parts', 'outlines', 'lines', 'nothing' ].includes( x ) ), log0 = [ 'all', 'no outlines', 'no put', 'one triangle each', 'runs cut in two', '45 % more triangles' ];
+      const few = [ 'all', 'no widths', 'no outlines', 'no map', 'one triangle each' ], all = [ ...Object.keys( steps ), 'one triangle each' ].filter( ( x ) => ! [ 'map', 'parts', 'outlines', 'lines', 'nothing' ].includes( x ) ), log0 = [ 'all', 'no widths', 'no outlines', 'no put', 'one triangle each' ];
       const measure = async ( tag, how, names = brief ? log0 : all ) => {
         const log = record( how ), rows = {};
         for ( let round = 0; round < ( quick ? 1 : 3 ); round ++ ) for ( const name of names ) {
@@ -318,19 +318,12 @@
           const d = v.camera.position.clone().sub( v.controls.target ), was = v.camera.position.clone();
           v.camera.position.copy( v.controls.target ).addScaledVector( d, 0.35 ); v.controls.update();
           await measure( 'close, rest', 'full' ); await measure( 'close, slow', 'move' );
-          if ( brief ) await wider( 'close, slow, creases looked for everywhere' );
+          if ( brief ) { for ( const r of [ 1.5, 1 ] ) { at( r ); await measure( 'close, slow, size ' + r, 'move', [ 'all', 'no outlines', 'one triangle each' ] ); } at( 2 ); }
           v.camera.position.copy( was ); v.controls.update();
-        };
-        // (as it was before: every point of a part looked for creases)
-        const wider = async ( tag ) => {
-          const mat = I.lastStrands ? I.strandMaterial : I.material, src = mat.fragmentShader, text = src.replace( /if \( part && \( idc > 0\.5 \? uGroove\.y/, 'if ( false && ( idc > 0.5 ? uGroove.y' );
-          if ( text === src ) return say( 'replay', 'creases: does not fit' );
-          try { mat.fragmentShader = text; mat.needsUpdate = true; await measure( tag, 'move', [ 'all' ] ); } finally { mat.fragmentShader = src; mat.needsUpdate = true; }
         };
         at( 2 );
         await measure( 'rest', 'full' ); await measure( 'slow', 'move' );
-        if ( brief ) await wider( 'slow, creases looked for everywhere' );
-        if ( brief ) { for ( const r of [ 1.5, 1 ] ) { at( r ); await measure( 'slow, size ' + r, 'move', [ 'all', 'one triangle each', 'runs cut in two', '45 % more triangles' ] ); } at( 2 ); return near(); }
+        if ( brief ) { for ( const r of [ 1.5, 1 ] ) { at( r ); await measure( 'slow, size ' + r, 'move', [ 'all', 'no outlines', 'one triangle each' ] ); } at( 2 ); return near(); }
         for ( const n of [ 0, 2 ] ) { put( n ); await measure( 'rest, samples ' + n, 'full', few ); await measure( 'slow, samples ' + n, 'move', few ); }
         put( had );
         for ( const r of [ 1.5, 1, 0.1 ] ) { at( r ); await measure( 'rest, size ' + r, 'full', few ); await measure( 'slow, size ' + r, 'move', few ); }
