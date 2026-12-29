@@ -12,7 +12,8 @@
 // Which point (_find):
 //   a part is picked            its own middle, in the middle of the picture (the viewer's pivot, _stepPivot, as before);
 //                               moved sideways by her since: the part's middle where it stands
-//   a landmark is open          the target, as js/feat_landmarks.js put it
+//   a landmark is open, a Play  the place that the view was put on (spot), as before; moved sideways since: that place where
+//                               it stands
 //   all that is shown is in     its middle (nothing hidden: the model's own middle, as before)
 //   the picture
 //   only some of it is          the middle of what is in the picture, no deeper in it than the picture is wide: close up on
@@ -38,6 +39,7 @@ export class Anchor {
     this.zoomed = 1;        // how much nearer or further she has come since it was looked for
     this.near = Infinity;   // how near to it the camera may come, metres (viewer._zoomLimit)
     this.scale = 1;         // see reach()
+    this.spot = null;       // { id, off }: the view was put on this place of the picked part (off its pivot), by a flight
     this.turned = new THREE.Vector3(); // how far this gesture's turning round it has moved the target (no sideways move of hers)
     this._target = new THREE.Vector3(); // where the target was left: moved by someone else, the point is no longer meant
     const c = viewer.controls, step = c.update.bind( c );
@@ -47,13 +49,24 @@ export class Anchor {
   ask( why = 'shown' ) { if ( this.asked !== 'moved' ) this.asked = why; }
 
   // another part is picked, or none
-  leave() { this.at = null; this.ask(); }
+  leave() { this.at = this.spot = null; this.ask(); }
+  // a flight puts the view on a place (world), null: not on any
+  put( place ) {
+    const v = this.v, id = v.selected;
+    this.spot = place && id && v.parts.get( id )?.mesh ? { id, off: place.clone().sub( v._pivotPoint( id ) ) } : null;
+  }
   // the camera goes somewhere by itself. ask: to a view of the whole, where some parts may be hidden
   drop( ask = false ) {
     this.at = null;
     this.asked = ask && ! this._all( true ) ? 'shown' : null;
     this.zoomed = 1;
     if ( this.near < Infinity ) { this.near = Infinity; this.v._zoomLimit(); }
+  }
+
+  // She has come nearer or gone further away, by so many times
+  came( by ) {
+    this.zoomed *= by;
+    if ( this.zoomed > NEARER || this.zoomed < 1 / NEARER ) this.ask();
   }
 
   // A view is put back that was looked at from so near: it may be again. (The point it was turned round is not kept with a
@@ -85,19 +98,20 @@ export class Anchor {
     this.asked = null;
     this.at = null;
     this.zoomed = 1;
-    if ( ! at || at.distanceTo( c.target ) < NEAR_IT ) return;
-    // the target goes to the point's own depth, along the line of sight: nothing moves in the picture, and a sideways move
-    // follows the finger there
+    if ( ! at ) return;
     const cam = v.camera, depth = v1.copy( at ).sub( cam.position ).dot( cam.getWorldDirection( v2 ) );
     if ( ! ( depth > 0.005 ) ) return;
+    // (as near as to a part shown alone, and never further than where the camera stands. Not under 3.4 cm: the near plane would
+    // come along, see _zoomLimit)
+    this.near = Math.min( depth, cam.position.distanceTo( c.target ), Math.max( 0.034, this._thick + 0.02 ) );
+    if ( at.distanceTo( c.target ) < NEAR_IT ) { v._zoomLimit(); return; }
+    // the target goes to the point's own depth, along the line of sight: nothing moves in the picture, and a sideways move
+    // follows the finger there
     this.scale *= cam.position.distanceTo( c.target ) / depth;
     c.target.copy( cam.position ).addScaledVector( v2, depth );
     this.at = at;
     this._target.copy( c.target );
     c._lastTargetPosition?.copy( c.target ); // (no move that the controls should tell of)
-    // (as near as to a part shown alone, and never further than where the camera stands. Not under 3.4 cm: the near plane would
-    // come along, see _zoomLimit)
-    this.near = Math.min( depth, Math.max( 0.034, this._thick + 0.02 ) );
     v._zoomLimit();
   }
 
@@ -108,6 +122,7 @@ export class Anchor {
     if ( p && p.mesh && p.mesh.visible ) {
       if ( v._pivotHold !== id || ! this.at && this.asked !== 'moved' ) return null; // (where the view was put for it: by a pick, a Play)
       const mid = v._pivotPoint( id );
+      if ( this.spot?.id === id ) mid.add( this.spot.off );
       if ( this._inFree( mid ) ) { this._thick = v.fitSphere( id )?.r || 0; return mid; }
     }
     return this.seen().at;
@@ -236,8 +251,7 @@ export class Anchor {
       const by = cam.position.distanceTo( c.target ) / far;
       if ( Math.abs( by - 1 ) < 1e-9 || ! ( by > 0 ) || v.tween ) return;
       if ( this.scale !== 1 ) this.scale **= Math.min( by, 1 / by ) ** 2;
-      this.zoomed *= by;
-      if ( this.zoomed > NEARER || this.zoomed < 1 / NEARER ) this.ask();
+      this.came( by );
     };
     if ( ! this.at || v.tween || c.target.distanceToSquared( this._target ) > 1e-14 ) {
       if ( this.at && ! v.tween ) this.at = null; // (the camera was put somewhere else)
@@ -253,7 +267,7 @@ export class Anchor {
     if ( ! turn.equals( cam.quaternion ) || Math.abs( by - 1 ) > 1e-12 ) {
       // where the camera has to stand for the point to be where it was in the picture, nearer by the zoom; coming nearer
       // brings it towards the middle. (What a sideways move did to both stays)
-      this._place( was, by, cam.quaternion, v2 );
+      this._place( this.at, was, by, cam.quaternion, v2 );
       v2.x += c.target.x - x; v2.y += c.target.y - y; v2.z += c.target.z - z;
       v2.sub( cam.position );
       cam.position.add( v2 ); c.target.add( v2 );
@@ -264,21 +278,21 @@ export class Anchor {
     this._target.copy( c.target );
     return moved;
   }
-  // where the camera stands with the turn quat, for the point that was at `was` in its own axes, its distance times `by`
-  _place( was, by, quat, out ) {
+  // where the camera stands with the turn quat, for the point at that was at `was` in its own axes, its distance times `by`
+  _place( at, was, by, quat, out ) {
     const aside = by < 1 ? by * by : by;
-    return out.set( was.x * aside, was.y * aside, was.z * by ).applyQuaternion( quat ).negate().add( this.at );
+    return out.set( was.x * aside, was.y * aside, was.z * by ).applyQuaternion( quat ).negate().add( at );
   }
 
   // ---- held: during a flight of the keys (viewer.nudge) ----
-  // what the flight needs: { was, far }
+  // what the flight needs: { at, was, far } (the point itself too: a pick during the flight ends the anchor's own)
   hold() {
     const cam = this.v.camera;
-    return this.at && { was: this.at.clone().sub( cam.position ).applyQuaternion( q1.copy( cam.quaternion ).invert() ), far: cam.position.distanceTo( this.v.controls.target ) };
+    return this.at && { at: this.at.clone(), was: this.at.clone().sub( cam.position ).applyQuaternion( q1.copy( cam.quaternion ).invert() ), far: cam.position.distanceTo( this.v.controls.target ) };
   }
   // the target that goes with a turn and a distance on that flight
   target( held, quat, radius ) {
-    return this._place( held.was, radius / held.far, quat, new THREE.Vector3() ).add( v2.set( 0, 0, - radius ).applyQuaternion( quat ) );
+    return this._place( held.at, held.was, radius / held.far, quat, new THREE.Vector3() ).add( v2.set( 0, 0, - radius ).applyQuaternion( quat ) );
   }
   // the target stands where the flight, or a tap that took back what it had turned, has put it
   keep() { this._target.copy( this.v.controls.target ); }

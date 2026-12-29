@@ -1701,13 +1701,15 @@ export class Viewer {
     this._updateXray();
     if ( this.stressGroups.length ) this.setStress( this.stressCount, false );
     this._apartShown( shown );
-    this._zoomLimit();
+    this._zoomLimit( true );
   }
 
   // one part on its own, or a few kept parts, may be looked at from much closer than the whole skull
   // While spread the parts reach further out: the limit grows by the largest target offset of a
   // part shown (so the near plane cuts nothing), and during the spread's animation it follows it.
-  _zoomLimit() {
+  // still: only what is shown or picked has changed: where the camera stands stays allowed (a bone of the hand hidden close by
+  // threw the view back to 12 cm)
+  _zoomLimit( still = false ) {
     const reach = this._apartReach();
     let min = this.section.minDistance + reach;
     if ( this.stressCount === 1 && ( this.keeping || this._soloPart() ) ) {
@@ -1725,6 +1727,7 @@ export class Viewer {
     }
     // a card that shows something small on the model (the incisor overlaps: js/dental_marks.js) may come closer
     if ( this.closeLook ) min = Math.min( min, this.closeLook + reach );
+    if ( still && ! this.tween && this.level ) { const now = this.camera.position.distanceTo( this.controls.target ); if ( now < min ) this.anchor.near = Math.min( this.anchor.near, now ); }
     min = Math.min( min, this.anchor.near );
     // the near plane comes along, so a close look cuts nothing
     const near = Math.max( 0.002, Math.min( 0.01, min * 0.3 ) );
@@ -3941,7 +3944,7 @@ export class Viewer {
       this._ownUpdate = false;
       [ c.minDistance, c.maxDistance ] = lim;
     };
-    if ( ! to.round ) { if ( this.anchor.at ) free(); this.anchor.drop( to.whole ); }
+    if ( ! to.round ) { if ( this.anchor.at ) free(); this.anchor.drop( to.whole ); this.anchor.put( to.whole || to.back && ! to.placed ? null : to.target ); }
     if ( to.back ) this.anchor.back( to.radius );
     this._updateMaxDistance( to.target, to.back ? to.radius : undefined ); // (back: a view she had is put back, however far away it was)
     free();
@@ -3951,8 +3954,9 @@ export class Viewer {
     const radius = THREE.MathUtils.clamp( to.radius, c.minDistance, c.maxDistance );
     const roll = this.rollNow(), held = to.round ? this.anchor.hold() : null, target = to.target.clone();
     if ( held ) target.copy( this.anchor.target( held, this._orientFor( s0.theta + dTheta, to.phi, new THREE.Quaternion() ).multiply( _q1.setFromAxisAngle( _zAxis, roll ) ), radius ) );
+    if ( to.round ) this.anchor.came( radius / s0.radius );
     this.tween = {
-      t0: performance.now(), ms: Math.max( 1, ms ),
+      t0: performance.now(), ms: Math.max( 1, ms ), round: !! to.round,
       a: { theta: s0.theta, phi: s0.phi, radius: s0.radius, target: c.target.clone() },
       b: { theta: s0.theta + dTheta, phi: to.phi, radius, target }, held, scale: this.anchor.scale,
       // the camera's roll about its view axis (0: upright): from now to upright, or kept (keepRoll)
@@ -4008,7 +4012,9 @@ export class Viewer {
       this.camera.position.add( this.controls.target ).sub( target );
       target.copy( this.controls.target );
       this.anchor.keep();
-    } else this.anchor.scale = tw.scale ** ( 1 - e );
+    }
+    // (how far away the lines take the model to be: see reach() there)
+    this.anchor.scale = tw.scale ** ( tw.round ? Math.min( s.radius / tw.a.radius, tw.a.radius / s.radius ) ** 2 : 1 - e );
     // a gesture that began during this flight and has not moved the camera yet: the pose the
     // flight last drew is where the gesture's own turn is measured from (see _viewMarkOff)
     const h = this._held;
@@ -4337,7 +4343,7 @@ export class Viewer {
     const id = this.selected, p = id && this.parts.get( id );
     if ( id && this._pivotHold === id ) return false; // moved sideways by her: left where she put it
     let want = null;
-    if ( p && p.mesh && ! p.hidden && this.stressCount === 1 ) { want = this._pivotPoint( id ); this._pivotBack = true; }
+    if ( p && p.mesh && ! p.hidden && this.stressCount === 1 ) { want = this._pivotPoint( id ); this._pivotBack = true; this.anchor.spot = null; }
     else if ( ! id && this._pivotBack ) {
       // (the middle of what is shown, where all of that has room in the picture. Close up on a hand the view stays there:
       // it went off to the belly; the next turn goes round what is in the picture, js/anchor.js)
