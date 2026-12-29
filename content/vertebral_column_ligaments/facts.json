@@ -513,8 +513,8 @@
     "en": "anterior atlanto-axial membrane"
    },
    "text": {
-    "vi": "Chức năng: màng nối đốt đội với đốt trục ở phía trước; phần giữa được đầu trên của dây chằng dọc trước tăng cường.",
-    "en": "Function: it connects the atlas to the axis anteriorly; in the middle it is reinforced by the upper end of the anterior longitudinal ligament."
+    "vi": "Chức năng: màng nối đốt đội với đốt trục ở phía trước và là phần tiếp nối lên trên của dây chằng dọc trước.",
+    "en": "Function: it connects the atlas to the axis anteriorly and is an upward continuation of the anterior longitudinal ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -524,6 +524,9 @@
     },
     {
      "ref": "wp-anterior-atlantoaxial-ligament"
+    },
+    {
+     "ref": "kh-atlantoaxial-joint"
     }
    ],
    "neighbours": []

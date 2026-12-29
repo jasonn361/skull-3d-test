@@ -500,6 +500,9 @@
     },
     {
      "ref": "gray1918-popliteal-artery"
+    },
+    {
+     "ref": "kh-popliteal-artery"
     }
    ]
   },
@@ -851,6 +854,9 @@
     },
     {
      "ref": "gray1918-anterior-tibial-artery"
+    },
+    {
+     "ref": "kh-anterior-tibial-artery"
     }
    ]
   },
@@ -1117,6 +1123,12 @@
     },
     {
      "ref": "gray1918-dorsalis-pedis"
+    },
+    {
+     "ref": "els-dorsalis-pedis-artery"
+    },
+    {
+     "ref": "kh-arteries-of-leg-and-foot"
     }
    ]
   },
@@ -1359,6 +1371,9 @@
     },
     {
      "ref": "gray1918-dorsalis-pedis"
+    },
+    {
+     "ref": "els-dorsalis-pedis-artery"
     }
    ]
   },
@@ -1428,6 +1443,12 @@
     },
     {
      "ref": "gray1918-posterior-tibial-artery"
+    },
+    {
+     "ref": "els-posterior-tibial-artery"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
     }
    ]
   },
@@ -2737,6 +2758,9 @@
     },
     {
      "ref": "gray1918-lower-limb-veins"
+    },
+    {
+     "ref": "els-great-saphenous-vein"
     }
    ]
   },
@@ -2762,6 +2786,12 @@
     },
     {
      "ref": "gray1918-lower-limb-veins"
+    },
+    {
+     "ref": "kh-great-saphenous-vein"
+    },
+    {
+     "ref": "els-superficial-circumflex-iliac-vein"
     }
    ]
   },
@@ -2844,6 +2874,9 @@
     },
     {
      "ref": "gray1918-lower-limb-veins"
+    },
+    {
+     "ref": "kh-great-saphenous-vein"
     }
    ]
   },
@@ -4130,6 +4163,9 @@
     },
     {
      "ref": "gray1918-lower-limb-veins"
+    },
+    {
+     "ref": "kh-great-saphenous-vein"
     }
    ]
   },
@@ -4199,6 +4235,9 @@
     },
     {
      "ref": "gray1918-posterior-tibial-artery"
+    },
+    {
+     "ref": "els-calcaneal-branches-of-posterior-tibial-artery"
     }
    ]
   },
@@ -4246,6 +4285,12 @@
     },
     {
      "ref": "gray1918-posterior-tibial-artery"
+    },
+    {
+     "ref": "kh-fibular-artery"
+    },
+    {
+     "ref": "els-fibular-artery"
     }
    ]
   },

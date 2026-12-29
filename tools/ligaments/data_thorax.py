@@ -103,7 +103,7 @@ L = {
         A=('They connect the anterior and posterior surfaces of the seventh costal cartilage to the anterior and posterior surfaces of the xiphoid process.',
            'Các dây chằng này nối mặt trước và mặt sau sụn sườn VII với mặt trước và mặt sau mỏm mũi kiếm.',
            ['wp-costoxiphoid-ligaments', 'gray-sternocostal', 'kh-sternocostal-joints'], ['cartilage.costal_7', 'xiphoid_process']),
-        F=('They are not present in every individual and vary in size; the posterior ones are less distinct.',
+        F=('They are not present in every individual.',
            'Không phải ai cũng có và kích thước thay đổi; các dây chằng ở phía sau kém rõ hơn.', ['wp-costoxiphoid-ligaments', 'gray-sternocostal'])),
     'superior_costotransverse': dict(
         vi='dây chằng sườn – mỏm ngang trên', en='superior costotransverse ligament', la='lig. costotransversarium superius', draft=True,

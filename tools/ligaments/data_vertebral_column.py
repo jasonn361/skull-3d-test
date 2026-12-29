@@ -177,8 +177,8 @@ L.update({
         A=('The anterior atlanto-axial membrane runs from the lower border of the anterior arch of the atlas to the anterior surface of the body of the axis.',
            'Màng đội – trục trước đi từ bờ dưới cung trước đốt đội tới mặt trước thân đốt trục.',
            ['gray-atlas-axis', 'wp-anterior-atlantoaxial-ligament', KHA], ['atlas.anterior_arch', 'axis.body']),
-        F=('It connects the atlas to the axis anteriorly; in the middle it is reinforced by the upper end of the anterior longitudinal ligament.',
-           'Màng nối đốt đội với đốt trục ở phía trước; phần giữa được đầu trên của dây chằng dọc trước tăng cường.',
+        F=('It connects the atlas to the axis anteriorly and is an upward continuation of the anterior longitudinal ligament.',
+           'Màng nối đốt đội với đốt trục ở phía trước và là phần tiếp nối lên trên của dây chằng dọc trước.',
            ['gray-atlas-axis', 'wp-anterior-atlantoaxial-ligament'])),
     'posterior_atlantoaxial': dict(
         vi='màng đội – trục sau', en='posterior atlanto-axial membrane', draft=True, bones=['atlas', 'axis'],

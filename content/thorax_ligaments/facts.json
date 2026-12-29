@@ -204,8 +204,8 @@
     "en": "costoxiphoid ligaments"
    },
    "text": {
-    "vi": "Không phải ai cũng có các dây chằng này, và kích thước của các dây chằng cũng thay đổi tùy người; các dây chằng ở phía sau kém rõ hơn.",
-    "en": "They are not present in every individual and vary in size; the posterior ones are less distinct."
+    "vi": "Không phải ai cũng có các dây chằng này.",
+    "en": "They are not present in every individual."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -215,6 +215,9 @@
     },
     {
      "ref": "gray-sternocostal"
+    },
+    {
+     "ref": "rp-costoxiphoid-ligament"
     }
    ],
    "neighbours": []

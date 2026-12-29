@@ -3327,6 +3327,14 @@ export const CHECKS = [
         const lines = ( r.stdout || '' ).trim().split( '\n' );
         t.ok( r.status === 0, 'content: every sentence, question, name and button has been read in both languages (tools/wording/pass.mjs; the steps for a new text: tools/wording/README.md)', lines.slice( - 1 ).concat( lines.slice( 0, 9 ) ).join( ' | ' ) );
       }
+      // each language has its own memory tips and its own division of the muscles (the person, 2026-12-28): the packs hold
+      // what the two tables say, and the first letters of a Vietnamese tip give the names it stands for
+      for ( const [ file, what ] of [ [ 'tools/tips/build.py', 'the memory tips are those of each language, every first letter fits its name' ], [ 'tools/textbook_groups/apply.py', 'the muscles are grouped after each language\'s textbooks' ] ] ) {
+        if ( ! fs.existsSync( path.join( repo, file ) ) ) continue;
+        const r = spawnSync( 'python3', [ path.join( repo, file ), '--check' ], { encoding: 'utf8' } );
+        if ( r.error ) continue; // (no Python on this computer)
+        t.ok( r.status === 0, 'content: ' + what + ' (' + file + ' --check)', ( r.stdout + r.stderr ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
+      }
       const pf = [ path.join( repo, 'tools', 'caps', 'proper_words.json' ) ].find( ( f ) => fs.existsSync( f ) );
       const proper = pf ? JSON.parse( fs.readFileSync( pf, 'utf8' ) ).words : [];
       for ( const [ sec, lang ] of [ [ 'mix-upper_limb--bone-muscle-ligament-nerve', 'vi' ], [ 'mix-upper_limb--bone-muscle-ligament-nerve', 'en' ], [ 'mix-skull--bone-muscle-ligament-nerve', 'vi' ], [ 'mix-skull--bone-muscle-ligament-nerve', 'en' ] ] ) {

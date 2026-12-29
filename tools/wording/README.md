@@ -21,7 +21,8 @@ Vietnamese book. The Vietnamese page follows the VTT book. Where the books diffe
 - A heading or a part of a parts list (`tree.json`) takes `"langs"` too (`js/joined.js`, `tools/textbook_groups`).
 - What the English page shows stands on two English sources that do not copy each other. `tools/sources/second.py`
   writes such second sources from `tools/sources/second/NN.json`; its `hide` list takes a fact without an English
-  source off the English page. `node tools/sources/check.mjs` fails when one is missing.
+  source off the English page. `node tests/person_rules.mjs` fails when a fact lacks one, `node tools/sources/check.mjs`
+  when a row or a tip does. A paper's `publisher` in `content/sources.json` is its journal, not the archive it is read in.
 
 Rewording changes words only. A fact, a number, a side, a name or an id never changes, and nothing is added or
 left out. Names are not this folder's business: they follow the VTT book and Terminologia Anatomica
@@ -137,6 +138,9 @@ reading of every sentence that no sample had held.
 | `python3 tools/wording/fix.py` | Puts the new wording into the data files. Run it after any build tool that writes content. It can run any number of times. `--check` changes nothing. `--sources` also corrects the sentences kept inside the build tools. |
 | `python3 tools/wording/review.py list <pack>` | Lists the sentences of a pack that nobody has read yet, Vietnamese over English, each with an id. |
 | `python3 tools/wording/review.py add edits.tsv <name>` | Takes a list of `id<TAB>new sentence` into `tables/`, after checking that numbers, sides, names, labels and blanks are untouched. |
+| `python3 tools/tips/build.py` | Writes each language's own memory tips (`tools/tips/vi.py`, `en.py`) into the packs. `--check`: every first letter fits its name. |
+| `python3 tools/sources/second.py --hide` | Writes the second English sources (`tools/sources/second/NN.json`) into the packs, and takes a fact without an English source off the English page. |
+| `node tests/person_rules.mjs` | The person's rules on every shown text: English never speaks of Vietnamese, two English sources for an English fact, no English mnemonic in a Vietnamese tip, no English words in Vietnamese. |
 | `python3 tools/wording/same_data.py OLD NEW` | Before a release: compares two copies of the site (main and the branch) and passes only when nothing but sentences differs: no name, number, id, key, model or picture. |
 
 How a text gets its new wording (`texts.py`):
