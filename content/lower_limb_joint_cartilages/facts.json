@@ -218,6 +218,9 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "els-articular-area-of-distal-part-of-femur"
     }
    ],
    "neighbours": [],
@@ -317,6 +320,9 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "els-articular-area-of-proximal-part-of-tibia"
     }
    ],
    "neighbours": [],
@@ -569,6 +575,12 @@
     },
     {
      "ref": "tma-tibiofibular-joints"
+    },
+    {
+     "ref": "bt-kh-artcart"
+    },
+    {
+     "ref": "els-superior-tibiofibular-joint"
     }
    ],
    "neighbours": [],
@@ -651,6 +663,12 @@
     },
     {
      "ref": "tma-tibiofibular-joints"
+    },
+    {
+     "ref": "bt-kh-artcart"
+    },
+    {
+     "ref": "els-superior-tibiofibular-joint"
     }
    ],
    "neighbours": [],
@@ -1087,6 +1105,9 @@
     },
     {
      "ref": "tyh-xuong-khop-chi-duoi"
+    },
+    {
+     "ref": "els-talocalcaneonavicular-joint"
     }
    ],
    "neighbours": [],
@@ -1166,6 +1187,9 @@
     },
     {
      "ref": "tyh-xuong-khop-chi-duoi"
+    },
+    {
+     "ref": "elsevier-cuboid-surface-calcaneus"
     }
    ],
    "neighbours": [],
@@ -1242,6 +1266,9 @@
     },
     {
      "ref": "tyh-xuong-khop-chi-duoi"
+    },
+    {
+     "ref": "kh-cuneiform"
     }
    ],
    "neighbours": [],
@@ -1318,6 +1345,9 @@
     },
     {
      "ref": "tyh-xuong-khop-chi-duoi"
+    },
+    {
+     "ref": "els-intercuneiform-cuneocuboid-joints"
     }
    ],
    "neighbours": [],
@@ -1394,6 +1424,9 @@
     },
     {
      "ref": "wp-cuboid"
+    },
+    {
+     "ref": "els-intercuneiform-cuneocuboid-joints"
     }
    ],
    "neighbours": [],
@@ -1470,6 +1503,9 @@
     },
     {
      "ref": "tyh-xuong-khop-chi-duoi"
+    },
+    {
+     "ref": "els-tarsometatarsal-joints"
     }
    ],
    "neighbours": [],
@@ -1625,6 +1661,12 @@
     },
     {
      "ref": "wp-first-metatarsal"
+    },
+    {
+     "ref": "els-metatarsophalangeal-joints"
+    },
+    {
+     "ref": "els-articular-area-of-head-of-first-metatarsal-bone"
     }
    ],
    "neighbours": [],
@@ -1701,6 +1743,9 @@
     },
     {
      "ref": "tyh-xuong-khop-chi-duoi"
+    },
+    {
+     "ref": "kh-phalanges-of-the-foot"
     }
    ],
    "neighbours": [],

@@ -98,6 +98,12 @@
     },
     {
      "ref": "tma-acromioclavicular-joint"
+    },
+    {
+     "ref": "bt-kh-artcart"
+    },
+    {
+     "ref": "els-acromioclavicular-joint"
     }
    ],
    "neighbours": [],
@@ -126,6 +132,9 @@
     },
     {
      "ref": "tyh-xuong-khop-chi-tren"
+    },
+    {
+     "ref": "els-head-of-humerus"
     }
    ],
    "neighbours": [],
@@ -355,6 +364,12 @@
     },
     {
      "ref": "tma-elbow-joint"
+    },
+    {
+     "ref": "bt-kh-artcart"
+    },
+    {
+     "ref": "els-elbow-joint"
     }
    ],
    "neighbours": [],
@@ -429,6 +444,9 @@
     },
     {
      "ref": "tma-radioulnar-joints"
+    },
+    {
+     "ref": "els-proximal-part-of-ulna"
     }
    ],
    "neighbours": [],
@@ -460,6 +478,12 @@
     },
     {
      "ref": "tma-radioulnar-joints"
+    },
+    {
+     "ref": "bt-kh-artcart"
+    },
+    {
+     "ref": "els-elbow-joint"
     }
    ],
    "neighbours": [],
@@ -540,6 +564,9 @@
     },
     {
      "ref": "wp-head-of-radius"
+    },
+    {
+     "ref": "els-head-of-radius"
     }
    ],
    "neighbours": [],
@@ -806,6 +833,12 @@
     },
     {
      "ref": "tma-wrist-joint"
+    },
+    {
+     "ref": "els-scaphoid-articular-facet-of-radius"
+    },
+    {
+     "ref": "els-lunate-articular-facet-of-radius"
     }
    ],
    "neighbours": [],
@@ -834,6 +867,12 @@
     },
     {
      "ref": "tma-wrist-joint"
+    },
+    {
+     "ref": "bt-kh-artcart"
+    },
+    {
+     "ref": "els-radiocarpal-joint"
     }
    ],
    "neighbours": [],
@@ -882,6 +921,9 @@
     },
     {
      "ref": "tma-wrist-joint"
+    },
+    {
+     "ref": "els-radiocarpal-joint"
     }
    ],
    "neighbours": [],
@@ -910,6 +952,12 @@
     },
     {
      "ref": "tma-wrist-joint"
+    },
+    {
+     "ref": "bt-kh-artcart"
+    },
+    {
+     "ref": "els-radiocarpal-joint"
     }
    ],
    "neighbours": [],
@@ -1206,6 +1254,9 @@
     },
     {
      "ref": "tma-mcp-joint"
+    },
+    {
+     "ref": "bt-kh-artcart"
     }
    ],
    "neighbours": [],
@@ -1285,6 +1336,9 @@
     },
     {
      "ref": "tma-pip-joint"
+    },
+    {
+     "ref": "bt-kh-artcart"
     }
    ],
    "neighbours": [],

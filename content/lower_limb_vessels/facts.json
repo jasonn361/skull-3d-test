@@ -17,6 +17,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
     }
    ]
   },
@@ -36,6 +39,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
     }
    ]
   },
@@ -55,6 +61,12 @@
     },
     {
      "ref": "wp-superficial-epigastric-artery"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
+    },
+    {
+     "ref": "els-superficial-epigastric-artery"
     }
    ]
   },
@@ -74,6 +86,12 @@
     },
     {
      "ref": "wp-superficial-epigastric-artery"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
+    },
+    {
+     "ref": "els-superficial-epigastric-artery"
     }
    ]
   },
@@ -99,6 +117,12 @@
     },
     {
      "ref": "wp-superficial-epigastric-artery"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
+    },
+    {
+     "ref": "els-superficial-circumflex-iliac-artery"
     }
    ]
   },
@@ -118,6 +142,9 @@
     },
     {
      "ref": "wp-superficial-circumflex-iliac-artery"
+    },
+    {
+     "ref": "els-superficial-circumflex-iliac-artery"
     }
    ]
   },
@@ -137,6 +164,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
     }
    ]
   },
@@ -156,6 +186,9 @@
     },
     {
      "ref": "wp-superficial-external-pudendal-artery"
+    },
+    {
+     "ref": "els-superficial-external-pudendal-artery"
     }
    ]
   },
@@ -175,6 +208,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
     }
    ]
   },
@@ -194,6 +230,9 @@
     },
     {
      "ref": "wp-deep-external-pudendal-artery"
+    },
+    {
+     "ref": "els-deep-external-pudendal-artery"
     }
    ]
   },
@@ -213,6 +252,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "wp-deep-artery-of-the-thigh"
     }
    ]
   },
@@ -232,6 +274,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
     }
    ]
   },
@@ -251,6 +296,9 @@
     },
     {
      "ref": "wp-lateral-circumflex-femoral-artery"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
     }
    ]
   },
@@ -292,6 +340,9 @@
     },
     {
      "ref": "wp-medial-circumflex-femoral-artery"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
     }
    ]
   },
@@ -330,6 +381,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
     }
    ]
   },
@@ -349,6 +403,12 @@
     },
     {
      "ref": "wp-perforating-arteries"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
+    },
+    {
+     "ref": "els-perforating-femoral-arteries"
     }
    ]
   },
@@ -368,6 +428,9 @@
     },
     {
      "ref": "wp-descending-genicular-artery"
+    },
+    {
+     "ref": "els-descending-genicular-artery"
     }
    ]
   },
@@ -387,6 +450,12 @@
     },
     {
      "ref": "wp-descending-genicular-artery"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
+    },
+    {
+     "ref": "els-descending-genicular-artery"
     }
    ]
   },
@@ -406,6 +475,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
     }
    ]
   },
@@ -425,6 +497,9 @@
     },
     {
      "ref": "wp-popliteal-artery"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
     }
    ]
   },
@@ -444,6 +519,12 @@
     },
     {
      "ref": "wp-sural-arteries"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
+    },
+    {
+     "ref": "kh-gastrocnemius-muscle"
     }
    ]
   },
@@ -463,6 +544,9 @@
     },
     {
      "ref": "wp-sural-arteries"
+    },
+    {
+     "ref": "kh-gastrocnemius-muscle"
     }
    ]
   },
@@ -485,6 +569,12 @@
     },
     {
      "ref": "wp-middle-genicular-artery"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
+    },
+    {
+     "ref": "kh-popliteal-fossa"
     }
    ]
   },
@@ -504,6 +594,9 @@
     },
     {
      "ref": "wp-middle-genicular-artery"
+    },
+    {
+     "ref": "els-middle-genicular-artery"
     }
    ]
   },
@@ -523,6 +616,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
     }
    ]
   },
@@ -542,6 +638,12 @@
     },
     {
      "ref": "wp-medial-superior-genicular-artery"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
+    },
+    {
+     "ref": "els-superior-medial-genicular-artery"
     }
    ]
   },
@@ -561,6 +663,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
     }
    ]
   },
@@ -580,6 +685,12 @@
     },
     {
      "ref": "wp-lateral-superior-genicular-artery"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
+    },
+    {
+     "ref": "els-superior-lateral-genicular-artery"
     }
    ]
   },
@@ -599,6 +710,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
     }
    ]
   },
@@ -618,6 +732,12 @@
     },
     {
      "ref": "wp-medial-inferior-genicular-artery"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
+    },
+    {
+     "ref": "els-inferior-medial-genicular-artery"
     }
    ]
   },
@@ -637,6 +757,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
     }
    ]
   },
@@ -656,6 +779,12 @@
     },
     {
      "ref": "wp-lateral-inferior-genicular-artery"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
+    },
+    {
+     "ref": "els-inferior-lateral-genicular-artery"
     }
    ]
   },
@@ -675,6 +804,12 @@
     },
     {
      "ref": "wp-patellar-network"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
+    },
+    {
+     "ref": "kh-popliteal-fossa"
     }
    ]
   },
@@ -713,6 +848,9 @@
     },
     {
      "ref": "wp-anterior-tibial-artery"
+    },
+    {
+     "ref": "gray1918-anterior-tibial-artery"
     }
    ]
   },
@@ -732,6 +870,12 @@
     },
     {
      "ref": "wp-anterior-tibial-artery"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "tma-anterior-compartment-leg"
     }
    ]
   },
@@ -773,6 +917,9 @@
     },
     {
      "ref": "wp-anterior-tibial-recurrent-artery"
+    },
+    {
+     "ref": "els-anterior-tibial-recurrent-artery"
     }
    ]
   },
@@ -795,6 +942,12 @@
     },
     {
      "ref": "wp-posterior-tibial-recurrent-artery"
+    },
+    {
+     "ref": "gray1918-anterior-tibial-artery"
+    },
+    {
+     "ref": "els-posterior-tibial-recurrent-artery"
     }
    ]
   },
@@ -814,6 +967,9 @@
     },
     {
      "ref": "wp-posterior-tibial-recurrent-artery"
+    },
+    {
+     "ref": "els-posterior-tibial-recurrent-artery"
     }
    ]
   },
@@ -880,6 +1036,12 @@
     },
     {
      "ref": "wp-anterior-medial-malleolar-artery"
+    },
+    {
+     "ref": "gray1918-anterior-tibial-artery"
+    },
+    {
+     "ref": "els-anterior-medial-malleolar-artery"
     }
    ]
   },
@@ -899,6 +1061,12 @@
     },
     {
      "ref": "wp-anterior-medial-malleolar-artery"
+    },
+    {
+     "ref": "gray1918-anterior-tibial-artery"
+    },
+    {
+     "ref": "els-anterior-medial-malleolar-artery"
     }
    ]
   },
@@ -918,6 +1086,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
     }
    ]
   },
@@ -937,6 +1108,9 @@
     },
     {
      "ref": "wp-dorsalis-pedis-artery"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
     }
    ]
   },
@@ -956,6 +1130,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
     }
    ]
   },
@@ -994,6 +1171,9 @@
     },
     {
      "ref": "els-medial-tarsal-arteries"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
     }
    ]
   },
@@ -1035,6 +1215,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
     }
    ]
   },
@@ -1054,6 +1237,12 @@
     },
     {
      "ref": "wp-arcuate-artery-of-the-foot"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
+    },
+    {
+     "ref": "els-arcuate-artery-of-foot"
     }
    ]
   },
@@ -1073,6 +1262,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
     }
    ]
   },
@@ -1092,6 +1284,9 @@
     },
     {
      "ref": "wp-dorsal-metatarsal-arteries"
+    },
+    {
+     "ref": "els-dorsal-digital-arteries-of-foot"
     }
    ]
   },
@@ -1111,6 +1306,12 @@
     },
     {
      "ref": "wp-dorsal-metatarsal-arteries"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
+    },
+    {
+     "ref": "els-dorsal-digital-arteries-of-foot"
     }
    ]
   },
@@ -1149,6 +1350,9 @@
     },
     {
      "ref": "wp-dorsalis-pedis-artery"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
     }
    ]
   },
@@ -1168,6 +1372,12 @@
     },
     {
      "ref": "wp-deep-plantar-artery"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
+    },
+    {
+     "ref": "els-dorsalis-pedis-artery"
     }
    ]
   },
@@ -1187,6 +1397,9 @@
     },
     {
      "ref": "wp-popliteal-artery"
+    },
+    {
+     "ref": "els-posterior-tibial-artery"
     }
    ]
   },
@@ -1206,6 +1419,9 @@
     },
     {
      "ref": "wp-posterior-tibial-artery"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
     }
    ]
   },
@@ -1225,6 +1441,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
     }
    ]
   },
@@ -1244,6 +1463,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
     }
    ]
   },
@@ -1263,6 +1485,12 @@
     },
     {
      "ref": "wp-medial-plantar-artery"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
+    },
+    {
+     "ref": "els-medial-plantar-artery"
     }
    ]
   },
@@ -1304,6 +1532,12 @@
     },
     {
      "ref": "wp-lateral-plantar-artery"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
+    },
+    {
+     "ref": "els-lateral-plantar-artery"
     }
    ]
   },
@@ -1323,6 +1557,12 @@
     },
     {
      "ref": "wp-lateral-plantar-artery"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
+    },
+    {
+     "ref": "els-lateral-plantar-artery"
     }
    ]
   },
@@ -1342,6 +1582,12 @@
     },
     {
      "ref": "wp-plantar-arch"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
+    },
+    {
+     "ref": "kh-interphalangeal-joints-foot"
     }
    ]
   },
@@ -1361,6 +1607,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "els-plantar-arch"
     }
    ]
   },
@@ -1380,6 +1629,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
     }
    ]
   },
@@ -1399,6 +1651,12 @@
     },
     {
      "ref": "wp-plantar-metatarsal-arteries"
+    },
+    {
+     "ref": "els-plantar-metatarsal-arteries"
+    },
+    {
+     "ref": "els-perforating-branches-of-plantar-metatarsal-arteries"
     }
    ]
   },
@@ -1418,6 +1676,9 @@
     },
     {
      "ref": "imaios-common-plantar-digital-arteries"
+    },
+    {
+     "ref": "els-plantar-metatarsal-arteries"
     }
    ]
   },
@@ -1437,6 +1698,9 @@
     },
     {
      "ref": "imaios-common-plantar-digital-arteries"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
     }
    ]
   },
@@ -1456,6 +1720,9 @@
     },
     {
      "ref": "imaios-common-plantar-digital-arteries"
+    },
+    {
+     "ref": "els-plantar-digital-arteries"
     }
    ]
   },
@@ -1494,6 +1761,9 @@
     },
     {
      "ref": "wp-superior-gluteal-artery"
+    },
+    {
+     "ref": "tma-pelvis-arteries"
     }
    ]
   },
@@ -1513,6 +1783,9 @@
     },
     {
      "ref": "wp-superior-gluteal-artery"
+    },
+    {
+     "ref": "els-superior-gluteal-artery"
     }
    ]
   },
@@ -1532,6 +1805,9 @@
     },
     {
      "ref": "wp-inferior-gluteal-artery"
+    },
+    {
+     "ref": "tma-pelvis-arteries"
     }
    ]
   },
@@ -1551,6 +1827,9 @@
     },
     {
      "ref": "wp-inferior-gluteal-artery"
+    },
+    {
+     "ref": "tma-lower-limb-arteries"
     }
    ]
   },
@@ -1570,6 +1849,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "wp-obturator-artery"
     }
    ]
   },
@@ -1589,6 +1871,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "wp-obturator-artery"
     }
    ]
   },
@@ -1899,6 +2184,9 @@
     },
     {
      "ref": "wp-anterior-tibial-vein"
+    },
+    {
+     "ref": "els-anterior-tibial-veins"
     }
    ]
   },
@@ -1937,6 +2225,9 @@
     },
     {
      "ref": "wp-posterior-tibial-vein"
+    },
+    {
+     "ref": "els-posterior-tibial-veins"
     }
    ]
   },
@@ -2260,6 +2551,9 @@
     },
     {
      "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-dorsal-venous-arch-of-the-foot"
     }
    ]
   },
@@ -2412,6 +2706,9 @@
     },
     {
      "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-great-saphenous-vein"
     }
    ]
   },
@@ -2431,6 +2728,9 @@
     },
     {
      "ref": "wp-great-saphenous-vein"
+    },
+    {
+     "ref": "gray1918-lower-limb-veins"
     }
    ]
   },
@@ -2453,6 +2753,9 @@
     },
     {
      "ref": "wp-superficial-circumflex-iliac-vein"
+    },
+    {
+     "ref": "gray1918-lower-limb-veins"
     }
    ]
   },
@@ -2491,6 +2794,9 @@
     },
     {
      "ref": "els-external-pudendal-veins"
+    },
+    {
+     "ref": "gray1918-lower-limb-veins"
     }
    ]
   },
@@ -2529,6 +2835,9 @@
     },
     {
      "ref": "wp-great-saphenous-vein"
+    },
+    {
+     "ref": "gray1918-lower-limb-veins"
     }
    ]
   },
@@ -2567,6 +2876,9 @@
     },
     {
      "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-small-saphenous-vein"
     }
    ]
   },
@@ -2586,6 +2898,9 @@
     },
     {
      "ref": "openstax-ap2e-circulatory-pathways"
+    },
+    {
+     "ref": "gray1918-lower-limb-veins"
     }
    ]
   },
@@ -3762,6 +4077,9 @@
     },
     {
      "ref": "tma-femoral-triangle"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
     }
    ]
   },
@@ -3781,6 +4099,9 @@
     },
     {
      "ref": "tma-adductor-canal"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
     }
    ]
   },
@@ -3800,6 +4121,9 @@
     },
     {
      "ref": "wp-great-saphenous-vein"
+    },
+    {
+     "ref": "gray1918-lower-limb-veins"
     }
    ]
   },
@@ -3819,6 +4143,12 @@
     },
     {
      "ref": "wp-lateral-circumflex-femoral-artery"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
+    },
+    {
+     "ref": "els-descending-branch-of-lateral-circumflex-femoral-artery"
     }
    ]
   },
@@ -3857,6 +4187,9 @@
     },
     {
      "ref": "wp-posterior-tibial-artery"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
     }
    ]
   },
@@ -3876,6 +4209,12 @@
     },
     {
      "ref": "wp-interosseous-membrane-leg"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
+    },
+    {
+     "ref": "els-perforating-branch-of-fibular-artery"
     }
    ]
   },
@@ -3895,6 +4234,9 @@
     },
     {
      "ref": "wp-fibular-artery"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
     }
    ]
   },
@@ -3914,6 +4256,12 @@
     },
     {
      "ref": "wp-medial-plantar-artery"
+    },
+    {
+     "ref": "gray1918-posterior-tibial-artery"
+    },
+    {
+     "ref": "els-superficial-branch-of-medial-plantar-artery"
     }
    ]
   },
@@ -3933,6 +4281,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "wp-lower-limb"
     }
    ]
   },
@@ -3955,6 +4306,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-lower-limb-arteries"
     }
    ]
   },
@@ -3977,6 +4331,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-popliteal-artery"
     }
    ]
   },
@@ -3999,6 +4356,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-anterior-tibial-artery"
     }
    ]
   },
@@ -4018,6 +4378,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "gray1918-dorsalis-pedis"
     }
    ]
   },
@@ -4040,6 +4403,9 @@
     },
     {
      "ref": "uams-arteries-lower-limb"
+    },
+    {
+     "ref": "wp-lower-limb"
     }
    ]
   },
@@ -4062,6 +4428,9 @@
     },
     {
      "ref": "tma-lower-limb-arteries"
+    },
+    {
+     "ref": "wp-lateral-plantar-artery"
     }
    ]
   },
@@ -4081,6 +4450,9 @@
     },
     {
      "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "gray1918-lower-limb-veins"
     }
    ]
   },
@@ -4103,6 +4475,9 @@
     },
     {
      "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "wp-deep-vein"
     }
    ]
   },
@@ -4122,6 +4497,9 @@
     },
     {
      "ref": "tma-lower-limb-veins"
+    },
+    {
+     "ref": "gray1918-lower-limb-veins"
     }
    ]
   }

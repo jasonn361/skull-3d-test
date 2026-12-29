@@ -315,6 +315,9 @@
     },
     {
      "ref": "tma-external-ear"
+    },
+    {
+     "ref": "wp-ear-canal"
     }
    ],
    "neighbours": []

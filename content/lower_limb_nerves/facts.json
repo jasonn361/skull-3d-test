@@ -796,6 +796,9 @@
     },
     {
      "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "wp-common-fibular-nerve"
     }
    ]
   },
@@ -1429,6 +1432,9 @@
     },
     {
      "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "wp-common-fibular-nerve"
     }
    ],
    "muscle": "muscle.short_head_of_biceps_femoris"
@@ -1969,6 +1975,12 @@
     },
     {
      "ref": "tma-tarsal-tunnel"
+    },
+    {
+     "ref": "kh-regions-lower-limb"
+    },
+    {
+     "ref": "kh-flexor-hallucis-longus"
     }
    ]
   },

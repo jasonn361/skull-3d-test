@@ -320,6 +320,9 @@
     },
     {
      "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
     }
    ],
    "neighbours": []
@@ -386,6 +389,9 @@
     },
     {
      "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
     }
    ],
    "neighbours": []
@@ -406,6 +412,9 @@
     },
     {
      "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
     }
    ],
    "neighbours": []
@@ -685,6 +694,9 @@
     },
     {
      "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "wp-middle-ear"
     }
    ],
    "neighbours": []

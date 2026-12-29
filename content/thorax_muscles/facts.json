@@ -2287,6 +2287,9 @@
     },
     {
      "ref": "wp-aortic-hiatus"
+    },
+    {
+     "ref": "els-diaphragm"
     }
    ],
    "neighbours": []
@@ -2314,6 +2317,9 @@
     },
     {
      "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "wp-aortic-hiatus"
     }
    ],
    "neighbours": []
@@ -2500,6 +2506,9 @@
     },
     {
      "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "wp-medial-arcuate-ligament"
     }
    ],
    "neighbours": []

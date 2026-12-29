@@ -358,6 +358,12 @@
     },
     {
      "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "bt-kh-artcart"
+    },
+    {
+     "ref": "els-zygapophyseal-joints"
     }
    ],
    "neighbours": [],

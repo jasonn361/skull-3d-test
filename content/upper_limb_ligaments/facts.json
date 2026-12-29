@@ -47,6 +47,9 @@
     },
     {
      "ref": "vn-tam-anh-khop-uc-don"
+    },
+    {
+     "ref": "wp-sternoclavicular-joint"
     }
    ],
    "neighbours": []
@@ -72,6 +75,9 @@
     },
     {
      "ref": "vn-tam-anh-khop-uc-don"
+    },
+    {
+     "ref": "wp-sternoclavicular-joint"
     }
    ],
    "neighbours": []
@@ -122,6 +128,9 @@
     },
     {
      "ref": "wp-sternoclavicular-joint"
+    },
+    {
+     "ref": "els-anterior-sternoclavicular-ligament"
     }
    ],
    "neighbours": []
@@ -172,6 +181,9 @@
     },
     {
      "ref": "wp-sternoclavicular-joint"
+    },
+    {
+     "ref": "els-posterior-sternoclavicular-ligament"
     }
    ],
    "neighbours": []
@@ -275,6 +287,9 @@
     },
     {
      "ref": "vn-tam-anh-khop-uc-don"
+    },
+    {
+     "ref": "els-costoclavicular-ligament"
     }
    ],
    "neighbours": []
@@ -325,6 +340,9 @@
     },
     {
      "ref": "vn-vinmec-khop-cung-don"
+    },
+    {
+     "ref": "els-articular-capsule-of-acromioclavicular-joint"
     }
    ],
    "neighbours": []
@@ -350,6 +368,9 @@
     },
     {
      "ref": "vn-vinmec-khop-cung-don"
+    },
+    {
+     "ref": "els-articular-capsule-of-acromioclavicular-joint"
     }
    ],
    "neighbours": []
@@ -450,6 +471,9 @@
     },
     {
      "ref": "vn-vinmec-khop-cung-don"
+    },
+    {
+     "ref": "wp-acromioclavicular-ligament"
     }
    ],
    "neighbours": []
@@ -581,6 +605,9 @@
     },
     {
      "ref": "kh-shoulder-joint"
+    },
+    {
+     "ref": "wp-capsule-of-the-glenohumeral-joint"
     }
    ],
    "neighbours": []
@@ -740,6 +767,9 @@
     },
     {
      "ref": "vn-dai-cuong-he-van-dong"
+    },
+    {
+     "ref": "wp-glenohumeral-ligaments"
     }
    ],
    "neighbours": []
@@ -996,6 +1026,9 @@
     },
     {
      "ref": "tma-radioulnar-joints"
+    },
+    {
+     "ref": "wp-elbow"
     }
    ],
    "neighbours": []
@@ -1355,6 +1388,9 @@
     },
     {
      "ref": "wp-triangular-fibrocartilage"
+    },
+    {
+     "ref": "els-articular-disc-of-distal-radioulnar-joint"
     }
    ],
    "neighbours": []
@@ -1380,6 +1416,12 @@
     },
     {
      "ref": "tma-radioulnar-joints"
+    },
+    {
+     "ref": "kh-radius-ulna"
+    },
+    {
+     "ref": "els-articular-disc-of-distal-radioulnar-joint"
     }
    ],
    "neighbours": []

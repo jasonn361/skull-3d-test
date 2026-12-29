@@ -3330,6 +3330,9 @@
     },
     {
      "ref": "kh-artery-articles"
+    },
+    {
+     "ref": "els-cricothyroid-branch-of-superior-thyroid-artery"
     }
    ]
   },
@@ -3471,6 +3474,12 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "els-inferior-laryngeal-artery"
+    },
+    {
+     "ref": "els-superior-laryngeal-artery"
     }
    ]
   },
@@ -3612,6 +3621,12 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "els-inferior-laryngeal-artery"
+    },
+    {
+     "ref": "els-superior-laryngeal-artery"
     }
    ]
   },
@@ -3753,6 +3768,12 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "els-inferior-laryngeal-artery"
+    },
+    {
+     "ref": "els-superior-laryngeal-artery"
     }
    ]
   },
@@ -3894,6 +3915,12 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "els-inferior-laryngeal-artery"
+    },
+    {
+     "ref": "els-superior-laryngeal-artery"
     }
    ]
   },
@@ -4035,6 +4062,12 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "els-inferior-laryngeal-artery"
+    },
+    {
+     "ref": "els-superior-laryngeal-artery"
     }
    ]
   },
@@ -4221,6 +4254,9 @@
     },
     {
      "ref": "wp-cricothyroid-muscle"
+    },
+    {
+     "ref": "els-cricothyroid-muscle"
     }
    ],
    "neighbours": []
@@ -4245,6 +4281,9 @@
     },
     {
      "ref": "wp-cricothyroid-muscle"
+    },
+    {
+     "ref": "els-cricothyroid-muscle"
     }
    ],
    "neighbours": []
@@ -4296,6 +4335,9 @@
     },
     {
      "ref": "wp-thyroarytenoid-muscle"
+    },
+    {
+     "ref": "els-thyroepiglottic-part-of-thyroarytenoid-muscle"
     }
    ],
    "neighbours": []

@@ -17,6 +17,9 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wp-thyroid-cartilage"
     }
    ]
   },
@@ -36,6 +39,9 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wp-thyroid-cartilage"
     }
    ]
   },
@@ -55,6 +61,9 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wp-thyroid-cartilage"
     }
    ]
   },
@@ -74,6 +83,9 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wp-cricoid-cartilage"
     }
    ]
   },
@@ -93,6 +105,9 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wp-cricoid-cartilage"
     }
    ]
   },
@@ -112,6 +127,9 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wp-arytenoid-cartilage"
     }
    ]
   },
@@ -131,6 +149,9 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wp-arytenoid-cartilage"
     }
    ]
   },
@@ -150,6 +171,9 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wp-epiglottis"
     }
    ]
   },
@@ -169,6 +193,9 @@
     },
     {
      "ref": "ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wp-epiglottis"
     }
    ]
   }

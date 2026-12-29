@@ -39,6 +39,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-olfactory-nerve"
     }
    ]
   },
@@ -80,6 +83,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-optic-nerve"
     }
    ]
   },
@@ -121,6 +127,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-oculomotor-nerve"
     }
    ]
   },
@@ -162,6 +171,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-trochlear-nerve"
     }
    ]
   },
@@ -181,6 +193,9 @@
     },
     {
      "ref": "wp-trigeminal-nerve"
+    },
+    {
+     "ref": "tma-trigeminal-nerve"
     }
    ]
   },
@@ -244,6 +259,12 @@
     },
     {
      "ref": "wp-trigeminal-nerve"
+    },
+    {
+     "ref": "tma-ophthalmic-nerve"
+    },
+    {
+     "ref": "tma-cranial-nerves"
     }
    ]
   },
@@ -285,6 +306,9 @@
     },
     {
      "ref": "wp-trigeminal-nerve"
+    },
+    {
+     "ref": "tma-cranial-nerves"
     }
    ]
   },
@@ -326,6 +350,12 @@
     },
     {
      "ref": "wp-trigeminal-nerve"
+    },
+    {
+     "ref": "tma-mandibular-nerve"
+    },
+    {
+     "ref": "tma-cranial-nerves"
     }
    ]
   },
@@ -367,6 +397,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-abducens-nerve"
     }
    ]
   },
@@ -408,6 +441,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-facial-nerve"
     }
    ]
   },
@@ -427,6 +463,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-vestibulocochlear-nerve"
     }
    ]
   },
@@ -446,6 +485,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-vestibulocochlear-nerve"
     }
    ]
   },
@@ -487,6 +529,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-glossopharyngeal-nerve"
     }
    ]
   },
@@ -528,6 +573,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "els-vagus-nerve"
     }
    ]
   },
@@ -569,6 +617,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-accessory-nerve"
     }
    ]
   },
@@ -610,6 +661,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-hypoglossal-nerve"
     }
    ]
   },
@@ -629,6 +683,9 @@
     },
     {
      "ref": "wp-lingual-nerve"
+    },
+    {
+     "ref": "tma-mandibular-nerve"
     }
    ]
   },
@@ -648,6 +705,12 @@
     },
     {
      "ref": "wp-inferior-alveolar-nerve"
+    },
+    {
+     "ref": "kh-mandibular-foramen"
+    },
+    {
+     "ref": "tma-mandibular-nerve"
     }
    ]
   },
@@ -667,6 +730,9 @@
     },
     {
      "ref": "wp-nerve-to-mylohyoid"
+    },
+    {
+     "ref": "tma-mandibular-nerve"
     }
    ]
   },
@@ -686,6 +752,9 @@
     },
     {
      "ref": "wp-mental-nerve"
+    },
+    {
+     "ref": "tma-mandibular-nerve"
     }
    ]
   },
@@ -705,6 +774,9 @@
     },
     {
      "ref": "wp-buccal-nerve"
+    },
+    {
+     "ref": "els-buccal-nerve"
     }
    ]
   },
@@ -724,6 +796,12 @@
     },
     {
      "ref": "wp-chorda-tympani"
+    },
+    {
+     "ref": "tma-facial-nerve"
+    },
+    {
+     "ref": "tma-mandibular-nerve"
     }
    ]
   },
@@ -743,6 +821,9 @@
     },
     {
      "ref": "wp-vestibular-nerve"
+    },
+    {
+     "ref": "openstax-ap2e-14-1-sensory-perception"
     }
    ]
   },
@@ -762,6 +843,9 @@
     },
     {
      "ref": "wp-facial-nerve"
+    },
+    {
+     "ref": "tma-facial-nerve"
     }
    ]
   },
@@ -781,6 +865,9 @@
     },
     {
      "ref": "wp-facial-nerve"
+    },
+    {
+     "ref": "tma-facial-nerve"
     }
    ]
   },
@@ -800,6 +887,9 @@
     },
     {
      "ref": "wp-facial-nerve"
+    },
+    {
+     "ref": "tma-facial-nerve"
     }
    ]
   },
@@ -819,6 +909,9 @@
     },
     {
      "ref": "wp-facial-nerve"
+    },
+    {
+     "ref": "tma-facial-nerve"
     }
    ]
   },
@@ -838,6 +931,9 @@
     },
     {
      "ref": "wp-facial-nerve"
+    },
+    {
+     "ref": "tma-facial-nerve"
     }
    ]
   },
@@ -857,6 +953,9 @@
     },
     {
      "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
     }
    ]
   }

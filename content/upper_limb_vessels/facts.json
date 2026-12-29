@@ -177,6 +177,9 @@
     },
     {
      "ref": "wp-lateral-thoracic-artery"
+    },
+    {
+     "ref": "els-lateral-thoracic-artery"
     }
    ]
   },
@@ -221,6 +224,9 @@
     },
     {
      "ref": "uams-arteries-upper-limb"
+    },
+    {
+     "ref": "els-subscapular-artery"
     }
    ]
   },
@@ -353,6 +359,9 @@
     },
     {
      "ref": "wp-anterior-humeral-circumflex-artery"
+    },
+    {
+     "ref": "els-anterior-circumflex-humeral-artery"
     }
    ]
   },
@@ -510,6 +519,9 @@
     },
     {
      "ref": "uams-arteries-upper-limb"
+    },
+    {
+     "ref": "els-middle-collateral-artery"
     }
    ]
   },
@@ -551,6 +563,9 @@
     },
     {
      "ref": "uams-arteries-upper-limb"
+    },
+    {
+     "ref": "wp-radial-collateral-artery"
     }
    ]
   },
@@ -589,6 +604,9 @@
     },
     {
      "ref": "wp-superior-ulnar-collateral-artery"
+    },
+    {
+     "ref": "kh-elbow-joint"
     }
    ]
   },
@@ -969,6 +987,9 @@
     },
     {
      "ref": "rp-arterial-supply-hand"
+    },
+    {
+     "ref": "els-superficial-palmar-arch"
     }
    ]
   },
@@ -1010,6 +1031,9 @@
     },
     {
      "ref": "wp-common-palmar-digital-arteries"
+    },
+    {
+     "ref": "els-common-palmar-digital-arteries"
     }
    ]
   },
@@ -1101,6 +1125,9 @@
     },
     {
      "ref": "wp-radial-artery"
+    },
+    {
+     "ref": "els-radial-artery"
     }
    ]
   },
@@ -1120,6 +1147,9 @@
     },
     {
      "ref": "wp-radial-recurrent-artery"
+    },
+    {
+     "ref": "kh-elbow-joint"
     }
    ]
   },
@@ -1318,6 +1348,9 @@
     },
     {
      "ref": "wp-deep-palmar-arch"
+    },
+    {
+     "ref": "els-deep-palmar-arch"
     }
    ]
   },
@@ -1904,6 +1937,9 @@
     },
     {
      "ref": "wp-radial-veins"
+    },
+    {
+     "ref": "els-radial-veins"
     }
    ]
   },
@@ -3699,6 +3735,9 @@
     },
     {
      "ref": "tma-triangular-interval"
+    },
+    {
+     "ref": "els-deep-brachial-artery"
     }
    ]
   },
@@ -3718,6 +3757,9 @@
     },
     {
      "ref": "wp-thoracoacromial-artery"
+    },
+    {
+     "ref": "els-pectoral-branches-of-thoracoacromial-artery"
     }
    ]
   },
@@ -3737,6 +3779,9 @@
     },
     {
      "ref": "wp-thoracoacromial-artery"
+    },
+    {
+     "ref": "els-deltoid-branch-of-thoracoacromial-artery"
     }
    ]
   },
@@ -3756,6 +3801,9 @@
     },
     {
      "ref": "wp-thoracoacromial-artery"
+    },
+    {
+     "ref": "els-acromial-branch-of-thoracoacromial-artery"
     }
    ]
   },
@@ -3775,6 +3823,9 @@
     },
     {
      "ref": "wp-thoracoacromial-artery"
+    },
+    {
+     "ref": "els-clavicular-branch-of-thoracoacromial-artery"
     }
    ]
   },
@@ -3854,6 +3905,9 @@
     },
     {
      "ref": "wp-palmar-carpal-branch-of-ulnar-artery"
+    },
+    {
+     "ref": "els-palmar-carpal-branch-of-ulnar-artery"
     }
    ]
   },
@@ -3873,6 +3927,9 @@
     },
     {
      "ref": "wp-dorsal-carpal-arch"
+    },
+    {
+     "ref": "els-dorsal-carpal-branch-of-ulnar-artery"
     }
    ]
   },
@@ -3895,6 +3952,9 @@
     },
     {
      "ref": "wp-deep-palmar-branch-of-ulnar-artery"
+    },
+    {
+     "ref": "els-deep-palmar-branch-of-ulnar-artery"
     }
    ]
   },
@@ -3914,6 +3974,9 @@
     },
     {
      "ref": "wp-anterior-ulnar-recurrent-artery"
+    },
+    {
+     "ref": "els-anterior-ulnar-recurrent-artery"
     }
    ]
   },
@@ -3933,6 +3996,9 @@
     },
     {
      "ref": "wp-posterior-ulnar-recurrent-artery"
+    },
+    {
+     "ref": "els-posterior-ulnar-recurrent-artery"
     }
    ]
   },
@@ -3952,6 +4018,9 @@
     },
     {
      "ref": "wp-palmar-carpal-branch-of-radial-artery"
+    },
+    {
+     "ref": "els-palmar-carpal-branch-of-radial-artery"
     }
    ]
   },
@@ -3974,6 +4043,9 @@
     },
     {
      "ref": "wp-superficial-palmar-branch-of-radial-artery"
+    },
+    {
+     "ref": "els-superficial-palmar-branch-of-radial-artery"
     }
    ]
   },
@@ -3993,6 +4065,9 @@
     },
     {
      "ref": "wp-dorsal-carpal-arch"
+    },
+    {
+     "ref": "els-dorsal-carpal-branch-of-radial-artery"
     }
    ]
   },
@@ -4056,6 +4131,9 @@
     },
     {
      "ref": "tma-upper-limb-arteries"
+    },
+    {
+     "ref": "wp-upper-limb"
     }
    ]
   },
@@ -4078,6 +4156,9 @@
     },
     {
      "ref": "uams-arteries-upper-limb"
+    },
+    {
+     "ref": "wp-axillary-artery"
     }
    ]
   },
@@ -4100,6 +4181,9 @@
     },
     {
      "ref": "uams-arteries-upper-limb"
+    },
+    {
+     "ref": "wp-brachial-artery"
     }
    ]
   },
@@ -4122,6 +4206,9 @@
     },
     {
      "ref": "uams-arteries-upper-limb"
+    },
+    {
+     "ref": "wp-ulnar-artery"
     }
    ]
   },
@@ -4141,6 +4228,9 @@
     },
     {
      "ref": "uams-arteries-upper-limb"
+    },
+    {
+     "ref": "wp-radial-artery"
     }
    ]
   },
@@ -4185,6 +4275,9 @@
     },
     {
      "ref": "tma-upper-limb-veins"
+    },
+    {
+     "ref": "wp-deep-vein"
     }
    ]
   },
@@ -4207,6 +4300,9 @@
     },
     {
      "ref": "tma-upper-limb-veins"
+    },
+    {
+     "ref": "wp-basilic-vein"
     }
    ]
   }

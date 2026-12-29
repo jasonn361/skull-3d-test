@@ -124,6 +124,9 @@
     },
     {
      "ref": "wp-brachialis-muscle"
+    },
+    {
+     "ref": "els-brachialis-muscle"
     }
    ],
    "more_facts": [
@@ -222,6 +225,9 @@
     },
     {
      "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "els-palmaris-longus-muscle"
     }
    ],
    "more_facts": [
@@ -355,6 +361,9 @@
     },
     {
      "ref": "kh-flexor-digitorum-superficialis"
+    },
+    {
+     "ref": "els-flexor-digitorum-superficialis"
     }
    ],
    "more_facts": [
@@ -436,6 +445,12 @@
     },
     {
      "ref": "wp-flexor-digitorum-profundus"
+    },
+    {
+     "ref": "els-flexor-digitorum-profundus"
+    },
+    {
+     "ref": "kh-flexor-digitorum-profundus"
     }
    ],
    "more_facts": [
@@ -562,6 +577,9 @@
     },
     {
      "ref": "wp-supinator-muscle"
+    },
+    {
+     "ref": "els-supinator"
     }
    ],
    "more_facts": [
@@ -585,6 +603,12 @@
     },
     {
      "ref": "wp-supinator-muscle"
+    },
+    {
+     "ref": "els-supinator"
+    },
+    {
+     "ref": "kh-supinator"
     }
    ],
    "more_facts": [
@@ -608,6 +632,12 @@
     },
     {
      "ref": "wp-supinator-muscle"
+    },
+    {
+     "ref": "els-supinator"
+    },
+    {
+     "ref": "kh-supinator"
     }
    ],
    "more_facts": [
@@ -773,6 +803,9 @@
     },
     {
      "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "els-abductor-pollicis-longus"
     }
    ],
    "more_facts": [
@@ -817,6 +850,9 @@
     },
     {
      "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "els-extensor-pollicis-brevis"
     }
    ],
    "more_facts": [
@@ -869,6 +905,9 @@
     },
     {
      "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "els-extensor-pollicis-longus"
     }
    ],
    "more_facts": [
@@ -921,6 +960,9 @@
     },
     {
      "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "els-extensor-indicis"
     }
    ],
    "more_facts": [
@@ -948,6 +990,9 @@
     },
     {
      "ref": "wp-extensor-indicis"
+    },
+    {
+     "ref": "els-extensor-indicis"
     }
    ],
    "more_facts": [
@@ -1322,6 +1367,9 @@
     },
     {
      "ref": "wp-lumbricals-hand"
+    },
+    {
+     "ref": "els-first-lumbrical-muscle-of-hand"
     }
    ],
    "more_facts": [

@@ -20,6 +20,9 @@
     },
     {
      "ref": "wp-gluteus-maximus"
+    },
+    {
+     "ref": "els-gluteus-maximus-muscle"
     }
    ],
    "more_facts": [
@@ -218,6 +221,9 @@
     },
     {
      "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "els-tibialis-anterior-muscle"
     }
    ],
    "more_facts": [
@@ -337,6 +343,9 @@
     },
     {
      "ref": "wp-fibularis-tertius"
+    },
+    {
+     "ref": "els-fibularis-tertius-muscle"
     }
    ],
    "more_facts": [
@@ -458,6 +467,9 @@
     },
     {
      "ref": "wp-tibialis-posterior"
+    },
+    {
+     "ref": "els-tibialis-posterior-muscle"
     }
    ],
    "more_facts": [
@@ -481,6 +493,9 @@
     },
     {
      "ref": "wp-tibialis-posterior"
+    },
+    {
+     "ref": "els-tibialis-posterior-muscle"
     }
    ],
    "more_facts": [
@@ -504,6 +519,9 @@
     },
     {
      "ref": "wp-tibialis-posterior"
+    },
+    {
+     "ref": "els-tibialis-posterior-muscle"
     }
    ],
    "more_facts": [
@@ -769,6 +787,12 @@
     },
     {
      "ref": "wp-lumbricals-foot"
+    },
+    {
+     "ref": "els-first-lumbrical-muscle-of-foot"
+    },
+    {
+     "ref": "els-second-lumbrical-muscle-of-foot"
     }
    ],
    "more_facts": [
@@ -816,6 +840,9 @@
     },
     {
      "ref": "wp-flexor-hallucis-brevis"
+    },
+    {
+     "ref": "els-flexor-hallucis-brevis"
     }
    ],
    "more_facts": [
