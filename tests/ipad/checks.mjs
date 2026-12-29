@@ -4024,7 +4024,8 @@ export const CHECKS = [
         const soon = await p.evaluate( ( [ id, tapped ] ) => { const v = window.skullApp.viewer, soon = ! v.treesReady; if ( tapped ) window.skullApp.pickFromList( id ); return soon; }, [ id, tapped ] );
         const r = await p.evaluate( async () => {
           const v = window.skullApp.viewer, t0 = performance.now(), there = () => v.treesReady && v.apart.on && v.apart.offsets.size > 0 && ! v.apartPending;
-          while ( performance.now() - t0 < 30000 && ! there() ) await new Promise( ( ok ) => setTimeout( ok, 100 ) );
+          // (90 s: the question is whether they go aside at all. Three pages open here at once, and beside two other browsers one took over 30 s)
+          while ( performance.now() - t0 < 90000 && ! there() ) await new Promise( ( ok ) => setTimeout( ok, 100 ) );
           return { there: there(), selected: v.selected, trees: v.treesReady, waits: v.apartPending, aside: v.apart.offsets.size };
         } );
         t.ok( r.there && r.selected === id, section + ': ' + id + ( tapped ? ' picked' : ' in the address' ) + ( soon ? ' before' : ' (once)' ) + ' the page was ready, and ' + r.aside + ' parts have gone aside for it', JSON.stringify( r ) );
