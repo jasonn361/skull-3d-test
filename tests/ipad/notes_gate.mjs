@@ -230,5 +230,7 @@ if ( gone.group ) {
 const now = await raw(), changed = [ ...seeded ].filter( ( [ id, r ] ) => now.get( id ) !== r );
 ok( seeded.size > 20 && ! changed.length, 'every stroke, box and picture record made on the old build is still stored, byte for byte (' + seeded.size + ')', J( changed.map( ( x ) => x[ 0 ] ) ) );
 ok( ! page.problems.length, 'no errors on the page', page.problems.slice( 0, 5 ).join( ' | ' ) );
-console.log( 'NOTES GATE:', bad.length || st.pages.length < 3 || faults.length ? 'FAIL ' + [ ...bad, ...faults ].join( ', ' ) : 'PASS' );
+const fails = bad.length || st.pages.length < 3 || faults.length;
+console.log( 'NOTES GATE:', fails ? 'FAIL ' + [ ...bad, ...faults ].join( ', ' ) : 'PASS' );
+if ( fails ) process.exitCode = 1;
 await browser.close(); await srv.close();

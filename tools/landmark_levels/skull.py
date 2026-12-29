@@ -361,6 +361,7 @@ def corner_groove(which, name):
 F = 'frontal_bone'
 ORBIT = [(-12.7, 79), (-20, 80.5), (-27, 80), (-34, 77.5), (-41, 73), (-46, 67), (-47.5, 61.5), (-46, 55.5), (-40, 49.5), (-32, 42.5), (-22, 38), (-12.7, 38)]    # mm (x, z): the roof of the right orbit from below, inside its rim
 FLOOR = 1.624       # m (y): the floor of the anterior fossa turns into the forehead's inner face below this height
+NASAL_TOP = [(0, 1609.5), (6, 1609), (10, 1607.8), (13.6, 1606.5)]      # mm (x, y): from the inner end of one orbit's upper rim to that of the other
 
 
 @lru_cache(None)
@@ -368,10 +369,19 @@ def orbit_roof():
     V = bone(F); return V.framed('below', ORBIT, 0.05)
 
 
-def orbital_part():
-    """The two plates between the orbits and the brain, on both faces, with the walls of the notch for the ethmoid bone."""
-    V = bone(F); x, y, z = np.abs(V.p[:, 0]) * 1000, V.p[:, 1], V.p[:, 2] * 1000; roof = both(V, orbit_roof()); over = V.opposite(roof, 0.02) & inside(F) & (y < FLOOR)
-    notch = (x < 14) & (z < 73.5) & (y < 1.612); return V.tidy(roof | over | notch, piece=2e-5, hole=2e-4), 0.002
+@lru_cache(None)
+def frontal():
+    """The bone's three parts (VTT p. 16; TA). The orbital part: the two plates between the orbits and the brain, on both faces,
+    with the walls of the notch for the ethmoid bone. The nasal part: what reaches down between the inner ends of the orbits'
+    upper rims, with the rough ground for the nasal bones and the maxillae and with the nasal spine (GA, KH). The squamous part:
+    all the rest, the forehead inside and out."""
+    V = bone(F); x, y, z = np.abs(V.p[:, 0]) * 1000, V.p[:, 1] * 1000, V.p[:, 2] * 1000; roof = both(V, orbit_roof()); over = V.opposite(roof, 0.02) & inside(F) & (y < FLOOR * 1000)
+    nasal = V.tidy((x < 13.6) & (y < np.interp(x, *np.transpose(NASAL_TOP))) & (z > np.interp(x, [4, 6], [73.5, 69.5])) & ~roof, piece=2e-5, hole=1e-4)
+    notch = (x < 14) & (z < 73.5) & (y < 1612); orbital = V.tidy((roof | over | notch) & ~nasal, piece=2e-5, hole=2e-4); return dict(orbital=orbital, nasal=nasal & ~orbital, squamous=~orbital & ~nasal)
+
+
+def frontal_part(which):
+    return frontal()[which], 0.002 if which == 'orbital' else 0.0015
 
 
 def anterior_fossa_f():
@@ -416,6 +426,7 @@ def frontal_seam(which):
 
 # ---------------------------------------------------------------- sphenoid bone
 S = 'sphenoid_bone'
+WEDGE = [(-19.2, 1575.8, 21), (-19.6, 1573, 23.4), (-20.4, 1569.5, 25.2), (-21, 1566, 27), (-21, 1562, 28), (-20.5, 1559, 29), (-21, 1556, 28.5)]      # mm: places between the plates of the right pterygoid process
 LIMBUS = 29.6       # mm (z): the edge in front of the chiasmatic groove, the hind border of the flat top (jugum)
 CREST_Z = 8.6       # mm (z): the top edge of the dorsum sellae
 
@@ -438,6 +449,37 @@ def sphenoid_part(which):
 def plate(which):
     """The two plates of the pterygoid process, on each side of the fossa between them, below the canal."""
     V = bone(S); x, y, z = V.p.T * 1000; return sphenoid()['process'] & (y < 1576.5 + (z - 17) * 0.21) & ((np.abs(x) > 17) == (which == 'lateral')), 0.001
+
+
+def pterygoid_fossa():
+    """The wedge between the two plates, open backwards: what places inside it see of the plates and of the wall in front, down
+    to the plates' lower ends (GA; WP; VTT p. 20). The medial plate's hind border bounds it, the lateral one's too."""
+    V = bone(S); y = V.p[:, 1] * 1000; on = np.zeros(len(V.p), bool)
+    for eye in WEDGE:
+        on |= V.seen(np.array(eye) / 1000) & (np.abs(y - eye[1]) < 6)
+    return both(V, V.tidy(on & sphenoid()['process'] & (V.p[:, 0] < 0) & (y > 1554.5) & (y < 1577.2) & ~scaphoid(), hole=3e-5, largest=True)), 0.0008
+
+
+@lru_cache(None)
+def scaphoid():
+    """The oval field where the hind border of the medial plate broadens at its upper end, above and inside the pterygoid fossa,
+    below the hind opening of the pterygoid canal (GA; WP; VTT p. 20). On the model it is flat."""
+    V = bone(S); return V.tidy(V.framed('behind', ellipse((-15.7, 1574.0), 3.6, 1.6, (-0.3, 1)), 0.25) & sphenoid()['process'], largest=True)
+
+
+def scaphoid_fossa():
+    return both(bone(S), scaphoid()), 0.0006
+
+
+def sphenoidal_crest():
+    """The upright ridge in the middle of the body's front, from its upper edge down to the beak under it (GA; EL; VTT p. 18, 19)."""
+    return bone(S).traced('front', [(0, 1603.6), (0, 1588.4)]), None
+
+
+def sphenoidal_rostrum():
+    """The three-sided spine in the middle of the body's underside, from the lower end of the crest backwards, that sits between the
+    wings of the vomer (GA; Radiopaedia): broad in front, running out behind. The field where the vomer lies goes round it."""
+    V = bone(S); return V.tidy(V.framed('below', [(-3.3, 37.2), (3.3, 37.2), (0.7, 21.5), (-0.7, 21.5)], 0.25) & (V.p[:, 1] < 1.5882), largest=True), 0.0008
 
 
 def jugum():
@@ -830,7 +872,7 @@ RULES = {
     r'occipital_bone\.internal_occipital_crest': lambda: (CREST, None), r'occipital_bone\.internal_occipital_protuberance': lambda: (bone(O).grown(bone(O).near(bone(O).onto(CROSS[None]), 0.0008), 0.0055), 0.001),
     r'joint\.(coronal|sagittal|lambdoid|squamous|parietomastoid|sphenoparietal)_suture@(parietal_bone_[rl])': parietal_seam, r'temporal_fossa@(parietal_bone_[rl])': temporal_fossa_p,
     r'parietal_bone\.parietal_tuber@(parietal_bone_[rl])': tuber, r'(?:occipital|temporal)_bone\.groove_(transverse|sigmoid)_sinus@(parietal_bone_[rl])': corner_groove, r'calvaria@(parietal_bone_[rl])': lambda name: (outer(parietal(name)[0]), 0.0015),
-    r'joint\.(coronal|sphenofrontal|frontonasal|frontomaxillary|frontozygomatic|frontoethmoidal|frontolacrimal)_suture@frontal_bone': frontal_seam, r'frontal_bone\.orbital_part': orbital_part,
+    r'joint\.(coronal|sphenofrontal|frontonasal|frontomaxillary|frontozygomatic|frontoethmoidal|frontolacrimal)_suture@frontal_bone': frontal_seam, r'frontal_bone\.(orbital|nasal|squamous)_part': frontal_part,
     r'(?:space\.anterior_cranial_fossa|cranial_base)@frontal_bone': anterior_fossa_f, r'frontal_bone\.zygomatic_process': zygomatic_process_f, r'temporal_fossa@frontal_bone': temporal_fossa_f,
     r'frontal_bone\.frontal_tuber': lambda: (both(bone(F), bone(F).near(bone(F).traced('front', [(-30.2, 1643.8), (-29.8, 1643.8)]), 0.010) & outer(bone(F))), 0.0015), r'frontal_bone\.superciliary_arch': arch, r'frontal_bone\.frontal_sinus': frontal_sinus,
     r'frontal_bone\.supraorbital_foramen': lambda: (both(bone(F), bone(F).near(np.array([[-0.0258, 1.6135, 0.0785]]), 0.0034)), 0.0008),
@@ -839,6 +881,7 @@ RULES = {
     r'orbital_margin@frontal_bone': lambda: eye_ring(F, BROW, 0.005, 0.0025), r'frontal_bone\.supraorbital_margin': lambda: ([line := rim(F, BROW, 0.005, 0.0025)[0], line * MIRROR], None),
     r'frontal_bone\.foramen_caecum': lambda: (bone(F).near(bone(F).onto([[0, 1.6035, 0.0705]]), 0.0028) & (bone(F).n[:, 2] < 0.3), 0.0008),
     r'joint\.(sphenoparietal|sphenofrontal|sphenosquamous|spheno_occipital|sphenozygomatic|sphenoethmoidal)(?:_suture|)@sphenoid_bone': sphenoid_seam, r'sphenoid_bone\.(greater_wing|lesser_wing|pterygoid_process|body)': sphenoid_part,
+    r'sphenoid_bone\.pterygoid_fossa': pterygoid_fossa, r'sphenoid_bone\.scaphoid_fossa': scaphoid_fossa, r'sphenoid_bone\.sphenoidal_crest': sphenoidal_crest, r'sphenoid_bone\.sphenoidal_rostrum': sphenoidal_rostrum,
     r'sphenoid_bone\.(lateral|medial)_pterygoid_plate': plate, r'space\.(anterior|middle)_cranial_fossa@sphenoid_bone': fossa_s, r'cranial_base@sphenoid_bone': lambda: (inside(S), 0.0015), r'clivus@sphenoid_bone': lambda: (bone(S).tidy(behind_dorsum(), largest=True), 0.001),
     r'sphenoid_bone\.(sella_turcica|dorsum_sellae|tuberculum_sellae|chiasmatic_sulcus)': saddle, r'sphenoid_bone\.carotid_sulcus': carotid_sulcus, r'space\.(infratemporal)_fossa@sphenoid_bone': outer_wing, r'(temporal)_fossa@sphenoid_bone': outer_wing,
     r'grooves_middle_meningeal_artery@(sphenoid_bone|temporal_bone_r|parietal_bone_[rl])': meningeal, r'choanae@(sphenoid_bone)': choana, r'sphenoid_bone\.sphenoidal_sinus_aperture': sinus_openings, r'sphenoid_bone\.sphenoidal_sinus': sphenoidal_sinus,

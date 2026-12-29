@@ -2,11 +2,11 @@
 (2026-12-28), with their names, facts, sources and the rows of the Relations tab.
 
 VTT = the lecture of the Võ Trường Toản university, by the pages of the printed book: ribs and breastbone p. 53 to 55, hip bone
-p. 99, sacrum p. 50 and 51, femur p. 101, tibia p. 104, foot p. 106 and 107; the skull (SKULL below): occipital bone p. 17,
-parietal bone p. 20, temporal bone p. 22, cheekbone p. 24. Every fact has a second source that agrees with
-it. The sentences are the app's own. Where the books of the two languages differ the English sentence follows the English books and the
+p. 99, sacrum p. 50 and 51, femur p. 101, tibia p. 104, foot p. 106 and 107; the skull (SKULL below): frontal bone p. 16
+and 17, occipital bone p. 17, sphenoid p. 18 to 20, parietal bone p. 20, temporal bone p. 22, cheekbone p. 24. Every fact has a second
+source that agrees with it. The sentences are the app's own. Where the books of the two languages differ the English sentence follows the English books and the
 Vietnamese one VTT (the person's rule, 2026-12-28): the heads of the metatarsals on which the arches of the foot rest, the navicular in the
-transverse arch, the groove of the second rib."""
+transverse arch, the groove of the second rib, the plate of the ethmoid that the sphenoidal crest joins."""
 
 VTT = 'vtt-bai-giang-giai-phau-2026'
 AXIAL, LIMBS = (f'https://www.elsevier.com/resources/anatomy/skeletal-system/{x}-skeleton/' for x in ('axial', 'appendicular'))
@@ -25,7 +25,7 @@ SOURCES = [
     elsevier(LIMBS, 'Intercondylar line', 'intercondylar-line/18902'), elsevier(LIMBS, 'Medial malleolar facet', 'medial-malleolar-facet/18609'),
     elsevier(LIMBS, 'Tuberosity of first metatarsal bone', 'tuberosity-of-first-metatarsal-bone/22485'),
     *({'id': f'grays-{i}-1918', 'title': f"Gray's Anatomy (1918): {t} (theodora.com)", 'publisher': 'gray', 'url': f'https://theodora.com/anatomy/{p}.html', 'licence': 'public domain text', 'use': 'cite', 'lang': 'en'}
-      for i, t, p in (('ribs', 'The Ribs', 'the_ribs'), ('sternum', 'The Sternum', 'the_sternum'), ('arches', 'Arches of the Foot', 'arches_of_the_foot'))),
+      for i, t, p in (('ribs', 'The Ribs', 'the_ribs'), ('sternum', 'The Sternum', 'the_sternum'), ('arches', 'Arches of the Foot', 'arches_of_the_foot'), ('zygomatic', 'The Zygomatic Bone', 'the_zygomatic_bone'))),
     {'id': 'gpnotebook-second-rib', 'title': 'Second rib', 'publisher': 'gpnotebook', 'url': 'https://gpnotebook.com/pages/uncategorised/second-rib', **READ},
     *({'id': 'radiopaedia-' + p, 'title': t, 'publisher': 'radiopaedia', 'url': 'https://radiopaedia.org/articles/' + p, 'licence': 'CC BY-NC-SA 3.0; read and cite only', 'use': 'cite', 'lang': 'en'}
       for t, p in (('Knee', 'knee'), ('Transverse arch of the foot', 'transverse-arch-of-the-foot'), ('Longitudinal arch of the foot', 'longitudinal-arch-of-the-foot'), ('Femoral anteversion', 'femoral-anteversion'), ('Sternal body', 'sternal-body'))),
@@ -43,7 +43,13 @@ SOURCES = [
       for p in ('Superior_sagittal_sinus', 'Arachnoid_granulation', 'Lateral_parts_of_occipital_bone', 'Zygomaticotemporal_nerve', 'Zygomatic_nerve')),
     *({'id': 'radiopaedia-' + i, 'title': t, 'publisher': 'radiopaedia', 'url': 'https://radiopaedia.org/articles/' + p, 'licence': 'CC BY-NC-SA 3.0; read and cite only', 'use': 'cite', 'lang': 'en'}
       for i, t, p in (('petrous-part', 'Petrous part of temporal bone', 'petrous-part-of-temporal-bone'), ('zygoma', 'Zygoma', 'zygoma-1'), ('arachnoid-granulation', 'Arachnoid granulation', '1818'))),
+    elsevier(AXIAL, 'Sphenoidal crest', 'sphenoidal-crest/17268'), elsevier(AXIAL, 'Inferior surface of body of sphenoid bone', 'inferior-surface-of-body-of-sphenoid-bone/20276'),
+    {'id': 'radiopaedia-body-of-sphenoid', 'title': 'Body of sphenoid', 'publisher': 'radiopaedia', 'url': 'https://radiopaedia.org/articles/body-of-sphenoid', 'licence': 'CC BY-NC-SA 3.0; read and cite only', 'use': 'cite', 'lang': 'en'}, elsevier(AXIAL, 'Scaphoid fossa', 'scaphoid-fossa-right/19131'), elsevier(AXIAL, 'Squamous part of frontal bone', 'squamous-part-of-frontal-bone/20267'),
+    elsevier(AXIAL, 'Nasal part of frontal bone', 'nasal-part-of-frontal-bone/23837'), {'id': 'kh-medial-wall-nasal-cavity', 'title': 'Medial wall of the nasal cavity (Kenhub)', 'publisher': 'kenhub', 'url': 'https://www.kenhub.com/en/library/anatomy/medial-wall-of-the-nasal-cavity', **READ},
+    *({'id': 'wp-' + p.lower().replace('_', '-'), 'title': p.replace('_', ' '), 'publisher': 'wikipedia', 'url': 'https://en.wikipedia.org/wiki/' + p, 'licence': 'CC BY-SA 4.0', 'use': 'cite', 'lang': 'en'} for p in ('Pterygoid_fossa', 'Scaphoid_fossa')),
+    {'id': 'radiopaedia-pterygoid-processes', 'title': 'Pterygoid processes', 'publisher': 'radiopaedia', 'url': 'https://radiopaedia.org/articles/48274', 'licence': 'CC BY-NC-SA 3.0; read and cite only', 'use': 'cite', 'lang': 'en'},
     {'id': 'pmc-granular-foveolae-2023', 'title': 'Granular foveolae in the groove of the sigmoid sinus: an anatomical study (2023)', 'publisher': 'pmc', 'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10125250', **READ},
+    {'id': 'pmc-femoral-anteversion-2020', 'title': 'Femoral anteversion: significance and measurement (Journal of Anatomy, 2020)', 'publisher': 'pmc', 'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7542196', **READ},
     {'id': 'springer-quadrilateral-plate-2024', 'title': 'The quadrilateral plate of the acetabulum (Archives of Orthopaedic and Trauma Surgery, 2024)', 'publisher': 'springer', 'url': 'https://link.springer.com/article/10.1007/s00402-024-05698-4', **READ},
 ]
 
@@ -60,7 +66,7 @@ MORE = [
     ('rib_10.angle', ('distance', 'shape', 'Từ xương sườn II đến xương sườn X, khoảng cách từ góc sườn đến củ sườn tăng dần.', 'From the second to the tenth rib, the angle lies progressively farther from the tubercle.',
                       ['grays-ribs-1918', 'elsevier-angle-of-second-rib'])),
     ('femur.neck', ('anteversion', 'shape', 'Cổ xương đùi còn hướng ra trước, tạo với mặt phẳng đi qua hai lồi cầu một góc gọi là góc ngả trước.',
-                    'The neck of the femur is also inclined anteriorly; the angle it forms with the plane of the two condyles is called the angle of anteversion.', [VTT, 'radiopaedia-femoral-anteversion'])),
+                    'The neck of the femur is also inclined anteriorly; the angle it forms with the plane of the two condyles is called the angle of anteversion.', [VTT, 'radiopaedia-femoral-anteversion', 'pmc-femoral-anteversion-2020'])),
 ]
 
 
@@ -232,7 +238,7 @@ LANDMARKS.update({
         'facts': [('identity', 'identity', 'Lỗ gò má – ổ mắt là một lỗ nhỏ ở mặt ổ mắt của xương gò má, dẫn vào các ống xương đi tới lỗ gò má – mặt và lỗ gò má – thái dương.',
                    'The zygomatico-orbital foramen is a small opening on the orbital surface of the zygomatic bone that leads into the canals to the zygomaticofacial and zygomaticotemporal foramina.', ['kh-zygomatic-bone', 'radiopaedia-zygoma', VTT]),
                   ('contents', 'relation', 'Thần kinh gò má, hoặc hai nhánh gò má – mặt và gò má – thái dương của thần kinh này, đi từ ổ mắt vào xương qua lỗ này.',
-                   'The foramen transmits the zygomatic nerve, or its zygomaticofacial and zygomaticotemporal branches, from the orbit into the bone.', ['wp-zygomatic-bone', 'wp-zygomatic-nerve'])], 'first': 2, 'more': []},
+                   'The foramen transmits the zygomatic nerve, or its zygomaticofacial and zygomaticotemporal branches, from the orbit into the bone.', ['wp-zygomatic-bone', 'wp-zygomatic-nerve', 'grays-zygomatic-1918'])], 'first': 2, 'more': []},
     'occipital_bone.lateral_part': {
         'names': ('phần bên xương chẩm', 'lateral part of occipital bone', 'pars lateralis', []), 'kind': 'area', 'pin': ((-28.1, 1556.1, -24.0), (-0.12, -0.95, -0.29)), 'depth': 'core', 'after': 'squamous_part', 'wash': True,
         'facts': [('identity', 'identity', 'Phần bên là phần của xương chẩm ở mỗi bên lỗ lớn xương chẩm, nằm giữa phần nền ở phía trước và phần trai ở phía sau.',
@@ -250,6 +256,38 @@ LANDMARKS.update({
         'facts': [('identity', 'identity', 'Mặt sau xương đá hướng về hố sọ sau và tạo nên phần trước của hố này.', 'The posterior surface of the petrous part faces the posterior cranial fossa and forms its anterior part.', ['kh-temporal-bone', 'radiopaedia-petrous-part', 'wp-petrous-part']),
                   ('meatus', 'relation', 'Gần giữa mặt sau xương đá có lỗ ống tai trong, nơi thần kinh mặt và thần kinh tiền đình – ốc tai đi qua.',
                    'Near the centre of the posterior surface of the petrous part is the opening of the internal acoustic meatus, which transmits the facial and vestibulocochlear nerves.', [VTT, 'kh-temporal-bone', 'radiopaedia-petrous-part'])], 'first': 2, 'more': []},
+    'sphenoid_bone.sphenoidal_crest': {
+        'names': ('mào bướm', 'sphenoidal crest', 'crista sphenoidalis', []), 'kind': 'line', 'depth': 'core', 'after': 'body', 'others': ['sphenoid_bone.sphenoidal_sinus_aperture', 'sphenoid_bone.tuberculum_sellae', 'sphenoid_bone.chiasmatic_sulcus'],
+        'facts': [('identity', 'identity', 'Mào bướm là mào xương thẳng đứng ở đường giữa của mặt trước thân xương bướm.', 'The sphenoidal crest is a vertical ridge in the midline of the anterior surface of the body of the sphenoid.', ['elsevier-sphenoidal-crest', 'grays-skull-1918', VTT]),
+                  ('septum', 'relation', 'Mào bướm tiếp khớp với xương sàng và góp phần tạo nên vách mũi.', 'The sphenoidal crest articulates with the perpendicular plate of the ethmoid and contributes to the nasal septum.',
+                   ['elsevier-sphenoidal-crest', 'grays-skull-1918', 'kh-medial-wall-nasal-cavity']),
+                  ('rostrum', 'relation', 'Ở phía dưới, mào bướm liên tiếp với mỏ xương bướm.', 'Inferiorly, the crest is continuous with the sphenoidal rostrum.', ['elsevier-sphenoidal-crest', 'grays-skull-1918'])], 'first': 2, 'more': []},
+    # (not in VTT, but the cards of the crest and of the vomer name it: a landmark that a card names is on the model, the person's rule)
+    'sphenoid_bone.sphenoidal_rostrum': {
+        'names': ('mỏ xương bướm', 'sphenoidal rostrum', 'rostrum sphenoidale', []), 'kind': 'area', 'depth': 'all', 'after': 'sphenoidal_crest', 'pin': ((0.0, 1583.4, 31.4), (0.0, -0.87, 0.49)), 'others': ['sphenoid_bone.spine', 'sphenoid_bone.sphenoidal_sinus_aperture', 'sphenoid_bone.pterygoid_hamulus'],
+        'facts': [('identity', 'identity', 'Mỏ xương bướm là mỏm xương nhọn hình tam giác ở đường giữa của mặt dưới thân xương bướm.', 'The sphenoidal rostrum is a triangular spine in the midline of the inferior surface of the body of the sphenoid.',
+                   ['grays-skull-1918', 'radiopaedia-body-of-sphenoid', 'elsevier-inferior-surface-of-body-of-sphenoid-bone']),
+                  ('vomer', 'relation', 'Mỏ xương bướm nằm trong rãnh ở bờ trên xương lá mía.', 'The rostrum fits into the groove on the superior border of the vomer.', ['grays-skull-1918', 'radiopaedia-body-of-sphenoid', 'wp-vomer']),
+                  ('crest', 'relation', 'Ở phía trước, mỏ xương bướm liên tiếp với mào bướm.', 'Anteriorly, the rostrum is continuous with the sphenoidal crest.', ['grays-skull-1918', 'radiopaedia-body-of-sphenoid'])], 'first': 2, 'more': []},
+    'sphenoid_bone.pterygoid_fossa': {
+        'names': ('hố chân bướm', 'pterygoid fossa', 'fossa pterygoidea', []), 'kind': 'area', 'pin': ((-22.6, 1565.6, 26.4), (0.35, -0.05, -0.94)), 'depth': 'core', 'after': 'medial_pterygoid_plate',
+        'facts': [('identity', 'identity', 'Hố chân bướm là hố nằm giữa mảnh trong và mảnh ngoài của mỏm chân bướm, mở ra phía sau.', 'The pterygoid fossa is the V-shaped fossa between the medial and lateral plates of the pterygoid process, open posteriorly.', ['wp-pterygoid-fossa', 'grays-skull-1918', 'radiopaedia-pterygoid-processes', VTT]),
+                  ('contents', 'relation', 'Hố này chứa cơ chân bướm trong và cơ căng màn khẩu cái.', 'The pterygoid fossa contains medial pterygoid and tensor veli palatini.', ['wp-pterygoid-fossa', 'grays-skull-1918'])], 'first': 2, 'more': []},
+    'sphenoid_bone.scaphoid_fossa': {
+        'names': ('hố thuyền xương bướm', 'scaphoid fossa of sphenoid bone', 'fossa scaphoidea', []), 'kind': 'point', 'pin': ((-15.7, 1574.0, 21.2), (0.1, -0.25, -0.96)), 'depth': 'core', 'after': 'pterygoid_fossa',
+        'facts': [('identity', 'identity', 'Hố thuyền là hố nhỏ, nông, hình bầu dục ở phần trên mảnh trong của mỏm chân bướm, phía trên hố chân bướm.', 'The scaphoid fossa is a small, shallow, oval depression on the upper posterior part of the medial pterygoid plate, above the pterygoid fossa.',
+                   ['wp-scaphoid-fossa', 'grays-skull-1918', 'elsevier-scaphoid-fossa-right', VTT]),
+                  ('tensor_veli_palatini', 'relation', 'Hố thuyền là chỗ bám của cơ căng màn khẩu cái.', 'Tensor veli palatini arises from the scaphoid fossa.', ['radiopaedia-pterygoid-processes', 'elsevier-scaphoid-fossa-right', 'wp-scaphoid-fossa', 'grays-skull-1918', VTT])], 'first': 2, 'more': []},
+    'frontal_bone.squamous_part': {
+        'names': ('trai trán', 'squamous part of frontal bone', 'squama frontalis', ['phần trai xương trán']), 'kind': 'area', 'pin': ((-14.0, 1650.0, 85.0), (-0.25, 0.25, 0.93)), 'depth': 'core', 'after': 'orbital_part', 'wash': True, 'others': ['frontal_bone.nasal_part', 'frontal_bone.orbital_part', 'frontal_bone.zygomatic_process'],
+        'facts': [('identity', 'identity', 'Trai trán là phần lớn nhất của xương trán và tạo nên vùng trán.', 'The squamous part is the largest part of the frontal bone and forms the forehead.', ['kh-frontal-bone', 'elsevier-squamous-part-of-frontal-bone', 'grays-skull-1918']),
+                  ('coronal', 'relation', 'Trai trán khớp với hai xương đỉnh tại đường khớp vành.', 'The squamous part articulates with the two parietal bones at the coronal suture.', ['elsevier-squamous-part-of-frontal-bone', 'kh-frontal-bone'])],
+        'first': 2, 'more': [('Trong trai trán có xoang trán.', 'The squamous part contains the frontal sinus.', ['f.frontal_bone.frontal_sinus'], False)]},
+    'frontal_bone.nasal_part': {
+        'names': ('phần mũi xương trán', 'nasal part of frontal bone', 'pars nasalis', []), 'kind': 'area', 'pin': ((-3.5, 1606.6, 82.6), (-0.12, 0.05, 0.99)), 'depth': 'core', 'after': 'squamous_part', 'wash': True, 'others': ['frontal_bone.squamous_part', 'frontal_bone.orbital_part', 'frontal_bone.zygomatic_process'],
+        'facts': [('identity', 'identity', 'Phần mũi là phần nhỏ của xương trán nhô xuống dưới, ở giữa hai bờ trên ổ mắt.', 'The nasal part is the small part of the frontal bone that projects downwards between the two supraorbital margins.', ['kh-frontal-bone', 'elsevier-nasal-part-of-frontal-bone', 'grays-skull-1918']),
+                  ('articulations', 'relation', 'Phần mũi khớp với hai xương mũi và với mỏm trán của hai xương hàm trên.', 'The nasal part articulates with the two nasal bones and with the frontal processes of the maxillae.', ['kh-frontal-bone', 'elsevier-nasal-part-of-frontal-bone', 'grays-skull-1918']),
+                  ('spine', 'relation', 'Gai mũi xương trán nhô ra từ giữa phần mũi.', 'The nasal spine projects from the middle of the nasal part.', ['kh-frontal-bone', 'elsevier-nasal-part-of-frontal-bone', 'grays-skull-1918'])], 'first': 2, 'more': []},
 })
 # Their names in Terminologia Anatomica (1998), each read on its page there (ifaa.unifr.ch, 2026-12-28; the code stands behind it); None:
 # it has no term. tools/latin_names/manual.json gets them; its build.py holds them against the whole of TA98 when it runs again.
@@ -262,6 +300,7 @@ LATIN = {
     'parietal_bone.frontal_angle': 'angulus frontalis', 'parietal_bone.occipital_angle': 'angulus occipitalis', 'parietal_bone.groove_superior_sagittal_sinus': 'sulcus sinus sagittalis superioris', 'parietal_bone.granular_foveolae': 'foveolae granulares',
     'zygomatic_bone.zygomaticotemporal_foramen': 'foramen zygomaticotemporale', 'zygomatic_bone.zygomatico_orbital_foramen': 'foramen zygomaticoorbitale', 'occipital_bone.lateral_part': 'pars lateralis',
     'temporal_bone.anterior_surface_of_petrous_part': 'facies anterior partis petrosae', 'temporal_bone.posterior_surface_of_petrous_part': 'facies posterior partis petrosae',
+    'sphenoid_bone.sphenoidal_crest': 'crista sphenoidalis', 'sphenoid_bone.sphenoidal_rostrum': 'rostrum sphenoidale', 'sphenoid_bone.pterygoid_fossa': 'fossa pterygoidea', 'sphenoid_bone.scaphoid_fossa': 'fossa scaphoidea', 'frontal_bone.squamous_part': 'squama frontalis', 'frontal_bone.nasal_part': 'pars nasalis',
 }
 PARTS_OF_ARCH = {'foot.medial_longitudinal_arch': 'arcus pedis longitudinalis, pars medialis', 'foot.lateral_longitudinal_arch': 'arcus pedis longitudinalis, pars lateralis'}      # A01.2.08.028 to .030: a rule in tools/latin_names/build.py
 # the pages a bone's landmarks stand on (its own page first), the region of the picker they belong to there, the sides that are painted
@@ -270,7 +309,7 @@ PAGES = {
     **{f'rib_{i}': {'thorax': (['thoracic_cage'], 'rl')} for i in range(3, 10)}, 'hip_bone': {'lower_limb': (['hip'], 'r'), 'pelvis': (['pelvis'], 'rl')},
     'sacrum': {'vertebral_column': (['sacrum_coccyx'], ''), 'pelvis': (['pelvis'], '')}, 'femur': {'lower_limb': (['knee', 'thigh'], 'r')}, 'tibia': {'lower_limb': (['ankle', 'leg'], 'r')},
     'metatarsal_1': {'lower_limb': (['foot'], 'r')}, 'foot': {'lower_limb': (['foot'], 'r')},
-    'parietal_bone': {'skull': (['neurocranium'], 'rl')}, 'temporal_bone': {'skull': (['neurocranium'], 'rl')}, 'occipital_bone': {'skull': (['neurocranium'], '')}, 'zygomatic_bone': {'skull': (['facial_skeleton'], 'rl')},
+    'sphenoid_bone': {'skull': (['neurocranium'], '')}, 'frontal_bone': {'skull': (['neurocranium'], '')}, 'parietal_bone': {'skull': (['neurocranium'], 'rl')}, 'temporal_bone': {'skull': (['neurocranium'], 'rl')}, 'occipital_bone': {'skull': (['neurocranium'], '')}, 'zygomatic_bone': {'skull': (['facial_skeleton'], 'rl')},
 }
 
 # The rows of the Relations tab that named the whole bone or a place beside it until now: pack, row, the end that changes, its
@@ -288,6 +327,7 @@ ROWS = [
     *(('thorax', f'r.{x}.intercostal.runs_on.rib_10.costal_groove', 'runs_on', f'{x}.intercostal', 'rib_10.costal_groove', 'core', 'f.rib_6.costal_groove.contents', {}, 'r.artery.intercostal.runs_on.rib_9.costal_groove') for x in ('vein', 'artery')),
     *((pack, 'r.muscle.obturator_internus.origin.hip_bone.quadrilateral_surface', 'origin', 'muscle.obturator_internus', 'hip_bone.quadrilateral_surface', 'extra', 'f.hip_bone.quadrilateral_surface.obturator_internus', {},
        'r.muscle.obturator_internus.origin.hip_bone.obturator_foramen') for pack in ('lower_limb', 'pelvis')),
+    ('skull', 'r.sphenoid_bone.sphenoidal_rostrum.at.joint.vomer_sphenoid', 'articulates_at', 'sphenoid_bone.sphenoidal_rostrum', 'joint.vomer_sphenoid', 'extra', 'f.sphenoid_bone.sphenoidal_rostrum.vomer', {}, 'r.sphenoid_bone.body.at.joint.vomer_sphenoid'),
     ('lower_limb', 'r.lig.knee_capsule.attaches_to.femur.intercondylar_line', 'attaches_to', 'lig.knee_capsule', 'femur.intercondylar_line', 'extra', 'f.femur.intercondylar_line.capsule', {}, None),
 ]
 # Landmarks that are there already and stood under All, though the book's own figures label them: they belong to the first ones, Core.
@@ -303,25 +343,25 @@ ASKED = {
     'hip_bone.gluteal_surface': ('f.hip_bone.ilium.gluteus_medius', ('f.hip_bone.iliac_fossa.iliacus', 'f.femur.linea_aspera.adductor_longus', 'f.tibia.medial_surface.gracilis')),
     'metatarsal_1.tuberosity': ('f.metatarsal_1.tuberosity.fibularis_longus', ('f.metatarsal_5.tuberosity.fibularis_brevis', 'f.navicular.tuberosity.tibialis_posterior', 'f.calcaneus.tuberosity.gastrocnemius')),
 }
-# The shorter names that are right as a typed answer too.
-ALSO_TYPED = {'sternum_body.transverse_ridges': ('transverse ridges of the sternum', 'transverse ridges')}
-# A landmark that runs over several bones: what they make up together, said in front of the blank.
-WHOLE = {'foot': {'vi': 'bàn chân', 'en': 'foot'}}
-# The fill-in question: the words of the first sentence that make way for the blank, and what else may be typed.
-BLANK = {
-    'hip_bone.gluteal_surface': ('diện mông', 'gluteal surface', []),
-    'hip_bone.quadrilateral_surface': ('diện vuông', 'quadrilateral surface', ['quadrilateral plate']),
-    'femur.intercondylar_line': ('đường gian lồi cầu', 'intercondylar line', []),
-    'tibia.malleolar_articular_facet': ('diện khớp mắt cá xương chày', 'articular facet of the medial malleolus', ['medial malleolar facet', 'malleolar articular facet', 'articular surface of the medial malleolus']),
-    'metatarsal_1.tuberosity': ('lồi củ xương đốt bàn chân I', 'tuberosity of the first metatarsal', ['lồi củ', 'tuberosity']),
-    'foot.medial_longitudinal_arch': ('phần trong của vòm dọc bàn chân', 'medial longitudinal arch of the foot', ['phần trong của vòm dọc bàn chân', 'phần trong của vòm dọc', 'medial longitudinal arch', 'medial arch of the foot', 'medial arch']),
-    'foot.lateral_longitudinal_arch': ('phần ngoài của vòm dọc bàn chân', 'lateral longitudinal arch of the foot', ['phần ngoài của vòm dọc bàn chân', 'phần ngoài của vòm dọc', 'lateral longitudinal arch', 'lateral arch of the foot', 'lateral arch']),
-    'foot.transverse_arch': ('vòm ngang bàn chân', 'transverse arch of the foot', ['transverse arch']),
-    'parietal_bone.frontal_angle': ('góc trán', 'frontal angle', ['góc trán', 'frontal angle']), 'parietal_bone.occipital_angle': ('góc chẩm', 'occipital angle', ['góc chẩm', 'occipital angle']),
-    'parietal_bone.groove_superior_sagittal_sinus': ('rãnh xoang tĩnh mạch dọc trên', 'groove for the superior sagittal sinus', ['rãnh xoang dọc trên', 'groove for the superior sagittal sinus', 'groove of the superior sagittal sinus', 'sagittal sulcus']),
-    'parietal_bone.granular_foveolae': ('hố nhỏ của hạt màng não', 'granular foveolae', ['hố nhỏ của hạt màng nhện', 'lõm hạt màng nhện', 'granular pits']),
-    'zygomatic_bone.zygomaticotemporal_foramen': ('lỗ gò má – thái dương', 'zygomaticotemporal foramen', []), 'zygomatic_bone.zygomatico_orbital_foramen': ('lỗ gò má – ổ mắt', 'zygomatico-orbital foramen', []),
-    'occipital_bone.lateral_part': ('phần bên', 'lateral part', ['phần bên', 'lateral part', 'condylar part', 'condylar part of the occipital bone']),
-    'temporal_bone.anterior_surface_of_petrous_part': ('mặt trước xương đá', 'anterior surface of the petrous part', ['anterior surface of the petrous part', 'anterior surface of the petrous part of the temporal bone']),
-    'temporal_bone.posterior_surface_of_petrous_part': ('mặt sau xương đá', 'posterior surface of the petrous part', ['posterior surface of the petrous part', 'posterior surface of the petrous part of the temporal bone']),
+# The other names that are right as a typed answer too (a highlighted landmark may still be named by typing).
+ALSO_TYPED = {
+    'sternum_body.transverse_ridges': ('transverse ridges of the sternum', 'transverse ridges'),
+    'hip_bone.quadrilateral_surface': ('quadrilateral plate',),
+    'tibia.malleolar_articular_facet': ('medial malleolar facet', 'malleolar articular facet', 'articular surface of the medial malleolus'),
+    'metatarsal_1.tuberosity': ('lồi củ', 'tuberosity'),
+    'foot.medial_longitudinal_arch': ('phần trong của vòm dọc bàn chân', 'phần trong của vòm dọc', 'medial longitudinal arch', 'medial arch of the foot', 'medial arch'),
+    'foot.lateral_longitudinal_arch': ('phần ngoài của vòm dọc bàn chân', 'phần ngoài của vòm dọc', 'lateral longitudinal arch', 'lateral arch of the foot', 'lateral arch'),
+    'foot.transverse_arch': ('transverse arch',),
+    'parietal_bone.frontal_angle': ('góc trán', 'frontal angle'),
+    'parietal_bone.occipital_angle': ('góc chẩm', 'occipital angle'),
+    'parietal_bone.groove_superior_sagittal_sinus': ('rãnh xoang dọc trên', 'groove for the superior sagittal sinus', 'groove of the superior sagittal sinus', 'sagittal sulcus'),
+    'parietal_bone.granular_foveolae': ('hố nhỏ của hạt màng nhện', 'lõm hạt màng nhện', 'granular pits'),
+    'occipital_bone.lateral_part': ('phần bên', 'lateral part', 'condylar part', 'condylar part of the occipital bone'),
+    'temporal_bone.anterior_surface_of_petrous_part': ('anterior surface of the petrous part', 'anterior surface of the petrous part of the temporal bone'),
+    'temporal_bone.posterior_surface_of_petrous_part': ('posterior surface of the petrous part', 'posterior surface of the petrous part of the temporal bone'),
+    'sphenoid_bone.sphenoidal_crest': ('crest of the sphenoid', 'crest of the sphenoid bone'),
+    'sphenoid_bone.sphenoidal_rostrum': ('mỏ của thân xương bướm', 'mỏ thân xương bướm', 'mỏ bướm', 'rostrum of the sphenoid', 'rostrum of the sphenoid bone', 'rostrum'),
+    'sphenoid_bone.scaphoid_fossa': ('hố thuyền', 'scaphoid fossa'),
+    'frontal_bone.squamous_part': ('squamous part', 'squama of the frontal bone', 'frontal squama'),
+    'frontal_bone.nasal_part': ('phần mũi', 'nasal part'),
 }
