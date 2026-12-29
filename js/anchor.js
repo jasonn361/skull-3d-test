@@ -48,8 +48,20 @@ export class Anchor {
 
   ask( why = 'shown' ) { if ( this.asked !== 'moved' ) this.asked = why; }
 
-  // another part is picked, or none
-  leave() { this.at = this.spot = null; this.ask(); }
+  // Another part is picked, or none. The target goes back to the distance it had before the point was looked for: the view goes
+  // to a picked part at the distance of the target, and with the point's own, deeper one every pick stood further back
+  leave() {
+    const v = this.v, c = v.controls, cam = v.camera;
+    this.at = this.spot = null;
+    if ( this.scale !== 1 && ! v.tween ) {
+      const to = v1.copy( c.target ).sub( cam.position ).multiplyScalar( this.scale - 1 );
+      this.scale = 1;
+      c.target.add( to );
+      c._lastTargetPosition?.copy( c.target );
+      v._held?.target.add( to ); // (no sideways move of hers)
+    }
+    this.ask();
+  }
   // a flight puts the view on a place (world), null: not on any
   put( place ) {
     const v = this.v, id = v.selected;
