@@ -24,7 +24,7 @@ for ( const id of views ) {
   const file = new Map( v.questions.questions.map( ( q ) => [ q.id, q ] ) );
   for ( const lang of [ 'vi', 'en' ] ) {
     const { engine: e } = review( v, lang, { typeName: true } );
-    const landmark = ( k ) => ( e.cards.get( k ) || {} ).type === 'landmark';
+    const landmark = ( k ) => { const c = e.cards.get( k ) || {}; return c.type === 'landmark' || !! c.inner; };
     const names = ( q, k ) => { const n = e.answerName( q.id, k ) || {}, own = e.names( k ) || {}; return new Set( [ n[ lang ], own[ lang ], ...( lang === 'vi' ? own.vi_alt || [] : [] ) ].filter( Boolean ).map( fold ) ); };
     const holds = ( a, b ) => ( ( e.cards.get( a ) || {} ).contains || [] ).includes( b );
     for ( const p of e.problems ) if ( /without choices/.test( p ) && ! faults.has( p ) ) faults.set( p, id + ' ' + lang + ', ' + p );

@@ -173,6 +173,11 @@ export async function runCases( app, { check, stage, out } ) {
   const KINDS = RV.kinds || [ 'mcq', 'fill', 'name_it', 'point_it', 'true_false', 'choose_all' ];
   check( 'review: the ' + ( KINDS.length === 6 ? 'six' : 'region\'s ' + KINDS.length ) + ' kinds are asked and no reveal',
     KINDS.every( ( k ) => asked.has( k ) ) && asked.size === KINDS.length, [ ...asked ] );
+  // (person, 2026-12-28: landmarks overlap, so their names are picked; whole parts and the main parts of a bone may be typed)
+  const written = [ ...f.engine.q.values() ].filter( ( q ) => q.template !== 'number' && ( q.kind === 'fill' || f.engine.view( q, { typeName: true } ).typed ) );
+  const picked = [ ...f.engine.q.values() ].filter( ( q ) => q.was || ( q.kind === 'name_it' && ! f.engine.inWriting( q.item ) ) );
+  check( 'review: no landmark\'s name is typed but a main part\'s; every other has choices, a sentence with a blank too',
+    written.every( ( q ) => f.engine.rightOf( q ).some( ( k ) => f.engine.inWriting( k ) ) ) && picked.length > 0 && picked.every( ( q ) => f.engine.view( q, { typeName: true } ).options?.length >= 2 ), [ written.length, picked.length ] );
   const tfs = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'true_false' );
   check( 'review: each true/false is its multiple choice question with one of its options, true only for its answer',
     ( RV.kinds && ! RV.kinds.includes( 'true_false' ) ? tfs.length === 0 : tfs.length > ( RV.tfMin ?? 100 ) ) && tfs.every( ( q ) => { const b = f.engine.question( q.base ); return !! b && b.options.includes( q.claim ) && q.answer === ( q.claim === f.engine.answerOf( b ) ); } ), tfs.length );
