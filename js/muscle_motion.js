@@ -69,7 +69,7 @@ const ALL = { lo: [ - Infinity, - Infinity, - Infinity ], hi: [ Infinity, Infini
 const SIX = new Int32Array( 7 ), FAR = new Float64Array( 7 ), SHARE = new Float64Array( 7 );
 const ON_BONE = 0.0025 * 0.0025 * ( 1 - 1e-12 );   // (squared; surely less than 2.5 mm)
 const nearness = ( d ) => 1 / Math.pow( Math.max( d, 0.002 ), 4 );
-const _hit = {}, _near = new THREE.Vector3(), _t1 = new THREE.Vector3(), _t2 = new THREE.Vector3(), _t3 = new THREE.Vector3(), _bc = new THREE.Vector3(), _s1 = new THREE.Vector3(), _s2 = new THREE.Vector3(), _s3 = new THREE.Vector3();
+const _hit = {}, _near = new THREE.Vector3(), _t1 = new THREE.Vector3(), _t2 = new THREE.Vector3(), _t3 = new THREE.Vector3(), _bc = new THREE.Vector3(), _s1 = new THREE.Vector3(), _s2 = new THREE.Vector3(), _s3 = new THREE.Vector3(), _w1 = new THREE.Vector3();
 
 const STERNUM = [ 'manubrium', 'sternum_body', 'xiphoid_process' ];
 
@@ -950,9 +950,9 @@ export class MuscleMotion {
       if ( o.w.length ) { P.set( 0, 0, 0 ); for ( const [ i, u ] of o.w ) { X.copy( o.at ); if ( Ms[ i ] ) X.applyMatrix4( Ms[ i ] ); P.addScaledVector( X, u ); } } else P.copy( o.at );
       if ( o.ride ) this._rideBy( e.rides, o.ride, o.at, P );
       if ( back ) P.applyMatrix4( back );
-      const far = o.high - this._seen( on, o, 0, P, n );
+      let far = o.high - this._seen( on, o, 0, P, n );
       if ( ! ( far > 0 ) ) return null;
-      any = true;
+      any = true; far /= this._wayOut( on, o, 0, P, n );
       return { n: ( M ? n.transformDirection( M ) : n ).clone(), far, need: far, at: e.rides && P.clone() };
     } );
     if ( ! any ) return { on, out: null };
@@ -974,8 +974,10 @@ export class MuscleMotion {
       if ( M ) P.applyMatrix4( M );
       for ( let j = 0; j < o.by.length; j += 2 ) { const l = lifts[ o.by[ j ] ]; if ( l ) P.addScaledVector( l, o.by[ j + 1 ] ); }
       if ( back ) P.applyMatrix4( back );
-      const far = o.high - this._seen( on, o, 1, P, n );
-      return far > 0.0003 ? { n: ( M ? n.transformDirection( M ) : n ).clone(), far, need: far } : null;
+      let far = o.high - this._seen( on, o, 1, P, n );
+      if ( ! ( far > 0.0003 ) ) return null;
+      far = Math.min( far, 2 * ( far - 0.0003 ) ) / this._wayOut( on, o, 1, P, n );   // (from nothing on, or it would jump by the 0.3 mm)
+      return { n: ( M ? n.transformDirection( M ) : n ).clone(), far, need: far };
     } );
     for ( let go = 0; go < 4; go ++ ) on.nodes.forEach( ( o, k ) => {
       if ( ! more[ k ] ) return;
@@ -985,6 +987,37 @@ export class MuscleMotion {
     } );
     more.forEach( ( m, k ) => { if ( m ) lifts[ k ].addScaledVector( m.n, m.far ); } );
     return { on, out: lifts, flat: flatOf( lifts ) };
+  }
+
+  // the way out of the bone at P (into n). Deep in a bone the nearest face changes from one moment to the next where two sides
+  // of it are as near: in the bending knee the edges of the quadriceps tendon and of the vasti twitched by 2 to 4 mm whenever a
+  // node in the condyle went past such a place (2026-12-29). So the ways out at the eight corners of a cube of 4 mm around it are
+  // taken together, each by how near it is, and between two sides it goes out between them. (perf) Each corner is looked at once and
+  // each cube put together once; a node that is still in the same one (i: on the first or the second look of _lifts) has it at hand.
+  // Returns how much of a step along that way counts as one straight out
+  _wayOut( on, o, i, P, n ) {
+    const H = 0.004, x = P.x / H, y = P.y / H, z = P.z / H, a = Math.floor( x ), b = Math.floor( y ), c = Math.floor( z );
+    const key = ( p, q, r ) => ( p + 4096 ) * 67108864 + ( q + 4096 ) * 8192 + r + 4096, k = key( a, b, c );
+    let cube = ( o.cube ||= [ null, null ] )[ i ];
+    if ( cube?.k !== k ) {
+      const cubes = ( on.cubes ||= new Map() ), corners = ( on.corners ||= new Map() );
+      cube = cubes.get( k );
+      if ( ! cube ) {
+        cubes.set( k, cube = { k, ways: new Float64Array( 24 ) } );
+        for ( let j = 0; j < 8; j ++ ) {
+          const p = a + ( j & 1 ), q = b + ( j >> 1 & 1 ), r = c + ( j >> 2 ), at = key( p, q, r );
+          let way = corners.get( at );
+          if ( ! way ) { this._height( on, _w1.set( p * H, q * H, r * H ), way = new THREE.Vector3(), 0.03 ); corners.set( at, way ); }
+          way.toArray( cube.ways, 3 * j );
+        }
+      }
+      o.cube[ i ] = cube;
+    }
+    const w = cube.ways, u = x - a, v = y - b, s = z - c, along = ( j ) => ( ( w[ j ] * ( 1 - u ) + w[ j + 3 ] * u ) * ( 1 - v ) + ( w[ j + 6 ] * ( 1 - u ) + w[ j + 9 ] * u ) * v ) * ( 1 - s )
+      + ( ( w[ j + 12 ] * ( 1 - u ) + w[ j + 15 ] * u ) * ( 1 - v ) + ( w[ j + 18 ] * ( 1 - u ) + w[ j + 21 ] * u ) * v ) * s;
+    const nx = along( 0 ), ny = along( 1 ), nz = along( 2 ), l = Math.hypot( nx, ny, nz );
+    if ( l > 0.01 ) n.set( nx / l, ny / l, nz / l );
+    return Math.max( 0.5, l );
   }
 
   // a lift node's height over the bone at the place P, and the way out from there (into n), looked for 2 cm deep (one that had
