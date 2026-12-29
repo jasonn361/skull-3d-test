@@ -1,0 +1,3 @@
+# the filters note on landmark questions: read by a fresh reader, both languages
+# 2 texts, 2 corrected by the reader, 0 kept as they were after a question
+2e414e25ac 799cff1a24

@@ -12,6 +12,7 @@
 // days with a fake clock and the store's memory backend.
 
 import { schedule, answeredOn, kindList, pickKind, planDay, studyDay, MODES } from './review.js';
+import { MAIN_PARTS } from './main_parts.js';
 import { allNow } from './turns.js';
 
 export const TAP_MM = 8; // a tap this close to a landmark (or to its line anchor) can name it (Q6)
@@ -90,10 +91,12 @@ function shuffled( list, random ) {
 
 // The slot of a question in its item's kind list: the five kinds of "names only" (a reveal is
 // either the identity reveal or the orientation reveal), else a detail slot 'kind.template'.
+// A fill asked with choices (Engine._withChoices) keeps the slot of a fill: it takes another form, not another turn.
 export function slotOf( q ) {
-  if ( q.template === 'orientation' && q.kind === 'reveal' ) return 'orientation';
-  if ( q.template === 'identity' ) return q.kind;
-  return q.kind + '.' + q.template;
+  const kind = q.was || q.kind;
+  if ( q.template === 'orientation' && kind === 'reveal' ) return 'orientation';
+  if ( q.template === 'identity' ) return kind;
+  return kind + '.' + q.template;
 }
 
 // ---- the engine: the files, checked and indexed
@@ -165,6 +168,7 @@ export class Engine {
     this.regions = [];
     yield;
     yield * this._questions( isPlain( questions ) && Array.isArray( questions.questions ) ? questions.questions : [] );
+    yield * this._landmarkChoices();
     yield * this._layout( tree );
   }
 
@@ -182,7 +186,7 @@ export class Engine {
       if ( ! slots.has( sl ) ) slots.set( sl, [] );
       slots.get( sl ).push( q );
     };
-    const mcqs = [ ...this.q.values() ].filter( ( q ) => q.kind === 'mcq' );
+    const mcqs = [ ...this.q.values() ].filter( ( q ) => q.kind === 'mcq' && ! q.was );
     for ( const q of mcqs ) {
       if ( ++ n % SOME === 0 ) yield;
       const answer = this.answerOf( q );
@@ -264,6 +268,40 @@ export class Engine {
       if ( ! slots.has( s ) ) slots.set( s, [] );
       slots.get( s ).push( q );
     }
+  }
+  // ---- no landmark's name is typed (person, 2026-12-28: landmarks overlap, so a typed name may mean the one beside it)
+
+  // Whether an answer may be asked for in writing: a whole part (a bone, a muscle, a nerve ...) or a main part of one
+  // (js/main_parts.js). Any other landmark is picked from choices.
+  inWriting( key ) { return ( this.cards.get( key ) || {} ).type !== 'landmark' || MAIN_PARTS.has( key ); }
+  // The questions that would have a landmark's name typed: a fill becomes a multiple choice question with the same id,
+  // sentence and slot, so whatever was answered before still counts and nothing in the schedule moves; a "name it" shows
+  // its choices whatever she set (view). One without choices is left out and named in problems.
+  * _landmarkChoices() {
+    let n = 0;
+    for ( const q of [ ...this.q.values() ] ) {
+      if ( ++ n % SOME === 0 ) yield;
+      let to = q;
+      if ( q.kind === 'fill' && q.template !== 'number' && ! this.rightOf( q ).some( ( k ) => this.inWriting( k ) ) ) to = this._withChoices( q );
+      else if ( q.kind === 'name_it' && ! this.inWriting( q.item ) && this.nameOptions( q ).length < 2 ) to = null;
+      if ( to === q ) continue;
+      const slots = this.byItem.get( q.item ), s = slotOf( q ), list = slots.get( s ), at = list.indexOf( q );
+      if ( to ) { this.q.set( q.id, to ); list[ at ] = to; continue; }
+      this.problems.push( 'question ' + q.id + ': a landmark without choices' );
+      this.q.delete( q.id );
+      list.splice( at, 1 );
+      if ( ! list.length ) slots.delete( s );
+      if ( ! slots.size ) this.byItem.delete( q.item );
+    }
+  }
+  // The fill as a multiple choice question, or null: its own options when the file gives them, else those the landmark's
+  // name is picked from. was: what it is in the file.
+  _withChoices( q ) {
+    const answer = this.answerOf( q ), also = Array.isArray( q.accept ) ? q.accept : [];
+    const src = Array.isArray( q.options ) ? q : q.template === 'identity' ? this._nameSource( q ) : null;
+    const options = src ? src.options.filter( ( k ) => k === answer || ! also.includes( k ) ) : [];
+    if ( options.length < 2 || ! options.includes( answer ) ) return null;
+    return Object.assign( {}, q, { kind: 'mcq', was: 'fill', options }, isPlain( src.option_names ) ? { option_names: src.option_names } : null );
   }
   _refuse( q ) {
     if ( ! isPlain( q ) || typeof q.id !== 'string' || ! q.id ) return 'no id';
@@ -609,7 +647,7 @@ export class Engine {
   // own prompt { vi, en } from the file, shown in place of the kind's fixed prompt (the key in
   // prompt) when it is there. An option's names: its entry in the question's option_names when
   // there is one (the name with its bone), else the item's names; the option is judged by its key.
-  // An option of an mcq also carries whyText (its why_text entry or null, F5). acceptNames: what
+  // An option of an mcq also carries whyText (its why_text entry or null, F5). An mcq with a text is a sentence with a blank. acceptNames: what
   // "Show answer" lists on an attachment fill (F6), null on any other question.
   view( q, opts ) {
     if ( ! this._held( q ) ) return null;
@@ -624,12 +662,13 @@ export class Engine {
     const random = seeded( q.id + '|' + ( o.day || '' ) );
     if ( q.kind === 'name_it' ) {
       const opts4 = this.nameOptions( q );
-      v.typed = !! o.typeName || opts4.length < 2;
+      v.typed = opts4.length < 2 || ( !! o.typeName && this.inWriting( q.item ) );
       // by what the item is: a tooth, a cartilage, a muscle... is never called a bone (namePrompt)
       v.prompt = this.namePrompt( q.item, v.typed ? null : opts4 );
       if ( ! v.typed ) v.options = shuffled( opts4, random ).map( ( key ) => ( { key, names: this._shown( this._nameSource( q ), key ) } ) );
     } else if ( q.kind === 'mcq' ) {
-      v.prompt = q.template === 'identity' ? this.namePrompt( q.item, q.options ) : null;
+      // (a fill asked with choices: its sentence, in view.text, is the question)
+      v.prompt = q.template === 'identity' && ! q.was ? this.namePrompt( q.item, q.options ) : null;
       v.options = shuffled( q.options, random ).map( ( key ) => ( { key, names: this._shown( q, key ), whyText: this._whyText( q, key ) } ) );
     } else if ( q.kind === 'true_false' ) {
       const base = this.q.get( q.base );
@@ -656,11 +695,13 @@ export class Engine {
   // The options of a name_it: its own when the file gives them, else those of the item's
   // identity mcq.
   nameOptions( q ) { const s = this._nameSource( q ); return s ? s.options.slice() : []; }
-  // the question whose options a name_it uses (with their option_names), or null
+  // the question whose options a name_it uses (with their option_names), or null: itself, the item's multiple choice, or
+  // (for a fill asked with choices) its name_it
   _nameSource( q ) {
     if ( Array.isArray( q.options ) && q.options.includes( q.item ) ) return q;
-    const m = this.byItem.get( q.item ) && this.byItem.get( q.item ).get( 'mcq' );
-    return m && m[ 0 ] && Array.isArray( m[ 0 ].options ) && m[ 0 ].options.includes( q.item ) ? m[ 0 ] : null;
+    const slots = this.byItem.get( q.item );
+    for ( const s of [ 'mcq', 'name_it' ] ) { const m = slots && slots.get( s ); if ( m && m[ 0 ] && Array.isArray( m[ 0 ].options ) && m[ 0 ].options.includes( q.item ) ) return m[ 0 ]; }
+    return null;
   }
   _shown( src, key ) {
     const o = src && isPlain( src.option_names ) ? src.option_names[ key ] : null;
