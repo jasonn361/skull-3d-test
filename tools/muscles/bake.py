@@ -80,6 +80,22 @@ def ao(scene, v, n, reach, seed_rot):
     return 1.0 - occ / NRAYS
 
 
+def without(f, n, ends):
+    """The triangles of a part without its last points, which were put on edges after it was drawn (geom: PART__e, for each of
+    them the two points it lies between; tools/ligaments/refit/fit/denser.py). n: how many points there are without them."""
+    to = np.arange(n + len(ends))
+    for i, e in enumerate(ends): to[n + i] = to[e[0]]
+    g = to[f]; return g[(g[:, 0] != g[:, 1]) & (g[:, 1] != g[:, 2]) & (g[:, 2] != g[:, 0])]
+
+
+def with_them(x, ends, unit=False):
+    """... and what was baked, with those points again: each has the mean of its two (unit: normals)"""
+    x = list(x)
+    for a, b in ends:
+        m = (np.asarray(x[a], float) + x[b]) / 2; x.append(m / max(np.linalg.norm(m), 1e-12) if unit else m)
+    return np.array(x)
+
+
 def smooth_on_mesh(x, f, n_v, passes=1):
     for _ in range(passes):
         s = x.copy(); c = np.ones(n_v)
@@ -121,9 +137,12 @@ for level in LEVELS:
     bv, bf = load_bones(level)
     parts = []
     for pid, names in PARTS:
-        v = geom[pid + '__v'].astype(np.float64); f = geom[pid + '__f'].astype(np.int64)
+        v = geom[pid + '__v'].astype(np.float64); f = geom[pid + '__f'].astype(np.int64); more = {}
+        if pid + '__e' in geom.files:   # (points put on edges later: the part is baked without them)
+            ends = geom[pid + '__e'].astype(np.int64); more = {'ends': ends, 'v_all': v, 'f_all': f}
+            v = v[:len(v) - len(ends)]; f = without(f, len(v), ends)
         n, va = vertex_normals(v, f, sheet(pid))
-        parts.append({'id': pid, 'names': names, 'v': v, 'f': f, 'n': n, 'va': va})
+        parts.append({'id': pid, 'names': names, 'v': v, 'f': f, 'n': n, 'va': va, **more})
     allv = np.concatenate([p['v'] for p in parts] + [bv]); off = np.cumsum([0] + [len(p['v']) for p in parts])
     allf = np.concatenate([p['f'] + o for p, o in zip(parts, off)] + [bf + off[-1]])
     whole = make_scene(allv, allf)
@@ -139,6 +158,9 @@ for level in LEVELS:
         w = smooth_on_mesh(ao(own_scene, v, n, REACH_FINE, rot), f, nv)
         g = smooth_on_mesh(ao(own_scene, v, n, REACH_COLOR, rot), f, nv)
         x = np.minimum(x, w)                                   # the whole scene never shows more sky than the part alone
+        if 'ends' in p:
+            e = p['ends']; v, f, nv = p['v_all'], p['f_all'], len(p['v_all'])
+            n, sn = with_them(n, e, True), with_them(sn, e, True); x, w, g = (with_them(q, e) for q in (x, w, g))
         aux = np.stack([x, np.ones(nv), np.ones(nv), w], axis=1).clip(0, 1).astype(np.float32)
         grey = np.round((0.2 + 0.8 * g.clip(0, 1)) * 65535).astype(np.uint16)
         col = np.stack([grey, grey, grey, np.full(nv, 65535, np.uint16)], axis=1)

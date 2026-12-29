@@ -105,6 +105,19 @@ const ANEW = [
     'vein.plantar_venous_arch_r': [ [ - 0.094527, 0.035486, 0.006071 ], [ - 0.092395, 0.040580, 0.009908 ] ],
     'artery.plantar_metatarsal_r': [ [ - 0.090412, 0.040264, 0.015423 ], [ - 0.089549, 0.043616, 0.022967 ] ],
   }, false, 30 ],
+  // the back of the hip's capsule raised over the head of the femur, the small vessels on it laid on top again; the
+  // retinacula beside the kneecap raised over the knee's capsule, and that raised above the kneecap
+  [ 5, 'models/lower_limb_ligaments/ligaments_full.glb', {
+    'lig.hip_capsule_r': [ [ - 0.096406, 0.864633, - 0.025244 ], [ - 0.103253, 0.873396, - 0.011532 ] ],
+    'lig.ischiofemoral_r': [ [ - 0.100092, 0.861065, - 0.023403 ], [ - 0.092350, 0.861399, - 0.028668 ] ],
+    'lig.knee_capsule_r': [ [ - 0.083557, 0.473009, 0.007769 ], [ - 0.103093, 0.458429, 0.005537 ] ],
+    'lig.lateral_patellar_retinaculum_r': [ [ - 0.102408, 0.462663, 0.006002 ], [ - 0.106212, 0.434126, - 0.017740 ] ],
+    'lig.medial_patellar_retinaculum_r': [ [ - 0.052166, 0.434559, - 0.008548 ] ],
+  } ],
+  [ 5, 'models/lower_limb_vessels/vessels_full.glb', {
+    'artery.medial_circumflex_femoral_r': [ [ - 0.100997, 0.857194, - 0.024359 ], [ - 0.106193, 0.864383, - 0.014317 ] ],
+    'vein.medial_circumflex_femoral_r': [ [ - 0.101236, 0.860323, - 0.023719 ], [ - 0.106601, 0.865731, - 0.012148 ] ],
+  } ],
   // muscles of the trunk set right between their neighbours, and the nerves on quadratus lumborum
   [ 4, 'models/thorax_muscles/muscles_full.glb', {
     'muscle.diaphragm': [ [ - 0.011932, 1.161857, - 0.001930 ], [ - 0.003211, 1.154689, 0.008601 ] ],

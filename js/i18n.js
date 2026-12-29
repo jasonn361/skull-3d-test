@@ -234,7 +234,10 @@ const SECTION_TEXT = {
   region_head_face: {"vi": "Đầu mặt", "en": "Head and face"},
   region_neck: {"vi": "Cổ", "en": "Neck"},
   tab_overview: {"vi": "Tổng quan", "en": "Overview"},
+  // (the VTT book's word for a named feature of a bone is "chi tiết giải phẫu", person's question of 2026-12-29; alone,
+  // "chi tiết" reads as "details", so the chip, too small for the whole term, has the plural)
   tab_landmarks: {"vi": "Các chi tiết", "en": "Landmarks"},
+  head_landmarks: {"vi": "Chi tiết giải phẫu", "en": "Landmarks"},
   // (said to a screen reader: a section of the card, opened before its content has come)
   sec_wait: {"vi": "Đang tải…", "en": "Loading…"},
   tab_questions: {"vi": "Câu hỏi", "en": "Questions"},
@@ -318,6 +321,8 @@ const SECTION_TEXT = {
   add_to_review: {"vi": "Thêm vào ôn tập hôm nay", "en": "Add to today's review"},
   // DRAFT vi for brief 13 (naturalness review): q_name_it, q_name_it_bone, q_name_it_group (2026-12-15, "highlighted area" wording)
   q_name_it: {"vi": "Vùng được tô sáng là chi tiết giải phẫu nào?", "en": "Which landmark is in the highlighted area?"},
+  // (a main part of a bone, asked in writing: the head, the shaft; js/main_parts.js)
+  q_name_it_main: {"vi": "Phần được tô sáng là phần chính nào của xương?", "en": "Which main part of the bone is highlighted?"},
   q_name_it_bone: {"vi": "Xương được tô sáng là xương nào?", "en": "Which bone is highlighted?"},
   q_name_it_group: {"vi": "Những xương được tô sáng là xương nào?", "en": "Which bones are highlighted?"},
   // teeth are never called bones (person, 2026-12-17)
@@ -500,7 +505,7 @@ const SECTION_TEXT = {
   dash_test_line: {"vi": "Có tính giờ · {scope}", "en": "Timed · {scope}"},
   dash_filters: {"vi": "Bộ lọc câu hỏi", "en": "Question filters"},
   dash_depth: {"vi": "Nội dung hỏi", "en": "Detail"},
-  dash_filters_note: {"vi": "Nội dung hỏi, chi tiết giải phẫu và cách gõ tên áp dụng cho mọi phần. Dạng câu hỏi áp dụng cho kiểm tra và thi thử.", "en": "Detail, landmarks and typing names apply everywhere. Question types apply to quizzes, tests and the mock exam."},
+  dash_filters_note: {"vi": "Nội dung hỏi, chi tiết giải phẫu và cách gõ tên áp dụng cho mọi phần. Tên các chi tiết giải phẫu không bao giờ phải gõ, trừ các phần chính của xương như chỏm, cổ và thân. Dạng câu hỏi áp dụng cho kiểm tra và thi thử.", "en": "Detail, landmarks and typing names apply everywhere. You never have to type a landmark's name, except for the main parts of a bone, such as the head, neck and shaft. Question types apply to quizzes, tests and the mock exam."},
   dash_timed: {"vi": "Tính giờ", "en": "Timed"},
   dash_untimed: {"vi": "Không tính giờ", "en": "Untimed"},
   dash_activity: {"vi": "14 ngày qua", "en": "Last 14 days"},

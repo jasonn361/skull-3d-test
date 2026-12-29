@@ -442,7 +442,7 @@ export function withRest( app, ids, fn ) {
 // these parts alone, from a figure's camera, with tints (part id -> colour) while fn runs. fn( alone ): alone() again after
 // the painted landmarks changed
 function withParts( app, ids, cam, tints, fn ) {
-  const v = app.viewer, c = v.camera, keep = new Set( ids ), alone = () => showAlone( v, keep );
+  const v = app.viewer, c = v.camera, keep = new Set( ids ), alone = () => showAlone( v, keep, tints && tints.uIso !== undefined ? tints.uIso : 1 );
   v.cover( ids );
   const pale = noPale( v );
   const was = { p: c.position.clone(), q: c.quaternion.clone(), up: c.up.clone(), fov: c.fov, near: c.near, far: c.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, tints: v._tints, through: v._through, tinted: v.tinted, vis: [] };
@@ -451,11 +451,11 @@ function withParts( app, ids, cam, tints, fn ) {
       if ( ! p.mesh ) continue;
       was.vis.push( [ p, p.mesh.visible, p.hullMesh ? p.hullMesh.visible : null ] );
     }
-    alone();
     // the tints first: they redraw the selection's blue outline and x-ray, which a figure leaves out
     v.setTints( tints && tints.map && tints.map.size ? tints.map : null );
-    for ( const m of v.marks ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
-    v._viewName = null; v.ghostOn = false; shared.uIso.value = tints && tints.uIso !== undefined ? tints.uIso : 1;
+    for ( const m of v.marks ) was.vis.push( [ null, m, m.visible ] );
+    alone();
+    v._viewName = null; v.ghostOn = false;
     c.position.fromArray( cam.p ); c.quaternion.fromArray( cam.q );
     c.fov = cam.fov; c.near = cam.near; c.far = cam.far;
     c.updateProjectionMatrix(); c.updateMatrixWorld( true );

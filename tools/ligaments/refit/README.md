@@ -17,6 +17,7 @@ them (`tools/ligaments/tones.py`).
 | `apply.py` | puts the shapes over the plainly reduced source parts (step 2b of `tools/muscles/run_all.sh`) |
 | `after_build.sh` | after the models are written: splits the larynx off the spine (`split_larynx.py`), turns inside-out surfaces (`tools/outward/turn.py`), chooses the ink lines (`lines.py`) and bakes them, brings the sizes and centres in `manifest.json` in line (`manifest.py`) |
 | `collect.py` | puts the fitted joints into `shapes/<region>.npz` |
+| `keep_shade.py <file.glb> <rev>` | after a build: parts whose shape did not change get their old baked shading back, so that a comparison with the live models shows only what was meant |
 | `fit/` | the fit itself; only needed when a joint is to be changed |
 
 **Rebuild a layer** (shapes as they are): `LAYER=ligament REGION=<region> NO_PREVIEW=1 GT_MODULES=<dir>/ sh tools/muscles/run_all.sh [blend]`,
@@ -179,16 +180,33 @@ What holds a ligament (`holders` in `follow.py`):
   capsule from 26 sides in every pose that bends it and raises its points at rest by what is missing there, 2 mm at most; shapes and shares get the moved points, then the models are built again. Its rules:
   - Its border stays where it is, all round and round every window in it. It never comes out of a muscle or tendon that lies on it (`headroom()`).
   - A raise has no steps: from point to point it changes by `STEEP` at most, and neighbours rise side by side (`even()`). Otherwise the light models get dents (the back of the shoulder did).
+  - Once found it is drawn out to the sides (`sweep()`: it falls by `GENTLE` for each mm, smoothed over `BROAD`), if that lets no more through. Only the points that need it go up at first, and at the back of the
+    hip, 1.2 mm high, that left a bump at each of them: creases between neighbouring triangles of 8.4 degrees in the middle instead of 4.3. Drawn out they are 4.8.
   - What lies on the capsule goes up with it (`along()`), except where it is attached to a bone: there the capsule under it stays. What lies inside the joint (`INNER` in `follow.py`: discs, menisci, cruciates) stays.
   - Then every ligament that went along is looked at in all poses (`over()`): where the capsule stands over it by more than it did in the same pose before the raise, it goes a little further, 0.8 mm at most.
     Where that is not enough at rest, or the capsule comes out of a muscle, the capsule goes back there (`lower()`), and all starts again from the shapes before the raise.
+  - Whether a place comes out of a muscle is looked for along the way it goes, not straight above it. Looked for above it (as it was until December 2026), a place beside the edge of a muscle that goes a little
+    sideways "came out" although it had passed through nothing. At the hip 37, 24 and 34 points (full, medium, low) went back for that, and 173, 477 and 680 mm2 of 2648, 2715 and 2045 (all poses together)
+    stayed open whatever the raise.
   - Bone seen beside the capsule's border, through its open end (the toes) or between the capsule and a ligament on it is no finding; cartilage always is.
   - `OPEN`: a bone that lies in an opening of the capsule (the kneecap). `EDGE`: beside what shows in a gap of the capsule (the menisci) it stays, or the gap loses its even border.
-  - Used on the facet joints and the neck, the toes, the knee, the fingers, the shoulder, the elbow (light models) and the outer end of the collarbone (lightest model). Not at the wrist and the thumb's saddle
-    joint: short ligaments lie side by side there, and what a raise closes on the capsule it opens on them. Nothing to do at the hip, the jaw and between shin bone and fibula.
+  - Used on the facet joints and the neck, the toes, the knee, the fingers, the shoulder, the elbow (light models), the outer end of the collarbone (lightest model) and the hip. Not at the
+    wrist and the thumb's saddle joint: short ligaments lie side by side there, and what a raise closes on the capsule it opens on them. Nothing to do at the jaw and between shin bone and fibula.
+  - `MOST=<mm>` is the highest raise, 2 if it is not given. With `MOST=0.45` no place of a part ends further than half a millimetre from its old surface, so notes pinned on it need no step in `js/places.js`
+    (`tools/places/step.py` calls a part drawn anew from 0.5 mm on). At the hip that was not enough. Its back wall let the head's cartilage through when the thigh bends, 185 mm2 in one view on the full model,
+    223 on the medium and 181 on the low one; with 0.45 mm 103, 59 and 121 were left, with 1.2 to 1.5 mm nothing is (0.1 to 0.2 mm2). So the hip has its step.
+  - The undersides of the ligaments that went along still end inside the capsule (`under.py`): with the bones hidden they would show through its inner face. They too go no further than `MOST` from where
+    they were.
+  - `ROUND=<x,y,z,width>`: only what shows round this place (mm, at rest) counts, and only there points rise. For a spot that is left when the rest is done: a raise of the whole part is given up when it brings little in all.
   - `DRY=1` only says what it would do. `RAISED=<file.npz>` keeps what the slow first step found, to try the rest again. Put the shapes back from git before a second run on the same part: each run raises what
     the last one left.
+  - The figures it prints, "shows through X mm2 (the largest Y, pose) > X2 (Y2 ..)": X is the sum over all poses and sides as the part is now, Y the largest patch in one view. X2 and Y2 are taken right after
+    the raise, before points go back under muscles and held ligaments, so they are too good: for the state after a run take `check_poses.py`. It lists X and Y pose by pose as well:
+    compare a change that way, the sum can hide one pose that got worse (a first rule for the knee's back wall took two thirds off the sum and made the patch at two thirds of the bend four times as large).
   - Look at the result with the muscles on as well: beside a tendon the capsule must end at the tendon, not in front of it.
+  - A ligament that lies on a capsule can be the part as well. Then the capsule counts as what lies below it, like bone and cartilage: it may not come through the ligament either. No check had looked for that
+    before December 2026. The two sheets beside the kneecap (retinacula) let the knee's capsule through in the bent knee: the largest patch in one view was 78 mm2 on the full model, 34 on the medium and
+    229 on the low one. The whole wall of the capsule counts, its inner face too: a spot of 4 mm2 that only the inner face made was seen on the pictures and by no tool.
 - `fit/relight.py <region> <part> <medium|low> <triangles a body>` draws a light version of a part of many plates again, body by body, with its shares. One simplification over the whole part shares the triangles
   out badly: on the lightest level one interspinous plate kept four of them and stood 10 mm short of its edge. Its painted ends have to be laid again afterwards (`tools/landmark_levels/levels.py`).
 - `fit/turn.py` has two last touches to the shares, both used at the elbow. `turn.py level <bone> <ligament> <part> ..` gives the light models of a part the full model's share in the turning of one bone and
@@ -196,6 +214,59 @@ What holds a ligament (`holders` in `follow.py`):
   the elbow's capsule sank into the joint when the forearm turned). `turn.py firm <bone> <part> <place> <share> <width>` lets a wall go along more with a bone round one place, on every level (the tip of the
   coronoid process came through the same wall when the elbow bent and the forearm turned at once). So look at EVERY level, and at movements put together, not at single ones on the full model alone. Start
   from the shares before them (git), then in this order: `level radius_r annular_radius_r elbow_capsule_r radial_collateral_elbow_r`, `firm ulna_r elbow_capsule_r -219.3,1096,-19 0.3 8`.
+- `fit/turn.py lend <region> <part> <home> <from> <to> [<rider> ..]` is for a wall between two bones that slides over HOME's joint surface because it goes with FROM by a share, and FROM turns as well as bends.
+  The back wall of the knee's capsule went with the shin bone: with the shin turned outwards or inwards the cartilage of the thigh bone's condyles came through it (286 mm2 in one view on the full model, 119
+  on the medium one). Where the wall lies on HOME's side, FROM's share goes to TO, a bone that bends with the joint and does not turn with it (the kneecap's frame), together with as much of HOME's share as it
+  takes for the point to bend as far as before. How much that is, is looked for point by point (`FIT`; about one share for one at the knee, a fixed 1/0.75 from the two bones' angles overshot by 1.6 mm in the middle).
+  - The change is even along the wall (`EVEN`), or the wall tears beside the notch. It ends where the wall comes near TO itself (`AWAY`) and where FROM is as near as HOME (`SIDE`): wall that lies on the
+    shin bone must not fall behind it.
+  - The few points that the change would bring down onto HOME in some pose stay as they are (`DOWN`), with their neighbours. That is looked at once. Looked at again and again it takes the gain away.
+  - The ligaments named last lie on the wall: each of their points takes the wall's own change at the nearest place of its outer face (`ON`), or their edges stand out of the wall in the bend.
+  - Lending only where a point "needs" it (where it comes down with the shin turned) leaves large patches in the turn: tried by height and by depth, with the highest and with the mean of the neighbours.
+  - `turn.py lend lower_limb knee_capsule_r femur_r tibia_r+fibula_r patella_r oblique_popliteal_r arcuate_popliteal_r`: over all poses 4304 > 1265 mm2 on the full model and 2569 > 553 on the medium one,
+    with the shin turned 2764 > 25 and 1674 > 7. The bend itself stays as it was (the largest patch at the full bend 52.5 > 53.0 mm2); for the front wall of the low model (464 mm2) see `denser.py`.
+- `fit/denser.py <region> <part> <level> <finer level> <movement>[@how far] ..` gives a light version of a capsule a few more points where a movement draws its wall out over a joint surface, at the places of the
+  finer level and with its shares. A raise cannot do that: it moves the points there are. The front wall of the knee is folded above the kneecap at rest; at the full bend its flat triangles on the low model cut
+  through the cartilage of the thigh bone's groove. `denser.py lower_limb knee_capsule_r low medium knee_flexion@1 knee_flexion@0.85` (after `turn.py lend`): 17 points, 464 > 46 mm2 in one view, all poses
+  5125 > 865; at rest nothing changes. The painted ends of the part on that level go along, then the landmark tools as always. With more points in one part every other part gets another grain in its baked
+  shading: run `keep_shade.py` after the models.
+  - A ligament on a capsule gets its points the same way, with finer measures (`SHEET` in the tool), because it lies only tenths of a millimetre over the capsule. Under the vastus medialis there is no room for a
+    raise, so on the two light levels points were the only way: 16 and 10 more in the two sheets beside the kneecap on the medium model, 25 and 6 on the low one, 2 in the low ischiofemoral ligament.
+  - A new point sits on an edge, and where that edge lies in a fold at rest the point would look another way than its neighbours: it caught other light and stood there as a dark diamond. So the tool keeps the two
+    ends of that edge (`<part>__e` in the shapes) and the build gives the point the mean of theirs, in its direction and its shading (`tools/muscles/bake.py`). The rest of the part keeps its shading.
+  - The finer level has to be good first: its places and shares are what the new points take. So the full sheets come first (`turn.py even`, then `lift.py`), then medium from full, then low.
+- `fit/turn.py even <region> <level> <place> <smooth> <width> <part> ..` evens the shares of a sheet, and of the wall under it, round one place, not where they lie on bone. Beside the outer edge of the kneecap
+  they went up and down from point to point, and in the bent knee wall and sheet were pushed into small folds, each into the other. A raise alone, even of 2 mm, left 21 mm2 there; with even shares 0.8 mm is enough.
+  - Above the kneecap the wall is drawn out to four times its length at the full bend, and two rows of triangles took nearly all of it: they cut through the cartilage of the groove (52, 44 and 31 mm2 side by side on the
+    full model, plain to see from the front). Evened twice the stretch lies on more rows (19 mm2), then `ROUND` with 1.2 mm closes it but for 6 mm2. Raised without evening there is no room for it under the tendon
+    of the quadriceps. The light models have no such rows: evened they let more through beside the kneecap, so they stay as they are.
+  - Only the capsule is evened there, not the sheets on its edge: with them 11 mm2 of the wall came through the outer sheet, without them 3.
+- `fit/turn.py both <region> <level> <part> ..`: the inner face of a wall takes the shares of the outer one, point for point (the two are the same net, 0.3 mm apart). Each point had worked out its shares by itself, and
+  where they change fast along the wall the two faces came out up to half a share apart on the light models: in the bent knee the inner face stood out of the outer one, 4543 mm2 of it over all sides on the medium
+  model and 3496 on the low one (1041 and 1349 afterwards: what one sees over the wall's edge), and at the kneecap's inner edge out of the sheet as well. On the full model the faces differ by 0.08 at most: nothing
+  to gain, it is left out. Many other walls have the same (list by `both` in a trial, December 2026: the radiate ligaments of the ribs, the long ligaments of the spine, the wrist's capsule); look at them in their
+  movements before anything is changed.
+- `fit/sink.py <region> <part> <over>`: where PART runs under OVER (the tip of one band under the band that crosses it) less than 0.45 mm under OVER's outer face, its points go deeper. Otherwise its edge
+  shows as a ringed mark on OVER as soon as the joint moves (the arcuate popliteal ligament under the oblique one). `DRY=1` only says what it would do.
+- The leg's capsules and the sheets beside the kneecap were done in this order, from the shapes and shares of 11.9.3 (`BENT` stands for `knee_flexion@1 knee_flexion@0.85 knee_flexion@0.65 knee_flexion@0.45
+  knee_lateral_rotation@1`). No step may run twice on the same shapes: each goes on from what it finds.
+  1. `turn.py lend ..` as above, `lift.py lower_limb hip_capsule_r`, `sink.py lower_limb arcuate_popliteal_r oblique_popliteal_r`.
+  2. `denser.py lower_limb knee_capsule_r low medium knee_flexion@1 knee_flexion@0.85`.
+  3. `turn.py even lower_limb full -106,440,-6 9 15 lateral_patellar_retinaculum_r knee_capsule_r`, then twice `turn.py even lower_limb full -93,468,10 9 25 knee_capsule_r`, then
+     `ROUND=-93,466,10,20 MOST=1.2 lift.py lower_limb knee_capsule_r full`.
+  4. `turn.py both lower_limb medium knee_capsule_r`, the same for `low`, then `ROUND=-84,469,8,15 MOST=0.45 lift.py lower_limb knee_capsule_r medium`.
+  5. `MOST=0.8 lift.py lower_limb medial_patellar_retinaculum_r,lateral_patellar_retinaculum_r full`.
+  6. `denser.py lower_limb medial_patellar_retinaculum_r medium full BENT`, the same for `lateral_patellar_retinaculum_r`, then `denser.py lower_limb medial_patellar_retinaculum_r low full BENT` and
+     `denser.py lower_limb lateral_patellar_retinaculum_r low medium BENT`; `MOST=0.45 lift.py lower_limb lateral_patellar_retinaculum_r medium low`.
+  7. `denser.py lower_limb ischiofemoral_r low medium hip_flexion@1 hip_flexion@0.75 hip_medial_rotation@1`.
+  8. The models, `tools/ligaments/tones.py`, `keep_shade.py` for each level, the attachment areas (`tools/landmark_levels`, `curves.py` last), the notes step (`tools/places/step.py`).
+  Checks afterwards, each on the three levels: `check_poses.py` for the parts and for `sheets`, `check_levels.py`, `check_hold.py`, `check_inside.py`. And pictures of the app in the bent knee, all three levels: the
+  shading of the added points and the inner face were found there.
+- What is left there at the full bend, the largest patch in one view on the full, medium and low model: 22, 10 and 47 mm2 below the inner condyle, where the collateral ligament holds the wall, 4, 22 and 30 below the
+  outer one, and 13, 39 and 29 mm2 of the shin bone's cartilage in the fold behind the knee.
+- Vessels and nerves that lie on a raised ligament stand in it then. `tools/vessels/planes.py` of their build says which (`artery.` and `vein.medial_circumflex_femoral_r` at the hip): lay these, and only these, on top
+  again with `tools/vessels/off_ligaments.py .. --again` and `relay.py`, then work out how they move (`tools/follow`: stations, `record.mjs`, `shares.py --only`). A step in `js/places.js` for both layers
+  (`tools/places/step.py`), and the attachment areas of the raised ligaments painted again (`tools/landmark_levels`, `curves.py` last).
 
 **After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.
 For a single part: `follow_region.py ... tag=_x redo=<part with its side>`, then `TAG=_x ONLY=<part> follow_collect.py <region>`: it takes the place of the part's old rows and leaves all others alone,
@@ -217,6 +288,8 @@ the anterior longitudinal and the nuchal ligament on the atlas (neck turned), th
 | `check_nerves.py <region> <level> <joints>` | nerves hidden by a ligament more than before |
 | `check_closed.py` | parts that are not closed or face inwards, in the written models |
 | `check_order.py [region ...]` | pieces of one ligament that lie the other way round than in the source |
+| `check_poses.py <region> <part>[,<part> ..] [level ..]` | what comes through a capsule (or through a ligament on one) in movement, pose by pose: the figures to compare before and after a change |
+| `check_poses.py <region> sheets [level ..]` | all ligaments of the region through which the capsule under them comes in some pose |
 | `check_inside.py <region> <level>` | undersides that come through the inner face of a capsule, seen with the bones hidden |
 | `check_outline.py <region> [level] [checkout]` | thin spikes and notches in a ligament's visible outline, seen from 26 sides |
 | `check_levels.py [region ...]` | a light version that does not lie where the full one lies, or lacks a piece of it (a band of the wrist once stood 90 cm away on the light level, closed and with its shares, so no other check saw it) |

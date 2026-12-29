@@ -34,6 +34,8 @@ function addDraft( el ) {
 
 // the sections' fixed order, whatever order their features arrive in
 const TAB_ORDER = [ 'overview', 'landmarks', 'relations', 'questions' ];
+// a section whose name is too long for its chip in the row of four: its own heading says the name in full
+const HEADS = { landmarks: 'head_landmarks' };
 // The words many sentences begin with ("Nguyên ủy: …", "Attachments: …"). In the table they are the row's label already.
 const LEADS = {
   vi: [ 'Nguyên ủy', 'Bám tận', 'Động tác', 'Chức năng', 'Chỗ bám', 'Thần kinh', 'Mạch máu', 'Cấp máu' ],
@@ -320,9 +322,9 @@ export class SectionCard {
     const context = { card, manifest, part, state, content: this.content };
     for ( const [ id, { tab, panel, box, head, title, mark, labelKey, render, count } ] of this.tabs ) {
       const overview = id === 'overview', shown = overview || id === open;
-      const label = t( labelKey );
+      const label = t( labelKey ), full = HEADS[ id ] ? t( HEADS[ id ] ) : label;
       tab.textContent = label;
-      if ( title.textContent !== label ) title.textContent = label;
+      if ( title.textContent !== full ) title.textContent = full;
       const n = count ? count( context ) : null;
       const has = n !== null && n !== undefined;
       if ( has ) tab.append( ' ', element( 'span', 'tab-count', String( n ) ) );

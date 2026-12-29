@@ -86,9 +86,9 @@ def cap(s):
 
 
 CLASSES = {'artery': {'en': 'Arteries', 'vi': 'Động mạch'}, 'vein': {'en': 'Veins', 'vi': 'Tĩnh mạch'}}
-NATURAL = {'artery': '#C8463C', 'vein': '#4A78B8'}          # the atlas red and blue
+NATURAL = {'artery': '#C8463C', 'vein': '#3C659F'}          # the atlas red and blue
 CODED = {'artery': ['#C8463C', '#B5382F', '#D65A4E', '#A83228', '#DD6E60', '#BE4035'],
-         'vein': ['#4A78B8', '#3D69A6', '#5C89C6', '#345C96', '#6E98D0', '#4370AE']}
+         'vein': ['#3C659F', '#2D5A8C', '#567CAB', '#36508D', '#6A87B0', '#33709C']}
 # vessel -> vessel relation types the vessel layer adds (content/relation_types.json)
 NEW_TYPES = {
     'continuation_of': {'a': ['vessel'], 'b': ['vessel'], 'phrase_a': {'vi': 'tiếp theo {b}', 'en': 'continuation of {b}'},

@@ -26,11 +26,13 @@ export async function loadPage( folder ) {
   globalThis.location = { search: '' };
   vm.runInThisContext( fs.readFileSync( path.join( ROOT, 'js/mix.js' ), 'utf8' ) );
   const load = ( m ) => import( fileUrl( 'js/' + m + '.js' ) );
-  const [ { sectionFromRegion }, { joinJson, listIn }, { SectionContent }, { makeReview }, { initText, setLang } ] = await Promise.all( [ 'sections', 'joined', 'content', 'progress', 'i18n' ].map( load ) );
+  const [ { sectionFromRegion }, { joinJson, listIn }, { SectionContent, loaded, parseAltNames }, { makeReview }, { initText, setLang } ] = await Promise.all( [ 'sections', 'joined', 'content', 'progress', 'i18n' ].map( load ) );
 
   const cache = new Map();
   const readOne = ( f ) => { if ( ! cache.has( f ) ) cache.set( f, JSON.parse( fs.readFileSync( path.join( ROOT, f ), 'utf8' ) ) ); return cache.get( f ); };
   const read = ( url ) => ( Array.isArray( url ) ? joinJson( url.map( readOne ) ) : readOne( url ) );
+
+  loaded.altNames = parseAltNames( readOne( 'content/alt_names.json' ) );
 
   // every view of the picker: each region with each choice of its layers, then all regions with all layers
   const Mix = globalThis.SkullMix, region = ( id ) => registry.regions.find( ( r ) => r.id === id );

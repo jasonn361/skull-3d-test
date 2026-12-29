@@ -38,6 +38,13 @@ export function dashBack( run, id = 'dash-back' ) {
   return b;
 }
 
+// a sentence with a blank ("____"), the blank drawn as a line
+function blankLine( text ) {
+  const p = el( 'p', 'rv-prompt rv-fill' );
+  text.split( '____' ).forEach( ( part, i ) => { if ( i ) p.append( el( 'span', 'rv-blank', '   ' ) ); p.append( part ); } );
+  return p;
+}
+
 // the shown sentence of a fact (only cross-checked facts reach a question: progress.js)
 function factText( engine, id ) {
   const f = id && engine.facts.get( id );
@@ -321,7 +328,8 @@ export function questionView( view, ctx ) {
       box.append( show, back, marks );
     }
   } else if ( view.kind === 'mcq' ) {
-    box.append( el( 'p', 'rv-prompt', textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) );
+    // (a sentence with a blank, when it is a landmark's name that is missing: picked, never typed)
+    box.append( view.text ? blankLine( textOf( view.text ) ) : el( 'p', 'rv-prompt', textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) );
     const list = el( 'div', 'rv-options' );
     for ( const o of view.options ) {
       const b = btn( nameCap( o.names ) || o.key, 'rv-option', () => {
@@ -487,11 +495,7 @@ export function questionView( view, ctx ) {
     } );
     box.append( list );
   } else if ( view.kind === 'fill' ) {
-    const text = textOf( view.text );
-    const p = el( 'p', 'rv-prompt rv-fill' );
-    const parts = text.split( '____' );
-    parts.forEach( ( s, i ) => { p.append( s ); if ( i < parts.length - 1 ) p.append( el( 'span', 'rv-blank', '   ' ) ); } );
-    box.append( p );
+    box.append( blankLine( textOf( view.text ) ) );
     const form = el( 'form', 'rv-form' );
     const input = el( 'input', 'rv-input' );
     input.type = 'text';

@@ -1,8 +1,8 @@
 // The timed mock exam "Thi thử" (ROADMAP A2, approved 2026-12-14). It runs inside the review panel
 // on the same engine and the same progress store as the daily review:
 // - a set number of questions (20, 40 or 60) mixing the kinds that test her (multiple choice,
-//   true/false, choose all that fit, fill in, name it, tap it; never a "Remembered / Not yet"
-//   reveal, his word 2026-12-15), one question per item, with
+//   true/false, choose all that fit, fill in, name it, tap it; a landmark's name is picked, never
+//   typed; never a "Remembered / Not yet" reveal, his word 2026-12-15), one question per item, with
 //   a set time (45 s a question: 15, 30 or 45 minutes);
 // - no hint before an answer; right or wrong and the right answer at once after it, with a live
 //   score (his word, 2026-12-15; review_ui.js questionView, ctx.exam);
@@ -12,6 +12,8 @@
 // The scope is the open section (only the lower limb has questions so far).
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { btn, dashBack, el, sureTap } from './review_ui.js';
+import { MAIN_PARTS } from './main_parts.js';
+import { fold } from './questions.js';
 
 export const EXAM_COUNTS = [ 20, 40, 60 ];
 export const SECONDS_PER_QUESTION = 45;
@@ -35,10 +37,16 @@ export function pickExam( engine, n, random = Math.random, only = null, kinds = 
   // item, of another kind, is taken once every item has one, never one made from a question
   // already taken (a true/false from a taken multiple choice would give its answer away)
   const byKind = new Map( use.map( ( k ) => [ k, [] ] ) );
-  for ( const q of engine.q.values() ) if ( byKind.has( q.kind ) && ( ! only || only.has( q.item ) ) ) byKind.get( q.kind ).push( q );
+  // (a sentence with a blank asked with choices takes the turn of a fill, so the mix stays what it was: the few left to
+  // type would each come up again and again. With fills filtered out it is the multiple choice question it is)
+  const turn = ( q ) => ( q.was && byKind.has( q.was ) ? q.was : q.kind );
+  for ( const q of engine.q.values() ) if ( byKind.has( turn( q ) ) && ( ! only || only.has( q.item ) ) ) byKind.get( turn( q ) ).push( q );
   for ( const list of byKind.values() ) shuffle( list, random );
   const per = new Map(), kindsOf = new Map(), taken = new Set(), out = [];
-  const related = ( q ) => taken.has( q.base ) || [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.base === q.id; } ) ||
+  // two questions on one item with the very same choices are one question asked twice
+  const choices = ( q ) => ( q.kind === 'mcq' ? q.options : q.kind === 'name_it' ? engine.nameOptions( q ) : [] ).slice().sort().join( ' ' );
+  const twin = ( q ) => [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.item === q.item && o.template === q.template && choices( o ) && choices( o ) === choices( q ); } );
+  const related = ( q ) => taken.has( q.base ) || twin( q ) || [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.base === q.id; } ) ||
     [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.base && o.base === q.base; } );
   for ( const limit of only ? [ 1, 2 ] : [ 1 ] ) {
     // round robin over the kinds: one of each in turn, so the mix stays even
@@ -109,14 +117,20 @@ export function examHead( { left, onFinish } ) {
   return [ time, end ].filter( Boolean );
 }
 
+// The bone of a main part whose name does not say it ("shaft", "acromial end"), in brackets: the list shows no model
+function ofBone( engine, item ) {
+  if ( ! MAIN_PARTS.has( item ) ) return '';
+  const own = fold( nameOf( engine.names( item ) ) ), bone = nameOf( engine.names( item.slice( 0, item.lastIndexOf( '.' ) ) ) );
+  return ! bone || fold( bone ).split( ' ' ).some( ( w ) => w.length > 2 && ! [ 'xuong', 'bone', 'dot', 'the' ].includes( w ) && own.split( ' ' ).includes( w ) ) ? '' : ' (' + bone + ')';
+}
 // What a question asked, in one line, for the list at the end
 export function askedLine( engine, view ) {
   const textOf = ( v ) => ( v && typeof v === 'object' ? ( v[ getLang() ] || v.en || '' ) : '' );
-  if ( view.kind === 'fill' ) return textOf( view.text ).replace( /____/g, '…' ).replace( /…\.$/, '…' ); // (a blank at the end: "…", not "….")
+  if ( view.text ) return textOf( view.text ).replace( /____/g, '…' ).replace( /…\.$/, '…' ); // (a blank at the end: "…", not "….")
   if ( view.kind === 'point_it' ) return textOf( view.promptText ) || fill( t( 'q_point_it' ), { name: nameOf( view.names ) } );
   if ( view.kind === 'true_false' ) return ( textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) + ' ' + fill( t( 'q_tf_claim' ), { name: nameOf( view.claimNames ) || view.claim } );
   if ( view.kind === 'choose_all' ) return fill( t( view.prompt ), { name: nameOf( view.names ) } );
-  if ( view.kind === 'name_it' ) return textOf( view.promptText ) || t( view.prompt || 'q_name_it' );
+  if ( view.kind === 'name_it' ) return ( textOf( view.promptText ) || t( view.prompt || 'q_name_it' ) ) + ofBone( engine, view.item );
   if ( view.kind === 'reveal' && view.template === 'identity' ) return nameOf( view.names ) || nameOf( engine.names( view.item ) );
   return textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' );
 }

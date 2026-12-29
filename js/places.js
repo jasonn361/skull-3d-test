@@ -9,6 +9,8 @@
 //   4  2026-12-28  nerves and vessels of the leg brought out of its ligaments (tools/places)
 //   5  2026-12-28  muscles of the trunk set right between their neighbours, the nerves beside them (tools/trunk_muscles);
 //                  nerves and vessels where they leave the pelvis and beside pronator teres
+//   6  2026-12-28  the capsule of the hip raised where the head of the femur came through it, the retinacula of the knee
+//                  where its capsule came through them (tools/ligaments/refit/fit/lift.py)
 import * as THREE from 'three';
 const { smoothstep } = THREE.MathUtils;
 
@@ -209,6 +211,15 @@ const TRUNK_MIDDLES = {
 };
 const TRUNK = laid( TRUNK_LAID, TRUNK_ANEW, TRUNK_MIDDLES );
 
+// ---- step 6, the back of the hip's capsule and the ligaments on it, raised over the head of the femur; the small artery
+// and vein that lie on them, laid on top again; the two retinacula beside the kneecap, raised over the knee's capsule
+// <step 6> written by tools/places/step.py
+const HIP_LAID = {
+};
+const HIP_ANEW = ["artery.medial_circumflex_femoral_r", "lig.hip_capsule_r", "lig.ischiofemoral_r", "lig.knee_capsule_r", "lig.lateral_patellar_retinaculum_r", "lig.medial_patellar_retinaculum_r", "vein.medial_circumflex_femoral_r"];
+// </step 6>
+const HIP = laid( HIP_LAID, HIP_ANEW );
+
 // The steps. Each says of a part (id: a right one or one of the middle) and a spot p of it as it was before:
 //   spot( id, p, app )   how it went (Matrix4; HOME: not at all); back( id, p, app ): the same for a spot after the step
 //   whole( id, app )     how the part went as a whole, or null: it did not, or it bent. (Left out: no part did)
@@ -216,7 +227,7 @@ const TRUNK = laid( TRUNK_LAID, TRUNK_ANEW, TRUNK_MIDDLES );
 //   tries( id )          ways a spot of it may have gone, to begin with when a tap on an older picture is looked up
 //   view                 how a picture of several parts goes along (left out: as its first part)
 //   alike                what was drawn anew looks from outside as it did: a page's picture of it can be drawn again
-const STEPS = [ WRIST, ARM, MUSCLES, LEG, TRUNK ];
+const STEPS = [ WRIST, ARM, MUSCLES, LEG, TRUNK, HIP ];
 export const PLACES = STEPS.length;
 
 const since = ( x ) => x.places || 0, after = ( step ) => STEPS.slice( step );

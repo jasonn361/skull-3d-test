@@ -37,6 +37,9 @@ for lv in ('full', 'medium', 'low'):
         pid = k[:-3]
         if k not in G and pid not in SHAPED: sys.exit(f'{pid} is not a part of this build')
         G[k] = S[key].astype(np.float32); G[pid + '__f'] = S[f'{lv}/{pid}__f'].astype(np.int32); n += 1
+        e = S[f'{lv}/{pid}__e'].astype(np.int32) if f'{lv}/{pid}__e' in S.files else None      # (points put on edges, fit/denser.py: bake.py shades the part without them)
+        if e is not None and tuple(e[-1]) == (len(G[k]), len(G[pid + '__f'])): G[pid + '__e'] = e[:-1]
+        elif e is not None: print(lv, pid, 'was drawn anew after fit/denser.py: its list of added points is out of date')
         rep['parts'].setdefault(pid, {'source_triangles': 0})[lv] = {'refitted': True, 'triangles': int(len(G[pid + '__f'])), 'vertices': int(len(G[k]))}
     for pid in sorted(k[:-3] for k in G if k.startswith(TOO_LOW) and k.endswith('__v')):
         old = len(G[pid + '__v']); G[pid + '__v'], G[pid + '__f'] = without_lowest(G[pid + '__v'], G[pid + '__f'])

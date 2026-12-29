@@ -2,8 +2,11 @@
 At the very end of a movement the edge of a joint surface can stand out of its capsule although the shares are the best there are: between the first two neck vertebrae, with the head turned all the way,
 11 mm2 of cartilage by 0.6 mm; behind the outer condyle of the thigh bone, with the lower leg turned inwards, 550 mm2 by 1.9 mm. The capsule is looked at from 26 sides in every pose that bends it; round
 such a spot its points are raised at rest, both faces alike, by what is missing and OVER more, at most MOST, softly towards the sides. Which way: outwards as the capsule stands in that pose, turned back.
-What lies on the capsule (ligaments within NEAR of its outer face) is raised with it.
-Points only move, their number and order stay. So the shares still count: the points in shapes/follow_REGION.npz move along, as after crumbs.py. Then build the models again. DRY=1 only says what it would do, JOBS = how many at a time."""
+What lies on the capsule (ligaments within NEAR of its outer face) is raised with it, and its underside stays inside the capsule (under.py), no further than MOST from where it was.
+For a PART that is no capsule but a ligament lying on one, the capsule counts as what lies below, like bone and cartilage: it may not come through its ligament either (the sheets beside the kneecap in the
+bent knee, 78 mm2 in one view on the full model and 34 on the medium one).
+Points only move, their number and order stay. So the shares still count: the points in shapes/follow_REGION.npz move along, as after crumbs.py. Then build the models again. DRY=1 only says what it would do, JOBS = how many at a time, MOST = the highest raise (mm) if not 2, ROUND = x,y,z,WIDE (mm): only round there, POSES=1 lists what shows through pose by pose as it is before the raise. SHAPES=<folder>: takes and
+writes the two shape files there, for a try."""
 
 import sys, os, json
 import numpy as np, scipy.ndimage as nd, igl
@@ -20,12 +23,15 @@ from paths import REPO
 
 PX, LEAST, OVER, MOST, SOFT, NEAR, ROUNDS = 0.1, 0.4, 0.12, 2.0, 0.3, (1.0, 2.5), 12  # mm a pixel (more for a large part); mm2 of a spot that counts; mm; mm; mm less for each mm to the side; what is as near as the
 # first (mm) goes along with it, what is further than the second does not; tries
+MOST = float(os.environ.get("MOST", MOST))  # (MOST=0.45: a part with no place further than half a millimetre from its old surface is not drawn anew for the notes pinned on it, tools/places/step.py)
+ROUND = [float(x) for x in os.environ.get("ROUND", "").split(",") if x]  # x,y,z,WIDE (mm, at rest): only what shows this far round a place counts, and only there points rise; both end at 1.5 times WIDE
 TALL, FURTHER, WORTH = 3.0, 0.8, 2.0  # what stands higher over a ligament (mm) is a fold beside it; how far a ligament on the capsule goes further than the capsule at most, and from what area in one pose on (mm2)
 OPEN = {"lig.knee_capsule": ("patella",)}  # a bone that lies in an opening of its capsule: seen there it does not come through it
 EDGE = {"lig.knee_capsule": ("lig.medial_meniscus", "lig.lateral_meniscus")}  # what shows in a gap of the capsule: beside it (up to 3 mm) the capsule stays, or the gap loses its even border
 HIGH, OVERLAID = 6.0, {}  # mm: a muscle further away is no limit; the muscles of a region on a level, once they are read
 COVER, INSIDE = -2, -1
 STEEP, WIDE = 0.35, 2.5  # mm for each mm to the side: from point to point a raise changes by no more, or the face gets folds; mm: the breadth over which points rise side by side
+GENTLE, BROAD = 0.1, 6.0  # a raise that is found is drawn out to the sides: it falls by about so much for each mm (where there is room), smoothed over so many mm
 
 
 def spots(T, own, c, r, sides):
@@ -145,6 +151,20 @@ def even(by, d, most=None):
     return way / np.maximum(np.linalg.norm(way, axis=1), 1e-9)[:, None] * m[:, None]
 
 
+def sweep(by, d, n):
+    """the same raise or a little more, drawn out to the sides, so that the face rises in one sweep and not with a bump at each point that needed it (by, d: as in even(); n: the way out at each point)"""
+    m, g = np.linalg.norm(by, axis=1), np.exp(-((d / BROAD) ** 2))
+    g /= g.sum(1)[:, None]
+    high = (m[None] - GENTLE * d).max(1)
+    for _ in range(12):  # (smoothing takes the tops down: from a little higher, until each point has what it needs)
+        less = m - g @ high
+        if less.max() < 0.02:
+            break
+        high += np.maximum((less[None] - GENTLE * d).max(1), 0)
+    way = g @ by + 0.05 * n
+    return way / np.linalg.norm(way, axis=1)[:, None] * np.maximum(g @ high, 0)[:, None]
+
+
 def lift(job):
     """one body of a part on one level > how far each of its points goes (mm), and what to say"""
     region, part, lv, ix = job
@@ -165,8 +185,10 @@ def lift(job):
     # the other ligaments round it: what lies inside the joint, and what lies on the capsule and hides it
     other = {q[len(lv) + 1 : -3]: shares(lv, q[len(lv) + 1 : -3]) for q in S if q.startswith(lv + "/") and q.endswith("__v") and q != f"{lv}/{part}__v" and np.linalg.norm(S[q] * 1000.0 - c0, axis=1).min() < r}
     kind = {k: INSIDE if any(x in k for x in F.INNER) else COVER for k in other}
+    below = [] if "capsule" in part else [k for k in other if "capsule" in k]  # (the capsule a ligament lies on may not come through it either)
+    who, gristle = who + below, gristle + [True] * len(below)
     most = np.full(len(v0), MOST)
-    ends = [places(x[0], x[1])[0] for k, x in other.items() if kind[k] == COVER]
+    ends = [places(x[0], x[1])[0] for k, x in other.items() if kind[k] == COVER and k not in below]
     if ends:  # (where such a ligament is attached to its bone it cannot give way: there the capsule under it stays)
         ends = np.vstack(ends)
         ends = ends[np.linalg.norm(ends - c0, axis=1) < r + 3]
@@ -180,13 +202,15 @@ def lift(job):
         d = Solid([(S[q + "v"].astype(float) * 1000, S[q + "f"].astype(np.int64))]).sd(v0)[0]
         most = np.minimum(most, MOST * F.ss((np.minimum(d, d[mate]) - 0.8) / 2.2))
     most = np.minimum(most, headroom(region, lv, v0, fo)[mate])  # (nor may it come out of the muscle or tendon that lies on it)
+    if ROUND:  # (only round one place)
+        most *= F.ss(3 - 2 * np.linalg.norm(v0[mate] - ROUND[:3], axis=1) / ROUND[3])
     out = np.nonzero(top)[0]
     apart = beside(v0[out], np.searchsorted(out, fo))
-    by, cap, first, best, todo = np.zeros((len(v0), 3)), np.zeros(len(v0)), None, None, None
-    for i in range(ROUNDS + 1):
+
+    def look(by, todo=None):
+        """what shows through with this raise, from all sides in all poses or only in these: how much each point lacks (mm), its way out, the spots, where they were seen"""
         v, need, way, sizes, more = v0 + by[mate], np.zeros(len(v0)), np.zeros((len(v0), 3)), [], []
-        whole = todo is None  # (from all sides in all poses at first and at the end, in between only where something showed)
-        for m, t in poses if whole else dict.fromkeys(x[:2] for x in todo):
+        for m, t in poses if todo is None else dict.fromkeys(x[:2] for x in todo):
             o = mv.bones(m, t)
             Q = np.array([F.dq(o.get(b, np.eye(4))) for b in names])
             p = F.pose(v, X, Q)
@@ -194,11 +218,13 @@ def lift(job):
             for b in near:
                 M = o.get(b, np.eye(4))
                 sh += [(np.asarray(x[0], float) @ M[:3, :3].T + M[:3, 3], x[1]) for x in [B[b], *C.get(b, [])]]
+            posed = {k: F.pose(w, Y, np.array([F.dq(o.get(b, np.eye(4))) for b in bs])) for k, (w, _, _, bs, Y) in other.items()}
+            sh += [(posed[k], other[k][1]) for k in below]
             own = [np.full(len(g), i) for i, (_, g) in enumerate(sh)]
-            for k, (w, g, _, bs, Y) in other.items():
-                sh.append((F.pose(w, Y, np.array([F.dq(o.get(b, np.eye(4))) for b in bs])), g))
-                own.append(np.full(len(g), kind[k]))
-            sides = range(len(DIR)) if whole else sorted({x[2] for x in todo if x[:2] == (m, t)})
+            for k in [k for k in other if k not in below]:
+                sh.append((posed[k], other[k][1]))
+                own.append(np.full(len(other[k][1]), kind[k]))
+            sides = range(len(DIR)) if todo is None else sorted({x[2] for x in todo if x[:2] == (m, t)})
             z = spots(np.vstack([a[g] for a, g in sh]), np.concatenate(own), p.mean(0), r, sides)
             z = [x for x in z if F.cid(who[x[2]]) not in OPEN.get(F.cid(part), ())]
             if not z:
@@ -217,6 +243,8 @@ def lift(job):
             np.maximum.at(high, one, h)
             alone = np.array([x[4] or gristle[x[2]] for x in z])  # (a bone may stand out between the capsule and a ligament on it, cartilage may not)
             through = (np.bincount(one, q) > np.bincount(one) / 2) & (alone | (high < 0.5))
+            if ROUND:
+                through &= np.array([np.linalg.norm(v0[fo[J[one == k]]].mean((0, 1)) - ROUND[:3]) < 1.5 * ROUND[3] for k in range(len(z))])
             sizes += [(x[0], f"{m} {t}") for x, y in zip(z, through) if y]
             more += [(m, t, x[3]) for x, y in zip(z, through) if y]
             q &= through[one]
@@ -226,9 +254,15 @@ def lift(job):
             q = here > need  # (the way out in the pose, turned back to where the point is at rest)
             turn = np.stack([F.pose(v + e, X, Q) - p for e in np.eye(3)], 2)
             need[q], way[q] = here[q], np.einsum("nji,nj->ni", turn, vnormals(p, fo))[q]
+        return need, way, sizes, more
+
+    by, cap, first, best, todo = np.zeros((len(v0), 3)), np.zeros(len(v0)), None, None, None
+    for i in range(ROUNDS + 1):
+        whole = todo is None  # (from all sides in all poses at first and at the end, in between only where something showed)
+        need, way, sizes, more = look(by, todo)
         worst = max(sizes, default=(0, ""))
         if whole:
-            now = (sum(a for a, _ in sizes), by.copy(), worst)
+            now = (sum(a for a, _ in sizes), by.copy(), worst, sizes)
             first, best = first or now, now if best is None or now[0] < 0.85 * best[0] else best  # (a raise that brings little is none)
             if worst[0] < LEAST or (i and now[0] > 0.7 * last):
                 break
@@ -242,8 +276,19 @@ def lift(job):
         cap = np.maximum(cap, (1.5 * need[None] * (need > 0) - SOFT * side).max(1))  # (beside a held place the others would go on rising)
         by *= np.minimum(1, np.minimum(most, cap) / np.maximum(np.linalg.norm(by, axis=1), 1e-9))[:, None]
         by[out] = even(by[out], apart, most[out])
+    if best[1].any():
+        by = best[1].copy()
+        by[out] = even(sweep(by[out], apart, vnormals(v0, fo)[out]), apart, most[out])
+        sizes = look(by)[2]
+        if max(sizes, default=(0, ""))[0] <= best[2][0] + LEAST and sum(a for a, _ in sizes) <= 1.1 * best[0] + 2:
+            best = sum(a for a, _ in sizes), by, max(sizes, default=(0, "")), sizes
     say = f"{lv} {part[4:]} at {c0.round().astype(int).tolist()}: shows through {first[0]:.1f} mm2 (the largest {first[2][0]:.1f}, {first[2][1]}) > {best[0]:.1f} ({best[2][0]:.1f} {best[2][1]}), "
     far = np.linalg.norm(best[1], axis=1)
+    if os.environ.get("POSES"):  # (the sum over all poses can hide one pose that got worse)
+        per = {}
+        for a, k in first[3]:
+            per.setdefault(k, []).append(a)
+        say = "".join(f"  {lv} {part[4:]} {k}: {sum(x):.1f} mm2 (the largest {max(x):.1f})\n" for k, x in per.items()) + say
     return best[1][mate], say + f"points moved {int((far > 0.01).sum())}, at most {far.max():.2f} mm" if first[2][0] >= LEAST else ""
 
 
@@ -346,6 +391,13 @@ def over(job):
     return best[2][mate], say if first[1] >= LEAST else ""
 
 
+def within(gone, u, most):
+    """how much of its step u a point that has gone already may take, to end no further than most from where it stood"""
+    a, b, c = (u * u).sum(1), (gone * u).sum(1), (gone * gone).sum(1) - most**2
+    t = (-b + np.sqrt(np.maximum(b * b - a * c, 0))) / np.maximum(a, 1e-12)
+    return np.clip(np.where(a > 1e-12, t, 0), 0, 1)
+
+
 def move(lv, part, by):
     """the points of a part, in its shape and in its shares"""
     k, a = S[f"{lv}/{part}__v"], f"{lv}|{part}|v"
@@ -369,15 +421,16 @@ def lower(region, lv, part, riders, was):
         so = (["still"], np.ones((len(w), 1)))
         on.append((w, so, g, at, higher(was[k], so, g, at, [(was[part], f, top, so[0], one)], {})[0]))
     own = places(v, fo)[1]
+    at_rest = (was[part][fo[own[0]]] * own[1][..., None]).sum(1)
 
-    def under(w):  # (which places of its outer face lie under a muscle)
-        n = (vnormals(w, fo)[fo[own[0]]] * own[1][..., None]).sum(1)
-        return room(region, lv, (w[fo[own[0]]] * own[1][..., None]).sum(1), n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None])
+    def out_of(w):  # (which places of its outer face come out of a muscle. Looked for along the way each place goes, not above it: beside the edge of a muscle a place that goes a little sideways is not under it any more and still came out of nothing)
+        d = (w[fo[own[0]]] * own[1][..., None]).sum(1) - at_rest
+        far = np.linalg.norm(d, axis=1)
+        return far > np.maximum(room(region, lv, at_rest, d / np.maximum(far, 1e-9)[:, None]), 0.02)
 
-    hidden = under(was[part]) < HIGH
     for _ in range(ROUNDS):
         need = np.zeros(len(v))
-        q = hidden & (under(v - up * (back / np.maximum(far, 1e-9))[:, None]) >= HIGH)
+        q = out_of(v - up * (back / np.maximum(far, 1e-9))[:, None])
         [np.maximum.at(need, fo[own[0][q], c], (far - back)[fo[own[0][q], c]] / 2 + 0.02) for c in range(3)]
         for w, so, g, at, free in on:
             h, _, _, hit = higher(w, so, g, at, [(v - up * (back / np.maximum(far, 1e-9))[:, None], f, top, so[0], one)], {})
@@ -409,7 +462,7 @@ def settle(region, on, was):
 
 if __name__ == "__main__":
     region, parts = sys.argv[1], ["lig." + p for p in sys.argv[2].split(",")]
-    d = os.path.join(REPO, "tools", "ligaments", "refit", "shapes")
+    d = os.environ.get("SHAPES", os.path.join(REPO, "tools", "ligaments", "refit", "shapes"))
     files = [os.path.join(d, x) for x in (f"{region}.npz", f"follow_{region}.npz")]
     S, N = (dict(np.load(p)) for p in files)
     jobs = [(region, p, l, ix) for p in parts for l in sys.argv[3:] or ["full", "medium", "low"] for ix in split(S[f"{l}/{p}__v"], S[f"{l}/{p}__f"].astype(int))]
@@ -455,6 +508,17 @@ if __name__ == "__main__":
         if not again:
             break
         print("\n".join(x for x in say if ": back " in x), flush=True)
+    import under
+
+    for l in sorted({l for l, _ in raised}):  # the undersides of the ligaments that went along still end inside the capsule they lie on: with the bones hidden they would come through its inner face
+        ks = sorted({p for m, p in raised if m == l} | {k for (m, k), (_, _, went) in on.items() if m == l and went.any()})
+        P = {k: (S[f"{l}/{k}__v"].astype(float) * 1000, S[f"{l}/{k}__f"].astype(np.int64), S[f"{l}/{k}__o"] == 1) for k in ks}
+        for k, v in under.lift(P).items():
+            if (l, k) in on:
+                u = v - P[k][0]
+                u *= within(P[k][0] - first[0][f"{l}/{k}__v"].astype(float) * 1000, u, MOST)[:, None]
+                move(l, k, u)
+                say.append(f"{l} {k[4:]}: its underside stays inside the capsule, {int((np.abs(u).max(1) > 0.005).sum())} points, at most {np.linalg.norm(u, axis=1).max():.2f} mm")
     print("\n".join(x for x in say if ": back " not in x))
     if not os.environ.get("DRY"):
         [np.savez_compressed(p, **x) for p, x in zip(files, (S, N))]
