@@ -37,7 +37,7 @@ const found = [], case_ = ( rule, key, text ) => { if ( ! found.some( ( c ) => c
 const { SectionContent } = await js( 'content.js' );
 const sources = json( 'content/sources.json' ), source = new Map( sources.sources.map( ( s ) => [ s.id, s ] ) );
 const texts = [], facts = new Map(), landmarks = new Set(), written = [];
-const say = ( lang, kind, key, text, ids ) => { if ( typeof text === 'string' && text.trim() ) texts.push( { lang, kind, key, text, facts: ids || [] } ); };
+const say = ( lang, kind, key, text, ids, name = false ) => { if ( typeof text === 'string' && text.trim() ) texts.push( { lang, kind, key, text, facts: ids || [], name } ); };
 for ( const pack of json( 'content/packs.json' ).packs ) {
   const dir = pack.url.replace( 'pack.json', '' ), read = ( f ) => ( fs.existsSync( path.join( root, dir + f ) ) ? json( dir + f ) : null );
   const c = new SectionContent( read( 'cards.json' ), read( 'facts.json' ), read( 'tips.json' ), sources );
@@ -48,7 +48,7 @@ for ( const pack of json( 'content/packs.json' ).packs ) {
       for ( const f of c.factLines( card, 'all', lang ) ) say( lang, 'fact', f.id, f.text?.[ lang ], [ f.id ] );
     }
     for ( const id of Object.keys( c.tips ) ) for ( const tip of c.tipLines( { id }, true, lang ).tips )
-      say( lang, 'tip', tip.id, [ tip.text, tip.why, tip.caveat ].map( ( x ) => x?.[ lang ] ).filter( Boolean ).join( ' ' ) );
+      say( lang, 'tip', tip.id, [ tip.text, tip.why, tip.caveat ].map( ( x ) => x?.[ lang ] ).filter( Boolean ).join( ' ' ), [], tip.kind === 'name' );
   }
   for ( const r of read( 'relations.json' )?.relations || [] ) if ( r.detail && r.status !== 'disputed' && c.facts.get( r.fact )?.status !== 'disputed' )
     for ( const lang of [ 'vi', 'en' ] ) if ( ! r.langs || r.langs.includes( lang ) ) say( lang, 'relation', r.id, r.detail[ lang ] );
@@ -81,14 +81,18 @@ for ( const t of texts ) {
 const LATIN_TIP = /Latin|Hy Lạp/i;
 for ( const t of texts ) if ( t.lang === 'vi' && ( t.kind === 'tip' || t.kind === 'relation' ) ) {
   const quoted = [ ...t.text.matchAll( /“([^”]+)”/g ) ].map( ( m ) => m[ 1 ] ).filter( ( q ) => ! VI_LETTER.test( q ) && ! /[àáãèéìíòóùúý]/i.test( q ) );
+  // (a tip on where a name comes from may name the foreign word and explain it: the person's own example of a good one,
+  // 2026-12-29, is the clavicle's, the little key that turns in its lock)
+  if ( t.name ) continue;
   if ( /tiếng Anh|tên Anh|Anh ngữ|English/i.test( t.text ) || ( quoted.some( ( q ) => /[a-z]{2}.* .*[a-z]{2}/i.test( q ) || /^[A-Z]{3,}$/.test( q ) ) && ! LATIN_TIP.test( t.text ) ) ) case_( 2, t.kind + ' ' + t.key, t.text );
 }
 // ---- 1, 5: what a shown fact rests on
+const house = ( s ) => ( s.publisher || s.id ).toLowerCase().replace( /^wikipedia.*/, 'wikipedia' );
 const shown = new Set( texts.flatMap( ( t ) => t.facts ) );
 for ( const id of shown ) {
   const from = ( facts.get( id )?.sources || [] ).map( ( s ) => source.get( s.ref ) || { id: s.ref } );
-  if ( new Set( from.map( ( s ) => s.publisher || s.id ) ).size < 2 ) case_( 5, 'fact ' + id, facts.get( id )?.text?.en || '' );
-  const en = new Set( from.filter( ( s ) => ( s.lang || 'en' ) === 'en' ).map( ( s ) => s.publisher || s.id ) ).size;
+  if ( new Set( from.map( house ) ).size < 2 ) case_( 5, 'fact ' + id, facts.get( id )?.text?.en || '' );
+  const en = new Set( from.filter( ( s ) => ( s.lang || 'en' ) === 'en' ).map( house ) ).size;
   if ( EN_FACT.has( id ) && en < 2 ) case_( 1, ( en ? 'one English source ' : 'no English source ' ) + id, facts.get( id )?.text?.en || '' );
 }
 for ( const t of texts ) if ( /sources (differ|disagree)|textbooks (differ|disagree)|các sách ghi khác nhau|các nguồn (không thống nhất|khác nhau)/i.test( t.text ) ) case_( 5, t.kind + ' ' + t.key, t.text );

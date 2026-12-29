@@ -6,7 +6,7 @@ cannot pass while it breaks the rule, or says here why no check can see it.
 | Rule | Checked by |
 | --- | --- |
 | 1 Each language has its own version | `tests/person_rules.mjs`: English never speaks of Vietnamese; an English fact has two English sources |
-| 2 Memory tips adapted to each language | `tests/person_rules.mjs`: no English phrase, abbreviation or name explained in a Vietnamese tip. Whether a tip is a good one is for the reader (rule 4) |
+| 2 Memory tips adapted to each language | `tests/person_rules.mjs`: no Vietnamese tip whose trick needs an English phrase or abbreviation. A tip on where a name comes from may name the foreign word. Whether a tip is a good one is for the reader (rule 4) |
 | 3 Languages never mixed | `tests/person_rules.mjs` (every text), iPad `language`, `latin` |
 | 4 Every new text is read | `tools/wording/check.mjs`, `tools/wording/pass.mjs` (iPad `names`) |
 | 5 Two sources, disputed facts hidden | `tests/person_rules.mjs` |
