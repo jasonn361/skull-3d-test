@@ -332,20 +332,23 @@ export const CHECKS = [
         for ( let i = 0; i < 3; i ++ ) { await p.evaluate( () => window.skullApp.viewer.requestRender() ); await p.waitForTimeout( 600 ); }
         const changed = await L.diff( p, a, await L.shot( p ) );
         t.ok( changed < 0.0001, q + ': the picture at rest is the finished one (drawn again, ' + ( changed * 100 ).toFixed( 3 ) + ' % of it changes)' );
-        // the same whatever the timing was: the trees taken away and built again with nothing else drawn
+        // the same whatever the timing was: the trees taken away and built again with nothing else drawn (of every shape in memory: with
+        // some parts in full detail, the lines come from two levels, js/inner-lines.js _mix)
         const lines = await p.evaluate( async () => {
-          const v = window.skullApp.viewer, I = v.innerLines, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
-          for ( const x of v.parts.values() ) if ( x.mesh ) x.mesh.geometry.boundsTree = null;
+          const v = window.skullApp.viewer, I = v.innerLines, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), now = () => ( v.near ? v._set.lines : I.levels.get( v.level ) );
+          for ( const s of [ v._set, v._set.base, v._set.near, ...v.kept?.values() || [] ] ) for ( const g of s?.geoms.values() || [] ) g.boundsTree = null;
           // (the trees are not begun before the lines were laid without them: the two went side by side, and either could be first)
           v.treesReady = false; I.rebuild(); // (asks for one draw)
           const t0 = performance.now(); let rough = false;
-          while ( performance.now() - t0 < 30000 && ! rough ) { await wait( 20 ); rough = !! I.levels.get( v.level )?.raw; }
+          while ( performance.now() - t0 < 30000 && ! rough ) { await wait( 20 ); rough = [ ...I.levels.values() ].some( ( L ) => L.raw ); }
           v._needTrees = true; v.requestRender(); // (the last draw that is asked for here)
-          while ( performance.now() - t0 < 90000 && ! v.treesReady ) await wait( 20 );
+          while ( performance.now() - t0 < 60000 && ! v.treesReady ) await wait( 20 );
+          v._keptTreesSoon(); // (and the trees of the shapes in memory that are not on screen, as after loading them)
+          while ( performance.now() - t0 < 60000 && ! I.settled ) await wait( 20 );
           await wait( 1500 );
-          return { trees: v.treesReady, rough, raw: I.levels.get( v.level )?.raw };
+          return { near: !! v.near, trees: v.treesReady, rough, raw: now()?.raw, shown: I.mesh.geometry === now()?.geom, after: Math.round( performance.now() - t0 ) };
         } );
-        t.ok( lines.trees && lines.rough && lines.raw === false, q + ': the fine lines are laid on the bones once the search trees are built, with nothing touched', JSON.stringify( lines ) );
+        t.ok( lines.trees && lines.rough && lines.raw === false && lines.shown, q + ': the fine lines are laid on the bones once the search trees are built, with nothing touched', JSON.stringify( lines ) );
       }
     },
   },
