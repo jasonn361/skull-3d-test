@@ -19,7 +19,6 @@ cut first (LONG); the painted ends keep their borders. Its origin on the sacrum,
 are; landmark pins and spots go along. After any rebuild of this muscle or of the ligament, on the finished models, after apart.py (needs
 numpy, scipy, trimesh, embreex); then the curved borders of its ends (tools/landmark_levels/curves.py) and the nerves and vessels that
 leave above and below it."""
-import json
 import os
 import sys
 
@@ -206,22 +205,6 @@ def deep(d, lig, level):
     return AP.depth(AP.body_of(d), AP.body_of(lig), 'full' if level == 'full' else 'medium')[0] * MM
 
 
-def noted(files):
-    """the state apart.py keeps of the pairs with this muscle: it did not move where they meet"""
-    with open(AP.DONE, encoding='utf-8') as f:
-        done = json.load(f)
-    for level in AP.LEVELS:
-        P, D = files[level]['parts'], done[REGION][level]
-        for name in D:
-            ids = [f'muscle.{x}_r' for x in name.split(' x ')]
-            if ME in ids:
-                far = AP.depth(*(AP.body_of(P[i]) for i in ids), level)[0]
-                if far > D[name][2] + .05:
-                    raise SystemExit(f'{name}, {level}: {far:.2f} mm in each other, {D[name][2]} before')
-                D[name] = [*(AP.stamp(P[i]) for i in ids), D[name][2]]
-    AP.keep(done)
-
-
 def main():
     check, bad, files, first = '--check' in sys.argv, 0, {}, {}
     M = {x: models(x) for x in BS.turn.LEVELS}
@@ -265,7 +248,7 @@ def main():
         AP.pins(marks, {ME: files['full']['parts'][ME]}, {ME: first['full']})
         marks.write()
         BS.S.enter(folder, files, {})
-        noted(files)
+        AP.noted(files, REGION, ME)
 
 
 if __name__ == '__main__':

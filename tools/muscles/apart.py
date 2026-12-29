@@ -1278,6 +1278,22 @@ def keep(done):
         f.write(json.dumps(done, indent=1, sort_keys=True).replace('[\n    ', '[').replace(',\n    ', ', ').replace('\n   ]', ']') + '\n')
 
 
+def noted(files, region, part):
+    """after another tool has changed one part: the state kept of the pairs with it. It must not stand deeper in its neighbours than before"""
+    with open(DONE, encoding='utf-8') as f:
+        done = json.load(f)
+    for level in LEVELS:
+        P, D = files[level]['parts'], done[region][level]
+        for name in D:
+            ids = [f'muscle.{x}_r' for x in name.split(' x ')]
+            if part in ids:
+                far = depth(*(body_of(P[i]) for i in ids), level)[0]
+                if far > D[name][2] + .05:
+                    raise SystemExit(f'{name}, {level}: {far:.2f} mm in each other, {D[name][2]} before')
+                D[name] = [*(stamp(P[i]) for i in ids), D[name][2]]
+    keep(done)
+
+
 def main():
     pick = [a for a in sys.argv[1:] if not a.startswith('--')]
     levels = [x for x in LEVELS if x in pick] or list(LEVELS)
