@@ -86,6 +86,47 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.axillary_branches",
+     "subject": "artery.axillary",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "uams-arteries-upper-limb"
+       },
+       {
+        "ref": "tma-upper-limb-arteries"
+       },
+       {
+        "ref": "wp-axillary-artery"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Đoạn mấy, bấy nhiêu nhánh”: động mạch nách có ba đoạn; đoạn thứ nhất cho một nhánh, đoạn thứ hai cho hai nhánh, đoạn thứ ba cho ba nhánh."
+     },
+     "why": {
+      "vi": "Đoạn thứ nhất: động mạch ngực trên.\nĐoạn thứ hai: động mạch cùng vai ngực, động mạch ngực ngoài.\nĐoạn thứ ba: động mạch dưới vai, động mạch mũ cánh tay trước, động mạch mũ cánh tay sau.\nCơ ngực bé bắt chéo phía trước, chia động mạch thành ba đoạn: trên, sau và dưới cơ này."
+     },
+     "refers_to": [
+      "artery.axillary",
+      "f.upper_limb_vessels.artery_axillary.above_pectoralis_minor",
+      "f.upper_limb_vessels.artery_axillary.behind_pectoralis_minor",
+      "f.upper_limb_vessels.artery_axillary.below_pectoralis_minor"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -169,6 +210,45 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.thoracoacromial_branches",
+     "subject": "artery.thoracoacromial",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tyh-mach-mau-chi"
+       },
+       {
+        "ref": "uams-arteries-upper-limb"
+       },
+       {
+        "ref": "wp-thoracoacromial-artery"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Con Đường Dài Ngoằng”: bốn nhánh của động mạch cùng vai ngực. Nhánh cùng vai, nhánh đòn, nhánh delta, nhánh ngực."
+     },
+     "why": {
+      "vi": "C – Con: nhánh cùng vai\nĐ – Đường: nhánh đòn\nD – Dài: nhánh delta\nNg – Ngoằng: nhánh ngực\nĐường thì dài ngoằng, còn thân của động mạch này lại rất ngắn: vừa tách ra đã chia bốn nhánh."
+     },
+     "refers_to": [
+      "artery.thoracoacromial",
+      "f.upper_limb_vessels.artery_thoracoacromial.function"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -251,6 +331,45 @@
      "checked": {
       "vi_reader": null,
       "status": "retired"
+     }
+    },
+    {
+     "id": "vi.cubital_fossa",
+     "subject": "muscle.bicipital_aponeurosis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tma-cubital-fossa"
+       },
+       {
+        "ref": "osmosis-cubital-fossa"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Gọi Điện Thoại”: các thành phần trong hố khuỷu (phía trước khớp khuỷu), từ ngoài vào trong. Gân cơ nhị đầu cánh tay, động mạch cánh tay, thần kinh giữa."
+     },
+     "why": {
+      "vi": "G – Gọi: gân cơ nhị đầu cánh tay\nĐ – Điện: động mạch cánh tay\nTh – Thoại: thần kinh giữa\nGọi điện thoại thì phải gấp khuỷu, và hố khuỷu nằm ngay ở nếp gấp ấy."
+     },
+     "refers_to": [
+      "muscle.bicipital_aponeurosis",
+      "artery.brachial",
+      "nerve.median",
+      "f.upper_limb_muscles.bicipital_aponeurosis.function",
+      "f.upper_limb_vessels.artery_brachial.pulse"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
      }
     }
    ]

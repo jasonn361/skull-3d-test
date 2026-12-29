@@ -155,6 +155,88 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.phrenic_roots",
+     "subject": "muscle.diaphragm",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tyh-tinh-mach-dau-co"
+       },
+       {
+        "ref": "kh-phrenic-nerve"
+       },
+       {
+        "ref": "tma-phrenic-nerve"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Cổ ba, bốn, năm: hít thở quanh năm”: thần kinh hoành, dây thần kinh vận động cơ hoành, tách từ các thần kinh cổ C3, C4 và C5."
+     },
+     "why": {
+      "vi": "Chữ “năm” dùng hai lần: một là số của C5, hai là “quanh năm”, vì cơ hoành làm việc không nghỉ ngày nào."
+     },
+     "refers_to": [
+      "muscle.diaphragm"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "vi.diaphragm_openings",
+     "subject": "muscle.diaphragm",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tyh-co-mac-co-than"
+       },
+       {
+        "ref": "tma-diaphragm"
+       },
+       {
+        "ref": "wp-diaphragm"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Tám tĩnh, mười thực, mười hai động”: ba lỗ lớn của cơ hoành. Lỗ tĩnh mạch chủ ngang đốt sống ngực VIII, lỗ thực quản ngang đốt X, lỗ động mạch chủ ngang đốt XII."
+     },
+     "why": {
+      "vi": "Hãy nghĩ đến một ngày chủ nhật: tám giờ còn nằm yên (tĩnh), mười giờ mới ăn (thực), mười hai giờ mới vận động (động)."
+     },
+     "refers_to": [
+      "muscle.diaphragm",
+      "muscle.diaphragm.caval_opening",
+      "muscle.diaphragm.oesophageal_hiatus",
+      "muscle.diaphragm.aortic_hiatus",
+      "f.diaphragm.caval_opening.identity",
+      "f.diaphragm.oesophageal_hiatus.identity",
+      "f.diaphragm.aortic_hiatus.identity"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },

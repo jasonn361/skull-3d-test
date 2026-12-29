@@ -86,6 +86,47 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.rotator_cuff",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "kh-rotator-cuff"
+       },
+       {
+        "ref": "wp-rotator-cuff"
+       },
+       {
+        "ref": "tyh-trat-khop-vai"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Trà Dâu, Trà Dừa”: bốn cơ chóp xoay. Cơ trên gai, cơ dưới gai, cơ tròn bé, cơ dưới vai."
+     },
+     "why": {
+      "vi": "Tr – Trà: cơ trên gai\nD – Dâu: cơ dưới gai\nTr – Trà: cơ tròn bé\nD – Dừa: cơ dưới vai\nBa cơ đầu bám vào củ lớn xương cánh tay, theo thứ tự từ trên xuống; cơ cuối cùng bám riêng vào củ bé."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -172,6 +213,47 @@
      "checked": {
       "vi_reader": null,
       "status": "retired"
+     }
+    },
+    {
+     "id": "vi.rotator_cuff",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "kh-rotator-cuff"
+       },
+       {
+        "ref": "wp-rotator-cuff"
+       },
+       {
+        "ref": "tyh-trat-khop-vai"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Trà Dâu, Trà Dừa”: bốn cơ chóp xoay. Cơ trên gai, cơ dưới gai, cơ tròn bé, cơ dưới vai."
+     },
+     "why": {
+      "vi": "Tr – Trà: cơ trên gai\nD – Dâu: cơ dưới gai\nTr – Trà: cơ tròn bé\nD – Dừa: cơ dưới vai\nBa cơ đầu bám vào củ lớn xương cánh tay, theo thứ tự từ trên xuống; cơ cuối cùng bám riêng vào củ bé."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
      }
     }
    ]
@@ -260,6 +342,47 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.rotator_cuff",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "kh-rotator-cuff"
+       },
+       {
+        "ref": "wp-rotator-cuff"
+       },
+       {
+        "ref": "tyh-trat-khop-vai"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Trà Dâu, Trà Dừa”: bốn cơ chóp xoay. Cơ trên gai, cơ dưới gai, cơ tròn bé, cơ dưới vai."
+     },
+     "why": {
+      "vi": "Tr – Trà: cơ trên gai\nD – Dâu: cơ dưới gai\nTr – Trà: cơ tròn bé\nD – Dừa: cơ dưới vai\nBa cơ đầu bám vào củ lớn xương cánh tay, theo thứ tự từ trên xuống; cơ cuối cùng bám riêng vào củ bé."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -347,6 +470,47 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.rotator_cuff",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "kh-rotator-cuff"
+       },
+       {
+        "ref": "wp-rotator-cuff"
+       },
+       {
+        "ref": "tyh-trat-khop-vai"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Trà Dâu, Trà Dừa”: bốn cơ chóp xoay. Cơ trên gai, cơ dưới gai, cơ tròn bé, cơ dưới vai."
+     },
+     "why": {
+      "vi": "Tr – Trà: cơ trên gai\nD – Dâu: cơ dưới gai\nTr – Trà: cơ tròn bé\nD – Dừa: cơ dưới vai\nBa cơ đầu bám vào củ lớn xương cánh tay, theo thứ tự từ trên xuống; cơ cuối cùng bám riêng vào củ bé."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -430,6 +594,44 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.interossei_hand",
+     "subject": "muscle.dorsal_interossei_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tma-hand-muscles"
+       },
+       {
+        "ref": "openstax-ap-11-5"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Mu mở, gan gom”: các cơ gian cốt mu tay dạng (mở) các ngón tay, các cơ gian cốt gan tay khép (gom) các ngón tay."
+     },
+     "why": {
+      "vi": "Hai chữ m đi với nhau, hai chữ g đi với nhau. Thử xòe các ngón tay rồi khép lại: xòe là nhờ các cơ gian cốt mu tay, khép là nhờ các cơ gian cốt gan tay."
+     },
+     "refers_to": [
+      "muscle.dorsal_interossei_hand",
+      "muscle.palmar_interossei",
+      "f.upper_limb_muscles.dorsal_interossei_hand.action",
+      "f.upper_limb_muscles.palmar_interossei.action"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -512,6 +714,44 @@
      "checked": {
       "vi_reader": null,
       "status": "retired"
+     }
+    },
+    {
+     "id": "vi.interossei_hand",
+     "subject": "muscle.dorsal_interossei_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tma-hand-muscles"
+       },
+       {
+        "ref": "openstax-ap-11-5"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Mu mở, gan gom”: các cơ gian cốt mu tay dạng (mở) các ngón tay, các cơ gian cốt gan tay khép (gom) các ngón tay."
+     },
+     "why": {
+      "vi": "Hai chữ m đi với nhau, hai chữ g đi với nhau. Thử xòe các ngón tay rồi khép lại: xòe là nhờ các cơ gian cốt mu tay, khép là nhờ các cơ gian cốt gan tay."
+     },
+     "refers_to": [
+      "muscle.dorsal_interossei_hand",
+      "muscle.palmar_interossei",
+      "f.upper_limb_muscles.dorsal_interossei_hand.action",
+      "f.upper_limb_muscles.palmar_interossei.action"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
      }
     }
    ]
@@ -600,6 +840,48 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.median_hand_muscles",
+     "subject": "muscle.flexor_pollicis_brevis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "yhn-than-kinh-chi-tren"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Gà Đi Dạo Giữa sân”: các cơ ở bàn tay do thần kinh giữa chi phối. Cơ gấp ngón cái ngắn, cơ đối ngón cái, cơ dạng ngón cái ngắn, hai cơ giun I và II."
+     },
+     "why": {
+      "vi": "G – Gà: cơ gấp ngón cái ngắn\nĐ – Đi: cơ đối ngón cái\nD – Dạo: cơ dạng ngón cái ngắn\nGi – Giữa: cơ giun I và II\nChữ “Giữa” còn nhắc luôn tên thần kinh: thần kinh giữa."
+     },
+     "refers_to": [
+      "muscle.flexor_pollicis_brevis",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.lumbricals_hand",
+      "nerve.median"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -686,6 +968,48 @@
      "checked": {
       "vi_reader": null,
       "status": "retired"
+     }
+    },
+    {
+     "id": "vi.median_hand_muscles",
+     "subject": "muscle.flexor_pollicis_brevis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "yhn-than-kinh-chi-tren"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Gà Đi Dạo Giữa sân”: các cơ ở bàn tay do thần kinh giữa chi phối. Cơ gấp ngón cái ngắn, cơ đối ngón cái, cơ dạng ngón cái ngắn, hai cơ giun I và II."
+     },
+     "why": {
+      "vi": "G – Gà: cơ gấp ngón cái ngắn\nĐ – Đi: cơ đối ngón cái\nD – Dạo: cơ dạng ngón cái ngắn\nGi – Giữa: cơ giun I và II\nChữ “Giữa” còn nhắc luôn tên thần kinh: thần kinh giữa."
+     },
+     "refers_to": [
+      "muscle.flexor_pollicis_brevis",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.lumbricals_hand",
+      "nerve.median"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
      }
     }
    ]
@@ -774,6 +1098,48 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.median_hand_muscles",
+     "subject": "muscle.flexor_pollicis_brevis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "yhn-than-kinh-chi-tren"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Gà Đi Dạo Giữa sân”: các cơ ở bàn tay do thần kinh giữa chi phối. Cơ gấp ngón cái ngắn, cơ đối ngón cái, cơ dạng ngón cái ngắn, hai cơ giun I và II."
+     },
+     "why": {
+      "vi": "G – Gà: cơ gấp ngón cái ngắn\nĐ – Đi: cơ đối ngón cái\nD – Dạo: cơ dạng ngón cái ngắn\nGi – Giữa: cơ giun I và II\nChữ “Giữa” còn nhắc luôn tên thần kinh: thần kinh giữa."
+     },
+     "refers_to": [
+      "muscle.flexor_pollicis_brevis",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.lumbricals_hand",
+      "nerve.median"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -861,6 +1227,48 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.median_hand_muscles",
+     "subject": "muscle.flexor_pollicis_brevis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "yhn-than-kinh-chi-tren"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Gà Đi Dạo Giữa sân”: các cơ ở bàn tay do thần kinh giữa chi phối. Cơ gấp ngón cái ngắn, cơ đối ngón cái, cơ dạng ngón cái ngắn, hai cơ giun I và II."
+     },
+     "why": {
+      "vi": "G – Gà: cơ gấp ngón cái ngắn\nĐ – Đi: cơ đối ngón cái\nD – Dạo: cơ dạng ngón cái ngắn\nGi – Giữa: cơ giun I và II\nChữ “Giữa” còn nhắc luôn tên thần kinh: thần kinh giữa."
+     },
+     "refers_to": [
+      "muscle.flexor_pollicis_brevis",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.lumbricals_hand",
+      "nerve.median"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -943,6 +1351,45 @@
      "checked": {
       "vi_reader": null,
       "status": "retired"
+     }
+    },
+    {
+     "id": "vi.cubital_fossa",
+     "subject": "muscle.bicipital_aponeurosis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tma-cubital-fossa"
+       },
+       {
+        "ref": "osmosis-cubital-fossa"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Gọi Điện Thoại”: các thành phần trong hố khuỷu (phía trước khớp khuỷu), từ ngoài vào trong. Gân cơ nhị đầu cánh tay, động mạch cánh tay, thần kinh giữa."
+     },
+     "why": {
+      "vi": "G – Gọi: gân cơ nhị đầu cánh tay\nĐ – Điện: động mạch cánh tay\nTh – Thoại: thần kinh giữa\nGọi điện thoại thì phải gấp khuỷu, và hố khuỷu nằm ngay ở nếp gấp ấy."
+     },
+     "refers_to": [
+      "muscle.bicipital_aponeurosis",
+      "artery.brachial",
+      "nerve.median",
+      "f.upper_limb_muscles.bicipital_aponeurosis.function",
+      "f.upper_limb_vessels.artery_brachial.pulse"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
      }
     }
    ]
@@ -1210,6 +1657,118 @@
       ],
       "wording_copied": false
      },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.pectoralis_major": {
+   "names": {
+    "vi": "cơ ngực lớn",
+    "vi_alt": [
+     "cơ ngực to"
+    ],
+    "en": "pectoralis major"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.intertubercular_sulcus",
+     "subject": "muscle.latissimus_dorsi",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-humerus"
+       },
+       {
+        "ref": "kh-humerus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ngực ngoài, tròn trong, lưng rộng giữa dòng”: cơ ngực lớn bám vào mép ngoài rãnh gian củ, cơ tròn lớn bám vào mép trong, cơ lưng rộng bám vào đáy rãnh."
+     },
+     "why": {
+      "vi": "“Ngực” và “ngoài” cùng bắt đầu bằng ng, “tròn” và “trong” cùng bắt đầu bằng tr. Rãnh gian củ như một dòng nước: cơ lưng rộng ở giữa dòng, hai cơ kia ở hai bên bờ."
+     },
+     "refers_to": [
+      "muscle.latissimus_dorsi",
+      "humerus.intertubercular_sulcus",
+      "muscle.pectoralis_major",
+      "muscle.teres_major",
+      "f.humerus.intertubercular_sulcus.latissimus_dorsi",
+      "f.humerus.crest_of_greater_tubercle.pectoralis_major",
+      "f.humerus.crest_of_lesser_tubercle.teres_major"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.teres_major": {
+   "names": {
+    "vi": "cơ tròn lớn",
+    "vi_alt": [
+     "cơ tròn to"
+    ],
+    "en": "teres major"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.intertubercular_sulcus",
+     "subject": "muscle.latissimus_dorsi",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-humerus"
+       },
+       {
+        "ref": "kh-humerus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ngực ngoài, tròn trong, lưng rộng giữa dòng”: cơ ngực lớn bám vào mép ngoài rãnh gian củ, cơ tròn lớn bám vào mép trong, cơ lưng rộng bám vào đáy rãnh."
+     },
+     "why": {
+      "vi": "“Ngực” và “ngoài” cùng bắt đầu bằng ng, “tròn” và “trong” cùng bắt đầu bằng tr. Rãnh gian củ như một dòng nước: cơ lưng rộng ở giữa dòng, hai cơ kia ở hai bên bờ."
+     },
+     "refers_to": [
+      "muscle.latissimus_dorsi",
+      "humerus.intertubercular_sulcus",
+      "muscle.pectoralis_major",
+      "muscle.teres_major",
+      "f.humerus.intertubercular_sulcus.latissimus_dorsi",
+      "f.humerus.crest_of_greater_tubercle.pectoralis_major",
+      "f.humerus.crest_of_lesser_tubercle.teres_major"
+     ],
      "checked": {
       "vi_reader": null,
       "status": "checked"

@@ -124,7 +124,7 @@ const VERTEBRA = /(?<![\p{L}\p{N}_.])[ctls]\d{1,2}(?![\p{L}\p{N}_])/gu;
 
 function judge( rule, s, extra ) {
   const out = dashes( s, extra?.lang !== 'en' );
-  // (a text of the code that is one word with no space is a key of its own, not something shown: 'origin_adapted')
+  // (a text of the code that is one word with no space is a key of its own, not something shown: 'origin_app')
   const ids = rule === 'ui' && ! /\s/.test( s.trim() ) ? [] : rawIds( s );
   if ( ids.length ) out.push( 'an id or a key where words should stand: ' + ids.join( ', ' ) + ' (give the part its real name; a builder must stop when it has none)' );
   const codes = rule === 'ui' && ! /\s/.test( s.trim() ) ? [] : [ ...new Set( s.match( VERTEBRA ) || [] ) ];

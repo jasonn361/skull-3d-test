@@ -276,6 +276,49 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "tibia.medial_surface.t1.vi",
+     "subject": "tibia.medial_surface",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "tibia.medial_surface.t1",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "wp-pes-anserinus"
+       },
+       {
+        "ref": "kh-pes-anserinus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Mời Trà Bánh”: ba gân ở chân ngỗng, từ trước ra sau. Cơ may, cơ thon, cơ bán gân."
+     },
+     "why": {
+      "vi": "M – Mời: cơ may\nT – Trà: cơ thon\nB – Bánh: cơ bán gân\nMột lời mời ăn uống ngắn gọn, mà ba chữ đầu xếp đúng ba gân từ trước ra sau ở mặt trong đầu trên xương chày."
+     },
+     "refers_to": [
+      "muscle.sartorius",
+      "tibia.medial_surface",
+      "f.tibia.medial_surface.sartorius",
+      "f.tibia.medial_surface.gracilis",
+      "f.tibia.medial_surface.semitendinosus"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -361,6 +404,49 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "tibia.medial_surface.t1.vi",
+     "subject": "tibia.medial_surface",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "tibia.medial_surface.t1",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "wp-pes-anserinus"
+       },
+       {
+        "ref": "kh-pes-anserinus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Mời Trà Bánh”: ba gân ở chân ngỗng, từ trước ra sau. Cơ may, cơ thon, cơ bán gân."
+     },
+     "why": {
+      "vi": "M – Mời: cơ may\nT – Trà: cơ thon\nB – Bánh: cơ bán gân\nMột lời mời ăn uống ngắn gọn, mà ba chữ đầu xếp đúng ba gân từ trước ra sau ở mặt trong đầu trên xương chày."
+     },
+     "refers_to": [
+      "muscle.gracilis",
+      "tibia.medial_surface",
+      "f.tibia.medial_surface.sartorius",
+      "f.tibia.medial_surface.gracilis",
+      "f.tibia.medial_surface.semitendinosus"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -406,6 +492,49 @@
      },
      "checked": {
       "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "tibia.medial_surface.t1.vi",
+     "subject": "tibia.medial_surface",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "tibia.medial_surface.t1",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "wp-pes-anserinus"
+       },
+       {
+        "ref": "kh-pes-anserinus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Mời Trà Bánh”: ba gân ở chân ngỗng, từ trước ra sau. Cơ may, cơ thon, cơ bán gân."
+     },
+     "why": {
+      "vi": "M – Mời: cơ may\nT – Trà: cơ thon\nB – Bánh: cơ bán gân\nMột lời mời ăn uống ngắn gọn, mà ba chữ đầu xếp đúng ba gân từ trước ra sau ở mặt trong đầu trên xương chày."
+     },
+     "refers_to": [
+      "muscle.semitendinosus",
+      "tibia.medial_surface",
+      "f.tibia.medial_surface.sartorius",
+      "f.tibia.medial_surface.gracilis",
+      "f.tibia.medial_surface.semitendinosus"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
       "status": "checked"
      }
     }
@@ -551,6 +680,45 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "tibia.medial_malleolus.r1.vi",
+     "subject": "tibia.medial_malleolus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "tibia.medial_malleolus.r1",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Ngân Đi Tàu Thăm Cậu”: các thành phần đi sau mắt cá trong, từ trước ra sau."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày sau\nNg – Ngân: gân cơ gấp các ngón chân dài.\nĐ – Đi: động mạch chày sau\nT – Tàu: tĩnh mạch chày sau\nTh – Thăm: thần kinh chày\nC – Cậu: gân cơ gấp ngón chân cái dài.\nHai gân cơ gấp lấy chữ riêng của mình: Ng là các Ngón, C là ngón Cái. Tàu (T) là tĩnh mạch, Thăm (Th) là thần kinh. Chữ đầu tiên, Chị, là gân cơ chày sau, gân nằm sát mắt cá trong nhất."
+     },
+     "refers_to": [
+      "muscle.tibialis_posterior",
+      "tibia.medial_malleolus",
+      "tibia.malleolar_groove",
+      "f.m.flexor_retinaculum_foot.beneath"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -598,6 +766,45 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "tibia.medial_malleolus.r1.vi",
+     "subject": "tibia.medial_malleolus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "tibia.medial_malleolus.r1",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Ngân Đi Tàu Thăm Cậu”: các thành phần đi sau mắt cá trong, từ trước ra sau."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày sau\nNg – Ngân: gân cơ gấp các ngón chân dài.\nĐ – Đi: động mạch chày sau\nT – Tàu: tĩnh mạch chày sau\nTh – Thăm: thần kinh chày\nC – Cậu: gân cơ gấp ngón chân cái dài.\nHai gân cơ gấp lấy chữ riêng của mình: Ng là các Ngón, C là ngón Cái. Tàu (T) là tĩnh mạch, Thăm (Th) là thần kinh. Chữ đầu tiên, Chị, là gân cơ chày sau, gân nằm sát mắt cá trong nhất."
+     },
+     "refers_to": [
+      "muscle.flexor_digitorum_longus",
+      "tibia.medial_malleolus",
+      "tibia.malleolar_groove",
+      "f.m.flexor_retinaculum_foot.beneath"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -643,6 +850,45 @@
      },
      "checked": {
       "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "tibia.medial_malleolus.r1.vi",
+     "subject": "tibia.medial_malleolus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "tibia.medial_malleolus.r1",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Ngân Đi Tàu Thăm Cậu”: các thành phần đi sau mắt cá trong, từ trước ra sau."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày sau\nNg – Ngân: gân cơ gấp các ngón chân dài.\nĐ – Đi: động mạch chày sau\nT – Tàu: tĩnh mạch chày sau\nTh – Thăm: thần kinh chày\nC – Cậu: gân cơ gấp ngón chân cái dài.\nHai gân cơ gấp lấy chữ riêng của mình: Ng là các Ngón, C là ngón Cái. Tàu (T) là tĩnh mạch, Thăm (Th) là thần kinh. Chữ đầu tiên, Chị, là gân cơ chày sau, gân nằm sát mắt cá trong nhất."
+     },
+     "refers_to": [
+      "muscle.flexor_hallucis_longus",
+      "tibia.medial_malleolus",
+      "tibia.malleolar_groove",
+      "f.m.flexor_retinaculum_foot.beneath"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
       "status": "checked"
      }
     }
@@ -910,6 +1156,53 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "vi.extensor_retinaculum_foot",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "els-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "wp-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "knowmedge-anterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Cả Đi Thăm Ngoại Bệnh”: các thành phần đi dưới mạc giữ gân duỗi ở trước cổ chân, từ trong ra ngoài."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày trước\nC – Cả: gân cơ duỗi ngón chân cái dài\nĐ – Đi: động mạch chày trước\nTh – Thăm: thần kinh mác sâu\nNg – Ngoại: gân cơ duỗi các ngón chân dài\nB – Bệnh: gân cơ mác ba\nC là ngón Cái, Ng là các Ngón. Câu này đi thành cặp với “Chị Ngân Đi Tàu Thăm Cậu” ở sau mắt cá trong."
+     },
+     "refers_to": [
+      "muscle.superior_extensor_retinaculum",
+      "muscle.inferior_extensor_retinaculum",
+      "muscle.tibialis_anterior",
+      "muscle.extensor_hallucis_longus",
+      "muscle.extensor_digitorum_longus",
+      "muscle.fibularis_tertius",
+      "artery.anterior_tibial",
+      "nerve.deep_fibular",
+      "f.m.superior_extensor_retinaculum.beneath",
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -1027,6 +1320,53 @@
       ],
       "wording_copied": false
      },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "vi.extensor_retinaculum_foot",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "els-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "wp-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "knowmedge-anterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Cả Đi Thăm Ngoại Bệnh”: các thành phần đi dưới mạc giữ gân duỗi ở trước cổ chân, từ trong ra ngoài."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày trước\nC – Cả: gân cơ duỗi ngón chân cái dài\nĐ – Đi: động mạch chày trước\nTh – Thăm: thần kinh mác sâu\nNg – Ngoại: gân cơ duỗi các ngón chân dài\nB – Bệnh: gân cơ mác ba\nC là ngón Cái, Ng là các Ngón. Câu này đi thành cặp với “Chị Ngân Đi Tàu Thăm Cậu” ở sau mắt cá trong."
+     },
+     "refers_to": [
+      "muscle.superior_extensor_retinaculum",
+      "muscle.inferior_extensor_retinaculum",
+      "muscle.tibialis_anterior",
+      "muscle.extensor_hallucis_longus",
+      "muscle.extensor_digitorum_longus",
+      "muscle.fibularis_tertius",
+      "artery.anterior_tibial",
+      "nerve.deep_fibular",
+      "f.m.superior_extensor_retinaculum.beneath",
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
      "checked": {
       "vi_reader": null,
       "status": "checked"
@@ -1248,6 +1588,45 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "tibia.medial_malleolus.r1.vi",
+     "subject": "tibia.medial_malleolus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "tibia.medial_malleolus.r1",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Ngân Đi Tàu Thăm Cậu”: các thành phần đi sau mắt cá trong, từ trước ra sau."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày sau\nNg – Ngân: gân cơ gấp các ngón chân dài.\nĐ – Đi: động mạch chày sau\nT – Tàu: tĩnh mạch chày sau\nTh – Thăm: thần kinh chày\nC – Cậu: gân cơ gấp ngón chân cái dài.\nHai gân cơ gấp lấy chữ riêng của mình: Ng là các Ngón, C là ngón Cái. Tàu (T) là tĩnh mạch, Thăm (Th) là thần kinh. Chữ đầu tiên, Chị, là gân cơ chày sau, gân nằm sát mắt cá trong nhất."
+     },
+     "refers_to": [
+      "muscle.flexor_retinaculum_foot",
+      "tibia.medial_malleolus",
+      "tibia.malleolar_groove",
+      "f.m.flexor_retinaculum_foot.beneath"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -1391,6 +1770,341 @@
       ],
       "wording_copied": false
      },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.tibialis_anterior": {
+   "names": {
+    "vi": "cơ chày trước",
+    "vi_alt": [
+     "cơ cẳng chân trước"
+    ],
+    "en": "tibialis anterior"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.extensor_retinaculum_foot",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "els-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "wp-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "knowmedge-anterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Cả Đi Thăm Ngoại Bệnh”: các thành phần đi dưới mạc giữ gân duỗi ở trước cổ chân, từ trong ra ngoài."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày trước\nC – Cả: gân cơ duỗi ngón chân cái dài\nĐ – Đi: động mạch chày trước\nTh – Thăm: thần kinh mác sâu\nNg – Ngoại: gân cơ duỗi các ngón chân dài\nB – Bệnh: gân cơ mác ba\nC là ngón Cái, Ng là các Ngón. Câu này đi thành cặp với “Chị Ngân Đi Tàu Thăm Cậu” ở sau mắt cá trong."
+     },
+     "refers_to": [
+      "muscle.superior_extensor_retinaculum",
+      "muscle.inferior_extensor_retinaculum",
+      "muscle.tibialis_anterior",
+      "muscle.extensor_hallucis_longus",
+      "muscle.extensor_digitorum_longus",
+      "muscle.fibularis_tertius",
+      "artery.anterior_tibial",
+      "nerve.deep_fibular",
+      "f.m.superior_extensor_retinaculum.beneath",
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.extensor_hallucis_longus": {
+   "names": {
+    "vi": "cơ duỗi ngón chân cái dài",
+    "vi_alt": [
+     "cơ duỗi dài ngón chân cái"
+    ],
+    "en": "extensor hallucis longus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.extensor_retinaculum_foot",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "els-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "wp-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "knowmedge-anterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Cả Đi Thăm Ngoại Bệnh”: các thành phần đi dưới mạc giữ gân duỗi ở trước cổ chân, từ trong ra ngoài."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày trước\nC – Cả: gân cơ duỗi ngón chân cái dài\nĐ – Đi: động mạch chày trước\nTh – Thăm: thần kinh mác sâu\nNg – Ngoại: gân cơ duỗi các ngón chân dài\nB – Bệnh: gân cơ mác ba\nC là ngón Cái, Ng là các Ngón. Câu này đi thành cặp với “Chị Ngân Đi Tàu Thăm Cậu” ở sau mắt cá trong."
+     },
+     "refers_to": [
+      "muscle.superior_extensor_retinaculum",
+      "muscle.inferior_extensor_retinaculum",
+      "muscle.tibialis_anterior",
+      "muscle.extensor_hallucis_longus",
+      "muscle.extensor_digitorum_longus",
+      "muscle.fibularis_tertius",
+      "artery.anterior_tibial",
+      "nerve.deep_fibular",
+      "f.m.superior_extensor_retinaculum.beneath",
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.extensor_digitorum_longus": {
+   "names": {
+    "vi": "cơ duỗi các ngón chân dài",
+    "vi_alt": [
+     "cơ duỗi dài các ngón chân",
+     "cơ duỗi chung ngón chân"
+    ],
+    "en": "extensor digitorum longus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.extensor_retinaculum_foot",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "els-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "wp-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "knowmedge-anterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Cả Đi Thăm Ngoại Bệnh”: các thành phần đi dưới mạc giữ gân duỗi ở trước cổ chân, từ trong ra ngoài."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày trước\nC – Cả: gân cơ duỗi ngón chân cái dài\nĐ – Đi: động mạch chày trước\nTh – Thăm: thần kinh mác sâu\nNg – Ngoại: gân cơ duỗi các ngón chân dài\nB – Bệnh: gân cơ mác ba\nC là ngón Cái, Ng là các Ngón. Câu này đi thành cặp với “Chị Ngân Đi Tàu Thăm Cậu” ở sau mắt cá trong."
+     },
+     "refers_to": [
+      "muscle.superior_extensor_retinaculum",
+      "muscle.inferior_extensor_retinaculum",
+      "muscle.tibialis_anterior",
+      "muscle.extensor_hallucis_longus",
+      "muscle.extensor_digitorum_longus",
+      "muscle.fibularis_tertius",
+      "artery.anterior_tibial",
+      "nerve.deep_fibular",
+      "f.m.superior_extensor_retinaculum.beneath",
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.fibularis_tertius": {
+   "names": {
+    "vi": "cơ mác ba",
+    "vi_alt": [],
+    "en": "fibularis tertius"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.extensor_retinaculum_foot",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "els-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "wp-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "knowmedge-anterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Cả Đi Thăm Ngoại Bệnh”: các thành phần đi dưới mạc giữ gân duỗi ở trước cổ chân, từ trong ra ngoài."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày trước\nC – Cả: gân cơ duỗi ngón chân cái dài\nĐ – Đi: động mạch chày trước\nTh – Thăm: thần kinh mác sâu\nNg – Ngoại: gân cơ duỗi các ngón chân dài\nB – Bệnh: gân cơ mác ba\nC là ngón Cái, Ng là các Ngón. Câu này đi thành cặp với “Chị Ngân Đi Tàu Thăm Cậu” ở sau mắt cá trong."
+     },
+     "refers_to": [
+      "muscle.superior_extensor_retinaculum",
+      "muscle.inferior_extensor_retinaculum",
+      "muscle.tibialis_anterior",
+      "muscle.extensor_hallucis_longus",
+      "muscle.extensor_digitorum_longus",
+      "muscle.fibularis_tertius",
+      "artery.anterior_tibial",
+      "nerve.deep_fibular",
+      "f.m.superior_extensor_retinaculum.beneath",
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.dorsal_interossei": {
+   "names": {
+    "vi": "các cơ gian cốt mu chân",
+    "vi_alt": [
+     "các cơ liên cốt mu chân"
+    ],
+    "en": "dorsal interossei"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.interossei_foot",
+     "subject": "muscle.dorsal_interossei",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tma-foot-muscles"
+       },
+       {
+        "ref": "openstax-ap2e-lower-limb-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Mu mở, gan gom”: các cơ gian cốt mu chân dạng (mở) các ngón chân, các cơ gian cốt gan chân khép (gom) các ngón chân."
+     },
+     "why": {
+      "vi": "Hai chữ m đi với nhau, hai chữ g đi với nhau. Bàn tay cũng theo câu này: cơ gian cốt mu tay dạng, cơ gian cốt gan tay khép."
+     },
+     "refers_to": [
+      "muscle.dorsal_interossei",
+      "muscle.plantar_interossei",
+      "f.m.dorsal_interossei.a",
+      "f.m.plantar_interossei.a"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.plantar_interossei": {
+   "names": {
+    "vi": "các cơ gian cốt gan chân",
+    "vi_alt": [
+     "các cơ liên cốt gan chân"
+    ],
+    "en": "plantar interossei"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.interossei_foot",
+     "subject": "muscle.dorsal_interossei",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tma-foot-muscles"
+       },
+       {
+        "ref": "openstax-ap2e-lower-limb-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Mu mở, gan gom”: các cơ gian cốt mu chân dạng (mở) các ngón chân, các cơ gian cốt gan chân khép (gom) các ngón chân."
+     },
+     "why": {
+      "vi": "Hai chữ m đi với nhau, hai chữ g đi với nhau. Bàn tay cũng theo câu này: cơ gian cốt mu tay dạng, cơ gian cốt gan tay khép."
+     },
+     "refers_to": [
+      "muscle.dorsal_interossei",
+      "muscle.plantar_interossei",
+      "f.m.dorsal_interossei.a",
+      "f.m.plantar_interossei.a"
+     ],
      "checked": {
       "vi_reader": null,
       "status": "checked"

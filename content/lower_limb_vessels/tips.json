@@ -82,6 +82,44 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.femoral_triangle",
+     "subject": "artery.femoral",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tyh-mach-mau-chi"
+       },
+       {
+        "ref": "tma-femoral-triangle"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Thích Đi Tắm Biển”: các thành phần trong tam giác đùi, từ ngoài vào trong. Thần kinh đùi, động mạch đùi, tĩnh mạch đùi, hạch bạch huyết."
+     },
+     "why": {
+      "vi": "Th – Thích: thần kinh đùi\nĐ – Đi: động mạch đùi\nT – Tắm: tĩnh mạch đùi\nB – Biển: các hạch bạch huyết\nĐi tắm biển thì cởi áo từ ngoài vào trong; câu này cũng đọc từ ngoài vào trong."
+     },
+     "refers_to": [
+      "artery.femoral",
+      "vein.femoral",
+      "nerve.femoral",
+      "f.lower_limb_vessels.artery_femoral.femoral_triangle"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -164,6 +202,46 @@
      "checked": {
       "vi_reader": null,
       "status": "retired"
+     }
+    },
+    {
+     "id": "femur.popliteal_surface.r1.vi",
+     "subject": "femur.popliteal_surface",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "femur.popliteal_surface.r1",
+      "sources": [
+       {
+        "ref": "kh-popliteal-fossa"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Bóng Đá Trên Cỏ Non”: các thành phần ở hố khoeo, từ trong ra ngoài."
+     },
+     "why": {
+      "vi": "B – Bóng: cơ bán màng và cơ bán gân\nĐ – Đá: động mạch khoeo\nT – Trên: tĩnh mạch khoeo\nC – Cỏ: thần kinh chày\nN – Non: cơ nhị đầu đùi.\nĐ và T là động mạch và tĩnh mạch; thần kinh lấy chữ C của “chày” để khỏi trùng chữ T.\nDiện khoeo của xương đùi tạo nên phần trên của đáy hố khoeo; động mạch khoeo nằm sâu nhất, sát mặt xương này."
+     },
+     "caveat": {
+      "vi": "Câu này cho thứ tự từ trong ra ngoài; từ sâu ra nông thì là động mạch, tĩnh mạch, rồi thần kinh."
+     },
+     "refers_to": [
+      "artery.popliteal",
+      "femur.popliteal_surface"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
      }
     }
    ]
@@ -248,6 +326,45 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "tibia.medial_malleolus.r1.vi",
+     "subject": "tibia.medial_malleolus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "tibia.medial_malleolus.r1",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Ngân Đi Tàu Thăm Cậu”: các thành phần đi sau mắt cá trong, từ trước ra sau."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày sau\nNg – Ngân: gân cơ gấp các ngón chân dài.\nĐ – Đi: động mạch chày sau\nT – Tàu: tĩnh mạch chày sau\nTh – Thăm: thần kinh chày\nC – Cậu: gân cơ gấp ngón chân cái dài.\nHai gân cơ gấp lấy chữ riêng của mình: Ng là các Ngón, C là ngón Cái. Tàu (T) là tĩnh mạch, Thăm (Th) là thần kinh. Chữ đầu tiên, Chị, là gân cơ chày sau, gân nằm sát mắt cá trong nhất."
+     },
+     "refers_to": [
+      "artery.posterior_tibial",
+      "tibia.medial_malleolus",
+      "tibia.malleolar_groove",
+      "f.m.flexor_retinaculum_foot.beneath"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -330,6 +447,44 @@
      "checked": {
       "vi_reader": null,
       "status": "retired"
+     }
+    },
+    {
+     "id": "vi.femoral_triangle",
+     "subject": "artery.femoral",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tyh-mach-mau-chi"
+       },
+       {
+        "ref": "tma-femoral-triangle"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Thích Đi Tắm Biển”: các thành phần trong tam giác đùi, từ ngoài vào trong. Thần kinh đùi, động mạch đùi, tĩnh mạch đùi, hạch bạch huyết."
+     },
+     "why": {
+      "vi": "Th – Thích: thần kinh đùi\nĐ – Đi: động mạch đùi\nT – Tắm: tĩnh mạch đùi\nB – Biển: các hạch bạch huyết\nĐi tắm biển thì cởi áo từ ngoài vào trong; câu này cũng đọc từ ngoài vào trong."
+     },
+     "refers_to": [
+      "artery.femoral",
+      "vein.femoral",
+      "nerve.femoral",
+      "f.lower_limb_vessels.artery_femoral.femoral_triangle"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
      }
     }
    ]
@@ -414,6 +569,46 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "femur.popliteal_surface.r1.vi",
+     "subject": "femur.popliteal_surface",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "femur.popliteal_surface.r1",
+      "sources": [
+       {
+        "ref": "kh-popliteal-fossa"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Bóng Đá Trên Cỏ Non”: các thành phần ở hố khoeo, từ trong ra ngoài."
+     },
+     "why": {
+      "vi": "B – Bóng: cơ bán màng và cơ bán gân\nĐ – Đá: động mạch khoeo\nT – Trên: tĩnh mạch khoeo\nC – Cỏ: thần kinh chày\nN – Non: cơ nhị đầu đùi.\nĐ và T là động mạch và tĩnh mạch; thần kinh lấy chữ C của “chày” để khỏi trùng chữ T.\nDiện khoeo của xương đùi tạo nên phần trên của đáy hố khoeo; động mạch khoeo nằm sâu nhất, sát mặt xương này."
+     },
+     "caveat": {
+      "vi": "Câu này cho thứ tự từ trong ra ngoài; từ sâu ra nông thì là động mạch, tĩnh mạch, rồi thần kinh."
+     },
+     "refers_to": [
+      "vein.popliteal",
+      "femur.popliteal_surface"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -496,6 +691,102 @@
      "checked": {
       "vi_reader": null,
       "status": "retired"
+     }
+    },
+    {
+     "id": "tibia.medial_malleolus.r1.vi",
+     "subject": "tibia.medial_malleolus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "tibia.medial_malleolus.r1",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Ngân Đi Tàu Thăm Cậu”: các thành phần đi sau mắt cá trong, từ trước ra sau."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày sau\nNg – Ngân: gân cơ gấp các ngón chân dài.\nĐ – Đi: động mạch chày sau\nT – Tàu: tĩnh mạch chày sau\nTh – Thăm: thần kinh chày\nC – Cậu: gân cơ gấp ngón chân cái dài.\nHai gân cơ gấp lấy chữ riêng của mình: Ng là các Ngón, C là ngón Cái. Tàu (T) là tĩnh mạch, Thăm (Th) là thần kinh. Chữ đầu tiên, Chị, là gân cơ chày sau, gân nằm sát mắt cá trong nhất."
+     },
+     "refers_to": [
+      "vein.posterior_tibial",
+      "tibia.medial_malleolus",
+      "tibia.malleolar_groove",
+      "f.m.flexor_retinaculum_foot.beneath"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "artery.anterior_tibial": {
+   "names": {
+    "vi": "động mạch chày trước",
+    "vi_alt": [],
+    "en": "anterior tibial artery"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.extensor_retinaculum_foot",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "els-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "wp-superior-extensor-retinaculum"
+       },
+       {
+        "ref": "knowmedge-anterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Chị Cả Đi Thăm Ngoại Bệnh”: các thành phần đi dưới mạc giữ gân duỗi ở trước cổ chân, từ trong ra ngoài."
+     },
+     "why": {
+      "vi": "Ch – Chị: gân cơ chày trước\nC – Cả: gân cơ duỗi ngón chân cái dài\nĐ – Đi: động mạch chày trước\nTh – Thăm: thần kinh mác sâu\nNg – Ngoại: gân cơ duỗi các ngón chân dài\nB – Bệnh: gân cơ mác ba\nC là ngón Cái, Ng là các Ngón. Câu này đi thành cặp với “Chị Ngân Đi Tàu Thăm Cậu” ở sau mắt cá trong."
+     },
+     "refers_to": [
+      "muscle.superior_extensor_retinaculum",
+      "muscle.inferior_extensor_retinaculum",
+      "muscle.tibialis_anterior",
+      "muscle.extensor_hallucis_longus",
+      "muscle.extensor_digitorum_longus",
+      "muscle.fibularis_tertius",
+      "artery.anterior_tibial",
+      "nerve.deep_fibular",
+      "f.m.superior_extensor_retinaculum.beneath",
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
      }
     }
    ]

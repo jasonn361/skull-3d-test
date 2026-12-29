@@ -11,7 +11,7 @@ const ORIGIN = {
   'circulating-en': 'origin_international',
   'textbook-simile': 'origin_textbook',
   'name-meaning': 'origin_name',
-  'adapted-vi': 'origin_adapted',
+  'adapted-vi': 'origin_app',   // made for this app in the page's own language (tools/tips)
 };
 const CIRCULATING = new Set( [ 'circulating-vi', 'circulating-en' ] );
 
@@ -77,7 +77,7 @@ export function bestTip( tips, lang = getLang(), partId = null, facts = null ) {
   const clean = tips.filter( ( tip ) => tip.rating === 'clean' );
   const own = clean.filter( ( tip ) => aboutPart( tip, partId, facts ) );
   const pool = own.length ? own : clean;
-  // a Vietnamese adaptation of an English mnemonic comes first on the Vietnamese page
+  // a tip made in Vietnamese for this app comes first on the Vietnamese page
   const adapted = lang === 'vi' ? pool.filter( ( tip ) => tip.origin?.type === 'adapted-vi' ) : [];
   return pick( adapted.length ? adapted : pool, lang );
 }
@@ -96,14 +96,15 @@ export function repeats( a, b ) {
   return pieces( a ).some( ( piece ) => y.includes( piece ) ) || pieces( b ).some( ( piece ) => x.includes( piece ) );
 }
 
-// where a tip comes from, for a tip that is not the app's own: a small grey line, with a source
-// link for a mnemonic that circulates
+// where a tip comes from: a small grey line, with a source link for a mnemonic that circulates (a page in the page's own
+// language; the English page never links a Vietnamese one)
 function originLine( tip, sources ) {
   const key = ORIGIN[ tip.origin?.type ];
   if ( ! key ) return null;
   const line = element( 'p', 'tipbox-origin', t( key ) );
   if ( CIRCULATING.has( tip.origin.type ) ) {
-    const source = ( tip.origin.sources || [] ).map( ( row ) => sources?.get( row.ref ) ).find( ( row ) => row?.url );
+    const lang = getLang(), pages = ( tip.origin.sources || [] ).map( ( row ) => sources?.get( row.ref ) ).filter( ( row ) => row?.url );
+    const source = pages.find( ( row ) => row.lang === lang ) || pages.find( ( row ) => lang === 'vi' || row.lang !== 'vi' );
     if ( source ) {
       const link = element( 'a', 'tipbox-source', t( 'tip_source' ) );
       link.href = source.url;

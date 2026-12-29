@@ -1,7 +1,99 @@
 {
  "version": 1,
  "about": "Memory tips for the nerves of the upper limb. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
- "parts": {},
+ "parts": {
+  "nerve.median": {
+   "names": {
+    "vi": "thần kinh giữa",
+    "vi_alt": [],
+    "en": "median nerve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.median_hand_muscles",
+     "subject": "muscle.flexor_pollicis_brevis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "yhn-than-kinh-chi-tren"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Gà Đi Dạo Giữa sân”: các cơ ở bàn tay do thần kinh giữa chi phối. Cơ gấp ngón cái ngắn, cơ đối ngón cái, cơ dạng ngón cái ngắn, hai cơ giun I và II."
+     },
+     "why": {
+      "vi": "G – Gà: cơ gấp ngón cái ngắn\nĐ – Đi: cơ đối ngón cái\nD – Dạo: cơ dạng ngón cái ngắn\nGi – Giữa: cơ giun I và II\nChữ “Giữa” còn nhắc luôn tên thần kinh: thần kinh giữa."
+     },
+     "refers_to": [
+      "muscle.flexor_pollicis_brevis",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.lumbricals_hand",
+      "nerve.median"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "vi.cubital_fossa",
+     "subject": "muscle.bicipital_aponeurosis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tma-cubital-fossa"
+       },
+       {
+        "ref": "osmosis-cubital-fossa"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Gọi Điện Thoại”: các thành phần trong hố khuỷu (phía trước khớp khuỷu), từ ngoài vào trong. Gân cơ nhị đầu cánh tay, động mạch cánh tay, thần kinh giữa."
+     },
+     "why": {
+      "vi": "G – Gọi: gân cơ nhị đầu cánh tay\nĐ – Điện: động mạch cánh tay\nTh – Thoại: thần kinh giữa\nGọi điện thoại thì phải gấp khuỷu, và hố khuỷu nằm ngay ở nếp gấp ấy."
+     },
+     "refers_to": [
+      "muscle.bicipital_aponeurosis",
+      "artery.brachial",
+      "nerve.median",
+      "f.upper_limb_muscles.bicipital_aponeurosis.function",
+      "f.upper_limb_vessels.artery_brachial.pulse"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
  "checked": {
   "nerve.brachial_plexus_roots": [
    "wp-anatomy-mnemonics",

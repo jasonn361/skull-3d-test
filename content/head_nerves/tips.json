@@ -370,6 +370,205 @@
      "subject": "n_cranial_nerves"
     }
    ]
+  },
+  "nerve.oculomotor": {
+   "names": {
+    "vi": "thần kinh vận nhãn",
+    "vi_alt": [
+     "thần kinh sọ III"
+    ],
+    "en": "oculomotor nerve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.eye_muscle_nerves",
+     "subject": "muscle.superior_rectus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tyh-mat"
+       },
+       {
+        "ref": "tma-extraocular"
+       },
+       {
+        "ref": "wp-list-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ngoài sáu, chéo trên bốn, còn lại ba”: cơ thẳng ngoài do thần kinh VI chi phối, cơ chéo trên do thần kinh IV, các cơ nhãn cầu còn lại do thần kinh III."
+     },
+     "why": {
+      "vi": "Tên các dây thần kinh cũng nói như vậy. Thần kinh vận nhãn ngoài (VI) đi tới cơ thẳng ngoài. Thần kinh ròng rọc (IV) đi tới cơ chéo trên, cơ có gân vòng qua ròng rọc. Thần kinh vận nhãn (III) lo mọi cơ còn lại, kể cả cơ nâng mi trên."
+     },
+     "refers_to": [
+      "muscle.superior_rectus",
+      "muscle.inferior_rectus",
+      "muscle.medial_rectus",
+      "muscle.lateral_rectus",
+      "muscle.superior_oblique",
+      "muscle.inferior_oblique",
+      "muscle.levator_palpebrae_superioris",
+      "nerve.oculomotor",
+      "nerve.trochlear",
+      "nerve.abducens",
+      "f.muscle.superior_rectus.nerve",
+      "f.muscle.inferior_rectus.nerve",
+      "f.muscle.medial_rectus.nerve",
+      "f.muscle.lateral_rectus.nerve",
+      "f.muscle.superior_oblique.nerve",
+      "f.muscle.inferior_oblique.nerve",
+      "f.muscle.levator_palpebrae_superioris.nerve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "nerve.trochlear": {
+   "names": {
+    "vi": "thần kinh ròng rọc",
+    "vi_alt": [
+     "thần kinh sọ IV"
+    ],
+    "en": "trochlear nerve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.eye_muscle_nerves",
+     "subject": "muscle.superior_rectus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tyh-mat"
+       },
+       {
+        "ref": "tma-extraocular"
+       },
+       {
+        "ref": "wp-list-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ngoài sáu, chéo trên bốn, còn lại ba”: cơ thẳng ngoài do thần kinh VI chi phối, cơ chéo trên do thần kinh IV, các cơ nhãn cầu còn lại do thần kinh III."
+     },
+     "why": {
+      "vi": "Tên các dây thần kinh cũng nói như vậy. Thần kinh vận nhãn ngoài (VI) đi tới cơ thẳng ngoài. Thần kinh ròng rọc (IV) đi tới cơ chéo trên, cơ có gân vòng qua ròng rọc. Thần kinh vận nhãn (III) lo mọi cơ còn lại, kể cả cơ nâng mi trên."
+     },
+     "refers_to": [
+      "muscle.superior_rectus",
+      "muscle.inferior_rectus",
+      "muscle.medial_rectus",
+      "muscle.lateral_rectus",
+      "muscle.superior_oblique",
+      "muscle.inferior_oblique",
+      "muscle.levator_palpebrae_superioris",
+      "nerve.oculomotor",
+      "nerve.trochlear",
+      "nerve.abducens",
+      "f.muscle.superior_rectus.nerve",
+      "f.muscle.inferior_rectus.nerve",
+      "f.muscle.medial_rectus.nerve",
+      "f.muscle.lateral_rectus.nerve",
+      "f.muscle.superior_oblique.nerve",
+      "f.muscle.inferior_oblique.nerve",
+      "f.muscle.levator_palpebrae_superioris.nerve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "nerve.abducens": {
+   "names": {
+    "vi": "thần kinh vận nhãn ngoài",
+    "vi_alt": [
+     "thần kinh sọ VI",
+     "thần kinh giạng"
+    ],
+    "en": "abducens nerve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vi.eye_muscle_nerves",
+     "subject": "muscle.superior_rectus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "tyh-mat"
+       },
+       {
+        "ref": "tma-extraocular"
+       },
+       {
+        "ref": "wp-list-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ngoài sáu, chéo trên bốn, còn lại ba”: cơ thẳng ngoài do thần kinh VI chi phối, cơ chéo trên do thần kinh IV, các cơ nhãn cầu còn lại do thần kinh III."
+     },
+     "why": {
+      "vi": "Tên các dây thần kinh cũng nói như vậy. Thần kinh vận nhãn ngoài (VI) đi tới cơ thẳng ngoài. Thần kinh ròng rọc (IV) đi tới cơ chéo trên, cơ có gân vòng qua ròng rọc. Thần kinh vận nhãn (III) lo mọi cơ còn lại, kể cả cơ nâng mi trên."
+     },
+     "refers_to": [
+      "muscle.superior_rectus",
+      "muscle.inferior_rectus",
+      "muscle.medial_rectus",
+      "muscle.lateral_rectus",
+      "muscle.superior_oblique",
+      "muscle.inferior_oblique",
+      "muscle.levator_palpebrae_superioris",
+      "nerve.oculomotor",
+      "nerve.trochlear",
+      "nerve.abducens",
+      "f.muscle.superior_rectus.nerve",
+      "f.muscle.inferior_rectus.nerve",
+      "f.muscle.medial_rectus.nerve",
+      "f.muscle.lateral_rectus.nerve",
+      "f.muscle.superior_oblique.nerve",
+      "f.muscle.inferior_oblique.nerve",
+      "f.muscle.levator_palpebrae_superioris.nerve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
   }
  },
  "checked": {

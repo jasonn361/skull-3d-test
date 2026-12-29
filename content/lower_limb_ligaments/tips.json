@@ -93,6 +93,95 @@
       "vi_reader": null,
       "status": "checked"
      }
+    },
+    {
+     "id": "vi.cruciate_fingers",
+     "subject": "femur.intercondylar_fossa",
+     "kind": "do-it",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "epomedicine-cruciate-mnemonics"
+       },
+       {
+        "ref": "tma-femur"
+       },
+       {
+        "ref": "kh-femur"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Bắt chéo ngón giữa lên trên ngón trỏ, rồi úp bàn tay ấy lên đầu gối cùng bên: ngón giữa chỉ hướng của dây chằng chéo trước, ngón trỏ chỉ hướng của dây chằng chéo sau."
+     },
+     "why": {
+      "vi": "Ngón giữa nằm trên và chếch vào trong, như dây chằng chéo trước nằm phía trước, đi từ lồi cầu ngoài xuống dưới và vào trong. Ngón trỏ nằm dưới và chếch ra ngoài, như dây chằng chéo sau nằm phía sau, đi từ lồi cầu trong xuống dưới và ra ngoài."
+     },
+     "refers_to": [
+      "femur.intercondylar_fossa",
+      "lig.anterior_cruciate",
+      "lig.posterior_cruciate",
+      "f.femur.intercondylar_fossa.acl",
+      "f.femur.intercondylar_fossa.pcl"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "femur.intercondylar_fossa.t4.vi",
+     "subject": "femur.intercondylar_fossa",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "femur.intercondylar_fossa.t4",
+      "sources": [
+       {
+        "ref": "epomedicine-cruciate-mnemonics"
+       },
+       {
+        "ref": "tma-femur"
+       },
+       {
+        "ref": "wp-femur"
+       },
+       {
+        "ref": "kh-femur"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Trước ra ngoài, sau vào trong”: dây chằng chéo trước bám vào lồi cầu ngoài, dây chằng chéo sau bám vào lồi cầu trong của xương đùi."
+     },
+     "why": {
+      "vi": "Trước – ngoài: dây chằng chéo trước đi lên bám vào mặt trong của lồi cầu ngoài.\nSau – trong: dây chằng chéo sau đi lên bám vào mặt ngoài của lồi cầu trong.\nMỗi dây chằng chéo ghép với một thành của hố gian lồi cầu."
+     },
+     "refers_to": [
+      "lig.anterior_cruciate",
+      "femur.intercondylar_fossa",
+      "femur.lateral_condyle",
+      "femur.medial_condyle",
+      "f.femur.intercondylar_fossa.acl",
+      "f.femur.intercondylar_fossa.pcl"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
     }
    ]
   },
@@ -185,6 +274,95 @@
      ],
      "checked": {
       "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "vi.cruciate_fingers",
+     "subject": "femur.intercondylar_fossa",
+     "kind": "do-it",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "epomedicine-cruciate-mnemonics"
+       },
+       {
+        "ref": "tma-femur"
+       },
+       {
+        "ref": "kh-femur"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Bắt chéo ngón giữa lên trên ngón trỏ, rồi úp bàn tay ấy lên đầu gối cùng bên: ngón giữa chỉ hướng của dây chằng chéo trước, ngón trỏ chỉ hướng của dây chằng chéo sau."
+     },
+     "why": {
+      "vi": "Ngón giữa nằm trên và chếch vào trong, như dây chằng chéo trước nằm phía trước, đi từ lồi cầu ngoài xuống dưới và vào trong. Ngón trỏ nằm dưới và chếch ra ngoài, như dây chằng chéo sau nằm phía sau, đi từ lồi cầu trong xuống dưới và ra ngoài."
+     },
+     "refers_to": [
+      "femur.intercondylar_fossa",
+      "lig.anterior_cruciate",
+      "lig.posterior_cruciate",
+      "f.femur.intercondylar_fossa.acl",
+      "f.femur.intercondylar_fossa.pcl"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "femur.intercondylar_fossa.t4.vi",
+     "subject": "femur.intercondylar_fossa",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "femur.intercondylar_fossa.t4",
+      "sources": [
+       {
+        "ref": "epomedicine-cruciate-mnemonics"
+       },
+       {
+        "ref": "tma-femur"
+       },
+       {
+        "ref": "wp-femur"
+       },
+       {
+        "ref": "kh-femur"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Trước ra ngoài, sau vào trong”: dây chằng chéo trước bám vào lồi cầu ngoài, dây chằng chéo sau bám vào lồi cầu trong của xương đùi."
+     },
+     "why": {
+      "vi": "Trước – ngoài: dây chằng chéo trước đi lên bám vào mặt trong của lồi cầu ngoài.\nSau – trong: dây chằng chéo sau đi lên bám vào mặt ngoài của lồi cầu trong.\nMỗi dây chằng chéo ghép với một thành của hố gian lồi cầu."
+     },
+     "refers_to": [
+      "lig.posterior_cruciate",
+      "femur.intercondylar_fossa",
+      "femur.lateral_condyle",
+      "femur.medial_condyle",
+      "f.femur.intercondylar_fossa.acl",
+      "f.femur.intercondylar_fossa.pcl"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
       "status": "checked"
      }
     }

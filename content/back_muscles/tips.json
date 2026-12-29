@@ -92,6 +92,46 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.erector_spinae",
+     "subject": "muscle.iliocostalis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "kh-erector-spinae"
+       },
+       {
+        "ref": "wp-erector-spinae"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ngoài sườn, trong gai, giữa hai là dài”: ba cột của cơ dựng sống. Cơ chậu sườn ở ngoài, cơ gai ở trong, cơ dài ở giữa."
+     },
+     "why": {
+      "vi": "Cơ chậu sườn bám vào các xương sườn nên nằm ngoài cùng. Cơ gai bám vào các mỏm gai nên nằm sát đường giữa. Cơ dài nằm giữa hai cơ này."
+     },
+     "refers_to": [
+      "muscle.iliocostalis",
+      "muscle.longissimus",
+      "muscle.spinalis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -187,6 +227,46 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.erector_spinae",
+     "subject": "muscle.iliocostalis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "kh-erector-spinae"
+       },
+       {
+        "ref": "wp-erector-spinae"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ngoài sườn, trong gai, giữa hai là dài”: ba cột của cơ dựng sống. Cơ chậu sườn ở ngoài, cơ gai ở trong, cơ dài ở giữa."
+     },
+     "why": {
+      "vi": "Cơ chậu sườn bám vào các xương sườn nên nằm ngoài cùng. Cơ gai bám vào các mỏm gai nên nằm sát đường giữa. Cơ dài nằm giữa hai cơ này."
+     },
+     "refers_to": [
+      "muscle.iliocostalis",
+      "muscle.longissimus",
+      "muscle.spinalis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -280,6 +360,46 @@
       "vi_reader": null,
       "status": "retired"
      }
+    },
+    {
+     "id": "vi.erector_spinae",
+     "subject": "muscle.iliocostalis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "kh-erector-spinae"
+       },
+       {
+        "ref": "wp-erector-spinae"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ngoài sườn, trong gai, giữa hai là dài”: ba cột của cơ dựng sống. Cơ chậu sườn ở ngoài, cơ gai ở trong, cơ dài ở giữa."
+     },
+     "why": {
+      "vi": "Cơ chậu sườn bám vào các xương sườn nên nằm ngoài cùng. Cơ gai bám vào các mỏm gai nên nằm sát đường giữa. Cơ dài nằm giữa hai cơ này."
+     },
+     "refers_to": [
+      "muscle.iliocostalis",
+      "muscle.longissimus",
+      "muscle.spinalis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
     }
    ]
   },
@@ -366,6 +486,50 @@
      "checked": {
       "vi_reader": null,
       "status": "retired"
+     }
+    },
+    {
+     "id": "vi.intertubercular_sulcus",
+     "subject": "muscle.latissimus_dorsi",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo của ứng dụng",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-humerus"
+       },
+       {
+        "ref": "kh-humerus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Ngực ngoài, tròn trong, lưng rộng giữa dòng”: cơ ngực lớn bám vào mép ngoài rãnh gian củ, cơ tròn lớn bám vào mép trong, cơ lưng rộng bám vào đáy rãnh."
+     },
+     "why": {
+      "vi": "“Ngực” và “ngoài” cùng bắt đầu bằng ng, “tròn” và “trong” cùng bắt đầu bằng tr. Rãnh gian củ như một dòng nước: cơ lưng rộng ở giữa dòng, hai cơ kia ở hai bên bờ."
+     },
+     "refers_to": [
+      "muscle.latissimus_dorsi",
+      "humerus.intertubercular_sulcus",
+      "muscle.pectoralis_major",
+      "muscle.teres_major",
+      "f.humerus.intertubercular_sulcus.latissimus_dorsi",
+      "f.humerus.crest_of_greater_tubercle.pectoralis_major",
+      "f.humerus.crest_of_lesser_tubercle.teres_major"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
      }
     }
    ]
