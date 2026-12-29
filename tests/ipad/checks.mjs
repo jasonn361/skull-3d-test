@@ -336,9 +336,12 @@ export const CHECKS = [
         const lines = await p.evaluate( async () => {
           const v = window.skullApp.viewer, I = v.innerLines, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
           for ( const x of v.parts.values() ) if ( x.mesh ) x.mesh.geometry.boundsTree = null;
-          v.treesReady = false; v._needTrees = true; I.rebuild(); // (asks for one draw)
+          // (the trees are not begun before the lines were laid without them: the two went side by side, and either could be first)
+          v.treesReady = false; I.rebuild(); // (asks for one draw)
           const t0 = performance.now(); let rough = false;
-          while ( performance.now() - t0 < 60000 && ! v.treesReady ) { await wait( 20 ); rough ||= !! I.levels.get( v.level )?.raw; }
+          while ( performance.now() - t0 < 30000 && ! rough ) { await wait( 20 ); rough = !! I.levels.get( v.level )?.raw; }
+          v._needTrees = true; v.requestRender(); // (the last draw that is asked for here)
+          while ( performance.now() - t0 < 90000 && ! v.treesReady ) await wait( 20 );
           await wait( 1500 );
           return { trees: v.treesReady, rough, raw: I.levels.get( v.level )?.raw };
         } );
