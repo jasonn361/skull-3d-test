@@ -77,7 +77,7 @@ def larynx():
         a = [u[0], u[1] * x, u[2] * x]      # (mirrored: a turn's axis keeps its x, the others change sign)
         joints[f'cricoarytenoid_{s}'] = {'card': None, 'kind': 'bicondylar', 'mobility': 'free', 'bones': ['larynx.cricoid_cartilage', f'larynx.arytenoid_cartilage_{s}'],
             'pivot': R5(np.array([PIVOT[0] * x, PIVOT[1], PIVOT[2]]) * MM), 'axis': R5(a), 'along': [0.0, 1.0, 0.0], 'band': 0.002, 'order': 71, 'moving': [f'larynx.arytenoid_cartilage_{s}'],
-            'name': {'vi': f'khớp nhẫn – phễu {side[0]}', 'en': f'{side[1]} cricoarytenoid joint'}}
+            'name': {'vi': f'khớp nhẫn – phễu {side[0]}', 'en': f'{side[1]} crico-arytenoid joint'}}
         t = lambda **k: {'joint': f'cricoarytenoid_{s}', 'axis': R5(a), 'frame': {'target': [0.0, 1.476, 0.012], 'radius': 0.055, 'view': 'back', 'from': [0.0, 0.8, -0.6]}, **k}
         M[f'cricoarytenoid_opening_{s}'] = t(**{'from': SHUT, 'to': OPEN, 'kind': 'abduction', 'name': {'vi': 'mở thanh môn', 'en': 'opening of the glottis'}, 'opposite': f'cricoarytenoid_closing_{s}'})
         M[f'cricoarytenoid_closing_{s}'] = t(**{'from': OPEN, 'to': SHUT, 'kind': 'adduction', 'name': {'vi': 'khép thanh môn', 'en': 'closing of the glottis'}, 'opposite': f'cricoarytenoid_opening_{s}'})

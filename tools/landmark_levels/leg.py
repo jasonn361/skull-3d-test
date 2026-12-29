@@ -1,6 +1,6 @@
 """Landmarks of the leg bones: painted by the shape of the bone and by what lies on it or is fixed to it in the app's own
 model, within the limits the sources give (GA: Gray's Anatomy, 1918; OS: OpenStax, Anatomy and Physiology 2e, chapter 8; TM:
-TeachMeAnatomy; WP: Wikipedia; RP: Radiopaedia; EL: Elsevier's Complete Anatomy).
+TeachMeAnatomy; WP: Wikipedia; RP: Radiopaedia; EL: Elsevier's Complete Anatomy; KH: Kenhub; VTT: the Vo Truong Toan lecture).
 
 Femur
   linea aspera          the edge on the back of the shaft where the vastus lateralis and the adductor magnus meet; its two lips
@@ -49,6 +49,13 @@ Foot
   fibular trochlea      the ridge on the outer side of the calcaneus, below and in front of the tip of the lateral malleolus,
                         where the tendons of the two fibularis muscles part (GA, EL).
   fibularis groove      on the underside of the cuboid, where the tendon of the fibularis longus lies (GA, TM).
+  tuberosity of the     the lower outer corner of its base, up to where that tendon ends (GA, EL, VTT).
+    first metatarsal
+  arches                the medial longitudinal arch rests on the medial process of the calcaneal tuberosity and rises over the shelf
+                        of the calcaneus to the talus, down again over the navicular, the cuneiforms and the first three metatarsals;
+                        the lateral one runs over calcaneus, cuboid and the last two metatarsals; the transverse one lies across the
+                        cuneiforms, the cuboid and the bases of the metatarsals (VTT pages 107, 108; GA, KH). Drawn as bands, like the
+                        curves of the spine.
   tuft of the third toe the end of the head of its last bone, not the whole of it, as on the toes beside it."""
 import os, sys
 import numpy as np
@@ -63,7 +70,7 @@ TOUCH = 0.0015      # m: a muscle or a ligament is fixed to the bone that lies t
 LIES = 0.003        # m: a tendon lies in the groove that is this near to it
 APART = 0.0055      # m: from one lip of the linea aspera to the other
 FORK = 0.008        # m: where the two muscles beside it part by more than this further down, the linea aspera ends
-WIDTHS = {'femur.linea_aspera_medial_lip': 1.1, 'femur.linea_aspera_lateral_lip': 1.1, 'femur.medial_supracondylar_line': 1.5, 'femur.lateral_supracondylar_line': 1.5, 'femur.spiral_line': 1.5, 'tibia.soleal_line': 1.7}      # mm: half the width of a line
+WIDTHS = {'femur.linea_aspera_medial_lip': 1.1, 'femur.linea_aspera_lateral_lip': 1.1, 'femur.medial_supracondylar_line': 1.5, 'femur.lateral_supracondylar_line': 1.5, 'femur.spiral_line': 1.5, 'femur.intercondylar_line': 1.5, 'tibia.soleal_line': 1.7}      # mm: half the width of a line
 
 # what lies between the surfaces of the femur behind, and the places of its two ends
 BEHIND = ('gluteal_tuberosity', 'pectineal_line', 'linea_aspera', 'popliteal_surface')
@@ -170,6 +177,12 @@ def intercondylar_fossa(V, have):
     return V.even(V.tidy(seen & (V.p[:, 1] < lip + 0.004) & ~have('patellar_surface', 'joint.knee@femur_r'), piece=3e-5, hole=5e-5), 0.002), 0.0015
 
 
+def intercondylar_line(V, have):
+    """The edge between the notch and the popliteal surface, from the one condyle to the other."""
+    q = V.p[have('intercondylar_fossa')]; ends = [q[(q @ np.array([s, 1.0, 0])).argmax()] for s in (1, -1)]; line = along(V.ridge(np.array(ends), side=0.006, reach=0.004), 0.001)
+    return V.onto(calmed(line[3:-3], 2)), None                          # (its last 3 mm bend round the condyles)
+
+
 # ---------------------------------------------------------------- tibia
 class Plateau:
     """The upper end of the tibia: its middle line, where the shaft begins."""
@@ -217,7 +230,7 @@ def medial_malleolus(V, have):
 
 def tibial_malleolar_groove(V, have):
     knob = V.p[medial_malleolus(V, have)[0]]; m = V.near(cloud('muscle.tibialis_posterior', 'muscle.flexor_digitorum_longus'), LIES)
-    m &= (V.n[:, 2] < -0.25) & (V.p[:, 1] < knob[:, 1].max()) & (V.p[:, 0] > knob[:, 0].min() - 0.002) & ~have('inferior_articular_surface')
+    m &= (V.n[:, 2] < -0.25) & (V.p[:, 1] < knob[:, 1].max()) & (V.p[:, 0] > knob[:, 0].min() - 0.002) & ~have('inferior_articular_surface', 'malleolar_articular_facet')
     return V.even(V.tidy(m, hole=5e-5, largest=True), 0.002), 0.001
 
 
@@ -302,6 +315,45 @@ def cuboid_groove(V, have):
     return V.even(V.tidy(m, hole=3e-5, largest=True), 0.003), 0.0015
 
 
+def tuberosity_of_first_metatarsal(V, have):
+    """The lower outer corner of the base with the ground beside it where the tendon of the fibularis longus ends."""
+    joint = have('joint.tarsometatarsal_1@metatarsal_1_r'); o = V.p[joint].mean(0); way = unit(V.p[have('head')].mean(0) - o); sole = unit(np.array([0, -1.0, 0]) + way[1] * way); outer = np.cross(sole, way); outer *= -np.sign(outer[0])
+    q = V.p[have('base') & ~joint]; q = q[(q - o) @ way < 0.011]; edge = along(np.array([q[(q @ w).argmax()] for w in (sole, sole + outer)]), 0.0005)
+    return V.even(V.tidy((V.near(edge, 0.0045) | V.near(cloud('muscle.fibularis_longus'), 0.003) & V.near(edge, 0.011)) & ~joint, hole=5e-5, largest=True), 0.002), 0.0012
+
+
+MEDIAL, LATERAL, TRANSVERSE = (f'foot.{k}_arch' for k in ('medial_longitudinal', 'lateral_longitudinal', 'transverse'))
+TARSUS, BASES = ('medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform', 'cuboid'), tuple(f'metatarsal_{i}' for i in range(1, 6))
+SOLE = np.array([0, -1.0, 0]); INNER, OUTER = unit(np.array([0.75, -0.65, 0])), unit(np.array([-0.7, -0.7, 0]))
+ARCHES = {MEDIAL: {'calcaneus': (INNER, None), 'talus': (INNER, 'navicular'), 'navicular': (INNER, 'medial_cuneiform'), 'medial_cuneiform': (INNER, 'metatarsal_1'), 'metatarsal_1': (INNER, None), 'intermediate_cuneiform': (SOLE, 'metatarsal_2'), 'lateral_cuneiform': (SOLE, 'metatarsal_3'), 'metatarsal_2': (SOLE, None), 'metatarsal_3': (SOLE, None)},
+          LATERAL: {'calcaneus': (OUTER, 'cuboid'), 'cuboid': (OUTER, 'metatarsal_5'), 'metatarsal_4': (SOLE, None), 'metatarsal_5': (OUTER, None)}}      # (which way the band looks on each bone, and the next bone)
+BAND = 0.0035       # m: half as wide as a band is along an arch
+
+
+def arch(which):
+    """A band along a longitudinal arch: on the bones of the edge of the foot along their lower inner (outer) side, on the others
+    along the sole; it begins at the process of the calcaneal tuberosity on which the arch rests."""
+    def rule(V, have):
+        if (V.name, which) == ('calcaneus', MEDIAL):    # (straight up the hollow of its inner side to the front end of the shelf that carries the talus)
+            foot, shelf = V.p[have('medial_process')], V.p[have('sustentaculum_tali')]; line = np.array([foot[(foot @ unit(np.array([0.7, -0.2, 0.6]))).argmax()], shelf[(shelf @ unit(np.array([0.6, -0.3, 0.7]))).argmax()]])
+            return V.tidy(V.strip(V.onto(along(line, 0.0005)), BAND), hole=2e-5, largest=True), 0.001
+        way, ahead = ARCHES[which][V.name]; o = V.p.mean(0); u = Solid.of(PAGE, ahead + '_r').p.mean(0) - o if ahead else np.linalg.svd(V.v - V.v.mean(0), full_matrices=False)[2][0]; u = unit(u * np.sign(u[2])); way = unit(way - way @ u * u)
+        x = (V.p - o) @ u; low, high = np.percentile(x, [2, 98]); low = x[have('lateral_process')].max() - 0.004 if V.name == 'calcaneus' else low + (high - low) * {'talus': 0.62, 'cuboid': 0.25}.get(V.name, 0.03); line, faces = [], V.n @ way > 0.4
+        for a in np.linspace(low, high, 24):
+            q = V.p[(np.abs(x - a) < 0.0015) & faces]; line += [q[(q @ way).argmax()]] if len(q) else []
+        return V.tidy(V.strip(V.onto(calmed(np.array(line), 3)), BAND) & (V.n @ way > 0), hole=2e-5, largest=True), 0.001
+    return rule
+
+
+def transverse_arch(V, have):
+    """Two bands across the sole: over the cuneiforms and the cuboid, and over the bases of the metatarsals."""
+    row = TARSUS if V.name in TARSUS else BASES; mid = {}
+    for b in row:
+        q = Solid.of(PAGE, b + '_r').p; mid[b] = q[q[:, 2] < (q[:, 2].min() + 0.016 if row is BASES else 1)].mean(0)
+    q = np.array(list(mid.values())); u = np.linalg.svd((q - q.mean(0))[:, [0, 2]], full_matrices=False)[2][0]; ahead = np.array([-u[1], 0, u[0]]); ahead *= np.sign(ahead[2])
+    return V.tidy((np.abs((V.p - mid[V.name]) @ ahead - (0.002 if row is TARSUS else -0.001)) < BAND) & V.even(V.n[:, 1] < -0.25, 0.002), piece=1e-5, hole=2e-5), 0.001       # (over a narrow fold of the sole as well)
+
+
 def toe_tuft(V, have):
     """The very end of a toe's last bone: as much of its length as on the toes beside it."""
     d = unit(V.p[have('head')].mean(0) - V.p[have('base')].mean(0)); x = V.p @ d
@@ -311,8 +363,9 @@ def toe_tuft(V, have):
 RULES = {'femur.body': femur_body, 'femur.anterior_surface': surface('lateral', 'medial'), 'femur.lateral_surface': surface('outer', 'lateral'), 'femur.medial_surface': surface('medial', 'inner'), 'femur.linea_aspera': linea_aspera, 'femur.linea_aspera_medial_lip': lip('medial'), 'femur.linea_aspera_lateral_lip': lip('lateral'),
          'femur.medial_supracondylar_line': supracondylar_line('inner'), 'femur.lateral_supracondylar_line': supracondylar_line('outer'), 'tibia.soleal_line': soleal_line,
          'femur.popliteal_surface': popliteal_surface, 'space.popliteal_fossa': popliteal_surface, 'femur.spiral_line': spiral_line,
-         'femur.intercondylar_fossa': intercondylar_fossa, 'tibia.tibial_tuberosity': tibial_tuberosity, 'tibia.medial_condyle': tibial_condyle(True), 'tibia.lateral_condyle': tibial_condyle(False),
+         'femur.intercondylar_fossa': intercondylar_fossa, 'femur.intercondylar_line': intercondylar_line, 'metatarsal_1.tuberosity': tuberosity_of_first_metatarsal, 'tibia.tibial_tuberosity': tibial_tuberosity, 'tibia.medial_condyle': tibial_condyle(True), 'tibia.lateral_condyle': tibial_condyle(False),
          'tibia.anterior_intercondylar_area': intercondylar(True), 'tibia.posterior_intercondylar_area': intercondylar(False), 'tibia.medial_malleolus': medial_malleolus, 'tibia.malleolar_groove': tibial_malleolar_groove,
          'fibula.head': fibula_head, 'fibula.lateral_malleolus': lateral_malleolus, 'fibula.malleolar_fossa': malleolar_fossa, 'fibula.malleolar_groove': fibular_malleolar_groove, 'joint.inferior_tibiofibular': lower_tibiofibular,
          'patella.base': patella_base, 'talus.head': talus_part('head'), 'talus.neck': talus_part('neck'), 'talus.body': talus_part('body'), 'talus.talar_sulcus': talar_sulcus, 'talus.fhl_groove': talus_flexor_groove,
-         'calcaneus.calcaneal_sulcus': calcaneal_sulcus, 'calcaneus.fhl_groove': calcaneus_flexor_groove, 'calcaneus.fibular_trochlea': fibular_trochlea, 'cuboid.fibularis_longus_groove': cuboid_groove, 'distal_phalanx_3.tuberosity': toe_tuft}
+         'calcaneus.calcaneal_sulcus': calcaneal_sulcus, 'calcaneus.fhl_groove': calcaneus_flexor_groove, 'calcaneus.fibular_trochlea': fibular_trochlea, 'cuboid.fibularis_longus_groove': cuboid_groove, 'distal_phalanx_3.tuberosity': toe_tuft,
+         MEDIAL: arch(MEDIAL), LATERAL: arch(LATERAL), TRANSVERSE: transverse_arch}

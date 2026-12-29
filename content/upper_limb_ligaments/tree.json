@@ -111,7 +111,7 @@
        "id": "lgg_distal_radioulnar",
        "label": {
         "vi": "Khớp quay – trụ dưới",
-        "en": "Distal radioulnar joint"
+        "en": "Distal radio-ulnar joint"
        },
        "card": "lgg.distal_radioulnar",
        "children": [
@@ -191,7 +191,7 @@
        "kind": "group",
        "id": "lgg_carpometacarpal",
        "label": {
-        "vi": "Khớp cổ tay – bàn tay",
+        "vi": "Khớp cổ tay – đốt bàn tay",
         "en": "Carpometacarpal joints"
        },
        "card": "lgg.carpometacarpal",

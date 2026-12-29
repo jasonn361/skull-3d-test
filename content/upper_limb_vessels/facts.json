@@ -295,7 +295,7 @@
    "about": "artery.thoracodorsal",
    "kind": "function",
    "text": {
-    "vi": "Động mạch ngực lưng đi xuống cùng thần kinh ngực – lưng và cấp máu cho cơ lưng rộng.",
+    "vi": "Động mạch ngực lưng đi xuống cùng thần kinh ngực lưng và cấp máu cho cơ lưng rộng.",
     "en": "The thoracodorsal artery descends with the thoracodorsal nerve and supplies latissimus dorsi."
    },
    "depth": "core",
@@ -1685,7 +1685,7 @@
    "about": "vein.thoracodorsal",
    "kind": "function",
    "text": {
-    "vi": "Tĩnh mạch ngực lưng đi cùng động mạch ngực lưng và thần kinh ngực – lưng, dẫn máu từ cơ lưng rộng.",
+    "vi": "Tĩnh mạch ngực lưng đi cùng động mạch ngực lưng và thần kinh ngực lưng, dẫn máu từ cơ lưng rộng.",
     "en": "The thoracodorsal vein runs with the thoracodorsal artery and nerve and drains latissimus dorsi."
    },
    "depth": "core",

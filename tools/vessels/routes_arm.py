@@ -29,7 +29,7 @@ BALL = (-.2912, .8268, .0331)                                     # the princeps
 THUMB = (-.3108, .8094, .0456)                                    # the princeps pollicis divides
 SNUFFBOX = (-.2899, .8432, .0172)                                 # the radial artery between the tendons behind the thumb
 VEINS = (-.1545, 1.2900, -.0140)                                  # basilic and brachial veins become the axillary vein, level with teres major's lower border
-ELBOW = (-.2302, 1.0650, -.0150)                                  # radial and ulnar veins become the brachial veins, just below the place where the radial artery crosses behind them
+ELBOW = (-.2230, 1.0912, -.0136)                                  # radial and ulnar veins become the brachial veins: the radial veins come round the upper edge of pronator teres, the ulnar veins from behind it
 RADIAL_END = (-.2933, .8314, .0156)                               # the outer end of the venous network of the hand: here the cephalic vein begins,
 ULNAR_END = (-.2410, .8412, .0140)                                # and the basilic vein at the inner end
 WEB2, WEB3, WEB4 = (-.2875, .7783, .0268), (-.2694, .7726, .0306), (-.2499, .7766, .0366)       # the dorsal veins of two fingers meet behind the knuckles
@@ -104,11 +104,13 @@ ROUTES = {
     'Inferior ulnar collateral artery.r#0': {'on': {'start': ('Brachial artery.r#0', (-.1975, 1.1450, -.0137))}, 'way': [
         'start', (-.1975, 1.1450, -.0137), (-.1955, 1.1400, -.0165), (-.1935, 1.1340, -.0195), (-.1940, 1.1270, -.0228), INNER, 'end']},
     # ---------------------------------------------------------------- forearm
-    # beneath brachioradialis on supinator, pronator teres, the flexors of thumb and fingers and the radius, the superficial
+    # beneath brachioradialis on the tendon of biceps, supinator, pronator teres, the flexors of thumb and fingers and the radius, the superficial
     # branch of the radial nerve on its outer side in the middle third; above the wrist only skin and fascia cover it
     'Radial artery.r#0': {'on': {'start': ('Brachial artery.r#0', FORK)}, 'way': [
-        'start', FORK, (-.2250, 1.0748, -.0178), (-.2280, 1.0735, -.0170), (-.2340, 1.0712, -.0158), (-.2375, 1.0690, -.0142), (-.2405, 1.0640, -.0112), (-.2420, 1.0600, -.0095), (-.2432, 1.0540, -.0076), (-.2448, 1.0480, -.0050),
-        (-.2470, 1.0420, -.0024), (-.2493, 1.0360, -.0005), (-.2513, 1.0300, .0003), (-.2542, 1.0200, -.0003), (-.2570, 1.0100, -.0018)]},
+        # (it leaves behind the thin outer edge of pronator teres, which covers the fork in this model, crosses in front of the tendon of
+        # biceps and goes round that edge into the cleft between brachioradialis and pronator teres, onto the front of the latter)
+        'start', FORK, (-.2250, 1.0748, -.0178), (-.2295, 1.0743, -.0169), (-.2328, 1.0737, -.0157), (-.2363, 1.0728, -.0136), (-.2398, 1.0716, -.0113), (-.2422, 1.0698, -.0096), (-.2430, 1.0670, -.0077), (-.2429, 1.0635, -.0052),
+        (-.2427, 1.0595, -.0028), (-.2430, 1.0550, -.0013), (-.2439, 1.0500, -.0004), (-.2453, 1.0450, .0001), (-.2469, 1.0400, .0005), (-.2486, 1.0345, .0004), (-.2502, 1.0285, .0002), (-.2542, 1.0200, -.0003), (-.2570, 1.0100, -.0018)]},
     # obliquely down and inward behind pronator teres and flexor digitorum superficialis on brachialis and flexor digitorum
     # profundus; in the lower two thirds beneath flexor carpi ulnaris, the ulnar nerve on its inner side; in front of the
     # flexor retinaculum past the pisiform into the palm, the nerve between it and the bone. Z-Anatomy runs it inside flexor digitorum profundus and through the
@@ -220,20 +222,26 @@ ROUTES.update({
         'start', beside(('Anterior circumflex humeral artery.r#1', (-.1855, 1.3920, -.0095), (-.1862, 1.3580, -.0140))), (-.1876, 1.3530, -.0143), 'end']},
     'Posterior circumflex humeral vein.r#0': {'on': {'end': ('Axillary vein.r#0', (-.1395, 1.3250, -.0085))}, 'way': [
         'start', beside(('Posterior circumflex humeral artery.r#0', (-.1985, 1.3555, -.0175), (-.1610, 1.3465, -.0375))), (-.1510, 1.3380, -.0275), (-.1455, 1.3315, -.0205), (-.1420, 1.3280, -.0160), 'end']},
-    # over the start of the radial artery, then beside the artery to above the middle of the arm, beneath the bicipital aponeurosis
+    # beside the artery to above the middle of the arm, beneath the bicipital aponeurosis
     # with it, on its outer side next to the tendon of biceps (the median nerve lies on the inner side); there over the median nerve
     # between biceps and the basilic vein to the inner side, and in front of latissimus dorsi, the ulnar nerve between it and the
     # artery, to the basilic vein, level with the lower border of teres major
     'Brachial veins.r#0': {'on': {'end': ('Axillary vein.r#0', VEINS)}, 'way': [
-        'start', ELBOW, (-.2300, 1.0685, -.0130), (-.2293, 1.0720, -.0120), (-.2278, 1.0760, -.0124), (-.2262, 1.0800, -.0134), beside((BRACHIAL, (-.2195, 1.0890, -.0174), (-.1810, 1.2050, -.0245)), side=[((1.150, 1.104), (-1, 0, -.6))]),
+        'start', ELBOW, beside((BRACHIAL, (-.2185, 1.0940, -.0155), (-.1810, 1.2050, -.0245)), side=[((1.150, 1.090), (-1, 0, -.6))]),
         (-.1757, 1.2150, -.0205), (-.1733, 1.2230, -.0213), (-.1712, 1.2310, -.0213), (-.1688, 1.2400, -.0200), (-.1650, 1.2480, -.0200), (-.1636, 1.2580, -.0190), (-.1624, 1.2660, -.0178),
         (-.1600, 1.2750, -.0176), 'end']},
     'Radial veins.r#0': {'on': {'end': ('Brachial veins.r#0', ELBOW)}, 'way': [
         # (through the first space on the outer side of the artery, where the space is widest)
         'start', FIRST, (-.2935, .8329, .0271), (-.2939, .8349, .0243), (-.2939, .8374, .0231),
-        beside((DEEP, (-.2929, .8389, .0209), SNUFFBOX), (RADIAL, SNUFFBOX, (-.2405, 1.0560, -.0090))), (-.2335, 1.0625, -.0138), 'end']},
+        beside((DEEP, (-.2929, .8389, .0209), SNUFFBOX), (RADIAL, SNUFFBOX, (-.2523, 1.0220, -.0002))),
+        # (on pronator teres along the inner edge of brachioradialis, round the upper edge of pronator teres into the bend of the elbow)
+        (-.2472, 1.0265, .0017), (-.2461, 1.0305, .0020), (-.2450, 1.0345, .0025), (-.2440, 1.0385, .0027), (-.2430, 1.0425, .0027), (-.2418, 1.0465, .0025), (-.2404, 1.0505, .0020), (-.2392, 1.0545, .0015),
+        (-.2382, 1.0585, .0009), (-.2373, 1.0625, .0001), (-.2365, 1.0665, -.0010), (-.2360, 1.0705, -.0027), (-.2356, 1.0745, -.0046), (-.2350, 1.0785, -.0069), (-.2338, 1.0820, -.0093), (-.2319, 1.0848, -.0115),
+        (-.2293, 1.0872, -.0126), (-.2263, 1.0895, -.0130), 'end']},
     'Ulnar veins.r#0': {'on': {'end': ('Brachial veins.r#0', ELBOW)}, 'way': [
-        'start', beside((ULNAR, ARCH, (-.2221, 1.0560, -.0199)), side=[((1.068, 1.045), (-1, 0, 0))]), (-.2282, 1.0610, -.0172), 'end']},
+        # (over the start of the radial artery)
+        'start', beside((ULNAR, ARCH, (-.2221, 1.0560, -.0199)), side=[((1.068, 1.045), (-1, 0, 0))]), (-.2282, 1.0610, -.0172), (-.2300, 1.0650, -.0148), (-.2300, 1.0685, -.0130), (-.2293, 1.0720, -.0120),
+        (-.2278, 1.0760, -.0124), (-.2262, 1.0800, -.0134), 'end']},
     'Superficial venous palmar arch.r#0': {'on': {'start': ('Ulnar veins.r#0', ARCH), 'end': ('Radial veins.r#0', (-.2824, .8703, .0229))}, 'way': [
         'start', beside((SUPERFICIAL, (-.2570, .8314, .0423), (-.2841, .8629, .0286))), 'end']},
     'Deep venous palmar arch.r#0': {'on': {'start': ('Ulnar veins.r#0', (-.2577, .8444, .0400)), 'end': ('Radial veins.r#0', FIRST)}, 'way': [
@@ -467,7 +475,7 @@ BESIDE = [
     ('vein.cephalic', (1.375, 1.325), 'built:deltoid_branch#0', 13.0, 'it runs in the groove between deltoid and pectoralis major with the deltoid branch of the thoraco-acromial artery'),
 ]
 
-OUT, IN, AHEAD = (-1, 0, 0), (1, 0, 0), (0, 0, 1)
+OUT, IN, AHEAD, REAR = (-1, 0, 0), (1, 0, 0), (0, 0, 1), (0, 0, -1)
 ROWS = [
     # armpit
     (('y', 1.403), AHEAD, ['rib_2', 'artery.axillary', 'clavicle'], 'the artery comes into the armpit behind the clavicle, on the first ribs'),
@@ -492,6 +500,11 @@ ROWS = [
     (('y', 1.112), AHEAD, ['humerus', 'vein.basilic'], 'the basilic vein goes up in front of the medial epicondyle'),
     (('y', 1.100), AHEAD, ['artery.superior_ulnar_collateral', 'humerus', 'built:anterior_ulnar_recurrent_artery#0'], 'the arteries of the elbow net pass behind and in front of the medial epicondyle'),
     # forearm
+    (('y', 1.055), AHEAD, ['muscle.pronator_teres', 'Radial artery.r#0'], 'the radial artery runs down in front of pronator teres'),
+    (('y', 1.035), AHEAD, ['muscle.pronator_teres', 'Radial artery.r#0'], 'the radial artery runs down in front of pronator teres'),
+    (('y', 1.050), AHEAD, ['muscle.pronator_teres', 'Radial veins.r#0'], 'its veins go with it in front of pronator teres'),
+    (('y', 1.050), OUT, ['Radial veins.r#0', 'Radial artery.r#0', 'muscle.brachioradialis'], 'artery and veins lie at the inner edge of brachioradialis'),
+    (('y', 1.060), REAR, ['muscle.pronator_teres', 'Ulnar artery.r#0'], 'the ulnar artery runs down behind pronator teres'),
     (('y', .950), IN, ['Ulnar artery.r#0', 'nerve.ulnar', 'muscle.flexor_carpi_ulnaris'], 'the ulnar nerve lies on its inner side, both beneath flexor carpi ulnaris'),
     (('y', .870), IN, ['muscle.brachioradialis', 'Radial artery.r#0', 'muscle.flexor_carpi_radialis'], 'where the pulse is felt: between the tendons of brachioradialis and flexor carpi radialis'),
     (('y', .980), AHEAD, ['built:posterior_interosseous_artery#0', 'ulna', 'built:anterior_interosseous_artery#0'], 'one interosseous artery behind the bones, the other in front of the membrane'),

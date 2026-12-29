@@ -6,6 +6,9 @@
 //   1  2026-12-23  the wrist and the hand set right on the forearm (tools/wrist)
 //   2  2026-12-28  nerves of the arm brought out of its ligaments, joint capsules raised off the bone (tools/places)
 //   3  2026-12-28  muscles of the leg and the arm that stood in one another laid side by side (tools/muscles/apart.py)
+//   4  2026-12-28  nerves and vessels of the leg brought out of its ligaments (tools/places)
+//   5  2026-12-28  muscles of the trunk set right between their neighbours, the nerves beside them (tools/trunk_muscles);
+//                  nerves and vessels where they leave the pelvis and beside pronator teres
 import * as THREE from 'three';
 const { smoothstep } = THREE.MathUtils;
 
@@ -88,20 +91,22 @@ const WRIST = { whole: moveOf, spot: moveAt, back: cameBy, anew: soft, tries: ()
 
 // ---- a line that was laid anew (a nerve). rows, for the right side: { part: [ line, ... ] }, a line the middle of the
 // stretch that moved, [ x, y, z, how far it went in x, y, z ] every few millimetres, in tenths of a millimetre. Its ends
-// did not move, nor did what lies beyond them or further than NEAR_LINE from it (another branch)
+// did not move, nor did what lies beyond them or further than NEAR_LINE from it (another branch). middles: the same for a
+// muscle that was drawn in another place, a line along its middle; every spot of it goes along
 const NEAR_LINE = 0.005;
-function laid( rows, more ) {
-  const tables = new Map( Object.entries( rows ).map( ( [ id, lines ] ) => [ id, lines.map( ( l ) => l.map( ( r ) => [ 0, 3 ].map( ( k ) => new THREE.Vector3( r[ k ], r[ k + 1 ], r[ k + 2 ] ).multiplyScalar( 1e-4 ) ) ) ) ] ) );
+function laid( rows, more, middles = {} ) {
+  const tables = new Map( Object.entries( { ...rows, ...middles } ).map( ( [ id, lines ] ) => [ id, lines.map( ( l ) => l.map( ( r ) => [ 0, 3 ].map( ( k ) => new THREE.Vector3( r[ k ], r[ k + 1 ], r[ k + 2 ] ).multiplyScalar( 1e-4 ) ) ) ) ] ) );
   const anew = new Set( [ ...tables.keys(), ...more ] ), q = new THREE.Vector3(), gone = new THREE.Vector3();
   // (after: p is a spot as it was after the step)
   const at = ( id, p, after ) => {
-    let least = NEAR_LINE;
+    const most = id in middles ? Infinity : NEAR_LINE;
+    let least = most;
     for ( const line of tables.get( id ) || [] ) for ( let i = 1; i < line.length; i ++ ) {
       const [ a, u ] = line[ i - 1 ], [ b, w ] = line[ i ], from = after ? a.clone().add( u ) : a, along = ( after ? b.clone().add( w ) : b.clone() ).sub( from );
       const t = THREE.MathUtils.clamp( q.subVectors( p, from ).dot( along ) / ( along.lengthSq() || 1 ), 0, 1 ), d = q.addScaledVector( along, - t ).length();
       if ( d < least ) { least = d; gone.lerpVectors( u, w, t ); }
     }
-    return least < NEAR_LINE ? new THREE.Matrix4().makeTranslation( gone ) : HOME;
+    return least < most ? new THREE.Matrix4().makeTranslation( gone ) : HOME;
   };
   return {
     spot: ( id, p ) => at( id, p, false ), back: ( id, p ) => at( id, p, true ), anew: ( id ) => anew.has( id ),
@@ -168,6 +173,42 @@ const LEG_ANEW = ["artery.anterior_lateral_malleolar_r", "artery.arcuate_r", "ar
 // </step 4>
 const LEG = laid( LEG_LAID, LEG_ANEW );
 
+// ---- step 5, muscles of the trunk that lay behind, in or in front of what they lie beside: quadratus lumborum, the
+// diaphragm's back, coccygeus, piriformis, the slips at the eleventh rib; the nerves that run on them went along. The nerves
+// and vessels that leave the pelvis round piriformis, and those beside pronator teres in the forearm, were laid anew
+// <step 5> written by tools/places/step.py
+const TRUNK_LAID = {
+  "artery.inferior_gluteal_r": [[[-416,8953,-342,1,0,0],[-422,8876,-387,14,-4,6],[-419,8826,-420,14,-2,2],[-423,8779,-456,10,-2,3],[-435,8739,-499,-6,5,3],[-449,8727,-523,-3,3,3],[-453,8718,-551,0,-4,5],[-451,8697,-571,-1,-1,1],[-455,8665,-601,0,0,-1]]],
+  "artery.radial_r": [[[-2330,10736,-156,0,1,0],[-2372,10703,-130,-11,16,4],[-2394,10652,-110,-24,34,21],[-2405,10594,-98,-22,42,46],[-2418,10537,-86,-10,42,62],[-2430,10511,-76,-2,39,63],[-2455,10462,-53,7,28,48],[-2480,10416,-22,11,14,22],[-2494,10362,-5,23,6,12],[-2504,10303,0,12,6,4],[-2525,10215,-2,2,4,-1],[-2547,10149,-8,0,1,0]]],
+  "nerve.iliohypogastric_r": [[[-489,10929,-369,0,-1,1],[-558,10890,-412,2,-4,2],[-604,10857,-431,8,-9,-2],[-648,10817,-435,19,-16,-16],[-689,10774,-431,34,-25,-34],[-725,10726,-426,37,-27,-40],[-737,10699,-425,31,-23,-37],[-774,10617,-430,10,-4,-9],[-789,10560,-427,-1,0,-6],[-810,10506,-410,-7,4,-1],[-846,10461,-382,0,0,0]]],
+  "nerve.inferior_gluteal_r": [[[-385,8955,-482,0,0,0],[-391,8926,-478,8,1,-4],[-395,8897,-474,4,3,-7],[-403,8868,-477,2,6,-11],[-409,8816,-503,-17,21,-19],[-413,8794,-524,-21,28,-21],[-422,8758,-570,-11,24,-15],[-429,8728,-621,-8,12,-2],[-438,8716,-647,-9,8,2],[-457,8710,-669,-7,6,3],[-517,8710,-713,0,1,0]]],
+  "nerve.posterior_femoral_cutaneous_r": [[[-419,8956,-387,0,0,1],[-430,8879,-432,19,2,-7],[-428,8855,-451,16,5,-11],[-426,8837,-474,4,9,-12],[-433,8799,-519,-19,25,-15],[-444,8779,-539,-20,29,-18],[-454,8760,-560,-17,24,-16],[-472,8705,-628,-1,4,2],[-496,8658,-657,0,1,4],[-522,8618,-672,0,1,1]],[[-294,9227,-375,1,1,0],[-382,9106,-370,0,0,0],[-402,9051,-381,0,0,0],[-419,8967,-408,0,0,0],[-429,8860,-446,18,4,-11]]],
+  "nerve.pudendal_r": [[[-196,8948,-724,0,0,1],[-214,8929,-709,0,4,5],[-266,8897,-644,-2,0,2],[-330,8867,-588,6,-4,9],[-371,8837,-556,15,-7,16],[-388,8814,-550,15,-4,25],[-407,8759,-563,-1,9,64],[-411,8731,-574,-14,14,78],[-414,8703,-585,-17,16,77],[-416,8674,-590,-13,18,68],[-420,8645,-585,-9,19,52],[-427,8595,-553,-2,10,12],[-423,8547,-517,4,4,2],[-398,8485,-465,0,1,0]],[[-261,8840,-651,0,0,1],[-285,8834,-635,3,2,4],[-327,8824,-593,6,5,5],[-382,8824,-552,20,0,16]],[[-203,9135,-657,0,-1,0],[-215,9077,-661,0,0,-1],[-229,9020,-658,-5,5,10],[-275,8958,-614,2,-2,3],[-308,8912,-595,9,1,14],[-365,8851,-565,22,1,27],[-382,8824,-552,20,0,16]]],
+  "nerve.radial_r": [[[-2361,11007,-164,1,0,-1],[-2355,10951,-143,1,-2,-3],[-2357,10892,-134,0,-3,-3],[-2378,10805,-130,-8,-1,0],[-2408,10721,-125,-21,4,8],[-2440,10637,-115,-24,7,24],[-2469,10521,-112,-9,16,75],[-2486,10464,-105,-8,16,84],[-2499,10438,-98,-4,14,83],[-2543,10363,-78,9,4,65],[-2570,10309,-75,26,-2,63],[-2580,10281,-76,27,-2,57],[-2597,10224,-78,16,3,44],[-2611,10166,-80,11,5,35],[-2628,10048,-94,14,2,39],[-2636,9988,-95,15,1,33],[-2649,9840,-84,4,1,4],[-2655,9791,-78,1,1,0]]],
+  "nerve.sciatic_r": [[[-479,9035,-279,-1,1,0],[-494,8973,-341,-2,-2,1],[-493,8923,-375,4,-9,12],[-481,8871,-401,3,-9,8],[-476,8830,-444,10,-8,8],[-473,8789,-487,-1,3,0],[-496,8749,-525,0,11,-10],[-536,8695,-585,-1,2,-1],[-553,8674,-596,0,0,-1]],[[-323,9097,-520,1,1,0],[-354,9015,-502,1,9,1],[-381,8965,-482,6,10,-6],[-407,8912,-477,6,17,5],[-458,8839,-466,18,19,8],[-473,8813,-464,20,23,16]]],
+  "nerve.subcostal_r": [[[-250,11298,-425,0,-1,1],[-302,11273,-439,2,-5,4],[-325,11259,-452,2,-7,10],[-356,11223,-488,-9,-10,27],[-393,11189,-520,-15,-12,43],[-449,11132,-561,-14,-17,51],[-487,11087,-573,-10,-18,46],[-524,11040,-574,-5,-20,37],[-590,10942,-559,-9,-17,19],[-657,10846,-530,-8,-19,8],[-730,10718,-506,-7,-19,6],[-756,10666,-492,-8,-17,7],[-785,10617,-471,-9,-15,9],[-817,10575,-443,-9,-12,11],[-850,10540,-407,-9,-10,13],[-943,10452,-282,-7,-8,13],[-994,10393,-190,-6,-8,13],[-1037,10335,-94,-4,-8,12],[-1062,10289,-21,-3,-7,12],[-1092,10209,102,-2,-7,11],[-1106,10146,203,-1,-6,10],[-1108,10101,281,1,-6,10],[-1093,10039,383,2,-5,8],[-1069,9991,454,3,-5,7],[-1033,9940,520,4,-5,6],[-972,9869,594,4,-5,4],[-915,9816,639,5,-4,3],[-872,9781,662,5,-4,2],[-802,9731,689,4,-3,1],[-705,9665,714,3,-2,1],[-579,9586,733,2,-2,1],[-499,9545,738,2,-1,2],[-372,9499,736,1,0,0]],[[-222,9465,892,0,0,0],[-222,9465,902,0,0,-10]]],
+  "nerve.superior_gluteal_r": [[[-317,9628,-265,0,0,1],[-349,9579,-252,0,-2,4],[-371,9525,-241,2,-5,8],[-376,9468,-224,4,-6,12],[-381,9408,-221,8,-9,17],[-384,9380,-229,9,-11,21],[-414,9299,-254,14,-19,29],[-448,9217,-265,13,-22,21],[-502,9148,-282,7,-18,10],[-526,9134,-293,6,-14,6],[-576,9119,-322,4,-9,0],[-602,9118,-336,3,-6,0],[-653,9124,-367,1,-2,-1],[-677,9135,-381,0,0,-1]],[[-309,9250,-320,1,0,1],[-341,9290,-292,2,1,5],[-371,9326,-257,13,-8,21],[-392,9353,-238,12,-11,24]],[[-539,9128,-299,12,-11,9],[-651,9080,-342,1,0,0]]],
+  "nerve.to_obturator_internus_r": [[[-480,8944,-378,0,0,0],[-469,8920,-392,5,7,-3],[-436,8880,-421,0,4,-1],[-428,8855,-434,3,7,-2],[-421,8808,-469,8,7,3],[-423,8783,-486,4,5,10],[-431,8761,-504,4,8,8],[-439,8739,-523,9,8,8],[-459,8690,-549,17,5,13],[-468,8662,-555,16,7,12],[-475,8633,-551,14,8,10],[-475,8607,-539,12,8,8],[-458,8559,-492,0,1,0]],[[-468,8667,-557,13,-7,14],[-516,8699,-548,0,0,0]]],
+  "nerve.to_quadratus_femoris_r": [[[-324,9588,-218,1,0,1],[-326,9531,-199,2,0,2],[-330,9502,-194,3,0,3],[-341,9443,-191,5,0,6],[-357,9386,-199,9,-2,11],[-377,9333,-218,13,-6,17],[-437,9220,-295,22,-18,31],[-459,9173,-325,21,-16,28],[-488,9130,-355,19,-11,23],[-536,9029,-396,10,0,10],[-596,8894,-420,3,4,2],[-640,8817,-430,2,4,0],[-665,8763,-426,2,4,-1],[-713,8655,-404,1,3,-1],[-736,8600,-399,1,3,0],[-762,8518,-375,1,2,-1],[-767,8491,-363,0,2,-1],[-769,8441,-330,0,2,-1],[-762,8401,-287,0,1,-1],[-744,8371,-239,0,1,-1],[-730,8364,-213,-1,0,-1],[-715,8368,-182,-1,0,-1]]],
+  "vein.brachial_r": [[[-2295,10649,-147,64,263,11],[-2290,10706,-130,67,235,-2],[-2287,10765,-130,71,205,4],[-2254,10848,-139,48,166,17],[-2232,10904,-137,36,139,16],[-2212,10990,-124,31,95,-1],[-2195,11047,-122,27,65,-8],[-2137,11179,-139,0,-1,0]]],
+  "vein.inferior_gluteal_r": [[[-428,8599,-670,-1,0,1],[-424,8626,-657,-1,0,2],[-415,8670,-618,-5,3,2],[-405,8689,-597,-16,6,1],[-412,8705,-573,-13,16,-7],[-418,8727,-555,-12,20,-10],[-403,8764,-511,-36,34,-22],[-399,8786,-490,-29,28,-20],[-393,8832,-452,-4,9,-13],[-386,8880,-417,-2,-2,-1],[-380,8961,-369,-1,0,-1]],[[-659,8536,-568,1,0,1],[-576,8564,-580,2,1,2],[-525,8581,-604,3,3,5],[-449,8588,-648,3,8,6],[-427,8603,-669,0,0,0]]],
+  "vein.plantar_digital_r": [[[-1393,-19,894,1,-3,0],[-1385,-9,868,1,-3,-1],[-1360,2,815,2,-4,-2],[-1337,-1,760,3,-6,-3],[-1328,6,733,4,-5,-4],[-1310,40,688,7,-6,-5],[-1291,81,649,10,-9,-8],[-1253,104,611,8,-9,-12],[-1215,184,579,0,0,-1]],[[-1408,44,1045,1,-1,0],[-1392,49,988,1,-2,-2],[-1342,44,880,4,-3,-4],[-1269,76,755,8,-5,-6],[-1267,89,729,8,-7,-8],[-1269,92,699,10,-8,-9],[-1253,94,642,11,-9,-10],[-1244,110,619,10,-10,-12],[-1215,184,580,0,0,-1]]],
+  "vein.radial_r": [[[-2563,10018,3,0,-1,0],[-2488,10214,12,29,77,7],[-2444,10326,13,31,126,16],[-2420,10378,-2,29,154,20],[-2398,10428,-27,26,185,32],[-2379,10479,-52,18,213,31],[-2362,10532,-75,13,235,19],[-2341,10583,-99,12,251,-3],[-2327,10606,-112,23,258,-7],[-2312,10627,-127,39,263,1],[-2295,10649,-147,63,263,11]]],
+};
+const TRUNK_ANEW = ["artery.inferior_gluteal_r", "artery.radial_r", "muscle.coccygeus_r", "muscle.diaphragm", "muscle.external_intercostals_r", "muscle.innermost_intercostals_r", "muscle.internal_intercostals_r", "muscle.levatores_costarum_r", "muscle.piriformis_r", "muscle.quadratus_lumborum_r", "muscle.subcostales_r", "nerve.iliohypogastric_r", "nerve.inferior_gluteal_r", "nerve.posterior_femoral_cutaneous_r", "nerve.pudendal_r", "nerve.radial_r", "nerve.sciatic_r", "nerve.subcostal_r", "nerve.superior_gluteal_r", "nerve.to_obturator_internus_r", "nerve.to_quadratus_femoris_r", "vein.brachial_r", "vein.inferior_gluteal_r", "vein.plantar_digital_r", "vein.radial_r", "vein.ulnar_r"];
+// </step 5>
+// Quadratus lumborum lay 13 to 20 mm too near to the middle and reached down between the hip bone and the sacrum (what hung
+// there is its lower end now): its middle, from below to the twelfth rib. Coccygeus lay behind the sacrospinous ligament: its
+// middle, from the ischial spine to the sacrum
+const TRUNK_MIDDLES = {
+  'muscle.quadratus_lumborum_r': [ [ [ - 392, 9430, - 680, - 187, 570, 285 ], [ - 356, 9600, - 645, - 220, 430, 244 ], [ - 394, 9800, - 589, - 176, 270, 181 ],
+    [ - 432, 10000, - 538, - 140, 130, 120 ], [ - 422, 10300, - 523, - 124, 20, 110 ], [ - 441, 10600, - 540, - 99, 0, 109 ],
+    [ - 439, 10900, - 577, - 66, 0, 77 ], [ - 334, 11200, - 553, - 105, - 80, 25 ], [ - 230, 11440, - 502, - 179, - 220, - 53 ] ] ],
+  'muscle.coccygeus_r': [ [ [ - 440, 8686, - 529, 0, 30, 56 ], [ - 350, 8659, - 611, 0, 30, 81 ], [ - 250, 8634, - 682, 0, 28, 77 ],
+    [ - 200, 8617, - 707, 0, 26, 59 ], [ - 150, 8588, - 726, 0, 30, 26 ], [ - 100, 8548, - 737, 0, 30, 0 ] ] ],
+};
+const TRUNK = laid( TRUNK_LAID, TRUNK_ANEW, TRUNK_MIDDLES );
+
 // The steps. Each says of a part (id: a right one or one of the middle) and a spot p of it as it was before:
 //   spot( id, p, app )   how it went (Matrix4; HOME: not at all); back( id, p, app ): the same for a spot after the step
 //   whole( id, app )     how the part went as a whole, or null: it did not, or it bent. (Left out: no part did)
@@ -175,7 +216,7 @@ const LEG = laid( LEG_LAID, LEG_ANEW );
 //   tries( id )          ways a spot of it may have gone, to begin with when a tap on an older picture is looked up
 //   view                 how a picture of several parts goes along (left out: as its first part)
 //   alike                what was drawn anew looks from outside as it did: a page's picture of it can be drawn again
-const STEPS = [ WRIST, ARM, MUSCLES, LEG ];
+const STEPS = [ WRIST, ARM, MUSCLES, LEG, TRUNK ];
 export const PLACES = STEPS.length;
 
 const since = ( x ) => x.places || 0, after = ( step ) => STEPS.slice( step );

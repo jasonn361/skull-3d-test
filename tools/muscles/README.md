@@ -35,6 +35,8 @@ or step by step (WORKDIR defaults to `/tmp/muscles_build`, intermediates only):
 - `ends.py`: frayed ends of tendons and stepped rims are even (on the finished models; then `tools/tendons/even.py`).
 - `apart.py`: 38 pairs of neighbours in leg and arm that stood in one another lie side by side (on the finished models, after
   `tools/sheets`; its state is kept in `APART.json`). See "Neighbours side by side" below.
+- `piriformis.py`: the piriformis lies in front of the sacrospinous ligament and leaves the pelvis over its upper border (on the
+  finished models, after `apart.py`; then the curved borders of its painted ends, `tools/landmark_levels/curves.py`).
 - `write_glb.mjs`: one node per part (name and `extras.part_id` = part id), no transforms, material `muscle`,
   `VertexLayout.SEPARATE`, no compression.
 

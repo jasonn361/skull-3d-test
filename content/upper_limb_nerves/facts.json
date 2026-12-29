@@ -256,7 +256,7 @@
    "about": "nerve.posterior_cord",
    "kind": "function",
    "text": {
-    "vi": "Bó sau cho các thần kinh dưới vai, thần kinh ngực – lưng, thần kinh nách và thần kinh quay.",
+    "vi": "Bó sau cho các thần kinh dưới vai, thần kinh ngực lưng, thần kinh nách và thần kinh quay.",
     "en": "The posterior cord gives off the subscapular nerves, the thoracodorsal nerve, the axillary nerve and the radial nerve."
    },
    "depth": "core",
@@ -594,7 +594,7 @@
    "about": "nerve.thoracodorsal",
    "kind": "origin",
    "text": {
-    "vi": "Thần kinh ngực – lưng tách từ bó sau.",
+    "vi": "Thần kinh ngực lưng tách từ bó sau.",
     "en": "The thoracodorsal nerve arises from the posterior cord."
    },
    "depth": "core",
@@ -616,7 +616,7 @@
    "about": "nerve.thoracodorsal",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh ngực – lưng chi phối cơ lưng rộng.",
+    "vi": "Thần kinh ngực lưng chi phối cơ lưng rộng.",
     "en": "The thoracodorsal nerve supplies latissimus dorsi."
    },
    "depth": "core",
@@ -1930,7 +1930,7 @@
    "about": "n_bp_collateral",
    "kind": "origin",
    "text": {
-    "vi": "Các nhánh bên phần dưới đòn tách từ các bó: thần kinh ngực ngoài (bó ngoài), thần kinh ngực trong (bó trong), các thần kinh dưới vai và thần kinh ngực – lưng (bó sau).",
+    "vi": "Các nhánh bên phần dưới đòn tách từ các bó: thần kinh ngực ngoài (bó ngoài), thần kinh ngực trong (bó trong), các thần kinh dưới vai và thần kinh ngực lưng (bó sau).",
     "en": "The collateral branches of the infraclavicular part arise from the cords: the lateral pectoral nerve (lateral cord), the medial pectoral nerve (medial cord), the subscapular and thoracodorsal nerves (posterior cord)."
    },
    "depth": "core",

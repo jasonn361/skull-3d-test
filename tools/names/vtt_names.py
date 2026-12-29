@@ -11,7 +11,8 @@
           name that a soft-tissue card stores (names.vi_alt) gets its row there. HIDE holds what is no name of its own
           (a shortening), with the reason.
 
-The bones' landmarks have their own list, tools/names/vtt_bones.py; this tool runs it too.
+The bones' landmarks have their own list, tools/names/vtt_bones.py, and the English names one spelling,
+tools/names/en_spelling.py; this tool runs both too.
 Run it after any builder of a layer or a bone page, then node tools/relations/across.mjs. Idempotent.
 
     python3 tools/names/vtt_names.py            writes what is left to do
@@ -55,6 +56,10 @@ SWAP = {
     # (the book's ear chapter, three times "ĐM hàm"; the teeth's texts said so already. The artery has no card yet:
     #  its other name is kept on its row in content/skull/entities.json)
     'artery.maxillary': ('động mạch hàm trên', 'động mạch hàm', '155, 157, 160', None),
+    # (follows its joint, tools/names/vtt_bones.py)
+    'cart.carpometacarpal': ('sụn khớp của khớp cổ tay – bàn tay', 'sụn khớp của khớp cổ tay – đốt bàn tay', '92, 111, 131', None),
+    # (not in the book: one spelling with its artery and its vein, as other books write it)
+    'nerve.thoracodorsal': ('thần kinh ngực – lưng', 'thần kinh ngực lưng', None, None),
 }
 # other names that the book spells differently (in names.vi_alt)
 ALT = {'cơ giạng ngón cái': 'cơ dạng ngón cái', 'cơ giạng ngón út': 'cơ dạng ngón út'}
@@ -151,6 +156,7 @@ HIDE = {
     'lig.sphenomandibular': {'dây chằng bướm hàm': 'shortened'},
     'lig.stylomandibular': {'dây chằng trâm hàm': 'shortened'},
     'lig.stylohyoid': {'dây chằng trâm móng': 'the same name without its dash'},
+    'nerve.thoracodorsal': {'thần kinh ngực – lưng': 'the same name with a dash'},
 }
 
 
@@ -277,9 +283,9 @@ def main():
         save(p, A, how)
     print('\n'.join(('left to do: ' if check else 'done: ') + x for x in left))
     print(f'NAMES CHECK: {"FAIL" if left and check else "PASS"} ({len(cards)} soft-tissue cards)')
-    import vtt_bones      # (here, because it uses this file's helpers)
-    bones = vtt_bones.report(check)
-    sys.exit(1 if (left or bones) and check else 0)
+    import en_spelling, vtt_bones      # (here, because they use this file's helpers)
+    bones, spelling = vtt_bones.report(check), en_spelling.report(check)
+    sys.exit(1 if (left or bones or spelling) and check else 0)
 
 
 if __name__ == '__main__':

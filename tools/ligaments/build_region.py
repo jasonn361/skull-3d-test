@@ -29,8 +29,7 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 D = importlib.import_module('data_' + sys.argv[1])
 MID, BR = D.MID, D.BONES_REGION
-from tones import classes, dress
-CODED = ['#5FA88A', '#4E9A7C', '#73B79A', '#3F8C70', '#86C2A8', '#2F7F62']
+from tones import SHADES, classes, dress
 
 
 def read(p):
@@ -135,7 +134,7 @@ for p in sorted(report['parts'], key=lambda p: (order[key_of(p['id'])[0]], p['id
         draft = e.get('draft', not e.get('src'))
     gi = next(i for i, (r, gs) in enumerate(D.TREE.items()) for g in gs if key in g[3])
     parts.append(dress({'id': pid, 'class': 'ligament', 'layer': 'ligament', 'side': side, 'en': cap(en), 'vi': cap(vi),
-                  'color': old_colour.get(pid) or CODED[(gi * 2 + order[key]) % len(CODED)], 'natural': None, 'material': 'ligament',
+                  'color': old_colour.get(pid) or SHADES[(gi * 2 + order[key]) % len(SHADES)], 'natural': None, 'material': 'ligament',
                   'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']}))
     if key in done:
         continue

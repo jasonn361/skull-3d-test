@@ -244,8 +244,10 @@ export async function runSelfTest( app ) {
       const h = viewer.highlight;
       const f = out.selectedLook = { line: viewer.selLine.visible, rim: viewer.selRim.visible, xray: viewer.xray.visible, color: viewer.selLine.material.uniforms.uColor.value.getHexString(),
         want: h.color.getHexString(), width: viewer.selLine.material.uniforms.uWidth.value, rimWidth: viewer.selRim.material.uniforms.uWidth.value, xrayColor: viewer.xray.material.uniforms.uColor.value.getHexString(),
-        geom: viewer.selLine.geometry === viewer.parts.get( 'mandible' ).mesh.geometry };
-      check( 'the selected part has the blue outline with its rim, and the blue x-ray', viewer.fallback || ( f.line && f.rim && f.xray && f.geom && f.color === f.want && f.xrayColor === f.want
+        geom: viewer.selLine.geometry === viewer.parts.get( 'mandible' ).mesh.geometry,
+        glow: viewer.selGlow.length > 0 && viewer.selGlow.every( ( m, i ) => m.visible && m.geometry === viewer.selLine.geometry && m.material.uniforms.uColor.value.equals( h.color )
+          && m.material.uniforms.uWidth.value > ( i ? h.glow[ i - 1 ][ 0 ] : h.rimWidth ) ) };
+      check( 'the selected part has the blue outline with its rim, a glow round it and the blue x-ray', viewer.fallback || ( f.line && f.rim && f.glow && f.xray && f.geom && f.color === f.want && f.xrayColor === f.want
         && f.width >= 2 && f.width <= 3 && f.rimWidth > f.width ), JSON.stringify( f ) );
       // a new selection pulses once: the outline a little wider for a moment, then back to its
       // width and nothing left running (none with prefers-reduced-motion)
@@ -345,8 +347,8 @@ export async function runSelfTest( app ) {
     tog.off = true;
     app.setOutlines( true );
     viewer.renderNow();
-    // (the selected part's blue line and its rim: one call each)
-    const marks = () => ( viewer.selLine?.visible ? 1 : 0 ) + ( viewer.selRim?.visible ? 1 : 0 );
+    // (the selected part's blue line, its rim and the bands of the glow: one call each)
+    const marks = () => [ viewer.selLine, viewer.selRim, ...viewer.selGlow || [] ].filter( ( m ) => m?.visible ).length;
     const callsOn = viewer.lastInfo.calls, hullsOn = hulls(), linesOn = innerOn(), namedOn = named1(), marksOn = marks();
     // the ink outlines (edge-ink.js): one full-screen pass, and the parts drawn once more off
     // screen in place of the hulls (as many draws as there were hulls)
@@ -1352,12 +1354,12 @@ export async function runSelfTest( app ) {
         const hex = ( c ) => c.getHexString();
         // (2026-12-07.11) selected: own tones, own thin outline, plus the blue outline (selLine) and the x-ray
         const own = ( x ) => hex( ( app.state.look === 'coded' ? x.coded : x.natural ).base );
-        const blue = () => ( { line: viewer.selLine.visible, rim: viewer.selRim.visible, xray: viewer.xray.visible } );
+        const blue = () => ( { line: viewer.selLine.visible, rim: viewer.selRim.visible, glow: viewer.selGlow.some( ( m ) => m.visible ), xray: viewer.xray.visible } );
         const selWidth = viewer.highlight.width;
         const normalWidth = q.hullMat.uniforms.uWidth.value;
         {
           const f = out.isolate.selectedLook = { base: hex( p.mat.uniforms.uBase.value ), want: own( p ), width: p.hullMat.uniforms.uWidth.value, normalWidth, ...blue() };
-          check( 'selected (all parts shown): its own tones and outline, plus the blue outline and x-ray', f.base === f.want && f.width === normalWidth && ( viewer.fallback || ( f.line && f.rim && f.xray ) ), JSON.stringify( f ) );
+          check( 'selected (all parts shown): its own tones and outline, plus the blue outline and x-ray', f.base === f.want && f.width === normalWidth && ( viewer.fallback || ( f.line && f.rim && f.glow && f.xray ) ), JSON.stringify( f ) );
         }
         $( 'btn-isolate' ).click();
         await flight();
@@ -1370,7 +1372,7 @@ export async function runSelfTest( app ) {
           const f = out.isolate[ 'plain_' + look ] = { base: hex( u.uBase.value ), want: hex( src.base ), fx: u.uFx.value, hull: hex( h.uColor.value ), hullWant: hex( src.outline ),
             width: h.uWidth.value, normalWidth, ...blue(), stencil: p.mat.stencilRef, hullShown: p.hullMesh.visible };
           check( 'plain (' + look + '): the part alone has its own tones and outline, no blue outline, no overlay', f.base === f.want && f.fx === 1 && f.hull === f.hullWant
-            && f.width === normalWidth && ! f.line && ! f.rim && ! f.xray && f.stencil === 0 && ( f.hullShown || viewer.fallback || ! app.state.outlines ), JSON.stringify( f ) );
+            && f.width === normalWidth && ! f.line && ! f.rim && ! f.glow && ! f.xray && f.stencil === 0 && ( f.hullShown || viewer.fallback || ! app.state.outlines ), JSON.stringify( f ) );
         }
         app.setLook( 'natural' );
         app.setOutlines( false );

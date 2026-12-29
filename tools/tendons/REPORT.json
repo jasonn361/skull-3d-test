@@ -1056,11 +1056,11 @@
   },
   "muscle.quadratus_lumborum_l": {
    "from": "textbook border",
-   "tendon_share": 0.29
+   "tendon_share": 0.099
   },
   "muscle.quadratus_lumborum_r": {
    "from": "textbook border",
-   "tendon_share": 0.29
+   "tendon_share": 0.099
   },
   "muscle.rectus_abdominis_l": {
    "from": "textbook border",

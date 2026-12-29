@@ -121,12 +121,16 @@ CARDS = {
     'joint.sternocostal': touching('costal_notches', 'cartilage.costal_1', 0.6),
     'joint.temporomandibular': ('mandibular_fossa', 'head_of_mandible'),
 }
+ELSEWHERE = {'joint.sternocostal@manubrium'}     # painted by tools/landmark_levels/cage.py
 
 # the roof of the jaw's socket and the crest of the tubercle in front of it (joints_skull.py): the socket is hollow up to
 # half way between them, the tubercle bulges from there on
 ROOF, CREST = (-0.0480, 1.5812, 0.0055), (-0.0455, 1.5768, 0.0148)
 # the front and the back of the dens, where its two facets are
 FRONT, BACK = (0.0, 1.5449, -0.0033), (0.0, 1.5428, -0.0141)
+# the two faces of the tibia's lower joint surface meet at an edge that runs from front to back: a place on the malleolus and one
+# under the shaft, straight across it. VTT gives each face a name of its own (page 104), as Terminologia Anatomica does.
+MALLEOLUS, SHAFT = (-0.0528, 0.0807, -0.0377), (-0.0702, 0.0901, -0.0409)
 # the heel bone's middle and anterior facet, which the source marks as one surface with a waist: a place on either side of
 # the waist, straight across it. The middle one lies on the sustentaculum tali (Gray 1918; Wikipedia), which ends there.
 MIDDLE, ANTERIOR = (-0.0639, 0.0568, -0.0335), (-0.0688, 0.0554, -0.0304)
@@ -136,6 +140,8 @@ LANDMARKS = {
     'hip_bone.symphysial_surface': ('symphysial_surface',),
     'hip_bone.auricular_surface': ('auricular_surface_of_hip_bone',),
     'sacrum.auricular_surface': ('auricular_surface_of_sacrum',),
+    'tibia.inferior_articular_surface': toward('distal_tibia', SHAFT, MALLEOLUS),
+    'tibia.malleolar_articular_facet': toward('distal_tibia', MALLEOLUS, SHAFT),
     'fibula.malleolar_articular_facet': ('lateral_malleolus',),
     'talus.lateral_malleolar_facet': facing('trochlea_of_talus', 'fibula'),
     'calcaneus.posterior_talar_facet': ('subtalar',),
@@ -175,11 +181,10 @@ LANDMARKS = {
     **{f'{v}.inferior_articular_facet': facing('zygapophysial', SPINE[SPINE.index(v) + 1]) for v in LOINS},
     # --- ribs and breastbone. The head is the thick end that carries the two facets with the ridge between them, the
     # tubercle the bump that carries the facet for the vertebra's transverse process and a rough part beside it (Gray 1918;
-    # TeachMeAnatomy, "The ribs"); the ridge and the neck are painted by tools/landmark_levels/cage.py. The first, second,
-    # tenth, eleventh and twelfth rib have fewer landmarks.
+    # TeachMeAnatomy, "The ribs"); the ridge, the neck and the two facets of the second rib's head (one ground here) are painted
+    # by tools/landmark_levels/cage.py, as are the notches of the manubrium. The first, eleventh and twelfth rib have fewer landmarks.
     **{f'rib_{i}_{s}.head': grown('heads_of_ribs', 3.5) for i in range(1, 13) for s in SIDES},
-    **{f'rib_{i}_{s}.tubercle': grown('tubercles_of_ribs', 3.0) for i in (1, *range(3, 10)) for s in SIDES},
+    **{f'rib_{i}_{s}.tubercle': grown('tubercles_of_ribs', 3.0) for i in range(1, 11) for s in SIDES},
     **{f'rib_{i}_{s}.articular_facets_of_head': ('heads_of_ribs',) for i in range(3, 10) for s in SIDES},
-    'manubrium.costal_notches': touching('costal_notches', 'cartilage.costal_1', 0.6),
     'sternum_body.costal_notches': ('costal_notches',),
 }

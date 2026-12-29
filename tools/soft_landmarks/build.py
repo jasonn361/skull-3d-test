@@ -43,6 +43,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(HERE, '..', 'pelvis'))
 from geom import region_from_field, region_area_mm2, field_of_mark, r5  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', 'tendons'))
+import manual  # noqa: E402  (tools/tendons: where a muscle's tendon begins)
 sys.path.insert(0, HERE)
 import attach_names  # noqa: E402  (the names of the attachment landmarks: no model work, so it has its own check)
 
@@ -393,8 +395,9 @@ ON_BOTH = 0.006
 # (a muscle of closed bodies that cover one another: on each rib only the body that lies closest to it, elsewhere every one of them,
 # each this far past its own closest gap)
 BY_BODY = {'muscle.latissimus_dorsi': 0.004}
-# (its tendon hangs over the inner lip of the iliac crest: by the usual band the area had a gap there)
-WIDER = {('muscle.quadratus_lumborum', 'origin'): 0.0055}
+# (its whole lower end, this far up from the line along which it arises: the iliac crest and, beside it, the lower band of the iliolumbar
+# ligament (Gray; VTT p. 65 names the crest). By nearness to the crest alone its outer corner was the whole area)
+ALONG = {('muscle.quadratus_lumborum', 'origin'): (manual.QUADRATUS_BASE, 0.005)}
 # the flat muscles of the back arise from the spinous processes and the ligaments between them (VTT p. 67 to 69: "mỏm gai và dây chằng
 # gian gai"), so their whole border on the middle line is their origin: a band `BORDER` wide on both faces, as far as the border keeps
 # closer to the middle line than MIDLINE (m)
@@ -663,7 +666,7 @@ def paint_bones(rid, part, targets, points, kind):
     far = {lv: field_to(np.vstack([P for P in other if P is not None]), meshes(rid, lv)[part]['v']) for lv in LEVELS} if other else None
     for bone, P in of.items():
         P = np.vstack(P); rib = bone.startswith('rib_'); end = far and rib
-        f, gap = lying(rid, part, P, ON_BOTH if end else WIDER.get((entity, kind))); least = gap if least is None else min(least, gap)
+        f, gap = lying(rid, part, P, ON_BOTH if end else None); least = gap if least is None else min(least, gap)
         if f is None or gap > NEAR:
             continue
         if entity in BY_BODY:
@@ -673,6 +676,13 @@ def paint_bones(rid, part, targets, points, kind):
             f = {lv: np.maximum(f[lv], np.linalg.norm(meshes(rid, lv)[part]['v'] - tip, axis=1) - FREE_END[entity, kind]) for lv in LEVELS}
         got.append({lv: tidy(meshes(rid, lv)[part], f[lv]) for lv in LEVELS})
     return ({lv: np.min([f[lv] for f in got], axis=0) for lv in LEVELS} if got else None), least
+
+
+def paint_along(rid, part, line, band):
+    """{lv: field} of an end that lies along a line (of the right side), on all its faces"""
+    q = np.array(line) * ([-1, 1, 1] if part.endswith('_l') else [1, 1, 1]); t = np.linspace(0, len(q) - 1, 40 * len(q)); i = np.minimum(t.astype(int), len(q) - 2); u = (t - i)[:, None]
+    P = q[i] * (1 - u) + q[i + 1] * u
+    return {lv: field_to(P, meshes(rid, lv)[part]['v']) - band for lv in LEVELS}, 0.0
 
 
 def by_body(rid, part, P, band, one):
@@ -714,6 +724,8 @@ def paint(rid, part, targets, others, kind=None):
         rest = [x for x in rest if x[0] != 'occipital_bone']; h, gap = paint_bones(rid, part, rest, points, kind) if rest else (None, 0.0)
         some = [x for x in (f, g, h) if x]
         return ({lv: np.min([x[lv] for x in some], axis=0) for lv in LEVELS} if some else None), gap
+    if (entity, kind) in ALONG:
+        return paint_along(rid, part, *ALONG[entity, kind])
     if entity in EACH_BONE and kind:
         return paint_bones(rid, part, targets, points, kind)
     at = [str(mark or '').startswith('at:') for _, mark in targets]      # (tools/sheets/landmarks.py names a stretch of the ulna's back border by its two heights)
