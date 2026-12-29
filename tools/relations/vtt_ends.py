@@ -40,6 +40,19 @@ T3, and our model lies on C6 to T2; its action speaks of "the upper ribs", since
 It is the one muscle whose model had to move, a rib higher (tools/trunk_muscles/sps_ribs.py), and whose Play raised
 ribs that are no longer its own (tools/motions/known.py: ribs 1 to 4 now).
 
+On 2026-12-28 the pages on the muscles of head, neck and trunk were read again, this time with what each muscle does and
+with the pelvic floor (p. 334 to 340), which the first reading had left out (the whole list:
+/muscle-models/vtt-survey-head-neck-trunk.md of the project files). Nine Vietnamese lines follow the book since then, each
+where a second text says the same, and their English says what the English books say: what the internal intercostals, the rotatores, the multifidus, the interspinales and the
+intertransversarii do (their Plays showed the book's movement already), where the obliquus capitis superior ends and the
+ischiocavernosus arises, and the three to five tendinous intersections of rectus abdominis. What only the book says is
+left out, as a disputed fact is: that the internal intercostals of the upper four or five spaces raise the ribs (p. 58), that
+the intertransversarii extend the spine (p. 71), the count of vertebrae the semispinalis and the multifidus cross (p. 70),
+and "ngành ngồi mu" for the superficial transverse perineal muscle, where three texts name the ischial ramus, its back part
+(p. 337). The subcostal muscles raise the ribs in the book (p. 59) and lower them in every other text read (Gray's 41st
+edition by way of Elsevier's Complete Anatomy, StatPearls, TeachMeAnatomy, Wikipedia, a university's tables; Y Hà Nội gives
+them no action): the Vietnamese line names no direction, the English one says that they lower them, and their Play shows that.
+
     python3 tools/relations/vtt_ends.py            writes what differs, says what it wrote
     python3 tools/relations/vtt_ends.py --check    writes nothing; exit 1 when something is left to do
 
@@ -136,6 +149,49 @@ FACTS = {
         bones=RIBS, sources=[VTT, YHN_TRUNK]),
     ('back_muscles', 'f.serratus_posterior_superior.action'): dict(
         vi='Nâng các xương sườn trên.', en='Elevates the upper ribs.', sources=[VTT, 'tma-back-intermediate', 'wp-serratus-posterior-superior']),
+    # ---- 2026-12-28: what the muscles do, and the pelvic floor
+    # internal intercostals, p. 58: "hạ sườn trong động tác thở ra". (The line said only that they steady the ribs in quiet
+    # breathing, which one text says and Wikipedia does not)
+    ('thorax_muscles', 'f.internal_intercostals.action'): dict(
+        vi='Hạ các xương sườn khi thở ra.', en='Depress the ribs during forced expiration.',
+        sources=[VTT, 'tma-thoracic-cage-muscles', 'wp-internal-intercostal']),
+    # subcostal muscles, p. 59: "nâng xương sườn nên là cơ hít vào"; every other text: they lower the ribs. The Vietnamese line
+    # names no direction; the English one says what every English book says
+    ('thorax_muscles', 'f.subcostales.action'): dict(
+        vi='Vận động các xương sườn khi thở.', en='Depress the ribs during expiration.',
+        sources=[VTT, 'tma-thoracic-cage-muscles', 'wp-subcostales']),
+    # rectus abdominis, p. 63: "có 3 - 5 trẽ gân ngang"; the English books: three, "sometimes one or two additional" ones
+    ('thorax_muscles', 'f.rectus_abdominis.tendinous_intersections'): dict(
+        vi='Ba đến năm trẽ gân ngang chia cơ thẳng bụng thành nhiều múi; ba trẽ gân thường gặp nằm ngang mức rốn, ngang đầu mỏm mũi kiếm '
+           'và ở khoảng giữa hai mức này; các trẽ gân này dính chặt vào lá trước bao cơ thẳng bụng.',
+        en='Three tendinous intersections divide rectus abdominis into bellies: one at the level of the umbilicus, one at the tip of the '
+           'xiphoid process and one about midway between; they are fused to the anterior layer of the rectus sheath.',
+        sources=[VTT, 'wp-tendinous-intersection', 'kh-anterior-abdominal-muscles']),
+    # semispinalis, multifidus and rotatores, p. 70: "Chức năng: các cơ này là xoay cột sống"
+    ('back_muscles', 'f.rotatores.action'): dict(
+        vi='Xoay cột sống; có nhiều thụ thể cảm giác bản thể, giúp nhận biết vị trí của các đốt sống.',
+        en='Rotate the vertebral column; they are rich in proprioceptors and sense the position of the vertebrae.',
+        sources=[VTT, 'elsevier-rotatores', 'kh-rotatores', 'tma-back-intrinsic', 'wp-rotatores']),
+    ('back_muscles', 'f.multifidus.action'): dict(
+        vi='Duỗi, nghiêng sang bên và xoay cột sống.', en='Extends the vertebral column, flexes it laterally and rotates it.',
+        sources=[VTT, 'openstax-ap2e-axial-muscles', 'wp-multifidus']),
+    # interspinales, p. 71: "tác dụng duỗi cột sống"
+    ('back_muscles', 'f.interspinales.action'): dict(
+        vi='Duỗi và giữ vững cột sống.', en='Extend and stabilise the vertebral column.',
+        sources=[VTT, 'elsevier-interspinales-lumborum', 'tma-back-intrinsic', 'openstax-ap2e-axial-muscles']),
+    # intertransversarii, p. 71: "tác dụng duỗi và nghiêng cột sống"; no other text has them extend it
+    ('back_muscles', 'f.intertransversarii.action'): dict(
+        vi='Nghiêng cột sống sang bên và giữ vững cột sống.', en='Flex the vertebral column laterally and stabilise it.',
+        sources=[VTT, 'wp-intertransversarii', 'radiopaedia-intertransversarii', 'tma-back-intrinsic', 'openstax-ap2e-axial-muscles']),
+    # obliquus capitis superior, p. 36: "Bám tận: đường gáy trên và dưới xương chẩm"
+    ('neck_muscles', 'f.muscle.obliquus_capitis_superior.insertion'): dict(
+        vi='Bám tận: xương chẩm, giữa đường gáy trên và đường gáy dưới.', en='Insertion: the occipital bone between the superior and inferior nuchal lines.',
+        bones=['occipital_bone.superior_nuchal_line', 'occipital_bone.inferior_nuchal_line'],
+        sources=[VTT, 'tma-suboccipital', 'wp-obliquus-capitis-superior']),
+    # ischiocavernosus, p. 337: "bám ở ụ ngồi và ngành ngồi mu"
+    ('pelvic_muscles', 'f.ischiocavernosus.origin'): dict(
+        vi='Nguyên ủy: ụ ngồi và ngành ngồi mu.', en='Origin: the ischial tuberosity and the ischiopubic ramus.',
+        bones=['hip_bone.ischial_tuberosity', 'hip_bone.ischiopubic_ramus'], sources=[VTT, 'wp-ischiocavernosus', 'kh-ischiocavernosus']),
 }
 
 # (pack, muscle, place): a bone's rows that name another end in each language. The pack keeps one row for each, with its "langs"
@@ -156,6 +212,15 @@ LINES = {
         'f.upper_limb_muscles.pectoralis_major.origin.2'],
 }
 
+# (pack, tip): a memory tip that said what its fact said before
+TIPS = {
+    # "mỗi cơ được ba trẽ gân ngang chia": three to five in the book (p. 63), the three above the navel make the six. English: three
+    ('thorax_muscles', 'muscle.rectus_abdominis.t1'): dict(
+        vi='“Sáu múi” bụng là hai cơ thẳng bụng: ở phía trên rốn, ba trẽ gân ngang thường gặp chia mỗi cơ thành ba múi.',
+        en='The “six-pack” is the two recti, each divided by three tendinous intersections into three bellies above the umbilicus.',
+        sources=[VTT, 'wp-tendinous-intersection', 'kh-anterior-abdominal-muscles']),
+}
+
 # texts read for the lines above that the app did not name yet
 SOURCES = [{
     'id': 'wp-flexor-carpi-radialis', 'title': 'Flexor carpi radialis muscle (Wikipedia)', 'publisher': 'wikipedia',
@@ -167,6 +232,23 @@ SOURCES = [{
 }, {
     'id': 'gray1918-forearm-muscles', 'title': "Gray's Anatomy (1918): The Muscles and Fasciae of the Forearm (theodora.com)", 'publisher': 'gray',
     'url': 'https://theodora.com/anatomy/the_muscles_and_fasciae_of_the_forearm.html', 'licence': 'public domain text', 'use': 'cite', 'lang': 'en',
+}, {
+    'id': 'wp-obliquus-capitis-superior', 'title': 'Obliquus capitis superior muscle (Wikipedia)', 'publisher': 'wikipedia',
+    'url': 'https://en.wikipedia.org/wiki/Obliquus_capitis_superior_muscle', 'licence': 'CC BY-SA 4.0', 'use': 'adapt', 'lang': 'en',
+}, {
+    'id': 'elsevier-rotatores', 'title': 'Rotatores (Elsevier Complete Anatomy)', 'publisher': 'elsevier',
+    'url': 'https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/rotatores-left/16970',
+    'licence': 'read and cite only', 'use': 'cite', 'lang': 'en',
+}, {
+    'id': 'kh-rotatores', 'title': 'Rotatores muscles (Kenhub)', 'publisher': 'kenhub',
+    'url': 'https://www.kenhub.com/en/library/anatomy/rotatores-muscles', 'licence': 'read and cite only', 'use': 'cite', 'lang': 'en',
+}, {
+    'id': 'elsevier-interspinales-lumborum', 'title': 'Interspinales lumborum muscles (Elsevier Complete Anatomy)', 'publisher': 'elsevier',
+    'url': 'https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/interspinales-lumborum-muscles-right/16598',
+    'licence': 'read and cite only', 'use': 'cite', 'lang': 'en',
+}, {
+    'id': 'radiopaedia-intertransversarii', 'title': 'Intertransversarii muscle group (Radiopaedia)', 'publisher': 'radiopaedia',
+    'url': 'https://radiopaedia.org/articles/intertransversarii-muscle-group', 'licence': 'CC BY-NC-SA 3.0', 'use': 'cite', 'lang': 'en',
 }]
 
 LAYOUTS = ({'separators': (',', ':')}, {}, {'indent': 1}, {'indent': 2})
@@ -192,7 +274,7 @@ def main():
     check, done = '--check' in sys.argv, []
     known, layout = load('content/sources.json')
     have = {s['id'] for s in known['sources']}
-    for ref in sorted({ref for spec in FACTS.values() for ref in spec['sources']} - have - {s['id'] for s in SOURCES}):
+    for ref in sorted({ref for spec in [*FACTS.values(), *TIPS.values()] for ref in spec['sources']} - have - {s['id'] for s in SOURCES}):
         raise SystemExit(ref + ': a source that content/sources.json lacks')
     more = [s for s in SOURCES if s['id'] not in have]
     if more:
@@ -277,6 +359,27 @@ def main():
             done.append(path + ': ' + ', '.join(changed))
             if not check:
                 save(path, doc, layout)
+    for pack in sorted({pack for pack, _ in TIPS}):
+        path = 'content/%s/tips.json' % pack
+        doc, layout = load(path)
+        changed = []
+        for part in doc['parts'].values():
+            for tip in part.get('tips', []):
+                spec = TIPS.get((pack, tip.get('id')))
+                if not spec:
+                    continue
+                was = json.dumps(tip, ensure_ascii=False, sort_keys=True)
+                tip['text'] = {**tip['text'], 'vi': spec['vi'], 'en': spec['en']}
+                tip['origin']['sources'] = [{'ref': ref} for ref in spec['sources']]
+                if json.dumps(tip, ensure_ascii=False, sort_keys=True) != was:
+                    changed.append(tip['id'])
+        for key in TIPS:
+            if key[0] == pack and not any(tip.get('id') == key[1] for part in doc['parts'].values() for tip in part.get('tips', [])):
+                raise SystemExit('%s: no tip %s' % (path, key[1]))
+        if changed:
+            done.append(path + ': ' + ', '.join(changed))
+            if not check:
+                save(path, doc, layout)
     for pack in sorted({pack for pack, *_ in ROWS}):
         path = 'content/%s/relations.json' % pack
         doc, layout = load(path)
@@ -301,7 +404,7 @@ def main():
                 save(path, doc, layout)
     for line in done:
         print(('left to do: ' if check else 'done: ') + line)
-    print('MUSCLE ENDS: %s (%d facts, %d rows)' % ('FAIL' if done and check else 'PASS', len(FACTS), len(ROWS)))
+    print('MUSCLE ENDS: %s (%d facts, %d rows, %d tips)' % ('FAIL' if done and check else 'PASS', len(FACTS), len(ROWS), len(TIPS)))
     sys.exit(1 if done and check else 0)
 
 

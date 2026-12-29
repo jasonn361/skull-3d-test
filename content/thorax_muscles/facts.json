@@ -392,12 +392,15 @@
    },
    "bones": [],
    "text": {
-    "vi": "Giữ vững các xương sườn khi thở bình thường.",
-    "en": "Stabilise the ribs during quiet breathing."
+    "vi": "Hạ các xương sườn khi thở ra.",
+    "en": "Depress the ribs during forced expiration."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "tma-thoracic-cage-muscles"
     },
@@ -1896,12 +1899,15 @@
    },
    "bones": [],
    "text": {
-    "vi": "Hạ các xương sườn khi thở ra.",
+    "vi": "Vận động các xương sườn khi thở.",
     "en": "Depress the ribs during expiration."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "tma-thoracic-cage-muscles"
     },
@@ -2141,12 +2147,15 @@
     "xiphoid_process"
    ],
    "text": {
-    "vi": "Ba trẽ gân ngang chia cơ thẳng bụng thành nhiều múi: một ngang mức rốn, một ngang đầu mỏm mũi kiếm và một ở khoảng giữa; các trẽ gân này dính chặt vào lá trước bao cơ thẳng bụng.",
+    "vi": "Ba đến năm trẽ gân ngang chia cơ thẳng bụng thành nhiều múi; ba trẽ gân thường gặp nằm ngang mức rốn, ngang đầu mỏm mũi kiếm và ở khoảng giữa hai mức này; các trẽ gân này dính chặt vào lá trước bao cơ thẳng bụng.",
     "en": "Three tendinous intersections divide rectus abdominis into bellies: one at the level of the umbilicus, one at the tip of the xiphoid process and one about midway between; they are fused to the anterior layer of the rectus sheath."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "wp-tendinous-intersection"
     },

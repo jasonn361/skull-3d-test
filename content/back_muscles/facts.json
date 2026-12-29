@@ -1901,12 +1901,15 @@
    },
    "bones": [],
    "text": {
-    "vi": "Duỗi và nghiêng cột sống sang bên.",
-    "en": "Extends the vertebral column and flexes it laterally."
+    "vi": "Duỗi, nghiêng sang bên và xoay cột sống.",
+    "en": "Extends the vertebral column, flexes it laterally and rotates it."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "openstax-ap2e-axial-muscles"
     },
@@ -2039,12 +2042,21 @@
    },
    "bones": [],
    "text": {
-    "vi": "Có nhiều thụ thể cảm giác bản thể, giúp nhận biết vị trí của các đốt sống.",
-    "en": "Rich in proprioceptors: they sense the position of the vertebrae."
+    "vi": "Xoay cột sống; có nhiều thụ thể cảm giác bản thể, giúp nhận biết vị trí của các đốt sống.",
+    "en": "Rotate the vertebral column; they are rich in proprioceptors and sense the position of the vertebrae."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "elsevier-rotatores"
+    },
+    {
+     "ref": "kh-rotatores"
+    },
     {
      "ref": "tma-back-intrinsic"
     },
@@ -2211,12 +2223,18 @@
    },
    "bones": [],
    "text": {
-    "vi": "Giữ vững cột sống.",
-    "en": "Stabilise the vertebral column."
+    "vi": "Duỗi và giữ vững cột sống.",
+    "en": "Extend and stabilise the vertebral column."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "elsevier-interspinales-lumborum"
+    },
     {
      "ref": "tma-back-intrinsic"
     },
@@ -2357,20 +2375,26 @@
    },
    "bones": [],
    "text": {
-    "vi": "Giữ vững cột sống.",
-    "en": "Stabilise the vertebral column."
+    "vi": "Nghiêng cột sống sang bên và giữ vững cột sống.",
+    "en": "Flex the vertebral column laterally and stabilise it."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-intertransversarii"
+    },
+    {
+     "ref": "radiopaedia-intertransversarii"
+    },
+    {
      "ref": "tma-back-intrinsic"
     },
     {
      "ref": "openstax-ap2e-axial-muscles"
-    },
-    {
-     "ref": "wp-intertransversarii"
     }
    ],
    "neighbours": []

@@ -28,23 +28,148 @@
         "en": "Superficial back muscles"
        },
        "children": [
-        "muscle.trapezius_r",
-        "muscle.trapezius_l",
-        "muscle.latissimus_dorsi_r",
-        "muscle.latissimus_dorsi_l",
-        "muscle.rhomboid_major_r",
-        "muscle.rhomboid_major_l",
-        "muscle.rhomboid_minor_r",
-        "muscle.rhomboid_minor_l",
-        "muscle.levator_scapulae_r",
-        "muscle.levator_scapulae_l"
+        {
+         "kind": "group",
+         "id": "m_back_superficial_1",
+         "langs": [
+          "vi"
+         ],
+         "label": {
+          "vi": "Lớp thứ nhất",
+          "en": "First layer"
+         },
+         "full": {
+          "vi": "Các cơ lưng lớp nông: lớp thứ nhất",
+          "en": "Superficial back muscles: first layer"
+         },
+         "children": [
+          "muscle.trapezius_r",
+          "muscle.trapezius_l",
+          "muscle.latissimus_dorsi_r",
+          "muscle.latissimus_dorsi_l"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "m_back_superficial_2",
+         "langs": [
+          "vi"
+         ],
+         "label": {
+          "vi": "Lớp thứ hai",
+          "en": "Second layer"
+         },
+         "full": {
+          "vi": "Các cơ lưng lớp nông: lớp thứ hai",
+          "en": "Superficial back muscles: second layer"
+         },
+         "children": [
+          "muscle.levator_scapulae_r",
+          "muscle.levator_scapulae_l",
+          "muscle.rhomboid_major_r",
+          "muscle.rhomboid_major_l",
+          "muscle.rhomboid_minor_r",
+          "muscle.rhomboid_minor_l"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "m_back_intermediate",
+         "langs": [
+          "vi"
+         ],
+         "label": {
+          "vi": "Lớp thứ ba",
+          "en": "Intermediate back muscles"
+         },
+         "full": {
+          "vi": "Các cơ lưng lớp nông: lớp thứ ba",
+          "en": "Intermediate back muscles"
+         },
+         "find": [
+          "Các cơ lưng lớp giữa"
+         ],
+         "children": [
+          "muscle.serratus_posterior_superior_r",
+          "muscle.serratus_posterior_superior_l",
+          "muscle.serratus_posterior_inferior_r",
+          "muscle.serratus_posterior_inferior_l"
+         ]
+        },
+        {
+         "part": "muscle.trapezius_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.trapezius_l",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.latissimus_dorsi_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.latissimus_dorsi_l",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.levator_scapulae_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.levator_scapulae_l",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.rhomboid_major_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.rhomboid_major_l",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.rhomboid_minor_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.rhomboid_minor_l",
+         "langs": [
+          "en"
+         ]
+        }
        ]
       },
       {
        "kind": "group",
        "id": "m_back_intermediate",
+       "langs": [
+        "en"
+       ],
        "label": {
-        "vi": "Các cơ lưng lớp giữa",
+        "vi": "Lớp thứ ba",
+        "en": "Intermediate back muscles"
+       },
+       "full": {
+        "vi": "Các cơ lưng lớp nông: lớp thứ ba",
         "en": "Intermediate back muscles"
        },
        "children": [
@@ -61,10 +186,16 @@
         "vi": "Các cơ lưng lớp sâu",
         "en": "Deep (intrinsic) back muscles"
        },
+       "find": [
+        "các cơ cạnh sống"
+       ],
        "children": [
         {
          "kind": "group",
          "id": "m_splenius",
+         "langs": [
+          "en"
+         ],
          "label": {
           "vi": "Các cơ gối",
           "en": "Splenius muscles"
@@ -80,6 +211,10 @@
          "kind": "group",
          "id": "m_erector_spinae",
          "label": {
+          "vi": "Lớp thứ nhất: cơ dựng sống",
+          "en": "Erector spinae"
+         },
+         "full": {
           "vi": "Cơ dựng sống",
           "en": "Erector spinae"
          },
@@ -96,6 +231,10 @@
          "kind": "group",
          "id": "m_transversospinales",
          "label": {
+          "vi": "Lớp thứ hai: các cơ ngang gai",
+          "en": "Transversospinales"
+         },
+         "full": {
           "vi": "Các cơ ngang gai",
           "en": "Transversospinales"
          },
@@ -112,14 +251,38 @@
          "kind": "group",
          "id": "m_segmental",
          "label": {
-          "vi": "Các cơ đốt sống",
+          "vi": "Lớp thứ ba",
           "en": "Segmental muscles"
          },
+         "full": {
+          "vi": "Các cơ lưng lớp sâu: lớp thứ ba",
+          "en": "Segmental muscles"
+         },
+         "find": [
+          "Các cơ đốt sống"
+         ],
          "children": [
           "muscle.interspinales_r",
           "muscle.interspinales_l",
           "muscle.intertransversarii_r",
           "muscle.intertransversarii_l"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "m_splenius",
+         "langs": [
+          "vi"
+         ],
+         "label": {
+          "vi": "Các cơ gối",
+          "en": "Splenius muscles"
+         },
+         "children": [
+          "muscle.splenius_capitis_r",
+          "muscle.splenius_capitis_l",
+          "muscle.splenius_cervicis_r",
+          "muscle.splenius_cervicis_l"
          ]
         }
        ]

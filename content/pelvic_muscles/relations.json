@@ -76,35 +76,20 @@
    "fact": "f.external_anal_sphincter.nerve"
   },
   {
+   "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischial_tuberosity",
+   "type": "origin",
+   "a": "muscle.ischiocavernosus",
+   "b": "hip_bone.ischial_tuberosity",
+   "depth": "core",
+   "fact": "f.ischiocavernosus.origin"
+  },
+  {
    "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischiopubic_ramus",
    "type": "origin",
    "a": "muscle.ischiocavernosus",
    "b": "hip_bone.ischiopubic_ramus",
    "depth": "core",
    "fact": "f.ischiocavernosus.origin"
-  },
-  {
-   "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischial_tuberosity",
-   "type": "origin",
-   "a": "muscle.ischiocavernosus",
-   "b": "hip_bone.ischial_tuberosity",
-   "text": {
-    "vi": "Nguyên ủy: ụ ngồi.",
-    "en": "Origin: the ischial tuberosity."
-   },
-   "depth": "core",
-   "status": "cross_checked",
-   "sources": [
-    {
-     "ref": "kh-ischiocavernosus"
-    },
-    {
-     "ref": "wp-ischiocavernosus"
-    }
-   ],
-   "more_facts": [
-    "f.ischiocavernosus.origin"
-   ]
   },
   {
    "id": "r.muscle.ischiocavernosus.innervated_by.nerve.pudendal",

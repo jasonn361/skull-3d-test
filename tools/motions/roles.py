@@ -241,7 +241,7 @@ ROLES = {
     'external_intercostals': (TC, 'Raise the ribs to breathe in.', 'Nâng các xương sườn khi hít vào.', [('elevat',), ('inspiration', 'inhal')]),
     'internal_intercostals': (TC, 'Pull the ribs down to breathe out forcefully.', 'Kéo các xương sườn xuống khi thở ra gắng sức.', [('depress',), ('expiration', 'exhal')]),
     'innermost_intercostals': (TC, 'Work with the internal intercostals in breathing out.', 'Khi thở ra, phối hợp với các cơ gian sườn trong.', [('innermost',), ('internal intercostal',)]),
-    'subcostales': (TC, 'Help pull the ribs down.', 'Góp phần kéo các xương sườn xuống.', [('subcostal',), ('depress',)]),
+    'subcostales': (TC, 'Help pull the ribs down.', 'Góp phần vào cử động của thành ngực khi thở.', [('subcostal',), ('depress',)]),  # (Vietnamese: VTT p. 59 has them raise the ribs, the other texts lower them: no direction)
     'transversus_thoracis': (TC, 'Pulls the ribs down in breathing out.', 'Kéo các xương sườn xuống khi thở ra.', [('depress',), ('rib',)]),
     'diaphragm': (DI, 'The main muscle of breathing: as it contracts it flattens, the chest expands and air flows into the lungs.', 'Cơ hô hấp chính: khi co, cơ này hạ xuống, lồng ngực rộng ra và không khí đi vào phổi.', [('inspiration', 'breath'), ('contract',)]),
     'external_oblique': (AW, 'Bends and turns the trunk and compresses the abdomen (as in coughing, breathing out forcefully and straining).', 'Gấp và xoay thân, ép ổ bụng (khi ho, thở ra mạnh, rặn).', [('rotat',), ('abdominal',)]),

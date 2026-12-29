@@ -28,18 +28,141 @@
         "en": "Muscles of the thoracic wall"
        },
        "children": [
-        "muscle.external_intercostals_r",
-        "muscle.external_intercostals_l",
-        "muscle.internal_intercostals_r",
-        "muscle.internal_intercostals_l",
-        "muscle.innermost_intercostals_r",
-        "muscle.innermost_intercostals_l",
-        "muscle.subcostales_r",
-        "muscle.subcostales_l",
-        "muscle.transversus_thoracis_r",
-        "muscle.transversus_thoracis_l",
-        "muscle.levatores_costarum_r",
-        "muscle.levatores_costarum_l"
+        {
+         "kind": "group",
+         "id": "m_thoracic_wall_outer",
+         "langs": [
+          "vi"
+         ],
+         "label": {
+          "vi": "Lớp ngoài",
+          "en": "Outer layer"
+         },
+         "full": {
+          "vi": "Các cơ thành ngực: lớp ngoài",
+          "en": "Muscles of the thoracic wall: outer layer"
+         },
+         "children": [
+          "muscle.external_intercostals_r",
+          "muscle.external_intercostals_l",
+          "muscle.levatores_costarum_r",
+          "muscle.levatores_costarum_l"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "m_thoracic_wall_middle",
+         "langs": [
+          "vi"
+         ],
+         "label": {
+          "vi": "Lớp giữa",
+          "en": "Middle layer"
+         },
+         "full": {
+          "vi": "Các cơ thành ngực: lớp giữa",
+          "en": "Muscles of the thoracic wall: middle layer"
+         },
+         "children": [
+          "muscle.internal_intercostals_r",
+          "muscle.internal_intercostals_l"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "m_thoracic_wall_inner",
+         "langs": [
+          "vi"
+         ],
+         "label": {
+          "vi": "Lớp trong",
+          "en": "Inner layer"
+         },
+         "full": {
+          "vi": "Các cơ thành ngực: lớp trong",
+          "en": "Muscles of the thoracic wall: inner layer"
+         },
+         "children": [
+          "muscle.innermost_intercostals_r",
+          "muscle.innermost_intercostals_l",
+          "muscle.subcostales_r",
+          "muscle.subcostales_l",
+          "muscle.transversus_thoracis_r",
+          "muscle.transversus_thoracis_l"
+         ]
+        },
+        {
+         "part": "muscle.external_intercostals_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.external_intercostals_l",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.internal_intercostals_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.internal_intercostals_l",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.innermost_intercostals_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.innermost_intercostals_l",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.subcostales_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.subcostales_l",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.transversus_thoracis_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.transversus_thoracis_l",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.levatores_costarum_r",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.levatores_costarum_l",
+         "langs": [
+          "en"
+         ]
+        }
        ]
       },
       "muscle.diaphragm"

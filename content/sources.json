@@ -16898,6 +16898,69 @@
    "lang": "en",
    "use": "cite",
    "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "kh-neck-muscles",
+   "title": "Muscles of the neck: an overview (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/muscles-of-the-neck-an-overview",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-facial-muscles",
+   "title": "Facial muscles (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Facial_muscles",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-obliquus-capitis-superior",
+   "title": "Obliquus capitis superior muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Obliquus_capitis_superior_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-rotatores",
+   "title": "Rotatores (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/rotatores-left/16970",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-rotatores",
+   "title": "Rotatores muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/rotatores-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-interspinales-lumborum",
+   "title": "Interspinales lumborum muscles (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/interspinales-lumborum-muscles-right/16598",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-intertransversarii",
+   "title": "Intertransversarii muscle group (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/intertransversarii-muscle-group",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

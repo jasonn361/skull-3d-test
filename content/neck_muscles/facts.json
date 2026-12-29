@@ -2204,23 +2204,24 @@
     "en": "obliquus capitis superior"
    },
    "text": {
-    "vi": "Bám tận: xương chẩm, ở phần ngoài đường gáy dưới.",
-    "en": "Insertion: the occipital bone at the lateral part of the inferior nuchal line."
+    "vi": "Bám tận: xương chẩm, giữa đường gáy trên và đường gáy dưới.",
+    "en": "Insertion: the occipital bone between the superior and inferior nuchal lines."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
      "ref": "tma-suboccipital"
     },
     {
-     "ref": "vtt-bai-giang-giai-phau-2026"
+     "ref": "wp-obliquus-capitis-superior"
     }
    ],
    "bones": [
+    "occipital_bone.superior_nuchal_line",
     "occipital_bone.inferior_nuchal_line"
    ]
   },
@@ -4043,23 +4044,23 @@
    "about": "hn_superficial_neck",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ nông vùng cổ gồm cơ bám da cổ và cơ ức đòn chũm.",
+    "vi": "Lớp nông của các cơ cổ trước bên gồm cơ bám da cổ và cơ ức đòn chũm.",
     "en": "Superficial muscles of the neck: platysma, sternocleidomastoid."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
-    },
-    {
-     "ref": "tma-posterior-triangle"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
      "ref": "tyh-co-mac-co-than"
     },
     {
-     "ref": "vtt-bai-giang-giai-phau-2026"
+     "ref": "kh-neck-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
     }
    ]
   },
@@ -4068,23 +4069,23 @@
    "about": "hn_infrahyoid",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ dưới móng gồm cơ ức móng, cơ vai móng, cơ ức giáp và cơ giáp móng.",
-    "en": "Infrahyoid muscles: sternohyoid, omohyoid, sternothyroid, thyrohyoid."
+    "vi": "Các cơ dưới móng gồm cơ ức móng, cơ ức giáp, cơ giáp móng và cơ vai móng.",
+    "en": "Infrahyoid muscles: sternohyoid, sternothyroid, thyrohyoid, omohyoid."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
-    },
-    {
-     "ref": "tma-infrahyoid"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
      "ref": "tyh-co-mac-co-than"
     },
     {
-     "ref": "vtt-bai-giang-giai-phau-2026"
+     "ref": "kh-neck-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
     }
    ]
   },
@@ -4093,20 +4094,23 @@
    "about": "hn_prevertebral",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ trước cột sống gồm cơ dài cổ, cơ dài đầu và cơ thẳng đầu trước.",
-    "en": "Prevertebral muscles: longus colli, longus capitis, rectus capitis anterior."
+    "vi": "Các cơ trước cột sống gồm cơ thẳng đầu trước, cơ thẳng đầu bên, cơ dài đầu và cơ dài cổ.",
+    "en": "Prevertebral muscles: rectus capitis anterior, rectus capitis lateralis, longus capitis, longus colli."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "kh-neck-muscles"
     },
     {
      "ref": "tma-prevertebral"
-    },
-    {
-     "ref": "vtt-bai-giang-giai-phau-2026"
     }
    ]
   },
@@ -4115,20 +4119,23 @@
    "about": "hn_lateral_vertebral",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ bên cột sống gồm cơ thẳng đầu bên, cơ bậc thang trước, cơ bậc thang giữa và cơ bậc thang sau.",
-    "en": "Lateral vertebral muscles: rectus capitis lateralis, scalenus anterior, scalenus medius, scalenus posterior."
+    "vi": "Các cơ bên cột sống gồm cơ bậc thang trước, cơ bậc thang giữa và cơ bậc thang sau.",
+    "en": "Lateral vertebral muscles: scalenus anterior, scalenus medius, scalenus posterior."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "kh-neck-muscles"
     },
     {
      "ref": "tma-scalene"
-    },
-    {
-     "ref": "vtt-bai-giang-giai-phau-2026"
     }
    ]
   },
@@ -4137,20 +4144,23 @@
    "about": "hn_suboccipital",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ dưới chẩm gồm cơ thẳng đầu sau lớn, cơ thẳng đầu sau bé, cơ chéo đầu trên và cơ chéo đầu dưới.",
-    "en": "Suboccipital muscles: rectus capitis posterior major, rectus capitis posterior minor, obliquus capitis superior, obliquus capitis inferior."
+    "vi": "Các cơ dưới chẩm gồm cơ thẳng đầu sau lớn, cơ thẳng đầu sau bé, cơ chéo đầu dưới và cơ chéo đầu trên.",
+    "en": "Suboccipital muscles: rectus capitis posterior major, rectus capitis posterior minor, obliquus capitis inferior, obliquus capitis superior."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "kh-neck-muscles"
     },
     {
      "ref": "tma-suboccipital"
-    },
-    {
-     "ref": "vtt-bai-giang-giai-phau-2026"
     }
    ]
   },
@@ -4199,6 +4209,69 @@
     {
      "ref": "ykhoa-thanh-quan"
     }
+   ]
+  },
+  {
+   "id": "f.hn_neck_anterolateral.members",
+   "about": "hn_neck_anterolateral",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ cổ trước bên gồm lớp nông, lớp giữa và lớp sâu."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    }
+   ],
+   "langs": [
+    "vi"
+   ]
+  },
+  {
+   "id": "f.hn_neck_middle.members",
+   "about": "hn_neck_middle",
+   "kind": "identity",
+   "text": {
+    "vi": "Lớp giữa của các cơ cổ trước bên gồm các cơ trên móng và các cơ dưới móng."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    }
+   ],
+   "langs": [
+    "vi"
+   ]
+  },
+  {
+   "id": "f.hn_neck_deep.members",
+   "about": "hn_neck_deep",
+   "kind": "identity",
+   "text": {
+    "vi": "Lớp sâu của các cơ cổ trước bên gồm các cơ trước cột sống và các cơ bên cột sống."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    }
+   ],
+   "langs": [
+    "vi"
    ]
   },
   {

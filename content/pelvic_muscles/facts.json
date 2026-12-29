@@ -578,21 +578,24 @@
     "en": "ischiocavernosus"
    },
    "bones": [
-    "hip_bone.ischiopubic_ramus",
-    "hip_bone.ischial_tuberosity"
+    "hip_bone.ischial_tuberosity",
+    "hip_bone.ischiopubic_ramus"
    ],
    "text": {
-    "vi": "Nguyên ủy: ngành xương ngồi.",
-    "en": "Origin: the ischial ramus."
+    "vi": "Nguyên ủy: ụ ngồi và ngành ngồi mu.",
+    "en": "Origin: the ischial tuberosity and the ischiopubic ramus."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "dartmouth-bha-38"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
-     "ref": "ttuhsc-perineum"
+     "ref": "wp-ischiocavernosus"
+    },
+    {
+     "ref": "kh-ischiocavernosus"
     }
    ],
    "neighbours": []

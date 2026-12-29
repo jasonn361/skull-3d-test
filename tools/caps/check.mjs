@@ -54,7 +54,7 @@ const RULES = [
   [ /^tips\.json:.+\/names$/, 'name' ],
   [ /^tips\.json:tips\/(text|why)$/, 'mnemonic' ],
   [ /^tips\.json:tips\/caveat$/, 'sentence' ],
-  [ /^tree\.json:(children\/label|children\/short|label|nodes\/label)$/, 'label' ],
+  [ /^tree\.json:(children\/label|children\/short|children\/full|label|nodes\/label)$/, 'label' ],
   [ /^i18n:.+$/, 'ui' ],
 ];
 const KEEP = new Set( [ 'vi_alt', 'why_text', 'option_names', 'scale_note', 'item_names', 'kind_name' ] );

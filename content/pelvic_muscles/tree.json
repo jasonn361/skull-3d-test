@@ -24,9 +24,12 @@
        "kind": "group",
        "id": "m_pelvic_diaphragm",
        "label": {
-        "vi": "Hoành chậu",
+        "vi": "Hoành chậu hông",
         "en": "Pelvic diaphragm"
        },
+       "find": [
+        "vách hoành cơ"
+       ],
        "children": [
         "muscle.levator_ani_r",
         "muscle.levator_ani_l",

@@ -543,6 +543,14 @@
    "fact": "f.muscle.obliquus_capitis_superior.origin"
   },
   {
+   "id": "r.muscle.obliquus_capitis_superior.insertion.occipital_bone.superior_nuchal_line",
+   "type": "insertion",
+   "a": "muscle.obliquus_capitis_superior",
+   "b": "occipital_bone.superior_nuchal_line",
+   "depth": "core",
+   "fact": "f.muscle.obliquus_capitis_superior.insertion"
+  },
+  {
    "id": "r.muscle.obliquus_capitis_superior.insertion.occipital_bone.inferior_nuchal_line",
    "type": "insertion",
    "a": "muscle.obliquus_capitis_superior",

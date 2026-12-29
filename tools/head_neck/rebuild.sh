@@ -15,5 +15,6 @@ python3 tools/head_neck/tips.py                                  # memory tips (
 python3 tools/soft_questions/build.py head_muscles
 python3 tools/soft_questions/build.py neck_muscles
 python3 tools/soft_questions/build.py larynx_cartilages
+python3 tools/textbook_groups/apply.py                          # the groups as the textbook has them (after build_content: its README has what follows)
 python3 -I tools/latin_names/match.py $TA . && python3 -I tools/latin_names/build.py $TA
 python3 tools/layer_check.py
