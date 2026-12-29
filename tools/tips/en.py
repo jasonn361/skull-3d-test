@@ -44,7 +44,7 @@ WORDS = {
     'sesamoids_foot.t1': {
         'text': 'Sesamoid means like a sesame seed: two small seeds beneath the base of the great toe.',
         'why': 'The name gives you the size: most sesamoids are small, and they lie within tendons.'},
-    'scapula.coracoid_process.t1': {'why': 'You can feel the tip of the beak just below the lateral end of the clavicle.'},
+    'scapula.coracoid_process.t1': {'why': 'You can feel the tip of the beak just below the lateral third of the clavicle.'},
     'scaphoid.t1': {
         'text': 'Scaphoid comes from the Greek skaphos, a boat: the bone is hollowed out like one.',
         'why': 'The head of the capitate lies in the hollow like a passenger in the boat.'},
@@ -63,9 +63,10 @@ WORDS = {
     'muscle.genioglossus.t1': {'why': ATTACHMENTS}, 'muscle.hyoglossus.t1': {'why': ATTACHMENTS},
     'muscle.stylopharyngeus.t1': {'why': ATTACHMENTS}, 'muscle.palatopharyngeus.t1': {'why': ATTACHMENTS},
     'muscle.sternocleidomastoid.t1': {'why': 'The three parts of the name are its three attachments: two below, on the sternum and the clavicle, and one above, on the mastoid process.'},
-    # not shown yet
     'humerus.trochlea.t1': {'why': 'The trochlear notch of the ulna turns on it as a rope runs over a pulley.'},
-    'axis.dens.t1': {'text': 'Dens is Latin for tooth: the peg of the axis stands up like a tooth.'},
+    'axis.dens.t1': {
+        'text': 'Dens is Latin for tooth: the peg of the axis stands up like a tooth.',
+        'why': 'The tooth stands behind the anterior arch of the atlas, and the atlas turns around it when you shake your head.'},
     # shown in Vietnamese alone: no English words in the packs
     'carpals.t6': {'text': None, 'why': None},
     'hip_bone.t1': {'text': None, 'why': None, 'caveat': None}, 'hip_bone.ischial_tuberosity.t2': {'text': None, 'why': None, 'caveat': None}, 'talus.t1': {'text': None, 'why': None},
@@ -96,7 +97,14 @@ BOOKS = {
     'scapula.coracoid_process.t1': ['tma-scapula'],
     'scaphoid.t1': ['kh-capitate-bone'], 'lunate.t1': ['kh-capitate-bone'],
     'triquetrum.t1': ['wp-pisiform-bone'], 'pisiform.t1': ['tma-hand-bones'], 'hamate.t1': ['tma-hand-bones'],
+    'sacrum.t1': ['dictionary-sacrum'], 'coccyx.t1': ['dictionary-coccyx'],
+    'sternum.t1': ['dartmouth-etymology-chest-wall'], 'xiphoid_process.t1': ['dartmouth-etymology-chest-wall'],
+    'axis.t1': ['merriam-webster-axis', 'kh-axis'], 'axis.dens.t1': ['merriam-webster-dens'],
+    'vertebra_l3.pars_interarticularis.t1': ['umem-scottie-dog'],
 }
+
+# Tips that waited in the packs as drafts for a second source, and are shown from 2026-12-29 on
+SHOWN = ['sacrum.t1', 'coccyx.t1', 'sternum.t1', 'xiphoid_process.t1', 'humerus.trochlea.t1', 'axis.t1', 'axis.dens.t1', 'vertebra_l3.pars_interarticularis.t1']
 
 RESERVED = 'all rights reserved; read and cite only'
 SOURCES = [      # pages that no other part of the app cites yet
@@ -109,6 +117,12 @@ SOURCES = [      # pages that no other part of the app cites yet
         ('wheeless-femur', 'Anatomy of the femur (Wheeless\' Textbook of Orthopaedics)', 'wheeless', 'https://www.wheelessonline.com/bones/femur/anatomy-of-femur/'),
         ('wiktionary-sustentaculum', 'sustentaculum (Wiktionary)', 'wiktionary', 'https://www.wiktionary.com/wiki/sustentaculum'),
         ('merriam-webster-sustentaculum-tali', 'Sustentaculum tali (Merriam-Webster Medical)', 'merriam-webster', 'https://www.merriam-webster.com/medical/sustentaculum%20tali'),
+        ('dictionary-sacrum', 'Sacrum (Dictionary.com)', 'dictionary', 'https://www.dictionary.com/browse/sacrum'),
+        ('dictionary-coccyx', 'Coccyx (Dictionary.com)', 'dictionary', 'https://www.dictionary.com/browse/coccyx'),
+        ('merriam-webster-axis', 'Axis (Merriam-Webster)', 'merriam-webster', 'https://www.merriam-webster.com/dictionary/axis'),
+        ('merriam-webster-dens', 'Dens (Merriam-Webster Medical)', 'merriam-webster', 'https://www.merriam-webster.com/medical/dens'),
+        ('dartmouth-etymology-chest-wall', 'Etymology of chest wall terms (Basic Human Anatomy, Dartmouth)', 'dartmouth', 'https://humananatomy.host.dartmouth.edu/BHA/public_html/resources/etymology/chest_wall.htm'),
+        ('umem-scottie-dog', 'Spondylolysis (UMEM Educational Pearls, University of Maryland School of Medicine)', 'university of maryland', 'https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=1134'),
         ('els-sustentaculum-tali', 'Sustentaculum tali (Elsevier Complete Anatomy)', 'elsevier', 'https://elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/sustentaculum-tali/19357'),
     )
 ] + [{'id': 'wp-linea-aspera', 'title': 'Linea aspera (Wikipedia)', 'publisher': 'wikipedia', 'url': 'https://en.wikipedia.org/wiki/Linea_aspera', 'lang': 'en', 'use': 'adapt', 'licence': 'CC BY-SA 4.0'}]

@@ -28,28 +28,48 @@ function dataFiles( root ) {
   return out.concat( lists.filter( ( f ) => fs.existsSync( f ) ) ).map( ( f ) => path.relative( root, f ).split( path.sep ).join( '/' ) ).filter( ( f ) => ! SKIP.test( f ) ).sort();
 }
 
+// What the page of a language never shows is no text to read (js/content.js, js/progress.js): a row for the other
+// language ("langs"), a fact that is not cross-checked, a line or a question that tells such a fact, a tip that nobody
+// has checked. A name and a heading of the parts list stay: a note made on one page is read on the other. told: "id lang" of every fact that is shown.
+function factsTold( files, read ) {
+  const told = new Set(), known = new Set();
+  for ( const file of files ) if ( path.basename( file ) === 'facts.json' ) for ( const f of read( file ).facts || [] ) {
+    known.add( f.id );
+    if ( f.status === 'cross_checked' ) for ( const l of f.langs || [ 'vi', 'en' ] ) told.add( f.id + ' ' + l );
+  }
+  return ( ids, l ) => ids.every( ( i ) => ! known.has( i ) || told.has( i + ' ' + l ) );
+}
+const tells = ( o, base ) => base === 'facts.json' && o.text && o.id ? [ o.id ] : base === 'questions.json' && o.kind
+  ? [ o.fact, ...( o.kind === 'reveal' && o.template === 'identity' ? [] : o.facts || [] ), ...Object.values( o.why || {} ) ].filter( ( i ) => typeof i === 'string' ) : o.facts_in_text || [];
+
 function* dataTexts( root ) {
-  for ( const file of dataFiles( root ) ) {
-    const names = NAME_FILES.test( file ), base = path.basename( file ) === 'tips.json' ? 'tip' : 'content';
-    const stack = [ [ JSON.parse( fs.readFileSync( path.join( root, file ), 'utf8' ) ), [], null ] ];
+  const files = dataFiles( root ), read = ( file ) => JSON.parse( fs.readFileSync( path.join( root, file ), 'utf8' ) ), told = factsTold( files, read );
+  for ( const file of files ) {
+    const names = NAME_FILES.test( file ), json = path.basename( file ), base = json === 'tips.json' ? 'tip' : 'content';
+    const stack = [ [ read( file ), [], null, [ 'vi', 'en' ] ] ];
     while ( stack.length ) {
-      const [ o, p, near ] = stack.pop();
+      const [ o, p, near, on ] = stack.pop();
       if ( typeof o === 'string' ) {
         const keys = p.filter( ( k ) => typeof k === 'string' ), key = keys[ keys.length - 1 ], lang = LANG[ key ];
         if ( ! lang || ! o.trim() || keys.some( ( k ) => NEVER_SHOWN.includes( k ) ) ) continue;
         const named = keys.filter( ( k ) => NAME_KEYS.has( k ) );
         const isName = names || ( named.length && ! ( named.length === 1 && named[ 0 ] === 'parts' && keys.includes( 'tips' ) ) ); // (tips.json keeps its tips under "parts": no names)
         const kind = isName ? 'name' : keys.includes( 'ui_text' ) ? ( /\s/.test( o.trim() ) ? 'ui' : 'word' ) : base;
+        if ( kind !== 'name' && ! on.includes( lang ) ) continue;
         yield { file, at: p.join( '/' ), where: file + '#' + ( near || p.slice( 0, -1 ).join( '/' ) ) + '#' + lang, near, lang, kind, text: o,
           pair: file + '#' + ( key === lang ? p.filter( ( k ) => k !== lang ) : p ).join( '/' ) };
-      } else if ( Array.isArray( o ) ) o.forEach( ( v, i ) => stack.push( [ v, p.concat( i ), near ] ) );
-      else if ( o && typeof o === 'object' ) { const here = typeof o.id === 'string' ? o.id : near; for ( const [ k, v ] of Object.entries( o ) ) stack.push( [ v, p.concat( k ), here ] ); }
+      } else if ( Array.isArray( o ) ) o.forEach( ( v, i ) => stack.push( [ v, p.concat( i ), near, on ] ) );
+      else if ( o && typeof o === 'object' ) {
+        const here = typeof o.id === 'string' ? o.id : near, ids = tells( o, json );
+        const still = on.filter( ( l ) => ( ! Array.isArray( o.langs ) || json === 'tree.json' || o.langs.includes( l ) ) && told( ids, l ) && ! ( base === 'tip' && o.text && ( o.checked?.status !== 'checked' || o.fixed_line || ( l === 'vi' && o.origin?.type === 'circulating-en' ) ) ) );
+        for ( const [ k, v ] of Object.entries( o ) ) stack.push( [ v, p.concat( k ), here, still ] );
+      }
     }
   }
 }
 
 // the words in a piece of code: every { vi: '…', en: '…' }, then any other string with Vietnamese letters
-const PAIR = /["']?\b(en|vi)["']?\s*:\s*(['"`])((?:\\.|(?!\2).)*)\2/g;
+const PAIR = /(?<![-\w])["']?\b(en|vi)["']?\s*:\s*(['"`])((?:\\.|(?!\2).)*)\2/g;
 const plain = ( s ) => { try { return JSON.parse( '"' + s.replace( /\\'/g, "'" ).replace( /(?<!\\)"/g, '\\"' ) + '"' ); } catch { return s; } };
 function* codeTexts( file, src ) {
   const line = ( i ) => 'line ' + src.slice( 0, i ).split( '\n' ).length;

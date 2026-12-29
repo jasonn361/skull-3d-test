@@ -9,6 +9,7 @@ tips are made in Vietnamese (vi.py), the English page's in English (en.py). Both
     WORDS  tip id -> text, why, caveat of a tip the packs hold for both languages (caveat None: the page shows none)
     CUT    tip id -> why this page does not show it (the other language's page goes on showing its own)
     BOOKS  tip id -> further sources, so that the page's own language has its books among them
+    SHOWN  tip ids that waited in the packs as drafts and are shown now (their second source is in BOOKS)
     SOURCES  pages for content/sources.json that nothing else cites yet
 
     python3 tools/tips/build.py            write
@@ -103,6 +104,8 @@ def reword(tip):
                 tip['checked']['status'] = 'retired'
         if lang == 'vi' and table.WORDS.get(tip['id']):
             tip['checked']['vi_reader'] = table.READER
+        if tip['id'] in getattr(table, 'SHOWN', []):
+            tip['checked']['status'] = 'checked'
 
 
 def sources(check):
@@ -124,7 +127,7 @@ def write(check):
     rows, changed = wanted(), []
     homes = {(home, tip_id) for table in TABLES.values() for home, tip_id, _, _ in table.ALSO}
     shared = {tip_id for _, tip_id in homes}
-    lost = {tip_id for table in TABLES.values() for tip_id in [*table.WORDS, *table.CUT, *table.BOOKS]}
+    lost = {tip_id for table in TABLES.values() for tip_id in [*table.WORDS, *table.CUT, *table.BOOKS, *getattr(table, 'SHOWN', [])]}
     for pack in packs():
         text = open(path(pack), encoding='utf-8').read()
         doc = json.loads(text)

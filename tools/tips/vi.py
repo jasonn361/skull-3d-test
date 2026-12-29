@@ -186,6 +186,27 @@ WORDS = {
     'hamate.t1': {
         'text': 'Tên hamate bắt nguồn từ tiếng Latin hamus, cái móc; tiếng Việt gọi là xương móc.',
         'why': 'Cái móc nhô ra ở mặt gan tay của xương, phía ngón út; mạc giữ gân gấp bám vào chính cái móc này.'},
+    'sacrum.t1': {
+        'text': 'Tên sacrum bắt nguồn từ tiếng Latin os sacrum, có nghĩa là xương thiêng.',
+        'why': 'Còn tên tiếng Việt chỉ luôn chỗ của xương: xương cùng nằm ở tận cùng của cột sống, dưới đó chỉ còn xương cụt.'},
+    'coccyx.t1': {
+        'text': 'Tên coccyx bắt nguồn từ tiếng Hy Lạp, có nghĩa là chim cúc cu, vì xương này trông giống mỏ chim cúc cu.',
+        'why': 'Hình dung một cái mỏ chim nhỏ, cong ra trước, ở đầu dưới của cột sống.'},
+    'sternum.t1': {
+        'text': 'Tên sternum bắt nguồn từ tiếng Hy Lạp sternon, có nghĩa là ngực.',
+        'why': 'Đặt tay lên giữa ngực là chạm vào xương này: xương ức nằm ngay dưới da, trên đường giữa.'},
+    'xiphoid_process.t1': {
+        'text': 'Tên xiphoid bắt nguồn từ tiếng Hy Lạp xiphos, có nghĩa là thanh kiếm; tiếng Việt cũng gọi là mỏm mũi kiếm.',
+        'why': 'Cả xương ức như một thanh kiếm hướng mũi xuống dưới: cán ức là cán kiếm, thân xương ức là lưỡi kiếm, mỏm mũi kiếm là mũi kiếm.'},
+    'humerus.trochlea.t1': {
+        'text': 'Tên trochlea trong tiếng Latin có nghĩa là ròng rọc; tiếng Việt cũng gọi là ròng rọc xương cánh tay.',
+        'why': 'Khi gấp khuỷu, khuyết ròng rọc của xương trụ trượt quanh ròng rọc này như sợi dây chạy trên bánh xe.'},
+    'axis.t1': {
+        'text': 'Tên axis trong tiếng Latin có nghĩa là cái trục; tiếng Việt cũng gọi là đốt trục.',
+        'why': 'Khi lắc đầu, đốt đội mang theo đầu xoay quanh cái trục này.'},
+    'axis.dens.t1': {
+        'text': 'Dens trong tiếng Latin có nghĩa là răng: mỏm này nhô lên như một chiếc răng, nên tiếng Việt gọi là răng đốt trục.',
+        'why': 'Chiếc răng đứng ngay sau cung trước đốt đội; khi lắc đầu, đốt đội xoay quanh chiếc răng ấy.'},
     # better said by the reader of 2026-12-29
     'sphenoid_bone.r2.vi': {
         'text': '“Khỉ Tròn Béo Gãi Râu”: các lỗ của hố sọ giữa. Khe ổ mắt trên, lỗ tròn, lỗ bầu dục, lỗ gai xếp từ trước ra sau; lỗ rách nằm ở phía trong.',

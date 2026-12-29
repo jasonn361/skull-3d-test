@@ -19634,6 +19634,60 @@
    "licence": "author manuscript on PubMed Central; read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "dictionary-sacrum",
+   "title": "Sacrum (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/sacrum",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "dictionary-coccyx",
+   "title": "Coccyx (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/coccyx",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "merriam-webster-axis",
+   "title": "Axis (Merriam-Webster)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/dictionary/axis",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "merriam-webster-dens",
+   "title": "Dens (Merriam-Webster Medical)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/medical/dens",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "dartmouth-etymology-chest-wall",
+   "title": "Etymology of chest wall terms (Basic Human Anatomy, Dartmouth)",
+   "publisher": "dartmouth",
+   "url": "https://humananatomy.host.dartmouth.edu/BHA/public_html/resources/etymology/chest_wall.htm",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "umem-scottie-dog",
+   "title": "Spondylolysis (UMEM Educational Pearls, University of Maryland School of Medicine)",
+   "publisher": "university of maryland",
+   "url": "https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=1134",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
   }
  ]
 }

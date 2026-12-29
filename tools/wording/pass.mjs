@@ -81,12 +81,17 @@ marks a new text; one without a star has been read before and stands there as it
 1. grammar, word choice and word order; a sentence that sounds translated ("nó" for a bone, a stiff passive, a word
    for word turn of the other language); a sentence that is hard to follow or can be read in two ways;
 2. a wrong or unusual term, one thing with two names, the two languages mixed;
-3. Vietnamese and English that do not say the same: a side, a direction, a number, "only", "most", "usually";
+3. a slip in a side, a direction or a number. The two languages are two versions, each after its own books, and
+   neither is a translation of the other: they may name different things (another attachment, another order of the
+   bones). Put a "?" only where one of them looks wrong;
 4. in a question: a blank (____) that hides the wrong words, an article or a number that does not fit, a prompt that
    gives the answer away;
 5. in a name: is it the term that Vietnamese anatomy books (the VTT book first) and Terminologia Anatomica use? Names
    that the app has already are not to be changed: say it, the writer decides;
-6. a sentence that says that books or sources differ: the app never shows one.
+6. a sentence that says that books or sources differ: the app never shows one;
+7. English that speaks of Vietnam, of a Vietnamese word or a Vietnamese book; a Vietnamese memory tip that quotes,
+   translates or explains an English one, or that does not help a Vietnamese student to remember (a tip on where a Latin
+   or Greek name comes from is good when its meaning leads to the part).
 
 You do not check the anatomy against books, that was done elsewhere, but say so when something looks wrong.
 
