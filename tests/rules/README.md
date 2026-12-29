@@ -24,7 +24,7 @@ cannot pass while it breaks the rule, or says here why no check can see it.
 | 17 Short names | `tests/region_names.mjs` (iPad `order`), iPad `fit` |
 | 18 60 fps | iPad `perf`, `perfbig`, `holds` |
 | 19 Notes are safe | iPad `notes`, `onecard`, the notes gates of tests/ipad/README.md |
-| 21 Real question types, landmarks not written | `tests/person_rules.mjs`, iPad `review`, `exam` |
+| 21 Real question types, landmarks not written | `tests/person_rules.mjs` (runs `tools/written_answers/check.mjs`), iPad `review`, `exam` |
 | 20 Pictures of everything, 22 no course questions | rules for the work, not for the app: no check |
 
 `known.json` holds what broke a rule on the day it got its check. The list only gets shorter: a case that is not on it fails, and a case
