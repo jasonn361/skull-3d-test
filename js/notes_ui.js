@@ -8,6 +8,7 @@ import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, dele
 import { compareHlc } from './review.js';
 import { SECTIONS, REGISTRY, sectionFromRegion, sectionWithLayer, homeOf, holds, secAlias } from './sections.js';
 import { fold } from './tree.js';
+import { hasLangs, treeIn, otherHeadings } from './joined.js';
 import { addSectionText, fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { notice, leave } from './ui.js';
 const HOLD_MS = 500, HOLD_PX = 10; // a hold on a page's thumbnail (2026-12-16)
@@ -1064,6 +1065,8 @@ class NotesFeature {
     if ( this.myQuick ) { this.myQuick.setAttribute( 'aria-label', t( 'my_notes' ) ); this.myQuick.title = t( 'my_notes' ); this.quickWord.textContent = t( 'nav_notes' ); }
     this.failKey = null; if ( this.fail ) this.syncFail();
     if ( this.saveWord ) { this.syncSaveRow(); this.loadWord.textContent = t( 'load_file' ); }
+    // (the groups of the lists that differ by language, before anything asks for them)
+    if ( this.treeFiles?.some( hasLangs ) ) { this.treeData = this.listTrees(); this.host.refreshTree?.(); }
     if ( this.my ) this.fillMyNotes();
   }
   // the part ids of each section's tree, top group by top group: { id, names, groups: [ { names, parts } ] }
@@ -1072,12 +1075,16 @@ class NotesFeature {
     return this.treeJob || ( this.treeJob = this.readTrees().finally( () => { this.treeJob = null; } ) );
   }
   async readTrees() {
-    // (a region made of other regions has no notes of its own: its members' are theirs)
     // The files are asked for together: one after the other, My notes stood empty for that long on a slow line.
-    const regions = noteRegions();
-    const files = await Promise.all( regions.map( async ( section ) => {
+    this.treeFiles = await Promise.all( noteRegions().map( async ( section ) => {
       try { const r = section.treeUrl ? await fetch( section.treeUrl, { cache: 'no-cache' } ) : null; return r && r.ok ? await r.json() : null; } catch ( e ) { return null; }
     } ) );
+    return this.treeData = this.listTrees();
+  }
+  // (the same from the files that are here, in the page's language)
+  listTrees() {
+    // (a region made of other regions has no notes of its own: its members' are theirs)
+    const regions = noteRegions(), files = this.treeFiles.map( ( f ) => ( f ? treeIn( f, getLang() ) : f ) );
     const out = [];
     this.sets = new Map();
     for ( const [ i, section ] of regions.entries() ) {
@@ -1085,6 +1092,7 @@ class NotesFeature {
       // (a layer's region has no name in the region list: its tree's name heads its notes)
       if ( data && data.label && typeof data.label === 'object' && t( section.labelKey ) === section.labelKey ) addSectionText( section.labelKey, data.label );
       const groups = [];
+      let here = true;   // (false: a group of the other language's list)
       // a tree names a paired part once ("femur"); the model's ids carry the side ("femur_r")
       const add = ( id, into ) => into.push( id, id + '_r', id + '_l' );
       // 2026-12-17 (his ask): a preset group (a region or a group of the tree: the carpals, the ribs,
@@ -1104,7 +1112,8 @@ class NotesFeature {
           // (2026-12-18, his rule) group notes only for a real group, two parts or more (a part and its
           // other side are one part); a group of one part keeps the notes it already has (shown, opened,
           // never offered new)
-          const single = new Set( parts.map( ( p ) => p.replace( /_[rl]$/, '' ) ) ).size < 2;
+          const single = here === false || new Set( parts.map( ( p ) => p.replace( /_[rl]$/, '' ) ) ).size < 2;
+          if ( here === false && this.sets.has( set ) ) return;
           if ( parts.length > 1 ) this.sets.set( set, { id: set, names: label && typeof label === 'object' ? label : { vi: node.id, en: node.id }, parts, sec: section.id, card: node.card || null, single } );
           else into.splice( at, 1 );
         }
@@ -1117,9 +1126,17 @@ class NotesFeature {
           groups.push( { names: label && typeof label === 'object' ? label : null, key: node && node.id, parts } );
         }
       }
+      // (2026-12-28) a group that only the other language's list has keeps its notes: they are listed before its first part
+      // and open under its name, no new ones are offered (like a group of one part)
+      here = false;
+      for ( const node of data ? otherHeadings( this.treeFiles[ i ], getLang() ) : [] ) {
+        const parts = [];
+        walk( node, parts );
+        const first = parts.find( ( id ) => ! id.startsWith( GROUP ) ), top = groups.find( ( g ) => g.parts.includes( first ) );
+        if ( top && this.sets.has( GROUP + node.id ) ) top.parts.splice( top.parts.indexOf( first ), 0, GROUP + node.id );
+      }
       out.push( { id: section.id, labelKey: section.labelKey, ok: !! data, groups } );
     }
-    this.treeData = out;
     return out;
   }
   openMyNotes( from ) {

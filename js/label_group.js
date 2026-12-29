@@ -65,7 +65,7 @@ const partName = ( app, id ) => {
   return m ? { vi: m.vi || m.en || id, en: m.en || m.vi || id } : { vi: id, en: id };
 };
 async function treeData( app ) {
-  try { const d = await app.treeReady; return d && Array.isArray( d.nodes ) && ! d.fallback ? d : null; } catch ( e ) { return null; }
+  try { await app.treeReady; const d = app.tree.data; return d && Array.isArray( d.nodes ) && ! d.fallback ? d : null; } catch ( e ) { return null; }
 }
 // [ { key, names, parts } ], narrowest first; parts no larger than the one before are left out
 export async function labelTargets( app, partId ) {

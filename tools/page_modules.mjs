@@ -26,7 +26,7 @@ export async function loadPage( folder ) {
   globalThis.location = { search: '' };
   vm.runInThisContext( fs.readFileSync( path.join( ROOT, 'js/mix.js' ), 'utf8' ) );
   const load = ( m ) => import( fileUrl( 'js/' + m + '.js' ) );
-  const [ { sectionFromRegion }, { joinJson }, { SectionContent }, { makeReview }, { initText, setLang } ] = await Promise.all( [ 'sections', 'joined', 'content', 'progress', 'i18n' ].map( load ) );
+  const [ { sectionFromRegion }, { joinJson, listIn }, { SectionContent }, { makeReview }, { initText, setLang } ] = await Promise.all( [ 'sections', 'joined', 'content', 'progress', 'i18n' ].map( load ) );
 
   const cache = new Map();
   const readOne = ( f ) => { if ( ! cache.has( f ) ) cache.set( f, JSON.parse( fs.readFileSync( path.join( ROOT, f ), 'utf8' ) ) ); return cache.get( f ); };
@@ -46,14 +46,14 @@ export async function loadPage( folder ) {
   function open( id ) {
     Mix.ensure( registry, id );
     const section = sectionFromRegion( region( id ) );
-    return { id, section, manifest: read( section.manifestUrl ), tree: read( section.treeUrl ), questions: read( section.questionsUrl ),
+    return { id, section, manifest: read( section.manifestUrl ), lists: [ section.treeUrl ].flat().map( readOne ), questions: read( section.questionsUrl ),
       content: new SectionContent( read( section.cardsUrl ), read( section.factsUrl ), read( section.tipsUrl ), null ) };
   }
   // its question engine and runner in a language ('vi', 'en'); opts: { store, now, zone, mode, landmarks }
   function review( v, lang, opts = {} ) {
     setLang( lang );
     initText( v.manifest.ui_text, v.section.modelStrings );
-    return makeReview( { tree: v.tree, content: v.content, questions: v.questions, manifest: v.manifest, section: v.section, store: {}, ...opts } );
+    return makeReview( { tree: listIn( v.lists, lang ), content: v.content, questions: v.questions, manifest: v.manifest, section: v.section, store: {}, ...opts } );
   }
   return { ROOT, registry, Mix, read, views, full, everything, open, review, load };
 }
