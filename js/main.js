@@ -457,6 +457,7 @@ async function start() {
   viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(), switched = syncRest(); onShownChanged(); if ( formChanged || switched ) updateInsets(); syncGuard(); } );
   // the marked view button (aria-pressed) follows the viewer
   viewer.on( 'viewname', syncViewMark );
+  viewer.on( 'comeback', framingStarts ); // (all that was in the picture is hidden: the view goes to what is left)
   wireDetail();
   let lostTimer = 0;
   viewer.on( 'context', ( c ) => {
@@ -3355,9 +3356,10 @@ function applyViewPresets() {
       const start = { p: c.position.toArray(), up: c.up.toArray(), t: viewer.controls.target.toArray(), zoom: c.zoom, min: viewer.controls.minDistance, tween: viewer.tween, name: viewer._viewName };
       // (the closest look allowed is worked out again for what is shown now, so it does not push the carried view back;
       // a view allowed where it came from is allowed here: the same part is selected)
+      // (and the point that the next turn goes round is looked for among what is here now)
       viewer._zoomLimit?.();
       const far = Math.hypot( k.p[ 0 ] - k.t[ 0 ], k.p[ 1 ] - k.t[ 1 ], k.p[ 2 ] - k.t[ 2 ] );
-      if ( viewer.controls.minDistance > far ) viewer.controls.minDistance = far;
+      viewer.anchor.back( far );
       c.position.fromArray( k.p ); c.up.fromArray( k.up ); viewer.controls.target.fromArray( k.t );
       if ( k.zoom ) { c.zoom = k.zoom; c.updateProjectionMatrix(); }
       viewer._updateMaxDistance?.( viewer.controls.target );   // (nor is it pulled nearer: where the camera stands is allowed)
@@ -3368,8 +3370,8 @@ function applyViewPresets() {
       // picture) then the new view's own start, not an empty stage
       c.updateMatrixWorld(); const V = new THREE.Vector3();
       const seen = [ ...viewer.parts.values() ].some( ( q ) => { if ( ! q.mesh || q.hidden || q.aux || ! q.def.center ) return false; V.fromArray( q.def.center ).project( c ); return Math.abs( V.x ) < 1 && Math.abs( V.y ) < 1 && V.z > - 1 && V.z < 1; } );
-      if ( ! seen ) {
-        c.position.fromArray( start.p ); c.up.fromArray( start.up ); viewer.controls.target.fromArray( start.t ); viewer.controls.minDistance = start.min;
+      if ( ! seen && ! viewer.anchor.seen().at ) { // (so near a bone that no part's middle is in the picture, but the bone is)
+        c.position.fromArray( start.p ); c.up.fromArray( start.up ); viewer.controls.target.fromArray( start.t ); viewer.anchor.near = Infinity; viewer.controls.minDistance = start.min;
         c.zoom = start.zoom; c.updateProjectionMatrix(); c.lookAt( viewer.controls.target ); viewer.controls.update();
         viewer.tween = start.tween; viewer._viewName = start.name;
       }

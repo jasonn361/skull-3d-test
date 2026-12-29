@@ -10,6 +10,7 @@ import { SpreadWorld, solidOfShape } from './spread.js';
 import { plansBeside, plansLost, sendShapes, askPlan, planOpen, stopPlan } from './spread_plans.js';
 import { SKULL, POLE, packedName } from './sections.js';
 import { sideSteps } from './side.js'; // the side a picked part is looked at from
+import { Anchor } from './anchor.js'; // the point that turning and zooming go round
 import { fetchRetry } from './net.js';
 import { isCartilage } from './tissue.js';
 import { takeShares, mirrorShares } from './follow_shares.js';
@@ -517,9 +518,9 @@ export class Viewer {
         // start when it drew none), not this moment, which can be a frame or more later; a tap
         // puts it back from where it stood (see tap())
         if ( this.tween ) this.tween.stoppedAt = this.tween.at ?? this.tween.t0;
-        this.tween = null; this.focusId = null; this.framed = false; this.placed = null;
+        this.tween = null; this.focusId = null; this.framed = false; this.placed = null; this._leftView = null;
         // a sideways move by her while a part is selected: the pivot lets the view be at once
-        if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
+        if ( this._sideways() ) { if ( this.selected ) this._pivotHold = this.selected; this.anchor.ask( 'moved' ); }
         if ( this._maxAt && this._maxAt.distanceToSquared( controls.target ) > 1e-10 ) this._updateMaxDistance(); // (moved sideways: see there)
       }
       this.requestRender( true );
@@ -532,6 +533,8 @@ export class Viewer {
       // after a rest the controls still hold the damping of the last sharp frame (worked out from
       // the long time before it): the first move of a drag turns as at 60 frames a second
       if ( ! this._wasMoving ) controls.dampingFactor = 0.14;
+      this.anchor.settle();
+      this.anchor.turned.set( 0, 0, 0 );
       this._updateMaxDistance();
       this._held = { focusId: this.focusId, framed: this.framed, placed: this.placed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
         up: this.camera.up.clone(), flipped: this.flipped };
@@ -543,7 +546,10 @@ export class Viewer {
       if ( this._held ) this._held.end = performance.now();
       // she moved the view sideways (the target moved): the view stays where she put it, the
       // pivot no longer pulls it back to the selected part (until another part is selected)
-      if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
+      if ( this._sideways() ) {
+        if ( this.selected ) this._pivotHold = this.selected;
+        this.anchor.ask( 'moved' );
+      }
       this._turnedAt = performance.now();
       this._turnSoon();
     } );
@@ -561,6 +567,7 @@ export class Viewer {
     this.keeping = false;
     this._viewName = null; // the marked view (see viewName)
     this.controls = controls;
+    this.anchor = new Anchor( this );
 
     // state
     this.parts = new Map(); // id -> { def, mat, hullMat, mesh, hullMesh, hidden, tones }
@@ -913,6 +920,8 @@ export class Viewer {
     controls._panOffset?.set( 0, 0, 0 );
     this.camera.lookAt( controls.target );
     this.camera.updateMatrixWorld();
+    this.anchor.leave();
+    this._pivotGoal = this._leftView = null; // (both were on the other side)
     this._markView( this._viewName );
     this.requestRender();
     return true;
@@ -1686,7 +1695,7 @@ export class Viewer {
     // (which parts are drawn changed: a spread of several layers is planned for those, see _world)
     // (the spread that is on was made for those that were drawn: at rest it is looked at again, as after a turn, see _turnSoon.
     // A layer turned on, or "Show all", buried the picked part under what came until the model was turned.)
-    if ( sig !== this._shownSig ) { this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; if ( this._layered ) this._ap.eye = null; }
+    if ( sig !== this._shownSig ) { this.anchor.changed(); this._pivotGoal = null; this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; if ( this._layered ) this._ap.eye = null; }
     // every part back: nothing is kept any more
     if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._rest = null; }
     this._shownCount = shown;
@@ -1710,13 +1719,15 @@ export class Viewer {
     this._updateXray();
     if ( this.stressGroups.length ) this.setStress( this.stressCount, false );
     this._apartShown( shown );
-    this._zoomLimit();
+    this._zoomLimit( true );
   }
 
   // one part on its own, or a few kept parts, may be looked at from much closer than the whole skull
   // While spread the parts reach further out: the limit grows by the largest target offset of a
   // part shown (so the near plane cuts nothing), and during the spread's animation it follows it.
-  _zoomLimit() {
+  // still: only what is shown or picked has changed: where the camera stands stays allowed (a bone of the hand hidden close by
+  // threw the view back to 12 cm)
+  _zoomLimit( still = false ) {
     const reach = this._apartReach();
     let min = this.section.minDistance + reach;
     if ( this.stressCount === 1 && ( this.keeping || this._soloPart() ) ) {
@@ -1734,6 +1745,8 @@ export class Viewer {
     }
     // a card that shows something small on the model (the incisor overlaps: js/dental_marks.js) may come closer
     if ( this.closeLook ) min = Math.min( min, this.closeLook + reach );
+    if ( still && ! this.tween && this.level ) { const now = this.camera.position.distanceTo( this.controls.target ); if ( now < min ) this.anchor.near = Math.min( this.anchor.near, now ); }
+    min = Math.min( min, this.anchor.near );
     // the near plane comes along, so a close look cuts nothing
     const near = Math.max( 0.002, Math.min( 0.01, min * 0.3 ) );
     if ( Math.abs( this.camera.near - near ) > 1e-6 ) { this.camera.near = near; this.camera.updateProjectionMatrix(); }
@@ -1795,6 +1808,8 @@ export class Viewer {
     if ( id !== this.focusId ) this.focusId = null;
     this._focusWait = null;
     this.selected = id;
+    this.anchor.leave();
+    this._pivotGoal = null;
     this._untold = null; // (a pick not told yet: this one takes its place)
     if ( soon ) this._tellSoon( id ); // (before the spread asks for its own turn below: the card comes first)
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
@@ -1849,11 +1864,38 @@ export class Viewer {
     const spread = this._ap.on; // never re-framed while spread (the camera stays)
     p.hidden = true;
     this._rest?.gone.add( id );   // (by hand: not one of the rest that stands pale round "Only this")
-    if ( this.selected === id ) this.select( null );
+    if ( this.selected === id ) this._letGo();
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
     if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
+    else this._comeBack();
+  }
+  // The picked part goes with what is hidden: the view stays where it is (it does not glide to the middle of the model as
+  // after a tap beside it), and the next turn goes round what is left (js/anchor.js)
+  _letGo() { this.select( null ); this._pivotBack = false; }
+  // Something was hidden by hand and nothing of what is left stands in the picture: the view goes to it, from the same side.
+  // Shown again before she has moved the view, it goes back to where it was (_goBack)
+  _comeBack() {
+    if ( ! this.level || this.testing || this.selected || this.stressCount !== 1 || this.width < 8 || this.height < 8 || ! this.shownCount() || this.anchor.seen().at ) return;
+    const left = this._leftView || { pos: this.camera.position.clone(), quat: this.camera.quaternion.clone(), target: this.controls.target.clone() };
+    this.emit( 'comeback' ); // (the parts list lies over the model upright: framed beside it, js/main.js)
+    if ( ! this.frameShown() ) return;
+    this.framed = this.keeping; // (nothing is kept: the next change of the free area does not frame it all again)
+    this._leftView = left;
+  }
+  _goBack() {
+    const left = this._leftView, cam = this.camera, c = this.controls;
+    if ( ! left || ! this.level || this.selected || this.stressCount !== 1 || this.width < 8 || this.height < 8 ) return;
+    // does something stand in that picture again?
+    const pos = cam.position.clone(), quat = cam.quaternion.clone();
+    cam.position.copy( left.pos ); cam.quaternion.copy( left.quat );
+    const there = !! this.anchor.seen().at;
+    cam.position.copy( pos ); cam.quaternion.copy( quat ); cam.updateMatrixWorld();
+    if ( ! there ) return;
+    const s = this._toFrame( left.pos.clone().sub( left.target ) );
+    this.focusId = null; this.framed = false;
+    this.flyTo( { theta: s.theta, phi: s.phi, radius: s.radius, target: left.target.clone(), back: true } );
   }
   // The layer toggles (person, 2026-12-17: only they hide a layer, and since 2026-12-28 "Only this"): a layer off is not
   // drawn whatever else shows or hides parts ("Show all" included); a selected part of it is let go. With the layer of the
@@ -1862,9 +1904,11 @@ export class Viewer {
     if ( off === this.layerOff.has( layer ) ) return;
     if ( off ) this.layerOff.add( layer ); else this.layerOff.delete( layer );
     // (a tooth goes with the bones too)
-    if ( off && this.selected && ! this._asked?.has( this.selected ) && this.layersOffOf( this.selected ).includes( layer ) ) this.select( null );
+    if ( off && this.selected && ! this._asked?.has( this.selected ) && this.layersOffOf( this.selected ).includes( layer ) ) this._letGo();
     this.applyVisibility();
     if ( off && this.keeping && ! this.shownCount() ) this.showAll();
+    else if ( off ) this._comeBack();
+    else this._goBack();
     this.requestRender();
     this.emit( 'visibility' );
     this.emit( 'layers', [ ...this.layerOff ] );
@@ -1966,7 +2010,7 @@ export class Viewer {
     if ( from && this.selected && this.level && this.stressCount === 1 ) { this.focusPart( this.selected, 350, dir ); return; }
     if ( from && this.level && this.stressCount === 1 ) {
       const fit = this.fitOutline( dir.theta, dir.phi, this.selected ? this.section.focusFill : this.section.homeFill );
-      if ( fit ) { this.focusId = null; this.flyTo( { theta: dir.theta, phi: dir.phi, radius: fit.radius, target: fit.target } ); }
+      if ( fit ) { this.focusId = null; this.flyTo( { theta: dir.theta, phi: dir.phi, radius: fit.radius, target: fit.target, whole: true } ); }
     }
   }
   // "Reset": every part back and the home view
@@ -2044,7 +2088,9 @@ export class Viewer {
   isWhole() {
     if ( this.framed || this.focusId || this.keeping || ! this.level || this.stressCount !== 1 || this._soloPart() ) return false;
     const pose = this.poseNow(), fit = this.fitOutline( pose.theta, pose.phi, this.section.homeFill );
-    return !! fit && pose.radius > 0.95 * fit.radius;
+    // (the target may stand nearer or further than the model's middle: js/anchor.js)
+    const far = fit && this.anchor.scale !== 1 ? fit.target.clone().sub( this.camera.position ).dot( this.camera.getWorldDirection( _v1 ) ) : pose.radius;
+    return !! fit && far > 0.95 * fit.radius;
   }
   // The whole model in the free area as it is now, from the side given (else the one it is seen from). Upright a panel leaves
   // half of the screen: the top of a head stood past its edge.
@@ -2130,6 +2176,7 @@ export class Viewer {
     this.focusId = h.focusId;
     this.framed = h.framed;
     this.placed = h.placed;
+    this.anchor.keep();
     if ( draw ) this.requestRender( true );
     return id;
   }
@@ -2156,11 +2203,13 @@ export class Viewer {
     for ( const p of list ) p.hidden = hidden;
     if ( byHand && hidden && this._rest ) for ( const id of [].concat( ids ) ) this._rest.gone.add( id );   // (of a group also those that stood pale)
     // select( null ) applies the visibility itself (with the new flags): once in either case
-    if ( this.selected && this.parts.get( this.selected ).hidden ) this.select( null );
+    if ( this.selected && this.parts.get( this.selected ).hidden ) this._letGo();
     else this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
     if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
+    else if ( byHand && hidden ) this._comeBack();
+    else if ( byHand ) this._goBack();
     return true;
   }
   shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.away ) n ++; return n; }
@@ -3480,14 +3529,14 @@ export class Viewer {
     this.framed = false;
     if ( v === this.section.views.home && this.stressCount === 1 ) {
       const fit = this.fitOutline( theta, phi, this.section.homeFill );
-      if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
+      if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target, whole: true }, ms ); return; }
     }
     const grid = this.stressCount > 1 ? this.stressScale : 1;
     // (a part picked in a view of the skull with other regions: seen from this side as a pick sees it, see poseOf; from
     // where the whole body fits it would be a dot, and the turn round it would push the feet out of the picture)
     const part = this.stressCount === 1 && this.selected && this.section.focusFrame === 'model' && this.fitDistance() > this.section.maxDistance && this.parts.get( this.selected );
     if ( part && part.mesh && ! part.hidden && v !== this.section.views.home ) { this.flyTo( { theta, phi, radius: this.section.maxDistance, target: this._pivotPoint( this.selected ) }, ms ); return; }
-    this.flyTo( { theta, phi, radius: this.fitDistance() * grid, target: this.homeTarget() }, ms );
+    this.flyTo( { theta, phi, radius: this.fitDistance() * grid, target: this.homeTarget(), whole: true }, ms );
   }
 
   _viewTheta( view ) { return this.studySide === 'left' ? - view.theta : view.theta; }
@@ -3546,7 +3595,10 @@ export class Viewer {
     if ( this._viewName && this._viewMarkOff() > VIEW_MARK_RAD ) this._setViewName( null );
   }
 
+  // the middle of the model, or of what is shown of it
   homeTarget() {
+    const shown = this.stressCount === 1 && this.level && this.anchor.middle( true );
+    if ( shown ) return shown;
     const target = this.center.clone();
     if ( this.studySide === 'left' ) target.x = this._mirrorX( target.x );
     return target;
@@ -3904,38 +3956,47 @@ export class Viewer {
   // Keyboard: turn by an angle, or zoom by a factor.
   nudge( dTheta, dPhi, zoom = 1 ) {
     const c = this.controls;
+    this.anchor.settle();
     const s = this._toFrame( this.camera.position.clone().sub( c.target ) );
     this.focusId = null;
     this.framed = false;
     // (turned over: the keys turn the model the way they do upright, and it stays turned over)
     const f = this.flipped ? - 1 : 1;
-    this.flyTo( { theta: s.theta + f * dTheta, phi: THREE.MathUtils.clamp( s.phi + f * dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone(), keepRoll: true }, 160 );
+    this.flyTo( { theta: s.theta + f * dTheta, phi: THREE.MathUtils.clamp( s.phi + f * dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone(), keepRoll: true, round: true }, 160 );
   }
 
-  // (to.placed: see placed)
+  // (to.placed: see placed. to.whole: to the whole model, not to something in it. to.round: a turn or a zoom, round the
+  // point that a finger's goes round, js/anchor.js)
   flyTo( to, ms = 350 ) {
     const c = this.controls;
-    this._focusWait = null;
+    this._focusWait = this._leftView = null;
     this.placed = to.placed || null;
     // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
     // a part shown alone may just have changed: the camera would jump before it flies). The end
     // of the flight is clamped below.
+    const free = () => {
+      const lim = [ c.minDistance, c.maxDistance ];
+      c.minDistance = 0; c.maxDistance = Infinity;
+      this._ownUpdate = true; // not the user's gesture (see the controls' 'change')
+      c.enableDamping = false; c.update(); c.enableDamping = true;
+      this._ownUpdate = false;
+      [ c.minDistance, c.maxDistance ] = lim;
+    };
+    if ( ! to.round ) { this._pivotBack = false; if ( this.anchor.at ) free(); this.anchor.drop( to.whole ); this.anchor.put( to.whole || to.back && ! to.placed ? null : to.target ); }
+    if ( to.back ) this.anchor.back( to.radius );
     this._updateMaxDistance( to.target, to.back ? to.radius : undefined ); // (back: a view she had is put back, however far away it was)
-    const lim = [ c.minDistance, c.maxDistance ];
-    c.minDistance = 0; c.maxDistance = Infinity;
-    this._ownUpdate = true; // not the user's gesture (see the controls' 'change')
-    c.enableDamping = false; c.update(); c.enableDamping = true;
-    this._ownUpdate = false;
-    [ c.minDistance, c.maxDistance ] = lim;
+    free();
     const s0 = this._toFrame( this.camera.position.clone().sub( c.target ) );
     let dTheta = to.theta - s0.theta;
     dTheta = Math.atan2( Math.sin( dTheta ), Math.cos( dTheta ) );
     const radius = THREE.MathUtils.clamp( to.radius, c.minDistance, c.maxDistance );
-    const roll = this.rollNow();
+    const roll = this.rollNow(), held = to.round ? this.anchor.hold() : null, target = to.target.clone();
+    if ( held ) target.copy( this.anchor.target( held, this._orientFor( s0.theta + dTheta, to.phi, new THREE.Quaternion() ).multiply( _q1.setFromAxisAngle( _zAxis, roll ) ), radius ) );
+    if ( to.round ) this.anchor.came( radius / s0.radius );
     this.tween = {
-      t0: performance.now(), ms: Math.max( 1, ms ),
+      t0: performance.now(), ms: Math.max( 1, ms ), round: !! to.round,
       a: { theta: s0.theta, phi: s0.phi, radius: s0.radius, target: c.target.clone() },
-      b: { theta: s0.theta + dTheta, phi: to.phi, radius, target: to.target.clone() },
+      b: { theta: s0.theta + dTheta, phi: to.phi, radius, target }, held, scale: this.anchor.scale,
       // the camera's roll about its view axis (0: upright): from now to upright, or kept (keepRoll)
       roll: { a: roll, b: to.keepRoll ? roll : 0, up: to.keepRoll ? this.camera.up.clone() : this.section.frame.clone() },
     };
@@ -3984,6 +4045,14 @@ export class Viewer {
       if ( this.flipped || this.camera.up.distanceToSquared( this.section.frame ) > 1e-12 ) { this.camera.up.copy( this.section.frame ); this.flipped = false; }
       this.camera.lookAt( target );
     }
+    if ( tw.held ) { // (round a point off the middle of the picture: both move along)
+      this.controls.target.copy( this.anchor.target( tw.held, this.camera.quaternion, s.radius ) );
+      this.camera.position.add( this.controls.target ).sub( target );
+      target.copy( this.controls.target );
+      this.anchor.keep();
+    }
+    // (how far away the lines take the model to be: see reach() there)
+    this.anchor.scale = tw.scale ** ( tw.round ? Math.min( s.radius / tw.a.radius, tw.a.radius / s.radius ) ** 2 : 1 - e );
     // a gesture that began during this flight and has not moved the camera yet: the pose the
     // flight last drew is where the gesture's own turn is measured from (see _viewMarkOff)
     const h = this._held;
@@ -4297,7 +4366,7 @@ export class Viewer {
   // The pivot (pivotOnSelect): each frame the orbit's target and the camera move together (a
   // glide of the view, its direction and distance kept) a share of the way to the selected part's
   // centre (where it stands or will stand when spread), so turning goes round the part. After a
-  // deselection the same glide takes the target back to the middle of the model, once. Nothing
+  // deselection the same glide takes the target back to the middle of what is shown, once. Nothing
   // while a flight runs (the flight sets the target; the glide finishes the centring after it).
   // the point turned round for the selected part: its centre, or the middle of its framed place
   // (view.partBox: a part spread over several pieces), worked out once per part
@@ -4312,8 +4381,13 @@ export class Viewer {
     const id = this.selected, p = id && this.parts.get( id );
     if ( id && this._pivotHold === id ) return false; // moved sideways by her: left where she put it
     let want = null;
-    if ( p && p.mesh && ! p.hidden && this.stressCount === 1 ) { want = this._pivotPoint( id ); this._pivotBack = true; }
-    else if ( ! id && this._pivotBack ) want = this.center.clone().applyMatrix4( this.root.matrixWorld );
+    if ( p && p.mesh && ! p.hidden && this.stressCount === 1 ) { want = this._pivotPoint( id ); this._pivotBack = true; this.anchor.spot = null; }
+    else if ( ! id && this._pivotBack ) {
+      // (the middle of what is shown, where all of that has room in the picture. Close up on a hand the view stays there:
+      // it went off to the belly; the next turn goes round what is in the picture, js/anchor.js)
+      if ( ! this._pivotGoal ) { const m = this.anchor.middle(); if ( m && this.anchor.fits( m ) ) this._pivotGoal = m; else this._pivotBack = false; }
+      want = this._pivotBack ? this._pivotGoal.clone() : null;
+    }
     if ( ! want ) return false;
     const target = this.controls.target, d = want.sub( target ), far = d.length();
     if ( far < 1e-5 ) { if ( ! id ) this._pivotBack = false; return false; }
@@ -4326,6 +4400,8 @@ export class Viewer {
     if ( this._held ) this._held.target.add( d ); // (the glide's own step is not a sideways move of hers)
     return true;
   }
+  // did she move the view sideways since the gesture's start: the target moved, and not by turning round a point beside it
+  _sideways() { return !! this._held && this.controls.target.distanceTo( _v1.copy( this._held.target ).add( this.anchor.turned ) ) > 1e-6; }
 
   // every surface mesh drawn: the parts', and their copies (see setStress)
   _surfaces() {
