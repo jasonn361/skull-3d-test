@@ -1,0 +1,479 @@
+{
+ "about": "Part 1 (2026-12-28). The 14 facts read by 'Set up automatic bug testing' on Wikipedia and TeachMeAnatomy; the leg's arteries and veins read against Gray's 1918 by the wording thread.",
+ "sources": [
+  {
+   "id": "gray1918-lower-limb-arteries",
+   "title": "Gray's Anatomy (1918): The Arteries of the Lower Extremity (theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_arteries_of_the_lower_extremity.html",
+   "licence": "public domain text",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray1918-popliteal-artery",
+   "title": "Gray's Anatomy (1918): The Popliteal Artery (theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_popliteal_artery.html",
+   "licence": "public domain text",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray1918-anterior-tibial-artery",
+   "title": "Gray's Anatomy (1918): The Anterior Tibial Artery (theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_anterior_tibial_artery.html",
+   "licence": "public domain text",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray1918-dorsalis-pedis",
+   "title": "Gray's Anatomy (1918): The Arteria Dorsalis Pedis (theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_arteria_dorsalis_pedis.html",
+   "licence": "public domain text",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray1918-posterior-tibial-artery",
+   "title": "Gray's Anatomy (1918): The Posterior Tibial Artery (theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_posterior_tibial_artery.html",
+   "licence": "public domain text",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray1918-lower-limb-veins",
+   "title": "Gray's Anatomy (1918): The Veins of the Lower Extremity, Abdomen, and Pelvis (theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_veins_of_the_lower_extremity_abdomen_and_pelvis.html",
+   "licence": "public domain text",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deciduous-teeth",
+   "title": "Deciduous teeth",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deciduous_teeth",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  }
+ ],
+ "facts": {
+  "f.hip_bone.weight": [
+   {
+    "ref": "wp-pelvis"
+   },
+   {
+    "ref": "tma-pelvic-girdle"
+   }
+  ],
+  "f.femur.body.oblique": [
+   {
+    "ref": "tma-femur"
+   },
+   {
+    "ref": "wp-femur"
+   }
+  ],
+  "f.tibia.lower_end_smaller": [
+   {
+    "ref": "wp-tibia"
+   }
+  ],
+  "f.teeth.deciduous_timing": [
+   {
+    "ref": "wp-deciduous-teeth"
+   }
+  ],
+  "f.hip_bone.anterior_inferior_iliac_spine.iliofemoral": [
+   {
+    "ref": "tma-hip-joint"
+   }
+  ],
+  "f.hip_bone.arcuate_line.brim": [
+   {
+    "ref": "tma-pelvic-girdle"
+   }
+  ],
+  "f.femur.linea_aspera.name": [
+   {
+    "ref": "wp-linea-aspera"
+   }
+  ],
+  "f.femur.medial_epicondyle.larger": [
+   {
+    "ref": "wp-femur"
+   }
+  ],
+  "f.m.iliotibial_tract.i": [
+   {
+    "ref": "wp-tfl"
+   }
+  ],
+  "f.lower_limb_nerves.common_fibular.function": [
+   {
+    "ref": "wp-common-fibular-nerve"
+   }
+  ],
+  "f.lower_limb_nerves.supply.short_head_of_biceps_femoris.common_fibular": [
+   {
+    "ref": "wp-common-fibular-nerve"
+   }
+  ],
+  "f.l.elbow_capsule.o": [
+   {
+    "ref": "wp-elbow"
+   }
+  ],
+  "f.region.ankle.calcaneus": [
+   {
+    "ref": "wp-calcaneus"
+   }
+  ],
+  "f.lower_limb_vessels.artery_deep_external_pudendal.origin": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_deep_femoral.function": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_descending_genicular.function": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_femoral.function": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_femoral.origin": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_femoral.adductor_canal": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_femoral.femoral_triangle": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_lateral_circumflex_femoral.descending_branch": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_perforating.function": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_perforating.origin": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superficial_circumflex_iliac.origin": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superficial_epigastric.function": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superficial_epigastric.origin": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superficial_external_pudendal.origin": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_femoral": [
+   {
+    "ref": "gray1918-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_genicular_anastomosis.origin": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_inferior_lateral_genicular.function": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_inferior_lateral_genicular.origin": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_inferior_medial_genicular.function": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_inferior_medial_genicular.origin": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_middle_genicular.origin": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_popliteal.function": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_popliteal.origin": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superior_lateral_genicular.function": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superior_lateral_genicular.origin": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superior_medial_genicular.function": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superior_medial_genicular.origin": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_sural.origin": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_popliteal": [
+   {
+    "ref": "gray1918-popliteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_anterior_medial_malleolar.function": [
+   {
+    "ref": "gray1918-anterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_anterior_medial_malleolar.origin": [
+   {
+    "ref": "gray1918-anterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_anterior_tibial.origin": [
+   {
+    "ref": "gray1918-anterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_anterior_tibial_recurrent.origin": [
+   {
+    "ref": "gray1918-anterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_posterior_tibial_recurrent.origin": [
+   {
+    "ref": "gray1918-anterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_anterior_tibial": [
+   {
+    "ref": "gray1918-anterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_arcuate.function": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_arcuate.origin": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_deep_plantar.function": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_deep_plantar.origin": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_dorsal_digital_foot.origin": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_dorsal_metatarsal.origin": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_dorsalis_pedis.function": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_dorsalis_pedis.origin": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_lateral_tarsal.origin": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_medial_tarsal.origin": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_dorsalis_pedis": [
+   {
+    "ref": "gray1918-dorsalis-pedis"
+   }
+  ],
+  "f.lower_limb_vessels.artery_common_plantar_digital.function": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_deep_plantar_arch.origin": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_fibular.function": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_fibular.origin": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_fibular.calcaneal_branches": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_fibular.perforating_branch": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_lateral_plantar.function": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_lateral_plantar.origin": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_medial_plantar.origin": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_medial_plantar.superficial_branch": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_plantar_metatarsal.origin": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_posterior_tibial.function": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_posterior_tibial.calcaneal_branches": [
+   {
+    "ref": "gray1918-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_superficial_veins": [
+   {
+    "ref": "gray1918-lower-limb-veins"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_veins": [
+   {
+    "ref": "gray1918-lower-limb-veins"
+   }
+  ],
+  "f.lower_limb_vessels.vein_external_pudendal.origin": [
+   {
+    "ref": "gray1918-lower-limb-veins"
+   }
+  ],
+  "f.lower_limb_vessels.vein_great_saphenous.function": [
+   {
+    "ref": "gray1918-lower-limb-veins"
+   }
+  ],
+  "f.lower_limb_vessels.vein_great_saphenous.behind_medial_epicondyle": [
+   {
+    "ref": "gray1918-lower-limb-veins"
+   }
+  ],
+  "f.lower_limb_vessels.vein_small_saphenous.function": [
+   {
+    "ref": "gray1918-lower-limb-veins"
+   }
+  ],
+  "f.lower_limb_vessels.vein_superficial_circumflex_iliac.origin": [
+   {
+    "ref": "gray1918-lower-limb-veins"
+   }
+  ],
+  "f.lower_limb_vessels.vein_superficial_epigastric.origin": [
+   {
+    "ref": "gray1918-lower-limb-veins"
+   }
+  ]
+ },
+ "rows": {},
+ "hide": {},
+ "differs": {}
+}
