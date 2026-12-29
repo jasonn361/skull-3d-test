@@ -103,6 +103,8 @@ def main(check=False, only=''):
                 continue
             used = set().union(*(names[o] for o in keep)); r = random.Random(int(hashlib.md5(('choices:' + i).encode()).hexdigest()[:8], 16)); own = cards[i]['part']
             here, there = ([o for p, k in by_part.items() if (p == own) == same for o in k if joint(o) == joint(i)] for same in (True, False))
+            # a place on the next bone by the same name as one that lies on this one here (the tuberosity at a toe's tip) is no wrong answer either
+            last = lambda o: o.rsplit('.', 1)[-1]; near = {last(o) for o in by_part[own] if o != i and not elsewhere(i, o)}; there = [o for o in there if last(o) not in near]  # noqa: E731
             for pool, least, far in ((here, want, False), (there, FEWEST + 1, True)):
                 pool = [o for o in pool if o not in has]; r.shuffle(pool); pool.sort(key=lambda o: (whole(o) != whole(i), deep(o) != deep(i), at.steps(i, o) if far else 0))
                 for o in pool:

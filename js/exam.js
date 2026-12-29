@@ -12,6 +12,8 @@
 // The scope is the open section (only the lower limb has questions so far).
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { btn, dashBack, el, sureTap } from './review_ui.js';
+import { MAIN_PARTS } from './main_parts.js';
+import { fold } from './questions.js';
 
 export const EXAM_COUNTS = [ 20, 40, 60 ];
 export const SECONDS_PER_QUESTION = 45;
@@ -115,6 +117,12 @@ export function examHead( { left, onFinish } ) {
   return [ time, end ].filter( Boolean );
 }
 
+// The bone of a main part whose name does not say it ("shaft", "acromial end"), in brackets: the list shows no model
+function ofBone( engine, item ) {
+  if ( ! MAIN_PARTS.has( item ) ) return '';
+  const own = fold( nameOf( engine.names( item ) ) ), bone = nameOf( engine.names( item.slice( 0, item.lastIndexOf( '.' ) ) ) );
+  return ! bone || fold( bone ).split( ' ' ).some( ( w ) => w.length > 2 && ! [ 'xuong', 'bone', 'dot', 'the' ].includes( w ) && own.split( ' ' ).includes( w ) ) ? '' : ' (' + bone + ')';
+}
 // What a question asked, in one line, for the list at the end
 export function askedLine( engine, view ) {
   const textOf = ( v ) => ( v && typeof v === 'object' ? ( v[ getLang() ] || v.en || '' ) : '' );
@@ -122,7 +130,7 @@ export function askedLine( engine, view ) {
   if ( view.kind === 'point_it' ) return textOf( view.promptText ) || fill( t( 'q_point_it' ), { name: nameOf( view.names ) } );
   if ( view.kind === 'true_false' ) return ( textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) + ' ' + fill( t( 'q_tf_claim' ), { name: nameOf( view.claimNames ) || view.claim } );
   if ( view.kind === 'choose_all' ) return fill( t( view.prompt ), { name: nameOf( view.names ) } );
-  if ( view.kind === 'name_it' ) return textOf( view.promptText ) || t( view.prompt || 'q_name_it' );
+  if ( view.kind === 'name_it' ) return ( textOf( view.promptText ) || t( view.prompt || 'q_name_it' ) ) + ofBone( engine, view.item );
   if ( view.kind === 'reveal' && view.template === 'identity' ) return nameOf( view.names ) || nameOf( engine.names( view.item ) );
   return textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' );
 }

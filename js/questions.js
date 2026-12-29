@@ -42,12 +42,43 @@ const ENDS = { head: /^(chỏm|đầu)(?= )/i, neck: /^cổ(?= )/i, body: /^thâ
 function plainWords( name, key ) {
   if ( typeof name !== 'string' ) return [];
   const last = key.slice( key.lastIndexOf( '.' ) + 1 ), n = name.replace( /\s*\([^)]*\)/g, '' ).trim(), out = n === name ? [] : [ n ];
-  const at = n.search( / (of|xương|đốt|cơ) / ), w = at > 0 ? n.slice( 0, at ) : /^(head|neck|shaft|body|base)$/.test( n ) ? n : ENDS[ last ] && ( ENDS[ last ].exec( n ) || [] )[ 0 ];
+  const at = n.search( / (of|xương|đốt|cơ) / ), w = at > 0 ? n.slice( 0, at ) : /^(head|neck|shaft|body|base|root|crown)$/.test( n ) ? n : ENDS[ last ] && ( ENDS[ last ].exec( n ) || [] )[ 0 ];
   if ( w ) out.push( w );
   // the long part of a long bone is its shaft or its body; so is that of a rib
   if ( w === 'shaft' ) out.push( 'body' );
   if ( w === 'body' && /^(clavicle|rib_\d+)\.body$/.test( key ) ) out.push( 'shaft' );
   return out;
+}
+// The ways a bone's name stands behind (or, in English, before) the name of its part: "head of the femur", "femoral head",
+// "head of the 2nd metatarsal", "metatarsal head", "body of C4", "vertebral body"; "chỏm xương đùi", "chỏm đùi", "thân xương",
+// "thân đốt sống", "đầu sườn 1". after: following the part's word; before: ahead of it (English only).
+const ADJECTIVE = { femur: 'femoral', humerus: 'humeral', radius: 'radial', ulna: 'ulnar', tibia: 'tibial', fibula: 'fibular', talus: 'talar', clavicle: 'clavicular',
+  mandible: 'mandibular', maxilla: 'maxillary', axis: 'vertebral', atlas: 'vertebral', stapes: 'stapedial', rib: 'costal' };
+const ORDINAL = [ 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth' ];
+const ROMAN = [ 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII' ];
+const nth = ( i ) => ( i + 1 ) + ( [ 'st', 'nd', 'rd' ][ i ] || 'th' );
+// a number at the end of a name in digits: "xương sườn I" is "xương sườn 1"
+const inDigits = ( x ) => x.replace( / ([IVX]+)$/, ( all, r ) => ( ROMAN.includes( r ) ? ' ' + ( ROMAN.indexOf( r ) + 1 ) : all ) );
+function boneForms( names, part ) {
+  const texts = ( list ) => list.filter( ( n ) => typeof n === 'string' && n ), after = { en: new Set(), vi: new Set() }, before = new Set();
+  for ( const n of texts( [ names.en ] ) ) {
+    const short = n.replace( / bone$/, '' ), spelled = short.replace( /^([a-z]+)(?= )/, ( w ) => ( ORDINAL.includes( w ) ? nth( ORDINAL.indexOf( w ) ) : w ) );
+    const plain = spelled.replace( /^\d+(st|nd|rd|th) /, '' ).replace( / of the .*$/, '' ), code = /^([CTL]\d+) vertebra$/.exec( n );
+    for ( const x of [ n, short, spelled, plain ] ) { after.en.add( x ); before.add( x ); }
+    if ( code ) { for ( const x of [ code[ 1 ], 'vertebra', 'a vertebra' ] ) after.en.add( x ); before.add( 'vertebral' ); }
+    const adjective = ADJECTIVE[ part ] || ADJECTIVE[ plain ];
+    if ( adjective ) before.add( adjective );
+  }
+  for ( const n of texts( [ names.vi ].concat( names.vi_alt || [] ) ) ) for ( const x of [ n, n.replace( /^xương /, '' ) ] ) {
+    for ( const y of [ x, inDigits( x ), x.replace( / [IVX]+$/, '' ).replace( / ngón (tay|chân)$/, '' ) ] ) after.vi.add( y );
+    if ( /^xương /.test( n ) ) after.vi.add( 'xương' );
+    for ( const y of /^đốt sống/.exec( n ) || [] ) after.vi.add( y );
+  }
+  if ( part === 'atlas' ) after.en.add( 'C1' );
+  if ( part === 'axis' ) after.en.add( 'C2' );
+  if ( part === 'atlas' || part === 'axis' ) after.en.add( 'a vertebra' ).add( 'vertebra' );
+  if ( part === 'tooth' ) { after.en.add( 'tooth' ).add( 'a tooth' ); before.add( 'tooth' ); after.vi.add( 'răng' ); }
+  return { after, before };
 }
 
 const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
@@ -145,10 +176,12 @@ export function treeForEngine( tree ) {
 // partKinds: what each part of the model is, by its id without the side ('bone', 'tooth',
 // 'cartilage', 'muscle', 'ligament', 'nerve', or null for a part with no kind); progress.js
 // partKindsOf makes it from the manifest. Without it a bone card is a bone, as before.
+// otherNames( id ): the other names a card shows ({ vi: [], en: [] }, content/alt_names.json) or undefined; a typed one is right.
 export function makeEngine( from ) { return allNow( engineSteps( from ) ); }
 // the same in steps (js/turns.js): the questions of the whole body take the page 70 ms
-export function * engineSteps( { tree, cards, facts, questions, partNames, partKinds, derive } ) {
+export function * engineSteps( { tree, cards, facts, questions, partNames, partKinds, otherNames, derive } ) {
   const e = new Engine();
+  if ( typeof otherNames === 'function' ) e.otherNames = otherNames;
   yield * e._build( treeForEngine( tree ), cards, facts, questions, partNames, partKinds );
   if ( derive ) yield * e._derive();
   return e;
@@ -730,20 +763,23 @@ export class Engine {
     const o = src && isPlain( src.option_names ) ? src.option_names[ key ] : null;
     return isText( o ) ? o : this.names( key );
   }
+  // The names a typed answer may be: those of the card, and the other names its card shows ("còn gọi", "also called").
+  _typedForms( key ) {
+    const other = this.otherNames && this.otherNames( key );
+    return this._forms( key ).concat( other ? ( other.vi || [] ).concat( other.en || [] ) : [] );
+  }
   // A main part by its plain word, which is what a textbook calls it on its own bone: "head", "chỏm", "shaft" or "body" of
-  // the femur; and that word with any name of the bone. Not a word that another landmark of the bone goes by too.
+  // the femur; and each of its names with the bone's (boneForms). Not a word that another landmark of the bone goes by too.
   _plainForms( key ) {
     if ( ! MAIN_PARTS.has( key ) ) return [];
-    if ( ! this._plain ) this._plain = new Map();
-    if ( this._plain.has( key ) ) return this._plain.get( key );
-    const part = key.slice( 0, key.lastIndexOf( '.' ) ), bone = this.names( part ) || {}, taken = new Set(), forms = [];
-    for ( const o of this.cards.keys() ) if ( o !== key && o.startsWith( part + '.' ) ) for ( const n of this._forms( o ) ) for ( const w of [ n, ...plainWords( n, o ) ] ) taken.add( fold( w ) );
-    const own = this.names( key ) || {}, free = ( list ) => [ ...new Set( list.flatMap( ( n ) => plainWords( n, key ) ) ) ].filter( ( w ) => ! taken.has( fold( w ) ) );
-    const texts = ( list ) => list.filter( ( n ) => typeof n === 'string' && n );
-    for ( const w of free( [ own.en ] ) ) forms.push( w, ...texts( [ bone.en ] ).flatMap( ( n ) => [ n, n.replace( / bone$/, '' ) ] ).flatMap( ( n ) => [ w + ' of ' + n, n + ' ' + w ] ) );
-    for ( const w of free( [ own.vi ].concat( own.vi_alt || [] ) ) ) forms.push( w, ...texts( [ bone.vi ].concat( bone.vi_alt || [] ) ).flatMap( ( n ) => [ w + ' ' + n, w + ' ' + n.replace( /^xương /, '' ) ] ) );
-    this._plain.set( key, [ ...new Set( forms ) ] );
-    return this._plain.get( key );
+    const part = key.slice( 0, key.lastIndexOf( '.' ) ), own = this.names( key ) || {}, other = ( this.otherNames && this.otherNames( key ) ) || {}, taken = new Set();
+    for ( const o of this.cards.keys() ) if ( o !== key && o.startsWith( part + '.' ) ) for ( const n of this._typedForms( o ) ) for ( const w of [ n, ...plainWords( n, o ) ] ) taken.add( fold( w ) );
+    const { after, before } = boneForms( this.names( part ) || {}, part ), forms = new Set();
+    // (a name without a plain word, "acromial end", is joined with the bone's as it stands)
+    const words = ( list ) => new Set( list.filter( ( n ) => typeof n === 'string' ).flatMap( ( n ) => { const w = plainWords( n, key ); return w.length ? w : [ n ]; } ).filter( ( w ) => ! taken.has( fold( w ) ) ) );
+    for ( const w of words( [ own.en ].concat( other.en || [] ) ) ) { forms.add( w ); for ( const n of after.en ) forms.add( w + ' of ' + n ); for ( const n of before ) forms.add( n + ' ' + w ); }
+    for ( const w of words( [ own.vi ].concat( own.vi_alt || [], other.vi || [] ) ) ) { forms.add( w ); for ( const n of after.vi ) forms.add( w + ' ' + n ); }
+    return [ ...forms ];
   }
   // A typed answer is right when it is a name of one of the keys or one of the question's
   // accept_text forms (the short name of B4, the Arabic and ordinal forms of B6), with a hyphen inside a word or without it, compared
@@ -751,8 +787,9 @@ export class Engine {
   _typedRight( q, raw, keys ) {
     const typed = fold( raw ), b = bare( raw );
     const forms = Array.isArray( q.accept_text ) ? q.accept_text.slice() : [];
-    for ( const key of keys ) forms.push( ...this._forms( key ) );
+    for ( const key of keys ) forms.push( ...this._typedForms( key ) );
     if ( keys.includes( q.item ) ) forms.push( ...this._plainForms( q.item ) );
+    for ( const x of forms.slice() ) if ( typeof x === 'string' && / [IVX]+$/.test( x ) ) forms.push( inDigits( x ) );
     for ( const x of forms.slice() ) if ( typeof x === 'string' && HYPHEN.test( x ) ) forms.push( x.replace( HYPHENS, '$1' ) );
     return forms.some( ( x ) => typeof x === 'string' && ( fold( x ) === typed || ( !! bare( x ) && bare( x ) === b ) ) );
   }

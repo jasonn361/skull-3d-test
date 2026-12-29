@@ -10,8 +10,9 @@
 //    right one or lies in it by its card. (That they lie apart on the model: tools/landmark_levels/choices.py --check.)
 // 3. A sentence with a blank that is now asked with choices keeps its id, its sentence and its turn in the review.
 // 4. Every main part listed is a landmark of the app.
-// 5. A main part asked in writing is right by its plain word ("head", "shaft", "acromial end"), and the plain word of another
-//    main part of the same bone is wrong.
+// 5. A main part asked in writing is right by its plain word ("head", "shaft", "acromial end") and by the ways a textbook joins
+//    it with its bone (TAKEN); the plain word of another main part of the same bone is wrong, and so is what stands under
+//    REFUSED. Whatever is typed, every other name that a card shows ("còn gọi", "also called") is right.
 // 6. The layers, zones and canals of an inside view (cards bc_...) are marked "inner", so they are picked like landmarks.
 // usage: node tools/written_answers/check.mjs [site folder]     -> "WRITTEN ANSWERS: PASS|FAIL", exit code 0 | 1
 import { loadPage } from '../page_modules.mjs';
@@ -19,6 +20,11 @@ import { loadPage } from '../page_modules.mjs';
 const { views, open, review, load } = await loadPage( process.argv[ 2 ] );
 const [ { MAIN_PARTS }, { fold, slotOf }, { askedLine, answerLine, saidLine } ] = await Promise.all( [ 'main_parts', 'questions', 'exam' ].map( load ) );
 
+const TAKEN = { 'femur.head': 'femoral head;chỏm xương;chom xuong dui;head of the femur', 'femur.neck': 'femoral neck;cổ giải phẫu', 'femur.body': 'femoral shaft;thân xương;body of the femur',
+  'vertebra_c4.body': 'vertebral body;body of C4;thân đốt sống', 'axis.pedicle': 'pedicle of C2;cuống cung đốt sống', 'rib_1.head': 'head of the 1st rib;chỏm sườn;đầu sườn 1', 'metatarsal_2.head': 'metatarsal head;head of the 2nd metatarsal;chỏm xương bàn chân 2',
+  'proximal_phalanx_hand_3.base': 'base of the proximal phalanx;nền đốt gần', 'tooth.root': 'root of the tooth;tooth root', 'stapes.base': 'footplate;đế xương bàn đạp', 'clavicle.sternal_end': 'medial end of the clavicle;đầu trong', 'mandible.ramus': 'mandibular ramus;ngành' };
+const REFUSED = { 'femur.head': 'femur;xương đùi;radial head;head of the humerus', 'axis.pedicle': 'cung;vertebra;đốt sống', 'rib_1.head': 'rib;xương sườn I', 'tooth.root': 'tooth;răng;crown', 'clavicle.sternal_end': 'lateral end;clavicle', 'talus.body': 'shaft' };
+const met = new Set();
 const faults = new Map(); // question id -> the first thing wrong with it
 const known = new Set(), typed = new Set(), picked = new Set(), turned = new Set();
 for ( const id of views ) {
@@ -45,6 +51,12 @@ for ( const id of views ) {
           for ( const k of MAIN_PARTS ) if ( k !== q.item && k.startsWith( part ) && ! k.slice( part.length ).includes( '.' ) && e.judge( q, { typed: word( k ) } ).ok !== false ) say( 'takes "' + word( k ) + '", which is another main part' );
         }
       }
+      if ( view.typed && q.template === 'identity' ) {
+        const other = e.otherNames( q.item ) || {}, takes = ( x ) => e.judge( q, { typed: x } ).ok;
+        for ( const x of [ ...other.vi || [], ...other.en || [], ...( TAKEN[ q.item ] || '' ).split( ';' ).filter( Boolean ) ] ) if ( ! takes( x ) ) say( 'does not take "' + x + '"' );
+        for ( const x of ( REFUSED[ q.item ] || '' ).split( ';' ).filter( Boolean ) ) if ( takes( x ) ) say( 'takes "' + x + '"' );
+        met.add( q.item );
+      }
       if ( ( q.kind === 'mcq' || q.kind === 'name_it' ) && ! view.typed && landmark( e.answerOf( q ) ) && q.template === 'identity' ) {
         picked.add( q.id );
         const answer = e.answerOf( q ), keys = view.options.map( ( o ) => o.key );
@@ -66,6 +78,7 @@ for ( const id of views ) {
     }
   }
 }
+for ( const k of [ ...Object.keys( TAKEN ), ...Object.keys( REFUSED ) ] ) if ( ! met.has( k ) ) faults.set( k, k + ' is not asked in writing any more: take it out of the lists of this check' );
 for ( const k of MAIN_PARTS ) if ( ! known.has( k ) ) faults.set( k, 'js/main_parts.js: no landmark ' + k );
 for ( const line of [ ...faults.values() ].slice( 0, 40 ) ) console.log( line );
 if ( faults.size > 40 ) console.log( '... and ' + ( faults.size - 40 ) + ' more' );
