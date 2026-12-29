@@ -351,17 +351,19 @@ uniform vec4 uStrandW;    // xy: a read at radius r draws the line of a strand f
 float capOf( float rOut, float rIn ) { return max( uStrandW.y * rOut, uStrandW.w * rIn ); }   // (a width over this one is as good as any)
 `;
 
-// How wide each strand is on screen: a picture of its own beside the map, half its size each way, drawn on the ink pass's squares before that pass
-// reads it (2026-12-28, speed). For four points of the picture it says the width of the strand that is there (a share of capOf; no strand: 0), and
-// which one that is. (No line depends on it before a strand is seven points wide, close up on an iPad.) The ink pass measured this itself, for every
-// read that met a strand anew: up to a hundred reads and more at a point beside one. On an Apple M1 with the whole body and every layer on that was
-// 4 of the 14.5 ms a picture took, and zoomed in 22 of 34; measured once for every point it was still 2.
+// How wide each strand is on screen, at every point of it (a share of capOf; no strand: 0): a picture of its own beside the map, drawn on the ink
+// pass's squares before that pass reads it (2026-12-28, speed). The ink pass measured this itself, for every read that met a strand anew: up to a
+// hundred reads and more at a point beside one. On an Apple M1 with the whole body and every layer on that was 4 of the 14.5 ms a picture took, and
+// zoomed in 22 of 34; measured once for every point it was still 2.
+// uFour: in the pictures of a movement four points share a number, and beside it stands which strand's it is. (No line depends on it before a strand
+// is seven points wide, close up on an iPad; the fringe of its line is up to a quarter lighter or darker here and there than in the picture that stays.)
 const WIDE_FRAG = /* glsl */`
 // edge-ink widths
 uniform sampler2D tId;
 uniform vec2 uTexel;
 uniform float uPx;
 uniform float uReach;
+uniform bool uFour;
 ${ STRAND_READ }
 const vec2 D[ 8 ] = vec2[ 8 ]( vec2( 1.0, 0.0 ), vec2( 0.7071, 0.7071 ), vec2( 0.0, 1.0 ), vec2( - 0.7071, 0.7071 ),
   vec2( - 1.0, 0.0 ), vec2( - 0.7071, - 0.7071 ), vec2( 0.0, - 1.0 ), vec2( 0.7071, - 0.7071 ) );
@@ -389,18 +391,16 @@ float across( vec2 uv, float p, int k, float most ) {
 // The shortest of the four ways across, evened out with the same one a point further along the strand on either side (a strand two points
 // wide is one, two or three wide point by point). Under gThin it takes no line whatever the rest says: no more reads.
 void main() {
-  // (the first of the four that is a strand's)
-  vec2 at = ( 2.0 * floor( gl_FragCoord.xy ) + 0.5 ) * uTexel, uv = at;
+  vec2 at = ( uFour ? 2.0 * floor( gl_FragCoord.xy ) + 0.5 : gl_FragCoord.xy ) * uTexel, uv = at;
   gl_FragColor = vec4( 0.0 );
   float p = tap( uv );
-  if ( p < 2.0 ) { uv = at + vec2( uTexel.x, 0.0 ); p = tap( uv ); }
-  if ( p < 2.0 ) { uv = at + vec2( 0.0, uTexel.y ); p = tap( uv ); }
-  if ( p < 2.0 ) { uv = at + uTexel; p = tap( uv ); }
+  // (of four: the first that is a strand's)
+  for ( int i = 1; i < 4 && uFour && p < 2.0; i ++ ) { uv = at + vec2( i & 1, i >> 1 ) * uTexel; p = tap( uv ); }
   if ( p < 2.0 ) return;
   float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 ), whose = ( p - 2.0 ) / 255.0;
   gUnit = rIn; gCap = capOf( rOut, rIn ); gThin = min( uStrandW.x, uStrandW.z ) * rIn;
   // (well inside a wide one: no line reaches here, so nobody asks)
-  bool inside = true;
+  bool inside = uFour;
   for ( int k = 0; k < 8 && inside; k ++ ) inside = abs( tap( uv + floor( D[ k ] * ( rOut + 2.0 ) + 0.5 ) * uTexel ) - p ) <= 0.002;
   if ( inside ) { gl_FragColor = vec4( 1.0, whose, 0.0, 1.0 ); return; }
   float w = gCap; int kMin = 0;
@@ -435,6 +435,7 @@ const INK_FRAG_STRAND = fit( 'ink', INK_FRAG, [
 `, `uniform float uFine;      // how narrow they are (share of the groove's width)
 uniform float uStrand;    // 1: the line of a strand follows its width on screen, 0: as any other part's
 uniform sampler2D tWide;  // how wide each strand is on screen (WIDE_FRAG)
+uniform bool uFour;       // a number for every four points of the picture
 ` ],
   [ `float dist( vec4 s ) { return dot( s.gba, vec3( 1.0, 1.0 / 255.0, 1.0 / 65025.0 ) ) * uFar; }
 `, `// a read of any part but a strand: how far it is
@@ -448,13 +449,14 @@ float distStrand( vec4 s ) {
 float gCap;
 vec2 gInW;                // the widths between which a strand takes ink on itself
 float gWC = 0.0;          // the width of the strand at the pixel
-// how wide the strand p is at uv, a point of it. (Where two strands meet, the four points that share a number may be of both: then what the points
+// How wide the strand p is at uv, a point of it. (Where two strands meet, the four points that share a number may be of both: then what the points
 // beside them say of this one; it is but a point wide where they do not know it either)
 float wideAt( ivec2 at, float p ) {
   vec2 w = texelFetch( tWide, clamp( at, ivec2( 0 ), textureSize( tWide, 0 ) - 1 ), 0 ).rg;
   return abs( w.g * 255.0 + 2.0 - p ) < 0.5 ? w.r * gCap : 0.0;
 }
 float wide( vec2 uv, float p ) {
+  if ( ! uFour ) return textureLod( tWide, uv, 0.0 ).r * gCap;
   ivec2 at = ivec2( uv / uTexel ), four = at >> 1, by = 2 * ( at & 1 ) - 1;
   float w = wideAt( four, p );
   return w > 0.0 ? w : max( max( wideAt( four + ivec2( by.x, 0 ), p ), wideAt( four + ivec2( 0, by.y ), p ) ), wideAt( four + by, p ) );
@@ -587,11 +589,11 @@ export class EdgeInk {
     // the same pass while a nerve or a vessel is on screen (the same settings: one set of uniforms)
     this.strandMaterial = this._wide = null;
     if ( STRANDS ) {
-      const u = this.material.uniforms, uStrandW = { value: new THREE.Vector4( 1.5, 3.5, 4, 7 ) };
-      this.strandMaterial = inkMaterial( INK_FRAG_STRAND, { ...u, uStrand: { value: 1 }, uStrandW, tWide: { value: null } } );
+      const u = this.material.uniforms, uStrandW = { value: new THREE.Vector4( 1.5, 3.5, 4, 7 ) }, uFour = { value: false };
+      this.strandMaterial = inkMaterial( INK_FRAG_STRAND, { ...u, uStrand: { value: 1 }, uStrandW, tWide: { value: null }, uFour } );
       // (how wide the strands are, drawn before that)
       const m = this._wide = new THREE.Mesh( g, new THREE.ShaderMaterial( { name: 'edgeink-widths', vertexShader: INK_VERT, fragmentShader: WIDE_FRAG, depthTest: false, depthWrite: false, blending: THREE.NoBlending,
-        uniforms: { tId: u.tId, uTexel: u.uTexel, uPx: u.uPx, uReach: u.uReach, uStrandW } } ) );
+        uniforms: { tId: u.tId, uTexel: u.uTexel, uPx: u.uPx, uReach: u.uReach, uStrandW, uFour } } ) );
       m.frustumCulled = m.matrixAutoUpdate = false;
       m.raycast = noRaycast;
       this._wideScene = new THREE.Scene(); this._wideScene.matrixWorldAutoUpdate = false; this._wideScene.add( m );
@@ -639,15 +641,16 @@ export class EdgeInk {
   _sized( w, h ) {
     const K = this._kept, i = K.findIndex( ( t ) => t.width === w && t.height === h );
     const t = i >= 0 ? K.splice( i, 1 )[ 0 ] : K.length > 1 ? K.shift() : this._newTarget();
-    if ( i < 0 ) { t.setSize( w, h ); t.wide?.setSize( ( w + 1 ) >> 1, ( h + 1 ) >> 1 ); }
+    if ( i < 0 ) { t.setSize( w, h ); t.wide?.setSize( w, h ); t.fours?.setSize( ( w + 1 ) >> 1, ( h + 1 ) >> 1 ); }
     K.push( t );
     return t;
   }
-  // beside one of them: how wide each nerve and vessel is, two bytes for four points (made when there are some on screen)
-  _wideOf( t ) {
-    return t.wide ||= new THREE.WebGLRenderTarget( ( t.width + 1 ) >> 1, ( t.height + 1 ) >> 1, {
+  // beside one of them: how wide each nerve and vessel is (made when there are some on screen). A byte for every point; four: two for every four
+  _wideOf( t, four ) {
+    const of = ( n ) => ( four ? ( n + 1 ) >> 1 : n );
+    return t[ four ? 'fours' : 'wide' ] ||= new THREE.WebGLRenderTarget( of( t.width ), of( t.height ), {
       minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false,
-      generateMipmaps: false, type: THREE.UnsignedByteType, format: THREE.RGFormat, colorSpace: THREE.NoColorSpace,
+      generateMipmaps: false, type: THREE.UnsignedByteType, format: four ? THREE.RGFormat : THREE.RedFormat, colorSpace: THREE.NoColorSpace,
     } );
   }
   // the chip's texture of the map in this size (js/once.js draws into it itself)
@@ -657,14 +660,14 @@ export class EdgeInk {
     if ( this._restored !== this.viewer.contextRestored ) return;   // (made again by the next picture first)
     const t = this._sized( w, h );
     this.viewer.renderer.initRenderTarget( t );
-    if ( this.lastStrands ) this.viewer.renderer.initRenderTarget( this._wideOf( t ) );
+    if ( this.lastStrands ) this.viewer.renderer.initRenderTarget( this._wideOf( t, true ) );   // (asked for ahead of a movement: js/picture.js)
     if ( this._kept.includes( this.target ) ) this._sized( this.target.width, this.target.height );   // (still the one used last)
   }
   unsized( w, h ) {
     const i = this._kept.findIndex( ( t ) => t.width === w && t.height === h );
     if ( i < 0 ) return;
     const t = this._kept.splice( i, 1 )[ 0 ];
-    t.dispose(); t.wide?.dispose();
+    t.dispose(); t.wide?.dispose(); t.fours?.dispose();
     if ( t === this.target ) this.target = this._newTarget();   // (nothing is drawn from it before the next picture asks for its size)
   }
 
@@ -1079,8 +1082,8 @@ export class EdgeInk {
 
   // How wide the strands of the map are, on the same squares as the ink pass (every point of every part lies in one of them)
   _drawWidths( r, cam ) {
-    const m = this._wide, t = this._wideOf( this.target );
-    this.strandMaterial.uniforms.tWide.value = t.texture;
+    const m = this._wide, u = this.strandMaterial.uniforms, four = u.uFour.value = !! this.viewer.together.onTheMove, t = this._wideOf( this.target, four );
+    u.tWide.value = t.texture;
     if ( this.lastMask && ! this.lastMask.on ) return;   // (no square, no ink)
     m.geometry = this.mesh.geometry;
     cam.layers.set( 0 );
