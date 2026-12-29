@@ -34,6 +34,7 @@ const AHEAD_TURN = 1;    // radians: but no more of a turn than that
 const MISSES = 3;
 const LAG = 3, LAG_MS = 40, REST_LAG_MS = 100; // a finished look is fetched so many pictures later, and not sooner than that: then the chip has long been through with it
 const SLICE = 1 << 18;   // dots: so many are fetched at a time
+const SENT_MS = 80;      // after shapes were sent to the chip nothing is fetched from it for so long
 const LATE = 24;         // pictures: an answer that takes longer says nothing about a view that moves
 const HOLDS = 0.12;      // a look holds for views from an eye that is so little away from its own, as a share of the distance to the model (for one of a movement: from the way it went, too)
 const SOON_MS = 60, AGAIN_MS = 400, TRIES = 40; // after the model has come to rest: a look, or a wait for what it takes
@@ -279,7 +280,7 @@ export class Seen {
   // a picture begins
   comes() {
     const L = this._asked;
-    if ( L && ! L.told && ( L.read || -- L.left <= 0 && now() - L.asked >= LAG_MS && this._through( L ) ) ) this._fetch( L );
+    if ( L && ! L.told && ( L.read || -- L.left <= 0 && now() - L.asked >= LAG_MS && ! this._sending( L ) && this._through( L ) ) ) this._fetch( L );
   }
   // (or no picture comes)
   _later( L, ms ) {
@@ -287,8 +288,15 @@ export class Seen {
       if ( this._asked !== L || L.told ) return;
       const n = this.v.frameCount, quiet = L.count === n;
       L.count = n;
-      if ( quiet && ( L.read || this._through( L ) ) ) this._fetch( L ); else this._later( L, LAG_MS );
+      if ( quiet && ( L.read || ! this._sending( L ) && this._through( L ) ) ) this._fetch( L ); else this._later( L, LAG_MS );
     }, ms );
+  }
+  // Shapes went to the chip just now (js/together.js): whoever fetches something then waits until it has them all (a Play made ready
+  // after the first tap of a visit: 50 ms, on a Mac)
+  _sending( L ) {
+    if ( ! NO_FENCE || now() - this.v.together.sentAt >= SENT_MS ) return false;
+    L.left = 1;
+    return true;
   }
   _through( L ) {
     const gl = this.v.renderer.getContext();

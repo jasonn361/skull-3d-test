@@ -332,17 +332,23 @@ export const CHECKS = [
         for ( let i = 0; i < 3; i ++ ) { await p.evaluate( () => window.skullApp.viewer.requestRender() ); await p.waitForTimeout( 600 ); }
         const changed = await L.diff( p, a, await L.shot( p ) );
         t.ok( changed < 0.0001, q + ': the picture at rest is the finished one (drawn again, ' + ( changed * 100 ).toFixed( 3 ) + ' % of it changes)' );
-        // the same whatever the timing was: the trees taken away and built again with nothing else drawn
+        // the same whatever the timing was: the trees taken away and built again with nothing else drawn (of every shape in memory: with
+        // some parts in full detail, the lines come from two levels, js/inner-lines.js _mix)
         const lines = await p.evaluate( async () => {
-          const v = window.skullApp.viewer, I = v.innerLines, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
-          for ( const x of v.parts.values() ) if ( x.mesh ) x.mesh.geometry.boundsTree = null;
-          v.treesReady = false; v._needTrees = true; I.rebuild(); // (asks for one draw)
+          const v = window.skullApp.viewer, I = v.innerLines, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), now = () => ( v.near ? v._set.lines : I.levels.get( v.level ) );
+          for ( const s of [ v._set, v._set.base, v._set.near, ...v.kept?.values() || [] ] ) for ( const g of s?.geoms.values() || [] ) g.boundsTree = null;
+          // (the trees are not begun before the lines were laid without them: the two went side by side, and either could be first)
+          v.treesReady = false; I.rebuild(); // (asks for one draw)
           const t0 = performance.now(); let rough = false;
-          while ( performance.now() - t0 < 60000 && ! v.treesReady ) { await wait( 20 ); rough ||= !! I.levels.get( v.level )?.raw; }
+          while ( performance.now() - t0 < 30000 && ! rough ) { await wait( 20 ); rough = [ ...I.levels.values() ].some( ( L ) => L.raw ); }
+          v._needTrees = true; v.requestRender(); // (the last draw that is asked for here)
+          while ( performance.now() - t0 < 60000 && ! v.treesReady ) await wait( 20 );
+          v._keptTreesSoon(); // (and the trees of the shapes in memory that are not on screen, as after loading them)
+          while ( performance.now() - t0 < 60000 && ! I.settled ) await wait( 20 );
           await wait( 1500 );
-          return { trees: v.treesReady, rough, raw: I.levels.get( v.level )?.raw };
+          return { near: !! v.near, trees: v.treesReady, rough, raw: now()?.raw, shown: I.mesh.geometry === now()?.geom, after: Math.round( performance.now() - t0 ) };
         } );
-        t.ok( lines.trees && lines.rough && lines.raw === false, q + ': the fine lines are laid on the bones once the search trees are built, with nothing touched', JSON.stringify( lines ) );
+        t.ok( lines.trees && lines.rough && lines.raw === false && lines.shown, q + ': the fine lines are laid on the bones once the search trees are built, with nothing touched', JSON.stringify( lines ) );
       }
     },
   },
@@ -5428,7 +5434,7 @@ export const CHECKS = [
         const [ GONE, WHOLE ] = await does( async () => { const m = await import( './js/far.js' ); return [ m.GONE, m.WHOLE ]; } );
         // (px: how many pixels of the screen a metre of the body takes there)
         const stand = async ( px ) => { await does( ( px ) => { const v = window.skullApp.viewer, g = v.controls.target; v._updateMaxDistance(); const w = v.camera.position.clone().sub( g ), far = v.height / 2 / Math.tan( v.camera.fov * Math.PI / 360 ) / px; v.camera.position.copy( g ).add( w.setLength( px ? Math.min( far, v.controls.maxDistance ) : v.controls.maxDistance ) ); v.controls.update(); v.requestRender(); }, px ); await zoomCalm( p );
-          await does( async () => { const v = window.skullApp.viewer, I = v.innerLines, ok = () => { const L = I.levels.get( v.level ); return L && ! L.raw && I.mesh.geometry === L.geom && ! I._job; }; for ( let i = 0; i < 300 && ! ok(); i ++ ) { v.requestRender(); await new Promise( ( r ) => setTimeout( r, 100 ) ); } } ); };
+          await does( async () => { const v = window.skullApp.viewer; for ( let i = 0; i < 300 && ! v.innerLines.settled; i ++ ) { v.requestRender(); await new Promise( ( r ) => setTimeout( r, 100 ) ); } } ); };
         // the picture as it is and with every line of the kind taken for far off: how many dots change
         const differs = ( what ) => does( ( what ) => {
           const app = window.skullApp, v = app.viewer, I = v.innerLines, gl = v.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, mats = what === 'folds' ? [ I.material, I.namedMaterial ] : [ app.landmarks.regions.material ];
@@ -5737,7 +5743,7 @@ export const CHECKS = [
           async still( most = 20000 ) { const t0 = performance.now(); while ( performance.now() - t0 < most && ( v._planJob || v._ap.anim || v._apartWait || v.tween ) ) await wait( 30 ); await wait( 60 ); },
           // the ink lines of a sheet on screen: [ the list, from, how many ]
           lines( id ) { const g = v.innerLines.mesh.geometry, S = g.getAttribute( 'aPart' )?.array, s = v.innerLines.slot.get( id ); if ( ! S ) return null; const i = S.indexOf( s ); return i < 0 ? null : [ g, i, S.lastIndexOf( s ) + 1 - i ]; },
-          async inked( most = 60000 ) { const t0 = performance.now(); while ( performance.now() - t0 < most && ! ( ! v.innerLines._job && v.innerLines.levels.get( v.level )?.raw === false && v.innerLines.levels.get( v.level ).geom === v.innerLines.mesh.geometry && sheets.every( ( [ id ] ) => T.lines( id ) ) ) ) { v.requestRender(); await wait( 120 ); } return sheets.every( ( [ id ] ) => T.lines( id ) ); }, // (not requestRender( true ): that counts as moving, and lines are laid only at rest)
+          async inked( most = 60000 ) { const t0 = performance.now(); while ( performance.now() - t0 < most && ! ( v.innerLines.settled && sheets.every( ( [ id ] ) => T.lines( id ) ) ) ) { v.requestRender(); await wait( 120 ); } return sheets.every( ( [ id ] ) => T.lines( id ) ); }, // (not requestRender( true ): that counts as moving, and lines are laid only at rest)
           // where everything is now, and for the sheets how far each bone they lie on went
           take() { return new Map( sheets.map( ( [ id, p, on ] ) => { const L = T.lines( id ), P = points( p ), cut = ( k ) => L && L[ 0 ].getAttribute( k ).array.slice( L[ 1 ] * 3, ( L[ 1 ] + L[ 2 ] ) * 3 );
             return [ id, { own: way( id ), P: P.slice(), g: L && L[ 0 ], a: cut( 'aA' ), b: cut( 'aB' ), runs: ( on ? Object.values( on ).find( ( r ) => r.reduce( ( n, x ) => n + x[ 1 ], 0 ) * 3 === P.length ) : [ [ p.def.on, P.length / 3 ] ] ).map( ( [ b, k ] ) => [ b, k, way( b ) ] ),

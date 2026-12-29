@@ -541,6 +541,12 @@ export class InnerLines {
     this.viewer.requestRender();
   }
 
+  // Are the lines on screen those that stay: found with the search trees there, and of the very shapes on screen (js/viewer.js lay: some in full detail)?
+  get settled() {
+    const v = this.viewer, L = v.near ? v._set.lines : this.levels.get( v.level );
+    return !! L && ! L.raw && ! this._job && this.mesh.geometry === L.geom;
+  }
+
   // Each picture that shows lines: the lines of the level on screen (when found), and each part's offset,
   // visibility and ink. A part's lines are drawn exactly when its outline hull is drawn (so the
   // Outlines setting, a hidden part and the fallback look need nothing here). Where the camera is so far off that no line

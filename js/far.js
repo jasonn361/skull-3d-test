@@ -30,7 +30,7 @@ export function nearness( camera, point, high, radius = 0 ) {
 // how far from the camera (metres into the picture) the last bit of a line shows
 export function reach( camera, high ) {
   const e = camera.projectionMatrix.elements;
-  return e[ 15 ] ? Infinity : e[ 5 ] * high * 0.5 / GONE;
+  return e[ 15 ] ? Infinity : e[ 5 ] * high * shared.uNearer.value * 0.5 / GONE;
 }
 
 // A material that fades among the solid ones: drawn in their turn (not after them, with the see-through ones), and to the

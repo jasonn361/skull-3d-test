@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 import { asRuns } from './together.js';
 
-const SOON_MS = 500;   // no frame came by itself for so long: one is asked for
+const SOON_MS = 150;   // no frame came by itself for so long: one is asked for (some thirty programs: all there 5 s after opening, on a Mac; with 500 it took 12)
 const BEHIND = 50;     // metres
 
 export class DrawnAhead {
