@@ -18,55 +18,55 @@
  "levels": {
   "low": {
    "file": "models/abdomen_digestive/organs_low.glb",
-   "triangles": 35344,
-   "vertices": 17284,
-   "bytes": 1283504,
+   "triangles": 35352,
+   "vertices": 17292,
+   "bytes": 1284028,
    "bbox": {
     "min": [
-     -0.119173,
-     0.871911,
-     -0.065461
+     -0.11902,
+     0.871968,
+     -0.06547
     ],
     "max": [
-     0.117707,
-     1.256066,
-     0.104503
+     0.117543,
+     1.256069,
+     0.104557
     ]
    }
   },
   "medium": {
    "file": "models/abdomen_digestive/organs_medium.glb",
-   "triangles": 88400,
-   "vertices": 43812,
-   "bytes": 3193692,
+   "triangles": 88402,
+   "vertices": 43817,
+   "bytes": 3194000,
    "bbox": {
     "min": [
      -0.11914,
      0.871911,
-     -0.065604
+     -0.065598
     ],
     "max": [
-     0.117798,
-     1.255995,
-     0.104374
+     0.117819,
+     1.256018,
+     0.104361
     ]
    }
   },
   "full": {
    "file": "models/abdomen_digestive/organs_full.glb",
-   "triangles": 196472,
-   "vertices": 97848,
-   "bytes": 7084408,
+   "triangles": 196476,
+   "vertices": 97854,
+   "bytes": 7084788,
    "bbox": {
     "min": [
      -0.11914,
      0.871911,
-     -0.065604
+     -0.065598
     ],
     "max": [
-     0.117798,
-     1.255995,
-     0.104374
+     0.117819,
+     1.256018,
+     0.104361
     ]
    }
   }
@@ -78,13 +78,13 @@
     "built:oesophagus_abdominal (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 204,
-    "medium": 522,
+    "low": 202,
+    "medium": 520,
     "full": 1400
    },
    "vertices": {
-    "low": 104,
-    "medium": 263,
+    "low": 103,
+    "medium": 262,
     "full": 702
    },
    "bbox": {
@@ -111,13 +111,13 @@
     "built:lesser_omentum (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))"
    ],
    "triangles": {
-    "low": 648,
-    "medium": 1658,
+    "low": 646,
+    "medium": 1656,
     "full": 4500
    },
    "vertices": {
-    "low": 326,
-    "medium": 831,
+    "low": 325,
+    "medium": 830,
     "full": 2252
    },
    "bbox": {
@@ -144,13 +144,13 @@
     "built:greater_omentum (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))"
    ],
    "triangles": {
-    "low": 2908,
-    "medium": 7428,
+    "low": 2898,
+    "medium": 7422,
     "full": 13000
    },
    "vertices": {
-    "low": 1456,
-    "medium": 3716,
+    "low": 1451,
+    "medium": 3713,
     "full": 6502
    },
    "bbox": {
@@ -177,13 +177,13 @@
     "built:transverse_mesocolon (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))"
    ],
    "triangles": {
-    "low": 796,
-    "medium": 2034,
+    "low": 792,
+    "medium": 2032,
     "full": 7496
    },
    "vertices": {
-    "low": 400,
-    "medium": 1019,
+    "low": 398,
+    "medium": 1018,
     "full": 3750
    },
    "bbox": {
@@ -210,12 +210,12 @@
     "built:parietal (built on this body's belly wall and organs (tools/organs/belly/lining.py))"
    ],
    "triangles": {
-    "low": 6166,
+    "low": 6248,
     "medium": 14000,
     "full": 14000
    },
    "vertices": {
-    "low": 3085,
+    "low": 3126,
     "medium": 7002,
     "full": 7002
    },
@@ -223,18 +223,18 @@
     "min": [
      -0.11914,
      0.871911,
-     -0.065604
+     -0.065598
     ],
     "max": [
-     0.117798,
-     1.255995,
-     0.104374
+     0.117819,
+     1.256018,
+     0.104361
     ]
    },
    "center": [
-    -0.000671,
-    1.063953,
-    0.019385
+    -0.00066,
+    1.063964,
+    0.019382
    ]
   },
   {
@@ -243,13 +243,13 @@
     "built:stomach (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 2042,
-    "medium": 5216,
+    "low": 2034,
+    "medium": 5210,
     "full": 9000
    },
    "vertices": {
-    "low": 1023,
-    "medium": 2610,
+    "low": 1019,
+    "medium": 2607,
     "full": 4502
    },
    "bbox": {
@@ -276,13 +276,13 @@
     "built:jejunum (grown in the room this belly leaves, along the textbook's root, its length shortened (tools/organs/belly/fan.py))"
    ],
    "triangles": {
-    "low": 2914,
-    "medium": 7444,
+    "low": 2904,
+    "medium": 7436,
     "full": 15000
    },
    "vertices": {
-    "low": 1459,
-    "medium": 3724,
+    "low": 1454,
+    "medium": 3720,
     "full": 7502
    },
    "bbox": {
@@ -309,13 +309,13 @@
     "built:ileum (grown in the room this belly leaves, along the textbook's root, its length shortened (tools/organs/belly/fan.py))"
    ],
    "triangles": {
-    "low": 3102,
-    "medium": 7920,
+    "low": 3090,
+    "medium": 7912,
     "full": 17980
    },
    "vertices": {
-    "low": 1129,
-    "medium": 3538,
+    "low": 1123,
+    "medium": 3534,
     "full": 8568
    },
    "bbox": {
@@ -342,13 +342,13 @@
     "built:mesentery (grown in the room this belly leaves, along the textbook's root, its length shortened (tools/organs/belly/fan.py))"
    ],
    "triangles": {
-    "low": 2294,
-    "medium": 5860,
+    "low": 2286,
+    "medium": 5854,
     "full": 15000
    },
    "vertices": {
-    "low": 1147,
-    "medium": 2930,
+    "low": 1143,
+    "medium": 2927,
     "full": 7500
    },
    "bbox": {
@@ -375,13 +375,13 @@
     "built:caecum (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 674,
-    "medium": 1724,
+    "low": 672,
+    "medium": 1722,
     "full": 4500
    },
    "vertices": {
-    "low": 339,
-    "medium": 864,
+    "low": 338,
+    "medium": 863,
     "full": 2252
    },
    "bbox": {
@@ -409,12 +409,12 @@
    ],
    "triangles": {
     "low": 422,
-    "medium": 1082,
+    "medium": 1080,
     "full": 5000
    },
    "vertices": {
     "low": 215,
-    "medium": 545,
+    "medium": 544,
     "full": 2504
    },
    "bbox": {
@@ -441,20 +441,20 @@
     "built:ascending_colon (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 1376,
-    "medium": 3516,
+    "low": 1346,
+    "medium": 3450,
     "full": 10500
    },
    "vertices": {
-    "low": 686,
-    "medium": 1756,
-    "full": 5248
+    "low": 673,
+    "medium": 1725,
+    "full": 5250
    },
    "bbox": {
     "min": [
-     -0.111585,
+     -0.109124,
      0.977863,
-     -0.01177
+     -0.010282
     ],
     "max": [
      -0.058092,
@@ -463,9 +463,9 @@
     ]
    },
    "center": [
-    -0.084839,
+    -0.083608,
     1.047479,
-    0.017965
+    0.018709
    ]
   },
   {
@@ -474,13 +474,13 @@
     "built:transverse_colon (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 1694,
-    "medium": 4326,
+    "low": 1688,
+    "medium": 4322,
     "full": 14500
    },
    "vertices": {
-    "low": 835,
-    "medium": 2151,
+    "low": 832,
+    "medium": 2149,
     "full": 7238
    },
    "bbox": {
@@ -507,20 +507,20 @@
     "built:descending_colon (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 1332,
-    "medium": 3404,
+    "low": 1318,
+    "medium": 3378,
     "full": 9000
    },
    "vertices": {
-    "low": 668,
-    "medium": 1704,
+    "low": 661,
+    "medium": 1691,
     "full": 4502
    },
    "bbox": {
     "min": [
      0.052525,
      0.951199,
-     -0.024857
+     -0.023462
     ],
     "max": [
      0.114573,
@@ -531,7 +531,7 @@
    "center": [
     0.083549,
     1.037019,
-    0.011557
+    0.012254
    ]
   },
   {
@@ -540,13 +540,13 @@
     "built:duodenum (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 1232,
-    "medium": 3150,
+    "low": 1228,
+    "medium": 3146,
     "full": 7000
    },
    "vertices": {
-    "low": 618,
-    "medium": 1577,
+    "low": 616,
+    "medium": 1575,
     "full": 3502
    },
    "bbox": {
@@ -573,13 +573,13 @@
     "built:pancreas (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 936,
-    "medium": 2392,
+    "low": 932,
+    "medium": 2390,
     "full": 10000
    },
    "vertices": {
-    "low": 470,
-    "medium": 1198,
+    "low": 468,
+    "medium": 1197,
     "full": 5002
    },
    "bbox": {
@@ -606,13 +606,13 @@
     "built:spleen (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 1336,
-    "medium": 3414,
+    "low": 1332,
+    "medium": 3410,
     "full": 5000
    },
    "vertices": {
-    "low": 670,
-    "medium": 1709,
+    "low": 668,
+    "medium": 1707,
     "full": 2502
    },
    "bbox": {
@@ -639,13 +639,13 @@
     "built:liver (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 3230,
-    "medium": 8250,
+    "low": 3218,
+    "medium": 8242,
     "full": 15000
    },
    "vertices": {
-    "low": 1617,
-    "medium": 4127,
+    "low": 1611,
+    "medium": 4123,
     "full": 7502
    },
    "bbox": {
@@ -672,31 +672,31 @@
     "built:falciform (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))"
    ],
    "triangles": {
-    "low": 480,
-    "medium": 1226,
-    "full": 3996
+    "low": 476,
+    "medium": 1220,
+    "full": 4000
    },
    "vertices": {
-    "low": 242,
-    "medium": 615,
-    "full": 2000
+    "low": 240,
+    "medium": 612,
+    "full": 2002
    },
    "bbox": {
     "min": [
-     -0.010057,
-     1.015469,
-     0.032629
+     -0.015521,
+     1.015477,
+     0.032618
     ],
     "max": [
-     0.00223,
-     1.247295,
-     0.10124
+     0.002213,
+     1.247312,
+     0.101407
     ]
    },
    "center": [
-    -0.003913,
-    1.131382,
-    0.066935
+    -0.006654,
+    1.131395,
+    0.067013
    ]
   },
   {
@@ -705,31 +705,31 @@
     "built:coronary (built between the lines the textbook attaches it to (tools/organs/belly/sheets.py))"
    ],
    "triangles": {
-    "low": 360,
-    "medium": 918,
+    "low": 426,
+    "medium": 1092,
     "full": 4500
    },
    "vertices": {
-    "low": 184,
-    "medium": 463,
-    "full": 2254
+    "low": 219,
+    "medium": 552,
+    "full": 2256
    },
    "bbox": {
     "min": [
-     -0.116123,
-     1.176545,
-     -0.059773
+     -0.11611,
+     1.146623,
+     -0.060454
     ],
     "max": [
-     0.063829,
-     1.251263,
-     0.038838
+     0.063727,
+     1.251275,
+     0.038862
     ]
    },
    "center": [
-    -0.026147,
-    1.213904,
-    -0.010467
+    -0.026191,
+    1.198949,
+    -0.010796
    ]
   },
   {
@@ -750,19 +750,19 @@
    "bbox": {
     "min": [
      -0.031001,
-     1.166865,
-     0.036503
+     1.166864,
+     0.036502
     ],
     "max": [
-     -0.01462,
+     -0.014627,
      1.175472,
-     0.042077
+     0.042069
     ]
    },
    "center": [
-    -0.02281,
-    1.171169,
-    0.03929
+    -0.022814,
+    1.171168,
+    0.039286
    ]
   },
   {
@@ -782,20 +782,20 @@
    },
    "bbox": {
     "min": [
-     -0.013625,
-     1.166827,
-     0.03552
+     -0.013615,
+     1.166818,
+     0.035887
     ],
     "max": [
      0.010995,
      1.181488,
-     0.042097
+     0.04207
     ]
    },
    "center": [
-    -0.001315,
-    1.174157,
-    0.038809
+    -0.00131,
+    1.174153,
+    0.038978
    ]
   },
   {
@@ -816,7 +816,7 @@
    "bbox": {
     "min": [
      -0.019554,
-     1.150773,
+     1.150761,
      0.033941
     ],
     "max": [
@@ -827,7 +827,7 @@
    },
    "center": [
     -0.015486,
-    1.161017,
+    1.161011,
     0.038277
    ]
   },
@@ -837,30 +837,30 @@
     "built:gallbladder (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 474,
-    "medium": 1210,
+    "low": 470,
+    "medium": 1204,
     "full": 3000
    },
    "vertices": {
-    "low": 239,
-    "medium": 607,
+    "low": 237,
+    "medium": 604,
     "full": 1502
    },
    "bbox": {
     "min": [
      -0.07362,
-     1.10718,
+     1.107161,
      0.033796
     ],
     "max": [
-     -0.038163,
-     1.154167,
+     -0.043451,
+     1.151298,
      0.077192
     ]
    },
    "center": [
-    -0.055891,
-    1.130673,
+    -0.058535,
+    1.129229,
     0.055494
    ]
   },
@@ -904,12 +904,12 @@
    ],
    "triangles": {
     "low": 244,
-    "medium": 626,
+    "medium": 624,
     "full": 2200
    },
    "vertices": {
     "low": 124,
-    "medium": 315,
+    "medium": 314,
     "full": 1102
    },
    "bbox": {

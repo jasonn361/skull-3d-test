@@ -101,7 +101,7 @@ L('stomach.body', 'stomach', 'thân vị', [], 'body of the stomach', [], 'Corpu
     'The body is the large central part of the stomach, between the fundus and the pyloric part.', 'V Yd', 'T:stomach O:stomach D27'))
 L('stomach.angular_notch', 'stomach', 'khuyết góc', [], 'angular notch of the stomach', ['angular incisure', 'incisura angularis'], 'Incisura angularis', 'core',
   F('Khuyết góc là chỗ gấp của bờ cong vị nhỏ, đánh dấu ranh giới giữa thân vị và phần môn vị.',
-    'The angular notch is the lowest point of the lesser curvature; it marks the junction of the body with the pyloric part.', 'V Yd', 'T:stomach D27 G:stomach'))
+    'The angular notch is an indentation of the lesser curvature; it marks the junction of the body with the pyloric part.', 'V Yd', 'T:stomach D27 G:stomach'))
 L('stomach.pyloric_part', 'stomach', 'phần môn vị', [], 'pyloric part of the stomach', [], 'Pars pylorica', 'core',
   F('Phần môn vị nối tiếp thân vị, nằm ngang và gồm hang môn vị rồi đến ống môn vị.',
     'The pyloric part leads from the body of the stomach to the duodenum; it consists of the pyloric antrum followed by the pyloric canal.', 'V Yd', 'T:stomach D27 O:stomach'),

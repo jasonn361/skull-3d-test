@@ -25,7 +25,7 @@
     "min": [
      -0.038864,
      0.793087,
-     -0.073723
+     -0.073774
     ],
     "max": [
      0.094138,
@@ -43,7 +43,7 @@
     "min": [
      -0.039155,
      0.793082,
-     -0.073723
+     -0.073718
     ],
     "max": [
      0.094234,
@@ -78,13 +78,13 @@
     "built:sigmoid_colon+sigmoid_mesocolon (BodyParts3D colon, its pelvic loop laid out again in this pelvis, with its mesentery built behind it (tools/organs/belly/gut.py, sheets.py))"
    ],
    "triangles": {
-    "low": 3248,
-    "medium": 8124,
+    "low": 3250,
+    "medium": 8126,
     "full": 19000
    },
    "vertices": {
-    "low": 1566,
-    "medium": 4004,
+    "low": 1567,
+    "medium": 4005,
     "full": 9442
    },
    "bbox": {
@@ -111,13 +111,13 @@
     "built:rectum (BodyParts3D, fitted to this body's diaphragm, belly wall and neighbours and cut where the textbook parts it (tools/organs/belly/gut.py))"
    ],
    "triangles": {
-    "low": 1234,
-    "medium": 3086,
+    "low": 1232,
+    "medium": 3084,
     "full": 6000
    },
    "vertices": {
-    "low": 619,
-    "medium": 1545,
+    "low": 618,
+    "medium": 1544,
     "full": 3002
    },
    "bbox": {
