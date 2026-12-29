@@ -33,6 +33,7 @@ SOURCES = [
     {'id': 'wp-lower-extremity-of-femur', 'title': 'Lower extremity of femur', 'publisher': 'wikipedia', 'url': 'https://en.wikipedia.org/wiki/Lower_extremity_of_femur', 'licence': 'CC BY-SA 4.0', 'use': 'cite', 'lang': 'en'},
     {'id': 'ao-modified-stoppa', 'title': 'Modified Stoppa approach to the acetabulum (AO Surgery Reference)', 'publisher': 'ao', 'url': 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/acetabulum/approach/modified-stoppa-approach', **READ},
     {'id': 'msk-acetabulum', 'title': 'Anatomy of the acetabulum (Musculoskeletal Key)', 'publisher': 'musculoskeletalkey', 'url': 'https://musculoskeletalkey.com/2-1-anatomy-of-the-acetabulum', **READ},
+    {'id': 'pmc-femoral-anteversion-2020', 'title': 'Femoral anteversion: significance and measurement (Journal of Anatomy, 2020)', 'publisher': 'pmc', 'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7542196', **READ},
     {'id': 'springer-quadrilateral-plate-2024', 'title': 'The quadrilateral plate of the acetabulum (Archives of Orthopaedic and Trauma Surgery, 2024)', 'publisher': 'springer', 'url': 'https://link.springer.com/article/10.1007/s00402-024-05698-4', **READ},
 ]
 
@@ -49,7 +50,7 @@ MORE = [
     ('rib_10.angle', ('distance', 'shape', 'Từ xương sườn II đến xương sườn X, khoảng cách từ góc sườn đến củ sườn tăng dần.', 'From the second to the tenth rib, the angle lies progressively farther from the tubercle.',
                       ['grays-ribs-1918', 'elsevier-angle-of-second-rib'])),
     ('femur.neck', ('anteversion', 'shape', 'Cổ xương đùi còn hướng ra trước, tạo với mặt phẳng đi qua hai lồi cầu một góc gọi là góc ngả trước.',
-                    'The neck of the femur is also inclined anteriorly; the angle it forms with the plane of the two condyles is called the angle of anteversion.', [VTT, 'radiopaedia-femoral-anteversion'])),
+                    'The neck of the femur is also inclined anteriorly; the angle it forms with the plane of the two condyles is called the angle of anteversion.', [VTT, 'radiopaedia-femoral-anteversion', 'pmc-femoral-anteversion-2020'])),
 ]
 
 
@@ -227,18 +228,13 @@ ASKED = {
     'hip_bone.gluteal_surface': ('f.hip_bone.ilium.gluteus_medius', ('f.hip_bone.iliac_fossa.iliacus', 'f.femur.linea_aspera.adductor_longus', 'f.tibia.medial_surface.gracilis')),
     'metatarsal_1.tuberosity': ('f.metatarsal_1.tuberosity.fibularis_longus', ('f.metatarsal_5.tuberosity.fibularis_brevis', 'f.navicular.tuberosity.tibialis_posterior', 'f.calcaneus.tuberosity.gastrocnemius')),
 }
-# The shorter names that are right as a typed answer too.
-ALSO_TYPED = {'sternum_body.transverse_ridges': ('transverse ridges of the sternum', 'transverse ridges')}
-# A landmark that runs over several bones: what they make up together, said in front of the blank.
-WHOLE = {'foot': {'vi': 'bàn chân', 'en': 'foot'}}
-# The fill-in question: the words of the first sentence that make way for the blank, and what else may be typed.
-BLANK = {
-    'hip_bone.gluteal_surface': ('diện mông', 'gluteal surface', []),
-    'hip_bone.quadrilateral_surface': ('diện vuông', 'quadrilateral surface', ['quadrilateral plate']),
-    'femur.intercondylar_line': ('đường gian lồi cầu', 'intercondylar line', []),
-    'tibia.malleolar_articular_facet': ('diện khớp mắt cá xương chày', 'articular facet of the medial malleolus', ['medial malleolar facet', 'malleolar articular facet', 'articular surface of the medial malleolus']),
-    'metatarsal_1.tuberosity': ('lồi củ xương đốt bàn chân I', 'tuberosity of the first metatarsal', ['lồi củ', 'tuberosity']),
-    'foot.medial_longitudinal_arch': ('phần trong của vòm dọc bàn chân', 'medial longitudinal arch of the foot', ['phần trong của vòm dọc bàn chân', 'phần trong của vòm dọc', 'medial longitudinal arch', 'medial arch of the foot', 'medial arch']),
-    'foot.lateral_longitudinal_arch': ('phần ngoài của vòm dọc bàn chân', 'lateral longitudinal arch of the foot', ['phần ngoài của vòm dọc bàn chân', 'phần ngoài của vòm dọc', 'lateral longitudinal arch', 'lateral arch of the foot', 'lateral arch']),
-    'foot.transverse_arch': ('vòm ngang bàn chân', 'transverse arch of the foot', ['transverse arch']),
+# The other names that are right as a typed answer too (a highlighted landmark may still be named by typing).
+ALSO_TYPED = {
+    'sternum_body.transverse_ridges': ('transverse ridges of the sternum', 'transverse ridges'),
+    'hip_bone.quadrilateral_surface': ('quadrilateral plate',),
+    'tibia.malleolar_articular_facet': ('medial malleolar facet', 'malleolar articular facet', 'articular surface of the medial malleolus'),
+    'metatarsal_1.tuberosity': ('lồi củ', 'tuberosity'),
+    'foot.medial_longitudinal_arch': ('phần trong của vòm dọc bàn chân', 'phần trong của vòm dọc', 'medial longitudinal arch', 'medial arch of the foot', 'medial arch'),
+    'foot.lateral_longitudinal_arch': ('phần ngoài của vòm dọc bàn chân', 'phần ngoài của vòm dọc', 'lateral longitudinal arch', 'lateral arch of the foot', 'lateral arch'),
+    'foot.transverse_arch': ('transverse arch',),
 }
