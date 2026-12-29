@@ -10,15 +10,13 @@
    "no English source f.serratus_posterior_superior.origin",
    "one English source f.adductor_hallucis.transverse_head.identity",
    "one English source f.cart.head_of_mandible.thin_back",
-   "one English source f.cart.mandibular_fossa.thin_roof",
    "one English source f.m.flexor_hallucis_brevis.o"
   ],
   "2": [],
   "3": [],
   "5": [
    "button badge_disputed",
-   "fact f.cart.head_of_mandible.thin_back",
-   "fact f.cart.mandibular_fossa.thin_roof"
+   "fact f.cart.head_of_mandible.thin_back"
   ],
   "11": [
    "play muscle.fibularis_brevis",

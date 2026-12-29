@@ -1,11 +1,14 @@
 """Landmarks that the app's textbook (VTT) teaches and the app had none for (2026-12-28): the parts of the second and the tenth
 rib, the crest of the neck of the ribs, the ridges across the breastbone, the gluteal and the quadrilateral surface of the hip
 bone, the lateral part of the sacrum, the intercondylar line, the joint surface of the medial malleolus, the tuberosity of the
-first metatarsal and the three arches of the foot. data.py says what each is called, what its card says and from which sources;
+first metatarsal and the three arches of the foot; on the skull the upper angles of the parietal bone, the groove for the
+superior sagittal sinus with the pits beside it, two openings of the cheekbone, the lateral part of the occipital bone, the
+two faces of the petrous part, the sphenoidal crest and rostrum, the two fossae behind the pterygoid process, the squamous and
+the nasal part of the frontal bone. data.py says what each is called, what its card says and from which sources;
 this writes the records on the models, the cards, facts, sources, questions, relation rows and search entries. It also moves
 to Core what stood under All though the book's figures label it (CORE).
 
-What each covers on the bone is a rule: tools/landmark_levels (cage.py, trunk.py, leg.py), for the joint surfaces
+What each covers on the bone is a rule: tools/landmark_levels (cage.py, trunk.py, leg.py, skull.py), for the joint surfaces
 tools/cartilage/joint_areas.py. A new landmark starts in the middle of its bone with an empty area; the painting steps give it
 its own, its pin and its place among the others. One that is painted already keeps what it has: a second run changes nothing.
 
@@ -46,6 +49,8 @@ def records(k, rid):
     bone, name = k.split('.'); sides = D.PAGES[bone][rid][1]
     if 'whole' in D.LANDMARKS[k]:
         return [(f'{k}@{b}_{s}', f'{b}_{s}', True) for b in (leg.ARCHES.get(k) or (*leg.TARSUS, *leg.BASES)) for s in sides]
+    if 'bones' in D.LANDMARKS[k]:
+        return [(f'{k}@{b}', b, True) for b in D.LANDMARKS[k]['bones']]
     if bone.startswith('rib_'):
         return [(f'{bone}_{s}.{name}', f'{bone}_{s}', True) for s in sides]
     return [(k if s != 'l' else f'{k}@{bone}_l', f'{bone}_{s}' if s else bone, s == 'l') for s in sides or ('',)]
@@ -56,14 +61,16 @@ def models(rid):
     page = P.Page(rid); new = {r: (k, part, says) for k in D.LANDMARKS if rid in D.PAGES[k.split('.')[0]] for r, part, says in records(k, rid)}
     for r, (k, part, says) in new.items():
         if r in page.by:
+            if 'pin' in D.LANDMARKS[k]:
+                at, way = D.LANDMARKS[k]['pin']; side = -1 if part.endswith('_l') else 1; page.by[r].update(p=B.r5(np.array(at) / 1000 * (side, 1, 1)), n=[side * way[0], *way[1:]])
             continue
         what, bone = D.LANDMARKS[k], k.split('.')[0]; V = Solid.of(rid, part); i = np.linalg.norm(V.p - V.p.mean(0), axis=1).argmin(); p, n = B.r5(V.p[i]), [round(float(x), 3) for x in V.n[i]]; line = what['kind'] == 'line'
         l = {'id': r, 'part': part, 'kind': 'area' if 'whole' in what else what['kind'], 'pos': 'G', 'source_label': LABEL, **({'card': k} if says else {}), 'p': p, 'n': n, 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}}
-        page.by[r] = l; page.marks[r] = {'full': {}, 'z': 1 + max((m['z'] for x, m in page.marks.items() if page.by[x]['part'] == part), default=0), 'k': 3 if line else 0 if 'whole' in what else 1, 'a': [[*p, *n]], 'mm2': 0, 'c': len(page.marks) % len(next(iter(page.R.values()))['palette']), 'medium': {}, 'low': {}}
+        page.by[r] = l; page.marks[r] = {'full': {}, 'z': 1 + max((m['z'] for x, m in page.marks.items() if page.by[x]['part'] == part), default=0), 'k': 3 if line else 0 if 'whole' in what else -1 if 'wash' in what else 1, 'a': [[*p, *n]], 'mm2': 0, 'c': len(page.marks) % len(next(iter(page.R.values()))['palette']), 'medium': {}, 'low': {}}
         there = [j for j, x in enumerate(page.L['landmarks']) if x['part'] == part]; beside = next((j for j in there if page.L['landmarks'][j]['id'] == r.replace(k.split('.')[1], what.get('after', '')) ), there[-1] if there else len(page.L['landmarks']) - 1)
         page.L['landmarks'].insert(beside + 1, l)
-        for x in page.R.values():
-            x['marks'][r] = dict.fromkeys(page.marks[r])
+        for x in page.R.values():                       # (the skull has a file for each level)
+            x['marks'][r] = dict.fromkeys(y for y in page.marks[r] if y not in B.LEVELS or x.get('level', y) == y)
     return page, new
 
 
@@ -83,7 +90,7 @@ def content(rid, files):
         lines = [({'vi': a, 'en': b, 'facts_in_text': some}, top) for a, b, some, top in what['more']]
         card = {'id': k, 'type': 'landmark', 'part': part, 'kind': what['kind'], 'depth': depth, 'regions': D.PAGES[bone][rid][0], **({'whole': True, 'frame': 'own', 'view': what['view']} if 'whole' in what else {}),
                 'names': {'vi': vi, 'vi_alt': other, 'en': en, **({'la': la} if la else {}), 'vi_draft': False},
-                'text': {'core': text[:first] + [t for t, top in lines if top], 'extra': text[first:] + [t for t, top in lines if not top]}, 'facts': [f['id'] for f in own] + [i for t, _ in lines for i in t['facts_in_text']], 'contains': old.get('contains', [])}
+                'text': {'core': text[:first] + [t for t, top in lines if top], 'extra': text[first:] + [t for t, top in lines if not top]}, 'facts': [f['id'] for f in own] + [i for t, _ in lines for i in t['facts_in_text']], 'contains': old.get('contains', []), **({'drawn': True} if 'drawn' in what else {})}
         put(F['facts'], own, next((f['id'] for f in reversed(F['facts']) if f['about'] == (beside or part)), None)); put(C['cards'], [card], beside or next(c['id'] for c in reversed(C['cards']) if c.get('part') == part)); cards[k] = card; facts.update({f['id']: f for f in own})
         if rid == next(iter(D.PAGES[bone])):
             I['entities'][k] = {'pack': rid, 'layer': 'bone', 'vi': vi, 'en': en, 'in3d': True, 'part': part, 'region': True}
@@ -191,10 +198,12 @@ def main(check=False):
     packs = PAGES + ['upper_limb', 'thorax_ligaments', 'thorax_nerves']; names = ['tools/latin_names/manual.json'] + [f'content/{x}.json' for x in ('index', 'alt_names', 'sources', 'latin_names')] + [f'content/{r}/{x}.json' for r in packs for x in ('facts', 'cards', 'questions', 'relations')]
     files = {p: B.read(p) for p in names}; was = copy.deepcopy(files); changed = 0
     for rid in PAGES:
-        page, new = models(rid); there = P.Page(rid).by; mine = content(rid, files); fresh = [r for r in new if r not in there]
+        page, new = models(rid); there = P.Page(rid).by; mine = content(rid, files); fresh = [r for r in new if r not in there or there[r]['p'] != page.by[r]['p']]
         if fresh and not check:
-            page.write({r: (page.by[r], page.marks[r]) for r in fresh}); p = f'{page.home}/manifest.json'; m = B.read(p); m['landmarks']['count'] = len(page.L['landmarks']); rewrite(m, p)
-        changed += len(fresh); print(f'{rid}: {len(mine)} landmarks, {len(new)} places on the model, {len(fresh)} of them new')
+            page.write({r: (page.by[r], page.marks[r]) for r in fresh})
+            if rid != 'skull':                              # (its manifest does not count them)
+                p = f'{page.home}/manifest.json'; m = B.read(p); m['landmarks']['count'] = len(page.L['landmarks']); rewrite(m, p)
+        changed += len(fresh); print(f'{rid}: {len(mine)} landmarks, {len(new)} places on the model, {sum(r not in there for r in new)} of them new, {sum(r in there for r in fresh)} with another pin')
     core(files); relations(files); latin(files)
     for p in names:
         if files[p] != was[p]:

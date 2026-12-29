@@ -142,4 +142,5 @@ for ( const build of [ 'old', 'new', 'new' ] ) {
 }
 check( 'a device on which no language was ever chosen stays in the one it had (' + seen[ 0 ] + ')', /^(vi|en) ./.test( seen[ 0 ] ) && seen.every( ( x ) => x === seen[ 0 ] ), seen );
 console.log( 'CARRY GATE:', bad.length ? 'FAIL ' + bad.join( ', ' ) : 'PASS (' + good.length + ' checks)' );
+if ( bad.length ) process.exitCode = 1;
 await browser.close(); await srv.close();

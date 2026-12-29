@@ -14,9 +14,11 @@
   { "id": "kh-arteries-of-leg-and-foot", "title": "Arteries of the leg and foot (Kenhub)", "publisher": "kenhub", "url": "https://www.kenhub.com/en/library/anatomy/arteries-of-the-leg-and-foot", "licence": "not stated; read and cite only", "use": "cite", "lang": "en" },
   { "id": "tma-inguinal-canal", "title": "The inguinal canal (TeachMeAnatomy)", "publisher": "teachmeanatomy", "url": "https://teachmeanatomy.info/abdomen/areas/inguinal-canal/", "licence": "not stated; read and cite only", "use": "cite", "lang": "en" },
   { "id": "uw-gluteus-maximus", "title": "Muscle Atlas: gluteus maximus (University of Washington, Radiology)", "publisher": "washington", "url": "https://rad.uw.edu/muscle-atlas/gluteus-maximus", "licence": "not stated; read and cite only", "use": "cite", "lang": "en" },
-  { "id": "rp-costoxiphoid-ligament", "title": "Costoxiphoid ligament (Radiopaedia)", "publisher": "radiopaedia", "url": "https://radiopaedia.org/articles/costoxiphoid-ligament?lang=gb", "licence": "not stated; read and cite only", "use": "cite", "lang": "en" }
+  { "id": "rp-costoxiphoid-ligament", "title": "Costoxiphoid ligament (Radiopaedia)", "publisher": "radiopaedia", "url": "https://radiopaedia.org/articles/costoxiphoid-ligament?lang=gb", "licence": "not stated; read and cite only", "use": "cite", "lang": "en" },
+  { "id": "acri-2018-tmj-tissue-engineering", "title": "Acri TM, Shin K, Seol D, et al. Tissue engineering for the temporomandibular joint. Adv Healthc Mater 2019;8(2):e1801236", "publisher": "advanced healthcare materials", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7075314/", "licence": "author manuscript on PubMed Central; read and cite only", "use": "cite", "lang": "en" }
  ],
  "facts": {
+  "f.cart.mandibular_fossa.thin_roof": [{ "ref": "acri-2018-tmj-tissue-engineering" }],
   "f.hip_bone.ilium.gluteus_medius": [{ "ref": "els-gluteus-medius-muscle" }, { "ref": "kh-gluteus-medius" }],
   "f.hip_bone.ilium.gluteus_minimus": [{ "ref": "els-gluteus-minimus-muscle" }],
   "f.hip_bone.inferior_gluteal_line.minimus_edge": [{ "ref": "els-gluteus-minimus-muscle" }],

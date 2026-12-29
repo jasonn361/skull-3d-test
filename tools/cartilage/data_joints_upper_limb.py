@@ -195,7 +195,7 @@ CARDS = {
         'facts': [
             covers('mặt bên của chỏm xương trụ, nơi tiếp khớp với xương quay, và mặt dưới của chỏm, nơi áp vào đĩa khớp.',
                    'the side of the head of the ulna, where it articulates with the radius, and its inferior surface, which lies against the articular disc.',
-                   [VTT, TYH]),
+                   [VTT, TYH, 'wp-ulna', TMA_RU]),
             does('làm chỏm xương trụ trơn nhẵn, giảm ma sát khi xương quay xoay quanh chỏm lúc cẳng tay sấp và ngửa.',
                  'keeps the head of the ulna smooth and reduces friction as the radius rotates around it during pronation and supination of the forearm.',
                  [TYH_G, TMA_SYN, TMA_RU, WP_DRU]),
