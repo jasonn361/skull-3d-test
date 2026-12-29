@@ -47,8 +47,8 @@
       "en": "The name sternocleidomastoid spells out its attachments: sterno- = sternum, cleido- = clavicle, mastoid- = mastoid process."
      },
      "why": {
-      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
-      "en": "Neck and larynx muscles are mostly named after their two attachments."
+      "vi": "Ba chữ trong tên là ba chỗ bám: hai chỗ ở dưới (xương ức, xương đòn), một chỗ ở trên (mỏm chũm).",
+      "en": "The three parts of the name are its three attachments: two below, on the sternum and the clavicle, and one above, on the mastoid process."
      },
      "id": "muscle.sternocleidomastoid.t1",
      "subject": "muscle.sternocleidomastoid",
@@ -56,7 +56,7 @@
       "muscle.sternocleidomastoid"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -345,8 +345,8 @@
       "en": "The name stylopharyngeus spells out its attachments: stylo- = styloid process, pharyngeus- = pharynx."
      },
      "why": {
-      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
-      "en": "Neck and larynx muscles are mostly named after their two attachments."
+      "vi": "Nhiều cơ vùng lưỡi, hầu, cổ và thanh quản được đặt tên theo hai chỗ bám.",
+      "en": "Many muscles of the tongue, pharynx, neck and larynx are named after their two attachments."
      },
      "id": "muscle.stylopharyngeus.t1",
      "subject": "muscle.stylopharyngeus",
@@ -354,7 +354,7 @@
       "muscle.stylopharyngeus"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -372,7 +372,6 @@
      "kind": "rule",
      "rating": "clean",
      "langs": [
-      "vi",
       "en"
      ],
      "origin": {
@@ -404,7 +403,7 @@
      },
      "why": {
       "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
-      "en": "Neck and larynx muscles are mostly named after their two attachments."
+      "en": "Many muscles of the tongue, pharynx, neck and larynx are named after their two attachments."
      },
      "id": "muscle.palatopharyngeus.t1",
      "subject": "muscle.palatopharyngeus",

@@ -99,7 +99,7 @@
       "f.muscle.levator_palpebrae_superioris.nerve"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -200,7 +200,7 @@
       "f.muscle.levator_palpebrae_superioris.nerve"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -301,7 +301,7 @@
       "f.muscle.levator_palpebrae_superioris.nerve"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -402,7 +402,7 @@
       "f.muscle.levator_palpebrae_superioris.nerve"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -503,7 +503,7 @@
       "f.muscle.levator_palpebrae_superioris.nerve"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -604,7 +604,7 @@
       "f.muscle.levator_palpebrae_superioris.nerve"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -705,7 +705,7 @@
       "f.muscle.levator_palpebrae_superioris.nerve"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -927,8 +927,8 @@
       "en": "The name genioglossus spells out its attachments: genio- = chin, glossus- = tongue."
      },
      "why": {
-      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
-      "en": "Neck and larynx muscles are mostly named after their two attachments."
+      "vi": "Nhiều cơ vùng lưỡi, hầu, cổ và thanh quản được đặt tên theo hai chỗ bám.",
+      "en": "Many muscles of the tongue, pharynx, neck and larynx are named after their two attachments."
      },
      "id": "muscle.genioglossus.t1",
      "subject": "muscle.genioglossus",
@@ -936,7 +936,7 @@
       "muscle.genioglossus"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -984,8 +984,8 @@
       "en": "The name hyoglossus spells out its attachments: hyoid- = hyoid bone, glossus- = tongue."
      },
      "why": {
-      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
-      "en": "Neck and larynx muscles are mostly named after their two attachments."
+      "vi": "Nhiều cơ vùng lưỡi, hầu, cổ và thanh quản được đặt tên theo hai chỗ bám.",
+      "en": "Many muscles of the tongue, pharynx, neck and larynx are named after their two attachments."
      },
      "id": "muscle.hyoglossus.t1",
      "subject": "muscle.hyoglossus",
@@ -993,7 +993,7 @@
       "muscle.hyoglossus"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -1076,13 +1076,13 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“Hũ Chè Thiu Hôi”: bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng."
+      "vi": "“Nhớ Trâm Hay Cười”: bốn cơ trên móng. Cơ nhị thân, cơ trâm móng, cơ hàm móng, cơ cằm móng."
      },
      "why": {
-      "vi": "H – Hũ: cơ hàm móng\nC – Chè: cơ cằm móng\nT – Thiu: cơ trâm móng\nH – Hôi: cơ hai bụng\nĂn chè thiu thì hỏng bụng, mà cơ cuối cùng là cơ hai bụng. Cả bốn cơ đều bám vào xương móng và nằm ở phía trên xương này."
+      "vi": "Nh – Nhớ: cơ nhị thân\nTr – Trâm: cơ trâm móng\nH – Hay: cơ hàm móng\nC – Cười: cơ cằm móng\nTên cô Trâm chính là chữ “trâm” trong trâm móng. Cả bốn cơ đều bám vào xương móng và nằm ở phía trên xương này."
      },
      "caveat": {
-      "vi": "Cơ hai bụng (cơ nhị thân) bám vào xương móng qua một quai sợi ôm lấy gân giữa của cơ này."
+      "vi": "Cơ nhị thân bám vào xương móng qua một quai sợi ôm lấy gân giữa của cơ này."
      },
      "refers_to": [
       "hyoid_bone",
@@ -1090,7 +1090,7 @@
       "muscle.digastric"
      ],
      "checked": {
-      "vi_reader": "vietnamese-reader-adapt",
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -1172,13 +1172,13 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“Hũ Chè Thiu Hôi”: bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng."
+      "vi": "“Nhớ Trâm Hay Cười”: bốn cơ trên móng. Cơ nhị thân, cơ trâm móng, cơ hàm móng, cơ cằm móng."
      },
      "why": {
-      "vi": "H – Hũ: cơ hàm móng\nC – Chè: cơ cằm móng\nT – Thiu: cơ trâm móng\nH – Hôi: cơ hai bụng\nĂn chè thiu thì hỏng bụng, mà cơ cuối cùng là cơ hai bụng. Cả bốn cơ đều bám vào xương móng và nằm ở phía trên xương này."
+      "vi": "Nh – Nhớ: cơ nhị thân\nTr – Trâm: cơ trâm móng\nH – Hay: cơ hàm móng\nC – Cười: cơ cằm móng\nTên cô Trâm chính là chữ “trâm” trong trâm móng. Cả bốn cơ đều bám vào xương móng và nằm ở phía trên xương này."
      },
      "caveat": {
-      "vi": "Cơ hai bụng (cơ nhị thân) bám vào xương móng qua một quai sợi ôm lấy gân giữa của cơ này."
+      "vi": "Cơ nhị thân bám vào xương móng qua một quai sợi ôm lấy gân giữa của cơ này."
      },
      "refers_to": [
       "hyoid_bone",
@@ -1186,7 +1186,7 @@
       "muscle.stylohyoid"
      ],
      "checked": {
-      "vi_reader": "vietnamese-reader-adapt",
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     },
@@ -1316,13 +1316,13 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“Hũ Chè Thiu Hôi”: bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng."
+      "vi": "“Nhớ Trâm Hay Cười”: bốn cơ trên móng. Cơ nhị thân, cơ trâm móng, cơ hàm móng, cơ cằm móng."
      },
      "why": {
-      "vi": "H – Hũ: cơ hàm móng\nC – Chè: cơ cằm móng\nT – Thiu: cơ trâm móng\nH – Hôi: cơ hai bụng\nĂn chè thiu thì hỏng bụng, mà cơ cuối cùng là cơ hai bụng. Cả bốn cơ đều bám vào xương móng và nằm ở phía trên xương này."
+      "vi": "Nh – Nhớ: cơ nhị thân\nTr – Trâm: cơ trâm móng\nH – Hay: cơ hàm móng\nC – Cười: cơ cằm móng\nTên cô Trâm chính là chữ “trâm” trong trâm móng. Cả bốn cơ đều bám vào xương móng và nằm ở phía trên xương này."
      },
      "caveat": {
-      "vi": "Cơ hai bụng (cơ nhị thân) bám vào xương móng qua một quai sợi ôm lấy gân giữa của cơ này."
+      "vi": "Cơ nhị thân bám vào xương móng qua một quai sợi ôm lấy gân giữa của cơ này."
      },
      "refers_to": [
       "hyoid_bone",
@@ -1330,7 +1330,7 @@
       "muscle.mylohyoid"
      ],
      "checked": {
-      "vi_reader": "vietnamese-reader-adapt",
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     },
@@ -1460,13 +1460,13 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“Hũ Chè Thiu Hôi”: bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng."
+      "vi": "“Nhớ Trâm Hay Cười”: bốn cơ trên móng. Cơ nhị thân, cơ trâm móng, cơ hàm móng, cơ cằm móng."
      },
      "why": {
-      "vi": "H – Hũ: cơ hàm móng\nC – Chè: cơ cằm móng\nT – Thiu: cơ trâm móng\nH – Hôi: cơ hai bụng\nĂn chè thiu thì hỏng bụng, mà cơ cuối cùng là cơ hai bụng. Cả bốn cơ đều bám vào xương móng và nằm ở phía trên xương này."
+      "vi": "Nh – Nhớ: cơ nhị thân\nTr – Trâm: cơ trâm móng\nH – Hay: cơ hàm móng\nC – Cười: cơ cằm móng\nTên cô Trâm chính là chữ “trâm” trong trâm móng. Cả bốn cơ đều bám vào xương móng và nằm ở phía trên xương này."
      },
      "caveat": {
-      "vi": "Cơ hai bụng (cơ nhị thân) bám vào xương móng qua một quai sợi ôm lấy gân giữa của cơ này."
+      "vi": "Cơ nhị thân bám vào xương móng qua một quai sợi ôm lấy gân giữa của cơ này."
      },
      "refers_to": [
       "hyoid_bone",
@@ -1474,7 +1474,7 @@
       "muscle.geniohyoid"
      ],
      "checked": {
-      "vi_reader": "vietnamese-reader-adapt",
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     },

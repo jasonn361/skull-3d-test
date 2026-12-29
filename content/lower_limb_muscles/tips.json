@@ -303,10 +303,10 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“Mời Trà Bánh”: ba gân ở chân ngỗng, từ trước ra sau. Cơ may, cơ thon, cơ bán gân."
+      "vi": "“Mẹ Thương Bé”: ba gân ở chân ngỗng, từ trước ra sau. Cơ may, cơ thon, cơ bán gân."
      },
      "why": {
-      "vi": "M – Mời: cơ may\nT – Trà: cơ thon\nB – Bánh: cơ bán gân\nMột lời mời ăn uống ngắn gọn, mà ba chữ đầu xếp đúng ba gân từ trước ra sau ở mặt trong đầu trên xương chày."
+      "vi": "M – Mẹ: cơ may\nTh – Thương: cơ thon\nB – Bé: cơ bán gân\nBa gân xếp theo thứ tự ấy ở phần trên mặt trong xương chày."
      },
      "refers_to": [
       "muscle.sartorius",
@@ -316,7 +316,7 @@
       "f.tibia.medial_surface.semitendinosus"
      ],
      "checked": {
-      "vi_reader": "vietnamese-reader-adapt",
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -431,10 +431,10 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“Mời Trà Bánh”: ba gân ở chân ngỗng, từ trước ra sau. Cơ may, cơ thon, cơ bán gân."
+      "vi": "“Mẹ Thương Bé”: ba gân ở chân ngỗng, từ trước ra sau. Cơ may, cơ thon, cơ bán gân."
      },
      "why": {
-      "vi": "M – Mời: cơ may\nT – Trà: cơ thon\nB – Bánh: cơ bán gân\nMột lời mời ăn uống ngắn gọn, mà ba chữ đầu xếp đúng ba gân từ trước ra sau ở mặt trong đầu trên xương chày."
+      "vi": "M – Mẹ: cơ may\nTh – Thương: cơ thon\nB – Bé: cơ bán gân\nBa gân xếp theo thứ tự ấy ở phần trên mặt trong xương chày."
      },
      "refers_to": [
       "muscle.gracilis",
@@ -444,7 +444,7 @@
       "f.tibia.medial_surface.semitendinosus"
      ],
      "checked": {
-      "vi_reader": "vietnamese-reader-adapt",
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -521,10 +521,10 @@
       "wording_copied": false
      },
      "text": {
-      "vi": "“Mời Trà Bánh”: ba gân ở chân ngỗng, từ trước ra sau. Cơ may, cơ thon, cơ bán gân."
+      "vi": "“Mẹ Thương Bé”: ba gân ở chân ngỗng, từ trước ra sau. Cơ may, cơ thon, cơ bán gân."
      },
      "why": {
-      "vi": "M – Mời: cơ may\nT – Trà: cơ thon\nB – Bánh: cơ bán gân\nMột lời mời ăn uống ngắn gọn, mà ba chữ đầu xếp đúng ba gân từ trước ra sau ở mặt trong đầu trên xương chày."
+      "vi": "M – Mẹ: cơ may\nTh – Thương: cơ thon\nB – Bé: cơ bán gân\nBa gân xếp theo thứ tự ấy ở phần trên mặt trong xương chày."
      },
      "refers_to": [
       "muscle.semitendinosus",
@@ -534,7 +534,7 @@
       "f.tibia.medial_surface.semitendinosus"
      ],
      "checked": {
-      "vi_reader": "vietnamese-reader-adapt",
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -908,7 +908,6 @@
      "kind": "name",
      "rating": "clean",
      "langs": [
-      "vi",
       "en"
      ],
      "text": {
@@ -1129,14 +1128,14 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại: mạc giữ là dải băng giữ các gân.",
       "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.superior_extensor_retinaculum.beneath"
      ],
      "why": {
-      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động, như dây đồng hồ giữ mặt đồng hồ sát cổ tay.",
       "en": "The band holds the tendons against the bones while the joint moves."
      },
      "origin": {
@@ -1153,7 +1152,7 @@
       "wording_copied": false
      },
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     },
@@ -1200,7 +1199,7 @@
       "f.m.inferior_extensor_retinaculum.beneath"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -1297,14 +1296,14 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại: mạc giữ là dải băng giữ các gân.",
       "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.inferior_extensor_retinaculum.beneath"
      ],
      "why": {
-      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động, như dây đồng hồ giữ mặt đồng hồ sát cổ tay.",
       "en": "The band holds the tendons against the bones while the joint moves."
      },
      "origin": {
@@ -1321,7 +1320,7 @@
       "wording_copied": false
      },
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     },
@@ -1368,7 +1367,7 @@
       "f.m.inferior_extensor_retinaculum.beneath"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -1392,14 +1391,14 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại: mạc giữ là dải băng giữ các gân.",
       "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.superior_fibular_retinaculum.beneath"
      ],
      "why": {
-      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động, như dây đồng hồ giữ mặt đồng hồ sát cổ tay.",
       "en": "The band holds the tendons against the bones while the joint moves."
      },
      "origin": {
@@ -1416,7 +1415,7 @@
       "wording_copied": false
      },
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -1440,14 +1439,14 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại: mạc giữ là dải băng giữ các gân.",
       "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.inferior_fibular_retinaculum.beneath"
      ],
      "why": {
-      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động, như dây đồng hồ giữ mặt đồng hồ sát cổ tay.",
       "en": "The band holds the tendons against the bones while the joint moves."
      },
      "origin": {
@@ -1464,7 +1463,7 @@
       "wording_copied": false
      },
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -1561,14 +1560,14 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "vi": "Tên “retinaculum” bắt nguồn từ tiếng Latin retinere, có nghĩa là giữ lại: mạc giữ là dải băng giữ các gân.",
       "en": "The name retinaculum is derived from the Latin retinere, to hold back."
      },
      "refers_to": [
       "f.m.flexor_retinaculum_foot.beneath"
      ],
      "why": {
-      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động, như dây đồng hồ giữ mặt đồng hồ sát cổ tay.",
       "en": "The band holds the tendons against the bones while the joint moves."
      },
      "origin": {
@@ -1585,7 +1584,7 @@
       "wording_copied": false
      },
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     },
@@ -1644,7 +1643,6 @@
      "kind": "name",
      "rating": "clean",
      "langs": [
-      "vi",
       "en"
      ],
      "text": {
@@ -1692,7 +1690,6 @@
      "kind": "name",
      "rating": "clean",
      "langs": [
-      "vi",
       "en"
      ],
      "text": {
@@ -1744,14 +1741,14 @@
       "en"
      ],
      "text": {
-      "vi": "Tên “articularis genus” trong tiếng Latin nghĩa là “thuộc khớp gối”; tên tiếng Việt “cơ khớp gối” dịch đúng nghĩa đó.",
+      "vi": "Tên nói luôn công việc: cơ khớp gối lo cho chính bao khớp gối, kéo bao lên khi duỗi gối.",
       "en": "Articularis genus is Latin for “of the knee joint”."
      },
      "refers_to": [
       "f.m.articularis_genus.a"
      ],
      "why": {
-      "vi": "Cơ bám vào bao khớp gối và kéo bao lên khi duỗi gối.",
+      "vi": "Cơ bám vào bao khớp gối. Tên Latin articularis genus cũng có nghĩa là “thuộc khớp gối”.",
       "en": "It is attached to the capsule of the knee joint and pulls the capsule upwards as the knee extends."
      },
      "origin": {
@@ -1771,7 +1768,7 @@
       "wording_copied": false
      },
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -1830,7 +1827,7 @@
       "f.m.inferior_extensor_retinaculum.beneath"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -1889,7 +1886,7 @@
       "f.m.inferior_extensor_retinaculum.beneath"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -1949,7 +1946,7 @@
       "f.m.inferior_extensor_retinaculum.beneath"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -2006,7 +2003,7 @@
       "f.m.inferior_extensor_retinaculum.beneath"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -2056,7 +2053,7 @@
       "f.m.plantar_interossei.a"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }
@@ -2106,7 +2103,7 @@
       "f.m.plantar_interossei.a"
      ],
      "checked": {
-      "vi_reader": null,
+      "vi_reader": "Reader of all Vietnamese tips, 2026-12-29",
       "status": "checked"
      }
     }

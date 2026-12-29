@@ -16817,6 +16817,87 @@
    "licence": "public domain text",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "dictionary-pelvis",
+   "title": "Pelvis (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/pelvis",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "merriam-webster-pelvis",
+   "title": "Pelvis (Merriam-Webster)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/dictionary/Pelvis",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "merriam-webster-obturator",
+   "title": "Obturator (Merriam-Webster)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/dictionary/obturator",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "anatomyalmanac-obturator",
+   "title": "Obturator (Anatomy Almanac)",
+   "publisher": "anatomyalmanac",
+   "url": "https://anatomyalmanac.blogspot.com/2007/09/obturator-comes-from-latin-obturare-to.html",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "wheeless-femur",
+   "title": "Anatomy of the femur (Wheeless' Textbook of Orthopaedics)",
+   "publisher": "wheeless",
+   "url": "https://www.wheelessonline.com/bones/femur/anatomy-of-femur/",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "wiktionary-sustentaculum",
+   "title": "sustentaculum (Wiktionary)",
+   "publisher": "wiktionary",
+   "url": "https://www.wiktionary.com/wiki/sustentaculum",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "merriam-webster-sustentaculum-tali",
+   "title": "Sustentaculum tali (Merriam-Webster Medical)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/medical/sustentaculum%20tali",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "els-sustentaculum-tali",
+   "title": "Sustentaculum tali (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/sustentaculum-tali/19357",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
+  },
+  {
+   "id": "freedictionary-trochanteric-fossa",
+   "title": "Digital fossa, trochanteric fossa (The Free Dictionary, medical)",
+   "publisher": "thefreedictionary",
+   "url": "https://medical-dictionary.thefreedictionary.com/digital+fossa",
+   "lang": "en",
+   "use": "cite",
+   "licence": "all rights reserved; read and cite only"
   }
  ]
 }

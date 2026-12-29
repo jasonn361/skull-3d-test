@@ -7,8 +7,9 @@ tips are made in Vietnamese (vi.py), the English page's in English (en.py). Both
     AIDS   an own tip: id ("vi." or "en." in front), text, why, what it refers to, the books behind its fact, the cards it stands on
     ALSO   a tip that a pack holds already and that fits cards of other packs too
     WORDS  tip id -> text, why, caveat of a tip the packs hold for both languages (caveat None: the page shows none)
-    ONLY   ids of tips that the packs hold for both languages and that work in this one alone
+    CUT    tip id -> why this page does not show it (the other language's page goes on showing its own)
     BOOKS  tip id -> further sources, so that the page's own language has its books among them
+    SOURCES  pages for content/sources.json that nothing else cites yet
 
     python3 tools/tips/build.py            write
     python3 tools/tips/build.py --check    change nothing; exit 1 when a pack differs, or when a first letter does not fit
@@ -94,16 +95,36 @@ def reword(tip):
                 said[lang] = words
         have = tip['origin'].setdefault('sources', [])
         have += [{'ref': s} for s in table.BOOKS.get(tip['id'], []) if s not in [h['ref'] for h in have]]
-        if tip['id'] in table.ONLY:
-            tip['langs'] = [lang]
+        if tip['id'] in table.CUT and lang in tip.get('langs', TABLES):
+            others = [x for x in tip.get('langs', TABLES) if x != lang and tip['text'].get(x)]
+            if others:
+                tip['langs'] = others
+            else:
+                tip['checked']['status'] = 'retired'
+        if lang == 'vi' and table.WORDS.get(tip['id']):
+            tip['checked']['vi_reader'] = table.READER
+
+
+def sources(check):
+    """Adds the pages of SOURCES to content/sources.json; returns the ids that were missing."""
+    p = os.path.join(ROOT, 'content', 'sources.json')
+    text = open(p, encoding='utf-8').read()
+    doc = json.loads(text)
+    how = layout(text, doc)
+    have = {s['id'] for s in doc['sources']}
+    new = [s for table in TABLES.values() for s in getattr(table, 'SOURCES', []) if s['id'] not in have]
+    if new and not check:
+        doc['sources'] += new
+        open(p, 'w', encoding='utf-8').write(json.dumps(doc, ensure_ascii=False, **how) + text[len(text.rstrip('\n')):])
+    return [s['id'] for s in new]
 
 
 def write(check):
-    """Puts everything into the packs; returns the packs that changed and the ids of WORDS, ONLY and BOOKS that no pack holds."""
+    """Puts everything into the packs; returns the packs that changed and the ids of WORDS, CUT and BOOKS that no pack holds."""
     rows, changed = wanted(), []
     homes = {(home, tip_id) for table in TABLES.values() for home, tip_id, _, _ in table.ALSO}
     shared = {tip_id for _, tip_id in homes}
-    lost = {tip_id for table in TABLES.values() for tip_id in [*table.WORDS, *table.ONLY, *table.BOOKS]}
+    lost = {tip_id for table in TABLES.values() for tip_id in [*table.WORDS, *table.CUT, *table.BOOKS]}
     for pack in packs():
         text = open(path(pack), encoding='utf-8').read()
         doc = json.loads(text)
@@ -191,18 +212,20 @@ def misfits():
 
 def main():
     check = '--check' in sys.argv
+    added = sources(check)
     known = {s['id']: s for s in read(os.path.join(ROOT, 'content', 'sources.json'))['sources']}
     cited = {(row['id'], s) for table in TABLES.values() for row in table.AIDS for s in row['sources']} | {(i, s) for table in TABLES.values() for i, refs in table.BOOKS.items() for s in refs}
     bad = [f'{i}: the source {s} is not in content/sources.json, or has no address' for i, s in sorted(cited) if not known.get(s, {}).get('url')]
     changed, lost = ([], []) if bad else write(check)
+    changed += ['sources.json'] if added else []
     bad += [f'no pack holds the tip {i}' for i in lost]
-    bad += [f'content/{pack}/tips.json does not hold what the tables say: run python3 tools/tips/build.py' for pack in changed if check]
+    bad += [f'content/{pack}{"" if pack.endswith(".json") else "/tips.json"} does not hold what the tables say: run python3 tools/tips/build.py' for pack in changed if check]
     bad += misfits()
     print('\n'.join(bad))
     own = [row for table in TABLES.values() for row in table.AIDS]
     also = [row for table in TABLES.values() for row in table.ALSO]
     print(f'OWN TIPS: {"FAIL" if bad else "PASS"} ({len(own)} own tips on {sum(len(r["cards"]) for r in own)} cards, {len(also)} others on {sum(len(a[2]) for a in also)} further cards, '
-          f'{sum(len(t.WORDS) for t in TABLES.values())} with words of their own by language, {sum(len(t.ONLY) for t in TABLES.values())} for one language alone'
+          f'{sum(len(t.WORDS) for t in TABLES.values())} with words of their own by language, {len(vi.CUT)} not shown in Vietnamese, {len(en.CUT)} not in English'
           + (f'; written into {", ".join(changed)}' if changed and not check else '') + ')')
     sys.exit(1 if bad else 0)
 
