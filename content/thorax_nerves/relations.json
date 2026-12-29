@@ -76,12 +76,12 @@
    "fact": "f.thorax_nerves.n_intercostal_nerves"
   },
   {
-   "id": "r.nerve.intercostal_10.runs_on.rib_10",
+   "id": "r.nerve.intercostal_10.runs_on.rib_10.costal_groove",
    "type": "runs_on",
    "a": "nerve.intercostal_10",
-   "b": "rib_10",
+   "b": "rib_10.costal_groove",
    "depth": "core",
-   "fact": "f.thorax_nerves.n_intercostal_nerves"
+   "fact": "f.rib_6.costal_groove.contents"
   },
   {
    "id": "r.nerve.intercostal_11.runs_on.rib_11",

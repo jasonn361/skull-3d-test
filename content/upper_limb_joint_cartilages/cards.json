@@ -553,10 +553,12 @@
    "id": "cart.carpometacarpal",
    "type": "ligament",
    "names": {
-    "vi": "sụn khớp của khớp cổ tay – bàn tay",
-    "vi_alt": [],
+    "vi": "sụn khớp của khớp cổ tay – đốt bàn tay",
+    "vi_alt": [
+     "sụn khớp của khớp cổ tay – bàn tay"
+    ],
     "en": "articular cartilage of the carpometacarpal joints",
-    "vi_draft": true
+    "vi_draft": false
    },
    "home": "hand",
    "also": [],

@@ -324,6 +324,10 @@ const unit = ( a ) => { const l = len( a ); return l > 1e-12 ? mul( a, 1 / l ) :
 const clamp = ( x, a, b ) => Math.min( b, Math.max( a, x ) );
 const still = ( a ) => a[ 0 ] === 0 && a[ 1 ] === 0 && a[ 2 ] === 0;
 const same = ( a, b ) => a[ 0 ] === b[ 0 ] && a[ 1 ] === b[ 1 ] && a[ 2 ] === b[ 2 ];
+// Two costs that differ by less than this are even, and the first one is taken. (Seen from the front, a part in the middle
+// of the body can go with the left side or with the right one, and both cost the same but for the last digit. Safari and
+// Chrome end a sum with another digit there: the linea alba went to the right in the one, to the left in the other.)
+const EVEN = 1e-9, costs = ( a, b ) => ( Math.abs( a - b ) > EVEN ? a - b : 0 );
 // runs the steps of a generator (see _aside) to the end; its value
 const run = ( g ) => { for ( ;; ) { const r = g.next(); if ( r.done ) return r.value; } };
 const now = () => ( typeof performance !== 'undefined' ? performance.now() : Date.now() );
@@ -1064,7 +1068,7 @@ export class SpreadWorld {
     // it goes as far as the member that has to go farthest, and every member counts that way by its parts and by how
     // far the way is off its own line. One piece more costs frontPiece. (Counted by the piece alone, the whole chest
     // went 18 cm as one block to show a ligament at the head of a rib: one piece, however many parts.)
-    const wayOf = ( list ) => { let d = - 1, cost = Infinity, far = 0; for ( let x = 0; x < NDIR; x ++ ) { let t = 0, sum = 0; for ( const U of list ) { if ( U.ts[ x ] > t ) t = U.ts[ x ]; sum += U.ids.length * pref( U, WAYS[ x ] ); } if ( t * sum < cost ) { cost = t * sum; d = x; far = t; } } return { d, cost, t: far }; };
+    const wayOf = ( list ) => { let d = - 1, cost = Infinity, far = 0; for ( let x = 0; x < NDIR; x ++ ) { let t = 0, sum = 0; for ( const U of list ) { if ( U.ts[ x ] > t ) t = U.ts[ x ]; sum += U.ids.length * pref( U, WAYS[ x ] ); } if ( t * sum < cost - EVEN ) { cost = t * sum; d = x; far = t; } } return { d, cost, t: far }; };
     const gap = R.frontJoin, nearBox = ( a, b ) => { for ( let x = 0; x < 3; x ++ ) if ( a.lo[ x ] > b.hi[ x ] + gap || b.lo[ x ] > a.hi[ x ] + gap ) return false; return true; };
     const joined = function* ( list ) {
       const P = list.map( ( U ) => ( { list: [ U ], ...wayOf( [ U ] ) } ) ), alpha = R.frontPiece / c;
@@ -1076,7 +1080,7 @@ export class SpreadWorld {
           for ( let j = i + 1; j < P.length; j ++ ) {
             if ( ! adj( P[ i ], P[ j ] ) ) continue;
             const m = wayOf( [ ...P[ i ].list, ...P[ j ].list ] ), gain = P[ i ].cost + P[ j ].cost + alpha - m.cost;
-            if ( gain > 0 && ( ! best || gain > best.gain ) ) best = { i, j, m, gain };
+            if ( gain > EVEN && ( ! best || gain > best.gain + EVEN ) ) best = { i, j, m, gain };
           }
         }
         if ( ! best ) break;
@@ -1224,7 +1228,7 @@ export class SpreadWorld {
       if ( ! ids0.length ) continue;
       const pf = ( dir ) => G.list.reduce( ( a, U ) => Math.max( a, pref( U, dir ) ), 1 ), far = ( d ) => G.list.reduce( ( a, U ) => Math.max( a, U.ts[ d ] ), 0 );
       // its ways: the ones that clear it soonest near its own line, and the ways of the pieces that go already
-      const ways = WAYS.map( ( dir, d ) => ( { dir, t: far( d ), s: far( d ) * pf( dir ) } ) ).filter( ( x ) => isFinite( x.t ) ).sort( ( a, b ) => a.s - b.s ).slice( 0, R.frontTries );
+      const ways = WAYS.map( ( dir, d ) => ( { dir, t: far( d ), s: far( d ) * pf( dir ) } ) ).filter( ( x ) => isFinite( x.t ) ).sort( ( a, b ) => costs( a.s, b.s ) ).slice( 0, R.frontTries );
       for ( const P of hardPieces ) { if ( P.own ) continue; const q = yield* clearAt( ids0, P.dir, 1, P.h ); if ( isFinite( q ) && q <= P.t ) ways.unshift( { dir: P.dir, t: P.t, with: P } ); }
       let best = null;
       for ( const x of ways ) {
@@ -1232,7 +1236,7 @@ export class SpreadWorld {
         if ( ! g ) continue;
         g.with = x.with && g.t === x.with.t && Math.abs( g.h - x.with.h ) < 1e-9 ? x.with : null;
         if ( g.with ) g.cost -= R.frontPiece; // (going with a piece that goes anyway is no new piece)
-        if ( ! best || g.cost < best.cost ) best = g;
+        if ( ! best || g.cost < best.cost - EVEN ) best = g;
       }
       if ( ! best ) { plan.left.push( ...ids0 ); continue; }
       const P = best.with || { ids: [], dir: best.dir, t: best.t, h: best.h, v: best.v, over: 0 };
@@ -1270,7 +1274,7 @@ export class SpreadWorld {
           for ( const Q of parts ) { move( Q.ids, mul( Q.v, - 1 ) ); for ( const k of Q.ids ) pieceOf.delete( k ); }
           for ( const dir of WAYS ) { const t = yield* clearAt( all, dir ); if ( isFinite( t ) ) ways.push( { dir, t, s: t * pf( dir ) } ); }
           let g = null;
-          for ( const way of ways.sort( ( a, b ) => a.s - b.s ).slice( 0, R.frontTries ) ) { const q = yield* grow( all, pf, way.dir, way.t, 0 ); if ( q && ! q.over && ( ! g || q.cost < g.cost ) ) g = q; }
+          for ( const way of ways.sort( ( a, b ) => costs( a.s, b.s ) ).slice( 0, R.frontTries ) ) { const q = yield* grow( all, pf, way.dir, way.t, 0 ); if ( q && ! q.over && ( ! g || q.cost < g.cost - EVEN ) ) g = q; }
           if ( g && ( g.t - P.t ) * c <= R.frontPerBad ) {
             const ids = new Set( [ ...g.ids, ...parts.flatMap( ( Q ) => Q.ids ), ...rest ] );
             for ( const Q of parts ) if ( Q !== P ) hardPieces.splice( hardPieces.indexOf( Q ), 1 );
@@ -1405,7 +1409,7 @@ export class SpreadWorld {
       // seen through the body, would fly off to get out of a muscle it lies under.)
       if ( at.bad ) {
         const most = at.t + Math.round( R.frontPerBad / c );
-        const ways = WAYS.map( ( dir, d ) => { let t = 0, sum = 0; for ( const U of G.list ) { if ( U.ts[ d ] > t ) t = U.ts[ d ]; sum += U.ids.length * pref( U, dir ); } return { d, t, cost: t * sum }; } ).filter( ( x ) => x.d !== G.d && x.t <= most ).sort( ( a, b ) => a.cost - b.cost ).slice( 0, R.frontTries );
+        const ways = WAYS.map( ( dir, d ) => { let t = 0, sum = 0; for ( const U of G.list ) { if ( U.ts[ d ] > t ) t = U.ts[ d ]; sum += U.ids.length * pref( U, dir ); } return { d, t, cost: t * sum }; } ).filter( ( x ) => x.d !== G.d && x.t <= most ).sort( ( a, b ) => costs( a.cost, b.cost ) ).slice( 0, R.frontTries );
         for ( const x of ways ) { const q = yield* settle( G, WAYS[ x.d ], x.t ); if ( ! q.bad && q.t <= most ) { at = q; break; } }
       }
       const { dir, t, hs } = at;

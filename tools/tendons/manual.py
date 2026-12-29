@@ -149,10 +149,17 @@ ENDS = {
 }
 
 
+# the lower border of quadratus lumborum, on the iliolumbar ligament from beside the fifth transverse process to the iliac crest, as
+# tools/trunk_muscles/quadratus.py draws the muscle (its --check compares the two), and how far up from it the fibres are aponeurotic (mm)
+QUADRATUS_BASE = [(-.0541, .9960, -.0355), (-.0567, .9971, -.0376), (-.0591, .9981, -.0400), (-.0617, .9991, -.0422), (-.0644, 1.0001, -.0442),
+                  (-.0674, 1.0006, -.0458)]
+QUADRATUS_APONEUROSIS = 12
+
+
 def quadratus_distance(p):
-    """Posterior abdominal wall: aponeurotic fibres from the iliac crest (Gray; VTT p.66, fig. 3.19; YHN's plate): how far inside
-    them a point lies, mm"""
-    return 22 - 1000 * _dist(p, [(-.066, 1.003, -.048), (-.036, .946, -.073)])
+    """Posterior abdominal wall: aponeurotic fibres from the iliolumbar ligament and the iliac crest (Gray; VTT p.66, fig. 3.19; YHN's
+    plate): how far inside them a point lies, mm"""
+    return QUADRATUS_APONEUROSIS - 1000 * _dist(p, QUADRATUS_BASE)
 
 
 RULES['muscle.quadratus_lumborum'] = lambda p, n, src, pid, region: _mark(quadratus_distance(p) / 1000)

@@ -147,14 +147,16 @@ def note_sizes(folder):
     open(path, 'w', encoding='utf-8').write(text)
 
 
-def write_follow(path, tubes):
+def write_follow(path, tubes, keep=False):
     """Puts the middle lines into the file: tubes = {part id: {'bones': ids, 'past': ids, 'at': each point's place (float32:
     the station before it, plus how far on to the next), 'tube': as tube_as_stored gives it}}. What a part had before is taken
-    out first; every other byte of the models is kept (each accessor is laid out again, one buffer view each, as
-    tools/muscles/write_glb.mjs writes them)."""
+    out first (keep: only of the parts given, the others keep theirs); every other byte of the models is kept (each accessor
+    is laid out again, one buffer view each, as tools/muscles/write_glb.mjs writes them)."""
     j, binc = read_glb(path)
     data = {i: accessor(j, binc, i) for i in range(len(j['accessors']))}
     for pid, pr in nodes_of(j):
+        if keep and pid not in tubes:
+            continue
         for k in (FOLLOW_I, FOLLOW_W, FOLLOW_AT):
             pr['attributes'].pop(k, None)
         if 'extras' in pr:

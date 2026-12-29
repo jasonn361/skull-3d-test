@@ -131,7 +131,7 @@ class World:
     def __init__(self, region):
         f = FILES[region]
         self.bones = Bones(region)
-        self.m = Model(f['soft'] + f.get('near_muscles', []) + (f.get('nerves', []) if LAYER != 'nerve' else []))
+        self.m = Model(f['soft'] + f.get('near_ligaments', []) + f.get('near_muscles', []) + (f.get('nerves', []) if LAYER != 'nerve' else []))
         own = lambda k: not k.endswith('_l')                       # (the region's own side; the left is its mirror image)
         self.muscles = {k: None for k in self.m.g if k.startswith('muscle.') and own(k)}
         self.nerves = {k: None for k in self.m.g if k.startswith('nerve.') and own(k)}
@@ -143,6 +143,7 @@ class World:
         self.bands = {k: None for k in self.m.g if own_lig(k) and k not in self.joints}
         self.around = {**self.muscles, **self.joints, **self.bands}        # (what a line passes on the outside of, unless THROUGH names it)
         self.ligaments = {k for k in self.around if own_lig(k)}
+        self.edges = {k for k in self.ligaments if self.passed.get(short(k), 0) is None}       # (BANDS: ligament -> None: lines pass round its edge)
         self.firm = {k for k in self.around if strap(k)} | self.ligaments  # (a tube lies on one, not in its surface)
         self.bone = {k: None for k in self.bones.m.g if own(k)}
         self.box = {k: (np.asarray(g.vertices).min(0), np.asarray(g.vertices).max(0)) for g_ in (self.m.g, self.bones.m.g) for k, g in g_.items()}
@@ -158,7 +159,7 @@ class World:
     def way_past(self, name):
         """The side on which the routes file wants this ligament passed, by the line in hand or by all lines; None: it names none."""
         for k in [(line, short(name)) for line in self.line] + [short(name)]:
-            if k in self.passed:
+            if self.passed.get(k) is not None:
                 return np.array(self.passed[k], float) / np.linalg.norm(self.passed[k])
         return None
 
@@ -323,15 +324,18 @@ class Keep:
 class Band(Keep):
     """A ligament or a joint capsule: thin, so the nearest way out of it may lead to its wrong side, onto the bone. A line
     passes it on the side away from the bones, or on the one that the routes file names (BANDS: ligament -> direction, or
-    (line, ligament) -> direction)."""
+    (line, ligament) -> direction). BANDS: ligament -> None: lines go round its edge, from the one side to the other (the nerves
+    and vessels of the buttock over the sacrospinous ligament); there the nearest way out is the right one."""
 
     def __init__(self, world, name, sel, clearance, weight, S):
         super().__init__(world, name, sel, clearance, weight)
         side = world.way_past(name)
-        self.named = side is not None
-        self.way = np.repeat(side[None], len(sel), axis=0) if self.named else off_bones(world, S[sel])
+        self.named, self.edge = side is not None, name in world.edges and side is None
+        self.way = None if self.edge else np.repeat(side[None], len(sel), axis=0) if self.named else off_bones(world, S[sel])
 
     def way_out(self, ask, d, n):
+        if self.edge:
+            return n
         way = self.way[ask]
         along = np.einsum('ij,ij->i', n, way)
         return np.where(((along < 0) & (d < 0) | self.named & (along < -0.3))[:, None], way, n)
@@ -381,6 +385,8 @@ def beneath(world, name, P):
     """For the points P that lie in a ligament or a joint capsule, or between it and the bones: the way out, and how far out
     its outer face is (-inf: it does not lie over this point)."""
     side, surf = world.way_past(name), world.m(name)
+    if side is None and name in world.edges:               # (it has no outer side: they go round its edge)
+        return np.zeros_like(P), np.full(len(P), -np.inf)
     U = off_bones(world, P) if side is None else np.repeat(side[None], len(P), axis=0)
     T, inside = hits(surf, P, U, COVER), signed(surf, P) < 0
     out = np.array([-np.inf if not len(t) else t[0] if i or len(t) == 1 else t[1] for t, i in zip(T, inside)])
@@ -389,6 +395,14 @@ def beneath(world, name, P):
         V = off_bones(world, P[met] + np.array([T[i][0] for i in met])[:, None] * U[met])
         out[met[np.einsum('ij,ij->i', V, U[met]) < 0.2]] = -np.inf
     return U, out
+
+
+def pierced(surf, P, sel):
+    """Where the middle line P goes straight through a surface, from one of the points `sel` to the next."""
+    i = sel[sel < len(P) - 1]
+    v = P[i + 1] - P[i]
+    far = np.maximum(np.linalg.norm(v, axis=1), 1e-9)
+    return P[[j for j, t, l in zip(i, hits(surf, P[i], v / far[:, None], 2 * STEP), far) if len(t) and t[0] <= l]] if len(i) else P[:0]
 
 
 def over(world, S, R, w, soft):
@@ -941,7 +955,7 @@ def settled(za, objects, region, work):
     """settle(), kept in WORK/settled.json until anything it reads has changed (it takes about a minute)."""
     f = FILES[region]
     files = [os.path.join(HERE, n) for n in ['planes.py', 'clear.py', 'surf.py'] + MEASURED.get(region, [])] + [routes_path(region)]
-    models = f['bones'] + f.get('near_bones', []) + f['soft'] + f.get('near_muscles', []) + (f.get('nerves', []) if LAYER != 'nerve' else [])
+    models = f['bones'] + f.get('near_bones', []) + f['soft'] + f.get('near_ligaments', []) + f.get('near_muscles', []) + (f.get('nerves', []) if LAYER != 'nerve' else [])
     files += [os.path.join(ROOT, n if isinstance(n, str) else n[0]) for n in models]
     h = hashlib.sha1(json.dumps([[o, za[o]['lines']] for o in objects]).encode())
     for n in files:
@@ -1033,6 +1047,10 @@ def check(region, work, log=print):
                 if under.sum() >= 4 and not ok(pid[:-2], short(k)):
                     ys = P[sel][under][:, 1]
                     bad.append(f'{pid} ({piece}) runs beneath {short(k)} over {int(under.sum())} mm, y {ys.max():.3f} to {ys.min():.3f}')
+            for k, sel in world.near(world.ligaments, P, 0.0):             # (a thin one that it goes straight through has it inside for a millimetre)
+                at = pierced(world.m(k), P, sel[~through(routes, source, short(k), P[sel])])
+                if len(at) and not ok(pid[:-2], short(k)):
+                    bad.append(f'{pid} ({piece}) runs through {short(k)} at {np.round(at[len(at) // 2], 4).tolist()}')
             left = np.linalg.norm(world.bones.need(P, R * 0.8), axis=1)
             if (left > 0.0005).sum() >= 3:
                 ys = P[left > 0.0005][:, 1]

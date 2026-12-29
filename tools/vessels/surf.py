@@ -17,6 +17,8 @@ FILES = {
                    # what the leg's vessels and nerves pass on their way in the neighbouring regions
                    'near_bones': [('models/vertebral_column/vertebral_column_full.glb', 'vertebra_l', 'sacrum', 'coccyx')],
                    'near_muscles': ['models/thorax_muscles/muscles_full.glb', 'models/pelvic_muscles/muscles_full.glb'],
+                   # (the nerves and vessels leave the pelvis over the upper border of the sacrospinous ligament)
+                   'near_ligaments': ['models/pelvis_ligaments/ligaments_full.glb'],
                    'landmarks': 'models/lower_limb/landmarks.json'},
     'upper_limb': {'bones': ['models/upper_limb/upper_limb_full.glb'],
                    'soft': ['models/upper_limb_muscles/muscles_full.glb', 'models/upper_limb_ligaments/ligaments_full.glb'],

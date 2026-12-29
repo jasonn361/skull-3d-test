@@ -68,12 +68,12 @@ def band(where, l, old, model, part, lines):
         m = B.meshes(model, lv)[part]; flat = []
         for line in lines:
             q, _, t = trimesh.proximity.closest_point(m['mesh'], along(line, 0.001)); n = calmed(m['mesh'].face_normals[t], 1); n /= np.linalg.norm(n, axis=1)[:, None]
-            flat.append([x for a, b in zip(q, n) for x in (*B.r5(a), *(round(float(c), 3) for c in b))])
+            q, n = tidy.laid(m['mesh'], q, n, w / 1000); flat.append([x for a, b in zip(q, n) for x in (*B.r5(a), *(round(float(c), 3) for c in b))])
         mark[lv] = {'l': flat, 'w': w}
     flat = mark['full']['l']; off = np.inf
     if 'l' in old['full']:
         was, now = np.vstack(dots(old['full']['l'])), np.vstack(dots(flat)); off = max(cKDTree(a).query(b)[0].max() for a, b in ((was, now), (now, was)))
-        if off < SAME and w == old['full']['w']:
+        if off < SAME and w == old['full']['w'] and all(tidy.under(B.meshes(model, lv)[part]['mesh'], old[lv]['l'], w / 1000) <= tidy.SUNK for lv in B.LEVELS if 'l' in old[lv]):
             return None, None, ''
     mark['mm2'] = round(long(flat) * 2000 * w); rows = [np.array(x).reshape(-1, 6) for x in flat]
     inner = np.vstack([x[len(x) // 5:-(len(x) // 5)] for x in rows])       # (a name does not stand at the very end of a line)
