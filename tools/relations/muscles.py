@@ -23,6 +23,7 @@ complete list of ends for such a muscle, and this tool writes the rows into the 
 Run it after a tool that writes a muscle pack's relations.json, facts.json or entities.json, then names.py and
 across.mjs. The layout of each file is kept.
 """
+import glob
 import json
 import re
 import sys
@@ -138,6 +139,11 @@ class Muscles:
                         self.langs[fact['id']] = fact.get('langs', BOTH)
         for ids in self.facts.values():
             ids.sort(key=lambda i: '.from.' in i)
+        self.second = {}  # row -> one more source that was read for it (tools/sources/second.py writes the same)
+        for path in sorted(glob.glob(ROOT + 'tools/sources/second/*.json')):
+            with open(path, encoding='utf-8') as f:
+                for one, refs in (json.load(f).get('rows') or {}).items():
+                    self.second.setdefault(one, []).extend(r['ref'] for r in refs)
         self.said = {}    # (muscle, kind) -> the ends that other packs give it: { end: (pack, its languages) }
         for key, pack in self.packs.items():
             for rel in pack['rows']:
@@ -182,6 +188,7 @@ class Muscles:
                 self.problems.append(at + end + (' has a source that content/sources.json lacks: ' + ', '.join(unknown) if unknown else ' stands on one source'))
         rel['depth'] = spec.get('depth', 'core')
         if by:
+            by = list(dict.fromkeys([*by, *self.second.get(rel['id'], [])]))
             rel.update(status='cross_checked', sources=[{'ref': ref} for ref in by], more_facts=[facts[0]])
         else:
             rel['fact'] = spec.get('fact', facts[0])

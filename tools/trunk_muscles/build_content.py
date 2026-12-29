@@ -12,6 +12,8 @@ Writes
 Names, grouping and facts: tools/trunk_muscles/data.py (every fact cross-checked by two sources or more).
 Both sides are real parts (muscle.<name>_r / _l) sharing one card (muscle.<name>); the diaphragm, linea alba and
 external anal sphincter are single midline parts. Idempotent.   python3 tools/trunk_muscles/build_content.py
+
+The groups of the lists are set after this by tools/textbook_groups/apply.py (the textbook's, since 2026-12-28): run it next.
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

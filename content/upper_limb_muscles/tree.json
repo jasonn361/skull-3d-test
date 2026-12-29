@@ -25,17 +25,29 @@
        "id": "m_axilla_ant",
        "label": {
         "vi": "Các cơ thành trước nách",
-        "en": "Muscles of the anterior wall of the axilla"
+        "en": "Muscles of the pectoral region"
        },
+       "find": [
+        "Muscles of the anterior wall of the axilla"
+       ],
        "children": [
         "muscle.pectoralis_major",
         "muscle.pectoralis_minor",
-        "muscle.subclavius"
+        "muscle.subclavius",
+        {
+         "part": "muscle.serratus_anterior",
+         "langs": [
+          "en"
+         ]
+        }
        ]
       },
       {
        "kind": "group",
        "id": "m_axilla_med",
+       "langs": [
+        "vi"
+       ],
        "label": {
         "vi": "Cơ thành trong nách",
         "en": "Muscle of the medial wall of the axilla"
@@ -136,8 +148,11 @@
        "id": "m_forearm_ant_middle",
        "label": {
         "vi": "Các cơ vùng cẳng tay trước: lớp giữa",
-        "en": "Anterior forearm: middle layer"
+        "en": "Anterior forearm: intermediate layer"
        },
+       "find": [
+        "Anterior forearm: middle layer"
+       ],
        "children": [
         "muscle.flexor_digitorum_superficialis"
        ]
@@ -158,6 +173,9 @@
       {
        "kind": "group",
        "id": "m_forearm_post_lateral",
+       "langs": [
+        "vi"
+       ],
        "label": {
         "vi": "Các cơ vùng cẳng tay sau: nhóm ngoài",
         "en": "Posterior forearm: lateral group"
@@ -177,6 +195,24 @@
         "en": "Posterior forearm: superficial layer"
        },
        "children": [
+        {
+         "part": "muscle.brachioradialis",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.extensor_carpi_radialis_longus",
+         "langs": [
+          "en"
+         ]
+        },
+        {
+         "part": "muscle.extensor_carpi_radialis_brevis",
+         "langs": [
+          "en"
+         ]
+        },
         "muscle.extensor_digitorum",
         "muscle.extensor_digiti_minimi",
         "muscle.extensor_carpi_ulnaris",
@@ -191,6 +227,12 @@
         "en": "Posterior forearm: deep layer"
        },
        "children": [
+        {
+         "part": "muscle.supinator",
+         "langs": [
+          "en"
+         ]
+        },
         "muscle.abductor_pollicis_longus",
         "muscle.extensor_pollicis_brevis",
         "muscle.extensor_pollicis_longus",
@@ -248,8 +290,11 @@
        "id": "m_hand_middle",
        "label": {
         "vi": "Các cơ mô giữa",
-        "en": "Muscles of the central compartment"
+        "en": "Intermediate muscles of the hand"
        },
+       "find": [
+        "Muscles of the central compartment"
+       ],
        "children": [
         "muscle.lumbricals_hand",
         "muscle.palmar_interossei",

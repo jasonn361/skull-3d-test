@@ -5368,20 +5368,23 @@
    "about": "hn_extraocular",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ ngoài nhãn cầu gồm cơ nâng mi trên, cơ thẳng trên, cơ thẳng dưới, cơ thẳng trong, cơ thẳng ngoài, cơ chéo trên, cơ chéo dưới và vòng gân chung.",
-    "en": "Extra-ocular muscles: levator palpebrae superioris, superior rectus, inferior rectus, medial rectus, lateral rectus, superior oblique, inferior oblique, common tendinous ring."
+    "vi": "Các cơ nhãn cầu gồm cơ thẳng trên, cơ thẳng dưới, cơ thẳng trong, cơ thẳng ngoài, cơ chéo trên, cơ chéo dưới và cơ nâng mi trên, cùng với vòng gân chung.",
+    "en": "Extra-ocular muscles: superior rectus, inferior rectus, medial rectus, lateral rectus, superior oblique, inferior oblique, levator palpebrae superioris, with the common tendinous ring."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mat"
     },
     {
      "ref": "tma-extraocular"
     },
     {
-     "ref": "tyh-mat"
+     "ref": "wp-list-muscles"
     }
    ]
   },
@@ -5415,7 +5418,7 @@
    "about": "hn_eyelid",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ quanh ổ mắt gồm cơ vòng mắt và cơ cau mày.",
+    "vi": "Các cơ mắt gồm cơ vòng mắt và cơ cau mày.",
     "en": "Muscles around the orbit: orbicularis oculi, corrugator supercilii."
    },
    "depth": "core",
@@ -5465,8 +5468,8 @@
    "about": "hn_mouth",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ quanh miệng gồm cơ nâng môi trên cánh mũi, cơ nâng môi trên, cơ gò má bé, cơ gò má lớn, cơ nâng góc miệng, cơ cười, cơ hạ góc miệng, cơ hạ môi dưới, cơ cằm, cơ vòng miệng và cơ mút.",
-    "en": "Muscles around the mouth: levator labii superioris alaeque nasi, levator labii superioris, zygomaticus minor, zygomaticus major, levator anguli oris, risorius, depressor anguli oris, depressor labii inferioris, mentalis, orbicularis oris, buccinator."
+    "vi": "Các cơ miệng gồm cơ nâng môi trên cánh mũi, cơ nâng môi trên, cơ nâng góc miệng, cơ gò má lớn, cơ gò má bé, cơ cười, cơ hạ môi dưới, cơ hạ góc miệng, cơ cằm, cơ mút và cơ vòng miệng.",
+    "en": "Muscles around the mouth: levator labii superioris alaeque nasi, levator labii superioris, levator anguli oris, zygomaticus major, zygomaticus minor, risorius, depressor labii inferioris, depressor anguli oris, mentalis, buccinator, orbicularis oris."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5490,8 +5493,8 @@
    "about": "hn_mastication",
    "kind": "identity",
    "text": {
-    "vi": "Các cơ nhai gồm cơ thái dương, cơ cắn, cơ chân bướm ngoài và cơ chân bướm trong.",
-    "en": "Muscles of mastication: temporalis, masseter, lateral pterygoid, medial pterygoid."
+    "vi": "Nhóm cơ nhai gồm cơ cắn, cơ thái dương, cơ chân bướm trong và cơ chân bướm ngoài.",
+    "en": "Muscles of mastication: masseter, temporalis, medial pterygoid, lateral pterygoid."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5522,13 +5525,16 @@
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
     },
     {
      "ref": "tma-tongue"
     },
     {
-     "ref": "tyh-mieng-thuc-quan"
+     "ref": "wp-list-muscles"
     }
    ]
   },
@@ -5554,6 +5560,31 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_face.members",
+   "about": "hn_face",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ mặt gồm các cơ trên sọ, các cơ mắt, các cơ mũi và các cơ miệng.",
+    "en": "Facial muscles: epicranius, muscles around the orbit, muscles of the nose, muscles around the mouth."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "wp-facial-muscles"
     }
    ]
   },

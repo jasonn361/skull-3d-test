@@ -22,94 +22,120 @@
      "children": [
       {
        "kind": "group",
-       "id": "hn_extraocular",
+       "id": "hn_face",
        "label": {
-        "vi": "Các cơ ngoài nhãn cầu",
-        "en": "Extra-ocular muscles"
+        "vi": "Các cơ mặt",
+        "en": "Facial muscles"
        },
+       "find": [
+        "Muscles of facial expression"
+       ],
        "children": [
-        "muscle.levator_palpebrae_superioris",
-        "muscle.superior_rectus",
-        "muscle.inferior_rectus",
-        "muscle.medial_rectus",
-        "muscle.lateral_rectus",
-        "muscle.superior_oblique",
-        "muscle.inferior_oblique",
-        "muscle.common_tendinous_ring"
-       ]
-      },
-      {
-       "kind": "group",
-       "id": "hn_epicranius",
-       "label": {
-        "vi": "Các cơ trên sọ",
-        "en": "Epicranius"
-       },
-       "children": [
-        "muscle.frontalis",
-        "muscle.occipitalis",
-        "muscle.temporoparietalis",
-        "muscle.epicranial_aponeurosis"
-       ]
-      },
-      {
-       "kind": "group",
-       "id": "hn_eyelid",
-       "label": {
-        "vi": "Các cơ quanh ổ mắt",
-        "en": "Muscles around the orbit"
-       },
-       "children": [
-        "muscle.orbicularis_oculi",
-        "muscle.corrugator_supercilii"
-       ]
-      },
-      {
-       "kind": "group",
-       "id": "hn_nose",
-       "label": {
-        "vi": "Các cơ mũi",
-        "en": "Muscles of the nose"
-       },
-       "children": [
-        "muscle.procerus",
-        "muscle.nasalis",
-        "muscle.depressor_septi_nasi"
-       ]
-      },
-      {
-       "kind": "group",
-       "id": "hn_mouth",
-       "label": {
-        "vi": "Các cơ quanh miệng",
-        "en": "Muscles around the mouth"
-       },
-       "children": [
-        "muscle.levator_labii_superioris_alaeque_nasi",
-        "muscle.levator_labii_superioris",
-        "muscle.zygomaticus_minor",
-        "muscle.zygomaticus_major",
-        "muscle.levator_anguli_oris",
-        "muscle.risorius",
-        "muscle.depressor_anguli_oris",
-        "muscle.depressor_labii_inferioris",
-        "muscle.mentalis",
-        "muscle.orbicularis_oris",
-        "muscle.buccinator"
+        {
+         "kind": "group",
+         "id": "hn_epicranius",
+         "label": {
+          "vi": "Các cơ trên sọ",
+          "en": "Epicranius"
+         },
+         "children": [
+          "muscle.frontalis",
+          "muscle.occipitalis",
+          "muscle.temporoparietalis",
+          "muscle.epicranial_aponeurosis"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "hn_eyelid",
+         "label": {
+          "vi": "Các cơ mắt",
+          "en": "Muscles around the orbit"
+         },
+         "find": [
+          "các cơ quanh ổ mắt"
+         ],
+         "children": [
+          "muscle.orbicularis_oculi",
+          "muscle.corrugator_supercilii"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "hn_nose",
+         "label": {
+          "vi": "Các cơ mũi",
+          "en": "Muscles of the nose"
+         },
+         "children": [
+          "muscle.procerus",
+          "muscle.nasalis",
+          "muscle.depressor_septi_nasi"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "hn_mouth",
+         "label": {
+          "vi": "Các cơ miệng",
+          "en": "Muscles around the mouth"
+         },
+         "find": [
+          "các cơ quanh miệng"
+         ],
+         "children": [
+          "muscle.levator_labii_superioris_alaeque_nasi",
+          "muscle.levator_labii_superioris",
+          "muscle.levator_anguli_oris",
+          "muscle.zygomaticus_major",
+          "muscle.zygomaticus_minor",
+          "muscle.risorius",
+          "muscle.depressor_labii_inferioris",
+          "muscle.depressor_anguli_oris",
+          "muscle.mentalis",
+          "muscle.buccinator",
+          "muscle.orbicularis_oris"
+         ]
+        }
        ]
       },
       {
        "kind": "group",
        "id": "hn_mastication",
        "label": {
-        "vi": "Các cơ nhai",
+        "vi": "Nhóm cơ nhai",
         "en": "Muscles of mastication"
        },
+       "find": [
+        "các cơ nhai"
+       ],
        "children": [
-        "muscle.temporalis",
         "muscle.masseter",
-        "muscle.lateral_pterygoid",
-        "muscle.medial_pterygoid"
+        "muscle.temporalis",
+        "muscle.medial_pterygoid",
+        "muscle.lateral_pterygoid"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_extraocular",
+       "label": {
+        "vi": "Các cơ nhãn cầu",
+        "en": "Extra-ocular muscles"
+       },
+       "find": [
+        "các cơ vận nhãn",
+        "các cơ ngoài nhãn cầu"
+       ],
+       "children": [
+        "muscle.superior_rectus",
+        "muscle.inferior_rectus",
+        "muscle.medial_rectus",
+        "muscle.lateral_rectus",
+        "muscle.superior_oblique",
+        "muscle.inferior_oblique",
+        "muscle.levator_palpebrae_superioris",
+        "muscle.common_tendinous_ring"
        ]
       },
       {
@@ -142,7 +168,54 @@
      "children": [
       {
        "kind": "group",
+       "id": "hn_neck_anterolateral",
+       "langs": [
+        "vi"
+       ],
+       "label": {
+        "vi": "Các cơ cổ trước bên",
+        "en": "Anterolateral muscles of the neck"
+       },
+       "find": [
+        "Các cơ vùng cổ trước bên"
+       ],
+       "children": [
+        {
+         "kind": "group",
+         "id": "hn_neck_middle",
+         "label": {
+          "vi": "Lớp giữa",
+          "en": "Middle muscles of the neck"
+         },
+         "full": {
+          "vi": "Các cơ cổ trước bên: lớp giữa",
+          "en": "Middle muscles of the neck"
+         },
+         "children": [
+          {
+           "kind": "group",
+           "id": "hn_suprahyoid",
+           "label": {
+            "vi": "Các cơ trên móng",
+            "en": "Suprahyoid muscles"
+           },
+           "children": [
+            "muscle.digastric",
+            "muscle.stylohyoid",
+            "muscle.mylohyoid",
+            "muscle.geniohyoid"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "group",
        "id": "hn_suprahyoid",
+       "langs": [
+        "en"
+       ],
        "label": {
         "vi": "Các cơ trên móng",
         "en": "Suprahyoid muscles"

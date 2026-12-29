@@ -110,7 +110,8 @@ LABEL = {
     'pyramidalis': ('căng đường trắng', 'tenses the linea alba'),
     'levator_ani': ('nâng sàn chậu', 'lifts the pelvic floor'),
     'external_anal_sphincter': ('đóng ống hậu môn', 'closes the anal canal'),
-    'subcostales': ('hạ các xương sườn (thở ra)', 'depress the ribs (breathing out)'),
+    # (2026-12-28: VTT p. 59 says they raise the ribs, every other source that they lower them: no direction in the Vietnamese words)
+    'subcostales': ('vận động các xương sườn (khi thở)', 'depress the ribs (breathing out)'),
     'rectus_sheath': ('đi cùng cơ thẳng bụng', 'moves with rectus abdominis'),
     'cremaster': ('kéo tinh hoàn lên', 'raises the testis'),
     'bulbospongiosus': ('ép hành dương vật', 'compresses the bulb of the penis'),

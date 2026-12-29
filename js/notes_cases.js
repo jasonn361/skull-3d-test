@@ -1304,6 +1304,20 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
           flat === 'p3:a:s1:1/2,p2:a:s1:2/2,p1:b:s1:1/1,p4:c:s2:1/1' && O.rest.map( ( p ) => p.id ).join() === 'zz'
           && O2.flat.map( ( e ) => e.id ).join() === 'p3,p2,p1,new,p4', { flat, rest: O.rest.map( ( p ) => p.id ), also: O2.flat.map( ( e ) => e.id ) } );
       }
+      // (2026-12-28) a group's pages stand under the name the group has today; the page keeps the name it was made under
+      {
+        const was = { vi: 'Tên cũ', en: 'Old name' }, now = { vi: 'Tên mới', en: 'New name' };
+        const page = { id: 'p6', part: 'grp:g1', sec: 's1', name: was, created: notes.stamp() };
+        const trees = [ { id: 's1', labelKey: 'section_skull', ok: true, groups: [ { names: now, parts: [ 'grp:g1', 'a', 'b' ] } ], sets: new Map( [ [ 'grp:g1', now ] ] ) } ];
+        const O = notesOrder( trees, { notes: [], renamesOk: true, pages: [ page ] }, {} ), row = O.byPart.get( 'grp:g1' );
+        test( 'a group that has another name since: its pages stand under the name of today, the row still knows the old one for the search, and the page itself is not touched',
+          O.flat[ 0 ].name === now && row.name === now && row.was === was && page.name === was, { row } );
+        // one group that two lists hold between them (the neck's middle layer: the head's file has the muscles above the
+        // hyoid bone, the neck's those below it) shows the parts of both
+        await feature.trees();
+        const middle = feature.sets.get( 'grp:hn_neck_middle' ), has = ( id ) => !! middle && middle.parts.includes( id );
+        test( 'a group that two files hold between them shows the parts of both beside its notes', has( 'muscle.mylohyoid' ) && has( 'muscle.sternohyoid' ), { parts: middle && middle.parts.length } );
+      }
       // her pages: two in part 1, one in part 2 (the tree's order), one in a part of the other region
       for ( const h of notes.list().pages ) if ( ! h.deleted ) await notes.deletePage( h.id );
       await settle();

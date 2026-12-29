@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-2064 entities have a Latin name; 239 have none (TA98 has no term, or held).
+2091 entities have a Latin name; 246 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -14,6 +14,8 @@
 - cartilage.costal_7: Cartilago costalis VII (TA: cartilago costalis)
 - cartilage.costal_8: Cartilago costalis VIII (TA: cartilago costalis)
 - cartilage.costal_9: Cartilago costalis IX (TA: cartilago costalis)
+- foot.lateral_longitudinal_arch: Arcus pedis longitudinalis, pars lateralis (TA: arcus pedis longitudinalis)
+- foot.medial_longitudinal_arch: Arcus pedis longitudinalis, pars medialis (TA: arcus pedis longitudinalis)
 - joint.metatarsophalangeal_1: Articulatio metatarsophalangea (TA: articulationes metatarsophalangeae)
 - joint.metatarsophalangeal_2: Articulatio metatarsophalangea (TA: articulationes metatarsophalangeae)
 - joint.metatarsophalangeal_3: Articulatio metatarsophalangea (TA: articulationes metatarsophalangeae)
@@ -161,6 +163,7 @@
 - femur.medial_border: medial border
 - femur.medial_surface: medial surface
 - femur.spiral_line: spiral line
+- hip_bone.quadrilateral_surface: quadrilateral surface
 - intermediate_cuneiform.metatarsal_2_facet: facet for the second metatarsal
 - intermediate_cuneiform.navicular_facet: facet for the navicular
 - joint.uncovertebral: uncovertebral joint
@@ -179,13 +182,18 @@
 - lig.posterior_atlantoaxial: posterior atlanto-axial membrane
 - lig.posterior_oblique_thumb: posterior oblique ligament of the carpometacarpal joint of the thumb
 - lig.sacrococcygeal: sacrococcygeal disc
-- lig.sacroiliac: sacroiliac ligaments
+- lig.sacroiliac: sacro-iliac ligaments
 - m_abdominal_anterolateral: muscles of the anterolateral abdominal wall
 - m_abdominal_posterior: muscles of the posterior abdominal wall
 - m_back_intermediate: intermediate back muscles
 - m_back_superficial: superficial back muscles
+- m_back_superficial_1: superficial back muscles: first layer
+- m_back_superficial_2: superficial back muscles: second layer
 - m_segmental: segmental muscles
 - m_thoracic_wall: muscles of the thoracic wall
+- m_thoracic_wall_inner: muscles of the thoracic wall: inner layer
+- m_thoracic_wall_middle: muscles of the thoracic wall: middle layer
+- m_thoracic_wall_outer: muscles of the thoracic wall: outer layer
 - mandible.coronoid_notch: coronoid notch
 - maxilla.canine_eminence: canine eminence
 - medial_cuneiform.metatarsal_1_facet: facet for the first metatarsal
@@ -225,6 +233,7 @@
 - scapula.spinoglenoid_notch: spinoglenoid notch
 - space.anatomical_snuffbox: anatomical snuffbox
 - stapes.neck: neck of stapes
+- sternum_body.transverse_ridges: transverse ridges of the body of the sternum
 - surface.chin_lower_lip: skin of the chin and lower lip
 - teeth.lower_anterior: lower front teeth
 - teeth.lower_canine.distal_lingual_fossa: distolingual fossa

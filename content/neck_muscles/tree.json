@@ -19,12 +19,153 @@
     {
      "kind": "layer",
      "layer": "muscle",
+     "join": true,
      "children": [
       {
        "kind": "group",
-       "id": "hn_superficial_neck",
+       "id": "hn_suboccipital",
+       "langs": [
+        "vi"
+       ],
        "label": {
-        "vi": "Các cơ nông vùng cổ",
+        "vi": "Cổ sau: các cơ dưới chẩm",
+        "en": "Suboccipital muscles"
+       },
+       "full": {
+        "vi": "Các cơ dưới chẩm",
+        "en": "Suboccipital muscles"
+       },
+       "find": [
+        "Các cơ cổ sau",
+        "Các cơ vùng cổ sau"
+       ],
+       "children": [
+        "muscle.rectus_capitis_posterior_major",
+        "muscle.rectus_capitis_posterior_minor",
+        "muscle.obliquus_capitis_inferior",
+        "muscle.obliquus_capitis_superior"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_neck_anterolateral",
+       "langs": [
+        "vi"
+       ],
+       "join": true,
+       "label": {
+        "vi": "Các cơ cổ trước bên",
+        "en": "Anterolateral muscles of the neck"
+       },
+       "find": [
+        "Các cơ vùng cổ trước bên"
+       ],
+       "children": [
+        {
+         "kind": "group",
+         "id": "hn_superficial_neck",
+         "label": {
+          "vi": "Lớp nông",
+          "en": "Superficial muscles of the neck"
+         },
+         "full": {
+          "vi": "Các cơ cổ trước bên: lớp nông",
+          "en": "Superficial muscles of the neck"
+         },
+         "find": [
+          "Các cơ nông vùng cổ"
+         ],
+         "children": [
+          "muscle.platysma",
+          "muscle.sternocleidomastoid"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "hn_neck_middle",
+         "join": true,
+         "label": {
+          "vi": "Lớp giữa",
+          "en": "Middle muscles of the neck"
+         },
+         "full": {
+          "vi": "Các cơ cổ trước bên: lớp giữa",
+          "en": "Middle muscles of the neck"
+         },
+         "children": [
+          {
+           "kind": "group",
+           "id": "hn_infrahyoid",
+           "join": true,
+           "label": {
+            "vi": "Các cơ dưới móng",
+            "en": "Infrahyoid muscles"
+           },
+           "children": [
+            "muscle.sternohyoid",
+            "muscle.sternothyroid",
+            "muscle.thyrohyoid",
+            "muscle.omohyoid"
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "hn_neck_deep",
+         "join": true,
+         "label": {
+          "vi": "Lớp sâu",
+          "en": "Deep muscles of the neck"
+         },
+         "full": {
+          "vi": "Các cơ cổ trước bên: lớp sâu",
+          "en": "Deep muscles of the neck"
+         },
+         "children": [
+          {
+           "kind": "group",
+           "id": "hn_prevertebral",
+           "label": {
+            "vi": "Các cơ trước cột sống",
+            "en": "Prevertebral muscles"
+           },
+           "children": [
+            "muscle.rectus_capitis_anterior",
+            "muscle.rectus_capitis_lateralis",
+            "muscle.longus_capitis",
+            "muscle.longus_colli"
+           ]
+          },
+          {
+           "kind": "group",
+           "id": "hn_lateral_vertebral",
+           "label": {
+            "vi": "Các cơ bên cột sống",
+            "en": "Lateral vertebral muscles"
+           },
+           "children": [
+            "muscle.scalenus_anterior",
+            "muscle.scalenus_medius",
+            "muscle.scalenus_posterior"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_superficial_neck",
+       "langs": [
+        "en"
+       ],
+       "label": {
+        "vi": "Lớp nông",
+        "en": "Superficial muscles of the neck"
+       },
+       "full": {
+        "vi": "Các cơ cổ trước bên: lớp nông",
         "en": "Superficial muscles of the neck"
        },
        "children": [
@@ -35,39 +176,51 @@
       {
        "kind": "group",
        "id": "hn_infrahyoid",
+       "langs": [
+        "en"
+       ],
+       "join": true,
        "label": {
         "vi": "Các cơ dưới móng",
         "en": "Infrahyoid muscles"
        },
        "children": [
         "muscle.sternohyoid",
-        "muscle.omohyoid",
         "muscle.sternothyroid",
-        "muscle.thyrohyoid"
+        "muscle.thyrohyoid",
+        "muscle.omohyoid"
        ]
       },
       {
        "kind": "group",
        "id": "hn_prevertebral",
+       "langs": [
+        "en"
+       ],
+       "join": true,
        "label": {
         "vi": "Các cơ trước cột sống",
         "en": "Prevertebral muscles"
        },
        "children": [
-        "muscle.longus_colli",
+        "muscle.rectus_capitis_anterior",
+        "muscle.rectus_capitis_lateralis",
         "muscle.longus_capitis",
-        "muscle.rectus_capitis_anterior"
+        "muscle.longus_colli"
        ]
       },
       {
        "kind": "group",
        "id": "hn_lateral_vertebral",
+       "langs": [
+        "en"
+       ],
+       "join": true,
        "label": {
         "vi": "Các cơ bên cột sống",
         "en": "Lateral vertebral muscles"
        },
        "children": [
-        "muscle.rectus_capitis_lateralis",
         "muscle.scalenus_anterior",
         "muscle.scalenus_medius",
         "muscle.scalenus_posterior"
@@ -76,20 +229,32 @@
       {
        "kind": "group",
        "id": "hn_suboccipital",
+       "langs": [
+        "en"
+       ],
+       "join": true,
        "label": {
+        "vi": "Cổ sau: các cơ dưới chẩm",
+        "en": "Suboccipital muscles"
+       },
+       "full": {
         "vi": "Các cơ dưới chẩm",
         "en": "Suboccipital muscles"
        },
+       "find": [
+        "Posterior neck muscles"
+       ],
        "children": [
         "muscle.rectus_capitis_posterior_major",
         "muscle.rectus_capitis_posterior_minor",
-        "muscle.obliquus_capitis_superior",
-        "muscle.obliquus_capitis_inferior"
+        "muscle.obliquus_capitis_inferior",
+        "muscle.obliquus_capitis_superior"
        ]
       },
       {
        "kind": "group",
        "id": "hn_pharynx",
+       "join": true,
        "label": {
         "vi": "Các cơ hầu",
         "en": "Muscles of the pharynx"
@@ -105,6 +270,7 @@
       {
        "kind": "group",
        "id": "hn_larynx",
+       "join": true,
        "label": {
         "vi": "Các cơ thanh quản",
         "en": "Muscles of the larynx"

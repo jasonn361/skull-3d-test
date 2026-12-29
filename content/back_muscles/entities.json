@@ -176,11 +176,28 @@
    "layer": "muscle",
    "card": true,
    "members": [
+    "m_back_superficial_1",
+    "m_back_superficial_2",
+    "m_back_intermediate"
+   ]
+  },
+  {
+   "id": "m_back_superficial_1",
+   "layer": "muscle",
+   "card": true,
+   "members": [
     "muscle.trapezius",
-    "muscle.latissimus_dorsi",
+    "muscle.latissimus_dorsi"
+   ]
+  },
+  {
+   "id": "m_back_superficial_2",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.levator_scapulae",
     "muscle.rhomboid_major",
-    "muscle.rhomboid_minor",
-    "muscle.levator_scapulae"
+    "muscle.rhomboid_minor"
    ]
   },
   {
@@ -197,10 +214,10 @@
    "layer": "muscle",
    "card": true,
    "members": [
-    "m_splenius",
     "m_erector_spinae",
     "m_transversospinales",
-    "m_segmental"
+    "m_segmental",
+    "m_splenius"
    ]
   },
   {

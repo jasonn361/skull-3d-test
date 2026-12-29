@@ -36,6 +36,10 @@ const wallOf = ( hlc ) => { const s = stampOf( hlc ); return s ? s.wall : 0; };
 export const DIAGRAMS = '@diagrams:';
 export const GROUP = 'grp:';
 export const isGroup = ( id ) => typeof id === 'string' && id.startsWith( GROUP );
+// How many parts a group has, a part and its other side counted once. (Its list of ids holds each part of the tree with
+// both sides added, also where the tree has them itself, "muscle.trapezius_r_l": until 2026-12-28 the seven superficial
+// muscles of the back counted as 21)
+const partCount = ( ids ) => new Set( ids.map( ( id ) => id.replace( /(_[rl])+$/, '' ) ) ).size;
 const DIAGRAM_NAMES = { vi: 'Hình điền chú thích', en: 'Label diagrams' };
 export function wideDiagram( h ) {
   const g = h && h.bg && h.bg.label && h.bg.label.group;
@@ -80,6 +84,13 @@ export function notesOrder( trees, list, renames, also = null ) {
     const p = of( mapId( also.part, renames ) );
     p.pages.push( also );
     if ( ! p.name ) { p.name = also.name; p.sec = also.sec; }
+  }
+  // (2026-12-28) a group's notes stand under the name the group has today, also when it was called something else when
+  // they were made (the textbook's groups: "Các cơ quanh ổ mắt" is "Các cơ mắt"). What is stored stays as it was; `was`
+  // is the name they were made under, and the search still finds them by it
+  for ( const tree of trees ) for ( const [ id, names ] of tree.sets || [] ) {
+    const p = byPart.get( id );
+    if ( p && ( p.name?.vi !== names.vi || p.name?.en !== names.en ) ) { p.was = p.was || p.name; p.name = names; }
   }
   // her order of a part's pages (2026-12-15: a page made from inside another sits right after it)
   for ( const p of byPart.values() ) p.pages.sort( pageOrder );
@@ -521,7 +532,7 @@ class NotesFeature {
       const btn = button( 'note-group-btn' + ( n ? '' : ' empty' ) );
       btn.dataset.group = g.id;
       btn.setAttribute( 'aria-label', nameOf( g.names ) + ', ' + ( n ? fill( t( 'notes_page_count' ), { n } ) : t( 'group_notes_new' ) ) );
-      btn.append( el( 'span', 'note-group-name', nameCap( g.names ) ) );
+      btn.append( el( 'span', 'note-group-name', nameCap( g.label ) ) );   // (the row says the whole way: the list's own words do)
       if ( n ) btn.append( el( 'span', 'note-group-n', String( n ) ) );
       btn.addEventListener( 'click', () => {
         const info = this.groupInfo( g.id );
@@ -1091,7 +1102,7 @@ class NotesFeature {
       const data = files[ i ];
       // (a layer's region has no name in the region list: its tree's name heads its notes)
       if ( data && data.label && typeof data.label === 'object' && t( section.labelKey ) === section.labelKey ) addSectionText( section.labelKey, data.label );
-      const groups = [];
+      const groups = [], names = new Map();   // names: of its groups with notes of their own, by 'grp:<node id>'
       let here = true;   // (false: a group of the other language's list)
       // a tree names a paired part once ("femur"); the model's ids carry the side ("femur_r")
       const add = ( id, into ) => into.push( id, id + '_r', id + '_l' );
@@ -1107,14 +1118,21 @@ class NotesFeature {
         if ( set ) into.push( set );
         for ( const c of node.children || node.nodes || [] ) walk( c, into );
         if ( set ) {
-          const parts = into.slice( at + 1 ).filter( ( id ) => ! id.startsWith( GROUP ) );
-          const label = node.label || node.names;
+          const own = into.slice( at + 1 ).filter( ( id ) => ! id.startsWith( GROUP ) ), label = node.label || node.names;
+          // (2026-12-28) one group that two files hold between them, marked "join" in the later one (the neck's middle
+          // layer: the muscles above the hyoid bone in the head's file, those below it in the neck's; a joint's ligaments
+          // and its joint surfaces): its notes show the parts of both. Until then only those of the later file
+          const was = this.sets.get( set );
+          if ( ! here && was && ! ( node.join && was.other ) ) return;   // (in this language's list too, or walked already with the group above it)
+          const had = node.join ? was : null, parts = had ? [ ...new Set( [ ...had.parts, ...own ] ) ] : own;
           // (2026-12-18, his rule) group notes only for a real group, two parts or more (a part and its
           // other side are one part); a group of one part keeps the notes it already has (shown, opened,
           // never offered new)
-          const single = here === false || new Set( parts.map( ( p ) => p.replace( /_[rl]$/, '' ) ) ).size < 2;
-          if ( here === false && this.sets.has( set ) ) return;
-          if ( parts.length > 1 ) this.sets.set( set, { id: set, names: label && typeof label === 'object' ? label : { vi: node.id, en: node.id }, parts, sec: section.id, card: node.card || null, single } );
+          const single = ! here || partCount( parts ) < 2;
+          // names: as it is called where it stands alone ("Các cơ lưng lớp nông: lớp thứ ba"), `full` in the file where the
+          // list's own label ("Lớp thứ ba") does not say of what; label: the list's
+          const said = label && typeof label === 'object' ? label : { vi: node.id, en: node.id };
+          if ( own.length > 1 ) { this.sets.set( set, { id: set, names: node.full || said, label: said, parts, sec: section.id, card: node.card || null, single, other: ! here } ); names.set( set, node.full || said ); }
           else into.splice( at, 1 );
         }
       };
@@ -1135,7 +1153,7 @@ class NotesFeature {
         const first = parts.find( ( id ) => ! id.startsWith( GROUP ) ), top = groups.find( ( g ) => g.parts.includes( first ) );
         if ( top && this.sets.has( GROUP + node.id ) ) top.parts.splice( top.parts.indexOf( first ), 0, GROUP + node.id );
       }
-      out.push( { id: section.id, labelKey: section.labelKey, ok: !! data, groups } );
+      out.push( { id: section.id, labelKey: section.labelKey, ok: !! data, groups, sets: names } );
     }
     return out;
   }
@@ -1232,8 +1250,8 @@ class NotesFeature {
       const grid = el( 'div', 'note-thumbs' );
       for ( const h of marked ) {
         const b = this.thumbButton( h, 0, () => this.openMarked( h ) );
-        const label = h.title ? h.title : nameCap( h.name );
-        b.setAttribute( 'aria-label', h.title ? h.title + ' · ' + nameOf( h.name ) : label );
+        const named = this.sets?.get( mapId( h.part, this.renames ) )?.names || h.name, label = h.title ? h.title : nameCap( named );
+        b.setAttribute( 'aria-label', h.title ? h.title + ' · ' + nameOf( named ) : label );
         b.append( el( 'span', 'note-thumb-name', label ) );
         grid.append( b );
       }
@@ -1327,12 +1345,12 @@ class NotesFeature {
     row.dataset.part = p.id;
     row.dataset.section = tree.id;
     const words = this.boxWords || {};
-    row.dataset.find = fold( [ names && names.vi, names && names.en, p.note && p.note.text, ...p.pages.map( ( h ) => h.title ), ...p.pages.map( ( h ) => words[ h.id ] ) ].filter( Boolean ).join( ' ' ) );
+    row.dataset.find = fold( [ names && names.vi, names && names.en, p.was && p.was.vi, p.was && p.was.en, p.note && p.note.text, ...p.pages.map( ( h ) => h.title ), ...p.pages.map( ( h ) => words[ h.id ] ) ].filter( Boolean ).join( ' ' ) );
     const top = el( 'span', 'my-notes-top' );
     top.append( el( 'span', 'my-notes-name', nameCap( names ) ) );
     const set = isGroup( p.id ) && this.sets?.get( p.id );
     if ( set ) {
-      const n = new Set( set.parts.map( ( x ) => x.replace( /_[rl]$/, '' ) ) ).size;
+      const n = partCount( set.parts );
       const muscle = ( REGISTRY.regions?.find( ( r ) => r.id === set.sec )?.layers || [] )[ 0 ] === 'muscle';
       top.append( el( 'span', 'my-notes-badge', fill( t( muscle ? 'my_notes_set_layer' : 'my_notes_set' ), { n } ) ) );
     }

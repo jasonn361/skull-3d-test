@@ -170,12 +170,36 @@
    "layer": "muscle",
    "card": true,
    "members": [
+    "m_thoracic_wall_outer",
+    "m_thoracic_wall_middle",
+    "m_thoracic_wall_inner"
+   ]
+  },
+  {
+   "id": "m_thoracic_wall_outer",
+   "layer": "muscle",
+   "card": true,
+   "members": [
     "muscle.external_intercostals",
-    "muscle.internal_intercostals",
+    "muscle.levatores_costarum"
+   ]
+  },
+  {
+   "id": "m_thoracic_wall_middle",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.internal_intercostals"
+   ]
+  },
+  {
+   "id": "m_thoracic_wall_inner",
+   "layer": "muscle",
+   "card": true,
+   "members": [
     "muscle.innermost_intercostals",
     "muscle.subcostales",
-    "muscle.transversus_thoracis",
-    "muscle.levatores_costarum"
+    "muscle.transversus_thoracis"
    ]
   },
   {

@@ -143,9 +143,11 @@ ENDS = {
     },
     'quadratus_lumborum': {'insertion': ['rib_12', run('transverse_process', 'L1', 'L4', by=['kh-quadratus-lumborum', 'wp-quadratus-lumborum'])]},
     # ---- the pelvic floor
-    'ischiocavernosus': {'origin': ['hip_bone.ischiopubic_ramus', at('hip_bone.ischial_tuberosity', by=['kh-ischiocavernosus', 'wp-ischiocavernosus'])]},
+    'ischiocavernosus': {'origin': ['hip_bone.ischial_tuberosity', 'hip_bone.ischiopubic_ramus']},   # (VTT p. 337: its own fact names both since 2026-12-28)
     # ---- the neck
     'platysma': {'insertion': []},   # (VTT p. 36: the skin below the chin, no bone: see NO_ROW)
+    # (VTT p. 36, TeachMeAnatomy and Gray's: on the occipital bone between the two nuchal lines)
+    'obliquus_capitis_superior': {'insertion': ['occipital_bone.superior_nuchal_line', 'occipital_bone.inferior_nuchal_line']},
     'sternocleidomastoid': {'origin': ['manubrium', 'clavicle']},
     'longus_colli': {
         'origin': [run('anterior_tubercle', 'C3', 'C5', by=COLLI), run('body', 'T1', 'T3', by=COLLI)],
