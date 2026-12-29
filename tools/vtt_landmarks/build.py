@@ -127,7 +127,7 @@ class Asked:
 
     def typed(self, k):
         c = self.cards[k]; n, bone = c['names'], self.cards.get(c['part'], c)['names']; full = [x for x in (f'{n["vi"]} {bone["vi"]}', f'{n["en"]} of the {bone["en"]}', f'{n["en"]} of {bone["en"]}') if 'whole' not in c and bone['vi'] not in n['vi'] and bone['en'] not in n['en']]
-        return [x for x in dict.fromkeys([*full, *D.BLANK.get(k, ('', '', []))[2], *D.ALSO_TYPED.get(k, ()), *n['vi_alt']]) if x not in (n['vi'], n['en'])]
+        return [x for x in dict.fromkeys([*full, *D.ALSO_TYPED.get(k, ()), *n['vi_alt']]) if x not in (n['vi'], n['en'])]
 
     def others(self, k):
         """Three other landmarks to choose from: of the same bone, or whole ones for a whole; the like of it first."""
@@ -143,10 +143,6 @@ class Asked:
         yield {**base, 'id': f'point_it.identity:{k}', 'kind': 'point_it', 'template': 'identity', 'facts': [], 'prompt': {'vi': f'Chạm vào: {n["vi"]}', 'en': f'Tap: {n["en"]}'}}
         yield {**base, 'id': f'mcq.identity:{k}', 'kind': 'mcq', 'template': 'identity', 'facts': [own], 'prompt': prompt, 'options': options, 'why': {o: f'f.{o}.identity' for o in options}}
         yield {**base, 'id': f'name_it.identity:{k}', 'kind': 'name_it', 'template': 'identity', 'facts': [], 'options': options, 'accept_text': self.typed(k)}
-        if k in D.BLANK:
-            text, bone = self.facts[own]['text'], D.WHOLE[k.split('.')[0]] if 'whole' in c else self.cards[c['part']]['names']; vi, en = cap(D.BLANK[k][0]), 'The ' + D.BLANK[k][1]; assert text['vi'].startswith(vi) and text['en'].startswith(en), k
-            blank = {'vi': '____' + text['vi'][len(vi):], 'en': 'the ____' + text['en'][len(en):]}
-            yield {**base, 'id': f'fill.identity:{k}', 'kind': 'fill', 'template': 'identity', 'fact': own, 'facts': [own], 'text': {x: f'{cap(bone[x])}: {blank[x]}' for x in blank}, 'accept_text': self.typed(k)}
         for f in (self.facts[i] for i in c['facts'] if self.facts[i]['about'] == k and self.facts[i]['kind'] in ('shape', 'relation', 'development')):
             yield {**base, 'depth': f['depth'], 'id': f'reveal.shape:{k}:{f["id"]}', 'kind': 'reveal', 'template': 'shape', 'fact': f['id'], 'facts': [f['id']], 'prompt': {'vi': f'{cap(n["vi"])}: có đặc điểm gì?', 'en': f'{cap(n["en"])}: what is notable?'}}
         if k in D.ASKED and all(f in self.facts for f in (D.ASKED[k][0], *D.ASKED[k][1])):

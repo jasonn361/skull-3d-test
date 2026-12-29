@@ -39,6 +39,8 @@ const dump = ( page ) => page.evaluate( async () => {
 } );
 const settings = ( page ) => page.evaluate( () => { const s = window.skullApp.state; return Object.fromEntries( [ 'lang', 'theme', 'look', 'outlines', 'depth', 'ghost', 'ghostSide', 'crude' ].filter( ( k ) => k in s ).map( ( k ) => [ k, s[ k ] ] ) ); } );
 const click = ( page, sel, ms = 500 ) => page.evaluate( ( sel ) => { const e = document.querySelector( sel ); if ( e ) e.click(); return !! e; }, sel ).then( async ( ok ) => { await page.waitForTimeout( ms ); return ok; } );
+// what each row of the progress list counts (its regions in the same order, js/dash.js progressTree): the ids of its items
+const itemsOf = ( page ) => page.evaluate( () => { const e = window.skullApp.review.engine; return e.studyParts().filter( ( p ) => p.kind === 'region' ).map( ( r ) => e.partItems( r.focus ) ); } );
 // the numbers of the dashboard's progress list, row by row
 const progress = async ( page ) => {
   await click( page, '#btn-review', 1500 );
@@ -79,7 +81,7 @@ for ( let i = 0; i < 24 && answers < 8; i ++ ) {
   await page.waitForTimeout( 500 );
 }
 await page.goto( base + '?section=upper_limb&home=0' ); await L.waitReady( page );
-const was = { set: await settings( page ), rows: await progress( page ) };
+const was = { set: await settings( page ), rows: await progress( page ), items: await itemsOf( page ) };
 await page.goto( base + '?section=upper_limb&home=0' ); await L.waitReady( page );
 const before = await dump( page ), count = ( d ) => Object.entries( d.idb ).map( ( [ n, o ] ) => n + ' ' + Object.entries( o ).map( ( [ s, r ] ) => s + ' ' + Object.keys( r ).length ).join( ', ' ) ).join( '; ' );
 console.log( 'made on the old build:', count( before ), '|', JSON.stringify( was.set ), '| answers', answers );
@@ -87,10 +89,16 @@ console.log( 'made on the old build:', count( before ), '|', JSON.stringify( was
 // ---- the new build: the same settings, pages and numbers; then a walk through its pages that changes nothing ----
 const next = srv.url + 'new/';
 await page.goto( next + '?section=upper_limb&home=0' ); await L.waitReady( page );
-const now = { set: await settings( page ), rows: await progress( page ) };
+const now = { set: await settings( page ), rows: await progress( page ), items: await itemsOf( page ) };
 check( 'the settings are the same', JSON.stringify( now.set ) === JSON.stringify( was.set ), { was: was.set, now: now.set } );
-check( 'the progress list has the same numbers (' + was.rows.length + ' rows)', was.rows.length > 3 && JSON.stringify( now.rows ) === JSON.stringify( was.rows ),
-  { rows: [ was.rows.length, now.rows.length ], differ: was.rows.map( ( r, i ) => [ r, now.rows[ i ] ] ).filter( ( [ a, b ] ) => a !== b ).slice( 0, 6 ) } );
+// (what is known and right stays, and nothing leaves the list. A row's total may only grow, and only by items that the new build asks and the
+// old one did not: a new landmark, or one that a release moves from All to Core. They are named here.)
+const more = now.items.map( ( ids, i ) => ids.filter( ( id ) => ! ( was.items[ i ] || [] ).includes( id ) ) );
+const gone = was.items.flatMap( ( ids, i ) => ids.filter( ( id ) => ! ( now.items[ i ] || [] ).includes( id ) ) );
+const want = was.rows.map( ( r, i ) => r.replace( '/' + was.items[ i ]?.length + ' ', '/' + ( was.items[ i ]?.length + ( more[ i ] || [] ).length ) + ' ' ) );
+if ( more.flat().length ) console.log( 'new in the progress list:', more.flat().join( ', ' ) );
+check( 'the progress list has the same numbers (' + was.rows.length + ' rows)', was.rows.length > 3 && was.items.length === was.rows.length && ! gone.length && JSON.stringify( now.rows ) === JSON.stringify( want ),
+  { rows: [ was.rows.length, now.rows.length, was.items.length ], gone: gone.slice( 0, 6 ), differ: want.map( ( r, i ) => [ was.rows[ i ], r, now.rows[ i ] ] ).filter( ( [ , a, b ] ) => a !== b ).slice( 0, 6 ) } );
 await page.goto( next + '?section=upper_limb&home=0' ); await L.waitReady( page );
 await click( page, '#my-notes-quick', 1500 ); await page.locator( '.my-notes-row' ).first().waitFor( { timeout: 20000 } ).catch( () => {} );
 const list = await page.evaluate( () => document.querySelectorAll( '.my-notes-row' ).length );
