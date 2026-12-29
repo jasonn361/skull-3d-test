@@ -20,6 +20,8 @@
 //   stand_ins: { bone id: [x, y, z, ... (mm)] }: points of bones that are not in every view of these muscles (see _standIns)
 //   onto:     { muscle part id: [sheets] }: a muscle that ends on a sheet, not on a bone, rides on that one's bones; on a
 //             tendon that is kept off a bone (clear) it also goes with the tendon where it lies on it (see _rideOn)
+//   walls:    { bone id: [x, y, z, height, ... (mm)] }: how high the capsule and the bands of a joint stand over a bone that a
+//             tendon is kept off (tools/motions/walls.mjs; see _high)
 // Nothing is saved: stop() puts every point, matrix, colour and hidden part back as it was.
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
@@ -34,6 +36,11 @@ const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / 
 // muscles on it in every picture
 const pairs = ( list ) => Float32Array.from( list.filter( ( [ , u ] ) => u > 0.002 ).flat() );
 const row = ( list ) => Float32Array.from( list.flat() );   // (all of them)
+// what holds at a place in a cube, out of what holds at its eight corners (each nth number of w from the jth on; u, v, s: how far
+// along its three sides), and the number of a cube
+const CUBE = 0.004, cubeAt = ( a, b, c ) => ( a + 4096 ) * 67108864 + ( b + 4096 ) * 8192 + c + 4096;
+const among = ( w, j, n, u, v, s ) => ( ( w[ j ] * ( 1 - u ) + w[ j + n ] * u ) * ( 1 - v ) + ( w[ j + 2 * n ] * ( 1 - u ) + w[ j + 3 * n ] * u ) * v ) * ( 1 - s )
+  + ( ( w[ j + 4 * n ] * ( 1 - u ) + w[ j + 5 * n ] * u ) * ( 1 - v ) + ( w[ j + 6 * n ] * ( 1 - u ) + w[ j + 7 * n ] * u ) * v ) * s;
 const flatOf = ( lifts ) => { const L = new Float32Array( lifts.length * 3 ); lifts.forEach( ( v, k ) => { if ( v ) { L[ k * 3 ] = v.x; L[ k * 3 + 1 ] = v.y; L[ k * 3 + 2 ] = v.z; } } ); return L; };
 // a bone (or a cartilage) a muscle can lie on: the skull's parts carry their own classes (cranial, facial, hyoid), teeth never count
 // a part of another layer that the bones carry along in a motion (a ligament, a nerve, and any later layer)
@@ -56,6 +63,24 @@ for ( let a = - 3; a <= 3; a ++ ) for ( let e = - 3; e <= 3; e ++ ) for ( let d 
   ROOM_CELLS.push( [ a, e, d, off * ( 1 - 1e-9 ) ] );
 }
 ROOM_CELLS.sort( ( p, q ) => p[ 3 ] - q[ 3 ] );
+// what stands on a bone (motions.json "walls"), and how high it is at a place on or over the bone: after the points of the map less
+// than 16 mm from there, the nearest of them most. What was looked up is kept with the map, for all the muscles that go over it
+const WALL = 0.016, WALLS_OF = new WeakMap(), wallOf = ( list ) => {
+  if ( ! list || WALLS_OF.has( list ) ) return WALLS_OF.get( list ) || null;
+  const P = Float64Array.from( list, ( x ) => x / 1000 ), lo = [ Infinity, Infinity, Infinity ], hi = [ - Infinity, - Infinity, - Infinity ];
+  for ( let i = 0; i < P.length; i += 4 ) for ( let k = 0; k < 3; k ++ ) { lo[ k ] = Math.min( lo[ k ], P[ i + k ] - WALL ); hi[ k ] = Math.max( hi[ k ], P[ i + k ] + WALL ); }
+  const W = { P, lo, hi, cubes: new Map(), corners: new Map() };
+  WALLS_OF.set( list, W );
+  return W;
+};
+const wallAt = ( { P }, x, y, z ) => {
+  let sum = 0, h = 0;
+  for ( let i = 0; i < P.length; i += 4 ) {
+    const d = ( P[ i ] - x ) ** 2 + ( P[ i + 1 ] - y ) ** 2 + ( P[ i + 2 ] - z ) ** 2;
+    if ( d < WALL * WALL ) { const u = 1 / ( d + 1e-6 ) ** 2; sum += u; h += u * P[ i + 3 ]; }
+  }
+  return sum ? h / sum : 0;
+};
 const GLIDE = 0.012; // what is pulled slides over the bones and teeth within 12 mm of it
 const RIDE = 0.04; // a muscle goes along with the tendon it ends on up to 4 cm from it
 const ON = 0.5;     // what lies on a bone goes with the tendon it ends on only in the nearer half of that reach (see _rideAt)
@@ -925,7 +950,7 @@ export class MuscleMotion {
     if ( old?.g === g && old.b === b && old.bones === bones && old.by === by ) return old;
     const rest = this._restOf( part ), nrm = this._restNormals( part ), R0 = new THREE.Vector3(), n = new THREE.Vector3(), nodes = [], me = bones.findIndex( ( o ) => o.id === bone );
     const wide = { medium: 1.5, low: 2 }[ this.v.level ] || 1, apart = 0.004 * wide;
-    const on = { g, b, bones, by, nodes, wide, _hard: [ { lo: q.def.bbox.min, hi: q.def.bbox.max, tree: b.boundsTree || ( b._hardTree ||= new MeshBVH( b, { indirect: true } ) ), N: b.getAttribute( 'normal' ).array, P: this._restOf( q ), T: b.index.array } ] };
+    const on = { g, b, bones, by, nodes, wide, wall: wallOf( this.data.walls?.[ bone ] ), _hard: [ { lo: q.def.bbox.min, hi: q.def.bbox.max, tree: b.boundsTree || ( b._hardTree ||= new MeshBVH( b, { indirect: true } ) ), N: b.getAttribute( 'normal' ).array, P: this._restOf( q ), T: b.index.array } ] };
     for ( let i = 0; i < rest.length; i += 3 ) {
       if ( i % 192 === 0 ) { if ( i ) yield; this._vx = null; }
       R0.fromArray( rest, i );
@@ -950,7 +975,8 @@ export class MuscleMotion {
       if ( o.w.length ) { P.set( 0, 0, 0 ); for ( const [ i, u ] of o.w ) { X.copy( o.at ); if ( Ms[ i ] ) X.applyMatrix4( Ms[ i ] ); P.addScaledVector( X, u ); } } else P.copy( o.at );
       if ( o.ride ) this._rideBy( e.rides, o.ride, o.at, P );
       if ( back ) P.applyMatrix4( back );
-      let far = o.high - this._seen( on, o, 0, P, n );
+      const high = this._high( on, o, 0, P );
+      let far = high - this._seen( on, o, 0, P, n, high );
       if ( ! ( far > 0 ) ) return null;
       any = true; far /= this._wayOut( on, o, 0, P, n );
       return { n: ( M ? n.transformDirection( M ) : n ).clone(), far, need: far, at: e.rides && P.clone() };
@@ -974,7 +1000,8 @@ export class MuscleMotion {
       if ( M ) P.applyMatrix4( M );
       for ( let j = 0; j < o.by.length; j += 2 ) { const l = lifts[ o.by[ j ] ]; if ( l ) P.addScaledVector( l, o.by[ j + 1 ] ); }
       if ( back ) P.applyMatrix4( back );
-      let far = o.high - this._seen( on, o, 1, P, n );
+      const high = this._high( on, o, 1, P );
+      let far = high - this._seen( on, o, 1, P, n, high );
       if ( ! ( far > 0.0003 ) ) return null;
       far = Math.min( far, 2 * ( far - 0.0003 ) ) / this._wayOut( on, o, 1, P, n );   // (from nothing on, or it would jump by the 0.3 mm)
       return { n: ( M ? n.transformDirection( M ) : n ).clone(), far, need: far };
@@ -996,8 +1023,7 @@ export class MuscleMotion {
   // each cube put together once; a node that is still in the same one (i: on the first or the second look of _lifts) has it at hand.
   // Returns how much of a step along that way counts as one straight out
   _wayOut( on, o, i, P, n ) {
-    const H = 0.004, x = P.x / H, y = P.y / H, z = P.z / H, a = Math.floor( x ), b = Math.floor( y ), c = Math.floor( z );
-    const key = ( p, q, r ) => ( p + 4096 ) * 67108864 + ( q + 4096 ) * 8192 + r + 4096, k = key( a, b, c );
+    const x = P.x / CUBE, y = P.y / CUBE, z = P.z / CUBE, a = Math.floor( x ), b = Math.floor( y ), c = Math.floor( z ), k = cubeAt( a, b, c );
     let cube = ( o.cube ||= [ null, null ] )[ i ];
     if ( cube?.k !== k ) {
       const cubes = ( on.cubes ||= new Map() ), corners = ( on.corners ||= new Map() );
@@ -1005,31 +1031,55 @@ export class MuscleMotion {
       if ( ! cube ) {
         cubes.set( k, cube = { k, ways: new Float64Array( 24 ) } );
         for ( let j = 0; j < 8; j ++ ) {
-          const p = a + ( j & 1 ), q = b + ( j >> 1 & 1 ), r = c + ( j >> 2 ), at = key( p, q, r );
+          const p = a + ( j & 1 ), q = b + ( j >> 1 & 1 ), r = c + ( j >> 2 ), at = cubeAt( p, q, r );
           let way = corners.get( at );
-          if ( ! way ) { this._height( on, _w1.set( p * H, q * H, r * H ), way = new THREE.Vector3(), 0.03 ); corners.set( at, way ); }
+          if ( ! way ) { this._height( on, _w1.set( p * CUBE, q * CUBE, r * CUBE ), way = new THREE.Vector3(), 0.03 ); corners.set( at, way ); }
           way.toArray( cube.ways, 3 * j );
         }
       }
       o.cube[ i ] = cube;
     }
-    const w = cube.ways, u = x - a, v = y - b, s = z - c, along = ( j ) => ( ( w[ j ] * ( 1 - u ) + w[ j + 3 ] * u ) * ( 1 - v ) + ( w[ j + 6 ] * ( 1 - u ) + w[ j + 9 ] * u ) * v ) * ( 1 - s )
-      + ( ( w[ j + 12 ] * ( 1 - u ) + w[ j + 15 ] * u ) * ( 1 - v ) + ( w[ j + 18 ] * ( 1 - u ) + w[ j + 21 ] * u ) * v ) * s;
-    const nx = along( 0 ), ny = along( 1 ), nz = along( 2 ), l = Math.hypot( nx, ny, nz );
+    const w = cube.ways, u = x - a, v = y - b, s = z - c, nx = among( w, 0, 3, u, v, s ), ny = among( w, 1, 3, u, v, s ), nz = among( w, 2, 3, u, v, s ), l = Math.hypot( nx, ny, nz );
     if ( l > 0.01 ) n.set( nx / l, ny / l, nz / l );
     return Math.max( 0.5, l );
+  }
+
+  // how high over the bone a lift node is kept at the place P: as high as at rest, at most 3 mm. Where the joint's capsule and its
+  // bands stand higher than that (data.walls) it goes over them: over the condyle of the bent knee the tip of the vastus medialis
+  // went under the band beside the kneecap (2026-12-29). At its place at rest a node may lie in the wall a little, so the wall
+  // counts the more the further the node has come from there, all of it from 12 mm on, and nothing jumps as a movement begins
+  _high( on, o, i, P ) {
+    const W = on.wall;
+    if ( ! W || P.x < W.lo[ 0 ] || P.x > W.hi[ 0 ] || P.y < W.lo[ 1 ] || P.y > W.hi[ 1 ] || P.z < W.lo[ 2 ] || P.z > W.hi[ 2 ] ) return o.high;
+    const x = P.x / CUBE, y = P.y / CUBE, z = P.z / CUBE, a = Math.floor( x ), b = Math.floor( y ), c = Math.floor( z ), k = cubeAt( a, b, c );
+    let cube = ( o.wall ||= [ null, null ] )[ i ];
+    if ( cube?.k !== k ) {
+      cube = W.cubes.get( k );
+      if ( ! cube ) {
+        W.cubes.set( k, cube = { k, high: new Float64Array( 8 ) } );
+        for ( let j = 0; j < 8; j ++ ) {
+          const p = a + ( j & 1 ), q = b + ( j >> 1 & 1 ), r = c + ( j >> 2 ), at = cubeAt( p, q, r );
+          let h = W.corners.get( at );
+          if ( h === undefined ) W.corners.set( at, h = wallAt( W, p * CUBE, q * CUBE, r * CUBE ) );
+          cube.high[ j ] = h;
+        }
+      }
+      o.wall[ i ] = cube;
+    }
+    const h = among( cube.high, 0, 1, x - a, y - b, z - c );
+    return h > o.high ? o.high + ( h - o.high ) * smooth( 0, 0.012, P.distanceTo( o.at ) ) : o.high;
   }
 
   // a lift node's height over the bone at the place P, and the way out from there (into n), looked for 2 cm deep (one that had
   // gone more than 3 mm into the bone counted as clear of it). (perf) Looked for only as far off as the bone can be: no
   // further than it was where the node was looked at last (i: on the first or the second look of _lifts), and the way gone
   // since; and not at all while that still leaves it clear of the bone (then: a height it has at least, n as it was)
-  _seen( on, o, i, P, n ) {
+  _seen( on, o, i, P, n, high ) {
     const s = o.seen[ i ] || ( o.seen[ i ] = new Float64Array( 4 ).fill( NaN ) );
     let far = 0.02;
     if ( s[ 3 ] === s[ 3 ] ) {
       const d = Math.sqrt( ( P.x - s[ 0 ] ) ** 2 + ( P.y - s[ 1 ] ) ** 2 + ( P.z - s[ 2 ] ) ** 2 );
-      if ( s[ 3 ] - d > o.high ) return s[ 3 ] - d;
+      if ( s[ 3 ] - d > high ) return s[ 3 ] - d;
       far = Math.min( far, Math.abs( s[ 3 ] ) + d + 0.0001 );
     }
     const h = this._height( on, P, n, far );
@@ -2338,12 +2388,13 @@ export class MuscleMotion {
     else if ( e.own ) e.own.move( s.pos, s.nrm, pos, nrm );
     else if ( this._follows( e ) ) { this._carry( e.skin, f, up.pos, pos ); if ( nrm && s.nrm ) this._carryNormals( e.skin, f, up.nrm, nrm ); }
     else for ( let i = from; i < to; i ++ ) {
+      const j = i * 3;   // (perf: written down here. Through toArray, which the whole app calls for rows of every kind, it was a third of the time)
       vx.i = i;
-      R0.fromArray( s.pos, i * 3 );
+      R0.set( s.pos[ j ], s.pos[ j + 1 ], s.pos[ j + 2 ] );
       this._bendPoint( part, e, R0, P );
-      P.toArray( pos, i * 3 );
+      pos[ j ] = P.x; pos[ j + 1 ] = P.y; pos[ j + 2 ] = P.z;
       if ( nrm && s.nrm && ! e.sheet && ! e.above && ! e.rides ) {
-        N.fromArray( up.nrm, i * 3 );
+        N.set( up.nrm[ j ], up.nrm[ j + 1 ], up.nrm[ j + 2 ] );
         if ( e.skin ) {   // (the normal turns with the two bones that carry the point most, each by its share: with the nearest
           // alone a muscle bent over the knee fell into a light and a dark half with a ragged edge between them)
           const at = f.at[ i ], k = f.k[ at ], two = k < 0.98 && f.at[ i + 1 ] - at > 1, m = e.skin.by[ f.b[ at ] ].m || STILL, o = two ? e.skin.by[ f.b[ at + 1 ] ].m || STILL : m;
@@ -2356,7 +2407,7 @@ export class MuscleMotion {
           const w = this._bendW( b.j, b.band, R0 );
           if ( w > 0 ) { Q.copy( N ).applyMatrix3( b.nr || ( b.nr = new THREE.Matrix3().setFromMatrix4( b.M ) ) ); N.lerp( Q, w ).normalize(); }
         }
-        N.toArray( nrm, i * 3 );
+        nrm[ j ] = N.x; nrm[ j + 1 ] = N.y; nrm[ j + 2 ] = N.z;
       }
     }
     this._vx = null;
@@ -2487,11 +2538,12 @@ export class MuscleMotion {
     const f = e.skin && ! e.drape && this._flat( part, e.skin, src );
     if ( this._follows( e ) ) this._carry( e.skin, f, e.lifts ? this._raised( e.lifts, src ).pos : src, dst, to );
     else for ( let i = first; i < n && i < last; i ++ ) {
+      const j = i * 3, k = to + j;
       vx.i = i;
-      R0.fromArray( src, i * 3 );
+      R0.set( src[ j ], src[ j + 1 ], src[ j + 2 ] );
       this._bendPoint( part, e, R0, P );
       if ( e.M ) P.applyMatrix4( e.M );
-      P.toArray( dst, to + i * 3 );
+      dst[ k ] = P.x; dst[ k + 1 ] = P.y; dst[ k + 2 ] = P.z;
     }
     this._vx = null;
   }
