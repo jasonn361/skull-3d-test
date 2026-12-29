@@ -132,6 +132,31 @@ SPONGY_HERE = {'vi': 'Các bè xương được vẽ to và thưa hơn thực t�
                'en': 'The trabeculae are drawn about 3 times thicker and further apart than real so that they can be seen.'}
 END_NOTE = {'vi': 'Đầu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn hơn thực tế khoảng 3 lần.',
             'en': 'The bone end beside the halves is part of this same cut, drawn about 3 times larger than real.'}
+# What the name of a layer, zone or canal is picked from (it is never typed: "inner" on its card, js/questions.js inWriting). Without
+# a line here: others of the same piece. With one, the ones it would get so hold it, lie in it or are drawn in the same place.
+APART = {
+    'bc_spongy_bone': 'compact_bone endosteum nutrient_foramen',
+    'bc_compact_bone': 'spongy_bone epiphyseal_line yellow_marrow',
+    'bc_epiphyseal_line': 'endosteum nutrient_foramen diaphysis',
+    'bc_endosteum': 'yellow_marrow nutrient_artery articular_cartilage',
+    'bc_yellow_marrow': 'nutrient_foramen compact_bone articular_cartilage',
+    'bc_nutrient_foramen': 'epiphyseal_line metaphysis marrow_cavity',
+    'bc_nutrient_artery': 'epiphysis periosteum articular_cartilage',
+    'bc_epiphysis': 'metaphysis diaphysis nutrient_artery',
+    'bc_metaphysis': 'epiphysis diaphysis articular_cartilage',
+    'bc_diaphysis': 'epiphysis metaphysis epiphyseal_line',
+    'bc_marrow_cavity': 'articular_cartilage compact_bone epiphyseal_line',
+    'bc_osteon': 'outer_circumferential_lamellae perforating_canal interstitial_lamellae',
+    'bc_concentric_lamellae': 'central_canal interstitial_lamellae outer_circumferential_lamellae',
+    'bc_osteocyte': 'perforating_canal sharpey_fibres cement_line',
+    'bc_interstitial_lamellae': 'outer_circumferential_lamellae trabecula perforating_canal',
+    'bc_outer_circumferential_lamellae': 'trabecula cement_line canal_vessels',
+    'bc_canaliculi': 'canal_vessels periosteum_fibrous perforating_canal',
+    'bc_diploe': 'outer_table inner_table periosteum',
+    'bc_diploic_vein': 'dura_mater outer_table inner_table',
+    'bc_dura_mater': 'outer_table diploe inner_table',
+}
+
 BLOCK = {'vi': 'Khối xương đặc được vẽ phóng to khoảng 90 lần.',
          'en': 'The compact bone block is drawn about 90 times larger than real.'}
 SCALE_NOTE = {
@@ -212,7 +237,7 @@ def region(cfg, rep, facts, by_about):
         text = {'core': [], 'extra': []}
         for f in fs:
             text[f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
-        out = {'id': cid, 'type': ctype, 'names': names, 'home': home(cid), 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
+        out = {'id': cid, 'type': ctype, 'inner': True, 'names': names, 'home': home(cid), 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
         note = SCALE_NOTE.get(cid) or (BLOCK if PARTS.get(cid, [None] * 7)[6] == 'compact' else None)
         if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than real, its bone layers as the model has them
             # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
@@ -243,7 +268,8 @@ def region(cfg, rep, facts, by_about):
         if cfg['groups'] and g not in cfg['groups']:
             continue
         for i, pid in enumerate(gids):
-            opts = [pid] + [gids[(i + k) % len(gids)] for k in (1, 3, 5)][:3]
+            opts = [pid] + (['bc_' + x for x in APART[pid].split()] if pid in APART else [gids[(i + k) % len(gids)] for k in (1, 3, 5)][:3])
+            assert set(opts) <= set(ids), (SEC, pid)
             opts = list(dict.fromkeys(opts))[:4]
             questions.append({'item': pid, 'depth': 'core', 'id': f'point_it.identity:{pid}', 'kind': 'point_it', 'template': 'identity', 'facts': []})
             questions.append({'item': pid, 'depth': 'core', 'id': f'name_it.identity:{pid}', 'kind': 'name_it', 'template': 'identity', 'facts': [], 'options': opts})

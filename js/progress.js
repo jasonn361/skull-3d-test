@@ -4,6 +4,7 @@ import { engineSteps, Runner } from './questions.js';
 import { allNow } from './turns.js';
 import { studyDay } from './review.js';
 import { getLang } from './i18n.js';
+import { loaded } from './content.js';
 
 // a row, fact or question with a langs list belongs to those languages' pages only
 const langOk = ( row, lang ) => ! row?.langs || ! lang || row.langs.includes( lang );
@@ -100,6 +101,7 @@ export function * reviewSteps( { tree, content, questions, manifest, section, st
     questions: f.data,
     partNames: partNamesOf( manifest ),
     partKinds: partKindsOf( manifest ),
+    otherNames: ( id ) => loaded.altNames?.get( id ), // (asked at each answer: the file may come after the questions)
     derive: true,
   } );
   const runner = new Runner( { engine, store, now, zone, mode, typeName } );
