@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_muscles/muscles_low.glb",
-   "triangles": 16908,
-   "vertices": 8555,
-   "bytes": 679460,
+   "triangles": 17078,
+   "vertices": 8638,
+   "bytes": 685464,
    "bbox": {
     "min": [
      -0.335038,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/upper_limb_muscles/muscles_medium.glb",
-   "triangles": 46874,
-   "vertices": 23562,
-   "bytes": 1760076,
+   "triangles": 46962,
+   "vertices": 23604,
+   "bytes": 1763124,
    "bbox": {
     "min": [
      -0.335184,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/upper_limb_muscles/muscles_full.glb",
-   "triangles": 192260,
-   "vertices": 96342,
-   "bytes": 6999592,
+   "triangles": 192582,
+   "vertices": 96501,
+   "bytes": 7011068,
    "bbox": {
     "min": [
      -0.335325,
@@ -889,26 +889,26 @@
    "material": "muscle",
    "source_object": "Extensor carpi radialis longus.r",
    "triangles": {
-    "low": 274,
-    "medium": 742,
-    "full": 3722
+    "low": 444,
+    "medium": 830,
+    "full": 4044
    },
    "bbox": {
     "min": [
-     -0.292307,
-     0.827236,
+     -0.291853,
+     0.82837,
      -0.050203
     ],
     "max": [
      -0.227267,
      1.161961,
-     0.023146
+     0.02257
     ]
    },
    "center": [
-    -0.259787,
-    0.994599,
-    -0.013529
+    -0.25956,
+    0.995166,
+    -0.013816
    ]
   },
   {

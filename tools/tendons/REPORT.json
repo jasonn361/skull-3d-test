@@ -1185,8 +1185,8 @@
    "tendon_share": 0.31
   },
   "muscle.flexor_carpi_ulnaris_r": {
-   "from": "source",
-   "tendon_share": 0.303
+   "from": "textbook border",
+   "tendon_share": 0.273
   },
   "muscle.flexor_digiti_minimi_brevis_hand_r": {
    "from": "source",

@@ -354,10 +354,10 @@ def hamate_hook(V, have):
     size = np.array(size); wide = s[np.flatnonzero(size > 1.8 * np.median(size[:8]))[0]]; return V.beyond(tip - way * wide, way, tip), 0.0008
 
 
-def off_joints(V, have, part, m):
+def off_joints(V, have, part, m, soft=0.0015):
     """A wall of the tunnel or the snuffbox: without what the bone turns to its neighbours."""
     faces = have(*(f'joint.{j}@{part}' for j in ('radiocarpal', 'midcarpal', 'intercarpal', 'pisiform', 'carpometacarpal', 'carpometacarpal_thumb')))
-    return V.even(V.tidy(m & ~faces, piece=4e-6), 0.0015), 0.001
+    return V.even(V.tidy(m & ~faces, piece=4e-6), soft), 0.001
 
 
 def carpal_tunnel(V, have, part):
@@ -367,7 +367,7 @@ def carpal_tunnel(V, have, part):
     for c, u in zip(line, along):
         r = unit(np.cross(u, [0, 0, 1.0])); w = np.cross(r, u); d = np.cos(a)[:, None] * r + np.sin(a)[:, None] * w
         hits.append(met(part, np.tile(c, (len(d), 1)), d, 0.020, CARPUS + PALM))
-    return off_joints(V, have, part, V.tidy(V.near(np.concatenate(hits), 0.0008), piece=4e-6, hole=2e-5))
+    return off_joints(V, have, part, V.tidy(V.near(np.concatenate(hits), 0.0008), piece=4e-6, hole=2e-5), {'pisiform_r': 0.0045, 'triquetrum_r': 0.0036}.get(part, 0.003))      # (the rays end in a row of steps)
 
 
 def snuffbox(V, have, part):

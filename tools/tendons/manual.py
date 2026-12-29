@@ -228,7 +228,7 @@ RULES.update({'muscle.' + k: v for k, v in ENDS.items()})
 # where tools/trunk_muscles/lumbar_part.py cuts it): apply.py leaves the marks they have, unless --only names the part
 CARRIED = {'muscle.' + k for k in (
     'vastus_medialis', 'pectineus', 'adductor_brevis', 'adductor_longus', 'adductor_magnus', 'rectus_femoris', 'vastus_lateralis', 'vastus_intermedius',
-    'extensor_carpi_ulnaris', 'flexor_carpi_ulnaris', 'anconeus',
+    'extensor_carpi_ulnaris', 'anconeus',
     'abductor_pollicis_longus', 'extensor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'diaphragm', 'pectoralis_major')}
 
 
@@ -257,6 +257,27 @@ def short_toe_extensor(p, n, src, pid, region):
 
 
 RULES['muscle.extensor_digitorum_brevis'] = short_toe_extensor
+
+
+FCU_EDGES = np.array([(.88, 19, 13), (.89, 16, 7), (.90, 14, 2), (.92, 10.2, -6), (.94, 8.7, -15.6), (.96, 5, -21), (.98, 1, -27)])  # y; z (mm) of its front and its hind edge
+FCU_CORD = np.array([(.88, -239, 16, 3.4), (.89, -237, 13, 3.4), (.90, -235, 11, 3.4), (.91, -232, 8, 4.4), (.92, -229, 5, 5.3), (.94, -222, 1, 7.8), (.96, -215, -5, 10)])      # y; x, z and half the width (mm) of its front part
+FCU_SLIP = np.array([(.88, -236, 13, 3.2), (.89, -234, 10, 3.2), (.90, -232, 6, 4), (.91, -230, 2, 3.5), (.92, -228, -3, 3.8), (.94, -225, -12, 7), (.96, -220, -18, 10)])      # and of the slip behind it
+
+
+def flexor_carpi_ulnaris(p, n, src, pid, region):
+    """Its tendon begins as a narrow strip on the front edge and takes the "anterior part of the lower half of the muscle" (Gray); behind it
+    the fleshy fibres go on "almost to the pisiform" (Grechenig et al., Surg Radiol Anat 2001, 22: 255) and end 2 to 3 cm above that bone
+    (Bianchi, Beaulieu, Poletti, J Ultrasound 2020, PMC7441134). In the model these fibres are the slip behind the tendon, which joins it
+    30 mm above the pisiform: flesh down to there. The source marks both as tendon all round from 75 mm above the bone on. Above: the
+    common tendon at the elbow."""
+    q = _right(p); y = q[:, 1]; front, back = (np.interp(y, FCU_EDGES[:, 0], FCU_EDGES[:, k]) / 1000 for k in (1, 2))
+    t = np.clip((front - q[:, 2]) / (front - back), 0, 1); high, low = .975, .883
+    slope = 1.35 * (high - low) * (1 - t) ** .35 / (front - back); cord = (low + (high - low) * (1 - t) ** 1.35 - y) / np.sqrt(1 + slope ** 2)
+    far = [np.hypot(*(q[:, i] * 1000 - np.interp(y, L[:, 0], L[:, k]) for i, k in ((0, 1), (2, 2)))) / np.interp(y, L[:, 0], L[:, 3]) for L in (FCU_CORD, FCU_SLIP)]
+    slip = np.clip(.5 + 2 * (far[0] - far[1]), 0, 1); return np.where(y > 1.03, src, _mark(slip * (.888 - y) + (1 - slip) * cord))
+
+
+RULES['muscle.flexor_carpi_ulnaris'] = flexor_carpi_ulnaris
 
 
 def superior_oblique(p, n, src, pid, region):
