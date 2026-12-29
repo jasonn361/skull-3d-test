@@ -43,11 +43,11 @@ def main_parts():
 def without_choices(questions, names, written):
     """The questions that would have to be answered in writing: one of each landmark that has no choices anywhere."""
     asked = [q for q in questions if q['template'] == 'identity' and q['item'] in names and q['item'] not in written]
-    have = {q['item'] for q in asked if q['kind'] in ('mcq', 'name_it', 'fill') and q.get('options')}
+    have = {q['item'] for q in asked if q['kind'] in ('mcq', 'name_it') and q.get('options')}
     bare = {}
     for kind in ('name_it', 'fill'):
         for q in asked:
-            if q['kind'] == kind and q['item'] not in have:
+            if q['kind'] == kind and q['item'] not in have and not q.get('options'):
                 bare.setdefault(q['item'], q)
     return {q['id'] for q in bare.values()}
 
