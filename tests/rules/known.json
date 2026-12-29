@@ -500,46 +500,10 @@
    "tip tarsals.t5",
    "tip triquetrum.t1"
   ],
-  "2": [
-   "tip artery.axillary.r1.vi",
-   "tip artery.brachial.r1.vi",
-   "tip artery.femoral.r1.vi",
-   "tip artery.popliteal.r1.vi",
-   "tip artery.posterior_tibial.r1.vi",
-   "tip artery.thoracoacromial.r1.vi",
-   "tip diaphragm.r1.vi",
-   "tip diaphragm.r2.vi",
-   "tip iliocostalis.r1.vi",
-   "tip latissimus_dorsi.r1.vi",
-   "tip longissimus.r1.vi",
-   "tip muscle.bicipital_aponeurosis.t1.vi",
-   "tip muscle.flexor_retinaculum_foot.t1.vi",
-   "tip muscle.inferior_extensor_retinaculum.t1.vi",
-   "tip muscle.superior_extensor_retinaculum.t1.vi",
-   "tip spinalis.r1.vi",
-   "tip upper_limb_muscles.loaf.vi",
-   "tip upper_limb_muscles.padab.vi",
-   "tip upper_limb_muscles.sits.vi",
-   "tip vein.femoral.r1.vi",
-   "tip vein.popliteal.r1.vi",
-   "tip vein.posterior_tibial.r1.vi"
-  ],
+  "2": [],
   "3": [
    "vi button guide_ipad_steps",
-   "vi button guide_laptop_steps",
-   "vi tip artery.brachial.r1.vi",
-   "vi tip artery.femoral.r1.vi",
-   "vi tip artery.popliteal.r1.vi",
-   "vi tip artery.posterior_tibial.r1.vi",
-   "vi tip artery.thoracoacromial.r1.vi",
-   "vi tip diaphragm.r1.vi",
-   "vi tip latissimus_dorsi.r1.vi",
-   "vi tip muscle.bicipital_aponeurosis.t1.vi",
-   "vi tip muscle.flexor_retinaculum_foot.t1.vi",
-   "vi tip muscle.superior_extensor_retinaculum.t1.vi",
-   "vi tip vein.femoral.r1.vi",
-   "vi tip vein.popliteal.r1.vi",
-   "vi tip vein.posterior_tibial.r1.vi"
+   "vi button guide_laptop_steps"
   ],
   "5": [
    "button badge_disputed",
@@ -584,8 +548,6 @@
    "play muscle.tibialis_posterior"
   ],
   "12": [
-   "cartilage colour",
-   "highlight on cartilage #87c7e0",
    "highlight on vessel #5c89c6",
    "highlight on vessel #6e98d0"
   ],
