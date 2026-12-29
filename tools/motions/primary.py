@@ -17,13 +17,13 @@ LAYERS = ['lower_limb_muscles', 'upper_limb_muscles', 'head_muscles', 'neck_musc
 PRIMARY = {
     # leg: the long toe muscles move the toes first; the ankle is their help
     'extensor_digitorum_longus': (r'^(mtp|pip|dip)_', 'duỗi bốn ngón chân ngoài', 'extends the lateral four toes'),
-    'extensor_hallucis_longus': (r'^(mtp|ip)_1_', 'duỗi ngón chân cái', 'extends the big toe'),
+    'extensor_hallucis_longus': (r'^(mtp|ip)_1_', 'duỗi ngón chân cái', 'extends the great toe'),
     'flexor_digitorum_longus': (r'^(mtp|pip|dip)_', 'gấp bốn ngón chân ngoài', 'flexes the lateral four toes'),
-    'flexor_hallucis_longus': (r'^(mtp|ip)_1_', 'gấp ngón chân cái', 'flexes the big toe'),
+    'flexor_hallucis_longus': (r'^(mtp|ip)_1_', 'gấp ngón chân cái', 'flexes the great toe'),
     # arm
     # (the pectoralis major and the latissimus dorsi have Plays of their own: tools/motions/shoulder.py, run after this)
     'pectoralis_minor': (r'^sternoclavicular_protraction', 'kéo xương vai ra trước', 'draws the scapula forward'),
-    'serratus_anterior': (r'^sternoclavicular_protraction', 'kéo xương vai ra trước, áp vào thành ngực', 'draws the scapula forward against the chest wall'),
+    'serratus_anterior': (r'^sternoclavicular_protraction', 'kéo xương vai ra trước, áp vào thành ngực', 'draws the scapula forwards against the chest wall'),
     # (the one movement both the VTT book, p. 84, and a second source name)
     'coracobrachialis': (r'^glenohumeral_adduction', 'khép cánh tay', 'adducts the arm'),
     # (the person, 2026-12-22: the movement a muscle is best known for, not the one a textbook lists first)

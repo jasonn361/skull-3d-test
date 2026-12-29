@@ -33,7 +33,7 @@ ITEMS = {
     'ethmoid_bone.uncinate_process': ('core',
         {'vi': 'mỏm móc xương sàng', 'vi_alt': ['mỏm móc'], 'en': 'uncinate process of ethmoid', 'la': 'processus uncinatus ossis ethmoidalis', 'vi_draft': False},
         [('identity', 'Mỏm móc là một mảnh xương mỏng, cong như lưỡi liềm, từ mê đạo sàng chạy xuống dưới và ra sau.',
-          'The uncinate process is a thin, sickle-shaped plate that runs downward and backward from the ethmoidal labyrinth.',
+          'The uncinate process is a thin, sickle-shaped plate that runs downwards and backwards from the ethmoidal labyrinth.',
           ['wp-uncinate-ethmoid', 'radiopaedia-uncinate']),
          ('relation', 'Giữa mỏm móc và bóng sàng là khe bán nguyệt.',
           'The semilunar hiatus is the gap between the uncinate process and the ethmoidal bulla.',

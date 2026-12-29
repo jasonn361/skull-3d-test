@@ -240,7 +240,7 @@ WORDS = {LEG: {
 }, SKULL: {
     'digastric': ('hạ hàm dưới (há miệng)', 'lowers the mandible (opens the mouth)'),
     'mylohyoid': ('nâng sàn miệng và xương móng', 'raises the floor of the mouth and the hyoid'),
-    'lateral_pterygoid': ('đưa hàm dưới ra trước', 'pushes the mandible forward'),
+    'lateral_pterygoid': ('đưa hàm dưới ra trước', 'pushes the mandible forwards'),
     **dict.fromkeys(['medial_pterygoid', 'temporalis'], ('nâng hàm dưới', 'raises the mandible')),
     'nasalis': ('làm hẹp lỗ mũi', 'narrows the nostrils'), 'orbicularis_oculi': ('nhắm mắt', 'closes the eye'),
 }, PELVIS: {
