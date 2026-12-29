@@ -23,6 +23,10 @@ points by less than 0.2 mm, the deepest by 3 mm; the openings of the vena cava a
 The light models are the finished close-up one with fewer triangles (light), settled once more in front of S. (Those of the atlas
 span the side of the rib cage with triangles up to 10 cm long, so that their two faces cut through each other: dark slits.)
 
+Between the crura and the spine above the first lumbar vertebra run the aorta and the azygos and hemiazygos veins; the vena cava and
+the oesophagus pass through the dome. passages.py brings the back of the crura forward in front of the first three and fits the two
+openings to the others (the vessels and organs come into the app later; tools/trunk_muscles/passages.json says where they run).
+
 Last the triangles are cut along the borders between the parts that textbooks name (bordered), so that the areas that
 diaphragm_places.py paints end in clean lines. That changes no shape.
 
@@ -45,6 +49,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, HERE)
 import intersections as IX  # noqa: E402
 import chest_wall as CW     # noqa: E402
+import passages as PS       # noqa: E402
 from even_sheet import by_area, calm, patches, turned, unfolded  # noqa: E402
 from mesh_cuts import finer, split  # noqa: E402
 from sps_ribs import shade  # noqa: E402
@@ -92,6 +97,12 @@ def neighbours(level='full'):
     out |= {'muscle.psoas_major_r': in_mm(M['muscle.psoas_major_r']), 'muscle.psoas_major_l': in_mm(M['muscle.psoas_major_r'], True)}
     out |= {k: in_mm(M[k]) for k in ('muscle.psoas_minor_r',) if k in M}
     return out | {f'muscle.quadratus_lumborum_{s}': in_mm(Q[f'muscle.quadratus_lumborum_{s}']) for s in 'rl'}
+
+
+def spine():
+    """points all over the spine where vessels run between it and the diaphragm"""
+    B, L = pack('vertebral_column'), pack('vertebral_column_ligaments'); ms = [B['vertebra_' + k] for k in ('t9', 't10', 't11', 't12', 'l1')] + [d for k, d in L.items() if k == 'lig.anterior_longitudinal' or k.startswith('lig.intervertebral_disc_t')]
+    return np.concatenate([spots(in_mm(d), 0.6) for d in ms])
 
 
 # ---------------------------------------------------------------- S: the solid of all of them
@@ -329,11 +340,11 @@ def made():
     """the new part on every level: points and marks (mm), normals, triangles"""
     ms = neighbours(); S = solid(ms); reach = reaches(); d = sheet(S); x0 = d['POSITION']; clear = CLEAR['full']; print('full', flush=True)
     start = x0 + pushed(trimesh.Trimesh(x0, d['indices'], process=False), S, clear); x = settled(x0, d['indices'], start, S, clear, ROUNDS['full'], *anchors(x0, ms['vertebra_l1'], *crura(x0, S, clear)))
-    x = unfolded(x, d['indices'], lambda p: (p[:, 1] < TOP[0]) & (np.abs(p[:, 0]) < 62) & (p[:, 2] < 25))      # (the net leaves small folds where the arches meet the crura)
+    R = PS.room(spine()); d = PS.cleared({**d, 'POSITION': x}, R, 'full'); x = unfolded(d['POSITION'], d['indices'], lambda p: (p[:, 1] < TOP[0]) & (np.abs(p[:, 0]) < 62) & (p[:, 2] < 25))      # (the net leaves small folds where the arches meet the crura)
     _, way, has = patches(x, d['indices']); full = {**d, 'POSITION': x, 'NORMAL': np.where(has[:, None], way, by_area(x, d['indices']))}; out = {'full': bordered(full, 'full', reach)}
     for level in LEVELS[1:]:
         d = light(full, level); x0 = d['POSITION']; print(level, flush=True)
-        x = settled(x0, d['indices'], x0, S, CLEAR[level], ROUNDS[level], moves=(at(S, x0) + CLEAR[level] > 0) & ((x0 > LO + 3) & (x0 < HI - 3)).all(1)); out[level] = bordered({**d, 'POSITION': x}, level, reach)
+        x = settled(x0, d['indices'], x0, S, CLEAR[level], ROUNDS[level], moves=(at(S, x0) + CLEAR[level] > 0) & ((x0 > LO + 3) & (x0 < HI - 3)).all(1)); out[level] = bordered(PS.behind({**d, 'POSITION': x}, R, level, 0.15), level, reach)
     return out
 
 
@@ -359,7 +370,8 @@ def check():
                 deep = np.abs(trimesh.proximity.closest_point(b, q)[1]).max(); most = max(most, (deep, name))
                 if deep > DEEP[level]:
                     bad.append(f'{level}: {deep:.1f} mm in {name}')
-        print(level, 'deepest in a neighbour: %.2f mm %s' % most)
+        p = np.concatenate([m.vertices, m.vertices[m.edges_unique].mean(1), m.triangles_center]); passing = {n: max(0., PS.depth(p, PS.tube(n)).max()) for n in PS.VESSELS}; bad += [f'{level}: {deep:.1f} mm in the place of {n}' for n, deep in passing.items() if deep > DEEP[level]]
+        print(level, 'deepest in a neighbour: %.2f mm %s' % most, '| in a vessel behind the crura: %.2f mm' % max(passing.values()))
     print('THE LUMBAR PART OF THE DIAPHRAGM IN FRONT OF ITS NEIGHBOURS:', 'PASS' if not bad else 'FAIL (' + '; '.join(bad) + ': run the tool)'); sys.exit(1 if bad else 0)
 
 

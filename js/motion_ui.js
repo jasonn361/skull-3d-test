@@ -341,5 +341,7 @@ export function mountMotion( viewer, card, url ) {
     row.append( label, controls, ...( why ? [ why ] : [] ), more );
     box.prepend( row );
   };
-  return { stop, pause };
+  // (Reset: at rest, its switches as at first)
+  const reset = () => { stop(); Object.assign( opts, { highlight: true, only: false } ); };
+  return { stop, pause, reset };
 }

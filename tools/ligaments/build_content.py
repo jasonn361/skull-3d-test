@@ -85,8 +85,7 @@ import knee_data as _knee
 TREE['knee'][0][3].extend(_knee.KNEE)
 NEW.update(_knee.NEW)
 HOME = {m: region for region, groups in TREE.items() for g in groups for m in g[3]}
-from tones import classes, dress
-CODED = ['#5FA88A', '#4E9A7C', '#73B79A', '#3F8C70', '#86C2A8', '#2F7F62']
+from tones import SHADES, classes, dress
 
 report = read(f'models/{MID}/build_report.json')
 leg_man = read('models/lower_limb/manifest.json')
@@ -133,7 +132,7 @@ for i, p in enumerate(report['parts']):
                          'vi_status': 'checked' if checked else 'draft'})
     group = next(gi for gi, (r, gs) in enumerate(TREE.items()) for g in gs if name in g[3])
     parts.append(dress({'id': pid, 'class': 'ligament', 'layer': 'ligament', 'side': 'R', 'en': en[0].upper() + en[1:], 'vi': vi[0].upper() + vi[1:],
-                  'color': CODED[(group * 2 + i) % len(CODED)], 'natural': None, 'material': 'ligament',
+                  'color': SHADES[(group * 2 + i) % len(SHADES)], 'natural': None, 'material': 'ligament',
                   'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']}))
     # the card: the lower limb's cross-checked facts behind this ligament's relation rows
     seen, core, extra = set(), [], []

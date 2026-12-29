@@ -66,7 +66,7 @@ SHORT = {'full': 3 * MM, 'medium': 5 * MM}              # nothing is cut finer t
 LOW = {'full': .3 * MM, 'medium': .45 * MM}             # a triangle lower than this is a sliver
 OFF = {'full': .25 * MM, 'medium': .4 * MM}             # a point goes only where the face stays this near to it
 TURNED = 8                                              # (so many times that where it takes a turned triangle away)
-EVEN = {'full': 1.6 * MM, 'medium': 2.2 * MM}           # the new face is lit as evenly as this (sigma of the mean of its normals)
+EVEN = {'full': 1.6 * MM, 'medium': 2.2 * MM, 'low': 3 * MM}     # the new face is lit as evenly as this (sigma of the mean of its normals)
 ROUNDS = 12                                             # so often its points are moved apart
 STIFF = .12                                             # a tendon counts as this much of its thickness when the share is set by which each gives way
 LEAST = .1                                              # but each gives way by this share at least
@@ -1273,6 +1273,11 @@ def stamp(d):
     return f"{zlib.crc32(d['indices'].astype(np.uint32).tobytes(), zlib.crc32(d['POSITION'].astype(np.float32).tobytes())):08x}"
 
 
+def keep(done):
+    with open(DONE, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(done, indent=1, sort_keys=True).replace('[\n    ', '[').replace(',\n    ', ', ').replace('\n   ]', ']') + '\n')
+
+
 def main():
     pick = [a for a in sys.argv[1:] if not a.startswith('--')]
     levels = [x for x in LEVELS if x in pick] or list(LEVELS)
@@ -1350,8 +1355,7 @@ def main():
             M[r].write()
             S.enter(folder, {lv: F[r, lv] for lv in turn.LEVELS}, {})
     if len(levels) == len(LEVELS):
-        with open(DONE, 'w', encoding='utf-8') as f:
-            f.write(json.dumps(done, indent=1, sort_keys=True).replace('[\n    ', '[').replace(',\n    ', ', ').replace('\n   ]', ']') + '\n')
+        keep(done)
 
 
 def checked(job):

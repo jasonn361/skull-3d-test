@@ -25,7 +25,7 @@
        "id": "lgg_sacroiliac",
        "label": {
         "vi": "Khớp cùng chậu",
-        "en": "Sacroiliac joint"
+        "en": "Sacro-iliac joint"
        },
        "card": "lgg.sacroiliac",
        "children": [

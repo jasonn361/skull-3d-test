@@ -52,6 +52,7 @@ export const LAYOUT_CHECKS = [
       t.ok( s.page === 'home' && s.shown, 'a reload on Home stays there', j( s ) );
       await tap( p, '.home-region[data-region="upper_limb"]' ); await tap( p, '.home-region[data-region="skull"]' ); await tap( p, '.home-layers .picker-layer[data-layer="muscle"]' ); s = await state();
       t.ok( s.ticked === 'upper_limb' && s.layers === 'bone,muscle', 'regions and layers are ticked one by one (' + s.sum + ')', j( s ) );
+      t.ok( s.sum === 'Chi trên · 2 lớp', 'the foot says the choice\'s short name', s.sum );
       await show(); s = await state();
       t.ok( s.page === 'model' && /upper_limb|arm_muscles/.test( s.section || '' ), '"Show" opens that choice on the model (' + s.section + ')', j( s ) );
       await p.evaluate( () => window.skullApp.pickFromList( 'humerus_r' ) ); await p.waitForTimeout( 3000 );

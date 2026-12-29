@@ -21,12 +21,12 @@ EYE = ['levator_palpebrae_superioris', 'superior_rectus', 'inferior_rectus', 'me
 EOM = [{'kind': 'rule', 'rating': 'clean', 'langs': ['en'],
         'origin': {'type': 'circulating-en', 'label': 'Mẹo nhớ quốc tế', 'sources': [{'ref': 'radiopaedia-eom-mnemonic'}, {'ref': 'knowmedge-eom-mnemonic'}], 'wording_copied': True},
         'text': {'vi': '“LR6 SO4, R3” (giữ nguyên tiếng Anh): thần kinh của các cơ ngoài nhãn cầu. Cơ thẳng ngoài (Lateral Rectus): dây VI; cơ chéo trên (Superior Oblique): dây IV; các cơ còn lại (Rest): dây III.',
-                 'en': 'LR6 SO4, R3: the nerves of the eye muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III.'},
+                 'en': 'LR6 SO4, R3: the nerves of the extra-ocular muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III.'},
         'why': {'vi': 'Cơ nâng mi trên cũng do dây III chi phối.', 'en': 'Levator palpebrae superioris is also supplied by CN III.'}}]
 # a Vietnamese word in a name -> the structure it means, and the English stem that names the same structure
 WORD = {'ức': ('xương ức', 'sterno', 'sternum'), 'đòn': ('xương đòn', 'cleido', 'clavicle'), 'chũm': ('mỏm chũm', 'mastoid', 'mastoid process'),
         'móng': ('xương móng', 'hyoid', 'hyoid bone'), 'giáp': ('sụn giáp', 'thyro', 'thyroid cartilage'), 'nhẫn': ('sụn nhẫn', 'crico', 'cricoid cartilage'),
-        'phễu': ('sụn phễu', 'arytenoid', 'arytenoid cartilage'), 'trâm': ('mỏm trâm', 'stylo', 'styloid process'), 'cằm': ('cằm (gai cằm)', 'genio', 'chin'),
+        'phễu': ('sụn phễu', 'arytenoid', 'arytenoid cartilage'), 'trâm': ('mỏm trâm', 'stylo', 'styloid process'), 'cằm': ('gai cằm', 'genio', 'chin'),
         'lưỡi': ('lưỡi', 'glossus', 'tongue'), 'hầu': ('hầu', 'pharyngeus', 'pharynx'), 'vai': ('xương vai', 'omo', 'scapula'),
         'hàm': ('xương hàm dưới', 'mylo', 'mandible'), 'khẩu cái': ('khẩu cái', 'palato', 'palate')}
 NAME_TIPS = {  # muscle -> the VI words of its name, in order (checked by hand against the origin/insertion facts)
@@ -64,8 +64,9 @@ def main():
             fids = [f'f.{eid}.origin', f'f.{eid}.insertion']
             tips.append({'kind': 'rule', 'rating': 'clean', 'langs': ['vi', 'en'],
                          'origin': {'type': 'from-facts', 'label': 'Mẹo nhớ', 'facts': fids, 'sources': [], 'wording_copied': False},
-                         'text': {'vi': f'Tên {m["vi"]} kể chỗ bám của nó: ' + ' – '.join(f'“{w}” là {v}' for w, v in zip(words, vi_parts)) + '.',
-                                  'en': f'The name {m["en"]} spells its attachments: ' + ', '.join(f'{s}- = {WORD[w][2]}' for s, w in zip(stems, words)) + '.'},
+                         'text': {'vi': f'Tên {m["vi"]} cho biết chỗ bám của cơ này: ' + (' và '.join(v if w == v else f'{v} (“{w}”)' for w, v in zip(words, vi_parts)) if any(w == v for w, v in zip(words, vi_parts))
+                                                                                         else ', '.join(f'“{w}” chỉ {v}' for w, v in zip(words, vi_parts))) + '.',
+                                  'en': f'The name {m["en"]} spells out its attachments: ' + ', '.join(f'{s}- = {WORD[w][2]}' for s, w in zip(stems, words)) + '.'},
                          'why': {'vi': 'Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.', 'en': 'Neck and larynx muscles are mostly named after their two attachments.'}})
         r = 'head_muscles' if n in head else 'neck_muscles'
         if tips:

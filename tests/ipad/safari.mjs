@@ -24,8 +24,6 @@ const ALONE = args.includes( '--all' ) ? [ 'holds', 'perf', 'tapfirst', 'selftim
 const NOT_HERE = {
   together: 'compares pictures dot by dot; this machine\'s drawing for WebKit rounds a colour by 1 or 2 of 255 differently',
   lighter: 'the same', perfbig: 'the same, and its budgets in ms are for Chrome\'s drawing',
-  spreadall: 'its own measuring (spread_fn.mjs, ahead) goes wrong in one run of three once WebKit has compiled it; the app\'s plans are ' +
-    'the same there every time, and the same as in Chrome (2026-12-28: 290 plans, five times over)',
 };
 
 const opt = ( name, dflt ) => { const i = args.indexOf( '--' + name ); return i < 0 ? dflt : args[ i + 1 ]; };

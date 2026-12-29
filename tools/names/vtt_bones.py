@@ -40,6 +40,12 @@ SWAP = {
     'humerus.olecranon_fossa': ('hố khuỷu', 'hố mỏm khuỷu', '76'),
     'radius.articular_circumference': ('vành khăn quay', 'diện khớp vòng xương quay', '77, 82'),
     'radius.carpal_articular_surface': ('mặt khớp cổ tay', 'diện khớp cổ tay', '77'),
+    # (the lower end of a phalanx is its "chỏm")
+    'proximal_phalanx_hand_3.trochlea': ('ròng rọc đầu đốt ngón tay', 'ròng rọc chỏm đốt ngón tay', '80'),
+    # the bones are "xương bàn tay", but the book's joints and ligaments of these bones say "đốt bàn": "dây chằng đốt bàn tay
+    # ngang nông" (p. 92), "các khớp gian đốt bàn chân" (p. 111), "khớp đốt bàn – đốt ngón chân" (p. 131). So do the app's
+    # other joints of the hand and the foot
+    'joint.carpometacarpal': ('khớp cổ tay – bàn tay', 'khớp cổ tay – đốt bàn tay', '92, 111, 131'),
     # hip bone and pelvis
     'hip_bone.auricular_surface': ('diện nhĩ', 'diện tai', '49, 51, 99'),
     'hip_bone.symphysial_surface': ('mặt khớp mu', 'diện mu', '98'),
@@ -98,6 +104,8 @@ WORDS = [
     (ARM, None, 'diện khớp cùng vai', 'diện khớp mỏm cùng'),
     (ARM, None, 'vành khăn (?:xương )?quay', 'diện khớp vòng xương quay'),
     (ARM, None, 'mặt khớp cổ tay', 'diện khớp cổ tay'),
+    (ARM, None, 'ròng rọc đầu đốt ngón tay', 'ròng rọc chỏm đốt ngón tay'),
+    (None, None, 'khớp cổ tay – bàn tay', 'khớp cổ tay – đốt bàn tay'),
     (None, None, 'diện nhĩ', 'diện tai'),
     (None, None, 'mặt khớp mu', 'diện mu'),
     (None, None, 'đường lược xương mu', 'mào lược xương mu'),
@@ -175,6 +183,8 @@ MORE = {
     'palatine_bone.perpendicular_plate': ['mảnh thẳng', 'mảnh thẳng đứng'],
     'ethmoid_bone.perpendicular_plate': ['mảnh thẳng đứng'],
 }
+# landmarks whose older name was the app's own word, in no book: a right typed answer, no "còn gọi" line
+QUIET = {'proximal_phalanx_hand_3.trochlea'}
 
 
 def rule(old):
@@ -272,6 +282,8 @@ def run(check):
     A, how = load(p)
     rows, before = A['names'], json.dumps(A)
     for eid, (old, new, _) in SWAP.items():
+        if eid in QUIET:
+            continue
         was = rows.get(eid, {}).get('vi', [])
         vi = ([] if low(old) in map(low, was) else [old]) + [a for a in was if low(a) != low(new)]
         if vi != was:

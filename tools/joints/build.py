@@ -34,7 +34,7 @@ from ranges import RANGES, SOURCES, agreed  # noqa: E402
 
 UP, DOWN, FRONT, BACK = Y, -Y, Z, -Z
 MED, LAT = X, -X  # of the right limbs (the right side is at -x)
-ROMAN = ['', 'I', 'II', 'III', 'IV', 'V']
+ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 P = parts()
 
 # ---------------------------------------------------------------- the skeleton as a tree (what hangs on what)
@@ -631,9 +631,9 @@ def upper_limb():
     ax5 = np.array(m5['axis']); ax5 = unit(ax5 - mc5 * (ax5 @ mc5))
     joint('cmc_5_r', 'joint.carpometacarpal', 'saddle', ['hamate_r', 'metacarpal_5_r'], ['metacarpal_5_r'], c5, ax5, mc5, band=0.01, mobility='slight')
     tip5 = centroid('distal_phalanx_hand_5_r')
-    pair('cmc_5_r', 'flexion', 'extension', 'ml', palm_n, 15, 0, 'gấp đốt bàn tay V ở khớp cổ tay – đốt bàn tay', 'flexion of the fifth metacarpal at the carpometacarpal joint',
-         'duỗi đốt bàn tay V ở khớp cổ tay – đốt bàn tay', 'extension of the fifth metacarpal at the carpometacarpal joint', None, None, test=tip5, rest_b=10)
-    move('cmc_5_r', 'lateral_rotation', 'long', -ulnar, 0, 10, 'xoay đốt bàn tay V về phía ngón tay cái', 'rotation of the fifth metacarpal towards the thumb',
+    pair('cmc_5_r', 'flexion', 'extension', 'ml', palm_n, 15, 0, 'gấp xương bàn tay V ở khớp cổ tay – đốt bàn tay', 'flexion of the fifth metacarpal at the carpometacarpal joint',
+         'duỗi xương bàn tay V ở khớp cổ tay – đốt bàn tay', 'extension of the fifth metacarpal at the carpometacarpal joint', None, None, test=tip5, rest_b=10)
+    move('cmc_5_r', 'lateral_rotation', 'long', -ulnar, 0, 10, 'xoay xương bàn tay V về phía ngón tay cái', 'rotation of the fifth metacarpal towards the thumb',
          test=centroid('metacarpal_5_r') + palm_n * 0.01, view='front')
     SETS['little_finger_opposition'] = {'motions': ['cmc_5_flexion', 'cmc_5_lateral_rotation'], 'name': {'vi': 'đối ngón tay út', 'en': 'opposition of the little finger'}}
     for n, carpal in ((2, 'trapezoid'), (3, 'capitate'), (4, 'hamate')):
@@ -800,12 +800,12 @@ def ribs():
             front = v[np.argmax(np.linalg.norm(v - head, axis=1))]  # the rib's far end
             out_way = unit(UP + (LAT if s == 'r' else MED) * 0.8 + FRONT * 0.3)  # up, out and forward
             joint(jid, 'joint.costovertebral', 'plane', [rib, vert] + ([f'vertebra_t{i - 1}'] if 1 < i < 11 else []), [rib], head, ax, front - head, band=0.01,
-                  names=(f'các khớp sườn – đốt sống của xương sườn {ROMAN[i] if i < 6 else i}', f'costovertebral joints of rib {i}'))
+                  names=(f'các khớp sườn – đốt sống của xương sườn {ROMAN[i]}', f'costovertebral joints of rib {i}'))
             JOINTS[jid]['cards'] = ['joint.costovertebral'] + (['joint.costotransverse'] if i < 11 else [])
-            JOINTS[jid]['name'] = {'vi': f'các khớp sườn – đốt sống của xương sườn {i}', 'en': f'costovertebral joints of rib {i}'}
+            JOINTS[jid]['name'] = {'vi': f'các khớp sườn – đốt sống của xương sườn {ROMAN[i]}', 'en': f'costovertebral joints of rib {i}'}
             side = ('phải', 'right') if s == 'r' else ('trái', 'left')
-            a, b = pair(jid, 'elevation', 'depression', ax, out_way, 8, 4, f'nâng xương sườn {i} {side[0]} (hít vào)', f'elevation of {side[1]} rib {i} (breathing in)',
-                        f'hạ xương sườn {i} {side[0]} (thở ra)', f'depression of {side[1]} rib {i} (breathing out)', test=front, view='front')
+            a, b = pair(jid, 'elevation', 'depression', ax, out_way, 8, 4, f'nâng xương sườn {ROMAN[i]} {side[0]} (hít vào)', f'elevation of {side[1]} rib {i} (breathing in)',
+                        f'hạ xương sườn {ROMAN[i]} {side[0]} (thở ra)', f'depression of {side[1]} rib {i} (breathing out)', test=front, view='front')
             up_ids.append(a); down_ids.append(b)
     SETS['ribs_elevation'] = {'motions': up_ids, 'name': {'vi': 'nâng các xương sườn (hít vào)', 'en': 'elevation of the ribs (breathing in)'}}
     SETS['ribs_depression'] = {'motions': down_ids, 'name': {'vi': 'hạ các xương sườn (thở ra)', 'en': 'depression of the ribs (breathing out)'}}
@@ -816,7 +816,7 @@ def ribs():
             if (lo, hi) == (1, 12) and side is None:
                 continue
             run = 'ribs' if (lo, hi) == (1, 12) else f'ribs_{lo}_{hi}'
-            which = ('các xương sườn', 'the ribs') if (lo, hi) == (1, 12) else (f'các xương sườn {lo}–{hi}', f'ribs {lo}–{hi}')
+            which = ('các xương sườn', 'the ribs') if (lo, hi) == (1, 12) else (f'các xương sườn {ROMAN[lo]}–{ROMAN[hi]}', f'ribs {lo}–{hi}')
             tail = f'_{side}' if side else ''
             SETS[f'{run}_elevation{tail}'] = {'motions': pick(up_ids, lo, hi, side), 'name': {'vi': f'nâng {which[0]}{svi} (hít vào)', 'en': f'elevation of {which[1]}{sen} (breathing in)'}}
             SETS[f'{run}_depression{tail}'] = {'motions': pick(down_ids, lo, hi, side), 'name': {'vi': f'hạ {which[0]}{svi} (thở ra)', 'en': f'depression of {which[1]}{sen} (breathing out)'}}
@@ -826,7 +826,7 @@ def ribs():
             c, rib = f'cartilage.costal_{i}_{s}', f'rib_{i}_{s}'
             if c not in P:
                 continue
-            fixed(f'costochondral_{i}_{s}', 'joint.costochondral', 'synchondrosis', rib, c, names=(f'khớp sườn – sụn sườn {i}', f'costochondral joint {i}'))
+            fixed(f'costochondral_{i}_{s}', 'joint.costochondral', 'synchondrosis', rib, c, names=(f'khớp sườn – sụn sườn {ROMAN[i]}', f'costochondral joint {i}'))
             if i <= 7:
                 st = 'manubrium' if i == 1 else 'sternum_body'
                 fixed(f'sternocostal_{i}_{s}', 'joint.sternocostal', 'synchondrosis' if i == 1 else 'plane', c, st, mobility='fixed' if i == 1 else 'slight')

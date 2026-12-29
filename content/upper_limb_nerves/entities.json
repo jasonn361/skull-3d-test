@@ -145,10 +145,10 @@
    "id": "nerve.thoracodorsal",
    "layer": "nerve",
    "names": {
-    "vi": "thần kinh ngực – lưng",
+    "vi": "thần kinh ngực lưng",
     "en": "thoracodorsal nerve",
     "vi_alt": [
-     "thần kinh ngực lưng"
+     "thần kinh ngực – lưng"
     ]
    },
    "vi_status": "checked"

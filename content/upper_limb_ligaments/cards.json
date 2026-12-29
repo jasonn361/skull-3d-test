@@ -16,14 +16,14 @@
     "core": [
      {
       "vi": "Chỗ bám: bao khớp ức đòn bọc quanh khớp, bám quanh bờ các mặt khớp của xương đòn và cán ức.",
-      "en": "Attachments: the capsule of the sternoclavicular joint surrounds the joint and attaches around the edges of the joint surfaces of the clavicle and the manubrium.",
+      "en": "Attachments: the capsule of the sternoclavicular joint surrounds the joint and is attached around the margins of the articular surfaces of the clavicle and the manubrium.",
       "facts_in_text": [
        "f.l.sternoclavicular_capsule.o"
       ]
      },
      {
-      "vi": "Chức năng: bao khớp dày và chắc, ở trước và sau dày hơn ở trên và dưới.",
-      "en": "Function: the capsule is thick and strong, and it is thicker in front and behind than above and below.",
+      "vi": "Bao khớp dày và chắc, ở trước và sau dày hơn ở trên và dưới.",
+      "en": "The capsule is thick and strong, and it is thicker in front and behind than above and below.",
       "facts_in_text": [
        "f.l.sternoclavicular_capsule.a"
       ]
@@ -48,7 +48,7 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: đĩa khớp nằm giữa xương đòn và cán ức, chia khớp ức đòn thành hai ổ khớp.",
+      "vi": "Chỗ bám: đĩa khớp nằm giữa xương đòn và cán ức, chia khớp ức – đòn thành hai ổ khớp.",
       "en": "Attachments: the articular disc lies between the clavicle and the manubrium and divides the sternoclavicular joint into two compartments.",
       "facts_in_text": [
        "f.l.sternoclavicular_disc.o"
@@ -56,7 +56,7 @@
      },
      {
       "vi": "Chức năng: đĩa khớp giúp xương đòn và cán ức trượt lên nhau và góp phần hấp thụ lực truyền từ xương đòn xuống xương ức.",
-      "en": "Function: the disc lets the clavicle and the manubrium slide over each other and helps absorb forces passed from the clavicle to the sternum.",
+      "en": "Function: the disc allows the clavicle and the manubrium to glide on each other and helps to absorb forces transmitted from the clavicle to the sternum.",
       "facts_in_text": [
        "f.l.sternoclavicular_disc.a"
       ]
@@ -80,14 +80,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng ức đòn trước phủ mặt trước khớp, chạy từ đầu ức xương đòn xuống dưới và vào trong tới cán ức.",
-      "en": "Attachments: the anterior sternoclavicular ligament covers the front of the joint, running from the sternal end of the clavicle down and inwards to the manubrium.",
+      "en": "Attachments: the anterior sternoclavicular ligament covers the anterior surface of the joint, passing downwards and medially from the sternal end of the clavicle to the manubrium.",
       "facts_in_text": [
        "f.l.anterior_sternoclavicular.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng tăng cường mặt trước bao khớp ức đòn.",
-      "en": "Function: it strengthens the front of the sternoclavicular joint capsule.",
+      "en": "Function: it reinforces the capsule of the sternoclavicular joint anteriorly.",
       "facts_in_text": [
        "f.l.anterior_sternoclavicular.a"
       ]
@@ -111,14 +111,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng ức đòn sau phủ mặt sau khớp, giữa đầu ức xương đòn và cán ức.",
-      "en": "Attachments: the posterior sternoclavicular ligament covers the back of the joint, between the sternal end of the clavicle and the manubrium.",
+      "en": "Attachments: the posterior sternoclavicular ligament covers the posterior surface of the joint, between the sternal end of the clavicle and the manubrium.",
       "facts_in_text": [
        "f.l.posterior_sternoclavicular.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng tăng cường mặt sau bao khớp ức đòn.",
-      "en": "Function: it strengthens the back of the sternoclavicular joint capsule.",
+      "en": "Function: it reinforces the capsule of the sternoclavicular joint posteriorly.",
       "facts_in_text": [
        "f.l.posterior_sternoclavicular.a"
       ]
@@ -142,14 +142,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng gian đòn nối đầu ức của hai xương đòn, chạy ngang qua bờ trên cán ức.",
-      "en": "Attachments: the interclavicular ligament joins the sternal ends of the two clavicles, passing across the top of the manubrium.",
+      "en": "Attachments: the interclavicular ligament connects the sternal ends of the two clavicles, passing across the superior border of the manubrium.",
       "facts_in_text": [
        "f.l.interclavicular.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng tăng cường phía trên bao khớp ức đòn.",
-      "en": "Function: it strengthens the top of the sternoclavicular joint capsule.",
+      "en": "Function: it reinforces the capsule of the sternoclavicular joint superiorly.",
       "facts_in_text": [
        "f.l.interclavicular.a"
       ]
@@ -173,14 +173,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng sườn đòn nối xương sườn I và sụn sườn I với mặt dưới xương đòn, gần đầu ức.",
-      "en": "Attachments: the costoclavicular ligament joins the first rib and its costal cartilage to the underside of the clavicle near its sternal end.",
+      "en": "Attachments: the costoclavicular ligament connects the first rib and its costal cartilage to the inferior surface of the clavicle near its sternal end.",
       "facts_in_text": [
        "f.l.costoclavicular.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng sườn đòn là cấu trúc giữ vững chính của khớp ức đòn; nó hạn chế động tác nâng đai vai.",
-      "en": "Function: the costoclavicular ligament is the main stabiliser of the sternoclavicular joint; it limits lifting of the shoulder girdle.",
+      "vi": "Chức năng: dây chằng sườn đòn là cấu trúc giữ vững chính của khớp ức – đòn; dây chằng này hạn chế động tác nâng đai vai.",
+      "en": "Function: the costoclavicular ligament is the main stabiliser of the sternoclavicular joint; it limits elevation of the shoulder girdle.",
       "facts_in_text": [
        "f.l.costoclavicular.a"
       ]
@@ -188,8 +188,8 @@
     ],
     "extra": [
      {
-      "vi": "Vết ấn dây chằng sườn đòn là chỗ thô ở mặt dưới, gần đầu ức, nơi dây chằng sườn đòn bám.",
-      "en": "The impression for the costoclavicular ligament is a rough patch on the underside near the sternal end, where that ligament attaches.",
+      "vi": "Vết ấn dây chằng sườn đòn là vùng nhám ở mặt dưới, gần đầu ức, nơi dây chằng sườn đòn bám vào.",
+      "en": "The impression for the costoclavicular ligament is a rough area on the inferior surface near the sternal end, where that ligament attaches.",
       "facts_in_text": [
        "f.clavicle.costal_tuberosity.identity"
       ]
@@ -212,14 +212,14 @@
     "core": [
      {
       "vi": "Chỗ bám: bao khớp cùng vai đòn bọc các mặt khớp của mỏm cùng vai và đầu ngoài xương đòn.",
-      "en": "Attachments: the capsule of the acromioclavicular joint encloses the joint surfaces of the acromion and the outer end of the clavicle.",
+      "en": "Attachments: the capsule of the acromioclavicular joint encloses the articular surfaces of the acromion and the lateral end of the clavicle.",
       "facts_in_text": [
        "f.l.acromioclavicular_capsule.o"
       ]
      },
      {
-      "vi": "Chức năng: bao khớp mỏng; dây chằng cùng đòn tăng cường cho nó ở phía trên.",
-      "en": "Function: the capsule is thin; the acromioclavicular ligament strengthens it from above.",
+      "vi": "Bao khớp mỏng; dây chằng cùng đòn tăng cường cho bao khớp ở phía trên.",
+      "en": "The capsule is thin; the acromioclavicular ligament reinforces it superiorly.",
       "facts_in_text": [
        "f.l.acromioclavicular_capsule.a"
       ]
@@ -243,14 +243,14 @@
     "core": [
      {
       "vi": "Chỗ bám: một nêm sụn sợi treo từ phần trên bao khớp cùng vai đòn, nằm giữa mỏm cùng vai và xương đòn.",
-      "en": "Attachments: A wedge of fibrocartilage hangs from the upper part of the acromioclavicular capsule, between the acromion and the clavicle.",
+      "en": "Attachments: a wedge of fibrocartilage is suspended from the upper part of the capsule of the acromioclavicular joint, between the acromion and the clavicle.",
       "facts_in_text": [
        "f.l.acromioclavicular_disc.o"
       ]
      },
      {
-      "vi": "Chức năng: đĩa khớp chia không hoàn toàn ổ khớp cùng vai đòn.",
-      "en": "Function: the disc partly divides the acromioclavicular joint cavity.",
+      "vi": "Chức năng: đĩa khớp chia không hoàn toàn ổ khớp cùng vai – đòn.",
+      "en": "Function: the disc incompletely divides the cavity of the acromioclavicular joint.",
       "facts_in_text": [
        "f.l.acromioclavicular_disc.a"
       ]
@@ -276,14 +276,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng cùng đòn chạy ngang từ mỏm cùng vai tới đầu ngoài xương đòn, phủ phía trên khớp.",
-      "en": "Attachments: the acromioclavicular ligament runs horizontally from the acromion to the outer end of the clavicle, over the top of the joint.",
+      "en": "Attachments: the acromioclavicular ligament runs horizontally from the acromion to the lateral end of the clavicle, over the superior surface of the joint.",
       "facts_in_text": [
        "f.l.acromioclavicular.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng tăng cường phía trên bao khớp; phần trên của nó giữ vững chính khớp cùng vai đòn theo chiều trước sau.",
-      "en": "Function: it strengthens the top of the capsule; its upper part is the main stabiliser of the acromioclavicular joint against front-to-back movement.",
+      "vi": "Chức năng: dây chằng tăng cường phía trên bao khớp; phần trên của dây chằng là cấu trúc chính giữ vững khớp cùng vai – đòn theo chiều trước – sau.",
+      "en": "Function: it reinforces the capsule superiorly; its upper part is the main stabiliser of the acromioclavicular joint against anteroposterior movement.",
       "facts_in_text": [
        "f.l.acromioclavicular.a"
       ]
@@ -314,7 +314,7 @@
      },
      {
       "vi": "Chức năng: cùng dây chằng thang, dây chằng nón tạo nên dây chằng quạ đòn, giữ xương đòn với xương vai và góp phần đỡ sức nặng chi trên.",
-      "en": "Function: with the trapezoid ligament it forms the coracoclavicular ligament, which holds the clavicle to the scapula and helps carry the weight of the upper limb.",
+      "en": "Function: with the trapezoid ligament it forms the coracoclavicular ligament, which binds the clavicle to the scapula and helps to support the weight of the upper limb.",
       "facts_in_text": [
        "f.l.conoid.a"
       ]
@@ -322,8 +322,8 @@
     ],
     "extra": [
      {
-      "vi": "Củ nón là một gờ nhỏ ở mặt dưới xương đòn, gần đầu cùng vai; dây chằng nón bám vào đây.",
-      "en": "The conoid tubercle is a small bump on the underside of the clavicle near its outer end, where the conoid ligament attaches.",
+      "vi": "Củ nón là một chỗ gồ nhỏ ở mặt dưới xương đòn, gần đầu cùng vai; dây chằng nón bám vào đây.",
+      "en": "The conoid tubercle is a small prominence on the inferior surface of the clavicle near its lateral end; the conoid ligament attaches to it.",
       "facts_in_text": [
        "f.clavicle.conoid_tubercle.identity"
       ]
@@ -346,14 +346,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng thang chạy từ mặt trên mỏm quạ tới đường thang ở mặt dưới xương đòn.",
-      "en": "Attachments: the trapezoid ligament runs from the upper surface of the coracoid process to the trapezoid line on the underside of the clavicle.",
+      "en": "Attachments: the trapezoid ligament runs from the superior surface of the coracoid process to the trapezoid line on the inferior surface of the clavicle.",
       "facts_in_text": [
        "f.l.trapezoid.o"
       ]
      },
      {
       "vi": "Chức năng: cùng dây chằng nón, dây chằng thang tạo nên dây chằng quạ đòn; khi dây chằng này đứt, vai sẽ sa xuống.",
-      "en": "Function: with the conoid ligament it forms the coracoclavicular ligament; if that ligament tears, the shoulder drops.",
+      "en": "Function: with the conoid ligament it forms the coracoclavicular ligament; if that ligament is torn, the shoulder drops.",
       "facts_in_text": [
        "f.l.trapezoid.a"
       ]
@@ -362,7 +362,7 @@
     "extra": [
      {
       "vi": "Đường thang là một gờ chạy chếch ra ngoài từ củ nón; dây chằng thang bám vào đây.",
-      "en": "The trapezoid line is a ridge running outward from the conoid tubercle, where the trapezoid ligament attaches.",
+      "en": "The trapezoid line is a ridge running laterally from the conoid tubercle; the trapezoid ligament attaches to it.",
       "facts_in_text": [
        "f.clavicle.trapezoid_line.identity"
       ]
@@ -392,7 +392,7 @@
      },
      {
       "vi": "Chức năng: bao khớp lỏng lẻo, giúp khớp vai cử động rộng (nhất là dạng) nhưng kém vững.",
-      "en": "Function: the capsule is lax, which lets the shoulder move widely (most of all in abduction) but makes it less stable.",
+      "en": "Function: the capsule is lax, which allows the shoulder joint a wide range of movement (especially abduction) but makes it less stable.",
       "facts_in_text": [
        "f.l.shoulder_capsule.a"
       ]
@@ -431,8 +431,8 @@
     ],
     "extra": [
      {
-      "vi": "Ổ chảo nông; một vành sụn sợi là sụn viền ổ chảo làm cho nó sâu thêm.",
-      "en": "The glenoid cavity is shallow; a rim of fibrocartilage, the glenoid labrum, makes it deeper.",
+      "vi": "Ổ chảo nông; một vành sụn sợi, gọi là sụn viền ổ chảo, làm cho ổ chảo sâu thêm.",
+      "en": "The glenoid cavity is shallow; a rim of fibrocartilage, the glenoid labrum, deepens it.",
       "facts_in_text": [
        "f.scapula.glenoid_cavity.labrum"
       ]
@@ -462,7 +462,7 @@
      },
      {
       "vi": "Chức năng: dây chằng đỡ phần trên bao khớp vai.",
-      "en": "Function: it supports the top of the shoulder joint capsule.",
+      "en": "Function: it reinforces the upper part of the capsule of the shoulder joint.",
       "facts_in_text": [
        "f.l.coracohumeral.a"
       ]
@@ -485,15 +485,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng ổ chảo cánh tay (gồm ba dây trên, giữa, dưới) chạy từ bờ ổ chảo tới xương cánh tay, ở mặt trước bao khớp.",
-      "en": "Attachments: the glenohumeral ligaments (superior, middle and inferior) run from the edge of the glenoid cavity to the humerus, on the front of the capsule.",
+      "vi": "Chỗ bám: dây chằng ổ chảo cánh tay (gồm ba dây: trên, giữa và dưới) chạy từ bờ ổ chảo tới xương cánh tay, ở mặt trước bao khớp.",
+      "en": "Attachments: the glenohumeral ligaments (superior, middle and inferior) run from the margin of the glenoid cavity to the humerus, in the anterior part of the capsule.",
       "facts_in_text": [
        "f.l.glenohumeral.o"
       ]
      },
      {
-      "vi": "Chức năng: chúng tăng cường mặt trước bao khớp vai.",
-      "en": "Function: they reinforce the front of the shoulder joint capsule.",
+      "vi": "Chức năng: các dây chằng này tăng cường mặt trước bao khớp vai.",
+      "en": "Function: they reinforce the anterior part of the capsule of the shoulder joint.",
       "facts_in_text": [
        "f.l.glenohumeral.a"
       ]
@@ -524,7 +524,7 @@
      },
      {
       "vi": "Chức năng: dây chằng giữ gân đầu dài cơ nhị đầu cánh tay nằm trong rãnh gian củ.",
-      "en": "Function: it holds the tendon of the long head of biceps in the intertubercular sulcus.",
+      "en": "Function: it retains the tendon of the long head of biceps brachii in the intertubercular sulcus.",
       "facts_in_text": [
        "f.l.transverse_humeral.a"
       ]
@@ -579,14 +579,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng ngang vai trên bắc ngang qua khuyết vai ở bờ trên xương vai.",
-      "en": "Attachments: the superior transverse scapular ligament bridges the suprascapular notch on the upper border of the scapula.",
+      "en": "Attachments: the superior transverse scapular ligament bridges the suprascapular notch on the superior border of the scapula.",
       "facts_in_text": [
        "f.l.superior_transverse_scapular.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng biến khuyết vai thành một lỗ; thần kinh trên vai đi dưới dây chằng, động mạch trên vai đi trên.",
-      "en": "Function: it turns the suprascapular notch into a foramen; the suprascapular nerve passes below it and the suprascapular artery above it.",
+      "en": "Function: it converts the suprascapular notch into a foramen; the suprascapular nerve passes below it and the suprascapular artery above it.",
       "facts_in_text": [
        "f.l.superior_transverse_scapular.a"
       ]
@@ -594,8 +594,8 @@
     ],
     "extra": [
      {
-      "vi": "Dây chằng ngang vai trên bắc qua khuyết trên vai; thần kinh trên vai đi bên dưới dây chằng này.",
-      "en": "The superior transverse scapular ligament crosses over the suprascapular notch; the suprascapular nerve passes underneath it.",
+      "vi": "Dây chằng ngang vai trên bắc qua khuyết vai; thần kinh trên vai đi bên dưới dây chằng này.",
+      "en": "The superior transverse scapular ligament bridges the suprascapular notch; the suprascapular nerve passes beneath it.",
       "facts_in_text": [
        "f.scapula.suprascapular_notch.foramen"
       ]
@@ -618,7 +618,7 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng ngang vai dưới đi từ bờ ngoài gai vai tới phần sau bờ ổ chảo, bắc ngang qua khuyết gai ổ chảo.",
-      "en": "Attachments: the inferior transverse scapular ligament runs from the lateral border of the spine of the scapula to the back of the margin of the glenoid cavity, across the spinoglenoid notch.",
+      "en": "Attachments: the inferior transverse scapular ligament runs from the lateral border of the spine of the scapula to the posterior part of the margin of the glenoid cavity, across the spinoglenoid notch.",
       "facts_in_text": [
        "f.l.inferior_transverse_scapular.o"
       ]
@@ -648,15 +648,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: một bao khớp chung bọc cả hai phần của khớp khuỷu và khớp quay trụ trên, giữa đầu dưới xương cánh tay và đầu trên xương trụ, xương quay.",
-      "en": "Attachments: one capsule encloses both parts of the elbow joint and the proximal radio-ulnar joint, between the lower end of the humerus and the upper ends of the ulna and radius.",
+      "vi": "Chỗ bám: một bao khớp chung bọc cả hai phần của khớp khuỷu và khớp quay – trụ trên, giữa đầu dưới xương cánh tay và đầu trên xương trụ, xương quay.",
+      "en": "Attachments: a single capsule encloses both parts of the elbow joint and the proximal radio-ulnar joint, between the lower end of the humerus and the upper ends of the ulna and radius.",
       "facts_in_text": [
        "f.l.elbow_capsule.o"
       ]
      },
      {
       "vi": "Chức năng: bao khớp dày lên ở hai bên tạo thành các dây chằng bên, giữ vững khớp khi gấp và duỗi.",
-      "en": "Function: the capsule is thickened on its two sides to form the collateral ligaments, which keep the joint stable as it bends and straightens.",
+      "en": "Function: the capsule is thickened on its two sides to form the collateral ligaments, which stabilise the joint during flexion and extension.",
       "facts_in_text": [
        "f.l.elbow_capsule.a"
       ]
@@ -687,7 +687,7 @@
      },
      {
       "vi": "Chức năng: dây chằng giữ vững phía trong khớp khuỷu, chống lại lực bẻ cẳng tay ra ngoài; dây chằng thường bị rách khi trật khớp khuỷu.",
-      "en": "Function: it steadies the inner side of the elbow and resists forces that bend the forearm outwards; it is often torn when the elbow dislocates.",
+      "en": "Function: it stabilises the medial side of the elbow joint and resists forces that bend the forearm laterally; it is often torn when the elbow is dislocated.",
       "facts_in_text": [
        "f.l.ulnar_collateral_elbow.a"
       ]
@@ -695,8 +695,8 @@
     ],
     "extra": [
      {
-      "vi": "Mặt trong mỏm vẹt cho một phần dây chằng bên trụ của khớp khuỷu bám.",
-      "en": "The inner side of the coronoid process gives attachment to part of the ulnar collateral ligament of the elbow.",
+      "vi": "Mặt trong mỏm vẹt là chỗ bám của một phần dây chằng bên trụ của khớp khuỷu.",
+      "en": "The medial surface of the coronoid process gives attachment to part of the ulnar collateral ligament of the elbow.",
       "facts_in_text": [
        "f.ulna.coronoid_process.ucl"
       ]
@@ -733,7 +733,7 @@
      },
      {
       "vi": "Chức năng: dây chằng giữ vững phía ngoài khớp khuỷu.",
-      "en": "Function: it steadies the outer side of the elbow joint.",
+      "en": "Function: it stabilises the lateral side of the elbow joint.",
       "facts_in_text": [
        "f.l.radial_collateral_elbow.a"
       ]
@@ -741,7 +741,7 @@
     ],
     "extra": [
      {
-      "vi": "Dây chằng bên quay đi từ mỏm trên lồi cầu ngoài xuống, hòa vào dây chằng vòng quay quanh chỏm xương quay.",
+      "vi": "Dây chằng bên quay đi từ mỏm trên lồi cầu ngoài xuống dưới và hòa lẫn vào dây chằng vòng quay bao quanh chỏm xương quay.",
       "en": "The radial collateral ligament runs down from the lateral epicondyle and blends with the annular ligament around the head of the radius.",
       "facts_in_text": [
        "f.humerus.lateral_epicondyle.rcl"
@@ -767,14 +767,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng vòng quay bám vào bờ trước và bờ sau khuyết quay xương trụ, tạo thành một vòng ôm quanh chỏm xương quay.",
-      "en": "Attachments: the annular ligament is attached to the front and back edges of the radial notch of the ulna and forms a collar around the head of the radius.",
+      "en": "Attachments: the annular ligament is attached to the anterior and posterior margins of the radial notch of the ulna and forms a collar around the head of the radius.",
       "facts_in_text": [
        "f.l.annular_radius.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng giữ chỏm xương quay áp vào xương trụ nhưng vẫn cho nó xoay khi sấp và ngửa.",
-      "en": "Function: it holds the head of the radius against the ulna while letting it turn in pronation and supination.",
+      "vi": "Chức năng: dây chằng giữ chỏm xương quay áp vào xương trụ nhưng vẫn cho chỏm xoay khi sấp và ngửa.",
+      "en": "Function: it holds the head of the radius against the ulna while allowing it to rotate during pronation and supination.",
       "facts_in_text": [
        "f.l.annular_radius.a"
       ]
@@ -783,13 +783,13 @@
     "extra": [
      {
       "vi": "Dây chằng vòng quay quấn quanh chỏm, giữ chỏm áp vào xương trụ.",
-      "en": "The annular ligament wraps around the head and holds it against the ulna.",
+      "en": "The annular ligament encircles the head and holds it against the ulna.",
       "facts_in_text": [
        "f.radius.head.annular"
       ]
      },
      {
-      "vi": "Dây chằng bên quay đi từ mỏm trên lồi cầu ngoài xuống, hòa vào dây chằng vòng quay quanh chỏm xương quay.",
+      "vi": "Dây chằng bên quay đi từ mỏm trên lồi cầu ngoài xuống dưới và hòa lẫn vào dây chằng vòng quay bao quanh chỏm xương quay.",
       "en": "The radial collateral ligament runs down from the lateral epicondyle and blends with the annular ligament around the head of the radius.",
       "facts_in_text": [
        "f.humerus.lateral_epicondyle.rcl"
@@ -813,14 +813,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng vuông chạy từ bờ dưới khuyết quay xương trụ tới cổ xương quay.",
-      "en": "Attachments: the quadrate ligament runs from the lower edge of the radial notch of the ulna to the neck of the radius.",
+      "en": "Attachments: the quadrate ligament runs from the lower margin of the radial notch of the ulna to the neck of the radius.",
       "facts_in_text": [
        "f.l.quadrate.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng góp phần giữ chỏm xương quay với xương trụ và hạn chế sấp, ngửa quá mức.",
-      "en": "Function: it helps hold the head of the radius to the ulna and limits too much pronation and supination.",
+      "en": "Function: it helps to hold the head of the radius against the ulna and limits excessive pronation and supination.",
       "facts_in_text": [
        "f.l.quadrate.a"
       ]
@@ -850,8 +850,8 @@
       ]
      },
      {
-      "vi": "Chức năng: màng gian cốt nối xương quay với xương trụ, giữ vững hai xương khi sấp ngửa, truyền lực giữa chúng và là chỗ bám của các cơ cẳng tay.",
-      "en": "Function: the interosseous membrane joins the radius and the ulna, steadies them in pronation and supination, passes forces between them and gives attachment to forearm muscles.",
+      "vi": "Chức năng: màng gian cốt nối xương quay với xương trụ, giữ vững hai xương này khi sấp ngửa, truyền lực từ xương này sang xương kia và là chỗ bám của các cơ cẳng tay.",
+      "en": "Function: the interosseous membrane connects the radius and the ulna, stabilises them during pronation and supination, transmits forces between them and gives attachment to muscles of the forearm.",
       "facts_in_text": [
        "f.l.interosseous_membrane_forearm.a"
       ]
@@ -883,14 +883,14 @@
     "core": [
      {
       "vi": "Chỗ bám: thừng chéo là một dải nhỏ đi từ phía ngoài lồi củ xương trụ tới xương quay, ngay dưới lồi củ quay.",
-      "en": "Attachments: the oblique cord is a small band from the outer side of the tuberosity of the ulna to the radius just below the radial tuberosity.",
+      "en": "Attachments: the oblique cord is a small band from the lateral side of the tuberosity of the ulna to the radius just below the radial tuberosity.",
       "facts_in_text": [
        "f.l.oblique_cord.o"
       ]
      },
      {
-      "vi": "Chức năng: các thớ của thừng chéo chạy vuông góc với thớ màng gian cốt; nó ít góp phần giữ vững cẳng tay.",
-      "en": "Function: its fibres run at a right angle to those of the interosseous membrane; it adds little to the stability of the forearm.",
+      "vi": "Chức năng: các thớ của thừng chéo chạy vuông góc với thớ màng gian cốt; thừng chéo ít góp phần giữ vững cẳng tay.",
+      "en": "Function: its fibres run at a right angle to those of the interosseous membrane; it contributes little to the stability of the forearm.",
       "facts_in_text": [
        "f.l.oblique_cord.a"
       ]
@@ -914,14 +914,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng tam giác là một tấm sụn sợi căng từ nền mỏm trâm trụ tới bờ dưới khuyết trụ xương quay.",
-      "en": "Attachments: the articular disc is a triangular sheet of fibrocartilage stretched from the base of the ulnar styloid process to the lower edge of the ulnar notch of the radius.",
+      "en": "Attachments: the articular disc is a triangular sheet of fibrocartilage extending from the base of the ulnar styloid process to the lower margin of the ulnar notch of the radius.",
       "facts_in_text": [
        "f.l.distal_radioulnar_disc.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng giữ chặt đầu dưới xương quay và xương trụ với nhau và ngăn xương trụ tiếp khớp với các xương cổ tay.",
-      "en": "Function: it binds the lower ends of the radius and ulna together and keeps the ulna from meeting the carpal bones.",
+      "vi": "Chức năng: dây chằng liên kết chặt đầu dưới xương quay và xương trụ với nhau và ngăn xương trụ tiếp khớp với các xương cổ tay.",
+      "en": "Function: it binds the lower ends of the radius and ulna together and prevents the ulna from articulating with the carpal bones.",
       "facts_in_text": [
        "f.l.distal_radioulnar_disc.a"
       ]
@@ -944,15 +944,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng quay trụ sau bắt ngang mặt sau khớp quay trụ dưới, từ bờ khuyết trụ xương quay tới chỏm xương trụ.",
-      "en": "Attachments: the dorsal radio-ulnar ligament crosses the back of the distal radio-ulnar joint, from the edge of the ulnar notch of the radius to the head of the ulna.",
+      "vi": "Chỗ bám: dây chằng quay trụ sau bắc ngang mặt sau khớp quay – trụ dưới, từ bờ khuyết trụ xương quay tới chỏm xương trụ.",
+      "en": "Attachments: the dorsal radio-ulnar ligament crosses the posterior surface of the distal radio-ulnar joint, from the margin of the ulnar notch of the radius to the head of the ulna.",
       "facts_in_text": [
        "f.l.dorsal_radioulnar.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng tăng cường mặt sau khớp quay trụ dưới.",
-      "en": "Function: it strengthens the back of the distal radio-ulnar joint.",
+      "vi": "Chức năng: dây chằng tăng cường mặt sau khớp quay – trụ dưới.",
+      "en": "Function: it reinforces the distal radio-ulnar joint posteriorly.",
       "facts_in_text": [
        "f.l.dorsal_radioulnar.a"
       ]
@@ -975,15 +975,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng quay trụ trước bắt ngang mặt trước khớp quay trụ dưới, từ bờ khuyết trụ xương quay tới chỏm xương trụ.",
-      "en": "Attachments: the palmar radio-ulnar ligament crosses the front of the distal radio-ulnar joint, from the edge of the ulnar notch of the radius to the head of the ulna.",
+      "vi": "Chỗ bám: dây chằng quay trụ trước bắc ngang mặt trước khớp quay – trụ dưới, từ bờ khuyết trụ xương quay tới chỏm xương trụ.",
+      "en": "Attachments: the palmar radio-ulnar ligament crosses the anterior surface of the distal radio-ulnar joint, from the margin of the ulnar notch of the radius to the head of the ulna.",
       "facts_in_text": [
        "f.l.palmar_radioulnar.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng tăng cường mặt trước khớp quay trụ dưới.",
-      "en": "Function: it strengthens the front of the distal radio-ulnar joint.",
+      "vi": "Chức năng: dây chằng tăng cường mặt trước khớp quay – trụ dưới.",
+      "en": "Function: it reinforces the distal radio-ulnar joint anteriorly.",
       "facts_in_text": [
        "f.l.palmar_radioulnar.a"
       ]
@@ -1007,14 +1007,14 @@
     "core": [
      {
       "vi": "Chỗ bám: bao khớp quay cổ tay bám vào xương quay, xương trụ và các xương hàng trên khối xương cổ tay, quanh bờ mặt khớp.",
-      "en": "Attachments: the capsule of the wrist joint attaches to the radius, the ulna and the bones of the proximal carpal row, at the margins of their joint surfaces.",
+      "en": "Attachments: the capsule of the wrist joint attaches to the radius, the ulna and the bones of the proximal carpal row, at the margins of their articular surfaces.",
       "facts_in_text": [
        "f.l.wrist_capsule.o"
       ]
      },
      {
-      "vi": "Chức năng: bao khớp được lót bởi màng hoạt dịch và được tăng cường bởi các dây chằng quay cổ tay gan tay, mu tay và hai dây chằng bên.",
-      "en": "Function: the capsule is lined by synovial membrane and is strengthened by the palmar and dorsal radiocarpal and the two collateral ligaments.",
+      "vi": "Bao khớp có màng hoạt dịch lót mặt trong và được các dây chằng quay cổ tay gan tay, quay cổ tay mu tay cùng hai dây chằng bên tăng cường.",
+      "en": "The capsule is lined by synovial membrane and is reinforced by the palmar and dorsal radiocarpal ligaments and the two collateral ligaments.",
       "facts_in_text": [
        "f.l.wrist_capsule.a"
       ]
@@ -1045,7 +1045,7 @@
      },
      {
       "vi": "Chức năng: dây chằng tăng cường phía ngoài bao khớp quay cổ tay.",
-      "en": "Function: it strengthens the outer side of the wrist joint capsule.",
+      "en": "Function: it reinforces the lateral side of the capsule of the wrist joint.",
       "facts_in_text": [
        "f.l.radial_collateral_wrist.a"
       ]
@@ -1078,7 +1078,7 @@
      },
      {
       "vi": "Chức năng: dây chằng tăng cường phía trong bao khớp quay cổ tay.",
-      "en": "Function: it strengthens the inner side of the wrist joint capsule.",
+      "en": "Function: it reinforces the medial side of the capsule of the wrist joint.",
       "facts_in_text": [
        "f.l.ulnar_collateral_wrist.a"
       ]
@@ -1087,7 +1087,7 @@
     "extra": [
      {
       "vi": "Dây chằng bên trụ của khớp cổ tay bám vào đầu mỏm trâm trụ.",
-      "en": "The ulnar collateral ligament of the wrist attaches to the tip of the ulnar styloid.",
+      "en": "The ulnar collateral ligament of the wrist attaches to the tip of the ulnar styloid process.",
       "facts_in_text": [
        "f.ulna.styloid_process.ligament"
       ]
@@ -1110,14 +1110,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng quay cổ tay mu tay chạy từ mặt sau đầu dưới xương quay, xuống dưới và vào trong, tới mặt mu xương thuyền, xương nguyệt và xương tháp.",
-      "en": "Attachments: the dorsal radiocarpal ligament runs from the back of the lower end of the radius, down and inwards, to the backs of the scaphoid, lunate and triquetrum.",
+      "en": "Attachments: the dorsal radiocarpal ligament passes downwards and medially from the posterior surface of the lower end of the radius to the dorsal surfaces of the scaphoid, lunate and triquetrum.",
       "facts_in_text": [
        "f.l.dorsal_radiocarpal.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng tăng cường mặt sau khớp cổ tay và hạn chế gấp cổ tay tối đa.",
-      "en": "Function: it strengthens the back of the wrist joint and limits full flexion of the wrist.",
+      "en": "Function: it reinforces the wrist joint posteriorly and limits full flexion of the wrist.",
       "facts_in_text": [
        "f.l.dorsal_radiocarpal.a"
       ]
@@ -1141,14 +1141,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng quay cổ tay gan tay chạy từ mặt trước đầu dưới xương quay tới cả hai hàng xương cổ tay.",
-      "en": "Attachments: the palmar radiocarpal ligament runs from the front of the lower end of the radius to both rows of carpal bones.",
+      "en": "Attachments: the palmar radiocarpal ligament runs from the anterior surface of the lower end of the radius to both rows of carpal bones.",
       "facts_in_text": [
        "f.l.palmar_radiocarpal.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng tăng cường mặt trước khớp cổ tay và làm bàn tay đi theo cẳng tay khi ngửa.",
-      "en": "Function: it strengthens the front of the wrist joint and makes the hand follow the forearm in supination.",
+      "en": "Function: it reinforces the wrist joint anteriorly and makes the hand follow the forearm during supination.",
       "facts_in_text": [
        "f.l.palmar_radiocarpal.a"
       ]
@@ -1172,14 +1172,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng trụ cổ tay mu tay chạy ở mặt mu cổ tay, từ mỏm trâm trụ tới xương tháp.",
-      "en": "Attachments: the dorsal ulnocarpal ligament runs on the back of the wrist from the styloid process of the ulna to the triquetrum.",
+      "en": "Attachments: the dorsal ulnocarpal ligament runs on the dorsal aspect of the wrist from the styloid process of the ulna to the triquetrum.",
       "facts_in_text": [
        "f.l.dorsal_ulnocarpal.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng tăng cường mặt sau bao khớp cổ tay ở phía trụ.",
-      "en": "Function: it strengthens the back of the wrist joint capsule on the ulnar side.",
+      "en": "Function: it reinforces the capsule of the wrist joint posteriorly on the ulnar side.",
       "facts_in_text": [
        "f.l.dorsal_ulnocarpal.a"
       ]
@@ -1210,7 +1210,7 @@
      },
      {
       "vi": "Chức năng: dây chằng tăng cường mặt trước bao khớp cổ tay ở phía trụ.",
-      "en": "Function: it strengthens the front of the wrist joint capsule on the ulnar side.",
+      "en": "Function: it reinforces the capsule of the wrist joint anteriorly on the ulnar side.",
       "facts_in_text": [
        "f.l.palmar_ulnocarpal.a"
       ]
@@ -1234,14 +1234,14 @@
     "core": [
      {
       "vi": "Chỗ bám: các dải của dây chằng tia cổ tay tỏa ra như tia ở mặt gan tay, từ chỏm xương cả tới các xương xung quanh, phần lớn tới xương thuyền, xương nguyệt và xương tháp.",
-      "en": "Attachments: the bands of the radiate carpal ligament spread like rays on the palm side from the head of the capitate to the bones around it, most of them to the scaphoid, lunate and triquetrum.",
+      "en": "Attachments: the bands of the radiate carpal ligament radiate on the palmar aspect from the head of the capitate to the surrounding bones, most of them to the scaphoid, lunate and triquetrum.",
       "facts_in_text": [
        "f.l.radiate_carpal.o"
       ]
      },
      {
       "vi": "Chức năng: cùng các dây chằng gan tay khác của khối xương cổ tay, dây chằng giữ vững khớp giữa cổ tay.",
-      "en": "Function: with the other palmar ligaments of the carpal bones it steadies the midcarpal joint.",
+      "en": "Function: with the other palmar ligaments of the carpal bones it stabilises the midcarpal joint.",
       "facts_in_text": [
        "f.l.radiate_carpal.a"
       ]
@@ -1264,15 +1264,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng gian cổ tay mu tay bắt ngang mặt mu khối xương cổ tay, từ xương thuyền và xương thê qua xương nguyệt tới xương tháp.",
-      "en": "Attachments: the dorsal intercarpal ligaments cross the back of the carpus, from the scaphoid and trapezoid across the lunate to the triquetrum.",
+      "vi": "Chỗ bám: dây chằng gian cổ tay mu tay bắc ngang mặt mu khối xương cổ tay, từ xương thuyền và xương thê qua xương nguyệt tới xương tháp.",
+      "en": "Attachments: the dorsal intercarpal ligaments cross the dorsal surface of the carpus, from the scaphoid and trapezoid across the lunate to the triquetrum.",
       "facts_in_text": [
        "f.l.dorsal_intercarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: chúng giữ các xương cổ tay với nhau ở mặt mu và giữ vững hàng trên tại khớp giữa cổ tay.",
-      "en": "Function: they hold the carpal bones together on the back of the wrist and steady the proximal row at the midcarpal joint.",
+      "vi": "Chức năng: các dây chằng này liên kết các xương cổ tay với nhau ở mặt mu và giữ vững hàng trên tại khớp giữa cổ tay.",
+      "en": "Function: they bind the carpal bones together on the dorsal aspect of the wrist and stabilise the proximal row at the midcarpal joint.",
       "facts_in_text": [
        "f.l.dorsal_intercarpal.a"
       ]
@@ -1295,15 +1295,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng gian cổ tay gan tay là những dải ngắn bắt ngang mặt gan tay các xương cổ tay, từ xương này sang xương kế bên.",
-      "en": "Attachments: the palmar intercarpal ligaments are short bands across the palm side of the carpal bones, from one bone to the next.",
+      "vi": "Chỗ bám: dây chằng gian cổ tay gan tay là những dải ngắn bắc ngang mặt gan tay các xương cổ tay, từ xương này sang xương kế bên.",
+      "en": "Attachments: the palmar intercarpal ligaments are short bands on the palmar surfaces of the carpal bones, passing from one bone to the next.",
       "facts_in_text": [
        "f.l.palmar_intercarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: chúng giữ các xương cổ tay với nhau và giữ vững chúng tại khớp giữa cổ tay.",
-      "en": "Function: they hold the carpal bones together and steady them at the midcarpal joint.",
+      "vi": "Chức năng: các dây chằng này liên kết các xương cổ tay với nhau và giữ vững các xương này tại khớp giữa cổ tay.",
+      "en": "Function: they bind the carpal bones together and stabilise them at the midcarpal joint.",
       "facts_in_text": [
        "f.l.palmar_intercarpal.a"
       ]
@@ -1327,14 +1327,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng gian cổ tay gian cốt nối các mặt kề nhau của những xương cổ tay cạnh nhau trong cùng một hàng, như xương thuyền với xương nguyệt, xương cả với xương móc.",
-      "en": "Attachments: the interosseous intercarpal ligaments join the facing sides of neighbouring carpal bones in each row, such as the scaphoid and lunate, and the capitate and hamate.",
+      "en": "Attachments: the interosseous intercarpal ligaments connect the facing surfaces of adjacent carpal bones in each row, such as the scaphoid and lunate, and the capitate and hamate.",
       "facts_in_text": [
        "f.l.interosseous_intercarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: Ở hàng trên, chúng ngăn cách ổ khớp giữa cổ tay với ổ khớp quay cổ tay.",
-      "en": "Function: in the proximal row they separate the midcarpal joint space from the wrist joint space.",
+      "vi": "Chức năng: ở hàng trên, các dây chằng này ngăn cách ổ khớp giữa cổ tay với ổ khớp quay – cổ tay.",
+      "en": "Function: in the proximal row they separate the cavity of the midcarpal joint from that of the wrist joint.",
       "facts_in_text": [
        "f.l.interosseous_intercarpal.a"
       ]
@@ -1358,14 +1358,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng đậu móc nối xương đậu với móc xương móc.",
-      "en": "Attachments: the pisohamate ligament joins the pisiform to the hook of the hamate.",
+      "en": "Attachments: the pisohamate ligament connects the pisiform to the hook of the hamate.",
       "facts_in_text": [
        "f.l.pisohamate.o"
       ]
      },
      {
       "vi": "Chức năng: cùng dây chằng đậu đốt bàn, dây chằng giữ vững xương đậu; cả hai nối tiếp lực kéo của gân cơ gấp cổ tay trụ.",
-      "en": "Function: with the pisometacarpal ligament it steadies the pisiform; both continue the pull of the flexor carpi ulnaris tendon.",
+      "en": "Function: with the pisometacarpal ligament it stabilises the pisiform; both transmit the pull of the tendon of flexor carpi ulnaris.",
       "facts_in_text": [
        "f.l.pisohamate.a"
       ]
@@ -1388,15 +1388,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng đậu đốt bàn nối xương đậu với nền xương đốt bàn tay V.",
-      "en": "Attachments: the pisometacarpal ligament joins the pisiform to the base of the fifth metacarpal.",
+      "vi": "Chỗ bám: dây chằng đậu đốt bàn nối xương đậu với nền xương bàn tay V.",
+      "en": "Attachments: the pisometacarpal ligament connects the pisiform to the base of the fifth metacarpal.",
       "facts_in_text": [
        "f.l.pisometacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng giữ vững xương đậu và nối tiếp lực kéo của gân cơ gấp cổ tay trụ tới xương đốt bàn tay V.",
-      "en": "Function: it steadies the pisiform and continues the pull of the flexor carpi ulnaris tendon to the fifth metacarpal.",
+      "vi": "Chức năng: dây chằng giữ vững xương đậu và nối tiếp lực kéo của gân cơ gấp cổ tay trụ tới xương bàn tay V.",
+      "en": "Function: it stabilises the pisiform and transmits the pull of the tendon of flexor carpi ulnaris to the fifth metacarpal.",
       "facts_in_text": [
        "f.l.pisometacarpal.a"
       ]
@@ -1419,7 +1419,7 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng cổ tay đốt bàn tay mu tay chạy ở mu tay từ hàng dưới các xương cổ tay tới nền các xương đốt bàn tay II đến V.",
+      "vi": "Chỗ bám: dây chằng cổ tay đốt bàn tay mu tay chạy ở mu tay từ hàng dưới các xương cổ tay tới nền các xương bàn tay II đến V.",
       "en": "Attachments: the dorsal carpometacarpal ligaments run on the back of the hand from the distal row of carpal bones to the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.dorsal_carpometacarpal.o"
@@ -1450,15 +1450,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng cổ tay đốt bàn tay gan tay chạy ở mặt gan tay từ hàng dưới các xương cổ tay tới nền các xương đốt bàn tay II đến V.",
-      "en": "Attachments: the palmar carpometacarpal ligaments run on the palm side from the distal row of carpal bones to the bases of the second to fifth metacarpals.",
+      "vi": "Chỗ bám: dây chằng cổ tay đốt bàn tay gan tay chạy ở mặt gan tay từ hàng dưới các xương cổ tay tới nền các xương bàn tay II đến V.",
+      "en": "Attachments: the palmar carpometacarpal ligaments run on the palmar aspect from the distal row of carpal bones to the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.palmar_carpometacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: chúng giữ vững khớp cổ tay – đốt bàn tay, chỉ cho phép trượt nhẹ tại khớp.",
-      "en": "Function: they steady the carpometacarpal joints and allow only small gliding movements there.",
+      "vi": "Chức năng: các dây chằng này giữ vững khớp cổ tay – đốt bàn tay, chỉ cho phép trượt nhẹ tại khớp.",
+      "en": "Function: they stabilise the carpometacarpal joints and allow only small gliding movements there.",
       "facts_in_text": [
        "f.l.palmar_carpometacarpal.a"
       ]
@@ -1481,15 +1481,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: hai dải ngắn và dày nằm sâu giữa các xương: một dải từ xương cả tới nền xương bàn tay III, một dải từ xương móc tới nền xương bàn tay IV.",
-      "en": "Attachments: two short, thick bands lie deep between the bones: one from the capitate to the base of the third metacarpal, one from the hamate to the base of the fourth metacarpal.",
+      "vi": "Chỗ bám: hai dải ngắn và dày nằm sâu giữa các xương; một dải đi từ xương cả tới nền xương bàn tay III, dải kia đi từ xương móc tới nền xương bàn tay IV.",
+      "en": "Attachments: two short, thick bands lie deep between the bones; one runs from the capitate to the base of the third metacarpal, the other from the hamate to the base of the fourth metacarpal.",
       "facts_in_text": [
        "f.l.interosseous_carpometacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: chúng cùng các dây chằng gan tay và mu tay giữ vững các khớp cổ tay – đốt bàn tay.",
-      "en": "Function: they help the palmar and dorsal ligaments to steady the carpometacarpal joints.",
+      "vi": "Chức năng: cùng các dây chằng gan tay và mu tay, các dây chằng này giữ vững các khớp cổ tay – đốt bàn tay.",
+      "en": "Function: they help the palmar and dorsal ligaments to stabilise the carpometacarpal joints.",
       "facts_in_text": [
        "f.l.interosseous_carpometacarpal.a"
       ]
@@ -1513,14 +1513,14 @@
     "core": [
      {
       "vi": "Chỗ bám: bao khớp bám quanh bờ các mặt khớp của xương thang và của nền xương bàn tay I.",
-      "en": "Attachments: the capsule is attached around the edges of the joint surfaces of the trapezium and of the base of the first metacarpal.",
+      "en": "Attachments: the capsule is attached around the margins of the articular surfaces of the trapezium and of the base of the first metacarpal.",
       "facts_in_text": [
        "f.l.thumb_carpometacarpal_capsule.o"
       ]
      },
      {
-      "vi": "Chức năng: bao khớp lỏng và được tăng cường bởi các dây chằng ở phía trước, phía sau và ở bên.",
-      "en": "Function: the capsule is loose, and ligaments in front, behind and at the side strengthen it.",
+      "vi": "Bao khớp lỏng, được các dây chằng ở phía trước, phía sau và ở bên tăng cường.",
+      "en": "The capsule is lax and is reinforced by ligaments in front, behind and at the side.",
       "facts_in_text": [
        "f.l.thumb_carpometacarpal_capsule.a"
       ]
@@ -1544,14 +1544,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng chéo trước chạy chếch ở mặt gan tay, từ củ xương thang tới phía trụ của nền xương bàn tay I.",
-      "en": "Attachments: the anterior oblique ligament runs on the palm side from the tubercle of the trapezium obliquely to the inner (ulnar) side of the base of the first metacarpal.",
+      "en": "Attachments: the anterior oblique ligament runs obliquely on the palmar aspect from the tubercle of the trapezium to the ulnar side of the base of the first metacarpal.",
       "facts_in_text": [
        "f.l.anterior_oblique_thumb.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng căng ra khi duỗi ngón cái.",
-      "en": "Function: it tightens when the thumb is extended.",
+      "en": "Function: it becomes taut when the thumb is extended.",
       "facts_in_text": [
        "f.l.anterior_oblique_thumb.a"
       ]
@@ -1575,14 +1575,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng chéo sau chạy chếch từ mặt mu tay của xương thang tới phía trụ của nền xương bàn tay I.",
-      "en": "Attachments: the posterior oblique ligament runs from the back of the trapezium obliquely to the inner (ulnar) side of the base of the first metacarpal.",
+      "en": "Attachments: the posterior oblique ligament runs obliquely from the dorsal surface of the trapezium to the ulnar side of the base of the first metacarpal.",
       "facts_in_text": [
        "f.l.posterior_oblique_thumb.o"
       ]
      },
      {
       "vi": "Chức năng: đây là một trong các dây chằng chắc ở mặt mu tay của khớp, giữ cho nền xương bàn tay I không trượt ra sau.",
-      "en": "Function: it is one of the strong ligaments on the back of the joint that keep the base of the first metacarpal from slipping backwards.",
+      "en": "Function: it is one of the strong ligaments on the dorsal aspect of the joint that prevent the base of the first metacarpal from being displaced backwards.",
       "facts_in_text": [
        "f.l.posterior_oblique_thumb.a"
       ]
@@ -1606,14 +1606,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng mặt lưng bên quay chạy ở mặt mu tay của khớp, về phía quay, từ xương thang tới nền xương bàn tay I.",
-      "en": "Attachments: the dorsoradial ligament runs on the back of the joint, on the radial side, from the trapezium to the base of the first metacarpal.",
+      "en": "Attachments: the dorsoradial ligament runs on the dorsal aspect of the joint, on the radial side, from the trapezium to the base of the first metacarpal.",
       "facts_in_text": [
        "f.l.dorsoradial_thumb.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng dày hơn dây chằng chéo trước và giữ cho nền xương bàn tay I không trượt ra sau.",
-      "en": "Function: it is thicker than the anterior oblique ligament and keeps the base of the first metacarpal from slipping backwards.",
+      "en": "Function: it is thicker than the anterior oblique ligament and prevents the base of the first metacarpal from being displaced backwards.",
       "facts_in_text": [
        "f.l.dorsoradial_thumb.a"
       ]
@@ -1637,14 +1637,14 @@
     "core": [
      {
       "vi": "Chỗ bám: dây chằng gian đốt bàn tay thứ nhất nối phía quay của nền xương bàn tay II với phía trụ của nền xương bàn tay I.",
-      "en": "Attachments: the first intermetacarpal ligament joins the radial side of the base of the second metacarpal to the ulnar side of the base of the first metacarpal.",
+      "en": "Attachments: the first intermetacarpal ligament connects the radial side of the base of the second metacarpal to the ulnar side of the base of the first metacarpal.",
       "facts_in_text": [
        "f.l.first_intermetacarpal.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng giữ nền xương bàn tay I ở sát xương bàn tay II và góp phần giữ vững khớp của ngón cái.",
-      "en": "Function: it holds the base of the first metacarpal close to the second and helps to steady the joint of the thumb.",
+      "en": "Function: it holds the base of the first metacarpal close to the second and helps to stabilise the joint of the thumb.",
       "facts_in_text": [
        "f.l.first_intermetacarpal.a"
       ]
@@ -1667,15 +1667,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng đốt bàn tay mu tay nối mặt mu nền các xương đốt bàn tay II đến V.",
-      "en": "Attachments: the dorsal metacarpal ligaments join the backs of the bases of the second to fifth metacarpals.",
+      "vi": "Chỗ bám: dây chằng đốt bàn tay mu tay nối mặt mu nền các xương bàn tay II đến V.",
+      "en": "Attachments: the dorsal metacarpal ligaments connect the dorsal surfaces of the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.dorsal_metacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: cùng các dây chằng đốt bàn tay gan tay và gian cốt, chúng giữ vững các khớp giữa nền các xương đốt bàn tay.",
-      "en": "Function: with the palmar and interosseous metacarpal ligaments they steady the joints between the metacarpal bases.",
+      "vi": "Chức năng: cùng các dây chằng đốt bàn tay gan tay và gian cốt, các dây chằng này giữ vững các khớp giữa nền các xương bàn tay.",
+      "en": "Function: with the palmar and interosseous metacarpal ligaments they stabilise the joints between the bases of the metacarpals.",
       "facts_in_text": [
        "f.l.dorsal_metacarpal.a"
       ]
@@ -1698,15 +1698,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng đốt bàn tay gan tay nối mặt gan tay nền các xương đốt bàn tay II đến V.",
-      "en": "Attachments: the palmar metacarpal ligaments join the palm sides of the bases of the second to fifth metacarpals.",
+      "vi": "Chỗ bám: dây chằng đốt bàn tay gan tay nối mặt gan tay nền các xương bàn tay II đến V.",
+      "en": "Attachments: the palmar metacarpal ligaments connect the palmar surfaces of the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.palmar_metacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: cùng các dây chằng đốt bàn tay mu tay và gian cốt, chúng giữ vững các khớp giữa nền các xương đốt bàn tay.",
-      "en": "Function: with the dorsal and interosseous metacarpal ligaments they steady the joints between the metacarpal bases.",
+      "vi": "Chức năng: cùng các dây chằng đốt bàn tay mu tay và gian cốt, các dây chằng này giữ vững các khớp giữa nền các xương bàn tay.",
+      "en": "Function: with the dorsal and interosseous metacarpal ligaments they stabilise the joints between the bases of the metacarpals.",
       "facts_in_text": [
        "f.l.palmar_metacarpal.a"
       ]
@@ -1729,15 +1729,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng đốt bàn tay gian cốt là những thớ ngắn, chắc nối các mặt kề nhau của nền các xương đốt bàn tay II đến V.",
-      "en": "Attachments: the interosseous metacarpal ligaments are short, strong fibres joining the facing sides of the bases of the second to fifth metacarpals.",
+      "vi": "Chỗ bám: dây chằng đốt bàn tay gian cốt là những thớ ngắn, chắc nối các mặt kề nhau của nền các xương bàn tay II đến V.",
+      "en": "Attachments: the interosseous metacarpal ligaments are short, strong fibres connecting the facing surfaces of the bases of the second to fifth metacarpals.",
       "facts_in_text": [
        "f.l.interosseous_metacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: cùng các dây chằng đốt bàn tay mu tay và gan tay, chúng giữ vững các khớp giữa nền các xương đốt bàn tay.",
-      "en": "Function: with the dorsal and palmar metacarpal ligaments they steady the joints between the metacarpal bases.",
+      "vi": "Chức năng: cùng các dây chằng đốt bàn tay mu tay và gan tay, các dây chằng này giữ vững các khớp giữa nền các xương bàn tay.",
+      "en": "Function: with the dorsal and palmar metacarpal ligaments they stabilise the joints between the bases of the metacarpals.",
       "facts_in_text": [
        "f.l.interosseous_metacarpal.a"
       ]
@@ -1760,15 +1760,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: mỗi khớp đốt bàn – đốt ngón tay có một bao xơ lỏng, bám sát bờ chỏm xương đốt bàn và nền đốt ngón gần.",
-      "en": "Attachments: each metacarpophalangeal joint has a loose fibrous capsule attached close to the edges of the metacarpal head and the base of the proximal phalanx.",
+      "vi": "Chỗ bám: mỗi khớp đốt bàn – đốt ngón tay có một bao xơ lỏng, bám sát bờ chỏm xương bàn tay và nền đốt gần ngón tay.",
+      "en": "Attachments: each metacarpophalangeal joint has a loose fibrous capsule attached close to the margins of the head of the metacarpal and the base of the proximal phalanx.",
       "facts_in_text": [
        "f.l.metacarpophalangeal_capsules.o"
       ]
      },
      {
-      "vi": "Chức năng: bao khớp được tăng cường ở hai bên bởi các dây chằng bên và ở phía trước bởi dây chằng gan tay.",
-      "en": "Function: the capsule is strengthened at the sides by the collateral ligaments and in front by the palmar ligament.",
+      "vi": "Bao khớp được các dây chằng bên tăng cường ở hai bên và được dây chằng gan tay tăng cường ở phía trước.",
+      "en": "The capsule is reinforced at the sides by the collateral ligaments and in front by the palmar ligament.",
       "facts_in_text": [
        "f.l.metacarpophalangeal_capsules.a"
       ]
@@ -1791,15 +1791,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: mỗi bên khớp đốt bàn – đốt ngón tay có một dây chằng bên, đi từ chỏm xương đốt bàn tới nền đốt ngón gần.",
-      "en": "Attachments: A collateral ligament lies on each side of every metacarpophalangeal joint, from the metacarpal head to the base of the proximal phalanx.",
+      "vi": "Chỗ bám: mỗi bên khớp đốt bàn – đốt ngón tay có một dây chằng bên, đi từ chỏm xương bàn tay tới nền đốt gần ngón tay.",
+      "en": "Attachments: a collateral ligament lies on each side of every metacarpophalangeal joint, from the head of the metacarpal to the base of the proximal phalanx.",
       "facts_in_text": [
        "f.l.collateral_metacarpophalangeal.o"
       ]
      },
      {
       "vi": "Chức năng: đây là cấu trúc giữ vững chính của khớp đốt bàn – đốt ngón tay, hạn chế cử động sang bên.",
-      "en": "Function: they are the main stabilisers of the metacarpophalangeal joints and limit sideways movement.",
+      "en": "Function: they are the main stabilisers of the metacarpophalangeal joints and limit side-to-side movement.",
       "facts_in_text": [
        "f.l.collateral_metacarpophalangeal.a"
       ]
@@ -1822,15 +1822,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng gan tay (tấm gan tay) là một tấm dày ở mặt gan tay của mỗi khớp đốt bàn – đốt ngón tay, bám chắc vào nền đốt ngón gần và chỉ bám lỏng vào xương bàn tay.",
-      "en": "Attachments: the palmar ligament (palmar plate) is a thick plate on the palm side of each metacarpophalangeal joint, fixed firmly to the base of the proximal phalanx and only loosely to the metacarpal bone.",
+      "vi": "Chỗ bám: dây chằng gan tay (tấm gan tay) là một tấm dày ở mặt gan tay của mỗi khớp đốt bàn – đốt ngón tay, bám chắc vào nền đốt gần ngón tay và chỉ bám lỏng vào xương bàn tay.",
+      "en": "Attachments: the palmar ligament (palmar plate) is a thick plate on the palmar aspect of each metacarpophalangeal joint, firmly attached to the base of the proximal phalanx and only loosely to the metacarpal.",
       "facts_in_text": [
        "f.l.palmar_metacarpophalangeal.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng hạn chế duỗi quá mức các khớp đốt bàn – đốt ngón tay.",
-      "en": "Function: it limits overextension of the metacarpophalangeal joints.",
+      "en": "Function: it limits hyperextension of the metacarpophalangeal joints.",
       "facts_in_text": [
        "f.l.palmar_metacarpophalangeal.a"
       ]
@@ -1853,15 +1853,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng ngang sâu đốt bàn tay nối các dây chằng gan tay của khớp đốt bàn – đốt ngón tay II đến V, bắt ngang qua chỏm bốn xương đốt bàn tay phía trong.",
-      "en": "Attachments: the deep transverse metacarpal ligament joins the palmar ligaments of the second to fifth metacarpophalangeal joints, across the heads of the four inner metacarpals.",
+      "vi": "Chỗ bám: dây chằng ngang sâu đốt bàn tay nối các dây chằng gan tay của khớp đốt bàn – đốt ngón tay II đến V, bắc ngang qua chỏm bốn xương bàn tay phía trong.",
+      "en": "Attachments: the deep transverse metacarpal ligament connects the palmar ligaments of the second to fifth metacarpophalangeal joints, across the heads of the medial four metacarpals.",
       "facts_in_text": [
        "f.l.deep_transverse_metacarpal.o"
       ]
      },
      {
-      "vi": "Chức năng: dây chằng giữ bốn xương đốt bàn tay phía trong với nhau và giữ vững khớp đốt bàn – đốt ngón tay khi cầm nắm.",
-      "en": "Function: it holds the four inner metacarpals together and steadies the metacarpophalangeal joints when gripping.",
+      "vi": "Chức năng: dây chằng liên kết bốn xương bàn tay phía trong với nhau và giữ vững khớp đốt bàn – đốt ngón tay khi cầm nắm.",
+      "en": "Function: it binds the medial four metacarpals together and stabilises the metacarpophalangeal joints during gripping.",
       "facts_in_text": [
        "f.l.deep_transverse_metacarpal.a"
       ]
@@ -1884,15 +1884,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: mỗi khớp gian đốt ngón tay gần được bọc bởi một bao xơ nhỏ giữa chỏm đốt ngón gần và nền đốt ngón giữa.",
+      "vi": "Chỗ bám: mỗi khớp gian đốt ngón tay gần có một bao xơ nhỏ bọc quanh, căng giữa chỏm đốt gần và nền đốt giữa.",
       "en": "Attachments: each proximal interphalangeal joint is surrounded by a small fibrous capsule between the head of the proximal phalanx and the base of the middle phalanx.",
       "facts_in_text": [
        "f.l.proximal_interphalangeal_capsules.o"
       ]
      },
      {
-      "vi": "Chức năng: bao khớp được lót bởi màng hoạt dịch và được tăng cường bởi các dây chằng bên và dây chằng gan tay.",
-      "en": "Function: the capsule is lined by synovial membrane and strengthened by the collateral ligaments and the palmar plate.",
+      "vi": "Bao khớp có màng hoạt dịch lót mặt trong và được các dây chằng bên cùng dây chằng gan tay tăng cường.",
+      "en": "The capsule is lined by synovial membrane and reinforced by the collateral ligaments and the palmar plate.",
       "facts_in_text": [
        "f.l.proximal_interphalangeal_capsules.a"
       ]
@@ -1915,15 +1915,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: mỗi khớp gian đốt ngón tay xa được bọc bởi một bao khớp giữa chỏm đốt ngón giữa (ở ngón cái là đốt ngón gần) và nền đốt ngón xa.",
+      "vi": "Chỗ bám: mỗi khớp gian đốt ngón tay xa có một bao khớp bọc quanh, căng giữa chỏm đốt giữa (ở ngón cái là đốt gần) và nền đốt xa.",
       "en": "Attachments: each distal interphalangeal joint is enclosed by a capsule between the head of the middle phalanx (in the thumb, the proximal phalanx) and the base of the distal phalanx.",
       "facts_in_text": [
        "f.l.distal_interphalangeal_capsules.o"
       ]
      },
      {
-      "vi": "Chức năng: bao khớp gồm lớp xơ ở ngoài và màng hoạt dịch ở trong, được tăng cường bởi dây chằng gan tay và các dây chằng bên.",
-      "en": "Function: the capsule has an outer fibrous and an inner synovial layer and is strengthened by the palmar and collateral ligaments.",
+      "vi": "Bao khớp gồm lớp xơ ở ngoài và màng hoạt dịch ở trong, được dây chằng gan tay và các dây chằng bên tăng cường.",
+      "en": "The capsule has an outer fibrous and an inner synovial layer and is reinforced by the palmar and collateral ligaments.",
       "facts_in_text": [
        "f.l.distal_interphalangeal_capsules.a"
       ]
@@ -1947,13 +1947,13 @@
     "core": [
      {
       "vi": "Chỗ bám: mỗi bên khớp gian đốt ngón tay có một dây chằng bên, đi từ chỏm đốt ngón trên tới nền đốt ngón dưới.",
-      "en": "Attachments: A collateral ligament lies on each side of every interphalangeal joint, from the head of one phalanx to the base of the next.",
+      "en": "Attachments: a collateral ligament lies on each side of every interphalangeal joint, from the head of one phalanx to the base of the next.",
       "facts_in_text": [
        "f.l.collateral_interphalangeal_hand.o"
       ]
      },
      {
-      "vi": "Chức năng: chúng ngăn ngón tay gập sang bên tại các khớp gian đốt.",
+      "vi": "Chức năng: các dây chằng này ngăn ngón tay gập sang bên tại các khớp gian đốt.",
       "en": "Function: they prevent the fingers from bending sideways at the interphalangeal joints.",
       "facts_in_text": [
        "f.l.collateral_interphalangeal_hand.a"
@@ -1977,15 +1977,15 @@
    "text": {
     "core": [
      {
-      "vi": "Chỗ bám: dây chằng gan tay (tấm gan tay) nằm ở mặt trước mỗi khớp gian đốt và bám vào nền đốt ngón ở dưới.",
-      "en": "Attachments: the palmar ligament (palmar plate) lies on the front of each interphalangeal joint and is fixed to the base of the more distal phalanx.",
+      "vi": "Chỗ bám: dây chằng gan tay (tấm gan tay) nằm ở mặt trước mỗi khớp gian đốt và bám vào nền đốt ngón tay ở dưới.",
+      "en": "Attachments: the palmar ligament (palmar plate) lies on the palmar aspect of each interphalangeal joint and is attached to the base of the more distal phalanx.",
       "facts_in_text": [
        "f.l.palmar_interphalangeal.o"
       ]
      },
      {
       "vi": "Chức năng: dây chằng hạn chế duỗi quá mức các khớp gian đốt.",
-      "en": "Function: it limits overextension of the interphalangeal joints.",
+      "en": "Function: it limits hyperextension of the interphalangeal joints.",
       "facts_in_text": [
        "f.l.palmar_interphalangeal.a"
       ]
@@ -2064,7 +2064,7 @@
    "names": {
     "vi": "Khớp quay – trụ dưới",
     "vi_alt": [],
-    "en": "Distal radioulnar joint",
+    "en": "Distal radio-ulnar joint",
     "vi_draft": true
    },
    "home": "forearm",
@@ -2110,7 +2110,7 @@
    "id": "lgg.carpometacarpal",
    "type": "group",
    "names": {
-    "vi": "Khớp cổ tay – bàn tay",
+    "vi": "Khớp cổ tay – đốt bàn tay",
     "vi_alt": [],
     "en": "Carpometacarpal joints",
     "vi_draft": true
@@ -2198,7 +2198,7 @@
    "names": {
     "vi": "chỗ bám bao khớp ức đòn vào sụn sườn I",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the sternoclavicular joint to the costal cartilage 1",
+    "en": "attachment of the articular capsule of the sternoclavicular joint to the costal cartilage 1",
     "vi_draft": false
    },
    "text": {
@@ -2221,7 +2221,7 @@
    "names": {
     "vi": "chỗ bám bao khớp ức đòn vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the sternoclavicular joint to the clavicle",
+    "en": "attachment of the articular capsule of the sternoclavicular joint to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2244,7 +2244,7 @@
    "names": {
     "vi": "chỗ bám bao khớp ức đòn vào cán ức",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the sternoclavicular joint to the manubrium",
+    "en": "attachment of the articular capsule of the sternoclavicular joint to the manubrium",
     "vi_draft": false
    },
    "text": {
@@ -2267,7 +2267,7 @@
    "names": {
     "vi": "chỗ bám đĩa khớp ức đòn vào sụn sườn I",
     "vi_alt": [],
-    "en": "attachment of articular disc of the sternoclavicular joint to the costal cartilage 1",
+    "en": "attachment of the articular disc of the sternoclavicular joint to the costal cartilage 1",
     "vi_draft": false
    },
    "text": {
@@ -2290,7 +2290,7 @@
    "names": {
     "vi": "chỗ bám đĩa khớp ức đòn vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of articular disc of the sternoclavicular joint to the clavicle",
+    "en": "attachment of the articular disc of the sternoclavicular joint to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2313,7 +2313,7 @@
    "names": {
     "vi": "chỗ bám đĩa khớp ức đòn vào cán ức",
     "vi_alt": [],
-    "en": "attachment of articular disc of the sternoclavicular joint to the manubrium",
+    "en": "attachment of the articular disc of the sternoclavicular joint to the manubrium",
     "vi_draft": false
    },
    "text": {
@@ -2336,7 +2336,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ức đòn trước vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of anterior sternoclavicular ligament to the clavicle",
+    "en": "attachment of the anterior sternoclavicular ligament to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2359,7 +2359,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ức đòn trước vào cán ức",
     "vi_alt": [],
-    "en": "attachment of anterior sternoclavicular ligament to the manubrium",
+    "en": "attachment of the anterior sternoclavicular ligament to the manubrium",
     "vi_draft": false
    },
    "text": {
@@ -2382,7 +2382,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ức đòn sau vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of posterior sternoclavicular ligament to the clavicle",
+    "en": "attachment of the posterior sternoclavicular ligament to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2405,7 +2405,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ức đòn sau vào cán ức",
     "vi_alt": [],
-    "en": "attachment of posterior sternoclavicular ligament to the manubrium",
+    "en": "attachment of the posterior sternoclavicular ligament to the manubrium",
     "vi_draft": false
    },
    "text": {
@@ -2428,7 +2428,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian đòn vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of interclavicular ligament to the clavicle",
+    "en": "attachment of the interclavicular ligament to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2451,7 +2451,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian đòn vào cán ức",
     "vi_alt": [],
-    "en": "attachment of interclavicular ligament to the manubrium",
+    "en": "attachment of the interclavicular ligament to the manubrium",
     "vi_draft": false
    },
    "text": {
@@ -2474,7 +2474,7 @@
    "names": {
     "vi": "chỗ bám dây chằng sườn đòn vào sụn sườn I",
     "vi_alt": [],
-    "en": "attachment of costoclavicular ligament to the costal cartilage 1",
+    "en": "attachment of the costoclavicular ligament to the costal cartilage 1",
     "vi_draft": false
    },
    "text": {
@@ -2497,7 +2497,7 @@
    "names": {
     "vi": "chỗ bám dây chằng sườn đòn vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of costoclavicular ligament to the clavicle",
+    "en": "attachment of the costoclavicular ligament to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2520,7 +2520,7 @@
    "names": {
     "vi": "chỗ bám bao khớp cùng vai đòn vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the acromioclavicular joint to the clavicle",
+    "en": "attachment of the articular capsule of the acromioclavicular joint to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2543,7 +2543,7 @@
    "names": {
     "vi": "chỗ bám bao khớp cùng vai đòn vào xương vai",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the acromioclavicular joint to the scapula",
+    "en": "attachment of the articular capsule of the acromioclavicular joint to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2566,7 +2566,7 @@
    "names": {
     "vi": "chỗ bám đĩa khớp cùng vai đòn vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of articular disc of the acromioclavicular joint to the clavicle",
+    "en": "attachment of the articular disc of the acromioclavicular joint to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2589,7 +2589,7 @@
    "names": {
     "vi": "chỗ bám đĩa khớp cùng vai đòn vào xương vai",
     "vi_alt": [],
-    "en": "attachment of articular disc of the acromioclavicular joint to the scapula",
+    "en": "attachment of the articular disc of the acromioclavicular joint to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2612,7 +2612,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cùng đòn vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of acromioclavicular ligament to the clavicle",
+    "en": "attachment of the acromioclavicular ligament to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2635,7 +2635,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cùng đòn vào xương vai",
     "vi_alt": [],
-    "en": "attachment of acromioclavicular ligament to the scapula",
+    "en": "attachment of the acromioclavicular ligament to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2658,7 +2658,7 @@
    "names": {
     "vi": "chỗ bám dây chằng nón vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of conoid ligament to the clavicle",
+    "en": "attachment of the conoid ligament to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2681,7 +2681,7 @@
    "names": {
     "vi": "chỗ bám dây chằng nón vào xương vai",
     "vi_alt": [],
-    "en": "attachment of conoid ligament to the scapula",
+    "en": "attachment of the conoid ligament to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2704,7 +2704,7 @@
    "names": {
     "vi": "chỗ bám dây chằng thang vào xương đòn",
     "vi_alt": [],
-    "en": "attachment of trapezoid ligament to the clavicle",
+    "en": "attachment of the trapezoid ligament to the clavicle",
     "vi_draft": false
    },
    "text": {
@@ -2727,7 +2727,7 @@
    "names": {
     "vi": "chỗ bám dây chằng thang vào xương vai",
     "vi_alt": [],
-    "en": "attachment of trapezoid ligament to the scapula",
+    "en": "attachment of the trapezoid ligament to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2750,7 +2750,7 @@
    "names": {
     "vi": "chỗ bám bao khớp vai vào xương cánh tay",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the shoulder joint to the humerus",
+    "en": "attachment of the articular capsule of the shoulder joint to the humerus",
     "vi_draft": false
    },
    "text": {
@@ -2773,7 +2773,7 @@
    "names": {
     "vi": "chỗ bám bao khớp vai vào xương vai",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the shoulder joint to the scapula",
+    "en": "attachment of the articular capsule of the shoulder joint to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2796,7 +2796,7 @@
    "names": {
     "vi": "chỗ bám sụn viền ổ chảo vào xương vai",
     "vi_alt": [],
-    "en": "attachment of glenoid labrum to the scapula",
+    "en": "attachment of the glenoid labrum to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2819,7 +2819,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quạ cánh tay vào xương cánh tay",
     "vi_alt": [],
-    "en": "attachment of coracohumeral ligament to the humerus",
+    "en": "attachment of the coracohumeral ligament to the humerus",
     "vi_draft": false
    },
    "text": {
@@ -2842,7 +2842,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quạ cánh tay vào xương vai",
     "vi_alt": [],
-    "en": "attachment of coracohumeral ligament to the scapula",
+    "en": "attachment of the coracohumeral ligament to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2865,7 +2865,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ổ chảo cánh tay vào xương cánh tay",
     "vi_alt": [],
-    "en": "attachment of glenohumeral ligaments to the humerus",
+    "en": "attachment of the glenohumeral ligaments to the humerus",
     "vi_draft": false
    },
    "text": {
@@ -2888,7 +2888,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ổ chảo cánh tay vào xương vai",
     "vi_alt": [],
-    "en": "attachment of glenohumeral ligaments to the scapula",
+    "en": "attachment of the glenohumeral ligaments to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2911,7 +2911,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ngang cánh tay vào xương cánh tay",
     "vi_alt": [],
-    "en": "attachment of transverse humeral ligament to the humerus",
+    "en": "attachment of the transverse humeral ligament to the humerus",
     "vi_draft": false
    },
    "text": {
@@ -2934,7 +2934,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cùng quạ vào xương vai",
     "vi_alt": [],
-    "en": "attachment of coraco-acromial ligament to the scapula",
+    "en": "attachment of the coraco-acromial ligament to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2957,7 +2957,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ngang vai trên vào xương vai",
     "vi_alt": [],
-    "en": "attachment of superior transverse scapular ligament to the scapula",
+    "en": "attachment of the superior transverse scapular ligament to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -2980,7 +2980,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ngang vai dưới vào xương vai",
     "vi_alt": [],
-    "en": "attachment of inferior transverse scapular ligament to the scapula",
+    "en": "attachment of the inferior transverse scapular ligament to the scapula",
     "vi_draft": false
    },
    "text": {
@@ -3003,7 +3003,7 @@
    "names": {
     "vi": "chỗ bám bao khớp khuỷu vào xương cánh tay",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the elbow joint to the humerus",
+    "en": "attachment of the articular capsule of the elbow joint to the humerus",
     "vi_draft": false
    },
    "text": {
@@ -3026,7 +3026,7 @@
    "names": {
     "vi": "chỗ bám bao khớp khuỷu vào xương quay",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the elbow joint to the radius",
+    "en": "attachment of the articular capsule of the elbow joint to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3049,7 +3049,7 @@
    "names": {
     "vi": "chỗ bám bao khớp khuỷu vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the elbow joint to the ulna",
+    "en": "attachment of the articular capsule of the elbow joint to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3072,7 +3072,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên trụ khớp khuỷu vào xương cánh tay",
     "vi_alt": [],
-    "en": "attachment of ulnar collateral ligament of the elbow to the humerus",
+    "en": "attachment of the ulnar collateral ligament of the elbow to the humerus",
     "vi_draft": false
    },
    "text": {
@@ -3095,7 +3095,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên trụ khớp khuỷu vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of ulnar collateral ligament of the elbow to the ulna",
+    "en": "attachment of the ulnar collateral ligament of the elbow to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3118,7 +3118,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên quay khớp khuỷu vào xương cánh tay",
     "vi_alt": [],
-    "en": "attachment of radial collateral ligament of the elbow to the humerus",
+    "en": "attachment of the radial collateral ligament of the elbow to the humerus",
     "vi_draft": false
    },
    "text": {
@@ -3141,7 +3141,7 @@
    "names": {
     "vi": "chỗ bám dây chằng vòng quay vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of annular ligament to the ulna",
+    "en": "attachment of the annular ligament to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3164,7 +3164,7 @@
    "names": {
     "vi": "chỗ bám dây chằng vuông vào xương quay",
     "vi_alt": [],
-    "en": "attachment of quadrate ligament to the radius",
+    "en": "attachment of the quadrate ligament to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3187,7 +3187,7 @@
    "names": {
     "vi": "chỗ bám dây chằng vuông vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of quadrate ligament to the ulna",
+    "en": "attachment of the quadrate ligament to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3210,7 +3210,7 @@
    "names": {
     "vi": "chỗ bám màng gian cốt cẳng tay vào xương quay",
     "vi_alt": [],
-    "en": "attachment of interosseous membrane of the forearm to the radius",
+    "en": "attachment of the interosseous membrane of the forearm to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3233,7 +3233,7 @@
    "names": {
     "vi": "chỗ bám màng gian cốt cẳng tay vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of interosseous membrane of the forearm to the ulna",
+    "en": "attachment of the interosseous membrane of the forearm to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3256,7 +3256,7 @@
    "names": {
     "vi": "chỗ bám thừng chéo vào xương quay",
     "vi_alt": [],
-    "en": "attachment of oblique cord to the radius",
+    "en": "attachment of the oblique cord to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3279,7 +3279,7 @@
    "names": {
     "vi": "chỗ bám thừng chéo vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of oblique cord to the ulna",
+    "en": "attachment of the oblique cord to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3302,7 +3302,7 @@
    "names": {
     "vi": "chỗ bám dây chằng tam giác vào xương quay",
     "vi_alt": [],
-    "en": "attachment of articular disc of the distal radio-ulnar joint to the radius",
+    "en": "attachment of the articular disc of the distal radio-ulnar joint to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3325,7 +3325,7 @@
    "names": {
     "vi": "chỗ bám dây chằng tam giác vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of articular disc of the distal radio-ulnar joint to the ulna",
+    "en": "attachment of the articular disc of the distal radio-ulnar joint to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3348,7 +3348,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay trụ sau vào xương quay",
     "vi_alt": [],
-    "en": "attachment of dorsal radio-ulnar ligament to the radius",
+    "en": "attachment of the dorsal radio-ulnar ligament to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3371,7 +3371,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay trụ sau vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of dorsal radio-ulnar ligament to the ulna",
+    "en": "attachment of the dorsal radio-ulnar ligament to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3394,7 +3394,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay trụ trước vào xương quay",
     "vi_alt": [],
-    "en": "attachment of palmar radio-ulnar ligament to the radius",
+    "en": "attachment of the palmar radio-ulnar ligament to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3417,7 +3417,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay trụ trước vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of palmar radio-ulnar ligament to the ulna",
+    "en": "attachment of the palmar radio-ulnar ligament to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3440,7 +3440,7 @@
    "names": {
     "vi": "chỗ bám bao khớp quay cổ tay vào xương nguyệt",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the wrist joint to the lunate",
+    "en": "attachment of the articular capsule of the wrist joint to the lunate",
     "vi_draft": false
    },
    "text": {
@@ -3463,7 +3463,7 @@
    "names": {
     "vi": "chỗ bám bao khớp quay cổ tay vào xương quay",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the wrist joint to the radius",
+    "en": "attachment of the articular capsule of the wrist joint to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3486,7 +3486,7 @@
    "names": {
     "vi": "chỗ bám bao khớp quay cổ tay vào xương thuyền",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the wrist joint to the scaphoid",
+    "en": "attachment of the articular capsule of the wrist joint to the scaphoid",
     "vi_draft": false
    },
    "text": {
@@ -3509,7 +3509,7 @@
    "names": {
     "vi": "chỗ bám bao khớp quay cổ tay vào xương tháp",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the wrist joint to the triquetrum",
+    "en": "attachment of the articular capsule of the wrist joint to the triquetrum",
     "vi_draft": false
    },
    "text": {
@@ -3532,7 +3532,7 @@
    "names": {
     "vi": "chỗ bám bao khớp quay cổ tay vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the wrist joint to the ulna",
+    "en": "attachment of the articular capsule of the wrist joint to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3555,7 +3555,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên cổ tay quay vào xương quay",
     "vi_alt": [],
-    "en": "attachment of radial collateral ligament of the wrist joint to the radius",
+    "en": "attachment of the radial collateral ligament of the wrist joint to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3578,7 +3578,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên cổ tay quay vào xương thuyền",
     "vi_alt": [],
-    "en": "attachment of radial collateral ligament of the wrist joint to the scaphoid",
+    "en": "attachment of the radial collateral ligament of the wrist joint to the scaphoid",
     "vi_draft": false
    },
    "text": {
@@ -3601,7 +3601,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên cổ tay quay vào xương thang",
     "vi_alt": [],
-    "en": "attachment of radial collateral ligament of the wrist joint to the trapezium",
+    "en": "attachment of the radial collateral ligament of the wrist joint to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -3624,7 +3624,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên cổ tay trụ vào xương đậu",
     "vi_alt": [],
-    "en": "attachment of ulnar collateral ligament of the wrist to the pisiform",
+    "en": "attachment of the ulnar collateral ligament of the wrist to the pisiform",
     "vi_draft": false
    },
    "text": {
@@ -3647,7 +3647,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên cổ tay trụ vào xương tháp",
     "vi_alt": [],
-    "en": "attachment of ulnar collateral ligament of the wrist to the triquetrum",
+    "en": "attachment of the ulnar collateral ligament of the wrist to the triquetrum",
     "vi_draft": false
    },
    "text": {
@@ -3670,7 +3670,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên cổ tay trụ vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of ulnar collateral ligament of the wrist to the ulna",
+    "en": "attachment of the ulnar collateral ligament of the wrist to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3693,7 +3693,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay cổ tay mu tay vào xương nguyệt",
     "vi_alt": [],
-    "en": "attachment of dorsal radiocarpal ligament to the lunate",
+    "en": "attachment of the dorsal radiocarpal ligament to the lunate",
     "vi_draft": false
    },
    "text": {
@@ -3716,7 +3716,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay cổ tay mu tay vào xương quay",
     "vi_alt": [],
-    "en": "attachment of dorsal radiocarpal ligament to the radius",
+    "en": "attachment of the dorsal radiocarpal ligament to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3739,7 +3739,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay cổ tay mu tay vào xương thuyền",
     "vi_alt": [],
-    "en": "attachment of dorsal radiocarpal ligament to the scaphoid",
+    "en": "attachment of the dorsal radiocarpal ligament to the scaphoid",
     "vi_draft": false
    },
    "text": {
@@ -3762,7 +3762,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay cổ tay mu tay vào xương tháp",
     "vi_alt": [],
-    "en": "attachment of dorsal radiocarpal ligament to the triquetrum",
+    "en": "attachment of the dorsal radiocarpal ligament to the triquetrum",
     "vi_draft": false
    },
    "text": {
@@ -3785,7 +3785,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay cổ tay gan tay vào xương cả",
     "vi_alt": [],
-    "en": "attachment of palmar radiocarpal ligament to the capitate",
+    "en": "attachment of the palmar radiocarpal ligament to the capitate",
     "vi_draft": false
    },
    "text": {
@@ -3808,7 +3808,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay cổ tay gan tay vào xương nguyệt",
     "vi_alt": [],
-    "en": "attachment of palmar radiocarpal ligament to the lunate",
+    "en": "attachment of the palmar radiocarpal ligament to the lunate",
     "vi_draft": false
    },
    "text": {
@@ -3831,7 +3831,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay cổ tay gan tay vào xương quay",
     "vi_alt": [],
-    "en": "attachment of palmar radiocarpal ligament to the radius",
+    "en": "attachment of the palmar radiocarpal ligament to the radius",
     "vi_draft": false
    },
    "text": {
@@ -3854,7 +3854,7 @@
    "names": {
     "vi": "chỗ bám dây chằng quay cổ tay gan tay vào xương thuyền",
     "vi_alt": [],
-    "en": "attachment of palmar radiocarpal ligament to the scaphoid",
+    "en": "attachment of the palmar radiocarpal ligament to the scaphoid",
     "vi_draft": false
    },
    "text": {
@@ -3877,7 +3877,7 @@
    "names": {
     "vi": "chỗ bám dây chằng trụ cổ tay mu tay vào xương tháp",
     "vi_alt": [],
-    "en": "attachment of dorsal ulnocarpal ligament to the triquetrum",
+    "en": "attachment of the dorsal ulnocarpal ligament to the triquetrum",
     "vi_draft": false
    },
    "text": {
@@ -3900,7 +3900,7 @@
    "names": {
     "vi": "chỗ bám dây chằng trụ cổ tay mu tay vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of dorsal ulnocarpal ligament to the ulna",
+    "en": "attachment of the dorsal ulnocarpal ligament to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -3923,7 +3923,7 @@
    "names": {
     "vi": "chỗ bám dây chằng trụ cổ tay gan tay vào xương cả",
     "vi_alt": [],
-    "en": "attachment of palmar ulnocarpal ligament to the capitate",
+    "en": "attachment of the palmar ulnocarpal ligament to the capitate",
     "vi_draft": false
    },
    "text": {
@@ -3946,7 +3946,7 @@
    "names": {
     "vi": "chỗ bám dây chằng trụ cổ tay gan tay vào xương nguyệt",
     "vi_alt": [],
-    "en": "attachment of palmar ulnocarpal ligament to the lunate",
+    "en": "attachment of the palmar ulnocarpal ligament to the lunate",
     "vi_draft": false
    },
    "text": {
@@ -3969,7 +3969,7 @@
    "names": {
     "vi": "chỗ bám dây chằng trụ cổ tay gan tay vào xương tháp",
     "vi_alt": [],
-    "en": "attachment of palmar ulnocarpal ligament to the triquetrum",
+    "en": "attachment of the palmar ulnocarpal ligament to the triquetrum",
     "vi_draft": false
    },
    "text": {
@@ -3992,7 +3992,7 @@
    "names": {
     "vi": "chỗ bám dây chằng trụ cổ tay gan tay vào xương trụ",
     "vi_alt": [],
-    "en": "attachment of palmar ulnocarpal ligament to the ulna",
+    "en": "attachment of the palmar ulnocarpal ligament to the ulna",
     "vi_draft": false
    },
    "text": {
@@ -4015,7 +4015,7 @@
    "names": {
     "vi": "chỗ bám dây chằng tia cổ tay vào xương cả",
     "vi_alt": [],
-    "en": "attachment of radiate carpal ligament to the capitate",
+    "en": "attachment of the radiate carpal ligament to the capitate",
     "vi_draft": false
    },
    "text": {
@@ -4038,7 +4038,7 @@
    "names": {
     "vi": "chỗ bám dây chằng tia cổ tay vào xương móc",
     "vi_alt": [],
-    "en": "attachment of radiate carpal ligament to the hamate",
+    "en": "attachment of the radiate carpal ligament to the hamate",
     "vi_draft": false
    },
    "text": {
@@ -4061,7 +4061,7 @@
    "names": {
     "vi": "chỗ bám dây chằng tia cổ tay vào xương nguyệt",
     "vi_alt": [],
-    "en": "attachment of radiate carpal ligament to the lunate",
+    "en": "attachment of the radiate carpal ligament to the lunate",
     "vi_draft": false
    },
    "text": {
@@ -4084,7 +4084,7 @@
    "names": {
     "vi": "chỗ bám dây chằng tia cổ tay vào xương thuyền",
     "vi_alt": [],
-    "en": "attachment of radiate carpal ligament to the scaphoid",
+    "en": "attachment of the radiate carpal ligament to the scaphoid",
     "vi_draft": false
    },
    "text": {
@@ -4107,7 +4107,7 @@
    "names": {
     "vi": "chỗ bám dây chằng tia cổ tay vào xương thang",
     "vi_alt": [],
-    "en": "attachment of radiate carpal ligament to the trapezium",
+    "en": "attachment of the radiate carpal ligament to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -4130,7 +4130,7 @@
    "names": {
     "vi": "chỗ bám dây chằng tia cổ tay vào xương thê",
     "vi_alt": [],
-    "en": "attachment of radiate carpal ligament to the trapezoid",
+    "en": "attachment of the radiate carpal ligament to the trapezoid",
     "vi_draft": false
    },
    "text": {
@@ -4153,7 +4153,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay mu tay vào xương cả",
     "vi_alt": [],
-    "en": "attachment of dorsal intercarpal ligaments to the capitate",
+    "en": "attachment of the dorsal intercarpal ligaments to the capitate",
     "vi_draft": false
    },
    "text": {
@@ -4176,7 +4176,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay mu tay vào xương nguyệt",
     "vi_alt": [],
-    "en": "attachment of dorsal intercarpal ligaments to the lunate",
+    "en": "attachment of the dorsal intercarpal ligaments to the lunate",
     "vi_draft": false
    },
    "text": {
@@ -4199,7 +4199,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay mu tay vào xương thuyền",
     "vi_alt": [],
-    "en": "attachment of dorsal intercarpal ligaments to the scaphoid",
+    "en": "attachment of the dorsal intercarpal ligaments to the scaphoid",
     "vi_draft": false
    },
    "text": {
@@ -4222,7 +4222,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay mu tay vào xương thê",
     "vi_alt": [],
-    "en": "attachment of dorsal intercarpal ligaments to the trapezoid",
+    "en": "attachment of the dorsal intercarpal ligaments to the trapezoid",
     "vi_draft": false
    },
    "text": {
@@ -4245,7 +4245,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay mu tay vào xương tháp",
     "vi_alt": [],
-    "en": "attachment of dorsal intercarpal ligaments to the triquetrum",
+    "en": "attachment of the dorsal intercarpal ligaments to the triquetrum",
     "vi_draft": false
    },
    "text": {
@@ -4268,7 +4268,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gan tay vào xương cả",
     "vi_alt": [],
-    "en": "attachment of palmar intercarpal ligaments to the capitate",
+    "en": "attachment of the palmar intercarpal ligaments to the capitate",
     "vi_draft": false
    },
    "text": {
@@ -4291,7 +4291,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gan tay vào xương móc",
     "vi_alt": [],
-    "en": "attachment of palmar intercarpal ligaments to the hamate",
+    "en": "attachment of the palmar intercarpal ligaments to the hamate",
     "vi_draft": false
    },
    "text": {
@@ -4314,7 +4314,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gan tay vào xương nguyệt",
     "vi_alt": [],
-    "en": "attachment of palmar intercarpal ligaments to the lunate",
+    "en": "attachment of the palmar intercarpal ligaments to the lunate",
     "vi_draft": false
    },
    "text": {
@@ -4337,7 +4337,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gan tay vào xương thuyền",
     "vi_alt": [],
-    "en": "attachment of palmar intercarpal ligaments to the scaphoid",
+    "en": "attachment of the palmar intercarpal ligaments to the scaphoid",
     "vi_draft": false
    },
    "text": {
@@ -4360,7 +4360,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gan tay vào xương thang",
     "vi_alt": [],
-    "en": "attachment of palmar intercarpal ligaments to the trapezium",
+    "en": "attachment of the palmar intercarpal ligaments to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -4383,7 +4383,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gan tay vào xương thê",
     "vi_alt": [],
-    "en": "attachment of palmar intercarpal ligaments to the trapezoid",
+    "en": "attachment of the palmar intercarpal ligaments to the trapezoid",
     "vi_draft": false
    },
    "text": {
@@ -4406,7 +4406,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gan tay vào xương tháp",
     "vi_alt": [],
-    "en": "attachment of palmar intercarpal ligaments to the triquetrum",
+    "en": "attachment of the palmar intercarpal ligaments to the triquetrum",
     "vi_draft": false
    },
    "text": {
@@ -4429,7 +4429,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gian cốt vào xương cả",
     "vi_alt": [],
-    "en": "attachment of interosseous intercarpal ligaments to the capitate",
+    "en": "attachment of the interosseous intercarpal ligaments to the capitate",
     "vi_draft": false
    },
    "text": {
@@ -4452,7 +4452,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gian cốt vào xương móc",
     "vi_alt": [],
-    "en": "attachment of interosseous intercarpal ligaments to the hamate",
+    "en": "attachment of the interosseous intercarpal ligaments to the hamate",
     "vi_draft": false
    },
    "text": {
@@ -4475,7 +4475,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gian cốt vào xương nguyệt",
     "vi_alt": [],
-    "en": "attachment of interosseous intercarpal ligaments to the lunate",
+    "en": "attachment of the interosseous intercarpal ligaments to the lunate",
     "vi_draft": false
    },
    "text": {
@@ -4498,7 +4498,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gian cốt vào xương thuyền",
     "vi_alt": [],
-    "en": "attachment of interosseous intercarpal ligaments to the scaphoid",
+    "en": "attachment of the interosseous intercarpal ligaments to the scaphoid",
     "vi_draft": false
    },
    "text": {
@@ -4521,7 +4521,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gian cốt vào xương thang",
     "vi_alt": [],
-    "en": "attachment of interosseous intercarpal ligaments to the trapezium",
+    "en": "attachment of the interosseous intercarpal ligaments to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -4544,7 +4544,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gian cốt vào xương thê",
     "vi_alt": [],
-    "en": "attachment of interosseous intercarpal ligaments to the trapezoid",
+    "en": "attachment of the interosseous intercarpal ligaments to the trapezoid",
     "vi_draft": false
    },
    "text": {
@@ -4567,7 +4567,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian cổ tay gian cốt vào xương tháp",
     "vi_alt": [],
-    "en": "attachment of interosseous intercarpal ligaments to the triquetrum",
+    "en": "attachment of the interosseous intercarpal ligaments to the triquetrum",
     "vi_draft": false
    },
    "text": {
@@ -4590,7 +4590,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đậu móc vào xương móc",
     "vi_alt": [],
-    "en": "attachment of pisohamate ligament to the hamate",
+    "en": "attachment of the pisohamate ligament to the hamate",
     "vi_draft": false
    },
    "text": {
@@ -4613,7 +4613,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đậu móc vào xương đậu",
     "vi_alt": [],
-    "en": "attachment of pisohamate ligament to the pisiform",
+    "en": "attachment of the pisohamate ligament to the pisiform",
     "vi_draft": false
    },
    "text": {
@@ -4636,7 +4636,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đậu đốt bàn vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of pisometacarpal ligament to the fifth metacarpal",
+    "en": "attachment of the pisometacarpal ligament to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -4659,7 +4659,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đậu đốt bàn vào xương đậu",
     "vi_alt": [],
-    "en": "attachment of pisometacarpal ligament to the pisiform",
+    "en": "attachment of the pisometacarpal ligament to the pisiform",
     "vi_draft": false
    },
    "text": {
@@ -4682,7 +4682,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay mu tay vào xương cả",
     "vi_alt": [],
-    "en": "attachment of dorsal carpometacarpal ligaments to the capitate",
+    "en": "attachment of the dorsal carpometacarpal ligaments to the capitate",
     "vi_draft": false
    },
    "text": {
@@ -4705,7 +4705,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay mu tay vào xương móc",
     "vi_alt": [],
-    "en": "attachment of dorsal carpometacarpal ligaments to the hamate",
+    "en": "attachment of the dorsal carpometacarpal ligaments to the hamate",
     "vi_draft": false
    },
    "text": {
@@ -4728,7 +4728,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay mu tay vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of dorsal carpometacarpal ligaments to the second metacarpal",
+    "en": "attachment of the dorsal carpometacarpal ligaments to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -4751,7 +4751,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay mu tay vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of dorsal carpometacarpal ligaments to the third metacarpal",
+    "en": "attachment of the dorsal carpometacarpal ligaments to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -4774,7 +4774,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay mu tay vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of dorsal carpometacarpal ligaments to the fourth metacarpal",
+    "en": "attachment of the dorsal carpometacarpal ligaments to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -4797,7 +4797,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay mu tay vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of dorsal carpometacarpal ligaments to the fifth metacarpal",
+    "en": "attachment of the dorsal carpometacarpal ligaments to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -4820,7 +4820,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay mu tay vào xương thang",
     "vi_alt": [],
-    "en": "attachment of dorsal carpometacarpal ligaments to the trapezium",
+    "en": "attachment of the dorsal carpometacarpal ligaments to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -4843,7 +4843,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay mu tay vào xương thê",
     "vi_alt": [],
-    "en": "attachment of dorsal carpometacarpal ligaments to the trapezoid",
+    "en": "attachment of the dorsal carpometacarpal ligaments to the trapezoid",
     "vi_draft": false
    },
    "text": {
@@ -4866,7 +4866,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gan tay vào xương cả",
     "vi_alt": [],
-    "en": "attachment of palmar carpometacarpal ligaments to the capitate",
+    "en": "attachment of the palmar carpometacarpal ligaments to the capitate",
     "vi_draft": false
    },
    "text": {
@@ -4889,7 +4889,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gan tay vào xương móc",
     "vi_alt": [],
-    "en": "attachment of palmar carpometacarpal ligaments to the hamate",
+    "en": "attachment of the palmar carpometacarpal ligaments to the hamate",
     "vi_draft": false
    },
    "text": {
@@ -4912,7 +4912,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gan tay vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of palmar carpometacarpal ligaments to the second metacarpal",
+    "en": "attachment of the palmar carpometacarpal ligaments to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -4935,7 +4935,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gan tay vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of palmar carpometacarpal ligaments to the third metacarpal",
+    "en": "attachment of the palmar carpometacarpal ligaments to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -4958,7 +4958,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gan tay vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of palmar carpometacarpal ligaments to the fourth metacarpal",
+    "en": "attachment of the palmar carpometacarpal ligaments to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -4981,7 +4981,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gan tay vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of palmar carpometacarpal ligaments to the fifth metacarpal",
+    "en": "attachment of the palmar carpometacarpal ligaments to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5004,7 +5004,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gan tay vào xương thang",
     "vi_alt": [],
-    "en": "attachment of palmar carpometacarpal ligaments to the trapezium",
+    "en": "attachment of the palmar carpometacarpal ligaments to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -5027,7 +5027,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gan tay vào xương thê",
     "vi_alt": [],
-    "en": "attachment of palmar carpometacarpal ligaments to the trapezoid",
+    "en": "attachment of the palmar carpometacarpal ligaments to the trapezoid",
     "vi_draft": false
    },
    "text": {
@@ -5050,7 +5050,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gian cốt vào xương cả",
     "vi_alt": [],
-    "en": "attachment of interosseous carpometacarpal ligaments to the capitate",
+    "en": "attachment of the interosseous carpometacarpal ligaments to the capitate",
     "vi_draft": false
    },
    "text": {
@@ -5073,7 +5073,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gian cốt vào xương móc",
     "vi_alt": [],
-    "en": "attachment of interosseous carpometacarpal ligaments to the hamate",
+    "en": "attachment of the interosseous carpometacarpal ligaments to the hamate",
     "vi_draft": false
    },
    "text": {
@@ -5096,7 +5096,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gian cốt vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of interosseous carpometacarpal ligaments to the third metacarpal",
+    "en": "attachment of the interosseous carpometacarpal ligaments to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5119,7 +5119,7 @@
    "names": {
     "vi": "chỗ bám dây chằng cổ tay đốt bàn tay gian cốt vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of interosseous carpometacarpal ligaments to the fourth metacarpal",
+    "en": "attachment of the interosseous carpometacarpal ligaments to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5142,7 +5142,7 @@
    "names": {
     "vi": "chỗ bám bao khớp cổ tay – đốt bàn tay ngón cái vào xương bàn tay I",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the carpometacarpal joint of the thumb to the first metacarpal",
+    "en": "attachment of the articular capsule of the carpometacarpal joint of the thumb to the first metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5165,7 +5165,7 @@
    "names": {
     "vi": "chỗ bám bao khớp cổ tay – đốt bàn tay ngón cái vào xương thang",
     "vi_alt": [],
-    "en": "attachment of articular capsule of the carpometacarpal joint of the thumb to the trapezium",
+    "en": "attachment of the articular capsule of the carpometacarpal joint of the thumb to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -5188,7 +5188,7 @@
    "names": {
     "vi": "chỗ bám dây chằng chéo trước khớp cổ tay – đốt bàn tay ngón cái vào xương bàn tay I",
     "vi_alt": [],
-    "en": "attachment of anterior oblique ligament of the carpometacarpal joint of the thumb to the first metacarpal",
+    "en": "attachment of the anterior oblique ligament of the carpometacarpal joint of the thumb to the first metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5211,7 +5211,7 @@
    "names": {
     "vi": "chỗ bám dây chằng chéo trước khớp cổ tay – đốt bàn tay ngón cái vào xương thang",
     "vi_alt": [],
-    "en": "attachment of anterior oblique ligament of the carpometacarpal joint of the thumb to the trapezium",
+    "en": "attachment of the anterior oblique ligament of the carpometacarpal joint of the thumb to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -5234,7 +5234,7 @@
    "names": {
     "vi": "chỗ bám dây chằng chéo sau khớp cổ tay – đốt bàn tay ngón cái vào xương bàn tay I",
     "vi_alt": [],
-    "en": "attachment of posterior oblique ligament of the carpometacarpal joint of the thumb to the first metacarpal",
+    "en": "attachment of the posterior oblique ligament of the carpometacarpal joint of the thumb to the first metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5257,7 +5257,7 @@
    "names": {
     "vi": "chỗ bám dây chằng chéo sau khớp cổ tay – đốt bàn tay ngón cái vào xương thang",
     "vi_alt": [],
-    "en": "attachment of posterior oblique ligament of the carpometacarpal joint of the thumb to the trapezium",
+    "en": "attachment of the posterior oblique ligament of the carpometacarpal joint of the thumb to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -5280,7 +5280,7 @@
    "names": {
     "vi": "chỗ bám dây chằng mặt lưng bên quay khớp cổ tay – đốt bàn tay ngón cái vào xương bàn tay I",
     "vi_alt": [],
-    "en": "attachment of dorsoradial ligament of the carpometacarpal joint of the thumb to the first metacarpal",
+    "en": "attachment of the dorsoradial ligament of the carpometacarpal joint of the thumb to the first metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5303,7 +5303,7 @@
    "names": {
     "vi": "chỗ bám dây chằng mặt lưng bên quay khớp cổ tay – đốt bàn tay ngón cái vào xương thang",
     "vi_alt": [],
-    "en": "attachment of dorsoradial ligament of the carpometacarpal joint of the thumb to the trapezium",
+    "en": "attachment of the dorsoradial ligament of the carpometacarpal joint of the thumb to the trapezium",
     "vi_draft": false
    },
    "text": {
@@ -5326,7 +5326,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian đốt bàn tay thứ nhất vào xương bàn tay I",
     "vi_alt": [],
-    "en": "attachment of first intermetacarpal ligament to the first metacarpal",
+    "en": "attachment of the first intermetacarpal ligament to the first metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5349,7 +5349,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gian đốt bàn tay thứ nhất vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of first intermetacarpal ligament to the second metacarpal",
+    "en": "attachment of the first intermetacarpal ligament to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5372,7 +5372,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay mu tay vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of dorsal metacarpal ligaments to the second metacarpal",
+    "en": "attachment of the dorsal metacarpal ligaments to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5395,7 +5395,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay mu tay vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of dorsal metacarpal ligaments to the third metacarpal",
+    "en": "attachment of the dorsal metacarpal ligaments to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5418,7 +5418,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay mu tay vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of dorsal metacarpal ligaments to the fourth metacarpal",
+    "en": "attachment of the dorsal metacarpal ligaments to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5441,7 +5441,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay mu tay vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of dorsal metacarpal ligaments to the fifth metacarpal",
+    "en": "attachment of the dorsal metacarpal ligaments to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5464,7 +5464,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay gan tay vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of palmar metacarpal ligaments to the second metacarpal",
+    "en": "attachment of the palmar metacarpal ligaments to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5487,7 +5487,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay gan tay vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of palmar metacarpal ligaments to the third metacarpal",
+    "en": "attachment of the palmar metacarpal ligaments to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5510,7 +5510,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay gan tay vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of palmar metacarpal ligaments to the fourth metacarpal",
+    "en": "attachment of the palmar metacarpal ligaments to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5533,7 +5533,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay gan tay vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of palmar metacarpal ligaments to the fifth metacarpal",
+    "en": "attachment of the palmar metacarpal ligaments to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5556,7 +5556,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay gian cốt vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of interosseous metacarpal ligaments to the second metacarpal",
+    "en": "attachment of the interosseous metacarpal ligaments to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5579,7 +5579,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay gian cốt vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of interosseous metacarpal ligaments to the third metacarpal",
+    "en": "attachment of the interosseous metacarpal ligaments to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5602,7 +5602,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay gian cốt vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of interosseous metacarpal ligaments to the fourth metacarpal",
+    "en": "attachment of the interosseous metacarpal ligaments to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5625,7 +5625,7 @@
    "names": {
     "vi": "chỗ bám dây chằng đốt bàn tay gian cốt vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of interosseous metacarpal ligaments to the fifth metacarpal",
+    "en": "attachment of the interosseous metacarpal ligaments to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5648,7 +5648,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào xương bàn tay I",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the first metacarpal",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the first metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5671,7 +5671,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the second metacarpal",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5694,7 +5694,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the third metacarpal",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5717,7 +5717,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the fourth metacarpal",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5740,7 +5740,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the fifth metacarpal",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5763,7 +5763,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay I",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the proximal phalanx of the thumb",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the proximal phalanx of the thumb",
     "vi_draft": false
    },
    "text": {
@@ -5786,7 +5786,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay II",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the proximal phalanx of the index finger",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the proximal phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -5809,7 +5809,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay III",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the proximal phalanx of the middle finger",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the proximal phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -5832,7 +5832,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the proximal phalanx of the ring finger",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the proximal phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -5855,7 +5855,7 @@
    "names": {
     "vi": "chỗ bám bao khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay V",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the metacarpophalangeal joints to the proximal phalanx of the little finger",
+    "en": "attachment of the articular capsules of the metacarpophalangeal joints to the proximal phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -5878,7 +5878,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào xương bàn tay I",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the first metacarpal",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the first metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5901,7 +5901,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the second metacarpal",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5924,7 +5924,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the third metacarpal",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5947,7 +5947,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the fourth metacarpal",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5970,7 +5970,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the fifth metacarpal",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -5993,7 +5993,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay I",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the thumb",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the thumb",
     "vi_draft": false
    },
    "text": {
@@ -6016,7 +6016,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay II",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the index finger",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -6039,7 +6039,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay III",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the middle finger",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -6062,7 +6062,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the ring finger",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -6085,7 +6085,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay V",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the little finger",
+    "en": "attachment of the collateral ligaments of the metacarpophalangeal joints to the proximal phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -6108,7 +6108,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào xương bàn tay I",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the first metacarpal",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the first metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -6131,7 +6131,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the second metacarpal",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -6154,7 +6154,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the third metacarpal",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -6177,7 +6177,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the fourth metacarpal",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -6200,7 +6200,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the fifth metacarpal",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -6223,7 +6223,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay I",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the thumb",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the thumb",
     "vi_draft": false
    },
    "text": {
@@ -6246,7 +6246,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay II",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the index finger",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -6269,7 +6269,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay III",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the middle finger",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -6292,7 +6292,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the ring finger",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -6315,7 +6315,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp đốt bàn – đốt ngón tay vào đốt gần ngón tay V",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the little finger",
+    "en": "attachment of the palmar ligaments of the metacarpophalangeal joints to the proximal phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -6338,7 +6338,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ngang sâu đốt bàn tay vào xương bàn tay II",
     "vi_alt": [],
-    "en": "attachment of deep transverse metacarpal ligament to the second metacarpal",
+    "en": "attachment of the deep transverse metacarpal ligament to the second metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -6361,7 +6361,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ngang sâu đốt bàn tay vào xương bàn tay III",
     "vi_alt": [],
-    "en": "attachment of deep transverse metacarpal ligament to the third metacarpal",
+    "en": "attachment of the deep transverse metacarpal ligament to the third metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -6384,7 +6384,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ngang sâu đốt bàn tay vào xương bàn tay IV",
     "vi_alt": [],
-    "en": "attachment of deep transverse metacarpal ligament to the fourth metacarpal",
+    "en": "attachment of the deep transverse metacarpal ligament to the fourth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -6407,7 +6407,7 @@
    "names": {
     "vi": "chỗ bám dây chằng ngang sâu đốt bàn tay vào xương bàn tay V",
     "vi_alt": [],
-    "en": "attachment of deep transverse metacarpal ligament to the fifth metacarpal",
+    "en": "attachment of the deep transverse metacarpal ligament to the fifth metacarpal",
     "vi_draft": false
    },
    "text": {
@@ -6430,7 +6430,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay gần vào đốt giữa ngón tay II",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the proximal interphalangeal joints of the hand to the middle phalanx of the index finger",
+    "en": "attachment of the articular capsules of the proximal interphalangeal joints of the hand to the middle phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -6453,7 +6453,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay gần vào đốt giữa ngón tay III",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the proximal interphalangeal joints of the hand to the middle phalanx of the middle finger",
+    "en": "attachment of the articular capsules of the proximal interphalangeal joints of the hand to the middle phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -6476,7 +6476,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay gần vào đốt giữa ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the proximal interphalangeal joints of the hand to the middle phalanx of the ring finger",
+    "en": "attachment of the articular capsules of the proximal interphalangeal joints of the hand to the middle phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -6499,7 +6499,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay gần vào đốt giữa ngón tay V",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the proximal interphalangeal joints of the hand to the middle phalanx of the little finger",
+    "en": "attachment of the articular capsules of the proximal interphalangeal joints of the hand to the middle phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -6522,7 +6522,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay gần vào đốt gần ngón tay II",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the proximal interphalangeal joints of the hand to the proximal phalanx of the index finger",
+    "en": "attachment of the articular capsules of the proximal interphalangeal joints of the hand to the proximal phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -6545,7 +6545,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay gần vào đốt gần ngón tay III",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the proximal interphalangeal joints of the hand to the proximal phalanx of the middle finger",
+    "en": "attachment of the articular capsules of the proximal interphalangeal joints of the hand to the proximal phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -6568,7 +6568,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay gần vào đốt gần ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the proximal interphalangeal joints of the hand to the proximal phalanx of the ring finger",
+    "en": "attachment of the articular capsules of the proximal interphalangeal joints of the hand to the proximal phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -6591,7 +6591,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay gần vào đốt gần ngón tay V",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the proximal interphalangeal joints of the hand to the proximal phalanx of the little finger",
+    "en": "attachment of the articular capsules of the proximal interphalangeal joints of the hand to the proximal phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -6614,7 +6614,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt xa ngón tay I",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the thumb",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the thumb",
     "vi_draft": false
    },
    "text": {
@@ -6637,7 +6637,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt xa ngón tay II",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the index finger",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -6660,7 +6660,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt xa ngón tay III",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the middle finger",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -6683,7 +6683,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt xa ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the ring finger",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -6706,7 +6706,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt xa ngón tay V",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the little finger",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the distal phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -6729,7 +6729,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt giữa ngón tay II",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the middle phalanx of the index finger",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the middle phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -6752,7 +6752,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt giữa ngón tay III",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the middle phalanx of the middle finger",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the middle phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -6775,7 +6775,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt giữa ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the middle phalanx of the ring finger",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the middle phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -6798,7 +6798,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt giữa ngón tay V",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the middle phalanx of the little finger",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the middle phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -6821,7 +6821,7 @@
    "names": {
     "vi": "chỗ bám bao khớp gian đốt ngón tay xa vào đốt gần ngón tay I",
     "vi_alt": [],
-    "en": "attachment of articular capsules of the distal interphalangeal joints of the hand to the proximal phalanx of the thumb",
+    "en": "attachment of the articular capsules of the distal interphalangeal joints of the hand to the proximal phalanx of the thumb",
     "vi_draft": false
    },
    "text": {
@@ -6844,7 +6844,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt xa ngón tay I",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the thumb",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the thumb",
     "vi_draft": false
    },
    "text": {
@@ -6867,7 +6867,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt xa ngón tay II",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the index finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -6890,7 +6890,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt xa ngón tay III",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the middle finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -6913,7 +6913,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt xa ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the ring finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -6936,7 +6936,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt xa ngón tay V",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the little finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the distal phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -6959,7 +6959,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt giữa ngón tay II",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the middle phalanx of the index finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the middle phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -6982,7 +6982,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt giữa ngón tay III",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the middle phalanx of the middle finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the middle phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -7005,7 +7005,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt giữa ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the middle phalanx of the ring finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the middle phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -7028,7 +7028,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt giữa ngón tay V",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the middle phalanx of the little finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the middle phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -7051,7 +7051,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt gần ngón tay I",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the thumb",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the thumb",
     "vi_draft": false
    },
    "text": {
@@ -7074,7 +7074,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt gần ngón tay II",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the index finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -7097,7 +7097,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt gần ngón tay III",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the middle finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -7120,7 +7120,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt gần ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the ring finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -7143,7 +7143,7 @@
    "names": {
     "vi": "chỗ bám dây chằng bên khớp gian đốt ngón tay vào đốt gần ngón tay V",
     "vi_alt": [],
-    "en": "attachment of collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the little finger",
+    "en": "attachment of the collateral ligaments of the interphalangeal joints of the hand to the proximal phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -7166,7 +7166,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt xa ngón tay I",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the thumb",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the thumb",
     "vi_draft": false
    },
    "text": {
@@ -7189,7 +7189,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt xa ngón tay II",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the index finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -7212,7 +7212,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt xa ngón tay III",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the middle finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -7235,7 +7235,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt xa ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the ring finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -7258,7 +7258,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt xa ngón tay V",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the little finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the distal phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -7281,7 +7281,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt giữa ngón tay II",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the middle phalanx of the index finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the middle phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -7304,7 +7304,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt giữa ngón tay III",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the middle phalanx of the middle finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the middle phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -7327,7 +7327,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt giữa ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the middle phalanx of the ring finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the middle phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -7350,7 +7350,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt giữa ngón tay V",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the middle phalanx of the little finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the middle phalanx of the little finger",
     "vi_draft": false
    },
    "text": {
@@ -7373,7 +7373,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt gần ngón tay I",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the thumb",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the thumb",
     "vi_draft": false
    },
    "text": {
@@ -7396,7 +7396,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt gần ngón tay II",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the index finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the index finger",
     "vi_draft": false
    },
    "text": {
@@ -7419,7 +7419,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt gần ngón tay III",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the middle finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the middle finger",
     "vi_draft": false
    },
    "text": {
@@ -7442,7 +7442,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt gần ngón tay IV",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the ring finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the ring finger",
     "vi_draft": false
    },
    "text": {
@@ -7465,7 +7465,7 @@
    "names": {
     "vi": "chỗ bám dây chằng gan tay khớp gian đốt ngón tay vào đốt gần ngón tay V",
     "vi_alt": [],
-    "en": "attachment of palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the little finger",
+    "en": "attachment of the palmar ligaments of the interphalangeal joints of the hand to the proximal phalanx of the little finger",
     "vi_draft": false
    },
    "text": {

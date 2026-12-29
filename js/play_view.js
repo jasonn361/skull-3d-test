@@ -3,8 +3,8 @@
 // turns only when there would be nothing to see from where one looks: the muscle is hidden, that is less than a third as much
 // of it shows as from its own side, or its movement is (it goes straight towards the eye). Else the angle stays as it is, and
 // the view only goes back as far as the movement needs.
-// A muscle that others cover from every side: what hides it goes see-through while the Play runs, as the other layers do in
-// "Only this", and comes back after; nothing is hidden or switched off (coordinator, 2026-12-22, after the person's "nothing
+// A muscle that others cover from every side: what hides it goes see-through while the Play runs, and comes back
+// after; nothing is hidden or switched off (coordinator, 2026-12-22, after the person's "nothing
 // moves": the Play of a voice box muscle showed nothing but a blue outline). Only that: the person, the same day: "Some of the
 // tendons disappear when the animation play loke the achilles heel", "Some animations ghost adjacent muscles", "Even the
 // muscles that are affected". So a part goes see-through only when it alone hides a good share of the muscle and one sees a

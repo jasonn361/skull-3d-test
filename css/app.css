@@ -336,7 +336,7 @@ body.list-open #parts-tab, body.list-open #stage-search { display: none; }
 #cut-bar[hidden] { display: none; }
 #cut-back { padding: 0 16px; border: 0; background: var(--on-bg); color: var(--on-text); font-weight: 650; cursor: pointer; }
 
-/* ---- the stage's foot: the spread's slider while spread, then the six views and Reset ---- */
+/* ---- the stage's foot: the switch of "Only this", the spread's slider while spread, then the six views and Reset ---- */
 #stage-foot {
   position: absolute; z-index: 9;
   left: calc(var(--foot-l, var(--stage-l, 64px)) + 12px); right: calc(max(var(--foot-r, var(--stage-r, 0px)), var(--safe-r)) + 12px);
@@ -363,6 +363,7 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #stage-foot.views-least .views-six button { flex: 1 1 auto; min-width: 0; padding: 0 2px; }
 #stage-foot.views-own .reset { position: absolute; right: 0; bottom: calc(100% + 8px); }
 #stage-foot.views-own #spread-amount { width: calc(100% - 54px); margin-right: 54px; padding: 0 12px; }
+#stage-foot.views-own #rest-pale { max-width: calc(100% - 54px); margin-right: 54px; }
 #stage-foot:is(.views-own, .foot-narrow) .spread-amount-word { display: none; }
 @media (max-width: 699px) { #stage-foot.views-own .views-six button { font-size: 13px; } }
 #stage-foot.views-gone .views-six { display: none; }
@@ -380,6 +381,12 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #spread-amount .spread-amount-word { flex: none; color: var(--muted); }
 #spread-range { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: var(--hl); touch-action: pan-x; }
 #spread-value { flex: none; min-width: 2.6em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* "Only this" is on: whether the other layers stand pale round the part (js/main.js syncRest) */
+#rest-pale {
+  display: flex; align-items: center; gap: 12px; max-width: 100%; min-height: 48px; padding: 4px 10px 4px 18px; border-radius: 24px;
+  background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--text); text-align: left; cursor: pointer;
+}
+#rest-pale[hidden], body.stage-least #rest-pale, body.rv-focus #rest-pale { display: none; }
 
 /* ---- the card: the right side of the window, top to bottom (wide); a sheet at the bottom
    (upright, further down). Its head: the stepper through the parts, the name; then the quiet lines,
@@ -615,10 +622,10 @@ h3.sec-head { margin: 0; }
 .menu-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0 8px; text-align: left; }
 .menu-toggle[aria-pressed] { background: transparent; color: inherit; }
 @media (hover: hover) { .menu-toggle:hover { background: var(--hover); } }
-.menu-toggle .switch { flex: none; position: relative; width: 46px; height: 28px; border-radius: 14px; background: var(--hover); border: 1px solid var(--muted); transition: background-color var(--t); }
-.menu-toggle .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform var(--t), background-color var(--t); }
-.menu-toggle[aria-pressed="true"] .switch { background: var(--on-bg); border-color: var(--on-bg); }
-.menu-toggle[aria-pressed="true"] .switch::after { transform: translateX(18px); background: var(--on-text); }
+.menu-toggle .switch, #rest-pale .switch { flex: none; position: relative; width: 46px; height: 28px; border-radius: 14px; background: var(--hover); border: 1px solid var(--muted); transition: background-color var(--t); }
+.menu-toggle .switch::after, #rest-pale .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform var(--t), background-color var(--t); }
+.menu-toggle[aria-pressed="true"] .switch, #rest-pale[aria-checked="true"] .switch { background: var(--on-bg); border-color: var(--on-bg); }
+.menu-toggle[aria-pressed="true"] .switch::after, #rest-pale[aria-checked="true"] .switch::after { transform: translateX(18px); background: var(--on-text); }
 .menu-link {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border-radius: 10px;
   font-size: 15px; color: var(--text); text-decoration: none; text-align: left; touch-action: manipulation;
@@ -880,7 +887,7 @@ html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.loo
   /* the views at the stage's left, Reset at its right */
   #stage-foot { align-items: stretch; }
   #views { justify-content: space-between; }
-  #spread-amount { align-self: center; }
+  #spread-amount, #rest-pale { align-self: center; }
   /* the list's chip stands with the search button, at the right */
   #topbar #stage-search { order: 4; }
   #topbar #parts-tab { order: 5; }
@@ -983,10 +990,10 @@ html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.loo
     forced-color-adjust: none; background: Highlight; color: HighlightText;
   }
   .menu-toggle[aria-pressed="true"] { background: Canvas; color: CanvasText; }
-  .menu-toggle .switch { forced-color-adjust: none; background: Canvas; border: 1px solid ButtonText; }
-  .menu-toggle[aria-pressed="true"] .switch { background: Highlight; border-color: Highlight; }
-  .menu-toggle .switch::after { forced-color-adjust: none; background: ButtonText; }
-  .menu-toggle[aria-pressed="true"] .switch::after { background: HighlightText; }
+  .menu-toggle .switch, #rest-pale .switch { forced-color-adjust: none; background: Canvas; border: 1px solid ButtonText; }
+  .menu-toggle[aria-pressed="true"] .switch, #rest-pale[aria-checked="true"] .switch { background: Highlight; border-color: Highlight; }
+  .menu-toggle .switch::after, #rest-pale .switch::after { forced-color-adjust: none; background: ButtonText; }
+  .menu-toggle[aria-pressed="true"] .switch::after, #rest-pale[aria-checked="true"] .switch::after { background: HighlightText; }
   #parts-tree .tr.on button:focus-visible { outline-color: HighlightText; }
 }
 
@@ -1500,6 +1507,7 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   #stage-foot #views { width: 100%; position: relative; }
   #stage-foot .reset { position: absolute; right: 0; bottom: calc(100% + 8px); }
   #stage-foot #spread-amount { width: calc(100% - 54px); margin-right: 54px; padding: 0 12px; }
+  #stage-foot #rest-pale { max-width: calc(100% - 54px); margin-right: 54px; }
   #stage-foot .spread-amount-word { display: none; }
   .card-actions button svg { display: none; }
   /* the card's section names in two rows of two */

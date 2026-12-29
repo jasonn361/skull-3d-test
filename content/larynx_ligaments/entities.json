@@ -29,7 +29,7 @@
    "layer": "ligament",
    "names": {
     "vi": "bao khớp nhẫn phễu",
-    "en": "capsule of the cricoarytenoid joint"
+    "en": "capsule of the crico-arytenoid joint"
    },
    "vi_status": "draft",
    "vi_sources": [
@@ -140,7 +140,7 @@
    "layer": "ligament",
    "names": {
     "vi": "dây chằng giáp nắp",
-    "en": "thyroepiglottic ligament"
+    "en": "thyro-epiglottic ligament"
    },
    "vi_status": "draft",
    "vi_sources": [
@@ -152,7 +152,7 @@
    "layer": "ligament",
    "names": {
     "vi": "dây chằng móng nắp",
-    "en": "hyoepiglottic ligament"
+    "en": "hyo-epiglottic ligament"
    },
    "vi_status": "draft",
    "vi_sources": [

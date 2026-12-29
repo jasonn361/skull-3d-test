@@ -22,8 +22,9 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, HERE)
+sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'ligaments')]
 import joints_lower_limb as J  # noqa: E402
+from tones import CARTILAGE  # noqa: E402   (reads it from js/tissue.js)
 
 MEMBER = J.MEMBER
 MODEL_STEM = 'cartilages'                 # models/lower_limb_joint_cartilages/cartilages_{level}.glb
@@ -34,11 +35,11 @@ AFTER = 'lower_limb_ligaments'            # registry place: the tree join needs 
 TREE_LAYER = 'ligament'
 TREE_JOIN = True                          # js/joined.js: listed inside the ligament member's joint groups
 # Shown with the ligament layer (the person's choice), but a cartilage is no ligament: its card's group line says
-# what it is, and it has one clear light blue in both looks (person, 2026-12-22: in the pale grey-white of the first
-# build the cartilage could not be told from the capsule and ligaments beside it). The blue is the one of the rib cartilages
-# in VTT's figure 3.10 (p. 52), which the app gives to every cartilage (js/tissue.js: change it there).
+# what it is, and it has the one colour of all cartilage in both looks (person, 2026-12-22: in the pale grey-white of the
+# first build the cartilage could not be told from the capsule and ligaments beside it). It stands in js/tissue.js: change
+# it there.
 PART = {'class': 'joint_cartilage', 'layer': 'ligament', 'material': 'ligament',
-        'color': '#87C7E0', 'natural': '#87C7E0'}
+        'color': CARTILAGE, 'natural': CARTILAGE}
 CLASSES = {'joint_cartilage': {'en': 'Joint cartilage', 'vi': 'Sụn khớp'}}
 CARD_TYPE = 'ligament'
 ENTITY_LAYER = 'bone'                     # Relations tab: on a bone's card it stands with the joints, not among the ligaments
@@ -101,12 +102,12 @@ SS = 'shepherd-seedhom-1999-cartilage-thickness'   # knee thicker than hip and a
 
 # ---- lines that many cards share (each card gets its own fact of it)
 NATURE = ('nature', 'composition', 'extra',
-          'Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.',
-          'Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.',
+          'Sụn khớp là sụn trong. Sụn này không có mạch máu và được nuôi dưỡng nhờ hoạt dịch.',
+          'Articular cartilage is hyaline cartilage. It is avascular and is nourished by the synovial fluid.',
           [TYH_G, TMA_SYN, WP_HY])
 ORDER = ('thickness_order', 'shape', 'extra',
          'Trong ba khớp lớn của chi dưới, sụn khớp gối dày nhất, rồi đến sụn khớp hông; sụn khớp cổ chân mỏng nhất.',
-         'Of the three large joints of the leg, the knee has the thickest articular cartilage, then the hip; the ankle has the thinnest.',
+         'Of the three large joints of the lower limb, the knee has the thickest articular cartilage, followed by the hip; the ankle has the thinnest.',
          [ADAM, SS])
 SMOOTH = [TYH_G, TMA_SYN, WP_SYN]         # the surface is made smooth; friction is reduced
 
@@ -124,10 +125,10 @@ CARDS = {
     'cart.acetabulum': {
         'facts': [
             covers('diện nguyệt của ổ cối, là phần ổ cối tiếp khớp với chỏm xương đùi.',
-                   'the lunate surface of the acetabulum, the part of the socket that meets the head of the femur.',
+                   'the lunate surface of the acetabulum, the part of the socket that articulates with the head of the femur.',
                    [TMA_HIP, WP_ACE, TYH]),
             does('làm mặt ổ cối trơn nhẵn, giảm ma sát khi chỏm xương đùi xoay trong ổ cối.',
-                 'makes the socket smooth and cuts friction as the head of the femur turns in it.', [TYH_G, TMA_SYN, WP_ACE]),
+                 'keeps the socket smooth and reduces friction as the head of the femur rotates in it.', [TYH_G, TMA_SYN, WP_ACE]),
             NATURE, ORDER],
         'also': ['f.hip_bone.acetabular_fossa.fat'],
     },
@@ -136,7 +137,7 @@ CARDS = {
             covers('toàn bộ chỏm xương đùi, trừ hõm chỏm đùi.',
                    'the whole head of the femur except the fovea.', [TMA_FEM, WP_FH, TYH]),
             does('làm mặt chỏm xương đùi trơn nhẵn, giảm ma sát khi chỏm xoay trong ổ cối.',
-                 'makes the head of the femur smooth and cuts friction as it turns in the socket.', [TYH_G, TMA_SYN, WP_HIP]),
+                 'keeps the head of the femur smooth and reduces friction as it rotates in the socket.', [TYH_G, TMA_SYN, WP_HIP]),
             NATURE, ORDER],
         'also': ['f.femur.fovea.identity'],
     },
@@ -147,17 +148,17 @@ CARDS = {
                    'the articular surfaces of the medial and lateral condyles of the femur, and the patellar surface in front.',
                    [TMA_KNEE, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi xương đùi chuyển động trên xương chày và khi xương bánh chè trượt trên xương đùi.',
-                 'makes the surface smooth and cuts friction as the femur moves on the tibia and the patella glides on the femur.',
+                 'keeps the surface smooth and reduces friction as the femur moves on the tibia and the patella glides on the femur.',
                  [TYH_G, TMA_SYN, WP_KNEE]),
             NATURE, ORDER],
         'also': ['f.femur.patellar_surface.groove'],
     },
     'cart.tibial_plateau': {
         'facts': [
-            covers('hai diện khớp trên của xương chày, mỗi mặt nằm trên một lồi cầu.',
+            covers('hai diện khớp trên của xương chày, mỗi diện nằm trên một lồi cầu.',
                    'the two superior articular surfaces of the tibia, one on each condyle.', [TMA_KNEE, TYH, VTT]),
             does('làm diện khớp trên của xương chày trơn nhẵn, giảm ma sát khi lồi cầu xương đùi chuyển động trên đó.',
-                 'makes the top of the tibia smooth and cuts friction as the condyles of the femur move on it.',
+                 'keeps the superior articular surfaces of the tibia smooth and reduces friction as the condyles of the femur move on them.',
                  [TYH_G, TMA_SYN, WP_KNEE]),
             NATURE, ORDER],
         'also': ['f.tibia.superior_articular_surface.medial_meniscus', 'f.tibia.superior_articular_surface.lateral_meniscus'],
@@ -165,26 +166,26 @@ CARDS = {
     'cart.patella': {
         'facts': [
             covers('mặt khớp ở mặt sau xương bánh chè.',
-                   'the articular surface on the back of the patella.', [WP_PAT, TMA_KNEE, TYH]),
+                   'the articular surface of the patella, on its posterior aspect.', [WP_PAT, TMA_KNEE, TYH]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi xương bánh chè trượt trên diện bánh chè của xương đùi.',
-                 'makes the surface smooth and cuts friction as the patella glides on the patellar surface of the femur.',
+                 'keeps the surface smooth and reduces friction as the patella glides on the patellar surface of the femur.',
                  [TYH_G, TMA_SYN, WP_KNEE]),
             ('thickest', 'shape', 'extra',
              'Đây là một trong những lớp sụn khớp dày nhất cơ thể: ở người lớn có thể dày tới 5 đến 6 mm.',
-             'It is among the thickest articular cartilage in the body: up to 5 to 6 mm in adults.', [WP_PAT, RP_PAT]),
+             'It is among the thickest articular cartilages in the body: up to 5 to 6 mm thick in adults.', [WP_PAT, RP_PAT]),
             ('bare_apex', 'shape', 'extra',
              'Sụn chỉ phủ phần trên của mặt sau; phần dưới, ở sau đỉnh xương bánh chè, không có sụn.',
-             'It covers only the upper part of the back of the bone; the lower part, behind the apex, is bare.', [WP_PAT, SUM_PAT, VTT]),
+             'It covers only the upper part of the posterior surface; the lower part, behind the apex, is not covered by cartilage.', [WP_PAT, SUM_PAT, VTT]),
             NATURE],
         'also': ['f.patella.articular_surface.ridge'],
     },
     # ---------------------------------------------------------------- superior tibiofibular joint
     'cart.fibular_facet_of_tibia': {
         'facts': [
-            covers('diện khớp mác của xương chày, ở phía sau dưới lồi cầu ngoài.',
-                   'the fibular articular facet of the tibia, below and behind the lateral condyle.', [TMA_TF, WP_STF, TYH, VTT]),
+            covers('diện khớp mác của xương chày, ở phần sau dưới của lồi cầu ngoài.',
+                   'the fibular articular facet of the tibia, on the posteroinferior aspect of the lateral condyle.', [TMA_TF, WP_STF, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi chỏm xương mác trượt nhẹ trên xương chày.',
-                 'makes the facet smooth and cuts friction as the head of the fibula glides a little on the tibia.',
+                 'keeps the facet smooth and reduces friction as the head of the fibula glides slightly on the tibia.',
                  [TYH_G, TMA_SYN, TMA_TF]),
             NATURE],
     },
@@ -193,7 +194,7 @@ CARDS = {
             covers('diện khớp chỏm mác, ở phía trong chỏm xương mác.',
                    'the articular facet of the head of the fibula, on its medial side.', [TMA_TF, WP_STF, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi chỏm xương mác trượt nhẹ trên xương chày.',
-                 'makes the facet smooth and cuts friction as the head of the fibula glides a little on the tibia.',
+                 'keeps the facet smooth and reduces friction as the head of the fibula glides slightly on the tibia.',
                  [TYH_G, TMA_SYN, TMA_TF]),
             NATURE],
     },
@@ -204,7 +205,7 @@ CARDS = {
                    'the inferior articular surface of the tibia and the articular facet of the medial malleolus.',
                    [TMA_ANK, WP_ANK, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi ròng rọc xương sên chuyển động dưới xương chày.',
-                 'makes the surface smooth and cuts friction as the trochlea of the talus moves under the tibia.',
+                 'keeps the surface smooth and reduces friction as the trochlea of the talus moves under the tibia.',
                  [TYH_G, TMA_SYN, WP_ANK]),
             NATURE, ORDER],
         'also': ['f.tibia.fibular_notch.syndesmosis'],
@@ -215,17 +216,17 @@ CARDS = {
                    'the malleolar articular facet, on the medial side of the lateral malleolus of the fibula.',
                    [TMA_ANK, WP_ANK, TYH, VTT]),
             does('làm mặt khớp trơn nhẵn, giảm ma sát khi mặt ngoài ròng rọc xương sên trượt trên mắt cá ngoài.',
-                 'makes the facet smooth and cuts friction as the lateral side of the trochlea of the talus glides on the malleolus.',
+                 'keeps the facet smooth and reduces friction as the lateral side of the trochlea of the talus glides on the malleolus.',
                  [TYH_G, TMA_SYN, WP_ANK]),
             NATURE, ORDER],
     },
     'cart.trochlea_of_talus': {
         'facts': [
-            covers('ròng rọc xương sên: mặt trên, diện mắt cá trong và diện mắt cá ngoài.',
-                   'the trochlea of the talus: its upper surface and its medial and lateral malleolar surfaces.',
+            covers('ròng rọc xương sên, gồm mặt trên, diện mắt cá trong và diện mắt cá ngoài.',
+                   'the trochlea of the talus, namely its superior surface and its medial and lateral malleolar surfaces.',
                    [TYH, VTT, TMA_ANK, WP_ANK]),
             does('làm ròng rọc xương sên trơn nhẵn, giảm ma sát khi xương sên chuyển động giữa xương chày và hai mắt cá.',
-                 'makes the trochlea smooth and cuts friction as the talus moves between the tibia and the two malleoli.',
+                 'keeps the trochlea smooth and reduces friction as the talus moves between the tibia and the two malleoli.',
                  [TYH_G, TMA_SYN, WP_ANK]),
             NATURE, ORDER],
         'also': ['f.talus.trochlea.wider_front'],
@@ -234,10 +235,10 @@ CARDS = {
     'cart.subtalar': {
         'facts': [
             covers('mặt khớp gót sau ở mặt dưới thân xương sên và mặt khớp sên sau ở mặt trên xương gót.',
-                   'the posterior calcaneal facet under the body of the talus and the posterior talar facet on top of the calcaneus.',
+                   'the posterior calcaneal facet on the inferior surface of the body of the talus and the posterior talar facet on the superior surface of the calcaneus.',
                    [TMA_SUB, WP_TALUS, TYH]),
             does('làm hai mặt khớp trơn nhẵn, giảm ma sát giữa xương sên và xương gót khi bàn chân nghiêng vào trong và ra ngoài.',
-                 'makes the two facets smooth and cuts friction between the talus and the calcaneus as the foot turns in and out.',
+                 'keeps the two facets smooth and reduces friction between the talus and the calcaneus during inversion and eversion of the foot.',
                  [TYH_G, TMA_SYN, TMA_SUB, WP_SUB]),
             NATURE],
     },
@@ -247,57 +248,57 @@ CARDS = {
                    'the head of the talus, the talar surface of the navicular and the anterior and middle talar facets of the calcaneus.',
                    [WP_TCN, TYH]),
             does('làm các mặt khớp trơn nhẵn, giảm ma sát khi chỏm xương sên xoay trong ổ do xương ghe và xương gót tạo nên.',
-                 'makes the surfaces smooth and cuts friction as the head of the talus turns in the socket of the navicular and the calcaneus.',
+                 'keeps the surfaces smooth and reduces friction as the head of the talus rotates in the socket formed by the navicular and the calcaneus.',
                  [TYH_G, TMA_SYN, WP_TCN]),
             NATURE],
     },
     'cart.calcaneocuboid': {
         'facts': [
             covers('mặt khớp hộp ở đầu trước xương gót và mặt khớp gót của xương hộp.',
-                   'the cuboid surface at the front of the calcaneus and the calcaneal surface of the cuboid.',
+                   'the cuboid surface at the anterior end of the calcaneus and the calcaneal surface of the cuboid.',
                    [WP_CC, WP_CAL, TYH]),
             does('làm hai mặt khớp trơn nhẵn, giảm ma sát giữa xương gót và xương hộp.',
-                 'makes the two surfaces smooth and cuts friction between the calcaneus and the cuboid.', [TYH_G, TMA_SYN, WP_SYN]),
+                 'keeps the two surfaces smooth and reduces friction between the calcaneus and the cuboid.', [TYH_G, TMA_SYN, WP_SYN]),
             NATURE],
     },
     'cart.cuneonavicular': {
         'facts': [
             covers('các mặt khớp giữa xương ghe và ba xương chêm.',
                    'the facets between the navicular and the three cuneiforms.', [WP_CN, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ trên nhau.',
-                 'makes the facets smooth and cuts friction as these bones glide a little on each other.', [TYH_G, TMA_SYN, WP_CN]),
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ lên nhau.',
+                 'keeps the facets smooth and reduces friction as these bones glide slightly on each other.', [TYH_G, TMA_SYN, WP_CN]),
             NATURE],
     },
     'cart.intercuneiform': {
         'facts': [
             covers('các mặt khớp giữa ba xương chêm với nhau.',
                    'the facets between the three cuneiforms.', [WP_IC, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương chêm trượt nhẹ trên nhau.',
-                 'makes the facets smooth and cuts friction as the cuneiforms glide a little on each other.', [TYH_G, TMA_SYN, WP_IC]),
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương chêm trượt nhẹ lên nhau.',
+                 'keeps the facets smooth and reduces friction as the cuneiforms glide slightly on each other.', [TYH_G, TMA_SYN, WP_IC]),
             NATURE],
     },
     'cart.cuneocuboid': {
         'facts': [
             covers('các mặt khớp giữa xương chêm ngoài và xương hộp.',
                    'the facets between the lateral cuneiform and the cuboid.', [WP_IC, 'wp-cuboid']),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi hai xương trượt nhẹ trên nhau.',
-                 'makes the facets smooth and cuts friction as the two bones glide a little on each other.', [TYH_G, TMA_SYN, WP_IC]),
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi hai xương trượt nhẹ lên nhau.',
+                 'keeps the facets smooth and reduces friction as the two bones glide slightly on each other.', [TYH_G, TMA_SYN, WP_IC]),
             NATURE],
     },
     'cart.tarsometatarsal': {
         'facts': [
             covers('các mặt khớp giữa ba xương chêm và xương hộp với nền năm xương đốt bàn chân.',
-                   'the facets between the three cuneiforms and the cuboid and the bases of the five metatarsals.', [WP_TMT, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ trên nhau.',
-                 'makes the facets smooth and cuts friction as these bones glide a little on each other.', [TYH_G, TMA_SYN, WP_TMT]),
+                   'the facets by which the three cuneiforms and the cuboid articulate with the bases of the five metatarsals.', [WP_TMT, TYH]),
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ lên nhau.',
+                 'keeps the facets smooth and reduces friction as these bones glide slightly on each other.', [TYH_G, TMA_SYN, WP_TMT]),
             NATURE],
     },
     'cart.intermetatarsal': {
         'facts': [
             covers('các mặt khớp ở mặt bên của nền các xương đốt bàn chân kề nhau.',
-                   'the facets on the sides of the bases of neighbouring metatarsals.', [WP_IMT, TYH]),
-            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn chân trượt nhẹ trên nhau.',
-                 'makes the facets smooth and cuts friction as the bases of the metatarsals glide a little on each other.',
+                   'the facets on the sides of the bases of adjacent metatarsals.', [WP_IMT, TYH]),
+            does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn chân trượt nhẹ lên nhau.',
+                 'keeps the facets smooth and reduces friction as the bases of the metatarsals glide slightly on each other.',
                  [TYH_G, TMA_SYN, WP_IMT]),
             NATURE],
     },
@@ -307,16 +308,16 @@ CARDS = {
                    'the heads of the metatarsals and the bases of the proximal phalanges; at the big toe also the facets of the two sesamoid bones.',
                    [WP_MTP, TYH, 'wp-first-metatarsal']),
             does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các ngón chân cử động trên chỏm xương đốt bàn chân.',
-                 'makes the surfaces smooth and cuts friction as the toes move on the heads of the metatarsals.', [TYH_G, TMA_SYN, WP_SYN]),
+                 'keeps the surfaces smooth and reduces friction as the toes move on the heads of the metatarsals.', [TYH_G, TMA_SYN, WP_SYN]),
             NATURE],
         'also': ['f.sesamoids_foot.grooves'],
     },
     'cart.interphalangeal_foot': {
         'facts': [
-            covers('chỏm và nền các đốt ngón chân ở những chỗ chúng tiếp khớp với nhau.',
-                   'the heads and bases of the phalanges of the toes where they meet.', [WP_IP, TYH]),
+            covers('chỏm và nền các đốt ngón chân ở những chỗ các đốt tiếp khớp với nhau.',
+                   'the heads and bases of the phalanges of the toes where they articulate.', [WP_IP, TYH]),
             does('làm các mặt khớp trơn nhẵn, giảm ma sát khi các đốt ngón chân gấp và duỗi.',
-                 'makes the surfaces smooth and cuts friction as the toes bend and straighten.', [TYH_G, TMA_SYN, WP_IP]),
+                 'keeps the surfaces smooth and reduces friction as the toes flex and extend.', [TYH_G, TMA_SYN, WP_IP]),
             NATURE],
     },
 }

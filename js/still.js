@@ -3,6 +3,7 @@
 // viewer are used; nothing here keeps a canvas (the short-lived one is let go at once).
 import { shared } from './cel-material.js';
 import { PLACES } from './places.js';
+import { KEEP } from './far.js';
 
 export const STILL_LONG = 2048; // the longest side of a still, in pixels
 export const STILL_QUALITY = 0.85;
@@ -28,10 +29,17 @@ export function modelVersion( app ) {
 export function currentView( app ) {
   const v = app.viewer, s = app.state;
   const round = ( a ) => a.map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
+  // (only: "Only this" is on, since 2026-12-28: the parts it keeps, the layer it hides, whether the others stand pale round
+  // them. hidden is what it always was, the parts of that layer and what was hidden before: with every part of the whole
+  // body in it a picture's view would be too long to be kept, PIC_VIEW_MAX in js/notes_store.js)
+  const parts = [ ...v.parts ].filter( ( [ , p ] ) => ! p.aux ), only = v.keeping && v._rest;
+  // (gone: which parts of the layer it hides were hidden before it)
+  const gone = only ? [ ...only.gone ].filter( ( id ) => v.parts.get( id )?.hidden && v._spreadKind( id ) === only.kind ) : [];
   return {
     cam: round( v.camera.position.toArray() ), target: round( v.controls.target.toArray() ), fov: v.camera.fov,
     w: v.width, h: v.height, ratio: v.highRatio, section: app.section.id, level: v.level,
-    hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ), keeping: v.keeping || null,
+    hidden: parts.filter( ( [ , p ] ) => p.hidden && ! v.isRest( p, true ) ).map( ( [ id ] ) => id ), keeping: v.keeping || null,
+    ...( only ? { only: { ids: parts.filter( ( [ , p ] ) => ! p.hidden ).map( ( [ id ] ) => id ), kind: only.kind, pale: v.restPale, ...( gone.length ? { gone } : {} ) } } : {} ),
     selected: v.selected || null, apart: { on: !! v.apart.on, id: v.apart.id || null, ...( v.spreadThen ? {} : { way: SPREAD_WAY } ) },
     look: { mode: s.look, theme: s.theme, outlines: !! s.outlines },
     pins: { on: s.landmarks === true, open: ( app.landmarks && app.landmarks.active ) || null },
@@ -67,6 +75,24 @@ function paintBackdrop( ctx, w, h ) {
 // use( canvas, w, h, ratio ): given the drawn 3D canvas instead of making the JPEG; its result is returned.
 // part: { crop: [ u0, v0, u1, v1 ] (of the whole view; may reach past its edges), w, h (CSS px), ratio }: only that
 // piece of the view is drawn, w x h large at that ratio, whatever the zoom is (a label page's picture).
+// seen: a picture of the view as it stands (so without a size of its own): from far off it has as few lines as the view has.
+// Everything else is a figure, which keeps its lines however small it is drawn (js/far.js)
+// A figure shows its parts in their own colours and nothing else, also one that the view itself hides or draws pale ("Only this").
+// keep: a Set of part ids. (Painting a landmark's bone, regions.setDisplay, may set every part's visibility again: call it after that)
+export function showAlone( v, keep ) {
+  for ( const [ id, p ] of v.parts ) {
+    if ( ! p.mesh ) continue;
+    const was = p.mesh.visible, on = p.mesh.visible = keep.has( id ) && ! p.missing;
+    if ( p.hullMesh && ( ! on || ! v.outlines ) ) p.hullMesh.visible = false;
+    else if ( p.hullMesh && ! was ) p.hullMesh.visible = ! v.fallback;
+  }
+}
+// the pale rest steps back until the function given back is called
+export function noPale( v ) {
+  if ( ! v.keeping || ! v.restPale ) return () => {};
+  v.restPale = false; v.applyVisibility();
+  return () => { if ( v.keeping ) { v.restPale = true; v.applyVisibility(); } };
+}
 // 2026-12-16 (his ask: the model beside the notes): the small model in a note page's corner borrows
 // the 3D view's renderer; anything else that draws with it (a still, a picture turned in place, a
 // view shown) first takes it back (the corner model comes again a little later)
@@ -76,7 +102,7 @@ export function freeViewer( app ) {
   app.viewLease = null;
   try { f(); } catch ( e ) { /* given back as far as it could be */ }
 }
-export function takeStill( app, size = null, use = null, part = null ) {
+export function takeStill( app, size = null, use = null, part = null, seen = ! size ) {
   freeViewer( app );
   if ( ! canTakeStill( app ) ) return null;
   const v = app.viewer, r = v.renderer, cam = v.camera;
@@ -88,6 +114,7 @@ export function takeStill( app, size = null, use = null, part = null ) {
   const ratio = part ? Math.min( part.ratio, STILL_LONG / Math.max( dw, dh ) ) : Math.min( v.highRatio, STILL_LONG / Math.max( w, h ) );
   let url = null, out = null;
   const c = document.createElement( 'canvas' );
+  shared.uNearer.value = ! seen ? KEEP : part ? h * ( part.crop[ 3 ] - part.crop[ 1 ] ) / dh : 1;
   try {
     r.setPixelRatio( ratio );
     if ( resized ) { r.setSize( dw, dh, false ); shared.uViewport.value.set( dw, dh ); }
@@ -109,6 +136,7 @@ export function takeStill( app, size = null, use = null, part = null ) {
     }
   } catch ( e ) { url = null; out = null; } finally {
     c.width = 1; c.height = 1;
+    shared.uNearer.value = 1;
     r.setPixelRatio( was.ratio );
     if ( resized ) { r.setSize( was.vw, was.vh, false ); shared.uViewport.value.copy( was.vp ); }
     cam.aspect = was.aspect;
@@ -127,7 +155,10 @@ export function showView( app, view ) {
   freeViewer( app );
   if ( ! view || view.section !== app.section.id ) return false;
   const v = app.viewer;
-  if ( Array.isArray( view.hidden ) ) v.setHidden( view.hidden.filter( ( id ) => v.parts.has( id ) ) );
+  const hidden = Array.isArray( view.hidden ) && view.hidden.filter( ( id ) => v.parts.has( id ) ), only = view.only;
+  // (in one step: with the other layers back for a moment, the finest files of a part alone would be dropped for them)
+  if ( hidden ) v.restPale = !! ( only ? only.pale : app.state.restPale );
+  if ( hidden && ! ( only && Array.isArray( only.ids ) && v.keepOnly( only.ids, only.kind, [ ...hidden.filter( ( id ) => v._spreadKind( id ) !== only.kind ), ...only.gone || [] ] ) ) ) v.setHidden( hidden );
   const sel = view.selected && v.parts.has( view.selected ) ? view.selected : null;
   if ( sel !== ( v.selected || null ) ) v.select( sel );
   // (a view from before one layer alone opened up as well: spread the way it was, see SPREAD_WAY)

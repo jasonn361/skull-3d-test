@@ -21,8 +21,8 @@
    ]
   },
   "gluteus_medius": {
-   "en": "Keeps the pelvis level when standing on one leg, so each step of walking does not tip the pelvis to the other side.",
-   "vi": "Giữ khung chậu thăng bằng khi đứng một chân, nên mỗi bước đi khung chậu không bị lệch sang bên kia.",
+   "en": "Keeps the pelvis level when standing on one leg, so that the pelvis does not drop on the other side with each step.",
+   "vi": "Giữ khung chậu thăng bằng khi đứng một chân, nhờ đó khung chậu không nghiêng sang bên đối diện ở mỗi bước đi.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/gluteal-region/",
     "https://en.wikipedia.org/wiki/Gluteus_medius_muscle"
@@ -167,8 +167,8 @@
    ]
   },
   "iliacus": {
-   "en": "With psoas it is the strongest flexor of the hip: it swings the leg forward in each step and lifts the trunk when sitting up.",
-   "vi": "Cùng cơ thắt lưng lớn là cơ gấp hông mạnh nhất: đưa chân ra trước mỗi bước đi và nâng thân khi ngồi dậy.",
+   "en": "With psoas major it is the strongest flexor of the hip: it swings the leg forwards in each step and lifts the trunk when sitting up.",
+   "vi": "Cùng với cơ thắt lưng lớn, đây là cơ gấp hông mạnh nhất: đưa chân ra trước ở mỗi bước đi và nâng thân khi ngồi dậy.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Iliacus_muscle"
@@ -183,8 +183,8 @@
    ]
   },
   "psoas_major": {
-   "en": "The main flexor of the hip: it swings the leg forward in each step and helps hold the lumbar spine upright.",
-   "vi": "Cơ gấp hông chính: đưa chân ra trước mỗi bước đi và góp phần giữ cột sống thắt lưng thẳng.",
+   "en": "The main flexor of the hip: it swings the leg forwards in each step and helps hold the lumbar spine upright.",
+   "vi": "Cơ gấp hông chính: đưa chân ra trước ở mỗi bước đi và góp phần giữ thẳng cột sống thắt lưng.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Psoas_major_muscle"
@@ -215,7 +215,7 @@
    ]
   },
   "rectus_femoris": {
-   "en": "Straightens the knee and also bends the hip: it kicks a ball and lifts the leg forward.",
+   "en": "Straightens the knee and also bends the hip: used to kick a ball and to lift the leg forwards.",
    "vi": "Duỗi gối và gấp hông: dùng khi đá bóng và đưa chân ra trước.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment/",
@@ -232,7 +232,7 @@
   },
   "vastus_lateralis": {
    "en": "Part of the quadriceps, the only group that straightens the knee: needed to stand up, climb stairs and keep the knee from buckling.",
-   "vi": "Một phần cơ tứ đầu đùi, nhóm duy nhất duỗi gối: cần để đứng dậy, leo cầu thang và giữ gối không khuỵu.",
+   "vi": "Một phần của cơ tứ đầu đùi, nhóm cơ duy nhất duỗi gối: cần để đứng dậy, leo cầu thang và giữ gối không khuỵu.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Vastus_lateralis_muscle"
@@ -248,7 +248,7 @@
   },
   "vastus_medialis": {
    "en": "Part of the quadriceps that straightens the knee; it also keeps the patella running straight in its groove.",
-   "vi": "Một phần cơ tứ đầu đùi duỗi gối; còn giữ xương bánh chè chạy đúng rãnh.",
+   "vi": "Một phần của cơ tứ đầu đùi, có tác dụng duỗi gối; cơ này còn giữ cho xương bánh chè trượt đúng rãnh.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Vastus_medialis_muscle"
@@ -264,7 +264,7 @@
   },
   "vastus_intermedius": {
    "en": "Part of the quadriceps, the only group that straightens the knee when standing up and climbing stairs.",
-   "vi": "Một phần cơ tứ đầu đùi, nhóm duy nhất duỗi gối khi đứng dậy và leo cầu thang.",
+   "vi": "Một phần của cơ tứ đầu đùi, nhóm cơ duy nhất duỗi gối khi đứng dậy và leo cầu thang.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Vastus_intermedius_muscle"
@@ -279,7 +279,7 @@
    ]
   },
   "pectineus": {
-   "en": "Brings the thigh in and bends the hip; it helps swing the leg forward.",
+   "en": "Brings the thigh in and bends the hip; it helps swing the leg forwards.",
    "vi": "Khép đùi và gấp hông; góp phần đưa chân ra trước.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/medial-compartment/",
@@ -328,7 +328,7 @@
   },
   "adductor_magnus": {
    "en": "The largest adductor: brings the thigh in, and its hamstring part helps straighten the hip.",
-   "vi": "Cơ khép lớn nhất: khép đùi, phần ụ ngồi góp phần duỗi hông.",
+   "vi": "Cơ lớn nhất trong nhóm cơ khép: khép đùi; phần ụ ngồi góp phần duỗi hông.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/medial-compartment/",
     "https://en.wikipedia.org/wiki/Adductor_magnus_muscle"
@@ -359,8 +359,8 @@
    ]
   },
   "semitendinosus": {
-   "en": "A hamstring: straightens the hip and bends the knee, as when pushing off in running; its tendon is used to rebuild knee ligaments.",
-   "vi": "Một cơ ụ ngồi – cẳng chân: duỗi hông và gấp gối, như khi đạp chân lúc chạy; gân của nó được dùng để tái tạo dây chằng gối.",
+   "en": "A hamstring: straightens the hip and bends the knee, as when pushing off in running; its tendon is used to reconstruct ligaments of the knee.",
+   "vi": "Một cơ ụ ngồi – cẳng chân: duỗi hông và gấp gối, như khi đạp chân lúc chạy; gân cơ này được dùng để tái tạo dây chằng gối.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/hamstrings/",
     "https://en.wikipedia.org/wiki/Semitendinosus_muscle"
@@ -391,8 +391,8 @@
    ]
   },
   "biceps_femoris": {
-   "en": "A hamstring: straightens the hip and bends the knee; hamstring strains in sprinters most often hit this muscle.",
-   "vi": "Một cơ ụ ngồi – cẳng chân: duỗi hông và gấp gối; căng cơ ở vận động viên chạy nước rút hay gặp ở cơ này.",
+   "en": "A hamstring: straightens the hip and bends the knee; hamstring strains in sprinters most often affect this muscle.",
+   "vi": "Một cơ ụ ngồi – cẳng chân: duỗi hông và gấp gối; ở vận động viên chạy nước rút, chấn thương căng cơ hay gặp ở cơ này.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/thigh/hamstrings/",
     "https://en.wikipedia.org/wiki/Biceps_femoris_muscle"
@@ -423,8 +423,8 @@
    ]
   },
   "tibialis_anterior": {
-   "en": "Lifts the front of the foot, so the toes clear the ground with each step of walking.",
-   "vi": "Nâng mũi bàn chân để ngón chân không vấp đất mỗi bước đi.",
+   "en": "Lifts the front of the foot, so that the toes clear the ground with each step.",
+   "vi": "Nâng mũi bàn chân để các ngón chân không quệt xuống đất ở mỗi bước đi.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Tibialis_anterior_muscle"
@@ -455,7 +455,7 @@
    ]
   },
   "extensor_hallucis_longus": {
-   "en": "Lifts the big toe and the front of the foot when walking.",
+   "en": "Lifts the great toe and the front of the foot when walking.",
    "vi": "Nâng ngón chân cái và mũi bàn chân khi đi.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/anterior-compartment/",
@@ -474,7 +474,7 @@
   },
   "fibularis_tertius": {
    "en": "Lifts and turns out the foot; it helps the foot clear the ground in walking.",
-   "vi": "Nâng và xoay ngoài bàn chân; giúp bàn chân không vấp đất khi đi.",
+   "vi": "Nâng bàn chân và nghiêng bàn chân ra ngoài; giúp bàn chân không quệt xuống đất khi đi.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/anterior-compartment/",
     "https://en.wikipedia.org/wiki/Fibularis_tertius_muscle"
@@ -507,7 +507,7 @@
    ]
   },
   "fibularis_brevis": {
-   "en": "Turns the sole outwards; it guards the ankle against the common inward sprain.",
+   "en": "Turns the sole outwards; it protects the ankle against the common inversion sprain.",
    "vi": "Xoay lòng bàn chân ra ngoài; bảo vệ cổ chân khỏi kiểu bong gân lật vào trong thường gặp.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/lateral-compartment/",
@@ -525,7 +525,7 @@
   },
   "gastrocnemius": {
    "en": "With soleus it lifts the heel: the push-off of every step in walking and running.",
-   "vi": "Cùng cơ dép nâng gót chân: lực đẩy của mỗi bước khi đi và chạy.",
+   "vi": "Cùng cơ dép nâng gót chân, tạo lực đẩy cho mỗi bước khi đi và chạy.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/posterior-compartment/",
     "https://en.wikipedia.org/wiki/Gastrocnemius_muscle"
@@ -542,8 +542,8 @@
    ]
   },
   "soleus": {
-   "en": "Lifts the heel and keeps the body from falling forward while standing; it also pumps blood back from the leg veins.",
-   "vi": "Nâng gót chân và giữ thân không ngã ra trước khi đứng; còn bơm máu tĩnh mạch cẳng chân trở về.",
+   "en": "Lifts the heel and keeps the body from falling forwards while standing; it also pumps blood back from the leg veins.",
+   "vi": "Nâng gót chân và giữ thân không ngã ra trước khi đứng; cơ này còn bơm máu tĩnh mạch từ cẳng chân về tim.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/posterior-compartment/",
     "https://en.wikipedia.org/wiki/Soleus_muscle"
@@ -563,8 +563,8 @@
    ]
   },
   "plantaris": {
-   "en": "A small, weak helper of gastrocnemius in lifting the heel and bending the knee.",
-   "vi": "Cơ nhỏ, yếu hỗ trợ cơ bụng chân nâng gót và gấp gối.",
+   "en": "A small, weak muscle that assists gastrocnemius in lifting the heel and bending the knee.",
+   "vi": "Cơ nhỏ và yếu, hỗ trợ cơ bụng chân nâng gót và gấp gối.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/posterior-compartment/",
     "https://en.wikipedia.org/wiki/Plantaris_muscle"
@@ -611,8 +611,8 @@
    ]
   },
   "flexor_hallucis_longus": {
-   "en": "Bends the big toe for the final push-off of each step.",
-   "vi": "Gấp ngón chân cái cho lực đẩy cuối của mỗi bước đi.",
+   "en": "Bends the great toe for the final push-off of each step.",
+   "vi": "Gấp ngón chân cái, tạo lực đẩy cuối cùng của mỗi bước đi.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/posterior-compartment/",
     "https://en.wikipedia.org/wiki/Flexor_hallucis_longus_muscle"
@@ -629,8 +629,8 @@
    ]
   },
   "tibialis_posterior": {
-   "en": "Turns the sole inwards and holds up the medial arch of the foot; when it fails the foot goes flat.",
-   "vi": "Xoay lòng bàn chân vào trong và giữ vòm gan chân trong; khi cơ hỏng, bàn chân bị bẹt.",
+   "en": "Turns the sole inwards and holds up the medial arch of the foot; when it fails, the foot becomes flat.",
+   "vi": "Xoay lòng bàn chân vào trong và giữ vòm gan chân trong; khi cơ này mất chức năng, bàn chân bị bẹt.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/leg/posterior-compartment/",
     "https://en.wikipedia.org/wiki/Tibialis_posterior_muscle"
@@ -646,7 +646,7 @@
    ]
   },
   "extensor_digitorum_brevis": {
-   "en": "Helps straighten toes two to four.",
+   "en": "Helps straighten the second to fourth toes.",
    "vi": "Hỗ trợ duỗi các ngón chân II đến IV.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/foot/",
@@ -662,7 +662,7 @@
    ]
   },
   "extensor_hallucis_brevis": {
-   "en": "Helps straighten the big toe.",
+   "en": "Helps straighten the great toe.",
    "vi": "Hỗ trợ duỗi ngón chân cái.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/foot/",
@@ -680,7 +680,7 @@
    ]
   },
   "abductor_hallucis": {
-   "en": "Moves the big toe away from the others and supports the medial arch of the foot.",
+   "en": "Moves the great toe away from the others and supports the medial arch of the foot.",
    "vi": "Dạng ngón chân cái và đỡ vòm gan chân trong.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/foot/",
@@ -712,7 +712,7 @@
    ]
   },
   "abductor_digiti_minimi": {
-   "en": "Moves the little toe out and supports the lateral arch of the foot.",
+   "en": "Moves the little toe away from the others and supports the lateral arch of the foot.",
    "vi": "Dạng ngón chân út và đỡ vòm gan chân ngoài.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/foot/",
@@ -728,7 +728,7 @@
    ]
   },
   "quadratus_plantae": {
-   "en": "Straightens the pull of the long toe flexor so the toes bend straight.",
+   "en": "Straightens the line of pull of flexor digitorum longus so that the toes bend straight.",
    "vi": "Chỉnh hướng kéo của cơ gấp các ngón chân dài để các ngón gấp thẳng.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/foot/",
@@ -744,7 +744,7 @@
    ]
   },
   "lumbricals": {
-   "en": "Bend the toes at the knuckle joints and straighten them at the joints between the phalanges.",
+   "en": "Bend the toes at the metatarsophalangeal joints and straighten them at the interphalangeal joints.",
    "vi": "Gấp các ngón chân ở khớp bàn – đốt và duỗi ở các khớp gian đốt.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/foot/",
@@ -760,7 +760,7 @@
    ]
   },
   "flexor_hallucis_brevis": {
-   "en": "Bends the big toe at its knuckle joint for push-off.",
+   "en": "Bends the great toe at its metatarsophalangeal joint for push-off.",
    "vi": "Gấp ngón chân cái ở khớp bàn – đốt khi đẩy chân.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/foot/",
@@ -778,7 +778,7 @@
    ]
   },
   "adductor_hallucis": {
-   "en": "Pulls the big toe towards the second toe and supports the transverse arch of the foot.",
+   "en": "Pulls the great toe towards the second toe and supports the transverse arch of the foot.",
    "vi": "Khép ngón chân cái về phía ngón II và đỡ vòm ngang gan chân.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/foot/",
@@ -794,7 +794,7 @@
    ]
   },
   "flexor_digiti_minimi_brevis": {
-   "en": "Bends the little toe at its knuckle joint.",
+   "en": "Bends the little toe at its metatarsophalangeal joint.",
    "vi": "Gấp ngón chân út ở khớp bàn – đốt.",
    "sources": [
     "https://teachmeanatomy.info/lower-limb/muscles/foot/",
@@ -844,7 +844,7 @@
   },
   "pectoralis_major": {
    "en": "Brings the arm across the chest and turns it in: used to push, throw and climb.",
-   "vi": "Khép cánh tay vắt qua ngực và xoay vào trong: dùng khi đẩy, ném và leo trèo.",
+   "vi": "Khép và đưa cánh tay bắt chéo trước ngực, đồng thời xoay cánh tay vào trong: dùng khi đẩy, ném và leo trèo.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/pectoral-region/",
     "https://en.wikipedia.org/wiki/Pectoralis_major_muscle"
@@ -859,7 +859,7 @@
    ]
   },
   "pectoralis_minor": {
-   "en": "Pulls the scapula forward and down; it helps steady the shoulder and raise the ribs in deep breathing.",
+   "en": "Pulls the scapula forwards and down; it helps steady the shoulder and raise the ribs in deep breathing.",
    "vi": "Kéo xương vai ra trước và xuống dưới; giữ vững vai và góp phần nâng xương sườn khi thở sâu.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/pectoral-region/",
@@ -876,7 +876,7 @@
   },
   "subclavius": {
    "en": "Holds the clavicle down and steady at its joint with the sternum.",
-   "vi": "Giữ xương đòn xuống dưới và vững ở khớp với xương ức.",
+   "vi": "Ghì xương đòn xuống dưới và giữ vững xương này tại khớp với xương ức.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/pectoral-region/",
     "https://en.wikipedia.org/wiki/Subclavius_muscle"
@@ -893,7 +893,7 @@
    ]
   },
   "serratus_anterior": {
-   "en": "Holds the scapula against the chest wall and turns it so the arm can be raised above the head; when it fails the scapula sticks out (winged scapula).",
+   "en": "Holds the scapula against the chest wall and turns it so the arm can be raised above the head; when it is paralysed, the scapula stands out (winged scapula).",
    "vi": "Giữ xương vai áp vào thành ngực và xoay xương vai để giơ tay quá đầu; khi cơ liệt, xương vai nhô ra như cánh.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/pectoral-region/",
@@ -909,7 +909,7 @@
    ]
   },
   "deltoid": {
-   "en": "The main muscle for lifting the arm out to the side, and it also swings the arm forward and back.",
+   "en": "The main muscle for lifting the arm out to the side; it also swings the arm forwards and backwards.",
    "vi": "Cơ chính nâng cánh tay sang bên, đồng thời đưa cánh tay ra trước và ra sau.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
@@ -925,8 +925,8 @@
    ]
   },
   "supraspinatus": {
-   "en": "Starts lifting the arm to the side and holds the head of the humerus in its socket; it is the rotator cuff tendon most often torn.",
-   "vi": "Khởi động động tác dạng cánh tay và giữ chỏm xương cánh tay trong ổ chảo; là gân chóp xoay hay bị rách nhất.",
+   "en": "Starts lifting the arm to the side and holds the head of the humerus in its socket; its tendon is the rotator cuff tendon most often torn.",
+   "vi": "Khởi động động tác dạng cánh tay và giữ chỏm xương cánh tay trong ổ chảo; gân cơ này là gân chóp xoay hay bị rách nhất.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
     "https://en.wikipedia.org/wiki/Supraspinatus_muscle"
@@ -942,7 +942,7 @@
   },
   "infraspinatus": {
    "en": "Turns the arm outwards and, as part of the rotator cuff, holds the shoulder joint together.",
-   "vi": "Xoay cánh tay ra ngoài và, thuộc chóp xoay, giữ khớp vai khít.",
+   "vi": "Xoay cánh tay ra ngoài; cơ này thuộc chóp xoay, giữ cho khớp vai khít.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
     "https://en.wikipedia.org/wiki/Infraspinatus_muscle"
@@ -958,7 +958,7 @@
   },
   "teres_minor": {
    "en": "Turns the arm outwards and, as part of the rotator cuff, holds the shoulder joint together.",
-   "vi": "Xoay cánh tay ra ngoài và, thuộc chóp xoay, giữ khớp vai khít.",
+   "vi": "Xoay cánh tay ra ngoài; cơ này thuộc chóp xoay, giữ cho khớp vai khít.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
     "https://en.wikipedia.org/wiki/Teres_minor_muscle"
@@ -973,8 +973,8 @@
    ]
   },
   "subscapularis": {
-   "en": "Turns the arm inwards and, as the front of the rotator cuff, keeps the head of the humerus from slipping forward.",
-   "vi": "Xoay cánh tay vào trong và, là phần trước chóp xoay, giữ chỏm xương cánh tay không trượt ra trước.",
+   "en": "Turns the arm inwards and, as the anterior part of the rotator cuff, keeps the head of the humerus from slipping forwards.",
+   "vi": "Xoay cánh tay vào trong; là phần trước của chóp xoay, cơ này giữ cho chỏm xương cánh tay không trượt ra trước.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
     "https://en.wikipedia.org/wiki/Subscapularis_muscle"
@@ -990,7 +990,7 @@
   },
   "teres_major": {
    "en": "Pulls the raised arm down and back and turns it in.",
-   "vi": "Kéo cánh tay đang giơ xuống và ra sau, và xoay vào trong.",
+   "vi": "Kéo cánh tay đang giơ cao xuống dưới và ra sau, đồng thời xoay cánh tay vào trong.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
     "https://en.wikipedia.org/wiki/Teres_major_muscle"
@@ -1005,7 +1005,7 @@
    ]
   },
   "coracobrachialis": {
-   "en": "Helps bring the arm forward and in, and holds the head of the humerus up in the shoulder.",
+   "en": "Helps bring the arm forwards and in, and holds the head of the humerus up in the shoulder.",
    "vi": "Góp phần đưa cánh tay ra trước, vào trong và giữ chỏm xương cánh tay ở khớp vai.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/upper-arm/",
@@ -1104,7 +1104,7 @@
   },
   "pronator_quadratus": {
    "en": "The main muscle that starts turning the palm down; it also holds the radius and ulna together at the wrist.",
-   "vi": "Cơ chính khởi động động tác sấp cẳng tay; còn giữ xương quay và xương trụ khít nhau ở cổ tay.",
+   "vi": "Cơ chính khởi đầu động tác sấp cẳng tay; cơ này còn giữ xương quay và xương trụ khít nhau ở cổ tay.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/anterior-forearm/",
     "https://en.wikipedia.org/wiki/Pronator_quadratus_muscle"
@@ -1168,7 +1168,7 @@
    ]
   },
   "palmaris_longus": {
-   "en": "A weak wrist flexor that is missing in some people.",
+   "en": "A weak wrist flexor that is absent in some people.",
    "vi": "Cơ gấp cổ tay yếu, một số người không có.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/anterior-forearm/",
@@ -1201,7 +1201,7 @@
    ]
   },
   "flexor_digitorum_superficialis": {
-   "en": "Bends the fingers (mainly at the middle joints) to grip.",
+   "en": "Bends the fingers (mainly at the proximal interphalangeal joints) to grip.",
    "vi": "Gấp các ngón tay (chủ yếu ở khớp gian đốt gần) để cầm nắm.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/anterior-forearm/",
@@ -1284,7 +1284,7 @@
    ]
   },
   "extensor_digitorum": {
-   "en": "Straightens the fingers to open the hand and let go of things.",
+   "en": "Straightens the fingers to open the hand and release objects.",
    "vi": "Duỗi các ngón tay để mở bàn tay và buông đồ vật.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/posterior-forearm/",
@@ -1353,7 +1353,7 @@
    ]
   },
   "extensor_pollicis_brevis": {
-   "en": "Straightens the thumb at its knuckle joint.",
+   "en": "Straightens the thumb at its metacarpophalangeal joint.",
    "vi": "Duỗi ngón cái ở khớp bàn – đốt.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/posterior-forearm/",
@@ -1389,7 +1389,7 @@
    ]
   },
   "extensor_indicis": {
-   "en": "Lets the index finger straighten on its own, for pointing.",
+   "en": "Allows the index finger to straighten independently, for pointing.",
    "vi": "Giúp ngón trỏ duỗi riêng, để chỉ trỏ.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/posterior-forearm/",
@@ -1422,7 +1422,7 @@
    ]
   },
   "flexor_pollicis_brevis": {
-   "en": "Bends the thumb at its knuckle joint and helps opposition.",
+   "en": "Bends the thumb at its metacarpophalangeal joint and helps opposition.",
    "vi": "Gấp ngón cái ở khớp bàn – đốt và góp phần đối ngón.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/hand/",
@@ -1438,7 +1438,7 @@
    ]
   },
   "opponens_pollicis": {
-   "en": "Turns the thumb to face the fingers (opposition): the movement that lets the hand pinch and grasp.",
+   "en": "Turns the thumb to face the fingers (opposition): the movement that allows the hand to pinch and grasp.",
    "vi": "Xoay ngón cái đối diện các ngón khác (đối ngón): động tác giúp bàn tay kẹp và cầm nắm.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/hand/",
@@ -1455,7 +1455,7 @@
   },
   "adductor_pollicis": {
    "en": "Presses the thumb against the hand, for a strong key or pinch grip.",
-   "vi": "Ép ngón cái vào bàn tay, cho cách cầm kẹp chắc (như cầm chìa khóa).",
+   "vi": "Ép ngón cái vào bàn tay, giúp kẹp chắc (như khi cầm chìa khóa).",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/hand/",
     "https://en.wikipedia.org/wiki/Adductor_pollicis_muscle"
@@ -1487,7 +1487,7 @@
    ]
   },
   "flexor_digiti_minimi_brevis_hand": {
-   "en": "Bends the little finger at its knuckle joint.",
+   "en": "Bends the little finger at its metacarpophalangeal joint.",
    "vi": "Gấp ngón út ở khớp bàn – đốt.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/hand/",
@@ -1504,8 +1504,8 @@
    ]
   },
   "opponens_digiti_minimi": {
-   "en": "Draws the fifth metacarpal forward to cup the palm and meet the thumb.",
-   "vi": "Kéo xương đốt bàn V ra trước để khum lòng bàn tay và gặp ngón cái.",
+   "en": "Draws the fifth metacarpal forwards to cup the palm and meet the thumb.",
+   "vi": "Kéo xương bàn tay V ra trước để lòng bàn tay khum lại và ngón út chạm được ngón cái.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/hand/",
     "https://en.wikipedia.org/wiki/Opponens_digiti_minimi_muscle"
@@ -1520,7 +1520,7 @@
    ]
   },
   "lumbricals_hand": {
-   "en": "Bend the fingers at the knuckles while keeping them straight, as when holding a book or a plate.",
+   "en": "Bend the fingers at the metacarpophalangeal joints while keeping the fingers themselves straight, as when holding a book or a plate.",
    "vi": "Gấp các ngón ở khớp bàn – đốt trong khi giữ các đốt thẳng, như khi đỡ quyển sách hay cái đĩa.",
    "sources": [
     "https://teachmeanatomy.info/upper-limb/muscles/hand/",
@@ -1568,8 +1568,8 @@
    ]
   },
   "levator_palpebrae_superioris": {
-   "en": "Raises the upper eyelid to open the eye; when its nerve fails the eyelid droops (ptosis).",
-   "vi": "Nâng mi trên để mở mắt; khi thần kinh của nó tổn thương, mi mắt bị sụp.",
+   "en": "Raises the upper eyelid to open the eye; when its nerve is damaged, the eyelid droops (ptosis).",
+   "vi": "Nâng mi trên để mở mắt; khi thần kinh chi phối cơ này bị tổn thương, mi mắt bị sụp.",
    "sources": [
     "https://teachmeanatomy.info/head/organs/eye/extraocular-muscles/",
     "https://en.wikipedia.org/wiki/Levator_palpebrae_superioris_muscle"
@@ -1632,8 +1632,8 @@
    ]
   },
   "lateral_rectus": {
-   "en": "Turns the eye outwards; when its nerve (abducent) fails, the eye turns in and the person sees double.",
-   "vi": "Đưa nhãn cầu ra ngoài; khi thần kinh vận nhãn ngoài tổn thương, mắt lác vào trong và nhìn đôi.",
+   "en": "Turns the eye outwards; when its nerve (the abducens nerve) is damaged, the eye turns inwards and the person sees double.",
+   "vi": "Đưa nhãn cầu ra ngoài; khi thần kinh vận nhãn ngoài bị tổn thương, mắt lác vào trong và người bệnh nhìn đôi.",
    "sources": [
     "https://teachmeanatomy.info/head/organs/eye/extraocular-muscles/",
     "https://en.wikipedia.org/wiki/Lateral_rectus_muscle"
@@ -1713,7 +1713,7 @@
    ]
   },
   "procerus": {
-   "en": "Pulls the inner eyebrows down, making the frown lines across the bridge of the nose.",
+   "en": "Pulls the medial ends of the eyebrows down, producing the transverse wrinkles across the bridge of the nose when frowning.",
    "vi": "Kéo đầu trong lông mày xuống, tạo nếp nhăn ngang ở sống mũi khi cau mày.",
    "sources": [
     "https://teachmeanatomy.info/head/muscles/facial-expression/",
@@ -1730,7 +1730,7 @@
   },
   "nasalis": {
    "en": "Narrows or widens the nostrils.",
-   "vi": "Làm hẹp hoặc nở lỗ mũi.",
+   "vi": "Làm hẹp hoặc làm nở lỗ mũi.",
    "sources": [
     "https://teachmeanatomy.info/head/muscles/facial-expression/",
     "https://en.wikipedia.org/wiki/Nasalis_muscle"
@@ -1764,7 +1764,7 @@
   },
   "orbicularis_oculi": {
    "en": "Closes the eyelids: blinking spreads tears over the eye and protects it.",
-   "vi": "Nhắm mi mắt: chớp mắt dàn nước mắt lên nhãn cầu và bảo vệ mắt.",
+   "vi": "Khép mi mắt: động tác chớp mắt dàn nước mắt trên nhãn cầu và bảo vệ mắt.",
    "sources": [
     "https://teachmeanatomy.info/head/muscles/facial-expression/",
     "https://en.wikipedia.org/wiki/Orbicularis_oculi_muscle"
@@ -1943,7 +1943,7 @@
   },
   "orbicularis_oris": {
    "en": "Closes and pushes out the lips: needed for speaking, kissing, whistling and keeping food in the mouth.",
-   "vi": "Khép và đưa môi ra trước: cần để nói, hôn, huýt sáo và giữ thức ăn trong miệng.",
+   "vi": "Khép môi và đưa môi ra trước: cần thiết khi nói, hôn, huýt sáo và để giữ thức ăn trong miệng.",
    "sources": [
     "https://teachmeanatomy.info/head/muscles/facial-expression/",
     "https://en.wikipedia.org/wiki/Orbicularis_oris_muscle"
@@ -2010,8 +2010,8 @@
    ]
   },
   "medial_pterygoid": {
-   "en": "Closes the jaw and, with the lateral pterygoid, grinds food from side to side.",
-   "vi": "Nâng hàm dưới và, cùng cơ chân bướm ngoài, nghiền thức ăn sang hai bên.",
+   "en": "Closes the jaw and, with lateral pterygoid, grinds food from side to side.",
+   "vi": "Nâng hàm dưới; cùng với cơ chân bướm ngoài, đưa hàm sang hai bên để nghiền thức ăn.",
    "sources": [
     "https://teachmeanatomy.info/head/muscles/mastication/",
     "https://en.wikipedia.org/wiki/Medial_pterygoid_muscle"
@@ -2026,7 +2026,7 @@
    ]
   },
   "lateral_pterygoid": {
-   "en": "Pulls the jaw forward and moves it side to side for grinding food.",
+   "en": "Pulls the jaw forwards and moves it side to side for grinding food.",
    "vi": "Kéo hàm dưới ra trước và đưa hàm sang hai bên để nghiền thức ăn.",
    "sources": [
     "https://teachmeanatomy.info/head/muscles/mastication/",
@@ -2076,7 +2076,7 @@
    ]
   },
   "geniohyoid": {
-   "en": "Pulls the hyoid bone forward, widening the throat when swallowing.",
+   "en": "Pulls the hyoid bone forwards, widening the throat when swallowing.",
    "vi": "Kéo xương móng ra trước, mở rộng họng khi nuốt.",
    "sources": [
     "https://teachmeanatomy.info/neck/muscles/suprahyoid-muscles/",
@@ -2109,7 +2109,7 @@
   },
   "genioglossus": {
    "en": "Pushes the tongue out and keeps it from falling back to block the airway.",
-   "vi": "Thè lưỡi ra và giữ lưỡi không tụt ra sau chặn đường thở.",
+   "vi": "Đưa lưỡi ra trước (thè lưỡi) và giữ cho lưỡi không tụt ra sau làm tắc đường thở.",
    "sources": [
     "https://teachmeanatomy.info/head/muscles/tongue/",
     "https://en.wikipedia.org/wiki/Genioglossus_muscle"
@@ -2156,7 +2156,7 @@
    ]
   },
   "sternocleidomastoid": {
-   "en": "Turns the head to look over the shoulder and tilts it; both sides together bend the head forward.",
+   "en": "Turns the head to look over the shoulder and tilts it; both sides together bend the head forwards.",
    "vi": "Xoay đầu để nhìn qua vai và nghiêng đầu; hai bên cùng co thì cúi đầu.",
    "sources": [
     "https://en.wikipedia.org/wiki/Sternocleidomastoid_muscle",
@@ -2239,7 +2239,7 @@
    ]
   },
   "longus_colli": {
-   "en": "Bends the neck forward and holds the cervical spine steady.",
+   "en": "Bends the neck forwards and holds the cervical spine steady.",
    "vi": "Gấp cổ ra trước và giữ vững cột sống cổ.",
    "sources": [
     "https://teachmeanatomy.info/neck/muscles/prevertebral/",
@@ -2255,7 +2255,7 @@
    ]
   },
   "longus_capitis": {
-   "en": "Bends the head forward (nodding).",
+   "en": "Bends the head forwards (nodding).",
    "vi": "Gấp đầu ra trước (gật đầu).",
    "sources": [
     "https://teachmeanatomy.info/neck/muscles/prevertebral/",
@@ -2271,7 +2271,7 @@
    ]
   },
   "rectus_capitis_anterior": {
-   "en": "Bends the head forward at the joint between the skull and the atlas.",
+   "en": "Bends the head forwards at the joint between the skull and the atlas.",
    "vi": "Gấp đầu ra trước ở khớp đội – chẩm.",
    "sources": [
     "https://teachmeanatomy.info/neck/muscles/prevertebral/",
@@ -2408,7 +2408,7 @@
    ]
   },
   "obliquus_capitis_inferior": {
-   "en": "Turns the head (at the joint between the atlas and the axis), to say \"no\".",
+   "en": "Turns the head (at the joint between the atlas and the axis), as in saying “no”.",
    "vi": "Xoay đầu (ở khớp đội – trục), như khi lắc đầu.",
    "sources": [
     "https://teachmeanatomy.info/neck/muscles/suboccipital/",
@@ -2426,7 +2426,7 @@
   },
   "superior_pharyngeal_constrictor": {
    "en": "Squeezes food down the pharynx when swallowing.",
-   "vi": "Ép thức ăn xuống hầu khi nuốt.",
+   "vi": "Co thắt hầu để đẩy thức ăn xuống dưới khi nuốt.",
    "sources": [
     "https://teachmeanatomy.info/neck/viscera/pharynx/",
     "https://en.wikipedia.org/wiki/Superior_pharyngeal_constrictor_muscle"
@@ -2442,7 +2442,7 @@
   },
   "middle_pharyngeal_constrictor": {
    "en": "Squeezes food down the pharynx when swallowing.",
-   "vi": "Ép thức ăn xuống hầu khi nuốt.",
+   "vi": "Co thắt hầu để đẩy thức ăn xuống dưới khi nuốt.",
    "sources": [
     "https://teachmeanatomy.info/neck/viscera/pharynx/",
     "https://en.wikipedia.org/wiki/Middle_pharyngeal_constrictor_muscle"
@@ -2458,7 +2458,7 @@
   },
   "inferior_pharyngeal_constrictor": {
    "en": "Squeezes food down the pharynx into the oesophagus when swallowing.",
-   "vi": "Ép thức ăn xuống hầu vào thực quản khi nuốt.",
+   "vi": "Co thắt hầu để đẩy thức ăn xuống thực quản khi nuốt.",
    "sources": [
     "https://teachmeanatomy.info/neck/viscera/pharynx/",
     "https://en.wikipedia.org/wiki/Inferior_pharyngeal_constrictor_muscle"
@@ -2572,7 +2572,7 @@
    ]
   },
   "oblique_arytenoid": {
-   "en": "Brings the arytenoid cartilages together, closing the entrance of the larynx when swallowing.",
+   "en": "Brings the arytenoid cartilages together, closing the inlet of the larynx when swallowing.",
    "vi": "Kéo hai sụn phễu lại gần nhau, đóng lối vào thanh quản khi nuốt.",
    "sources": [
     "https://teachmeanatomy.info/neck/viscera/larynx/muscles/",
@@ -2589,7 +2589,7 @@
    ]
   },
   "transverse_arytenoid": {
-   "en": "Brings the arytenoid cartilages together, closing the back of the gap between the vocal cords.",
+   "en": "Brings the arytenoid cartilages together, closing the posterior part of the gap between the vocal cords.",
    "vi": "Kéo hai sụn phễu lại gần nhau, đóng phần sau khe thanh môn.",
    "sources": [
     "https://teachmeanatomy.info/neck/viscera/larynx/muscles/",
@@ -2759,7 +2759,7 @@
    ]
   },
   "iliocostalis": {
-   "en": "Part of the erector spinae: holds the back upright and straightens it after bending forward.",
+   "en": "Part of erector spinae: holds the back upright and straightens it after bending forwards.",
    "vi": "Một phần khối cơ dựng sống: giữ lưng thẳng và duỗi lưng sau khi cúi.",
    "sources": [
     "https://teachmeanatomy.info/back/muscles/intrinsic/",
@@ -2776,7 +2776,7 @@
    ]
   },
   "longissimus": {
-   "en": "Part of the erector spinae: holds the back upright and straightens it after bending forward.",
+   "en": "Part of erector spinae: holds the back upright and straightens it after bending forwards.",
    "vi": "Một phần khối cơ dựng sống: giữ lưng thẳng và duỗi lưng sau khi cúi.",
    "sources": [
     "https://teachmeanatomy.info/back/muscles/intrinsic/",
@@ -2793,7 +2793,7 @@
    ]
   },
   "spinalis": {
-   "en": "Part of the erector spinae: holds the back upright and straightens it.",
+   "en": "Part of erector spinae: holds the back upright and straightens it.",
    "vi": "Một phần khối cơ dựng sống: giữ lưng thẳng và duỗi lưng.",
    "sources": [
     "https://teachmeanatomy.info/back/muscles/intrinsic/",
@@ -2811,7 +2811,7 @@
   },
   "semispinalis": {
    "en": "Straightens the back and neck and tips the head back.",
-   "vi": "Duỗi lưng, cổ và ngửa đầu ra sau.",
+   "vi": "Duỗi lưng và cổ, ngửa đầu ra sau.",
    "sources": [
     "https://teachmeanatomy.info/back/muscles/intrinsic/",
     "https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body"
@@ -2828,7 +2828,7 @@
   },
   "multifidus": {
    "en": "Steadies each vertebra on the next, keeping the spine stable during movement.",
-   "vi": "Giữ vững từng đốt sống trên đốt dưới, giúp cột sống ổn định khi vận động.",
+   "vi": "Giữ cho từng đốt sống vững trên đốt sống bên dưới, giúp cột sống ổn định khi vận động.",
    "sources": [
     "https://teachmeanatomy.info/back/muscles/intrinsic/",
     "https://en.wikipedia.org/wiki/Multifidus_muscle"
@@ -2943,7 +2943,7 @@
   },
   "innermost_intercostals": {
    "en": "Work with the internal intercostals in breathing out.",
-   "vi": "Phối hợp với các cơ gian sườn trong khi thở ra.",
+   "vi": "Khi thở ra, phối hợp với các cơ gian sườn trong.",
    "sources": [
     "https://teachmeanatomy.info/thorax/muscles/thoracic-cage/",
     "https://en.wikipedia.org/wiki/Innermost_intercostal_muscles"
@@ -2990,8 +2990,8 @@
    ]
   },
   "diaphragm": {
-   "en": "The main muscle of breathing: as it contracts it flattens, the chest gets bigger and air flows in.",
-   "vi": "Cơ hô hấp chính: khi co, cơ phẳng xuống, lồng ngực rộng ra và không khí đi vào phổi.",
+   "en": "The main muscle of breathing: as it contracts it flattens, the chest expands and air flows into the lungs.",
+   "vi": "Cơ hô hấp chính: khi co, cơ này hạ xuống, lồng ngực rộng ra và không khí đi vào phổi.",
    "sources": [
     "https://teachmeanatomy.info/thorax/muscles/diaphragm/",
     "https://en.wikipedia.org/wiki/Diaphragm_muscle"
@@ -3007,7 +3007,7 @@
    ]
   },
   "external_oblique": {
-   "en": "Bends and turns the trunk and presses on the abdomen (coughing, breathing out hard, pushing).",
+   "en": "Bends and turns the trunk and compresses the abdomen (as in coughing, breathing out forcefully and straining).",
    "vi": "Gấp và xoay thân, ép ổ bụng (khi ho, thở ra mạnh, rặn).",
    "sources": [
     "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
@@ -3023,7 +3023,7 @@
    ]
   },
   "internal_oblique": {
-   "en": "Bends and turns the trunk and presses on the abdomen.",
+   "en": "Bends and turns the trunk and compresses the abdomen.",
    "vi": "Gấp và xoay thân, ép ổ bụng.",
    "sources": [
     "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
@@ -3055,7 +3055,7 @@
    ]
   },
   "rectus_abdominis": {
-   "en": "Bends the trunk forward, as when sitting up from lying.",
+   "en": "Bends the trunk forwards, as when sitting up from lying.",
    "vi": "Gấp thân ra trước, như khi ngồi dậy từ tư thế nằm.",
    "sources": [
     "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
@@ -3090,7 +3090,7 @@
   },
   "quadratus_lumborum": {
    "en": "Bends the trunk to the side and holds the twelfth rib down during breathing.",
-   "vi": "Nghiêng thân sang bên và giữ xương sườn XII khi thở.",
+   "vi": "Nghiêng thân sang bên và cố định xương sườn XII khi thở.",
    "sources": [
     "https://teachmeanatomy.info/abdomen/muscles/posterior-wall/",
     "https://en.wikipedia.org/wiki/Quadratus_lumborum_muscle"
@@ -3106,7 +3106,7 @@
   },
   "rectus_sheath": {
    "en": "Encloses rectus abdominis and holds it in place.",
-   "vi": "Bao bọc cơ thẳng bụng và giữ cơ ở đúng chỗ.",
+   "vi": "Bao bọc cơ thẳng bụng và giữ cơ này ở đúng vị trí.",
    "sources": [
     "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
     "https://en.wikipedia.org/wiki/Rectus_sheath"
@@ -3122,7 +3122,7 @@
   },
   "linea_alba": {
    "en": "The midline seam where the abdominal muscles meet.",
-   "vi": "Đường nối ở giữa nơi các cơ bụng gặp nhau.",
+   "vi": "Đường nối ở giữa bụng, nơi các cơ bụng hai bên gặp nhau.",
    "sources": [
     "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
     "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"
@@ -3172,7 +3172,7 @@
   },
   "levator_ani": {
    "en": "Holds up the pelvic organs and helps keep control of the bowel and bladder.",
-   "vi": "Nâng đỡ các tạng chậu và góp phần kiểm soát đại tiện, tiểu tiện.",
+   "vi": "Nâng đỡ các tạng chậu, đồng thời góp phần kiểm soát đại tiện và tiểu tiện.",
    "sources": [
     "https://teachmeanatomy.info/pelvis/muscles/pelvic-floor/",
     "https://en.wikipedia.org/wiki/Levator_ani_muscle"
@@ -3187,7 +3187,7 @@
    ]
   },
   "coccygeus": {
-   "en": "Supports the pelvic organs and pulls the coccyx forward.",
+   "en": "Supports the pelvic organs and pulls the coccyx forwards.",
    "vi": "Nâng đỡ các tạng chậu và kéo xương cụt ra trước.",
    "sources": [
     "https://teachmeanatomy.info/pelvis/muscles/pelvic-floor/",
@@ -3300,7 +3300,7 @@
    ]
   },
   "psoas_minor": {
-   "en": "Helps bend the trunk forward; many people do not have this muscle at all.",
+   "en": "Helps bend the trunk forwards; many people do not have this muscle at all.",
    "vi": "Góp phần gấp thân ra trước; nhiều người hoàn toàn không có cơ này.",
    "sources": [
     "https://teachmeanatomy.info/abdomen/muscles/posterior-wall/",
@@ -3317,7 +3317,7 @@
    ]
   },
   "articularis_genus": {
-   "en": "Pulls the lining of the knee joint up when the knee straightens, so that it is not pinched under the patella.",
+   "en": "Pulls the synovial lining of the knee joint upwards when the knee straightens, so that it is not pinched under the patella.",
    "vi": "Kéo lớp hoạt dịch của khớp gối lên khi duỗi gối, để lớp này không bị kẹt dưới xương bánh chè.",
    "sources": [
     "https://en.wikipedia.org/wiki/Articularis_genus_muscle",
@@ -3334,7 +3334,7 @@
   },
   "palmaris_brevis": {
    "en": "Deepens the hollow of the palm and tightens the skin over it, so that the hand grips more firmly.",
-   "vi": "Làm lòng bàn tay lõm sâu thêm và căng da ở đó, để bàn tay nắm chắc hơn.",
+   "vi": "Làm lòng bàn tay lõm sâu thêm và làm căng da vùng này, để bàn tay nắm chắc hơn.",
    "sources": [
     "https://en.wikipedia.org/wiki/Palmaris_brevis_muscle",
     "https://teachmeanatomy.info/upper-limb/muscles/hand/"

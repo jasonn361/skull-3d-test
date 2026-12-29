@@ -182,8 +182,8 @@ ENDS = {
                    at('ulna.posterior_border', by=[VTT, 'kh-flexor-carpi-ulnaris'], detail=('đầu trụ', 'ulnar head'))],
     },
     'flexor_digitorum_superficialis': {
-        'origin': [at('humerus.medial_epicondyle', detail=('đầu cánh tay – trụ', 'humeroulnar head')),
-                   at('ulna.coronoid_process', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu cánh tay – trụ', 'humeroulnar head')),
+        'origin': [at('humerus.medial_epicondyle', detail=('đầu cánh tay – trụ', 'humero-ulnar head')),
+                   at('ulna.coronoid_process', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu cánh tay – trụ', 'humero-ulnar head')),
                    at('radius.anterior_border', by=[VTT, 'kh-flexor-digitorum-superficialis'], detail=('đầu quay', 'radial head'))],
     },
     'flexor_digitorum_profundus': {'origin': ['ulna.medial_surface', 'ulna.anterior_surface', at(BETWEEN, by=[VTT, 'wp-flexor-digitorum-profundus'])]},
@@ -234,7 +234,7 @@ ENDS = {
         'origin': ['muscle.rectus_femoris', 'muscle.vastus_lateralis', 'muscle.vastus_medialis', 'muscle.vastus_intermedius'],
         'insertion': ['patella.base'],
     },
-    'obturator_internus': {'origin': ['hip_bone.obturator_foramen', 'lig.obturator_membrane']},
+    'obturator_internus': {'origin': ['hip_bone.obturator_foramen', 'hip_bone.quadrilateral_surface', 'lig.obturator_membrane']},
     'obturator_externus': {'origin': ['hip_bone.obturator_foramen', 'lig.obturator_membrane']},
     'psoas_major': {'origin': [run('body', 'T12', 'L4', by=PSOAS), run('transverse_process', 'L1', 'L5', by=PSOAS)]},
     'psoas_minor': {'origin': ['vertebra_t12.body', 'vertebra_l1.body', 'lig.intervertebral_disc_t12_l1'], 'insertion': ['hip_bone.pecten_pubis', 'hip_bone.iliopubic_eminence']},
@@ -318,7 +318,7 @@ NERVES = [
     (run('intercostal_nerve', 9, 11, by=['kh-serratus-posterior', 'wp-serratus-posterior-inferior']), 'serratus_posterior_inferior'),
     (at('nerve.subcostal', by=['kh-serratus-posterior', 'wp-serratus-posterior-inferior']), 'serratus_posterior_inferior'),
     (at(POSTERIOR, detail=('C3, C4', 'C3, C4')), 'splenius_capitis'),
-    (at(POSTERIOR, detail=('các thần kinh sống cổ dưới', 'lower cervical nerves')), 'splenius_cervicis'),
+    (at(POSTERIOR, detail=('các thần kinh gai sống cổ dưới', 'lower cervical nerves')), 'splenius_cervicis'),
     (POSTERIOR, 'iliocostalis longissimus spinalis semispinalis multifidus rotatores interspinales intertransversarii levatores_costarum'),
     (ANTERIOR, 'intertransversarii'),
     (CHEST, 'rectus_abdominis external_oblique'),
@@ -383,8 +383,8 @@ NAMES = {
     'nerve.phrenic': ('thorax_muscles', 'thần kinh hoành', 'phrenic nerve'),
     'nerve.to_levator_ani': ('pelvic_muscles', 'thần kinh cơ nâng hậu môn', 'nerve to levator ani'),
     'nerve.ansa_cervicalis': ('neck_muscles', 'quai cổ', 'ansa cervicalis'),
-    'nerve.posterior_rami': ('back_muscles', 'nhánh sau các thần kinh sống', 'posterior rami of the spinal nerves'),
-    'nerve.anterior_rami': ('neck_muscles', 'nhánh trước các thần kinh sống', 'anterior rami of the spinal nerves'),
+    'nerve.posterior_rami': ('back_muscles', 'nhánh sau các thần kinh gai sống', 'posterior rami of the spinal nerves'),
+    'nerve.anterior_rami': ('neck_muscles', 'nhánh trước các thần kinh gai sống', 'anterior rami of the spinal nerves'),
 }
 
 # What a bone's pack says of a whole that the app shows as several muscles, and is true of each of them: its row says so

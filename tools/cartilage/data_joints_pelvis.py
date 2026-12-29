@@ -54,16 +54,16 @@ BEC = 'becker-2010-pubic-symphysis'       # each oval, slightly convex surface i
 
 THICKER = ('thicker_sacrum', 'shape', 'extra',
            'Ở khớp cùng chậu, lớp sụn trên xương cùng dày hơn lớp sụn trên xương chậu.',
-           'At the sacroiliac joint the layer on the sacrum is thicker than the layer on the hip bone.', [MCL, KAM])
+           'At the sacro-iliac joint the cartilage on the sacrum is thicker than that on the hip bone.', [MCL, KAM])
 SMOOTH_SI = does('làm mặt khớp trơn nhẵn, giảm ma sát trong những cử động trượt và xoay rất nhỏ của khớp cùng chậu.',
-                 'makes the surface smooth and cuts friction in the very small gliding and turning movements of the sacroiliac joint.',
+                 'keeps the surface smooth and reduces friction during the very slight gliding and rotatory movements of the sacro-iliac joint.',
                  [TYH_G, TMA_SYN, TMA_SI, KH_SI])
 
 CARDS = {
     'cart.auricular_surface_of_sacrum': {
         'facts': [
             covers('diện tai xương cùng, nơi xương cùng tiếp khớp với xương chậu.',
-                   'the auricular surface of the sacrum, where it meets the hip bone.', [KH_SI, TMA_SI, WP_SI]),
+                   'the auricular surface of the sacrum, where it articulates with the hip bone.', [KH_SI, TMA_SI, WP_SI]),
             SMOOTH_SI,
             ('hyaline', 'composition', 'extra', 'Đây là sụn trong.', 'It is hyaline cartilage.', [KH_SI, TMA_SI, WP_SI, KAM]),
             THICKER],
@@ -71,14 +71,14 @@ CARDS = {
     'cart.auricular_surface_of_hip_bone': {
         'facts': [
             covers('diện tai xương chậu, nơi xương chậu tiếp khớp với xương cùng.',
-                   'the auricular surface of the hip bone, where it meets the sacrum.', [KH_SI, TMA_SI, WP_SI]),
+                   'the auricular surface of the hip bone, where it articulates with the sacrum.', [KH_SI, TMA_SI, WP_SI]),
             SMOOTH_SI, THICKER],
     },
     'cart.symphysial_surface': {
         'facts': [
             covers('diện mu của xương mu; đĩa gian mu nằm giữa hai lớp sụn của hai bên.',
                    'the symphysial surface of the pubic bone; the interpubic disc lies between the layers of the two sides.', [WP_PS, BEC]),
-            does('gắn đĩa gian mu vào xương mu.', 'joins the interpubic disc to the pubic bone.', [WP_PS, BEC]),
+            does('gắn đĩa gian mu vào xương mu.', 'attaches the interpubic disc to the pubic bone.', [WP_PS, BEC]),
             ('hyaline', 'composition', 'extra', 'Đây là một lớp sụn trong mỏng.', 'It is a thin layer of hyaline cartilage.', [WP_PS, BEC])],
     },
 }

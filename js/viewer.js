@@ -75,20 +75,25 @@ const VIEW_MARK_RAD = 0.1;
 const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m4 = new THREE.Matrix4();
 const _v1 = new THREE.Vector3(), _zero = new THREE.Vector3(), _sph = new THREE.Spherical();
 // Selection (2026-12-07.11, the owner's wish: no blue fill, no greyed-out rest): every part keeps
-// its own colours, the selected one included; the selected part gets a thin soft sky blue outline (the owner's wish of 2026-12-08: less obstructive, thinner and lighter)
+// its own colours, the selected one included; the selected part gets a thin blue outline
 // (SEL_WIDTH CSS px) with a thin dark rim outside it (SEL_RIM px more), so it reads on the dark
 // and the light page and next to every bone. The outline goes round the part's whole shape on
 // screen, drawn over its neighbours (a tooth or a nasal bone sits among other parts, where a
-// depth-tested outline hardly showed), and also round the parts of it that others hide. The soft sky blue (#6EC1FF) is more saturated than
-// any colour-by-bone colour (chroma 0.085, see main.js) and was picked to stay clear of them
-// (the bone colours sit between warm and green hues). Where other parts hide the
-// selected one, the x-ray shows it as a see-through soft blue layer. A short soft pulse (outline a
-// little wider, the x-ray a little stronger, SEL_PULSE_MS) marks a new selection; none with
+// depth-tested outline hardly showed), and also round the parts of it that others hide.
+// 2026-12-28, the person: "The highlight on some parts isnt the visible". The line was a pale sky blue (#6EC1FF, 2.5 px):
+// among the many nerves, vessels, tendons and ligaments of a region it was one more light line. It is a clear blue now
+// (chroma 0.17, twice that of any colour-by-bone colour, see sections.js; nothing else in the model has it: veins are
+// darker, cartilage is no longer blue, see tissue.js), half a pixel wider, and a soft glow lies round it, which tells
+// at a glance where the picked part is however small or thin it is, and hides next to nothing.
+// Where other parts hide the selected one, the x-ray shows it as a see-through blue layer. A short soft pulse (outline
+// and glow a little wider, the x-ray a little stronger, SEL_PULSE_MS) marks a new selection; none with
 // prefers-reduced-motion.
-const SEL_COLOR = new THREE.Color( '#6EC1FF' );
+const SEL_COLOR = new THREE.Color( '#2F9DFF' );
 const SEL_RIM_COLOR = new THREE.Color( '#06243D' );
-const SEL_WIDTH = 2.5;
+const SEL_WIDTH = 3;
 const SEL_RIM = 1;
+// the glow, in bands from the rim outwards: how far each reaches from the part (CSS px), how strong it is
+const SEL_GLOW = [ [ 5.5, 0.5 ], [ 7.5, 0.34 ], [ 9.5, 0.2 ], [ 12, 0.09 ] ];
 const SEL_XRAY_ALPHA = 0.28;
 const SEL_XRAY_FOCUS_ALPHA = 0.12; // selectFocus sections: the rest is greyed, so a fainter see-through layer
 const ASKED_XRAY_ALPHA = 0.45; // the parts a question asks about: nothing else says which part is meant
@@ -663,6 +668,8 @@ export class Viewer {
     this.pivotOnSelect = true;
     this._pivotBack = false;
     this._litKind = null; // the kind of the parts of a whole that is lit (setLit)
+    this._rest = null;     // "Only this": { kind: the layer it hides, gone: what was hidden before it } (keepOnly)
+    this.restPale = false; // its switch: the other layers stand pale round it (setRestPale); off: nothing but the part
     this._pivotHold = null; // the selected part whose view she moved sideways (see the controls' 'end')
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ), muscle: naturalTones( 'muscle' ) };
@@ -707,7 +714,7 @@ export class Viewer {
     // (js/muscle_motion.js). They are not among the parts above and have no place in the scene: part id -> { def, aux, mesh: { geometry } }
     this.playParts = manifest.playParts?.length ? new Map( manifest.playParts.map( ( p ) => [ p.def.id, { ...p, mesh: null } ] ) ) : null;
     // the selection's look (read by the self-test): its outline colour and width
-    this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, pulseMs: SEL_PULSE_MS };
+    this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, glow: SEL_GLOW, pulseMs: SEL_PULSE_MS };
     this._pulse = null; // { id, t0 }: the soft pulse of a new selection
     // The blue outline of the selected part and its dark rim: its hull, drawn after the x-ray
     // without the depth test, only where the stencil does not hold 1. The selected part's own
@@ -738,14 +745,24 @@ export class Viewer {
     this.xray.matrixAutoUpdate = false;
     this.xray.visible = false;
     this.root.add( this.xray );
-    // these three mark one part; a question about several parts has a set for each (_markSet), with the same materials
-    this._marks = [ { xray: this.xray, rim: this.selRim, line: this.selLine, part: null } ];
+    // the glow round it: the same hull again, wider and see-through, under the rim. A second bit of the stencil keeps each
+    // pixel to one band (the innermost comes first), and like the line it leaves out what the part itself covers
+    this.selGlow = SEL_GLOW.map( ( [ width, alpha ], i ) => {
+      const m = selHull( SEL_COLOR, width, 3.5 + i / 10 ), mat = m.material;
+      mat.name = 'glow';
+      mat.fragmentShader = this.xray.material.fragmentShader;   // (a colour and how strong it is)
+      mat.uniforms.uAlpha = { value: alpha };
+      Object.assign( mat, { stencilRef: 0, stencilFunc: THREE.EqualStencilFunc, stencilFuncMask: 3, stencilWriteMask: 2, stencilZPass: THREE.InvertStencilOp } );
+      return m;
+    } );
+    // these mark one part; a question about several parts has a set for each (_markSet), with the same materials
+    this._marks = [ { xray: this.xray, rim: this.selRim, line: this.selLine, glow: this.selGlow, part: null } ];
     // what the first tap draws with is made ready before it (js/ahead.js)
     this.ahead = new DrawnAhead( this );
     const some = [ ...this.parts.values() ][ 0 ];
     if ( some ) this.ahead.add( some.mat ); // (a picked part is drawn on its own: js/together.js)
-    for ( const m of [ this.xray, this.selRim ] ) this.ahead.add( m.material ); // (selLine has selRim's program)
-    if ( new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ) this.ahead.add( fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ), null, true ); // ("Only this" leaves the other layers pale)
+    for ( const m of [ this.xray, this.selRim, this.selGlow[ 0 ] ] ) this.ahead.add( m.material ); // (selLine has selRim's program, the glow's bands have one)
+    if ( new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ) this.ahead.add( fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ), null, true ); // (a whole that a card's row lights, and "Only this" with its switch on, leave the other layers pale)
     this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
     this.riders = new Riders( this );
     this.on( 'trees', () => this.riders.treesCame() );
@@ -1089,7 +1106,7 @@ export class Viewer {
     return this._fileTable = { of, need: new Map(), go: members.map( ( m, i ) => [ i, ...go( m ) ] ) };
   }
   // (a hidden bone that a movement shows does not count: the model must not turn coarser as the movement begins)
-  _shows( p ) { return ! p.hidden && ! p.aux; }
+  _shows( p ) { return ! p.aux && ( ! p.hidden || this.isRest( p ) ); }
   // The files that a shown part needs: its own and those that go with it. A muscle, which may play, is bent by the muscles and bones round it, hidden or
   // not (js/muscle_motion.js reckons with those within 4 cm): beside a coarser latissimus dorsi the biceps had a notch
   _filesFor( id, p ) {
@@ -1533,7 +1550,7 @@ export class Viewer {
     const list = asked.length ? asked : [ sel ];
     const show = !! asked.length || ( can( sel ) && ! this._plain );
     const color = asked.length ? this._tints.get( asked[ 0 ].def.id ).base : SEL_COLOR;
-    for ( const m of [ this.xray, this.selLine ] ) m.material.uniforms.uColor.value.copy( color );
+    for ( const m of [ this.xray, this.selLine, ...this.selGlow ] ) m.material.uniforms.uColor.value.copy( color );
     this.xray.material.uniforms.uAlpha.value = this._xrayAlpha();
     // cut-open shells (the periosteum of a halved bone) show their inside: both faces mark the
     // stencil, or the blue outline's hull would fill the open shell
@@ -1545,9 +1562,11 @@ export class Viewer {
       if ( on ) s.xray.geometry = s.part.mesh.geometry;
       else if ( s.xray.geometry.attributes.position ) s.xray.geometry = new THREE.BufferGeometry();
       // the blue outline and its rim go with the x-ray (they need its stencil marks)
-      s.rim.geometry = s.line.geometry = s.xray.geometry;
+      for ( const m of [ s.rim, s.line, ...s.glow ] ) {
+        m.geometry = s.xray.geometry;
+        m.visible = on;   // (whatever the Outlines switch says: setOutlines)
+      }
       s.xray.visible = on;
-      s.rim.visible = s.line.visible = on;   // (whatever the Outlines switch says: setOutlines)
     }
     this._marksFollow();
     if ( ! show ) this._pulseSet( 0 );
@@ -1566,21 +1585,21 @@ export class Viewer {
         return o;
       };
       const s = this._marks[ 0 ];
-      this._marks.push( { xray: copy( s.xray ), rim: copy( s.rim ), line: copy( s.line ), part: null } );
+      this._marks.push( { xray: copy( s.xray ), rim: copy( s.rim ), line: copy( s.line ), glow: s.glow.map( copy ), part: null } );
     }
     return this._marks[ i ];
   }
   // every mark sits where its part is drawn (a part may be sliding home after a spread)
   _marksFollow() {
     for ( const s of this._marks ) {
-      for ( const m of [ s.xray, s.rim, s.line ] ) {
+      for ( const m of [ s.xray, s.rim, s.line, ...s.glow ] ) {
         if ( s.part && s.part.mesh ) m.matrix.copy( s.part.mesh.matrix ); else m.matrix.identity();
         m.matrixWorldNeedsUpdate = true;
       }
     }
   }
   // all of them, for a figure that leaves the marks out
-  get marks() { return this._marks.flatMap( ( s ) => [ s.xray, s.rim, s.line ] ); }
+  get marks() { return this._marks.flatMap( ( s ) => [ s.xray, s.rim, s.line, ...s.glow ] ); }
 
   // the soft pulse of a new selection: 0 -> 1 -> 0 over SEL_PULSE_MS (a smooth bump)
   _pulseStart() {
@@ -1588,7 +1607,7 @@ export class Viewer {
     this._pulse = this.selected && ! this._plain && ! this.fallback && ! this.testing && ! reducedMotion() ? { id: this.selected, t0: performance.now() } : null;
   }
   _pulseSet( k ) {
-    this.selRim.material.uniforms.uGrow.value = this.selLine.material.uniforms.uGrow.value = k * SEL_PULSE_PX;
+    for ( const m of [ this.selRim, this.selLine, ...this.selGlow ] ) m.material.uniforms.uGrow.value = k * SEL_PULSE_PX;
     // (a cut view keeps its fainter see-through layer once the pulse is over: it used to end on the full one, which
     // painted every covered face of the picked part blue)
     this.xray.material.uniforms.uAlpha.value = this._xrayAlpha() + k * 0.25;
@@ -1641,11 +1660,13 @@ export class Viewer {
       if ( ! p.mesh ) continue;
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
       const asked = !! this._asked?.has( p.def.id ); // (setAsked)
-      const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
-      // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer), or a
-      // sheet of cartilage on a bone whose landmarks are painted (setBare)
-      const away = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
-        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) || !! this._aside?.has( p.def.id ) || !! this._bare?.has( p.def.id ) );
+      // ("Only this": nothing but the kept parts, so not the bones that a Play brings along either; rest: the other layers
+      // round them, pale, while its switch is on, and those bones with them)
+      const rest = p.aux ? this.keeping && this.restPale : this.isRest( p );
+      const show = ( ! p.hidden || rest ) && ! p.missing && ! ( p.aux && ( this.keeping && ! rest || ! this.auxOn?.has( p.aux ) ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
+      // faded: the rest round what "Only this" keeps, another layer than the whole that is lit (not hidden: only the toggles
+      // and "Only this" hide a layer), or a sheet of cartilage on a bone whose landmarks are painted (setBare)
+      const away = show && ! asked && ( rest || this._apartAway( p.def.id ) || ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) || !! this._aside?.has( p.def.id ) || !! this._bare?.has( p.def.id ) );
       // or what lies in front of a deep muscle while its Play runs (js/play_view.js; it counts as shown)
       const front = show && ! asked && ! away && ! this.fallback && !! this.seeThrough?.has( p.def.id );
       p.mesh.visible = show; p.away = away;
@@ -1667,7 +1688,7 @@ export class Viewer {
     // A layer turned on, or "Show all", buried the picked part under what came until the model was turned.)
     if ( sig !== this._shownSig ) { this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; if ( this._layered ) this._ap.eye = null; }
     // every part back: nothing is kept any more
-    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
+    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._rest = null; }
     this._shownCount = shown;
     // the selected part alone is drawn plain: when that flips, the colours follow
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
@@ -1777,8 +1798,6 @@ export class Viewer {
     this._untold = null; // (a pick not told yet: this one takes its place)
     if ( soon ) this._tellSoon( id ); // (before the spread asks for its own turn below: the card comes first)
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
-    // (a part of a faded layer picked from the list: its layer is shown again)
-    if ( id && this._fadeKind && this._spreadKind( id ) !== this._fadeKind ) this._fadeKind = null;
     // spreadOnSelect (the default): a part selected is spread around at once; while spread, the
     // parts stay where they are and the spread goes on around the new part (only "Put back"
     // sends them home; with no part selected they stay too). Without it: re-centred, or back.
@@ -1829,20 +1848,23 @@ export class Viewer {
     if ( ! p ) return;
     const spread = this._ap.on; // never re-framed while spread (the camera stays)
     p.hidden = true;
+    this._rest?.gone.add( id );   // (by hand: not one of the rest that stands pale round "Only this")
     if ( this.selected === id ) this.select( null );
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
     if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
   }
-  // The layer toggles (person, 2026-12-17: only they hide a layer): a layer off is not drawn whatever else
-  // shows or hides parts ("Show all" included); a selected part of it is let go
+  // The layer toggles (person, 2026-12-17: only they hide a layer, and since 2026-12-28 "Only this"): a layer off is not
+  // drawn whatever else shows or hides parts ("Show all" included); a selected part of it is let go. With the layer of the
+  // only part kept turned off nothing would be left to look at: "Only this" is over then, and the layers still on are back
   setLayerOff( layer, off ) {
     if ( off === this.layerOff.has( layer ) ) return;
     if ( off ) this.layerOff.add( layer ); else this.layerOff.delete( layer );
     // (a tooth goes with the bones too)
     if ( off && this.selected && ! this._asked?.has( this.selected ) && this.layersOffOf( this.selected ).includes( layer ) ) this.select( null );
     this.applyVisibility();
+    if ( off && this.keeping && ! this.shownCount() ) this.showAll();
     this.requestRender();
     this.emit( 'visibility' );
     this.emit( 'layers', [ ...this.layerOff ] );
@@ -1854,8 +1876,6 @@ export class Viewer {
     const kind = ids?.length && this._spreadKinds.size > 1 ? this._spreadKind( ids[ 0 ] ) : null;
     if ( kind === this._litKind ) return;
     this._litKind = kind;
-    // ("only this" had faded the layer of these parts: it is shown again, as for a picked part, see select)
-    if ( kind && this._fadeKind && this._fadeKind !== kind ) this._fadeKind = null;
     this.applyVisibility();
     this.requestRender();
   }
@@ -1885,25 +1905,46 @@ export class Viewer {
   isolate( id ) {
     if ( ! this.parts.has( id ) ) return;
     const dir = this._direction();
-    // (person, 2026-12-17: in a view with layers, "only this" hides only the other parts of the part's own
-    // kind: a muscle's other muscles, a bone's other bones; the other layers stay as their toggles have them)
-    const kind = this._spreadKind( id );
-    for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = k !== id;
-    this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
-    this.keeping = true;
     this.isolated = { id };   // (each time another object: whose doing it was, see js/feat_landmarks.js setAlone)
+    this.keepOnly( [ id ], this._spreadKind( id ) );
+    if ( this.level && this._soloPart() === id ) this._frameShownFrom( dir.theta, dir.phi );
+  }
+  // These parts and nothing else, whatever layer it is of (person, 2026-12-28: "should only show that part all others are
+  // hidden", then "Actually keep the ghosting but allow toggle": setRestPale). The camera stays. kind: the layer whose other
+  // parts stay hidden with the switch on as well; gone: what was hidden before, else what is hidden now. False: none is here
+  keepOnly( ids, kind = null, gone = null ) {
+    const keep = new Set( ids.filter( ( id ) => this.parts.has( id ) ) );
+    if ( ! keep.size ) return false;
+    this._rest = { kind: kind ?? this._spreadKind( ids.find( ( id ) => keep.has( id ) ) ),
+      gone: new Set( gone || [ ...this.parts ].filter( ( [ id, p ] ) => p.hidden && ( ! ( this.keeping && this._rest ) || this._rest.gone.has( id ) ) ).map( ( [ id ] ) => id ) ) };
+    for ( const [ id, p ] of this.parts ) if ( ! p.aux ) p.hidden = ! keep.has( id );
+    this.keeping = true;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
-    if ( this.level && this._soloPart() === id ) this._frameShownFrom( dir.theta, dir.phi );
+    return true;
+  }
+  // Is the part one of the rest round what "Only this" keeps, that is of another layer and shown before? With the switch on
+  // the rest is drawn pale. It counts as hidden all the same: not picked, framed, spread or counted, its eye is shut
+  isRest( p, on = this.restPale ) { return !! on && this.keptOut( p ) && this._spreadKind( p.def.id ) !== this._rest.kind; }
+  // only "Only this" hides it (whatever its layer)
+  keptOut( p ) { return this.keeping && !! this._rest && p.hidden && ! p.aux && ! this._rest.gone.has( p.def.id ); }
+  // the switch has something to show: a layer that is on beside the kept parts
+  get hasRest() { return this.keeping && [ ...this.parts.values() ].some( ( p ) => ! p.missing && this.isRest( p, true ) && ! this._isLayerOff( p ) ); }
+  setRestPale( on ) {
+    if ( !! on === this.restPale ) return;
+    this.restPale = !! on;
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
   }
   // what is shown now, and back to it: a place that its neighbours cover is shown on its bone alone (isolate), and
   // the way back from it (js/main.js goBack) shows again what that hid; the camera is the caller's
-  shownNow() { return { ids: [ ...this.parts.keys() ].filter( ( id ) => ! this.parts.get( id ).hidden ), keeping: this.keeping, fadeKind: this._fadeKind }; }
-  showAgain( { ids, keeping, fadeKind } ) {
+  shownNow() { return { ids: [ ...this.parts.keys() ].filter( ( id ) => ! this.parts.get( id ).hidden ), keeping: this.keeping, rest: this._rest }; }
+  showAgain( { ids, keeping, rest } ) {
     for ( const id of ids ) if ( this.parts.has( id ) ) this.parts.get( id ).hidden = false;
     this.keeping = keeping;
-    this._fadeKind = fadeKind;
+    this._rest = rest || null;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1916,7 +1957,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) p.hidden = false;
     this.keeping = false;
     this.framed = false;
-    this._fadeKind = this._aside = null;
+    this._aside = this._rest = null;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1932,7 +1973,8 @@ export class Viewer {
   reset( ms = 350 ) {
     // a spread goes back (animated; at once with ms 0); the selection stays
     this._apartAim( null, ms > 0 ? this._apartMs( APART_MS ) : 0 );
-    let any = false;
+    let any = !! this._aside;
+    this._aside = this._rest = null;
     for ( const p of this.parts.values() ) if ( p.hidden ) { p.hidden = false; any = true; }
     this.keeping = false;
     this.framed = false;
@@ -2092,24 +2134,27 @@ export class Viewer {
     return id;
   }
   // ids may also name a class of the manifest (cranial, facial, hyoid, teeth_upper, teeth_lower)
-  setHidden( ids ) { for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
+  // ("Only this" is over: just these are hidden)
+  setHidden( ids ) { if ( this.keeping && ! ids.length ) this.framed = false; this._rest = null; this.keeping = false; for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
   // Hide or show several parts in one batch (an eye in the parts tree): every part named is set,
   // visibility is applied once, one 'visibility' event, at most one re-framing (as hide(): only
   // while parts are kept and the camera still sits where a framing put it). A selected part that
   // gets hidden is deselected, as hide() does. A call that would leave no part on screen changes
   // nothing and returns false; true when something changed (unknown ids are left out).
-  setPartsHidden( ids, hidden ) {
+  // byHand: her own doing (an eye), so not drawn pale either round what "Only this" keeps
+  setPartsHidden( ids, hidden, byHand = false ) {
     hidden = !! hidden;
     const list = [ ...new Set( typeof ids === 'string' ? [ ids ] : ids || [] ) ].map( ( id ) => this.parts.get( id ) ).filter( ( p ) => p && p.hidden !== hidden );
     if ( ! list.length ) return false;
     if ( hidden ) {
       const going = new Set( list );
       let left = 0;
-      for ( const p of this.parts.values() ) if ( ! p.hidden && ! p.missing && ! going.has( p ) ) left ++;
+      for ( const p of this.parts.values() ) if ( ! p.hidden && ! p.missing && ! p.aux && ! going.has( p ) ) left ++;
       if ( ! left ) return false;
     }
     const spread = this._ap.on; // never re-framed while spread (the camera stays)
     for ( const p of list ) p.hidden = hidden;
+    if ( byHand && hidden && this._rest ) for ( const id of [].concat( ids ) ) this._rest.gone.add( id );   // (of a group also those that stood pale)
     // select( null ) applies the visibility itself (with the new flags): once in either case
     if ( this.selected && this.parts.get( this.selected ).hidden ) this.select( null );
     else this.applyVisibility();
@@ -2123,7 +2168,7 @@ export class Viewer {
   shownTriangles() {
     const t = { low: 0, medium: 0, full: 0 };
     for ( const p of this.parts.values() ) {
-      if ( p.hidden ) continue;
+      if ( p.hidden && ! this.isRest( p ) ) continue;
       const d = p.def.triangles || {};
       for ( const k in t ) t[ k ] += d[ k ] || 0;
     }

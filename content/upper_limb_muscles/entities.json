@@ -991,7 +991,7 @@
    "id": "set.costal_cartilage.1_6",
    "layer": "bone",
    "names": {
-    "vi": "sụn sườn I đến VI",
+    "vi": "các sụn sườn I đến VI",
     "en": "costal cartilages 1 to 6"
    },
    "members": [
@@ -1008,7 +1008,7 @@
    "id": "set.rib.3_5",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn III đến V",
+    "vi": "các xương sườn III đến V",
     "en": "ribs 3 to 5"
    },
    "members": [
@@ -1022,7 +1022,7 @@
    "id": "set.rib.1_8",
    "layer": "bone",
    "names": {
-    "vi": "xương sườn I đến VIII",
+    "vi": "các xương sườn I đến VIII",
     "en": "ribs 1 to 8"
    },
    "members": [

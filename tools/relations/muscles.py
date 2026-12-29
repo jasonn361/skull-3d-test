@@ -32,7 +32,7 @@ from names import ROOT, load, names_of, read, vertebra_place, written
 KINDS = {'origin': ('Nguyên ủy: ', 'Origin: '), 'insertion': ('Bám tận: ', 'Insertion: '), 'innervated_by': ('', '')}
 ROMAN = dict(enumerate('I II III IV V VI VII VIII IX X XI XII'.split(), 1))
 SPINE = [(region, n) for region, last in (('C', 7), ('T', 12), ('L', 5)) for n in range(1, last + 1)]
-VERTEBRA = {'C': 'đốt sống cổ', 'T': 'đốt sống ngực', 'L': 'đốt sống thắt lưng'}
+REGION = {'C': 'cổ', 'T': 'ngực', 'L': 'thắt lưng'}
 
 # What a run is of. On the spine: Vietnamese, English
 SPINAL = {
@@ -52,11 +52,11 @@ CALLED = {('anterior_tubercle', 'C', 6): 'vertebra_c6.carotid_tubercle', ('poste
           ('posterior_tubercle', 'C', 7): 'vertebra_c7.transverse_process'}
 # On the ribs: Vietnamese, English, "the" in a sentence, the part, the place on it
 COSTAL = {
-    'rib': ('xương sườn', 'ribs', '', 'rib_%d', None),
-    'rib_angle': ('góc sườn', 'angles of ribs', 'the ', 'rib_%d', 'angle'),
-    'costal_groove': ('rãnh sườn', 'costal grooves of ribs', 'the ', 'rib_%d', 'costal_groove'),
-    'costal_cartilage': ('sụn sườn', 'costal cartilages', '', 'cartilage.costal_%d', None),
-    'intercostal_nerve': ('thần kinh gian sườn', 'intercostal nerves', '', 'nerve.intercostal_%d', None),
+    'rib': ('các xương sườn', 'ribs', '', 'rib_%d', None),
+    'rib_angle': ('góc các xương sườn', 'angles of ribs', 'the ', 'rib_%d', 'angle'),
+    'costal_groove': ('rãnh sườn của các xương sườn', 'costal grooves of ribs', 'the ', 'rib_%d', 'costal_groove'),
+    'costal_cartilage': ('các sụn sườn', 'costal cartilages', '', 'cartilage.costal_%d', None),
+    'intercostal_nerve': ('các thần kinh gian sườn', 'intercostal nerves', '', 'nerve.intercostal_%d', None),
 }
 
 
@@ -87,9 +87,13 @@ def set_of(place, first, last, places, but):
             spot = CALLED.get((place, region, n), '%s.%s' % (bone, place))
             members.append(spot if spot in places else bone)
         said = [LUMBAR.get(place, vi) if region == 'L' else vi for region, _ in ends]
-        of = ['%s %s' % (VERTEBRA[region], ROMAN[n]) for region, n in ends]
-        far = ROMAN[ends[1][1]] if ends[0][0] == ends[1][0] else of[1] if said[0] == said[1] else said[1] + ' ' + of[1]
-        names, the = {'vi': '%s %s đến %s' % (said[0], of[0], far), 'en': '%s of %s to %s' % (en, first, last)}, 'the '
+        # "mỏm gai các đốt sống ngực II đến V", over two regions "mỏm gai các đốt sống từ cổ VII đến ngực XII" (as VTT p. 39 and 58)
+        of = ['%s %s' % (REGION[region], ROMAN[n]) for region, n in ends]
+        if ends[0][0] == ends[1][0]:
+            vi = '%s các đốt sống %s đến %s' % (said[0], of[0], ROMAN[ends[1][1]])
+        else:
+            vi = '%s các đốt sống từ %s đến %s' % (said[0], of[0], of[1] if said[0] == said[1] else said[1] + ' đốt sống ' + of[1])
+        names, the = {'vi': vi, 'en': '%s of %s to %s' % (en, first, last)}, 'the '
         first, last = first.lower(), last.lower()
     members = [(but or {}).get(m, m) for m in members]
     assert len(members) > 2, 'a run of %d: name them one by one' % len(members)

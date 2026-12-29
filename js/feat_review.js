@@ -654,6 +654,9 @@ class ReviewFeature {
     this.store.flush().then( () => { if ( this.open && ! this.top ) this.startAgain(); this.refreshDot(); }, () => {} );
   }
 
+  // Reset was tapped (js/main.js resetView; all: not in the middle of a round)
+  viewReset( all ) { if ( all ) this.tappedPart = null; this.model.forget( all ); }
+
   close() {
     if ( ! this.open ) return;
     this.open = false;
@@ -1551,7 +1554,7 @@ class ReviewFeature {
     const core = this.landmarks() === 'core';
     const ids = ( lm.byPart.get( entry.part ) || [] ).filter( ( e ) => e.id === entry.id || ! core || e.card?.depth === 'core' ).map( ( e ) => e.id );
     if ( ids.length < 2 ) return false;
-    lm.relationPaint = { part: entry.part, ids, selected: null, colours: new Map( ids.map( ( id, i ) => [ id, CANDIDATE_COLOURS[ i % CANDIDATE_COLOURS.length ] ] ) ), review: true, free: true, names: false };
+    lm.relationPaint = { part: entry.part, ids, selected: null, colours: new Map( ids.map( ( id, i ) => [ id, CANDIDATE_COLOURS[ i % CANDIDATE_COLOURS.length ] ] ) ), review: true, free: true, names: false, lines: true };
     lm.sync();
     this.painted = true;
     return true;

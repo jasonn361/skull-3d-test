@@ -177,7 +177,7 @@
    "a": "muscle.longus_colli",
    "b": "set.anterior_tubercle.c3_c5",
    "text": {
-    "vi": "Nguyên ủy: củ trước mỏm ngang đốt sống cổ III đến V.",
+    "vi": "Nguyên ủy: củ trước mỏm ngang các đốt sống cổ III đến V.",
     "en": "Origin: the anterior tubercles of the transverse processes of C3 to C5."
    },
    "depth": "core",
@@ -200,7 +200,7 @@
    "a": "muscle.longus_colli",
    "b": "set.body.t1_t3",
    "text": {
-    "vi": "Nguyên ủy: thân đốt sống ngực I đến III.",
+    "vi": "Nguyên ủy: thân các đốt sống ngực I đến III.",
     "en": "Origin: the bodies of T1 to T3."
    },
    "depth": "core",
@@ -231,7 +231,7 @@
    "a": "muscle.longus_colli",
    "b": "set.body.c2_c4",
    "text": {
-    "vi": "Bám tận: thân đốt sống cổ II đến IV.",
+    "vi": "Bám tận: thân các đốt sống cổ II đến IV.",
     "en": "Insertion: the bodies of C2 to C4."
    },
    "depth": "core",

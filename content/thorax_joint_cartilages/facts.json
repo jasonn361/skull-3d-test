@@ -7,7 +7,7 @@
    "kind": "attachment",
    "text": {
     "vi": "Che phủ: mặt khớp của các đầu sườn, nơi xương sườn tiếp khớp với thân đốt sống ngực.",
-    "en": "Covers: the facets on the heads of the ribs, where the ribs meet the thoracic vertebral bodies."
+    "en": "Covers: the facets on the heads of the ribs, where the ribs articulate with the bodies of the thoracic vertebrae."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -35,7 +35,7 @@
    "kind": "function",
    "text": {
     "vi": "Chức năng: làm diện khớp đầu sườn trơn nhẵn, giảm ma sát khi đầu sườn trượt nhẹ lúc thở.",
-    "en": "Function: makes the facets smooth and cuts friction as the heads of the ribs glide a little in breathing."
+    "en": "Function: keeps the facets smooth and reduces friction as the heads of the ribs glide slightly during breathing."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -66,7 +66,7 @@
    "kind": "attachment",
    "text": {
     "vi": "Che phủ: mặt khớp của các củ sườn, nơi xương sườn tiếp khớp với mỏm ngang đốt sống ngực.",
-    "en": "Covers: the facets on the tubercles of the ribs, where the ribs meet the transverse processes of the thoracic vertebrae."
+    "en": "Covers: the facets on the tubercles of the ribs, where the ribs articulate with the transverse processes of the thoracic vertebrae."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -94,7 +94,7 @@
    "kind": "function",
    "text": {
     "vi": "Chức năng: làm mặt khớp củ sườn trơn nhẵn, giảm ma sát khi củ sườn trượt nhẹ lúc thở.",
-    "en": "Function: makes the facets smooth and cuts friction as the tubercles of the ribs glide a little in breathing."
+    "en": "Function: keeps the facets smooth and reduces friction as the tubercles of the ribs glide slightly during breathing."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -124,8 +124,8 @@
    "about": "cart.tubercles_of_ribs",
    "kind": "shape",
    "text": {
-    "vi": "Xương sườn XI và XII không có khớp với mỏm ngang nên không có lớp sụn này.",
-    "en": "The eleventh and twelfth ribs have no joint with a transverse process, so they have no such cartilage."
+    "vi": "Xương sườn XI và XII không khớp với mỏm ngang nên không có lớp sụn này.",
+    "en": "The eleventh and twelfth ribs do not articulate with a transverse process, so they have no such cartilage."
    },
    "depth": "extra",
    "status": "cross_checked",
@@ -144,8 +144,8 @@
    "about": "cart.costal_notches",
    "kind": "attachment",
    "text": {
-    "vi": "Che phủ: các khuyết sườn ở hai bờ bên xương ức, nơi sụn sườn II đến VII tiếp khớp với xương ức.",
-    "en": "Covers: the costal notches on the side borders of the sternum, where costal cartilages 2 to 7 meet it."
+    "vi": "Che phủ: các khuyết sườn ở hai bờ bên xương ức, nơi các sụn sườn II đến VII tiếp khớp với xương ức.",
+    "en": "Covers: the costal notches on the lateral borders of the sternum, where costal cartilages 2 to 7 articulate with it."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -173,7 +173,7 @@
    "kind": "function",
    "text": {
     "vi": "Chức năng: làm các khuyết sườn trơn nhẵn, giảm ma sát khi các sụn sườn trượt nhẹ lúc thở.",
-    "en": "Function: makes the notches smooth and cuts friction as the costal cartilages glide a little in breathing."
+    "en": "Function: keeps the notches smooth and reduces friction as the costal cartilages glide slightly during breathing."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -204,7 +204,7 @@
    "kind": "attachment",
    "text": {
     "vi": "Che phủ: khuyết đòn ở góc trên cán ức, nơi cán ức tiếp khớp với đầu ức của xương đòn; một đĩa khớp nằm giữa hai xương.",
-    "en": "Covers: the clavicular notch at the upper corner of the manubrium, where it meets the sternal end of the clavicle; an articular disc lies between the two bones."
+    "en": "Covers: the clavicular notch at the upper angle of the manubrium, where it articulates with the sternal end of the clavicle; an articular disc lies between the two bones."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -229,7 +229,7 @@
    "kind": "function",
    "text": {
     "vi": "Chức năng: làm khuyết đòn trơn nhẵn, giảm ma sát khi xương đòn chuyển động theo vai.",
-    "en": "Function: makes the notch smooth and cuts friction as the clavicle moves with the shoulder."
+    "en": "Function: keeps the notch smooth and reduces friction as the clavicle moves with the shoulder."
    },
    "depth": "core",
    "status": "cross_checked",

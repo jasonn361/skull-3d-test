@@ -11,8 +11,8 @@
     "en": "capsule of the cricothyroid joint"
    },
    "text": {
-    "vi": "Chỗ bám: bao khớp bọc khớp nhẫn giáp, giữa sừng dưới sụn giáp và mặt bên sụn nhẫn.",
-    "en": "Attachments: the capsule surrounds the cricothyroid joint, between the inferior horn of the thyroid cartilage and the side of the cricoid cartilage."
+    "vi": "Chỗ bám: bao khớp bọc khớp nhẫn – giáp, giữa sừng dưới sụn giáp và mặt bên sụn nhẫn.",
+    "en": "Attachments: the capsule surrounds the cricothyroid joint, between the inferior horn of the thyroid cartilage and the lateral surface of the cricoid cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -39,8 +39,8 @@
     "en": "capsule of the cricothyroid joint"
    },
    "text": {
-    "vi": "Chức năng: khớp cho sụn giáp nghiêng trên sụn nhẫn, làm thay đổi độ căng và độ dài của nếp thanh âm.",
-    "en": "Function: the joint lets the thyroid cartilage tilt on the cricoid, changing the tension and length of the vocal folds."
+    "vi": "Chức năng: khớp cho phép sụn giáp nghiêng trên sụn nhẫn, làm thay đổi độ căng và độ dài của nếp thanh âm.",
+    "en": "Function: the joint allows the thyroid cartilage to tilt on the cricoid cartilage, altering the tension and length of the vocal folds."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -64,8 +64,8 @@
     "en": "ceratocricoid ligament"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng sừng nhẫn gồm ba dải nhỏ ở mỗi bên, nằm phía trước, phía bên và phía sau khớp nhẫn giáp, đi từ các bờ của sừng dưới sụn giáp tới mặt bên và mặt sau sụn nhẫn.",
-    "en": "Attachments: the ceratocricoid ligament is three small bands on each side, in front of, beside and behind the cricothyroid joint, from the edges of the inferior horn of the thyroid cartilage to the side and the back of the cricoid cartilage."
+    "vi": "Chỗ bám: dây chằng sừng nhẫn gồm ba dải nhỏ ở mỗi bên, nằm phía trước, phía bên và phía sau khớp nhẫn – giáp, đi từ các bờ của sừng dưới sụn giáp tới mặt bên và mặt sau sụn nhẫn.",
+    "en": "Attachments: the ceratocricoid ligament consists of three small bands on each side, in front of, beside and behind the cricothyroid joint, running from the edges of the inferior horn of the thyroid cartilage to the lateral and posterior surfaces of the cricoid cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -90,7 +90,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng tăng cường bao khớp nhẫn giáp và hạn chế hai sụn trượt lên nhau.",
-    "en": "Function: it strengthens the capsule of the cricothyroid joint and limits how far the two cartilages slide on each other."
+    "en": "Function: it reinforces the capsule of the cricothyroid joint and limits gliding of the two cartilages on each other."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -111,11 +111,11 @@
    "relation": "attachment",
    "object": {
     "vi": "bao khớp nhẫn phễu",
-    "en": "capsule of the cricoarytenoid joint"
+    "en": "capsule of the crico-arytenoid joint"
    },
    "text": {
-    "vi": "Chỗ bám: bao khớp bọc khớp nhẫn phễu, giữa đáy sụn phễu và bờ trên mảnh sụn nhẫn.",
-    "en": "Attachments: the capsule surrounds the cricoarytenoid joint, between the base of the arytenoid cartilage and the upper border of the lamina of the cricoid cartilage."
+    "vi": "Chỗ bám: bao khớp bọc khớp nhẫn – phễu, giữa đáy sụn phễu và bờ trên mảnh sụn nhẫn.",
+    "en": "Attachments: the capsule surrounds the crico-arytenoid joint, between the base of the arytenoid cartilage and the upper border of the lamina of the cricoid cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -139,11 +139,11 @@
    "relation": null,
    "object": {
     "vi": "bao khớp nhẫn phễu",
-    "en": "capsule of the cricoarytenoid joint"
+    "en": "capsule of the crico-arytenoid joint"
    },
    "text": {
-    "vi": "Chức năng: khớp cho sụn phễu xoay và trượt, làm mở và khép nếp thanh âm.",
-    "en": "Function: the joint lets the arytenoid rotate and glide, opening and closing the vocal folds."
+    "vi": "Chức năng: khớp cho phép sụn phễu xoay và trượt, làm mở và khép nếp thanh âm.",
+    "en": "Function: the joint allows the arytenoid cartilage to rotate and glide, opening and closing the vocal folds."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -168,7 +168,7 @@
    },
    "text": {
     "vi": "Chỗ bám: màng giáp móng đi từ bờ trên sụn giáp tới xương móng (bờ trên mặt sau thân và sừng lớn).",
-    "en": "Attachments: the thyrohyoid membrane runs from the upper border of the thyroid cartilage to the hyoid bone (the upper margin of the back of its body and greater horns)."
+    "en": "Attachments: the thyrohyoid membrane runs from the upper border of the thyroid cartilage to the hyoid bone (the upper margin of the posterior surface of its body and its greater horns)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -195,8 +195,8 @@
     "en": "thyrohyoid membrane"
    },
    "text": {
-    "vi": "Chức năng: phần bên mỏng của màng có bó mạch thanh quản trên và nhánh trong thần kinh thanh quản trên xuyên qua.",
-    "en": "Function: its thinner side parts are pierced by the superior laryngeal vessels and the internal branch of the superior laryngeal nerve."
+    "vi": "Chức năng: phần bên mỏng của màng cho bó mạch thanh quản trên và nhánh trong thần kinh thanh quản trên đi qua.",
+    "en": "Function: its thinner lateral parts transmit the superior laryngeal vessels and the internal branch of the superior laryngeal nerve."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -223,8 +223,8 @@
     "en": "quadrangular membrane"
    },
    "text": {
-    "vi": "Chỗ bám: màng tứ giác căng giữa bờ bên sụn nắp (và góc sụn giáp) ở phía trước với sụn phễu ở phía sau.",
-    "en": "Attachments: the quadrangular membrane runs between the lateral margin of the epiglottis (and the thyroid angle) in front and the arytenoid cartilage behind."
+    "vi": "Chỗ bám: màng tứ giác căng từ bờ bên sụn nắp thanh môn (và góc sụn giáp) ở phía trước đến sụn phễu ở phía sau.",
+    "en": "Attachments: the quadrangular membrane extends between the lateral margin of the epiglottis (and the angle of the thyroid cartilage) in front and the arytenoid cartilage behind."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -251,8 +251,8 @@
     "en": "quadrangular membrane"
    },
    "text": {
-    "vi": "Chức năng: bờ dưới tự do của màng dày lên tạo thành dây chằng tiền đình.",
-    "en": "Function: its free lower edge is thickened to form the vestibular ligament."
+    "vi": "Bờ dưới tự do của màng dày lên tạo thành dây chằng tiền đình.",
+    "en": "Its free lower border is thickened to form the vestibular ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -307,8 +307,8 @@
     "en": "conus elasticus"
    },
    "text": {
-    "vi": "Chức năng: bờ trên tự do của nón dày lên tạo thành dây chằng thanh âm.",
-    "en": "Function: its free upper edge is thickened to form the vocal ligament."
+    "vi": "Bờ trên tự do của nón dày lên tạo thành dây chằng thanh âm.",
+    "en": "Its free upper border is thickened to form the vocal ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -366,8 +366,8 @@
     "en": "median thyrohyoid ligament"
    },
    "text": {
-    "vi": "Chức năng: đây là phần dày nhất của màng giáp móng.",
-    "en": "Function: it is the thickest part of the thyrohyoid membrane."
+    "vi": "Đây là phần dày nhất của màng giáp móng.",
+    "en": "It is the thickest part of the thyrohyoid membrane."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -392,7 +392,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng giáp móng bên là bờ sau dày lên của màng giáp móng, đi từ đầu sừng trên sụn giáp tới đầu sừng lớn xương móng.",
-    "en": "Attachments: the lateral thyrohyoid ligament is the thickened back edge of the thyrohyoid membrane, from the tip of the superior horn of the thyroid cartilage to the end of the greater horn of the hyoid bone."
+    "en": "Attachments: the lateral thyrohyoid ligament is the thickened posterior border of the thyrohyoid membrane, from the tip of the superior horn of the thyroid cartilage to the tip of the greater horn of the hyoid bone."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -416,8 +416,8 @@
     "en": "lateral thyrohyoid ligament"
    },
    "text": {
-    "vi": "Chức năng: trong dây chằng thường có một nhân sụn nhỏ là sụn thóc.",
-    "en": "Function: it often contains a small cartilage nodule, the triticeal cartilage."
+    "vi": "Trong dây chằng thường có một nhân sụn nhỏ, gọi là sụn thóc.",
+    "en": "It often contains a small cartilaginous nodule, the triticeal cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -442,7 +442,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng nhẫn giáp là phần trước dày của nón đàn hồi, nối cung sụn nhẫn với bờ dưới sụn giáp.",
-    "en": "Attachments: the median cricothyroid ligament is the thick front part of the cricothyroid ligament, joining the arch of the cricoid cartilage to the lower border of the thyroid cartilage."
+    "en": "Attachments: the median cricothyroid ligament is the thick anterior part of the cricothyroid ligament, connecting the arch of the cricoid cartilage to the lower border of the thyroid cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -469,8 +469,8 @@
     "en": "median cricothyroid ligament"
    },
    "text": {
-    "vi": "Chức năng: đây là màng được rạch khi mở màng nhẫn giáp cấp cứu để khai thông đường thở.",
-    "en": "Function: it is the membrane cut in an emergency cricothyrotomy to open the airway."
+    "vi": "Đây là màng được rạch khi mở màng nhẫn giáp cấp cứu để khai thông đường thở.",
+    "en": "It is the membrane incised in an emergency cricothyrotomy to open the airway."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -495,7 +495,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng tiền đình đi từ mặt trong góc sụn giáp tới mặt trước ngoài sụn phễu, ở trên mỏm thanh âm một chút.",
-    "en": "Attachments: the vestibular ligament runs from the inner side of the thyroid angle to the anterolateral surface of the arytenoid cartilage, a little above the vocal process."
+    "en": "Attachments: the vestibular ligament runs from the internal surface of the angle of the thyroid cartilage to the anterolateral surface of the arytenoid cartilage, a little above the vocal process."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -519,8 +519,8 @@
     "en": "vestibular ligament"
    },
    "text": {
-    "vi": "Chức năng: được niêm mạc phủ, dây chằng tạo thành nếp tiền đình (dây thanh giả).",
-    "en": "Function: covered with mucous membrane it forms the vestibular fold (the false vocal cord)."
+    "vi": "Chức năng: dây chằng được niêm mạc phủ, tạo nên nếp tiền đình (dây thanh giả).",
+    "en": "Function: covered with mucous membrane, it forms the vestibular fold (the false vocal cord)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -548,7 +548,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng thanh âm đi từ mặt trong góc sụn giáp tới mỏm thanh âm sụn phễu.",
-    "en": "Attachments: the vocal ligament runs from the inner side of the thyroid angle to the vocal process of the arytenoid cartilage."
+    "en": "Attachments: the vocal ligament runs from the internal surface of the angle of the thyroid cartilage to the vocal process of the arytenoid cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -575,8 +575,8 @@
     "en": "vocal ligament"
    },
    "text": {
-    "vi": "Chức năng: được niêm mạc phủ, dây chằng tạo thành nếp thanh âm, rung lên để phát ra tiếng.",
-    "en": "Function: covered with mucous membrane it forms the vocal fold, which vibrates to make the voice."
+    "vi": "Chức năng: dây chằng được niêm mạc phủ, tạo nên nếp thanh âm; nếp này rung lên để phát ra tiếng.",
+    "en": "Function: covered with mucous membrane, it forms the vocal fold, which vibrates to produce the voice."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -597,11 +597,11 @@
    "relation": "attachment",
    "object": {
     "vi": "dây chằng giáp nắp",
-    "en": "thyroepiglottic ligament"
+    "en": "thyro-epiglottic ligament"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng giáp nắp nối cuống sụn nắp với mặt trong sụn giáp.",
-    "en": "Attachments: the thyroepiglottic ligament joins the stalk of the epiglottis to the inner surface of the thyroid cartilage."
+    "vi": "Chỗ bám: dây chằng giáp nắp nối cuống sụn nắp thanh môn với mặt trong sụn giáp.",
+    "en": "Attachments: the thyro-epiglottic ligament connects the stalk of the epiglottis to the internal surface of the thyroid cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -622,11 +622,11 @@
    "relation": null,
    "object": {
     "vi": "dây chằng giáp nắp",
-    "en": "thyroepiglottic ligament"
+    "en": "thyro-epiglottic ligament"
    },
    "text": {
-    "vi": "Chức năng: dây chằng giữ đầu dưới sụn nắp vào sụn giáp.",
-    "en": "Function: it holds the lower end of the epiglottis to the thyroid cartilage."
+    "vi": "Chức năng: dây chằng giữ đầu dưới sụn nắp thanh môn vào sụn giáp.",
+    "en": "Function: it anchors the lower end of the epiglottis to the thyroid cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -647,11 +647,11 @@
    "relation": "attachment",
    "object": {
     "vi": "dây chằng móng nắp",
-    "en": "hyoepiglottic ligament"
+    "en": "hyo-epiglottic ligament"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng móng nắp nối mặt trước sụn nắp với bờ trên thân xương móng.",
-    "en": "Attachments: the hyoepiglottic ligament joins the front surface of the epiglottis to the upper border of the body of the hyoid bone."
+    "vi": "Chỗ bám: dây chằng móng nắp nối mặt trước sụn nắp thanh môn với bờ trên thân xương móng.",
+    "en": "Attachments: the hyo-epiglottic ligament connects the anterior surface of the epiglottis to the upper border of the body of the hyoid bone."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -675,11 +675,11 @@
    "relation": null,
    "object": {
     "vi": "dây chằng móng nắp",
-    "en": "hyoepiglottic ligament"
+    "en": "hyo-epiglottic ligament"
    },
    "text": {
-    "vi": "Chức năng: khi soi thanh quản trực tiếp, nâng đáy lưỡi sẽ kéo sụn nắp ra trước qua dây chằng này.",
-    "en": "Function: in direct laryngoscopy, lifting the base of the tongue pulls the epiglottis forward through this ligament."
+    "vi": "Chức năng: khi soi thanh quản trực tiếp, nâng đáy lưỡi sẽ kéo sụn nắp thanh môn ra trước qua dây chằng này.",
+    "en": "Function: in direct laryngoscopy, lifting the base of the tongue pulls the epiglottis forwards through this ligament."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -704,7 +704,7 @@
    },
    "text": {
     "vi": "Chỗ bám: dây chằng nhẫn khí quản nối bờ dưới sụn nhẫn với bờ trên vòng sụn khí quản thứ nhất.",
-    "en": "Attachments: the cricotracheal ligament joins the lower border of the cricoid cartilage to the upper border of the first tracheal ring."
+    "en": "Attachments: the cricotracheal ligament connects the lower border of the cricoid cartilage to the upper border of the first tracheal ring."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -732,7 +732,7 @@
    },
    "text": {
     "vi": "Chức năng: dây chằng nối thanh quản với khí quản.",
-    "en": "Function: it joins the larynx to the trachea."
+    "en": "Function: it connects the larynx to the trachea."
    },
    "depth": "core",
    "status": "cross_checked",
