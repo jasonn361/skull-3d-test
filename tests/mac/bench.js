@@ -125,7 +125,7 @@
     return { ms: r2( ( c - a ) / n ), js: r2( ( b - a ) / n ), n, k: Math.round( ( v.lastInfo?.triangles || 0 ) / 1000 ), calls: v.lastInfo?.calls };
   };
   // (nothing else draws meanwhile)
-  const alone = async ( f ) => { const v = V(), had = v.forcedRatio, ask = v.requestRender; v.requestRender = () => {}; try { return await f(); } finally { v.requestRender = ask; v.forcedRatio = had; v.controls.update(); v.requestRender(); await quiet( 20000 ); } };
+  const alone = async ( f ) => { const v = V(), had = v.forcedRatio, ask = v.requestRender, awake = v.awake?.off; v.requestRender = () => {}; if ( v.awake ) v.awake.off = true; try { return await f(); } finally { if ( v.awake ) v.awake.off = awake; v.requestRender = ask; v.forcedRatio = had; v.controls.update(); v.requestRender(); await quiet( 20000 ); } };
 
   // The calls to the chip of one picture, each with the step it belongs to: up (sent to the chip), map (the outlines' map), wipe, parts, ink (the outlines), lines, other,
   // put (onto the canvas), widths (how wide each nerve and vessel is, since the fifth run); the rest only sets things. how: full = a finished picture, move = one of a turn
@@ -156,6 +156,11 @@
   };
   // every drawing kept, one triangle each: what so many drawings cost, whatever their shapes
   const small = ( log ) => log.map( ( e ) => /^multiDrawElements/.test( e.k ) ? { ...e, a: [ e.a[ 0 ], e.a[ 1 ].map( ( n ) => Math.min( 3, n ) ), ...e.a.slice( 2 ) ] } : e.k === 'drawElements' ? { ...e, a: [ e.a[ 0 ], Math.min( 3, e.a[ 1 ] ), ...e.a.slice( 2 ) ] } : e );
+  // Every run of corners cut in two: the same triangles from twice as many orders. And the first runs of each list drawn again until there are share more triangles
+  const lists = ( log, f ) => log.map( ( e ) => { if ( ! /^multiDrawElements/.test( e.k ) ) return e; const [ mode, counts, from, type, starts, at, n ] = e.a, r = f( counts.slice( from, from + n ), starts.slice( at, at + n ) ); return { ...e, a: [ mode, Int32Array.from( r[ 0 ] ), 0, type, Int32Array.from( r[ 1 ] ), 0, r[ 0 ].length ] }; } );
+  const halved = ( log ) => lists( log, ( c, s ) => { const C = [], S = []; c.forEach( ( n, i ) => { const a = Math.floor( n / 6 ) * 3; if ( ! a ) { C.push( n ); S.push( s[ i ] ); } else { C.push( a, n - a ); S.push( s[ i ], s[ i ] + a * 4 ); } } ); return [ C, S ]; } );
+  const fuller = ( log, share ) => lists( log, ( c, s ) => { const C = [ ...c ], S = [ ...s ], most = share * c.reduce( ( a, b ) => a + b, 0 ); let n = 0; for ( let i = 0; i < c.length && n < most; i ++ ) { const k = Math.min( c[ i ], Math.floor( ( most - n ) / 3 ) * 3 ); if ( k < 3 ) break; C.push( k ); S.push( s[ i ] ); n += k; } return [ C, S ]; } );
+  const runsOf = ( log ) => log.reduce( ( a, e ) => a + ( /^multiDrawElements/.test( e.k ) ? e.a[ 6 ] : 0 ), 0 );
   // given again n times; one: of every drawing one triangle only; wait: until the chip is through
   const give = ( log, n, { one = false, wait: whole = true } = {} ) => {
     const v = V(), gl = v.renderer.getContext(), P = v.picture;
@@ -290,21 +295,21 @@
     async replay( brief = false ) {
       const v = V(), I = v.ink, P = v.picture, out = {}, had = P.samples, put = ( n ) => { P.sets.splice( 0 ).forEach( ( q ) => P._free( q ) ); P.samples = n; };
       const steps = {
-        all: () => true, 'no widths': ( k ) => k !== 'widths', 'no outlines': ( k ) => k !== 'ink' && k !== 'widths', 'no map': ( k ) => k !== 'map', 'no map, no outlines': ( k ) => k !== 'map' && k !== 'ink' && k !== 'widths', 'no parts': ( k ) => k !== 'parts', 'no lines': ( k ) => k !== 'lines',
+        all: () => true, 'no put': ( k ) => k !== 'put', 'no widths': ( k ) => k !== 'widths', 'no outlines': ( k ) => k !== 'ink' && k !== 'widths', 'no map': ( k ) => k !== 'map', 'no map, no outlines': ( k ) => k !== 'map' && k !== 'ink' && k !== 'widths', 'no parts': ( k ) => k !== 'parts', 'no lines': ( k ) => k !== 'lines',
         map: ( k ) => k === 'map', parts: ( k ) => k === 'parts' || k === 'wipe', outlines: ( k ) => k === 'ink' || k === 'wipe', lines: ( k ) => k === 'lines' || k === 'wipe', put: ( k ) => k === 'put', nothing: () => false,
       };
-      const few = [ 'all', 'no widths', 'no outlines', 'no map', 'one triangle each' ], all = [ ...Object.keys( steps ), 'one triangle each' ].filter( ( x ) => ! [ 'map', 'parts', 'outlines', 'lines', 'nothing' ].includes( x ) ), log0 = [ 'all', 'no outlines', 'no map', 'no map, no outlines', 'one triangle each' ];
+      const few = [ 'all', 'no widths', 'no outlines', 'no map', 'one triangle each' ], all = [ ...Object.keys( steps ), 'one triangle each' ].filter( ( x ) => ! [ 'map', 'parts', 'outlines', 'lines', 'nothing' ].includes( x ) ), log0 = [ 'all', 'no outlines', 'no put', 'one triangle each', 'runs cut in two', '45 % more triangles' ];
       const measure = async ( tag, how, names = brief ? log0 : all ) => {
         const log = record( how ), rows = {};
         for ( let round = 0; round < ( quick ? 1 : 3 ); round ++ ) for ( const name of names ) {
-          const list = name === 'one triangle each' ? small( log ) : log.filter( ( e ) => ! e.kind || steps[ name ]( e.kind ) );
+          const list = name === 'one triangle each' ? small( log ) : name === 'runs cut in two' ? halved( log ) : name === '45 % more triangles' ? fuller( log, 0.45 ) : log.filter( ( e ) => ! e.kind || steps[ name ]( e.kind ) );
           give( list, quick ? 1 : 3 );
           let a = now(); give( list, quick ? 1 : 4 ); const n = quick ? 1 : Math.max( 4, Math.min( 60, Math.round( 160 / Math.max( 0.5, ( now() - a ) / 4 ) ) ) );
           a = now(); give( list, n ); const ms = ( now() - a ) / n;
           rows[ name ] = Math.min( rows[ name ] ?? Infinity, r2( ms ) );
           await wait( 20 );
         }
-        out[ tag ] = { ...rows, once: v.once?.why ?? null, k: Math.round( v.lastInfo.triangles / 1000 ), size: [ P.w, P.h ], squares: I.lastMask?.on ?? null, of: I.lastMask?.all };
+        out[ tag ] = { ...rows, runs: runsOf( log ), once: v.once?.why ?? null, k: Math.round( v.lastInfo.triangles / 1000 ), size: [ P.w, P.h ], squares: I.lastMask?.on ?? null, of: I.lastMask?.all };
         await say( 'replay ' + tag, out[ tag ] );
       };
       const at = ( ratio ) => { v.forcedRatio = ratio; v.setRatioNow( ratio ); };
@@ -313,11 +318,19 @@
           const d = v.camera.position.clone().sub( v.controls.target ), was = v.camera.position.clone();
           v.camera.position.copy( v.controls.target ).addScaledVector( d, 0.35 ); v.controls.update();
           await measure( 'close, rest', 'full' ); await measure( 'close, slow', 'move' );
+          if ( brief ) await wider( 'close, slow, creases looked for everywhere' );
           v.camera.position.copy( was ); v.controls.update();
+        };
+        // (as it was before: every point of a part looked for creases)
+        const wider = async ( tag ) => {
+          const mat = I.lastStrands ? I.strandMaterial : I.material, src = mat.fragmentShader, text = src.replace( /if \( part && \( idc > 0\.5 \? uGroove\.y/, 'if ( false && ( idc > 0.5 ? uGroove.y' );
+          if ( text === src ) return say( 'replay', 'creases: does not fit' );
+          try { mat.fragmentShader = text; mat.needsUpdate = true; await measure( tag, 'move', [ 'all' ] ); } finally { mat.fragmentShader = src; mat.needsUpdate = true; }
         };
         at( 2 );
         await measure( 'rest', 'full' ); await measure( 'slow', 'move' );
-        if ( brief ) { for ( const r of [ 1.5, 1 ] ) { at( r ); await measure( 'slow, size ' + r, 'move', [ 'all', 'one triangle each' ] ); } at( 2 ); return near(); }
+        if ( brief ) await wider( 'slow, creases looked for everywhere' );
+        if ( brief ) { for ( const r of [ 1.5, 1 ] ) { at( r ); await measure( 'slow, size ' + r, 'move', [ 'all', 'one triangle each', 'runs cut in two', '45 % more triangles' ] ); } at( 2 ); return near(); }
         for ( const n of [ 0, 2 ] ) { put( n ); await measure( 'rest, samples ' + n, 'full', few ); await measure( 'slow, samples ' + n, 'move', few ); }
         put( had );
         for ( const r of [ 1.5, 1, 0.1 ] ) { at( r ); await measure( 'rest, size ' + r, 'full', few ); await measure( 'slow, size ' + r, 'move', few ); }
@@ -339,6 +352,69 @@
       return 'through';
     },
     async short() { return DO.replay( true ); },
+    // The new way of drawing a movement (js/once.js) beside the old one, dot by dot, on this chip: several moments, and a few pictures of them.
+    // (tests/ipad/moving_fn.mjs onceSame draws both; off: dots that differ, plain: by more than 8 of 255)
+    async same() {
+      const { onceSame } = await import( new URL( 'tests/ipad/moving_fn.mjs', location.href ).href ), v = V(), gl = v.renderer.getContext(), had = v.forcedRatio;
+      const still = async () => { await quiet( 60000, 1500 ); for ( let i = 0; i < 300 && ( v.ahead.left.length || ! v.once.next() ); i ++ ) await wait( 100 ); v.forcedRatio = 2; v.setRatioNow( 2 ); };
+      const look = async ( what ) => { await still(); const r = onceSame(); await say( 'same ' + what, { size: [ gl.drawingBufferWidth, gl.drawingBufferHeight ], ...r } ); };
+      // a picture of the canvas, whole or a piece of it as it is ( from the middle, in parts of the canvas ), small enough to be told
+      const shot = async ( name, how, piece = null, W = 480, H = 640 ) => {
+        await still(); const ask = v.requestRender; v.requestRender = () => {}; if ( v._raf ) { cancelAnimationFrame( v._raf ); v._raf = 0; }
+        const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, d = new Uint8ClampedArray( w * h * 4 ), n = v.once.times;
+        v.together.onTheMove = how === 'move'; v.renderNow(); v.together.onTheMove = false;
+        gl.readPixels( 0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, d ); v.requestRender = ask; v.requestRender();
+        const c = document.createElement( 'canvas' ), o = document.createElement( 'canvas' ), x = o.getContext( '2d' ); c.width = w; c.height = h; o.width = W; o.height = H;
+        c.getContext( '2d' ).putImageData( new ImageData( d, w, h ), 0, 0 );
+        x.fillStyle = '#f4efe6'; x.fillRect( 0, 0, W, H ); x.translate( 0, H ); x.scale( 1, - 1 ); x.imageSmoothingQuality = 'high';
+        if ( piece ) x.drawImage( c, Math.round( w * ( 0.5 + piece[ 0 ] ) - W / 2 ), Math.round( h * ( 0.5 - piece[ 1 ] ) - H / 2 ), W, H, 0, 0, W, H ); else x.drawImage( c, 0, 0, W, H );
+        let q = 0.8, text; do { text = o.toDataURL( 'image/jpeg', q ).split( ',' )[ 1 ]; q -= 0.07; } while ( text.length > 35800 && q > 0.1 );
+        await fetch( '/__pic?name=' + name, { method: 'POST', body: text } );
+        await say( 'picture ' + name, { once: v.once.times > n, why: v.once.why, long: text.length, quality: r2( q + 0.07 ) } );
+      };
+      const pics = q.get( 'pics' ) !== '0', pick = async ( id ) => { window.skullApp.pickFromList( id ); await quiet( 40000, 2500 ); };
+      await look( 'nothing picked' );
+      if ( pics ) { await shot( 'whole', 'move' ); await shot( 'piece-move', 'move', [ 0.09, - 0.2 ] ); await shot( 'piece-rest', 'full', [ 0.09, - 0.2 ] ); }
+      await DO.zoom(); await look( 'close' ); if ( pics ) await shot( 'close', 'move' );
+      await pick( 'muscle.biceps_brachii_r' ); await look( 'a muscle picked' );
+      const b = document.getElementById( 'motion-play' ); b?.click(); await wait( 2000 );
+      { const r = onceSame(); await say( 'same in a Play', { poses: !! v._motionPoses, ...r } ); }
+      b?.click(); await quiet( 20000 );
+      v.keepOnly( [ 'muscle.biceps_brachii_r' ] ); v.setRestPale( true ); await wait( 800 ); await look( 'only this, the others faded' );
+      v.setRestPale( false ); v.showAll(); v.select( null ); v.forcedRatio = had;
+      return { once: v.once.facts() };
+    },
+    // where the page's own time goes in a Play, and at the first tap of a visit
+    async whereplay() {
+      for ( const id of [ 'muscle.quadriceps_femoris_r', 'muscle.biceps_brachii_r' ] ) {
+        window.skullApp.pickFromList( id ); await quiet( 40000, 2500 );
+        const b = document.getElementById( 'motion-play' ); if ( ! b ) { await say( 'where play', id + ' has none' ); continue; }
+        b.click(); await wait( 1500 );
+        const n = work.length, s = spy( { methods: true } ); await wait( 2500 ); await say( 'where play ' + id.split( '.' )[ 1 ], { poses: !! V()._motionPoses, ...s.end( work.length - n, 44 ) } );
+        b.click(); await quiet( 20000 );
+      }
+      V().select( null ); await quiet( 20000 );
+      return 'through';
+    },
+    async wherefirst() {
+      const here = spots( 60 ), [ id, [ x, y ] ] = here[ here.length >> 1 ], s = spy( { methods: true } );
+      send( 'pointerdown', x, y ); await wait( 70 ); const a = now(); send( 'pointerup', x, y ); const held = now() - a; await wait( 1300 );
+      const r = s.end( 1, 44 ); await quiet( 20000 );
+      return { id, held: r1( held ), ...frames( a, a + 1300 ), ...r };
+    },
+    // the first half minute of a visit: when each program was made that the chip gets ahead (js/ahead.js), and which frames came late. pace=150: one is asked for every 150 ms
+    async opening() {
+      const v = V(), A = v.ahead, rows = [], t0 = now(), pace = + q.get( 'pace' ); let had = A.done.length, ready = null;
+      if ( pace ) { A._soon = function () { clearTimeout( this.timer ); if ( ! this.left.length && ! this._still() ) return; this.timer = setTimeout( () => { if ( ! v.moving && ! v._fingers.size && ! document.hidden ) v.requestRender(); this._soon(); }, pace ); }; A._soon(); }
+      const first = beat.length;
+      while ( now() - t0 < 30000 && ( A.left.length || ready === null || now() - ready < 1500 ) ) {
+        await new Promise( requestAnimationFrame );
+        if ( A.done.length > had ) { had = A.done.length; rows.push( r1( ( now() - t0 ) / 1000 ) ); }
+        if ( ready === null && v.once?.next() ) ready = now();
+      }
+      const gaps = []; for ( let i = first + 1; i < beat.length; i ++ ) if ( beat[ i ] - beat[ i - 1 ] > 22 ) gaps.push( [ r1( ( beat[ i ] - t0 ) / 1000 ), Math.round( beat[ i ] - beat[ i - 1 ] ) ] );
+      return { pace, loaded: r1( t0 / 1000 ), programs: A.done.length, last: rows.at( - 1 ), ready: ready && r1( ( ready - t0 ) / 1000 ), gaps: gaps.slice( 0, 60 ), more: Math.max( 0, gaps.length - 60 ) };
+    },
     // How long the first moment of a turn holds up after the model has stood still for so long, and what helps: the longest pause between two frames, and the first frames
     async wake() {
       const v = V(), out = {}, had = v.awake?.off;
@@ -378,7 +454,7 @@
   if ( ! V() ) { await say( 'done', 'the app never came' ); return; }
   watch();
   if ( load > 1 ) heavier();
-  await say( 'ready', { quiet: await quiet( 120000, 2500 ), level: V().level } );
+  if ( steps[ 0 ] !== 'opening' ) await say( 'ready', { quiet: await quiet( 120000, 2500 ), level: V().level } );   // (that step begins as soon as the app is there)
   for ( const s of steps ) {
     try { await say( s, await DO[ s ]() ); } catch ( e ) { await say( s, 'failed: ' + ( e.stack || e ) ); }
   }

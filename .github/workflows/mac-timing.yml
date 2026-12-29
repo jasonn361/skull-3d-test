@@ -1,6 +1,6 @@
 # The app times itself in Safari on one of GitHub's Macs (tests/mac; run.sh ipad: in the Safari of a simulated iPad there). Only on this branch, never on main.
 # It runs when tests/mac/plan.txt changes. The results are the run's notices; nothing in it can fail, but GitHub may have no Mac free (then the job is
-# called off after a quarter of an hour): so three kinds are asked for, and any one of them will do.
+# called off after a quarter of an hour): so two kinds are asked for, and either will do.
 name: Speed timing on a Mac
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ macos-15, macos-26, xcode-27 ]
+        os: [ macos-26, xcode-27 ]
     env:
       R: ${{ github.workspace }}/../r
     steps:
@@ -34,9 +34,12 @@ jobs:
       - name: More results
         if: always()
         run: node tests/mac/say.mjs "$R/safari/safari.jsonl" 10 10 || true
-      - name: The rest of the results
+      - name: Picture, the whole view on the move
         if: always()
-        run: node tests/mac/say.mjs "$R/safari/safari.jsonl" 20 10 || true
-      - name: Picture
+        run: node tests/mac/say.mjs "$R/safari/whole.jpg" 0 10 || true
+      - name: Picture, a piece of it dot by dot
         if: always()
-        run: node tests/mac/say.mjs "$R/safari/4-next.jpg" 0 10 || true
+        run: node tests/mac/say.mjs "$R/safari/piece-move.jpg" 0 10 || true
+      - name: Picture, close by
+        if: always()
+        run: node tests/mac/say.mjs "$R/safari/close.jpg" 0 10 || true

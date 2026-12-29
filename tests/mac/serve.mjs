@@ -20,6 +20,8 @@ http.createServer( async ( q, s ) => {
     try { const d = JSON.parse( b ); if ( d.what === 'mem' ) d.data = await memory(); fs.appendFileSync( out, JSON.stringify( d ) + '\n' ); } catch ( e ) { fs.appendFileSync( out, JSON.stringify( { what: 'server', data: String( e ) } ) + '\n' ); }
     return send( 200, 'text/plain', 'ok' );
   }
+  // a picture of the app's own canvas (base64), kept beside the results
+  if ( u.pathname === '/__pic' ) { let b = ''; for await ( const x of q ) b += x; fs.writeFileSync( path.join( path.dirname( out ), u.searchParams.get( 'name' ).replace( /[^a-z-]/g, '' ) + '.jpg' ), Buffer.from( b, 'base64' ) ); return send( 200, 'text/plain', 'ok' ); }
   if ( u.pathname === '/__bench.js' || u.pathname === '/__head.js' ) return send( 200, TYPE.js, fs.readFileSync( path.join( here, u.pathname.slice( 3 ) ) ) );
   // a page as large as an iPad's, for a browser whose window is not. (Something ticks in the corner: Safari slows the timers of a page in whose window nothing has moved for a while)
   if ( u.pathname === '/__wrap' ) return send( 200, TYPE.html, `<!doctype html><title>timing</title><style>i { position: fixed; right: 0; bottom: 0; width: 2px; height: 2px; background: #333; animation: t 1s steps( 2 ) infinite; } @keyframes t { to { transform: translateX( -2px ); } }</style><body style="margin:0;background:#222"><i></i><iframe style="border:0;width:${ + u.searchParams.get( 'w' ) }px;height:${ + u.searchParams.get( 'h' ) }px" src="${ u.searchParams.get( 'u' ).replace( /&/g, '&amp;' ).replace( /"/g, '&quot;' ) }"></iframe>` );
