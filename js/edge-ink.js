@@ -41,6 +41,7 @@ export const HULL_LAYER = 1; // the hull outlines: drawn only while the ink pass
 export const ID_LAYER = 2;   // the parts' surfaces, for the off-screen picture
 // the bend (groove, ridge) from which a tooth's surface takes an on-screen crease line
 const TOOTH_CREASE = [ 0.3, 0.8 ];
+const CREASE_OFF = 99;   // the bend at which none is wanted
 
 const ID_VERT = /* glsl */`
 varying float vZ;
@@ -272,6 +273,13 @@ void main() {
   float cr[ 4 ], sOut[ 4 ], bend[ 4 ];
   float crMax = 0.0;
   bool part = idc < 0.999 && uCrease > 0.0;
+  // (Such lines are off for all but detailed teeth, and then only a wall still takes one: the bottom of a cleft between two of them, or a fold.
+  // Everywhere else these eight reads were in vain, half of what the pass cost on a part that fills the screen: 2 of 10 ms on an M1)
+  if ( part && ( idc > 0.5 ? uGroove.y : uGroove.x ) >= ${ CREASE_OFF.toFixed( 1 ) } ) {
+    float steep = 0.0;
+    for ( int i = 0; i < 8; i ++ ) steep = max( steep, abs( zc - zo[ i ] ) );
+    part = steep > 1.5 * zc * uTanPx * rOut;
+  }
   if ( part ) {
     // the span is never more than a few millimetres on the model: seen from far away a small
     // part bends as a whole across it, and its crease lines fade out (they come back zooming in)
@@ -535,8 +543,8 @@ export class EdgeInk {
       uReach: { value: 2.3 },
       uThin: { value: 0.25 },
       uCreaseR: { value: 5 },
-      uGroove: { value: new THREE.Vector2( 99, TOOTH_CREASE[ 0 ] ) },   // bones: off, the model facets drew stray strokes
-      uRidge: { value: new THREE.Vector2( 99, TOOTH_CREASE[ 1 ] ) },
+      uGroove: { value: new THREE.Vector2( CREASE_OFF, TOOTH_CREASE[ 0 ] ) },   // bones: off, the model facets drew stray strokes
+      uRidge: { value: new THREE.Vector2( CREASE_OFF, TOOTH_CREASE[ 1 ] ) },
       uCreaseMm: { value: new THREE.Vector2( 3, 1.3 ) },
       uCrease: { value: 0.9 },
       uFine: { value: 0.12 },
@@ -966,8 +974,8 @@ export class EdgeInk {
     // the teeth's on-screen creases only on the detailed level (2026-12-17): on a light tooth its
     // facets drew stray strokes; there the teeth's lines are the detailed teeth's, baked (inner-lines.js)
     const fineTeeth = v.level === 'full' || ! v.section.bakedLinesUrl;
-    u.uGroove.value.y = fineTeeth ? TOOTH_CREASE[ 0 ] : 99;
-    u.uRidge.value.y = fineTeeth ? TOOTH_CREASE[ 1 ] : 99;
+    u.uGroove.value.y = fineTeeth ? TOOTH_CREASE[ 0 ] : CREASE_OFF;
+    u.uRidge.value.y = fineTeeth ? TOOTH_CREASE[ 1 ] : CREASE_OFF;
     cam.updateMatrixWorld();
     u.uProjInv.value.copy( cam.projectionMatrixInverse );
     u.uCamWorld.value.copy( cam.matrixWorld );
