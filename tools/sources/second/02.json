@@ -1,0 +1,3728 @@
+{
+ "about": "Part 2 (2026-12-29). Read on TeachMeAnatomy, Wikipedia, Kenhub, Elsevier Complete Anatomy, OpenStax and in papers. 'differs': the page was read, but says less or something else than our sentence; nothing is hidden.",
+ "sources": [
+  {
+   "id": "els-abductor-pollicis-longus",
+   "title": "Abductor pollicis longus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/abductor-pollicis-longus/21696",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-acetabular-notch-ischial-part",
+   "title": "Acetabular notch ischial part - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/acetabular-notch-ischial-part/17841",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-acetabulum-ischial-part",
+   "title": "Acetabulum ischial part - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/acetabulum-ischial-part/24660",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-acromial-branch-of-thoracoacromial-artery",
+   "title": "Acromial branch of thoracoacromial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/acromial-branch-of-thoracoacromial-artery/23364",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-acromioclavicular-joint",
+   "title": "Acromioclavicular joint - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb-left/acromioclavicular-joint-left/22272",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-border-of-tibia",
+   "title": "Anterior border of tibia - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/anterior-border-of-tibia/17619",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-gluteal-line",
+   "title": "Anterior gluteal line - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/anterior-gluteal-line/19417",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-intercondylar-area",
+   "title": "Anterior intercondylar area - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/anterior-intercondylar-area/20268",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-sternoclavicular-ligament",
+   "title": "Anterior sternoclavicular ligament - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb/anterior-sternoclavicular-ligament/24709",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-tibial-recurrent-artery",
+   "title": "Anterior tibial recurrent artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/anterior-tibial-recurrent-artery-left/23434",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-tibial-veins",
+   "title": "Anterior tibial veins - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/anterior-tibial-veins/18394",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-ulnar-recurrent-artery",
+   "title": "Anterior ulnar recurrent artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/anterior-ulnar-recurrent-artery/24893",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-articular-area-of-distal-part-of-femur",
+   "title": "Articular area of distal part of femur - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/articular-area-of-distal-part-of-femur/21538",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-articular-area-of-distal-part-of-tibia",
+   "title": "Articular area of distal part of tibia - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/articular-area-of-distal-part-of-tibia/23272",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-articular-area-of-head-of-first-metatarsal-bone",
+   "title": "Articular area of head of first metatarsal bone - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/articular-area-of-head-of-first-metatarsal-bone/19309",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-articular-area-of-proximal-part-of-tibia",
+   "title": "Articular area of proximal part of tibia - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/articular-area-of-proximal-part-of-tibia/21158",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-articular-capsule-of-acromioclavicular-joint",
+   "title": "Articular capsule of acromioclavicular joint - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb/articular-capsule-of-acromioclavicular-joint/21024",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-articular-disc-of-distal-radioulnar-joint",
+   "title": "Articular disc of distal radioulnar joint - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb/articular-disc-of-distal-radioulnar-joint/17161",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-articular-surface-of-patella",
+   "title": "Articular surface of patella - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/articular-surface-of-patella/20775",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-auricular-surface-of-ilium",
+   "title": "Auricular surface of ilium - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/auricular-surface-of-ilium/21671",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-base-of-proximal-phalanx-of-third-toe",
+   "title": "Base of proximal phalanx of third toe - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/base-of-proximal-phalanx-of-third-toe/20971",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-biceps-femoris-muscle",
+   "title": "Biceps femoris muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb-left/biceps-femoris-muscle-left/20452",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-body-of-femur",
+   "title": "Body of femur - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/body-of-femur/23907",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-body-of-proximal-phalanx-of-third-toe",
+   "title": "Body of proximal phalanx of third toe - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/body-of-proximal-phalanx-of-third-toe/19319",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-brachialis-muscle",
+   "title": "Brachialis muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/brachialis-muscle/18221",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-buccal-nerve",
+   "title": "Buccal nerve - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/buccal-nerve/18169",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-circumflex-fibular-branch-of-posterior-tibial-artery",
+   "title": "Circumflex fibular branch of posterior tibial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/circumflex-fibular-branch-of-posterior-tibial-artery-right/23992",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-clavicular-branch-of-thoracoacromial-artery",
+   "title": "Clavicular branch of thoracoacromial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/clavicular-branch-of-thoracoacromial-artery/21851",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-common-palmar-digital-arteries",
+   "title": "Common palmar digital arteries - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/common-palmar-digital-arteries/19046",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-costoclavicular-ligament",
+   "title": "Costoclavicular ligament - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb/costoclavicular-ligament/23433",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-cricothyroid-branch-of-superior-thyroid-artery",
+   "title": "Cricothyroid branch of superior thyroid artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/cricothyroid-branch-of-superior-thyroid-artery/16726",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-cricothyroid-muscle",
+   "title": "Cricothyroid muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-neck/cricothyroid-muscle-left/19294",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-deep-brachial-artery",
+   "title": "Deep brachial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/deep-brachial-artery/22088",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-deep-external-pudendal-artery",
+   "title": "Deep external pudendal artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/deep-external-pudendal-artery-right/16595",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-deep-palmar-arch",
+   "title": "Deep palmar arch - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/deep-palmar-arch/17172",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-deep-palmar-branch-of-ulnar-artery",
+   "title": "Deep palmar branch of ulnar artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/deep-palmar-branch-of-ulnar-artery-right/20475",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-deep-part-of-masseter",
+   "title": "Deep part of masseter - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-head/deep-part-of-masseter/24308",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-deltoid-branch-of-thoracoacromial-artery",
+   "title": "Deltoid branch of thoracoacromial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/deltoid-branch-of-thoracoacromial-artery/16908",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-diaphragm",
+   "title": "Diaphragm - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-thorax/diaphragm/19316",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-dorsal-carpal-branch-of-radial-artery",
+   "title": "Dorsal carpal branch of radial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/dorsal-carpal-branch-of-radial-artery/17483",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-dorsal-carpal-branch-of-ulnar-artery",
+   "title": "Dorsal carpal branch of ulnar artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/dorsal-carpal-branch-of-ulnar-artery/20906",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-elbow-joint",
+   "title": "Elbow joint - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb-left/elbow-joint-left/19175",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-extensor-indicis",
+   "title": "Extensor indicis - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/extensor-indicis/17393",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-extensor-pollicis-brevis",
+   "title": "Extensor pollicis brevis - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/extensor-pollicis-brevis/22487",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-extensor-pollicis-longus",
+   "title": "Extensor pollicis longus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/extensor-pollicis-longus/19953",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-external-surface-of-inferior-pubic-ramus",
+   "title": "External surface of inferior pubic ramus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/external-surface-of-inferior-pubic-ramus/22636",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-fibularis-tertius-muscle",
+   "title": "Fibularis tertius muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/fibularis-tertius-muscle/24675",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-first-lumbrical-muscle-of-foot",
+   "title": "First lumbrical muscle of foot - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/first-lumbrical-muscle-of-foot/24650",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-first-lumbrical-muscle-of-hand",
+   "title": "First lumbrical muscle of hand - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/first-lumbrical-muscle-of-hand/18309",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-flexor-carpi-ulnaris",
+   "title": "Flexor carpi ulnaris - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/flexor-carpi-ulnaris/21793",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-flexor-digitorum-profundus",
+   "title": "Flexor digitorum profundus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/flexor-digitorum-profundus/18692",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-flexor-digitorum-superficialis",
+   "title": "Flexor digitorum superficialis - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/flexor-digitorum-superficialis/20893",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-flexor-hallucis-brevis",
+   "title": "Flexor hallucis brevis - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/flexor-hallucis-brevis/21419",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-flexor-retinaculum-of-wrist",
+   "title": "Flexor retinaculum of wrist - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/flexor-retinaculum-of-wrist/16608",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-gluteus-maximus-muscle",
+   "title": "Gluteus maximus muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-maximus-muscle/21354",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-groove-for-tendon-of-flexor-hallucis-longus-of-talus",
+   "title": "Groove for tendon of flexor hallucis longus of talus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/groove-for-tendon-of-flexor-hallucis-longus-of-talus/17935",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-head-of-humerus",
+   "title": "Head of humerus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/head-of-humerus/23356",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-head-of-proximal-phalanx-of-third-toe",
+   "title": "Head of proximal phalanx of third toe - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/head-of-proximal-phalanx-of-third-toe/18551",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-head-of-radius",
+   "title": "Head of radius - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/head-of-radius/23448",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-iliac-tuberosity",
+   "title": "Iliac tuberosity - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/iliac-tuberosity/24649",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-inferior-gluteal-line",
+   "title": "Inferior gluteal line - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/inferior-gluteal-line/23303",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-inferior-laryngeal-artery",
+   "title": "Inferior laryngeal artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/inferior-laryngeal-artery/19239",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-intercuneiform-cuneocuboid-joints",
+   "title": "Intercuneiform cuneocuboid joints - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-left/intercuneiform-cuneocuboid-joints-left/23579",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-intermediate-cuneiform-bone",
+   "title": "Intermediate cuneiform bone - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/intermediate-cuneiform-bone/24987",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-intermetatarsal-joints",
+   "title": "Intermetatarsal joints - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-left/intermetatarsal-joints-left/21571",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-cord-of-brachial-plexus",
+   "title": "Lateral cord of brachial plexus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/lateral-cord-of-brachial-plexus/17783",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-epicondyle-of-femur",
+   "title": "Lateral epicondyle of femur - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/lateral-epicondyle-of-femur/22928",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-process-of-calcaneal-tuberosity",
+   "title": "Lateral process of calcaneal tuberosity - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/lateral-process-of-calcaneal-tuberosity/21058",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-thoracic-artery",
+   "title": "Lateral thoracic artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/lateral-thoracic-artery/18568",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lunate-articular-facet-of-radius",
+   "title": "Lunate articular facet of radius - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/lunate-articular-facet-of-radius/24071",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lunate-surface-of-acetabulum",
+   "title": "Lunate surface of acetabulum - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/lunate-surface-of-acetabulum/18341",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-mandibular-canine-tooth",
+   "title": "Mandibular canine tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/mandibular-canine-tooth/19596",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-mandibular-central-incisor-tooth",
+   "title": "Mandibular central incisor tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/mandibular-central-incisor-tooth/22820",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-mandibular-first-molar-tooth",
+   "title": "Mandibular first molar tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/mandibular-first-molar-tooth/16421",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-mandibular-first-premolar-tooth",
+   "title": "Mandibular first premolar tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/mandibular-first-premolar-tooth/21062",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-mandibular-second-molar-tooth",
+   "title": "Mandibular second molar tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/mandibular-second-molar-tooth/22726",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-maxillary-first-molar-tooth",
+   "title": "Maxillary first molar tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/maxillary-first-molar-tooth/18605",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-maxillary-second-molar-tooth",
+   "title": "Maxillary second molar tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/maxillary-second-molar-tooth/22839",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-maxillary-second-premolar-tooth",
+   "title": "Maxillary second premolar tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/maxillary-second-premolar-tooth/23242",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-antebrachial-cutaneous-nerve",
+   "title": "Medial antebrachial cutaneous nerve - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/medial-antebrachial-cutaneous-nerve/17482",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-brachial-cutaneous-nerve",
+   "title": "Medial brachial cutaneous nerve - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/medial-brachial-cutaneous-nerve-left/18990",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-cord-of-brachial-plexus",
+   "title": "Medial cord of brachial plexus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/medial-cord-of-brachial-plexus/24952",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-metatarsophalangeal-joints",
+   "title": "Metatarsophalangeal joints - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-left/metatarsophalangeal-joints-left/19765",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-middle-collateral-artery",
+   "title": "Middle collateral artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/middle-collateral-artery/23595",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-middle-genicular-artery",
+   "title": "Middle genicular artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/middle-genicular-artery-right/16539",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-orbicularis-oculi-muscle",
+   "title": "Orbicularis oculi muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-head/orbicularis-oculi-muscle-left/20683",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-orbital-part-of-orbicularis-oculi",
+   "title": "Orbital part of orbicularis oculi - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-head/orbital-part-of-orbicularis-oculi/23847",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-outer-lip-of-iliac-crest",
+   "title": "Outer lip of iliac crest - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/outer-lip-of-iliac-crest/24199",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-palmar-carpal-branch-of-radial-artery",
+   "title": "Palmar carpal branch of radial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/palmar-carpal-branch-of-radial-artery-right/19090",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-palmar-carpal-branch-of-ulnar-artery",
+   "title": "Palmar carpal branch of ulnar artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/palmar-carpal-branch-of-ulnar-artery-left/18132",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-palmar-interossei-muscles",
+   "title": "Palmar interossei muscles - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb-left/palmar-interossei-muscles-left/24507",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-palmaris-longus-muscle",
+   "title": "Palmaris longus muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/palmaris-longus-muscle/20264",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-pectoral-branches-of-thoracoacromial-artery",
+   "title": "Pectoral branches of thoracoacromial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/pectoral-branches-of-thoracoacromial-artery/21393",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-perforating-branches-of-plantar-metatarsal-arteries",
+   "title": "Perforating branches of plantar metatarsal arteries - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/perforating-branches-of-plantar-metatarsal-arteries-right/19461",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-piriformis-muscle",
+   "title": "Piriformis muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/piriformis-muscle/24290",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-arch",
+   "title": "Plantar arch - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/plantar-arch-right/24636",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-metatarsal-arteries",
+   "title": "Plantar metatarsal arteries - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/plantar-metatarsal-arteries-right/22132",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-cord-of-brachial-plexus",
+   "title": "Posterior cord of brachial plexus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/posterior-cord-of-brachial-plexus/24485",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-sternoclavicular-ligament",
+   "title": "Posterior sternoclavicular ligament - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb-right/posterior-sternoclavicular-ligament-right/22236",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-tibial-artery",
+   "title": "Posterior tibial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/posterior-tibial-artery/20640",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-tibial-veins",
+   "title": "Posterior tibial veins - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/posterior-tibial-veins/24486",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-ulnar-recurrent-artery",
+   "title": "Posterior ulnar recurrent artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/posterior-ulnar-recurrent-artery/20918",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-proximal-part-of-ulna",
+   "title": "Proximal part of ulna - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/proximal-part-of-ulna/23606",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-pubococcygeus-muscle",
+   "title": "Pubococcygeus muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/pelvic-diaphragm/pubococcygeus-muscle/16678",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-radial-artery",
+   "title": "Radial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/radial-artery/20303",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-radial-veins",
+   "title": "Radial veins - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/radial-veins/20113",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-radiocarpal-joint",
+   "title": "Radiocarpal joint - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb-left/radiocarpal-joint-left/24289",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-root-of-mandibular-lateral-incisor-tooth",
+   "title": "Root of mandibular lateral incisor tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/root-of-mandibular-lateral-incisor-tooth/23176",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-root-of-mandibular-second-molar-tooth",
+   "title": "Root of mandibular second molar tooth - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/root-of-mandibular-second-molar-tooth/23140",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-scaphoid-articular-facet-of-radius",
+   "title": "Scaphoid articular facet of radius - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/scaphoid-articular-facet-of-radius/18667",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-second-lumbrical-muscle-of-foot",
+   "title": "Second lumbrical muscle of foot - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/second-lumbrical-muscle-of-foot/24875",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-short-head-of-biceps-femoris",
+   "title": "Short head of biceps femoris - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/short-head-of-biceps-femoris/20384",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-soleus-muscle",
+   "title": "Soleus muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/soleus-muscle/19393",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-subscapular-artery",
+   "title": "Subscapular artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/subscapular-artery/23859",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-external-pudendal-artery",
+   "title": "Superficial external pudendal artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superficial-external-pudendal-artery/22093",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-palmar-arch",
+   "title": "Superficial palmar arch - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superficial-palmar-arch/20466",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-palmar-branch-of-radial-artery",
+   "title": "Superficial palmar branch of radial artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superficial-palmar-branch-of-radial-artery/23086",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-part-of-masseter",
+   "title": "Superficial part of masseter - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-head/superficial-part-of-masseter/17239",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-facet-of-talus",
+   "title": "Superior facet of talus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/superior-facet-of-talus/21452",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-gluteal-artery",
+   "title": "Superior gluteal artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superior-gluteal-artery/20373",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-laryngeal-artery",
+   "title": "Superior laryngeal artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superior-laryngeal-artery/22094",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-tibiofibular-joint",
+   "title": "Superior tibiofibular joint - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-left/superior-tibiofibular-joint-left/22610",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-supinator",
+   "title": "Supinator - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/supinator/21216",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-supraclavicular-part-of-brachial-plexus",
+   "title": "Supraclavicular part of brachial plexus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/supraclavicular-part-of-brachial-plexus-left/24226",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-talocalcaneonavicular-joint",
+   "title": "Talocalcaneonavicular joint - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-left/talocalcaneonavicular-joint-left/20586",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-talus",
+   "title": "Talus - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/talus/23049",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-tarsometatarsal-joints",
+   "title": "Tarsometatarsal joints - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-left/tarsometatarsal-joints-left/18921",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-thyroepiglottic-part-of-thyroarytenoid-muscle",
+   "title": "Thyroepiglottic part of thyroarytenoid muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-neck/thyroepiglottic-part-of-thyroarytenoid-muscle/23996",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-tibialis-anterior-muscle",
+   "title": "Tibialis anterior muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/tibialis-anterior-muscle/20991",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-tibialis-posterior-muscle",
+   "title": "Tibialis posterior muscle - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/tibialis-posterior-muscle/17298",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-tuberosity-of-navicular-bone",
+   "title": "Tuberosity of navicular bone - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/tuberosity-of-navicular-bone/19406",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-ulnar-artery",
+   "title": "Ulnar artery - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/ulnar-artery/22888",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-vagus-nerve",
+   "title": "Vagus nerve - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/vagus-nerve/22197",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-vertebral-column",
+   "title": "Vertebral column - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/vertebral-column/22265",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-zygapophyseal-joints",
+   "title": "Zygapophyseal joints - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/zygapophyseal-joints/22106",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-14-1-sensory-perception",
+   "title": "Anatomy and Physiology 2e, 14.1 sensory perception (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+   "licence": "CC BY 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-8-4-bones-of-the-lower-limb",
+   "title": "Anatomy and Physiology 2e, 8.4 bones of the lower limb (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+   "licence": "CC BY 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-9-2-fibrous-joints",
+   "title": "Anatomy and Physiology 2e, 9.2 fibrous joints (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-2-fibrous-joints",
+   "licence": "CC BY 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-10252590",
+   "title": "Three-Rooted Mandibular Second Molar (Healthcare 2023)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10252590/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-5282370",
+   "title": "A Review on Root Anatomy and Canal Configuration of the Maxillary Second Molars (Iran Endod J 2017)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5282370/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-6075638",
+   "title": "A Comprehensive Review of the Fabella Bone (Cureus 2018)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6075638/",
+   "licence": "CC BY; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-8254044",
+   "title": "Open tibial fractures: An overview (J Clin Orthop Trauma 2021)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8254044/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pubmed-8169374",
+   "title": "Acute dislocation of the carpometacarpal joint of the thumb (J Hand Surg Am 1994)",
+   "publisher": "pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/8169374/",
+   "licence": "abstract; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "statpearls-primary-dentition",
+   "title": "Anatomy, Head and Neck, Primary Dentition - StatPearls",
+   "publisher": "statpearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK573074/",
+   "licence": "CC BY-NC-ND; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-facial-nerve",
+   "title": "The facial nerve (CN VII) - TeachMeAnatomy",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/head/cranial-nerves/facial-nerve/",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-mandibular-nerve",
+   "title": "The mandibular division of the trigeminal nerve (CN V3) - TeachMeAnatomy",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/head/nerves/mandibular-nerve/",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-ophthalmic-nerve",
+   "title": "The ophthalmic division of the trigeminal nerve (CN V1) - TeachMeAnatomy",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/head/nerves/ophthalmic-nerve/",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-pelvis-arteries",
+   "title": "Major arteries of the pelvis - TeachMeAnatomy",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/pelvis/vasculature/arterial-supply/",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-trigeminal-nerve",
+   "title": "The trigeminal nerve (CN V) - TeachMeAnatomy",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/head/cranial-nerves/trigeminal-nerve/",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wilson-2017-triticeal",
+   "title": "Triticeal cartilage: the forgotten cartilage (Surg Radiol Anat 2017)",
+   "publisher": "surgical and radiologic anatomy",
+   "url": "https://link.springer.com/article/10.1007/s00276-017-1841-z",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-abducens-nerve",
+   "title": "Abducens nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Abducens_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-arytenoid-cartilage",
+   "title": "Arytenoid cartilage - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arytenoid_cartilage",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-axillary-nerve",
+   "title": "Axillary nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Axillary_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-body-of-fibula",
+   "title": "Body of fibula - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Body_of_fibula",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-capsule-of-the-glenohumeral-joint",
+   "title": "Capsule of the glenohumeral joint - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capsule_of_the_glenohumeral_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-cricoid-cartilage",
+   "title": "Cricoid cartilage - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cricoid_cartilage",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-artery-of-the-thigh",
+   "title": "Deep artery of the thigh - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_artery_of_the_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-vein",
+   "title": "Deep vein - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_vein",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dentin",
+   "title": "Dentin - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dentin",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-scapular-nerve",
+   "title": "Dorsal scapular nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_scapular_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-venous-arch-of-the-foot",
+   "title": "Dorsal venous arch of the foot - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_venous_arch_of_the_foot",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-epiglottis",
+   "title": "Epiglottis - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Epiglottis",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-ethmoidal-bulla",
+   "title": "Ethmoidal bulla - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ethmoidal_bulla",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-glenohumeral-ligaments",
+   "title": "Glenohumeral ligaments - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Glenohumeral_ligaments",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-glossopharyngeal-nerve",
+   "title": "Glossopharyngeal nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Glossopharyngeal_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-human-tooth",
+   "title": "Human tooth - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Human_tooth",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-hypoglossal-nerve",
+   "title": "Hypoglossal nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hypoglossal_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-inferior-pubic-ramus",
+   "title": "Inferior pubic ramus - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferior_pubic_ramus",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-cord",
+   "title": "Lateral cord - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_cord",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lower-limb",
+   "title": "Lower limb - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lower_limb",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-medial-arcuate-ligament",
+   "title": "Medial arcuate ligament - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_arcuate_ligament",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-median-nerve",
+   "title": "Median nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Median_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-middle-ear",
+   "title": "Middle ear - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Middle_ear",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-musculocutaneous-nerve",
+   "title": "Musculocutaneous nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Musculocutaneous_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-oculomotor-nerve",
+   "title": "Oculomotor nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Oculomotor_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-olfactory-nerve",
+   "title": "Olfactory nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Olfactory_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-optic-nerve",
+   "title": "Optic nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Optic_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-superior-iliac-spine",
+   "title": "Posterior superior iliac spine - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_superior_iliac_spine",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-radial-collateral-artery",
+   "title": "Radial collateral artery - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radial_collateral_artery",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-radial-nerve",
+   "title": "Radial nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radial_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-thyroepiglottic-ligament",
+   "title": "Thyroepiglottic ligament - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thyroepiglottic_ligament",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-thyroid-cartilage",
+   "title": "Thyroid cartilage - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thyroid_cartilage",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-tibial-collateral-ligament",
+   "title": "Tibial collateral ligament - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tibial_collateral_ligament",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-trigeminal-ganglion",
+   "title": "Trigeminal ganglion - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trigeminal_ganglion",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-trochlear-nerve",
+   "title": "Trochlear nerve - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trochlear_nerve",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-tuberosity-of-the-tibia",
+   "title": "Tuberosity of the tibia - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tuberosity_of_the_tibia",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-upper-limb",
+   "title": "Upper limb - Wikipedia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Upper_limb",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  }
+ ],
+ "facts": {
+  "f.digastric.anterior_belly.identity": [
+   {
+    "ref": "tma-suprahyoid"
+   }
+  ],
+  "f.digastric.anterior_belly.nerve": [
+   {
+    "ref": "tma-mandibular-nerve"
+   }
+  ],
+  "f.lateral_pterygoid.inferior_head.identity": [
+   {
+    "ref": "tma-mastication"
+   }
+  ],
+  "f.head_nerves.facial.buccal_branches": [
+   {
+    "ref": "tma-facial-nerve"
+   }
+  ],
+  "f.head_nerves.facial.cervical_branch": [
+   {
+    "ref": "tma-facial-nerve"
+   }
+  ],
+  "f.head_nerves.facial.marginal_mandibular_branch": [
+   {
+    "ref": "tma-facial-nerve"
+   }
+  ],
+  "f.head_nerves.facial.temporal_branches": [
+   {
+    "ref": "tma-facial-nerve"
+   }
+  ],
+  "f.head_nerves.facial.zygomatic_branches": [
+   {
+    "ref": "tma-facial-nerve"
+   }
+  ],
+  "f.head_nerves.facial.chorda_tympani": [
+   {
+    "ref": "tma-facial-nerve"
+   },
+   {
+    "ref": "tma-mandibular-nerve"
+   }
+  ],
+  "f.head_nerves.mandibular.function": [
+   {
+    "ref": "tma-mandibular-nerve"
+   },
+   {
+    "ref": "tma-cranial-nerves"
+   }
+  ],
+  "f.head_nerves.mandibular.lingual_nerve": [
+   {
+    "ref": "tma-mandibular-nerve"
+   }
+  ],
+  "f.head_nerves.mandibular.mental_nerve": [
+   {
+    "ref": "tma-mandibular-nerve"
+   }
+  ],
+  "f.head_nerves.mandibular.nerve_to_mylohyoid": [
+   {
+    "ref": "tma-mandibular-nerve"
+   }
+  ],
+  "f.head_nerves.maxillary.function": [
+   {
+    "ref": "tma-cranial-nerves"
+   }
+  ],
+  "f.head_nerves.ophthalmic.function": [
+   {
+    "ref": "tma-ophthalmic-nerve"
+   },
+   {
+    "ref": "tma-cranial-nerves"
+   }
+  ],
+  "f.head_nerves.trigeminal.origin": [
+   {
+    "ref": "tma-trigeminal-nerve"
+   }
+  ],
+  "f.cuboid.fibularis_longus_groove.tendon": [
+   {
+    "ref": "tma-foot-bones"
+   },
+   {
+    "ref": "tma-lateral-compartment-leg"
+   }
+  ],
+  "f.femur.medial_lip.vastus_medialis": [
+   {
+    "ref": "tma-anterior-thigh"
+   }
+  ],
+  "f.hip_bone.three_parts": [
+   {
+    "ref": "tma-hip-bone"
+   }
+  ],
+  "f.region.hip.three_parts": [
+   {
+    "ref": "tma-hip-bone"
+   }
+  ],
+  "f.hip_bone.y_cartilage": [
+   {
+    "ref": "tma-hip-bone"
+   }
+  ],
+  "f.hip_bone.anterior_inferior_iliac_spine.rectus_femoris": [
+   {
+    "ref": "tma-anterior-thigh"
+   }
+  ],
+  "f.hip_bone.anterior_superior_iliac_spine.identity": [
+   {
+    "ref": "tma-surface-hip"
+   }
+  ],
+  "f.hip_bone.anterior_superior_iliac_spine.sartorius": [
+   {
+    "ref": "tma-anterior-thigh"
+   }
+  ],
+  "f.hip_bone.anterior_superior_iliac_spine.tensor_fasciae_latae": [
+   {
+    "ref": "tma-gluteal-region"
+   }
+  ],
+  "f.hip_bone.iliac_crest.l4": [
+   {
+    "ref": "tma-surface-hip"
+   }
+  ],
+  "f.hip_bone.ischial_tuberosity.adductor_magnus": [
+   {
+    "ref": "tma-medial-thigh"
+   }
+  ],
+  "f.hip_bone.ischial_tuberosity.biceps_femoris": [
+   {
+    "ref": "tma-hamstrings"
+   }
+  ],
+  "f.hip_bone.ischial_tuberosity.quadratus_femoris": [
+   {
+    "ref": "tma-gluteal-region"
+   }
+  ],
+  "f.hip_bone.ischial_tuberosity.semimembranosus": [
+   {
+    "ref": "tma-hamstrings"
+   }
+  ],
+  "f.hip_bone.ischial_tuberosity.semitendinosus": [
+   {
+    "ref": "tma-hamstrings"
+   }
+  ],
+  "f.hip_bone.obturator_foramen.identity": [
+   {
+    "ref": "tma-hip-bone"
+   }
+  ],
+  "f.hip_bone.obturator_foramen.obturator_externus": [
+   {
+    "ref": "tma-medial-thigh"
+   }
+  ],
+  "f.hip_bone.pecten_pubis.pectineus": [
+   {
+    "ref": "tma-anterior-thigh"
+   }
+  ],
+  "f.hip_bone.ramus_of_ischium.identity": [
+   {
+    "ref": "tma-hip-bone"
+   }
+  ],
+  "f.hip_bone.symphysial_surface.identity": [
+   {
+    "ref": "tma-hip-bone"
+   }
+  ],
+  "f.hip_bone.symphysial_surface.symphysis": [
+   {
+    "ref": "tma-surface-hip"
+   }
+  ],
+  "f.phalanges.fourteen": [
+   {
+    "ref": "tma-foot-bones"
+   }
+  ],
+  "f.region.foot.metatarsals": [
+   {
+    "ref": "tma-foot-bones"
+   }
+  ],
+  "f.region.foot.phalanges": [
+   {
+    "ref": "tma-foot-bones"
+   }
+  ],
+  "f.region.foot.tarsals": [
+   {
+    "ref": "tma-foot-bones"
+   }
+  ],
+  "f.sesamoids_foot.patella": [
+   {
+    "ref": "tma-patella"
+   }
+  ],
+  "f.gastrocnemius.lateral_head.identity": [
+   {
+    "ref": "tma-posterior-compartment-leg"
+   }
+  ],
+  "f.gastrocnemius.medial_head.identity": [
+   {
+    "ref": "tma-posterior-compartment-leg"
+   }
+  ],
+  "f.lower_limb_vessels.artery_anterior_tibial.function": [
+   {
+    "ref": "tma-lower-limb-arteries"
+   },
+   {
+    "ref": "tma-anterior-compartment-leg"
+   }
+  ],
+  "f.lower_limb_vessels.artery_inferior_gluteal.function": [
+   {
+    "ref": "tma-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_inferior_gluteal.origin": [
+   {
+    "ref": "tma-pelvis-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superior_gluteal.origin": [
+   {
+    "ref": "tma-pelvis-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_lateral_circumflex_femoral.origin": [
+   {
+    "ref": "tma-lower-limb-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_medial_circumflex_femoral.origin": [
+   {
+    "ref": "tma-lower-limb-arteries"
+   }
+  ],
+  "f.x.occipital_bone.internal_occipital_crest.identity": [
+   {
+    "ref": "tma-occipital-bone"
+   }
+  ],
+  "f.x.sphenoid_bone.chiasmatic_sulcus.identity": [
+   {
+    "ref": "tma-sphenoid-bone"
+   }
+  ],
+  "f.teeth.upper_central_incisor.replaces": [
+   {
+    "ref": "tma-child-adult-dentition"
+   }
+  ],
+  "f.teeth.lower_first_premolar.crown": [
+   {
+    "ref": "tma-child-adult-dentition"
+   }
+  ],
+  "f.upper_limb_nerves.dorsal_scapular.function": [
+   {
+    "ref": "tma-back-superficial"
+   }
+  ],
+  "f.upper_limb_nerves.lateral_pectoral.function": [
+   {
+    "ref": "tma-pectoral-muscles"
+   }
+  ],
+  "f.upper_limb_nerves.long_thoracic.function": [
+   {
+    "ref": "tma-pectoral-muscles"
+   }
+  ],
+  "f.upper_limb_nerves.lower_subscapular.function": [
+   {
+    "ref": "tma-shoulder-intrinsic"
+   }
+  ],
+  "f.upper_limb_nerves.medial_pectoral.function": [
+   {
+    "ref": "tma-pectoral-muscles"
+   }
+  ],
+  "f.upper_limb_nerves.subclavian.origin": [
+   {
+    "ref": "tma-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_nerves.superior_trunk.function": [
+   {
+    "ref": "tma-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_nerves.suprascapular.function": [
+   {
+    "ref": "tma-shoulder-intrinsic"
+   }
+  ],
+  "f.upper_limb_nerves.suprascapular.origin": [
+   {
+    "ref": "tma-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_nerves.thoracodorsal.function": [
+   {
+    "ref": "tma-back-superficial"
+   }
+  ],
+  "f.upper_limb_nerves.upper_subscapular.function": [
+   {
+    "ref": "tma-shoulder-intrinsic"
+   }
+  ],
+  "f.head_nerves.abducens.function": [
+   {
+    "ref": "wp-abducens-nerve"
+   }
+  ],
+  "f.head_nerves.accessory.function": [
+   {
+    "ref": "wp-accessory-nerve"
+   }
+  ],
+  "f.head_nerves.hypoglossal.function": [
+   {
+    "ref": "wp-hypoglossal-nerve"
+   }
+  ],
+  "f.head_nerves.olfactory.function": [
+   {
+    "ref": "wp-olfactory-nerve"
+   }
+  ],
+  "f.head_nerves.vestibulocochlear.function": [
+   {
+    "ref": "wp-vestibulocochlear-nerve"
+   }
+  ],
+  "f.head_nerves.vestibulocochlear.origin": [
+   {
+    "ref": "wp-vestibulocochlear-nerve"
+   }
+  ],
+  "f.head_nerves.oculomotor.function": [
+   {
+    "ref": "wp-oculomotor-nerve"
+   }
+  ],
+  "f.larynx.arytenoid_cartilage.identity": [
+   {
+    "ref": "wp-arytenoid-cartilage"
+   }
+  ],
+  "f.larynx.thyroid_cartilage.prominence": [
+   {
+    "ref": "wp-thyroid-cartilage"
+   }
+  ],
+  "f.l.thyroepiglottic.a": [
+   {
+    "ref": "wp-thyroepiglottic-ligament"
+   }
+  ],
+  "f.l.thyroepiglottic.o": [
+   {
+    "ref": "wp-thyroepiglottic-ligament"
+   }
+  ],
+  "f.femur.quadrate_tubercle.identity": [
+   {
+    "ref": "wp-quadrate-tubercle"
+   }
+  ],
+  "f.femur.quadrate_tubercle.qf": [
+   {
+    "ref": "wp-quadrate-tubercle"
+   }
+  ],
+  "f.fibula.body.tibialis_posterior": [
+   {
+    "ref": "wp-body-of-fibula"
+   }
+  ],
+  "f.fibula.head_articular_facet.joint_type": [
+   {
+    "ref": "wp-tibia"
+   }
+  ],
+  "f.fibula.posterior_surface.identity": [
+   {
+    "ref": "wp-body-of-fibula"
+   }
+  ],
+  "f.hip_bone.acetabulum.identity": [
+   {
+    "ref": "wp-ischium"
+   }
+  ],
+  "f.hip_bone.ischiopubic_ramus.identity": [
+   {
+    "ref": "wp-inferior-pubic-ramus"
+   }
+  ],
+  "f.hip_bone.posterior_superior_iliac_spine.identity": [
+   {
+    "ref": "wp-posterior-superior-iliac-spine"
+   }
+  ],
+  "f.region.knee.patella_front": [
+   {
+    "ref": "wp-sesamoid-bone"
+   }
+  ],
+  "f.tibia.upper_end_wide": [
+   {
+    "ref": "wp-tibia"
+   }
+  ],
+  "f.tibia.anterior_intercondylar_area.horns": [
+   {
+    "ref": "wp-tibia"
+   }
+  ],
+  "f.tibia.posterior_intercondylar_area.horns": [
+   {
+    "ref": "wp-tibia"
+   }
+  ],
+  "f.tibia.fibular_articular_facet.identity": [
+   {
+    "ref": "wp-tibia"
+   }
+  ],
+  "f.tibia.medial_condyle.tibial_collateral": [
+   {
+    "ref": "wp-tibial-collateral-ligament"
+   }
+  ],
+  "f.tibia.superior_articular_surface.lateral_meniscus": [
+   {
+    "ref": "wp-lateral-meniscus"
+   }
+  ],
+  "f.tibia.tibial_tuberosity.identity": [
+   {
+    "ref": "wp-tuberosity-of-the-tibia"
+   }
+  ],
+  "f.m.quadratus_femoris.i": [
+   {
+    "ref": "wp-quadratus-femoris"
+   }
+  ],
+  "f.lower_limb_vessels.artery_deep_femoral.origin": [
+   {
+    "ref": "wp-deep-artery-of-the-thigh"
+   }
+  ],
+  "f.lower_limb_vessels.artery_obturator.function": [
+   {
+    "ref": "wp-obturator-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_obturator.origin": [
+   {
+    "ref": "wp-obturator-artery"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_lateral_plantar": [
+   {
+    "ref": "wp-lateral-plantar-artery"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_posterior_tibial": [
+   {
+    "ref": "wp-lower-limb"
+   }
+  ],
+  "f.lower_limb_vessels.vein_dorsal_venous_arch_foot.origin": [
+   {
+    "ref": "wp-dorsal-venous-arch-of-the-foot"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_arteries": [
+   {
+    "ref": "wp-lower-limb"
+   }
+  ],
+  "f.x.ethmoid_bone.ethmoidal_bulla.identity": [
+   {
+    "ref": "wp-ethmoidal-bulla"
+   }
+  ],
+  "f.teeth.arch_count": [
+   {
+    "ref": "wp-human-tooth"
+   }
+  ],
+  "f.teeth.layers": [
+   {
+    "ref": "wp-dentin"
+   }
+  ],
+  "f.x.temporal_bone.trigeminal_impression.identity": [
+   {
+    "ref": "wp-trigeminal-ganglion"
+   }
+  ],
+  "f.diaphragm.aortic_hiatus.passes": [
+   {
+    "ref": "wp-aortic-hiatus"
+   }
+  ],
+  "f.diaphragm.medial_arcuate_ligament.identity": [
+   {
+    "ref": "wp-medial-arcuate-ligament"
+   }
+  ],
+  "f.l.shoulder_capsule.o": [
+   {
+    "ref": "wp-capsule-of-the-glenohumeral-joint"
+   }
+  ],
+  "f.l.sternoclavicular_disc.o": [
+   {
+    "ref": "wp-sternoclavicular-joint"
+   }
+  ],
+  "f.upper_limb_nerves.axillary.function": [
+   {
+    "ref": "wp-axillary-nerve"
+   }
+  ],
+  "f.upper_limb_nerves.dorsal_scapular.origin": [
+   {
+    "ref": "wp-dorsal-scapular-nerve"
+   }
+  ],
+  "f.upper_limb_nerves.lateral_cord.origin": [
+   {
+    "ref": "wp-lateral-cord"
+   }
+  ],
+  "f.flexor_digitorum_superficialis.humero_ulnar_head.identity": [
+   {
+    "ref": "wp-list-skeletal-muscles"
+   }
+  ],
+  "f.middle_ear.list": [
+   {
+    "ref": "wp-middle-ear"
+   }
+  ],
+  "f.head_nerves.facial.function": [
+   {
+    "ref": "wp-facial-nerve"
+   }
+  ],
+  "f.head_nerves.glossopharyngeal.function": [
+   {
+    "ref": "wp-glossopharyngeal-nerve"
+   }
+  ],
+  "f.head_nerves.optic.function": [
+   {
+    "ref": "wp-optic-nerve"
+   }
+  ],
+  "f.head_nerves.trochlear.function": [
+   {
+    "ref": "wp-trochlear-nerve"
+   }
+  ],
+  "f.larynx.arytenoid_cartilage.processes": [
+   {
+    "ref": "wp-arytenoid-cartilage"
+   }
+  ],
+  "f.larynx.cricoid_cartilage.identity": [
+   {
+    "ref": "wp-cricoid-cartilage"
+   }
+  ],
+  "f.larynx.cricoid_cartilage.level": [
+   {
+    "ref": "wp-cricoid-cartilage"
+   }
+  ],
+  "f.larynx.epiglottis.identity": [
+   {
+    "ref": "wp-epiglottis"
+   }
+  ],
+  "f.larynx.epiglottis.swallow": [
+   {
+    "ref": "wp-epiglottis"
+   }
+  ],
+  "f.larynx.thyroid_cartilage.horns": [
+   {
+    "ref": "wp-thyroid-cartilage"
+   }
+  ],
+  "f.larynx.thyroid_cartilage.identity": [
+   {
+    "ref": "wp-thyroid-cartilage"
+   }
+  ],
+  "f.femur.medial_epicondyle.identity": [
+   {
+    "ref": "wp-medial-epicondyle-femur"
+   }
+  ],
+  "f.talus.identity": [
+   {
+    "ref": "wp-talus"
+   }
+  ],
+  "f.tibia.knee_joint": [
+   {
+    "ref": "wp-tibia"
+   }
+  ],
+  "f.tibia.superior_articular_surface.femur": [
+   {
+    "ref": "wp-tibia"
+   }
+  ],
+  "f.tibia.superior_articular_surface.medial_meniscus": [
+   {
+    "ref": "wp-medial-meniscus"
+   }
+  ],
+  "f.tibia.tibial_tuberosity.palpable": [
+   {
+    "ref": "wp-tuberosity-of-the-tibia"
+   }
+  ],
+  "f.tarsals.back_pair": [
+   {
+    "ref": "wp-talus"
+   }
+  ],
+  "f.lower_limb_vessels.vein_great_saphenous.origin": [
+   {
+    "ref": "wp-great-saphenous-vein"
+   }
+  ],
+  "f.lower_limb_vessels.vein_small_saphenous.origin": [
+   {
+    "ref": "wp-small-saphenous-vein"
+   }
+  ],
+  "f.lower_limb_vessels.v_ll_deep_veins": [
+   {
+    "ref": "wp-deep-vein"
+   }
+  ],
+  "f.l.sternoclavicular_capsule.a": [
+   {
+    "ref": "wp-sternoclavicular-joint"
+   }
+  ],
+  "f.l.glenohumeral.o": [
+   {
+    "ref": "wp-glenohumeral-ligaments"
+   }
+  ],
+  "f.upper_limb_nerves.posterior_cord.origin": [
+   {
+    "ref": "wp-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_nerves.median.function": [
+   {
+    "ref": "wp-median-nerve"
+   }
+  ],
+  "f.upper_limb_nerves.musculocutaneous.function": [
+   {
+    "ref": "wp-musculocutaneous-nerve"
+   }
+  ],
+  "f.upper_limb_nerves.radial.function": [
+   {
+    "ref": "wp-radial-nerve"
+   }
+  ],
+  "f.upper_limb_nerves.ulnar.function": [
+   {
+    "ref": "wp-ulnar-nerve"
+   }
+  ],
+  "f.upper_limb_nerves.brachial_plexus_roots.function": [
+   {
+    "ref": "wp-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_vessels.artery_radial_collateral.origin": [
+   {
+    "ref": "wp-radial-collateral-artery"
+   }
+  ],
+  "f.upper_limb_vessels.v_ul_deep_veins": [
+   {
+    "ref": "wp-deep-vein"
+   }
+  ],
+  "f.upper_limb_vessels.v_ul_radial": [
+   {
+    "ref": "wp-radial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.v_ul_ulnar": [
+   {
+    "ref": "wp-ulnar-artery"
+   }
+  ],
+  "f.upper_limb_vessels.v_ul_brachial": [
+   {
+    "ref": "wp-brachial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.v_ul_superficial_veins": [
+   {
+    "ref": "wp-basilic-vein"
+   }
+  ],
+  "f.upper_limb_vessels.v_ul_arteries": [
+   {
+    "ref": "wp-upper-limb"
+   }
+  ],
+  "f.head_nerves.n_cranial_nerves": [
+   {
+    "ref": "wp-cranial-nerves"
+   }
+  ],
+  "f.external_ear.meatus": [
+   {
+    "ref": "wp-ear-canal"
+   }
+  ],
+  "f.femur.head.cartilage": [
+   {
+    "ref": "wp-femoral-head"
+   }
+  ],
+  "f.teeth.lower_central_incisor.replaces": [
+   {
+    "ref": "wp-mandibular-central-incisor"
+   }
+  ],
+  "f.teeth.lower_lateral_incisor.replaces": [
+   {
+    "ref": "wp-mandibular-lateral-incisor"
+   }
+  ],
+  "f.l.acromioclavicular.a": [
+   {
+    "ref": "wp-acromioclavicular-ligament"
+   }
+  ],
+  "f.upper_limb_vessels.v_ul_axillary": [
+   {
+    "ref": "wp-axillary-artery"
+   }
+  ],
+  "f.digastric.intermediate_tendon.identity": [
+   {
+    "ref": "kh-hyoid-bone"
+   }
+  ],
+  "f.digastric.posterior_belly.identity": [
+   {
+    "ref": "kh-digastric"
+   }
+  ],
+  "f.lateral_pterygoid.superior_head.identity": [
+   {
+    "ref": "kh-lateral-pterygoid"
+   }
+  ],
+  "f.head_nerves.mandibular.inferior_alveolar_nerve": [
+   {
+    "ref": "kh-mandibular-foramen"
+   },
+   {
+    "ref": "tma-mandibular-nerve"
+   }
+  ],
+  "f.calcaneus.medial_process.identity": [
+   {
+    "ref": "kh-calcaneus"
+   }
+  ],
+  "f.femur.lateral_supracondylar_line.biceps_short_head": [
+   {
+    "ref": "kh-biceps-femoris"
+   }
+  ],
+  "f.hip_bone.arcuate_line.identity": [
+   {
+    "ref": "kh-hip-bone"
+   }
+  ],
+  "f.hip_bone.body_of_pubis.adductor_longus": [
+   {
+    "ref": "kh-adductor-longus"
+   }
+  ],
+  "f.hip_bone.iliac_tubercle.identity": [
+   {
+    "ref": "kh-hip-bone"
+   }
+  ],
+  "f.hip_bone.ischial_tuberosity.identity": [
+   {
+    "ref": "kh-ischium"
+   }
+  ],
+  "f.hip_bone.lesser_sciatic_notch.identity": [
+   {
+    "ref": "kh-ischium"
+   }
+  ],
+  "f.hip_bone.obturator_foramen.membrane": [
+   {
+    "ref": "kh-hip-bone"
+   }
+  ],
+  "f.hip_bone.obturator_foramen.obturator_internus": [
+   {
+    "ref": "kh-obturator-internus"
+   }
+  ],
+  "f.hip_bone.obturator_groove.passage": [
+   {
+    "ref": "kh-hip-bone"
+   }
+  ],
+  "f.phalanges.edl": [
+   {
+    "ref": "kh-extensor-digitorum-longus"
+   }
+  ],
+  "f.region.leg.tibia_weight": [
+   {
+    "ref": "kh-fibula"
+   }
+  ],
+  "f.sesamoids_foot.definition": [
+   {
+    "ref": "kh-carpal-bones"
+   }
+  ],
+  "f.tibia.medial_malleolus.palpable": [
+   {
+    "ref": "kh-fibula"
+   }
+  ],
+  "f.cart.cuneonavicular.o": [
+   {
+    "ref": "kh-cuneiform"
+   }
+  ],
+  "f.cart.interphalangeal_foot.o": [
+   {
+    "ref": "kh-phalanges-of-the-foot"
+   }
+  ],
+  "f.lower_limb_vessels.artery_sural.function": [
+   {
+    "ref": "kh-gastrocnemius-muscle"
+   }
+  ],
+  "f.flexor_carpi_ulnaris.ulnar_head.identity": [
+   {
+    "ref": "kh-flexor-carpi-ulnaris"
+   }
+  ],
+  "f.upper_limb_nerves.medial_cutaneous_arm.function": [
+   {
+    "ref": "kh-cervical-spine"
+   }
+  ],
+  "f.upper_limb_nerves.medial_cutaneous_forearm.function": [
+   {
+    "ref": "kh-cervical-spine"
+   }
+  ],
+  "f.upper_limb_vessels.artery_radial_recurrent.origin": [
+   {
+    "ref": "kh-elbow-joint"
+   }
+  ],
+  "f.upper_limb_vessels.artery_superior_ulnar_collateral.origin": [
+   {
+    "ref": "kh-elbow-joint"
+   }
+  ],
+  "f.incus.body.where": [
+   {
+    "ref": "kh-auditory-ossicles"
+   }
+  ],
+  "f.malleus.anterior_process.where": [
+   {
+    "ref": "kh-auditory-ossicles"
+   }
+  ],
+  "f.orbicularis_oculi.orbital_part.identity": [
+   {
+    "ref": "els-orbital-part-of-orbicularis-oculi"
+   }
+  ],
+  "f.orbicularis_oculi.palpebral_part.identity": [
+   {
+    "ref": "els-orbicularis-oculi-muscle"
+   }
+  ],
+  "f.head_nerves.vagus.function": [
+   {
+    "ref": "els-vagus-nerve"
+   }
+  ],
+  "f.head_nerves.mandibular.buccal_nerve": [
+   {
+    "ref": "els-buccal-nerve"
+   }
+  ],
+  "f.calcaneus.lateral_process.identity": [
+   {
+    "ref": "els-lateral-process-of-calcaneal-tuberosity"
+   }
+  ],
+  "f.femur.body.identity": [
+   {
+    "ref": "els-body-of-femur"
+   }
+  ],
+  "f.femur.lateral_epicondyle.identity": [
+   {
+    "ref": "els-lateral-epicondyle-of-femur"
+   }
+  ],
+  "f.hip_bone.acetabular_fossa.identity": [
+   {
+    "ref": "els-acetabulum-ischial-part"
+   }
+  ],
+  "f.hip_bone.acetabular_notch.identity": [
+   {
+    "ref": "els-acetabular-notch-ischial-part"
+   }
+  ],
+  "f.hip_bone.anterior_gluteal_line.divides": [
+   {
+    "ref": "els-anterior-gluteal-line"
+   }
+  ],
+  "f.hip_bone.auricular_surface.identity": [
+   {
+    "ref": "els-auricular-surface-of-ilium"
+   }
+  ],
+  "f.hip_bone.iliac_crest.tensor_fasciae_latae": [
+   {
+    "ref": "els-outer-lip-of-iliac-crest"
+   }
+  ],
+  "f.hip_bone.inferior_pubic_ramus.adductor_brevis": [
+   {
+    "ref": "els-external-surface-of-inferior-pubic-ramus"
+   }
+  ],
+  "f.hip_bone.inferior_pubic_ramus.gracilis": [
+   {
+    "ref": "els-external-surface-of-inferior-pubic-ramus"
+   }
+  ],
+  "f.navicular.tuberosity.identity": [
+   {
+    "ref": "els-tuberosity-of-navicular-bone"
+   }
+  ],
+  "f.patella.articular_surface.ridge": [
+   {
+    "ref": "els-articular-surface-of-patella"
+   }
+  ],
+  "f.cart.calcaneocuboid.o": [
+   {
+    "ref": "elsevier-cuboid-surface-calcaneus"
+   }
+  ],
+  "f.m.quadriceps_tendon.sides": [
+   {
+    "ref": "els-medial-patellar-retinaculum"
+   },
+   {
+    "ref": "els-lateral-patellar-retinaculum"
+   }
+  ],
+  "f.lower_limb_vessels.artery_anterior_tibial_recurrent.function": [
+   {
+    "ref": "els-anterior-tibial-recurrent-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_common_plantar_digital.origin": [
+   {
+    "ref": "els-plantar-metatarsal-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_deep_external_pudendal.function": [
+   {
+    "ref": "els-deep-external-pudendal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_deep_plantar_arch.function": [
+   {
+    "ref": "els-plantar-arch"
+   }
+  ],
+  "f.lower_limb_vessels.artery_descending_genicular.origin": [
+   {
+    "ref": "els-descending-genicular-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_dorsal_metatarsal.function": [
+   {
+    "ref": "els-dorsal-digital-arteries-of-foot"
+   }
+  ],
+  "f.lower_limb_vessels.artery_middle_genicular.function": [
+   {
+    "ref": "els-middle-genicular-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_proper_plantar_digital.origin": [
+   {
+    "ref": "els-plantar-digital-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superficial_circumflex_iliac.function": [
+   {
+    "ref": "els-superficial-circumflex-iliac-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superficial_external_pudendal.function": [
+   {
+    "ref": "els-superficial-external-pudendal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_superior_gluteal.function": [
+   {
+    "ref": "els-superior-gluteal-artery"
+   }
+  ],
+  "f.lower_limb_vessels.vein_anterior_tibial.function": [
+   {
+    "ref": "els-anterior-tibial-veins"
+   }
+  ],
+  "f.lower_limb_vessels.vein_posterior_tibial.function": [
+   {
+    "ref": "els-posterior-tibial-veins"
+   }
+  ],
+  "f.cricothyroid.oblique_part.identity": [
+   {
+    "ref": "els-cricothyroid-muscle"
+   }
+  ],
+  "f.cricothyroid.straight_part.identity": [
+   {
+    "ref": "els-cricothyroid-muscle"
+   }
+  ],
+  "f.muscle.lateral_crico_arytenoid.blood": [
+   {
+    "ref": "els-inferior-laryngeal-artery"
+   },
+   {
+    "ref": "els-superior-laryngeal-artery"
+   }
+  ],
+  "f.muscle.oblique_arytenoid.blood": [
+   {
+    "ref": "els-inferior-laryngeal-artery"
+   },
+   {
+    "ref": "els-superior-laryngeal-artery"
+   }
+  ],
+  "f.teeth.lower_central_incisor.early": [
+   {
+    "ref": "els-mandibular-central-incisor-tooth"
+   },
+   {
+    "ref": "els-mandibular-first-molar-tooth"
+   }
+  ],
+  "f.teeth.lower_lateral_incisor.root": [
+   {
+    "ref": "els-root-of-mandibular-lateral-incisor-tooth"
+   }
+  ],
+  "f.teeth.lower_first_molar.cusps": [
+   {
+    "ref": "els-mandibular-first-molar-tooth"
+   }
+  ],
+  "f.teeth.lower_second_molar.cusps": [
+   {
+    "ref": "els-mandibular-second-molar-tooth"
+   }
+  ],
+  "f.teeth.lower_second_molar.roots": [
+   {
+    "ref": "els-root-of-mandibular-second-molar-tooth"
+   }
+  ],
+  "f.teeth.upper_first_molar.cusps": [
+   {
+    "ref": "els-maxillary-first-molar-tooth"
+   }
+  ],
+  "f.teeth.upper_second_molar.cusps": [
+   {
+    "ref": "els-maxillary-second-molar-tooth"
+   }
+  ],
+  "f.teeth.upper_second_molar.eruption": [
+   {
+    "ref": "els-maxillary-second-molar-tooth"
+   }
+  ],
+  "f.teeth.upper_second_premolar.crown": [
+   {
+    "ref": "els-maxillary-second-premolar-tooth"
+   }
+  ],
+  "f.diaphragm.aortic_hiatus.identity": [
+   {
+    "ref": "els-diaphragm"
+   }
+  ],
+  "f.upper_limb_vessels.artery_anterior_circumflex_humeral.function": [
+   {
+    "ref": "els-anterior-circumflex-humeral-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_common_palmar_digital.function": [
+   {
+    "ref": "els-common-palmar-digital-arteries"
+   }
+  ],
+  "f.upper_limb_vessels.artery_deep_brachial.triangular_interval": [
+   {
+    "ref": "els-deep-brachial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_deep_palmar_arch.function": [
+   {
+    "ref": "els-deep-palmar-arch"
+   }
+  ],
+  "f.upper_limb_vessels.artery_lateral_thoracic.function": [
+   {
+    "ref": "els-lateral-thoracic-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_middle_collateral.origin": [
+   {
+    "ref": "els-middle-collateral-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_radial.dorsal_carpal_branch": [
+   {
+    "ref": "els-dorsal-carpal-branch-of-radial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_radial.palmar_carpal_branch": [
+   {
+    "ref": "els-palmar-carpal-branch-of-radial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_thoracoacromial.acromial_branch": [
+   {
+    "ref": "els-acromial-branch-of-thoracoacromial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_thoracoacromial.clavicular_branch": [
+   {
+    "ref": "els-clavicular-branch-of-thoracoacromial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_thoracoacromial.deltoid_branch": [
+   {
+    "ref": "els-deltoid-branch-of-thoracoacromial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_thoracoacromial.pectoral_branches": [
+   {
+    "ref": "els-pectoral-branches-of-thoracoacromial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_ulnar.deep_palmar_branch": [
+   {
+    "ref": "els-deep-palmar-branch-of-ulnar-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_ulnar.dorsal_carpal_branch": [
+   {
+    "ref": "els-dorsal-carpal-branch-of-ulnar-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_ulnar.palmar_carpal_branch": [
+   {
+    "ref": "els-palmar-carpal-branch-of-ulnar-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_ulnar_recurrent.anterior_branch": [
+   {
+    "ref": "els-anterior-ulnar-recurrent-artery"
+   }
+  ],
+  "f.malleus.neck.where": [
+   {
+    "ref": "kh-auditory-ossicles"
+   }
+  ],
+  "f.head_nerves.vestibulocochlear.vestibular_nerve": [
+   {
+    "ref": "openstax-ap2e-14-1-sensory-perception"
+   }
+  ],
+  "f.calcaneus.calcaneal_sulcus.identity": [
+   {
+    "ref": "wp-talus"
+   }
+  ],
+  "f.calcaneus.calcaneal_sulcus.sinus": [
+   {
+    "ref": "wp-talus"
+   }
+  ],
+  "f.talus.talar_sulcus.sinus": [
+   {
+    "ref": "wp-talus"
+   }
+  ],
+  "f.hip_bone.lunate_surface.identity": [
+   {
+    "ref": "els-lunate-surface-of-acetabulum"
+   }
+  ],
+  "f.proximal_phalanx_3.base.identity": [
+   {
+    "ref": "els-base-of-proximal-phalanx-of-third-toe"
+   }
+  ],
+  "f.proximal_phalanx_3.body.identity": [
+   {
+    "ref": "els-body-of-proximal-phalanx-of-third-toe"
+   }
+  ],
+  "f.proximal_phalanx_3.head.identity": [
+   {
+    "ref": "els-head-of-proximal-phalanx-of-third-toe"
+   }
+  ],
+  "f.talus.parts": [
+   {
+    "ref": "els-talus"
+   }
+  ],
+  "f.talus.trochlea.identity": [
+   {
+    "ref": "els-superior-facet-of-talus"
+   }
+  ],
+  "f.tarsals.front_group": [
+   {
+    "ref": "openstax-ap2e-8-4-bones-of-the-lower-limb"
+   }
+  ],
+  "f.tibia.anterior_border.subcutaneous": [
+   {
+    "ref": "els-anterior-border-of-tibia"
+   }
+  ],
+  "f.tibia.inferior_articular_surface.identity": [
+   {
+    "ref": "els-articular-area-of-distal-part-of-tibia"
+   }
+  ],
+  "f.tibia.inferior_articular_surface.talus": [
+   {
+    "ref": "els-superior-facet-of-talus"
+   }
+  ],
+  "f.tibia.intercondylar_eminence.divides": [
+   {
+    "ref": "els-anterior-intercondylar-area"
+   }
+  ],
+  "f.tibia.medial_border.soleus": [
+   {
+    "ref": "els-soleus-muscle"
+   }
+  ],
+  "f.cart.femoral_condyles.o": [
+   {
+    "ref": "els-articular-area-of-distal-part-of-femur"
+   }
+  ],
+  "f.cart.tibial_plateau.o": [
+   {
+    "ref": "els-articular-area-of-proximal-part-of-tibia"
+   }
+  ],
+  "f.cart.fibular_facet_of_tibia.a": [
+   {
+    "ref": "bt-kh-artcart"
+   },
+   {
+    "ref": "els-superior-tibiofibular-joint"
+   }
+  ],
+  "f.cart.head_of_fibula.a": [
+   {
+    "ref": "bt-kh-artcart"
+   },
+   {
+    "ref": "els-superior-tibiofibular-joint"
+   }
+  ],
+  "f.cart.intercuneiform.o": [
+   {
+    "ref": "els-intercuneiform-cuneocuboid-joints"
+   }
+  ],
+  "f.cart.metatarsophalangeal.o": [
+   {
+    "ref": "els-metatarsophalangeal-joints"
+   },
+   {
+    "ref": "els-articular-area-of-head-of-first-metatarsal-bone"
+   }
+  ],
+  "f.cart.talocalcaneonavicular.o": [
+   {
+    "ref": "els-talocalcaneonavicular-joint"
+   }
+  ],
+  "f.cart.tarsometatarsal.o": [
+   {
+    "ref": "els-tarsometatarsal-joints"
+   }
+  ],
+  "f.lower_limb_vessels.artery_plantar_metatarsal.function": [
+   {
+    "ref": "els-plantar-metatarsal-arteries"
+   },
+   {
+    "ref": "els-perforating-branches-of-plantar-metatarsal-arteries"
+   }
+  ],
+  "f.lower_limb_vessels.artery_posterior_tibial.origin": [
+   {
+    "ref": "els-posterior-tibial-artery"
+   }
+  ],
+  "f.lower_limb_vessels.artery_posterior_tibial_recurrent.function": [
+   {
+    "ref": "els-posterior-tibial-recurrent-artery"
+   }
+  ],
+  "f.muscle.posterior_crico_arytenoid.blood": [
+   {
+    "ref": "els-inferior-laryngeal-artery"
+   },
+   {
+    "ref": "els-superior-laryngeal-artery"
+   }
+  ],
+  "f.muscle.thyro_arytenoid.blood": [
+   {
+    "ref": "els-inferior-laryngeal-artery"
+   },
+   {
+    "ref": "els-superior-laryngeal-artery"
+   }
+  ],
+  "f.muscle.transverse_arytenoid.blood": [
+   {
+    "ref": "els-inferior-laryngeal-artery"
+   },
+   {
+    "ref": "els-superior-laryngeal-artery"
+   }
+  ],
+  "f.thyro_arytenoid.thyro_epiglottic_part.identity": [
+   {
+    "ref": "els-thyroepiglottic-part-of-thyroarytenoid-muscle"
+   }
+  ],
+  "f.levator_ani.pubococcygeus.identity": [
+   {
+    "ref": "els-pubococcygeus-muscle"
+   }
+  ],
+  "f.teeth.half_set": [
+   {
+    "ref": "openstax-ap2e-23-3-the-mouth-pharynx-and-esophagus"
+   }
+  ],
+  "f.teeth.parts": [
+   {
+    "ref": "openstax-ap2e-23-3-the-mouth-pharynx-and-esophagus"
+   }
+  ],
+  "f.teeth.lower_canine.order": [
+   {
+    "ref": "els-mandibular-canine-tooth"
+   },
+   {
+    "ref": "els-mandibular-first-premolar-tooth"
+   }
+  ],
+  "f.ulna.medial_surface.fdp": [
+   {
+    "ref": "els-flexor-digitorum-profundus"
+   }
+  ],
+  "f.upper_limb_muscles.flexor_digitorum_profundus.from.ulna.medial_surface.fdp": [
+   {
+    "ref": "els-flexor-digitorum-profundus"
+   }
+  ],
+  "f.cart.acromioclavicular.a": [
+   {
+    "ref": "bt-kh-artcart"
+   },
+   {
+    "ref": "els-acromioclavicular-joint"
+   }
+  ],
+  "f.cart.carpal_surface_of_radius.a": [
+   {
+    "ref": "bt-kh-artcart"
+   },
+   {
+    "ref": "els-radiocarpal-joint"
+   }
+  ],
+  "f.cart.carpal_surface_of_radius.o": [
+   {
+    "ref": "els-scaphoid-articular-facet-of-radius"
+   },
+   {
+    "ref": "els-lunate-articular-facet-of-radius"
+   }
+  ],
+  "f.cart.distal_humerus.a": [
+   {
+    "ref": "bt-kh-artcart"
+   },
+   {
+    "ref": "els-elbow-joint"
+   }
+  ],
+  "f.cart.head_of_humerus.o": [
+   {
+    "ref": "els-head-of-humerus"
+   }
+  ],
+  "f.cart.head_of_radius.o": [
+   {
+    "ref": "els-head-of-radius"
+   }
+  ],
+  "f.cart.interphalangeal_hand.a": [
+   {
+    "ref": "bt-kh-artcart"
+   }
+  ],
+  "f.cart.metacarpophalangeal.a": [
+   {
+    "ref": "bt-kh-artcart"
+   }
+  ],
+  "f.cart.proximal_carpal_row.a": [
+   {
+    "ref": "bt-kh-artcart"
+   },
+   {
+    "ref": "els-radiocarpal-joint"
+   }
+  ],
+  "f.cart.proximal_carpal_row.o": [
+   {
+    "ref": "els-radiocarpal-joint"
+   }
+  ],
+  "f.cart.proximal_ulna.a": [
+   {
+    "ref": "bt-kh-artcart"
+   },
+   {
+    "ref": "els-elbow-joint"
+   }
+  ],
+  "f.cart.proximal_ulna.o": [
+   {
+    "ref": "els-proximal-part-of-ulna"
+   }
+  ],
+  "f.cart.zygapophysial.a": [
+   {
+    "ref": "bt-kh-artcart"
+   },
+   {
+    "ref": "els-zygapophyseal-joints"
+   }
+  ],
+  "f.l.acromioclavicular_capsule.a": [
+   {
+    "ref": "els-articular-capsule-of-acromioclavicular-joint"
+   }
+  ],
+  "f.l.acromioclavicular_capsule.o": [
+   {
+    "ref": "els-articular-capsule-of-acromioclavicular-joint"
+   }
+  ],
+  "f.l.anterior_sternoclavicular.o": [
+   {
+    "ref": "els-anterior-sternoclavicular-ligament"
+   }
+  ],
+  "f.l.costoclavicular.o": [
+   {
+    "ref": "els-costoclavicular-ligament"
+   }
+  ],
+  "f.l.distal_radioulnar_disc.o": [
+   {
+    "ref": "els-articular-disc-of-distal-radioulnar-joint"
+   }
+  ],
+  "f.l.posterior_sternoclavicular.o": [
+   {
+    "ref": "els-posterior-sternoclavicular-ligament"
+   }
+  ],
+  "f.flexor_digitorum_superficialis.radial_head.identity": [
+   {
+    "ref": "els-flexor-digitorum-superficialis"
+   }
+  ],
+  "f.upper_limb_nerves.n_bp_collateral": [
+   {
+    "ref": "els-lateral-cord-of-brachial-plexus"
+   },
+   {
+    "ref": "els-medial-cord-of-brachial-plexus"
+   },
+   {
+    "ref": "els-posterior-cord-of-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_nerves.n_bp_supraclavicular": [
+   {
+    "ref": "els-supraclavicular-part-of-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_nerves.lateral_cord.function": [
+   {
+    "ref": "els-lateral-cord-of-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_nerves.medial_cord.function": [
+   {
+    "ref": "els-medial-cord-of-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_nerves.medial_cutaneous_arm.origin": [
+   {
+    "ref": "els-medial-brachial-cutaneous-nerve"
+   }
+  ],
+  "f.upper_limb_nerves.medial_cutaneous_forearm.origin": [
+   {
+    "ref": "els-medial-antebrachial-cutaneous-nerve"
+   }
+  ],
+  "f.upper_limb_nerves.posterior_cord.function": [
+   {
+    "ref": "els-posterior-cord-of-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_vessels.artery_radial.superficial_palmar_branch": [
+   {
+    "ref": "els-superficial-palmar-branch-of-radial-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_subscapular.function": [
+   {
+    "ref": "els-subscapular-artery"
+   }
+  ],
+  "f.upper_limb_vessels.artery_superficial_palmar_arch.function": [
+   {
+    "ref": "els-superficial-palmar-arch"
+   }
+  ],
+  "f.upper_limb_vessels.artery_ulnar_recurrent.posterior_branch": [
+   {
+    "ref": "els-posterior-ulnar-recurrent-artery"
+   }
+  ],
+  "f.upper_limb_vessels.vein_radial.function": [
+   {
+    "ref": "els-radial-veins"
+   }
+  ],
+  "f.column.curvatures.four": [
+   {
+    "ref": "els-vertebral-column"
+   }
+  ],
+  "f.hip_bone.anterior_gluteal_line.identity": [
+   {
+    "ref": "els-anterior-gluteal-line"
+   }
+  ],
+  "f.hip_bone.inferior_gluteal_line.identity": [
+   {
+    "ref": "els-inferior-gluteal-line"
+   }
+  ],
+  "f.talus.fhl_groove.tendon": [
+   {
+    "ref": "els-groove-for-tendon-of-flexor-hallucis-longus-of-talus"
+   }
+  ],
+  "f.intermediate_cuneiform.shape": [
+   {
+    "ref": "els-intermediate-cuneiform-bone"
+   }
+  ],
+  "f.talus.os_trigonum.identity": [
+   {
+    "ref": "els-talus"
+   }
+  ],
+  "f.l.plantar_metatarsal.o": [
+   {
+    "ref": "els-plantar-metatarsal"
+   }
+  ],
+  "f.muscle.cricothyroid.blood": [
+   {
+    "ref": "els-cricothyroid-branch-of-superior-thyroid-artery"
+   }
+  ],
+  "f.cart.cuneocuboid.o": [
+   {
+    "ref": "els-intercuneiform-cuneocuboid-joints"
+   }
+  ],
+  "f.region.leg.identity": [
+   {
+    "ref": "openstax-ap2e-8-4-bones-of-the-lower-limb"
+   }
+  ],
+  "f.calcaneus.tarsal_sinus.ligament": [
+   {
+    "ref": "kh-subtalar-joint"
+   }
+  ],
+  "f.hip_bone.gluteal_surface.identity": [
+   {
+    "ref": "kh-hip-bone"
+   }
+  ],
+  "f.hip_bone.gluteal_surface.lines": [
+   {
+    "ref": "kh-hip-bone"
+   }
+  ],
+  "f.tibia.malleolar_articular_facet.talus": [
+   {
+    "ref": "openstax-ap2e-8-4-bones-of-the-lower-limb"
+   }
+  ],
+  "f.upper_limb_vessels.artery_radial.function": [
+   {
+    "ref": "els-radial-artery"
+   }
+  ],
+  "f.lower_limb_nerves.tibial.behind_medial_malleolus": [
+   {
+    "ref": "kh-regions-lower-limb"
+   },
+   {
+    "ref": "kh-flexor-hallucis-longus"
+   }
+  ],
+  "f.l.distal_radioulnar_disc.a": [
+   {
+    "ref": "kh-radius-ulna"
+   },
+   {
+    "ref": "els-articular-disc-of-distal-radioulnar-joint"
+   }
+  ],
+  "f.gastrocnemius.lateral_head.sesamoid": [
+   {
+    "ref": "pmc-6075638"
+   }
+  ],
+  "f.teeth.upper_second_molar.roots": [
+   {
+    "ref": "pmc-5282370"
+   }
+  ],
+  "f.teeth.lower_first_molar.no_predecessor": [
+   {
+    "ref": "statpearls-primary-dentition"
+   }
+  ],
+  "f.teeth.lower_second_molar.no_predecessor": [
+   {
+    "ref": "statpearls-primary-dentition"
+   }
+  ],
+  "f.teeth.upper_first_molar.no_predecessor": [
+   {
+    "ref": "statpearls-primary-dentition"
+   }
+  ],
+  "f.teeth.upper_second_molar.no_predecessor": [
+   {
+    "ref": "statpearls-primary-dentition"
+   }
+  ],
+  "f.teeth.lower_central_incisor.root": [
+   {
+    "ref": "statpearls-primary-dentition"
+   }
+  ]
+ },
+ "rows": {
+  "r.muscle.gluteus_maximus.origin.lig.sacrotuberous": [
+   {
+    "ref": "els-gluteus-maximus-muscle"
+   }
+  ],
+  "r.muscle.tibialis_anterior.origin.tibia.lateral_condyle": [
+   {
+    "ref": "els-tibialis-anterior-muscle"
+   }
+  ],
+  "r.muscle.fibularis_tertius.origin.lig.interosseous_membrane_leg": [
+   {
+    "ref": "els-fibularis-tertius-muscle"
+   }
+  ],
+  "r.muscle.tibialis_posterior.insertion.metatarsal_2.base": [
+   {
+    "ref": "els-tibialis-posterior-muscle"
+   }
+  ],
+  "r.muscle.tibialis_posterior.insertion.metatarsal_3.base": [
+   {
+    "ref": "els-tibialis-posterior-muscle"
+   }
+  ],
+  "r.muscle.tibialis_posterior.insertion.metatarsal_4.base": [
+   {
+    "ref": "els-tibialis-posterior-muscle"
+   }
+  ],
+  "r.muscle.lumbricals.insertion.muscle.extensor_digitorum_longus": [
+   {
+    "ref": "els-first-lumbrical-muscle-of-foot"
+   },
+   {
+    "ref": "els-second-lumbrical-muscle-of-foot"
+   }
+  ],
+  "r.muscle.flexor_hallucis_brevis.insertion.sesamoids_foot": [
+   {
+    "ref": "els-flexor-hallucis-brevis"
+   }
+  ],
+  "r.teeth.upper.at.joint.dentoalveolar": [
+   {
+    "ref": "openstax-ap2e-9-2-fibrous-joints"
+   }
+  ],
+  "r.teeth.lower.at.joint.dentoalveolar": [
+   {
+    "ref": "openstax-ap2e-9-2-fibrous-joints"
+   }
+  ],
+  "r.muscle.brachialis.insertion.ulna.coronoid_process": [
+   {
+    "ref": "els-brachialis-muscle"
+   }
+  ],
+  "r.muscle.palmaris_longus.insertion.muscle.flexor_retinaculum_hand": [
+   {
+    "ref": "els-palmaris-longus-muscle"
+   }
+  ],
+  "r.muscle.flexor_digitorum_superficialis.origin.radius.anterior_border": [
+   {
+    "ref": "els-flexor-digitorum-superficialis"
+   }
+  ],
+  "r.muscle.flexor_digitorum_profundus.origin.lig.interosseous_membrane_forearm": [
+   {
+    "ref": "els-flexor-digitorum-profundus"
+   },
+   {
+    "ref": "kh-flexor-digitorum-profundus"
+   }
+  ],
+  "r.muscle.supinator.origin.humerus.lateral_epicondyle": [
+   {
+    "ref": "els-supinator"
+   }
+  ],
+  "r.muscle.supinator.origin.lig.radial_collateral_elbow": [
+   {
+    "ref": "els-supinator"
+   },
+   {
+    "ref": "kh-supinator"
+   }
+  ],
+  "r.muscle.supinator.origin.lig.annular_radius": [
+   {
+    "ref": "els-supinator"
+   },
+   {
+    "ref": "kh-supinator"
+   }
+  ],
+  "r.muscle.abductor_pollicis_longus.origin.lig.interosseous_membrane_forearm": [
+   {
+    "ref": "els-abductor-pollicis-longus"
+   }
+  ],
+  "r.muscle.extensor_pollicis_brevis.origin.lig.interosseous_membrane_forearm": [
+   {
+    "ref": "els-extensor-pollicis-brevis"
+   }
+  ],
+  "r.muscle.extensor_pollicis_longus.origin.lig.interosseous_membrane_forearm": [
+   {
+    "ref": "els-extensor-pollicis-longus"
+   }
+  ],
+  "r.muscle.extensor_indicis.origin.lig.interosseous_membrane_forearm": [
+   {
+    "ref": "els-extensor-indicis"
+   }
+  ],
+  "r.muscle.extensor_indicis.insertion.muscle.extensor_digitorum": [
+   {
+    "ref": "els-extensor-indicis"
+   }
+  ],
+  "r.muscle.lumbricals_hand.insertion.muscle.extensor_digitorum": [
+   {
+    "ref": "els-first-lumbrical-muscle-of-hand"
+   }
+  ]
+ },
+ "hide": [],
+ "differs": {
+  "f.masseter.superficial_part.identity": {
+   "ref": "els-superficial-part-of-masseter",
+   "what": "backwards and downwards from the inferior aspect of the zygomatic arch to the lower ramus; \"anterior two thirds\" and the angle are not named"
+  },
+  "f.masseter.deep_part.identity": {
+   "ref": "els-deep-part-of-masseter",
+   "what": "same insertion (coronoid process and upper ramus), but arises from the inferior aspect of the zygomatic arch, not its medial surface"
+  },
+  "f.femur.head.two_thirds": {
+   "ref": "tma-hip-joint",
+   "what": "\"the head of femur is hemispherical\", not two thirds of a sphere"
+  },
+  "f.fibula.anterior_border.fork": {
+   "ref": "elsevier-anterior-border-of-fibula",
+   "what": "ends at the front of the lateral malleolus; does not say that it divides in two"
+  },
+  "f.fibula.posterior_border.turn": {
+   "ref": "elsevier-posterior-border-of-fibula",
+   "what": "gives its course and that its upper end is less distinct; not the turn from lateral to posterior"
+  },
+  "f.hip_bone.iliac_tuberosity.identity": {
+   "ref": "els-iliac-tuberosity",
+   "what": "the auricular surface bounds it below, so it lies above it (\"just behind\" in our sentence; \"above and behind\" fits both)"
+  },
+  "f.tibia.open_fracture": {
+   "ref": "pmc-8254044",
+   "what": "\"close proximity of the tibia to the skin makes it prone to extensive soft tissue damage\"; els-anterior-border-of-tibia confirms only that the border is subcutaneous"
+  },
+  "f.cart.intermetatarsal.o": {
+   "ref": "els-intermetatarsal-joints",
+   "what": "only metatarsals II to V; \"the first and second metatarsals do not articulate with each other\""
+  },
+  "f.lower_limb_vessels.artery_anterior_tibial_recurrent.origin": {
+   "ref": "els-anterior-tibial-recurrent-artery",
+   "what": "branch of the anterior tibial artery, 6 to 8 cm below the knee joint; our \"as soon as it has entered the anterior compartment\" rests on Gray's text only"
+  },
+  "f.lower_limb_vessels.artery_posterior_tibial.circumflex_fibular_branch": {
+   "ref": "els-circumflex-fibular-branch-of-posterior-tibial-artery",
+   "what": "winds round the head of the fibula, not the neck"
+  },
+  "f.teeth.lower_second_molar.canals": {
+   "ref": "pmc-10252590",
+   "what": "\"can be up to two, three or four root canals\"; no usual number"
+  },
+  "f.teeth.upper_first_molar.carabelli": {
+   "ref": "statpearls-primary-dentition",
+   "what": "names a fifth cusp, the tubercle of Carabelli, \"can be present\"; nothing on its place or root"
+  },
+  "f.teeth.upper_second_molar.canals": {
+   "ref": "pmc-5282370",
+   "what": "second mesiobuccal canal in 11.5 to 93.7 per cent depending on the study; no usual number of canals"
+  },
+  "f.ulna.anterior_surface.hollow": {
+   "ref": "elsevier-anterior-surface-of-ulna",
+   "what": "confirms the nutrient foramen, not the hollow"
+  },
+  "f.l.lateral_thyrohyoid.a": {
+   "ref": "wilson-2017-triticeal",
+   "what": "found in 33 per cent (28 of 86), at the lateral border of the thyrohyoid membrane: \"sometimes\" rather than \"often\""
+  },
+  "f.l.dorsoradial_thumb.a": {
+   "ref": "pubmed-8169374",
+   "what": "confirms that it is the primary restraint to dorsal dislocation; says nothing of its thickness"
+  },
+  "f.upper_limb_muscles.palmar_interossei.origin.1": {
+   "ref": "els-palmar-interossei-muscles",
+   "what": "three in most people; a fourth, on the thumb, only in some"
+  },
+  "f.upper_limb_nerves.n_bp_infraclavicular": {
+   "ref": "els-supraclavicular-part-of-brachial-plexus",
+   "what": "says that the plexus is divided into a supraclavicular part (roots, trunks, divisions) and an infraclavicular part; does not list the cords under the latter"
+  },
+  "f.upper_limb_vessels.artery_ulnar.function": {
+   "ref": "els-ulnar-artery",
+   "what": "lateral to the pisiform and superficial palmar arch confirmed; at the wrist it lies lateral to flexor carpi ulnaris, \"covered by\" is not said"
+  },
+  "f.upper_limb_muscles.flexor_retinaculum_hand.function": {
+   "ref": "els-flexor-retinaculum-of-wrist",
+   "what": "confirms the roof of the carpal tunnel; its function is \"to protect the structures\" in it, no bowstringing"
+  },
+  "f.upper_limb_vessels.vein_thoracoacromial.function": {
+   "ref": "kh-axillary-vein",
+   "what": "only that it is a tributary of the axillary vein"
+  },
+  "f.femur.intercondylar_line.between": {
+   "ref": "kh-femur",
+   "what": "limits the intercondylar fossa behind; the popliteal surface is not named"
+  },
+  "f.femur.neck.anteversion": {
+   "ref": "wp-femoral-neck",
+   "what": "the neck projects forward, on average 12 to 14 degrees (Gray's text); the name of the angle is not given"
+  },
+  "f.sternum_body.transverse_ridges.fusion": {
+   "ref": "wp-sternum",
+   "what": "three transverse ridges, opposite the third to fifth articular depressions; not that they mark fusion"
+  },
+  "r.muscle.flexor_carpi_ulnaris.origin.ulna.posterior_border": {
+   "ref": "els-flexor-carpi-ulnaris",
+   "what": "\"posteromedial aspects\" of the proximal two thirds of the ulna and of the olecranon"
+  },
+  "r.muscle.flexor_digitorum_superficialis.origin.ulna.coronoid_process": {
+   "ref": "els-flexor-digitorum-superficialis",
+   "what": "\"sublime tubercle of ulna\", which lies on the coronoid process"
+  },
+  "r.muscle.piriformis.origin.hip_bone.greater_sciatic_notch": {
+   "ref": "els-piriformis-muscle",
+   "what": "sacrum and sacrotuberous ligament only"
+  },
+  "r.muscle.biceps_femoris.insertion.tibia.lateral_condyle": {
+   "ref": "els-biceps-femoris-muscle",
+   "what": "head of the fibula only"
+  },
+  "r.muscle.short_head_of_biceps_femoris.insertion.tibia.lateral_condyle": {
+   "ref": "els-short-head-of-biceps-femoris",
+   "what": "head of the fibula only"
+  },
+  "r.muscle.lumbricals.insertion.proximal_phalanx_2": {
+   "ref": "els-first-lumbrical-muscle-of-foot",
+   "what": "medial side of the extensor expansion only"
+  },
+  "r.muscle.lumbricals.insertion.proximal_phalanx_3": {
+   "ref": "els-second-lumbrical-muscle-of-foot",
+   "what": "medial side of the extensor expansion only"
+  }
+ }
+}
