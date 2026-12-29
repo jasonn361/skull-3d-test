@@ -547,10 +547,7 @@
    "play muscle.fibularis_tertius",
    "play muscle.tibialis_posterior"
   ],
-  "12": [
-   "highlight on vessel #5c89c6",
-   "highlight on vessel #6e98d0"
-  ],
+  "12": [],
   "13": [
    "view bone_tissue",
    "view cut_fibula",
