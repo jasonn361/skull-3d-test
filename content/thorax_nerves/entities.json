@@ -307,6 +307,17 @@
     "en": "twelfth rib"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "rib_10.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_10",
+   "names": {
+    "vi": "rãnh sườn X",
+    "en": "costal groove of the tenth rib"
+   },
+   "vi_status": "checked"
   }
  ]
 }

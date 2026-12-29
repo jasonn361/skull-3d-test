@@ -424,7 +424,7 @@ def main():
     def diaphragm(level):
         V, F, N = along_the_tendon('muscle.diaphragm', lambda p: border(p) * 1000, level); return wall.lined(V, F, LIFT[level]), F, N
     make = {**{n: (lambda level, n=n: S[level].mesh(n, CELL[level])) for n in FLAT}, 'rectus_abdominis': abs_.part, 'pyramidalis': lambda level: pyramidalis(abs_, level), 'linea_alba': lambda level: linea_alba(abs_, level), 'inguinal_ligament': lambda level: inguinal_ligament(B, level),
-            'quadratus_lumborum': lambda level: along_the_tendon('muscle.quadratus_lumborum_r', manual.quadratus_distance, level), 'diaphragm': diaphragm}
+            'diaphragm': diaphragm}             # (quadratus lumborum is not the source's any more: tools/trunk_muscles/quadratus.py draws it)
     by = {**{n: 'Z-Anatomy sheet with a clean rim, laid over the app\'s bones' for n in FLAT}, **{n: 'drawn anew on the outline of the Z-Anatomy part' for n in ('pyramidalis', 'linea_alba', 'inguinal_ligament')}}
     CW.write(lambda name, level: [make[name](level)], [n for n in make if len(sys.argv) < 2 or n in sys.argv[1:]], lambda name: by.get(name) and by[name] + ' (tools/trunk_muscles/belly_wall.py)')
 

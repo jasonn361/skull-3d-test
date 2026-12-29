@@ -588,7 +588,7 @@
    },
    "members": [
     "rib_1",
-    "rib_2",
+    "rib_2.costal_groove",
     "rib_3.costal_groove",
     "rib_4.costal_groove",
     "rib_5.costal_groove",
@@ -596,7 +596,7 @@
     "rib_7.costal_groove",
     "rib_8.costal_groove",
     "rib_9.costal_groove",
-    "rib_10",
+    "rib_10.costal_groove",
     "rib_11"
    ],
    "vi_status": "checked"
@@ -1324,6 +1324,28 @@
    "names": {
     "vi": "nhánh trước các thần kinh gai sống",
     "en": "anterior rami of the spinal nerves"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_2",
+   "names": {
+    "vi": "rãnh sườn II",
+    "en": "costal groove of the second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_10.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_10",
+   "names": {
+    "vi": "rãnh sườn X",
+    "en": "costal groove of the tenth rib"
    },
    "vi_status": "checked"
   }

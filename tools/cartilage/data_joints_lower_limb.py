@@ -22,8 +22,9 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, HERE)
+sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'ligaments')]
 import joints_lower_limb as J  # noqa: E402
+from tones import CARTILAGE  # noqa: E402   (reads it from js/tissue.js)
 
 MEMBER = J.MEMBER
 MODEL_STEM = 'cartilages'                 # models/lower_limb_joint_cartilages/cartilages_{level}.glb
@@ -34,11 +35,11 @@ AFTER = 'lower_limb_ligaments'            # registry place: the tree join needs 
 TREE_LAYER = 'ligament'
 TREE_JOIN = True                          # js/joined.js: listed inside the ligament member's joint groups
 # Shown with the ligament layer (the person's choice), but a cartilage is no ligament: its card's group line says
-# what it is, and it has one clear light blue in both looks (person, 2026-12-22: in the pale grey-white of the first
-# build the cartilage could not be told from the capsule and ligaments beside it). The blue is the one of the rib cartilages
-# in VTT's figure 3.10 (p. 52), which the app gives to every cartilage (js/tissue.js: change it there).
+# what it is, and it has the one colour of all cartilage in both looks (person, 2026-12-22: in the pale grey-white of the
+# first build the cartilage could not be told from the capsule and ligaments beside it). It stands in js/tissue.js: change
+# it there.
 PART = {'class': 'joint_cartilage', 'layer': 'ligament', 'material': 'ligament',
-        'color': '#87C7E0', 'natural': '#87C7E0'}
+        'color': CARTILAGE, 'natural': CARTILAGE}
 CLASSES = {'joint_cartilage': {'en': 'Joint cartilage', 'vi': 'Sụn khớp'}}
 CARD_TYPE = 'ligament'
 ENTITY_LAYER = 'bone'                     # Relations tab: on a bone's card it stands with the joints, not among the ligaments

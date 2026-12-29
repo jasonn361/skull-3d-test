@@ -18,7 +18,7 @@ import { partLayer } from './viewer.js';
 import { between, meets } from './rays.js';
 import { allNow, FRESH } from './turns.js';
 
-export const BLUE = '#6EC1FF';      // the viewer's selection blue
+export const BLUE = '#6EC1FF';      // the viewer's selection blue, lighter: it covers whole parts
 const SEEN_MIN_DISTANCE = 0.42;  // metres: the camera's least distance for a part asked on the model, its neighbours in view
 const SEEN_SIZE = 0.15;          // a part asked by name takes at least this share of the free area (a small ligament comes closer)
 const SEEN_NEAREST = 0.2;        // metres: but never closer than this
