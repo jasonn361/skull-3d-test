@@ -1936,7 +1936,7 @@ export const CHECKS = [
         await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
         const want = await p.evaluate( () => {
           const f = window.skullApp.review, e = f.engine, lang = document.documentElement.lang, sorts = new Map();
-          for ( const q of e.q.values() ) { const k = q.kind + ' ' + q.template; if ( ! sorts.has( k ) || /^scapula\.acromion$/.test( q.item ) ) sorts.set( k, q ); }
+          for ( const q of e.q.values() ) { const k = q.kind + ' ' + q.template + ( q.was ? ' (was ' + q.was + ')' : '' ); if ( ! sorts.has( k ) || /^scapula\.acromion$/.test( q.item ) ) sorts.set( k, q ); }
           const named = ( q, keys ) => keys.map( ( k ) => e.answerName( q.id, k )?.[ lang ] || '(' + k + ' has no name)' ).join( ', ' );
           const right = ( q ) => named( q, e.view( q ).options.map( ( o ) => o.key ).filter( ( k ) => e.judge( q, { pick: k } ).ok ) );
           const out = [ ...sorts ].map( ( [ sort, q ] ) => ( { sort, id: q.id, answer: q.kind === 'mcq' || q.kind === 'name_it' ? right( q ) : q.kind === 'choose_all' ? named( q, q.right )
@@ -1974,6 +1974,92 @@ export const CHECKS = [
         const off2 = want.filter( ( x, i ) => ! again[ i ]?.endsWith( x.answer ) ).map( ( x ) => x.id + ': "' + again[ want.indexOf( x ) ] + '", not "' + x.answer + '"' );
         t.ok( again.length === want.length && ! off2.length, lang + ': the same test opened again from the dashboard gives the same answers (' + again.length + ')', off2.slice( 0, 4 ).join( ' | ' ) );
         await t.shot( 'answers-again-' + lang, p );
+      }
+    },
+  },
+  {
+    // (person, 2026-12-28: "Dont have fill in the blanks for landmarks for the tests and review ... make it multiple choice
+    // but for parts of a bone or something allow writtien answers") The data of every view first (tools/written_answers/
+    // check.mjs), then on the screen with "Answer names by typing them" on: a test that asks two landmarks, two main parts of
+    // the femur and a whole bone; its answers; and a test from before, when the landmark's name was still typed.
+    id: 'written', title: 'A landmark\'s name is picked, never typed; main parts and whole bones can be typed', orientations: [ 'portrait' ], query: '?section=lower_limb&lang=vi&level=low',
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const r = spawnSync( process.execPath, [ path.join( repo, 'tools', 'written_answers', 'check.mjs' ) ], { encoding: 'utf8' } );
+      const lines = ( r.stdout + r.stderr ).trim().split( '\n' );
+      t.ok( r.status === 0, 'data: in every view and both languages no landmark but a main part is asked in writing, and every other has choices (tools/written_answers/check.mjs)', lines.slice( 0, 8 ).join( ' | ' ) );
+      const p = t.page, one = ( id ) => ( id === 'greater' ? 'fill.identity:femur.greater_trochanter' : 'name_it.identity:' + id );
+      // [ question, how it is answered here, what the student gives ]
+      const ASKED = [ [ one( 'greater' ), 'pick', 'right' ], [ one( 'femur.lesser_trochanter' ), 'pick', 'wrong' ], [ one( 'femur.head' ), 'type', 'right' ], [ 'fill.identity:femur.neck', 'type', 'right' ], [ one( 'patella' ), 'type', 'right' ] ];
+      const typing = ( on ) => p.evaluate( ( want ) => { const b = document.getElementById( 'review-type-name' ); if ( ( b.getAttribute( 'aria-pressed' ) === 'true' ) !== want ) b.click(); return document.getElementById( 'review-type-name' ).getAttribute( 'aria-pressed' ) === String( want ); }, on );
+      for ( const lang of [ 'vi', 'en' ] ) {
+        await L.dismissHints( p );
+        if ( lang === 'en' ) { await L.closeReview( p ); await L.setLanguage( p, 'en' ); }
+        await p.waitForFunction( () => window.skullApp?.review?.engine?.q?.size && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 60000 } ).catch( () => {} );
+        await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
+        t.ok( await typing( true ), lang + ': names are answered by typing' );
+        // what the switch does for landmarks is written under it
+        await p.evaluate( () => { document.getElementById( 'dash-filters' ).open = true; document.querySelector( '.dash-fnote' ).scrollIntoView( { block: 'center' } ); } );
+        await p.waitForTimeout( 400 );
+        const note = await p.innerText( '.dash-fnote' );
+        t.ok( ( lang === 'vi' ? /Tên mốc giải phẫu không bao giờ phải gõ/ : /You never have to type a landmark's name/ ).test( note ), lang + ': the filters say so', note );
+        await t.shot( 'written-switch-' + lang, p );
+        const have = await p.evaluate( ( ids ) => {
+          const f = window.skullApp.review, e = f.engine, qs = ids.map( ( id ) => e.question( id ) );
+          if ( qs.some( ( q ) => ! q ) ) return ids.filter( ( id, i ) => ! qs[ i ] );
+          f.beginExam( 1, null, { kind: 'quick', timed: false } );
+          f.seq = new f.seq.constructor( f.runner, 'exam', qs.map( ( q ) => ( { id: q.item, q } ) ), { typeName: true } );
+          f.showCurrent();
+          return [];
+        }, ASKED.map( ( x ) => x[ 0 ] ) );
+        t.ok( ! have.length, lang + ': the five questions are there', have.join( ' ' ) );
+        if ( have.length ) return;
+        await p.waitForTimeout( 900 );
+        const want = [];
+        for ( const [ i, [ id, how, give ] ] of ASKED.entries() ) {
+          const q = await p.evaluate( () => {
+            const f = window.skullApp.review, e = f.engine, lang = document.documentElement.lang, box = document.querySelector( '#review-panel .rv-q' ), x = e.question( box.dataset.qid );
+            const name = ( k ) => e.answerName( x.id, k )?.[ lang ] || e.names( k )?.[ lang ];
+            return { id: x.id, prompt: box.querySelector( '.rv-prompt' )?.innerText || '', blank: !! box.querySelector( '.rv-prompt .rv-blank' ), input: !! box.querySelector( 'input' ),
+              options: [ ...box.querySelectorAll( '.rv-option' ) ].map( ( b ) => b.innerText.trim() ), right: name( e.answerOf( x ) ), text: x.text ? x.text[ lang ] : null };
+          } );
+          const say = lang + ', ' + id + ': ';
+          t.ok( q.id === id, say + 'asked', q.id );
+          if ( how === 'pick' ) t.ok( ! q.input && q.options.length >= 3 && new Set( q.options ).size === q.options.length, say + 'choices, nothing to type', JSON.stringify( q ) );
+          else t.ok( q.input && ! q.options.length, say + 'typed', JSON.stringify( q ) );
+          if ( id.startsWith( 'fill' ) ) t.ok( q.blank && q.prompt.split( /\s+/ ).join( ' ' ).startsWith( q.text.split( '____' )[ 0 ].trim() ), say + 'its sentence with the blank', q.prompt );
+          if ( i < 3 ) await t.shot( 'written-' + ( i + 1 ) + '-' + lang, p );
+          if ( how === 'type' ) { await p.tap( '#review-panel .rv-input' ); await p.fill( '#review-panel .rv-input', q.right ); await p.keyboard.press( 'Enter' ); }
+          else {
+            const at = q.options.findIndex( ( o ) => ( o.toLowerCase() === q.right.toLowerCase() ) === ( give === 'right' ) );
+            await p.locator( '#review-panel .rv-option' ).nth( at ).tap();
+          }
+          await p.waitForTimeout( 500 );
+          const ok = await p.evaluate( () => document.querySelector( '#review-panel .rv-verdict' )?.classList.contains( 'ok' ) );
+          t.ok( ok === ( give === 'right' ), say + 'judged ' + give, String( ok ) );
+          if ( ! i ) await t.shot( 'written-1-answered-' + lang, p );
+          want.push( q );
+          await p.locator( '#review-panel .rv-next' ).tap(); await p.waitForTimeout( 700 );
+        }
+        const score = await p.evaluate( () => ( { score: document.getElementById( 'exam-score' )?.textContent || '', misses: [ ...document.querySelectorAll( '#review-panel .rv-misses li' ) ].map( ( x ) => x.innerText.replace( /\s+/g, ' ' ) ) } ) );
+        t.ok( /\b4\b/.test( score.score ) && score.misses.length === 1 && score.misses[ 0 ].toLowerCase().includes( want[ 1 ].right.toLowerCase() ), lang + ': four of five right, the miss listed with its answer', JSON.stringify( score ) );
+        await t.shot( 'written-result-' + lang, p );
+        // the same test as an older version of the app kept it: the landmark's name typed (wrong), its row not touched since
+        await p.tap( '#dash-back' ); await p.waitForTimeout( 700 );
+        const old = await p.evaluate( async () => {
+          const f = window.skullApp.review, key = f.section.id + '.tests', list = JSON.parse( localStorage.getItem( key ) ), lang = document.documentElement.lang;
+          Object.assign( list[ 0 ].rows[ 0 ], { ok: false, resp: { typed: lang === 'vi' ? 'mấu chuyển' : 'trochanter' } } );
+          const kept = JSON.stringify( list );
+          localStorage.setItem( key, kept );
+          f.openHistory( 0 );
+          await new Promise( ( ok ) => setTimeout( ok, 900 ) );
+          const box = document.getElementById( 'answer-review' );
+          return { asked: box?.querySelector( '.rv-prompt' )?.innerText || '', said: box?.querySelector( '.rv-miss-said' )?.innerText || '', answer: box?.querySelector( '.rv-answer' )?.innerText || '', options: box?.querySelectorAll( '.rv-option' ).length, same: localStorage.getItem( key ) === kept };
+        } );
+        t.ok( old.asked.includes( '…' ) && old.said.includes( lang === 'vi' ? 'mấu chuyển' : 'trochanter' ) && old.answer.toLowerCase().includes( want[ 0 ].right.toLowerCase() ) && old.options >= 3 && old.same, lang + ': a test from before, with the name typed, opens with what was typed and the right answer, and stays stored as it was', JSON.stringify( old ) );
+        await t.shot( 'written-old-test-' + lang, p );
+        await p.evaluate( () => document.getElementById( 'areview-back' )?.click() ); await p.waitForTimeout( 500 );
+        await typing( false );
       }
     },
   },
@@ -2921,7 +3007,7 @@ export const CHECKS = [
             const f = window.skullApp.review, e = f?.engine;
             if ( ! e ) return null;
             const KIND = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
-              q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel', q_name_it_part: 'part', q_name_it_parts: 'part' };
+              q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel', q_name_it_part: 'part', q_name_it_parts: 'part', q_name_it_main: 'part' };
             const isA = new Map();
             for ( const part of window.skullApp.manifest.parts ) { const k = part.id.replace( /_[rl]$/, '' ); if ( ! isA.has( k ) ) isA.set( k, part.material === 'tooth' ? 'tooth' : part.class === 'joint_cartilage' ? 'cartilage' : part.layer || 'bone' ); }
             const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );

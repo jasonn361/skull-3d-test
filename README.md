@@ -27,10 +27,10 @@ A chapter is data. `js/sections.js` has one object per chapter and the list `SEC
 
 The Review button on the rail opens the questions on the bones and landmarks of the chapter; a dot on it shows when some are due again. A day's review asks at most 40 items due again, plus up to 10 new ones; when more than 40 were due at the start of the day, new items pause for that day. “Review this part” on a card asks the same kinds about that part only. The kinds:
 
-- **Choice and fill in:** four answers to pick from, or a sentence with a blank to type.
+- **Choice and fill in:** four answers to pick from, or a sentence with a blank. The blank is typed when it stands for a whole part, a main part of one (`js/main_parts.js`: the head, neck or shaft of a bone) or a number; any other landmark's name is picked from choices.
 - **True or false:** a choice question with one proposed answer; True or False.
 - **Choose all:** "choose every landmark on this bone" from six names; only names that do not give their bone away are offered, and the wrong ones are landmarks of other bones.
-- **Name it:** a landmark is lit in orange on the model, or a bone is tinted blue, and its name is picked from four (or typed, with the `Gõ tên` / Type the name switch; tone marks are not needed). Meanwhile the landmark labels are hidden, and a bone asked by name is not selected, so neither the card nor the tree shows its name; while questions run the card is closed.
+- **Name it:** a landmark is lit in orange on the model, or a bone is tinted blue, and its name is picked from four. With the `Gõ tên` / Type the name switch the name of a whole part or a main part is typed (tone marks are not needed); a landmark's name never is, because landmarks overlap. Meanwhile the landmark labels are hidden, and a bone asked by name is not selected, so neither the card nor the tree shows its name; while questions run the card is closed.
 - **Tap it:** the name is given and the answer is a tap on the model. A tap is right on the landmark's painted area, or when the landmark nearest the tap is the one asked and the tap is within 8 mm of it. A landmark hidden by another bone is asked on its bone alone.
 
 During a question the asked part is shown even if it was hidden, and the spread is off. When the review closes, the hidden parts, the spread, the selection and the camera come back as they were. Core asks only the main landmarks; Full detail asks them all. Progress is stored in the browser's own storage on this device (IndexedDB) and nothing is sent anywhere.

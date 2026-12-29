@@ -12,6 +12,7 @@
 // days with a fake clock and the store's memory backend.
 
 import { schedule, answeredOn, kindList, pickKind, planDay, studyDay, MODES } from './review.js';
+import { MAIN_PARTS } from './main_parts.js';
 import { allNow } from './turns.js';
 
 export const TAP_MM = 8; // a tap this close to a landmark (or to its line anchor) can name it (Q6)
@@ -32,7 +33,22 @@ const NAME_PROMPT = { bone: 'q_name_it_bone', tooth: 'q_name_it_tooth', cartilag
   ligament: 'q_name_it_ligament', nerve: 'q_name_it_nerve', vessel: 'q_name_it_vessel' };
 const GROUP_PROMPT = { bone: 'q_name_it_group', tooth: 'q_name_it_teeth', cartilage: 'q_name_it_cartilages' };
 // every prompt key a "name it" can carry (the self-test checks each one's wording)
-export const NAME_PROMPTS = [ 'q_name_it', 'q_name_it_part', 'q_name_it_parts', ...Object.values( NAME_PROMPT ), ...Object.values( GROUP_PROMPT ) ];
+export const NAME_PROMPTS = [ 'q_name_it', 'q_name_it_main', 'q_name_it_part', 'q_name_it_parts', ...Object.values( NAME_PROMPT ), ...Object.values( GROUP_PROMPT ) ];
+
+// The words of a main part's name that stand before its bone's: "shaft of the femur" > shaft, "chỏm xương đùi" and "chỏm đùi"
+// > chỏm, "mảnh cung đốt sống cổ" > mảnh cung, "mỏm trán (xương hàm trên)" > mỏm trán. A name that does not say its bone
+// ("mỏm chân bướm", "mảnh sàng", "acromial end") has none.
+const ENDS = { head: /^(chỏm|đầu)(?= )/i, neck: /^cổ(?= )/i, body: /^thân(?= )/i, base: /^(nền|đế)(?= )/i };
+function plainWords( name, key ) {
+  if ( typeof name !== 'string' ) return [];
+  const last = key.slice( key.lastIndexOf( '.' ) + 1 ), n = name.replace( /\s*\([^)]*\)/g, '' ).trim(), out = n === name ? [] : [ n ];
+  const at = n.search( / (of|xương|đốt|cơ) / ), w = at > 0 ? n.slice( 0, at ) : /^(head|neck|shaft|body|base)$/.test( n ) ? n : ENDS[ last ] && ( ENDS[ last ].exec( n ) || [] )[ 0 ];
+  if ( w ) out.push( w );
+  // the long part of a long bone is its shaft or its body; so is that of a rib
+  if ( w === 'shaft' ) out.push( 'body' );
+  if ( w === 'body' && /^(clavicle|rib_\d+)\.body$/.test( key ) ) out.push( 'shaft' );
+  return out;
+}
 
 const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
 const str = ( v ) => typeof v === 'string' ? v : '';
@@ -90,10 +106,12 @@ function shuffled( list, random ) {
 
 // The slot of a question in its item's kind list: the five kinds of "names only" (a reveal is
 // either the identity reveal or the orientation reveal), else a detail slot 'kind.template'.
+// A fill asked with choices (Engine._withChoices) keeps the slot of a fill: it takes another form, not another turn.
 export function slotOf( q ) {
-  if ( q.template === 'orientation' && q.kind === 'reveal' ) return 'orientation';
-  if ( q.template === 'identity' ) return q.kind;
-  return q.kind + '.' + q.template;
+  const kind = q.was || q.kind;
+  if ( q.template === 'orientation' && kind === 'reveal' ) return 'orientation';
+  if ( q.template === 'identity' ) return kind;
+  return kind + '.' + q.template;
 }
 
 // ---- the engine: the files, checked and indexed
@@ -165,6 +183,7 @@ export class Engine {
     this.regions = [];
     yield;
     yield * this._questions( isPlain( questions ) && Array.isArray( questions.questions ) ? questions.questions : [] );
+    yield * this._landmarkChoices();
     yield * this._layout( tree );
   }
 
@@ -182,7 +201,7 @@ export class Engine {
       if ( ! slots.has( sl ) ) slots.set( sl, [] );
       slots.get( sl ).push( q );
     };
-    const mcqs = [ ...this.q.values() ].filter( ( q ) => q.kind === 'mcq' );
+    const mcqs = [ ...this.q.values() ].filter( ( q ) => q.kind === 'mcq' && ! q.was );
     for ( const q of mcqs ) {
       if ( ++ n % SOME === 0 ) yield;
       const answer = this.answerOf( q );
@@ -264,6 +283,43 @@ export class Engine {
       if ( ! slots.has( s ) ) slots.set( s, [] );
       slots.get( s ).push( q );
     }
+  }
+  // ---- no landmark's name is typed (person, 2026-12-28: landmarks overlap, so a typed name may mean the one beside it)
+
+  // Whether an answer may be asked for in writing: a whole part (a bone, a muscle, a nerve ...) or a main part of one
+  // (js/main_parts.js). Any other landmark is picked from choices, and so is a layer, zone or canal of an inside view (inner).
+  inWriting( key ) {
+    const c = this.cards.get( key ) || {};
+    return ( c.type !== 'landmark' && ! c.inner ) || MAIN_PARTS.has( key );
+  }
+  // The questions that would have a landmark's name typed: a fill becomes a multiple choice question with the same id,
+  // sentence and slot, so whatever was answered before still counts and nothing in the schedule moves; a "name it" shows
+  // its choices whatever she set (view). One without choices is left out and named in problems.
+  * _landmarkChoices() {
+    let n = 0;
+    for ( const q of [ ...this.q.values() ] ) {
+      if ( ++ n % SOME === 0 ) yield;
+      let to = q;
+      if ( q.kind === 'fill' && q.template !== 'number' && ! this.rightOf( q ).some( ( k ) => this.inWriting( k ) ) ) to = this._withChoices( q );
+      else if ( q.kind === 'name_it' && ! this.inWriting( q.item ) && this.nameOptions( q ).length < 2 ) to = null;
+      if ( to === q ) continue;
+      const slots = this.byItem.get( q.item ), s = slotOf( q ), list = slots.get( s ), at = list.indexOf( q );
+      if ( to ) { this.q.set( q.id, to ); list[ at ] = to; continue; }
+      this.problems.push( 'question ' + q.id + ': a landmark without choices' );
+      this.q.delete( q.id );
+      list.splice( at, 1 );
+      if ( ! list.length ) slots.delete( s );
+      if ( ! slots.size ) this.byItem.delete( q.item );
+    }
+  }
+  // The fill as a multiple choice question, or null: its own options when the file gives them, else those the landmark's
+  // name is picked from. was: what it is in the file.
+  _withChoices( q ) {
+    const answer = this.answerOf( q ), also = Array.isArray( q.accept ) ? q.accept : [];
+    const src = Array.isArray( q.options ) ? q : q.template === 'identity' ? this._nameSource( q ) : null;
+    const options = src ? src.options.filter( ( k ) => k === answer || ! also.includes( k ) ) : [];
+    if ( options.length < 2 || ! options.includes( answer ) ) return null;
+    return Object.assign( {}, q, { kind: 'mcq', was: 'fill', options }, isPlain( src.option_names ) ? { option_names: src.option_names } : null );
   }
   _refuse( q ) {
     if ( ! isPlain( q ) || typeof q.id !== 'string' || ! q.id ) return 'no id';
@@ -555,6 +611,11 @@ export class Engine {
     else if ( k && Array.isArray( options ) && ! options.some( ( o ) => o !== id && this.kind( o ) === k ) ) k = null;
     return ( this.cards.get( id ) || {} ).type === 'group' ? ( GROUP_PROMPT[ k ] || 'q_name_it_parts' ) : ( NAME_PROMPT[ k ] || 'q_name_it_part' );
   }
+  // The prompt of a "name it" that has a main part's name typed: it says that a main part is meant, not a landmark on it.
+  _mainPrompt( id ) {
+    const c = this.cards.get( id ) || {};
+    return c.home !== 'teeth' && this.kind( str( c.part ) || id.slice( 0, id.lastIndexOf( '.' ) ) ) === 'bone' ? 'q_name_it_main' : 'q_name_it_part';
+  }
   // The names of a card or part that a typed answer may be: vi, en, every vi_alt (as written).
   _forms( key ) {
     const n = this.names( key );
@@ -609,7 +670,7 @@ export class Engine {
   // own prompt { vi, en } from the file, shown in place of the kind's fixed prompt (the key in
   // prompt) when it is there. An option's names: its entry in the question's option_names when
   // there is one (the name with its bone), else the item's names; the option is judged by its key.
-  // An option of an mcq also carries whyText (its why_text entry or null, F5). acceptNames: what
+  // An option of an mcq also carries whyText (its why_text entry or null, F5). An mcq with a text is a sentence with a blank. acceptNames: what
   // "Show answer" lists on an attachment fill (F6), null on any other question.
   view( q, opts ) {
     if ( ! this._held( q ) ) return null;
@@ -624,12 +685,13 @@ export class Engine {
     const random = seeded( q.id + '|' + ( o.day || '' ) );
     if ( q.kind === 'name_it' ) {
       const opts4 = this.nameOptions( q );
-      v.typed = !! o.typeName || opts4.length < 2;
+      v.typed = opts4.length < 2 || ( !! o.typeName && this.inWriting( q.item ) );
       // by what the item is: a tooth, a cartilage, a muscle... is never called a bone (namePrompt)
-      v.prompt = this.namePrompt( q.item, v.typed ? null : opts4 );
+      v.prompt = v.typed && MAIN_PARTS.has( q.item ) ? this._mainPrompt( q.item ) : this.namePrompt( q.item, v.typed ? null : opts4 );
       if ( ! v.typed ) v.options = shuffled( opts4, random ).map( ( key ) => ( { key, names: this._shown( this._nameSource( q ), key ) } ) );
     } else if ( q.kind === 'mcq' ) {
-      v.prompt = q.template === 'identity' ? this.namePrompt( q.item, q.options ) : null;
+      // (a fill asked with choices: its sentence, in view.text, is the question)
+      v.prompt = q.template === 'identity' && ! q.was ? this.namePrompt( q.item, q.options ) : null;
       v.options = shuffled( q.options, random ).map( ( key ) => ( { key, names: this._shown( q, key ), whyText: this._whyText( q, key ) } ) );
     } else if ( q.kind === 'true_false' ) {
       const base = this.q.get( q.base );
@@ -656,15 +718,32 @@ export class Engine {
   // The options of a name_it: its own when the file gives them, else those of the item's
   // identity mcq.
   nameOptions( q ) { const s = this._nameSource( q ); return s ? s.options.slice() : []; }
-  // the question whose options a name_it uses (with their option_names), or null
+  // the question whose options a name_it uses (with their option_names), or null: itself, the item's multiple choice, or
+  // (for a fill asked with choices) its name_it
   _nameSource( q ) {
     if ( Array.isArray( q.options ) && q.options.includes( q.item ) ) return q;
-    const m = this.byItem.get( q.item ) && this.byItem.get( q.item ).get( 'mcq' );
-    return m && m[ 0 ] && Array.isArray( m[ 0 ].options ) && m[ 0 ].options.includes( q.item ) ? m[ 0 ] : null;
+    const slots = this.byItem.get( q.item );
+    for ( const s of [ 'mcq', 'name_it' ] ) { const m = slots && slots.get( s ); if ( m && m[ 0 ] && Array.isArray( m[ 0 ].options ) && m[ 0 ].options.includes( q.item ) ) return m[ 0 ]; }
+    return null;
   }
   _shown( src, key ) {
     const o = src && isPlain( src.option_names ) ? src.option_names[ key ] : null;
     return isText( o ) ? o : this.names( key );
+  }
+  // A main part by its plain word, which is what a textbook calls it on its own bone: "head", "chỏm", "shaft" or "body" of
+  // the femur; and that word with any name of the bone. Not a word that another landmark of the bone goes by too.
+  _plainForms( key ) {
+    if ( ! MAIN_PARTS.has( key ) ) return [];
+    if ( ! this._plain ) this._plain = new Map();
+    if ( this._plain.has( key ) ) return this._plain.get( key );
+    const part = key.slice( 0, key.lastIndexOf( '.' ) ), bone = this.names( part ) || {}, taken = new Set(), forms = [];
+    for ( const o of this.cards.keys() ) if ( o !== key && o.startsWith( part + '.' ) ) for ( const n of this._forms( o ) ) for ( const w of [ n, ...plainWords( n, o ) ] ) taken.add( fold( w ) );
+    const own = this.names( key ) || {}, free = ( list ) => [ ...new Set( list.flatMap( ( n ) => plainWords( n, key ) ) ) ].filter( ( w ) => ! taken.has( fold( w ) ) );
+    const texts = ( list ) => list.filter( ( n ) => typeof n === 'string' && n );
+    for ( const w of free( [ own.en ] ) ) forms.push( w, ...texts( [ bone.en ] ).flatMap( ( n ) => [ n, n.replace( / bone$/, '' ) ] ).flatMap( ( n ) => [ w + ' of ' + n, n + ' ' + w ] ) );
+    for ( const w of free( [ own.vi ].concat( own.vi_alt || [] ) ) ) forms.push( w, ...texts( [ bone.vi ].concat( bone.vi_alt || [] ) ).flatMap( ( n ) => [ w + ' ' + n, w + ' ' + n.replace( /^xương /, '' ) ] ) );
+    this._plain.set( key, [ ...new Set( forms ) ] );
+    return this._plain.get( key );
   }
   // A typed answer is right when it is a name of one of the keys or one of the question's
   // accept_text forms (the short name of B4, the Arabic and ordinal forms of B6), with a hyphen inside a word or without it, compared
@@ -673,6 +752,7 @@ export class Engine {
     const typed = fold( raw ), b = bare( raw );
     const forms = Array.isArray( q.accept_text ) ? q.accept_text.slice() : [];
     for ( const key of keys ) forms.push( ...this._forms( key ) );
+    if ( keys.includes( q.item ) ) forms.push( ...this._plainForms( q.item ) );
     for ( const x of forms.slice() ) if ( typeof x === 'string' && HYPHEN.test( x ) ) forms.push( x.replace( HYPHENS, '$1' ) );
     return forms.some( ( x ) => typeof x === 'string' && ( fold( x ) === typed || ( !! bare( x ) && bare( x ) === b ) ) );
   }

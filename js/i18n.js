@@ -319,6 +319,8 @@ const SECTION_TEXT = {
   add_to_review: {"vi": "Thêm vào ôn tập hôm nay", "en": "Add to today's review"},
   // DRAFT vi for brief 13 (naturalness review): q_name_it, q_name_it_bone, q_name_it_group (2026-12-15, "highlighted area" wording)
   q_name_it: {"vi": "Vùng được tô sáng là mốc giải phẫu nào?", "en": "Which landmark is in the highlighted area?"},
+  // (a main part of a bone, asked in writing: the head, the shaft; js/main_parts.js)
+  q_name_it_main: {"vi": "Phần được tô sáng là phần chính nào của xương?", "en": "Which main part of the bone is highlighted?"},
   q_name_it_bone: {"vi": "Xương được tô sáng là xương nào?", "en": "Which bone is highlighted?"},
   q_name_it_group: {"vi": "Những xương được tô sáng là xương nào?", "en": "Which bones are highlighted?"},
   // teeth are never called bones (person, 2026-12-17)
@@ -501,7 +503,7 @@ const SECTION_TEXT = {
   dash_test_line: {"vi": "Có tính giờ · {scope}", "en": "Timed · {scope}"},
   dash_filters: {"vi": "Bộ lọc câu hỏi", "en": "Question filters"},
   dash_depth: {"vi": "Mức chi tiết", "en": "Detail"},
-  dash_filters_note: {"vi": "Mức chi tiết, mốc và cách gõ tên áp dụng cho mọi phần. Dạng câu hỏi áp dụng cho kiểm tra và thi thử.", "en": "Detail, landmarks and typing names apply everywhere. Question types apply to quizzes, tests and the mock exam."},
+  dash_filters_note: {"vi": "Mức chi tiết, mốc và việc gõ tên áp dụng ở mọi nơi. Tên mốc giải phẫu không bao giờ phải gõ, trừ các phần chính của xương như chỏm, cổ và thân. Dạng câu hỏi áp dụng cho kiểm tra và thi thử.", "en": "Detail, landmarks and typing names apply everywhere. You never have to type a landmark's name, except for the main parts of a bone, such as the head, neck and shaft. Question types apply to quizzes, tests and the mock exam."},
   dash_timed: {"vi": "Tính giờ", "en": "Timed"},
   dash_untimed: {"vi": "Không tính giờ", "en": "Untimed"},
   dash_activity: {"vi": "14 ngày qua", "en": "Last 14 days"},
