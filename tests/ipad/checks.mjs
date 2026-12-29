@@ -2652,13 +2652,13 @@ export const CHECKS = [
           await page.waitForTimeout( 800 );
           const part = [ other, await inSight( '#card-name' ), await inSight( '#card-panel-overview > *' ) ];
           t.ok( from.every( ( y ) => y > 60 ) && [ ...section, ...place, ...part ].every( Boolean ) && Math.abs( list - from[ 1 ] ) <= 1,
-            'a section, a landmark and another part opened from low in the card start with their first line in sight, and "‹ Mốc" goes back to the same place of the list', JSON.stringify( { from, section, place, list, part } ) );
+            'a section, a landmark and another part opened from low in the card start with their first line in sight, and "‹ Chi tiết giải phẫu" goes back to the same place of the list', JSON.stringify( { from, section, place, list, part } ) );
           // a landmark opened from outside the list (the model, the search) goes back to the start of the list
           await page.evaluate( () => { const m = window.skullApp.landmarks, was = window.skullApp.viewer.selected; m.select( [ ...m.byId.values() ].find( ( e ) => e.card.depth === 'core' && e.part !== was && ( m.byPart.get( e.part ) || [] ).length > 3 ).id, { source: 'tree', ms: 0 } ); } );
           await page.waitForTimeout( 800 );
           await page.locator( '.landmark-back' ).tap(); await page.waitForTimeout( 500 );
           const start = [ await inSight( '#card-sec-landmarks' ), await inSight( '#card-panel-landmarks .landmark-row' ) ];
-          t.ok( start.every( Boolean ), 'a landmark opened from outside the list goes back to the start of the list with "‹ Mốc"', JSON.stringify( start ) );
+          t.ok( start.every( Boolean ), 'a landmark opened from outside the list goes back to the start of the list with "‹ Chi tiết giải phẫu"', JSON.stringify( start ) );
         }
         await ctx.close();
       }

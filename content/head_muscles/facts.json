@@ -5713,6 +5713,15 @@
     },
     {
      "ref": "wp-masseter"
+    },
+    {
+     "ref": "statpearls-masseter"
+    },
+    {
+     "ref": "pmc-12467995"
+    },
+    {
+     "ref": "radiopaedia-masseter"
     }
    ],
    "neighbours": []
@@ -5737,6 +5746,9 @@
     },
     {
      "ref": "wp-masseter"
+    },
+    {
+     "ref": "radiopaedia-masseter"
     }
    ],
    "neighbours": []

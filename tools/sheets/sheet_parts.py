@@ -100,7 +100,7 @@ ARM = {
              ['tma-carpal-tunnel', 'wp-carpal-tunnel', 'kh-carpal-tunnel']),
             ('function', 'function',
              'Chức năng: cùng các xương cổ tay tạo thành ống cổ tay; giữ các gân gấp không bật ra ngoài khi gấp cổ tay.',
-             'Function: forms the carpal tunnel with the carpal bones and prevents the flexor tendons from bowstringing when the wrist is flexed.',
+             'Function: forms the carpal tunnel with the carpal bones and acts as a pulley that holds the flexor tendons in place.',
              [VTT, 'tma-hand-fascia'])],
         more=[
             ('carpal_tunnel_syndrome', 'clinical',

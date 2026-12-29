@@ -885,7 +885,7 @@
    "kind": "origin",
    "text": {
     "vi": "Động mạch quặt ngược chày trước là một nhánh của động mạch chày trước, tách ra ngay khi động mạch này vừa đi vào khu cẳng chân trước.",
-    "en": "The anterior tibial recurrent artery is a branch of the anterior tibial artery, given off as soon as that artery has entered the anterior compartment of the leg."
+    "en": "The anterior tibial recurrent artery is a branch of the anterior tibial artery, given off in the upper part of the leg."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -898,6 +898,12 @@
     },
     {
      "ref": "wp-anterior-tibial-recurrent-artery"
+    },
+    {
+     "ref": "els-anterior-tibial-recurrent-artery"
+    },
+    {
+     "ref": "kh-anterior-tibial-artery"
     }
    ]
   },
@@ -4168,6 +4174,9 @@
     },
     {
      "ref": "wp-circumflex-fibular-artery"
+    },
+    {
+     "ref": "radiopaedia-circumflex-fibular-artery"
     }
    ]
   },

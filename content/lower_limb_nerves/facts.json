@@ -1515,6 +1515,9 @@
     },
     {
      "ref": "wp-fibularis-tertius"
+    },
+    {
+     "ref": "els-fibularis-tertius-muscle"
     }
    ],
    "muscle": "muscle.fibularis_tertius"

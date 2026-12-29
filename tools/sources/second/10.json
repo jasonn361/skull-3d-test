@@ -1,0 +1,716 @@
+{
+ "about": "Part 10 (2026-12-29): the last English sentences that stood on a Vietnamese book, or on one English one (thread \"Fix the app's Vietnamese and English\"). The person, 2026-12-28: English follows English books and never leans on a Vietnamese one. The sentences that say something else in English stand in tools/wording/tables/en-90-english-books.json; what only the Vietnamese book says (or one English book) is on the Vietnamese page alone (hide). Run with --hide.",
+ "sources": [
+  {
+   "id": "els-tarsal-bones",
+   "title": "Tarsal bones (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/tarsal-bones-left/19948",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-hip-bone",
+   "title": "Hip bone (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/hip-bone-left/19547",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-intercondylar-fossa",
+   "title": "Intercondylar fossa (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/intercondylar-fossa/17618",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-head-of-ulna",
+   "title": "Head of ulna (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/skeletal-system/appendicular-skeleton/head-of-ulna/19401",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-rectus-capitis-anterior",
+   "title": "Rectus anterior capitis muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-neck/rectus-anterior-capitis-muscle/20292",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-atlanto-occipital-ligament",
+   "title": "Lateral atlantooccipital ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/lateral-atlantooccipital-ligament-right/20865",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-nasal-cartilages",
+   "title": "Nasal cartilages (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/nasal-cartilages/23284",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-accessory-nasal-cartilages",
+   "title": "Accessory nasal cartilages (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/accessory-nasal-cartilages-left/24716",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-pectoral-nerve",
+   "title": "Medial pectoral nerve (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/medial-pectoral-nerve/24014",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-palmar-interossei",
+   "title": "Palmar interossei muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/palmar-interossei-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-ulnar-artery",
+   "title": "Ulnar artery (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/the-ulnar-artery",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-sternoclavicular-joint",
+   "title": "Sternoclavicular joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/sternoclavicular-joint",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-brachial-plexus",
+   "title": "Brachial plexus (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/brachial-plexus",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-anterior-tibial-artery",
+   "title": "Anterior tibial artery (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/anterior-tibial-artery",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-arterial-anastomoses-upper-limb",
+   "title": "Arterial anastomoses of the upper extremity (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/arterial-anastomoses-of-the-upper-extremity",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-distal-radioulnar-joint",
+   "title": "Distal radioulnar joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/distal-radioulnar-joint",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-lumbricals-foot",
+   "title": "Lumbricals of the foot (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/lumbricals-of-foot",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-ulnar-artery",
+   "title": "Ulnar artery (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/ulnar-artery",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-medial-pectoral-nerve",
+   "title": "Medial pectoral nerve (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/medial-pectoral-nerve",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-scapular-anastomosis",
+   "title": "Scapular anastomosis (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/49089",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-masseter",
+   "title": "Masseter muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/masseter-muscle",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-circumflex-fibular-artery",
+   "title": "Circumflex fibular artery (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/circumflex-fibular-artery",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-rectus-capitis-anterior",
+   "title": "Rectus capitis anterior muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/rectus-capitis-anterior-muscle",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-piriformis",
+   "title": "Piriformis muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/5001",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-biceps-femoris",
+   "title": "Biceps femoris muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/biceps-femoris-muscle",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-latissimus-dorsi",
+   "title": "Latissimus dorsi muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/latissimus-dorsi-muscle",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "statpearls-masseter",
+   "title": "Anatomy, Head and Neck, Masseter Muscle - StatPearls",
+   "publisher": "statpearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK539869/",
+   "licence": "CC BY-NC-ND; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "statpearls-foot-fascia",
+   "title": "Anatomy, Bony Pelvis and Lower Limb: Foot Fascia - StatPearls",
+   "publisher": "statpearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK526043/",
+   "licence": "CC BY-NC-ND; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-12467995",
+   "title": "The deep head of the masseter muscle: a classification-based anatomical and surgical framework (Biomedicines 2025)",
+   "publisher": "biomedicines",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12467995/",
+   "licence": "open access; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-11149748",
+   "title": "Classification of open tibia fractures: the rationale for a new classification system (OTA International 2024)",
+   "publisher": "ota international",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11149748/",
+   "licence": "open access; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-9258086",
+   "title": "Variations of root and canal morphology of mandibular second molars in Chinese individuals: a cone-beam computed tomography study (BMC Oral Health 2022)",
+   "publisher": "bmc oral health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9258086/",
+   "licence": "open access; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-7336009",
+   "title": "Root canal morphology of maxillary second molars in a Saudi sub-population: a cone beam computed tomography study (Saudi Dental Journal 2020)",
+   "publisher": "saudi dental journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7336009/",
+   "licence": "open access; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-4843393",
+   "title": "Ethnic association of cusp of Carabelli trait and shoveling trait in an Indian population (Journal of Clinical and Diagnostic Research 2016)",
+   "publisher": "journal of clinical and diagnostic research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4843393/",
+   "licence": "open access; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-4208959",
+   "title": "Biomechanical role of the transverse carpal ligament in carpal tunnel compliance (Journal of Wrist Surgery 2014)",
+   "publisher": "journal of wrist surgery",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4208959/",
+   "licence": "open access; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-6328140",
+   "title": "The axillary vein and its tributaries are not in the mirror image of the axillary artery and its branches (PLOS ONE 2019)",
+   "publisher": "plos one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6328140/",
+   "licence": "open access; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "cartilage-2023-glenohumeral-thickness",
+   "title": "Glenohumeral cartilage thickness: implications in prosthetic design and osteochondral allograft transplantation (Cartilage 2023)",
+   "publisher": "cartilage",
+   "url": "https://researchconnect.buffalo.edu/en/publications/glenohumeral-cartilage-thickness-implications-in-prosthetic-desig/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dc-posterior-interosseous-vein",
+   "title": "Posterior interosseous vein (DocCheck Flexikon)",
+   "publisher": "DocCheck",
+   "url": "https://flexikon.doccheck.com/de/Corpus:Posterior_interosseous_vein",
+   "licence": "CC BY-NC-SA; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "uw-flexor-carpi-ulnaris",
+   "title": "Flexor carpi ulnaris (Muscle Atlas, University of Washington)",
+   "publisher": "washington",
+   "url": "https://rad.washington.edu/muscle-atlas/flexor-carpi-ulnaris",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "uw-flexor-digitorum-superficialis",
+   "title": "Flexor digitorum superficialis (Muscle Atlas, University of Washington)",
+   "publisher": "washington",
+   "url": "https://rad.washington.edu/muscle-atlas/flexor-digitorum-superficialis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  }
+ ],
+ "facts": {
+  "f.tarsals.rows": [
+   {
+    "ref": "tma-foot-bones"
+   },
+   {
+    "ref": "kh-tarsal-bones"
+   },
+   {
+    "ref": "els-tarsal-bones"
+   }
+  ],
+  "f.cuboid.identity": [
+   {
+    "ref": "kh-tarsal-bones"
+   }
+  ],
+  "f.hip_bone.iliac_tuberosity.identity": [
+   {
+    "ref": "els-iliac-tuberosity"
+   }
+  ],
+  "f.hip_bone.fan_shape": [
+   {
+    "ref": "kh-hip-bone"
+   },
+   {
+    "ref": "els-hip-bone"
+   },
+   {
+    "ref": "grays-hip-bone"
+   }
+  ],
+  "f.lower_limb_vessels.artery_anterior_tibial_recurrent.origin": [
+   {
+    "ref": "els-anterior-tibial-recurrent-artery"
+   },
+   {
+    "ref": "kh-anterior-tibial-artery"
+   }
+  ],
+  "f.teeth.upper_first_molar.carabelli": [
+   {
+    "ref": "pmc-4843393"
+   }
+  ],
+  "f.l.lateral_thyrohyoid.a": [
+   {
+    "ref": "wilson-2017-triticeal"
+   }
+  ],
+  "f.upper_limb_muscles.palmar_interossei.origin.1": [
+   {
+    "ref": "kh-palmar-interossei"
+   },
+   {
+    "ref": "els-palmar-interossei-muscles"
+   }
+  ],
+  "f.upper_limb_vessels.artery_ulnar.function": [
+   {
+    "ref": "kh-ulnar-artery"
+   },
+   {
+    "ref": "radiopaedia-ulnar-artery"
+   },
+   {
+    "ref": "els-ulnar-artery"
+   }
+  ],
+  "f.upper_limb_muscles.flexor_retinaculum_hand.function": [
+   {
+    "ref": "pmc-4208959"
+   }
+  ],
+  "f.upper_limb_vessels.vein_thoracoacromial.function": [
+   {
+    "ref": "pmc-6328140"
+   }
+  ],
+  "f.femur.intercondylar_line.between": [
+   {
+    "ref": "els-intercondylar-fossa"
+   },
+   {
+    "ref": "kh-femur"
+   }
+  ],
+  "f.l.sternoclavicular_capsule.o": [
+   {
+    "ref": "kh-sternoclavicular-joint"
+   },
+   {
+    "ref": "wp-sternoclavicular-joint"
+   }
+  ],
+  "f.external_ear.made": [
+   {
+    "ref": "gray1918-external-ear"
+   },
+   {
+    "ref": "doccheck-pinna"
+   }
+  ],
+  "f.upper_limb_nerves.medial_pectoral.function": [
+   {
+    "ref": "els-medial-pectoral-nerve"
+   },
+   {
+    "ref": "radiopaedia-medial-pectoral-nerve"
+   },
+   {
+    "ref": "kh-brachial-plexus"
+   }
+  ],
+  "f.upper_limb_vessels.artery_axillary.ligature": [
+   {
+    "ref": "wp-axillary-artery"
+   },
+   {
+    "ref": "radiopaedia-scapular-anastomosis"
+   },
+   {
+    "ref": "kh-arterial-anastomoses-upper-limb"
+   }
+  ],
+  "f.cart.intermetatarsal.o": [
+   {
+    "ref": "els-intermetatarsal-joints"
+   }
+  ],
+  "f.masseter.superficial_part.identity": [
+   {
+    "ref": "statpearls-masseter"
+   },
+   {
+    "ref": "pmc-12467995"
+   },
+   {
+    "ref": "radiopaedia-masseter"
+   }
+  ],
+  "f.masseter.deep_part.identity": [
+   {
+    "ref": "radiopaedia-masseter"
+   }
+  ],
+  "f.femur.head.two_thirds": [
+   {
+    "ref": "wheeless-femur"
+   }
+  ],
+  "f.femur.neck.anteversion": [
+   {
+    "ref": "pmc-femoral-anteversion-2020"
+   }
+  ],
+  "f.tibia.open_fracture": [
+   {
+    "ref": "pmc-8254044"
+   },
+   {
+    "ref": "pmc-11149748"
+   }
+  ],
+  "f.lower_limb_vessels.artery_posterior_tibial.circumflex_fibular_branch": [
+   {
+    "ref": "radiopaedia-circumflex-fibular-artery"
+   }
+  ],
+  "f.teeth.lower_second_molar.canals": [
+   {
+    "ref": "pmc-9258086"
+   }
+  ],
+  "f.teeth.upper_second_molar.canals": [
+   {
+    "ref": "pmc-7336009"
+   }
+  ],
+  "f.upper_limb_nerves.n_bp_infraclavicular": [
+   {
+    "ref": "kh-brachial-plexus"
+   }
+  ],
+  "f.sternum_body.transverse_ridges.fusion": [
+   {
+    "ref": "radiopaedia-sternal-body"
+   }
+  ],
+  "f.m.plantar_aponeurosis.compartments": [
+   {
+    "ref": "statpearls-foot-fascia"
+   }
+  ],
+  "f.upper_limb_vessels.vein_posterior_interosseous.function": [
+   {
+    "ref": "dc-posterior-interosseous-vein"
+   }
+  ],
+  "f.l.interosseous_intercarpal.a": [
+   {
+    "ref": "wp-midcarpal-joint"
+   }
+  ],
+  "f.muscle.rectus_capitis_anterior.blood": [
+   {
+    "ref": "els-rectus-capitis-anterior"
+   },
+   {
+    "ref": "radiopaedia-rectus-capitis-anterior"
+   }
+  ],
+  "f.region.knee.fibula_out": [
+   {
+    "ref": "tma-knee-joint"
+   },
+   {
+    "ref": "tma-fibula"
+   }
+  ],
+  "f.region.leg.two_bones": [
+   {
+    "ref": "openstax-ap2e-8-4-bones-of-the-lower-limb"
+   }
+  ],
+  "f.lower_limb_nerves.supply.fibularis_tertius.deep_fibular": [
+   {
+    "ref": "els-fibularis-tertius-muscle"
+   }
+  ],
+  "f.cart.head_of_ulna.o": [
+   {
+    "ref": "els-head-of-ulna"
+   },
+   {
+    "ref": "kh-distal-radioulnar-joint"
+   },
+   {
+    "ref": "wp-ulna"
+   }
+  ],
+  "f.flexor_pollicis_brevis.superficial_head.identity": [
+   {
+    "ref": "els-flexor-pollicis-brevis"
+   }
+  ],
+  "f.flexor_pollicis_brevis.deep_head.identity": [
+   {
+    "ref": "els-flexor-pollicis-brevis"
+   }
+  ],
+  "f.l.lateral_atlanto_occipital.a": [
+   {
+    "ref": "els-lateral-atlanto-occipital-ligament"
+   }
+  ],
+  "f.cart.head_of_humerus.thicker_glenoid": [
+   {
+    "ref": "cartilage-2023-glenohumeral-thickness"
+   }
+  ],
+  "f.cart.glenoid_cavity.thicker_glenoid": [
+   {
+    "ref": "cartilage-2023-glenohumeral-thickness"
+   }
+  ],
+  "f.nasal_cartilages.list": [
+   {
+    "ref": "wp-nasal-cartilages"
+   },
+   {
+    "ref": "els-nasal-cartilages"
+   },
+   {
+    "ref": "els-accessory-nasal-cartilages"
+   }
+  ]
+ },
+ "rows": {
+  "r.muscle.flexor_carpi_ulnaris.origin.ulna.posterior_border": [
+   {
+    "ref": "uw-flexor-carpi-ulnaris"
+   }
+  ],
+  "r.muscle.flexor_digitorum_superficialis.origin.ulna.coronoid_process": [
+   {
+    "ref": "uw-flexor-digitorum-superficialis"
+   }
+  ],
+  "r.muscle.piriformis.origin.hip_bone.greater_sciatic_notch": [
+   {
+    "ref": "radiopaedia-piriformis"
+   }
+  ],
+  "r.muscle.biceps_femoris.insertion.tibia.lateral_condyle": [
+   {
+    "ref": "radiopaedia-biceps-femoris"
+   }
+  ],
+  "r.muscle.short_head_of_biceps_femoris.insertion.tibia.lateral_condyle": [
+   {
+    "ref": "radiopaedia-biceps-femoris"
+   }
+  ],
+  "r.muscle.lumbricals.insertion.proximal_phalanx_2": [
+   {
+    "ref": "kh-lumbricals-foot"
+   }
+  ],
+  "r.muscle.lumbricals.insertion.proximal_phalanx_3": [
+   {
+    "ref": "kh-lumbricals-foot"
+   }
+  ],
+  "r.muscle.lumbricals.insertion.proximal_phalanx_4": [
+   {
+    "ref": "kh-lumbricals-foot"
+   }
+  ],
+  "r.muscle.lumbricals.insertion.proximal_phalanx_5": [
+   {
+    "ref": "kh-lumbricals-foot"
+   }
+  ],
+  "r.muscle.extensor_digiti_minimi.insertion.proximal_phalanx_hand_5": [
+   {
+    "ref": "gray1918-forearm-muscles"
+   }
+  ],
+  "r.muscle.flexor_pollicis_brevis.origin.trapezoid": [
+   {
+    "ref": "els-flexor-pollicis-brevis"
+   }
+  ],
+  "r.muscle.flexor_pollicis_brevis.origin.capitate": [
+   {
+    "ref": "els-flexor-pollicis-brevis"
+   }
+  ],
+  "r.muscle.latissimus_dorsi.origin.set.rib.9_12": [
+   {
+    "ref": "kh-latissimus-dorsi"
+   },
+   {
+    "ref": "radiopaedia-latissimus-dorsi"
+   }
+  ]
+ },
+ "hide": {
+  "f.talus.snail_shape": "a picture from the Vietnamese name; no English book has it",
+  "f.phalanges.old_names": "how Vietnamese books number the phalanges",
+  "f.fibula.anterior_border.fork": "VTT and Gray 1918 alone; no second English book",
+  "f.fibula.posterior_border.turn": "VTT and Gray 1918 alone; no second English book",
+  "f.ulna.anterior_surface.hollow": "VTT's upper half; Gray 1918 says the upper three quarters, no other English book says it",
+  "f.incus.premolar": "the Vietnamese book and Gray 1918 alone; no second English book",
+  "f.ear.auricular_cartilage.back": "the Vietnamese book and Gray 1918 alone; no second English book",
+  "f.bc_inner_circumferential_lamellae.origin": "one English book alone (Digital Histology) says who lays them down"
+ },
+ "differs": {}
+}

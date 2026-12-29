@@ -7,7 +7,7 @@
    "kind": "origin",
    "text": {
     "vi": "Động mạch nách tiếp theo động mạch dưới đòn, bắt đầu ở bờ ngoài xương sườn I, sau điểm giữa xương đòn.",
-    "en": "The axillary artery is the continuation of the subclavian artery, beginning at the lateral border of the first rib, behind the midpoint of the clavicle."
+    "en": "The axillary artery is the continuation of the subclavian artery, beginning at the lateral border of the first rib."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -713,7 +713,7 @@
    "kind": "function",
    "text": {
     "vi": "Động mạch trụ đi xuống ở phía trong cẳng tay, được cơ gấp cổ tay trụ che phủ, qua cổ tay ở phía ngoài xương đậu rồi tạo nên cung động mạch gan tay nông.",
-    "en": "The ulnar artery descends on the medial side of the forearm, covered by flexor carpi ulnaris, crosses the wrist lateral to the pisiform and forms the superficial palmar arch."
+    "en": "The ulnar artery descends on the medial side of the forearm between flexor digitorum superficialis and flexor carpi ulnaris, crosses the wrist lateral to the pisiform and forms the superficial palmar arch."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -723,6 +723,15 @@
     },
     {
      "ref": "wp-ulnar-artery"
+    },
+    {
+     "ref": "kh-ulnar-artery"
+    },
+    {
+     "ref": "radiopaedia-ulnar-artery"
+    },
+    {
+     "ref": "els-ulnar-artery"
     }
    ]
   },
@@ -1561,7 +1570,7 @@
    "kind": "function",
    "text": {
     "vi": "Tĩnh mạch cùng vai ngực đi kèm động mạch cùng vai ngực, dẫn máu từ vùng vai và vùng ngực.",
-    "en": "The thoracoacromial vein accompanies the thoracoacromial artery and drains the shoulder and chest region."
+    "en": "The thoracoacromial vein accompanies the thoracoacromial artery and drains the deltoid, pectoral, acromial and clavicular regions."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1571,6 +1580,9 @@
     },
     {
      "ref": "els-thoracoacromial-vein"
+    },
+    {
+     "ref": "pmc-6328140"
     }
    ]
   },
@@ -2060,6 +2072,9 @@
     },
     {
      "ref": "els-posterior-interosseous-veins"
+    },
+    {
+     "ref": "dc-posterior-interosseous-vein"
     }
    ]
   },
@@ -3508,7 +3523,7 @@
    "kind": "clinical",
    "text": {
     "vi": "Thắt động mạch nách ở giữa động mạch dưới vai và các động mạch mũ cánh tay rất nguy hiểm, vì các vòng nối quanh vai và quanh ngực không nối với vòng nối ở cánh tay.",
-    "en": "Ligation of the axillary artery between the subscapular and the circumflex humeral arteries is dangerous, because the anastomoses around the shoulder and the chest do not communicate with those of the arm."
+    "en": "The anastomoses around the scapula give blood another route to the arm when the axillary artery is obstructed."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3518,6 +3533,15 @@
     },
     {
      "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-axillary-artery"
+    },
+    {
+     "ref": "radiopaedia-scapular-anastomosis"
+    },
+    {
+     "ref": "kh-arterial-anastomoses-upper-limb"
     }
    ]
   },

@@ -142,7 +142,7 @@ def landmark_choices(region, cards, questions):
         if len(pick) < 2 or len({fold(cards[k]['names']['vi']) for k in [i] + pick}) < len(pick) + 1: continue
         opts = [i] + pick
         q = {'item': i, 'depth': d, 'id': 'mcq.identity:' + i, 'kind': 'mcq', 'template': 'identity', 'facts': [ident[i]] if i in ident else [],
-             'prompt': {'vi': 'Vùng được tô sáng là mốc giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'}, 'options': opts}
+             'prompt': {'vi': 'Vùng được tô sáng là chi tiết giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'}, 'options': opts}
         w = {k: ident[k] for k in opts if k in ident}
         if w: q['why'] = w
         part = cards[c['part']]['names']

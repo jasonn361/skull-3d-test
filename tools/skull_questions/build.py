@@ -147,7 +147,7 @@ for g in groups:
 lms = [c for c in cards_l if c['type'] == 'landmark']
 by_part = {}
 for c in lms: by_part.setdefault(c['part'], []).append(c['id'])
-PROMPT_LM = {'vi': 'Vùng được tô sáng là mốc giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'}
+PROMPT_LM = {'vi': 'Vùng được tô sáng là chi tiết giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'}
 def far(i, o):
     tooth = cards[i]['part'].startswith('tooth_')
     if tooth and tooth_family(i) != tooth_family(o): return False

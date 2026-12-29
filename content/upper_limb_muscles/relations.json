@@ -279,6 +279,9 @@
     },
     {
      "ref": "kh-flexor-carpi-ulnaris"
+    },
+    {
+     "ref": "uw-flexor-carpi-ulnaris"
     }
    ],
    "more_facts": [
@@ -334,6 +337,9 @@
     },
     {
      "ref": "kh-flexor-digitorum-superficialis"
+    },
+    {
+     "ref": "uw-flexor-digitorum-superficialis"
     }
    ],
    "more_facts": [
@@ -722,6 +728,9 @@
     },
     {
      "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "gray1918-forearm-muscles"
     }
    ],
    "more_facts": [
@@ -1089,6 +1098,9 @@
     },
     {
      "ref": "wp-flexor-pollicis-brevis"
+    },
+    {
+     "ref": "els-flexor-pollicis-brevis"
     }
    ],
    "more_facts": [
@@ -1116,6 +1128,9 @@
     },
     {
      "ref": "wp-flexor-pollicis-brevis"
+    },
+    {
+     "ref": "els-flexor-pollicis-brevis"
     }
    ],
    "more_facts": [

@@ -2,13 +2,14 @@
 """Notes and memory tips on things that books dispute, which the app no longer shows.
 
 The person's rule: what books dispute is not shown. These two notes were stored as cross-checked facts, because
-each only says how books name things; the coordinator ruled on 2026-12-28 that they go too and that the app shows
-the VTT book's division alone:
+each only says how books name things; the coordinator ruled on 2026-12-28 that they go too. Each page shows the division
+of its own books and compares none:
 
-- the tarsal bones in two rows (the Vietnamese books; VTT p.106: "Gồm 7 xương, xếp thành 2 hàng trước và sau") or
-  in three (some English books): the fact f.tarsals.rows states the two rows as they are, without "Vietnamese
-  textbooks describe" (its wording stands in tables/*-81-second-reading-2.json, so fix.py writes it), the card's
-  line on three rows goes, and the source that describes three rows is no longer cited for the fact;
+- the tarsal bones. The Vietnamese page has the two rows of the Vietnamese books (VTT p.106: "Gồm 7 xương, xếp thành 2 hàng
+  trước và sau"), stated as they are, without "Vietnamese textbooks describe". The English page has the division of the English
+  books (person, 2026-12-28: each language after its own books): a proximal and a distal row, with the navicular between them
+  (TeachMeAnatomy, Kenhub, Elsevier). Both stand in one fact, f.tarsals.rows (its words: tables/*-81-second-reading-2.json and
+  tables/en-90-english-books.json); the card's extra line that compared the books goes;
 - ribs 8 to 12 all called false ribs by some books (the app follows VTT: false ribs 8 to 10, floating ribs 11 and
   12): the fact f.ribs_false.naming is marked "disputed", which hides its line and its bullet like those of every
   disputed fact (sentences() and factLines() in js/content.js);
@@ -70,17 +71,6 @@ def objects(text, key, value):
             out.append(span(text, at))
             at = text.find(lead, at + 1)
     return out
-
-
-def tarsal_fact(text):
-    """f.tarsals.rows cites only the two books that describe two rows."""
-    for a, b in objects(text, 'id', 'f.tarsals.rows'):
-        obj = text[a:b]
-        for ref in ('{"ref":"tma-foot-bones"}', '{"ref": "tma-foot-bones"}'):
-            for form in (',' + ref, ', ' + ref):
-                obj = obj.replace(form, '')
-        text = text[:a] + obj + text[b:]
-    return text
 
 
 def tarsal_card(text):
@@ -147,7 +137,7 @@ def packs_of_tips():
     return sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'content', '*', 'tips.json')))
 
 
-STEPS = [('content/lower_limb/facts.json', tarsal_fact), ('content/lower_limb/cards.json', tarsal_card), ('content/thorax/facts.json', ribs_fact),
+STEPS = [('content/lower_limb/cards.json', tarsal_card), ('content/thorax/facts.json', ribs_fact),
          ('content/skull/tips.json', tooth_tips)] + [(p, english_tips) for p in packs_of_tips()]
 
 
@@ -156,10 +146,10 @@ def state():
     out = []
     facts = {f['id']: f for f in json.load(open(os.path.join(ROOT, 'content/lower_limb/facts.json'), encoding='utf-8'))['facts']}
     rows = facts['f.tarsals.rows']
-    if 'ba hàng' in rows['text']['vi'] or 'three' in rows['text']['en']:
-        out.append('f.tarsals.rows still tells of three rows (run tools/wording/fix.py first)')
-    if any(s.get('ref') == 'tma-foot-bones' for s in rows.get('sources', [])):
-        out.append('f.tarsals.rows still cites the source that describes three rows')
+    if 'ba hàng' in rows['text']['vi'] or 'hai hàng' not in rows['text']['vi']:
+        out.append('f.tarsals.rows: the Vietnamese page has the two rows of the VTT book (run tools/wording/fix.py first)')
+    if 'proximal row' not in rows['text']['en'] or 'distal row' not in rows['text']['en']:
+        out.append('f.tarsals.rows: the English page has the proximal and the distal row of the English books (run tools/wording/fix.py first)')
     for card in json.load(open(os.path.join(ROOT, 'content/lower_limb/cards.json'), encoding='utf-8'))['cards']:
         for row in card.get('text', {}).get('core', []) + card.get('text', {}).get('extra', []):
             if 'ba hàng' in row.get('vi', '') or 'three rows' in row.get('en', ''):
@@ -196,7 +186,7 @@ def main():
     left = state()
     for line in left:
         print(line)
-    print('NOTES OUT: ' + ('FAIL' if left else 'PASS') + ' (tarsal bones: the two rows of the VTT book alone; the note on ribs 8 to 12, the two tips on the order of eruption and the Vietnamese tips that quote an English mnemonic: hidden)')
+    print('NOTES OUT: ' + ('FAIL' if left else 'PASS') + ' (tarsal bones: each page after its own books; the note on ribs 8 to 12, the two tips on the order of eruption and the Vietnamese tips that quote an English mnemonic: hidden)')
     sys.exit(1 if left else 0)
 
 

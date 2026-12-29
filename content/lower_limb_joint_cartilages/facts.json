@@ -1571,8 +1571,8 @@
    "about": "cart.intermetatarsal",
    "kind": "attachment",
    "text": {
-    "vi": "Che phủ: các mặt khớp ở mặt bên của nền các xương đốt bàn chân kề nhau.",
-    "en": "Covers: the facets on the sides of the bases of adjacent metatarsals."
+    "vi": "Che phủ: các mặt khớp ở mặt bên của nền các xương đốt bàn chân II đến V.",
+    "en": "Covers: the facets on the sides of the bases of the second to fifth metatarsals."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1582,6 +1582,9 @@
     },
     {
      "ref": "tyh-xuong-khop-chi-duoi"
+    },
+    {
+     "ref": "els-intermetatarsal-joints"
     }
    ],
    "neighbours": [],

@@ -171,7 +171,7 @@ FUNCTION = {
     'subclavian': ('Thần kinh cơ dưới đòn chi phối cơ dưới đòn.', 'The nerve to subclavius supplies subclavius.', [WB] + MS[1:]),
     'suprascapular': ('Thần kinh trên vai chi phối cơ trên gai và cơ dưới gai.', 'The suprascapular nerve supplies supraspinatus and infraspinatus.', [YH, WB]),
     'lateral_pectoral': ('Thần kinh ngực ngoài chi phối cơ ngực lớn.', 'The lateral pectoral nerve supplies pectoralis major.', [YH, WB]),
-    'medial_pectoral': ('Thần kinh ngực trong chi phối cơ ngực bé.', 'The medial pectoral nerve supplies pectoralis minor.', [YH, WB]),
+    'medial_pectoral': ('Thần kinh ngực trong chi phối cơ ngực bé.', 'The medial pectoral nerve supplies pectoralis minor and the sternocostal part of pectoralis major.', [YH, WB]),
     'upper_subscapular': ('Thần kinh dưới vai trên chi phối cơ dưới vai.', 'The upper subscapular nerve supplies subscapularis.', [YH, WB]),
     'lower_subscapular': ('Thần kinh dưới vai dưới chi phối cơ dưới vai và cơ tròn lớn.', 'The lower subscapular nerve supplies subscapularis and teres major.', [YH, WB]),
     'thoracodorsal': ('Thần kinh ngực – lưng chi phối cơ lưng rộng.', 'The thoracodorsal nerve supplies latissimus dorsi.', [YH, WB]),

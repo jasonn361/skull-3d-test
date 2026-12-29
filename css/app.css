@@ -1483,10 +1483,12 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
      with both there was no room left for the model. It is back once the list closes */
   body.list-open :is(#card, #my-notes, #review-panel) { display: none; }
 }
-/* the 320 px card of a phone on its side: the four English section names in one row, 7 px beside each word */
+/* the 320 px card of a phone on its side: the four section names in one row, 7 px beside each English word, 5 px beside
+   each Vietnamese one ("Các chi tiết" and "Ghi chú" are longer than "Landmarks" and "Notes") */
 @media (min-width: 600px) and (max-width: 899px) and (max-height: 480px) {
   #card-tabs { column-gap: 3px; }
   #card-tabs button { font-size: 12.5px; }
+  html[lang="vi"] #card-tabs button { font-size: 12px; padding: 0 5px; }
 }
 /* a low window: what a search finds is one list that scrolls as one under the search field (the parts list and the
    hits outside the view, each a box of its own, showed half a row each) */

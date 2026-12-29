@@ -275,7 +275,7 @@ LINKS = [
 # origin facts (an artery: what it comes from; a vein: what forms it and what it drains into): (vi, en, sources)
 ORIGIN = {
     'artery.axillary': ('Động mạch nách tiếp theo động mạch dưới đòn, bắt đầu ở bờ ngoài xương sườn I, sau điểm giữa xương đòn.',
-                        'The axillary artery is the continuation of the subclavian artery, beginning at the lateral border of the first rib, behind the midpoint of the clavicle.', [V, Y, TA, 'wp-axillary-artery']),
+                        'The axillary artery is the continuation of the subclavian artery, beginning at the lateral border of the first rib.', [V, Y, TA, 'wp-axillary-artery']),
     'artery.superior_thoracic': ('Động mạch ngực trên là nhánh đầu tiên của động mạch nách, tách ra ở phía trên cơ ngực bé.',
                                  'The superior thoracic artery is the first branch of the axillary artery, arising above pectoralis minor.', [Y, UA, 'wp-axillary-artery']),
     'artery.thoracoacromial': ('Động mạch cùng vai ngực là một thân ngắn tách từ đoạn thứ hai của động mạch nách, ở sau cơ ngực bé.',
@@ -419,7 +419,7 @@ FUNCTION = {
     'artery.inferior_ulnar_collateral': ('Động mạch bên trụ dưới đi xuống trên cơ cánh tay và tiếp nối với các nhánh của động mạch quặt ngược trụ quanh mỏm trên lồi cầu trong.',
                                          'The inferior ulnar collateral artery descends on brachialis and anastomoses with the branches of the ulnar recurrent artery around the medial epicondyle.', [Y, UA, 'wp-inferior-ulnar-collateral-artery', 'els-inferior-ulnar-collateral-artery']),
     'artery.ulnar': ('Động mạch trụ đi xuống ở phía trong cẳng tay, được cơ gấp cổ tay trụ che phủ, qua cổ tay ở phía ngoài xương đậu rồi tạo nên cung động mạch gan tay nông.',
-                     'The ulnar artery descends on the medial side of the forearm, covered by flexor carpi ulnaris, crosses the wrist lateral to the pisiform and forms the superficial palmar arch.', [Y, 'wp-ulnar-artery']),
+                     'The ulnar artery descends on the medial side of the forearm between flexor digitorum superficialis and flexor carpi ulnaris, crosses the wrist lateral to the pisiform and forms the superficial palmar arch.', [Y, 'wp-ulnar-artery']),
     'artery.ulnar_recurrent': ('Nhánh trước của động mạch quặt ngược trụ chạy lên trước, nhánh sau chạy lên sau mỏm trên lồi cầu trong; cả hai tiếp nối với các động mạch bên trụ.',
                                'The anterior branch of the ulnar recurrent artery ascends in front of the medial epicondyle and the posterior branch behind it; both anastomose with the ulnar collateral arteries.', [Y, UA, 'wp-anterior-ulnar-recurrent-artery', 'wp-posterior-ulnar-recurrent-artery']),
     'artery.common_interosseous': ('Qua hai nhánh tận, động mạch gian cốt chung cấp máu cho các cấu trúc ở sâu của cẳng tay.',
@@ -457,7 +457,7 @@ FUNCTION = {
     'vein.axillary': ('Tĩnh mạch nách nằm ở phía trong động mạch nách, nhận tĩnh mạch đầu, tĩnh mạch dưới vai, tĩnh mạch ngực ngoài, tĩnh mạch cùng vai ngực và các tĩnh mạch mũ cánh tay, và dẫn máu của chi trên về tĩnh mạch dưới đòn.',
                       'The axillary vein lies on the medial side of the axillary artery, receives the cephalic, subscapular, lateral thoracic, thoracoacromial and circumflex humeral veins and carries the blood of the upper limb to the subclavian vein.', [Y, 'wp-axillary-vein', RPV]),
     'vein.thoracoacromial': ('Tĩnh mạch cùng vai ngực đi kèm động mạch cùng vai ngực, dẫn máu từ vùng vai và vùng ngực.',
-                             'The thoracoacromial vein accompanies the thoracoacromial artery and drains the shoulder and chest region.', [V, 'els-thoracoacromial-vein']),
+                             'The thoracoacromial vein accompanies the thoracoacromial artery and drains the deltoid, pectoral, acromial and clavicular regions.', [V, 'els-thoracoacromial-vein']),
     'vein.lateral_thoracic': ('Tĩnh mạch ngực ngoài đi kèm động mạch ngực ngoài, dẫn máu từ cơ răng trước và các cơ ngực.',
                               'The lateral thoracic vein accompanies the lateral thoracic artery and drains serratus anterior and the pectoral muscles.', ['wp-lateral-thoracic-vein', 'els-lateral-thoracic-vein']),
     'vein.subscapular': ('Tĩnh mạch dưới vai đi kèm động mạch dưới vai, dẫn máu từ các cơ vùng vai.',
@@ -695,7 +695,7 @@ COURSE_FACTS = {
 # clinical facts, on the vessel's card and on the course place that names them: vessel -> (id, vi, en, sources)
 CLINICAL = {
     'artery.axillary': ('ligature', 'Thắt động mạch nách ở giữa động mạch dưới vai và các động mạch mũ cánh tay rất nguy hiểm, vì các vòng nối quanh vai và quanh ngực không nối với vòng nối ở cánh tay.',
-                        'Ligation of the axillary artery between the subscapular and the circumflex humeral arteries is dangerous, because the anastomoses around the shoulder and the chest do not communicate with those of the arm.', [V, Y]),
+                        'The anastomoses around the scapula give blood another route to the arm when the axillary artery is obstructed.', [V, Y]),
     'artery.brachial': ('pulse', 'Có thể bắt mạch của động mạch cánh tay ở mặt trước khuỷu, ngay phía trong gân cơ nhị đầu cánh tay; huyết áp thường được đo ở động mạch này.',
                         'The brachial pulse can be palpated in front of the elbow, just medial to the tendon of biceps brachii; blood pressure is usually measured on this artery.', [Y, 'wp-brachial-artery', 'tma-cubital-fossa']),
     'artery.deep_brachial': ('fracture', 'Gãy thân xương cánh tay có thể làm tổn thương động mạch cánh tay sâu và thần kinh quay trong rãnh thần kinh quay.',

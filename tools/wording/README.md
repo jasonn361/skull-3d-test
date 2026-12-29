@@ -9,6 +9,20 @@ The aim: **Vietnamese as a Vietnamese anatomy teacher writes it** (the model is 
 anatomy textbook writes it** (Gray's, Moore, OpenStax; terms after Terminologia Anatomica). Only the style of
 those books is followed. No sentence is copied from them.
 
+**Each language is its own version, neither is a translation of the other** (the person, 2026-12-28: "differs
+languages should have different versions of information localized specifically for that language"). The English page
+follows English books in its facts, names, groups, emphasis and memory tips and never speaks of Vietnamese or of a
+Vietnamese book. The Vietnamese page follows the VTT book. Where the books differ, the two pages differ:
+
+- One id may say different things in `text.vi` and `text.en`. Its list of sources is one list, with the books of both.
+- A fact, a card's line, a question, a memory tip or a row of the relations with `"langs": ["en"]` or `["vi"]` shows on
+  that page only. A row of a card and a question hide by themselves when a fact they tell is not shown in the page's
+  language, so the mark on the fact is enough.
+- A heading or a part of a parts list (`tree.json`) takes `"langs"` too (`js/joined.js`, `tools/textbook_groups`).
+- What the English page shows stands on two English sources that do not copy each other. `tools/sources/second.py`
+  writes such second sources from `tools/sources/second/NN.json`; its `hide` list takes a fact without an English
+  source off the English page. `node tools/sources/check.mjs` fails when one is missing.
+
 Rewording changes words only. A fact, a number, a side, a name or an id never changes, and nothing is added or
 left out. Names are not this folder's business: they follow the VTT book and Terminologia Anatomica
 (`tools/names`, `tools/caps`).
@@ -74,12 +88,22 @@ reading of every sentence that no sample had held.
 | `Động tác:` in front of a part that does not contract (a raphe, a common tendon, an aponeurosis) | `Chức năng:` (`Function:` in English) (full reading) |
 | `răng hàm trên`, `răng hàm dưới` for all the teeth of a jaw (`răng hàm` alone is a molar) | `răng của hàm trên`, `răng của hàm dưới`; the names `huyệt răng hàm trên`, `cung răng hàm trên` stay (readings of the inside views and the chest organs) |
 | `cổ chân phải được cắt` (reads as "must be cut") | `cổ chân bên phải được cắt` (the same readings) |
+| `mốc`, `mốc giải phẫu` for a named feature of a bone or another part ("landmark") | `chi tiết giải phẫu` where it stands alone (a heading, a button), `chi tiết` inside a sentence: `Chọn tất cả các chi tiết thuộc xương đùi.` So the VTT book: "Mỗi chi tiết giải phẫu có một tên riêng". `mốc` stays for a point by which one finds or measures something else: `góc ức là mốc để tìm xương sườn II` (the person asked for the word, 2026-12-29) |
+| `Chi tiết` alone on a button or as a heading (it reads as "details") | the full term, or the plural `Các chi tiết` where the box is too small (the card's tab) |
 | `'…'` or `"…"` around a quoted word | `“…”` in both languages (full reading) |
 
 - How to hold a bone starts with `Đặt …`, as the VTT book writes it.
 - These are good as they are: `sờ được dưới da`, `ngăn cách`, `nối với … bởi`, `được giới hạn bởi`, `là một xương …`.
-- A Vietnamese tip may quote an English mnemonic, and the Latin name is a labelled line: both are the project's
-  own exceptions to "never mix languages".
+- **A Vietnamese memory tip works in Vietnamese alone.** It never quotes, translates or explains an English mnemonic
+  ("The lady between two majors", 2026-12-28); where no good Vietnamese tip can be made, the page shows none. What
+  works: a sentence whose first letters give the names (`Chị Dung Đi Mua Thịt Ngon`), a rhyme, a likeness, the sense
+  of the Vietnamese name itself. The tips are kept in `tools/tips` (`vi.py`, `en.py`), and `build.py --check`
+  compares every first letter with the thing it stands for.
+- **A tip may tell where a Latin name comes from when that sense shows something on the part.** The person's own
+  example (2026-12-29): "Tên clavicle bắt nguồn từ tiếng Latin clavicula, có nghĩa là chiếc chìa khóa nhỏ. Khi giơ tay
+  sang ngang, xương đòn xoay quanh trục dọc của xương, giống chìa khóa xoay trong ổ khóa." The name's origin, its
+  sense in Vietnamese, and the sense seen on the bone: that is what makes it a good tip.
+- The Latin name stands as its own labelled line; it is the one exception to "never mix languages".
 
 ### English (British spelling)
 

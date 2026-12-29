@@ -10,6 +10,10 @@
 //  - cards.json and facts.json of every content folder name every id once (the same join can double those);
 //  - every source that a fact or a memory tip cites ("sources": [{ "ref": id }]) is in the list, so that no entry
 //    is taken out of it that a card still shows.
+//  - what the English page shows stands on English books (the person, 2026-12-28: "For the English why are we
+//    referring to Vietnamese textbooks? There are plenty of English sources"): a row of the relations that names
+//    sources of its own has two English ones from two publishers, a memory tip has one. (The same for the facts:
+//    tests/person_rules.mjs. A second English source for a fact or a row: tools/sources/second.py.)
 // Run: node tools/sources/check.mjs; exit 1 when anything is wrong. Part of the release gate (iPad check "card").
 import fs from 'node:fs';
 import path from 'node:path';
@@ -65,7 +69,25 @@ for ( const dir of fs.readdirSync( path.join( ROOT, 'content' ), { withFileTypes
   if ( any ) folders ++;
 }
 
+// the English page's own books
+const byId = new Map( sources.map( ( row ) => [ row.id, row ] ) );
+const house = ( s ) => { const p = ( s.publisher || s.id ).toLowerCase(); return /gray|hithera|theodora/.test( p ) ? 'gray' : p.replace( /^wikipedia.*/, 'wikipedia' ); }; // (three sites print Gray's old text)
+const english = ( refs ) => new Set( refs.map( ( s ) => byId.get( s.ref ) ).filter( ( s ) => s && ( s.lang || 'en' ) === 'en' ).map( house ) ).size;
+let rows = 0, tips = 0;
+for ( const dir of fs.readdirSync( path.join( ROOT, 'content' ), { withFileTypes: true } ).filter( ( d ) => d.isDirectory() ).map( ( d ) => d.name ).sort() ) {
+  const file = ( f ) => { const p = `content/${ dir }/${ f }`; return fs.existsSync( path.join( ROOT, p ) ) ? read( p ) : null; };
+  const inEnglish = ( x ) => ! x.langs || x.langs.includes( 'en' );
+  for ( const r of file( 'relations.json' )?.relations || [] ) if ( r.sources?.length && ! r.fact && r.status !== 'disputed' && inEnglish( r ) && ( r.text?.en || r.detail?.en ) ) {
+    rows ++;
+    if ( english( r.sources ) < 2 ) findings.push( `content/${ dir }/relations.json ${ r.id }: the English page shows this row on fewer than two English sources: ${ r.sources.map( ( s ) => s.ref ).join( ', ' ) }` );
+  }
+  for ( const part of Object.values( file( 'tips.json' )?.parts || {} ) ) for ( const tip of part.tips || [] ) if ( tip.checked?.status === 'checked' && inEnglish( tip ) && tip.text?.en ) {
+    tips ++;
+    if ( english( tip.origin?.sources || [] ) < 1 ) findings.push( `content/${ dir }/tips.json ${ tip.id }: the English page shows this tip without an English source` );
+  }
+}
+
 for ( const x of findings.slice( 0, 200 ) ) console.log( x );
 console.log( findings.length ? `SOURCES: FAIL (${ findings.length })`
-  : `SOURCES: PASS (${ sources.length } sources, each id once; ${ cards } cards and ${ facts } facts of ${ folders } folders, each id once in its list; ${ cites } citations of facts and tips all lead to a source)` );
+  : `SOURCES: PASS (${ sources.length } sources, each id once; ${ cards } cards and ${ facts } facts of ${ folders } folders, each id once in its list; ${ cites } citations of facts and tips all lead to a source; ${ rows } rows and ${ tips } tips of the English page stand on English ones)` );
 process.exit( findings.length ? 1 : 0 );

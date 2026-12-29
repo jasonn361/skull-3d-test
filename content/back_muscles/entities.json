@@ -2228,6 +2228,23 @@
     "en": "angle of the tenth rib"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.t7_t12",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai các đốt sống ngực VII đến XII",
+    "en": "spinous processes of T7 to T12"
+   },
+   "members": [
+    "vertebra_t7.spinous_process",
+    "vertebra_t8.spinous_process",
+    "vertebra_t9.spinous_process",
+    "vertebra_t10.spinous_process",
+    "vertebra_t11.spinous_process",
+    "vertebra_t12.spinous_process"
+   ],
+   "vi_status": "checked"
   }
  ]
 }

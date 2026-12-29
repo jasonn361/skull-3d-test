@@ -142,7 +142,7 @@ LANDMARKS.update({
         'names': ('đường gian lồi cầu', 'intercondylar line', 'linea intercondylaris', []), 'kind': 'line', 'depth': 'all', 'after': 'intercondylar_fossa',
         'facts': [('identity', 'identity', 'Đường gian lồi cầu là gờ xương chạy ngang giữa hai lồi cầu, ở mặt sau đầu dưới xương đùi.',
                    'The intercondylar line is a transverse ridge between the two condyles on the posterior surface of the distal end of the femur.', ['elsevier-intercondylar-line', 'imaios-intercondylar-line', VTT]),
-                  ('between', 'relation', 'Đường gian lồi cầu ngăn cách hố gian lồi cầu ở dưới với diện khoeo ở trên.', 'The intercondylar line separates the intercondylar fossa below from the popliteal surface above.', [VTT, 'imaios-intercondylar-line', 'wp-lower-extremity-of-femur']),
+                  ('between', 'relation', 'Đường gian lồi cầu ngăn cách hố gian lồi cầu ở dưới với diện khoeo ở trên.', 'The intercondylar line marks the posterior limit of the intercondylar fossa.', [VTT, 'imaios-intercondylar-line', 'wp-lower-extremity-of-femur']),
                   ('capsule', 'relation', 'Phần sau của bao khớp gối bám vào đường gian lồi cầu.', 'The posterior part of the capsule of the knee joint is attached to the intercondylar line.', ['imaios-intercondylar-line', 'radiopaedia-knee'])], 'more': []},
     'tibia.malleolar_articular_facet': {
         'names': ('diện khớp mắt cá xương chày', 'articular facet of the medial malleolus', 'facies articularis malleoli medialis', ['diện khớp mắt cá trong', 'diện khớp mắt cá']), 'kind': 'area', 'depth': 'core',

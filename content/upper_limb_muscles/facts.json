@@ -1377,7 +1377,7 @@
    },
    "text": {
     "vi": "Bốn cơ gian cốt gan tay có nguyên ủy ở mặt trước xương bàn tay I, II, IV, V, phía hướng về ngón giữa.",
-    "en": "The four palmar interossei arise from the anterior surfaces of the first, second, fourth and fifth metacarpals, on the side facing the middle finger."
+    "en": "The palmar interossei arise from the palmar surfaces of the first, second, fourth and fifth metacarpals, on the side facing the middle finger; the one to the thumb is often small or absent."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1387,6 +1387,12 @@
     },
     {
      "ref": "radiopaedia-palmar-interossei-hand"
+    },
+    {
+     "ref": "kh-palmar-interossei"
+    },
+    {
+     "ref": "els-palmar-interossei-muscles"
     }
    ],
    "neighbours": [],
@@ -6758,7 +6764,7 @@
    },
    "text": {
     "vi": "Chức năng: cùng các xương cổ tay tạo thành ống cổ tay; giữ các gân gấp không bật ra ngoài khi gấp cổ tay.",
-    "en": "Function: forms the carpal tunnel with the carpal bones and prevents the flexor tendons from bowstringing when the wrist is flexed."
+    "en": "Function: forms the carpal tunnel with the carpal bones and acts as a pulley that holds the flexor tendons in place."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6768,6 +6774,9 @@
     },
     {
      "ref": "tma-hand-fascia"
+    },
+    {
+     "ref": "pmc-4208959"
     }
    ],
    "neighbours": []
@@ -7483,6 +7492,9 @@
     },
     {
      "ref": "wp-flexor-pollicis-brevis"
+    },
+    {
+     "ref": "els-flexor-pollicis-brevis"
     }
    ],
    "neighbours": []
@@ -7507,6 +7519,9 @@
     },
     {
      "ref": "wp-flexor-pollicis-brevis"
+    },
+    {
+     "ref": "els-flexor-pollicis-brevis"
     }
    ],
    "neighbours": []

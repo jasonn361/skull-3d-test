@@ -175,7 +175,10 @@
      "ref": "gray1918-auditory-ossicles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "langs": [
+    "vi"
+   ]
   },
   {
    "id": "f.stapes.identity",

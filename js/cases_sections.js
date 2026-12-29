@@ -88,8 +88,8 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
     verify( 'section tree has no repeated part: no link rows and no part twice', ! everyNode( treeData.nodes || [] ).some( ( n ) => n.kind === 'link' ) && ! document.querySelector( '#parts-tree .tr-link, #parts-tree [data-link]' )
       && new Set( rows ).size === rows.length, { rows: rows.length, unique: new Set( rows ).size } );
     if ( section.id === 'lower_limb' && ! treeData.fallback ) {
-      // (the tree file is version 2: region > layer > group > part; the ankle's one group,
-      // "Xương cổ chân", holds the two rows)
+      // (the tree file is version 2: region > layer > group > part; the ankle's one group, "Xương cổ chân", holds the two
+      // rows of the Vietnamese books; on the English page the English books' rows, with the navicular between them)
       const regionOf = ( id ) => treeData.nodes.find( ( r ) => r.id === id );
       const ankle = regionOf( 'ankle' ), foot = regionOf( 'foot' );
       const bare = ( id ) => id.replace( /_r$/, '' ); // model ids carry the side
@@ -97,10 +97,9 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
       const tarsals = everyNode( ankle ? [ ankle ] : [] ).find( ( n ) => n.id === 'tarsals' );
       const rowsIn = ( g ) => ( g ? g.children.map( ( sub ) => [ sub.id, partsOf( sub ) ] ) : [] );
       const back = [ 'talus', 'calcaneus' ], front = [ 'navicular', 'cuboid', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform' ];
-      const got = rowsIn( tarsals );
-      verify( 'lower limb: the seven tarsals sit in the ankle in a back row and a front row',
-        got.length === 2 && got[ 0 ][ 0 ] === 'tarsal_back' && got[ 1 ][ 0 ] === 'tarsal_front'
-        && same( got[ 0 ][ 1 ], back ) && same( got[ 1 ][ 1 ], front ), got );
+      const got = rowsIn( tarsals ).map( ( [ id, list ] ) => [ bare( id ), list ] );
+      verify( 'lower limb: the seven tarsals sit in the ankle in the rows of the language\'s own books',
+        JSON.stringify( got ) === JSON.stringify( app.state.lang === 'en' ? [ [ 'tarsal_back', back ], [ 'navicular', [ 'navicular' ] ], [ 'tarsal_front', front.slice( 1 ) ] ] : [ [ 'tarsal_back', back ], [ 'tarsal_front', front ] ] ), got );
       verify( 'lower limb: the foot holds no tarsal bone', ! partsOf( regionOf( 'foot' ) ).some( ( id ) => back.concat( front ).includes( id ) ) && !! foot );
       verify( 'lower limb: femur, tibia and fibula each appear once', [ 'femur', 'tibia', 'fibula' ].every( ( id ) => rows.filter( ( r ) => bare( r ) === id ).length === 1 ) );
     }

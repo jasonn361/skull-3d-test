@@ -536,7 +536,7 @@
    "kind": "function",
    "text": {
     "vi": "Thần kinh ngực trong chi phối cơ ngực bé.",
-    "en": "The medial pectoral nerve supplies pectoralis minor."
+    "en": "The medial pectoral nerve supplies pectoralis minor and the sternocostal part of pectoralis major."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -549,6 +549,15 @@
     },
     {
      "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "els-medial-pectoral-nerve"
+    },
+    {
+     "ref": "radiopaedia-medial-pectoral-nerve"
+    },
+    {
+     "ref": "kh-brachial-plexus"
     }
    ]
   },
@@ -2006,6 +2015,9 @@
     },
     {
      "ref": "ta98-brachial-plexus"
+    },
+    {
+     "ref": "kh-brachial-plexus"
     }
    ]
   },

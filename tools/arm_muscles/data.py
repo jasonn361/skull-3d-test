@@ -260,7 +260,7 @@ ATTACH = [
     ('lumbricals_hand', 'insertion', None, 'The lumbricals end in the extensor expansions of fingers II to V.',
      'Các cơ giun tận hết ở cân duỗi các ngón tay II đến V.', ['thand', 'os'], 'core'),
     # four of them: VTT p. 96 (metacarpals I, II, IV and V), Radiopaedia; the thumb's from the base of its metacarpal (Kenhub)
-    ('palmar_interossei', 'origin', 'metacarpal_1.base', 'The four palmar interossei arise from the anterior surfaces of the first, second, fourth and fifth metacarpals, on the side facing the middle finger.',
+    ('palmar_interossei', 'origin', 'metacarpal_1.base', 'The palmar interossei arise from the palmar surfaces of the first, second, fourth and fifth metacarpals, on the side facing the middle finger; the one to the thumb is often small or absent.',
      'Bốn cơ gian cốt gan tay có nguyên ủy ở mặt trước xương bàn tay I, II, IV, V, phía hướng về ngón giữa.', ['vtt', 'rpi'], 'core'),
     ('palmar_interossei', 'origin', 'metacarpal_2.body', None, None, ['vtt', 'rpi'], 'core'),
     ('palmar_interossei', 'origin', 'metacarpal_4.body', None, None, ['vtt', 'rpi'], 'core'),

@@ -48,9 +48,11 @@
    "type": "origin",
    "a": "muscle.latissimus_dorsi",
    "b": "set.spinous_process.t6_t12",
+   "langs": [
+    "vi"
+   ],
    "text": {
-    "vi": "Nguyên ủy: mỏm gai các đốt sống ngực VI đến XII.",
-    "en": "Origin: the spinous processes of T6 to T12."
+    "vi": "Nguyên ủy: mỏm gai các đốt sống ngực VI đến XII."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -60,6 +62,31 @@
     },
     {
      "ref": "tma-back-superficial"
+    }
+   ],
+   "more_facts": [
+    "f.latissimus_dorsi.origin"
+   ]
+  },
+  {
+   "id": "r.muscle.latissimus_dorsi.origin.set.spinous_process.t7_t12",
+   "type": "origin",
+   "a": "muscle.latissimus_dorsi",
+   "b": "set.spinous_process.t7_t12",
+   "langs": [
+    "en"
+   ],
+   "text": {
+    "en": "Origin: the spinous processes of T7 to T12."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-latissimus-dorsi"
+    },
+    {
+     "ref": "radiopaedia-latissimus-dorsi"
     }
    ],
    "more_facts": [
@@ -83,6 +110,12 @@
     },
     {
      "ref": "wp-latissimus-dorsi"
+    },
+    {
+     "ref": "kh-latissimus-dorsi"
+    },
+    {
+     "ref": "radiopaedia-latissimus-dorsi"
     }
    ],
    "more_facts": [

@@ -16,6 +16,7 @@
 //     correct the sentence where the builder keeps it.
 //  3. a list of names that the page's code puts into a sentence with commas only ("only in the upper limb, lower
 //     limb so far"): js/i18n.js listOf() writes "and" / "và" before the last name.
+//  4. a line of the install page (cai-dat.html) that the app (js/i18n.js) does not say in the same words.
 // known.json lists the cards, facts and questions whose texts broke a rule on the day the check was written
 // and have not been reworded yet (the rewording goes pack by pack). It only ever gets shorter: a NEW text never
 // goes into it. The same sentence in another place (a line that a build tool copies from such a card) waits with it. A new text that breaks a rule is written again; when a rule is wrong for it, its id goes under
@@ -30,9 +31,10 @@ const ROOT = path.resolve( HERE, '../..' );
 const args = process.argv.slice( 2 );
 
 // ---- the texts ------------------------------------------------------------------------------------------------
-// (shown.mjs; kind: 'content', 'tip' (memory tips speak to the student), 'ui' (the page's own words))
+// (shown.mjs; kind: 'content', 'tip' (memory tips speak to the student), 'ui' (the page's own words), 'word' (one word
+// alone on a button: only the rules that name this kind))
 function* texts() {
-  for ( const t of shown( ROOT ) ) if ( t.kind === 'page' ) yield { ...t, kind: 'ui' }; else if ( [ 'content', 'tip', 'ui' ].includes( t.kind ) ) yield t;
+  for ( const t of shown( ROOT ) ) if ( t.kind === 'page' ) yield { ...t, kind: 'ui' }; else if ( [ 'content', 'tip', 'ui', 'word' ].includes( t.kind ) ) yield t;
 }
 
 // ---- the rules -----------------------------------------------------------------------------------------------
@@ -78,6 +80,10 @@ const FAULTS = [
   [ 'vi', CARD, vi( '<<cái (nêm|quạt)>>' ), 'a card gives the shape: hình nêm, hình quạt (a memory tip may draw the picture: "Chêm là cái nêm")' ],
   [ 'vi', CARD, vi( '<<[Bb]ạn>>' ), 'a card speaks of the part, not to the student: no "bạn" ("sờ được dưới da", not "bạn sờ thấy")' ],
   [ 'vi', ALL, vi( '<<(của của|là là|và và|ở ở|các các|những những|được được|có có|với với|vào vào|trong trong|một một)>>' ), 'a word stands twice' ],
+  // (the person, 2026-12-29: "is landmakr the correct translation for Vietnamese or should it use something lese". VTT,
+  // pages 6, 8 and 9: "Mỗi chi tiết giải phẫu có một tên riêng"; it keeps "mốc" for a point by which one finds another)
+  [ 'vi', [ 'ui', 'word' ], vi( '<<[Mm]ốc>>' ), 'a named feature of a bone (landmark) is "chi tiết giải phẫu", alone or on a button, and "chi tiết" inside a sentence, as the VTT book writes it' ],
+  [ 'vi', TEXT, vi( '<<([Cc]ác|[Mm]ọi|[Nn]hững|[Tt]ất cả) mốc>>|<<[Mm]ốc (giải phẫu|này|nào|cốt lõi|mở rộng|số \\d|của (xương|răng|cơ|dây chằng))' ), '"mốc" is only a point by which one finds or measures something else ("góc ức là mốc để tìm xương sườn II"); a named feature is "chi tiết (giải phẫu)"' ],
   [ 'vi', TEXT, vi( 'được tô sáng được' ), '"được" twice in a row: "Răng được tô sáng có ký hiệu gì …"' ],
   // English
   [ 'en', CARD, /\b(you|your|yours|you're|you'll)\b/i, 'a card is in the third person: "is palpable", "can be felt", not "you can feel"' ],
@@ -175,6 +181,15 @@ for ( const f of fs.readdirSync( path.join( ROOT, 'js' ) ).sort() ) {
     if ( JOINED.test( line ) ) findings.push( { file: 'js/' + f, at: 'line ' + ( i + 1 ), where: 'js/' + f + '#list', lang: '*', kind: 'ui', text: line.trim(), id: id( '*', f + line.trim() ),
       why: 'a list of names inside a sentence is joined with commas only: use listOf() of js/i18n.js ("a, b and c", "a, b và c")' } );
   } );
+}
+
+// the install page (cai-dat.html) holds the app's words a second time, so that it opens without the app: every line of
+// it is a line of js/i18n.js. (2026-12-29: the Vietnamese steps still named Safari's and Edge's menus in English there,
+// long after the app itself said them in Vietnamese)
+{
+  const all = [ ...shown( ROOT ) ], app = new Set( all.filter( ( t ) => t.file === 'js/i18n.js' ).map( ( t ) => t.text.replace( /^← /, '' ) ) );
+  for ( const t of all ) if ( t.file === 'cai-dat.html' && /\s/.test( t.text ) && ! app.has( t.text ) ) findings.push( { ...t, id: id( t.lang, t.text ),
+    why: 'the install page says something else than the app: every line of cai-dat.html is a line of js/i18n.js (guide_…); correct both' } );
 }
 
 if ( args.includes( '--known' ) ) {

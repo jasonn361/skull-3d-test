@@ -197,7 +197,7 @@ def asked(k, cards, facts, named):
     typed = [x for x in dict.fromkeys(typed) if x not in (vi, en)]; text = facts[own]['text']; blank = {'vi': text['vi'].replace(cap(short['vi']), '____', 1), 'en': text['en'].replace('The ' + short['en'], 'the ____', 1)}; assert '____' in blank['vi'] and '____' in blank['en'], k
     yield {**base, 'id': f'reveal.identity:{k}', 'kind': 'reveal', 'template': 'identity', 'facts': [own]}
     yield {**base, 'id': f'name_it.identity:{k}', 'kind': 'name_it', 'template': 'identity', 'facts': [], 'options': options, 'accept_text': typed}
-    yield {**base, 'id': f'mcq.identity:{k}', 'kind': 'mcq', 'template': 'identity', 'facts': [own], 'prompt': {'vi': 'Vùng được tô sáng là mốc giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'}, 'options': options, 'why': {o: f'f.{o}.identity' for o in options}}
+    yield {**base, 'id': f'mcq.identity:{k}', 'kind': 'mcq', 'template': 'identity', 'facts': [own], 'prompt': {'vi': 'Vùng được tô sáng là chi tiết giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'}, 'options': options, 'why': {o: f'f.{o}.identity' for o in options}}
     yield {**base, 'id': f'point_it.identity:{k}', 'kind': 'point_it', 'template': 'identity', 'facts': [], 'prompt': {'vi': f'Chạm vào: {named(k)["vi"]}', 'en': f'Tap: {named(k)["en"]}'}}
     yield {**base, 'id': f'fill.identity:{k}', 'kind': 'fill', 'template': 'identity', 'fact': own, 'facts': [own], 'text': {'vi': f'{cap(bone["vi"])}: {blank["vi"]}', 'en': f'{cap(bone["en"])}: {blank["en"]}'}, 'accept_text': typed}
     for f in (facts[i] for i in c['facts'] if facts[i]['kind'] in ('shape', 'relation')):

@@ -294,7 +294,7 @@ def main():
         if len(opts) == 4 and not typical:
             why = {o: f'f.{o}.identity' for o in opts}
             Q['questions'].append({'item': cid, 'depth': depth, 'id': f'mcq.identity:{cid}', 'kind': 'mcq', 'template': 'identity', 'facts': [facts[0][0]],
-                                   'prompt': {'vi': 'Vùng được tô sáng là mốc giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'},
+                                   'prompt': {'vi': 'Vùng được tô sáng là chi tiết giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'},
                                    'options': opts, 'why': why})
             accept = [f'{v} {bone_vi}' for v in [names['vi']] + names['vi_alt']] + [f'{names["en"]} of the {bone_en}', f'{names["en"]} of {bone_en}']
             Q['questions'].append({'item': cid, 'depth': depth, 'id': f'name_it.identity:{cid}', 'kind': 'name_it', 'template': 'identity', 'facts': [],

@@ -295,8 +295,8 @@ CARDS = {
     },
     'cart.intermetatarsal': {
         'facts': [
-            covers('các mặt khớp ở mặt bên của nền các xương đốt bàn chân kề nhau.',
-                   'the facets on the sides of the bases of adjacent metatarsals.', [WP_IMT, TYH]),
+            covers('các mặt khớp ở mặt bên của nền các xương đốt bàn chân II đến V.',
+                   'the facets on the sides of the bases of the second to fifth metatarsals.', [WP_IMT, TYH]),
             does('làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn chân trượt nhẹ lên nhau.',
                  'keeps the facets smooth and reduces friction as the bases of the metatarsals glide slightly on each other.',
                  [TYH_G, TMA_SYN, WP_IMT]),

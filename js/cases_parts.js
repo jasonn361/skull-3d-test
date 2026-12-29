@@ -25,6 +25,7 @@ const WANT = {
   lower_limb: {
     parts: 32, top: [ 'hip', 'thigh', 'knee', 'leg', 'ankle', 'foot' ],
     counts: { hip: '1', thigh: '1', knee: '1', leg: '2', ankle: '7', foot: '20', tarsal_back: '2', tarsal_front: '5', metatarsals: '5', phalanges: '14', phalanges_proximal: '5', phalanges_middle: '4', phalanges_distal: '5' },
+    countsEn: { tarsal_front: '4' }, // (English books: a proximal and a distal row, the navicular between them)
     hide: { part: 'cuboid_r', group: 'ankle', count: '6/7' },
     notDrawn: [ 'tarsals' ], loose: null, taps: [ 'femur_r', 'talus_r', 'distal_phalanx_3_r' ],
     chips: {},
@@ -69,6 +70,7 @@ const WANT = {
   leg_pelvis_view: {
     parts: 35, top: [ 'pelvis', 'thigh', 'knee', 'leg', 'ankle', 'foot' ],
     counts: { pelvis: '4', hip_bones: '2', sacrum_coccyx: '2', thigh: '1', knee: '1', leg: '2', ankle: '7', foot: '20', tarsal_back: '2', tarsal_front: '5', metatarsals: '5', phalanges: '14', phalanges_proximal: '5', phalanges_middle: '4', phalanges_distal: '5' },
+    countsEn: { tarsal_front: '4' }, // (English books: a proximal and a distal row, the navicular between them)
     hide: { part: 'cuboid_r', group: 'ankle', count: '6/7' },
     notDrawn: [ 'tarsals' ], loose: null, taps: [ 'hip_bone_l', 'femur_r', 'talus_r' ],
     openMin: 2, eyesBack: 8, // after a search is cleared the first region is open again: the six regions' eyes and its two groups'
@@ -89,7 +91,7 @@ const WANT = {
 
 export async function runPartsCases( app, { check, stage, out, tapBox } ) {
   const { viewer, manifest, section } = app;
-  const want = WANT[ section.id ];
+  const wanted = WANT[ section.id ], want = wanted?.countsEn && getLang() === 'en' ? { ...wanted, counts: { ...wanted.counts, ...wanted.countsEn } } : wanted; // (a list may differ by language)
   stage( 'parts panel' );
   await app.treeReady;
   const content = app.contentReady ? await Promise.race( [ app.contentReady, wait( 12000 ).then( () => null ) ] ) : null;
@@ -376,7 +378,7 @@ export async function runPartsCases( app, { check, stage, out, tapBox } ) {
         for ( const n of findOf( ( x ) => /^phalanges_/.test( x.id || '' ) ) ) { q( 'w', n.find[ 0 ] ); phal[ n.id ] = ui.groups.get( n.id ).parts.every( ( id ) => res.w.includes( id ) ); }
         q( 'tarsals', nameOf( ui.groups.get( 'ankle' ).intro.cards[ 1 ].names ) );
         f.search = { placeholders, chem: bare( res.chem ), groups, count, hiddenBits, three: bare( res.three ), sen: bare( res.sen ), talusRows, alias, phal, tarsals: res.tarsals.length };
-        ok = ok && J( bare( res.chem ) ) === J( [ 'navicular', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform' ] ) && J( groups ) === J( [ 'ankle', 'tarsal_front' ] ) && J( count ) === J( [ '4', '4' ] ) // (the navicular by its surface for the cuneiforms)
+        ok = ok && J( bare( res.chem ) ) === J( [ 'navicular', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform' ] ) && J( groups ) === J( [ 'ankle', 'tarsal_front' ] ) && J( count ) === J( [ '4', getLang() === 'en' ? '3' : '4' ] ) // (the navicular by its surface for the cuneiforms)
           && hiddenBits.eyes === 0 && hiddenBits.intros === 0 && hiddenBits.chevs === 0 && hiddenBits.partEyes === 4
           && same( bare( res.three ), [ 'metatarsal_3', 'proximal_phalanx_3', 'middle_phalanx_3', 'distal_phalanx_3' ] )
           && res.sen.includes( 'talus_r' ) && talusRows.length > 0 && talusRows.some( ( x ) => x.includes( 'sen' ) )

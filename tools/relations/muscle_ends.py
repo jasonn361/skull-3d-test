@@ -53,7 +53,8 @@ ENDS = {
         'origin': ['occipital_bone.external_occipital_protuberance', 'occipital_bone.superior_nuchal_line', 'lig.nuchal', run('spinous_process', 'C7', 'T12')],
     },
     'latissimus_dorsi': {
-        'origin': [run('spinous_process', 'T6', 'T12', by=[VTT, 'tma-back-superficial']), 'hip_bone.iliac_crest', run('rib', 9, 12, by=[VTT, 'wp-latissimus-dorsi'])],
+        'origin': [run('spinous_process', 'T6', 'T12', by=[VTT, 'tma-back-superficial'], **VI),
+                   run('spinous_process', 'T7', 'T12', by=['kh-latissimus-dorsi', 'radiopaedia-latissimus-dorsi'], **EN), 'hip_bone.iliac_crest', run('rib', 9, 12, by=[VTT, 'wp-latissimus-dorsi'])],
     },
     'rhomboid_major': {'origin': [run('spinous_process', 'T2', 'T5')]},
     'rhomboid_minor': {'origin': ['vertebra_c7.spinous_process', 'vertebra_t1.spinous_process']},

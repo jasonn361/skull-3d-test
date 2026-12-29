@@ -23,7 +23,7 @@ import data as D  # noqa: E402
 import leg  # noqa: E402
 from solid import B, P, Solid, rewrite  # noqa: E402
 
-LABEL, HIGHLIGHTED = 'made by tools/vtt_landmarks/build.py', ({'vi': 'Vùng được tô sáng là mốc giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'}, {'vi': 'Phần được tô sáng là gì?', 'en': 'What is the highlighted part?'})
+LABEL, HIGHLIGHTED = 'made by tools/vtt_landmarks/build.py', ({'vi': 'Vùng được tô sáng là chi tiết giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'}, {'vi': 'Phần được tô sáng là gì?', 'en': 'What is the highlighted part?'})
 PAGES = list(dict.fromkeys(rid for homes in D.PAGES.values() for rid in homes))
 
 

@@ -186,7 +186,10 @@
      "ref": "gray1918-external-ear"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "langs": [
+    "vi"
+   ]
   },
   {
    "id": "f.ear.auricular_cartilage.ligaments",
@@ -276,7 +279,7 @@
    "kind": "parts",
    "text": {
     "vi": "Loa tai gồm da, sụn, dây chằng và cơ.",
-    "en": "The auricle consists of skin, cartilage, ligaments and muscles."
+    "en": "The auricle is a plate of elastic cartilage covered with skin; ligaments and small muscles attach it to the head."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -292,6 +295,12 @@
     },
     {
      "ref": "els-auricular-cartilage"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "doccheck-pinna"
     }
    ],
    "neighbours": []

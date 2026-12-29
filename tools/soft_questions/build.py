@@ -325,7 +325,7 @@ def build(rid, only_print=False, keep=False):
             choices = (own + [x for x in near if x not in own])[:3]
             if len(choices) == 3:
                 add({'item': l, 'depth': C[l].get('depth', 'core'), 'id': 'mcq.identity:' + l, 'kind': 'mcq', 'template': 'identity',
-                     'facts': [], 'prompt': {'vi': 'Vùng được tô sáng là mốc nào?', 'en': 'Which landmark is in the highlighted area?'},
+                     'facts': [], 'prompt': {'vi': 'Vùng được tô sáng là chi tiết giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'},
                      'options': [l] + seeded(l, choices)})
     if 'muscle' in reg.get('layers', []):
         which_bone(rid, reg['manifest'], [c for c in cards if c['id'] in centre], facts_of(rid), add, before)

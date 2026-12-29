@@ -417,7 +417,7 @@
    },
    "text": {
     "vi": "Trong dây chằng thường có một nhân sụn nhỏ, gọi là sụn thóc.",
-    "en": "It often contains a small cartilaginous nodule, the triticeal cartilage."
+    "en": "It may contain a small cartilaginous nodule, the triticeal cartilage."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -427,6 +427,9 @@
     },
     {
      "ref": "vn-ykhoa-thanh-quan"
+    },
+    {
+     "ref": "wilson-2017-triticeal"
     }
    ],
    "neighbours": []

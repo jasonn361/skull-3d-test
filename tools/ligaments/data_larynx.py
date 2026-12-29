@@ -47,7 +47,7 @@ L.update({
         A=('The lateral thyrohyoid ligament is the thickened posterior border of the thyrohyoid membrane, from the tip of the superior horn of the thyroid cartilage to the tip of the greater horn of the hyoid bone.',
            'Dây chằng giáp móng bên là bờ sau dày lên của màng giáp móng, đi từ đầu sừng trên sụn giáp tới đầu sừng lớn xương móng.',
            ['wp-lateral-thyrohyoid-ligament', 'els-lateral-thyrohyoid'], [THY + '.superior_horn', HYO + '.greater_horn']),
-        F=('It often contains a small cartilaginous nodule, the triticeal cartilage.', 'Trong dây chằng thường có một nhân sụn nhỏ là sụn thóc.',
+        F=('It may contain a small cartilaginous nodule, the triticeal cartilage.', 'Trong dây chằng thường có một nhân sụn nhỏ là sụn thóc.',
            ['wp-lateral-thyrohyoid-ligament', YK])),
     'conus_elasticus': dict(
         vi='nón đàn hồi', en='conus elasticus', la='conus elasticus', alt=['màng nhẫn thanh âm'], draft=True, src=[YK], bones=[CRI, THY],

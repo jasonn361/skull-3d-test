@@ -83,7 +83,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -117,7 +117,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -151,7 +151,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -185,7 +185,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -219,7 +219,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -253,7 +253,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -287,7 +287,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -321,7 +321,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -355,7 +355,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -389,7 +389,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -423,7 +423,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -457,7 +457,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -491,7 +491,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -525,7 +525,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -559,7 +559,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -593,7 +593,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [
@@ -627,7 +627,7 @@
    "kind": "mcq",
    "template": "identity",
    "prompt": {
-    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "vi": "Vùng được tô sáng là chi tiết giải phẫu nào?",
     "en": "Which landmark is in the highlighted area?"
    },
    "options": [

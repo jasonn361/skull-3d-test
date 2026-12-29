@@ -328,7 +328,7 @@ ORIGIN = {
     'artery.anterior_tibial': ('Động mạch chày trước là một nhánh tận của động mạch khoeo, tách ra ở bờ dưới cơ khoeo.',
                                'The anterior tibial artery is a terminal branch of the popliteal artery, arising at the lower border of popliteus.', [Y, 'wp-anterior-tibial-artery']),
     'artery.anterior_tibial_recurrent': ('Động mạch quặt ngược chày trước là một nhánh của động mạch chày trước, tách ra ngay khi động mạch này vừa đi vào khu cẳng chân trước.',
-                                         'The anterior tibial recurrent artery is a branch of the anterior tibial artery, given off as soon as that artery has entered the anterior compartment of the leg.', [V, Y, 'wp-anterior-tibial-recurrent-artery']),
+                                         'The anterior tibial recurrent artery is a branch of the anterior tibial artery, given off in the upper part of the leg.', [V, Y, 'wp-anterior-tibial-recurrent-artery']),
     'artery.posterior_tibial_recurrent': ('Động mạch quặt ngược chày sau là một nhánh của động mạch chày trước, tách ra lúc động mạch này còn ở khu cẳng chân sau.',
                                           'The posterior tibial recurrent artery is a branch of the anterior tibial artery, given off while that artery is still in the posterior compartment of the leg.', [V, Y, 'wp-posterior-tibial-recurrent-artery']),
     'artery.anterior_lateral_malleolar': ('Động mạch mắt cá trước ngoài là một nhánh của động mạch chày trước, tách ra ở gần cổ chân.',

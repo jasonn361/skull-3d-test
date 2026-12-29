@@ -164,7 +164,7 @@ def main():
         f0 = lambda x: f"f.{x}.{THINGS[x]['facts'][0][0]}"
         qs.append({**base, 'id': f'point_it.identity:{m}', 'kind': 'point_it', 'template': 'identity', 'facts': []})
         qs.append({**base, 'id': f'mcq.identity:{m}', 'kind': 'mcq', 'template': 'identity',
-                   'prompt': {'vi': 'Vùng được tô sáng là mốc giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'},
+                   'prompt': {'vi': 'Vùng được tô sáng là chi tiết giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'},
                    'options': [m] + opts, 'facts': [f0(m)], 'why': {x: f0(x) for x in [m] + opts}})
     for item, fid, vi, en, opts in D.MCQ:
         if item in D.LANDMARKS and item not in painted:

@@ -211,6 +211,9 @@
     },
     {
      "ref": "zhang-2018-shoulder-cartilage"
+    },
+    {
+     "ref": "cartilage-2023-glenohumeral-thickness"
     }
    ],
    "neighbours": []
@@ -310,6 +313,9 @@
     },
     {
      "ref": "zhang-2018-shoulder-cartilage"
+    },
+    {
+     "ref": "cartilage-2023-glenohumeral-thickness"
     }
    ],
    "neighbours": []
@@ -666,6 +672,15 @@
     },
     {
      "ref": "tyh-xuong-khop-chi-tren"
+    },
+    {
+     "ref": "els-head-of-ulna"
+    },
+    {
+     "ref": "kh-distal-radioulnar-joint"
+    },
+    {
+     "ref": "wp-ulna"
     }
    ],
    "neighbours": [],

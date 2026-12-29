@@ -12,7 +12,7 @@
    },
    "text": {
     "vi": "Chỗ bám: bao khớp ức đòn bọc quanh khớp, bám quanh bờ các mặt khớp của xương đòn và cán ức.",
-    "en": "Attachments: the capsule of the sternoclavicular joint surrounds the joint and is attached around the margins of the articular surfaces of the clavicle and the manubrium."
+    "en": "Attachments: from the sternal end of the clavicle to the manubrium; the capsule surrounds the whole joint."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -22,6 +22,12 @@
     },
     {
      "ref": "vn-tam-anh-khop-uc-don"
+    },
+    {
+     "ref": "kh-sternoclavicular-joint"
+    },
+    {
+     "ref": "wp-sternoclavicular-joint"
     }
    ],
    "neighbours": []
@@ -2090,6 +2096,9 @@
     },
     {
      "ref": "kh-wrist-joint"
+    },
+    {
+     "ref": "wp-midcarpal-joint"
     }
    ],
    "neighbours": []

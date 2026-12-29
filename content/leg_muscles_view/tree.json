@@ -256,19 +256,35 @@
          "id": "tarsal_back",
          "label": {
           "vi": "Hàng sau",
-          "en": "Back row"
+          "en": "Proximal row"
          },
+         "find": [
+          "Back row"
+         ],
          "children": [
           "talus",
           "calcaneus"
          ]
         },
         {
+         "part": "navicular",
+         "find": [
+          "xương thuyền",
+          "xương ghe"
+         ],
+         "langs": [
+          "en"
+         ]
+        },
+        {
          "kind": "group",
          "id": "tarsal_front",
+         "langs": [
+          "vi"
+         ],
          "label": {
           "vi": "Hàng trước",
-          "en": "Front row"
+          "en": "Distal row"
          },
          "children": [
           {
@@ -278,6 +294,26 @@
             "xương ghe"
            ]
           },
+          "cuboid",
+          "medial_cuneiform",
+          "intermediate_cuneiform",
+          "lateral_cuneiform"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "tarsal_front",
+         "langs": [
+          "en"
+         ],
+         "label": {
+          "vi": "Hàng trước",
+          "en": "Distal row"
+         },
+         "find": [
+          "Front row"
+         ],
+         "children": [
           "cuboid",
           "medial_cuneiform",
           "intermediate_cuneiform",

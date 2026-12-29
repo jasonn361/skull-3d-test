@@ -355,6 +355,15 @@
     },
     {
      "ref": "tma-external-nose"
+    },
+    {
+     "ref": "wp-nasal-cartilages"
+    },
+    {
+     "ref": "els-nasal-cartilages"
+    },
+    {
+     "ref": "els-accessory-nasal-cartilages"
     }
    ],
    "neighbours": []
