@@ -149,6 +149,7 @@ export class Together {
     this.stale = true;          // the parts' looks have to be sorted again (their colours or settings changed)
     this.news = true;           // something about the parts may have changed since the last picture (viewer.requestRender)
     this.order = null;          // what they were when they were last asked (_ask): the same one as long as only the view changes
+    this.sentAt = - Infinity;   // when shapes were last sent to the chip (performance.now): js/seen.js fetches nothing from it just then
     this.hides = null;          // by the part's number, for the picture that was sorted last: seen.misses or more, it lies hidden (null: not known, or not asked)
     this._known = null; this._askAt = 0; this._V = this._V32 = null; this._sides = new Float64Array( 24 );
     this._sorted = null;        // the row they were last sorted for
@@ -325,6 +326,7 @@ export class Together {
   // the room in the chip's memory for a whole row, still empty: the next of its buffers (one at a time: each is wiped
   // when it is first written to, 45 ms for all six of the whole body's)
   _empty( T ) {
+    this.sentAt = now();
     const holds = T.holds, i = T.buffers.size;
     this._buffer( T, holds[ i ] );
     if ( i + 1 < holds.length ) return;
@@ -360,6 +362,7 @@ export class Together {
 
   // the points and corners of the next parts of a row, to the chip
   _fill( T ) {
+    this.sentAt = now();
     const gl = this.v.renderer.getContext(), list = T.list, from = T.at, most = T.poses ? POSED_ROOM : ROOM;
     let to = from, points = 0, corners = 0;
     while ( to < list.length && ( to === from || points + list[ to ].pos.count <= most ) ) { points += list[ to ].pos.count; corners += list[ to ].count; to ++; }
@@ -415,7 +418,7 @@ export class Together {
         gl.bindBuffer( gl.ARRAY_BUFFER, R.buffers.get( 'normal' ).buffer ); gl.bufferSubData( gl.ARRAY_BUFFER, s.point * 12, s.nor.array );
         gl.bindBuffer( gl.ARRAY_BUFFER, null );
         s.posAt = s.pos.version; s.norAt = s.nor.version; s.rest = ! s.g.userData.bent;
-        this.news = true;
+        this.news = true; this.sentAt = t0;
       }
       if ( left ) this._resend( T );
     }, STILL_MS / 2 );
